@@ -387,3 +387,49 @@ hand); deliver as WebP with alpha.
 | `scene_assault` | 1152x768 | your war party at a rival sect's gate: cultivators with swords and talismans charging up stone steps, the enemy formation barrier flaring |
 | `scene_season` | 1152x768 | a ranking ceremony: sect banners in rows before a great stone stele, an elder announcing, crowds |
 | `crest_<league>` (5) | 192x192 | painted round emblems on dark ground: `crest_bronze` (bronze bell), `crest_silver` (silver crane), `crest_gold` (gold sun), `crest_jade` (jade dragon), `crest_heaven` (white phoenix over clouds) |
+
+## Round 5: a real World map
+
+The World tab has used `bg_map` (a scenic view of peaks) as its map, with places
+assigned to whatever rock was nearest. It never read as a map, and markers get
+lost in it. The owner asked for a new one. `bg_map` stays as the founding
+backdrop; this is a new file.
+
+**`world_map.webp`, 1536x1024 (3:2), generate at 1536x1024.** A region seen from
+high above, like a painted map you could plan a journey on: every place below is
+a **large, separate landmark with calm, darker ground around it** (mist, forest
+canopy, dark water, fields at night), so a name banner can hang beside each
+without covering anything. Roads and a river link them. Same lantern-night
+painted look as the rest of `static/art`; no text, no labels, no compass
+lettering, no border writing.
+
+Layout (percent from the top-left; keep each landmark within about 5% of its
+spot, and keep the top-left 30% x 12% plain for nothing in particular):
+
+| Place | Where | What to paint |
+|---|---|---|
+| Your sect | 50, 48 (centre) | the tallest peak, your pagoda hall on it with warm gold lanterns and a violet crystal; the brightest thing on the map |
+| A sect (north) | 50, 14 | a pagoda sect on a snowy northern peak |
+| A sect (west) | 16, 34 | a pagoda sect on a cliff above a waterfall |
+| A sect (east) | 84, 30 | a pagoda sect on a lone eastern crag, a rope bridge leading to it |
+| Beast Forest | 30, 20 | dense dark forest, a few pairs of eyes in it |
+| Herb Valley | 76, 58 | green terraced valley with glowing herbs |
+| Ruined Sect | 14, 66 | broken halls and fallen pillars overgrown |
+| Misty Marsh | 34, 78 | a marsh in mist with a faint violet rift over the water |
+| Willow Village | 56, 76 | a small village of thatched roofs under willows, lamps in windows |
+| The lord's seat | 84, 84 | a walled keep on the lowland plain, far off |
+| Branch sites | 38, 50 and 64, 44 | two small empty terraces near your peak (where branch halls go later) |
+
+A road leaves your gate south to the village and on to the keep; paths run to
+each sect; the river runs from the western waterfall past the marsh.
+
+Make **3 variants**, and make one of them a different take for the owner to
+choose between: **(1) and (2)** painted bird's-eye as above; **(3)** the same
+layout as an **old ink map on aged silk**, landmarks drawn in ink and soft
+colour, lit by a lantern from one corner. Show the owner a contact sheet; they
+pick one. Deliver as WebP, about 200-300 KB. The cloud session then sets the
+banner positions by looking at the delivered painting (as with the picture
+lessons' pins), so do not bend the painting to fit exact numbers.
+
+With landmarks painted into the map, the `place_<kind>` emblems are only used in
+the list beside it.
