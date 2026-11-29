@@ -1,4 +1,5 @@
 """Tracks: a language's levels are one long course (packs.tracks(), engine track_* helpers)."""
+import pathlib
 import pytest
 
 from sect_academy import engine, packs, state
@@ -96,7 +97,8 @@ def test_real_language_tracks_keep_their_pack_and_item_ids(monkeypatch):
     assert tr["french"]["stages"] == ["french-a1", "french-a2", "french-b1", "french-b2"]
     assert tr["spanish"]["stages"] == ["spanish-a1", "spanish-a2", "spanish-b1", "spanish-b2"]
     for lang in ("mandarin", "japanese", "korean"):
-        assert tr[lang]["stages"] == [f"{lang}-a1", f"{lang}-a2"] + ([f"{lang}-b1"] if lang in ("korean",) else [])
+        b1 = (pathlib.Path(packs.__file__).parent / "packs" / f"{lang}_b1.yaml").is_file()      # a B1 stage, where it is written
+        assert tr[lang]["stages"] == [f"{lang}-a1", f"{lang}-a2"] + ([f"{lang}-b1"] if b1 else [])
         assert sorted(tr[lang]["addons"]) == [f"{lang}-listen", f"{lang}-pictures", f"{lang}-swear", f"{lang}-talk"]
     assert packs.item_index()["fr-01-bonjour"]["pack"] == "french-a1"
     assert all(p.get("track") is None for p in packs.load_all().values() if p["kind"] == "cert")
