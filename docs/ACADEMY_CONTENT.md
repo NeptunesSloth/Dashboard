@@ -201,7 +201,8 @@ character, then typing the reading.
 
 **Word tiles**: text with spaces is split into words; Chinese or Japanese text
 with no spaces is split into single characters. Write beginner Japanese in kana
-with spaces between words (わたし は がくせい です) so the tiles are words.
+with spaces between words (わたし は がくせい です) so the tiles are words. The kanji
+spelling, where the course has taught the kanji, goes in `l2_k` / `ex_k` (below).
 
 For a `cloze`, `text` and `answer` are in the script; put the romanised answer
 in `alt`.
@@ -209,6 +210,53 @@ in `alt`.
 An example sentence (`ex`) has its own romanisation field, **`ex_rom`**, shown
 between the sentence and its translation `ex_l1`. Do not put romanisation inside
 `ex_l1`.
+
+### Japanese: kanji in context (`l2_k`, `ex_k`)
+
+The course writes Japanese in kana, and teaches kanji one at a time as `glyph`
+items. So that a learner **reads** the kanji they have learnt, a Japanese
+`vocab` or `phrase` item may also give the same text written with kanji:
+
+```yaml
+- {id: ja2-01-yomu, type: vocab, l2: "よむ", l2_k: "読む", rom: "yomu", l1: "to read",
+   ex: "ねる まえ に ほん を よみます。", ex_k: "ねる まえ に 本 を 読みます。",
+   ex_rom: "Neru mae ni hon o yomimasu.", ex_l1: "I read before going to bed."}
+```
+
+- **`l2_k`** is `l2` written with kanji, **`ex_k`** is `ex` written with kanji. A
+  dialogue line may carry `l2_k` too. Where present, the kanji line is shown as
+  the main text with the kana under it as its reading, and the kanji spelling is
+  accepted as a typed answer.
+- `l2`, `ex` and `rom` **do not change**: they stay in kana, they are what is
+  graded and read aloud, and they are the reading of the kanji line.
+- Use **only kanji the course has already taught** as glyph items, in that unit
+  or an earlier one (A1, then A2; an add-on such as the conversations may use
+  the A1 kanji only). Everything else stays in kana: 今日 は がっこう へ
+  いきます is right until 学, 校 and 行 have all been taught.
+- A word is written in kanji **whole or not at all** (がっこう, not 学こう), with
+  the same spaces as the kana line, word for word. The exceptions are the days
+  of the week, written as a first-year school book writes them (月よう日), and a
+  few everyday mixed spellings (友だち, 朝ごはん, 出かける).
+- Leave in kana what Japanese normally writes in kana: particles, です / ます,
+  ある, いる, する, できる, わかる, ください, こと, もの, the helper verbs after
+  て (きて みる, もって くる), and あげる, おりる, のぼる, whose usual kanji
+  (上げる, 降りる, 登る) are not the ones the course teaches.
+- Homophones are yours to get right: いって is 行って or 言って, きて is 着て or
+  来て, かく is 書く or 描く. The validator only checks the shape (Japanese items
+  only, the same words as the kana line); `tests/test_content_checks.py` checks
+  with JMdict that each kanji word **can** be read as its kana, and that every
+  kanji used has been taught by then. Neither can tell which of two words was
+  meant. A spelling JMdict cannot confirm goes in `_BY_HAND` in that test once
+  checked by hand.
+
+### Words in examples
+
+An example sentence, a cloze sentence or a learner's dialogue line should use
+words the course has taught **by that unit**. Where a sentence needs a word that
+has no item yet, either add the item (in the unit where the word first appears),
+gloss the word in the item's `note` ("졸업 = graduation."), or explain it in the
+unit's `notes`. Names of people and places need no item; say once in the notes
+how a name works (王 is a surname, 安娜 is Anna).
 
 ## Swearing & slang (`addon: swear`)
 

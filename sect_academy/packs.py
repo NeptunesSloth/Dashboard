@@ -11,7 +11,9 @@ A pack is one course (a language level or a certification). Schema — see
     units: [{id, title, goal, notes, domain?, items: [...]}]
 
 Item types:
-    vocab / phrase  {id, type, l2, l1, alt?, note?, ex?, ex_l1?}
+    vocab / phrase  {id, type, l2, l1, alt?, note?, ex?, ex_l1?, rom?, ex_rom?, l2_k?, ex_k?}
+                    (``l2_k`` / ``ex_k``: Japanese only, the word and its example written with kanji;
+                    ``l2`` / ``ex`` stay in kana and are the reading. Also ``l2_k`` on a dialogue line.)
     cloze           {id, type, text (one ``___``), answer, alt?, l1?, note?}
     concept         {id, type, term, def, note?}
     dialogue        {id, type, title, scene, you (A|B), lines [{who, l2, l1, alt?}]}
@@ -251,7 +253,35 @@ def _hold_back_unpainted(pack: dict) -> dict:
     return pack
 
 
-def _validate_units(units, kind, domains: set[str], err, seen_units: set[str], seen_items: set[str]) -> None:
+_KANJI = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
+
+
+def _validate_kanji_spelling(where: str, kana, kanji, lang: str, err) -> None:
+    """``l2_k`` / ``ex_k``: the same words as the kana line, some of them written with kanji (Japanese only).
+
+    The kana line is what is graded and read aloud, so it stays pure kana; the kanji line is matched to it
+    word for word (the course writes Japanese with spaces between words), and a word with no kanji in it
+    must be the kana word unchanged. That the kanji are read as the kana says is checked by the tests
+    (``tests/test_content_checks.py``), which have the dictionary."""
+    if not lang.startswith("ja"):
+        err(f"{where}: a kanji spelling (l2_k, ex_k) belongs to Japanese items only")
+        return
+    if not _s(kanji) or not _s(kana):
+        err(f"{where}: a kanji spelling must be a non-empty string beside its kana line")
+        return
+    if _KANJI.search(kana):
+        err(f"{where}: the kana line must stay in kana (it is the reading of the kanji spelling)")
+    if not _KANJI.search(kanji):
+        err(f"{where}: the kanji spelling has no kanji in it")
+    a, b = _s(kana).split(), _s(kanji).split()
+    if len(a) != len(b):
+        err(f"{where}: the kanji spelling must have the same words as the kana line ({len(b)} for {len(a)})")
+    elif any(x != y and not _KANJI.search(y) for x, y in zip(a, b)):
+        err(f"{where}: a word of the kanji spelling differs from the kana without being written in kanji")
+
+
+def _validate_units(units, kind, domains: set[str], err, seen_units: set[str], seen_items: set[str],
+                    lang: str = "") -> None:
     if not isinstance(units, list) or not units:
         err("no units")
         return
@@ -295,6 +325,12 @@ def _validate_units(units, kind, domains: set[str], err, seen_units: set[str], s
                 err(f"item {iid}: {t} items belong in language packs")
             if "rom" in it and not _s(it.get("rom")):
                 err(f"item {iid}: rom must be a non-empty string (the romanisation of l2)")
+            for key, base in (("l2_k", "l2"), ("ex_k", "ex")):
+                if key in it:
+                    if t not in ("vocab", "phrase"):
+                        err(f"item {iid}: {key} belongs to vocab and phrase items (and l2_k to dialogue lines)")
+                    else:
+                        _validate_kanji_spelling(f"item {iid}: {key}", it.get(base), it.get(key), lang, err)
             if t == "glyph":
                 if kind != "language" or not _s(it.get("l2")) or not _s(it.get("rom")):
                     err(f"item {iid}: glyph needs l2 (the character) and rom (how it is read), in a language pack")
@@ -320,6 +356,12 @@ def _validate_units(units, kind, domains: set[str], err, seen_units: set[str], s
                     err(f"item {iid}: needs 4-12 lines, each with who (A|B), l2 and l1 (alt optional)")
                 elif sum(1 for ln in lines if ln["who"] == it.get("you")) < 2:
                     err(f"item {iid}: the learner needs at least two lines")
+                else:
+                    for n, ln in enumerate(lines):
+                        if "ex_k" in ln:
+                            err(f"item {iid}: line {n}: a dialogue line has no example (ex_k)")
+                        if "l2_k" in ln:
+                            _validate_kanji_spelling(f"item {iid}: line {n}: l2_k", ln.get("l2"), ln.get("l2_k"), lang, err)
             elif t == "concept":
                 if not _s(it.get("term")) or not _s(it.get("def")):
                     err(f"item {iid}: needs term and def")
@@ -463,7 +505,7 @@ def validate_pack(pack, source: str = "", base: dict | None = None) -> list[str]
         domains = {str(d["id"]) for d in (base.get("exam") or {}).get("domains", [])}
         seen_units = {u["id"] for u in base.get("units", [])}
         seen_items = {iid for u in base.get("units", []) for it in u["items"] for iid in item_ids(it)}
-        _validate_units(pack.get("units"), base.get("kind"), domains, err, seen_units, seen_items)
+        _validate_units(pack.get("units"), base.get("kind"), domains, err, seen_units, seen_items, _s(base.get("lang")))
         return errs
     pid = _s(pack.get("id"))
     if not _ID.match(pid):
@@ -506,7 +548,7 @@ def validate_pack(pack, source: str = "", base: dict | None = None) -> list[str]
             total = sum(d.get("weight", 0) for d in doms if isinstance(d, dict))
             if doms and abs(total - 100) > 0.5:
                 err(f"exam domain weights sum to {total}, not 100")
-    _validate_units(pack.get("units"), kind, domains, err, set(), set())
+    _validate_units(pack.get("units"), kind, domains, err, set(), set(), _s(pack.get("lang")))
     return errs
 
 

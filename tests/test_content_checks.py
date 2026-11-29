@@ -17,7 +17,7 @@ LANGS = {
     "es": {"spaced_words", "cloze_case", "inverted_marks", "article_gender"},
     "fr": {"spaced_words", "cloze_case", "space_before_marks", "article_gender"},
     "zh": {"romanised", "pinyin"},
-    "ja": {"romanised", "romaji", "alt_romanised"},
+    "ja": {"romanised", "romaji", "alt_romanised", "kanji_spelling"},
     "ko": {"romanised", "revised_romanization", "alt_romanised"},
 }
 SEEDS = range(3)                 # each choice question is built this many times
@@ -404,3 +404,128 @@ def test_the_course_is_in_simplified_characters(lang):
             if traditional & set(s):
                 bad.append((it["id"], s))
     assert not bad, bad[:20]
+
+
+# ---------------------------------------------------------------------------
+# Japanese: the kanji spelling of a word or sentence (l2_k, ex_k, and l2_k on a dialogue line)
+# ---------------------------------------------------------------------------
+_EDGE = "、。？！…「」『』・〜 ?!.,"
+# Spellings the dictionary cannot confirm, each read and checked by hand: (kanji spelling, its kana).
+# - the days of the week, written the way a first-year school book does (曜 is not taught): 月よう日
+# - the two family names the course uses, and a few everyday mixed spellings (友だち, 朝ごはん, 出かける)
+_BY_HAND = {
+    ("月よう日", "げつようび"), ("火よう日", "かようび"), ("水よう日", "すいようび"), ("木よう日", "もくようび"),
+    ("金よう日", "きんようび"), ("土よう日", "どようび"), ("日よう日", "にちようび"), ("何よう日", "なんようび"),
+    ("田中", "たなか"), ("山田", "やまだ"), ("友だち", "ともだち"), ("朝ごはん", "あさごはん"), ("昼ごはん", "ひるごはん"),
+}
+_BY_HAND_STEMS = {("出かけ", "でかけ")}       # 出かける, 出かけます, …
+
+
+def _kanji_spellings(it: dict):
+    """(where, kana line, kanji line) for every kanji spelling an item carries."""
+    if it.get("l2_k"):
+        yield it["id"], it["l2"], it["l2_k"]
+    if it.get("ex_k"):
+        yield it["id"] + " ex", it["ex"], it["ex_k"]
+    for i, ln in enumerate(it.get("lines") or []):
+        if ln.get("l2_k"):
+            yield f"{it['id']} line {i}", ln["l2"], ln["l2_k"]
+
+
+def _reads_as(kanji: str, kana: str) -> bool:
+    """Is the word written ``kanji`` read ``kana``? A number with its counter by value (三時 = さんじ), any
+    other word by the dictionary: one JMdict entry must give both, conjugated the same way."""
+    from sect_academy.lexicon import ja
+    if kanji == kana or (kanji, kana) in _BY_HAND:
+        return True
+    if any(kanji.startswith(a) and kana.startswith(b) and kanji[len(a):] == kana[len(b):] for a, b in _BY_HAND_STEMS):
+        return True
+    if kanji.endswith("さん") and kana.endswith("さん") and (kanji[:-2], kana[:-2]) in _BY_HAND:
+        return True
+    a, b = ja.number_at(kanji, 0), ja.number_at(kana, 0)
+    if a and b and a[0] == len(kanji) and b[0] == len(kana):
+        return a[1] == b[1] and ja.COUNTERS.get(a[2]) == ja.COUNTERS.get(b[2])
+    written = {(i, reasons): term for _sc, i, term, reasons in ja.find(kanji)}
+    for _sc, i, term, reasons in ja.find(kana):
+        form = written.get((i, reasons))
+        if form is None or not _HAN.search(form):
+            continue
+        for reading, _common, only in ja._readings(i):
+            if reading == term and (not only or form in only):
+                return True
+    return False
+
+
+def test_only_a_japanese_item_may_carry_a_kanji_spelling():
+    """The validator: l2_k / ex_k on Japanese vocab and phrase items (l2_k on dialogue lines too), with the
+    same words as the kana line."""
+    head = {"id": "kk-test", "title": "t", "blurb": "b", "hall": "h", "kind": "language"}
+    rest = [{"id": f"kk-{i}", "type": "vocab", "l2": f"a{i}", "l1": f"b{i}"} for i in range(4)]
+
+    def problems(item: dict, lang: str = "ja-JP") -> list[str]:
+        unit = {"id": "kk-u", "title": "t", "goal": "g", "notes": "n", "items": [item, *rest]}
+        return packs.validate_pack({**head, "language": "x", "lang": lang, "units": [unit]})
+
+    word = {"id": "kk-w", "type": "vocab", "l2": "ほん を よむ", "l1": "to read a book"}
+    assert problems({**word, "l2_k": "本 を 読む"}) == []
+    assert problems({**word, "ex": "ほん です。", "ex_k": "本 です。"}) == []
+    assert problems({**word, "l2_k": "本 を 読む"}, "fr-FR")                 # not Japanese
+    assert problems({**word, "l2_k": "本 を"})                               # a word is missing
+    assert problems({**word, "l2_k": "本 が 読む"})                          # a kana word was changed
+    assert problems({**word, "l2_k": "ほん を よむ"})                        # no kanji at all
+    assert problems({**word, "ex_k": "本 です。"})                           # no example to spell
+    assert problems({"id": "kk-c", "type": "cloze", "text": "ほん を ___。", "answer": "よむ", "l1": "x", "l2_k": "本"})
+    line = {"who": "A", "l2": "ほん です。", "l1": "It is a book."}
+    talk = {"id": "kk-d", "type": "dialogue", "title": "t", "scene": "s", "you": "B",
+            "lines": [line, {**line, "who": "B"}, line, {**line, "who": "B"}]}
+    assert problems(talk) == []
+    assert problems({**talk, "lines": [{**line, "l2_k": "本 です。"}, *talk["lines"][1:]]}) == []
+    assert problems({**talk, "lines": [{**line, "l2_k": "本 でした。"}, *talk["lines"][1:]]})
+
+
+@pytest.mark.parametrize("lang", sorted(LANGS))
+def test_a_kanji_spelling_reads_as_the_kana_beside_it(lang):
+    """``l2`` and ``ex`` are the kana a learner is graded on and hears; ``l2_k`` / ``ex_k`` must be the same
+    words, each read as its kana says."""
+    _needs(lang, "kanji_spelling")
+    bad, n = [], 0
+    for _p, it in _items(lang):
+        for where, kana, kanji in _kanji_spellings(it):
+            a, b = kana.split(), kanji.split()
+            if len(a) != len(b):
+                bad.append((where, kana, kanji))
+                continue
+            for x, y in zip(a, b):
+                n += 1
+                if x.strip(_EDGE) != x.rstrip(_EDGE).lstrip(_EDGE) or x[len(x.rstrip(_EDGE)):] != y[len(y.rstrip(_EDGE)):]:
+                    bad.append((where, x, y, "punctuation"))
+                elif not _reads_as(y.strip(_EDGE), x.strip(_EDGE)):
+                    bad.append((where, x, y))
+    assert n > 1500 and not bad, bad[:30]
+
+
+@pytest.mark.parametrize("lang", sorted(LANGS))
+def test_a_kanji_spelling_uses_only_kanji_the_course_has_taught(lang):
+    """Every kanji in a kanji spelling is a glyph item of that unit or an earlier one, the stages of the
+    track taken in order (A1, then A2). An add-on is taken beside the course from the start, so it may
+    use the kanji of the first stage only."""
+    _needs(lang, "kanji_spelling")
+    track = next(t for t in packs.tracks().values() if str(t["lang"])[:2] == lang)
+    known: set[str] = set()
+    taught: dict[str, set[str]] = {}                    # unit id -> the kanji taught by the end of it
+    first: set[str] = set()
+    for n, pid in enumerate(track["stages"]):
+        for u in packs.get(pid)["units"]:
+            known |= {it["l2"] for it in u["items"] if it["type"] == "glyph" and _HAN.fullmatch(it["l2"])}
+            taught[u["id"]] = set(known)
+        if n == 0:
+            first = set(known)
+    assert len(first) >= 30 and len(known) > len(first)
+    bad = []
+    for p, it in _items(lang):
+        allowed = taught.get(it["unit"], first) if p["id"] in track["stages"] else first
+        for where, _kana, kanji in _kanji_spellings(it):
+            extra = set(_HAN.findall(kanji)) - allowed - {"々"}
+            if extra:
+                bad.append((where, kanji, "".join(sorted(extra))))
+    assert not bad, bad[:30]
