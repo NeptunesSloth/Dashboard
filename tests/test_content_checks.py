@@ -109,6 +109,8 @@ def test_a_choice_question_has_four_different_options_and_one_right_answer(lang)
         accepted = {engine._norm(a) for a in engine._accepted(it)} if modes else set()
         for mode in modes:
             truth = engine._truth(it, mode)
+            if mode == "cloze_choose":
+                truth = engine._cloze_case(it, truth)      # every option is shown in the case the blank calls for
             for seed in SEEDS:
                 ch = engine.build_exercise(it, mode, p, seed)["choices"]
                 if len(ch) != 4 or len({engine._norm(c) for c in ch}) != 4 or ch.count(truth) != 1:

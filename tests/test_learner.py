@@ -208,3 +208,20 @@ def test_cloze_options_share_one_case_so_a_capital_never_gives_the_answer_away()
     real = packs.item_index()["lf-01-f"]
     for mode in ("cloze_choose", "cloze_type"):
         assert engine.build_exercise(real, mode, pack, 1)["sub"] == "You are here."
+
+
+def test_tone_numbers_inside_a_word_with_a_neutral_syllable_left_unnumbered():
+    """ge1bozhou3: the middle syllable is neutral and carries no number. The 3 belongs to zhou, not to
+    the first vowel of "bozhou". A wrong or misplaced tone is still wrong."""
+    tm = engine._tone_marks
+    assert tm("ge1bozhou3") == "gēbozhǒu" and tm("ge1bo5zhou3") == "gēbozhǒu" and tm("ge1 bo zhou3") == "gē bo zhǒu"
+    assert tm("ma1ma") == "māma" and tm("xie4xie") == "xièxie" and tm("peng2you") == "péngyou"
+    assert tm("lv4 xiong2 liu2 gui4 er2 nv3 hao3 shui3 dui4 jiu3 xue2") == "lǜ xióng liú guì ér nǚ hǎo shuǐ duì jiǔ xué"
+    acc = ["胳膊肘", "gēbozhǒu"]
+    for a in ("ge1bozhou3", "ge1bo5zhou3", "ge1 bo zhou3", "gēbozhǒu"):
+        r = engine.check_typed(a, acc)
+        assert r["correct"] and r["flag"] is None, a
+    for a in ("ge1bo3zhou3", "ge2bozhou3", "ge1bozhou4", "gebo1zhou3"):
+        assert not engine.check_typed(a, acc)["correct"], a
+    assert not engine.check_typed("baba4", ["爸爸", "bàba"])["correct"]          # the 4 is on the wrong syllable
+    assert engine.check_typed("ba4ba", ["爸爸", "bàba"])["correct"]

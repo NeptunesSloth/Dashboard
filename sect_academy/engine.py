@@ -369,15 +369,16 @@ def _tone_marks(s: str) -> str:
     """Pinyin typed with tone numbers ("ni3 hao3", "lv4") becomes pinyin with tone marks."""
     def one(m: re.Match) -> str:
         syl, tone = m.group(1).replace("u:", "ü").replace("v", "ü"), int(m.group(2))
-        for v in ("a", "e"):
-            if v in syl:
-                return syl.replace(v, _TONES[v][tone - 1], 1)
-        if "ou" in syl:
-            return syl.replace("o", _TONES["o"][tone - 1], 1)
-        for i in range(len(syl) - 1, -1, -1):
-            if syl[i] in _TONES:
-                return syl[:i] + _TONES[syl[i]][tone - 1] + syl[i + 1:]
-        return syl
+        # The number belongs to the syllable it follows. Letters before that with no number of their own
+        # (a neutral syllable typed inside a word: ge1bozhou3) keep no mark, so the tone goes on the last
+        # group of vowels: on a or e if it has one, on the o of ou, else on its last vowel.
+        last = re.search(r"[aeiouü]+(?=[^aeiouü]*$)", syl)
+        if not last:
+            return syl
+        group = last.group()
+        at = next((group.index(v) for v in ("a", "e") if v in group), group.index("o") if "ou" in group else len(group) - 1)
+        i = last.start() + at
+        return syl[:i] + _TONES[syl[i]][tone - 1] + syl[i + 1:]
     return _PINYIN_NUM.sub(one, s.lower().replace("u:", "ü"))
 
 
@@ -754,8 +755,10 @@ def build_exercise(it: dict, mode: str, pack: dict, seed: int = 0) -> dict:
     elif mode.startswith("line:"):
         i = int(mode.split(":", 1)[1])
         prev = it["lines"][i - 1] if i > 0 else None
-        ex.update(prompt=it["lines"][i]["l1"], ask=f"Say it in {pack.get('language', 'the language')}",
-                  sub=(f"{it['title']}. They said: “{prev['l2']}”" if prev else f"{it['title']}. You speak first."))
+        title = str(it["title"]) + ("" if str(it["title"])[-1:] in ".?!…" else ".")       # "Where are you?" needs no full stop
+        ex.update(prompt=it["lines"][i]["l1"],
+                  ask=f"Say it in {pack.get('language', 'the language')}" + _script_hint(pack, it["lines"][i]["l2"]),
+                  sub=(f"{title} They said: “{prev['l2']}”" if prev else f"{title} You speak first."))
     elif mode in PIC_MODES:
         _pic_exercise(ex, it, mode, pack, rng)
     elif mode == "order":
