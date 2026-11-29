@@ -1,17 +1,14 @@
-# Sect Academy
+# Study
 
-Learn every day, raise a sect.
+A self-hosted app for studying every day: languages (French and Spanish A1 to
+B2; Mandarin, Japanese and Korean A1 to A2; conversations, picture lessons, a
+reader with offline dictionaries) and IT certificates (Security+, Network+,
+ISC2 CC, A+, CySA+, CCNA), in short daily sessions scheduled by spaced
+repetition.
 
-Sect Academy is a self-hosted study app wrapped in a cultivation-world colony
-sim. You study French, Spanish, or for an entry cyber-security certification in
-short daily sessions; meanwhile your sect — a handful of disciples with needs,
-moods, skills and jobs — farms, builds, researches, fends off raids and
-cultivates on its own clock.
-
-The sect is **optional**. At founding, "Just study, no sect" skips it: the app
-opens on a plain study home, with no sect tab, qi or events, and every course,
-review, streak and statistic works the same. It can be turned on (or paused
-again, deleting nothing) at any time in Progress, Settings.
+"Study" is a placeholder name until the app gets its real one. It is written in
+one place (`APP_NAME` in `sect_academy/engine.py`); the Python package, the
+start command and the `SECT_ACADEMY_*` settings keep their older names for now.
 
 It runs **completely offline**: no account, no internet, no AI service, no
 database. One Python process and one JSON file.
@@ -73,94 +70,27 @@ optional add-ons of a language, switched on in the library.
 - **Best-answer questions** (300+): four options that are all reasonable, and
   you must pick the BEST, the FIRST or the MOST effective, as on the real exams.
   Afterwards every option gets its own reason.
-- **Mistakes log**: anything you get wrong, in a session or a trial, stays on a
+- **Mistakes log**: anything you get wrong, in a session or a test, stays on a
   list until you answer it right, and one tap starts a session of just those.
 - **Listening practice** (languages): hear a word or phrase you already know,
   and type it.
 - **Drills** (certifications): ten freshly generated subnetting or port
   questions at a time, with the working shown.
-- **Trials** are timed mock exams drawn across the official domains by their
+- **Tests** are timed mock exams drawn across the official domains by their
   exam weights. They are deliberately harder than the real thing: the questions
   are scenario-based and the pass mark is 85%. Each cert course has a
   full-length mock and a four-point "ready for the real exam" checklist.
-  You can flag questions for review before submitting, and the trials page
+  You can flag questions for review before submitting, and the Tests page
   shows which exam domains have cost you the most marks lately.
 
-**The sect** (the game)
+**Keeping at it**
 
-- Disciples have food, rest, joy, mood, health, six skills with passions, two
-  traits, and a cultivation realm. You set their **work priorities**; they
-  decide hour by hour what to do.
-- You gather rice, wood, stone and herbs, **build and raise eleven rooms**,
-  **research** eight techniques, brew pills, and take in wanderers.
-- A **storyteller** sends events and waits for your decision: merchants,
-  windfalls, sickness, cold snaps, and threats you see coming and can fight at
-  the gate, sit out behind the wards, or buy off. Pick a gentle, balanced or
-  harsh one. The world eases off a sect that has just been beaten.
-- **The cultivation world**: disciples rise from Outer to Inner to Core
-  disciple to Elder, and rank decides which **manuals** (Yellow to Heaven
-  grade) they may study. A great-realm **breakthrough** is yours to order, with
-  the odds laid out; from Core Formation up it is a **heavenly tribulation**.
-  Three **rival sects** hold opinions of you. Arrogant young masters block the
-  road (slap his face and his elder comes for revenge), auctions and **secret
-  realms** open, the **Hundred Sects Tournament** comes every autumn, a
-  crippled genius with a plain black ring asks for shelter, and a stranger
-  offers a forbidden sutra. Fame, treasures and a guardian spirit beast follow.
-- **It pushes back.** Rice is tight on the balanced and harsh storytellers,
-  winter burns firewood, and a sect that is outmatched takes real wounds and
-  can lose people. Idle play fails; careful play survives.
-- **Disciples have each other.** Those who work side by side become friends,
-  sworn siblings or rivals. Friends guard a breakthrough and grieve a death;
-  rivals envy success, sour the mood and sometimes come to blows.
-- **Depth you can read.** Every spirit root has one of five elements: the
-  season favours one and presses on another, and a manual of your own element
-  is half again as strong. Each disciple can carry one **artifact** (won, dug
-  up or forged; rivals notice who gets the good sword). You may take a few
-  **direct disciples**, who stop labouring and cultivate a quarter faster but
-  expect a bed and some ease. A ledger on each disciple's page shows exactly
-  what multiplies their cultivation speed.
-- **The long road.** Masters take personal disciples who avenge them; sworn
-  siblings become dao companions who take blows for each other; grief and
-  failed tribulations leave heart demons to be faced. The sect swears up to
-  three precepts and pays for breaking them, elders offer counsel you can
-  overrule at a cost, brawlers come before the punishment hall, and merit
-  earned by work buys artifacts from the vault.
-- **More to do**: named pills from rare herbs, a path (sword, body, formation)
-  chosen at Foundation Establishment, twelve-day closed-door seclusion, a
-  lowland lord to please or defy, sworn alliances, three-stage sieges, the
-  demonic path, a reincarnated ancient, succession when the founder ascends,
-  tea-house rumours, verses carved for great days, and tomb-sweeping.
-- **Breakthroughs are prepared, then chosen.** A second ledger grades the
-  breakthrough from Flawed to Heaven-defying by what you arranged beforehand
-  (mood, health, a pill, someone keeping vigil, the season, the chamber); the
-  grade is a permanent bonus, and afterwards the disciple chooses one of three
-  fates, each a trade, fixed so it cannot be rerolled.
-- **Each great realm asks for one thing**, always with two ways to have it,
-  and each disciple has a small **meridian chart** to spend stage points on.
-- **Expeditions are yours to plan**: choose who goes and how boldly; halfway
-  there they send word and ask what to do, and the choices depend on who went.
-- **Rival cultivators have names** and advance by a rule you can read; you meet
-  them at the tournament. A master's **trust** in a disciple grows through
-  three stations, each an evening and a gift.
-- **Standing orders**: keep N pills in stock, send the same party out again,
-  and two saved sets of work priorities.
-- **Also**: spirit beasts that choose a disciple, branch sects that pay
-  tribute, a quiet karma tally, a map of the region, and a banner colour and
-  motto of your own.
-- **Things to aim at**: an elder's ten-step guided opening, a festival each
-  season, promises to keep by a deadline with a reward you choose, expeditions
-  you send out, five untimed **Great Works**, and the sect's permanent annals.
-- The sect **does not depend on studying**: everyone cultivates by meditating.
-  Study is a second engine — each correct answer gives the Sect Master qi and
-  the sect a point of research insight, a finished session lifts every
-  disciple's mood for a day, and a passed trial gives everyone a surge of qi.
-- While the app is closed the sect carries on quietly (no events, nobody
-  starves or dies) for at most two sim days per real day.
-- **Study only**: with the sect off (Progress, Settings, or "Just study, no
-  sect" at founding) it does not tick, takes no orders and earns nothing from
-  study (no qi or insight while it is off). Turning it on founds it if it never
-  was, and its clock restarts from that moment: the time it was off is never
-  caught up.
+- A **streak** counts the days you finished a session. Two rest days are kept
+  in reserve (one is earned back every seven days), so a missed day does not
+  end it, and a day with nothing scheduled counts by itself.
+- **Holiday mode** (Progress, Settings) freezes the streak until you return.
+- **Progress** shows what you have learned and mastered, a 17-week calendar of
+  your study, and the reviews coming due over the next two weeks.
 
 **Reading**
 
@@ -200,8 +130,7 @@ optional add-ons of a language, switched on in the library.
   kanji, kana or rōmaji (*taberu*, *gakkō*).
 - **My words**: "Save word" keeps a word with its meaning and the sentence you
   met it in. Saved words are a course of their own, *My words (Spanish)*,
-  scheduled and graded like every other course and paying the same qi and
-  insight (*My words (French)*, *(Chinese)*, *(Japanese)*, *(Korean)* the same
+  scheduled and graded like every other course (*My words (French)*, *(Chinese)*, *(Japanese)*, *(Korean)* the same
   way; the last three accept the script or its romanisation).
 - The Spanish, French and Korean dictionaries are English Wiktionary via
   kaikki.org, CC BY-SA 4.0, ranked with FrequencyWords (OpenSubtitles) counts,
@@ -221,7 +150,7 @@ optional add-ons of a language, switched on in the library.
 
 | Setting | Default | What it does |
 |---|---|---|
-| `SECT_ACADEMY_FILE` | `./academy_state.json` | Where progress and the sect are saved |
+| `SECT_ACADEMY_FILE` | `./academy_state.json` | Where your progress is saved |
 | `SECT_ACADEMY_HOST` | `127.0.0.1` | Bind address |
 | `SECT_ACADEMY_PORT` | `8200` | Port |
 | `SECT_ACADEMY_TOKEN` | unset | If set, every API call needs this token (the page asks for it once). Set it before binding to anything but localhost. |
@@ -254,9 +183,10 @@ python -m sect_academy & python tests/smoke_browser.py   # browser test, outside
 ```
 
 - `docs/ACADEMY_CONTENT.md` — how to write or extend a course.
-- `docs/superpowers/specs/2026-11-24-sect-academy-design.md` — the design and
-  the reasons behind it.
-- `docs/research/` — the research the design rests on.
+- `docs/superpowers/specs/2026-11-24-sect-academy-design.md` — the design of
+  the study side and the reasons behind it.
+- `docs/research/` — the research the design rests on (it also holds notes
+  from the app's earlier life as a study-driven game, kept as history).
 
 ## Honest limits
 
@@ -277,4 +207,4 @@ python -m sect_academy & python tests/smoke_browser.py   # browser test, outside
   French and Korean lookup has no word-frequency data, so a spelling with two
   readings is a guess (French *joue* shows "cheek" first, *jouer* under Also;
   Korean *삽니다* shows 사다 "buy" first, 살다 "live" under Also).
-- One learner, one sect, one process.
+- One learner, one process.
