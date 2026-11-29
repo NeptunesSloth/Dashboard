@@ -34,7 +34,7 @@ FILES = {"ja": DIR / "ja" / "kanjivg.json", "zh": DIR / "zh" / "makemeahanzi.jso
 CREDIT = {
     "ja": "Stroke order: KanjiVG, by Ulrich Apel and contributors, CC BY-SA 3.0 (kanjivg.tagaini.net)",
     "zh": "Stroke order: Make Me a Hanzi (Shaunak Kishore), from Arphic fonts, Arphic Public License",
-    "ko": "Stroke order: Sect Academy's own jamo strokes",
+    "ko": "Stroke order: this app's own jamo strokes",
 }
 
 SAMPLES = 16
