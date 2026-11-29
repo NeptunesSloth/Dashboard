@@ -6,7 +6,7 @@ lang: zh-CN
 track: mandarin
 level: B1
 hall: tongues_west
-blurb: "After A2: say how things turn out, how strongly you feel and what happens if; 把, 被 and 让 in full use, comparing, giving opinions and making plans, with 126 new characters and 150 words for work, travel problems, health, housing, the news and feelings."
+blurb: "After A2: say how things turn out, how strongly you feel and what happens if; 把, 被 and 让 in full use, comparing, giving opinions and making plans, with 127 new characters and 150 words for work, travel problems, health, housing, the news and feelings."
 
 # Continues mandarin_a2.yaml, with the same pinyin: tone marks, words grouped as in
 # standard pinyin, the changed tones of 一 and 不 written (yí ge, bú shì), third-tone
@@ -62,18 +62,18 @@ units:
       - {id: zh3-01-chenggong, type: vocab, l2: "成功", rom: "chénggōng", l1: "to succeed; success; successful", ex: "他的面试很成功。", ex_rom: "Tā de miànshì hěn chénggōng.", ex_l1: "His interview was a success."}
       - {id: zh3-01-zhongyao, type: vocab, l2: "重要", rom: "zhòngyào", l1: "important", ex: "明天的会很重要。", ex_rom: "Míngtiān de huì hěn zhòngyào.", ex_l1: "Tomorrow's meeting is very important.", note: "会 alone is a meeting, as in 开会."}
       - {id: zh3-01-qingchu, type: vocab, l2: "清楚", rom: "qīngchu", l1: "clear (easy to see, hear or understand)", alt: ["qīngchǔ"], ex: "他的发音很清楚。", ex_rom: "Tā de fāyīn hěn qīngchu.", ex_l1: "His pronunciation is very clear."}
-      - {id: zh3-01-jizhu, type: vocab, l2: "记住", rom: "jìzhù", l1: "to memorise, to fix in your memory", ex: "这些生词你记住了吗？", ex_rom: "Zhèxiē shēngcí nǐ jìzhù le ma?", ex_l1: "Have you got these new words into your head?", note: "记 is to note something; 记住 is the result: it has stuck. 记得 (A2) is to still remember."}
+      - {id: zh3-01-jizhu, type: vocab, l2: "记住", rom: "jìzhù", l1: "to memorise, to fix in your memory", alt: ["jìzhu"], ex: "这些生词你记住了吗？", ex_rom: "Zhèxiē shēngcí nǐ jìzhù le ma?", ex_l1: "Have you got these new words into your head?", note: "记 is to note something; 记住 is the result: it has stuck. 记得 (A2) is to still remember."}
       - {id: zh3-01-banfa, type: vocab, l2: "办法", rom: "bànfǎ", l1: "way (of doing something), solution", ex: "你有什么好办法吗？", ex_rom: "Nǐ yǒu shénme hǎo bànfǎ ma?", ex_l1: "Have you got any good ideas (for dealing with it)?", note: "没办法 = there's nothing to be done."}
       - {id: zh3-01-xuyao, type: vocab, l2: "需要", rom: "xūyào", l1: "to need", ex: "这个工作需要三年的经验。", ex_rom: "Zhège gōngzuò xūyào sān nián de jīngyàn.", ex_l1: "This job needs three years' experience."}
       - {id: zh3-01-zhunbeihaole, type: phrase, l2: "我已经准备好了。", rom: "Wǒ yǐjīng zhǔnbèi hǎo le.", l1: "I'm ready. (I have finished getting ready)", alt: ["我准备好了。", "Wǒ zhǔnbèi hǎo le.", "已经准备好了。", "Yǐjīng zhǔnbèi hǎo le."], note: "好 after a verb: done, and done properly."}
       - {id: zh3-01-qianyongguangle, type: phrase, l2: "钱都用光了。", rom: "Qián dōu yòng guāng le.", l1: "The money has all been used up.", alt: ["钱都花光了。", "Qián dōu huā guāng le.", "钱都用完了。", "Qián dōu yòng wán le.", "钱用光了。", "Qián yòng guāng le."], note: "光 after a verb: nothing is left."}
       - {id: zh3-01-shuizhaole, type: phrase, l2: "孩子已经睡着了。", rom: "Háizi yǐjīng shuìzháo le.", l1: "The child has already fallen asleep.", alt: ["孩子睡着了。", "Háizi shuìzháo le."], note: "Here 着 is read zháo. 睡觉 is going to bed; 睡着 is actually dropping off."}
-      - {id: zh3-01-c1, type: cloze, text: "他没拿___，手机掉在地上了。", answer: "住", alt: ["zhù", "好", "hǎo"], l1: "He lost his grip, and his phone fell on the floor.", note: "拿住 = to keep hold of. 没拿好 says the same."}
-      - {id: zh3-01-c2, type: cloze, text: "这些旧衣服我不要了，你帮我扔___吧。", answer: "掉", alt: ["diào", "了", "le"], l1: "I don't want these old clothes any more; throw them away for me, will you?", note: "掉 after a verb: off, away, gone."}
+      - {id: zh3-01-c1, type: cloze, text: "他没拿___，手机掉在地上了。", answer: "住", alt: ["zhù", "好", "hǎo", "稳", "wěn"], l1: "He lost his grip, and his phone fell on the floor.", note: "拿住 = to keep hold of. 没拿好 says the same."}
+      - {id: zh3-01-c2, type: cloze, text: "这些旧衣服我不要了，你帮我扔___吧。", answer: "掉", alt: ["diào", "了", "le", "出去", "chūqu", "chūqù"], l1: "I don't want these old clothes any more; throw them away for me, will you?", note: "掉 after a verb: off, away, gone. In a request like this one, 扔了吧 says the same: there 了 does the job of 掉."}
       - {id: zh3-01-c3, type: cloze, text: "我把“大”字写___“太”字了。", answer: "成", alt: ["chéng"], l1: "I wrote the character 大 as 太.", note: "Verb + 成 + what it turned into."}
-      - {id: zh3-01-c4, type: cloze, text: "这个月的工资我已经用___了。", answer: "光", alt: ["guāng", "完", "wán", "掉", "diào"], l1: "I've already used up this month's salary.", note: "光 = until nothing is left. 用完 says the same."}
-      - {id: zh3-01-c5, type: cloze, text: "我没听懂，请你说___一点儿。", answer: "清楚", alt: ["qīngchu", "qīngchǔ"], l1: "I didn't understand; please say it a bit more clearly."}
-      - {id: zh3-01-c6, type: cloze, text: "我太累了，一上床就睡___了。", answer: "着", alt: ["zháo", "觉", "jiào"], l1: "I was so tired that I fell asleep the moment I got into bed.", note: "睡着 (shuìzháo) = to fall asleep. 上床 = to get into bed."}
+      - {id: zh3-01-c4, type: cloze, text: "这个月的工资我已经用___了。", answer: "光", alt: ["guāng", "完", "wán", "掉", "diào", "没", "méi"], l1: "I've already used up this month's salary.", note: "光 = until nothing is left. 用完 says the same."}
+      - {id: zh3-01-c5, type: cloze, text: "我没听懂，请你说___一点儿。", answer: "清楚", alt: ["qīngchu", "qīngchǔ", "明白", "míngbai"], l1: "I didn't understand; please say it a bit more clearly."}
+      - {id: zh3-01-c6, type: cloze, text: "我太累了，一上床就睡___了。", answer: "着", alt: ["zháo"], l1: "I was so tired that I fell asleep the moment I got into bed.", note: "睡着 (shuìzháo) = to fall asleep. 睡觉 would only say that you went to bed. 上床 = to get into bed."}
       - {id: zh3-01-c7, type: cloze, text: "行李都收拾___了，我们可以出发了。", answer: "好", alt: ["hǎo", "完", "wán"], l1: "The luggage is all packed; we can set off.", note: "收拾好 = packed and ready. 收拾完 only says the packing is over."}
       - id: zh3-01-d1
         type: dialogue
@@ -113,10 +113,11 @@ units:
       - "Can't" goes in the middle as usual: 想不起来, 认不出来, 赶不上 (can't catch).
 
       ## When travel goes wrong
-      A train or plane that is late 晚点了; one that is not running 取消了. You can 改 a ticket (change it) or 退 it: 退票 is to hand a ticket back for a refund. 赶 is to rush for something: 赶上 is to make it, 没赶上 to miss it. A plane ticket is 机票 (jīpiào), and to take off is 起飞 (qǐfēi).
+      A flight is a 航班; in everyday speech people also just say 飞机 (八点的飞机, the eight o'clock flight). A train or plane that is late 晚点了; one that is not running 取消了. You can 改 a ticket (change it) or 退 it: 退票 is to hand a ticket back for a refund. 赶 is to rush for something: 赶上 is to make it, 没赶上 to miss it. A plane ticket is 机票 (jīpiào), and to take off is 起飞 (qǐfēi).
     items:
       - {id: zh3-02-g-qu, type: glyph, l2: "取", rom: "qǔ", l1: "to fetch, to collect, to take", note: "An ear (耳) and a hand (又). 取行李 = to collect your luggage."}
       - {id: zh3-02-g-xiao, type: glyph, l2: "消", rom: "xiāo", l1: "to vanish; to remove (second half of qǔxiāo)", note: "The water part 氵. First tone; 小 (small) is third."}
+      - {id: zh3-02-g-hang, type: glyph, l2: "航", rom: "háng", l1: "to sail; to fly (first half of hángbān)", note: "A boat (舟) on the left: first of ships, now of planes too. Same sound as 行 in 银行 (bank)."}
       - {id: zh3-02-g-ding, type: glyph, l2: "订", rom: "dìng", l1: "to book, to reserve; to order", note: "The speech part 讠. Same sound as 定: 订票, 订房间."}
       - {id: zh3-02-g-tui, type: glyph, l2: "退", rom: "tuì", l1: "to give back for a refund; to move back", note: "The walking part 辶. 退票 = to return a ticket."}
       - {id: zh3-02-g-gan, type: glyph, l2: "赶", rom: "gǎn", l1: "to hurry; to rush to catch (a train, a plane)", note: "走 (to walk) on the left. 赶飞机 = to rush for a plane."}
@@ -132,7 +133,8 @@ units:
       - {id: zh3-02-guolai, type: vocab, l2: "过来", rom: "guòlai", l1: "to come over (here)", alt: ["guòlái"], ex: "你过来一下，好吗？", ex_rom: "Nǐ guòlai yíxià, hǎo ma?", ex_l1: "Come over here a moment, would you?"}
       - {id: zh3-02-xiangqilai, type: vocab, l2: "想起来", rom: "xiǎng qǐlai", l1: "to recall, to remember (something that had slipped your mind)", alt: ["xiǎng qǐlái", "想起", "xiǎngqǐ"], ex: "我想起来了，他姓李！", ex_rom: "Wǒ xiǎng qǐlai le, tā xìng Lǐ!", ex_l1: "Now I remember: his surname is Li!"}
       - {id: zh3-02-kanqilai, type: vocab, l2: "看起来", rom: "kàn qǐlai", l1: "to look, to seem (from what you can see)", alt: ["kàn qǐlái", "看上去", "kàn shàngqu"], ex: "你看起来很累。", ex_rom: "Nǐ kàn qǐlai hěn lèi.", ex_l1: "You look tired."}
-      - {id: zh3-02-quxiao, type: vocab, l2: "取消", rom: "qǔxiāo", l1: "to cancel", ex: "因为下大雪，飞机取消了。", ex_rom: "Yīnwèi xià dà xuě, fēijī qǔxiāo le.", ex_l1: "Because of heavy snow, the flight has been cancelled."}
+      - {id: zh3-02-hangban, type: vocab, l2: "航班", rom: "hángbān", l1: "flight (a scheduled one, with its number)", ex: "我坐明天上午的航班去上海。", ex_rom: "Wǒ zuò míngtiān shàngwǔ de hángbān qù Shànghǎi.", ex_l1: "I'm taking tomorrow morning's flight to Shanghai.", note: "In everyday speech a flight is often just 飞机: 八点的飞机 = the eight o'clock flight."}
+      - {id: zh3-02-quxiao, type: vocab, l2: "取消", rom: "qǔxiāo", l1: "to cancel", ex: "因为下大雪，航班取消了。", ex_rom: "Yīnwèi xià dà xuě, hángbān qǔxiāo le.", ex_l1: "Because of heavy snow, the flight has been cancelled."}
       - {id: zh3-02-wandian, type: vocab, l2: "晚点", rom: "wǎndiǎn", l1: "to be delayed, to run late (of a train or plane)", ex: "火车晚点了半个小时。", ex_rom: "Huǒchē wǎndiǎn le bàn ge xiǎoshí.", ex_l1: "The train was half an hour late.", note: "People are 迟到 (late); trains and planes are 晚点."}
       - {id: zh3-02-milu, type: vocab, l2: "迷路", rom: "mílù", l1: "to get lost, to lose your way", ex: "我在这个城市里迷路了。", ex_rom: "Wǒ zài zhège chéngshì li mílù le.", ex_l1: "I've got lost in this city."}
       - {id: zh3-02-anquan, type: vocab, l2: "安全", rom: "ānquán", l1: "safe; safety", ex: "这个地方晚上不太安全。", ex_rom: "Zhège dìfang wǎnshang bú tài ānquán.", ex_l1: "This place isn't very safe at night."}
@@ -142,21 +144,21 @@ units:
       - {id: zh3-02-nachulai, type: phrase, l2: "请把护照拿出来。", rom: "Qǐng bǎ hùzhào ná chūlai.", l1: "Please take out your passport.", alt: ["请把你的护照拿出来。", "Qǐng bǎ nǐ de hùzhào ná chūlai.", "请拿出护照来。", "Qǐng ná chū hùzhào lai.", "请把护照拿出来一下。", "Qǐng bǎ hùzhào ná chūlai yíxià."]}
       - {id: zh3-02-zoujinfangjian, type: phrase, l2: "他走进房间来了。", rom: "Tā zǒu jìn fángjiān lai le.", l1: "He walked into the room (towards me).", alt: ["他走进房间了。", "Tā zǒu jìn fángjiān le."], note: "The place goes before 来 or 去."}
       - {id: zh3-02-c1, type: cloze, text: "你今天看___很累，昨天没睡好吗？", answer: "起来", alt: ["qǐlai", "qǐlái", "上去", "shàngqu", "shàngqù", "来", "lái", "着", "zhe"], l1: "You look very tired today; didn't you sleep well last night?"}
-      - {id: zh3-02-c2, type: cloze, text: "雨还在下，我们不能再等___了。", answer: "下去", alt: ["xiàqu", "xiàqù"], l1: "It's still raining; we can't go on waiting any longer.", note: "Verb + 下去 = to keep on doing it."}
-      - {id: zh3-02-c3, type: cloze, text: "他戴着眼镜，我没认___。", answer: "出来", alt: ["chūlai", "chūlái", "出", "chū"], l1: "He was wearing glasses, and I didn't recognise him.", note: "认出来 = to recognise, to pick someone out."}
+      - {id: zh3-02-c2, type: cloze, text: "雨还没停，我们不能再等___了。", answer: "下去", alt: ["xiàqu", "xiàqù"], l1: "The rain hasn't stopped; we can't go on waiting any longer.", note: "Verb + 下去 = to keep on doing it."}
+      - {id: zh3-02-c3, type: cloze, text: "他戴着眼镜，我没认___。", answer: "出来", alt: ["chūlai", "chūlái"], l1: "He was wearing glasses, and I didn't recognise him.", note: "认出来 = to recognise, to pick someone out."}
       - {id: zh3-02-c4, type: cloze, text: "外面下___雨来了，我们快回去吧。", answer: "起", alt: ["qǐ"], l1: "It has started to rain outside; let's hurry back.", note: "The object splits 起来: 下起雨来."}
-      - {id: zh3-02-c5, type: cloze, text: "飞机晚点了，我们没___上去上海的火车。", answer: "赶", alt: ["gǎn", "坐", "zuò"], l1: "The plane was late, and we didn't manage to catch the train to Shanghai.", note: "赶上 = to be in time for; 没赶上 = to miss."}
-      - {id: zh3-02-c6, type: cloze, text: "因为下大雪，明天的会___了，我们不用去了。", answer: "取消", alt: ["qǔxiāo"], l1: "Because of the heavy snow, tomorrow's meeting has been cancelled; we needn't go."}
+      - {id: zh3-02-c5, type: cloze, text: "飞机晚点了，我们没___上十点的火车。", answer: "赶", alt: ["gǎn", "坐", "zuò"], l1: "The plane was late, and we didn't manage to catch the ten o'clock train.", note: "赶上 = to be in time for; 没赶上 = to miss."}
+      - {id: zh3-02-c6, type: cloze, text: "因为下大雪，公司___了明天的会，我们不用去了。", answer: "取消", alt: ["qǔxiāo"], l1: "Because of the heavy snow, the company has cancelled tomorrow's meeting; we needn't go."}
       - id: zh3-02-d1
         type: dialogue
         title: "The flight is cancelled"
         scene: "Beijing airport. Your flight to Shanghai has gone from the board, so you go to the airline desk."
         you: B
         lines:
-          - {who: A, l2: "对不起，因为下大雪，您的飞机取消了。", rom: "Duìbuqǐ, yīnwèi xià dà xuě, nín de fēijī qǔxiāo le.", l1: "I'm sorry: because of the heavy snow, your flight has been cancelled."}
+          - {who: A, l2: "对不起，因为下大雪，您的航班取消了。", rom: "Duìbuqǐ, yīnwèi xià dà xuě, nín de hángbān qǔxiāo le.", l1: "I'm sorry: because of the heavy snow, your flight has been cancelled."}
           - {who: B, l2: "取消了？那我怎么办？", rom: "Qǔxiāo le? Nà wǒ zěnme bàn?", l1: "Cancelled? So what do I do?", alt: ["那我怎么办？", "Nà wǒ zěnme bàn?", "取消了？那怎么办？", "Qǔxiāo le? Nà zěnme bàn?", "取消了？我怎么办？", "Qǔxiāo le? Wǒ zěnme bàn?"]}
           - {who: A, l2: "您可以改到明天上午，也可以退票。", rom: "Nín kěyǐ gǎi dào míngtiān shàngwǔ, yě kěyǐ tuì piào.", l1: "You can change to tomorrow morning, or you can have a refund."}
-          - {who: B, l2: "明天上午几点起飞？", rom: "Míngtiān shàngwǔ jǐ diǎn qǐfēi?", l1: "What time does it take off tomorrow morning?", alt: ["明天上午的飞机几点起飞？", "Míngtiān shàngwǔ de fēijī jǐ diǎn qǐfēi?", "明天几点起飞？", "Míngtiān jǐ diǎn qǐfēi?", "明天上午什么时候起飞？", "Míngtiān shàngwǔ shénme shíhou qǐfēi?"]}
+          - {who: B, l2: "明天上午几点起飞？", rom: "Míngtiān shàngwǔ jǐ diǎn qǐfēi?", l1: "What time does it take off tomorrow morning?", alt: ["明天上午的飞机几点起飞？", "Míngtiān shàngwǔ de fēijī jǐ diǎn qǐfēi?", "明天上午的航班几点起飞？", "Míngtiān shàngwǔ de hángbān jǐ diǎn qǐfēi?", "明天几点起飞？", "Míngtiān jǐ diǎn qǐfēi?", "明天上午什么时候起飞？", "Míngtiān shàngwǔ shénme shíhou qǐfēi?"]}
           - {who: A, l2: "八点半起飞，十一点到上海。", rom: "Bā diǎn bàn qǐfēi, shíyī diǎn dào Shànghǎi.", l1: "It takes off at half past eight and gets to Shanghai at eleven."}
           - {who: B, l2: "好，那我改到明天上午吧。", rom: "Hǎo, nà wǒ gǎi dào míngtiān shàngwǔ ba.", l1: "OK, then I'll change to tomorrow morning.", alt: ["那我改到明天上午吧。", "Nà wǒ gǎi dào míngtiān shàngwǔ ba.", "好，我改到明天上午吧。", "Hǎo, wǒ gǎi dào míngtiān shàngwǔ ba.", "好，那我改到明天上午。", "Hǎo, nà wǒ gǎi dào míngtiān shàngwǔ."]}
           - {who: A, l2: "好的，请把护照拿出来。", rom: "Hǎo de, qǐng bǎ hùzhào ná chūlai.", l1: "Certainly. Please take out your passport."}
@@ -205,22 +207,22 @@ units:
       - {id: zh3-03-g-zhu, type: glyph, l2: "注", rom: "zhù", l1: "to fix (your mind) on; to pour (first half of zhùyì)", note: "The water part 氵. Same sound as 住 (to live)."}
       - {id: zh3-03-g-gua, type: glyph, l2: "挂", rom: "guà", l1: "to hang (up); to register (at a hospital)", note: "The hand part 扌. 挂电话 = to hang up the phone."}
       - {id: zh3-03-jile, type: vocab, l2: "极了", rom: "jí le", l1: "extremely (after an adjective)", ex: "这个菜好吃极了。", ex_rom: "Zhège cài hǎochī jí le.", ex_l1: "This dish is absolutely delicious."}
-      - {id: zh3-03-budeliao, type: vocab, l2: "不得了", rom: "bùdéliǎo", l1: "terribly, no end (after 得); how awful!", ex: "他高兴得不得了。", ex_rom: "Tā gāoxìng de bùdéliǎo.", ex_l1: "He's over the moon.", note: "了 is read liǎo here."}
+      - {id: zh3-03-budeliao, type: vocab, l2: "不得了", rom: "bùdéliǎo", l1: "terribly, no end (after 得); how awful!", ex: "他高兴得不得了。", ex_rom: "Tā gāoxìng de bùdéliǎo.", ex_l1: "He's over the moon.", note: "得 is read dé and 了 liǎo here."}
       - {id: zh3-03-lihai, type: vocab, l2: "厉害", rom: "lìhai", l1: "severe, bad (of pain or an illness); impressive, formidable", alt: ["lìhài"], ex: "他咳嗽得很厉害。", ex_rom: "Tā késou de hěn lìhai.", ex_l1: "He has a very bad cough.", note: "Of a person it is praise: 你真厉害！ = You're amazing!"}
       - {id: zh3-03-yanzhong, type: vocab, l2: "严重", rom: "yánzhòng", l1: "serious, grave (of an illness, an injury, a problem)", ex: "他的病不太严重。", ex_rom: "Tā de bìng bú tài yánzhòng.", ex_l1: "His illness isn't very serious."}
       - {id: zh3-03-shoushang, type: vocab, l2: "受伤", rom: "shòushāng", l1: "to be injured, to get hurt", ex: "他踢足球的时候受伤了。", ex_rom: "Tā tī zúqiú de shíhou shòushāng le.", ex_l1: "He got injured playing football."}
-      - {id: zh3-03-nanshou, type: vocab, l2: "难受", rom: "nánshòu", l1: "to feel unwell, to feel awful (in body or mind)", ex: "我肚子很难受。", ex_rom: "Wǒ dùzi hěn nánshòu.", ex_l1: "My stomach feels awful.", note: "难过 (A2) is only sadness; 难受 is physical as well."}
+      - {id: zh3-03-nanshou, type: vocab, l2: "难受", rom: "nánshòu", l1: "to feel awful, to feel terrible (in body or mind)", ex: "我肚子很难受。", ex_rom: "Wǒ dùzi hěn nánshòu.", ex_l1: "My stomach feels awful.", note: "难过 (A2) is only sadness; 难受 is physical as well."}
       - {id: zh3-03-shoubuliao, type: vocab, l2: "受不了", rom: "shòu bu liǎo", l1: "can't stand (it), can't bear", ex: "这儿太热了，我受不了。", ex_rom: "Zhèr tài rè le, wǒ shòu bu liǎo.", ex_l1: "It's too hot here; I can't stand it.", note: "了 is read liǎo. Verb + 不了 = can't manage to."}
       - {id: zh3-03-jiankang, type: vocab, l2: "健康", rom: "jiànkāng", l1: "healthy; health", ex: "祝你身体健康！", ex_rom: "Zhù nǐ shēntǐ jiànkāng!", ex_l1: "I wish you good health!"}
       - {id: zh3-03-zhuyi, type: vocab, l2: "注意", rom: "zhùyì", l1: "to pay attention to, to take care with", ex: "天气冷了，注意身体。", ex_rom: "Tiānqì lěng le, zhùyì shēntǐ.", ex_l1: "It has turned cold; look after yourself.", note: "注意身体 is what you say to someone who is ill, tired or overworked."}
       - {id: zh3-03-guahao, type: vocab, l2: "挂号", rom: "guàhào", l1: "to register (at a hospital, before you see a doctor)", ex: "在中国，看病以前要先挂号。", ex_rom: "Zài Zhōngguó, kàn bìng yǐqián yào xiān guàhào.", ex_l1: "In China you have to register before you see a doctor."}
       - {id: zh3-03-zhuyuan, type: vocab, l2: "住院", rom: "zhùyuàn", l1: "to be in hospital, to be admitted to hospital", ex: "医生说他得住院。", ex_rom: "Yīshēng shuō tā děi zhùyuàn.", ex_l1: "The doctor says he has to stay in hospital.", note: "Leaving hospital is 出院 (chūyuàn)."}
-      - {id: zh3-03-shuibuzhao, type: vocab, l2: "睡不着", rom: "shuì bu zháo", l1: "can't get to sleep", ex: "我喝了咖啡，晚上睡不着。", ex_rom: "Wǒ hē le kāfēi, wǎnshang shuì bu zháo.", ex_l1: "I've had coffee, and I can't get to sleep at night.", note: "With its object it is 睡不着觉."}
+      - {id: zh3-03-shuibuzhao, type: vocab, l2: "睡不着", rom: "shuì bu zháo", l1: "can't get to sleep", ex: "我喝了咖啡，晚上睡不着。", ex_rom: "Wǒ hē le kāfēi, wǎnshang shuì bu zháo.", ex_l1: "I had coffee, and now I can't get to sleep tonight.", note: "With its object it is 睡不着觉."}
       - {id: zh3-03-leisile, type: phrase, l2: "我累死了！", rom: "Wǒ lèi sǐ le!", l1: "I'm dead tired!", alt: ["累死我了！", "Lèi sǐ wǒ le!", "累死了！", "Lèi sǐ le!"], note: "Adjective + 死了: everyday exaggeration."}
       - {id: zh3-03-toutengdelihai, type: phrase, l2: "我头疼得厉害。", rom: "Wǒ tóuténg de lìhai.", l1: "I have a terrible headache.", alt: ["我头疼得很厉害。", "Wǒ tóuténg de hěn lìhai.", "我的头疼得厉害。", "Wǒ de tóu téng de lìhai.", "我头痛得厉害。", "Wǒ tóutòng de lìhai."]}
       - {id: zh3-03-zaorikangfu, type: phrase, l2: "祝你早日康复！", rom: "Zhù nǐ zǎorì kāngfù!", l1: "Get well soon!", alt: ["祝您早日康复！", "Zhù nín zǎorì kāngfù!", "早日康复！", "Zǎorì kāngfù!"], note: "康复 = to recover; 早日 = at an early date. Said or written to someone who is ill."}
-      - {id: zh3-03-c1, type: cloze, text: "今天我走了二十公里，累___了！", answer: "死", alt: ["sǐ", "极", "jí", "坏", "huài"], l1: "I walked twenty kilometres today; I'm dead tired!"}
-      - {id: zh3-03-c2, type: cloze, text: "这个电影太有意思了，我笑___肚子都疼了。", answer: "得", alt: ["de"], l1: "This film is so funny that I laughed till my stomach hurt.", note: "Verb + 得 + what it leads to."}
+      - {id: zh3-03-c1, type: cloze, text: "今天我走了二十公里，累___了！", answer: "死", alt: ["sǐ", "极", "jí", "坏", "huài", "着", "zháo"], l1: "I walked twenty kilometres today; I'm dead tired!"}
+      - {id: zh3-03-c2, type: cloze, text: "这个电影太有意思了，我笑___肚子都疼了。", answer: "得", alt: ["de", "到", "dào"], l1: "This film is so funny that I laughed till my stomach hurt.", note: "Verb + 得 + what it leads to. 笑到肚子都疼了 (laughed until …) says the same."}
       - {id: zh3-03-c3, type: cloze, text: "我嗓子疼得___，不能说话。", answer: "厉害", alt: ["lìhai", "lìhài", "不得了", "bùdéliǎo", "很", "hěn"], l1: "My throat hurts so badly that I can't speak.", note: "说话 = to speak, to talk."}
       - {id: zh3-03-c4, type: cloze, text: "医生说我的病不___，吃点儿药就好了。", answer: "严重", alt: ["yánzhòng", "重", "zhòng", "厉害", "lìhai"], l1: "The doctor says my illness isn't serious; a little medicine will put it right."}
       - {id: zh3-03-c5, type: cloze, text: "我要看病，请问在哪儿___？", answer: "挂号", alt: ["guàhào"], l1: "I need to see a doctor; where do I register, please?"}
@@ -260,7 +262,7 @@ units:
       | 一下 | 把房间打扫**一下** | give the room a clean |
       | just 了 | 把合同签**了** | get the contract signed |
 
-      - With 在, 到, 给 and 成 after the verb, 把 is the **only** way to say it: there is no room for the object behind them.
+      - With 在, 到, 给 and 成 after the verb you **need** 把: there is no room for the object behind them.
       - 没, 别 and words like 想, 能, 应该, 已经 go **before 把**: 我还**没**把合同签好. **别**把垃圾放在门口.
       - 都 comes after the object it sums up: 他把菜**都**吃光了.
 
@@ -274,7 +276,7 @@ units:
       - {id: zh3-04-g-qian, type: glyph, l2: "签", rom: "qiān", l1: "to sign", note: "The bamboo part ⺮ on top. 签字 = to sign your name."}
       - {id: zh3-04-g-chu, type: glyph, l2: "厨", rom: "chú", l1: "kitchen (first half of chúfáng)", note: "Second tone; 出 (out) is first."}
       - {id: zh3-04-g-lin, type: glyph, l2: "邻", rom: "lín", l1: "neighbouring (first half of línjū)", note: "The 'town' part 阝 on the right."}
-      - {id: zh3-04-g-ju, type: glyph, l2: "居", rom: "jū", l1: "to live, to reside (second half of línjū)", note: "Under a roof-like 尸: where you live."}
+      - {id: zh3-04-g-ju, type: glyph, l2: "居", rom: "jū", l1: "to live, to reside (second half of línjū)", note: "To remember it: 尸 on top looks like a roof, and under a roof is where you live."}
       - {id: zh3-04-g-chao, type: glyph, l2: "吵", rom: "chǎo", l1: "noisy; to make a noise; to quarrel", note: "The mouth part 口 and 少 (few)."}
       - {id: zh3-04-g-tong, type: glyph, l2: "通", rom: "tōng", l1: "to go through; to connect; open", note: "The walking part 辶. First tone; 同 (same) is second."}
       - {id: zh3-04-g-fei, type: glyph, l2: "费", rom: "fèi", l1: "fee, charge; to cost, to use up", note: "Shells were once money: 贝 at the bottom. 学费 = tuition fees."}
@@ -295,7 +297,7 @@ units:
       - {id: zh3-04-fangzujiaogei, type: phrase, l2: "我把房租交给房东了。", rom: "Wǒ bǎ fángzū jiāo gěi fángdōng le.", l1: "I've paid the rent to the landlord.", alt: ["我已经把房租交给房东了。", "Wǒ yǐjīng bǎ fángzū jiāo gěi fángdōng le.", "房租我交给房东了。", "Fángzū wǒ jiāo gěi fángdōng le."], note: "把 + thing + verb + 给 + person."}
       - {id: zh3-04-ketinggaicheng, type: phrase, l2: "他把客厅改成了办公室。", rom: "Tā bǎ kètīng gǎi chéng le bàngōngshì.", l1: "He has turned the living room into an office.", alt: ["他把客厅改成办公室了。", "Tā bǎ kètīng gǎi chéng bàngōngshì le."], note: "客厅 (kètīng) = living room. 把 + thing + verb + 成 + what it becomes."}
       - {id: zh3-04-kongtiaoxiuyixia, type: phrase, l2: "你能把空调修一下吗？", rom: "Nǐ néng bǎ kōngtiáo xiū yíxià ma?", l1: "Could you fix the air conditioning?", alt: ["您能把空调修一下吗？", "Nín néng bǎ kōngtiáo xiū yíxià ma?", "你可以把空调修一下吗？", "Nǐ kěyǐ bǎ kōngtiáo xiū yíxià ma?", "你能修一下空调吗？", "Nǐ néng xiū yíxià kōngtiáo ma?"]}
-      - {id: zh3-04-c1, type: cloze, text: "请把这些箱子搬___楼上。", answer: "到", alt: ["dào", "去", "qù"], l1: "Please move these boxes upstairs."}
+      - {id: zh3-04-c1, type: cloze, text: "请把这些箱子搬___楼上去。", answer: "到", alt: ["dào"], l1: "Please move these boxes upstairs.", note: "搬到 + place, and the place goes before 去."}
       - {id: zh3-04-c2, type: cloze, text: "走的时候，请把钥匙交___邻居。", answer: "给", alt: ["gěi"], l1: "When you leave, please hand the keys to the neighbour."}
       - {id: zh3-04-c3, type: cloze, text: "他想把厨房改___一个小房间。", answer: "成", alt: ["chéng", "为", "wéi"], l1: "He wants to turn the kitchen into a small room."}
       - {id: zh3-04-c4, type: cloze, text: "我还___把合同签好，明天再签。", answer: "没", alt: ["méi", "没有", "méiyǒu"], l1: "I haven't signed the contract yet; I'll sign it tomorrow.", note: "没 goes before 把."}
@@ -380,7 +382,7 @@ units:
       - {id: zh3-05-c3, type: cloze, text: "医生___我多休息，少喝酒。", answer: "让", alt: ["ràng", "叫", "jiào", "要", "yào", "告诉", "gàosu", "gàosù"], l1: "The doctor told me to rest more and drink less.", note: "让 + person + what they are to do. 喝酒 = to drink (alcohol)."}
       - {id: zh3-05-c4, type: cloze, text: "他没___我他今天不来。", answer: "告诉", alt: ["gàosu", "gàosù"], l1: "He didn't tell me he wasn't coming today."}
       - {id: zh3-05-c5, type: cloze, text: "你听说了吗？昨天这儿___了一件大事。", answer: "发生", alt: ["fāshēng", "出", "chū"], l1: "Have you heard? Something big happened here yesterday."}
-      - {id: zh3-05-c6, type: cloze, text: "到了机场，我___护照忘在家里了。", answer: "发现", alt: ["fāxiàn"], l1: "When I got to the airport, I found that I had left my passport at home."}
+      - {id: zh3-05-c6, type: cloze, text: "到了机场，我___我把护照忘在家里了。", answer: "发现", alt: ["fāxiàn"], l1: "When I got to the airport, I found that I had left my passport at home."}
       - id: zh3-05-d1
         type: dialogue
         title: "Did you see the news?"
@@ -448,16 +450,16 @@ units:
       - {id: zh3-06-biaoyan, type: vocab, l2: "表演", rom: "biǎoyǎn", l1: "to perform; a performance, a show", ex: "孩子们表演了唱歌和跳舞。", ex_rom: "Háizimen biǎoyǎn le chànggē hé tiàowǔ.", ex_l1: "The children performed songs and dances."}
       - {id: zh3-06-qingzhu, type: vocab, l2: "庆祝", rom: "qìngzhù", l1: "to celebrate", ex: "我们一起庆祝你的生日吧！", ex_rom: "Wǒmen yìqǐ qìngzhù nǐ de shēngrì ba!", ex_l1: "Let's celebrate your birthday together!"}
       - {id: zh3-06-hunli, type: vocab, l2: "婚礼", rom: "hūnlǐ", l1: "wedding", ex: "我下个月要参加朋友的婚礼。", ex_rom: "Wǒ xià ge yuè yào cānjiā péngyou de hūnlǐ.", ex_l1: "I'm going to a friend's wedding next month."}
-      - {id: zh3-06-dangshi, type: vocab, l2: "当时", rom: "dāngshí", l1: "at that time, back then", ex: "当时我在上海工作。", ex_rom: "Dāngshí wǒ zài Shànghǎi gōngzuò.", ex_l1: "At that time I was working in Shanghai."}
+      - {id: zh3-06-dangshi, type: vocab, l2: "当时", rom: "dāngshí", l1: "at that time, back then", alt: ["那时候", "nà shíhou", "那时", "nà shí"], ex: "当时我在上海工作。", ex_rom: "Dāngshí wǒ zài Shànghǎi gōngzuò.", ex_l1: "At that time I was working in Shanghai."}
       - {id: zh3-06-houlai, type: vocab, l2: "后来", rom: "hòulái", l1: "later on, some time afterwards (only in a story about the past)", ex: "我们以前是同事，后来他去了上海。", ex_rom: "Wǒmen yǐqián shì tóngshì, hòulái tā qù le Shànghǎi.", ex_l1: "We used to be colleagues; later he went to Shanghai."}
-      - {id: zh3-06-turan, type: vocab, l2: "突然", rom: "tūrán", l1: "suddenly; sudden", ex: "他突然站了起来。", ex_rom: "Tā tūrán zhàn le qǐlai.", ex_l1: "He suddenly stood up."}
+      - {id: zh3-06-turan, type: vocab, l2: "突然", rom: "tūrán", l1: "suddenly; sudden", alt: ["忽然", "hūrán"], ex: "他突然站了起来。", ex_rom: "Tā tūrán zhàn le qǐlai.", ex_l1: "He suddenly stood up."}
       - {id: zh3-06-zuihou, type: vocab, l2: "最后", rom: "zuìhòu", l1: "in the end, finally; the last", ex: "我们等了很久，最后他来了。", ex_rom: "Wǒmen děng le hěn jiǔ, zuìhòu tā lái le.", ex_l1: "We waited a long time, and in the end he came."}
       - {id: zh3-06-qiangshangguazhe, type: phrase, l2: "墙上挂着一张画。", rom: "Qiáng shang guà zhe yì zhāng huà.", l1: "There is a picture hanging on the wall.", alt: ["墙上挂着一幅画。", "Qiáng shang guà zhe yì fú huà."], note: "Place + verb + 着 + thing: where something is. 画 (huà) = a picture."}
       - {id: zh3-06-zouzhequ, type: phrase, l2: "我们走着去吧。", rom: "Wǒmen zǒu zhe qù ba.", l1: "Let's go on foot.", alt: ["我们走路去吧。", "Wǒmen zǒulù qù ba.", "走着去吧。", "Zǒu zhe qù ba."], note: "Verb + 着 + main verb: how you do it."}
       - {id: zh3-06-chiguowanfanle, type: phrase, l2: "我吃过晚饭了。", rom: "Wǒ chī guo wǎnfàn le.", l1: "I've already had dinner.", alt: ["我已经吃过晚饭了。", "Wǒ yǐjīng chī guo wǎnfàn le.", "我吃了晚饭了。", "Wǒ chī le wǎnfàn le.", "我已经吃晚饭了。", "Wǒ yǐjīng chī wǎnfàn le.", "晚饭我吃过了。", "Wǎnfàn wǒ chī guo le."], note: "过 + 了 with a meal: it is done, so don't offer me one."}
       - {id: zh3-06-c1, type: cloze, text: "你以前参加___中国人的婚礼吗？", answer: "过", alt: ["guo", "guò"], l1: "Have you ever been to a Chinese wedding before?"}
-      - {id: zh3-06-c2, type: cloze, text: "昨天我下___班就去参加朋友的婚礼了。", answer: "了", alt: ["le"], l1: "Yesterday I went to my friend's wedding straight after work.", note: "Verb + 了 … 就 …: one thing done, then the next."}
-      - {id: zh3-06-c3, type: cloze, text: "门口站___很多客人。", answer: "着", alt: ["zhe", "了", "le"], l1: "There are a lot of guests standing at the door."}
+      - {id: zh3-06-c2, type: cloze, text: "昨天我下___车就去参加朋友的婚礼了。", answer: "了", alt: ["le"], l1: "Yesterday I went to my friend's wedding the moment I got off the train.", note: "Verb + 了 … 就 …: one thing done, then the next."}
+      - {id: zh3-06-c3, type: cloze, text: "门口站___很多客人。", answer: "着", alt: ["zhe", "了", "le"], l1: "There are a lot of guests standing at the door.", note: "Place + verb + 着 + who is there. 站了 is also said here; 着 paints the scene."}
       - {id: zh3-06-c4, type: cloze, text: "她笑___对我说：“欢迎你！”", answer: "着", alt: ["zhe"], l1: "She said to me with a smile, 'Welcome!'"}
       - {id: zh3-06-c5, type: cloze, text: "你们是什么时候结婚___？", answer: "的", alt: ["de"], l1: "When did you two get married?", note: "是 … 的 asks for the when, where or how of something that has happened."}
       - {id: zh3-06-c6, type: cloze, text: "我们正在看表演，外面___下起了大雨。", answer: "突然", alt: ["tūrán", "忽然", "hūrán"], l1: "We were watching the show when it suddenly started to pour outside."}
@@ -542,7 +544,7 @@ units:
       - {id: zh3-07-c4, type: cloze, text: "他越说___高兴。", answer: "越", alt: ["yuè"], l1: "The more he talked, the happier he got."}
       - {id: zh3-07-c5, type: cloze, text: "他长得很___他妈妈，性格也一样。", answer: "像", alt: ["xiàng"], l1: "He looks very like his mother, and has the same character too."}
       - {id: zh3-07-c6, type: cloze, text: "每个人都有优点，也都有___。", answer: "缺点", alt: ["quēdiǎn"], l1: "Everyone has strong points, and everyone has weak points too."}
-      - {id: zh3-07-c7, type: cloze, text: "我觉得坐火车___坐飞机舒服。", answer: "不如", alt: ["bùrú", "没有", "méiyǒu", "没", "méi"], l1: "I don't think going by train is as comfortable as flying.", note: "A 不如 B: B is the better one."}
+      - {id: zh3-07-c7, type: cloze, text: "我觉得坐火车___坐飞机，飞机快得多。", answer: "不如", alt: ["bùrú"], l1: "I don't think going by train is as good as flying: the plane is much faster.", note: "A 不如 B: B is the better one. With no adjective after B, only 不如 will do."}
       - id: zh3-07-d1
         type: dialogue
         title: "What's your brother like?"
@@ -605,7 +607,7 @@ units:
       - {id: zh3-08-taolun, type: vocab, l2: "讨论", rom: "tǎolùn", l1: "to discuss; a discussion", ex: "我们明天开会讨论这个问题。", ex_rom: "Wǒmen míngtiān kāihuì tǎolùn zhège wèntí.", ex_l1: "We're having a meeting tomorrow to discuss this question."}
       - {id: zh3-08-yuanyin, type: vocab, l2: "原因", rom: "yuányīn", l1: "reason, cause", ex: "我不知道他生气的原因。", ex_rom: "Wǒ bù zhīdào tā shēngqì de yuányīn.", ex_l1: "I don't know why he is angry (the reason for it)."}
       - {id: zh3-08-jieguo, type: vocab, l2: "结果", rom: "jiéguǒ", l1: "result, outcome; in the end, as a result", ex: "考试的结果明天出来。", ex_rom: "Kǎoshì de jiéguǒ míngtiān chūlai.", ex_l1: "The exam results come out tomorrow."}
-      - {id: zh3-08-xiangxin, type: vocab, l2: "相信", rom: "xiāngxìn", l1: "to believe (someone or something), to trust", ex: "我相信你说的话。", ex_rom: "Wǒ xiāngxìn nǐ shuō de huà.", ex_l1: "I believe what you say."}
+      - {id: zh3-08-xiangxin, type: vocab, l2: "相信", rom: "xiāngxìn", l1: "to believe (someone or something), to trust", ex: "我相信你说的话。", ex_rom: "Wǒ xiāngxìn nǐ shuō de huà.", ex_l1: "I believe what you say.", note: "相 is xiāng here; in 照相 (to take photos) it is xiàng."}
       - {id: zh3-08-qishi, type: vocab, l2: "其实", rom: "qíshí", l1: "actually, in fact", ex: "他看起来很年轻，其实已经五十岁了。", ex_rom: "Tā kàn qǐlai hěn niánqīng, qíshí yǐjīng wǔshí suì le.", ex_l1: "He looks young, but actually he is already fifty."}
       - {id: zh3-08-yexu, type: vocab, l2: "也许", rom: "yěxǔ", l1: "perhaps, maybe (it may be that …)", alt: ["可能", "kěnéng", "或许", "huòxǔ"], ex: "也许他忘了。", ex_rom: "Yěxǔ tā wàng le.", ex_l1: "Perhaps he has forgotten."}
       - {id: zh3-08-jinguan, type: vocab, l2: "尽管", rom: "jǐnguǎn", l1: "even though, despite the fact that", alt: ["虽然", "suīrán"], ex: "尽管很累，他还在工作。", ex_rom: "Jǐnguǎn hěn lèi, tā hái zài gōngzuò.", ex_l1: "Even though he is tired, he is still working."}
@@ -615,7 +617,7 @@ units:
       - {id: zh3-08-buzhemerenwei, type: phrase, l2: "我不这么认为。", rom: "Wǒ bú zhème rènwéi.", l1: "I don't think so.", alt: ["我不这样认为。", "Wǒ bú zhèyàng rènwéi.", "我不这么想。", "Wǒ bú zhème xiǎng.", "我不这么看。", "Wǒ bú zhème kàn."], note: "Softer than 我不同意."}
       - {id: zh3-08-c1, type: cloze, text: "他不但会说英语，___会说汉语。", answer: "而且", alt: ["érqiě", "还", "hái", "也", "yě"], l1: "He can speak not only English but Chinese as well."}
       - {id: zh3-08-c2, type: cloze, text: "___工作很忙，他每天都去锻炼。", answer: "尽管", alt: ["jǐnguǎn", "虽然", "suīrán"], l1: "Even though work is busy, he goes to exercise every day."}
-      - {id: zh3-08-c3, type: cloze, text: "我们都同意，他___反对。", answer: "却", alt: ["què", "还", "hái"], l1: "We all agree, and yet he is against it.", note: "却 follows the subject; 但是 could only go before 他."}
+      - {id: zh3-08-c3, type: cloze, text: "姐姐很爱说话，妹妹___很安静。", answer: "却", alt: ["què"], l1: "My older sister is very talkative, yet my younger sister is very quiet.", note: "却 follows the subject; 但是 could only go before 妹妹."}
       - {id: zh3-08-c4, type: cloze, text: "你迟到的___是什么？", answer: "原因", alt: ["yuányīn", "理由", "lǐyóu"], l1: "What is the reason you were late?"}
       - {id: zh3-08-c5, type: cloze, text: "比赛的___怎么样？谁赢了？", answer: "结果", alt: ["jiéguǒ"], l1: "How did the match turn out? Who won?"}
       - {id: zh3-08-c6, type: cloze, text: "我___你的看法，我们就这么办吧。", answer: "同意", alt: ["tóngyì"], l1: "I agree with you; let's do it that way."}
@@ -679,21 +681,21 @@ units:
       - {id: zh3-09-biye, type: vocab, l2: "毕业", rom: "bìyè", l1: "to graduate, to finish school or university", ex: "我去年大学毕业。", ex_rom: "Wǒ qùnián dàxué bìyè.", ex_l1: "I graduated from university last year.", note: "大学 (dàxué) = university. The school comes first: never 毕业大学."}
       - {id: zh3-09-liuxue, type: vocab, l2: "留学", rom: "liúxué", l1: "to study abroad", ex: "她在英国留学。", ex_rom: "Tā zài Yīngguó liúxué.", ex_l1: "She is studying in Britain."}
       - {id: zh3-09-xuanze, type: vocab, l2: "选择", rom: "xuǎnzé", l1: "to choose; a choice", alt: ["选", "xuǎn"], ex: "这是你自己的选择。", ex_rom: "Zhè shì nǐ zìjǐ de xuǎnzé.", ex_l1: "This is your own choice."}
-      - {id: zh3-09-yaoshi, type: vocab, l2: "要是", rom: "yàoshi", l1: "if (the everyday spoken word)", alt: ["如果", "rúguǒ"], ex: "要是你有空，就来我家玩吧。", ex_rom: "Yàoshi nǐ yǒu kòng, jiù lái wǒ jiā wán ba.", ex_l1: "If you're free, come round to my place."}
+      - {id: zh3-09-yaoshi, type: vocab, l2: "要是", rom: "yàoshi", l1: "if (the everyday spoken word)", alt: ["如果", "rúguǒ"], ex: "要是你有空，就来我家玩吧。", ex_rom: "Yàoshi nǐ yǒu kòng, jiù lái wǒ jiā wán ba.", ex_l1: "If you're free, come round to my place.", note: "It sounds exactly like 钥匙 (key)."}
       - {id: zh3-09-zhiyao, type: vocab, l2: "只要", rom: "zhǐyào", l1: "as long as, provided that", ex: "只要有时间，我就去看你。", ex_rom: "Zhǐyào yǒu shíjiān, wǒ jiù qù kàn nǐ.", ex_l1: "As long as I have time, I'll come and see you."}
-      - {id: zh3-09-buguan, type: vocab, l2: "不管", rom: "bùguǎn", l1: "no matter (what, who, how)", alt: ["无论", "wúlùn"], ex: "不管多忙，他每天都锻炼。", ex_rom: "Bùguǎn duō máng, tā měi tiān dōu duànliàn.", ex_l1: "However busy he is, he exercises every day."}
+      - {id: zh3-09-buguan, type: vocab, l2: "不管", rom: "bùguǎn", l1: "no matter (what, who, how)", alt: ["无论", "wúlùn", "不论", "búlùn"], ex: "不管多忙，他每天都锻炼。", ex_rom: "Bùguǎn duō máng, tā měi tiān dōu duànliàn.", ex_l1: "However busy he is, he exercises every day."}
       - {id: zh3-09-jiusuan, type: vocab, l2: "就算", rom: "jiùsuàn", l1: "even if", alt: ["即使", "jíshǐ"], ex: "就算你不去，我也要去。", ex_rom: "Jiùsuàn nǐ bú qù, wǒ yě yào qù.", ex_l1: "Even if you don't go, I'm going."}
       - {id: zh3-09-haishi, type: vocab, l2: "还是", rom: "háishi", l1: "or (in a question that offers a choice)", alt: ["háishì"], ex: "你今天去还是明天去？", ex_rom: "Nǐ jīntiān qù háishi míngtiān qù?", ex_l1: "Are you going today or tomorrow?"}
       - {id: zh3-09-zhiyaonuli, type: phrase, l2: "只要努力，就一定能成功。", rom: "Zhǐyào nǔlì, jiù yídìng néng chénggōng.", l1: "As long as you work hard, you are sure to succeed.", alt: ["只要你努力，就一定能成功。", "Zhǐyào nǐ nǔlì, jiù yídìng néng chénggōng.", "只要努力，就一定会成功。", "Zhǐyào nǔlì, jiù yídìng huì chénggōng.", "只要努力，一定能成功。", "Zhǐyào nǔlì, yídìng néng chénggōng."]}
       - {id: zh3-09-jiusuanxiayu, type: phrase, l2: "就算下雨，我也要去。", rom: "Jiùsuàn xià yǔ, wǒ yě yào qù.", l1: "Even if it rains, I'm going.", alt: ["就算下雨，我也去。", "Jiùsuàn xià yǔ, wǒ yě qù.", "即使下雨，我也要去。", "Jíshǐ xià yǔ, wǒ yě yào qù.", "就是下雨，我也要去。", "Jiùshì xià yǔ, wǒ yě yào qù."]}
       - {id: zh3-09-chahaishikafei, type: phrase, l2: "你想喝茶还是喝咖啡？", rom: "Nǐ xiǎng hē chá háishi hē kāfēi?", l1: "Would you like tea or coffee?", alt: ["你想喝茶还是咖啡？", "Nǐ xiǎng hē chá háishi kāfēi?", "你要喝茶还是喝咖啡？", "Nǐ yào hē chá háishi hē kāfēi?", "你喝茶还是喝咖啡？", "Nǐ hē chá háishi hē kāfēi?", "您想喝茶还是喝咖啡？", "Nín xiǎng hē chá háishi hē kāfēi?"]}
-      - {id: zh3-09-c1, type: cloze, text: "___明天不下雨，我们就去爬山。", answer: "要是", alt: ["yàoshi", "如果", "rúguǒ", "只要", "zhǐyào"], l1: "If it doesn't rain tomorrow, we'll go hiking."}
+      - {id: zh3-09-c1, type: cloze, text: "___明天不下雨，我们就去爬山。", answer: "要是", alt: ["yàoshi", "如果", "rúguǒ"], l1: "If it doesn't rain tomorrow, we'll go hiking."}
       - {id: zh3-09-c2, type: cloze, text: "只要你愿意学，___一定能学会。", answer: "就", alt: ["jiù"], l1: "As long as you're willing to learn, you're sure to master it."}
-      - {id: zh3-09-c3, type: cloze, text: "不管天气怎么样，我每天___去跑步。", answer: "都", alt: ["dōu", "也", "yě"], l1: "Whatever the weather, I go running every day."}
-      - {id: zh3-09-c4, type: cloze, text: "就算你不同意，我___要去留学。", answer: "也", alt: ["yě", "还是", "háishi", "háishì", "还", "hái"], l1: "Even if you don't agree, I'm still going to study abroad."}
+      - {id: zh3-09-c3, type: cloze, text: "不管天气怎么样，我每天___会去跑步。", answer: "都", alt: ["dōu", "也", "yě", "还是", "háishi", "háishì", "还", "hái", "一样", "yíyàng"], l1: "Whatever the weather, I go running every day.", note: "不管 … 都 (or 也): the second half needs its small word, after the subject and the time."}
+      - {id: zh3-09-c4, type: cloze, text: "就算你不同意，我___要去留学。", answer: "也", alt: ["yě", "还是", "háishi", "háishì", "还", "hái", "一样", "yíyàng"], l1: "Even if you don't agree, I'm still going to study abroad."}
       - {id: zh3-09-c5, type: cloze, text: "毕业以后，你想工作___想留学？", answer: "还是", alt: ["háishi", "háishì"], l1: "After you graduate, do you want to work or to study abroad?"}
-      - {id: zh3-09-c6, type: cloze, text: "我们___明年结婚。", answer: "决定", alt: ["juédìng", "打算", "dǎsuan", "dǎsuàn", "计划", "jìhuà", "准备", "zhǔnbèi"], l1: "We have decided to get married next year."}
-      - {id: zh3-09-c7, type: cloze, text: "___多忙，他每天都给妈妈打电话。", answer: "不管", alt: ["bùguǎn", "无论", "wúlùn"], l1: "However busy he is, he phones his mum every day.", note: "不管 + a question word (多, 谁, 什么 …), then 都."}
+      - {id: zh3-09-c6, type: cloze, text: "我们已经___了，明年结婚。", answer: "决定", alt: ["juédìng"], l1: "We have decided: we're getting married next year."}
+      - {id: zh3-09-c7, type: cloze, text: "___多忙，他每天都给妈妈打电话。", answer: "不管", alt: ["bùguǎn", "无论", "wúlùn", "不论", "búlùn"], l1: "However busy he is, he phones his mum every day.", note: "不管 + a question word (多, 谁, 什么 …), then 都."}
       - id: zh3-09-d1
         type: dialogue
         title: "After graduation"
@@ -707,7 +709,7 @@ units:
           - {who: A, l2: "要是你爸爸妈妈不同意呢？", rom: "Yàoshi nǐ bàba māma bù tóngyì ne?", l1: "And what if your mum and dad don't agree?"}
           - {who: B, l2: "就算他们不同意，我也想试试。", rom: "Jiùsuàn tāmen bù tóngyì, wǒ yě xiǎng shìshi.", l1: "Even if they don't agree, I'd still like to try.", alt: ["就算他们不同意，我也要试试。", "Jiùsuàn tāmen bù tóngyì, wǒ yě yào shìshi.", "就算他们不同意，我也想试一试。", "Jiùsuàn tāmen bù tóngyì, wǒ yě xiǎng shì yi shì.", "即使他们不同意，我也想试试。", "Jíshǐ tāmen bù tóngyì, wǒ yě xiǎng shìshi."]}
           - {who: A, l2: "你将来想在中国工作还是回国工作？", rom: "Nǐ jiānglái xiǎng zài Zhōngguó gōngzuò háishi huí guó gōngzuò?", l1: "In the future, do you want to work in China or go home to work?"}
-          - {who: B, l2: "我愿意留在中国。这是我的梦想。", rom: "Wǒ yuànyì liú zài Zhōngguó. Zhè shì wǒ de mèngxiǎng.", l1: "I'd be happy to stay in China. It's my dream.", alt: ["我想留在中国。这是我的梦想。", "Wǒ xiǎng liú zài Zhōngguó. Zhè shì wǒ de mèngxiǎng.", "我希望留在中国。这是我的梦想。", "Wǒ xīwàng liú zài Zhōngguó. Zhè shì wǒ de mèngxiǎng."]}
+          - {who: B, l2: "我更愿意留在中国。这是我的梦想。", rom: "Wǒ gèng yuànyì liú zài Zhōngguó. Zhè shì wǒ de mèngxiǎng.", l1: "I'd rather stay in China. It's my dream.", alt: ["我愿意留在中国。这是我的梦想。", "Wǒ yuànyì liú zài Zhōngguó. Zhè shì wǒ de mèngxiǎng.", "我想留在中国。这是我的梦想。", "Wǒ xiǎng liú zài Zhōngguó. Zhè shì wǒ de mèngxiǎng.", "我更想留在中国。这是我的梦想。", "Wǒ gèng xiǎng liú zài Zhōngguó. Zhè shì wǒ de mèngxiǎng.", "我希望留在中国。这是我的梦想。", "Wǒ xīwàng liú zài Zhōngguó. Zhè shì wǒ de mèngxiǎng."]}
           - {who: A, l2: "我相信你一定能成功！", rom: "Wǒ xiāngxìn nǐ yídìng néng chénggōng!", l1: "I'm sure you will succeed!"}
 
   # ───────────────────────────────────────────────────────────────── 10
@@ -750,7 +752,7 @@ units:
       - {id: zh3-10-g-guan, type: glyph, l2: "惯", rom: "guàn", l1: "to be used to (second half of xíguàn)", note: "The heart part 忄. Fourth tone; 管 is third and 关 first."}
       - {id: zh3-10-g-zong, type: glyph, l2: "总", rom: "zǒng", l1: "always; total; chief", note: "A heart (心) at the bottom."}
       - {id: zh3-10-g-jian, type: glyph, l2: "减", rom: "jiǎn", l1: "to reduce, to take away", note: "The ice part 冫. 三减一 = three minus one."}
-      - {id: zh3-10-g-fei, type: glyph, l2: "肥", rom: "féi", l1: "fat (of meat or animals); loose-fitting", note: "The flesh part 月. A person is 胖, never 肥."}
+      - {id: zh3-10-g-fei, type: glyph, l2: "肥", rom: "féi", l1: "fat (of meat or animals); loose-fitting", note: "The flesh part 月. Of a person say 胖, not 肥: 减肥 (to lose weight) is the one everyday exception."}
       - {id: zh3-10-g-hua, type: glyph, l2: "花", rom: "huā", l1: "flower; to spend (money, time)", note: "The grass part 艹 on top. 花钱 = to spend money."}
       - {id: zh3-10-g-song, type: glyph, l2: "松", rom: "sōng", l1: "loose, slack; a pine tree", note: "The wood part 木. First tone; 送 (to give) is fourth."}
       - {id: zh3-10-g-huo, type: glyph, l2: "或", rom: "huò", l1: "or", note: "Fourth tone; 活 (to live) is second."}
@@ -772,11 +774,11 @@ units:
       - {id: zh3-10-lianzhoumo, type: phrase, l2: "他连周末都在工作。", rom: "Tā lián zhōumò dōu zài gōngzuò.", l1: "He works even at weekends.", alt: ["他连周末也在工作。", "Tā lián zhōumò yě zài gōngzuò.", "他连周末都工作。", "Tā lián zhōumò dōu gōngzuò."]}
       - {id: zh3-10-c1, type: cloze, text: "除了小王以外，我们___去了。", answer: "都", alt: ["dōu", "全", "quán"], l1: "We all went, except Xiao Wang.", note: "除了 … 都 = except."}
       - {id: zh3-10-c2, type: cloze, text: "除了唱歌以外，她___喜欢跳舞。", answer: "还", alt: ["hái", "也", "yě"], l1: "Besides singing, she also likes dancing.", note: "除了 … 还 = besides."}
-      - {id: zh3-10-c3, type: cloze, text: "他太忙了，___吃饭的时间都没有。", answer: "连", alt: ["lián"], l1: "He's so busy that he doesn't even have time to eat."}
-      - {id: zh3-10-c4, type: cloze, text: "她___听音乐，一边做作业。", answer: "一边", alt: ["yìbiān"], l1: "She does her homework while listening to music."}
-      - {id: zh3-10-c5, type: cloze, text: "来中国半年了，我已经___这儿的生活了。", answer: "习惯", alt: ["xíguàn"], l1: "I've been in China for half a year, and I've got used to life here."}
+      - {id: zh3-10-c3, type: cloze, text: "汉字太难了，我___自己的名字都不会写。", answer: "连", alt: ["lián"], l1: "Characters are so hard: I can't even write my own name."}
+      - {id: zh3-10-c4, type: cloze, text: "她一边听音乐，___做作业。", answer: "一边", alt: ["yìbiān"], l1: "She does her homework while listening to music.", note: "一边 is said twice, once before each verb."}
+      - {id: zh3-10-c5, type: cloze, text: "来中国半年了，我已经___这儿的生活了。", answer: "习惯", alt: ["xíguàn", "适应", "shìyìng"], l1: "I've been in China for half a year, and I've got used to life here."}
       - {id: zh3-10-c6, type: cloze, text: "周末我喜欢在家看书___看电影。", answer: "或者", alt: ["huòzhě", "或", "huò"], l1: "At weekends I like to stay at home and read or watch films."}
-      - {id: zh3-10-c7, type: cloze, text: "我每天都说汉语，我的汉语___好了。", answer: "越来越", alt: ["yuè lái yuè", "更", "gèng"], l1: "I speak Chinese every day, and my Chinese is getting better and better."}
+      - {id: zh3-10-c7, type: cloze, text: "我每天都说汉语，我的汉语___好了。", answer: "越来越", alt: ["yuè lái yuè"], l1: "I speak Chinese every day, and my Chinese is getting better and better."}
       - id: zh3-10-d1
         type: dialogue
         title: "What do you do after work?"
@@ -846,13 +848,13 @@ units:
       - {id: zh3-11-baifenzhi, type: vocab, l2: "百分之", rom: "bǎi fēn zhī", l1: "per cent (said before the number)", ex: "百分之八十的学生有手机。", ex_rom: "Bǎi fēn zhī bāshí de xuésheng yǒu shǒujī.", ex_l1: "Eighty per cent of the students have a phone.", note: "'Of a hundred parts, eighty.'"}
       - {id: zh3-11-zhiyi, type: vocab, l2: "之一", rom: "zhī yī", l1: "one of (the …)", ex: "上海是中国最大的城市之一。", ex_rom: "Shànghǎi shì Zhōngguó zuì dà de chéngshì zhī yī.", ex_l1: "Shanghai is one of the biggest cities in China.", note: "It comes last, and 一 keeps its first tone."}
       - {id: zh3-11-zuoyou, type: vocab, l2: "左右", rom: "zuǒyòu", l1: "about, or so (after a number)", ex: "我每天七点左右起床。", ex_rom: "Wǒ měi tiān qī diǎn zuǒyòu qǐchuáng.", ex_l1: "I get up at about seven every day.", note: "'Left and right' of the number."}
-      - {id: zh3-11-yiban, type: vocab, l2: "一半", rom: "yíbàn", l1: "half", ex: "这个蛋糕我吃了一半。", ex_rom: "Zhège dàngāo wǒ chī le yíbàn.", ex_l1: "I've eaten half of this cake."}
+      - {id: zh3-11-yiban, type: vocab, l2: "一半", rom: "yíbàn", l1: "a half, half of it", ex: "这个蛋糕我吃了一半。", ex_rom: "Zhège dàngāo wǒ chī le yíbàn.", ex_l1: "I've eaten half of this cake."}
       - {id: zh3-11-renkou, type: vocab, l2: "人口", rom: "rénkǒu", l1: "population", ex: "北京的人口有两千多万。", ex_rom: "Běijīng de rénkǒu yǒu liǎngqiān duō wàn.", ex_l1: "Beijing has a population of over twenty million."}
-      - {id: zh3-11-yipianbaodao, type: vocab, l2: "一篇报道", rom: "yì piān bàodào", l1: "a news report (one article)", ex: "我看了一篇很有意思的报道。", ex_rom: "Wǒ kàn le yì piān hěn yǒu yìsi de bàodào.", ex_l1: "I read a really interesting report."}
+      - {id: zh3-11-yipianbaodao, type: vocab, l2: "一篇报道", rom: "yì piān bàodào", l1: "a news report", ex: "我看了一篇很有意思的报道。", ex_rom: "Wǒ kàn le yì piān hěn yǒu yìsi de bàodào.", ex_l1: "I read a really interesting report."}
       - {id: zh3-11-yifengxin, type: vocab, l2: "一封信", rom: "yì fēng xìn", l1: "a letter", ex: "这封信是谁写的？", ex_rom: "Zhè fēng xìn shì shéi xiě de?", ex_l1: "Who wrote this letter?", note: "信 (xìn) = a letter. An email is 一封邮件."}
       - {id: zh3-11-yifengongzuo, type: vocab, l2: "一份工作", rom: "yí fèn gōngzuò", l1: "a job", ex: "我想找一份新工作。", ex_rom: "Wǒ xiǎng zhǎo yí fèn xīn gōngzuò.", ex_l1: "I want to find a new job."}
       - {id: zh3-11-yitaidiannao, type: vocab, l2: "一台电脑", rom: "yì tái diànnǎo", l1: "a computer", ex: "办公室里有四台电脑。", ex_rom: "Bàngōngshì li yǒu sì tái diànnǎo.", ex_l1: "There are four computers in the office."}
-      - {id: zh3-11-yibudianying, type: vocab, l2: "一部电影", rom: "yí bù diànyǐng", l1: "a film", ex: "这部电影我看过两遍。", ex_rom: "Zhè bù diànyǐng wǒ kàn guo liǎng biàn.", ex_l1: "I've seen this film twice."}
+      - {id: zh3-11-yibudianying, type: vocab, l2: "一部电影", rom: "yí bù diànyǐng", l1: "a film / movie", ex: "这部电影我看过两遍。", ex_rom: "Zhè bù diànyǐng wǒ kàn guo liǎng biàn.", ex_l1: "I've seen this film twice."}
       - {id: zh3-11-yizuoshan, type: vocab, l2: "一座山", rom: "yí zuò shān", l1: "a mountain", ex: "我家后面有一座山。", ex_rom: "Wǒ jiā hòumiàn yǒu yí zuò shān.", ex_l1: "There is a mountain behind my home."}
       - {id: zh3-11-yiduanshijian, type: vocab, l2: "一段时间", rom: "yí duàn shíjiān", l1: "a while, a period of time", ex: "这段时间我特别忙。", ex_rom: "Zhè duàn shíjiān wǒ tèbié máng.", ex_l1: "I've been especially busy lately (over this period)."}
       - {id: zh3-11-yidunfan, type: vocab, l2: "一顿饭", rom: "yí dùn fàn", l1: "a meal", ex: "我一天吃三顿饭。", ex_rom: "Wǒ yì tiān chī sān dùn fàn.", ex_l1: "I eat three meals a day."}
@@ -860,11 +862,11 @@ units:
       - {id: zh3-11-zuihaodedianyingzhiyi, type: phrase, l2: "这是我看过的最好的电影之一。", rom: "Zhè shì wǒ kàn guo de zuì hǎo de diànyǐng zhī yī.", l1: "This is one of the best films I've ever seen.", alt: ["这是我看过最好的电影之一。", "Zhè shì wǒ kàn guo zuì hǎo de diànyǐng zhī yī."]}
       - {id: zh3-11-dayibei, type: phrase, l2: "这套房子比那套大一倍。", rom: "Zhè tào fángzi bǐ nà tào dà yí bèi.", l1: "This flat is twice as big as that one.", alt: ["这套房子比那套房子大一倍。", "Zhè tào fángzi bǐ nà tào fángzi dà yí bèi.", "这套房子是那套的两倍大。", "Zhè tào fángzi shì nà tào de liǎng bèi dà."], note: "大一倍 = bigger by one whole size: twice as big."}
       - {id: zh3-11-c1, type: cloze, text: "桌子上有三___信，都是给你的。", answer: "封", alt: ["fēng"], l1: "There are three letters on the table, all for you."}
-      - {id: zh3-11-c2, type: cloze, text: "我们坐下来好好吃一___饭吧。", answer: "顿", alt: ["dùn", "次", "cì"], l1: "Let's sit down and have a proper meal."}
+      - {id: zh3-11-c2, type: cloze, text: "这___饭我们吃了三个小时。", answer: "顿", alt: ["dùn"], l1: "We spent three hours over this meal."}
       - {id: zh3-11-c3, type: cloze, text: "这个城市的人口是那个城市的三___。", answer: "倍", alt: ["bèi"], l1: "This city has three times the population of that one."}
       - {id: zh3-11-c4, type: cloze, text: "百分___九十的同学都参加了比赛。", answer: "之", alt: ["zhī"], l1: "Ninety per cent of the class took part in the competition."}
       - {id: zh3-11-c5, type: cloze, text: "我在北京住过一___时间。", answer: "段", alt: ["duàn"], l1: "I lived in Beijing for a while."}
-      - {id: zh3-11-c6, type: cloze, text: "这___房子有三个房间，房租不贵。", answer: "套", alt: ["tào", "个", "ge", "gè", "座", "zuò"], l1: "This flat has three rooms, and the rent isn't high."}
+      - {id: zh3-11-c6, type: cloze, text: "这___房子有三个房间，房租不贵。", answer: "套", alt: ["tào", "个", "ge", "gè"], l1: "This flat has three rooms, and the rent isn't high.", note: "A flat is 一套房子. In speech 这个房子 is heard too."}
       - id: zh3-11-d1
         type: dialogue
         title: "A new job"
@@ -943,11 +945,11 @@ units:
       - {id: zh3-12-kexi, type: vocab, l2: "可惜", rom: "kěxī", l1: "a pity; what a shame", ex: "你不能来，太可惜了。", ex_rom: "Nǐ bù néng lái, tài kěxī le.", ex_l1: "It's such a pity that you can't come."}
       - {id: zh3-12-lijie, type: vocab, l2: "理解", rom: "lǐjiě", l1: "to understand (a person, their feelings or reasons)", ex: "我理解你的心情。", ex_rom: "Wǒ lǐjiě nǐ de xīnqíng.", ex_l1: "I understand how you feel."}
       - {id: zh3-12-weile, type: vocab, l2: "为了", rom: "wèile", l1: "in order to; for (the sake of)", ex: "为了健康，他每天走路上班。", ex_rom: "Wèile jiànkāng, tā měi tiān zǒulù shàngbān.", ex_l1: "For the sake of his health, he walks to work every day."}
-      - {id: zh3-12-cai, type: vocab, l2: "才", rom: "cái", l1: "not until, only then (later or harder than expected); only", ex: "我昨天晚上十二点才睡觉。", ex_rom: "Wǒ zuótiān wǎnshang shí'èr diǎn cái shuìjiào.", ex_l1: "I didn't go to bed until midnight last night.", note: "You met the character in 刚才. No 了 after a 才 sentence."}
+      - {id: zh3-12-cai, type: vocab, l2: "才", rom: "cái", l1: "not until, only then (later or harder than expected); only", ex: "我昨天晚上十二点才睡觉。", ex_rom: "Wǒ zuótiān wǎnshang shí'èr diǎn cái shuìjiào.", ex_l1: "I didn't go to bed until midnight last night.", note: "You met the character in 刚才. When 才 means 'not until', no 了 follows the verb."}
       - {id: zh3-12-duiwolaishuo, type: phrase, l2: "对我来说，朋友最重要。", rom: "Duì wǒ lái shuō, péngyou zuì zhòngyào.", l1: "To me, friends matter most.", alt: ["对我来说，朋友是最重要的。", "Duì wǒ lái shuō, péngyou shì zuì zhòngyào de.", "对我来讲，朋友最重要。", "Duì wǒ lái jiǎng, péngyou zuì zhòngyào."]}
       - {id: zh3-12-buhaoyisimafannile, type: phrase, l2: "真不好意思，麻烦你了。", rom: "Zhēn bù hǎoyìsi, máfan nǐ le.", l1: "I'm so sorry to have troubled you.", alt: ["不好意思，麻烦你了。", "Bù hǎoyìsi, máfan nǐ le.", "真不好意思，麻烦您了。", "Zhēn bù hǎoyìsi, máfan nín le.", "真不好意思，给你添麻烦了。", "Zhēn bù hǎoyìsi, gěi nǐ tiān máfan le."], note: "不好意思 = embarrassed; a light 'sorry' or 'excuse me'."}
       - {id: zh3-12-rangnijiudengle, type: phrase, l2: "让你久等了。", rom: "Ràng nǐ jiǔ děng le.", l1: "Sorry to have kept you waiting.", alt: ["让您久等了。", "Ràng nín jiǔ děng le.", "不好意思，让你久等了。", "Bù hǎoyìsi, ràng nǐ jiǔ děng le."], note: "'(I) made you wait a long time.'"}
-      - {id: zh3-12-c1, type: cloze, text: "电影八点开始，他七点半___到了。", answer: "就", alt: ["jiù", "已经", "yǐjīng"], l1: "The film started at eight, and he was already there at half past seven.", note: "就: sooner than expected."}
+      - {id: zh3-12-c1, type: cloze, text: "电影八点开始，他七点半___到了。", answer: "就", alt: ["jiù"], l1: "The film started at eight, and he was there as early as half past seven.", note: "就: sooner than expected. 已经 would only state the fact."}
       - {id: zh3-12-c2, type: cloze, text: "电影八点开始，他八点半___到。", answer: "才", alt: ["cái"], l1: "The film started at eight, and he didn't get there until half past.", note: "才: later than expected, and no 了."}
       - {id: zh3-12-c3, type: cloze, text: "___学好汉语，他每天学习三个小时。", answer: "为了", alt: ["wèile"], l1: "In order to learn Chinese well, he studies for three hours every day."}
       - {id: zh3-12-c4, type: cloze, text: "对不起，是我错了，你能___我吗？", answer: "原谅", alt: ["yuánliàng"], l1: "I'm sorry, I was in the wrong; can you forgive me?"}
