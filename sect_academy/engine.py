@@ -1,4 +1,4 @@
-"""The study engine: enrolment, daily sessions, grading, trials (mock exams).
+"""The study engine: enrolment, daily sessions, grading, tests (mock exams).
 
 Design (see docs/superpowers/specs/2026-11-24-sect-academy-design.md):
 
@@ -10,7 +10,7 @@ Design (see docs/superpowers/specs/2026-11-24-sect-academy-design.md):
   missed item is re-shown by the client until it is right once.
 * Grading is done here, server-side: wrong = Again, right-but-flagged (missing
   accent, small typo) = Hard, right = Good.
-* Trials are timed mock exams sampled by the official domain weights (certs) or
+* Tests are timed mock exams sampled by the official domain weights (certs) or
   from everything introduced so far (languages).
 """
 from __future__ import annotations
@@ -22,7 +22,11 @@ import time
 import unicodedata
 import uuid
 
-from . import colony as game, fsrs, hand, packs, state
+from . import fsrs, hand, packs, state, streak
+
+# The app's name, in one place: the page title, the nav and every screen read it from the overview ("app").
+# A placeholder until the owner picks the real name; the package and its env vars keep their old names for now.
+APP_NAME = "Study"
 
 MATURE_DAYS = 21.0        # stability at which an item counts as "mastered"
 MIN_SESSION_ANSWERS = 8   # answers needed for a session to count for the streak
@@ -329,21 +333,8 @@ def enroll(course: str, on: bool = True) -> dict:
         if on:
             cur += group
         st["settings"]["courses"] = cur
-        game.ensure(st, time.time())
         state.save()
     return {"ok": True, "courses": cur}
-
-
-def _quest_ctx(st: dict, mine: list[dict], now: float) -> dict:
-    """What today can actually supply, so a daily quest is never impossible."""
-    due = sum(c["due"] for c in mine)
-    held = due > 2 * int(st["settings"]["session_size"])        # review debt holds new items back
-    typed_due = 0
-    for it, card in _due_cards(st, [c["id"] for c in mine], now):
-        if _mode_for(it, card, packs.get(it["pack"])) in ("type_l2", "listen", "cloze_type"):
-            typed_due += 1
-    return {"due": due, "new_offered": 0 if held else sum(c["new_left"] for c in mine),
-            "typed_due": typed_due, "active_courses": sum(1 for c in mine if c["due"] + c["new_left"] > 0)}
 
 
 def set_settings(patch: dict) -> dict:
@@ -1147,7 +1138,7 @@ def check(it: dict, mode: str, answer) -> dict:
 
     ``answer`` is a string, or for multi/order items a list of strings."""
     if mode.startswith("line:") and it["type"] == "dialogue":
-        # one line of a dialogue asked on its own (placement tests and trials)
+        # one line of a dialogue asked on its own (placement tests and mock tests)
         try:
             return check_line(it, int(mode.split(":", 1)[1]), answer)
         except ValueError:
@@ -1344,22 +1335,16 @@ def answer_picture(placements, *, session: str | None = None, retry: bool = Fals
         rows.append((iid, given[:200] if isinstance(given, str) else ""))
     if len({index[i]["group"] for i, _ in rows}) != 1:
         return {"ok": False, "error": "those pins are not one picture"}
-    results, rewards, events = [], {"qi": 0, "insight": 0}, []
+    results = []
     for iid, given in rows:
         r = answer(iid, "pic_drag", given, retry=retry, session=session, now=now)
         if not r.get("ok"):
             return r
         results.append({"item": iid, "n": index[iid]["n"], "correct": r["correct"], "expected": r["expected"],
                         "given": given, "explain": r["explain"], "next_days": r.get("next_days")})
-        rw = r.get("rewards") or {}
-        for k in ("qi", "insight"):
-            v = rw.get(k, 0)
-            rewards[k] += v if isinstance(v, (int, float)) and not isinstance(v, bool) else 0
-        events += rw.get("events") or []
-    rewards["events"] = events
     right = sum(1 for r in results if r["correct"])
     return {"ok": True, "pins": results, "right": right, "total": len(results),
-            "correct": right == len(results), "rewards": rewards}
+            "correct": right == len(results)}
 
 
 # ---------------------------------------------------------------------------
@@ -1629,10 +1614,10 @@ def build_practice(course: str | None = None, now: float | None = None) -> dict:
 
 def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: bool = False,
            claim: bool = False, session: str | None = None, now: float | None = None) -> dict:
-    """Grade one answer; schedule the card (first attempt only); pay the sect.
+    """Grade one answer; schedule the card (first attempt only).
 
     With ``session`` (always, over HTTP) the server decides what counts: only an
-    item that session issued, and only its first answer, is scheduled and paid.
+    item that session issued, and only its first answer, is scheduled.
     Anything else is graded for feedback but changes nothing."""
     now = now or time.time()
     it = packs.item_index().get(item_id)
@@ -1657,7 +1642,7 @@ def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: boo
         card = st["cards"].get(item_id)
         was_new = not (card or {}).get("reps")
         out = {"ok": True, "correct": res["correct"], "flag": res["flag"], "expected": res["expected"],
-               "explain": _explain(it), "rewards": {}, "events": []}
+               "explain": _explain(it)}
         if "expected_list" in res:
             out["expected_list"] = res["expected_list"]
         if mode.startswith("line:") and it["type"] == "dialogue":
@@ -1669,8 +1654,6 @@ def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: boo
                 _miss(st, item_id, given, now)
         if retry or practice:
             if practice and not retry:
-                out["rewards"] = game.on_answer(st, it["pack"], correct=res["correct"], is_new=False,
-                                                practice=True, typed=False, now=now)
                 state.save()
             return out
         if not res["correct"]:
@@ -1701,8 +1684,6 @@ def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: boo
                 hb[it["pack"]] = hb.get(it["pack"], 0) + 1
         else:
             d["reviews"] += 1
-        out["rewards"] = game.on_answer(st, it["pack"], correct=res["correct"], is_new=was_new,
-                                        practice=False, typed=typed, now=now)
         out["next_days"] = max(0, round((new_card["due"] - now) / fsrs.DAY))
         state.save()
         return out
@@ -1710,7 +1691,7 @@ def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: boo
 
 def finish_session(answers: int = 0, correct: int = 0, secs: int = 0, practice: bool = False,
                    session: str | None = None, now: float | None = None) -> dict:
-    """Close a session: counts toward the streak/quests and pays the session reward.
+    """Close a session: a counted one joins the study streak.
 
     A session counts when you answered at least ``MIN_SESSION_ANSWERS`` items,
     or finished everything it offered, however little the schedule had for you."""
@@ -1721,10 +1702,10 @@ def finish_session(answers: int = 0, correct: int = 0, secs: int = 0, practice: 
         if session is not None:
             rec = st.get("sessions", {}).get(session)
             if not rec:
-                return {"ok": False, "error": "This session has expired.", "counted": False, "stones": 0, "events": []}
+                return {"ok": False, "error": "This session has expired.", "counted": False, "events": []}
             if rec["done"]:
-                return {"ok": True, "counted": False, "already": True, "stones": 0, "events": [],
-                        "due_left": len(_due_cards(st, _enrolled(st), now)), "streak": st.get("colony", {}).get("streak", 0)}
+                return {"ok": True, "counted": False, "already": True, "events": [],
+                        "due_left": len(_due_cards(st, _enrolled(st), now)), "streak": streak.get(st)["n"]}
             rec["done"] = True
             answers, correct, practice = rec["n"], rec["c"], bool(rec["practice"])
             complete = answers >= 1 and all(rec["items"].values())      # did everything this session offered
@@ -1741,10 +1722,10 @@ def finish_session(answers: int = 0, correct: int = 0, secs: int = 0, practice: 
         counted = (not practice) and (answers >= MIN_SESSION_ANSWERS or complete or all_done)
         if counted:
             d["sessions"] += 1
-        res = game.on_session(st, answers=0 if practice else answers, correct=correct, counted=counted,
-                              due_left=due_left, now=now)
+        events = streak.mark_study_day(st, now) if counted else []
         state.save()
-        return {"ok": True, "counted": counted, "due_left": due_left, "new_left": new_left, **res}
+        return {"ok": True, "counted": counted, "due_left": due_left, "new_left": new_left,
+                "events": events, "streak": streak.get(st)["n"]}
 
 
 def learn_more(course: str, n: int = 5, now: float | None = None) -> dict:
@@ -1766,7 +1747,7 @@ def learn_more(course: str, n: int = 5, now: float | None = None) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# trials (mock exams / checkpoints)
+# tests (mock exams / checkpoints); the state keys and API routes keep the older word "trial"
 # ---------------------------------------------------------------------------
 def _apportion(weights: dict[str, float], n: int, available: dict[str, int]) -> dict[str, int]:
     """Largest-remainder split of n questions across domains, capped by supply."""
@@ -1797,7 +1778,7 @@ def _test_pool(pack: dict) -> dict[str, list[dict]]:
 
 def readiness(st: dict, pack: dict, now: float) -> dict:
     """Are you ready for the real exam? Deliberately strict: the whole course
-    met, memory holding, and the last three mock trials all above the in-app
+    met, memory holding, and the last three mock exams all above the in-app
     pass mark (which is set above the real exam's)."""
     stats = course_stats(st, pack, now)
     coverage = round(100 * stats["seen"] / max(stats["total"], 1))
@@ -1808,8 +1789,8 @@ def readiness(st: dict, pack: dict, now: float) -> dict:
         {"label": "Met every item in the course", "ok": coverage >= 100, "detail": f"{coverage}% covered"},
         {"label": "Memory strength at 85% or better", "ok": stats["seen"] > 0 and stats["strength"] >= 85,
          "detail": f"{stats['strength']}% now"},
-        {"label": f"Last three trials all {need}% or better", "ok": len(recent) == 3 and all(t["pct"] >= need for t in recent),
-         "detail": ", ".join(f"{t['pct']}%" for t in recent) or "no trials yet"},
+        {"label": f"Last three mock exams all {need}% or better", "ok": len(recent) == 3 and all(t["pct"] >= need for t in recent),
+         "detail": ", ".join(f"{t['pct']}%" for t in recent) or "no mock exams yet"},
         {"label": "Passed a full-length mock", "ok": any(t["passed"] for t in full),
          "detail": f"best {max((t['pct'] for t in full), default=0)}%" if full else "not attempted"},
     ]
@@ -1842,7 +1823,7 @@ def trial_info(course: str, now: float | None = None) -> dict:
             n = min(ex["questions"], pool)
             ready, need = pool >= 10, ""
             minutes, pass_pct = ex["minutes"], ex["pass_pct"]
-            name = f"{ex['name']} mock trial"
+            name = f"{ex['name']} mock exam"
             if ex.get("full") and pool >= ex["full"]["questions"]:
                 full = {"questions": ex["full"]["questions"], "minutes": ex["full"]["minutes"]}
             ready_for_exam = readiness(st, pack, now)
@@ -1850,11 +1831,11 @@ def trial_info(course: str, now: float | None = None) -> dict:
             seen = sum(1 for u in pack["units"] for it in u["items"] if (st["cards"].get(it["id"]) or {}).get("reps"))
             n = 20
             ready = seen >= 20
-            need = "" if ready else f"Learn {20 - seen} more items to unlock the checkpoint trial."
+            need = "" if ready else f"Learn {20 - seen} more items to unlock the checkpoint test."
             minutes, pass_pct = 10, 80
-            name = f"{pack['title'].split(' — ')[0]} {pack['title'].split(' — ')[-1].split(' ')[0]} checkpoint trial"
+            name = f"{pack['title'].split(' — ')[0]} {pack['title'].split(' — ')[-1].split(' ')[0]} checkpoint test"
         history = [t for t in st["trials"] if t["course"] == course][-8:]
-        # where the marks are being lost, over the last three trials
+        # where the marks are being lost, over the last three tests
         agg: dict[str, list] = {}
         for t in history[-3:]:
             for d in t.get("domains", []):
@@ -1910,7 +1891,7 @@ def start_trial(course: str, full: bool = False, now: float | None = None) -> di
 
 
 def abandon_trial(trial_id: str) -> dict:
-    """Drop an in-flight trial without recording or grading anything."""
+    """Drop an in-flight test without recording or grading anything."""
     with state.LOCK:
         st = state.get()
         found = st["open_trials"].pop(trial_id, None) is not None
@@ -1925,7 +1906,7 @@ def submit_trial(trial_id: str, answers: list, now: float | None = None) -> dict
         st = state.get()
         tr = st["open_trials"].pop(trial_id, None)
         if not tr:
-            return {"ok": False, "error": "unknown or already submitted trial"}
+            return {"ok": False, "error": "unknown or already submitted test"}
         pack = packs.get(tr["course"])
         overtime = now - tr["started"] > tr["minutes"] * 60 + 30
         by_dom: dict[str, list[int]] = {}
@@ -1954,7 +1935,7 @@ def submit_trial(trial_id: str, answers: list, now: float | None = None) -> dict
                            "explain": _explain(it)})
             # A wrong answer on something you have studied sends it back to the review
             # queue. Unanswered questions and items you have not met yet change nothing:
-            # a trial must never mark material as learned or punish a timeout.
+            # a test must never mark material as learned or punish a timeout.
             card = st["cards"].get(iid)
             if not ok and given and card and card.get("reps"):
                 st["cards"][iid] = _review(st, card, fsrs.AGAIN, now)
@@ -1970,10 +1951,11 @@ def submit_trial(trial_id: str, answers: list, now: float | None = None) -> dict
                    "right": right, "total": total, "overtime": overtime, "full": bool(tr.get("full")),
                    "domains": [{"id": d["id"], "title": d["title"], "right": d["right"], "total": d["total"]} for d in domains]}
         st["trials"] = (st["trials"] + [summary])[-200:]
-        rewards = game.on_trial(st, tr["course"], passed=passed, pct=pct, now=now)
+        events = [{"kind": "good" if passed else "info",
+                   "text": f"Test passed with {pct}%." if passed else f"Test attempt: {pct}%. What you missed is back in your review queue."}]
         state.save()
         return {"ok": True, **summary, "domains": sorted(domains, key=lambda d: d["id"]),
-                "review": review, "pass_pct": tr["pass_pct"], **rewards}
+                "review": review, "pass_pct": tr["pass_pct"], "events": events}
 
 
 # ---------------------------------------------------------------------------
@@ -2163,10 +2145,10 @@ def overview(now: float | None = None) -> dict:
         migrate_tracks(st)
         all_courses = [course_stats(st, p, now) for p in packs.load_all().values()]
         mine = [c for c in all_courses if c["enrolled"]]
-        events = game.ensure(st, now, _quest_ctx(st, mine, now) if mine else None)
+        events = []
         d = _day(st, now)
         if mine and d["answers"] == 0 and not any(c["due"] or c["new_left"] for c in mine):
-            events += game.credit_rest_day(st, now)      # nothing scheduled: the day counts
+            events += streak.credit_rest_day(st, now)      # nothing scheduled: the day counts
         out = {
             "events": events,
             "problem": state.take_error(),
@@ -2181,8 +2163,9 @@ def overview(now: float | None = None) -> dict:
             "mistakes": sum(1 for iid in st.get("mistakes", {}) if iid in packs.item_index() and packs.item_index()[iid]["pack"] in _enrolled(st)),
             "drills": {k: dict(v) for k, v in st.get("drills", {}).items()},
             "can_listen": any(c["kind"] == "language" and c["enrolled"] and c["seen"] > 0 for c in all_courses),
-            "sect": game.view(st, now),
-            "onboarded": bool(st.get("colony", {}).get("name")) or not game.enabled(st),
+            "streak": streak.view(st, now),
+            "app": APP_NAME,
+            "onboarded": bool(mine),
         }
         state.save()
         return out
