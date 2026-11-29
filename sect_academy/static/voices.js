@@ -3,6 +3,10 @@
 // text to a speech service) would break it without any request the page itself makes. So only voices with
 // `localService === true` are ever listed, chosen or spoken with. A language with no such voice is not
 // spoken at all: callers fall back to reading / typing, and noVoiceOnce() says why, once.
+// Which local voice speaks a language is the learner's choice (Settings, Voices; kept on this device under
+// `sect.voices`), and every caller gets it through voicesFor() / voiceFor() / cast(): a saved voice that is no
+// longer there, or is not a local voice of that language, matches nothing and the default order is used.
+// Speech only ever goes out: nothing here, or anywhere in the app, listens (no microphone, no recognition).
 
 const synth = window.speechSynthesis || null;
 const SPEECH = { es: 'es-ES', fr: 'fr-FR', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR', en: 'en-GB', pt: 'pt-PT', it: 'it-IT', de: 'de-DE' };
@@ -45,14 +49,45 @@ const speaks = (v, b) => {
   return t.split('-')[0] === b;
 };
 
-/** Every local voice for a language ('ja' or 'ja-JP'), the one for the exact region first. Never a remote voice. */
-export function voicesFor(lang) {
+/** Every local voice for a language ('ja' or 'ja-JP') in the default order: the one for the exact region
+ *  first. Never a remote voice, and for Mandarin never a Cantonese one. */
+function localVoices(lang) {
   if (!synth || !lang) return [];
   load();
   const b = base(lang); if (!b) return [];
   const want = String(lang).includes('-') || String(lang).includes('_') ? String(lang).replace('_', '-').toLowerCase() : (SPEECH[b] || b).toLowerCase();
   const all = voices.filter((v) => speaks(v, b));
   return [...all.filter((v) => tag(v) === want), ...all.filter((v) => tag(v) !== want)];
+}
+
+// The learner's choice of voice per language: {es: {a: <voice id>, b: <voice id>}}, a = the voice, b = the second
+// speaker of a conversation. Kept on this device only. Read each time it is needed, so a choice made in Settings
+// is used by the very next utterance. If the browser's storage will not take it, the choice lasts for this page.
+const PREF_KEY = 'sect.voices';
+const idOf = (v) => String((v && (v.voiceURI || v.name)) || '');
+let unsaved = null;       // a choice the storage refused: used until one is saved
+function prefs() {
+  if (unsaved) return unsaved;
+  try {
+    const p = JSON.parse(localStorage.getItem(PREF_KEY) || 'null');
+    if (p && typeof p === 'object' && !Array.isArray(p)) return p;
+  } catch (_) { /* storage blocked, or not what this app wrote */ }
+  return {};
+}
+
+/** The local voices for a language in the order they are used: the learner's choice first and their choice
+ *  for a second speaker second, then the rest in the default order. A choice is looked for among the local
+ *  voices of that language only, so one that has been removed (or was never one of them) changes nothing. */
+export function voicesFor(lang) {
+  const all = localVoices(lang);
+  if (all.length < 2) return all;
+  const mine = prefs()[base(lang)];
+  const find = (id) => (typeof id === 'string' && id ? all.find((v) => idOf(v) === id) : null) || null;
+  const first = find(mine && mine.a) || all[0];
+  const rest = all.filter((v) => v !== first);
+  const picked = find(mine && mine.b);
+  const second = picked && picked !== first ? picked : rest[0];
+  return [first, second, ...rest.filter((v) => v !== second)];
 }
 /** The local voice used for a language, or null. */
 export function voiceFor(lang) { return voicesFor(lang)[0] || null; }
@@ -77,11 +112,46 @@ export function speak(text, lang, { rate = 0.9 } = {}) {
   return true;
 }
 
+/** What Settings shows for a language: its local voices ({id, name, lang}, default order) and the ids of the
+ *  two in use (``first``: the voice; ``second``: the second speaker of a conversation, '' with one voice). */
+export function voiceChoices(lang) {
+  const use = voicesFor(lang);
+  return { all: localVoices(lang).map((v) => ({ id: idOf(v), name: String(v.name || ''), lang: String(v.lang || '').replace('_', '-') })),
+    first: use[0] ? idOf(use[0]) : '', second: use[1] ? idOf(use[1]) : '' };
+}
+
+/** Keep the learner's choice for a language. ``slot``: 'a' (the voice) or 'b' (the second speaker). Only a
+ *  local voice of that language can be chosen: anything else is refused (false) and nothing is kept. */
+export function chooseVoice(lang, slot, id) {
+  const b = base(lang);
+  if (!b || (slot !== 'a' && slot !== 'b') || !localVoices(lang).some((v) => idOf(v) === id)) return false;
+  const all = prefs(); const mine = all[b] && typeof all[b] === 'object' ? all[b] : {};
+  const next = { ...all, [b]: { ...mine, [slot]: String(id) } };
+  try { localStorage.setItem(PREF_KEY, JSON.stringify(next)); unsaved = null; } catch (_) { unsaved = next; }
+  return true;
+}
+
+// A sentence to hear a voice by: a greeting and "this is my voice", in each language.
+const SAMPLE = { es: 'Hola. Esta es mi voz.', fr: 'Bonjour. Voici ma voix.', zh: '你好。这是我的声音。', ja: 'こんにちは。これが私の声です。',
+  ko: '안녕하세요. 이것이 제 목소리입니다.', en: 'Hello. This is my voice.', pt: 'Olá. Esta é a minha voz.', it: 'Ciao. Questa è la mia voce.', de: 'Hallo. Das ist meine Stimme.' };
+
+/** Speak a short sample in a language with the voice in use (``second``: the second speaker's voice).
+ *  False (and silence) when there is no such local voice or no sample for the language. */
+export function sample(lang, second = false) {
+  try {
+    const u = utter(SAMPLE[base(lang)], voicesFor(lang)[second ? 1 : 0]); if (!u) return false;
+    synth.cancel();
+    synth.speak(u);
+  } catch (_) { return false; }
+  return true;
+}
+
 /** Stop whatever is being spoken. */
 export function hush() { try { if (synth) synth.cancel(); } catch (_) { /* nothing to stop */ } }
 
 /** The voice and pitch for each speaker of a conversation ({A: {voice, pitch}, ...}): two speakers get two
- *  different local voices when the language has two; with one voice the pitch is shifted instead. */
+ *  different local voices when the language has two (the learner's two choices, if they made any); with one
+ *  voice the pitch is shifted instead. */
 export function cast(lang, speakers) {
   const vs = voicesFor(lang); const out = {};
   const PITCH = [0.9, 1.15, 1.0];

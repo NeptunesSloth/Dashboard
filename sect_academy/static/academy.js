@@ -6,7 +6,7 @@ import { ICON, MARK, ring, week, stillLife, neptune } from '/art.js';
 import { renderRead, wordTokens, lookupWord, closeLookup } from '/reader.js';
 import { figure, label as pinLabel, introHtml as pictureIntro, labelAll, dragExercise, tapExercise } from '/pictures.js';
 import { writeExercise } from '/handwriting.js';
-import { hasSpeech, voiceFor, speak as say, noVoiceOnce, voiceNote, onVoices, voicesKnown, spokenLangs, hush, WINDOWS_HINT } from '/voices.js';
+import { hasSpeech, voiceFor, speak as say, noVoiceOnce, voiceNote, onVoices, voicesKnown, spokenLangs, hush, WINDOWS_HINT, voiceChoices, chooseVoice, sample as hearVoice } from '/voices.js';
 import { listenExercise, noVoiceHtml } from '/listening.js';
 import { renderPlay, PLAY_ICON } from '/games.js';
 
@@ -104,20 +104,45 @@ function tellNoVoice(lang) {
   if (!audioOn() || !lang) return;
   const note = noVoiceOnce(lang); if (note) toast(note, 14000);
 }
-// Settings: the voice each enrolled language will be spoken with (or that none is installed).
+// Settings: the voice each enrolled language is spoken with, chosen from the voices on this device (voices.js keeps
+// the choice and only ever lists local ones); with two or more, also the second speaker of a conversation. "Hear it"
+// speaks a sample. A language with no local voice says so, with the steps to add one.
 function voiceRows() {
   if (!hasSpeech()) return `<span>${esc(voiceNote(''))}</span>`;
-  const seen = new Set(); const rows = []; let missing = false;
+  const seen = new Set(); const rows = []; let missing = false; let two = false;
+  const hear = (b, name, second) => `<button type="button" class="btn" data-hear="${esc(b)}" data-second="${second ? '1' : '0'}" aria-label="Hear it: the ${esc(name)} ${second ? 'second ' : ''}voice">Hear it</button>`;
+  const pick = (b, name, slot, list, chosen) => `<label class="vp-f"><span>${slot === 'a' ? 'Voice' : 'Second speaker'}</span>
+    <select class="in" data-voice="${esc(b)}" data-slot="${slot}" aria-label="${esc(name)}: ${slot === 'a' ? 'voice' : 'second speaker’s voice'}">${list.map((v) => `<option value="${esc(v.id)}" ${v.id === chosen ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select></label>`;
   for (const c of (OV && OV.courses) || []) {
     const b = String(c.lang || '').split('-')[0];
     if (!c.enrolled || c.kind !== 'language' || !b || seen.has(b)) continue;
-    seen.add(b); const v = voiceFor(c.lang); const known = voicesKnown();
-    if (!v && known) missing = true;
-    rows.push(`<li><b>${esc(c.language || b)}</b>: ${v ? `${esc(v.name)} <span class="dim">(${esc(String(v.lang).replace('_', '-'))}, on this device)</span>` : (known ? '<span class="novoice">none installed</span>' : '<span class="dim">checking…</span>')}</li>`);
+    seen.add(b); const ch = voiceChoices(c.lang); const known = voicesKnown(); const name = c.language || b;
+    if (!ch.all.length) {
+      if (known) missing = true;
+      rows.push(`<li><b>${esc(name)}</b><span>${known ? '<span class="novoice">none installed</span>' : '<span class="dim">checking…</span>'}</span></li>`);
+    } else if (ch.all.length === 1) {
+      rows.push(`<li><b>${esc(name)}</b><span class="vp-one">${esc(ch.all[0].name)} <span class="dim">(${esc(ch.all[0].lang)}, on this device)</span></span>${hear(b, name, false)}</li>`);
+    } else {
+      two = true;
+      rows.push(`<li><b>${esc(name)}</b><div class="vp">${pick(b, name, 'a', ch.all, ch.first)}${hear(b, name, false)}</div>
+        <div class="vp">${pick(b, name, 'b', ch.all.filter((v) => v.id !== ch.first), ch.second)}${hear(b, name, true)}</div></li>`);
+    }
   }
-  return `<span>Only voices installed on this device are used, so nothing you study is sent anywhere. A language with no voice is read and typed instead of spoken.</span>
+  return `<span>Only voices installed on this device are used, so nothing you study is sent anywhere. A language with no voice is read and typed instead of spoken.${rows.length ? ' Your choice is kept on this device.' : ''}</span>
     ${rows.length ? `<ul class="voices">${rows.join('')}</ul>` : '<span>Enrol in a language to see its voice here.</span>'}
+    ${two ? '<span>The second speaker is the other voice in a conversation you listen to.</span>' : ''}
     ${missing ? `<span>Adding one: ${esc(WINDOWS_HINT.replace('On Windows: ', 'on Windows, '))} Then restart the browser.</span>` : ''}`;
+}
+// Draw the Voices row of Settings (again when the device's voices arrive, or a choice changes what can be chosen).
+function drawVoices(focus) {
+  const el = document.getElementById('voices-row'); if (!el) return;
+  el.innerHTML = voiceRows();
+  el.querySelectorAll('select[data-voice]').forEach((sel) => { sel.onchange = () => {
+    if (!chooseVoice(sel.dataset.voice, sel.dataset.slot, sel.value)) toast('That voice is no longer on this device.');
+    drawVoices(`select[data-voice="${sel.dataset.voice}"][data-slot="${sel.dataset.slot}"]`);
+  }; });
+  el.querySelectorAll('[data-hear]').forEach((b) => { b.onclick = () => { if (!hearVoice(b.dataset.hear, b.dataset.second === '1')) toast('That voice could not be played.'); }; });
+  const back = focus && el.querySelector(focus); if (back) back.focus();
 }
 // The languages this device can speak (es, ja, ...), once its voices are known; before that, null ("not said").
 // The server needs it: a listening conversation is only issued for a language with a local voice.
@@ -125,7 +150,7 @@ const LANG_STEMS = ['es', 'fr', 'zh', 'ja', 'ko'];
 const heardLangs = () => (hasSpeech() ? (voicesKnown() ? spokenLangs(LANG_STEMS) : null) : []);
 const takesListening = () => !!OV && (OV.courses || []).some((c) => c.addon === 'listen' && c.enrolled);
 onVoices(() => {
-  const el = document.getElementById('voices-row'); if (el) el.innerHTML = voiceRows();
+  drawVoices();
   // the voices arrived after the page was drawn: the listening counts on Home and in the Library depend on them
   if (takesListening() && !document.body.classList.contains('in-session') && ['/', '/library'].includes(location.pathname)) go(location.pathname + location.search, false);
 });
@@ -914,6 +939,7 @@ function runSession(s) {
     listenExercise(ex, { view, shell, api, toast, next, audioOn, questionHtml, bindQuestion, session: s.session,
       setKeys: (fn) => { keyHandler = fn; },
       tally: (ok) => { st.first += 1; st.correct += ok ? 1 : 0; st.done += 1; },
+      accents: (lang) => ACCENTS[String(lang || '').slice(0, 2)] || [],
       words: (text, lang) => wordTokens(readCtx, text, String(lang).slice(0, 2)),
       lookup: (word, lang, sentence, around, el) => lookupWord(readCtx, word, String(lang).slice(0, 2), sentence, around, el),
       closeLookup });
@@ -1036,7 +1062,7 @@ const wide = (s) => { let n = 0; for (const ch of String(s)) n += /[\u1100-\u11f
 function clearOfSheet(foot) {
   const ex = foot.closest('.ex') || view;
   const box = (sel) => [...ex.querySelectorAll(sel)].map((m) => m.getBoundingClientRect());
-  const marked = box('.opt.right, .opt.wrong, .typed input, .built, .pic, .hw-pad, .chat');      // the answer given, and the right one
+  const marked = box('.opt.right, .opt.wrong, .typed input, .ls-gapline, .built, .pic, .hw-pad, .chat');      // the answer given, and the right one
   if (!marked.length) return;
   const all = [...marked, ...box('.opt')];                                                         // and, where there is room, every choice
   const top = window.innerHeight - foot.offsetHeight + (parseFloat(getComputedStyle(foot).borderTopWidth) || 0);      // where the sheet's edge comes to rest
@@ -1543,7 +1569,7 @@ async function renderProgress() {
         <select class="in" id="set-ret">${[0.85, 0.9, 0.93].map((r) => `<option value="${r}" ${Math.abs(set.retention - r) < 0.005 ? 'selected' : ''}>${Math.round(r * 100)}%</option>`).join('')}</select></div>
       <div class="setting"><div class="grow"><b>Spoken audio</b><span>${hasSpeech() ? 'Words and sentences are read aloud, and some exercises are by ear.' : 'This browser cannot speak aloud, so listening exercises become typing ones.'}</span></div>
         <input type="checkbox" id="set-audio" ${set.audio ? 'checked' : ''}></div>
-      <div class="setting"><div class="grow"><b>Voices</b><div id="voices-row" class="voices-row">${voiceRows()}</div></div></div>
+      <div class="setting"><div class="grow"><b>Voices</b><div id="voices-row" class="voices-row"></div></div></div>
       <div class="setting"><div class="grow"><b>Handwriting</b><span>Known characters are sometimes asked written, stroke by stroke, on a writing pad. Turn it off if you only type.</span></div>
         <input type="checkbox" id="set-hand" ${set.handwriting !== false ? 'checked' : ''}></div>
       <div class="setting"><div class="grow"><b>Look</b><span>Clay by day, Neptune by night. Auto follows this device's light or dark setting. Your choice is remembered on this device only.</span></div>
@@ -1555,6 +1581,7 @@ async function renderProgress() {
     </section>
     <p class="dim small foot-note">Everything runs on this device: no account, no internet, nothing sent anywhere.</p>`;
   const save = async (patch) => { const r = await api('/api/settings', patch, 'PUT'); if (r.ok === false) toast(r.error); else { Object.assign(OV.settings, r); toast('Saved.'); } };
+  drawVoices();
   api('/api/mistakes').then((m) => {
     const el = $('#mistakes-panel'); if (!el || m.ok === false || !m.count) return;
     el.hidden = false;

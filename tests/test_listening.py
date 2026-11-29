@@ -1,7 +1,8 @@
 """Listen-first conversations (the Listening add-on): the ``listening`` item type in the validator, the content
 checker on the five real packs, the visit (draw, grading, the transcript cap, first answers only), the
 known-word gate, the hold on a unit, voices (no voice: nothing issued, the reading version leaves the card
-alone), and the routes. Uses the real Spanish and Japanese packs."""
+alone), the follow-ups (fill the gaps: what is blanked, how it is graded, that it is practice only; the whole
+line), the say-it step (nothing listens, nothing is posted) and the routes. Uses the real packs."""
 import copy
 import importlib.util
 import random
@@ -427,6 +428,288 @@ def test_dictation_takes_the_script_or_its_romanisation():
 
 
 # ---------------------------------------------------------------------------
+# fill the gaps: what is blanked, what the page gets, how it is graded, that nothing is scheduled
+# ---------------------------------------------------------------------------
+LISTEN_PACKS = (("spanish", "es"), ("french", "fr"), ("mandarin", "zh"), ("japanese", "ja"), ("korean", "ko"))
+
+
+def _lines(pack_id: str):
+    for u in packs.get(pack_id)["units"]:
+        for it in u["items"]:
+            for i, ln in enumerate(it["lines"]):
+                yield it, i, ln
+
+
+def _apart(course: str, units: int, wrong: int, listen: str | None = None):
+    """A conversation answered (the first ``wrong`` questions wrongly), opened, and "couldn't pick the words apart"."""
+    engine.enroll(course)
+    engine.enroll(listen or f"{course}-listen")
+    _meet(f"{course}-a1", units)
+    s, ex = _conversation(listen or f"{course}-listen")
+    _play(s, ex, wrong=wrong)
+    listening.reveal(s["session"], ex["item"])
+    return s["session"], ex["item"], listening.hard(s["session"], ex["item"], "apart")
+
+
+def test_a_line_is_cut_into_the_same_words_the_course_counts():
+    """``pieces`` is the cut the gaps are made on: it joins back to the line, and its words are the words
+    of the coverage count (names left out), in every line of every pack."""
+    for name, code in LISTEN_PACKS:
+        h = listening.LANGS[code]
+        for it, _i, ln in _lines(f"{name}-listen"):
+            who = listening.names(it)
+            ps = h.pieces(ln["l2"], who)
+            assert "".join(p for p, _ask in ps) == ln["l2"], (it["id"], ln["l2"])
+            asked = [p for p, ask in ps if ask]
+            words = list(h.words(ln["l2"], who))
+            if code in ("es", "fr"):                                 # the l' of l'addition is a word to count, never one to ask for
+                assert [p.lower() for p in asked] == [w for w in words if not w.endswith(("'", "’"))], (it["id"], ln["l2"])
+            elif code == "ja":                                       # たなかさん counts as さん; it is never asked for
+                assert all(p in words for p in asked) and not any(n in p for p in asked for n in who), (it["id"], ln["l2"])
+            else:
+                assert asked == words, (it["id"], ln["l2"])
+
+
+def test_one_to_three_words_are_blanked_never_a_name_and_the_line_keeps_its_frame():
+    for name, code in LISTEN_PACKS:
+        h = listening.LANGS[code]
+        common = listening._common(f"{name}-listen", code, id(packs.load_all()))
+        gapped = 0
+        for it, i, ln in _lines(f"{name}-listen"):
+            who = listening.names(it)
+            ps = h.pieces(ln["l2"], who)
+            words = [k for k, (_p, ask) in enumerate(ps) if ask]
+            idx, _carried = listening.gap_words(it, i)
+            if not words:                                            # a line that is only a name ("Teresa Molina.") has no gap
+                assert idx == []
+                continue
+            gapped += 1
+            assert 1 <= len(idx) <= listening.GAPS_MAX and set(idx) <= set(words), (it["id"], i)
+            assert len(idx) <= (1 if len(words) <= 4 else 2 if len(words) <= 8 else 3), (it["id"], i, ln["l2"])
+            blanked = [ps[k][0] for k in idx]
+            assert not any(n and n in b for b in blanked for n in who), (it["id"], blanked)      # never a speaker's name
+            if code in ("es", "fr"):                                 # nor any other name: a capital in mid-sentence
+                start = {0} | {k + 1 for k, (p, _a) in enumerate(ps) if any(c in h._STARTS for c in p)}
+                assert all(k in start or not ps[k][0][:1].isupper() for k in idx), (it["id"], blanked)
+            # the page gets the text around the gaps; with the words put back it is the line again
+            view = listening._gap_view(it, i, idx)
+            assert view["n"] == len(idx) and len(view["text"]) == len(idx) + 1
+            assert "".join(c + (b if k < len(blanked) else "") for k, (c, b) in enumerate(zip(view["text"], [*blanked, ""]))) == ln["l2"]
+            # a word that is said twice in the line is left alone while there is another to ask for
+            keys = [ps[k][0].lower() for k in words]
+            once = [k for k in words if keys.count(ps[k][0].lower()) == 1]
+            if once:
+                assert set(idx) <= set(once), (it["id"], i, blanked)
+            # content words before the course's function words (de, です, 的)
+            if any(ps[k][0].lower() not in common for k in (once or words)):
+                assert all(ps[k][0].lower() not in common for k in idx), (it["id"], i, blanked)
+        assert gapped > 200, name
+
+
+def test_the_blanked_words_are_the_ones_that_carry_the_missed_answer():
+    it = packs.item_index()["es-ls-01-a"]
+    h = listening.LANGS["es"]
+    line = next(i for i, ln in enumerate(it["lines"]) if ln["l2"] == "No, soy de Inglaterra. Mi madre es española.")
+    pieces = [p for p, _ask in h.pieces(it["lines"][line]["l2"], listening.names(it))]
+    said = lambda idx: [pieces[k] for k in idx]                       # noqa: E731
+    # the reason quotes what was said: those words are asked for, the names (Inglaterra) never
+    idx, carried = listening.gap_words(it, line, ["Marta says 'mi madre es española'."])
+    assert said(idx) == ["madre", "española"] and carried
+    idx, carried = listening.gap_words(it, line, ["'No, soy de Inglaterra': she is from England."])
+    assert "soy" in said(idx) and "Inglaterra" not in said(idx) and carried
+    # with no reason to go by: the longer content words
+    idx, carried = listening.gap_words(it, line)
+    assert said(idx) == ["madre", "española"] and not carried
+    # Chinese: whole words as the reader's segmenter cuts them, the speakers' names left whole and unasked
+    zh = packs.item_index()["zh-ls-01-a"]
+    line = next(i for i, ln in enumerate(zh["lines"]) if ln["l2"] == "我是英国人。你呢？")
+    idx, carried = listening.gap_words(zh, line, ["She says 我是英国人."])
+    view = listening._gap_view(zh, line, idx)
+    assert view["text"] == ["我是", "。你呢？"] and carried and listening.gap_answers(zh, line, idx) == [["英国人", "yīngguórén"]]
+    assert all("李华" not in (p if ask else "") for p, ask in listening.LANGS["zh"].pieces("你好，李华！我叫安娜。", ("李华", "安娜")))
+    # the lines chosen: the ones whose words answer what was missed, at most two, in the order they are said
+    wrong = [n for n, q in enumerate(it["questions"]) if q["q"] == "Where is Pablo from?"]
+    plans = listening.gap_lines(it, it["questions"][wrong[0]]["lines"], wrong)
+    assert [i for i, _idx in plans] == it["questions"][wrong[0]]["lines"][:2] and len(plans) <= 2
+
+
+def test_every_cjk_word_of_a_conversation_has_its_romanisation_from_the_line():
+    """A gap in Chinese, Japanese or Korean can always be answered in romanisation: every word of every line
+    lines up with the line's own ``rom`` (pinyin with its tones as the line writes them, sandhi included)."""
+    for name, code in LISTEN_PACKS[2:]:
+        h = listening.LANGS[code]
+        for it, i, ln in _lines(f"{name}-listen"):
+            ps = h.pieces(ln["l2"], listening.names(it))
+            roms = listening._piece_roms(ln, code, ps)
+            assert all(roms.get(k) for k, (_p, ask) in enumerate(ps) if ask), (it["id"], i, ln["l2"], ln["rom"])
+            flat = lambda t: re.sub(r"[^a-zà-ɏ]", "", t.lower())      # noqa: E731
+            assert "".join(flat(roms[k]) for k in sorted(roms)) == flat(ln["rom"]), (it["id"], i)
+    ln = {"l2": "女儿在西安，他们长大了。", "rom": "Nǚ'ér zài Xī'ān, tāmen zhǎngdà le."}
+    roms = listening._piece_roms(ln, "zh", listening.LANGS["zh"].pieces(ln["l2"]))
+    assert [roms[k] for k in sorted(roms)] == ["nǚér", "zài", "xīān", "tāmen", "zhǎngdà", "le"]
+    assert listening._piece_roms({"l2": "你好。", "rom": "Zàijiàn."}, "zh", listening.LANGS["zh"].pieces("你好。")) == {}
+
+
+def test_every_accepted_form_of_a_gap_is_graded_right():
+    for name, code in LISTEN_PACKS:
+        for it, i, _ln in _lines(f"{name}-listen"):
+            idx, _carried = listening.gap_words(it, i)
+            for forms in listening.gap_answers(it, i, idx):
+                assert len(forms) >= (2 if code in ("zh", "ja", "ko") else 1), (it["id"], i, forms)
+                assert all(engine.check_typed(f, forms)["correct"] for f in forms), (it["id"], i, forms)
+
+
+def test_fill_the_gaps_is_offered_for_the_missed_lines_and_never_shows_the_words():
+    sid, iid, r = _apart("spanish", 4, wrong=5)
+    it = packs.item_index()[iid]
+    assert r["follow"] == "dictation" and 1 <= len(r["dictation"]) <= 2          # the whole-line dictation is still there
+    assert [g["line"] for g in r["gaps"]] == [2, 3]
+    assert r["gaps"][0] == {"line": 2, "who": "A", "name": "Marta", "n": 2, "text": ["Mucho ", ", Pablo. ¿De dónde ", "?"], "roman": False}
+    assert r["gaps"][1]["text"] == ["", " de Sevilla. ¿Y tú, Marta? ¿", " de aquí?"]
+    issued = state.get()["sessions"][sid]["listen"][iid]["gaps"]
+    for g in r["gaps"]:
+        assert set(g) == {"line", "who", "name", "n", "text", "roman"}             # no l2, no rom, no English
+        ln = it["lines"][g["line"]]
+        answers = [f[0].lower() for f in listening.gap_answers(it, g["line"], issued[str(g["line"])])]
+        shown = [p.lower() for chunk in g["text"] for p, ask in listening.LANGS["es"].pieces(chunk, listening.names(it)) if ask]
+        assert len(answers) == g["n"] and not any(a in shown for a in answers) and ln["l2"] not in str(r)
+    # nothing wrong at all: the lines come from the whole conversation
+    state.reset_for_tests()
+    sid, iid, r = _apart("spanish", 4, wrong=0)
+    assert 1 <= len(r["gaps"]) <= 2 and all(1 <= g["n"] <= 3 for g in r["gaps"])
+    # Japanese: the kanji spelling is cut at the same words; neither line spells the missing ones, and no rōmaji is sent
+    state.reset_for_tests()
+    sid, iid, r = _apart("japanese", 10, wrong=5)
+    it = packs.item_index()[iid]
+    for g in r["gaps"]:
+        ln = it["lines"][g["line"]]
+        assert g["roman"] and "rom" not in g and ln["rom"] not in str(g)
+        answers = listening.gap_answers(it, g["line"], state.get()["sessions"][sid]["listen"][iid]["gaps"][str(g["line"])])
+        for texts in (g["text"], g.get("text_k") or []):
+            assert len(texts) in (0, g["n"] + 1)
+            assert not any(a[0] in " ".join(texts).split() for a in answers), (g, answers)
+
+
+def test_fill_the_gaps_is_graded_like_typing_with_accents_pointed_out():
+    sid, iid, r = _apart("spanish", 4, wrong=5)
+    it = packs.item_index()[iid]
+    assert listening.gapfill(sid, iid, 2, ["gusto", "eres"]) == {
+        "ok": True, "correct": True, "gaps": [{"correct": True, "flag": None, "expected": "gusto"}, {"correct": True, "flag": None, "expected": "eres"}],
+        "who": "A", "name": "Marta", "l2": it["lines"][2]["l2"], "rom": "", "l1": it["lines"][2]["l1"]}
+    res = listening.gapfill(sid, iid, 2, ["  GUSTO. ", "eras"])       # capitals, spaces and punctuation aside; the other is a different word
+    assert not res["correct"] and [g["correct"] for g in res["gaps"]] == [True, False] and res["gaps"][1]["expected"] == "eres"
+    res = listening.gapfill(sid, iid, 3, ["soy", "Eres"])             # the words open a sentence in the line: case never counts
+    assert res["correct"] and [g["expected"] for g in res["gaps"]] == ["Soy", "Eres"]
+    assert not listening.gapfill(sid, iid, 3, ["", "eres"])["correct"]                  # a gap left empty is wrong
+    # a missing accent is accepted and flagged (on a word long enough that the accent is not the word)
+    line = next(i for i, ln in enumerate(it["lines"]) if "española" in ln["l2"])
+    idx = [k for k, (p, _a) in enumerate(listening.LANGS["es"].pieces(it["lines"][line]["l2"], listening.names(it))) if p in ("madre", "española")]
+    state.get()["sessions"][sid]["listen"][iid]["gaps"][str(line)] = idx
+    res = listening.gapfill(sid, iid, line, ["madre", "espanola"])
+    assert res["correct"] and [g["flag"] for g in res["gaps"]] == [None, "accent"] and res["gaps"][1]["expected"] == "española"
+    # one slip in a longer word is forgiven and flagged, as in the whole-line dictation; a short word must be right
+    res = listening.gapfill(sid, iid, line, ["madrr", "español"])
+    assert not res["correct"] and [(g["correct"], g["flag"]) for g in res["gaps"]] == [(False, None), (True, "typo")]
+    assert [g["correct"] for g in listening.gapfill(sid, iid, line, ["padre", "inglesa"])["gaps"]] == [False, False]
+    # what cannot be asked: a line with no gaps issued, the wrong number of answers, anything before the transcript
+    assert listening.gapfill(sid, iid, 0, ["hola"])["ok"] is False
+    assert listening.gapfill(sid, iid, 2, ["gusto"])["error"] == "one answer for each gap"
+    assert listening.gapfill(sid, iid, 2, "gusto eres")["ok"] is False
+    assert listening.gapfill(sid, iid, True, ["x"])["ok"] is False and listening.gapfill("nope", iid, 2, ["a", "b"])["ok"] is False
+    state.reset_for_tests()
+    _spanish()
+    s, ex = _conversation()
+    _play(s, ex, wrong=2)
+    assert listening.gapfill(s["session"], ex["item"], 2, ["gusto", "eres"])["ok"] is False      # not opened, nothing issued
+
+
+def test_fill_the_gaps_takes_the_script_or_its_romanisation():
+    # Japanese: kana, the kanji spelling, rōmaji as the line writes it or kana as written; spacing never matters
+    sid, iid, r = _apart("japanese", 10, wrong=5)
+    it = packs.item_index()[iid]
+    L = state.get()["sessions"][sid]["listen"][iid]
+    for g in r["gaps"]:
+        forms = listening.gap_answers(it, g["line"], L["gaps"][str(g["line"])])
+        assert all(len(f) >= 2 for f in forms)
+        for pick in (0, -1):
+            res = listening.gapfill(sid, iid, g["line"], [f[pick] for f in forms])
+            assert res["correct"] and res["rom"] == it["lines"][g["line"]]["rom"], (forms, res)
+        assert listening.gapfill(sid, iid, g["line"], [" ".join(f[-1]).upper() for f in forms])["correct"]      # "k a i s h a i n"
+        assert not listening.gapfill(sid, iid, g["line"], ["neko"] * g["n"])["correct"]
+        assert all(x["rom"] for x in res["gaps"])                    # the verdict can show how each word is read
+    # Korean: hangul or Revised Romanization
+    state.reset_for_tests()
+    sid, iid, r = _apart("korean", 7, wrong=5)
+    it = packs.item_index()[iid]
+    L = state.get()["sessions"][sid]["listen"][iid]
+    assert r["gaps"], r
+    for g in r["gaps"]:
+        forms = listening.gap_answers(it, g["line"], L["gaps"][str(g["line"])])
+        assert listening.gapfill(sid, iid, g["line"], [f[0] for f in forms])["correct"]
+        assert listening.gapfill(sid, iid, g["line"], [f[1] for f in forms])["correct"]
+    # Mandarin: characters, pinyin with tone marks or tone numbers; a syllable with no tone is wrong, and flagged
+    zh = packs.item_index()["zh-ls-01-a"]
+    line = next(i for i, ln in enumerate(zh["lines"]) if ln["l2"] == "我是英国人。你呢？")
+    idx, _carried = listening.gap_words(zh, line, ["She says 我是英国人."])
+    forms = listening.gap_answers(zh, line, idx)[0]
+    assert forms == ["英国人", "yīngguórén"]
+    for given, want in (("英国人", (True, None)), ("yīngguórén", (True, None)), ("ying1 guo2 ren2", (True, None)), ("Yīngguó rén", (True, None)),
+                        ("yingguoren", (True, "tone")), ("ying4guo2ren2", (False, None)), ("美国人", (False, None))):
+        res = engine.check_typed(given, forms)
+        assert (res["correct"], res["flag"]) == want, given
+    assert engine.check_typed("shi", ["是", "shì"])["flag"] == "no_tone" and not engine.check_typed("shi", ["是", "shì"])["correct"]
+
+
+def test_the_follow_ups_are_practice_and_never_touch_the_card():
+    """Fill the gaps and the whole-line dictation read the conversation; nothing is scheduled, counted or logged."""
+    sid, iid, r = _apart("spanish", 4, wrong=2)
+    st = state.get()
+    keep = ("cards", "days", "mistakes", "listen", "streak", "extra_new", "games", "words")
+    before = copy.deepcopy({k: st[k] for k in keep})
+    rec = copy.deepcopy(st["sessions"][sid])
+    card = dict(st["cards"][iid])
+    for g in r["gaps"]:
+        assert listening.gapfill(sid, iid, g["line"], ["x"] * g["n"])["ok"]
+        forms = listening.gap_answers(packs.item_index()[iid], g["line"], st["sessions"][sid]["listen"][iid]["gaps"][str(g["line"])])
+        assert listening.gapfill(sid, iid, g["line"], [f[0] for f in forms])["correct"]
+    for d in r["dictation"]:
+        listening.dictation(sid, iid, d["line"], "no sé")
+    assert {k: st[k] for k in keep} == before and st["cards"][iid] == card and st["sessions"][sid] == rec
+    assert iid not in st["mistakes"] and st["listen"]["hard"] == {"apart": 1}
+    # asking again changes nothing either: the same lines, the same gaps
+    assert listening.hard(sid, iid, "apart")["gaps"] == r["gaps"] and st["sessions"][sid] == rec
+    # the reading version (the card was never made) stays unmade
+    state.reset_for_tests()
+    _spanish()
+    s = engine.build_special("read", "spanish-listen", now=T0)
+    ex = s["exercises"][0]
+    _play(s, ex, wrong=1)
+    listening.reveal(s["session"], ex["item"])
+    r = listening.hard(s["session"], ex["item"], "apart")
+    assert listening.gapfill(s["session"], ex["item"], r["gaps"][0]["line"], ["x"] * r["gaps"][0]["n"])["ok"]
+    assert ex["item"] not in state.get()["cards"]
+
+
+def test_the_say_it_step_posts_nothing_and_nothing_ever_listens():
+    """Saying the lines aloud is practice only: the step makes no request at all (so nothing can be graded,
+    scheduled or counted), and no file of the app reaches for a microphone or speech recognition."""
+    static = ROOT / "sect_academy" / "static"
+    js = (static / "listening.js").read_text(encoding="utf-8")
+    step = js[js.index("function sayAlong()"):js.index("/* ---------- 7: what made it hard")]
+    assert "api(" not in step and "fetch(" not in step and "ctx.tally" not in step and "ctx.next" not in step
+    assert "speakLine(" in step and "cast(lang, ex.speakers)" in step            # the player's cast of voices, line by line
+    assert "gapFor(" in step and "Say it with them" in js and "canPlay()" in js   # a silence measured from the line; only with a voice
+    for word in ("Replay this line", "Slower", "Pause", "Continue", "Stop and go back to the text"):
+        assert word in step, word
+    for path in sorted(static.glob("*.js")) + sorted(static.glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        for word in ("SpeechRecognition", "getUserMedia", "mediaDevices", "MediaRecorder", "AudioWorklet"):
+            assert word not in text, f"{path.name} uses {word}: nothing in the app listens"
+    # the state has no place for it: the listening record is what it was
+    assert set(state.blank()["listen"]) == {"last", "slow", "hard"} and listening.sanitize({"said": 4}) == {"last": {}, "slow": {}, "hard": {}}
+
+
+# ---------------------------------------------------------------------------
 # voices: none on the device, and the reading version
 # ---------------------------------------------------------------------------
 def test_no_voice_for_the_language_means_nothing_is_issued_as_listening():
@@ -535,6 +818,20 @@ def test_the_routes_play_a_conversation_end_to_end():
     assert rev["lines"] and not rev["early"]
     assert client.post("/api/listen/hard", json={**body, "what": "thread"}).json()["follow"] == "pauses"
     assert client.post("/api/listen/dictation", json={**body, "n": 0, "answer": rev["lines"][0]["l2"]}).json()["correct"]
+    # fill the gaps: issued by "couldn't pick the words apart", graded word by word, the line given back with the verdict
+    assert client.post("/api/listen/gaps", json={**body, "n": 0, "answer": ["x"]}).status_code == 400      # none issued yet
+    apart = client.post("/api/listen/hard", json={**body, "what": "apart"}).json()
+    assert apart["follow"] == "dictation" and apart["dictation"] and apart["gaps"]
+    g = apart["gaps"][0]
+    full = rev["lines"][g["line"]]["l2"]
+    assert full not in str(apart) and len(g["text"]) == g["n"] + 1
+    r = client.post("/api/listen/gaps", json={**body, "n": g["line"], "answer": ["zzz"] * g["n"]})
+    assert r.status_code == 200 and not r.json()["correct"] and r.json()["l2"] == full and len(r.json()["gaps"]) == g["n"]
+    right = [x["expected"] for x in r.json()["gaps"]]
+    assert client.post("/api/listen/gaps", json={**body, "n": g["line"], "answer": right}).json()["correct"]
+    assert client.post("/api/listen/gaps", json={**body, "n": g["line"], "answer": right[:-1]}).status_code == 400
+    assert client.post("/api/listen/gaps", json={**body, "n": g["line"], "answer": " ".join(right)}).status_code == 400
+    assert client.post("/api/listen/gaps", json={**body, "n": 99, "answer": right}).status_code == 400
     assert client.post("/api/listen/answer", json={**body, "item": "nope", "n": 0}).status_code == 400
     assert client.post("/api/session", json={"course": "spanish-listen", "voices": ["ja"]}).json()["exercises"] == [] or \
         not any(e["mode"] == "listening" for e in client.post("/api/session", json={"course": "spanish-listen", "voices": ["ja"]}).json()["exercises"])

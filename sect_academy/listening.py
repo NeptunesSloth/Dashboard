@@ -1049,14 +1049,18 @@ def gapfill(sid: str, item_id: str, line: int, given) -> dict:
         if not isinstance(given, (list, tuple)) or len(given) != len(idx):
             return {"ok": False, "error": "one answer for each gap"}
         ln = it["lines"][line]
-        ps = LANGS[_lang_of(it)].pieces(str(ln["l2"]), names(it))
+        lang = _lang_of(it)
+        ps = LANGS[lang].pieces(str(ln["l2"]), names(it))
         pk = _kanji_pieces(ln, ps)
+        roms = _piece_roms(ln, lang, ps) if LANGS[lang].needs_rom else {}
         gaps = []
         for i, forms, typed in zip(idx, gap_answers(it, line, idx), given):
             res = engine.check_typed(typed if isinstance(typed, str) else "", forms)
             gap = {"correct": res["correct"], "flag": res["flag"], "expected": ps[i][0]}
             if pk and pk[i][0] != ps[i][0]:
                 gap["expected_k"] = pk[i][0]
+            if roms.get(i):
+                gap["rom"] = roms[i]
             gaps.append(gap)
         return {"ok": True, "correct": all(g["correct"] for g in gaps), "gaps": gaps, **_text_line(ln, l1=True)}
 

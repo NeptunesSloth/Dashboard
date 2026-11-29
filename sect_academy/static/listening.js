@@ -1,9 +1,12 @@
 // Listen-first conversations (the Listening add-on; server side: listening.py).
 // A conversation is heard before it is read: scene (and a guess at the words to come), first listen with
 // nothing on the page but a marker per speaker, the gist questions, a second listen with the detail
-// questions in view, the detail questions, then the transcript, "what made it hard?" and its follow-up.
+// questions in view, the detail questions, then the transcript, "what made it hard?" and its follow-up
+// (for "couldn't pick the words apart": a line with a few words blanked to fill in, then a whole line to type).
+// From the transcript the learner can also say it with them: a line, then a silence as long as the line.
 // The server issues the questions, grades each first answer and schedules the one card; this file only
 // plays and shows. Speech goes through voices.js (voices on this device only), one utterance per line.
+// Sound only ever goes out: nothing here listens to the learner, and saying a line aloud is never marked.
 // No voice for the language: the reading version (the text shown, the same questions, nothing scheduled).
 // Every string goes through esc() before innerHTML; numbers through num().
 
@@ -25,7 +28,8 @@ export function noVoiceHtml(lang, language) {
 
 /**
  * Run one conversation. ctx: {view, shell(html), api, toast, next(), tally(ok), audioOn(), questionHtml, bindQuestion,
- * setKeys(fn), session, practice, words(text, lang) -> tokens, lookup(word, lang, sentence, el), closeLookup()}.
+ * setKeys(fn), session, practice, words(text, lang) -> tokens, lookup(word, lang, sentence, el), closeLookup(),
+ * accents(lang) -> the accent keys offered under a box to type in}.
  */
 export function listenExercise(ex, ctx) {
   const { view, api } = ctx;
@@ -38,10 +42,11 @@ export function listenExercise(ex, ctx) {
     guess: new Set(), heard: null, stop: null, token: 0, tallied: false };
   ctx.setKeys(null);
   const show = (html) => { ctx.shell(html); window.scrollTo(0, 0); };      // each step starts at the top of the page
-  const leave = () => { st.token += 1; if (st.stop) st.stop(); hush(); ctx.closeLookup(); };
+  const leave = () => { st.token += 1; if (st.stop) st.stop(); if (st.quit) st.quit(); hush(); ctx.closeLookup(); };
   const head = (step) => `<p class="ask">${st.reading ? 'Reading version' : 'Listening'} · ${esc(step)}${st.reading ? ' <span class="tag">not counted as listening</span>' : ''}</p>`;
   const title = () => `<h2 class="ls-title">${esc(ex.title)}</h2>${ex.scene ? `<p class="ls-scene">${esc(ex.scene)}</p>` : ''}`;
   const rate = () => Math.max(0.5, num(ex.rate || 0.9) - 0.15 * st.slow);
+  const canPlay = () => !st.reading && !!voiceFor(lang) && ctx.audioOn();      // a voice on this device, and sound wanted
 
   /* ---------- the player: one utterance per line, a pause between turns, the speaker's marker lit ---------- */
   const markers = () => `<div class="ls-cast" aria-hidden="true">${(ex.speakers || []).map((w, i) => `<span class="ls-who" data-who="${esc(w)}"><b>${esc(w)}</b><small>Speaker ${num(i + 1)}</small></span>`).join('')}</div>`;
@@ -268,8 +273,12 @@ export function listenExercise(ex, ctx) {
     leave();
     if (st.opened) { st.opened = null; }                 // read again: the marks of every answer are wanted now
     if (!(await reveal())) return;
-    const r = st.opened; const res = st.result || {};
+    const res = st.result || {};
     if (!st.tallied) { st.tallied = true; ctx.tally(res.grade !== 'again'); }
+    transcript();
+  }
+  function transcript() {
+    const r = st.opened; const res = st.result || {};
     const right = num(res.asked) - num(res.wrong);
     const when = res.scheduled ? (num(res.next_days) <= 0 ? 'It comes back later today, with other questions.' : `You hear it again in ${num(res.next_days)} day${num(res.next_days) === 1 ? '' : 's'}, with other questions.`)
       : (res.reading ? 'Read, not heard: nothing is scheduled. It will be played to you once a voice is there.' : 'Practice: its schedule does not change.');
@@ -280,8 +289,8 @@ export function listenExercise(ex, ctx) {
       <div class="verdict ${res.grade === 'again' ? 'no' : 'ok'} ls-result" role="status"><h3>${esc(verdict)}</h3>
         <p>${num(right)} of ${num(res.asked)} right${res.early ? ', and the text was opened before the last answer' : ''}. <span class="dim">${esc(when)}</span></p></div>
       <div class="ls-open">${title()}
-        <div class="row ls-ctl">${st.reading || !voiceFor(lang) || !ctx.audioOn() ? '' : '<button class="btn" id="ls-play">Play it with the text</button><button class="btn" id="ls-slow" aria-pressed="false">Slower</button>'}
-          <button class="btn" id="ls-allen" aria-pressed="false">English for every line</button><span class="dim small" id="ls-rate"></span></div>
+        <div class="row ls-ctl">${canPlay() ? '<button class="btn" id="ls-play">Play it with the text</button><button class="btn" id="ls-slow" aria-pressed="false">Slower</button>' : ''}
+          <button class="btn" id="ls-allen" aria-pressed="false">English for every line</button>${canPlay() ? '<button class="btn" id="ls-along">Say it with them</button>' : ''}<span class="dim small" id="ls-rate"></span></div>
         <p class="dim small" id="ls-status" role="status" aria-live="polite">Tap any word to look it up or save it to My words.</p>
         ${textHtml(r.lines, { marks, english: true })}</div></div>
       <div class="ls-side">${cardSlot}
@@ -297,6 +306,7 @@ export function listenExercise(ex, ctx) {
       const el = view.querySelector(`.ls-line[data-line="${want[0]}"]`); if (el) el.scrollIntoView({ block: 'center', behavior: 'auto' });
     }; });
     if ($('#ls-play')) bindPlayer({ auto: false, label: 'Play it with the text' });
+    if ($('#ls-along')) $('#ls-along').onclick = sayAlong;
     wordsIn(r.lines);
     $('#ls-next').onclick = () => { leave(); if (st.reading) ctx.next(); else whatWasHard(); };
   }
@@ -322,6 +332,90 @@ export function listenExercise(ex, ctx) {
     }
   }
 
+  /* ---------- say it with them (from the transcript): a line, then a silence as long as the line ---------- */
+  // Practice for the mouth. Nothing listens (no microphone, no recognition: the learner is their own judge),
+  // nothing is sent to the server, nothing is marked or scheduled. The same cast of voices as the player.
+  const GAP = { min: 1200, max: 15000, lead: 300 };
+  const gapFor = (ms) => Math.round(Math.min(GAP.max, Math.max(GAP.min, num(ms) * 1.1 + GAP.lead)));      // about as long as the line took
+  function sayAlong() {
+    leave();
+    const lines = st.opened.lines; const n = ex.lines.length;
+    const parts = cast(lang, ex.speakers);
+    const still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const sh = { i: 0, phase: 'line', paused: false, run: 0, gap: 0, left: 0, ends: 0, timer: null, tick: null, shown: -1 };
+    show(`${head('say it with them')}<div class="ls-stage ls-along" id="ls-sh" data-phase="line" data-line="0" data-paused="0">
+      <h2 class="ls-title">Say it with them</h2>
+      <p class="dim small">One line is played, then comes a silence about as long as the line: say the line aloud. Then the next one. Nothing listens to you and nothing is marked.</p>
+      <div class="ls-cast" aria-hidden="true">${(ex.speakers || []).map((w, i) => `<span class="ls-who" data-who="${esc(w)}"><b>${esc(w)}</b><small>Speaker ${num(i + 1)}</small></span>`).join('')}<span class="ls-who ls-you" data-who="you"><b>You</b><small>say it aloud</small></span></div>
+      <div class="ls-now" id="ls-now"></div>
+      <p class="ls-status" id="ls-status" role="status" aria-live="polite"></p>
+      <div class="bar ls-gapbar" aria-hidden="true"><i id="ls-gapbar" style="width:100%"></i></div>
+      <div class="row ls-ctl"><button class="btn" id="ls-again">Replay this line</button><button class="btn" id="ls-slow" aria-pressed="${st.slow > 0}">Slower</button><button class="btn" id="ls-pause">Pause</button></div></div>
+      <div class="foot"><button class="btn primary big" id="ls-stop">Stop and go back to the text</button></div>`);
+    const box = () => $('#ls-sh');
+    const bar = () => {
+      const el = $('#ls-gapbar'); if (!el) { clearInterval(sh.tick); return; }
+      const left = sh.phase !== 'gap' ? (sh.phase === 'end' ? 0 : sh.gap || 1) : sh.paused ? sh.left : Math.max(0, sh.ends - performance.now());
+      el.style.width = `${Math.round(100 * left / Math.max(1, sh.gap || 1))}%`;
+    };
+    const paint = () => {
+      const el = box(); if (!el) return;
+      const l = lines[sh.i] || {}; const who = ex.lines[sh.i].who;
+      el.dataset.phase = sh.phase; el.dataset.line = String(num(sh.i)); el.dataset.paused = sh.paused ? '1' : '0';
+      if (sh.shown !== sh.i) {
+        sh.shown = sh.i;
+        $('#ls-now').innerHTML = `<span class="ls-name">${esc(l.name || l.who)}</span><div class="l2" lang="${esc(lang)}">${esc(l.l2_k || l.l2)}</div>${l.l2_k ? `<div class="yomi" lang="ja">${esc(l.l2)}</div>` : ''}${l.rom ? `<div class="rom">${esc(l.rom)}</div>` : ''}`;
+      }
+      view.querySelectorAll('.ls-who').forEach((m) => m.classList.toggle('on', !sh.paused && (sh.phase === 'gap' ? m.dataset.who === 'you' : sh.phase === 'line' && m.dataset.who === who)));
+      const at = `Line ${num(sh.i + 1)} of ${num(n)}`;
+      $('#ls-status').textContent = sh.phase === 'end' ? 'That was every line.' : sh.paused ? `${at}: paused.` : sh.phase === 'line' ? `${at}: listen.` : `${at}: your turn. Say it aloud.`;
+      $('#ls-pause').textContent = sh.phase === 'end' ? 'From the top' : sh.paused ? 'Continue' : 'Pause';
+      $('#ls-stop').textContent = sh.phase === 'end' ? 'Back to the text' : 'Stop and go back to the text';
+      bar();
+    };
+    const quiet = () => { clearTimeout(sh.timer); clearInterval(sh.tick); sh.timer = null; sh.tick = null; };
+    st.quit = () => { sh.run += 1; quiet(); st.quit = null; };
+    async function sayLine(i) {
+      const mine = (sh.run += 1);
+      quiet(); if (st.stop) st.stop();
+      sh.i = i; sh.phase = 'line'; sh.paused = false; sh.gap = 0; paint();
+      const ln = ex.lines[i]; const t0 = performance.now();
+      const [done, stop] = speakLine(ln.say, parts[ln.who], { rate: rate() });
+      st.stop = stop;
+      const how = await done;
+      if (mine !== sh.run || !box()) return;                  // replayed, paused or stopped meanwhile, or the page has moved on
+      st.stop = null;
+      if (how !== 'end') { sh.paused = true; paint(); if (how === 'error') ctx.toast('The voice stopped. Continue tries the line again.'); return; }
+      sh.phase = 'gap'; sh.gap = gapFor(performance.now() - t0); sh.left = sh.gap;
+      wait();
+    }
+    function wait() {                                         // the silence (or the rest of it, after a pause)
+      const mine = sh.run;
+      sh.paused = false; sh.ends = performance.now() + sh.left; paint();
+      sh.timer = setTimeout(() => {
+        if (mine !== sh.run || !box()) return;
+        quiet();
+        if (sh.i + 1 < n) sayLine(sh.i + 1); else { sh.phase = 'end'; paint(); $('#ls-stop').focus(); }
+      }, sh.left);
+      sh.tick = setInterval(bar, still ? 500 : 100);
+    }
+    $('#ls-again').onclick = () => sayLine(sh.i);
+    $('#ls-slow').onclick = () => {
+      st.slow = st.slow ? 0 : 1; $('#ls-slow').setAttribute('aria-pressed', String(st.slow > 0)); $('#ls-slow').classList.toggle('on', st.slow > 0);
+      if (sh.phase !== 'end' && !sh.paused) sayLine(sh.i);      // hear this line again at the new speed
+    };
+    $('#ls-pause').onclick = () => {
+      if (sh.phase === 'end') return sayLine(0);
+      if (sh.paused) return sh.phase === 'gap' ? wait() : sayLine(sh.i);
+      sh.run += 1; sh.paused = true;
+      if (sh.phase === 'gap') { sh.left = Math.max(0, sh.ends - performance.now()); quiet(); } else if (st.stop) { st.stop(); st.stop = null; }
+      return paint();
+    };
+    $('#ls-stop').onclick = () => { leave(); transcript(); };
+    $('#ls-pause').focus();
+    sayLine(0);
+  }
+
   /* ---------- 7: what made it hard, and the follow-up ---------- */
   function whatWasHard() {
     show(`${head('one last thing')}<div class="ls-stage"><h2 class="ls-title">What made it hard?</h2>
@@ -329,10 +423,12 @@ export function listenExercise(ex, ctx) {
       <div class="opts ls-hard">${HARD.map(([k, label]) => `<button class="opt" data-hard="${k}"><span>${esc(label)}</span></button>`).join('')}</div></div>
       <div class="foot" id="s-foot"></div>`);
     view.querySelectorAll('[data-hard]').forEach((b) => { b.onclick = async () => {
+      const all = [...view.querySelectorAll('[data-hard]')];      // one tap: held while it is on its way
+      all.forEach((o) => { o.disabled = true; });
       const r = await api('/api/listen/hard', body({ what: b.dataset.hard }));
-      if (r.ok === false) { ctx.toast(r.error); return; }
+      if (r.ok === false) { all.forEach((o) => { o.disabled = false; }); ctx.toast(r.error); return; }
       if (r.follow === 'none') return ctx.next();
-      if (r.follow === 'dictation') return dictation(r.dictation || []);
+      if (r.follow === 'dictation') return apart(r.gaps || [], r.dictation || []);
       if (r.follow === 'pauses') return pauses();
       if (r.follow === 'lookup') return lookupWords();
       return followNote('The next conversation is played a step slower', 'Slower is easier to follow, and the voice keeps its shape better with pauses than at a crawl. Say “Nothing: it was fine” after one that goes well and the speed comes back up.');
@@ -374,12 +470,97 @@ export function listenExercise(ex, ctx) {
     $('#ls-next').onclick = () => { leave(); ctx.next(); };
     run();
   }
+  // "I couldn't pick the words apart": the lines tied to the wrong answers, first with one to three words blanked
+  // (the frame is given, the ear finds the words), then ONE whole line, the shortest. With no line to blank,
+  // the whole lines as before.
+  function apart(gapped, whole) {
+    if (!gapped.length) return dictation(whole);
+    const len = (d) => String((ex.lines[d.line] || {}).say || '').length;
+    const shortest = whole.slice().sort((a, b) => len(a) - len(b)).slice(0, 1);
+    return gaps(gapped, shortest);
+  }
+  const playLine = (ln) => async () => {
+    const parts = cast(lang, ex.speakers); st.token += 1; if (st.stop) st.stop();
+    const [done, stop] = speakLine(ln.say, parts[ln.who], { rate: rate() }); st.stop = stop;
+    if ((await done) === 'error') ctx.toast('The voice stopped.');
+  };
+  function gaps(list, whole) {
+    let k = 0;
+    const one = () => {
+      const g = list[k]; if (!g) return dictation(whole);
+      const ln = ex.lines[g.line]; const n = num(g.n);
+      const sayIt = playLine(ln);
+      const box = (j) => `<input type="text" class="ls-gap" data-gap="${num(j)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${esc(lang)}" aria-label="Missing word ${num(j + 1)} of ${n}" enterkeyhint="${j + 1 < n ? 'next' : 'done'}">`;
+      const line = (chunks, slot) => chunks.map((c, j) => `${esc(c)}${j < chunks.length - 1 ? slot(j) : ''}`).join('');
+      const hollow = () => '<span class="ls-hole" aria-hidden="true"></span>';
+      const accents = ctx.accents ? ctx.accents(lang) : [];
+      const how = g.roman ? `Type each word in the script or in its romanisation${/^zh/.test(lang) ? ' (pinyin with tones: nǐ hǎo or ni3 hao3)' : ''}.`
+        : 'A missing accent is accepted and pointed out; capitals do not matter.';
+      show(`${head(`fill the gaps (${k + 1} of ${list.length})`)}<div class="ls-stage"><h2 class="ls-title">${n === 1 ? 'Type the missing word' : 'Type the missing words'}</h2>
+        <p class="dim small">The line is played, as often as you like. ${esc(how)} Practice only.</p>
+        <div class="row ls-ctl"><button class="btn" id="ls-say">Play the line</button><button class="btn" id="ls-slow" aria-pressed="${st.slow > 0}">Slower</button></div>
+        <div class="ls-gapline" data-gaps="${n}"><span class="ls-name">${esc(g.name || g.who)}</span>
+          <div class="l2" lang="${esc(lang)}">${line(g.text_k || g.text, box)}</div>${g.text_k ? `<div class="yomi" lang="ja">${line(g.text, hollow)}</div>` : ''}</div>
+        ${accents.length ? `<div class="accents">${accents.map((a) => `<button type="button" data-acc="${esc(a)}" tabindex="-1">${esc(a)}</button>`).join('')}</div>` : ''}</div>
+        <div class="foot" id="s-foot"><div class="row"><button class="btn grow" id="ls-skip">Skip</button><button class="btn primary big grow" id="s-check">Check</button></div></div>`);
+      const boxes = [...view.querySelectorAll('.ls-gap')]; let at = boxes[0];
+      boxes.forEach((b, j) => {
+        b.onfocus = () => { at = b; };
+        b.onkeydown = (e) => { if (e.key !== 'Enter') return; e.preventDefault(); if (boxes[j + 1]) boxes[j + 1].focus(); else { const c = $('#s-check'); if (c) c.click(); } };
+      });
+      view.querySelectorAll('[data-acc]').forEach((b) => { b.onclick = () => {
+        const p = at.selectionStart ?? at.value.length; at.value = at.value.slice(0, p) + b.dataset.acc + at.value.slice(at.selectionEnd ?? p); at.focus(); at.setSelectionRange(p + 1, p + 1);
+      }; });
+      $('#ls-say').onclick = sayIt;
+      $('#ls-slow').onclick = () => { st.slow = st.slow ? 0 : 1; $('#ls-slow').setAttribute('aria-pressed', String(st.slow > 0)); $('#ls-slow').classList.toggle('on', st.slow > 0); sayIt(); };
+      $('#ls-skip').onclick = () => { leave(); k += 1; one(); };
+      let locked = false;
+      const check = async () => {
+        if (locked) return;
+        const empty = boxes.find((b) => !b.value.trim());
+        if (boxes.every((b) => !b.value.trim())) { empty.focus(); return; }
+        locked = true;
+        // Nothing can be pressed or typed again while the answer is on its way to the server.
+        const held = [...boxes, ...view.querySelectorAll('[data-acc]'), $('#s-check'), $('#ls-skip')].filter(Boolean);
+        held.forEach((o) => { o.disabled = true; });
+        const typed = boxes.map((b) => b.value);
+        const res = await api('/api/listen/gaps', body({ n: g.line, answer: typed }));
+        if (res.ok === false) { locked = false; held.forEach((o) => { o.disabled = false; }); ctx.toast(res.error); return; }
+        const marks = res.gaps || [];
+        boxes.forEach((b, j) => {
+          const m = marks[j] || {}; const ok = !!m.correct;
+          b.classList.add(ok ? 'ok' : 'no'); b.setAttribute('aria-invalid', String(!ok));
+          b.insertAdjacentHTML('afterend', `<i class="ls-mk ${ok ? 'ok' : 'no'}" role="img" aria-label="${ok ? 'right' : 'wrong'}"></i>`);
+        });
+        const zh = /^zh/.test(lang);
+        const flags = marks.filter((m) => m.correct && m.flag).map((m) => m.flag);
+        const title = !res.correct ? 'Not quite' : flags.includes('accent') ? 'Right — mind the accents.' : flags.includes('tone') ? (zh ? 'Right — but mind the tones.' : 'Right — but mind the long vowels.') : flags.length ? 'Right — with a small slip.' : 'Correct';
+        const word = (m) => `<b lang="${esc(lang)}">${esc(m.expected_k || m.expected)}</b>${m.expected_k ? ` <span class="yomi inline" lang="ja">${esc(m.expected)}</span>` : ''}${m.rom ? ` <span class="rom">${esc(m.rom)}</span>` : ''}`;
+        const notes = marks.map((m, j) => {
+          const you = typed[j].trim() ? `You typed “${esc(typed[j].trim())}”.` : 'You left it empty.';
+          const where = n > 1 ? `Gap ${num(j + 1)}: ` : '';
+          if (m.correct && !m.flag) return '';
+          if (m.correct) return `<p class="small">${where}${you} It is written ${word(m)}${m.flag === 'accent' ? ': mind the accent' : m.flag === 'tone' ? (zh ? ': mind the tones' : ': mind the long vowel') : ''}.</p>`;
+          return `<p class="small">${where}${you} ${m.flag === 'no_tone' ? (zh ? 'The right letters, but the tone is missing: ' : 'Nearly, the long vowel is missing: ') : 'The word is '}${word(m)}.</p>`;
+        }).join('');
+        const more = k + 1 < list.length;
+        $('#s-foot').innerHTML = `<div class="verdict ${res.correct ? 'ok' : 'no'}" role="status"><div class="grow"><h3>${esc(title)}</h3>
+          <div class="ans" lang="${esc(lang)}">${esc(res.l2_k || res.l2)}</div>${res.l2_k ? `<div class="yomi" lang="ja">${esc(res.l2)}</div>` : ''}${res.rom ? `<div class="rom">${esc(res.rom)}</div>` : ''}
+          <p class="dim">${esc(res.l1 || '')}</p>${notes}</div></div><button class="btn primary big" id="s-next">${more ? 'Next line' : whole.length ? 'Now a whole line' : 'Continue'}</button>`;
+        const b = $('#s-next'); b.onclick = () => { leave(); k += 1; one(); }; b.focus();
+      };
+      $('#s-check').onclick = check;
+      boxes[0].focus();
+      sayIt();
+    };
+    one();
+  }
   function dictation(list) {
     let k = 0;
     const one = () => {
       const d = list[k]; if (!d) return ctx.next();
       const ln = ex.lines[d.line];
-      const sayIt = async () => { const parts = cast(lang, ex.speakers); st.token += 1; if (st.stop) st.stop(); const [done, stop] = speakLine(ln.say, parts[ln.who], { rate: rate() }); st.stop = stop; const how = await done; if (how === 'error') ctx.toast('The voice stopped.'); };
+      const sayIt = playLine(ln);
       show(`${head(`hear it, type it (${k + 1} of ${list.length})`)}<div class="ls-stage"><h2 class="ls-title">Type the line you hear</h2>
         <p class="dim small">One line of the conversation, as often as you like. ${/^(zh|ja|ko)/.test(lang) ? 'You can type it in the script or in its romanisation.' : 'Spelling counts; capitals and punctuation do not.'} Practice only.</p>
         <div class="row ls-ctl"><button class="btn" id="ls-say">Play the line</button><button class="btn" id="ls-slow" aria-pressed="${st.slow > 0}">Slower</button></div>
@@ -389,10 +570,15 @@ export function listenExercise(ex, ctx) {
       $('#ls-say').onclick = sayIt;
       $('#ls-slow').onclick = () => { st.slow = st.slow ? 0 : 1; $('#ls-slow').setAttribute('aria-pressed', String(st.slow > 0)); $('#ls-slow').classList.toggle('on', st.slow > 0); sayIt(); };
       $('#ls-skip').onclick = () => { leave(); k += 1; one(); };
+      let locked = false;
       const check = async () => {
+        if (locked) return;
         if (!inp.value.trim()) { inp.focus(); return; }
+        locked = true;
+        const held = [inp, $('#s-check'), $('#ls-skip')].filter(Boolean);      // held while the answer is on its way
+        held.forEach((o) => { o.disabled = true; });
         const res = await api('/api/listen/dictation', body({ n: d.line, answer: inp.value }));
-        if (res.ok === false) { ctx.toast(res.error); return; }
+        if (res.ok === false) { locked = false; held.forEach((o) => { o.disabled = false; }); ctx.toast(res.error); return; }
         inp.disabled = true;
         $('#s-foot').innerHTML = `<div class="verdict ${res.correct ? 'ok' : 'no'}" role="status"><div class="grow"><h3>${res.correct ? (res.flag ? 'Right, with a small slip' : 'Correct') : 'Not quite'}</h3>
           <div class="ans" lang="${esc(lang)}">${esc(res.l2_k || res.l2)}</div>${res.l2_k ? `<div class="yomi" lang="ja">${esc(res.l2)}</div>` : ''}${res.rom ? `<div class="rom">${esc(res.rom)}</div>` : ''}

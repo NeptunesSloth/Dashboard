@@ -674,8 +674,15 @@ table.items td:first-child { font-weight: 700; }
 .setting:first-of-type { border-top: 0; } .setting input[type=number] { width: 88px; }
 .setting .grow { flex: 1 1 280px; } .setting .grow > span { display: block; color: var(--dim); font-size: .875rem; max-width: 62ch; }
 .voices-row { display: grid; gap: 6px; margin-top: 2px; color: var(--dim); font-size: .875rem; }
-.voices { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: .93rem; color: var(--ink); }
+.voices { list-style: none; margin: 4px 0; padding: 0; font-size: .93rem; color: var(--ink); }
 .voices .novoice { color: var(--warn); font-weight: 600; }
+/* a language a line: its name, the voice (a choice where the device has more than one), the second speaker's voice */
+.voices li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) minmax(0, 1fr); gap: 10px 20px; align-items: end; padding: 12px 0; border-top: 1px solid var(--line); }
+.voices li:first-child { border-top: 0; } .voices li > b, .voices li > span { align-self: center; } .voices li > .btn { justify-self: start; }
+.vp { display: flex; gap: 10px; align-items: end; min-width: 0; }
+.vp-f { display: grid; gap: 3px; flex: 1 1 0; min-width: 0; font-size: .82rem; font-weight: 600; color: var(--dim); }
+.vp-f select.in { width: 100%; min-width: 0; font-weight: 400; font-size: .93rem; text-overflow: ellipsis; }
+@media (max-width: 820px) { .voices li { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
 .foot-note { margin-top: 22px; }
 #mistakes-panel .btn { margin-top: 12px; }
 
@@ -857,7 +864,7 @@ body.in-session .ex:has(.pic) { width: min(100% - 32px, 1040px); }
 .ls-who { display: grid; justify-items: center; gap: 2px; min-width: 112px; padding: 14px 18px 12px; border-radius: 24px; color: var(--dim); background: var(--well); box-shadow: inset 0 3px 5px var(--press); }
 .ls-who b { font: var(--display-w) 2rem/1.1 var(--display); color: inherit; } .ls-who small { font-size: .8rem; font-weight: 600; }
 .ls-who.on { background: var(--accent); color: var(--accent-ink); transform: translateY(-4px); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .3), 0 6px 0 var(--accent-edge), 0 0 0 3px var(--surface), 0 0 0 6px var(--accent); }
-.ls-status { min-height: 1.5em; margin: 14px 0 10px; } .ls-ctl { margin: 4px 0 0; }
+.ls-status { min-height: 1.5em; margin: 14px 0 10px; } .ls-ctl { margin: 4px 0 0; } .ls-ctl + p { margin-top: 14px; }
 .ls-giveup { margin: 4px 0 0; text-align: center; }
 .ls-ahead { margin: 12px 0 0; padding-left: 22px; display: grid; gap: 6px; }
 .ls-qn { margin: 0 0 6px; text-align: center; font-weight: 600; } .prompt.ls-q { font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.3; }
@@ -883,6 +890,28 @@ body.in-session .ex:has(.pic) { width: min(100% - 32px, 1040px); }
 .addon.ls-novoice { display: block; border-radius: 18px; padding: 16px 18px; margin: 4px 0 8px; background: var(--well); box-shadow: inset 0 3px 5px var(--press); }
 .addon.ls-novoice b { display: inline; } .addon.ls-novoice p:last-child { margin: 0; }
 .ls-heardtext { margin-top: 6px; } .ls-heardtext summary { cursor: pointer; color: var(--accent-text); font-size: .92rem; font-weight: 600; } .ls-heardtext p { margin: 8px 0 0; }
+/* say it with them: the line being said in a well, then a silence to say it in. Whose turn it is shows three ways:
+   the lit marker (a speaker, then "You"), the words under the line, and the bar that runs down during the silence. */
+.ls-along .ls-cast { margin-top: 18px; } .ls-you b { font-size: 1.45rem; line-height: 1.52; }
+.ls-now { margin: 20px 0 4px; padding: 18px 24px 20px; min-height: 8.2rem; border-radius: var(--r-lg); background: var(--well); box-shadow: inset 0 3px 6px var(--press); }
+.ls-now .ls-name { display: block; color: var(--dim); font-size: .88rem; font-weight: 600; margin-bottom: 4px; }
+.ls-now .l2 { font: var(--display-w) clamp(1.5rem, 3.4vw, 2.1rem)/1.3 var(--display); letter-spacing: var(--display-ls); overflow-wrap: anywhere; }
+.ls-now .yomi { font-size: 1.05rem; } .ls-now .rom { margin-top: 4px; }
+.ls-along[data-phase="gap"][data-paused="0"] .ls-now { box-shadow: inset 0 3px 6px var(--press), inset 0 0 0 3px var(--accent); }
+.ls-gapbar { margin: 0 0 16px; }
+/* fill the gaps: the line in a well, a box to type in where a word is missing; after the answer each box is marked
+   with a tick (solid ring) or a cross (dashed ring), and the verdict says the rest in words */
+.ls-gapline { margin: 20px 0 4px; padding: 16px 22px 18px; border-radius: var(--r-lg); background: var(--well); box-shadow: inset 0 3px 6px var(--press); }
+.ls-gapline .ls-name { display: block; color: var(--dim); font-size: .88rem; font-weight: 600; }
+.ls-gapline .l2 { font-size: 1.3rem; font-weight: 650; line-height: 2.75; overflow-wrap: anywhere; }
+.ls-gapline .yomi { font-size: 1rem; line-height: 1.9; }
+input.ls-gap { display: inline-block; width: min(9em, 60vw); min-height: 46px; margin: 0 6px; padding: 6px 12px; text-align: center; vertical-align: middle;
+  font-size: 1.15rem; font-weight: 600; line-height: 1.3; background: var(--surface); }
+input.ls-gap.ok { outline: 3px solid var(--good); outline-offset: 0; } input.ls-gap.no { outline: 3px dashed var(--bad); outline-offset: 0; }
+.ls-mk { display: inline-block; width: 26px; height: 26px; margin-right: 6px; border-radius: 50%; vertical-align: middle; background: var(--good) var(--i-tick) center / 62% no-repeat; }
+.ls-mk.no { background: var(--bad) var(--i-cross) center / 62% no-repeat; }
+.ls-hole { display: inline-block; width: 4.5em; margin: 0 4px; border-bottom: 2px solid var(--dim); }
+.ls-stage .accents { justify-content: flex-start; }
 /* The transcript on a wide screen: the text on the left and, beside it, the place where a looked-up word opens
    (never over a word) with your answers under it. Nothing moves when a word is tapped. Narrower: one column, the
    card a sheet at the bottom. */
