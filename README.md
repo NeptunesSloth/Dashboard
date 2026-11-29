@@ -31,7 +31,7 @@ python -m sect_academy
 | Spanish Conversations | 8 units, 56 dialogues | Rehearsed exchanges, A1 to B1: you speak one side |
 | Mandarin Chinese A1, A2, B1 | 18 + 18 + 12 units, 1,419 items | Pinyin and tones first; ~390 characters; simplified script; complements, 把 and 被, comparisons |
 | Mandarin Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
-| Japanese A1, A2, B1 | 18 + 18 + 12 units, 1,621 items | All kana, ~290 kanji; polite and plain style, conditionals, passive and causative, keigo |
+| Japanese A1, A2, B1 | 18 + 18 + 24 units, 2,021 items | All kana, ~405 kanji; polite and plain style, conditionals, passive and causative, keigo, the rest of N3 |
 | Japanese Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
 | Korean A1, A2, B1 | 18 + 17 + 12 units, 1,445 items | Hangul first, then polite and formal speech, honorifics, reported speech, passives and causatives; Revised Romanization |
 | Korean Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
