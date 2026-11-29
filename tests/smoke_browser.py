@@ -305,8 +305,10 @@ def main() -> int:
                 for o in pg.query_selector_all(".opt[data-step]"):
                     o.click()
                 pg.click("#s-check")
+                pg.wait_for_selector("#s-next", timeout=10000)      # the verdict, before anything else is pressed
             else:
                 pg.click(".opt[data-i]:not(:disabled)")
+                pg.wait_for_selector("#s-next", timeout=10000)
             pg.wait_for_timeout(60)
         pg.wait_for_selector(".ls-open .ls-text", timeout=10000)     # revealed only now
         shown = [t.strip() for t in pg.locator(".ls-text .ls-line .l2").all_inner_texts()]

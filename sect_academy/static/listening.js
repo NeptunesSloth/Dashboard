@@ -197,8 +197,11 @@ export function listenExercise(ex, ctx) {
     let locked = false;
     const submit = async (given, btn) => {
       if (locked) return; locked = true;
+      // Nothing can be pressed again while the answer is on its way to the server.
+      const held = [...view.querySelectorAll('.opt'), $('#s-check')].filter(Boolean);
+      held.forEach((o) => { o.disabled = true; });
       const res = await api('/api/listen/answer', body({ n: q.n, answer: given }));
-      if (res.ok === false) { locked = false; ctx.toast(res.error); return; }
+      if (res.ok === false) { locked = false; held.forEach((o) => { o.disabled = false; }); ctx.toast(res.error); return; }
       st.answers[q.n] = !!res.correct;
       if (res.result) st.result = res.result;
       view.querySelectorAll('.opt').forEach((o) => {
