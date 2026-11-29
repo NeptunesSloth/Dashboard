@@ -122,7 +122,7 @@ export function writeExercise(ex, ctx) {
   const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const chars = (ex.chars || []).filter((c) => Array.isArray(c.m) && c.m.length);
   const lang = ex.lang;
-  ctx.shell(`<div class="guide">${ctx.guide(ex.retry ? 'think' : 'calm')}<div class="speech">${esc(ex.ask || 'Write it')}${ex.retry ? ' <span class="tag gold">once more</span>' : ''}</div></div>
+  ctx.shell(`<p class="ask">${esc(ex.ask || 'Write it')}${ex.retry ? ' <span class="tag gold">once more</span>' : ''}</p>
     <div class="prompt big">${esc(ex.prompt)} ${ex.say ? ctx.sayBtn(ex.say, lang) : ''}</div>${ex.sub ? `<div class="sub">${esc(ex.sub)}</div>` : ''}
     <div class="hw">
       <div class="hw-pad" id="hw-pad" role="img" aria-label="Writing pad: draw the strokes here with a mouse, finger or pen"></div>

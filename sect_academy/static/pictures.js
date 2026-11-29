@@ -63,7 +63,7 @@ export function dragExercise(ex, ctx) {
   const targets = ex.pins || [];
   const placed = new Map();           // pin n -> chip index
   let selPin = null; let selChip = null; let locked = false;
-  ctx.shell(`<div class="guide">${ctx.guide(ex.retry ? 'think' : 'calm')}<div class="speech">${esc(ex.ask || '')}${ex.retry ? ' <span class="tag gold">once more</span>' : ''}</div></div>
+  ctx.shell(`<p class="ask">${esc(ex.ask || '')}${ex.retry ? ' <span class="tag gold">once more</span>' : ''}</p>
     ${figure(ex.picture, targets)}
     <p class="dim small pic-help">Drag each word onto its number, or tap a number and then a word. Tap a placed word to take it back.</p>
     <div class="bank chips" id="p-chips" aria-label="Words">${chips.map((c) => `<button type="button" class="tile chip" draggable="true" data-chip="${c.i}" lang="${esc(ex.lang)}">${esc(c.l2)}</button>`).join('')}</div>
@@ -137,7 +137,7 @@ export function dragExercise(ex, ctx) {
 export function tapExercise(ex, ctx) {
   const { view } = ctx;
   let locked = false;
-  ctx.shell(`<div class="guide">${ctx.guide(ex.retry ? 'think' : 'calm')}<div class="speech">${esc(ex.ask || '')}${ex.retry ? ' <span class="tag gold">once more</span>' : ''}</div></div>
+  ctx.shell(`<p class="ask">${esc(ex.ask || '')}${ex.retry ? ' <span class="tag gold">once more</span>' : ''}</p>
     <div class="prompt" lang="${esc(ex.lang)}">${esc(ex.prompt)} ${ex.say ? ctx.sayBtn(ex.say, ex.lang) : ''}</div>${ex.rom ? `<div class="rom">${esc(ex.rom)}</div>` : ''}
     ${figure(ex.picture, ex.pins)}
     <div class="foot" id="s-foot"></div>`);
