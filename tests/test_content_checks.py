@@ -413,10 +413,12 @@ _EDGE = "、。？！…「」『』・〜 ?!.,"
 # Spellings the dictionary cannot confirm, each read and checked by hand: (kanji spelling, its kana).
 # - the days of the week, written the way a first-year school book does (曜 is not taught): 月よう日
 # - the two family names the course uses, and a few everyday mixed spellings (友だち, 朝ごはん, 出かける)
+# - お待ち (おまち): the polite お + stem of 待つ, as in 少々 お待ち ください
 _BY_HAND = {
     ("月よう日", "げつようび"), ("火よう日", "かようび"), ("水よう日", "すいようび"), ("木よう日", "もくようび"),
     ("金よう日", "きんようび"), ("土よう日", "どようび"), ("日よう日", "にちようび"), ("何よう日", "なんようび"),
     ("田中", "たなか"), ("山田", "やまだ"), ("友だち", "ともだち"), ("朝ごはん", "あさごはん"), ("昼ごはん", "ひるごはん"),
+    ("お待ち", "おまち"),
 }
 _BY_HAND_STEMS = {("出かけ", "でかけ")}       # 出かける, 出かけます, …
 
