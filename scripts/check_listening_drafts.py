@@ -116,14 +116,26 @@ class Zh(Lang):
     code, needs_rom = "zh", True
     # A word the segmenter joins that the course teaches as its parts, each checked by hand: the meaning is
     # the parts' meaning (这 + 个), so it is not a new word to the learner.
-    PARTS_OK = {"这个", "那个", "哪个", "几个", "这儿", "那儿", "不是", "不好", "不要", "不会", "不去", "不想", "不能", "不在", "没有",
-                "一个", "两个", "一点", "好吃", "好喝", "好看", "很好", "我的", "你的", "一下", "这些", "那些", "一些", "不太", "不用",
-                "大的", "小的", "有的", "别的", "男的", "女的", "红的", "一样", "一起", "一共", "多少", "还是", "还有", "只有", "就是"}
+    PARTS_OK = {"这个", "那个", "哪个", "几个", "一个", "两个", "不是", "不好", "不要", "不会", "不去", "不想", "不能", "不在", "还有",
+                "很好", "我的", "你的",
+                "好朋友", "几岁", "知道了", "星期二", "星期三", "星期四", "星期五", "星期六", "中国人", "美国人"}
+    # A word the course only shows inside a longer one the segmenter keeps whole (在那儿): known once that is.
+    INSIDE = {"那儿": "在那儿"}
+    TITLES = ("老师", "医生", "大夫", "先生", "经理")
+
+    def _strip(self, text: str, names) -> str:
+        """The text without the speakers' names: 张老师 the teacher is also 张 when she gives her surname."""
+        for n in sorted(names, key=len, reverse=True):
+            text = text.replace(n, "，")
+        for n in names:
+            for t in self.TITLES:
+                if n.endswith(t) and len(n) > len(t):
+                    text = text.replace(n[:-len(t)], "，")
+        return text
 
     def words(self, text, names=()):
         from sect_academy.lexicon import zh
-        for n in sorted(names, key=len, reverse=True):
-            text = text.replace(n, "，")
+        text = self._strip(text, names)
         return [t["t"] for t in zh.segment(text) if t["k"] and _HAN.search(t["t"])]
 
     def keys(self, word):
@@ -147,7 +159,7 @@ class Zh(Lang):
             return True
         if word in self.PARTS_OK:
             return self._made_of(word, taught["keys"])
-        return False
+        return self.INSIDE.get(word) in taught["keys"]
 
     @staticmethod
     def _made_of(word: str, keys: set[str]) -> bool:
@@ -160,9 +172,7 @@ class Zh(Lang):
         out = []
         names = _names(item)
         for i, ln in enumerate(item["lines"]):
-            text = str(ln["l2"])
-            for n in names:
-                text = text.replace(n, "")
+            text = self._strip(str(ln["l2"]), names)
             new = sorted(set(_HAN.findall(text)) - taught["chars"])
             if new:
                 out.append(f"{where} line {i}: characters not met by {unit['after']}: {''.join(new)}")

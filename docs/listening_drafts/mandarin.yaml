@@ -1,0 +1,683 @@
+# Listen-first conversations, Mandarin A1-A2 (drafts; the engine is built from these).
+# Checked by: python scripts/check_listening_drafts.py mandarin
+pack: mandarin-listen
+title: "Mandarin — Listening"
+track: mandarin
+addon: listen
+lang: zh
+units:
+  # ───────────────────────────────────────────────────────────────── A1 · 1
+  - id: zh-ls-01
+    title: "Meeting someone new"
+    after: zh1-05
+    level: A1
+    note: "Listen for the names and for the word before 人: it tells you the country. 是 and 不是 carry the yes and the no."
+    items:
+      - id: zh-ls-01-a
+        type: listening
+        title: "Before class"
+        scene: "Two people speak to each other for the first time before a class starts."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["名字", "高兴", "英国", "书", "茶", "爸爸"]
+          options_rom: ["míngzi", "gāoxìng", "Yīngguó", "shū", "chá", "bàba"]
+          heard: ["名字", "高兴", "英国"]
+        lines:
+          - {who: A, name: "李华", l2: "你好！我叫李华。你叫什么名字？", rom: "Nǐ hǎo! Wǒ jiào Lǐ Huá. Nǐ jiào shénme míngzi?", l1: "Hello! I'm Li Hua. What's your name?"}
+          - {who: B, name: "安娜", l2: "你好，李华！我叫安娜。", rom: "Nǐ hǎo, Lǐ Huá! Wǒ jiào Ānnà.", l1: "Hello, Li Hua! I'm Anna."}
+          - {who: A, name: "李华", l2: "安娜，你是哪国人？", rom: "Ānnà, nǐ shì nǎ guó rén?", l1: "Anna, which country are you from?"}
+          - {who: B, name: "安娜", l2: "我是英国人。你呢？", rom: "Wǒ shì Yīngguó rén. Nǐ ne?", l1: "I'm British. And you?"}
+          - {who: A, name: "李华", l2: "我是中国人。认识你很高兴！", rom: "Wǒ shì Zhōngguó rén. Rènshi nǐ hěn gāoxìng!", l1: "I'm Chinese. Pleased to meet you!"}
+          - {who: B, name: "安娜", l2: "认识你我也很高兴。", rom: "Rènshi nǐ wǒ yě hěn gāoxìng.", l1: "I'm pleased to meet you too."}
+        questions:
+          - {stage: gist, kind: choose, q: "What are the two people doing?", options: ["Meeting for the first time", "Saying goodbye", "Talking about their teacher", "Asking for a book"], answer: "Meeting for the first time", lines: [0, 4], why: "They ask each other's names and end with 认识你很高兴, pleased to meet you."}
+          - {stage: gist, kind: choose, q: "What two things do they find out about each other?", options: ["Name and country", "Name and age", "Country and job", "Job and family"], answer: "Name and country", lines: [0, 2], why: "The questions are 你叫什么名字 (name) and 你是哪国人 (country)."}
+          - {stage: detail, kind: choose, q: "Where is Anna from?", options: ["Britain", "America", "China"], answer: "Britain", lines: [3], why: "She says 我是英国人."}
+          - {stage: detail, kind: tfn, q: "Li Hua is Chinese.", answer: "true", lines: [4], why: "Li Hua says 我是中国人."}
+          - {stage: detail, kind: tfn, q: "Anna is a teacher.", answer: "not said", lines: [1, 3], why: "Anna gives her name and her country; nobody mentions a job."}
+          - {stage: detail, kind: choose, q: "Who asks about the other person's country first?", options: ["Li Hua", "Anna", "Neither asks"], answer: "Li Hua", lines: [2, 3], why: "Li Hua asks 你是哪国人; Anna only asks back with 你呢."}
+          - {stage: detail, kind: order, q: "Put what happens in order.", items: ["Li Hua gives a name", "Anna gives her name", "Anna says where she is from", "Li Hua says where Li Hua is from"], lines: [0, 1, 3, 4], why: "Names first (lines 1-2), then Anna's country, then Li Hua's."}
+      - id: zh-ls-01-b
+        type: listening
+        title: "A new face at school"
+        scene: "Morning at a school. Two people speak for the first time."
+        lines:
+          - {who: A, name: "张老师", l2: "早上好！你是学生吗？", rom: "Zǎoshang hǎo! Nǐ shì xuésheng ma?", l1: "Good morning! Are you a student?"}
+          - {who: B, name: "大卫", l2: "早上好！是，我是学生。我叫大卫。请问，您是老师吗？", rom: "Zǎoshang hǎo! Shì, wǒ shì xuésheng. Wǒ jiào Dàwèi. Qǐngwèn, nín shì lǎoshī ma?", l1: "Good morning! Yes, I'm a student. My name is David. Excuse me, are you a teacher?"}
+          - {who: A, name: "张老师", l2: "是，我姓张，是你们的老师。", rom: "Shì, wǒ xìng Zhāng, shì nǐmen de lǎoshī.", l1: "Yes, my surname is Zhang; I'm your teacher."}
+          - {who: B, name: "大卫", l2: "张老师好！认识您很高兴。", rom: "Zhāng lǎoshī hǎo! Rènshi nín hěn gāoxìng.", l1: "Hello, Teacher Zhang! Pleased to meet you."}
+          - {who: A, name: "张老师", l2: "大卫，你是美国人吗？", rom: "Dàwèi, nǐ shì Měiguó rén ma?", l1: "David, are you American?"}
+          - {who: B, name: "大卫", l2: "不是，我是英国人。", rom: "Bú shì, wǒ shì Yīngguó rén.", l1: "No, I'm British."}
+        questions:
+          - {stage: gist, kind: choose, q: "Who is speaking?", options: ["A teacher and a student", "Two students", "Two teachers", "A student and a friend"], answer: "A teacher and a student", lines: [1, 2], why: "David says 我是学生; Zhang says 是你们的老师."}
+          - {stage: gist, kind: choose, q: "What is the conversation mostly about?", options: ["Who each person is", "What time class is", "Where the school is", "A friend they share"], answer: "Who each person is", lines: [0, 2, 4], why: "Every question asks what the other person is: a student, a teacher, American."}
+          - {stage: detail, kind: choose, q: "What is the teacher's surname?", options: ["Zhang", "Wang", "It is not given"], answer: "Zhang", lines: [2], why: "我姓张: my surname is Zhang."}
+          - {stage: detail, kind: tfn, q: "David is American.", answer: "false", lines: [4, 5], why: "Asked 你是美国人吗, he answers 不是，我是英国人."}
+          - {stage: detail, kind: tfn, q: "Teacher Zhang is British.", answer: "not said", lines: [2, 5], why: "Only David's country comes up; the teacher gives a surname and a job."}
+          - {stage: detail, kind: choose, q: "How does David address the teacher once he knows who it is?", options: ["By surname and title", "By first name", "As a friend"], answer: "By surname and title", lines: [3], why: "He says 张老师好: surname, then 老师."}
+      - id: zh-ls-01-c
+        type: listening
+        title: "Who is that?"
+        scene: "Two students look across the room at someone."
+        lines:
+          - {who: A, name: "马丽", l2: "王明，你好！那是谁？", rom: "Wáng Míng, nǐ hǎo! Nà shì shéi?", l1: "Hello, Wang Ming! Who is that?"}
+          - {who: B, name: "王明", l2: "你好，马丽！那是我的朋友。他是英国人。", rom: "Nǐ hǎo, Mǎ Lì! Nà shì wǒ de péngyou. Tā shì Yīngguó rén.", l1: "Hello, Ma Li! That's my friend. He's British."}
+          - {who: A, name: "马丽", l2: "他也是学生吗？", rom: "Tā yě shì xuésheng ma?", l1: "Is he a student too?"}
+          - {who: B, name: "王明", l2: "不是，他是老师。", rom: "Bú shì, tā shì lǎoshī.", l1: "No, he's a teacher."}
+          - {who: A, name: "马丽", l2: "他是你们的老师吗？", rom: "Tā shì nǐmen de lǎoshī ma?", l1: "Is he your teacher?"}
+          - {who: B, name: "王明", l2: "不是。他不是我们的老师，是我的好朋友。", rom: "Bú shì. Tā bú shì wǒmen de lǎoshī, shì wǒ de hǎo péngyou.", l1: "No. He isn't our teacher; he's a good friend of mine."}
+        questions:
+          - {stage: gist, kind: choose, q: "Who are they talking about?", options: ["A friend of Wang Ming's", "A friend of Ma Li's", "Ma Li's teacher", "A new student"], answer: "A friend of Wang Ming's", lines: [0, 1], why: "Ma Li asks 那是谁 and Wang Ming answers 那是我的朋友."}
+          - {stage: gist, kind: choose, q: "What does Ma Li want?", options: ["To know who the man is", "To meet her teacher", "To say goodbye", "To learn Wang Ming's name"], answer: "To know who the man is", lines: [0, 2, 4], why: "All three of her lines are questions about him: 那是谁, 他也是学生吗, 他是你们的老师吗."}
+          - {stage: detail, kind: choose, q: "What does the man do?", options: ["He is a teacher", "He is a student", "It is not said"], answer: "He is a teacher", lines: [3], why: "他是老师."}
+          - {stage: detail, kind: tfn, q: "The man teaches Wang Ming's class.", answer: "false", lines: [5], why: "他不是我们的老师: he is not our teacher."}
+          - {stage: detail, kind: tfn, q: "The man is British.", answer: "true", lines: [1], why: "他是英国人."}
+          - {stage: detail, kind: tfn, q: "Ma Li has met the man before.", answer: "not said", lines: [0], why: "She asks who he is; whether they have met is never mentioned."}
+          - {stage: detail, kind: choose, q: "How does Wang Ming describe him at the end?", options: ["A good friend", "A good teacher", "A good student"], answer: "A good friend", lines: [5], why: "是我的好朋友."}
+
+  # ───────────────────────────────────────────────────────────────── A1 · 2
+  - id: zh-ls-02
+    title: "Family"
+    after: zh1-07
+    level: A1
+    note: "Family words come in pairs by age (哥哥 / 弟弟, 姐姐 / 妹妹), and a number always has 个, 口 or 岁 after it. Catch the number, then the word after it."
+    items:
+      - id: zh-ls-02-a
+        type: listening
+        title: "How many of you?"
+        scene: "Two classmates talk during a break."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["哥哥", "妈妈", "老师", "女儿", "生日", "朋友"]
+          options_rom: ["gēge", "māma", "lǎoshī", "nǚ'ér", "shēngrì", "péngyou"]
+          heard: ["哥哥", "妈妈", "老师"]
+        lines:
+          - {who: A, name: "李华", l2: "安娜，你家有几口人？", rom: "Ānnà, nǐ jiā yǒu jǐ kǒu rén?", l1: "Anna, how many people are there in your family?"}
+          - {who: B, name: "安娜", l2: "我家有五口人：爸爸、妈妈、两个哥哥和我。", rom: "Wǒ jiā yǒu wǔ kǒu rén: bàba, māma, liǎng ge gēge hé wǒ.", l1: "There are five of us: Dad, Mum, two older brothers and me."}
+          - {who: A, name: "李华", l2: "你哥哥是学生吗？", rom: "Nǐ gēge shì xuésheng ma?", l1: "Are your brothers students?"}
+          - {who: B, name: "安娜", l2: "一个是学生，一个是老师。李华，你呢？", rom: "Yí ge shì xuésheng, yí ge shì lǎoshī. Lǐ Huá, nǐ ne?", l1: "One is a student and one is a teacher. What about you, Li Hua?"}
+          - {who: A, name: "李华", l2: "我家有三口人。我没有哥哥，也没有姐姐。", rom: "Wǒ jiā yǒu sān kǒu rén. Wǒ méiyǒu gēge, yě méiyǒu jiějie.", l1: "There are three of us. I have no older brother and no older sister."}
+        questions:
+          - {stage: gist, kind: choose, q: "What are they talking about?", options: ["Their families", "Their teachers", "Their birthdays", "Their friends"], answer: "Their families", lines: [0, 4], why: "你家有几口人 and 我家有三口人: both are about who is at home."}
+          - {stage: gist, kind: choose, q: "Whose family is bigger?", options: ["Anna's", "Li Hua's", "They are the same size"], answer: "Anna's", lines: [1, 4], why: "Anna says 五口人, Li Hua says 三口人."}
+          - {stage: detail, kind: choose, q: "How many older brothers does Anna have?", options: ["Two", "One", "Three", "Five"], answer: "Two", lines: [1], why: "两个哥哥. Five (五口人) is the whole family."}
+          - {stage: detail, kind: tfn, q: "Both of Anna's brothers are students.", answer: "false", lines: [3], why: "一个是学生，一个是老师: one of each."}
+          - {stage: detail, kind: tfn, q: "Li Hua has an older sister.", answer: "false", lines: [4], why: "也没有姐姐: no older sister either."}
+          - {stage: detail, kind: tfn, q: "Li Hua has a younger brother.", answer: "not said", lines: [4], why: "Li Hua only rules out 哥哥 and 姐姐; younger brothers and sisters are not mentioned."}
+      - id: zh-ls-02-b
+        type: listening
+        title: "The little girl"
+        scene: "Two colleagues meet outside work. One of them has a child with her."
+        lines:
+          - {who: A, name: "张伟", l2: "马丽，这是你妹妹吗？", rom: "Mǎ Lì, zhè shì nǐ mèimei ma?", l1: "Ma Li, is this your younger sister?"}
+          - {who: B, name: "马丽", l2: "不是，这是我女儿。", rom: "Bú shì, zhè shì wǒ nǚ'ér.", l1: "No, this is my daughter."}
+          - {who: A, name: "张伟", l2: "你女儿今年几岁了？", rom: "Nǐ nǚ'ér jīnnián jǐ suì le?", l1: "How old is your daughter this year?"}
+          - {who: B, name: "马丽", l2: "她今年五岁。张伟，你有孩子吗？", rom: "Tā jīnnián wǔ suì. Zhāng Wěi, nǐ yǒu háizi ma?", l1: "She's five this year. Zhang Wei, do you have children?"}
+          - {who: A, name: "张伟", l2: "有，我有一个儿子，今年八岁。", rom: "Yǒu, wǒ yǒu yí ge érzi, jīnnián bā suì.", l1: "Yes, I have one son; he's eight this year."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is the conversation about?", options: ["Their children", "Their brothers and sisters", "A birthday", "Their parents"], answer: "Their children", lines: [1, 3, 4], why: "我女儿, 你有孩子吗 and 一个儿子: daughter, children, son."}
+          - {stage: gist, kind: choose, q: "What does Zhang Wei get wrong at first?", options: ["Who the girl is", "The girl's age", "Ma Li's name", "The day of the week"], answer: "Who the girl is", lines: [0, 1], why: "He guesses 你妹妹 (your sister); Ma Li corrects him: 我女儿."}
+          - {stage: detail, kind: choose, q: "How old is Ma Li's daughter?", options: ["Five", "Eight", "Three"], answer: "Five", lines: [3], why: "她今年五岁. Eight is Zhang Wei's son."}
+          - {stage: detail, kind: tfn, q: "Zhang Wei has a son.", answer: "true", lines: [4], why: "我有一个儿子."}
+          - {stage: detail, kind: tfn, q: "Zhang Wei's child is younger than Ma Li's.", answer: "false", lines: [3, 4], why: "His son is 八岁, her daughter 五岁."}
+          - {stage: detail, kind: tfn, q: "Ma Li has a younger sister.", answer: "not said", lines: [0, 1], why: "She only says the girl is not her sister; whether she has one is not mentioned."}
+      - id: zh-ls-02-c
+        type: listening
+        title: "Tomorrow"
+        scene: "Two friends check the date."
+        lines:
+          - {who: A, name: "大卫", l2: "王明，今天是几月几号？", rom: "Wáng Míng, jīntiān shì jǐ yuè jǐ hào?", l1: "Wang Ming, what's the date today?"}
+          - {who: B, name: "王明", l2: "今天是五月八号，星期三。", rom: "Jīntiān shì wǔ yuè bā hào, xīngqīsān.", l1: "Today is the eighth of May, Wednesday."}
+          - {who: A, name: "大卫", l2: "明天是我妹妹的生日。", rom: "Míngtiān shì wǒ mèimei de shēngrì.", l1: "Tomorrow is my younger sister's birthday."}
+          - {who: B, name: "王明", l2: "是吗？大卫，你妹妹多大了？", rom: "Shì ma? Dàwèi, nǐ mèimei duō dà le?", l1: "Really? How old is your sister, David?"}
+          - {who: A, name: "大卫", l2: "她明天二十岁。", rom: "Tā míngtiān èrshí suì.", l1: "She turns twenty tomorrow."}
+          - {who: B, name: "王明", l2: "祝她生日快乐！", rom: "Zhù tā shēngrì kuàilè!", l1: "Wish her a happy birthday!"}
+        questions:
+          - {stage: gist, kind: choose, q: "Why does David ask about the date?", options: ["His sister's birthday is close", "He has a class tomorrow", "It is his own birthday", "He is meeting a friend"], answer: "His sister's birthday is close", lines: [0, 2], why: "Straight after hearing the date he says 明天是我妹妹的生日."}
+          - {stage: gist, kind: choose, q: "Whose birthday is it?", options: ["David's younger sister's", "David's", "Wang Ming's", "Wang Ming's sister's"], answer: "David's younger sister's", lines: [2], why: "我妹妹的生日: my younger sister's birthday, said by David."}
+          - {stage: detail, kind: choose, q: "What is today's date?", options: ["8 May", "5 August", "9 May"], answer: "8 May", lines: [1], why: "五月八号: month five, day eight."}
+          - {stage: detail, kind: choose, q: "On what date is the birthday?", options: ["9 May", "8 May", "20 May"], answer: "9 May", lines: [1, 2], why: "Today is 五月八号 and the birthday is 明天, tomorrow."}
+          - {stage: detail, kind: tfn, q: "David's sister will be twenty.", answer: "true", lines: [4], why: "她明天二十岁."}
+          - {stage: detail, kind: tfn, q: "Wang Ming knows David's sister.", answer: "not said", lines: [3, 5], why: "He asks her age and sends a wish; whether he has met her is never said."}
+          - {stage: detail, kind: tfn, q: "Today is Thursday.", answer: "false", lines: [1], why: "星期三 is Wednesday."}
+
+  # ───────────────────────────────────────────────────────────────── A1 · 3
+  - id: zh-ls-03
+    title: "When and where"
+    after: zh1-09
+    level: A1
+    note: "A time is a number + 点 (and 半 for half past); a place comes after 在 or 去. Two or three times are said in each conversation: keep track of which is which."
+    items:
+      - id: zh-ls-03-a
+        type: listening
+        title: "Half past"
+        scene: "Two classmates talk in the afternoon."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["现在", "学校", "明天", "医院", "晚上", "北京"]
+          options_rom: ["xiànzài", "xuéxiào", "míngtiān", "yīyuàn", "wǎnshang", "Běijīng"]
+          heard: ["现在", "学校", "明天"]
+        lines:
+          - {who: A, name: "安娜", l2: "李华，现在几点？", rom: "Lǐ Huá, xiànzài jǐ diǎn?", l1: "Li Hua, what time is it now?"}
+          - {who: B, name: "李华", l2: "现在三点半。", rom: "Xiànzài sān diǎn bàn.", l1: "It's half past three."}
+          - {who: A, name: "安娜", l2: "你几点去学校？", rom: "Nǐ jǐ diǎn qù xuéxiào?", l1: "What time are you going to school?"}
+          - {who: B, name: "李华", l2: "我四点去。安娜，你呢？", rom: "Wǒ sì diǎn qù. Ānnà, nǐ ne?", l1: "I'm going at four. What about you, Anna?"}
+          - {who: A, name: "安娜", l2: "我今天不去学校，我在家。", rom: "Wǒ jīntiān bú qù xuéxiào, wǒ zài jiā.", l1: "I'm not going to school today; I'm staying at home."}
+          - {who: B, name: "李华", l2: "好，明天见！", rom: "Hǎo, míngtiān jiàn!", l1: "OK, see you tomorrow!"}
+        questions:
+          - {stage: gist, kind: choose, q: "What are they talking about?", options: ["The time and going to school", "A doctor's visit", "Where Li Hua lives", "A birthday"], answer: "The time and going to school", lines: [0, 2], why: "现在几点 (what time is it) and 你几点去学校 (when are you going to school)."}
+          - {stage: gist, kind: choose, q: "Who is going to school today?", options: ["Only Li Hua", "Only Anna", "Both of them", "Neither of them"], answer: "Only Li Hua", lines: [3, 4], why: "Li Hua: 我四点去. Anna: 我今天不去学校."}
+          - {stage: detail, kind: choose, q: "What time is it now?", options: ["Half past three", "Four o'clock", "Three o'clock", "Half past four"], answer: "Half past three", lines: [1], why: "现在三点半."}
+          - {stage: detail, kind: choose, q: "When does Li Hua go to school?", options: ["At four", "At half past three", "Tomorrow"], answer: "At four", lines: [3], why: "我四点去."}
+          - {stage: detail, kind: tfn, q: "Anna will be at home today.", answer: "true", lines: [4], why: "我在家."}
+          - {stage: detail, kind: tfn, q: "Anna is ill.", answer: "not said", lines: [4], why: "She says she is not going and will be at home; she gives no reason."}
+          - {stage: detail, kind: choose, q: "When will they see each other next?", options: ["Tomorrow", "At four today", "This evening"], answer: "Tomorrow", lines: [5], why: "明天见: see you tomorrow."}
+      - id: zh-ls-03-b
+        type: listening
+        title: "Tomorrow afternoon"
+        scene: "Two colleagues at a school try to find a time to meet."
+        lines:
+          - {who: A, name: "马丽", l2: "张伟，你明天下午在家吗？", rom: "Zhāng Wěi, nǐ míngtiān xiàwǔ zài jiā ma?", l1: "Zhang Wei, will you be at home tomorrow afternoon?"}
+          - {who: B, name: "张伟", l2: "不在，我明天下午去医院。", rom: "Bú zài, wǒ míngtiān xiàwǔ qù yīyuàn.", l1: "No, I'm going to the hospital tomorrow afternoon."}
+          - {who: A, name: "马丽", l2: "你什么时候来学校？", rom: "Nǐ shénme shíhou lái xuéxiào?", l1: "When are you coming to the school?"}
+          - {who: B, name: "张伟", l2: "我明天晚上七点来。", rom: "Wǒ míngtiān wǎnshang qī diǎn lái.", l1: "I'm coming at seven tomorrow evening."}
+          - {who: A, name: "马丽", l2: "好，晚上七点见！", rom: "Hǎo, wǎnshang qī diǎn jiàn!", l1: "Good, see you at seven in the evening!"}
+          - {who: B, name: "张伟", l2: "明天见，马丽！", rom: "Míngtiān jiàn, Mǎ Lì!", l1: "See you tomorrow, Ma Li!"}
+        questions:
+          - {stage: gist, kind: choose, q: "What does Ma Li want to find out?", options: ["When she can see Zhang Wei", "Where the hospital is", "What time it is now", "Where Zhang Wei lives"], answer: "When she can see Zhang Wei", lines: [0, 2, 4], why: "She asks where he will be and 你什么时候来学校, then settles on 晚上七点见."}
+          - {stage: gist, kind: choose, q: "Where will they meet?", options: ["At the school", "At Zhang Wei's home", "At the hospital"], answer: "At the school", lines: [2, 3], why: "She asks when he comes to 学校 and he says 七点来."}
+          - {stage: detail, kind: choose, q: "Where is Zhang Wei tomorrow afternoon?", options: ["At the hospital", "At home", "At the school"], answer: "At the hospital", lines: [1], why: "我明天下午去医院."}
+          - {stage: detail, kind: choose, q: "When do they meet?", options: ["Tomorrow at seven in the evening", "Tomorrow afternoon", "This evening at seven"], answer: "Tomorrow at seven in the evening", lines: [3, 4], why: "明天晚上七点."}
+          - {stage: detail, kind: tfn, q: "Zhang Wei is at home tomorrow afternoon.", answer: "false", lines: [1], why: "He answers 不在."}
+          - {stage: detail, kind: tfn, q: "Zhang Wei is going to the hospital because he is ill.", answer: "not said", lines: [1], why: "He says he is going; he does not say why."}
+      - id: zh-ls-03-c
+        type: listening
+        title: "On the phone"
+        scene: "A phone call between two friends."
+        lines:
+          - {who: A, name: "王明", l2: "喂，大卫，你在哪儿？", rom: "Wéi, Dàwèi, nǐ zài nǎr?", l1: "Hello, David, where are you?"}
+          - {who: B, name: "大卫", l2: "我在商店。王明，你呢？", rom: "Wǒ zài shāngdiàn. Wáng Míng, nǐ ne?", l1: "I'm at the shop. And you, Wang Ming?"}
+          - {who: A, name: "王明", l2: "我在学校。你几点来？", rom: "Wǒ zài xuéxiào. Nǐ jǐ diǎn lái?", l1: "I'm at school. What time are you coming?"}
+          - {who: B, name: "大卫", l2: "现在是十点，我十点半去学校。", rom: "Xiànzài shì shí diǎn, wǒ shí diǎn bàn qù xuéxiào.", l1: "It's ten now; I'll go to school at half past ten."}
+          - {who: A, name: "王明", l2: "好，我们十点半见。", rom: "Hǎo, wǒmen shí diǎn bàn jiàn.", l1: "OK, see you at half past ten."}
+        questions:
+          - {stage: gist, kind: choose, q: "Why is Wang Ming calling?", options: ["To find out where David is and when he is coming", "To ask David to buy something", "To say he is not coming", "To ask what day it is"], answer: "To find out where David is and when he is coming", lines: [0, 2], why: "His questions are 你在哪儿 and 你几点来."}
+          - {stage: gist, kind: choose, q: "Are the two friends in the same place?", options: ["No", "Yes", "It is not clear"], answer: "No", lines: [1, 2], why: "David: 我在商店. Wang Ming: 我在学校."}
+          - {stage: detail, kind: choose, q: "Where is David now?", options: ["At a shop", "At school", "At home"], answer: "At a shop", lines: [1], why: "我在商店."}
+          - {stage: detail, kind: choose, q: "What time is it now?", options: ["Ten o'clock", "Half past ten", "Half past nine"], answer: "Ten o'clock", lines: [3], why: "现在是十点. Half past ten is when David will go."}
+          - {stage: detail, kind: tfn, q: "They will meet at half past ten.", answer: "true", lines: [3, 4], why: "我们十点半见."}
+          - {stage: detail, kind: tfn, q: "David is buying a book.", answer: "not said", lines: [1], why: "He says he is at the shop, not what he is buying."}
+
+  # ───────────────────────────────────────────────────────────────── A1 · 4
+  - id: zh-ls-04
+    title: "Food and drink"
+    after: zh1-12
+    level: A1
+    note: "想 and 要 say what someone wants; 不 before the verb turns it down. Each speaker wants something different, so listen for who says which dish."
+    items:
+      - id: zh-ls-04-a
+        type: listening
+        title: "What will you have?"
+        scene: "Two friends sit down in a small restaurant."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["饺子", "面条", "茶", "咖啡", "鸡蛋", "牛奶"]
+          options_rom: ["jiǎozi", "miàntiáo", "chá", "kāfēi", "jīdàn", "niúnǎi"]
+          heard: ["饺子", "面条", "茶"]
+        lines:
+          - {who: A, name: "李华", l2: "安娜，你想吃什么？", rom: "Ānnà, nǐ xiǎng chī shénme?", l1: "Anna, what would you like to eat?"}
+          - {who: B, name: "安娜", l2: "我想吃饺子。李华，你呢？", rom: "Wǒ xiǎng chī jiǎozi. Lǐ Huá, nǐ ne?", l1: "I'd like dumplings. And you, Li Hua?"}
+          - {who: A, name: "李华", l2: "我要一碗面条。你想喝什么？", rom: "Wǒ yào yì wǎn miàntiáo. Nǐ xiǎng hē shénme?", l1: "I'll have a bowl of noodles. What would you like to drink?"}
+          - {who: B, name: "安娜", l2: "我要一杯茶。", rom: "Wǒ yào yì bēi chá.", l1: "I'll have a cup of tea."}
+          - {who: A, name: "李华", l2: "我不喝茶，我要一瓶水。", rom: "Wǒ bù hē chá, wǒ yào yì píng shuǐ.", l1: "I don't drink tea; I'll have a bottle of water."}
+        questions:
+          - {stage: gist, kind: choose, q: "What are they doing?", options: ["Deciding what to order", "Paying the bill", "Cooking at home", "Talking about breakfast"], answer: "Deciding what to order", lines: [0, 2], why: "你想吃什么 and 你想喝什么: what do you want to eat and drink."}
+          - {stage: gist, kind: choose, q: "Do they order the same things?", options: ["No, everything is different", "Yes, the same food and drink", "The same food, different drinks"], answer: "No, everything is different", lines: [1, 2, 3, 4], why: "Dumplings and tea for Anna; noodles and water for Li Hua."}
+          - {stage: detail, kind: choose, q: "What does Anna want to eat?", options: ["Dumplings", "Noodles", "Rice"], answer: "Dumplings", lines: [1], why: "我想吃饺子."}
+          - {stage: detail, kind: choose, q: "What will Li Hua drink?", options: ["A bottle of water", "A cup of tea", "A cup of coffee"], answer: "A bottle of water", lines: [4], why: "我要一瓶水."}
+          - {stage: detail, kind: tfn, q: "Li Hua drinks tea.", answer: "false", lines: [4], why: "我不喝茶."}
+          - {stage: detail, kind: tfn, q: "Anna has eaten here before.", answer: "not said", lines: [1], why: "She says what she wants; nothing is said about earlier visits."}
+          - {stage: detail, kind: choose, q: "Who orders the noodles?", options: ["Li Hua", "Anna", "Both"], answer: "Li Hua", lines: [2], why: "Li Hua says 我要一碗面条."}
+      - id: zh-ls-04-b
+        type: listening
+        title: "A guest"
+        scene: "A friend comes to visit at home."
+        lines:
+          - {who: A, name: "马丽", l2: "张伟，请坐！你喝茶吗？", rom: "Zhāng Wěi, qǐng zuò! Nǐ hē chá ma?", l1: "Zhang Wei, sit down! Will you have tea?"}
+          - {who: B, name: "张伟", l2: "谢谢，马丽。我不喝茶，有咖啡吗？", rom: "Xièxie, Mǎ Lì. Wǒ bù hē chá, yǒu kāfēi ma?", l1: "Thank you, Ma Li. I don't drink tea; is there coffee?"}
+          - {who: A, name: "马丽", l2: "有。你的咖啡要牛奶吗？", rom: "Yǒu. Nǐ de kāfēi yào niúnǎi ma?", l1: "There is. Do you want milk in your coffee?"}
+          - {who: B, name: "张伟", l2: "不要牛奶，谢谢。", rom: "Bú yào niúnǎi, xièxie.", l1: "No milk, thank you."}
+          - {who: A, name: "马丽", l2: "你还要别的吗？我有水果。", rom: "Nǐ hái yào bié de ma? Wǒ yǒu shuǐguǒ.", l1: "Would you like anything else? I have fruit."}
+          - {who: B, name: "张伟", l2: "不要了，谢谢。一杯咖啡很好。", rom: "Bú yào le, xièxie. Yì bēi kāfēi hěn hǎo.", l1: "No, thank you. A cup of coffee is fine."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is Ma Li doing?", options: ["Offering her guest something to drink", "Ordering in a café", "Asking for the bill", "Buying fruit"], answer: "Offering her guest something to drink", lines: [0, 2, 4], why: "请坐, 你喝茶吗, 你还要别的吗: she is the host, offering."}
+          - {stage: gist, kind: choose, q: "What does Zhang Wei have in the end?", options: ["Coffee only", "Tea and fruit", "Coffee and fruit", "Nothing"], answer: "Coffee only", lines: [1, 5], why: "He asks for coffee, turns down the rest, and says 一杯咖啡很好."}
+          - {stage: detail, kind: tfn, q: "Zhang Wei accepts the tea.", answer: "false", lines: [1], why: "我不喝茶."}
+          - {stage: detail, kind: choose, q: "How does he want his coffee?", options: ["Without milk", "With milk", "He does not say"], answer: "Without milk", lines: [2, 3], why: "不要牛奶."}
+          - {stage: detail, kind: choose, q: "What else does Ma Li offer?", options: ["Fruit", "Eggs", "Water"], answer: "Fruit", lines: [4], why: "我有水果."}
+          - {stage: detail, kind: tfn, q: "Ma Li drinks coffee too.", answer: "not said", lines: [2], why: "She says there is coffee; what she drinks herself is not mentioned."}
+      - id: zh-ls-04-c
+        type: listening
+        title: "Mornings and midday"
+        scene: "Two friends talk about food just before lunch."
+        lines:
+          - {who: A, name: "大卫", l2: "王明，你早上吃什么？", rom: "Wáng Míng, nǐ zǎoshang chī shénme?", l1: "Wang Ming, what do you eat in the morning?"}
+          - {who: B, name: "王明", l2: "我早上吃鸡蛋，喝牛奶。大卫，你呢？", rom: "Wǒ zǎoshang chī jīdàn, hē niúnǎi. Dàwèi, nǐ ne?", l1: "In the morning I eat eggs and drink milk. And you, David?"}
+          - {who: A, name: "大卫", l2: "我早上喝咖啡，不吃鸡蛋。", rom: "Wǒ zǎoshang hē kāfēi, bù chī jīdàn.", l1: "In the morning I drink coffee; I don't eat eggs."}
+          - {who: B, name: "王明", l2: "你今天中午想吃什么？", rom: "Nǐ jīntiān zhōngwǔ xiǎng chī shénme?", l1: "What would you like to eat at midday today?"}
+          - {who: A, name: "大卫", l2: "我想吃饺子。这儿的饺子很好吃。", rom: "Wǒ xiǎng chī jiǎozi. Zhèr de jiǎozi hěn hǎochī.", l1: "I'd like dumplings. The dumplings here are very good."}
+          - {who: B, name: "王明", l2: "好，我也吃饺子。", rom: "Hǎo, wǒ yě chī jiǎozi.", l1: "OK, I'll have dumplings too."}
+        questions:
+          - {stage: gist, kind: choose, q: "What two meals do they talk about?", options: ["Breakfast and lunch", "Lunch and dinner", "Breakfast and dinner"], answer: "Breakfast and lunch", lines: [0, 3], why: "早上 (in the morning) first, then 今天中午 (today at midday)."}
+          - {stage: gist, kind: choose, q: "What do they decide for lunch?", options: ["Both will have dumplings", "Both will have eggs", "David dumplings, Wang Ming noodles", "They do not decide"], answer: "Both will have dumplings", lines: [4, 5], why: "David: 我想吃饺子. Wang Ming: 我也吃饺子."}
+          - {stage: detail, kind: choose, q: "What does Wang Ming have in the morning?", options: ["Eggs and milk", "Coffee", "Dumplings"], answer: "Eggs and milk", lines: [1], why: "吃鸡蛋，喝牛奶."}
+          - {stage: detail, kind: tfn, q: "David eats eggs in the morning.", answer: "false", lines: [2], why: "不吃鸡蛋."}
+          - {stage: detail, kind: tfn, q: "David thinks the dumplings here are good.", answer: "true", lines: [4], why: "这儿的饺子很好吃."}
+          - {stage: detail, kind: tfn, q: "Wang Ming drinks coffee in the morning.", answer: "not said", lines: [1], why: "He lists eggs and milk; coffee is only David's answer."}
+
+  # ───────────────────────────────────────────────────────────────── A1 · 5
+  - id: zh-ls-05
+    title: "Shopping and prices"
+    after: zh1-13
+    level: A1
+    note: "A price is a number + 块. Two prices are said in each conversation: the one asked first is not always the one paid. 贵 is dear, 便宜 is cheap."
+    items:
+      - id: zh-ls-05-a
+        type: listening
+        title: "This one"
+        scene: "Anna walks into a small shop run by someone she knows."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["衣服", "便宜", "多少", "书", "茶", "东西"]
+          options_rom: ["yīfu", "piányi", "duōshao", "shū", "chá", "dōngxi"]
+          heard: ["衣服", "便宜", "多少"]
+        lines:
+          - {who: A, name: "李华", l2: "安娜，你好！你想买什么？", rom: "Ānnà, nǐ hǎo! Nǐ xiǎng mǎi shénme?", l1: "Hello, Anna! What would you like to buy?"}
+          - {who: B, name: "安娜", l2: "李华，你好！这件衣服多少钱？", rom: "Lǐ Huá, nǐ hǎo! Zhè jiàn yīfu duōshao qián?", l1: "Hello, Li Hua! How much is this piece of clothing?"}
+          - {who: A, name: "李华", l2: "这件两百块。", rom: "Zhè jiàn liǎngbǎi kuài.", l1: "This one is two hundred kuai."}
+          - {who: B, name: "安娜", l2: "太贵了！可以便宜一点儿吗？", rom: "Tài guì le! Kěyǐ piányi yìdiǎnr ma?", l1: "That's too expensive! Can it be a little cheaper?"}
+          - {who: A, name: "李华", l2: "好吧，一百八十块。", rom: "Hǎo ba, yìbǎi bāshí kuài.", l1: "All right, a hundred and eighty kuai."}
+          - {who: B, name: "安娜", l2: "好，我买这件。谢谢你！", rom: "Hǎo, wǒ mǎi zhè jiàn. Xièxie nǐ!", l1: "Good, I'll buy this one. Thank you!"}
+        questions:
+          - {stage: gist, kind: choose, q: "What happens in the shop?", options: ["Anna gets a lower price and buys", "Anna leaves without buying", "Anna pays the first price", "Anna asks for a different colour"], answer: "Anna gets a lower price and buys", lines: [3, 4, 5], why: "She asks 可以便宜一点儿吗, the price drops, and she says 我买这件."}
+          - {stage: gist, kind: choose, q: "What is Anna buying?", options: ["Clothing", "A book", "Tea"], answer: "Clothing", lines: [1], why: "这件衣服: 衣服 is clothing."}
+          - {stage: detail, kind: choose, q: "What price does Li Hua ask first?", options: ["200 kuai", "180 kuai", "280 kuai"], answer: "200 kuai", lines: [2], why: "这件两百块."}
+          - {stage: detail, kind: choose, q: "How much does Anna pay?", options: ["180 kuai", "200 kuai", "100 kuai"], answer: "180 kuai", lines: [4, 5], why: "一百八十块, and she agrees."}
+          - {stage: detail, kind: tfn, q: "Anna thinks the first price is too high.", answer: "true", lines: [3], why: "太贵了: too expensive."}
+          - {stage: detail, kind: tfn, q: "Anna buys two.", answer: "not said", lines: [5], why: "She says 我买这件, this one; no number is given beyond that."}
+          - {stage: detail, kind: order, q: "Put what happens in order.", items: ["Anna asks the price", "Li Hua says two hundred", "Anna asks for a better price", "Li Hua says one hundred and eighty"], lines: [1, 2, 3, 4], why: "Question, first price, 可以便宜一点儿吗, second price."}
+      - id: zh-ls-05-b
+        type: listening
+        title: "One for my sister"
+        scene: "Two friends are looking around a shop together."
+        lines:
+          - {who: A, name: "张伟", l2: "马丽，你看，这本书很好。", rom: "Mǎ Lì, nǐ kàn, zhè běn shū hěn hǎo.", l1: "Ma Li, look, this book is very good."}
+          - {who: B, name: "马丽", l2: "多少钱？", rom: "Duōshao qián?", l1: "How much is it?"}
+          - {who: A, name: "张伟", l2: "四十五块。", rom: "Sìshíwǔ kuài.", l1: "Forty-five kuai."}
+          - {who: B, name: "马丽", l2: "不贵。张伟，你买吗？", rom: "Bú guì. Zhāng Wěi, nǐ mǎi ma?", l1: "That's not expensive. Are you buying it, Zhang Wei?"}
+          - {who: A, name: "张伟", l2: "我买两本，一本给我妹妹。", rom: "Wǒ mǎi liǎng běn, yì běn gěi wǒ mèimei.", l1: "I'm buying two, one for my younger sister."}
+          - {who: B, name: "马丽", l2: "好，我也买一本。", rom: "Hǎo, wǒ yě mǎi yì běn.", l1: "OK, I'll buy one too."}
+        questions:
+          - {stage: gist, kind: choose, q: "What are they looking at?", options: ["A book", "Clothes", "Tea", "Fruit"], answer: "A book", lines: [0], why: "这本书: this book."}
+          - {stage: gist, kind: choose, q: "What do they decide?", options: ["Both of them buy it", "Only Zhang Wei buys it", "It costs too much", "They will come back tomorrow"], answer: "Both of them buy it", lines: [4, 5], why: "我买两本 and 我也买一本."}
+          - {stage: detail, kind: choose, q: "How much is one book?", options: ["45 kuai", "54 kuai", "40 kuai"], answer: "45 kuai", lines: [2], why: "四十五块."}
+          - {stage: detail, kind: choose, q: "How many books do the two friends buy between them?", options: ["Three", "Two", "One"], answer: "Three", lines: [4, 5], why: "Zhang Wei 两本, Ma Li 一本."}
+          - {stage: detail, kind: tfn, q: "Ma Li thinks the book is expensive.", answer: "false", lines: [3], why: "不贵: not expensive."}
+          - {stage: detail, kind: tfn, q: "One of Zhang Wei's books is for his younger sister.", answer: "true", lines: [4], why: "一本给我妹妹."}
+          - {stage: detail, kind: tfn, q: "Ma Li's book is a present for someone.", answer: "not said", lines: [5], why: "She only says she will buy one too."}
+      - id: zh-ls-05-c
+        type: listening
+        title: "Two kinds"
+        scene: "David works in a shop. His friend Wang Ming comes in."
+        lines:
+          - {who: A, name: "大卫", l2: "王明，你想买什么东西？", rom: "Wáng Míng, nǐ xiǎng mǎi shénme dōngxi?", l1: "Wang Ming, what would you like to buy?"}
+          - {who: B, name: "王明", l2: "我想买茶。大卫，这个茶贵吗？", rom: "Wǒ xiǎng mǎi chá. Dàwèi, zhège chá guì ma?", l1: "I'd like to buy tea. David, is this tea expensive?"}
+          - {who: A, name: "大卫", l2: "这个一百块，那个三十块。", rom: "Zhège yìbǎi kuài, nàge sānshí kuài.", l1: "This one is a hundred kuai; that one is thirty."}
+          - {who: B, name: "王明", l2: "那个很便宜！那个茶好喝吗？", rom: "Nàge hěn piányi! Nàge chá hǎohē ma?", l1: "That one is cheap! Is that tea good?"}
+          - {who: A, name: "大卫", l2: "很好喝。我妈妈也喝那个。", rom: "Hěn hǎohē. Wǒ māma yě hē nàge.", l1: "Very good. My mother drinks that one too."}
+          - {who: B, name: "王明", l2: "好，我要那个。", rom: "Hǎo, wǒ yào nàge.", l1: "Good, I'll take that one."}
+        questions:
+          - {stage: gist, kind: choose, q: "What does Wang Ming want?", options: ["To buy tea", "To drink tea with David", "To buy a present for his mother", "To sell something"], answer: "To buy tea", lines: [1], why: "我想买茶."}
+          - {stage: gist, kind: choose, q: "Which tea does he choose?", options: ["The cheaper one", "The dearer one", "Both", "Neither"], answer: "The cheaper one", lines: [2, 3, 5], why: "那个 is the thirty-kuai tea, he calls it 很便宜, and ends 我要那个."}
+          - {stage: detail, kind: choose, q: "How much is the tea he asks about first?", options: ["100 kuai", "30 kuai", "130 kuai"], answer: "100 kuai", lines: [1, 2], why: "He points at 这个茶, and 这个一百块."}
+          - {stage: detail, kind: choose, q: "How much will he pay?", options: ["30 kuai", "100 kuai", "13 kuai"], answer: "30 kuai", lines: [2, 5], why: "那个三十块, and he takes 那个."}
+          - {stage: detail, kind: tfn, q: "David's mother drinks the cheaper tea.", answer: "true", lines: [4], why: "我妈妈也喝那个."}
+          - {stage: detail, kind: tfn, q: "Wang Ming's mother likes tea.", answer: "not said", lines: [4], why: "The mother who is mentioned is David's (我妈妈, said by David)."}
+
+  # ───────────────────────────────────────────────────────────────── A2 · 1
+  - id: zh-ls-06
+    title: "At the restaurant"
+    after: zh2-07
+    level: A2
+    note: "有点儿 before a taste word is a mild complaint (有点儿咸: a bit salty). Listen for who orders what, and for what is turned down."
+    items:
+      - id: zh-ls-06-a
+        type: listening
+        title: "A table for two"
+        scene: "Two friends arrive at a restaurant and speak to the waiter."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["菜单", "果汁", "啤酒", "咖啡", "饺子", "筷子"]
+          options_rom: ["càidān", "guǒzhī", "píjiǔ", "kāfēi", "jiǎozi", "kuàizi"]
+          heard: ["菜单", "果汁", "啤酒"]
+        lines:
+          - {who: C, name: "服务员", l2: "你们好！几位？", rom: "Nǐmen hǎo! Jǐ wèi?", l1: "Hello! How many of you?"}
+          - {who: A, name: "李华", l2: "两位。请给我们菜单。", rom: "Liǎng wèi. Qǐng gěi wǒmen càidān.", l1: "Two. Please give us the menu."}
+          - {who: C, name: "服务员", l2: "好，请坐。你们想喝什么？", rom: "Hǎo, qǐng zuò. Nǐmen xiǎng hē shénme?", l1: "Certainly, please sit down. What would you like to drink?"}
+          - {who: B, name: "安娜", l2: "我有点儿渴，我要一杯果汁。", rom: "Wǒ yǒudiǎnr kě, wǒ yào yì bēi guǒzhī.", l1: "I'm a bit thirsty; I'll have a glass of juice."}
+          - {who: A, name: "李华", l2: "我要一瓶啤酒。安娜，你吃牛肉吗？", rom: "Wǒ yào yì píng píjiǔ. Ānnà, nǐ chī niúròu ma?", l1: "I'll have a bottle of beer. Anna, do you eat beef?"}
+          - {who: B, name: "安娜", l2: "我不吃肉，我吃素。", rom: "Wǒ bù chī ròu, wǒ chīsù.", l1: "I don't eat meat; I'm vegetarian."}
+          - {who: A, name: "李华", l2: "好，那我们要两个菜、一个酸辣汤，不要肉。", rom: "Hǎo, nà wǒmen yào liǎng ge cài, yí ge suānlàtāng, bú yào ròu.", l1: "OK, then we'll have two dishes and a hot and sour soup, with no meat."}
+          - {who: C, name: "服务员", l2: "酸辣汤有点儿酸，也有点儿辣，可以吗？", rom: "Suānlàtāng yǒudiǎnr suān, yě yǒudiǎnr là, kěyǐ ma?", l1: "The hot and sour soup is a bit sour and a bit spicy; is that all right?"}
+          - {who: B, name: "安娜", l2: "可以，我喜欢吃辣的。", rom: "Kěyǐ, wǒ xǐhuan chī là de.", l1: "That's fine, I like spicy food."}
+          - {who: C, name: "服务员", l2: "好，请稍等。", rom: "Hǎo, qǐng shāo děng.", l1: "Very good, one moment please."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is happening?", options: ["They are ordering a meal", "They are paying the bill", "They are complaining about the food", "They are booking a table for later"], answer: "They are ordering a meal", lines: [1, 3, 6], why: "They ask for the menu, then say 我要 … for drinks and dishes."}
+          - {stage: gist, kind: choose, q: "Why does Li Hua order no meat?", options: ["Anna is vegetarian", "The beef is too spicy", "The restaurant has none", "Li Hua is vegetarian"], answer: "Anna is vegetarian", lines: [5, 6], why: "Anna: 我不吃肉，我吃素. Li Hua answers 好，那 … 都不要肉."}
+          - {stage: detail, kind: choose, q: "What does Anna drink?", options: ["Juice", "Beer", "Tea", "Water"], answer: "Juice", lines: [3], why: "我要一杯果汁. The beer is Li Hua's."}
+          - {stage: detail, kind: choose, q: "How much food do they order?", options: ["Two dishes and a soup", "One dish and two soups", "Two dishes, no soup"], answer: "Two dishes and a soup", lines: [6], why: "两个菜、一个汤."}
+          - {stage: detail, kind: tfn, q: "Anna minds that the soup is spicy.", answer: "false", lines: [7, 8], why: "可以，我喜欢吃辣的: fine, I like spicy things."}
+          - {stage: detail, kind: tfn, q: "Li Hua eats beef.", answer: "not said", lines: [4], why: "Li Hua asks whether Anna eats beef; what Li Hua eats is never said."}
+          - {stage: detail, kind: choose, q: "What do you think 酸辣汤 is?", options: ["A soup that is sour and spicy", "A soup with beef in it", "A sweet drink", "A cold dish"], answer: "A soup that is sour and spicy", lines: [6, 7], why: "It is ordered as the soup (汤), and the waiter says it is 有点儿酸 and 有点儿辣: 酸 + 辣 + 汤."}
+          - {stage: detail, kind: order, q: "Put what happens in order.", items: ["They ask for the menu", "They order drinks", "Anna says she is vegetarian", "The waiter warns them about the soup"], lines: [1, 3, 5, 7], why: "Menu, then juice and beer, then 我吃素, then the warning that the soup is sour and spicy."}
+      - id: zh-ls-06-b
+        type: listening
+        title: "How is yours?"
+        scene: "Two friends are halfway through lunch."
+        lines:
+          - {who: A, name: "张伟", l2: "马丽，你的牛肉面味道怎么样？", rom: "Mǎ Lì, nǐ de niúròumiàn wèidao zěnmeyàng?", l1: "Ma Li, how do your beef noodles taste?"}
+          - {who: B, name: "马丽", l2: "很好吃，就是有点儿咸。", rom: "Hěn hǎochī, jiùshì yǒudiǎnr xián.", l1: "Very good, only a bit salty."}
+          - {who: A, name: "张伟", l2: "我的包子不咸，你尝一个吧。", rom: "Wǒ de bāozi bù xián, nǐ cháng yí ge ba.", l1: "My buns aren't salty; try one."}
+          - {who: B, name: "马丽", l2: "谢谢。这个包子比我的面好吃！", rom: "Xièxie. Zhège bāozi bǐ wǒ de miàn hǎochī!", l1: "Thanks. This bun is better than my noodles!"}
+          - {who: A, name: "张伟", l2: "你还想吃别的吗？", rom: "Nǐ hái xiǎng chī bié de ma?", l1: "Would you like anything else to eat?"}
+          - {who: B, name: "马丽", l2: "不要了，我已经吃饱了。", rom: "Bú yào le, wǒ yǐjīng chībǎo le.", l1: "No, I'm already full."}
+          - {who: A, name: "张伟", l2: "我也吃饱了。还有三个包子，我们打包吧。", rom: "Wǒ yě chībǎo le. Hái yǒu sān ge bāozi, wǒmen dǎbāo ba.", l1: "I'm full too. There are three buns left; let's take them away."}
+          - {who: B, name: "马丽", l2: "好。服务员，买单！", rom: "Hǎo. Fúwùyuán, mǎidān!", l1: "OK. Waiter, the bill!"}
+          - {who: A, name: "张伟", l2: "今天我请你。", rom: "Jīntiān wǒ qǐng nǐ.", l1: "It's my treat today."}
+          - {who: B, name: "马丽", l2: "谢谢你！那明天我请你喝咖啡。", rom: "Xièxie nǐ! Nà míngtiān wǒ qǐng nǐ hē kāfēi.", l1: "Thank you! Then tomorrow I'll treat you to coffee."}
+        questions:
+          - {stage: gist, kind: choose, q: "What are they mostly talking about?", options: ["How the food tastes and finishing the meal", "What to order", "A mistake on the bill", "Where to eat tomorrow"], answer: "How the food tastes and finishing the meal", lines: [0, 5, 7], why: "味道怎么样 opens it; then 吃饱了 and 买单 close the meal."}
+          - {stage: gist, kind: choose, q: "Who pays for lunch?", options: ["Zhang Wei", "Ma Li", "They split it"], answer: "Zhang Wei", lines: [8], why: "Zhang Wei says 今天我请你: today I am treating you."}
+          - {stage: detail, kind: choose, q: "What is wrong with Ma Li's noodles?", options: ["A bit salty", "A bit spicy", "A bit sour", "Nothing at all"], answer: "A bit salty", lines: [1], why: "就是有点儿咸."}
+          - {stage: detail, kind: tfn, q: "Ma Li prefers the bun to her noodles.", answer: "true", lines: [3], why: "这个包子比我的面好吃."}
+          - {stage: detail, kind: choose, q: "What happens to the three buns that are left?", options: ["They take them away", "Ma Li eats them", "They leave them"], answer: "They take them away", lines: [6], why: "我们打包吧: let's have them packed."}
+          - {stage: detail, kind: choose, q: "What does Ma Li offer in return?", options: ["Coffee tomorrow", "Lunch tomorrow", "To pay half today"], answer: "Coffee tomorrow", lines: [9], why: "明天我请你喝咖啡."}
+          - {stage: detail, kind: tfn, q: "Zhang Wei's buns have meat in them.", answer: "not said", lines: [2], why: "He only says they are not salty."}
+      - id: zh-ls-06-c
+        type: listening
+        title: "Ninety-eight"
+        scene: "A customer has finished eating and calls the waiter over."
+        lines:
+          - {who: A, name: "王明", l2: "服务员，买单！", rom: "Fúwùyuán, mǎidān!", l1: "Waiter, the bill!"}
+          - {who: B, name: "服务员", l2: "好。两碗牛肉面、一个汤、两瓶啤酒，一共九十八块。", rom: "Hǎo. Liǎng wǎn niúròumiàn, yí ge tāng, liǎng píng píjiǔ, yígòng jiǔshíbā kuài.", l1: "Certainly. Two bowls of beef noodles, one soup, two bottles of beer: ninety-eight kuai altogether."}
+          - {who: A, name: "王明", l2: "对不起，我们没有要汤。", rom: "Duìbuqǐ, wǒmen méiyǒu yào tāng.", l1: "Sorry, we didn't order soup."}
+          - {who: B, name: "服务员", l2: "是吗？请等一下，我看一下。", rom: "Shì ma? Qǐng děng yíxià, wǒ kàn yíxià.", l1: "Really? One moment, let me check."}
+          - {who: B, name: "服务员", l2: "对不起，你们没有要汤。一共八十块。", rom: "Duìbuqǐ, nǐmen méiyǒu yào tāng. Yígòng bāshí kuài.", l1: "I'm sorry, you didn't order soup. Eighty kuai altogether."}
+          - {who: A, name: "王明", l2: "没关系。可以刷卡吗？", rom: "Méi guānxi. Kěyǐ shuākǎ ma?", l1: "No problem. Can I pay by card?"}
+          - {who: B, name: "服务员", l2: "对不起，这儿不能刷卡。可以扫码，也可以付现金。", rom: "Duìbuqǐ, zhèr bù néng shuākǎ. Kěyǐ sǎomǎ, yě kěyǐ fù xiànjīn.", l1: "Sorry, we can't take cards here. You can scan the code or pay cash."}
+          - {who: A, name: "王明", l2: "那我付现金吧。给你一百块。", rom: "Nà wǒ fù xiànjīn ba. Gěi nǐ yìbǎi kuài.", l1: "Then I'll pay cash. Here's a hundred kuai."}
+          - {who: B, name: "服务员", l2: "找您二十块。今天的菜味道怎么样？", rom: "Zhǎo nín èrshí kuài. Jīntiān de cài wèidao zěnmeyàng?", l1: "Twenty kuai change. How was the food today?"}
+          - {who: A, name: "王明", l2: "很好吃，就是面有点儿辣。", rom: "Hěn hǎochī, jiùshì miàn yǒudiǎnr là.", l1: "Very good, only the noodles were a bit spicy."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is the problem?", options: ["The bill has something they did not order", "The food was cold", "The customer has no money", "The waiter brought the wrong dish"], answer: "The bill has something they did not order", lines: [1, 2, 4], why: "The bill lists 一个汤; Wang Ming says 我们没有要汤 and the waiter takes it off."}
+          - {stage: gist, kind: choose, q: "How does it end?", options: ["The bill is corrected and paid", "Wang Ming pays the first amount", "Wang Ming leaves without paying", "The waiter fetches the manager"], answer: "The bill is corrected and paid", lines: [4, 7, 8], why: "The total becomes 八十块, he hands over a hundred and gets change."}
+          - {stage: detail, kind: choose, q: "How much is the bill in the end?", options: ["80 kuai", "98 kuai", "100 kuai", "20 kuai"], answer: "80 kuai", lines: [4], why: "一共八十块. 98 was the wrong total, 100 what he hands over, 20 the change."}
+          - {stage: detail, kind: choose, q: "How does Wang Ming pay?", options: ["In cash", "By card", "By scanning a code"], answer: "In cash", lines: [6, 7], why: "Cards are not taken (不能刷卡); he says 我付现金吧."}
+          - {stage: detail, kind: tfn, q: "The restaurant takes cards.", answer: "false", lines: [6], why: "这儿不能刷卡."}
+          - {stage: detail, kind: tfn, q: "Wang Ming found the noodles a bit spicy.", answer: "true", lines: [9], why: "就是面有点儿辣."}
+          - {stage: detail, kind: tfn, q: "Wang Ming ate alone.", answer: "false", lines: [1, 2], why: "Two bowls and two beers, and he says 我们, we."}
+          - {stage: detail, kind: tfn, q: "Wang Ming will come back to this restaurant.", answer: "not said", lines: [9], why: "He says the food was good; he says nothing about coming again."}
+
+  # ───────────────────────────────────────────────────────────────── A2 · 2
+  - id: zh-ls-07
+    title: "Finding the way"
+    after: zh2-10
+    level: A2
+    note: "Directions come in steps: 往前走, then 到 … 路口, then 往左 / 往右拐. Hold on to the number of the turning and the side. 离 … 远 / 近 tells you how far."
+    items:
+      - id: zh-ls-07-a
+        type: listening
+        title: "Is there one near here?"
+        scene: "Anna stops someone in the street."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["银行", "路口", "公园", "地铁", "电梯", "机场"]
+          options_rom: ["yínháng", "lùkǒu", "gōngyuán", "dìtiě", "diàntī", "jīchǎng"]
+          heard: ["银行", "路口", "公园"]
+        lines:
+          - {who: A, name: "安娜", l2: "请问，这儿附近有银行吗？", rom: "Qǐngwèn, zhèr fùjìn yǒu yínháng ma?", l1: "Excuse me, is there a bank near here?"}
+          - {who: B, name: "张伟", l2: "有，离这儿不远。你往前走，到第二个路口往左拐。", rom: "Yǒu, lí zhèr bù yuǎn. Nǐ wǎng qián zǒu, dào dì èr ge lùkǒu wǎng zuǒ guǎi.", l1: "Yes, not far from here. Go straight on and turn left at the second junction."}
+          - {who: A, name: "安娜", l2: "第二个路口往左拐，对吗？", rom: "Dì èr ge lùkǒu wǎng zuǒ guǎi, duì ma?", l1: "Left at the second junction, is that right?"}
+          - {who: B, name: "张伟", l2: "对。银行在公园对面，旁边有一个超市。", rom: "Duì. Yínháng zài gōngyuán duìmiàn, pángbiān yǒu yí ge chāoshì.", l1: "Right. The bank is opposite the park, with a supermarket next to it."}
+          - {who: A, name: "安娜", l2: "走路去要多久？", rom: "Zǒulù qù yào duō jiǔ?", l1: "How long does it take on foot?"}
+          - {who: B, name: "张伟", l2: "大概十分钟。", rom: "Dàgài shí fēnzhōng.", l1: "About ten minutes."}
+          - {who: A, name: "安娜", l2: "不太远。过马路的时候有红绿灯吗？", rom: "Bú tài yuǎn. Guò mǎlù de shíhou yǒu hónglǜdēng ma?", l1: "Not too far. Are there traffic lights where I cross the road?"}
+          - {who: B, name: "张伟", l2: "有。你小心一点儿，那儿车很多。", rom: "Yǒu. Nǐ xiǎoxīn yìdiǎnr, nàr chē hěn duō.", l1: "Yes. Be a bit careful; there are a lot of cars there."}
+          - {who: A, name: "安娜", l2: "好，谢谢你！", rom: "Hǎo, xièxie nǐ!", l1: "OK, thank you!"}
+          - {who: B, name: "张伟", l2: "不客气。", rom: "Bú kèqi.", l1: "You're welcome."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is Anna looking for?", options: ["A bank", "A park", "A supermarket", "A metro station"], answer: "A bank", lines: [0], why: "这儿附近有银行吗. The park and the supermarket are only landmarks."}
+          - {stage: gist, kind: choose, q: "How will she get there?", options: ["On foot", "By bus", "By taxi", "By metro"], answer: "On foot", lines: [4, 5], why: "She asks 走路去要多久 and is told about ten minutes."}
+          - {stage: detail, kind: choose, q: "Where does she turn?", options: ["Left at the second junction", "Right at the second junction", "Left at the first junction", "Left at the traffic lights"], answer: "Left at the second junction", lines: [1, 2], why: "到第二个路口往左拐, and she repeats it back."}
+          - {stage: detail, kind: choose, q: "Where is the bank?", options: ["Opposite the park", "Inside the supermarket", "Next to the park"], answer: "Opposite the park", lines: [3], why: "银行在公园对面. The supermarket is next to the bank."}
+          - {stage: detail, kind: tfn, q: "The walk takes about ten minutes.", answer: "true", lines: [5], why: "大概十分钟."}
+          - {stage: detail, kind: choose, q: "Why should Anna be careful?", options: ["There are a lot of cars", "There are no traffic lights", "The road is very long"], answer: "There are a lot of cars", lines: [7], why: "那儿车很多. There are lights (有)."}
+          - {stage: detail, kind: tfn, q: "The bank is open now.", answer: "not said", lines: [1, 3], why: "He says where it is, not whether it is open."}
+      - id: zh-ls-07-b
+        type: listening
+        title: "Half past three"
+        scene: "Two friends have a train to catch and are still at home."
+        lines:
+          - {who: A, name: "李华", l2: "马丽，我们怎么去火车站？坐公交车吗？", rom: "Mǎ Lì, wǒmen zěnme qù huǒchēzhàn? Zuò gōngjiāochē ma?", l1: "Ma Li, how shall we get to the station? By bus?"}
+          - {who: B, name: "马丽", l2: "公交车太慢了，现在路上堵车。", rom: "Gōngjiāochē tài màn le, xiànzài lùshang dǔchē.", l1: "The bus is too slow; there are traffic jams on the roads now."}
+          - {who: A, name: "李华", l2: "那打车呢？", rom: "Nà dǎchē ne?", l1: "What about a taxi, then?"}
+          - {who: B, name: "马丽", l2: "打车也堵车，还很贵。", rom: "Dǎchē yě dǔchē, hái hěn guì.", l1: "A taxi gets stuck too, and it's expensive as well."}
+          - {who: A, name: "李华", l2: "火车几点出发？", rom: "Huǒchē jǐ diǎn chūfā?", l1: "What time does the train leave?"}
+          - {who: B, name: "马丽", l2: "三点半。现在已经两点了。", rom: "Sān diǎn bàn. Xiànzài yǐjīng liǎng diǎn le.", l1: "Half past three. It's already two o'clock."}
+          - {who: A, name: "李华", l2: "那我们坐地铁吧。地铁站离这儿很近。", rom: "Nà wǒmen zuò dìtiě ba. Dìtiězhàn lí zhèr hěn jìn.", l1: "Then let's take the metro. The metro station is very close to here."}
+          - {who: B, name: "马丽", l2: "好。坐地铁要换车吗？", rom: "Hǎo. Zuò dìtiě yào huàn chē ma?", l1: "OK. Do we have to change on the metro?"}
+          - {who: A, name: "李华", l2: "不要换，坐四站就到了。", rom: "Bú yào huàn, zuò sì zhàn jiù dào le.", l1: "No change; four stops and we're there."}
+          - {who: B, name: "马丽", l2: "太好了，那我们不会迟到。快走吧！", rom: "Tài hǎo le, nà wǒmen bú huì chídào. Kuài zǒu ba!", l1: "Great, then we won't be late. Let's go, quickly!"}
+        questions:
+          - {stage: gist, kind: choose, q: "What are they deciding?", options: ["How to get to the railway station", "Which train to take", "Whether to travel today", "Where to buy tickets"], answer: "How to get to the railway station", lines: [0], why: "我们怎么去火车站: how do we get to the station."}
+          - {stage: gist, kind: choose, q: "What do they choose?", options: ["The metro", "The bus", "A taxi", "Walking"], answer: "The metro", lines: [6, 7], why: "那我们坐地铁吧, and Ma Li agrees: 好."}
+          - {stage: detail, kind: choose, q: "Why not a taxi?", options: ["It would be stuck in traffic and costs a lot", "There are no taxis near here", "It is slower than the bus"], answer: "It would be stuck in traffic and costs a lot", lines: [3], why: "打车也堵车，还很贵."}
+          - {stage: detail, kind: choose, q: "How long is it until the train leaves?", options: ["An hour and a half", "Half an hour", "Two hours", "Three and a half hours"], answer: "An hour and a half", lines: [5], why: "The train leaves at 三点半 and it is 两点 now."}
+          - {stage: detail, kind: tfn, q: "They have to change lines on the metro.", answer: "false", lines: [8], why: "不要换，坐四站就到了: no change, four stops."}
+          - {stage: detail, kind: tfn, q: "The metro station is close to where they are.", answer: "true", lines: [6], why: "地铁站离这儿很近."}
+          - {stage: detail, kind: tfn, q: "They have already bought their train tickets.", answer: "not said", lines: [4, 5], why: "They talk about the departure time only; tickets never come up."}
+      - id: zh-ls-07-c
+        type: listening
+        title: "Which floor?"
+        scene: "Two friends are in a large building. One of them asks a member of staff for help."
+        lines:
+          - {who: A, name: "大卫", l2: "请问，洗手间在哪儿？", rom: "Qǐngwèn, xǐshǒujiān zài nǎr?", l1: "Excuse me, where is the toilet?"}
+          - {who: C, name: "服务员", l2: "在二楼。您坐电梯上去，往右拐。", rom: "Zài èr lóu. Nín zuò diàntī shàngqu, wǎng yòu guǎi.", l1: "On the second floor. Take the lift up and turn right."}
+          - {who: A, name: "大卫", l2: "谢谢。王明，你在这儿等我一下，好吗？", rom: "Xièxie. Wáng Míng, nǐ zài zhèr děng wǒ yíxià, hǎo ma?", l1: "Thanks. Wang Ming, wait for me here a moment, will you?"}
+          - {who: B, name: "王明", l2: "我想去对面的超市买水。你要吗？", rom: "Wǒ xiǎng qù duìmiàn de chāoshì mǎi shuǐ. Nǐ yào ma?", l1: "I'd like to go to the supermarket opposite to buy water. Do you want some?"}
+          - {who: A, name: "大卫", l2: "要，给我买一瓶。然后我们在哪儿见？", rom: "Yào, gěi wǒ mǎi yì píng. Ránhòu wǒmen zài nǎr jiàn?", l1: "Yes, get me a bottle. Then where shall we meet?"}
+          - {who: B, name: "王明", l2: "就在一楼的电梯旁边吧。", rom: "Jiù zài yī lóu de diàntī pángbiān ba.", l1: "Right by the lift on the first floor."}
+          - {who: A, name: "大卫", l2: "好。请问，二楼的洗手间在电梯左边吗？", rom: "Hǎo. Qǐngwèn, èr lóu de xǐshǒujiān zài diàntī zuǒbian ma?", l1: "OK. Excuse me, is the toilet on the second floor to the left of the lift?"}
+          - {who: C, name: "服务员", l2: "不是，在右边，在银行和商店中间。", rom: "Bú shì, zài yòubian, zài yínháng hé shāngdiàn zhōngjiān.", l1: "No, on the right, between the bank and the shop."}
+          - {who: A, name: "大卫", l2: "好，我知道了，谢谢！", rom: "Hǎo, wǒ zhīdào le, xièxie!", l1: "OK, I've got it, thanks!"}
+        questions:
+          - {stage: gist, kind: choose, q: "What does David need?", options: ["To find the toilet", "To find a bank", "To buy water", "To find the lift"], answer: "To find the toilet", lines: [0], why: "洗手间在哪儿. The bank is a landmark and the water is Wang Ming's errand."}
+          - {stage: gist, kind: choose, q: "What will the two friends do next?", options: ["Go separate ways for a while, then meet again", "Go up together", "Leave the building together", "Wait together by the lift"], answer: "Go separate ways for a while, then meet again", lines: [3, 4, 5], why: "Wang Ming goes to the supermarket, David goes upstairs, and they fix a place to meet."}
+          - {stage: detail, kind: choose, q: "On which floor is the toilet?", options: ["The second", "The first", "The third"], answer: "The second", lines: [1], why: "在二楼."}
+          - {stage: detail, kind: choose, q: "Where will they meet afterwards?", options: ["By the lift on the first floor", "In the supermarket", "Outside the bank", "On the second floor"], answer: "By the lift on the first floor", lines: [5], why: "就在一楼的电梯旁边吧."}
+          - {stage: detail, kind: tfn, q: "The toilet is to the left of the lift.", answer: "false", lines: [6, 7], why: "不是，在右边."}
+          - {stage: detail, kind: tfn, q: "Wang Ming will buy water for David as well.", answer: "true", lines: [3, 4], why: "你要吗？— 要，给我买一瓶."}
+          - {stage: detail, kind: choose, q: "What is the toilet between?", options: ["A bank and a shop", "A bank and a supermarket", "The lift and a shop"], answer: "A bank and a shop", lines: [7], why: "在银行和商店中间."}
+          - {stage: detail, kind: tfn, q: "The supermarket is in the same building.", answer: "not said", lines: [3], why: "Wang Ming says it is 对面, opposite; opposite what is not made clear."}
+
+  # ───────────────────────────────────────────────────────────────── A2 · 3
+  - id: zh-ls-08
+    title: "Not feeling well"
+    after: zh2-11
+    level: A2
+    note: "Symptoms are short: 头疼, 发烧, 咳嗽. Advice comes with 应该 (should), 不用 (no need) and 别 (don't). Listen for which symptoms the person has and which they say they do not."
+    items:
+      - id: zh-ls-08-a
+        type: listening
+        title: "Three times a day"
+        scene: "Anna sits down in a doctor's room."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["头疼", "发烧", "感冒", "肚子", "检查", "公园"]
+          options_rom: ["tóuténg", "fāshāo", "gǎnmào", "dùzi", "jiǎnchá", "gōngyuán"]
+          heard: ["头疼", "发烧", "感冒"]
+        lines:
+          - {who: A, name: "医生", l2: "请坐。你哪儿不舒服？", rom: "Qǐng zuò. Nǐ nǎr bù shūfu?", l1: "Please sit down. What's the matter?"}
+          - {who: B, name: "安娜", l2: "医生，我头疼，嗓子也疼。", rom: "Yīshēng, wǒ tóuténg, sǎngzi yě téng.", l1: "Doctor, I have a headache, and my throat hurts too."}
+          - {who: A, name: "医生", l2: "发烧吗？", rom: "Fāshāo ma?", l1: "Any fever?"}
+          - {who: B, name: "安娜", l2: "昨天晚上有点儿发烧，三十八度。", rom: "Zuótiān wǎnshang yǒudiǎnr fāshāo, sānshíbā dù.", l1: "I had a bit of a fever last night, thirty-eight degrees."}
+          - {who: A, name: "医生", l2: "咳嗽吗？", rom: "Késou ma?", l1: "A cough?"}
+          - {who: B, name: "安娜", l2: "不咳嗽。", rom: "Bù késou.", l1: "No cough."}
+          - {who: A, name: "医生", l2: "我看一下。没有大问题，你感冒了。", rom: "Wǒ kàn yíxià. Méiyǒu dà wèntí, nǐ gǎnmào le.", l1: "Let me take a look. Nothing serious; you have a cold."}
+          - {who: B, name: "安娜", l2: "需要吃药吗？", rom: "Xūyào chī yào ma?", l1: "Do I need to take medicine?"}
+          - {who: A, name: "医生", l2: "需要。这个药一天吃三次，吃三天。医院没有这个药，你去对面的药店买。", rom: "Xūyào. Zhège yào yì tiān chī sān cì, chī sān tiān. Yīyuàn méiyǒu zhège yào, nǐ qù duìmiàn de yàodiàn mǎi.", l1: "Yes. Take this medicine three times a day for three days. The hospital doesn't have it; buy it at the pharmacy opposite."}
+          - {who: B, name: "安娜", l2: "好。明天我可以去上班吗？", rom: "Hǎo. Míngtiān wǒ kěyǐ qù shàngbān ma?", l1: "OK. Can I go to work tomorrow?"}
+          - {who: A, name: "医生", l2: "明天不用去。你应该在家休息两天，多喝水。", rom: "Míngtiān bú yòng qù. Nǐ yīnggāi zài jiā xiūxi liǎng tiān, duō hē shuǐ.", l1: "No need to go tomorrow. You should rest at home for two days and drink plenty of water."}
+        questions:
+          - {stage: gist, kind: choose, q: "What does the doctor decide?", options: ["Anna has a cold", "Anna needs to stay in hospital", "Anna is not ill", "Anna needs more tests"], answer: "Anna has a cold", lines: [6], why: "没有大问题，你感冒了."}
+          - {stage: gist, kind: choose, q: "What is Anna told to do?", options: ["Take medicine and rest at home", "Go back to work tomorrow", "Come back in three days", "Stop drinking water"], answer: "Take medicine and rest at home", lines: [8, 10], why: "这个药一天吃三次, and 在家休息两天."}
+          - {stage: detail, kind: choose, q: "Which symptom does Anna say she does not have?", options: ["A cough", "A headache", "A sore throat", "A fever last night"], answer: "A cough", lines: [1, 3, 5], why: "不咳嗽. Head, throat and fever she does report."}
+          - {stage: detail, kind: choose, q: "How should she take the medicine?", options: ["Three times a day for three days", "Twice a day for three days", "Three times a day for two days"], answer: "Three times a day for three days", lines: [8], why: "一天吃三次，吃三天. Two days is the rest at home."}
+          - {stage: detail, kind: choose, q: "What do you think 药店 means?", options: ["A shop that sells medicine", "Another hospital", "The doctor's office", "A supermarket"], answer: "A shop that sells medicine", lines: [8], why: "The hospital has none of this 药, so she must go opposite to 买 it there: a place that sells medicine. 店 is the shop in 商店."}
+          - {stage: detail, kind: tfn, q: "Anna may go to work tomorrow.", answer: "false", lines: [9, 10], why: "明天不用去, and two days of rest at home."}
+          - {stage: detail, kind: tfn, q: "Anna had a temperature of thirty-eight last night.", answer: "true", lines: [3], why: "三十八度."}
+          - {stage: detail, kind: tfn, q: "Anna has had this cold for a week.", answer: "not said", lines: [3], why: "Only last night's fever is given a time; how long she has been ill is not said."}
+      - id: zh-ls-08-b
+        type: listening
+        title: "Why weren't you in?"
+        scene: "A phone call between two colleagues."
+        lines:
+          - {who: A, name: "王明", l2: "喂，李华，你今天怎么没来上班？", rom: "Wéi, Lǐ Huá, nǐ jīntiān zěnme méi lái shàngbān?", l1: "Hello, Li Hua, why didn't you come to work today?"}
+          - {who: B, name: "李华", l2: "我生病了，肚子疼。", rom: "Wǒ shēngbìng le, dùzi téng.", l1: "I'm ill; I have a stomach ache."}
+          - {who: A, name: "王明", l2: "是吗？你昨天吃什么了？", rom: "Shì ma? Nǐ zuótiān chī shénme le?", l1: "Really? What did you eat yesterday?"}
+          - {who: B, name: "李华", l2: "昨天晚上我吃了很多辣的东西，还喝了啤酒。", rom: "Zuótiān wǎnshang wǒ chī le hěn duō là de dōngxi, hái hē le píjiǔ.", l1: "Last night I ate a lot of spicy things and drank beer as well."}
+          - {who: A, name: "王明", l2: "你去看医生了吗？", rom: "Nǐ qù kàn yīshēng le ma?", l1: "Have you been to see a doctor?"}
+          - {who: B, name: "李华", l2: "去了。医生给了我一些药，说我应该多喝水。", rom: "Qù le. Yīshēng gěi le wǒ yìxiē yào, shuō wǒ yīnggāi duō hē shuǐ.", l1: "Yes. The doctor gave me some medicine and said I should drink plenty of water."}
+          - {who: A, name: "王明", l2: "现在好一点儿了吗？", rom: "Xiànzài hǎo yìdiǎnr le ma?", l1: "Are you a bit better now?"}
+          - {who: B, name: "李华", l2: "好多了，就是还不想吃东西。", rom: "Hǎo duō le, jiùshì hái bù xiǎng chī dōngxi.", l1: "Much better, only I still don't feel like eating."}
+          - {who: A, name: "王明", l2: "那你多休息，明天也不用来上班。", rom: "Nà nǐ duō xiūxi, míngtiān yě bú yòng lái shàngbān.", l1: "Then get plenty of rest; no need to come to work tomorrow either."}
+          - {who: B, name: "李华", l2: "谢谢你，王明。", rom: "Xièxie nǐ, Wáng Míng.", l1: "Thank you, Wang Ming."}
+        questions:
+          - {stage: gist, kind: choose, q: "Why is Wang Ming calling?", options: ["Li Hua did not come to work", "He is ill himself", "He wants to invite Li Hua to dinner", "He needs the name of a doctor"], answer: "Li Hua did not come to work", lines: [0], why: "你今天怎么没来上班."}
+          - {stage: gist, kind: choose, q: "How is Li Hua now?", options: ["Better, but not hungry", "Worse than this morning", "Completely well", "Still waiting to see a doctor"], answer: "Better, but not hungry", lines: [7], why: "好多了，就是还不想吃东西."}
+          - {stage: detail, kind: choose, q: "What is wrong with Li Hua?", options: ["A stomach ache", "A headache", "A cold", "A fever"], answer: "A stomach ache", lines: [1], why: "肚子疼."}
+          - {stage: detail, kind: choose, q: "What did Li Hua have last night?", options: ["Spicy food and beer", "Spicy food and juice", "Fish and beer"], answer: "Spicy food and beer", lines: [3], why: "很多辣的东西 and 啤酒."}
+          - {stage: detail, kind: tfn, q: "Li Hua has seen a doctor.", answer: "true", lines: [4, 5], why: "去了: yes, I went."}
+          - {stage: detail, kind: tfn, q: "Li Hua is expected at work tomorrow.", answer: "false", lines: [8], why: "明天也不用来上班."}
+          - {stage: detail, kind: tfn, q: "Wang Ming also ate spicy food last night.", answer: "not said", lines: [2, 3], why: "Only Li Hua's evening is described."}
+      - id: zh-ls-08-c
+        type: listening
+        title: "Still in bed"
+        scene: "Morning at home. A mother goes into her son's room; the father comes in a little later."
+        lines:
+          - {who: A, name: "妈妈", l2: "大卫，你怎么还在床上？已经七点半了。", rom: "Dàwèi, nǐ zěnme hái zài chuáng shang? Yǐjīng qī diǎn bàn le.", l1: "David, why are you still in bed? It's already half past seven."}
+          - {who: B, name: "大卫", l2: "妈妈，我不舒服。我头疼，还咳嗽。", rom: "Māma, wǒ bù shūfu. Wǒ tóuténg, hái késou.", l1: "Mum, I don't feel well. I have a headache and a cough."}
+          - {who: A, name: "妈妈", l2: "我看一下。你有点儿发烧，今天别去学校了。", rom: "Wǒ kàn yíxià. Nǐ yǒudiǎnr fāshāo, jīntiān bié qù xuéxiào le.", l1: "Let me see. You have a bit of a fever; don't go to school today."}
+          - {who: B, name: "大卫", l2: "那我今天做什么？", rom: "Nà wǒ jīntiān zuò shénme?", l1: "Then what do I do today?"}
+          - {who: A, name: "妈妈", l2: "在床上休息。先吃早饭，然后吃药。", rom: "Zài chuáng shang xiūxi. Xiān chī zǎofàn, ránhòu chī yào.", l1: "Rest in bed. Have breakfast first, then take your medicine."}
+          - {who: C, name: "爸爸", l2: "他生病了吗？需要去医院吗？", rom: "Tā shēngbìng le ma? Xūyào qù yīyuàn ma?", l1: "Is he ill? Does he need to go to hospital?"}
+          - {who: A, name: "妈妈", l2: "不用，是感冒。我们家有药。", rom: "Bú yòng, shì gǎnmào. Wǒmen jiā yǒu yào.", l1: "No need, it's a cold. We have medicine at home."}
+          - {who: C, name: "爸爸", l2: "大卫，你想吃什么？我给你做。", rom: "Dàwèi, nǐ xiǎng chī shénme? Wǒ gěi nǐ zuò.", l1: "David, what would you like to eat? I'll make it for you."}
+          - {who: B, name: "大卫", l2: "我不饿，我想喝水。", rom: "Wǒ bú è, wǒ xiǎng hē shuǐ.", l1: "I'm not hungry; I'd like some water."}
+          - {who: C, name: "爸爸", l2: "好。明天还发烧，我们就去看医生。", rom: "Hǎo. Míngtiān hái fāshāo, wǒmen jiù qù kàn yīshēng.", l1: "All right. If you still have a fever tomorrow, we'll go and see a doctor."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is going on?", options: ["David is ill and stays at home", "David is late and hurries to school", "The parents take David to hospital", "David does not want his breakfast"], answer: "David is ill and stays at home", lines: [1, 2], why: "我不舒服, then 今天别去学校了."}
+          - {stage: gist, kind: choose, q: "What do the parents think it is?", options: ["A cold", "Something serious", "Nothing at all", "A stomach bug"], answer: "A cold", lines: [6], why: "是感冒, and no hospital is needed."}
+          - {stage: detail, kind: choose, q: "What time is it?", options: ["Half past seven", "Seven o'clock", "Half past eight"], answer: "Half past seven", lines: [0], why: "已经七点半了."}
+          - {stage: detail, kind: order, q: "Put in order what David's mother tells him to do.", items: ["Stay in bed", "Eat breakfast", "Take medicine"], lines: [4], why: "在床上休息。先吃早饭，然后吃药: 先 first, 然后 then."}
+          - {stage: detail, kind: tfn, q: "They are going to the hospital this morning.", answer: "false", lines: [5, 6], why: "Asked 需要去医院吗, the mother says 不用."}
+          - {stage: detail, kind: choose, q: "What does David want?", options: ["Some water", "Something to eat", "To go to school"], answer: "Some water", lines: [8], why: "我不饿，我想喝水."}
+          - {stage: detail, kind: choose, q: "When will they see a doctor?", options: ["Tomorrow, if he still has a fever", "This afternoon", "They will not"], answer: "Tomorrow, if he still has a fever", lines: [9], why: "明天还发烧，我们就去看医生."}
+          - {stage: detail, kind: tfn, q: "David has a test at school today.", answer: "not said", lines: [2, 3], why: "School is mentioned, but nothing about what happens there today."}
+
+  # ───────────────────────────────────────────────────────────────── A2 · 4
+  - id: zh-ls-09
+    title: "Plans and invitations"
+    after: zh2-18
+    level: A2
+    note: "Plans hang on conditions: 如果 … 就 and 要是 … 就 (if … then). The day first proposed is often not the day agreed, so listen to the end."
+    items:
+      - id: zh-ls-09-a
+        type: listening
+        title: "Saturday evening"
+        scene: "Two colleagues talk at the end of the working day."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["聚会", "蛋糕", "礼物", "电影", "机场", "考试"]
+          options_rom: ["jùhuì", "dàngāo", "lǐwù", "diànyǐng", "jīchǎng", "kǎoshì"]
+          heard: ["聚会", "蛋糕", "礼物"]
+        lines:
+          - {who: A, name: "马丽", l2: "张伟，这个星期六晚上你有空吗？", rom: "Zhāng Wěi, zhège xīngqīliù wǎnshang nǐ yǒu kòng ma?", l1: "Zhang Wei, are you free this Saturday evening?"}
+          - {who: B, name: "张伟", l2: "有空。怎么了？", rom: "Yǒu kòng. Zěnme le?", l1: "I am. What's up?"}
+          - {who: A, name: "马丽", l2: "星期六是我的生日，我打算在家里开一个聚会。你能来吗？", rom: "Xīngqīliù shì wǒ de shēngrì, wǒ dǎsuàn zài jiāli kāi yí ge jùhuì. Nǐ néng lái ma?", l1: "Saturday is my birthday; I'm planning to have a party at home. Can you come?"}
+          - {who: B, name: "张伟", l2: "能来！我一定去。聚会几点？", rom: "Néng lái! Wǒ yídìng qù. Jùhuì jǐ diǎn?", l1: "I can! I'll definitely be there. What time is the party?"}
+          - {who: A, name: "马丽", l2: "晚上六点半。你知道我家在哪儿吗？", rom: "Wǎnshang liù diǎn bàn. Nǐ zhīdào wǒ jiā zài nǎr ma?", l1: "Half past six in the evening. Do you know where I live?"}
+          - {who: B, name: "张伟", l2: "知道，在公园对面。我需要带什么东西吗？", rom: "Zhīdào, zài gōngyuán duìmiàn. Wǒ xūyào dài shénme dōngxi ma?", l1: "Yes, opposite the park. Do I need to bring anything?"}
+          - {who: A, name: "马丽", l2: "不用带东西，我已经买了蛋糕和饮料。", rom: "Bú yòng dài dōngxi, wǒ yǐjīng mǎi le dàngāo hé yǐnliào.", l1: "No need to bring anything; I've already bought a cake and drinks."}
+          - {who: B, name: "张伟", l2: "那我给你带一个小礼物吧。还有谁参加？", rom: "Nà wǒ gěi nǐ dài yí ge xiǎo lǐwù ba. Hái yǒu shéi cānjiā?", l1: "Then I'll bring you a small present. Who else is coming?"}
+          - {who: A, name: "马丽", l2: "我还邀请了几个同事和同学。", rom: "Wǒ hái yāoqǐng le jǐ ge tóngshì hé tóngxué.", l1: "I've also invited a few colleagues and classmates."}
+          - {who: B, name: "张伟", l2: "太好了。星期六见！", rom: "Tài hǎo le. Xīngqīliù jiàn!", l1: "Great. See you on Saturday!"}
+          - {who: A, name: "马丽", l2: "不见不散！", rom: "Bú jiàn bú sàn!", l1: "Be there or be square!"}
+        questions:
+          - {stage: gist, kind: choose, q: "Why does Ma Li ask whether Zhang Wei is free?", options: ["To invite him to her birthday party", "To ask him to work on Saturday", "To go to the park together", "To ask him to buy a cake"], answer: "To invite him to her birthday party", lines: [0, 2], why: "星期六是我的生日 … 开一个聚会。你能来吗？"}
+          - {stage: gist, kind: choose, q: "What does Zhang Wei answer?", options: ["He will come", "He is busy", "He will come if he finishes work", "He will let her know"], answer: "He will come", lines: [3], why: "我一定去: I will definitely go."}
+          - {stage: detail, kind: choose, q: "When does the party start?", options: ["6:30 in the evening", "6:00 in the evening", "7:30 in the evening"], answer: "6:30 in the evening", lines: [4], why: "晚上六点半."}
+          - {stage: detail, kind: choose, q: "Where does Ma Li live?", options: ["Opposite the park", "Next to the office", "Zhang Wei does not know"], answer: "Opposite the park", lines: [5], why: "知道，在公园对面."}
+          - {stage: detail, kind: tfn, q: "Ma Li asks Zhang Wei to bring drinks.", answer: "false", lines: [6], why: "不用带东西: she has already bought cake and drinks."}
+          - {stage: detail, kind: choose, q: "What will Zhang Wei bring?", options: ["A small present", "A cake", "Nothing"], answer: "A small present", lines: [7], why: "我给你带一个小礼物吧."}
+          - {stage: detail, kind: tfn, q: "Ma Li's family will be at the party.", answer: "not said", lines: [8], why: "She names colleagues and classmates; family is not mentioned."}
+      - id: zh-ls-09-b
+        type: listening
+        title: "If the weather holds"
+        scene: "Two friends talk about the coming weekend."
+        lines:
+          - {who: A, name: "安娜", l2: "王明，周末你有什么计划？", rom: "Wáng Míng, zhōumò nǐ yǒu shénme jìhuà?", l1: "Wang Ming, what are your plans for the weekend?"}
+          - {who: B, name: "王明", l2: "如果天气好，我打算去爬山。你想一起去吗？", rom: "Rúguǒ tiānqì hǎo, wǒ dǎsuàn qù páshān. Nǐ xiǎng yìqǐ qù ma?", l1: "If the weather is good, I plan to go hiking in the hills. Would you like to come along?"}
+          - {who: A, name: "安娜", l2: "想去！可是天气预报说星期六可能下雨。", rom: "Xiǎng qù! Kěshì tiānqì yùbào shuō xīngqīliù kěnéng xiàyǔ.", l1: "I would! But the forecast says it may rain on Saturday."}
+          - {who: B, name: "王明", l2: "那我们星期天去吧。星期天是晴天。", rom: "Nà wǒmen xīngqītiān qù ba. Xīngqītiān shì qíngtiān.", l1: "Then let's go on Sunday. Sunday will be sunny."}
+          - {who: A, name: "安娜", l2: "好。我们怎么去？", rom: "Hǎo. Wǒmen zěnme qù?", l1: "OK. How do we get there?"}
+          - {who: B, name: "王明", l2: "坐公交车太慢，我开车去接你。", rom: "Zuò gōngjiāochē tài màn, wǒ kāichē qù jiē nǐ.", l1: "The bus is too slow; I'll drive over and pick you up."}
+          - {who: A, name: "安娜", l2: "谢谢！几点出发？", rom: "Xièxie! Jǐ diǎn chūfā?", l1: "Thanks! What time do we set off?"}
+          - {who: B, name: "王明", l2: "早上七点，可以吗？我们应该早点儿到。", rom: "Zǎoshang qī diǎn, kěyǐ ma? Wǒmen yīnggāi zǎo diǎnr dào.", l1: "Seven in the morning, is that all right? We should get there early."}
+          - {who: A, name: "安娜", l2: "七点有点儿早，不过没问题。我需要带什么？", rom: "Qī diǎn yǒudiǎnr zǎo, búguò méi wèntí. Wǒ xūyào dài shénme?", l1: "Seven is a bit early, but no problem. What do I need to bring?"}
+          - {who: B, name: "王明", l2: "带水和雨伞就可以了。要是星期天也下雨，我们就去看电影。", rom: "Dài shuǐ hé yǔsǎn jiù kěyǐ le. Yàoshi xīngqītiān yě xiàyǔ, wǒmen jiù qù kàn diànyǐng.", l1: "Just water and an umbrella. If it rains on Sunday too, we'll go and see a film."}
+          - {who: A, name: "安娜", l2: "好，星期六晚上我给你打电话。", rom: "Hǎo, xīngqīliù wǎnshang wǒ gěi nǐ dǎ diànhuà.", l1: "OK, I'll phone you on Saturday evening."}
+        questions:
+          - {stage: gist, kind: choose, q: "What are they planning?", options: ["A hike at the weekend", "A birthday party", "A trip by bus", "An evening at the cinema"], answer: "A hike at the weekend", lines: [1, 3], why: "我打算去爬山, and they settle the day and the time. The film is only the fallback."}
+          - {stage: gist, kind: choose, q: "Why do they change the day?", options: ["Rain is forecast for Saturday", "Anna works on Saturday", "The bus does not run on Saturday", "Wang Ming's car is not free"], answer: "Rain is forecast for Saturday", lines: [2, 3], why: "天气预报说星期六可能下雨, so 那我们星期天去吧."}
+          - {stage: detail, kind: choose, q: "On which day will they go?", options: ["Sunday", "Saturday", "Friday"], answer: "Sunday", lines: [3], why: "我们星期天去吧."}
+          - {stage: detail, kind: choose, q: "How will Anna get there?", options: ["Wang Ming will pick her up by car", "By bus", "She will drive herself"], answer: "Wang Ming will pick her up by car", lines: [5], why: "我开车去接你."}
+          - {stage: detail, kind: tfn, q: "Anna says seven o'clock is too early for her to come.", answer: "false", lines: [8], why: "有点儿早，不过没问题: a bit early, but no problem."}
+          - {stage: detail, kind: choose, q: "What will they do if it rains on Sunday as well?", options: ["See a film", "Hike anyway", "Stay at home"], answer: "See a film", lines: [9], why: "要是星期天也下雨，我们就去看电影."}
+          - {stage: detail, kind: choose, q: "What will Anna do on Saturday evening?", options: ["Phone Wang Ming", "Go to the cinema", "Buy an umbrella"], answer: "Phone Wang Ming", lines: [10], why: "星期六晚上我给你打电话."}
+          - {stage: detail, kind: tfn, q: "Anna has climbed this hill before.", answer: "not said", lines: [2], why: "She says she wants to go; earlier trips are never mentioned."}
+      - id: zh-ls-09-c
+        type: listening
+        title: "Working late"
+        scene: "Colleagues are arranging a dinner for this evening. The conversation begins on the phone and moves to the office."
+        lines:
+          - {who: A, name: "李华", l2: "大卫，今天晚上的聚会你参加吗？", rom: "Dàwèi, jīntiān wǎnshang de jùhuì nǐ cānjiā ma?", l1: "David, are you coming to the get-together this evening?"}
+          - {who: B, name: "大卫", l2: "对不起，我今天得加班，可能不能按时到。", rom: "Duìbuqǐ, wǒ jīntiān děi jiābān, kěnéng bù néng ànshí dào.", l1: "Sorry, I have to work overtime today; I may not be able to get there on time."}
+          - {who: A, name: "李华", l2: "是吗？你几点下班？", rom: "Shì ma? Nǐ jǐ diǎn xiàbān?", l1: "Really? What time do you finish?"}
+          - {who: B, name: "大卫", l2: "大概八点。你们几点见面？", rom: "Dàgài bā diǎn. Nǐmen jǐ diǎn jiànmiàn?", l1: "About eight. What time are you meeting?"}
+          - {who: A, name: "李华", l2: "七点，在公司对面的饭馆。", rom: "Qī diǎn, zài gōngsī duìmiàn de fànguǎn.", l1: "Seven, at the restaurant opposite the company."}
+          - {who: B, name: "大卫", l2: "如果你们八点还在，我就过去。", rom: "Rúguǒ nǐmen bā diǎn hái zài, wǒ jiù guòqu.", l1: "If you're still there at eight, I'll come over."}
+          - {who: A, name: "李华", l2: "没问题，我们一定等你。", rom: "Méi wèntí, wǒmen yídìng děng nǐ.", l1: "No problem, we'll certainly wait for you."}
+          - {who: C, name: "张伟", l2: "李华，大卫来吗？", rom: "Lǐ Huá, Dàwèi lái ma?", l1: "Li Hua, is David coming?"}
+          - {who: A, name: "李华", l2: "来。他得加班，八点以后到。", rom: "Lái. Tā děi jiābān, bā diǎn yǐhòu dào.", l1: "Yes. He has to work overtime; he'll get there after eight."}
+          - {who: C, name: "张伟", l2: "那我们先喝饮料，等他来了再点菜吧。", rom: "Nà wǒmen xiān hē yǐnliào, děng tā lái le zài diǎn cài ba.", l1: "Then let's have drinks first and order the food once he's arrived."}
+          - {who: A, name: "李华", l2: "好，我给他发一个信息。", rom: "Hǎo, wǒ gěi tā fā yí ge xìnxī.", l1: "OK, I'll send him a message."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is the problem with this evening?", options: ["David has to work late", "The restaurant is closed", "Li Hua cannot come", "Nobody knows where to meet"], answer: "David has to work late", lines: [1], why: "我今天得加班: I have to work overtime today."}
+          - {stage: gist, kind: choose, q: "What is agreed?", options: ["The others start at seven and David joins after eight", "The dinner moves to tomorrow", "Everyone waits at the office until eight", "David will not come"], answer: "The others start at seven and David joins after eight", lines: [4, 5, 8], why: "They meet at 七点; David comes over after his shift: 八点以后到."}
+          - {stage: detail, kind: choose, q: "Where is the dinner?", options: ["At a restaurant opposite the company", "At Li Hua's home", "In the office", "Next to the park"], answer: "At a restaurant opposite the company", lines: [4], why: "在公司对面的饭馆."}
+          - {stage: detail, kind: choose, q: "When does David finish work?", options: ["About eight", "About seven", "He does not know"], answer: "About eight", lines: [3], why: "大概八点. Seven is when the others meet."}
+          - {stage: detail, kind: choose, q: "What does Zhang Wei suggest?", options: ["Drinks first, food when David arrives", "Ordering everything at seven", "Going home if David is late"], answer: "Drinks first, food when David arrives", lines: [9], why: "先喝饮料，等他来了再点菜."}
+          - {stage: detail, kind: tfn, q: "Li Hua tells Zhang Wei that David is not coming.", answer: "false", lines: [7, 8], why: "She answers 来: he is coming, after eight."}
+          - {stage: detail, kind: tfn, q: "Li Hua will send David a message.", answer: "true", lines: [10], why: "我给他发一个信息."}
+          - {stage: detail, kind: tfn, q: "David has to work late tomorrow as well.", answer: "not said", lines: [1], why: "He speaks only of 今天, today."}
