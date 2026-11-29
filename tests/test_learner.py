@@ -187,3 +187,24 @@ def test_a_new_conversation_is_read_through_before_it_is_rehearsed():
     assert "lz-01-talk" in st["cards"]
     again = engine.build_session(now=T0 + 30 * DAY)["exercises"]
     assert [e["mode"] for e in again if e["item"] == "lz-01-talk"] == ["dialogue_build"]
+
+
+def test_cloze_options_share_one_case_so_a_capital_never_gives_the_answer_away():
+    cz = lambda text, answer: {"id": "x", "type": "cloze", "text": text, "answer": answer, "unit": "lf-01", "l1": "…"}      # noqa: E731
+    start, after, mid, name = cz("___ ici.", "je"), cz("¿___ vives?", "Dónde"), cz("Tu ___ ici.", "es"), cz("Je vais à ___.", "Paris")
+    assert engine._cloze_case(start, "tu") == "Tu" and engine._cloze_case(after, "porque") == "Porque"
+    assert engine._cloze_case(mid, "Suis") == "suis" and engine._cloze_case(name, "Lyon") == "Lyon"
+    assert engine.fill_cloze(start) == "Je ici." and engine.fill_cloze(after) == "¿Dónde vives?" and engine.fill_cloze(mid) == "Tu es ici."
+    assert engine.fill_cloze(cz("¿Mi maleta? ___ tengo aquí.", "la")) == "¿Mi maleta? La tengo aquí."
+    pack, it = packs.get("learner-fr"), dict(packs.item_index()["lf-01-e"])
+    it.update(text="___ suis ici.", answer="je")                       # a sentence-initial blank, stored in lower case
+    ex = engine.build_exercise(it, "cloze_choose", pack, 1)
+    assert "Je" in ex["choices"] and all(c[:1].isupper() for c in ex["choices"]) and ex["sub"] == "I am here."
+    r = engine.check(it, "cloze_choose", "Je")
+    assert r["correct"] and r["expected"] == "Je" and r["expected"] in ex["choices"]     # the page lights the option by this text
+    assert not engine.check(it, "cloze_choose", "Es")["correct"]
+    assert engine.check(it, "cloze_type", "je")["correct"] and engine.check(it, "cloze_type", "Je")["correct"]
+    # the English line travels with every form of a cloze question
+    real = packs.item_index()["lf-01-f"]
+    for mode in ("cloze_choose", "cloze_type"):
+        assert engine.build_exercise(real, mode, pack, 1)["sub"] == "You are here."

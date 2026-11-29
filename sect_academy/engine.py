@@ -492,12 +492,28 @@ def _tiles(text: str) -> list[str]:
     return out
 
 
+_SENTENCE_OPENS = "¿¡.!?…:—–«“\"„‹(。！？"
+
+
+def _blank_opens(it: dict) -> bool:
+    """True when the blank of a cloze starts a sentence: at the very start, or after ¿ ¡, a sentence end,
+    an opening quote or a dialogue dash."""
+    before = str(it.get("text", "")).split("___", 1)[0].rstrip()
+    return not before or before[-1] in _SENTENCE_OPENS
+
+
+def _cloze_case(it: dict, word: str) -> str:
+    """An option for a cloze blank, in the case the blank calls for. Every option is shown the same way,
+    so a capital letter never points at the answer (nor a small one at a wrong option)."""
+    word = str(word)
+    if _blank_opens(it):
+        return word[:1].upper() + word[1:]
+    return word if str(it.get("answer", ""))[:1].isupper() else word[:1].lower() + word[1:]
+
+
 def fill_cloze(it: dict) -> str:
-    """The cloze sentence with its answer in place (capitalised at sentence start)."""
-    ans = it["answer"]
-    if it["text"].lstrip().startswith("___"):
-        ans = ans[:1].upper() + ans[1:]
-    return it["text"].replace("___", ans)
+    """The cloze sentence with its answer in place (capitalised where a sentence starts)."""
+    return it["text"].replace("___", _cloze_case(it, it["answer"]) if _blank_opens(it) else it["answer"])
 
 
 def _accepted(it: dict) -> list[str]:
@@ -692,7 +708,8 @@ def build_exercise(it: dict, mode: str, pack: dict, seed: int = 0) -> dict:
     elif mode == "listen":
         ex.update(say=it["l2"], hint=it["l1"], ask="Type what you hear" + _script_hint(pack, it["l2"]))
     elif mode == "cloze_choose":
-        ex.update(prompt=it["text"], sub=it.get("l1", ""), ask="Fill the blank", choices=choices("answer", it["answer"]))
+        ex.update(prompt=it["text"], sub=it.get("l1", ""), ask="Fill the blank",
+                  choices=list(dict.fromkeys(_cloze_case(it, c) for c in choices("answer", it["answer"]))))
     elif mode == "cloze_type" and it["type"] == "vocab":     # a saved word, blanked in the sentence it was saved from
         ex.update(prompt=it["cloze"], sub=it["l1"], ask="Type the missing word"
                   + (" (romanised, or in the script)" if is_script(it["cloze_ans"]) else ""))
@@ -834,6 +851,10 @@ def check(it: dict, mode: str, answer) -> dict:
     if mode in ("type_l2", "listen", "cloze_type", "build_l2", "glyph_type"):
         return check_typed(answer, _accepted(it), slips=mode != "cloze_type")
     truth = _truth(it, mode)
+    if mode == "cloze_choose":
+        # the options are shown in the case the blank calls for (_cloze_case), so case is not what is graded
+        truth = _cloze_case(it, truth)
+        return {"correct": _norm(answer) == _norm(truth), "flag": None, "expected": truth}
     return {"correct": answer.strip() == str(truth).strip(), "flag": None, "expected": truth}
 
 

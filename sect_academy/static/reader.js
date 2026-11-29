@@ -720,7 +720,7 @@ async function renderWords() {
   const n = r.words.length, name = LANG_NAME[wordsLang] || wordsLang, canHear = !!voiceFor(wordsLang);
   C.view.innerHTML = `${tabs('words')}
     <section class="panel"><div class="row"><div class="grow" style="flex:1 1 260px"><div class="row"><h2>My words (${esc(name)})</h2>${langPicker('w-lang', wordsLang)}</div>
-      <p class="dim small" style="margin:2px 0 0">${num(n)} saved. They are a course of their own: reviewed on the same schedule as everything else, and every answer pays qi and insight like any other study. A new word is met by choosing its meaning; once it holds, you type it from the English, or into the sentence you found it in.</p></div>
+      <p class="dim small" style="margin:2px 0 0">${num(n)} saved. They are a course of their own: reviewed on the same schedule as everything else${(C.ov() || {}).settings && C.ov().settings.sect_enabled === false ? '' : ', and every answer pays qi and insight like any other study'}. A new word is met by choosing its meaning; once it holds, you type it from the English, or into the sentence you found it in.</p></div>
       ${n ? (r.enrolled ? `<a class="btn primary" href="/study?course=${encodeURIComponent(r.course)}" data-link>Study my words</a>`
     : '<button class="btn primary" id="mw-enrol">Add to my studies</button>') : ''}</div></section>
     <section class="panel">${n ? `<ul class="list">${r.words.map((w) => `<li class="row"><div class="grow"><b lang="${esc(wordsLang)}">${esc(w.word)}</b>${w.rom ? ` <i class="dim">${esc(w.rom)}</i>` : ''}
