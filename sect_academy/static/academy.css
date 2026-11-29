@@ -201,7 +201,7 @@ input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--accent); f
 @keyframes sink { from { transform: translateY(0); } }
 @keyframes ring-in { from { stroke-dasharray: 0 400; } }
 @keyframes shake { 25%, 75% { transform: translateX(-4px); } 50% { transform: translateX(4px); } }
-@keyframes pinpulse { 50% { box-shadow: 0 0 0 3px var(--pin-lit), 0 0 0 10px color-mix(in srgb, var(--pin-lit) 45%, transparent); } }
+@keyframes pinpulse { 50% { box-shadow: 0 0 0 2px var(--pin-lit-ink), 0 0 0 12px color-mix(in srgb, var(--pin-lit) 40%, transparent), inset 0 0 0 1.5px var(--pin-lit-ink); } }
 @media (prefers-reduced-motion: no-preference) {
   .btn, .chip, .tile, .opt, .accents button, .cards a, .lang-tile, .cert, .addon-pick, #nav a { transition: transform .09s ease, box-shadow .09s ease, background-color .12s ease; }
   .bar > i { transition: width .35s ease; }
@@ -212,7 +212,7 @@ input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--accent); f
   .ring .rg-a, .ring .rg-b { animation: ring-in .7s ease-out; }
   .neptune { transition: opacity .6s ease; }
   .hw-pad.shake { animation: shake .3s ease; }
-  .pic .pin.lit:not(.ok):not(.no) { animation: pinpulse 1.4s ease-in-out infinite; }
+  .pic .dot.lit:not(.ok):not(.no) { animation: pinpulse 1.4s ease-in-out infinite; }
   .opt:hover:not(:disabled), .cards a:hover, .lang-tile:hover, .cert:hover { transform: translateY(-2px); }
 }
 
@@ -741,46 +741,76 @@ table.items td:first-child { font-weight: 700; }
 .dict-row:hover, .dict-row:focus-visible { background: var(--well); }
 .dict-row:focus-visible { outline: 3px solid var(--focus); }
 
-/* ---------- picture lessons (pictures.js): a painting set in a mat, the pins on tokens ----------
-   The painting keeps its own colours, so it is framed like a picture hung on the page: a mat in the palette's surface
-   (the border: pins are placed in percent of the box inside it) and a shadow line where the paint sits in the mat.
-   A pin is parted from the paint by two rims. Its states are shapes as well as colours: lit is larger with a ring,
-   right carries a tick, wrong a cross and a dashed rim. */
-.pic { position: relative; box-sizing: content-box; margin: 4px auto 14px; max-width: 580px; aspect-ratio: 4 / 3; border: 11px solid var(--mat); border-radius: 26px; background: var(--well);
+/* ---------- picture lessons (pictures.js): a chart, the painting in the middle and its places called out beside it ----------
+   The chart is a mat in the palette's surface. Only a small ring sits on the paint, on the exact spot; a line runs from
+   it to a numbered slot in the margin, where the word goes, so what a number points to is never covered. Ring and line
+   are parted from the paint by a casing in the opposite tone. Pointing at a slot lights its line and ring. States are
+   shapes as well as colours: lit and chosen are thicker with a second ring, right carries a tick, wrong a cross, a
+   dashed rim and a dotted line. */
+.pic { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.3fr) minmax(0, 1fr); box-sizing: border-box; width: 100%; max-width: 1010px;
+  margin: 4px auto 14px; padding: 12px; border-radius: 26px; background: var(--mat);
   box-shadow: inset 0 0 0 1px var(--line-strong), 0 -2px 0 var(--hi), 0 6px 0 var(--edge), 0 20px 26px -12px var(--shade); }
-.pic img, .pic .pic-blank { display: block; width: 100%; height: 100%; border-radius: 15px; object-fit: cover; user-select: none; -webkit-user-drag: none; }
-.pic::after { content: ""; position: absolute; inset: 0; border-radius: 15px; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .4), inset 0 4px 9px rgba(0, 0, 0, .34); }
-.pic .pin { position: absolute; transform: translate(-50%, -50%); width: 30px; height: 30px; min-height: 0; padding: 0; border-radius: 50%;
-  border: 2px solid var(--pin-rim); background: var(--pin); color: var(--pin-ink); font: 700 .84rem var(--sans); display: grid; place-items: center;
-  box-shadow: 0 0 0 2px var(--pin), 0 3px 0 2px rgba(0, 0, 0, .34), 0 5px 10px 2px rgba(0, 0, 0, .45); z-index: 1; touch-action: manipulation; }
-.pic .pin > b { pointer-events: none; }
-.pic button.pin:hover:not(:disabled), .pic .pin.over { transform: translate(-50%, -50%) scale(1.15); }
-.pic .pin.full { background: var(--raise); }
-.pic .pin.sel, .pic .pin.lit { background: var(--pin-lit); color: var(--pin-lit-ink); border-color: var(--pin-lit-ink); z-index: 3;
-  box-shadow: 0 0 0 3px var(--pin-lit), 0 3px 0 3px rgba(0, 0, 0, .34), 0 5px 10px 3px rgba(0, 0, 0, .45); }
-.pic .pin.lit { width: 36px; height: 36px; font-size: .95rem; }
-.pic .pin.sel { outline: 3px solid var(--pin-lit-ink); outline-offset: 3px; }
-.pic .pin.ok, .pic .pin.no { color: var(--on-fill); border-color: var(--on-fill); z-index: 2; }
-.pic .pin.ok { background: var(--good); box-shadow: 0 0 0 2px var(--good), 0 3px 0 2px rgba(0, 0, 0, .34), 0 5px 10px 2px rgba(0, 0, 0, .45); }
-.pic .pin.no { background: var(--bad); border-style: dashed; box-shadow: 0 0 0 2px var(--bad), 0 3px 0 2px rgba(0, 0, 0, .34), 0 5px 10px 2px rgba(0, 0, 0, .45); }
-.pic .pin.ok::after, .pic .pin.no::after { content: ""; position: absolute; top: -9px; right: -9px; width: 17px; height: 17px; border-radius: 50%;
-  background: var(--good) var(--i-tick) center / 66% no-repeat; box-shadow: 0 0 0 2px var(--on-fill); }
+.pic-art { position: relative; aspect-ratio: 4 / 3; border-radius: 15px; background: var(--well); }
+.pic-art img, .pic-art .pic-blank { display: block; width: 100%; height: 100%; border-radius: 15px; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.pic-art::after { content: ""; position: absolute; inset: 0; border-radius: 15px; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .4), inset 0 4px 9px rgba(0, 0, 0, .34); }
+.pic-side { position: relative; min-width: 0; }
+/* the lines: a casing under the ink, so a line shows on any paint */
+.pic-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+.pic-lines line { fill: none; stroke-linecap: round; }
+.pic-lines .case { stroke: var(--pin); stroke-width: 4.6; }
+.pic-lines .ink { stroke: var(--pin-rim); stroke-width: 1.7; }
+.pic-lines .hot .case, .pic-lines .sel .case, .pic-lines .lit .case { stroke: var(--pin-lit-ink); stroke-width: 7; }
+.pic-lines .hot .ink, .pic-lines .sel .ink, .pic-lines .lit .ink { stroke: var(--pin-lit); stroke-width: 3.4; }
+.pic-lines .ok .case, .pic-lines .no .case { stroke: var(--on-fill); stroke-width: 7; }
+.pic-lines .ok .ink { stroke: var(--good); stroke-width: 3.4; }
+.pic-lines .no .ink { stroke: var(--bad); stroke-width: 3.4; stroke-dasharray: .1 8; }
+/* the ring on the exact spot: hollow, so the thing itself shows through */
+.pic .dot { position: absolute; box-sizing: border-box; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; border: 2px solid var(--pin-rim); pointer-events: none; z-index: 3;
+  box-shadow: 0 0 0 1.5px var(--pin), inset 0 0 0 1.5px var(--pin); }
+.pic .dot.hot, .pic .dot.sel, .pic .dot.lit { border-width: 3px; border-color: var(--pin-lit);
+  box-shadow: 0 0 0 2px var(--pin-lit-ink), 0 0 0 6px color-mix(in srgb, var(--pin-lit) 60%, transparent), inset 0 0 0 1.5px var(--pin-lit-ink); }
+.pic .dot.ok { border-width: 3px; border-color: var(--good); box-shadow: 0 0 0 2px var(--on-fill), inset 0 0 0 1.5px var(--on-fill); }
+.pic .dot.no { border-width: 3px; border-color: var(--bad); border-style: dashed; box-shadow: 0 0 0 2px var(--on-fill), inset 0 0 0 1.5px var(--on-fill); }
+/* the slot beside the painting: the number at the line's end, then the word */
+.pic .pin { position: absolute; transform: translateY(-50%); display: flex; align-items: center; gap: 7px; box-sizing: border-box; max-width: calc(100% - 6px); min-height: 38px; margin: 0;
+  padding: 3px 11px 3px 3px; border: 2px solid transparent; border-radius: 20px; background: none; color: var(--pin-ink); font: 650 .92rem/1.2 var(--sans); text-align: left; z-index: 4; touch-action: manipulation; }
+.pic-side.r .pin { left: 6px; }
+.pic-side.l .pin { right: 6px; flex-direction: row-reverse; padding: 3px 3px 3px 11px; text-align: right; }
+.pic .pin > b { flex: none; display: grid; place-items: center; box-sizing: border-box; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--pin-rim); background: var(--pin); color: var(--pin-ink);
+  font: 700 .84rem var(--sans); pointer-events: none; }
+.pic .pin .lab { min-width: 0; overflow-wrap: anywhere; pointer-events: none; }
+.pic .pin .lab[hidden] { display: none; }
+.pic button.pin { cursor: pointer; min-width: min(100% - 6px, 124px); border: 2px dashed var(--line-strong); background: var(--well); }
+.pic button.pin.full { border-style: solid; background: var(--raise); }
+.pic button.pin:hover:not(:disabled), .pic .pin.over, .pic .pin.hot { border-color: var(--pin-lit); }
+.pic .pin.over { background: var(--raise); border-style: solid; }
+.pic .pin.sel, .pic .pin.lit { border: 2px solid var(--pin-lit); background: var(--raise); }
+.pic .pin.sel > b, .pic .pin.lit > b, .pic .pin.hot > b, .pic .pin.over > b { background: var(--pin-lit); color: var(--pin-lit-ink); border-color: var(--pin-lit); }
+.pic .pin.lit > b { width: 34px; height: 34px; font-size: .95rem; }
+.pic .pin.sel { outline: 3px solid var(--pin-lit); outline-offset: 2px; }
+.pic .pin.ok { border: 2px solid var(--good); background: var(--good-soft); color: var(--good-ink); }
+.pic .pin.no { border: 2px dashed var(--bad); background: var(--bad-soft); color: var(--bad-ink); }
+.pic .pin.ok > b, .pic .pin.no > b { position: relative; color: var(--on-fill); border-color: var(--on-fill); }
+.pic .pin.ok > b { background: var(--good); } .pic .pin.no > b { background: var(--bad); }
+.pic .pin.ok::after, .pic .pin.no::after { content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--good) var(--i-tick) center / 66% no-repeat; }
 .pic .pin.no::after { background: var(--bad) var(--i-cross) center / 66% no-repeat; }
 .pic .pin:disabled { cursor: default; }
-.pic .lab { position: absolute; transform: translate(-50%, 18px); white-space: nowrap; pointer-events: none; z-index: 4;
-  background: var(--surface); color: var(--ink); font: 650 .82rem var(--sans); padding: 3px 9px; border-radius: 9px; box-shadow: 0 0 0 1px var(--line-strong), 0 3px 8px rgba(0, 0, 0, .4); }
-.pic .lab[hidden] { display: none; }
-.pic .lab.ok { background: var(--good-soft); color: var(--good-ink); box-shadow: 0 0 0 2px var(--good), 0 3px 8px rgba(0, 0, 0, .4); }
-.pic .lab.no { background: var(--bad-soft); color: var(--bad-ink); box-shadow: 0 3px 8px rgba(0, 0, 0, .4); outline: 2px dashed var(--bad); outline-offset: 0; }
-.pic.labelled .pin { width: 24px; height: 24px; font-size: .75rem; }
+/* a slot with nothing to hold (the typed exercise shows the lit place among the others): the number alone */
+.pic span.pin:not(.lit):not(.ok):not(.no) { opacity: .62; }
 .introcard .pic { --mat: var(--raise); }
+.pic.labelled span.pin { opacity: 1; }
 .pic-legend { display: none; }
-/* On narrow screens the intro's labels crowd small figures: numbers on the picture, words in the list below. */
+body.in-session .ex:has(.pic) { width: min(100% - 32px, 1040px); }
+/* On narrow screens the margins hold the numbers alone; the words go in the list below. */
 @media (max-width: 640px) {
-  .pic { border-width: 7px; border-radius: 22px; } .pic img, .pic .pic-blank, .pic::after { border-radius: 15px; }
-  .pic .lab { display: none; }
-  .pic-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 22px; padding-bottom: 8px; }
-  .pic-scroll .pic { width: 600px; max-width: none; margin-bottom: 4px; }
+  .pic { grid-template-columns: 30px minmax(0, 1fr) 30px; padding: 7px 3px; border-radius: 22px; }
+  /* the numbers are spread evenly down each margin (their lines still end on their places) */
+  .pic-side { display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; }
+  .pic .pin, .pic button.pin, .pic-side.l .pin, .pic-side.r .pin { position: static; transform: none; min-width: 0; min-height: 0; padding: 0; border: 0; background: none; outline-offset: 1px; }
+  .pic .pin .lab, .pic .pin.ok::after, .pic .pin.no::after { display: none; }
+  .pic .pin > b, .pic .pin.lit > b { width: 24px; height: 24px; font-size: .74rem; }
+  .pic .dot { width: 12px; height: 12px; margin: -6px 0 0 -6px; }
+  .pic .pin.no > b { border-style: dashed; }
   .pic-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; list-style: none; margin: 6px 0 2px; padding: 0; font-size: .85rem; }
   .pic-legend li b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--raise); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); font-size: .72rem; margin-right: 2px; }
   .pic-legend li.ok b { background: var(--good); color: var(--on-fill); box-shadow: none; } .pic-legend li.no b { background: var(--bad); color: var(--on-fill); box-shadow: none; outline: 2px dashed var(--bad); outline-offset: 1px; }
@@ -813,7 +843,7 @@ table.items td:first-child { font-weight: 700; }
 .hw-tools { display: flex; gap: 12px; flex-wrap: wrap; }
 .hw-credit { margin: 4px 0 0; font-size: .75rem; }
 .hw-self { margin-bottom: 14px; text-align: left; } .hw-self .row { gap: 12px; margin-top: 10px; }
-@media (max-width: 520px) { .hw { gap: 10px; } .hw-pad { width: 100%; } .hw-side { max-width: none; } .pic .pin { width: 26px; height: 26px; font-size: .78rem; } }
+@media (max-width: 520px) { .hw { gap: 10px; } .hw-pad { width: 100%; } .hw-side { max-width: none; } }
 
 /* ================= listening: a conversation heard before it is read (listening.js) ================= */
 .ls-title { font-size: 1.7rem; margin: 2px 0 6px; } .ls-scene { color: var(--ink); margin: 0 0 10px; font-size: 1.05rem; }

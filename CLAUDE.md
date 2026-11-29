@@ -161,8 +161,8 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   fonts only, the serif (`--display`) for headings and numerals, the sans for the interface. Right and wrong
   are never colour alone (a tick or cross, solid or dashed, words). A visible focus ring. Motion only under
   `prefers-reduced-motion: no-preference`. No emoji icons, no all-caps labels, no identical-card grids.
-  The writing pad (`--pad*`: paper by day, a slate by night) and a picture lesson's mat and pins (`--mat`,
-  `--pin*`) are on tokens like the rest.
+  The writing pad (`--pad*`: paper by day, a slate by night) and a picture lesson's chart (`--mat`: the mat that
+  holds the painting and its margins; `--pin*`: slots, rings and lines) are on tokens like the rest.
   **Home**: today (the hero), the streak band, then the courses: those with work today as up to three cards
   of different size and colour, the rest as a ledger table. The Home picture differs by palette and stays on
   Home: by day a still life inside the hero, by night Neptune behind the page, painted ONCE into a canvas
@@ -299,6 +299,11 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   its own card `<item id>-<pin id>` (type `pin`). New pins are one drag exercise
   (`engine.group_pictures`, answered by `/api/answer/picture`, which calls
   `engine.answer` once per pin), then `pic_tap`, then `type_l2` with the pin lit.
+  On the page a pin is a callout (`pictures.js`): a small hollow ring on the exact place, a line, and a numbered
+  slot in the margin beside the painting where the word goes; nothing else sits on the paint (the owner called
+  pins and labels drawn over the picture "trash": you could not see what they pointed to). The slots are split
+  left and right by where their places are (`slots`), the lines are measured on the page (`wire`), pointing at
+  a slot lights its line and ring, and "name the lit place" shows that one place alone. The smoke test holds this.
   A unit whose `static/art/pic_<id>.webp` is missing is held back (`pack["soon"]`,
   "Picture coming soon"). `scripts/pin_preview.py <id>` draws the pins on the
   painting to set coordinates; brief in docs/ART_PIPELINE.md.

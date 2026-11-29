@@ -334,6 +334,31 @@ def main() -> int:
         pg.click("[data-hard='nothing']")
         pg.wait_for_selector(".gains", timeout=10000)
 
+        # 6b) picture lessons: only a small ring sits on the paint, on the exact place. Each number is in the margin
+        #     beside the painting, and its line ends on its ring, so what a number points to is never covered.
+        geo = pg.evaluate("""async () => {
+          const m = await import('/pictures.js');
+          const box = document.createElement('div'); box.style.cssText = 'position:absolute;left:0;top:0;width:1000px'; document.body.appendChild(box);
+          const pins = [[1, 20, 20], [2, 50, 50], [3, 52, 55], [4, 80, 30], [5, 48, 80]].map(([n, x, y]) => ({ n, x, y }));
+          box.innerHTML = m.figure({ src: '/art/pic_body.webp', title: 'Body' }, pins);
+          const drawn = () => [...box.querySelectorAll('.pic-lines .ink')].every((l) => l.hasAttribute('x2'));
+          for (let i = 0; i < 100 && !drawn(); i++) await new Promise((r) => requestAnimationFrame(r));
+          const art = box.querySelector('.pic-art').getBoundingClientRect(); const svg = box.querySelector('.pic-lines').getBoundingClientRect();
+          const out = pins.map((p) => {
+            const slot = box.querySelector(`[data-pin="${p.n}"]`).getBoundingClientRect();
+            const dot = box.querySelector(`[data-dot="${p.n}"]`).getBoundingClientRect();
+            const ln = box.querySelector(`[data-line="${p.n}"] .ink`);
+            const cx = dot.left + dot.width / 2; const cy = dot.top + dot.height / 2;
+            return { n: p.n, ring: dot.width,
+              beside: slot.right <= art.left + 1 || slot.left >= art.right - 1,
+              onPlace: Math.abs(cx - (art.left + art.width * p.x / 100)) < 1.5 && Math.abs(cy - (art.top + art.height * p.y / 100)) < 1.5,
+              reach: Math.hypot(svg.left + Number(ln.getAttribute('x2')) - cx, svg.top + Number(ln.getAttribute('y2')) - cy) };
+          });
+          box.remove(); return out;
+        }""")
+        assert len(geo) == 5 and all(g["beside"] for g in geo), f"a number sits on the painting, over what it names: {geo}"
+        assert all(g["onPlace"] and g["ring"] <= 20 and g["reach"] <= g["ring"] for g in geo), f"a ring or its line is off its place: {geo}"
+
         # 7) phone width, by day (the palette follows the system setting: Clay when it is light)
         m = b.new_context(viewport={"width": 390, "height": 800}, color_scheme="light")
         m.route("**/*", gate)
@@ -412,7 +437,7 @@ def main() -> int:
     assert not remote, f"the app spoke with a voice that is not on the device: {remote[:5]}"
     assert len({name for name, _ in spoken}) >= 2, f"expected speech in the course and in the reader: {spoken[:5]}"
     assert not errors, f"JS errors: {errors[:5]}"
-    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, tests, drills, progress, settings and holiday mode, a listening conversation, phone, both palettes and the Look setting, a painted Home picture)")
+    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, tests, drills, progress, settings and holiday mode, a listening conversation, phone, a picture lesson's callouts, both palettes and the Look setting, a painted Home picture)")
     return 0
 
 

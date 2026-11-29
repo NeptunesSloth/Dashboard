@@ -88,7 +88,7 @@ is held back and shown as "Picture coming soon", so each one can land on its own
   a gentle three-quarter view, with nothing overlapping it.
 - **Clean and uncluttered**: a plain, dark, softly lit background (deep indigo,
   a faint lamp glow), few extra props. Leave a little empty space round each
-  labelled thing so a numbered pin and its label can sit on it.
+  labelled thing: the app marks it with a small ring and runs a line out to a number beside the picture.
 - **No text of any kind**: no labels, letters, numbers, arrows, lines, signs, or
   writing on scrolls, boards, books or shop fronts (the app draws the pins and
   labels itself). The blackboard is blank or holds a simple drawing.

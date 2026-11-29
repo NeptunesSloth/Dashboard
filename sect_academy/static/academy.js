@@ -891,7 +891,7 @@ function runSession(s) {
           const nd = (res.pins || []).map((r) => r.next_days).filter((d) => d != null);
           $('#s-foot').innerHTML = `<div class="verdict ${wrong.length ? 'no' : 'ok'}" role="status"><div class="grow">
             <h3>${wrong.length ? `${num(res.right)} of ${num(res.total)} in place` : 'Every word in its place'}</h3>
-            ${wrong.length ? `<p class="dim small">The red labels show where each word belongs. ${wrong.length === 1 ? 'That one comes' : 'Those come'} back in a moment.</p>` : ''}
+            ${wrong.length ? `<p class="dim small">Each slot now shows the word that belongs there; a cross marks the ones you missed. ${wrong.length === 1 ? 'That one comes' : 'Those come'} back in a moment.</p>` : ''}
             ${!ex.retry && !s.practice && nd.length ? `<p class="dim small">${Math.min(...nd.map(num)) <= 0 ? 'Some return later in this session.' : `Next review in ${Math.min(...nd.map(num))} day${Math.min(...nd.map(num)) === 1 ? '' : 's'}.`}</p>` : ''}</div></div>
             <button class="btn primary big" id="s-next">Continue</button>`;
           const b = $('#s-next'); b.onclick = next; b.focus(); keyHandler = null;

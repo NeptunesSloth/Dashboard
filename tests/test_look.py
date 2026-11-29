@@ -146,6 +146,8 @@ def test_the_writing_pad_and_the_picture_pins_follow_the_palette():
     assert re.search(r"\.hw-ghost \.hw-line \{[^}]*opacity: \.[1-5]", hand), "the outline to trace is no longer faint"
     assert _lum(DAY["--pad"]) > .8 and _lum(NIGHT["--pad"]) < .05, "the pad is paper by day and dark by night"
     assert ".pin.ok::after" in pins and ".pin.no::after" in pins and "dashed" in pins     # right and wrong are shapes too
+    for part in (".pic-side", ".pic-art", ".pic-lines", ".pic .dot"):             # a place is a ring on the paint, a line, a slot beside it
+        assert part in pins, part
 
 
 def test_the_night_course_cards_are_of_one_weight():
