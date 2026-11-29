@@ -94,8 +94,9 @@ def test_real_language_tracks_keep_their_pack_and_item_ids(monkeypatch):
     monkeypatch.undo()
     packs.load_all(force=True)
     tr = packs.tracks()
-    assert tr["french"]["stages"] == ["french-a1", "french-a2", "french-b1", "french-b2"]
-    assert tr["spanish"]["stages"] == ["spanish-a1", "spanish-a2", "spanish-b1", "spanish-b2"]
+    for lang in ("french", "spanish"):
+        c1 = (pathlib.Path(packs.__file__).parent / "packs" / f"{lang}_c1.yaml").is_file()      # a C1 stage, where it is written
+        assert tr[lang]["stages"] == [f"{lang}-{lv}" for lv in ("a1", "a2", "b1", "b2")] + ([f"{lang}-c1"] if c1 else [])
     for lang in ("mandarin", "japanese", "korean"):
         b1 = (pathlib.Path(packs.__file__).parent / "packs" / f"{lang}_b1.yaml").is_file()      # a B1 stage, where it is written
         assert tr[lang]["stages"] == [f"{lang}-a1", f"{lang}-a2"] + ([f"{lang}-b1"] if b1 else [])
