@@ -1,9 +1,8 @@
-// Sect Academy — the app shell: the sect (a colony sim), study sessions, library, trials, progress.
+// The app shell: home, study sessions, library, tests, progress and settings.
 // Everything is served from this origin; nothing is fetched from anywhere else.
 // Vanilla JS, no build step. All server/user text goes through esc() before innerHTML.
 
-import { ICON, backdrop, portrait } from '/art.js';
-import { mountSect } from '/sect.js';
+import { ICON } from '/art.js';
 import { renderRead } from '/reader.js';
 import { figure, label as pinLabel, introHtml as pictureIntro, labelAll, dragExercise, tapExercise } from '/pictures.js';
 import { writeExercise } from '/handwriting.js';
@@ -22,8 +21,8 @@ async function api(path, body, method) {
     if (body !== undefined) { opts.method = method || 'POST'; opts.headers = { 'Content-Type': 'application/json', ...headers() }; opts.body = JSON.stringify(body); }
     const r = await fetch(path, opts);
     if (r.status === 401) {
-      // This copy of the app was started with an access token (SECT_ACADEMY_TOKEN).
-      const t = prompt('This Sect Academy needs its access token:');
+      // This copy of the app was started with an access token (the SECT_ACADEMY_TOKEN env var).
+      const t = prompt('This app needs its access token:');
       if (t) { localStorage.setItem(TOKEN_KEY, t.trim()); return api(path, body, method); }
       return { ok: false, error: 'An access token is needed.' };
     }
@@ -35,7 +34,7 @@ async function api(path, body, method) {
 
 const view = $('#view');
 let OV = null;            // last overview
-let leaveGuard = null;    // set while a session/trial is in flight
+let leaveGuard = null;    // set while a session or a test is in flight
 
 function toast(text, ms = 4200) {
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = text;
@@ -123,21 +122,17 @@ onVoices(() => { const el = document.getElementById('voices-row'); if (el) el.in
 /* ---------------- routing ---------------- */
 // The reader lives in its own module; it gets the shell's helpers rather than copies of them.
 const readCtx = { api, esc, num, toast, ICON, view, go: (p) => go(p), ov: () => OV, setKeys: (fn) => { keyHandler = fn; } };
-// The sect is optional (settings.sect_enabled): with it off the app is study only, '/' is the study home and no Sect tab shows.
-const sectOn = () => !OV || OV.settings.sect_enabled !== false;
-const homeLabel = () => (sectOn() ? 'Return to the sect' : 'Return home');
-const ROUTES = { '/': () => (sectOn() ? renderSect() : renderHome()), '/study': renderStudy, '/read': (params) => renderRead(params, readCtx), '/library': renderLibrary, '/trials': renderTrials, '/progress': renderProgress };
-const NAV = [['/', 'sect', 'Sect'], ['/study', 'study', 'Study'], ['/read', 'read', 'Read'], ['/library', 'library', 'Library'], ['/trials', 'trials', 'Trials'], ['/progress', 'progress', 'Progress']];
-const GUIDE = 'Elder Bai';
-const guide = (mood = 'calm', size = 56) => portrait(GUIDE, { kind: 'elder', mood, size });
-const face = (d, size = 48) => portrait(d.id + d.name, { root: d.root, size });
+// The app's name comes from the server (engine.APP_NAME), so it is written in one place only.
+const appName = () => (OV && OV.app) || document.title || '';
+const ROUTES = { '/': renderHome, '/study': renderStudy, '/read': (params) => renderRead(params, readCtx), '/library': renderLibrary, '/tests': renderTests, '/trials': renderTests, '/progress': renderProgress };
+const NAV = [['/', 'home', 'Home'], ['/study', 'study', 'Study'], ['/read', 'read', 'Read'], ['/library', 'library', 'Library'], ['/tests', 'tests', 'Tests'], ['/progress', 'progress', 'Progress']];
 
 function drawNav() {
-  const path = ROUTES[location.pathname] ? location.pathname : '/';
+  let path = ROUTES[location.pathname] ? location.pathname : '/';
+  if (path === '/trials') path = '/tests';
   const due = OV ? OV.today.due : 0;
-  const nav = sectOn() ? NAV : [['/', 'sect', 'Home'], ...NAV.filter(([href]) => href !== '/')];
-  $('#nav').innerHTML = nav.map(([href, glyph, label]) =>
-    `<a href="${href}" data-link ${href === path ? 'aria-current="page"' : ''}>${ICON[glyph]}${label}${href === '/study' && due ? `<span class="badge">${due > 99 ? '99+' : due}</span>` : ''}</a>`).join('');
+  $('#nav').innerHTML = `<span class="brand">${esc(appName())}</span>` + NAV.map(([href, glyph, label]) =>
+    `<a href="${href}" data-link ${href === path ? 'aria-current="page"' : ''}>${ICON[glyph]}<span class="lbl">${label}</span>${href === '/study' && due ? `<span class="badge" aria-label="${due} to review">${due > 99 ? '99+' : due}</span>` : ''}</a>`).join('');
 }
 async function refresh() {
   const tz = -new Date().getTimezoneOffset();
@@ -151,7 +146,6 @@ async function refresh() {
   return OV;
 }
 let herePath = location.pathname + location.search;
-let sectView = null;
 async function go(path, push = true) {
   if (leaveGuard && !(await leaveGuard())) {
     // The learner chose to stay: put the address bar back where the session lives.
@@ -159,15 +153,15 @@ async function go(path, push = true) {
     return;
   }
   leaveGuard = null; keyHandler = null;
-  if (sectView) { sectView.stop(); sectView = null; }
   document.body.classList.remove('in-session');
   closeSheet();
   if (push && path !== location.pathname + location.search) history.pushState({}, '', path);
   herePath = path;
   const url = new URL(path, location.origin);
   await refresh();
-  if (!OV) { view.innerHTML = `<div class="panel"><h2>The mountain gate is closed</h2><p class="dim">The server did not answer. Check that it is running, then try again.</p><button class="btn primary" id="retry">Try again</button></div>`; $('#retry').onclick = () => go(path, false); return; }
-  if (!OV.sect.founded && sectOn()) { renderFounding(); return; }
+  if (!OV) { view.innerHTML = `<div class="panel"><h2>The app is not answering</h2><p class="dim">The server did not answer. Check that it is running, then try again.</p><button class="btn primary" id="retry">Try again</button></div>`; $('#retry').onclick = () => go(path, false); return; }
+  document.body.classList.toggle('setup', !OV.onboarded);
+  if (!OV.onboarded) { renderSetup(); return; }
   (ROUTES[url.pathname] || ROUTES['/'])(url.searchParams);
   view.focus({ preventScroll: true }); window.scrollTo(0, 0);
 }
@@ -186,169 +180,7 @@ function openSheet(html) {
 function closeSheet() { const s = $('#sheet'); s.hidden = true; s.innerHTML = ''; }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet(); });
 
-/* ================= founding ================= */
-/* A sect name from three small word lists: "Azure Cloud Sect", "Nine Lantern Pavilion", "Frost Lotus Valley". */
-const SECT_FIRST = ['Azure', 'Crimson', 'Jade', 'Golden', 'Silver', 'Frost', 'Thunder', 'Cloud', 'Moon', 'Sun', 'Star', 'Nine', 'Seven', 'Hidden', 'Silent', 'Eternal', 'Heavenly', 'Misty', 'Scarlet', 'Violet', 'Iron', 'Ancient', 'Drifting', 'Burning', 'Falling', 'Endless', 'Twin', 'White', 'Black', 'Emerald'];
-const SECT_SECOND = ['Lantern', 'Lotus', 'Peak', 'Cloud', 'Sword', 'Crane', 'Dragon', 'Phoenix', 'Tiger', 'Pine', 'Bamboo', 'Willow', 'River', 'Spring', 'Mist', 'Blossom', 'Feather', 'Moon', 'Star', 'Wind', 'Rain', 'Snow', 'Flame', 'Jade', 'Bell', 'Scroll', 'Mirror', 'Tortoise', 'Qilin', 'Plum'];
-const SECT_KIND = ['Sect', 'Sect', 'Sect', 'Pavilion', 'Palace', 'Valley', 'Mountain', 'Peak', 'Hall', 'Manor', 'Temple', 'School', 'Gate', 'Sword Sect', 'Abode'];
-function sectName() {
-  const pick = (a) => a[Math.floor(Math.random() * a.length)];
-  let a = pick(SECT_FIRST), b = pick(SECT_SECOND);
-  while (b === a) b = pick(SECT_SECOND);
-  let k = pick(SECT_KIND);
-  if (k === 'Sword Sect' && b === 'Sword') k = 'Sect';
-  if (k === 'Peak' && b === 'Peak') k = 'Sect';
-  return `${a} ${b} ${k}`;
-}
-
-function renderFounding() {
-  const courses = OV.courses;
-  const tracks = OV.tracks || [];
-  const LANGS = [
-    ['Spanish', 'Español'], ['French', 'Français'], ['Mandarin', '中文'], ['Japanese', '日本語'], ['Korean', '한국어'],
-  ];
-  const certName = (c) => String(c.title).split(' — ')[0].replace(/\s*\(.*\)$/, '');
-  const known = new Set(LANGS.map((l) => l[0]));
-  const langs = [...LANGS.filter(([l]) => tracks.some((t) => t.language === l)),
-    ...tracks.filter((t) => !known.has(t.language)).map((t) => [t.language, t.language])];
-  const trackFor = (l) => tracks.find((t) => t.language === l);
-  const certs = courses.filter((c) => c.kind !== 'language');
-  const picked = new Set();        // track ids, add-on ids, certificate ids
-  let step = 1; let openLang = null;
-  let studyOnly = false;           // "Just study, no sect": step 2 is the last step, nothing is founded
-  const tells = OV.sect.storytellers;
-  let tell = 'balanced';
-
-  view.innerHTML = `<div class="rite" style="--rite-bg:url(${backdrop('map')})">
-    <div class="rite-panel">
-      <ol class="rite-steps" aria-label="Founding steps">
-        <li data-s="1">Name</li><li data-s="2">Arts</li><li data-s="3">World</li>
-      </ol>
-      <section class="rite-step" data-step="1">
-        <h1>Found your sect</h1>
-        <p class="rite-lede">Every answer you give from memory becomes qi. Qi raises your realm, and your realm raises the sect.</p>
-        <label class="field"><span>Name of the sect</span><span class="namebox"><input type="text" id="f-name" maxlength="40" placeholder="${esc(sectName())}" autocomplete="off"><button type="button" class="dice" id="f-dice" title="Roll a sect name" aria-label="Roll a random sect name">🎲</button></span></label>
-        <label class="field"><span>Your name as Sect Master</span><input type="text" id="f-master" maxlength="30" placeholder="Master Jay" autocomplete="off"></label>
-        <div class="rite-foot"><span></span><button class="btn primary big" data-next>Choose your arts</button></div>
-        <div class="rite-alt"><span>Rather not run a sect?</span><button type="button" class="btn quiet" id="f-study">Just study, no sect</button>
-          <span class="dim small">The courses are the same. You can found a sect later in Progress, Settings.</span></div>
-      </section>
-      <section class="rite-step" data-step="2" hidden>
-        <h2>What will you cultivate?</h2>
-        <p class="rite-lede">Pick one or two to start. Each language is one long course, from its first words upward, and adds about eight new items a day. You can change them later in the library.</p>
-        <div class="tongues" role="list">${langs.map(([l, native]) => `<button type="button" class="tongue" role="listitem" data-lang="${esc(l)}" aria-pressed="false" aria-expanded="false">
-            <span class="native" lang="${esc((trackFor(l) || {}).lang || '')}">${esc(native)}</span><span class="en">${esc(l)}</span><span class="count" hidden>✓</span></button>`).join('')}</div>
-        <div class="levels" id="f-levels" hidden></div>
-        ${certs.length ? `<h3 class="rite-sub">Or a technical art</h3>
-        <div class="seals">${certs.map((c) => `<button type="button" class="seal" data-id="${esc(c.id)}" aria-pressed="false" title="${esc(`${c.blurb} ${c.total} items.`)}">${esc(certName(c))}</button>`).join('')}</div>` : ''}
-        <p class="rite-chosen" id="f-picked" aria-live="polite"></p>
-        <p id="f-err2" class="rite-err" role="alert"></p>
-        <div class="rite-foot"><button class="btn quiet" data-back>Back</button><button class="btn primary big" data-next>Next</button></div>
-      </section>
-      <section class="rite-step" data-step="3" hidden>
-        <h2>How harsh is the world?</h2>
-        <p class="rite-lede">The sect lives on its own clock. Disciples farm, build and cultivate whether or not you study; studying makes them better at it.</p>
-        <div class="fates">${tells.map((t) => `<button type="button" class="fate" data-tell="${esc(t.id)}" aria-pressed="${t.id === tell}"><b>${esc(t.name)}</b><span>${esc(t.blurb)}</span></button>`).join('')}</div>
-        <p id="f-err" class="rite-err" role="alert"></p>
-        <div class="rite-foot"><button class="btn quiet" data-back>Back</button><button class="btn primary big" id="f-go">Found the sect</button></div>
-      </section>
-    </div>
-  </div>`;
-
-  const root = view.querySelector('.rite');
-  const show = (n) => {
-    step = n;
-    if (n === 1) studyOnly = false;
-    const steps = root.querySelector('.rite-steps');
-    steps.querySelector('[data-s="1"]').textContent = studyOnly ? 'Study only' : 'Name';
-    steps.querySelector('[data-s="3"]').hidden = studyOnly;
-    root.querySelector('.rite-step[data-step="2"] [data-next]').textContent = studyOnly ? 'Begin studying' : 'Next';
-    root.querySelectorAll('.rite-step').forEach((s) => { s.hidden = Number(s.dataset.step) !== n; });
-    root.querySelectorAll('.rite-steps li').forEach((li) => { const s = Number(li.dataset.s); li.className = s === n ? 'now' : s < n ? 'done' : ''; li.setAttribute('aria-current', s === n ? 'step' : 'false'); });
-    const f = root.querySelector(`.rite-step[data-step="${n}"] h1, .rite-step[data-step="${n}"] h2`); if (f) { f.tabIndex = -1; f.focus({ preventScroll: true }); }
-    window.scrollTo({ top: 0 });
-  };
-  const sync = () => {
-    const names = [];
-    for (const t of tracks) {
-      if (!picked.has(t.id)) continue;
-      const extra = t.addons.filter((a) => picked.has(a.id)).map((a) => ADDON_NAME[a.addon] || a.title);
-      names.push(`${t.language} (${t.span})${extra.length ? ` with ${extra.join(' and ')}` : ''}`);
-    }
-    certs.forEach((c) => { if (picked.has(c.id)) names.push(certName(c)); });
-    root.querySelector('#f-picked').textContent = names.length ? `Chosen: ${names.join(', ')}` : '';
-    root.querySelectorAll('.tongue').forEach((b) => {
-      const t = trackFor(b.dataset.lang); const on = !!t && picked.has(t.id);
-      b.querySelector('.count').hidden = !on;
-      b.classList.toggle('has', on); b.classList.toggle('open', b.dataset.lang === openLang);
-      b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-expanded', String(b.dataset.lang === openLang));
-    });
-    root.querySelectorAll('.seal').forEach((b) => { const on = picked.has(b.dataset.id); b.setAttribute('aria-pressed', String(on)); });
-    root.querySelectorAll('.level').forEach((b) => b.setAttribute('aria-pressed', String(picked.has(b.dataset.id))));
-  };
-  // The open language's panel: the span of its one course, and its optional add-ons.
-  const paintLevels = () => {
-    const box = root.querySelector('#f-levels');
-    const t = openLang && trackFor(openLang);
-    if (!t) { box.hidden = true; box.innerHTML = ''; return; }
-    box.hidden = false;
-    box.innerHTML = `<div class="track-head"><b>${esc(t.language)}</b> <span class="span">${esc(t.span)} · ${num(t.total).toLocaleString('en')} items</span>
-        <span class="tnote">One course: it begins at ${esc((t.stages[0] || {}).level || '')} and moves on to the next level by itself as you learn.</span></div>
-      ${t.addons.length ? `<span class="track-sub">Add-ons, if you like</span>${t.addons.map((a) => `<button type="button" class="level" data-id="${esc(a.id)}" aria-pressed="false" ${a.units ? '' : 'disabled'}>
-        <b>${esc(ADDON_NAME[a.addon] || a.title)}</b><span>${a.units ? `${esc(ADDON_NOTE[a.addon] || '')} · ${num(a.total)} items` : 'Pictures coming soon'}</span></button>`).join('')}` : ''}
-      <button type="button" class="linkish small track-drop" data-unpick="${esc(t.id)}">Remove ${esc(t.language)}</button>`;
-    sync();
-  };
-  root.addEventListener('click', (e) => {
-    const t = e.target.closest('button'); if (!t || !root.contains(t)) return;
-    if (t.matches('[data-next]')) {
-      if (step === 2 && !picked.size) { root.querySelector('#f-picked').textContent = 'Choose at least one art to cultivate.'; return; }
-      if (step === 2 && studyOnly) { found(true); return; }
-      show(step + 1); return;
-    }
-    if (t.matches('[data-back]')) { show(step - 1); return; }
-    if (t.id === 'f-study') { studyOnly = true; show(2); return; }
-    if (t.classList.contains('tongue')) {
-      const tr = trackFor(t.dataset.lang); if (!tr) return;
-      if (!picked.has(tr.id)) { picked.add(tr.id); openLang = t.dataset.lang; }      // tapping a language takes up all of it
-      else openLang = openLang === t.dataset.lang ? null : t.dataset.lang;
-      paintLevels(); sync(); return;
-    }
-    if (t.matches('[data-unpick]')) {
-      const tr = tracks.find((x) => x.id === t.dataset.unpick);
-      if (tr) { picked.delete(tr.id); tr.addons.forEach((a) => picked.delete(a.id)); }
-      openLang = null; paintLevels(); sync(); return;
-    }
-    if (t.classList.contains('level')) {
-      const id = t.dataset.id; if (picked.has(id)) picked.delete(id); else picked.add(id);
-      const tr = tracks.find((x) => x.addons.some((a) => a.id === id)); if (tr && picked.has(id)) picked.add(tr.id);
-      sync(); return;
-    }
-    if (t.classList.contains('seal')) { const id = t.dataset.id; if (picked.has(id)) picked.delete(id); else picked.add(id); sync(); return; }
-    if (t.classList.contains('fate')) { tell = t.dataset.tell; root.querySelectorAll('.fate').forEach((b) => b.setAttribute('aria-pressed', String(b === t))); }
-  });
-  root.querySelector('#f-dice').addEventListener('click', () => {
-    const f = root.querySelector('#f-name'); let n = sectName(); for (let i = 0; i < 5 && n === f.value; i++) n = sectName();
-    f.value = n; f.focus(); f.select();
-  });
-  root.querySelector('#f-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); root.querySelector('#f-master').focus(); } });
-  root.querySelector('#f-master').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); show(2); } });
-  show(1); sync();
-  root.querySelector('#f-name').focus();
-  const found = async (only) => {
-    const list = [...picked];
-    if (!list.length) { show(2); root.querySelector('#f-picked').textContent = 'Choose at least one art to cultivate.'; return; }
-    // Study only: no name is asked; the one typed (or the one on offer) is kept for a sect founded later.
-    const nameBox = $('#f-name');
-    const res = await api('/api/setup', { name: nameBox.value || (only ? nameBox.placeholder : ''), master: $('#f-master').value, courses: list, storyteller: tell, study_only: !!only });
-    if (res.ok === false) { $(only ? '#f-err2' : '#f-err').textContent = res.error; return; }
-    await refresh();
-    offerPlacement(list);
-  };
-  $('#f-go').onclick = () => found(false);
-}
-
-/* ================= sect home ================= */
+@@SETUP@@/* ================= home ================= */
 // New items today, said honestly: characters of a script unit count half, so a day of 8 holds 16 of them.
 const newWord = (n, chars) => (num(chars) > 0 && num(chars) >= num(n) ? `new character${num(n) === 1 ? '' : 's'}` : 'new');
 const newNote = (n, chars) => (num(chars) > 0 ? `${num(chars) >= num(n) ? 'Characters count' : `${num(chars)} of them are characters, which count`} half toward your ${num(OV.settings.new_per_day)} new a day.` : '');
@@ -378,101 +210,7 @@ function studyLines() {
   return out;
 }
 
-function todayPanel() {
-  const t = OV.today, g = OV.sect;
-  const mine = OV.courses.filter((c) => c.enrolled);
-  const work = t.due + t.new_left;
-  let head, sub, btn, mood = 'calm', tone = '';
-  if (!mine.length) {
-    head = 'Choose an art to study'; sub = 'You are not enrolled in any course yet. Pick one in the library to begin.';
-    btn = `<a class="btn primary big" href="/library" data-link>Open the library</a>`; mood = 'think'; tone = 'rest';
-  } else if (g.seclusion) {
-    head = sectOn() ? 'The gates are sealed' : 'You are on holiday';
-    sub = sectOn() ? 'You are in seclusion. Your study streak is frozen and the sect stands still until you return.' : 'Your study streak is frozen until you return. Studying ends the holiday.';
-    btn = `<button class="btn primary big" data-act="unseclude">${sectOn() ? 'Reopen the gates' : 'End the holiday'}</button>`; tone = 'rest';
-  } else if (work > 0) {
-    head = g.studied_today ? 'There is more, if you wish' : 'Your study for today';
-    sub = `<span class="counts"><span class="count"><b class="num">${t.due}</b>to review</span><span class="count new"><b class="num">${t.new_left}</b>${newWord(t.new_left, t.new_chars)}</span></span>${t.new_chars ? `<p class="dim small" style="margin:6px 0 0">${newNote(t.new_left, t.new_chars)}</p>` : ''}`;
-    btn = `<a class="btn primary big" href="/study" data-link>${g.studied_today ? 'Keep studying' : 'Begin studying'}</a>`;
-    mood = g.studied_today ? 'happy' : 'calm';
-  } else {
-    head = 'Today is complete'; sub = `Nothing more is due until tomorrow. ${sectOn() ? 'Tend the sect, or sharpen' : 'Read something, or sharpen'} your weakest items.`;
-    btn = `<a class="btn big" href="/study?practice=1" data-link>Practice weak items</a>`; mood = 'happy'; tone = 'rest';
-  }
-  const extras = [OV.mistakes ? `<a class="chip" href="/study?kind=mistakes" data-link>Put right ${num(OV.mistakes)} mistake${num(OV.mistakes) === 1 ? '' : 's'}</a>` : '',
-    OV.can_listen && hasSpeech() ? '<a class="chip" href="/study?kind=listen" data-link>Listening practice</a>' : ''].join('');
-  const risk = g.streak_at_risk && !g.seclusion && work > 0 ? `<p class="small" style="margin:6px 0 0;font-weight:700">Study today to keep your ${g.streak}-day streak${g.grace ? ` (${g.grace} rest day${g.grace > 1 ? 's' : ''} in reserve)` : ''}.</p>` : '';
-  const lines = studyLines();
-  const chips = lines.length > 1 && work > 0 && !g.seclusion ? `<div class="chips">${lines.filter((c) => c.due + c.new_left > 0).map((c) =>
-    `<a class="chip" href="/study?course=${encodeURIComponent(c.id)}" data-link>${esc(c.label)} <span class="dim num">${num(c.due + c.new_left)}</span></a>`).join('')}</div>` : '';
-  const named = lines.length === 1 && work > 0 && !g.seclusion ? `<p class="dim small" style="margin:6px 0 0">${esc(lines[0].label)}</p>` : '';
-  return `<section class="panel today ${tone}"><div class="says"><div class="bubble"><h2>${head}</h2>${named}<div style="margin-top:6px">${sub}</div>${risk}
-      ${sectOn() ? '<p class="dim small" style="margin:8px 0 0">Each correct answer gives you qi and the sect a point of insight for research. A finished session lifts every disciple\'s mood.</p>' : ''}</div></div>
-    <div class="row">${btn}</div>${chips}${extras ? `<div class="chips">${extras}</div>` : ''}</section>`;
-}
-
-// One line above the sect tabs, so study stays in reach without pushing the tabs down; the full panel sits below them.
-function studyStrip() {
-  const t = OV.today, g = OV.sect;
-  const mine = OV.courses.filter((c) => c.enrolled);
-  const work = t.due + t.new_left;
-  let text, btn, tone = '';
-  if (!mine.length) { text = 'Choose an art to study.'; btn = '<a class="btn primary" href="/library" data-link>Library</a>'; }
-  else if (g.seclusion) { text = 'The gates are sealed: the sect stands still.'; btn = '<button class="btn primary" data-act="unseclude">Reopen the gates</button>'; tone = 'rest'; }
-  else if (work > 0) {
-    text = `${g.studied_today ? 'More if you wish' : 'Study today'}: <b class="num">${num(t.due)}</b> to review, <b class="num">${num(t.new_left)}</b> ${newWord(t.new_left, t.new_chars)}${g.streak_at_risk ? ` <span class="small">(keeps your ${num(g.streak)}-day streak)</span>` : ''}`;
-    btn = `<a class="btn primary" href="/study" data-link>${g.studied_today ? 'Keep studying' : 'Begin'}</a>`;
-  } else { text = 'Today\'s study is complete.'; btn = '<a class="btn" href="/study?practice=1" data-link>Practice</a>'; tone = 'rest'; }
-  return `<section class="panel studystrip ${tone}" aria-label="Today's study"><span class="grow">${text}</span>${btn}
-    <button type="button" class="linkish small" data-jump-study>Details ↓</button></section>`;
-}
-
-function masterPanel() {
-  const g = OV.sect; const m = g.pawns.find((p) => p.master);
-  if (!m) return '<section class="panel"></section>';
-  const week = Array.from({ length: g.week.goal }, (_, i) => `<i class="${i < g.week.days ? 'on' : ''}"></i>`).join('');
-  return `<section class="panel realm"><div class="who">${portrait(m.id + m.name, { root: m.root, size: 64, kind: 'master', mood: m.mood >= 65 ? 'happy' : 'calm' })}<span class="ring"></span></div>
-    <div class="grow"><b>${esc(m.name)}</b> <span class="tag blue">${esc(m.realm)} · ${esc(m.stage)}</span>
-      <div class="bar violet" title="${m.qi} of ${m.qi_need} qi"><i style="width:${m.qi_pct}%"></i></div>
-      <div class="small dim" style="margin-top:4px">${ICON.qi} ${m.qi} / ${m.qi_need} qi. You gain it by meditating in the sect and by studying.</div>
-      <div class="mini"><span><b class="num">${g.pawns.length}</b>disciples</span><span><b class="num">${g.wealth.toLocaleString()}</b>sect wealth</span>
-        <span title="${g.week.days} of ${g.week.goal} study days this week"><b class="week">${week}</b>study week</span></div></div></section>`;
-}
-
-function renderSect() {
-  sectView = mountSect({
-    view, $, esc, api, toast, openSheet, closeSheet,
-    sect: () => OV.sect, setSect: (s) => { OV.sect = s; }, todayPanel, masterPanel, studyStrip,
-    bindToday: (root) => {
-      root.querySelectorAll('[data-act="unseclude"]').forEach((un) => { un.onclick = async () => { await api('/api/sect/seclusion', { on: false }); go('/', false); }; });
-      const jump = root.querySelector('[data-jump-study]');
-      if (jump) jump.onclick = () => { const z = root.querySelector('#z-study'); if (z) z.scrollIntoView({ behavior: 'smooth' }); };
-    },
-  });
-}
-
-/* ================= study home (the sect is off) ================= */
-function renderHome() {
-  const lines = studyLines();
-  const g = OV.sect;
-  const streak = num(g.streak);
-  view.innerHTML = `<div class="studyhome"><h1>Today</h1>
-    ${todayPanel()}
-    ${lines.length ? `<section class="panel"><h2>Your arts</h2>${lines.map((c) => `<div class="home-art"><div class="row small"><span class="grow"><b>${esc(c.label)}</b>
-        <span class="dim num">${num(c.seen)}/${num(c.total)} learned, ${num(c.mastered)} mastered</span></span>
-        ${num(c.due) + num(c.new_left) ? `<a class="chip" href="/study?course=${encodeURIComponent(c.id)}" data-link>${num(c.due)} due · ${num(c.new_left)} ${newWord(c.new_left, c.new_chars)}</a>` : '<span class="tag">Done today</span>'}</div>
-      <div class="bar jade" style="margin-top:6px"><i style="width:${Math.round(100 * num(c.seen) / Math.max(num(c.total), 1))}%"></i></div></div>`).join('')}</section>` : ''}
-    <div class="stats home-stats">
-      <div class="stat"><b class="num">${streak}</b><span>day streak${num(g.best_streak) > streak ? ` (best ${num(g.best_streak)})` : ''}</span></div>
-      <div class="stat"><b class="num">${num(OV.today.answers)}</b><span>answers today</span></div>
-      <div class="stat"><b class="num">${num(OV.today.sessions)}</b><span>session${num(OV.today.sessions) === 1 ? '' : 's'} today</span></div>
-    </div>
-    <div class="chips home-links"><a class="chip" href="/read" data-link>Read</a><a class="chip" href="/library" data-link>Library</a><a class="chip" href="/trials" data-link>Trials and drills</a><a class="chip" href="/progress" data-link>Progress and settings</a></div>
-  </div>`;
-  view.querySelectorAll('[data-act="unseclude"]').forEach((un) => { un.onclick = async () => { await api('/api/sect/seclusion', { on: false }); go('/', false); }; });
-}
-
-/* ================= placement ================= */
+@@HOME@@/* ================= placement ================= */
 function offerPlacement(ids) {
   // One test per language (it walks on through the levels) and one per other course.
   const placed = OV.placements || {};

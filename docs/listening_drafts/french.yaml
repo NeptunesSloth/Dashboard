@@ -1,0 +1,702 @@
+# Listen-first conversations for French, A1 and A2 (draft: the engine is built from these).
+# Checked by: python scripts/check_listening_drafts.py french
+pack: french-listen
+title: "French — Listening"
+track: french
+addon: listen
+lang: fr
+units:
+  # ------------------------------------------------------------------ A1
+  - id: fr-ls-01
+    title: "Meeting people"
+    after: fr-04
+    level: A1
+    note: "Listen for the names and for who is from where. Je suis de… gives the place; mon père, ma sœur tell you who they are talking about."
+    items:
+      - id: fr-ls-01-a
+        type: listening
+        title: "First day"
+        scene: "Two young people speak before a class."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["étudiant", "père", "frère", "professeur", "anglais", "chien"]
+          heard: ["étudiant", "père", "anglais"]
+        lines:
+          - {who: A, name: "Léa", l2: "Salut ! Je m'appelle Léa. Tu es étudiant ici ?", l1: "Hi! My name is Léa. Are you a student here?"}
+          - {who: B, name: "Hugo", l2: "Salut, Léa ! Oui, je suis étudiant. Je m'appelle Hugo.", l1: "Hi, Léa! Yes, I'm a student. My name is Hugo."}
+          - {who: A, name: "Léa", l2: "Enchantée, Hugo. Tu es français ?", l1: "Pleased to meet you, Hugo. Are you French?"}
+          - {who: B, name: "Hugo", l2: "Non, je suis anglais, de Londres. Tu es de Paris, Léa ?", l1: "No, I'm English, from London. Are you from Paris, Léa?"}
+          - {who: A, name: "Léa", l2: "Non, je suis de Lyon. Mon père est anglais !", l1: "No, I'm from Lyon. My father is English!"}
+          - {who: B, name: "Hugo", l2: "Un père anglais ! C'est bien. À bientôt, Léa !", l1: "An English father! That's nice. See you soon, Léa!"}
+        questions:
+          - {stage: gist, kind: choose, q: "What is happening?", options: ["Two people are meeting for the first time", "Two old friends are saying goodbye", "A student is talking to his teacher", "A father is introducing his daughter"], answer: "Two people are meeting for the first time", lines: [0, 1, 2], why: "They tell each other their names and Léa says 'enchantée'."}
+          - {stage: gist, kind: choose, q: "What do they mostly talk about?", options: ["Where they are from", "Their teachers", "How old they are", "Their brothers and sisters"], answer: "Where they are from", lines: [2, 3, 4], why: "'Tu es français ?', 'de Londres', 'de Paris ?', 'de Lyon'."}
+          - {stage: detail, kind: choose, q: "Where is Hugo from?", options: ["London", "Paris", "Lyon"], answer: "London", lines: [3], why: "'Je suis anglais, de Londres.' Lyon is Léa's city; Paris is only his guess about her."}
+          - {stage: detail, kind: tfn, q: "Léa is from Paris.", answer: "false", lines: [3, 4], why: "Asked 'tu es de Paris ?', she answers 'non, je suis de Lyon'."}
+          - {stage: detail, kind: tfn, q: "Léa's father is English.", answer: "true", lines: [4], why: "'Mon père est anglais.'"}
+          - {stage: detail, kind: tfn, q: "Léa's mother is French.", answer: "not said", lines: [4], why: "Léa only speaks about her father."}
+          - {stage: detail, kind: choose, q: "What do Hugo and Léa's father have in common?", options: ["They are both English", "They are both students", "They are both from Lyon"], answer: "They are both English", lines: [3, 4], why: "Hugo says 'je suis anglais' and Léa says 'mon père est anglais'."}
+      - id: fr-ls-01-b
+        type: listening
+        title: "Before the lesson"
+        scene: "A woman speaks to a man at a language school."
+        lines:
+          - {who: A, name: "Madame Morel", l2: "Bonjour, monsieur. Je suis madame Morel, le professeur de français.", l1: "Good morning. I am Mrs Morel, the French teacher."}
+          - {who: B, name: "Monsieur Baker", l2: "Bonjour, madame Morel. Je m'appelle Tom Baker. Enchanté.", l1: "Good morning, Mrs Morel. My name is Tom Baker. Pleased to meet you."}
+          - {who: A, name: "Madame Morel", l2: "Enchantée, monsieur Baker. D'où êtes-vous ?", l1: "Pleased to meet you, Mr Baker. Where are you from?"}
+          - {who: B, name: "Monsieur Baker", l2: "Je suis américain. Ma femme est française, elle est de Paris.", l1: "I'm American. My wife is French, she is from Paris."}
+          - {who: A, name: "Madame Morel", l2: "Vous avez des enfants ?", l1: "Do you have children?"}
+          - {who: B, name: "Monsieur Baker", l2: "Oui, madame, nous avons un fils. Il a dix ans.", l1: "Yes, we have a son. He is ten."}
+        questions:
+          - {stage: gist, kind: choose, q: "Who is Mrs Morel?", options: ["The French teacher", "Mr Baker's wife", "A student in the class", "Mr Baker's mother"], answer: "The French teacher", lines: [0], why: "'Je suis madame Morel, le professeur de français.'"}
+          - {stage: gist, kind: choose, q: "How well do the two know each other?", options: ["They are meeting for the first time", "They are old friends", "They are husband and wife"], answer: "They are meeting for the first time", lines: [0, 1, 2], why: "They give their names and both say 'enchanté(e)'."}
+          - {stage: detail, kind: choose, q: "Where is Mr Baker from?", options: ["He is American", "He is French", "He is English"], answer: "He is American", lines: [3], why: "'Je suis américain.' It is his wife who is French."}
+          - {stage: detail, kind: choose, q: "Who is from Paris?", options: ["Mr Baker's wife", "Mrs Morel", "Mr Baker's son"], answer: "Mr Baker's wife", lines: [3], why: "'Ma femme est française, elle est de Paris.'"}
+          - {stage: detail, kind: tfn, q: "Mr Baker has two children.", answer: "false", lines: [5], why: "'Nous avons un fils': one son."}
+          - {stage: detail, kind: tfn, q: "His son is ten years old.", answer: "true", lines: [5], why: "'Il a dix ans.'"}
+          - {stage: detail, kind: tfn, q: "Mrs Morel has children.", answer: "not said", lines: [4], why: "She asks about his children and says nothing of her own."}
+      - id: fr-ls-01-c
+        type: listening
+        title: "Chloé and Marc"
+        scene: "Two friends meet in the street. Chloé is not alone."
+        lines:
+          - {who: A, name: "Chloé", l2: "Salut, Marc ! Voici ma sœur, Emma.", l1: "Hi, Marc! This is my sister, Emma."}
+          - {who: B, name: "Marc", l2: "Salut, Chloé ! Bonjour, Emma. Enchanté.", l1: "Hi, Chloé! Hello, Emma. Pleased to meet you."}
+          - {who: A, name: "Chloé", l2: "Elle a vingt ans et elle est étudiante à Paris.", l1: "She is twenty and she is a student in Paris."}
+          - {who: B, name: "Marc", l2: "À Paris ? Mon frère est professeur à Paris !", l1: "In Paris? My brother is a teacher in Paris!"}
+          - {who: A, name: "Chloé", l2: "Tu as un frère, Marc ? Il a des enfants ?", l1: "You have a brother, Marc? Does he have children?"}
+          - {who: B, name: "Marc", l2: "Oui, Chloé. Il a deux filles.", l1: "Yes, Chloé. He has two daughters."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is Chloé doing at the start?", options: ["Introducing her sister to a friend", "Introducing her teacher to her brother", "Asking Marc his name", "Saying goodbye to her sister"], answer: "Introducing her sister to a friend", lines: [0, 1], why: "'Voici ma sœur, Emma', and Marc answers 'enchanté'."}
+          - {stage: gist, kind: choose, q: "What is the conversation about?", options: ["A sister and a brother", "Their parents", "A French class", "A trip to Paris"], answer: "A sister and a brother", lines: [0, 3, 4], why: "First Chloé's sister, then Marc's brother."}
+          - {stage: detail, kind: choose, q: "Who is twenty years old?", options: ["Emma", "Chloé", "Marc's brother"], answer: "Emma", lines: [0, 2], why: "'Elle a vingt ans' comes just after Chloé has introduced her sister."}
+          - {stage: detail, kind: choose, q: "What do Emma and Marc's brother have in common?", options: ["They are both in Paris", "They are both students", "They are both teachers", "They both have two daughters"], answer: "They are both in Paris", lines: [2, 3], why: "She is a student 'à Paris'; he is a teacher 'à Paris'."}
+          - {stage: detail, kind: tfn, q: "Marc's brother is a student.", answer: "false", lines: [3], why: "'Mon frère est professeur.'"}
+          - {stage: detail, kind: tfn, q: "Marc's brother has two daughters.", answer: "true", lines: [5], why: "'Il a deux filles.'"}
+          - {stage: detail, kind: tfn, q: "Chloé has a brother too.", answer: "not said", lines: [0, 4], why: "We hear about her sister only."}
+
+  - id: fr-ls-02
+    title: "Days and times"
+    after: fr-07
+    level: A1
+    note: "Two things are easy to mix up: the day and the hour. Listen for jeudi, samedi… and for the number before heures; et quart, et demie and moins le quart come after it."
+    items:
+      - id: fr-ls-02-a
+        type: listening
+        title: "Inès has a question"
+        scene: "Two students talk at school in the morning."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["cours", "jeudi", "samedi", "demie", "soir", "semaine"]
+          heard: ["cours", "jeudi", "demie"]
+        lines:
+          - {who: A, name: "Inès", l2: "Salut, Théo ! Le cours d'anglais, c'est quel jour ?", l1: "Hi, Théo! The English class, what day is it?"}
+          - {who: B, name: "Théo", l2: "Salut, Inès ! C'est le jeudi, à neuf heures et demie.", l1: "Hi, Inès! It's on Thursdays, at half past nine."}
+          - {who: A, name: "Inès", l2: "Le jeudi ? Mais aujourd'hui, nous sommes jeudi !", l1: "On Thursdays? But today is Thursday!"}
+          - {who: B, name: "Théo", l2: "Oui, Inès. Et il est neuf heures et quart.", l1: "Yes, Inès. And it's quarter past nine."}
+          - {who: A, name: "Inès", l2: "Où est le cours, Théo ?", l1: "Where is the class, Théo?"}
+          - {who: B, name: "Théo", l2: "Ici, à l'école, avec madame Petit.", l1: "Here, at the school, with Mrs Petit."}
+        questions:
+          - {stage: gist, kind: choose, q: "What does Inès want to know?", options: ["When and where a class is", "Who her new teacher is", "What time it is now", "What day it is today"], answer: "When and where a class is", lines: [0, 4], why: "'C'est quel jour ?' and then 'où est le cours ?'."}
+          - {stage: gist, kind: choose, q: "What does Inès find out?", options: ["The class is today, very soon", "The class was yesterday", "There is no class this week"], answer: "The class is today, very soon", lines: [1, 2, 3], why: "The class is on Thursday at 9.30; today is Thursday and it is 9.15."}
+          - {stage: detail, kind: choose, q: "What time does the class start?", options: ["Half past nine", "Quarter past nine", "Nine o'clock"], answer: "Half past nine", lines: [1], why: "'À neuf heures et demie.' Quarter past nine is the time now."}
+          - {stage: detail, kind: choose, q: "What time is it now?", options: ["Quarter past nine", "Half past nine", "Quarter to nine"], answer: "Quarter past nine", lines: [3], why: "'Il est neuf heures et quart.'"}
+          - {stage: detail, kind: tfn, q: "The class is at the school where they are.", answer: "true", lines: [5], why: "'Ici, à l'école.'"}
+          - {stage: detail, kind: tfn, q: "It is an English class.", answer: "true", lines: [0], why: "'Le cours d'anglais.'"}
+          - {stage: detail, kind: tfn, q: "Théo likes Mrs Petit's classes.", answer: "not said", lines: [5], why: "He names the teacher but gives no opinion."}
+      - id: fr-ls-02-b
+        type: listening
+        title: "Are you working?"
+        scene: "Julie phones a friend."
+        lines:
+          - {who: A, name: "Julie", l2: "Salut, Karim ! Tu travailles samedi soir ?", l1: "Hi, Karim! Are you working on Saturday evening?"}
+          - {who: B, name: "Karim", l2: "Salut, Julie ! Non, samedi, je travaille le matin. Pourquoi ?", l1: "Hi, Julie! No, on Saturday I work in the morning. Why?"}
+          - {who: A, name: "Julie", l2: "Parce que samedi, c'est mon anniversaire. Nous mangeons au restaurant à huit heures.", l1: "Because Saturday is my birthday. We're eating at a restaurant at eight."}
+          - {who: B, name: "Karim", l2: "À huit heures ? Oui, merci ! Où est le restaurant ?", l1: "At eight? Yes, thank you! Where is the restaurant?"}
+          - {who: A, name: "Julie", l2: "C'est le restaurant de mon frère, Karim. Il est devant l'école.", l1: "It's my brother's restaurant, Karim. It's in front of the school."}
+          - {who: B, name: "Karim", l2: "Merci, Julie. À samedi !", l1: "Thanks, Julie. See you on Saturday!"}
+        questions:
+          - {stage: gist, kind: choose, q: "Why does Julie call Karim?", options: ["To invite him to her birthday dinner", "To ask him about his work", "To ask where his school is", "To tell him there is no class"], answer: "To invite him to her birthday dinner", lines: [0, 2], why: "'Samedi, c'est mon anniversaire. Nous mangeons au restaurant.'"}
+          - {stage: gist, kind: choose, q: "What does Karim decide?", options: ["He will come", "He cannot come because of work", "He will come another day"], answer: "He will come", lines: [3, 5], why: "'Oui, merci !' and 'à samedi !'."}
+          - {stage: detail, kind: choose, q: "When does Karim work on Saturday?", options: ["In the morning", "In the evening", "At eight", "He does not work on Saturday"], answer: "In the morning", lines: [1], why: "'Samedi, je travaille le matin.'"}
+          - {stage: detail, kind: choose, q: "Whose restaurant is it?", options: ["Julie's brother's", "Karim's brother's", "Julie's father's"], answer: "Julie's brother's", lines: [4], why: "'Le restaurant de mon frère', and Julie is speaking."}
+          - {stage: detail, kind: tfn, q: "The dinner is at eight.", answer: "true", lines: [2, 3], why: "'À huit heures', said by both."}
+          - {stage: detail, kind: tfn, q: "The restaurant is in front of the school.", answer: "true", lines: [4], why: "'Il est devant l'école.'"}
+          - {stage: detail, kind: tfn, q: "Karim has eaten at this restaurant before.", answer: "false", lines: [3], why: "He has to ask 'où est le restaurant ?'."}
+          - {stage: detail, kind: tfn, q: "Karim's birthday is on Sunday.", answer: "not said", lines: [2], why: "Only Julie's birthday is mentioned."}
+      - id: fr-ls-02-c
+        type: listening
+        title: "Where is Paul?"
+        scene: "Nina phones Paul late in the afternoon."
+        lines:
+          - {who: A, name: "Nina", l2: "Paul, où es-tu ? Le film est à six heures !", l1: "Paul, where are you? The film is at six!"}
+          - {who: B, name: "Paul", l2: "Je suis à la maison, Nina. Le film, c'est demain, non ?", l1: "I'm at home, Nina. The film is tomorrow, isn't it?"}
+          - {who: A, name: "Nina", l2: "Non, Paul ! Le film, c'est aujourd'hui, vendredi.", l1: "No, Paul! The film is today, Friday."}
+          - {who: B, name: "Paul", l2: "Aujourd'hui ? Excuse-moi ! Quelle heure est-il ?", l1: "Today? Sorry! What time is it?"}
+          - {who: A, name: "Nina", l2: "Il est six heures moins le quart.", l1: "It's quarter to six."}
+          - {who: B, name: "Paul", l2: "J'arrive à six heures et quart, Nina.", l1: "I'll be there at quarter past six, Nina."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is the problem?", options: ["Paul is not where Nina is waiting", "Nina does not know the time of the film", "There is no film today", "Paul does not like the film"], answer: "Paul is not where Nina is waiting", lines: [0, 1], why: "She asks where he is; he is at home."}
+          - {stage: gist, kind: choose, q: "Who has the day wrong?", options: ["Paul", "Nina", "Both of them"], answer: "Paul", lines: [1, 2, 3], why: "He thinks the film is tomorrow; when Nina says it is today he says sorry."}
+          - {stage: detail, kind: choose, q: "What time does the film start?", options: ["Six o'clock", "Quarter to six", "Quarter past six"], answer: "Six o'clock", lines: [0], why: "'Le film est à six heures.' Quarter to six is now; quarter past six is when Paul arrives."}
+          - {stage: detail, kind: choose, q: "What day is it?", options: ["Friday", "Thursday", "Saturday"], answer: "Friday", lines: [2], why: "'Aujourd'hui, vendredi.'"}
+          - {stage: detail, kind: tfn, q: "Paul will be there before the film starts.", answer: "false", lines: [0, 5], why: "The film is at six and he arrives at quarter past six."}
+          - {stage: detail, kind: tfn, q: "When they speak, the film has already started.", answer: "false", lines: [0, 4], why: "It is quarter to six and the film is at six."}
+          - {stage: detail, kind: tfn, q: "Paul was working today.", answer: "not said", lines: [1], why: "He says he is at home, not what he has been doing."}
+
+  - id: fr-ls-03
+    title: "Ordering food and drink"
+    after: fr-08
+    level: A1
+    note: "People often name several things before they choose. Listen for je voudrais and for non, pas de…: what is offered is not always what is taken."
+    items:
+      - id: fr-ls-03-a
+        type: listening
+        title: "Madame Roux in the morning"
+        scene: "Madame Roux goes into a café she knows well."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["lait", "fromage", "poisson", "viande", "euros", "pomme"]
+          heard: ["lait", "fromage", "euros"]
+        lines:
+          - {who: A, name: "Madame Roux", l2: "Bonjour, Antoine. Je voudrais un café, s'il vous plaît.", l1: "Good morning, Antoine. I'd like a coffee, please."}
+          - {who: B, name: "Antoine", l2: "Bonjour, madame Roux. Un café avec du lait ?", l1: "Good morning, Mrs Roux. A coffee with milk?"}
+          - {who: A, name: "Madame Roux", l2: "Non, merci, pas de lait. Mais je voudrais du pain avec du fromage.", l1: "No, thank you, no milk. But I'd like some bread with cheese."}
+          - {who: B, name: "Antoine", l2: "Oui, madame. Un café, du pain et du fromage.", l1: "Yes, madam. A coffee, bread and cheese."}
+          - {who: A, name: "Madame Roux", l2: "Merci, Antoine. Combien ça coûte ?", l1: "Thank you, Antoine. How much is it?"}
+          - {who: B, name: "Antoine", l2: "Six euros, madame Roux. Bon appétit !", l1: "Six euros, Mrs Roux. Enjoy your meal!"}
+        questions:
+          - {stage: gist, kind: choose, q: "Where is Mrs Roux?", options: ["In a café", "In a supermarket", "At home with her family", "In a class"], answer: "In a café", lines: [0, 4, 5], why: "She orders a coffee and then asks how much it is."}
+          - {stage: gist, kind: choose, q: "What does Mrs Roux want?", options: ["A drink and something to eat", "Only a drink", "Only something to eat"], answer: "A drink and something to eat", lines: [0, 2, 3], why: "A coffee, and bread with cheese."}
+          - {stage: detail, kind: choose, q: "How does she want her coffee?", options: ["Without milk", "With milk", "With cold milk"], answer: "Without milk", lines: [1, 2], why: "Antoine offers milk and she says 'non, merci, pas de lait'."}
+          - {stage: detail, kind: choose, q: "What does she order to eat?", options: ["Bread with cheese", "Only bread", "Only cheese", "Nothing"], answer: "Bread with cheese", lines: [2, 3], why: "'Du pain avec du fromage', and Antoine repeats it."}
+          - {stage: detail, kind: tfn, q: "Antoine offers her milk.", answer: "true", lines: [1], why: "'Un café avec du lait ?'"}
+          - {stage: detail, kind: tfn, q: "It costs four euros.", answer: "false", lines: [5], why: "'Six euros.'"}
+          - {stage: detail, kind: tfn, q: "Mrs Roux comes to this café every day.", answer: "not said", lines: [0, 1], why: "They know each other's names, but nobody says how often she comes."}
+      - id: fr-ls-03-b
+        type: listening
+        title: "A call in the evening"
+        scene: "A man phones a restaurant to order his dinner."
+        lines:
+          - {who: A, name: "Sophie", l2: "Restaurant Lyon, bonsoir ! Ici Sophie.", l1: "Restaurant Lyon, good evening! Sophie speaking."}
+          - {who: B, name: "Monsieur Blanc", l2: "Bonsoir, Sophie. Ici monsieur Blanc. Je voudrais du poisson avec des légumes, s'il vous plaît.", l1: "Good evening, Sophie. This is Mr Blanc. I'd like fish with vegetables, please."}
+          - {who: A, name: "Sophie", l2: "Excusez-moi, monsieur Blanc, il n'y a pas de poisson aujourd'hui. Vous voulez de la viande ?", l1: "I'm sorry, Mr Blanc, there's no fish today. Would you like meat?"}
+          - {who: B, name: "Monsieur Blanc", l2: "Non, merci. Je ne mange jamais de viande. Il y a de la salade ?", l1: "No, thank you. I never eat meat. Is there any salad?"}
+          - {who: A, name: "Sophie", l2: "Oui, monsieur. Une salade avec du fromage. Et qu'est-ce que vous voulez boire ?", l1: "Yes, sir. A salad with cheese. And what would you like to drink?"}
+          - {who: B, name: "Monsieur Blanc", l2: "De l'eau, s'il vous plaît. Merci, Sophie.", l1: "Water, please. Thank you, Sophie."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is Mr Blanc doing?", options: ["Ordering a meal by phone", "Asking for the bill", "Inviting Sophie to dinner", "Asking where the restaurant is"], answer: "Ordering a meal by phone", lines: [0, 1], why: "Sophie answers with the restaurant's name and he says what he would like."}
+          - {stage: gist, kind: choose, q: "Who is Sophie?", options: ["Someone who works at the restaurant", "Mr Blanc's wife", "A friend who is eating with him"], answer: "Someone who works at the restaurant", lines: [0], why: "She answers the phone: 'Restaurant Lyon, bonsoir ! Ici Sophie.'"}
+          - {stage: detail, kind: choose, q: "What will Mr Blanc eat in the end?", options: ["A salad with cheese", "Fish with vegetables", "Meat with salad", "Fish with salad"], answer: "A salad with cheese", lines: [2, 3, 4], why: "No fish today, he never eats meat, so the salad with cheese."}
+          - {stage: detail, kind: choose, q: "Why does he not get the fish?", options: ["There is none today", "He never eats it", "It costs too much"], answer: "There is none today", lines: [2], why: "'Il n'y a pas de poisson aujourd'hui.' It is meat that he never eats."}
+          - {stage: detail, kind: tfn, q: "Mr Blanc sometimes eats meat.", answer: "false", lines: [3], why: "'Je ne mange jamais de viande.'"}
+          - {stage: detail, kind: tfn, q: "He will drink water.", answer: "true", lines: [5], why: "'De l'eau, s'il vous plaît.'"}
+          - {stage: detail, kind: tfn, q: "The salad costs ten euros.", answer: "not said", lines: [4], why: "No price is mentioned in the call."}
+      - id: fr-ls-03-c
+        type: listening
+        title: "Lucas's table"
+        scene: "Lucas is sitting in a café. His friend Manon works there."
+        lines:
+          - {who: A, name: "Lucas", l2: "Excuse-moi, Manon. Ce n'est pas un thé.", l1: "Excuse me, Manon. This isn't a tea."}
+          - {who: B, name: "Manon", l2: "Non ? Qu'est-ce que c'est, Lucas ?", l1: "No? What is it, Lucas?"}
+          - {who: A, name: "Lucas", l2: "C'est un café avec du lait. Et je ne bois jamais de café.", l1: "It's a coffee with milk. And I never drink coffee."}
+          - {who: B, name: "Manon", l2: "Excuse-moi ! C'est le café de madame Petit.", l1: "Sorry! It's Mrs Petit's coffee."}
+          - {who: A, name: "Lucas", l2: "Merci, Manon. Et l'addition, s'il te plaît.", l1: "Thanks, Manon. And the bill, please."}
+          - {who: B, name: "Manon", l2: "Oui, Lucas. Un thé : trois euros.", l1: "Yes, Lucas. One tea: three euros."}
+        questions:
+          - {stage: gist, kind: choose, q: "What has happened?", options: ["Lucas has been given the wrong drink", "Lucas cannot pay", "The café has no tea", "Lucas's tea is cold"], answer: "Lucas has been given the wrong drink", lines: [0, 2], why: "'Ce n'est pas un thé. C'est un café avec du lait.'"}
+          - {stage: gist, kind: choose, q: "What is Manon's part in this?", options: ["She brought him someone else's drink", "She ordered the wrong drink for him", "She is sitting at his table and has his drink"], answer: "She brought him someone else's drink", lines: [3], why: "She says sorry: 'c'est le café de madame Petit'."}
+          - {stage: detail, kind: choose, q: "What did Lucas order?", options: ["A tea", "A coffee with milk", "A tea with milk"], answer: "A tea", lines: [0, 5], why: "He complains that it is not a tea, and a tea is what is on his bill."}
+          - {stage: detail, kind: choose, q: "Whose coffee is it?", options: ["Mrs Petit's", "Manon's", "Nobody ordered it"], answer: "Mrs Petit's", lines: [3], why: "'C'est le café de madame Petit.'"}
+          - {stage: detail, kind: tfn, q: "Lucas drinks coffee now and then.", answer: "false", lines: [2], why: "'Je ne bois jamais de café.'"}
+          - {stage: detail, kind: tfn, q: "Lucas has to pay three euros.", answer: "true", lines: [5], why: "'Un thé : trois euros.'"}
+          - {stage: detail, kind: tfn, q: "Mrs Petit is Lucas's teacher.", answer: "not said", lines: [3], why: "We only hear that the coffee is hers."}
+
+  - id: fr-ls-04
+    title: "Finding the way"
+    after: fr-09
+    level: A1
+    note: "Directions come in a chain. Hold on to the order: tout droit first, then à gauche or à droite, then what the place is near. Gauche and droite are easy to swap by ear."
+    items:
+      - id: fr-ls-04-a
+        type: listening
+        title: "Madame Girard's question"
+        scene: "Madame Girard is new in the street. She meets her neighbour."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["pharmacie", "banque", "gauche", "hôtel", "musée", "école"]
+          heard: ["pharmacie", "banque", "gauche"]
+        lines:
+          - {who: A, name: "Madame Girard", l2: "Excusez-moi, monsieur Morin. Il y a une pharmacie près d'ici ?", l1: "Excuse me, Mr Morin. Is there a chemist's near here?"}
+          - {who: B, name: "Monsieur Morin", l2: "Oui, madame Girard. Il y a une pharmacie dans la rue de la Gare.", l1: "Yes, Mrs Girard. There is a chemist's in Station Street."}
+          - {who: A, name: "Madame Girard", l2: "C'est loin ?", l1: "Is it far?"}
+          - {who: B, name: "Monsieur Morin", l2: "Non, ce n'est pas loin. Allez tout droit et tournez à gauche. La pharmacie est à droite, près de la banque.", l1: "No, it isn't far. Go straight on and turn left. The chemist's is on the right, near the bank."}
+          - {who: A, name: "Madame Girard", l2: "Tout droit et à gauche. Merci, monsieur Morin.", l1: "Straight on and left. Thank you, Mr Morin."}
+          - {who: B, name: "Monsieur Morin", l2: "De rien, madame Girard. Au revoir !", l1: "You're welcome, Mrs Girard. Goodbye!"}
+        questions:
+          - {stage: gist, kind: choose, q: "What does Mrs Girard want?", options: ["To find a chemist's", "To find a bank", "To know where Mr Morin lives", "To get to the station"], answer: "To find a chemist's", lines: [0], why: "'Il y a une pharmacie près d'ici ?' The station is only in the street's name."}
+          - {stage: gist, kind: choose, q: "Can Mr Morin help her?", options: ["Yes, he tells her the way", "No, he does not know the street", "Yes, he goes there with her"], answer: "Yes, he tells her the way", lines: [1, 3], why: "He names the street and then gives the directions."}
+          - {stage: detail, kind: choose, q: "In which street is the chemist's?", options: ["Station Street", "Bank Street", "The street where they are"], answer: "Station Street", lines: [1], why: "'Dans la rue de la Gare.'"}
+          - {stage: detail, kind: choose, q: "Which way does she turn after going straight on?", options: ["Left", "Right", "She does not turn"], answer: "Left", lines: [3, 4], why: "'Tournez à gauche'; right is the side the chemist's is on afterwards."}
+          - {stage: detail, kind: tfn, q: "The chemist's is near a bank.", answer: "true", lines: [3], why: "'Près de la banque.'"}
+          - {stage: detail, kind: tfn, q: "The chemist's is far away.", answer: "false", lines: [2, 3], why: "'Non, ce n'est pas loin.'"}
+          - {stage: detail, kind: tfn, q: "The chemist's is open today.", answer: "not said", lines: [1, 3], why: "Mr Morin says where it is, not whether it is open."}
+      - id: fr-ls-04-b
+        type: listening
+        title: "Zoé at the station"
+        scene: "Zoé has just arrived by train. She phones her friend Rémi."
+        lines:
+          - {who: A, name: "Zoé", l2: "Salut, Rémi ! Je suis à la gare. Tu habites où ?", l1: "Hi, Rémi! I'm at the station. Where do you live?"}
+          - {who: B, name: "Rémi", l2: "Salut, Zoé ! J'habite loin de la gare. Tu es en voiture ?", l1: "Hi, Zoé! I live a long way from the station. Have you come by car?"}
+          - {who: A, name: "Zoé", l2: "Non, je n'ai pas de voiture. Il y a un bus ?", l1: "No, I don't have a car. Is there a bus?"}
+          - {who: B, name: "Rémi", l2: "Oui. Le bus va au supermarché. Ma maison est près du supermarché.", l1: "Yes. The bus goes to the supermarket. My house is near the supermarket."}
+          - {who: A, name: "Zoé", l2: "Et au supermarché, je vais à droite ou à gauche ?", l1: "And at the supermarket, do I go right or left?"}
+          - {who: B, name: "Rémi", l2: "À gauche, Zoé. Ma maison est dans la rue du Musée.", l1: "Left, Zoé. My house is in Museum Street."}
+        questions:
+          - {stage: gist, kind: choose, q: "Why does Zoé phone Rémi?", options: ["She does not know the way to his house", "She cannot come today", "She wants him to come to the station", "She is looking for a supermarket"], answer: "She does not know the way to his house", lines: [0], why: "'Tu habites où ?'"}
+          - {stage: gist, kind: choose, q: "Where is Zoé going?", options: ["To Rémi's house", "To the supermarket", "To the museum"], answer: "To Rémi's house", lines: [0, 3, 5], why: "The supermarket is where the bus stops and 'Musée' is only the name of his street."}
+          - {stage: detail, kind: choose, q: "How will Zoé get there?", options: ["By bus", "By car", "By train"], answer: "By bus", lines: [1, 2, 3], why: "She has no car and asks about a bus; 'le bus va au supermarché'."}
+          - {stage: detail, kind: choose, q: "Which way does she go at the supermarket?", options: ["Left", "Right", "Straight on"], answer: "Left", lines: [4, 5], why: "She asks 'à droite ou à gauche ?' and he answers 'à gauche'."}
+          - {stage: detail, kind: tfn, q: "Rémi lives near the station.", answer: "false", lines: [1], why: "'J'habite loin de la gare.'"}
+          - {stage: detail, kind: tfn, q: "Rémi's house is near the supermarket.", answer: "true", lines: [3], why: "'Ma maison est près du supermarché.'"}
+          - {stage: detail, kind: tfn, q: "Rémi's house is big.", answer: "not said", lines: [3, 5], why: "He only says where it is."}
+      - id: fr-ls-04-c
+        type: listening
+        title: "Monsieur Faure"
+        scene: "A hotel guest phones Camille, who works at the hotel desk."
+        lines:
+          - {who: A, name: "Monsieur Faure", l2: "Excusez-moi, Camille. Je suis perdu. Je cherche le musée, mais ici, il y a une école.", l1: "Excuse me, Camille. I'm lost. I'm looking for the museum, but here there's a school."}
+          - {who: B, name: "Camille", l2: "Vous êtes où, monsieur Faure ? Dans quelle rue ?", l1: "Where are you, Mr Faure? In which street?"}
+          - {who: A, name: "Monsieur Faure", l2: "Je suis dans la rue de la Gare.", l1: "I'm in Station Street."}
+          - {who: B, name: "Camille", l2: "Le musée n'est pas dans la rue de la Gare. Il est dans la rue de Lyon, près de l'hôtel.", l1: "The museum isn't in Station Street. It's in Lyon Street, near the hotel."}
+          - {who: A, name: "Monsieur Faure", l2: "C'est loin ?", l1: "Is it far?"}
+          - {who: B, name: "Camille", l2: "Non. Allez tout droit et tournez à droite. Le musée est à gauche.", l1: "No. Go straight on and turn right. The museum is on the left."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is Mr Faure's problem?", options: ["He cannot find the museum", "He cannot find his hotel", "He cannot find the station", "He is late for school"], answer: "He cannot find the museum", lines: [0], why: "'Je suis perdu. Je cherche le musée.' The school is only what he can see."}
+          - {stage: gist, kind: choose, q: "What does Camille do?", options: ["She tells him where the museum really is", "She tells him to come back to the hotel", "She tells him to take a bus"], answer: "She tells him where the museum really is", lines: [3, 5], why: "'Il est dans la rue de Lyon', and then the way there."}
+          - {stage: detail, kind: choose, q: "Where is Mr Faure when he phones?", options: ["In Station Street", "In Lyon Street", "At the hotel"], answer: "In Station Street", lines: [2], why: "'Je suis dans la rue de la Gare.'"}
+          - {stage: detail, kind: choose, q: "Where is the museum?", options: ["In Lyon Street, near the hotel", "In Station Street, near a school", "Near the station"], answer: "In Lyon Street, near the hotel", lines: [3], why: "'Dans la rue de Lyon, près de l'hôtel.'"}
+          - {stage: detail, kind: tfn, q: "The museum is far from where he is.", answer: "false", lines: [4, 5], why: "He asks 'c'est loin ?' and she says 'non'."}
+          - {stage: detail, kind: tfn, q: "The museum is closed today.", answer: "not said", lines: [3, 5], why: "Camille says where it is, not whether it is open."}
+          - {stage: detail, kind: order, q: "Put the way to the museum in order, starting where Mr Faure is.", items: ["He is in Station Street, near a school", "He goes straight on", "He turns right", "He finds the museum on the left"], lines: [0, 2, 5], why: "'Allez tout droit et tournez à droite. Le musée est à gauche.'"}
+
+  - id: fr-ls-05
+    title: "Shops and prices"
+    after: fr-13
+    level: A1
+    note: "Several prices are said, and only one is paid. Listen for coûte and ça fait, and for which thing each number belongs to. Soixante-quinze and quatre-vingts are long: give them time."
+    items:
+      - id: fr-ls-05-a
+        type: listening
+        title: "Alice and Monsieur Henri"
+        scene: "Alice is in a clothes shop where she often buys."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["robe", "carte", "belle", "argent", "prix", "magasin"]
+          heard: ["robe", "carte", "belle"]
+        lines:
+          - {who: A, name: "Alice", l2: "Bonjour, monsieur Henri. Combien coûte cette robe bleue ?", l1: "Good morning, Mr Henri. How much is this blue dress?"}
+          - {who: B, name: "Monsieur Henri", l2: "Bonjour, Alice. La robe bleue coûte soixante euros.", l1: "Good morning, Alice. The blue dress costs sixty euros."}
+          - {who: A, name: "Alice", l2: "C'est trop cher ! Et la robe verte ?", l1: "That's too expensive! And the green dress?"}
+          - {who: B, name: "Monsieur Henri", l2: "La verte coûte trente-cinq euros. Elle est très belle.", l1: "The green one costs thirty-five euros. It's very beautiful."}
+          - {who: A, name: "Alice", l2: "Bon, je prends la verte. Je peux payer par carte ?", l1: "Right, I'll take the green one. Can I pay by card?"}
+          - {who: B, name: "Monsieur Henri", l2: "Oui, Alice. Ça fait trente-cinq euros, s'il vous plaît.", l1: "Yes, Alice. That's thirty-five euros, please."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is Alice doing?", options: ["Buying a dress", "Selling a dress", "Taking a dress back to the shop", "Looking for a present for Mr Henri"], answer: "Buying a dress", lines: [0, 4], why: "She asks the price and then says 'je prends la verte'."}
+          - {stage: gist, kind: choose, q: "What makes Alice turn down the first dress?", options: ["The price", "The colour", "The size"], answer: "The price", lines: [2], why: "'C'est trop cher !'"}
+          - {stage: detail, kind: choose, q: "How much is the blue dress?", options: ["Sixty euros", "Thirty-five euros", "Seventy euros"], answer: "Sixty euros", lines: [1], why: "'La robe bleue coûte soixante euros.' Thirty-five is the green one."}
+          - {stage: detail, kind: choose, q: "Which dress does Alice buy?", options: ["The green one", "The blue one", "Both"], answer: "The green one", lines: [4], why: "'Je prends la verte.'"}
+          - {stage: detail, kind: choose, q: "How much does Alice pay?", options: ["Thirty-five euros", "Sixty euros", "Ninety-five euros"], answer: "Thirty-five euros", lines: [3, 5], why: "She buys only the green dress: 'ça fait trente-cinq euros'."}
+          - {stage: detail, kind: tfn, q: "Alice can pay by card.", answer: "true", lines: [4, 5], why: "She asks 'je peux payer par carte ?' and Mr Henri says 'oui'."}
+          - {stage: detail, kind: tfn, q: "The dress is a present for Alice's sister.", answer: "not said", lines: [4], why: "She never says who the dress is for."}
+      - id: fr-ls-05-b
+        type: listening
+        title: "Victor calls first"
+        scene: "Victor phones a shop on a Saturday."
+        lines:
+          - {who: A, name: "Victor", l2: "Bonjour, madame Simon. Ici Victor Morel. Le magasin est ouvert aujourd'hui ?", l1: "Good morning, Mrs Simon. Victor Morel here. Is the shop open today?"}
+          - {who: B, name: "Madame Simon", l2: "Bonjour, monsieur Morel. Oui, nous sommes ouverts. Mais demain, dimanche, le magasin est fermé.", l1: "Good morning, Mr Morel. Yes, we're open. But tomorrow, Sunday, the shop is closed."}
+          - {who: A, name: "Victor", l2: "Très bien. Je cherche un sac noir. Combien ça coûte ?", l1: "Very good. I'm looking for a black bag. How much does it cost?"}
+          - {who: B, name: "Madame Simon", l2: "Il y a deux sacs noirs : le petit coûte quarante euros et le grand, quatre-vingts.", l1: "There are two black bags: the small one costs forty euros and the big one, eighty."}
+          - {who: A, name: "Victor", l2: "Le grand est trop cher. Je voudrais le petit, madame Simon.", l1: "The big one is too expensive. I'd like the small one, Mrs Simon."}
+          - {who: B, name: "Madame Simon", l2: "Très bien, monsieur Morel. À bientôt !", l1: "Very good, Mr Morel. See you soon!"}
+        questions:
+          - {stage: gist, kind: choose, q: "What does Victor want to find out?", options: ["If the shop is open and what a bag costs", "Where the shop is", "If the shop sells books", "If he can pay by card"], answer: "If the shop is open and what a bag costs", lines: [0, 2], why: "'Le magasin est ouvert aujourd'hui ?' and 'combien ça coûte ?'."}
+          - {stage: gist, kind: choose, q: "What is Victor looking for?", options: ["A black bag", "A black dress", "A book", "A present for Mrs Simon"], answer: "A black bag", lines: [2], why: "'Je cherche un sac noir.'"}
+          - {stage: detail, kind: choose, q: "How much is the small bag?", options: ["Forty euros", "Eighty euros", "Twenty-four euros"], answer: "Forty euros", lines: [3], why: "'Le petit coûte quarante euros.' Eighty is the big one."}
+          - {stage: detail, kind: choose, q: "Which bag does Victor choose, and why?", options: ["The small one, because the big one costs too much", "The big one, because it is better", "The small one, because he does not like the big one's colour"], answer: "The small one, because the big one costs too much", lines: [4], why: "'Le grand est trop cher. Je voudrais le petit.'"}
+          - {stage: detail, kind: tfn, q: "The shop is open today.", answer: "true", lines: [1], why: "'Oui, nous sommes ouverts.'"}
+          - {stage: detail, kind: tfn, q: "The shop is open tomorrow.", answer: "false", lines: [1], why: "'Demain, dimanche, le magasin est fermé.'"}
+          - {stage: detail, kind: tfn, q: "Victor will come to the shop this afternoon.", answer: "not said", lines: [4, 5], why: "He says which bag he wants, not when he will come."}
+      - id: fr-ls-05-c
+        type: listening
+        title: "Élise pays"
+        scene: "Élise is at the till with three things. Monsieur Noël has the shop."
+        lines:
+          - {who: A, name: "Élise", l2: "Monsieur Noël, ça fait combien ?", l1: "Mr Noël, how much is that?"}
+          - {who: B, name: "Monsieur Noël", l2: "Un sac rouge et deux livres… Ça fait soixante-quinze euros, Élise.", l1: "A red bag and two books… That's seventy-five euros, Élise."}
+          - {who: A, name: "Élise", l2: "Soixante-quinze ? Non ! Le sac coûte trente euros et les livres, vingt. Ça fait cinquante.", l1: "Seventy-five? No! The bag costs thirty euros and the books, twenty. That's fifty."}
+          - {who: B, name: "Monsieur Noël", l2: "Excusez-moi, Élise. Oui : trente et vingt, ça fait cinquante euros.", l1: "I'm sorry, Élise. Yes: thirty and twenty, that's fifty euros."}
+          - {who: A, name: "Élise", l2: "Merci. Je n'ai pas d'argent. Je peux payer par carte ?", l1: "Thank you. I have no cash. Can I pay by card?"}
+          - {who: B, name: "Monsieur Noël", l2: "Oui, Élise. Par carte, cinquante euros.", l1: "Yes, Élise. By card, fifty euros."}
+        questions:
+          - {stage: gist, kind: choose, q: "What goes wrong?", options: ["Mr Noël asks for too much money", "Élise has lost her card", "The shop does not have the books", "Élise wants to give the bag back"], answer: "Mr Noël asks for too much money", lines: [1, 2, 3], why: "He says seventy-five, Élise adds it up to fifty, and he says sorry."}
+          - {stage: gist, kind: choose, q: "Who is right about the total?", options: ["Élise", "Mr Noël", "Neither"], answer: "Élise", lines: [2, 3], why: "Mr Noël answers 'excusez-moi' and repeats her sum."}
+          - {stage: detail, kind: choose, q: "What is Élise buying?", options: ["A red bag and two books", "Two red bags and a book", "A red bag and three books"], answer: "A red bag and two books", lines: [1], why: "'Un sac rouge et deux livres.'"}
+          - {stage: detail, kind: choose, q: "How much does Élise pay in the end?", options: ["Fifty euros", "Seventy-five euros", "Thirty euros"], answer: "Fifty euros", lines: [3, 5], why: "'Trente et vingt, ça fait cinquante euros', and fifty again at the end."}
+          - {stage: detail, kind: choose, q: "How much do the two books cost together?", options: ["Twenty euros", "Thirty euros", "Fifty euros"], answer: "Twenty euros", lines: [2], why: "'Le sac coûte trente euros et les livres, vingt.'"}
+          - {stage: detail, kind: tfn, q: "Élise pays by card.", answer: "true", lines: [4, 5], why: "She has no cash and Mr Noël says 'par carte'."}
+          - {stage: detail, kind: tfn, q: "The books are in English.", answer: "not said", lines: [1, 2], why: "We hear how many books and what they cost, nothing else about them."}
+
+  # ------------------------------------------------------------------ A2
+  - id: fr-ls-06
+    title: "Holiday stories"
+    after: fr2-03
+    level: A2
+    note: "A story has a setting (il faisait beau, le vol partait à huit heures) and events (nous sommes arrivés, il a plu). Follow the events in order: d'abord, puis, alors, enfin."
+    items:
+      - id: fr-ls-06-a
+        type: listening
+        title: "Back in town"
+        scene: "Camille meets Julien at the end of the summer."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["plage", "train", "avion", "montagne", "bagages", "passeport"]
+          heard: ["plage", "train", "avion"]
+        lines:
+          - {who: A, name: "Camille", l2: "Salut, Julien ! Tu es rentré de vacances ? C'était comment ?", l1: "Hi, Julien! Are you back from holiday? How was it?"}
+          - {who: B, name: "Julien", l2: "Salut, Camille ! C'était super. J'ai passé une semaine en Italie avec ma sœur.", l1: "Hi, Camille! It was great. I spent a week in Italy with my sister."}
+          - {who: A, name: "Camille", l2: "Vous êtes partis en avion ?", l1: "Did you go by plane?"}
+          - {who: B, name: "Julien", l2: "Non, en train. Le voyage a été long, mais j'aime voyager en train.", l1: "No, by train. The journey was long, but I like travelling by train."}
+          - {who: A, name: "Camille", l2: "Et qu'est-ce que vous avez fait ?", l1: "And what did you do?"}
+          - {who: B, name: "Julien", l2: "D'abord, nous avons visité Rome pendant trois jours. Puis nous sommes allés à la mer.", l1: "First, we visited Rome for three days. Then we went to the sea."}
+          - {who: A, name: "Camille", l2: "Il faisait beau ?", l1: "Was the weather good?"}
+          - {who: B, name: "Julien", l2: "À Rome, oui. Mais à la plage, il a plu pendant deux jours. Alors nous sommes restés à l'hôtel.", l1: "In Rome, yes. But at the beach it rained for two days. So we stayed in the hotel."}
+          - {who: A, name: "Camille", l2: "Pas de chance !", l1: "Bad luck!"}
+          - {who: B, name: "Julien", l2: "Mais nous nous sommes bien amusés. Et toi, tu es partie ?", l1: "But we had a good time. And you, did you go away?"}
+          - {who: A, name: "Camille", l2: "Non, je suis restée ici. J'ai travaillé tout l'été.", l1: "No, I stayed here. I worked all summer."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is Julien telling Camille about?", options: ["A holiday in Italy", "A work trip to Rome", "A holiday he is planning", "A problem with a train"], answer: "A holiday in Italy", lines: [0, 1], why: "'Tu es rentré de vacances ?' … 'J'ai passé une semaine en Italie.'"}
+          - {stage: gist, kind: choose, q: "How does Julien feel about the trip overall?", options: ["It was good, in spite of some rain", "It was bad because of the rain", "It was too long"], answer: "It was good, in spite of some rain", lines: [1, 7, 9], why: "'C'était super' and, after the rain, 'mais nous nous sommes bien amusés'."}
+          - {stage: detail, kind: choose, q: "Who did Julien travel with?", options: ["His sister", "Camille", "His wife", "Nobody"], answer: "His sister", lines: [1], why: "'Avec ma sœur.'"}
+          - {stage: detail, kind: choose, q: "How did they travel to Italy?", options: ["By train", "By plane", "By car"], answer: "By train", lines: [2, 3], why: "Camille asks about the plane and he answers 'non, en train'."}
+          - {stage: detail, kind: choose, q: "Why did they stay in the hotel?", options: ["It rained for two days at the beach", "They were tired after Rome", "The journey was too long", "The beach was closed"], answer: "It rained for two days at the beach", lines: [7], why: "'Il a plu pendant deux jours. Alors nous sommes restés à l'hôtel.'"}
+          - {stage: detail, kind: tfn, q: "It rained in Rome.", answer: "false", lines: [6, 7], why: "Asked about the weather: 'à Rome, oui' (it was fine); the rain was at the beach."}
+          - {stage: detail, kind: tfn, q: "Camille went away this summer too.", answer: "false", lines: [10], why: "'Je suis restée ici. J'ai travaillé tout l'été.'"}
+          - {stage: detail, kind: tfn, q: "Julien's sister lives in Italy.", answer: "not said", lines: [1], why: "She went with him; where she lives is never mentioned."}
+      - id: fr-ls-06-b
+        type: listening
+        title: "Quelle histoire !"
+        scene: "Nadia asks her colleague Éric about his week away."
+        lines:
+          - {who: A, name: "Nadia", l2: "Bonjour, Éric. Alors, ce séjour à la montagne ?", l1: "Good morning, Éric. So, that stay in the mountains?"}
+          - {who: B, name: "Éric", l2: "Bonjour, Nadia. Le séjour était super, mais le voyage… quelle histoire !", l1: "Good morning, Nadia. The stay was great, but the journey… what a story!"}
+          - {who: A, name: "Nadia", l2: "Qu'est-ce qui s'est passé ?", l1: "What happened?"}
+          - {who: B, name: "Éric", l2: "Nous sommes arrivés à l'aéroport à six heures du matin. Le vol partait à huit heures.", l1: "We got to the airport at six in the morning. The flight was leaving at eight."}
+          - {who: A, name: "Nadia", l2: "Et alors ?", l1: "And then?"}
+          - {who: B, name: "Éric", l2: "Tout à coup, ma femme a vu qu'elle n'avait pas son passeport.", l1: "Suddenly, my wife saw that she didn't have her passport."}
+          - {who: A, name: "Nadia", l2: "Il était où ?", l1: "Where was it?"}
+          - {who: B, name: "Éric", l2: "À la maison, sur la table de la cuisine. Notre fils est venu à l'aéroport en voiture avec le passeport.", l1: "At home, on the kitchen table. Our son came to the airport by car with the passport."}
+          - {who: A, name: "Nadia", l2: "Vous avez eu de la chance ! Et vous avez pu prendre l'avion ?", l1: "You were lucky! And were you able to catch the plane?"}
+          - {who: B, name: "Éric", l2: "Oui. Il est arrivé à sept heures et demie et nous avons pris notre vol.", l1: "Yes. He arrived at half past seven and we caught our flight."}
+          - {who: A, name: "Nadia", l2: "Et les bagages ?", l1: "And the luggage?"}
+          - {who: B, name: "Éric", l2: "Ils sont arrivés à la montagne avec nous !", l1: "It arrived in the mountains with us!"}
+        questions:
+          - {stage: gist, kind: choose, q: "What is Éric's story about?", options: ["A passport left at home", "Luggage lost by the airline", "A flight that left late", "A stay that went badly"], answer: "A passport left at home", lines: [5, 7], why: "His wife did not have her passport: it was on the kitchen table."}
+          - {stage: gist, kind: choose, q: "How did it end?", options: ["They caught their flight", "They missed their flight", "They went by car instead"], answer: "They caught their flight", lines: [9], why: "'Nous avons pris notre vol.'"}
+          - {stage: detail, kind: choose, q: "Whose passport was missing?", options: ["His wife's", "Éric's", "Their son's"], answer: "His wife's", lines: [5], why: "'Ma femme a vu qu'elle n'avait pas son passeport.'"}
+          - {stage: detail, kind: choose, q: "Where was the passport?", options: ["On the kitchen table at home", "In the car", "In the luggage", "At the airport desk"], answer: "On the kitchen table at home", lines: [7], why: "'À la maison, sur la table de la cuisine.'"}
+          - {stage: detail, kind: choose, q: "When did their son reach the airport?", options: ["At half past seven", "At six", "At eight", "At half past eight"], answer: "At half past seven", lines: [9], why: "'Il est arrivé à sept heures et demie': after their arrival at six, before the flight at eight."}
+          - {stage: detail, kind: tfn, q: "The stay in the mountains was a disappointment.", answer: "false", lines: [1], why: "'Le séjour était super.' Only the journey was a story."}
+          - {stage: detail, kind: tfn, q: "Their luggage was lost.", answer: "false", lines: [11], why: "'Ils sont arrivés à la montagne avec nous.'"}
+          - {stage: detail, kind: tfn, q: "Their son stayed at home for the week.", answer: "not said", lines: [7, 9], why: "He brought the passport to the airport; what he did afterwards is not mentioned."}
+          - {stage: detail, kind: order, q: "Put the morning in order.", items: ["They arrive at the airport", "His wife sees she has no passport", "Their son arrives with it", "They take their flight"], lines: [3, 5, 9], why: "Six o'clock at the airport, then the passport, the son at half past seven, the flight at eight."}
+      - id: fr-ls-06-c
+        type: listening
+        title: "Ten at night"
+        scene: "A couple walks into a hotel late in the evening."
+        lines:
+          - {who: A, name: "Thomas Garnier", l2: "Bonsoir, madame. Nous avons réservé une chambre pour le week-end.", l1: "Good evening. We have booked a room for the weekend."}
+          - {who: B, name: "Madame Leroy", l2: "Bonsoir, monsieur. Vous vous appelez comment ?", l1: "Good evening. What is your name?"}
+          - {who: A, name: "Thomas Garnier", l2: "Thomas Garnier.", l1: "Thomas Garnier."}
+          - {who: B, name: "Madame Leroy", l2: "Garnier… Non, je n'ai pas de chambre pour vous ce soir.", l1: "Garnier… No, I have no room for you tonight."}
+          - {who: A, name: "Thomas Garnier", l2: "Mais j'ai téléphoné il y a trois jours !", l1: "But I phoned three days ago!"}
+          - {who: B, name: "Madame Leroy", l2: "Attendez… Voici : monsieur Garnier, une chambre pour deux. Mais c'est pour la semaine prochaine.", l1: "Wait… Here it is: Mr Garnier, a room for two. But it's for next week."}
+          - {who: C, name: "Sarah", l2: "Thomas ! Tu as réservé pour la semaine prochaine ?", l1: "Thomas! You booked for next week?"}
+          - {who: A, name: "Thomas Garnier", l2: "Excuse-moi, Sarah. Madame, il y a une chambre pour ce soir ?", l1: "Sorry, Sarah. Madam, is there a room for tonight?"}
+          - {who: B, name: "Madame Leroy", l2: "Oui, il reste une petite chambre. Elle coûte quatre-vingt-dix euros.", l1: "Yes, there is one small room left. It costs ninety euros."}
+          - {who: C, name: "Sarah", l2: "C'est cher, mais il est déjà dix heures du soir et je suis fatiguée.", l1: "It's expensive, but it's already ten at night and I'm tired."}
+          - {who: A, name: "Thomas Garnier", l2: "Bon, nous la prenons.", l1: "Right, we'll take it."}
+          - {who: B, name: "Madame Leroy", l2: "Très bien. Le petit déjeuner est à huit heures.", l1: "Very good. Breakfast is at eight."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is the problem?", options: ["The room was booked for the wrong week", "The hotel is full tonight", "Thomas never phoned the hotel", "The hotel has lost their luggage"], answer: "The room was booked for the wrong week", lines: [3, 5], why: "There is a room for Mr Garnier, 'mais c'est pour la semaine prochaine'."}
+          - {stage: gist, kind: choose, q: "How does it end?", options: ["They take another room for tonight", "They go to another hotel", "They come back next week"], answer: "They take another room for tonight", lines: [8, 10], why: "One small room is left and Thomas says 'nous la prenons'."}
+          - {stage: detail, kind: choose, q: "Who made the mistake?", options: ["Thomas", "Mrs Leroy", "Sarah"], answer: "Thomas", lines: [5, 6, 7], why: "The booking is as he made it, Sarah asks 'tu as réservé pour la semaine prochaine ?' and he says sorry."}
+          - {stage: detail, kind: choose, q: "When did Thomas phone the hotel?", options: ["Three days ago", "Last week", "This morning"], answer: "Three days ago", lines: [4], why: "'J'ai téléphoné il y a trois jours.'"}
+          - {stage: detail, kind: choose, q: "Why does Sarah accept the room although it is expensive?", options: ["It is late and she is tired", "The room is big", "Breakfast is included"], answer: "It is late and she is tired", lines: [9], why: "'Il est déjà dix heures du soir et je suis fatiguée.'"}
+          - {stage: detail, kind: tfn, q: "The room they take costs ninety euros.", answer: "true", lines: [8], why: "'Elle coûte quatre-vingt-dix euros.'"}
+          - {stage: detail, kind: tfn, q: "The room they take is a big one.", answer: "false", lines: [8], why: "'Il reste une petite chambre.'"}
+          - {stage: detail, kind: tfn, q: "They will stay for two nights.", answer: "not said", lines: [0, 7], why: "They booked 'pour le week-end' and now ask for tonight; how long they will stay is not settled."}
+
+  - id: fr-ls-07
+    title: "At the market"
+    after: fr2-06
+    level: A2
+    note: "Quantities come before the food: un kilo de, un morceau de, une bouteille de. The small word en stands for the food already named: il n'y en a plus, j'en prends un."
+    items:
+      - id: fr-ls-07-a
+        type: listening
+        title: "A kilo of…"
+        scene: "A woman shops at a small grocer's."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["kilo", "morceau", "bouteille", "tranche", "salade", "poisson"]
+          heard: ["kilo", "morceau", "salade"]
+        lines:
+          - {who: A, name: "Monsieur Robert", l2: "Bonjour, madame ! Qu'est-ce que vous voulez aujourd'hui ?", l1: "Good morning, madam! What would you like today?"}
+          - {who: B, name: "Madame Colin", l2: "Bonjour. Je voudrais un kilo de pommes, s'il vous plaît.", l1: "Good morning. I'd like a kilo of apples, please."}
+          - {who: A, name: "Monsieur Robert", l2: "Des rouges ou des vertes ?", l1: "Red ones or green ones?"}
+          - {who: B, name: "Madame Colin", l2: "Des rouges. Mes enfants n'aiment pas les vertes.", l1: "Red ones. My children don't like the green ones."}
+          - {who: A, name: "Monsieur Robert", l2: "Voici un kilo. Et avec ça ?", l1: "Here's a kilo. Anything else?"}
+          - {who: B, name: "Madame Colin", l2: "Vous avez de la salade ?", l1: "Do you have any lettuce?"}
+          - {who: A, name: "Monsieur Robert", l2: "Non, il n'y en a plus. Mais j'ai de beaux légumes.", l1: "No, there's none left. But I have some lovely vegetables."}
+          - {who: B, name: "Madame Colin", l2: "Non, merci. Alors un morceau de fromage… non, deux morceaux.", l1: "No, thank you. Then a piece of cheese… no, two pieces."}
+          - {who: A, name: "Monsieur Robert", l2: "Deux morceaux de fromage. C'est tout ?", l1: "Two pieces of cheese. Is that all?"}
+          - {who: B, name: "Madame Colin", l2: "Oui, c'est tout. Ça fait combien ?", l1: "Yes, that's all. How much is that?"}
+          - {who: A, name: "Monsieur Robert", l2: "Ça fait neuf euros.", l1: "That's nine euros."}
+          - {who: B, name: "Madame Colin", l2: "Voici dix euros.", l1: "Here's ten euros."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is Mrs Colin doing?", options: ["Buying food", "Selling apples", "Ordering a meal in a restaurant", "Asking the way to the market"], answer: "Buying food", lines: [1, 9], why: "She asks for apples and cheese and then for the total."}
+          - {stage: gist, kind: choose, q: "Does she get everything she asks for?", options: ["No, there is no lettuce left", "Yes, everything", "No, there are no apples left"], answer: "No, there is no lettuce left", lines: [5, 6], why: "'Vous avez de la salade ?' — 'Non, il n'y en a plus.'"}
+          - {stage: detail, kind: choose, q: "Which apples does she take, and why?", options: ["Red ones, because her children do not like green ones", "Green ones, because her children do not like red ones", "Red ones, because they cost less"], answer: "Red ones, because her children do not like green ones", lines: [2, 3], why: "'Des rouges. Mes enfants n'aiment pas les vertes.'"}
+          - {stage: detail, kind: choose, q: "How much cheese does she buy?", options: ["Two pieces", "One piece", "A kilo"], answer: "Two pieces", lines: [7, 8], why: "She changes her mind: 'un morceau… non, deux morceaux'."}
+          - {stage: detail, kind: tfn, q: "She buys some vegetables.", answer: "false", lines: [6, 7], why: "He offers 'de beaux légumes' and she says 'non, merci'."}
+          - {stage: detail, kind: tfn, q: "She should get one euro back.", answer: "true", lines: [10, 11], why: "It comes to nine euros and she gives ten."}
+          - {stage: detail, kind: tfn, q: "Mrs Colin has three children.", answer: "not said", lines: [3], why: "She says 'mes enfants', never how many."}
+          - {stage: detail, kind: order, q: "Put what she asks for in order.", items: ["Apples", "Lettuce", "Cheese", "The total"], lines: [1, 5, 7, 9], why: "'Un kilo de pommes', then 'de la salade ?', then the cheese, then 'ça fait combien ?'."}
+      - id: fr-ls-07-b
+        type: listening
+        title: "The list"
+        scene: "Hélène is at home. She phones Maxime, who is out shopping."
+        lines:
+          - {who: A, name: "Hélène", l2: "Maxime, tu es déjà au marché ?", l1: "Maxime, are you at the market already?"}
+          - {who: B, name: "Maxime", l2: "Oui, j'y suis. Qu'est-ce que j'achète ?", l1: "Yes, I'm there. What do I buy?"}
+          - {who: A, name: "Hélène", l2: "Il faut du pain, une bouteille de lait et quelques pommes.", l1: "We need bread, a bottle of milk and a few apples."}
+          - {who: B, name: "Maxime", l2: "Du pain, du lait, des pommes. Et du café ? Il en reste ?", l1: "Bread, milk, apples. And coffee? Is there any left?"}
+          - {who: A, name: "Hélène", l2: "Oui, il y a un paquet dans la cuisine. Mais il n'y a plus de fromage.", l1: "Yes, there's a packet in the kitchen. But there's no cheese left."}
+          - {who: B, name: "Maxime", l2: "Bon, j'en prends un morceau. Et pour ce soir, de la viande ou du poisson ?", l1: "Right, I'll get a piece. And for tonight, meat or fish?"}
+          - {who: A, name: "Hélène", l2: "Du poisson. Tes parents ne mangent pas de viande.", l1: "Fish. Your parents don't eat meat."}
+          - {who: B, name: "Maxime", l2: "Ah oui ! Ils arrivent à quelle heure ?", l1: "Oh yes! What time are they coming?"}
+          - {who: A, name: "Hélène", l2: "À sept heures. Tu as assez d'argent ?", l1: "At seven. Do you have enough money?"}
+          - {who: B, name: "Maxime", l2: "J'ai vingt euros. C'est assez, non ?", l1: "I have twenty euros. That's enough, isn't it?"}
+          - {who: A, name: "Hélène", l2: "Oui. Mais dépêche-toi : le marché ferme à midi !", l1: "Yes. But hurry up: the market closes at noon!"}
+        questions:
+          - {stage: gist, kind: choose, q: "Why does Hélène phone Maxime?", options: ["To tell him what to buy", "To ask him to come home", "To invite his parents", "To ask where the market is"], answer: "To tell him what to buy", lines: [1, 2], why: "He asks 'qu'est-ce que j'achète ?' and she gives the list."}
+          - {stage: gist, kind: choose, q: "Why is tonight's dinner special?", options: ["Maxime's parents are coming", "It is Hélène's birthday", "They are eating at a restaurant"], answer: "Maxime's parents are coming", lines: [6, 7, 8], why: "'Tes parents ne mangent pas de viande' … 'ils arrivent à quelle heure ?'"}
+          - {stage: detail, kind: choose, q: "Which of these does Maxime NOT need to buy?", options: ["Coffee", "Cheese", "Milk", "Bread"], answer: "Coffee", lines: [3, 4], why: "'Il en reste ?' — 'Oui, il y a un paquet dans la cuisine.'"}
+          - {stage: detail, kind: choose, q: "Why fish and not meat?", options: ["His parents do not eat meat", "Fish costs less", "Hélène does not eat meat", "There is no meat at the market"], answer: "His parents do not eat meat", lines: [5, 6], why: "'Du poisson. Tes parents ne mangent pas de viande.'"}
+          - {stage: detail, kind: tfn, q: "There is still some cheese at home.", answer: "false", lines: [4], why: "'Il n'y a plus de fromage.'"}
+          - {stage: detail, kind: tfn, q: "Maxime's parents arrive at seven.", answer: "true", lines: [7, 8], why: "'Ils arrivent à quelle heure ?' — 'À sept heures.'"}
+          - {stage: detail, kind: tfn, q: "Maxime went to the market by car.", answer: "not said", lines: [0, 1], why: "He is at the market; how he got there is not mentioned."}
+          - {stage: detail, kind: choose, q: "Why must Maxime hurry?", options: ["The market closes at noon", "His parents arrive at noon", "He has only twenty euros"], answer: "The market closes at noon", lines: [10], why: "'Dépêche-toi : le marché ferme à midi !'"}
+      - id: fr-ls-07-c
+        type: listening
+        title: "Twenty euros"
+        scene: "Antoine goes into the baker's, as he does most mornings."
+        lines:
+          - {who: A, name: "Madame Aubry", l2: "Bonjour, Antoine ! Qu'est-ce que je vous donne ?", l1: "Good morning, Antoine! What can I get you?"}
+          - {who: B, name: "Antoine", l2: "Bonjour, madame Aubry. Deux pains, s'il vous plaît, et une boîte de chocolats.", l1: "Good morning, Mrs Aubry. Two loaves, please, and a box of chocolates."}
+          - {who: A, name: "Madame Aubry", l2: "Des chocolats ? C'est un cadeau ?", l1: "Chocolates? Is it a present?"}
+          - {who: B, name: "Antoine", l2: "Oui, c'est l'anniversaire de ma mère. Elle aime beaucoup le chocolat.", l1: "Yes, it's my mother's birthday. She likes chocolate very much."}
+          - {who: A, name: "Madame Aubry", l2: "La grande boîte coûte quinze euros. La petite coûte huit euros, mais il n'y en a plus.", l1: "The big box costs fifteen euros. The small one costs eight euros, but there are none left."}
+          - {who: B, name: "Antoine", l2: "Bon, je prends la grande. Ça fait combien avec le pain ?", l1: "Right, I'll take the big one. How much is that with the bread?"}
+          - {who: A, name: "Madame Aubry", l2: "Quinze et deux… dix-sept euros.", l1: "Fifteen and two… seventeen euros."}
+          - {who: B, name: "Antoine", l2: "Voici vingt euros.", l1: "Here's twenty euros."}
+          - {who: A, name: "Madame Aubry", l2: "Merci. Et voici votre monnaie : deux euros.", l1: "Thank you. And here's your change: two euros."}
+          - {who: B, name: "Antoine", l2: "Excusez-moi, madame, mais vingt moins dix-sept, ça fait trois.", l1: "Excuse me, but twenty minus seventeen makes three."}
+          - {who: A, name: "Madame Aubry", l2: "C'est vrai, excusez-moi ! Voici un euro. Et bon anniversaire à votre mère !", l1: "That's true, I'm sorry! Here's one euro. And happy birthday to your mother!"}
+        questions:
+          - {stage: gist, kind: choose, q: "Where is Antoine?", options: ["At the baker's", "At the bank", "At his mother's house", "In a restaurant"], answer: "At the baker's", lines: [1, 5], why: "He buys two loaves and a box of chocolates and asks the total 'avec le pain'."}
+          - {stage: gist, kind: choose, q: "What goes wrong at the end?", options: ["He is given too little change", "He does not have enough money", "He is given the wrong box", "There is no bread left"], answer: "He is given too little change", lines: [8, 9, 10], why: "She gives two euros; 'vingt moins dix-sept, ça fait trois'."}
+          - {stage: detail, kind: choose, q: "Who are the chocolates for?", options: ["His mother", "Mrs Aubry", "His wife", "Himself"], answer: "His mother", lines: [3], why: "'C'est l'anniversaire de ma mère.'"}
+          - {stage: detail, kind: choose, q: "Why does he take the big box?", options: ["There are no small boxes left", "His mother likes big boxes", "It costs less than the small one"], answer: "There are no small boxes left", lines: [4, 5], why: "The small one costs eight euros, 'mais il n'y en a plus'."}
+          - {stage: detail, kind: choose, q: "How much does everything cost?", options: ["Seventeen euros", "Fifteen euros", "Twenty euros", "Ten euros"], answer: "Seventeen euros", lines: [6], why: "'Quinze et deux… dix-sept euros.'"}
+          - {stage: detail, kind: tfn, q: "In the end Antoine gets three euros back in all.", answer: "true", lines: [8, 10], why: "Two euros first, then 'voici un euro'."}
+          - {stage: detail, kind: tfn, q: "The two loaves cost eight euros.", answer: "false", lines: [4, 6], why: "'Quinze et deux': the bread is two euros. Eight is the price of the small box."}
+          - {stage: detail, kind: tfn, q: "His mother's birthday is today.", answer: "not said", lines: [3], why: "He says it is her birthday, but not on which day."}
+
+  - id: fr-ls-08
+    title: "A place to live"
+    after: fr2-08
+    level: A2
+    note: "Flats are compared all the time: plus… que, moins… que, le meilleur. Listen for what is being compared with what, and for the numbers: the floor, the rent."
+    items:
+      - id: fr-ls-08-a
+        type: listening
+        title: "The visit"
+        scene: "A man rings at a door. A woman opens."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["loyer", "ascenseur", "chauffage", "jardin", "voisin", "banlieue"]
+          heard: ["loyer", "ascenseur", "chauffage"]
+        lines:
+          - {who: A, name: "Madame Fabre", l2: "Bonjour, monsieur. Vous venez pour l'appartement ?", l1: "Good morning. Have you come about the flat?"}
+          - {who: B, name: "Nicolas", l2: "Bonjour, madame. Oui, je cherche un appartement à louer dans ce quartier.", l1: "Good morning. Yes, I'm looking for a flat to rent in this area."}
+          - {who: A, name: "Madame Fabre", l2: "Entrez. Voici le salon. Il est grand et très lumineux.", l1: "Come in. This is the living room. It's big and very bright."}
+          - {who: B, name: "Nicolas", l2: "Oui, c'est vrai. Il y a combien de chambres ?", l1: "Yes, that's true. How many bedrooms are there?"}
+          - {who: A, name: "Madame Fabre", l2: "Deux chambres, une cuisine et une salle de bains.", l1: "Two bedrooms, a kitchen and a bathroom."}
+          - {who: B, name: "Nicolas", l2: "L'immeuble a un ascenseur ?", l1: "Does the building have a lift?"}
+          - {who: A, name: "Madame Fabre", l2: "Non, il n'y a pas d'ascenseur. Mais nous sommes au premier étage.", l1: "No, there's no lift. But we're on the first floor."}
+          - {who: B, name: "Nicolas", l2: "Et le loyer ?", l1: "And the rent?"}
+          - {who: A, name: "Madame Fabre", l2: "Huit cents euros, charges comprises. Le chauffage est compris aussi.", l1: "Eight hundred euros, service charges included. The heating is included too."}
+          - {who: B, name: "Nicolas", l2: "C'est moins cher que mon appartement au centre-ville. Et le quartier est calme ?", l1: "That's cheaper than my flat in the town centre. And is the area quiet?"}
+          - {who: A, name: "Madame Fabre", l2: "Très calme. Et l'arrêt de bus est devant l'immeuble.", l1: "Very quiet. And the bus stop is in front of the building."}
+          - {who: B, name: "Nicolas", l2: "C'est pratique. Je le prends !", l1: "That's handy. I'll take it!"}
+        questions:
+          - {stage: gist, kind: choose, q: "Who is Mrs Fabre?", options: ["The person who is letting the flat", "Nicolas's neighbour", "Someone who also wants to rent the flat", "Nicolas's wife"], answer: "The person who is letting the flat", lines: [0, 2, 8], why: "She asks if he has come 'pour l'appartement', shows him round and gives the rent."}
+          - {stage: gist, kind: choose, q: "What does Nicolas decide?", options: ["To take the flat", "To think about it", "To stay in his present flat"], answer: "To take the flat", lines: [11], why: "'Je le prends !'"}
+          - {stage: detail, kind: choose, q: "What does the flat have?", options: ["Two bedrooms, a kitchen, a bathroom and a living room", "One bedroom, a kitchen and a living room", "Two bedrooms, a kitchen and a garden"], answer: "Two bedrooms, a kitchen, a bathroom and a living room", lines: [2, 4], why: "'Voici le salon' … 'deux chambres, une cuisine et une salle de bains'."}
+          - {stage: detail, kind: choose, q: "Why is the missing lift not a big problem?", options: ["The flat is on the first floor", "Nicolas likes stairs", "A lift will be put in next year"], answer: "The flat is on the first floor", lines: [6], why: "'Il n'y a pas d'ascenseur. Mais nous sommes au premier étage.'"}
+          - {stage: detail, kind: choose, q: "How does the rent compare with what Nicolas pays now?", options: ["It is lower", "It is higher", "It is the same"], answer: "It is lower", lines: [9], why: "'C'est moins cher que mon appartement au centre-ville.'"}
+          - {stage: detail, kind: tfn, q: "He must pay for the heating on top of the eight hundred euros.", answer: "false", lines: [8], why: "'Le chauffage est compris aussi.'"}
+          - {stage: detail, kind: tfn, q: "The bus stop is in front of the building.", answer: "true", lines: [10], why: "'L'arrêt de bus est devant l'immeuble.'"}
+          - {stage: detail, kind: tfn, q: "Mrs Fabre lives in the same building.", answer: "not said", lines: [0, 6], why: "She shows the flat; where she lives herself is never mentioned."}
+      - id: fr-ls-08-b
+        type: listening
+        title: "One or the other"
+        scene: "Damien has spent the day looking at flats. Marion phones him."
+        lines:
+          - {who: A, name: "Marion", l2: "Alors, Damien, tu as vu les deux appartements ?", l1: "So, Damien, have you seen the two flats?"}
+          - {who: B, name: "Damien", l2: "Oui. Le premier est au centre-ville, l'autre est en banlieue.", l1: "Yes. The first is in the town centre, the other is in the suburbs."}
+          - {who: A, name: "Marion", l2: "Et quel appartement est le meilleur ?", l1: "And which flat is the better one?"}
+          - {who: B, name: "Damien", l2: "L'appartement du centre-ville est plus petit, mais il est plus près de mon bureau.", l1: "The one in the centre is smaller, but it's nearer my office."}
+          - {who: A, name: "Marion", l2: "Et le loyer ?", l1: "And the rent?"}
+          - {who: B, name: "Damien", l2: "Neuf cents euros. En banlieue, c'est sept cents, et il y a un jardin.", l1: "Nine hundred euros. In the suburbs it's seven hundred, and there's a garden."}
+          - {who: A, name: "Marion", l2: "Un jardin ! Mais la banlieue, c'est loin. Tu vas prendre le train tous les jours ?", l1: "A garden! But the suburbs are a long way. Are you going to take the train every day?"}
+          - {who: B, name: "Damien", l2: "Oui, quarante minutes. Au centre-ville, je peux aller au bureau à pied.", l1: "Yes, forty minutes. In the centre, I can walk to the office."}
+          - {who: A, name: "Marion", l2: "Et le bruit ?", l1: "And the noise?"}
+          - {who: B, name: "Damien", l2: "Le centre-ville est plus bruyant, c'est vrai. Il y a beaucoup de circulation dans la rue.", l1: "The centre is noisier, that's true. There's a lot of traffic in the street."}
+          - {who: A, name: "Marion", l2: "Moi, je préfère le calme et le jardin.", l1: "I prefer the quiet and the garden."}
+          - {who: B, name: "Damien", l2: "Bon. Alors nous prenons l'appartement en banlieue.", l1: "Right. Then we'll take the flat in the suburbs."}
+        questions:
+          - {stage: gist, kind: choose, q: "What are Marion and Damien doing?", options: ["Choosing between two flats", "Looking for a new office for Damien", "Selling their flat", "Planning a garden"], answer: "Choosing between two flats", lines: [0, 2], why: "'Tu as vu les deux appartements ?' … 'quel appartement est le meilleur ?'"}
+          - {stage: gist, kind: choose, q: "Which flat do they choose?", options: ["The one in the suburbs", "The one in the town centre", "Neither"], answer: "The one in the suburbs", lines: [10, 11], why: "'Alors nous prenons l'appartement en banlieue.'"}
+          - {stage: detail, kind: choose, q: "What is the rent of the flat in the town centre?", options: ["Nine hundred euros", "Seven hundred euros", "Eight hundred euros"], answer: "Nine hundred euros", lines: [4, 5], why: "They are talking about the centre flat: 'neuf cents euros. En banlieue, c'est sept cents'."}
+          - {stage: detail, kind: choose, q: "What is good about the flat in the town centre?", options: ["Damien could walk to work", "It has a garden", "It is bigger", "It is quieter"], answer: "Damien could walk to work", lines: [3, 7], why: "'Plus près de mon bureau' … 'je peux aller au bureau à pied'."}
+          - {stage: detail, kind: choose, q: "What settles the choice?", options: ["Marion wants the quiet and the garden", "Damien does not want to take the train", "The suburb flat is nearer the office"], answer: "Marion wants the quiet and the garden", lines: [10, 11], why: "'Moi, je préfère le calme et le jardin.' — 'Bon. Alors…'"}
+          - {stage: detail, kind: tfn, q: "The flat in the suburbs is smaller than the one in the centre.", answer: "false", lines: [3], why: "The centre flat 'est plus petit'."}
+          - {stage: detail, kind: tfn, q: "From the suburbs, Damien's train journey takes forty minutes.", answer: "true", lines: [6, 7], why: "'Tu vas prendre le train tous les jours ?' — 'Oui, quarante minutes.'"}
+          - {stage: detail, kind: tfn, q: "Marion has seen both flats herself.", answer: "not said", lines: [0], why: "She asks whether Damien has seen them; nothing is said about her own visits."}
+      - id: fr-ls-08-c
+        type: listening
+        title: "Since last night"
+        scene: "A tenant phones the owner of her flat."
+        lines:
+          - {who: A, name: "Pauline Meyer", l2: "Bonjour, monsieur Roche. C'est Pauline Meyer, la locataire du troisième étage.", l1: "Good morning, Mr Roche. It's Pauline Meyer, the tenant on the third floor."}
+          - {who: B, name: "Monsieur Roche", l2: "Bonjour, madame Meyer. Qu'est-ce qui se passe ?", l1: "Good morning, Mrs Meyer. What's happening?"}
+          - {who: A, name: "Pauline Meyer", l2: "Le chauffage ne marche plus depuis hier soir. Il fait très froid dans l'appartement.", l1: "The heating hasn't worked since last night. It's very cold in the flat."}
+          - {who: B, name: "Monsieur Roche", l2: "Et chez vos voisins ?", l1: "And at your neighbours'?"}
+          - {who: A, name: "Pauline Meyer", l2: "J'ai demandé au voisin du premier étage. Chez lui, le chauffage marche bien.", l1: "I asked the neighbour on the first floor. At his place the heating works fine."}
+          - {who: B, name: "Monsieur Roche", l2: "Alors c'est dans votre appartement. Je peux venir demain matin.", l1: "Then it's in your flat. I can come tomorrow morning."}
+          - {who: A, name: "Pauline Meyer", l2: "Demain matin, je travaille. Vous pouvez venir ce soir ?", l1: "I'm working tomorrow morning. Can you come this evening?"}
+          - {who: B, name: "Monsieur Roche", l2: "Ce soir, je ne peux pas. Demain à midi ?", l1: "This evening I can't. Tomorrow at noon?"}
+          - {who: A, name: "Pauline Meyer", l2: "Oui, à midi, je serai à la maison.", l1: "Yes, at noon I'll be at home."}
+          - {who: B, name: "Monsieur Roche", l2: "Très bien. Et l'ascenseur, il marche ?", l1: "Very good. And the lift, is it working?"}
+          - {who: A, name: "Pauline Meyer", l2: "Oui, il marche mieux que la semaine dernière !", l1: "Yes, it's working better than last week!"}
+        questions:
+          - {stage: gist, kind: choose, q: "Why does Mrs Meyer phone?", options: ["Her heating is not working", "The lift is not working", "Her neighbour is too noisy", "She wants to leave the flat"], answer: "Her heating is not working", lines: [2], why: "'Le chauffage ne marche plus depuis hier soir.'"}
+          - {stage: gist, kind: choose, q: "What do they arrange?", options: ["He will come tomorrow at noon", "He will come this evening", "He will come tomorrow morning", "He will send someone next week"], answer: "He will come tomorrow at noon", lines: [7, 8], why: "'Demain à midi ?' — 'Oui, à midi, je serai à la maison.'"}
+          - {stage: detail, kind: choose, q: "On which floor does Mrs Meyer live?", options: ["The third", "The first", "The second"], answer: "The third", lines: [0], why: "'La locataire du troisième étage.' The first floor is the neighbour she asked."}
+          - {stage: detail, kind: choose, q: "How do they know the problem is only in her flat?", options: ["A neighbour's heating works fine", "Mr Roche has already been to look", "The lift works"], answer: "A neighbour's heating works fine", lines: [4, 5], why: "'Chez lui, le chauffage marche bien.' — 'Alors c'est dans votre appartement.'"}
+          - {stage: detail, kind: choose, q: "Why can he not come tomorrow morning?", options: ["She will be at work", "He will be at work", "The neighbour will be out"], answer: "She will be at work", lines: [5, 6], why: "He offers tomorrow morning; she says 'demain matin, je travaille'."}
+          - {stage: detail, kind: tfn, q: "The lift is working now.", answer: "true", lines: [9, 10], why: "'Oui, il marche mieux que la semaine dernière.'"}
+          - {stage: detail, kind: tfn, q: "The heating stopped working this morning.", answer: "false", lines: [2], why: "'Depuis hier soir.'"}
+          - {stage: detail, kind: tfn, q: "Mr Roche lives in the same building.", answer: "not said", lines: [5, 7], why: "He says when he can come, never where he lives."}
+
+  - id: fr-ls-09
+    title: "Feeling ill"
+    after: fr2-10
+    level: A2
+    note: "Listen for where it hurts (j'ai mal à…), since when (depuis…), and for the small negative words: ne… plus, ne… rien, ne… pas encore change the whole sentence."
+    items:
+      - id: fr-ls-09-a
+        type: listening
+        title: "Monsieur Carré"
+        scene: "A man sits down in a doctor's room."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["fièvre", "rhume", "ordonnance", "hôpital", "ventre", "pharmacie"]
+          heard: ["fièvre", "rhume", "ordonnance"]
+        lines:
+          - {who: A, name: "Madame Lemoine", l2: "Bonjour, monsieur Carré. Asseyez-vous. Qu'est-ce qui ne va pas ?", l1: "Good morning, Mr Carré. Sit down. What's the matter?"}
+          - {who: B, name: "Monsieur Carré", l2: "Bonjour. Je ne me sens pas bien. J'ai mal à la gorge et je tousse beaucoup.", l1: "Good morning. I don't feel well. I have a sore throat and I'm coughing a lot."}
+          - {who: A, name: "Madame Lemoine", l2: "Vous avez de la fièvre ?", l1: "Do you have a temperature?"}
+          - {who: B, name: "Monsieur Carré", l2: "Hier soir, oui. Ce matin, je n'en ai plus.", l1: "Last night, yes. This morning I don't any more."}
+          - {who: A, name: "Madame Lemoine", l2: "Depuis quand êtes-vous malade ?", l1: "How long have you been ill?"}
+          - {who: B, name: "Monsieur Carré", l2: "Depuis trois jours. Et je ne dors pas bien.", l1: "For three days. And I'm not sleeping well."}
+          - {who: A, name: "Madame Lemoine", l2: "Ce n'est pas grave. C'est un rhume, ce n'est pas la grippe.", l1: "It isn't serious. It's a cold, it isn't flu."}
+          - {who: B, name: "Monsieur Carré", l2: "Je dois prendre quelque chose ?", l1: "Do I have to take something?"}
+          - {who: A, name: "Madame Lemoine", l2: "Oui. Prenez ce médicament trois fois par jour. Voici l'ordonnance.", l1: "Yes. Take this medicine three times a day. Here is the prescription."}
+          - {who: B, name: "Monsieur Carré", l2: "Je peux aller au travail demain ?", l1: "Can I go to work tomorrow?"}
+          - {who: A, name: "Madame Lemoine", l2: "Non. Vous devez rester à la maison deux jours et vous reposer.", l1: "No. You must stay at home for two days and rest."}
+          - {who: B, name: "Monsieur Carré", l2: "Merci. Au revoir.", l1: "Thank you. Goodbye."}
+        questions:
+          - {stage: gist, kind: choose, q: "Who is Mrs Lemoine?", options: ["Mr Carré's doctor", "Mr Carré's boss", "Someone who works in a chemist's", "Mr Carré's wife"], answer: "Mr Carré's doctor", lines: [0, 6, 8], why: "She asks what is wrong, says what the illness is and gives a prescription."}
+          - {stage: gist, kind: choose, q: "How ill is Mr Carré?", options: ["Not seriously: it is a cold", "Seriously: it is flu", "She cannot tell yet"], answer: "Not seriously: it is a cold", lines: [6], why: "'Ce n'est pas grave. C'est un rhume, ce n'est pas la grippe.'"}
+          - {stage: detail, kind: choose, q: "What is wrong with Mr Carré when he arrives?", options: ["A sore throat and a cough", "A sore throat and a temperature", "A cough and a sore back", "A stomach ache"], answer: "A sore throat and a cough", lines: [1, 3], why: "'J'ai mal à la gorge et je tousse beaucoup'; the temperature was last night only."}
+          - {stage: detail, kind: choose, q: "How often must he take the medicine?", options: ["Three times a day", "Twice a day", "Once a day for three days"], answer: "Three times a day", lines: [8], why: "'Trois fois par jour.'"}
+          - {stage: detail, kind: tfn, q: "He has a temperature this morning.", answer: "false", lines: [3], why: "'Ce matin, je n'en ai plus.'"}
+          - {stage: detail, kind: tfn, q: "He has been ill for three days.", answer: "true", lines: [4, 5], why: "'Depuis trois jours.'"}
+          - {stage: detail, kind: tfn, q: "Mr Carré works in an office.", answer: "not said", lines: [9], why: "He asks about going to work but never says where he works."}
+          - {stage: detail, kind: choose, q: "What does she say about work?", options: ["He must stay at home for two days", "He can go to work tomorrow", "He must stay at home for three days"], answer: "He must stay at home for two days", lines: [9, 10], why: "'Vous devez rester à la maison deux jours.' Three is how many days he has been ill."}
+      - id: fr-ls-09-b
+        type: listening
+        title: "A phone call at nine"
+        scene: "A man phones his doctor's office. Sandrine answers."
+        lines:
+          - {who: A, name: "Sandrine", l2: "Bonjour, ici le bureau de madame Lemoine.", l1: "Good morning, Mrs Lemoine's office."}
+          - {who: B, name: "Paul Vidal", l2: "Bonjour, madame. Je voudrais prendre rendez-vous, s'il vous plaît.", l1: "Good morning. I'd like to make an appointment, please."}
+          - {who: A, name: "Sandrine", l2: "Qu'est-ce qui ne va pas ?", l1: "What's the matter?"}
+          - {who: B, name: "Paul Vidal", l2: "J'ai très mal au dos depuis une semaine. Je ne peux plus dormir.", l1: "My back has hurt a lot for a week. I can't sleep any more."}
+          - {who: A, name: "Sandrine", l2: "Aujourd'hui, il n'y a plus de rendez-vous. Demain matin à neuf heures et demie, c'est possible ?", l1: "Today there are no appointments left. Tomorrow morning at half past nine, is that possible?"}
+          - {who: B, name: "Paul Vidal", l2: "Demain matin, je travaille. Vous n'avez rien demain soir ?", l1: "I'm working tomorrow morning. Do you have nothing tomorrow evening?"}
+          - {who: A, name: "Sandrine", l2: "Il y a quelque chose à cinq heures et quart.", l1: "There is something at quarter past five."}
+          - {who: B, name: "Paul Vidal", l2: "Très bien, à cinq heures et quart.", l1: "Very good, at quarter past five."}
+          - {who: A, name: "Sandrine", l2: "Vous vous appelez comment ?", l1: "What is your name?"}
+          - {who: B, name: "Paul Vidal", l2: "Paul Vidal.", l1: "Paul Vidal."}
+          - {who: A, name: "Sandrine", l2: "Merci, monsieur Vidal. À demain, cinq heures et quart.", l1: "Thank you, Mr Vidal. See you tomorrow, quarter past five."}
+          - {who: B, name: "Paul Vidal", l2: "Merci, madame. Au revoir.", l1: "Thank you. Goodbye."}
+        questions:
+          - {stage: gist, kind: choose, q: "Why is Mr Vidal phoning?", options: ["To make an appointment with the doctor", "To cancel an appointment", "To ask for medicine", "To say he cannot come to work"], answer: "To make an appointment with the doctor", lines: [1], why: "'Je voudrais prendre rendez-vous.'"}
+          - {stage: gist, kind: choose, q: "Does he get what he wants?", options: ["Yes, for tomorrow", "Yes, for today", "No, there is nothing this week"], answer: "Yes, for tomorrow", lines: [4, 7, 10], why: "Nothing today, but 'à demain, cinq heures et quart'."}
+          - {stage: detail, kind: choose, q: "What is wrong with Mr Vidal?", options: ["His back hurts and he cannot sleep", "His head hurts and he cannot work", "He has a temperature and a cough"], answer: "His back hurts and he cannot sleep", lines: [3], why: "'J'ai très mal au dos' … 'je ne peux plus dormir'."}
+          - {stage: detail, kind: choose, q: "Why does he not take the appointment at half past nine?", options: ["He works in the morning", "It is too early for him", "He cannot sleep at night", "The doctor is not there"], answer: "He works in the morning", lines: [4, 5], why: "'Demain matin, je travaille.'"}
+          - {stage: detail, kind: choose, q: "When is his appointment?", options: ["Tomorrow at quarter past five", "Tomorrow at half past nine", "Today at quarter past five", "Tomorrow at quarter to five"], answer: "Tomorrow at quarter past five", lines: [6, 7, 10], why: "'À demain, cinq heures et quart'; half past nine was the time he turned down."}
+          - {stage: detail, kind: tfn, q: "His back has been hurting for a week.", answer: "true", lines: [3], why: "'Depuis une semaine.'"}
+          - {stage: detail, kind: tfn, q: "There is an appointment free today.", answer: "false", lines: [4], why: "'Aujourd'hui, il n'y a plus de rendez-vous.'"}
+          - {stage: detail, kind: tfn, q: "Mr Vidal has seen this doctor before.", answer: "not said", lines: [8, 9], why: "Sandrine asks his name, but nobody says whether he has been before."}
+      - id: fr-ls-09-c
+        type: listening
+        title: "Not tonight"
+        scene: "Bruno phones his friend Clara in the afternoon."
+        lines:
+          - {who: A, name: "Bruno", l2: "Salut, Clara ! Tu viens au cinéma ce soir ?", l1: "Hi, Clara! Are you coming to the cinema tonight?"}
+          - {who: B, name: "Clara", l2: "Non, Bruno, je ne peux pas. Je suis malade. J'ai de la fièvre et mal au ventre.", l1: "No, Bruno, I can't. I'm ill. I have a temperature and a stomach ache."}
+          - {who: A, name: "Bruno", l2: "Tu es allée chez le médecin ?", l1: "Have you been to the doctor?"}
+          - {who: B, name: "Clara", l2: "Pas encore. J'ai pris un médicament ce matin, mais je ne vais pas mieux.", l1: "Not yet. I took some medicine this morning, but I'm no better."}
+          - {who: A, name: "Bruno", l2: "Tu devrais prendre rendez-vous aujourd'hui.", l1: "You should make an appointment today."}
+          - {who: B, name: "Clara", l2: "J'ai déjà téléphoné. Il n'y a rien avant jeudi.", l1: "I've already phoned. There's nothing before Thursday."}
+          - {who: A, name: "Bruno", l2: "Alors il faut aller à l'hôpital. Je peux venir avec ma voiture.", l1: "Then you must go to hospital. I can come with my car."}
+          - {who: B, name: "Clara", l2: "Non, ce n'est pas grave. Je vais me reposer et boire beaucoup d'eau.", l1: "No, it isn't serious. I'm going to rest and drink plenty of water."}
+          - {who: A, name: "Bruno", l2: "Bon. Tu veux quelque chose de la pharmacie ?", l1: "All right. Do you want something from the chemist's?"}
+          - {who: B, name: "Clara", l2: "Non merci, j'ai déjà mon médicament. Mais il n'y a plus d'eau à la maison.", l1: "No thanks, I already have my medicine. But there's no water left at home."}
+          - {who: A, name: "Bruno", l2: "J'arrive avec deux bouteilles. Et si demain ça ne va pas mieux, nous allons à l'hôpital !", l1: "I'm coming with two bottles. And if it's no better tomorrow, we're going to hospital!"}
+        questions:
+          - {stage: gist, kind: choose, q: "Why does Bruno phone at first?", options: ["To invite Clara to the cinema", "To ask how she is feeling", "To ask her to take him to hospital", "To ask her for some medicine"], answer: "To invite Clara to the cinema", lines: [0], why: "'Tu viens au cinéma ce soir ?' He learns she is ill only from her answer."}
+          - {stage: gist, kind: choose, q: "What do they disagree about?", options: ["Whether Clara should go to hospital", "Which film to see", "Whether Clara should drink water"], answer: "Whether Clara should go to hospital", lines: [6, 7], why: "He says 'il faut aller à l'hôpital'; she says 'non, ce n'est pas grave'."}
+          - {stage: detail, kind: choose, q: "What is wrong with Clara?", options: ["A temperature and a stomach ache", "A headache and a cough", "A cold and a sore back"], answer: "A temperature and a stomach ache", lines: [1], why: "'J'ai de la fièvre et mal au ventre.'"}
+          - {stage: detail, kind: choose, q: "Why has she not seen a doctor?", options: ["There is no appointment before Thursday", "She has not phoned yet", "She does not like doctors", "The medicine has made her better"], answer: "There is no appointment before Thursday", lines: [5], why: "'J'ai déjà téléphoné. Il n'y a rien avant jeudi.'"}
+          - {stage: detail, kind: choose, q: "What will Bruno bring her?", options: ["Two bottles of water", "Medicine from the chemist's", "Water and medicine", "Nothing"], answer: "Two bottles of water", lines: [8, 9, 10], why: "She has her medicine but no water: 'j'arrive avec deux bouteilles'."}
+          - {stage: detail, kind: tfn, q: "The medicine has helped Clara.", answer: "false", lines: [3], why: "'Je ne vais pas mieux.'"}
+          - {stage: detail, kind: tfn, q: "They will go to hospital tomorrow whatever happens.", answer: "false", lines: [10], why: "Only 'si demain ça ne va pas mieux'."}
+          - {stage: detail, kind: tfn, q: "Bruno goes to the cinema without her tonight.", answer: "not said", lines: [0, 10], why: "He says he is coming over with water, but nothing about the film after that."}
