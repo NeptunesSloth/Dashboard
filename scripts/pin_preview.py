@@ -5,6 +5,7 @@
     python scripts/pin_preview.py body --html out.html  # a page where the pins can be dragged; it prints
                                                         # the pins: block to paste into packs/pictures/body.yaml
     python scripts/pin_preview.py --all                 # a PNG for every picture
+    python scripts/pin_preview.py body --next           # against a repaint waiting in static/art/next/
 
 The picture is sect_academy/static/art/pic_<id>.webp; while it is missing, a dark panel stands in,
 so a layout can be checked before the painting exists. The PNG needs Pillow (pip install pillow);
@@ -43,8 +44,12 @@ def words(picture: str, lang: str | None) -> dict[str, str]:
     return out
 
 
+NEXT = False        # --next: use a repaint waiting in static/art/next/ (not served by the app) when there is one
+
+
 def art(picture: str) -> Path:
-    return packs.ART_DIR / f"pic_{picture}.webp"
+    waiting = packs.ART_DIR / "next" / f"pic_{picture}.webp"
+    return waiting if NEXT and waiting.is_file() else packs.ART_DIR / f"pic_{picture}.webp"
 
 
 def png(picture: str, out: Path, lang: str | None) -> None:
@@ -143,7 +148,10 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--lang", choices=sorted(LANGS), help="label the pins with this course's words")
     ap.add_argument("--out", help="PNG path (default pin_preview_<id>.png)")
     ap.add_argument("--html", help="write a draggable HTML page here instead of a PNG")
+    ap.add_argument("--next", action="store_true", help="use the repaint waiting in static/art/next/, if there is one")
     a = ap.parse_args(argv)
+    global NEXT
+    NEXT = a.next
     known = packs.pictures()
     ids = sorted(known) if a.all else [a.picture]
     if not ids or any(i not in known for i in ids):

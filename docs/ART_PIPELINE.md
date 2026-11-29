@@ -38,103 +38,153 @@ session does the generating; the owner chooses between variants.
 
 The **picture lessons** (`pic_<id>.webp`, below) and, optionally, the **two Home
 pictures** (`home_day.webp`, `home_night.webp`: their own section at the end, with
-their own look and prompts). The rest of the app is plain: no backdrops, portraits
-or scenes. (Earlier rounds of this brief painted a game that has since been
-removed; they are in git history.)
-
-The ten lesson pictures share one look, and a new one should match them: painterly
-pixel-art, softly lit at dusk, warm lamp light against deep indigo shadows, rich
-fine detail; not bright, flat or vector. Start every lesson picture's prompt with (the two Home pictures do **not** take
-this line: see their section):
-
-> detailed painterly pixel-art, dusk, warm lamp light, deep indigo shadows, rich fine detail,
-
-and end with:
-
-> no text, no writing, no characters, no letters, no signs, no watermark
+their own prompts). Everything else in the app is drawn by its own code. (Earlier
+rounds of this brief painted a game that has since been removed; they are in git
+history.)
 
 Z-Image-Turbo uses cfg 1 and ignores a negative prompt, so keep the "no text"
 words in the positive prompt. Make **3 variants** of each picture (different
 seeds), save them as `variants/<name>_<n>.png`, and build a contact sheet so the
 owner can pick.
 
-## Delivering
+## This round: repaint the ten lesson pictures in the app's new look
 
-For each chosen picture: crop/resize to the final size with Pillow
-(`ImageOps.fit(img, size, Image.LANCZOS)`) and save as WebP, quality about 82
-(a picture should land around 150-250 KB), straight into
-`sect_academy/static/art/` with the exact filename above. Keep the PNG originals
-in the work folder, not in the repo.
+**Why.** The ten paintings in `sect_academy/static/art/` were made for a game the
+owner has scrapped, in its style: pixel art at dusk, paper lanterns, red lacquer
+pillars, scrolls, topknots. The app now has a different look, "Clay" by day and
+"Neptune" by night: warm sand, cream, terracotta, saffron, sage and plum; round,
+soft, modelled forms; no pixels. The old paintings clash with it and carry the
+theme that was removed. This round repaints all ten. **Compositions stay as in the
+table below** (the words and the pin ids do not change); the style and the setting
+change.
 
-Then commit to `claude/brave-volta-6tsola` ("Art: repaint <names>") and push. If
-Python and the requirements are installed, run `python -m pytest -q` first. The cloud session will pull, check sizes, set the pins and run the offline
-smoke test.
+### The look
 
-## The picture lessons
+Start every lesson picture's prompt with:
 
-The language courses now have **picture lessons**: the learner drags words onto
-numbered pins on a painting, taps the pin a word names, or types the word for a lit
-pin. Ten paintings serve all five languages (the same picture and pin positions for
-Spanish, French, Mandarin, Japanese and Korean). Until a painting exists its lesson
-is held back and shown as "Picture coming soon", so each one can land on its own.
+> soft gouache illustration, modelled clay-like forms with gentle shading, rich fine detail, warm late-morning daylight from the upper left, soft umber cast shadows, no outlines, no pixel grid, limited palette of warm sand, cream, terracotta red, saffron yellow, sage green and plum purple,
+
+and end it with:
+
+> no text, no writing, no letters, no numbers, no signs, no watermark
+
+- **The palette** (the app's own): sand `#f1dfc6`, cream `#fff6e6`, terracotta
+  `#bd4b26`, saffron `#edb03a`, sage `#2a7468`, plum `#5b2f4b`, dark brown
+  `#3a2318`. Other colours are fine where a thing needs them (a red apple, a green
+  traffic light, skin, a blue sky), but the picture as a whole should sit in this
+  family.
+- **Nothing from the old theme**: no paper lanterns, scrolls, lacquer pillars,
+  curved tiled roofs, robes, topknots, incense, dusk or night (the right third of
+  `pic_sky` is the one night scene). People wear plain modern clothes; rooms and
+  streets are ordinary and modern.
+- **Daylight, mid-tones.** Each painting is shown in both palettes: in a cream mat
+  on a sand page by day, in a deep-blue mat on a near-black page by night. Avoid
+  pure white grounds (they glare at night) and very dark pictures (they sink).
+- **Not** flat vector art, not a photo, not 3D-render gloss, not pixel art.
 
 ### What every picture needs
 
-- **File**: `sect_academy/static/art/pic_<id>.webp`, **1200x900** (4:3). Generate at
-  1216x912 (or the nearest size the model likes, 4:3) and fit to 1200x900.
-- **Readable at phone size.** The picture is shown about 360 px wide on a phone.
-  Every labelled thing must be **large, clearly visible and separated** from its
-  neighbours (no two labelled things touching), drawn plainly from the front or
-  a gentle three-quarter view, with nothing overlapping it.
-- **Clean and uncluttered**: a plain, dark, softly lit background (deep indigo,
-  a faint lamp glow), few extra props. Leave a little empty space round each
-  labelled thing: the app marks it with a small ring and runs a line out to a number beside the picture.
-- **No text of any kind**: no labels, letters, numbers, arrows, lines, signs, or
-  writing on scrolls, boards, books or shop fronts (the app draws the pins and
-  labels itself). The blackboard is blank or holds a simple drawing.
-- **The same look** as the other pictures in `static/art` (see above). Modern
-  everyday objects (a fridge, a bus stop, a traffic light) are fine: draw them
-  in the same painterly style, softly lit at dusk.
+- **Size**: **1200x900** (4:3). Generate at 1216x912 (or the nearest 4:3 size the
+  model likes) and fit to 1200x900.
+- **Every named thing large, whole and apart.** The app no longer draws pins or
+  labels on the painting: it puts a small hollow ring (16 px) on the exact spot and
+  runs a thin line out to a number beside the picture. So nothing needs empty space
+  for a label, but each named thing must be big enough that a ring sits clearly on
+  it and not on its neighbour, drawn plainly from the front or a gentle
+  three-quarter view, with nothing overlapping it.
+- **Clean and uncluttered**: few extra props. The charts (`pic_body`,
+  `pic_skeleton`, `pic_face`, `pic_clothes`) stand on one flat, even ground with a
+  soft contact shadow and nothing else: no room, no furniture, no frame.
+- **No text of any kind**: no labels, letters, numbers, arrows, lines or signs, and
+  no writing on boards, books, shop fronts or packaging. The blackboard is blank or
+  holds a simple drawing.
+- **One set, one look**: the ten must look like one hand painted them.
 
-Start each prompt with the usual opening line, then the subject from the table,
-then: *clean uncluttered composition, plain dark background, every object large
-and clearly separated, centred, educational picture-dictionary illustration*, and
-end with the usual *no text, no writing, no letters, no signs, no watermark*. Make
-3 variants each and a contact sheet.
+After the opening line put the subject from the table, then: *clean uncluttered
+composition, every object large and clearly separated, educational
+picture-dictionary illustration*, then the closing line.
 
 ### The ten pictures
 
-| File | Subject and composition (the pins assume this layout) |
+| File | Subject and composition (the pin order assumes this layout) |
 |---|---|
-| `pic_body` | **An anatomy chart**: an old unrolled paper scroll on a dark table, showing one young person twice, standing, barefoot, in plain short trousers and bare-chested: on the left from the **front** (centred about a third of the way across), on the right from the **back** (about two thirds across). Arms held a little away from the sides, fingers slightly spread, feet a little apart. Head at the top of the scroll, feet near the bottom; the figures fill the height. |
-| `pic_skeleton` | **The same anatomy scroll, the skeleton**: one human skeleton, front view, standing, centred, arms a little away from the sides, filling the height. Clear, friendly, not scary (no gore, no horror lighting); the skull, collarbones, breastbone, ribs, spine below the ribs, pelvis, thighbones, kneecaps and shinbones clearly drawn. |
-| `pic_face` | **A close front portrait** of a young person, the head filling the frame from the top of the hair (tied in a topknot) to the chin, ears visible, both eyes and eyebrows clear, mouth open wide as if saying "aah" so the upper teeth and the tongue show. Plain dark background. |
-| `pic_house` | **A cut-away of a two-storey house**, the front wall removed like a doll's house, centred-left (about 15-75% across). Pitched roof with a chimney on the right of the roof. Upstairs: a **bedroom** on the left (a bed), a **window** in the middle wall, a **bathroom** on the right (a bathtub). Downstairs: a **living room** on the left (a sofa), the **stairs** rising in the middle, the front **door** at the bottom middle, a **kitchen** on the right (a stove and counter). A small **garden** with flowers and a tree outside on the right. |
-| `pic_kitchen` | **A kitchen from the front**: along the back wall a tall **fridge** on the far left, a **stove** with a pot, a **sink** under a small window. In the front half, a wooden **table** laid for one: a white **plate** in the middle, a **fork** to its left, a **knife** to its right, a **spoon** lying across the top of the plate, a **cup** further right; a **chair** at the table's left end. The cutlery large enough to see. |
-| `pic_clothes` | **Two people standing side by side**, full length, facing us, dressed for a cold evening. Left (about 30% across): a **hat**, a **scarf**, an open **jacket** over a **shirt**, a **belt**, long **trousers**, **shoes**. Right (about 68% across): **gloves** on hands held a little out, a knee-length **skirt**, long **socks** visible above the shoes. Plain dark background. |
-| `pic_town` | **A town street at dusk**, seen from a little above. Along the back, five buildings, each obvious **without any writing**: a **bank** (stone columns, a big gold coin emblem), a **hospital** (a red cross symbol), a **school** (a bell tower, a small playground), a **station** (a train at a platform under a canopy), a **shop** (an awning, goods in the window). On the left a **restaurant** (tables outside, steaming bowls); on the right a **park** (trees, a bench, a pond). In front, a road with a striped **crosswalk** in the middle, a **traffic light** on the left of it, a **bus stop** shelter with a waiting bus on the right. |
+| `pic_body` | **A plain anatomy chart on a flat ground** (no room, no scroll): one young man shown twice, standing, barefoot, short hair, in plain dark shorts, bare-chested: on the left from the **front** (centred about a third of the way across), on the right from the **back** (about two thirds across). Arms held a little away from the sides, fingers slightly spread, feet a little apart. Heads near the top, feet near the bottom; the figures fill the height. |
+| `pic_skeleton` | **The same chart, the skeleton**: one human skeleton on the same flat ground, front view, standing, centred, arms a little away from the sides, filling the height. Clear and friendly, not scary (no gore, no horror lighting); the skull, collarbones, breastbone, ribs, spine below the ribs, pelvis, thighbones, kneecaps and shinbones clearly drawn. |
+| `pic_face` | **A close front portrait** of a young person with short hair, so the forehead and both ears are clear; the head fills the frame from the top of the hair to the chin; both eyes and eyebrows clear; mouth open wide as if saying "aah" so the upper teeth and the tongue show. Flat ground. |
+| `pic_house` | **A cut-away of an ordinary two-storey house**, the front wall removed like a doll's house, centred-left (about 15-75% across). Pitched roof with a chimney on the right of the roof. Upstairs: a **bedroom** on the left (a bed), a **window** in the middle wall, a **bathroom** on the right (a bathtub). Downstairs: a **living room** on the left (a sofa), the **stairs** rising in the middle, the front **door** at the bottom middle, a **kitchen** on the right (a stove and counter). A small **garden** with flowers and a tree outside on the right. |
+| `pic_kitchen` | **A modern kitchen from the front, in daylight**: along the back wall a tall **fridge** on the far left, a **stove** with a pot, a **sink** under a small window. In the front half, a wooden **table** laid for one: a white **plate** in the middle, a **fork** to its left, a **knife** to its right, a **spoon** lying across the top of the plate, a **cup** further right; a **chair** at the table's left end. The cutlery large enough to see. |
+| `pic_clothes` | **Two people standing side by side** on a flat ground, full length, facing us, dressed for a cold day. Left (about 30% across): a **hat**, a **scarf**, an open **jacket** over a **shirt**, a **belt**, long **trousers**, **shoes**. Right (about 68% across): **gloves** on hands held a little out, a knee-length **skirt**, long **socks** visible above the shoes. |
+| `pic_town` | **A small-town street on a clear morning**, seen from a little above. Along the back, five buildings, each obvious **without any writing**: a **bank** (stone columns, a big gold coin emblem), a **hospital** (a red cross symbol), a **school** (a bell tower, a small playground), a **station** (a train at a platform under a canopy), a **shop** (an awning, goods in the window). On the left a **restaurant** (tables outside, steaming bowls); on the right a **park** (trees, a bench, a pond). In front, a road with a striped **crosswalk** in the middle, a **traffic light** on the left of it, a **bus stop** shelter with a waiting bus on the right. |
 | `pic_classroom` | **A classroom seen from the back**: on the far wall a large blank **blackboard**, a round wall **clock** up on the right, the **teacher** standing beside the board on the left, a tall **window** on the right wall. In front, a **student** sitting at a desk (right of centre), and an empty **desk** in the front left holding an open **book**, a **pen** and a **pencil** laid apart; a school **bag** on the floor at the far left. |
 | `pic_meal` | **A long table of food seen from above** at a slight angle, ten dishes in three loose rows with space between: top row a loaf of **bread**, a bowl of white **rice**, a whole cooked **fish** on a plate, a plate of sliced roast **meat**; middle row two boiled **eggs** in a dish, a red **apple**, a basket of green **vegetables**, a bowl of **soup**; bottom row a glass jug of **water** (left of centre) and a teapot with a cup of **tea** (right of centre). |
-| `pic_sky` | **One wide landscape whose sky changes from left to right**: on the left a bright **sun** and a white **cloud** over green hills with a **rainbow**; in the middle a dark storm cloud with falling **rain**, a bolt of **lightning**, and trees bent by the **wind** with leaves blowing; on the right a night sky with **stars** and a crescent **moon** over snowy pines, **snow** falling. Painterly, soft transitions; keep each part clear. |
+| `pic_sky` | **One wide landscape whose sky changes from left to right**: on the left a bright **sun** and a white **cloud** over green hills with a **rainbow**; in the middle a dark storm cloud with falling **rain**, a bolt of **lightning**, and trees bent by the **wind** with leaves blowing; on the right a night sky with **stars** and a crescent **moon** over snowy pines, **snow** falling. Soft transitions; keep each part clear. |
 
-### After painting: placing the pins
+### Step 1: a style test, and the owner's verdict (do this before the other nine)
 
-The pin positions are **best guesses for the compositions above**, in
-`sect_academy/packs/pictures/<id>.yaml` (`x`, `y` in percent of the picture from
-the top-left). Do not try to make the painting fit the pins exactly; paint the
-best picture, deliver it, and the **cloud session sets the pin coordinates by
-looking at the image**. To check them:
+The look above is untested on this model, and the owner judges pictures by eye
+("W" or "L"). Paint three things first, 3 variants each:
+
+1. `pic_body` on a **flat warm-sand ground** (add *on a flat warm sand ground, #e9d3b0*).
+2. `pic_body` on a **flat deep sage-green ground** (add *on a flat deep sage-green ground, #2a7468*).
+3. `pic_kitchen`.
+
+Show them the way the app frames them, by day and by night:
 
 ```bash
-python scripts/pin_preview.py body              # pin_preview_body.png: the painting, a 10% grid and the pins
+python scripts/art_frame_preview.py variants/body_sand_1.png variants/body_sage_1.png variants/kitchen_1.png --out style_test.png
+```
+
+and put `style_test.png` beside `sect_academy/static/art/pic_body.webp` (the old
+look) for the owner. Ask for two answers: **W or L on the look**, and **sand or
+sage** for the charts' ground. If the look is an L, stop: change nothing in the
+repo, and write down what the owner said was wrong so the cloud session can revise
+the opening line. If the model will not hold the look (pixels, outlines, lanterns
+creeping back), say so plainly and show the closest result rather than forcing it.
+
+### Step 2: the other pictures
+
+With a W, paint all ten in that look, the four charts on the chosen ground. Three
+variants each and a contact sheet (or `art_frame_preview.py` with every variant);
+the owner picks one per picture. Check each chosen picture against its row of the
+table: every named thing present, whole, apart from its neighbours, and where the
+row says it is (left/right, top/bottom). A picture missing a named thing is not
+delivered, however good it looks.
+
+### Delivering a repaint: into `next/`, never over the live picture
+
+A repaint changes where things are, and the pin positions in
+`sect_academy/packs/pictures/<id>.yaml` belong to the old painting. A new painting
+dropped straight over the old one would show every ring on the wrong spot. So:
+
+- Fit each chosen picture to 1200x900 with Pillow
+  (`ImageOps.fit(img, (1200, 900), Image.LANCZOS)`), save as WebP, quality about 82
+  (around 150-250 KB), as **`sect_academy/static/art/next/pic_<id>.webp`**. The app
+  does not serve that folder, so the lesson keeps its old picture and old pins.
+- Do **not** touch `sect_academy/static/art/pic_<id>.webp` or the pin files.
+- Keep the PNG originals in the work folder, not in the repo.
+- Commit to `claude/brave-volta-6tsola` as "Art: repaint candidate <ids>" and push.
+  Pictures can arrive a few at a time.
+
+The **cloud session** then, for each picture: looks at it, sets the pin
+coordinates against it, moves it from `next/` into place and commits the painting
+and its pins together, so the live lesson is right at every commit.
+
+### Placing the pins (the cloud session's step)
+
+The pin positions are in `sect_academy/packs/pictures/<id>.yaml` (`x`, `y` in
+percent of the picture from the top-left): the exact spot the ring sits on.
+
+```bash
+python scripts/pin_preview.py body              # pin_preview_body.png: the live painting, a 10% grid and the pins
+python scripts/pin_preview.py body --next       # the same against the repaint waiting in static/art/next/
 python scripts/pin_preview.py body --lang ja    # labelled with a course's words
 python scripts/pin_preview.py body --html pins.html   # drag the pins; copy the printed pins: block back
 python scripts/pin_preview.py --all             # every picture
 ```
 
 Pin ids never change (they are the keys of the learner's progress); only `x` and
-`y` move. Commit each delivered painting as "Art: picture <id>"; the lesson opens
-on the next start of the app.
+`y` move. A lesson whose `pic_<id>.webp` is missing is held back and shown as
+"Picture coming soon".
 
 ## Home pictures (optional)
 
@@ -156,9 +206,8 @@ phone not at all.
 
 ### What both need
 
-- **The house opening line does NOT apply here.** "detailed painterly pixel-art,
-  dusk, warm lamp light…" is for the lesson pictures. These two are not pixel art
-  and not dusk: use the prompts below as they are written. Z-Image-Turbo ignores a
+- **Use the prompts below as they are written**, not the lesson pictures' opening
+  line (the day still life is close to it; Neptune is not). Z-Image-Turbo ignores a
   negative prompt, so the "no text…" words stay in the prompt.
 - **The ground is one exact flat colour, edge to edge**, so the picture has no
   visible edge on the page: `#bd4b26` by day, `#050920` by night (both checked

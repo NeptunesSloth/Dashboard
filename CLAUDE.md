@@ -176,7 +176,10 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   serves exactly the `pic_*.webp` files that exist) and, optionally, the two Home paintings
   (`static/art/home_day.webp`, `home_night.webp`: exactly those names, served only while the file exists and
   listed as `home_art` in the overview, so dropping one in is the whole step; brief and prompts in
-  docs/ART_PIPELINE.md). Everything else is drawn inline by `art.js`.
+  docs/ART_PIPELINE.md). Everything else is drawn inline by `art.js`. The lesson paintings are being repainted in the
+  new look (the ten in the repo are from the game days: lanterns, scrolls, dusk): a repaint arrives in
+  `static/art/next/` (not served), and goes live in one commit with its pin positions, never over the old
+  picture on its own (`scripts/pin_preview.py --next`, `scripts/art_frame_preview.py`).
 - **Only known hostnames are answered** (`_allowed_hosts` in `app.py`); serving
   on a LAN name needs `SECT_ACADEMY_HOSTS`.
 - **Chinese, Japanese, Korean**: `rom` (romanisation) on items and dialogue
