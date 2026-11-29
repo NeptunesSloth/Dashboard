@@ -106,14 +106,18 @@ def main() -> int:
         pg.on("console", lambda m: errors.append(f"console: {m.text}") if m.type == "error" else None)
         pg.on("dialog", lambda d: d.accept())
 
-        # 1) found a sect, take a placement test, land on the sect
+        # 1) first run: pick what to study, take a placement test, land on the home page
         pg.goto(BASE + "/", wait_until="load", timeout=25000)
-        pg.wait_for_selector("#f-go, #sect-root", state="attached", timeout=10000)
+        pg.wait_for_selector("#f-go, .home", state="attached", timeout=10000)
+        assert pg.title() and "{{" not in pg.title(), f"the page has no proper title: {pg.title()!r}"
         if pg.query_selector("#f-go"):
-            pg.fill("#f-name", "Smoke Sect")
-            pg.click(".rite-step[data-step='1'] [data-next]")
-            pg.click(".tongue >> nth=0")          # takes up the first language (its whole track: one course)
-            pg.click(".rite-step[data-step='2'] [data-next]")
+            assert not pg.is_visible("#nav"), "the nav shows before anything is chosen"
+            pg.click("#f-go")                     # nothing chosen yet: it says so and stays
+            assert "at least one" in pg.inner_text("#f-err")
+            pg.click(".lang-tile >> nth=0")       # takes up the first language (its whole track: one course)
+            pg.wait_for_selector(".lang-panel .addon-pick", timeout=5000)
+            pg.click(".cert >> nth=0")            # and one certificate
+            assert pg.get_attribute(".lang-tile >> nth=0", "aria-pressed") == "true" and "Chosen:" in pg.inner_text("#f-picked")
             pg.click("#f-go")
             pg.wait_for_selector("[data-place]", timeout=10000)
             pg.click("[data-place]")
@@ -126,33 +130,15 @@ def main() -> int:
             pg.click("#pl-done")
             pg.wait_for_selector("#pl-skip", timeout=10000)
             pg.click("#pl-skip")
-        pg.wait_for_selector("#sect-root .hq .room", timeout=10000)
+        pg.wait_for_selector(".home .today", timeout=10000)
 
-        # 2) the colony: time passes, tabs render, orders work
-        hour = pg.inner_text(".status h1 small")
-        pg.click("[data-speed='3']")
-        pg.wait_for_timeout(4500)
-        assert pg.inner_text(".status h1 small") != hour, "the sect's clock did not advance"
-        for tab in ("work", "build", "research", "chronicle", "disciples"):
-            pg.click(f"[data-tab='{tab}']")
-            pg.wait_for_timeout(150)
-        pg.click("[data-tab='work']")
-        pg.click(".prio")
-        pg.click("[data-tab='disciples']")
-        pg.click(".pawn")
-        pg.wait_for_selector("#sheet .body", timeout=5000)
-        pg.keyboard.press("Escape")
-        # the grid: a standing room opens its sheet; an empty alcove offers the rooms not built yet, and building
-        # one there puts it on the map in that alcove
-        pg.click(".room[data-room='fields']")
-        pg.wait_for_selector("#sheet .body", timeout=5000)
-        pg.keyboard.press("Escape")
-        pg.click(".alcove[data-cell='1,1']")
-        pg.wait_for_selector("#sheet [data-new='storehouse']", timeout=5000)
-        pg.click("#sheet [data-new='storehouse']")
-        pg.wait_for_selector(".hq .room[data-room='storehouse']", timeout=5000)
-        assert not pg.query_selector(".alcove[data-cell='1,1']"), "the alcove a room was built in is still offered as empty"
-        pg.click("[data-speed='0']")
+        # 2) the home page: today's work, the courses, the streak; the nav names every section in plain words
+        nav = [t.strip() for t in pg.locator("#nav a .lbl").all_inner_texts()]
+        assert nav[:6] == ["Home", "Study", "Read", "Library", "Tests", "Progress"], nav
+        assert pg.query_selector(".course-row") and pg.query_selector(".facts"), "the home page lost its courses or its streak"
+        shown = pg.inner_text("body").lower()
+        for word in ("sect", "disciple", "cultivat", " qi", "realm", "elder"):
+            assert word not in shown, f"the old theme is still on the home page: {word!r}"
 
         # 3) a study session answers and gives feedback
         pg.goto(BASE + "/study", wait_until="load", timeout=25000)
@@ -178,14 +164,14 @@ def main() -> int:
         assert spoken, "the study session spoke nothing, though the language has a voice on the device"
 
         # 4) every other page renders
-        for path, sel in (("/library", ".course"), ("/trials", "h1"), ("/progress", ".stats")):
+        for path, sel in (("/library", ".course"), ("/tests", "[data-trial]"), ("/progress", ".stats")):
             pg.goto(BASE + path, wait_until="load", timeout=25000)
             pg.wait_for_selector(sel, timeout=10000)
             pg.wait_for_timeout(300)
             if path == "/progress":           # Settings names the voice each language is spoken with: the local one
                 voices = pg.inner_text("#voices-row")
                 assert "Local " in voices and "Remote" not in voices, f"Settings does not name the local voice: {voices}"
-            if path == "/trials" and pg.query_selector("[data-ldrill]"):       # a language drill: choose, start, answer one
+            if path == "/tests" and pg.query_selector("[data-ldrill]"):       # a language drill: choose, start, answer one
                 pg.click("[data-ldrill]")
                 pg.wait_for_selector("#d-go", timeout=10000)
                 pg.click("#d-go")
@@ -238,27 +224,29 @@ def main() -> int:
             where = ".lookup .lk-path" if lang in ("ko", "fr") else ".lookup"
             assert want in pg.inner_text(where), f"{name}: {tap} gave {pg.inner_text('.lookup')}"
 
-        # 6) the sect is optional: off in Settings gives a study-only home with no Sect tab; on again brings it back
+        # 6) settings: holiday mode freezes the streak and the home page says so; ending it brings today's work back
         pg.goto(BASE + "/progress", wait_until="load", timeout=25000)
-        pg.wait_for_selector("#set-sect", timeout=10000)
-        pg.uncheck("#set-sect")
-        pg.wait_for_selector("#set-sec:has-text('holiday')", timeout=10000)      # re-drawn for study only
-        assert not pg.query_selector("#set-tell"), "the storyteller is offered with the sect off"
+        pg.wait_for_selector("#set-hol", timeout=10000)
+        assert not pg.query_selector("#set-sect") and not pg.query_selector("#set-tell"), "a setting of the old game is still offered"
+        pg.click("#set-hol")
+        pg.wait_for_selector("#set-hol:has-text('End the holiday')", timeout=10000)
         pg.goto(BASE + "/", wait_until="load", timeout=25000)
-        pg.wait_for_selector(".studyhome .today", timeout=10000)
-        assert "Sect" not in pg.inner_text("#nav") and not pg.query_selector("#sect-root"), "the sect showed while off"
-        pg.goto(BASE + "/progress", wait_until="load", timeout=25000)
-        pg.wait_for_selector("#set-sect", timeout=10000)
-        pg.check("#set-sect")
-        pg.wait_for_selector("#set-tell", timeout=10000)
+        pg.wait_for_selector("[data-act='end-holiday']", timeout=10000)
+        pg.click("[data-act='end-holiday']")
+        pg.wait_for_selector(".home .today", timeout=10000)
+        assert not pg.query_selector("[data-act='end-holiday']"), "the holiday did not end"
+        # the page's old address still opens it
+        pg.goto(BASE + "/trials", wait_until="load", timeout=25000)
+        pg.wait_for_selector("[data-trial]", timeout=10000)
 
-        # 7) phone width, dark mode
-        m = b.new_context(viewport={"width": 390, "height": 800}, color_scheme="dark")
+        # 7) phone width, light mode (the default is dark)
+        m = b.new_context(viewport={"width": 390, "height": 800}, color_scheme="light")
         m.route("**/*", gate)
         mp = m.new_page()
         mp.on("pageerror", lambda e: errors.append(f"pageerror(mobile): {e}"))
         mp.goto(BASE + "/", wait_until="load", timeout=25000)
-        mp.wait_for_selector("#sect-root .hq", timeout=10000)
+        mp.wait_for_selector(".home .today", timeout=10000)
+        assert mp.is_visible("#nav a[href='/tests']"), "the phone nav is missing"
         b.close()
 
     assert not outside, f"the app tried to reach outside hosts: {outside[:5]}"
@@ -266,7 +254,7 @@ def main() -> int:
     assert not remote, f"the app spoke with a voice that is not on the device: {remote[:5]}"
     assert len({name for name, _ in spoken}) >= 2, f"expected speech in the course and in the reader: {spoken[:5]}"
     assert not errors, f"JS errors: {errors[:5]}"
-    print("smoke OK (offline: no request left the app, only local voices spoke; sect, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, trials, progress, sect off and on, phone)")
+    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, tests, drills, progress, settings and holiday mode, phone)")
     return 0
 
 
