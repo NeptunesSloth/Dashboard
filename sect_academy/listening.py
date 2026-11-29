@@ -29,7 +29,7 @@ from functools import lru_cache
 from . import packs, state
 
 GATE = 0.95                       # run time: the share of a conversation's words the learner must have met
-FLOOR = {"A1": 0.98, "A2": 0.95}  # authoring: the share the course must have taught by the unit's ``after``
+FLOOR = {"A1": 0.98, "A2": 0.95, "B1": 0.95, "B2": 0.95}  # authoring: the share the course must have taught by the unit's ``after``
 RATE = {"A1": 0.8, "A2": 0.9}     # the voice's rate on a first hearing (1.0 from B1, and once understood)
 PAUSE = {"A1": 700, "A2": 450}    # ms between turns
 NEW_PER_DAY = 2                   # new conversations a day (plus any "learn more")

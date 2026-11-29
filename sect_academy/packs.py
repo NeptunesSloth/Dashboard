@@ -28,14 +28,14 @@ Item types:
                     (static/art/pic_<picture>.webp) is missing is held back as "coming soon".
     listening       {id, type, title, scene, predict?, lines, questions}: a conversation that is heard before
                     it is read; only in a track's ``addon: listen`` pack, whose units carry ``after`` and
-                    ``level`` (A1, A2) and hold three conversations each.
+                    ``level`` (A1, A2, B1…) and hold three conversations each.
                     predict   {q, options [6], options_rom? (zh/ja/ko), heard [some of the options]}
-                    lines     4-12 of {who (A|B|C), name, l2, l1, rom (zh/ja/ko), l2_k?, say?}; ``say`` is what
+                    lines     4-14 of {who (A|B|C), name, l2, l1, rom (zh/ja/ko), l2_k?, say?}; ``say`` is what
                               the voice is given when it would misread ``l2`` (Japanese kana: the kanji spelling)
                     questions 6-8 of {stage (gist|detail), kind, q, lines [indexes], why} with
                               kind choose: options [3-4], answer;  tfn: answer (true|false|not said);
                               order: items [3-5, in the correct order]
-                    The known-word rule (98% of the running words taught by ``after`` at A1, 95% at A2) is
+                    The known-word rule (98% of the running words taught by ``after`` at A1, 95% from A2) is
                     checked by ``python -m sect_academy.packs`` with the lexicon (listening.py); the full
                     content check is ``python scripts/check_listening.py``.
 
@@ -308,8 +308,8 @@ def _validate_listening(it: dict, iid: str, kind, lang: str, addon: str, err) ->
     if not _s(it.get("title")) or not _s(it.get("scene")):
         err(f"item {iid}: needs title and scene")
     lines = it.get("lines")
-    if not isinstance(lines, list) or not 4 <= len(lines) <= 12 or not all(isinstance(ln, dict) for ln in lines):
-        err(f"item {iid}: needs 4-12 lines")
+    if not isinstance(lines, list) or not 4 <= len(lines) <= 14 or not all(isinstance(ln, dict) for ln in lines):
+        err(f"item {iid}: needs 4-14 lines")
         return
     who: dict = {}
     script = False
@@ -855,7 +855,7 @@ def main(argv: list[str]) -> int:
             bad += bool(cov)
             if not cov:
                 n = sum(1 for p in load_all().values() if p.get("addon") == "listen" for u in p["units"] for _ in u["items"])
-                print(f"ok   listening: {n} conversations keep the known-word rule (98% at A1, 95% at A2)")
+                print(f"ok   listening: {n} conversations keep the known-word rule (98% at A1, 95% from A2)")
     return 1 if bad else 0
 
 

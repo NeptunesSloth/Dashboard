@@ -9,13 +9,14 @@ whole content check (tests/test_listening.py runs it on every pack). Per convers
 (docs/research/notes/polyglot_methods_and_learner_differences.md, "The listen-first conversation, specified to build"):
 
 * **schema**: ids unique, ``after`` names a course unit, every line has who / name / l2 / l1 (and ``rom`` in
-  Chinese, Japanese, Korean), 6-8 questions with at least 2 gist and 3 detail, the answer among the options,
+  Chinese, Japanese, Korean), 6-8 questions with at least 2 gist and 3 detail (from B1: 10-14 lines, 7-8
+  questions, at least 4 on detail), the answer among the options,
   ``lines`` indexes in range, one "not said" per unit, the prediction's words heard or not as it claims;
 * **giveaways**: the title and the scene are read before the first listen, so they must not hold the answer
   to a gist question or the meaning of a word the prediction asks about (``giveaways``);
 * **names**: a name used in a question must be spoken in a line or shown in the scene, at every level;
 * **coverage**: the share of running words the course has taught by the unit's ``after`` (the level packs of
-  the track, taken in order): 98% at A1, 95% at A2, names exempt, inflected forms counted through the
+  the track, taken in order): 98% at A1, 95% from A2, names exempt, inflected forms counted through the
   repo's lexicon modules, a short list of function words known from the start (``Lang.ALWAYS``); at most one
   unknown word, and then a "What do you think ... means?" question that is about that word;
 * **romanisation** (zh / ja / ko): ``rom`` regenerated with the repo's tools the way tests/test_content_checks.py
@@ -47,7 +48,7 @@ from sect_academy import engine, listening, packs  # noqa: E402
 from sect_academy.listening import FLOOR, TFN, _bare, _item_texts, stages, taught_by  # noqa: E402
 
 PACKS = ROOT / "sect_academy" / "packs"
-LINES = {"A1": (4, 6), "A2": (8, 12)}
+LINES = {"A1": (4, 6), "A2": (8, 12), "B1": (10, 14), "B2": (10, 14)}
 _HAN = re.compile(r"[一-鿿々]")
 _EDGE = "、。？！…「」『』・〜 ?!.,"
 
@@ -587,6 +588,8 @@ def check_file(path: Path, verbose: bool = False) -> tuple[list[str], list[dict]
                 bad.append(f"{iid}: {len(qs)} questions, 6-8 wanted")
             if sum(q.get("stage") == "gist" for q in qs) < 2 or sum(q.get("stage") == "detail" for q in qs) < 3:
                 bad.append(f"{iid}: at least 2 gist and 3 detail questions")
+            if level not in ("A1", "A2") and (len(qs) < 7 or sum(q.get("stage") == "detail" for q in qs) < 4):
+                bad.append(f"{iid}: from B1, 7-8 questions with at least 4 on detail")
             if len({q.get("q") for q in qs}) != len(qs):
                 bad.append(f"{iid}: a question is asked twice")
             for n, q in enumerate(qs):
