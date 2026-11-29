@@ -1,7 +1,6 @@
-"""Sect Academy — the whole server.
+"""The whole server.
 
-One FastAPI app: the study API, the sect (colony sim) API and the static app
-shell. Nothing here talks to the network, and no page loads anything from
+One FastAPI app: the study API, the reader API and the static app shell. Nothing here talks to the network, and no page loads anything from
 another origin, so it runs fully offline:
 
     python -m sect_academy            # http://127.0.0.1:8200
@@ -19,13 +18,13 @@ import time
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
-from fastapi.responses import FileResponse, JSONResponse
-from pydantic import BaseModel, Field
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from pydantic import BaseModel
 
-from . import colony, dao, drills, engine, hand, packs, reader, state
+from . import drills, engine, hand, packs, reader, state, streak
 
 STATIC = Path(__file__).parent / "static"
-app = FastAPI(title="Sect Academy", docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title=engine.APP_NAME, docs_url=None, redoc_url=None, openapi_url=None)
 
 
 def guard(x_academy_token: str = Header(default="")) -> None:
@@ -83,20 +82,18 @@ def _file(name: str, media: str | None = None) -> FileResponse:
 @app.get("/study")
 @app.get("/read")
 @app.get("/library")
-@app.get("/trials")
+@app.get("/tests")
+@app.get("/trials")          # the page's earlier address: old bookmarks still open it
 @app.get("/progress")
 def page():
-    return _file("index.html")
+    # The one page. Its title carries the app's name, which lives in one place (engine.APP_NAME).
+    html = (STATIC / "index.html").read_text(encoding="utf-8").replace("{{APP}}", engine.APP_NAME)
+    return HTMLResponse(html, headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/academy.js")
 def js():
     return _file("academy.js", "text/javascript")
-
-
-@app.get("/sect.js")
-def sect_js():
-    return _file("sect.js", "text/javascript")
 
 
 @app.get("/reader.js")
@@ -148,7 +145,14 @@ def sw():
 
 @app.get("/manifest.webmanifest")
 def manifest():
-    return _file("manifest.webmanifest", "application/manifest+json")
+    # Built here so the app's name lives in one place (engine.APP_NAME).
+    return JSONResponse({
+        "name": engine.APP_NAME, "short_name": engine.APP_NAME,
+        "description": "Daily study of languages and IT certificates, fully offline.",
+        "start_url": "/", "scope": "/", "display": "standalone", "orientation": "any",
+        "background_color": "#16181c", "theme_color": "#16181c",
+        "icons": [{"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}],
+    }, media_type="application/manifest+json", headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/icon.svg")
@@ -156,7 +160,8 @@ def icon():
     return _file("icon.svg", "image/svg+xml")
 
 
-ART = {f.name for f in (STATIC / "art").glob("*.webp")}
+# The pictures of the picture lessons (pic_<id>.webp). Nothing else is painted.
+ART = {f.name for f in (STATIC / "art").glob("pic_*.webp")}
 
 
 @app.get("/art/{name}")
@@ -175,11 +180,7 @@ def healthz():
 # models
 # ---------------------------------------------------------------------------
 class SetupIn(BaseModel):
-    name: str = ""
-    master: str = ""
     courses: list[str] = []
-    storyteller: str = "balanced"
-    study_only: bool = False      # skip the sect: study only (it can be founded later in Settings)
 
 
 class EnrollIn(BaseModel):
@@ -254,35 +255,6 @@ class IdIn(BaseModel):
     answers: list[str | list[str] | None] = []
 
 
-class SectIn(BaseModel):
-    hours: int = 0
-    pawn: str = ""
-    job: str = ""
-    level: int = 0
-    room: str = ""
-    index: int = 0
-    tech: str = ""
-    option: str = ""
-    storyteller: str = ""
-    sect: str = ""
-    manual: str = ""
-    place: str = ""
-    artifact: str = ""
-    other: str = ""
-    precept: str = ""
-    path: str = ""
-    recipe: str = ""
-    colour: str = ""
-    pawns: list[str] = []
-    stance: str = ""
-    node: str = ""
-    name: str = ""
-    count: int = 0
-    motto: str = ""
-    on: bool = False
-    cell: list[int] = Field(default_factory=list, max_length=2)
-
-
 def _clip(a):
     if isinstance(a, list):
         return [str(x)[:400] for x in a[:12]]
@@ -301,37 +273,22 @@ def overview(tz: int | None = Query(default=None)):
 
 @app.post("/api/setup", dependencies=API)
 def setup(body: SetupIn):
-    for c in body.courses:
-        engine.enroll(c, True)
-    with state.LOCK:
-        st = state.get()
-        if body.study_only:
-            # Nothing is founded: the names are kept for the day the sect is turned on.
-            st["settings"]["sect_name"] = body.name.strip()[:40] or st["settings"].get("sect_name") or "Nameless Sect"
-            st["settings"]["sect_master"] = body.master.strip()[:30]
-            colony.set_enabled(st, False, time.time())
-        else:
-            colony.setup(st, body.name, body.master, time.time())
-            st["settings"]["sect_enabled"] = True
-        if body.storyteller in colony.STORYTELLERS:
-            colony.set_storyteller(st, body.storyteller, time.time())
-        state.save()
+    """First run: enrol in what was picked. (Older pages also sent names and options; they are ignored.)"""
+    for c in body.courses[:60]:
+        engine.enroll(c[:64], True)
     return engine.overview()
 
 
-class SectModeIn(BaseModel):
-    on: bool
-    name: str = ""
-    master: str = ""
+class HolidayIn(BaseModel):
+    on: bool = False
 
 
-@app.post("/api/sect-mode", dependencies=API)
-def sect_mode(body: SectModeIn):
-    """The sect is optional. Off pauses it (nothing is deleted); on founds it if it never was, and its clock
-    restarts from now (no catch-up for the time it was off)."""
+@app.post("/api/holiday", dependencies=API)
+def holiday(body: HolidayIn):
+    """Holiday mode: the study streak is frozen until the learner returns (studying ends it)."""
     with state.LOCK:
         st = state.get()
-        res = colony.set_enabled(st, body.on, time.time(), body.name.strip()[:40], body.master.strip()[:30])
+        res = streak.set_holiday(st, body.on, time.time())
         state.save()
     return res
 
@@ -523,14 +480,14 @@ async def import_(request: Request):
     if len(raw) > state.MAX_IMPORT_BYTES:
         raise HTTPException(413, "backup file is too large")
     if "application/json" not in request.headers.get("content-type", ""):
-        raise HTTPException(400, "not a Sect Academy backup")     # a plain form post from another page lands here
+        raise HTTPException(400, "not a backup of this app")     # a plain form post from another page lands here
     try:
         body = json.loads(raw)
     except Exception:
-        raise HTTPException(400, "not a Sect Academy backup") from None
+        raise HTTPException(400, "not a backup of this app") from None
     # The blob is coerced to safe shapes and test-driven before it replaces anything.
     if not state.import_(body, probe=engine.overview):
-        raise HTTPException(400, "not a Sect Academy backup")
+        raise HTTPException(400, "not a backup of this app")
     return {"ok": True}
 
 
@@ -675,120 +632,6 @@ def book_delete(bid: str):
     if not res["ok"]:
         raise HTTPException(404, res["error"])
     return res
-
-
-# ---------------------------------------------------------------------------
-# the sect
-# ---------------------------------------------------------------------------
-_tick = {"t": 0.0, "credit": float(colony.MAX_TICK), "saved": 0.0}
-
-
-@app.post("/api/sect/{action}", dependencies=API)
-def sect(action: str, body: SectIn):
-    now = time.time()
-    with state.LOCK:
-        st = state.get()
-        # Study only: the sect is paused and takes no orders. Seclusion (holiday mode) is the study streak's own.
-        if not colony.enabled(st) and action != "seclusion":
-            raise HTTPException(409, "The sect is paused. Turn it on in Progress, Settings.")
-        if action == "tick":
-            # The page asks for hours as real time passes; never run faster than 3 sim hours a second,
-            # however many tabs are asking. Zero hours is a heartbeat: "I am here, and paused".
-            _tick["credit"] = min(float(colony.MAX_TICK), _tick["credit"] + max(0.0, now - _tick["t"]) * 3.0)
-            _tick["t"] = now
-            grant = max(0, min(int(body.hours), int(_tick["credit"])))
-            _tick["credit"] -= grant
-            res = colony.advance(st, grant, now)
-        elif action == "priority":
-            res = colony.set_priority(st, body.pawn, body.job, body.level, now)
-        elif action == "build":
-            res = colony.queue_build(st, body.room, now, body.cell if body.cell else None)
-        elif action == "widen":
-            res = colony.widen(st, body.room, now, body.cell if body.cell else None)
-        elif action == "move-room":
-            res = colony.move_room(st, body.room, body.cell, now)
-        elif action == "cancel-build":
-            res = colony.cancel_build(st, body.index, now)
-        elif action == "blueprint":
-            res = colony.use_blueprint(st, body.index, now)
-        elif action == "post":
-            res = colony.set_post(st, body.pawn, body.room, now)
-        elif action == "inspect":
-            res = colony.inspect_tray(st, body.room, now)
-        elif action == "rush":
-            res = colony.rush(st, body.room, now)
-        elif action == "rush-build":
-            res = colony.rush(st, "", now, max(0, int(body.index)))
-        elif action == "research":
-            res = colony.set_research(st, body.tech, now)
-        elif action == "resolve":
-            res = colony.resolve(st, body.option, now)
-        elif action == "pill":
-            res = colony.use_pill(st, body.pawn, now)
-        elif action == "banish":
-            res = colony.banish(st, body.pawn, now)
-        elif action == "attempt":
-            res = colony.attempt(st, body.pawn, now)
-        elif action == "gift":
-            res = colony.gift(st, body.sect, now)
-        elif action == "burn":
-            res = colony.burn_manual(st, body.manual, now)
-        elif action == "apprentice":
-            res = dao.apprentice(st, body.pawn, body.other, now)
-        elif action == "companion":
-            res = dao.companion(st, body.pawn, body.other, now)
-        elif action == "face-demon":
-            res = dao.face_demon(st, body.pawn, now)
-        elif action == "precept":
-            res = dao.set_precept(st, body.precept, body.on, now)
-        elif action == "path":
-            res = dao.set_path(st, body.pawn, body.path, now)
-        elif action == "retreat":
-            res = dao.retreat(st, body.pawn, now)
-        elif action == "recipe":
-            res = dao.set_recipe(st, body.recipe, now)
-        elif action == "marrow":
-            res = dao.take_marrow(st, body.pawn, now)
-        elif action == "ally":
-            res = dao.ally(st, body.sect, now)
-        elif action == "branch":
-            res = dao.found_branch(st, body.pawn, now)
-        elif action == "style":
-            res = dao.set_style(st, body.colour, body.motto[:80], now)
-        elif action == "forge":
-            res = colony.forge(st, now)
-        elif action == "equip":
-            res = colony.equip(st, body.pawn, body.artifact, now)
-        elif action == "direct":
-            res = colony.set_direct(st, body.pawn, body.on, now)
-        elif action == "deliver":
-            res = colony.deliver(st, now)
-        elif action == "expedition":
-            res = colony.expedition(st, body.place, now, [str(x)[:16] for x in body.pawns[:3]], body.stance)
-        elif action == "meridian":
-            res = dao.road.open_node(st, body.pawn, body.node, now)
-        elif action == "standing":
-            res = dao.road.set_standing(st, body.count, body.on, now)
-        elif action == "preset-save":
-            res = dao.road.preset_save(st, body.name, now)
-        elif action == "preset-apply":
-            res = dao.road.preset_apply(st, body.name, now)
-        elif action == "scene-seen":
-            res = colony.scene_seen(st, body.index, now)
-        elif action == "guide-skip":
-            res = colony.skip_guide(st, now)
-        elif action == "storyteller":
-            res = colony.set_storyteller(st, body.storyteller, now)
-        elif action == "seclusion":
-            res = colony.set_seclusion(st, body.on, now)
-        else:
-            raise HTTPException(404, "unknown action")
-        view = colony.view(st, now)
-        # Ticks arrive every second or so; writing the whole file each time would wear the disk for nothing.
-        if action != "tick" or now - _tick["saved"] >= 5.0:
-            _tick["saved"] = now
-            state.save()
-    return JSONResponse({**res, "sect": view})
 
 
 def main() -> None:

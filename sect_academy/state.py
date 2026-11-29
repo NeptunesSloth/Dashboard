@@ -1,6 +1,6 @@
-"""Academy persistence: one JSON file, always on.
+"""Persistence: one JSON file, always on.
 
-Study progress and the sect must survive a restart on a bare install, so the
+Study progress must survive a restart on a bare install, so the
 app always writes one small JSON file:
 
     SECT_ACADEMY_FILE   explicit path; ``:memory:`` disables disk (tests)
@@ -29,6 +29,8 @@ import threading
 import time
 from pathlib import Path
 
+from . import streak
+
 log = logging.getLogger("sect_academy")
 
 LOCK = threading.RLock()
@@ -53,9 +55,6 @@ def blank_settings() -> dict:
         "tz_offset_min": 0,       # learner's UTC offset (minutes east), set by the UI
         "audio": True,
         "handwriting": True,      # glyph items also asked written (hand.py); off for people who only type
-        "sect_enabled": True,     # the sect sim is optional: False = study only (the sect is paused, nothing deleted)
-        "sect_name": "",          # the name kept for the sect when founding was skipped (study only)
-        "sect_master": "",
     }
 
 
@@ -67,15 +66,15 @@ def blank() -> dict:
         "cards": {},                  # item_id -> fsrs card (+ "seen")
         "days": {},                   # YYYY-MM-DD -> activity counters
         "extra_new": {},              # YYYY-MM-DD -> {course: extra new items granted today}
-        "trials": [],                 # finished trial summaries (bounded)
-        "open_trials": {},            # trial_id -> in-flight trial (with answer key)
+        "trials": [],                 # finished test summaries (bounded; the key keeps its older name)
+        "open_trials": {},            # test id -> in-flight test (with answer key)
         "sessions": {},               # session_id -> issued items + what was answered (bounded)
         "open_placements": {},        # placement_id -> in-flight placement test
         "placements": {},             # course -> last placement result
         "mistakes": {},               # item_id -> {n, ts, given}: what you got wrong and still owe
         "talk_open": [],              # conversation units opened early ("start anyway")
         "drills": {},                 # kind -> {best, runs}
-        "colony": {},                 # the sect (see colony.py)
+        "streak": streak.blank(),     # the study streak, rest days, holiday mode (streak.py)
         "dict_user": {},              # word -> your own dictionary meaning (reader.py)
         "words": {},                  # word -> {l1, form, ctx, ts}: saved to learn ("My words")
         "book_pos": {},               # book id -> reading position (character offset); the books sit beside this file
@@ -115,9 +114,6 @@ def clean_settings(raw) -> dict:
     s["tz_offset_min"] = _int(raw.get("tz_offset_min"), 0, -840, 840)
     s["audio"] = raw.get("audio") if isinstance(raw.get("audio"), bool) else True
     s["handwriting"] = raw.get("handwriting") if isinstance(raw.get("handwriting"), bool) else True
-    s["sect_enabled"] = raw.get("sect_enabled") if isinstance(raw.get("sect_enabled"), bool) else True
-    s["sect_name"] = _str(raw.get("sect_name"), "", 40).strip()
-    s["sect_master"] = _str(raw.get("sect_master"), "", 30).strip()
     return s
 
 
@@ -187,8 +183,12 @@ def _clean_extra(raw) -> dict:
 
 
 def sanitize(data: dict) -> dict:
-    """A well-formed state built from an untrusted blob (unknown keys dropped)."""
-    from . import colony, reader     # local import: colony imports nothing from state
+    """A well-formed state built from an untrusted blob (unknown keys dropped).
+
+    A save from the app's earlier life carried a game beside the study data (``colony`` and three
+    ``sect_*`` settings). Those are dropped here like any unknown key; the one thing kept from that
+    block is the study streak, which used to be stored inside it."""
+    from . import reader     # local import: reader imports state
     st = blank()
     st["created"] = float(_num(data.get("created"), st["created"], 0.0))
     st["settings"] = clean_settings(data.get("settings"))
@@ -196,8 +196,8 @@ def sanitize(data: dict) -> dict:
     st["days"] = _clean_days(data.get("days"))
     st["extra_new"] = _clean_extra(data.get("extra_new"))
     st["trials"] = _clean_trials(data.get("trials"))
-    # In-flight trials/sessions are not worth carrying across a restore.
-    st["colony"] = colony.sanitize(data.get("colony"), time.time())
+    # In-flight tests/sessions are not worth carrying across a restore.
+    st["streak"] = streak.sanitize(data.get("streak"), legacy=data.get("colony"))
     to = data.get("talk_open")
     st["talk_open"] = list(dict.fromkeys(_str(u, "", 96) for u in to if isinstance(u, str) and u))[-200:] if isinstance(to, list) else []
     ms = data.get("mistakes")
@@ -281,7 +281,7 @@ def get() -> dict:
                 st, bak_problem = _read(bak)
                 last_error = (f"Your saved progress file was damaged ({problem}) and was kept at {aside.name}. "
                               + ("Yesterday's backup was restored." if st is not None
-                                 else "No usable backup was found, so a new sect was started."))
+                                 else "No usable backup was found, so you are starting afresh."))
                 log.error("academy: %s %s", last_error, bak_problem)
         _state, _path_loaded = st or blank(), p
         return _state

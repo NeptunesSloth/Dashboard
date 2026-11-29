@@ -9,8 +9,8 @@
   entries you add) and ``words`` ({lang: {word: {l1, form, ctx, ts}}}, words
   saved to learn). Each language's saved words form a personal course,
   "My words (Spanish)" (``my-es``), which ``packs`` serves next to the YAML
-  courses — so FSRS schedules it, the engine grades it server-side, and it pays
-  qi and insight like any other study. An item's id comes from the word itself
+  courses — so FSRS schedules it and the engine grades it server-side,
+  like any other study. An item's id comes from the word itself
   (``my_item_id``), so its progress survives deleting and saving it again.
 * **Books** can be megabytes, so their text never goes into the JSON state file:
   each book is two files in ``<state file>.books/`` (``<id>.txt`` and a small
