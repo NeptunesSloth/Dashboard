@@ -54,6 +54,8 @@ units:
       - {id: zh2-01-fenzhong, type: vocab, l2: "分钟", rom: "fēnzhōng", l1: "minute (a length of time)", ex: "我走了十分钟。", ex_rom: "Wǒ zǒu le shí fēnzhōng.", ex_l1: "I walked for ten minutes.", note: "No measure word: 十分钟. On the clock it is just 分: 三点十分."}
       - {id: zh2-01-yihuir, type: vocab, l2: "一会儿", rom: "yíhuìr", l1: "a little while, a moment", alt: ["yìhuǐr", "一会", "yíhuì"], ex: "他睡了一会儿。", ex_rom: "Tā shuì le yíhuìr.", ex_l1: "He slept for a little while."}
       - {id: zh2-01-gangcai, type: vocab, l2: "刚才", rom: "gāngcái", l1: "just now (a moment ago)", ex: "刚才王老师来了。", ex_rom: "Gāngcái Wáng lǎoshī lái le.", ex_l1: "Teacher Wang came by just now."}
+      - {id: zh2-01-a, type: vocab, l2: "啊", rom: "a", l1: "(particle) adds warmth or feeling to what you say", ex: "好啊！", ex_rom: "Hǎo a!", ex_l1: "Sure! / Great!", note: "Neutral tone. 好啊 is a keen yes; 是啊 = yes, indeed."}
+      - {id: zh2-01-duochangshijian, type: vocab, l2: "多长时间", rom: "duō cháng shíjiān", l1: "how long (how much time)", ex: "你学汉语多长时间了？", ex_rom: "Nǐ xué Hànyǔ duō cháng shíjiān le?", ex_l1: "How long have you been learning Chinese?", note: "长 (cháng) = long."}
       - {id: zh2-01-yiqian, type: vocab, l2: "以前", rom: "yǐqián", l1: "before; in the past", ex: "我以前不喝咖啡。", ex_rom: "Wǒ yǐqián bù hē kāfēi.", ex_l1: "I didn't use to drink coffee.", note: "After an event it means 'before': 上班以前 = before work."}
       - {id: zh2-01-yihou, type: vocab, l2: "以后", rom: "yǐhòu", l1: "after; in the future", ex: "下班以后我回家。", ex_rom: "Xiàbān yǐhòu wǒ huí jiā.", ex_l1: "After work I go home.", note: "It follows the event: 下班以后, not 以后下班."}
       - {id: zh2-01-ranhou, type: vocab, l2: "然后", rom: "ránhòu", l1: "then, after that", ex: "我先吃饭，然后看电影。", ex_rom: "Wǒ xiān chī fàn, ránhòu kàn diànyǐng.", ex_l1: "First I'll eat, then I'll watch a film."}
@@ -124,7 +126,7 @@ units:
       - {id: zh2-02-g-fang, type: glyph, l2: "方", rom: "fāng", l1: "square; direction, place"}
       - {id: zh2-02-lvyou, type: vocab, l2: "旅游", rom: "lǚyóu", l1: "to travel (for pleasure); tourism", ex: "我很喜欢旅游。", ex_rom: "Wǒ hěn xǐhuan lǚyóu.", ex_l1: "I love travelling."}
       - {id: zh2-02-feiji, type: vocab, l2: "飞机", rom: "fēijī", l1: "plane, aeroplane", ex: "我们坐飞机去上海。", ex_rom: "Wǒmen zuò fēijī qù Shànghǎi.", ex_l1: "We're flying to Shanghai.", note: "'Flying machine'. You 坐 a plane, like a train."}
-      - {id: zh2-02-jichang, type: vocab, l2: "机场", rom: "jīchǎng", l1: "airport", ex: "机场离这儿很远。", ex_rom: "Jīchǎng lí zhèr hěn yuǎn.", ex_l1: "The airport is a long way from here."}
+      - {id: zh2-02-jichang, type: vocab, l2: "机场", rom: "jīchǎng", l1: "airport", ex: "机场很远。", ex_rom: "Jīchǎng hěn yuǎn.", ex_l1: "The airport is a long way away."}
       - {id: zh2-02-huzhao, type: vocab, l2: "护照", rom: "hùzhào", l1: "passport", ex: "我的护照在哪儿？", ex_rom: "Wǒ de hùzhào zài nǎr?", ex_l1: "Where's my passport?"}
       - {id: zh2-02-difang, type: vocab, l2: "地方", rom: "dìfang", l1: "place", ex: "这个地方很漂亮。", ex_rom: "Zhège dìfang hěn piàoliang.", ex_l1: "This place is beautiful.", note: "The second syllable is neutral."}
       - {id: zh2-02-chengshi, type: vocab, l2: "城市", rom: "chéngshì", l1: "city", ex: "上海是一个很大的城市。", ex_rom: "Shànghǎi shì yí ge hěn dà de chéngshì.", ex_l1: "Shanghai is a very big city."}
@@ -158,7 +160,7 @@ units:
         lines:
           - {who: A, l2: "你去过中国吗？", rom: "Nǐ qù guo Zhōngguó ma?", l1: "Have you ever been to China?"}
           - {who: B, l2: "去过，我去过两次。", rom: "Qù guo, wǒ qù guo liǎng cì.", l1: "Yes, I've been twice.", alt: ["去过，去过两次。", "Qù guo, qù guo liǎng cì.", "我去过两次。", "Wǒ qù guo liǎng cì.", "去过两次。", "Qù guo liǎng cì."]}
-          - {who: A, l2: "你去过哪些城市？", rom: "Nǐ qù guo nǎxiē chéngshì?", l1: "Which cities have you been to?"}
+          - {who: A, l2: "你去过哪儿？", rom: "Nǐ qù guo nǎr?", l1: "Where have you been?"}
           - {who: B, l2: "我去过北京和上海。", rom: "Wǒ qù guo Běijīng hé Shànghǎi.", l1: "I've been to Beijing and Shanghai.", alt: ["北京和上海。", "Běijīng hé Shànghǎi.", "去过北京和上海。", "Qù guo Běijīng hé Shànghǎi."]}
           - {who: A, l2: "你去过长城吗？", rom: "Nǐ qù guo Chángchéng ma?", l1: "Have you been to the Great Wall?"}
           - {who: B, l2: "还没去过。我明年想去。", rom: "Hái méi qù guo. Wǒ míngnián xiǎng qù.", l1: "Not yet. I'd like to go next year.", alt: ["没去过。我明年想去。", "Méi qù guo. Wǒ míngnián xiǎng qù.", "还没有。我明年想去。", "Hái méiyǒu. Wǒ míngnián xiǎng qù.", "我还没去过。我明年想去。", "Wǒ hái méi qù guo. Wǒ míngnián xiǎng qù."]}
@@ -205,7 +207,7 @@ units:
       - {id: zh2-03-zhengzai, type: vocab, l2: "正在", rom: "zhèngzài", l1: "(right) in the middle of doing", ex: "我正在吃饭。", ex_rom: "Wǒ zhèngzài chī fàn.", ex_l1: "I'm in the middle of eating."}
       - {id: zh2-03-zuofan, type: vocab, l2: "做饭", rom: "zuò fàn", l1: "to cook (a meal)", ex: "爸爸在做饭。", ex_rom: "Bàba zài zuò fàn.", ex_l1: "Dad is cooking."}
       - {id: zh2-03-dianshi, type: vocab, l2: "电视", rom: "diànshì", l1: "television", ex: "我晚上看电视。", ex_rom: "Wǒ wǎnshang kàn diànshì.", ex_l1: "I watch TV in the evening."}
-      - {id: zh2-03-diannao, type: vocab, l2: "电脑", rom: "diànnǎo", l1: "computer", ex: "我的电脑很旧。", ex_rom: "Wǒ de diànnǎo hěn jiù.", ex_l1: "My computer is very old.", note: "'Electric brain'."}
+      - {id: zh2-03-diannao, type: vocab, l2: "电脑", rom: "diànnǎo", l1: "computer", ex: "我的电脑很贵。", ex_rom: "Wǒ de diànnǎo hěn guì.", ex_l1: "My computer is expensive.", note: "'Electric brain'."}
       - {id: zh2-03-shouji, type: vocab, l2: "手机", rom: "shǒujī", l1: "mobile phone", ex: "我的手机在哪儿？", ex_rom: "Wǒ de shǒujī zài nǎr?", ex_l1: "Where's my phone?", note: "'Hand machine'."}
       - {id: zh2-03-shangwang, type: vocab, l2: "上网", rom: "shàngwǎng", l1: "to go online", ex: "他每天晚上上网。", ex_rom: "Tā měi tiān wǎnshang shàngwǎng.", ex_l1: "He goes online every evening.", note: "网 = net."}
       - {id: zh2-03-youxi, type: vocab, l2: "游戏", rom: "yóuxì", l1: "game", ex: "孩子们在玩游戏。", ex_rom: "Háizimen zài wán yóuxì.", ex_l1: "The children are playing games.", note: "玩游戏 = to play games, usually on a screen."}
@@ -290,10 +292,11 @@ units:
       - {id: zh2-04-dai, type: vocab, l2: "戴", rom: "dài", l1: "to wear (glasses, a hat, a watch)", ex: "我爸爸戴眼镜。", ex_rom: "Wǒ bàba dài yǎnjìng.", ex_l1: "My dad wears glasses.", note: "Not 穿: 戴 is for things you put on, not into."}
       - {id: zh2-04-yanjing, type: vocab, l2: "眼镜", rom: "yǎnjìng", l1: "glasses, spectacles", ex: "我的眼镜在哪儿？", ex_rom: "Wǒ de yǎnjìng zài nǎr?", ex_l1: "Where are my glasses?", note: "镜 = mirror, lens. Eyes are 眼睛 (yǎnjing), with a neutral second syllable."}
       - {id: zh2-04-shoubiao, type: vocab, l2: "手表", rom: "shǒubiǎo", l1: "wristwatch", ex: "这块手表很贵。", ex_rom: "Zhè kuài shǒubiǎo hěn guì.", ex_l1: "This watch is very expensive.", note: "Counted with 块: 一块手表."}
-      - {id: zh2-04-maoyi, type: vocab, l2: "毛衣", rom: "máoyī", l1: "sweater, jumper", ex: "冬天我穿毛衣。", ex_rom: "Dōngtiān wǒ chuān máoyī.", ex_l1: "I wear a sweater in winter.", note: "毛 = wool, fur."}
+      - {id: zh2-04-maoyi, type: vocab, l2: "毛衣", rom: "máoyī", l1: "sweater, jumper", ex: "天气冷，我穿毛衣。", ex_rom: "Tiānqì lěng, wǒ chuān máoyī.", ex_l1: "When it's cold I wear a sweater.", note: "毛 = wool, fur."}
       - {id: zh2-04-dayi, type: vocab, l2: "大衣", rom: "dàyī", l1: "overcoat", ex: "这件大衣是黑色的。", ex_rom: "Zhè jiàn dàyī shì hēisè de.", ex_l1: "This overcoat is black."}
       - {id: zh2-04-deng, type: vocab, l2: "灯", rom: "dēng", l1: "light, lamp", ex: "房间的灯还开着。", ex_rom: "Fángjiān de dēng hái kāi zhe.", ex_l1: "The light in the room is still on.", note: "The fire part 火 on the left."}
-      - {id: zh2-04-kongtiao, type: vocab, l2: "空调", rom: "kōngtiáo", l1: "air conditioning", ex: "空调开着，很凉快。", ex_rom: "Kōngtiáo kāi zhe, hěn liángkuai.", ex_l1: "The air conditioning is on; it's nice and cool."}
+      - {id: zh2-04-kongtiao, type: vocab, l2: "空调", rom: "kōngtiáo", l1: "air conditioning", ex: "空调开着，不热。", ex_rom: "Kōngtiáo kāi zhe, bú rè.", ex_l1: "The air conditioning is on; it isn't hot."}
+      - {id: zh2-04-jiu, type: vocab, l2: "就", rom: "jiù", l1: "exactly, precisely; then, right away (adverb before the verb)", ex: "那就是她！", ex_rom: "Nà jiù shì tā!", ex_l1: "That's her!", note: "就是 = is precisely. With a time or an amount it means 'as soon as, as little as': 十分钟就到, there in just ten minutes."}
       - {id: zh2-04-haokan, type: vocab, l2: "好看", rom: "hǎokàn", l1: "good-looking, nice (to look at)", ex: "这件毛衣很好看。", ex_rom: "Zhè jiàn máoyī hěn hǎokàn.", ex_l1: "This sweater looks nice.", note: "好 + verb again, like 好吃 and 好玩."}
       - {id: zh2-04-heshi, type: vocab, l2: "合适", rom: "héshì", l1: "suitable; to fit well", ex: "这件衣服很合适。", ex_rom: "Zhè jiàn yīfu hěn héshì.", ex_l1: "This piece of clothing fits well."}
       - {id: zh2-04-denghaikaizhe, type: phrase, l2: "灯还开着。", rom: "Dēng hái kāi zhe.", l1: "The light is still on.", alt: ["灯还开着呢。", "Dēng hái kāi zhe ne."]}
@@ -302,7 +305,7 @@ units:
       - {id: zh2-04-c1, type: cloze, text: "他穿___一件黑大衣。", answer: "着", alt: ["zhe"], l1: "He is wearing a black overcoat.", note: "Verb + 着: the state lasts."}
       - {id: zh2-04-c2, type: cloze, text: "我爸爸___着眼镜。", answer: "戴", alt: ["dài"], l1: "My dad is wearing glasses.", note: "Glasses are 戴, not 穿."}
       - {id: zh2-04-c3, type: cloze, text: "天气很冷，你___毛衣吧。", answer: "穿", alt: ["chuān", "穿上", "chuānshang", "chuānshàng"], l1: "It's cold, so put on a sweater."}
-      - {id: zh2-04-c4, type: cloze, text: "空调___着，房间里很冷。", answer: "开", alt: ["kāi"], l1: "The air conditioning is on, so it's cold in the room."}
+      - {id: zh2-04-c4, type: cloze, text: "空调___着，房间很冷。", answer: "开", alt: ["kāi"], l1: "The air conditioning is on, so it's cold in the room."}
       - {id: zh2-04-c5, type: cloze, text: "请___灯，我要睡觉了。", answer: "关", alt: ["guān", "关上", "guānshang", "guānshàng", "关掉", "guāndiào"], l1: "Please turn off the light; I'm going to sleep."}
       - {id: zh2-04-c6, type: cloze, text: "这件毛衣很___，我买了。", answer: "好看", alt: ["hǎokàn", "漂亮", "piàoliang"], l1: "This sweater looks nice, so I bought it."}
       - {id: zh2-04-c7, type: cloze, text: "这件大衣很___，不大也不小。", answer: "合适", alt: ["héshì"], l1: "This overcoat fits well: neither too big nor too small."}
@@ -353,7 +356,7 @@ units:
       - {id: zh2-05-g-zui, type: glyph, l2: "最", rom: "zuì", l1: "most, -est"}
       - {id: zh2-05-g-yang, type: glyph, l2: "样", rom: "yàng", l1: "kind, appearance (as in yíyàng, zěnmeyàng)", note: "The wood part 木 on the left."}
       - {id: zh2-05-yiyang, type: vocab, l2: "一样", rom: "yíyàng", l1: "the same", ex: "我们的衣服一样。", ex_rom: "Wǒmen de yīfu yíyàng.", ex_l1: "Our clothes are the same.", note: "Different is 不一样 (bù yíyàng)."}
-      - {id: zh2-05-duan, type: vocab, l2: "短", rom: "duǎn", l1: "short (in length)", ex: "我的头发比她的短。", ex_rom: "Wǒ de tóufa bǐ tā de duǎn.", ex_l1: "My hair is shorter than hers."}
+      - {id: zh2-05-duan, type: vocab, l2: "短", rom: "duǎn", l1: "short (in length)", ex: "我的头发比她的短。", ex_rom: "Wǒ de tóufa bǐ tā de duǎn.", ex_l1: "My hair is shorter than hers.", note: "头发 (tóufa) = hair."}
       - {id: zh2-05-ai, type: vocab, l2: "矮", rom: "ǎi", l1: "short (in height)", ex: "我弟弟比我矮。", ex_rom: "Wǒ dìdi bǐ wǒ ǎi.", ex_l1: "My younger brother is shorter than me.", note: "For people and buildings: 矮, not 短."}
       - {id: zh2-05-pang, type: vocab, l2: "胖", rom: "pàng", l1: "fat, plump (of people)", ex: "我最近胖了。", ex_rom: "Wǒ zuìjìn pàng le.", ex_l1: "I've put on weight lately.", note: "胖了 = has become fatter. Say it of yourself, not of others."}
       - {id: zh2-05-shou, type: vocab, l2: "瘦", rom: "shòu", l1: "thin, slim; (of clothes) tight", ex: "你比以前瘦了。", ex_rom: "Nǐ bǐ yǐqián shòu le.", ex_l1: "You're slimmer than before."}
@@ -388,7 +391,7 @@ units:
         lines:
           - {who: A, l2: "你觉得北京怎么样？", rom: "Nǐ juéde Běijīng zěnmeyàng?", l1: "What did you think of Beijing?"}
           - {who: B, l2: "我很喜欢。北京比上海大。", rom: "Wǒ hěn xǐhuan. Běijīng bǐ Shànghǎi dà.", l1: "I liked it a lot. Beijing is bigger than Shanghai.", alt: ["很喜欢。北京比上海大。", "Hěn xǐhuan. Běijīng bǐ Shànghǎi dà."]}
-          - {who: A, l2: "对，北京的冬天也比上海冷得多。", rom: "Duì, Běijīng de dōngtiān yě bǐ Shànghǎi lěng de duō.", l1: "Yes, and winter in Beijing is much colder than in Shanghai."}
+          - {who: A, l2: "对，北京也比上海冷得多。", rom: "Duì, Běijīng yě bǐ Shànghǎi lěng de duō.", l1: "Yes, and Beijing is much colder than Shanghai too."}
           - {who: B, l2: "上海没有北京那么冷。", rom: "Shànghǎi méiyǒu Běijīng nàme lěng.", l1: "Shanghai isn't as cold as Beijing.", alt: ["上海没有北京冷。", "Shànghǎi méiyǒu Běijīng lěng.", "对，上海没有北京那么冷。", "Duì, Shànghǎi méiyǒu Běijīng nàme lěng."]}
           - {who: A, l2: "那你最喜欢哪个城市？", rom: "Nà nǐ zuì xǐhuan nǎge chéngshì?", l1: "So which city do you like best?"}
           - {who: B, l2: "我最喜欢北京。", rom: "Wǒ zuì xǐhuan Běijīng.", l1: "I like Beijing best.", alt: ["北京。", "Běijīng.", "我最喜欢的是北京。", "Wǒ zuì xǐhuan de shì Běijīng.", "最喜欢北京。", "Zuì xǐhuan Běijīng."]}
@@ -434,12 +437,13 @@ units:
       - {id: zh2-06-chaoshi, type: vocab, l2: "超市", rom: "chāoshì", l1: "supermarket", ex: "我去超市买东西。", ex_rom: "Wǒ qù chāoshì mǎi dōngxi.", ex_l1: "I'm going to the supermarket to do some shopping."}
       - {id: zh2-06-laoban, type: vocab, l2: "老板", rom: "lǎobǎn", l1: "boss; shop owner, stallholder", ex: "老板，这个多少钱？", ex_rom: "Lǎobǎn, zhège duōshao qián?", ex_l1: "Excuse me (to the stallholder), how much is this?"}
       - {id: zh2-06-xiangjiao, type: vocab, l2: "香蕉", rom: "xiāngjiāo", l1: "banana", ex: "我要两斤香蕉。", ex_rom: "Wǒ yào liǎng jīn xiāngjiāo.", ex_l1: "I'd like two jin of bananas."}
-      - {id: zh2-06-xigua, type: vocab, l2: "西瓜", rom: "xīguā", l1: "watermelon", ex: "夏天我们吃西瓜。", ex_rom: "Xiàtiān wǒmen chī xīguā.", ex_l1: "We eat watermelon in summer.", note: "'Western melon'."}
-      - {id: zh2-06-putao, type: vocab, l2: "葡萄", rom: "pútao", l1: "grapes", ex: "这些葡萄很甜。", ex_rom: "Zhèxiē pútao hěn tián.", ex_l1: "These grapes are very sweet.", note: "The second syllable is neutral."}
+      - {id: zh2-06-xigua, type: vocab, l2: "西瓜", rom: "xīguā", l1: "watermelon", ex: "天气热，我们吃西瓜。", ex_rom: "Tiānqì rè, wǒmen chī xīguā.", ex_l1: "When it's hot we eat watermelon.", note: "'Western melon'."}
+      - {id: zh2-06-putao, type: vocab, l2: "葡萄", rom: "pútao", l1: "grapes", ex: "这些葡萄很好吃。", ex_rom: "Zhèxiē pútao hěn hǎochī.", ex_l1: "These grapes are delicious.", note: "The second syllable is neutral."}
       - {id: zh2-06-yishuangxie, type: vocab, l2: "一双鞋", rom: "yì shuāng xié", l1: "a pair of shoes", ex: "我买了一双鞋。", ex_rom: "Wǒ mǎi le yì shuāng xié.", ex_l1: "I bought a pair of shoes."}
       - {id: zh2-06-yitiaokuzi, type: vocab, l2: "一条裤子", rom: "yì tiáo kùzi", l1: "a pair of trousers", ex: "这条裤子太长了。", ex_rom: "Zhè tiáo kùzi tài cháng le.", ex_l1: "These trousers are too long.", note: "Trousers are long and thin: 条, not 双."}
       - {id: zh2-06-mao, type: vocab, l2: "猫", rom: "māo", l1: "cat", ex: "我家有一只猫。", ex_rom: "Wǒ jiā yǒu yì zhī māo.", ex_l1: "We have a cat at home."}
       - {id: zh2-06-gou, type: vocab, l2: "狗", rom: "gǒu", l1: "dog", ex: "他有两只狗。", ex_rom: "Tā yǒu liǎng zhī gǒu.", ex_l1: "He has two dogs.", note: "Dogs take 只 or 条."}
+      - {id: zh2-06-zhi, type: vocab, l2: "只", rom: "zhī", l1: "measure word for animals (and for one of a pair)", ex: "这只狗很大。", ex_rom: "Zhè zhī gǒu hěn dà.", ex_l1: "This dog is big.", note: "一只猫, 两只狗; also 一只手, one hand. Read zhǐ, the same character means 'only'."}
       - {id: zh2-06-zhong, type: vocab, l2: "种", rom: "zhǒng", l1: "kind, type (measure word)", ex: "这种茶很好喝。", ex_rom: "Zhè zhǒng chá hěn hǎohē.", ex_l1: "This kind of tea is lovely."}
       - {id: zh2-06-yixie, type: vocab, l2: "一些", rom: "yìxiē", l1: "some, a few", ex: "我买了一些水果。", ex_rom: "Wǒ mǎi le yìxiē shuǐguǒ.", ex_l1: "I bought some fruit."}
       - {id: zh2-06-fuqian, type: vocab, l2: "付钱", rom: "fù qián", l1: "to pay", ex: "我在哪儿付钱？", ex_rom: "Wǒ zài nǎr fù qián?", ex_l1: "Where do I pay?"}
@@ -513,6 +517,8 @@ units:
       - {id: zh2-07-wei, type: vocab, l2: "位", rom: "wèi", l1: "polite measure word for people", ex: "这位是王老师。", ex_rom: "Zhè wèi shì Wáng lǎoshī.", ex_l1: "This is Teacher Wang."}
       - {id: zh2-07-ke, type: vocab, l2: "渴", rom: "kě", l1: "thirsty", ex: "我很渴。", ex_rom: "Wǒ hěn kě.", ex_l1: "I'm very thirsty.", note: "The water part 氵. Third tone."}
       - {id: zh2-07-suan, type: vocab, l2: "酸", rom: "suān", l1: "sour", ex: "这个汤又酸又辣。", ex_rom: "Zhège tāng yòu suān yòu là.", ex_l1: "This soup is both sour and spicy.", note: "又 … 又 … = both … and …."}
+      - {id: zh2-07-tang, type: vocab, l2: "汤", rom: "tāng", l1: "soup", ex: "这个汤很好喝。", ex_rom: "Zhège tāng hěn hǎohē.", ex_l1: "This soup is delicious.", note: "Soup is drunk, not eaten: 喝汤. So a good soup is 好喝."}
+      - {id: zh2-07-you, type: vocab, l2: "又", rom: "yòu", l1: "again (of something that has happened again)", ex: "他又来了。", ex_rom: "Tā yòu lái le.", ex_l1: "He's here again.", note: "For 'again' in a request or a plan use 再: 请再说一遍. 又 … 又 … = both … and …."}
       - {id: zh2-07-xian, type: vocab, l2: "咸", rom: "xián", l1: "salty", ex: "这个菜太咸了。", ex_rom: "Zhège cài tài xián le.", ex_l1: "This dish is too salty."}
       - {id: zh2-07-weidao, type: vocab, l2: "味道", rom: "wèidào", l1: "taste, flavour", alt: ["wèidao"], ex: "这个菜味道很好。", ex_rom: "Zhège cài wèidào hěn hǎo.", ex_l1: "This dish tastes very good."}
       - {id: zh2-07-kuaizi, type: vocab, l2: "筷子", rom: "kuàizi", l1: "chopsticks", ex: "你会用筷子吗？", ex_rom: "Nǐ huì yòng kuàizi ma?", ex_l1: "Can you use chopsticks?", note: "A pair is 一双筷子."}
@@ -594,6 +600,7 @@ units:
       - {id: zh2-08-guafeng, type: vocab, l2: "刮风", rom: "guā fēng", l1: "to be windy (the wind blows)", ex: "今天刮风，有点儿冷。", ex_rom: "Jīntiān guā fēng, yǒudiǎnr lěng.", ex_l1: "It's windy today, a bit cold."}
       - {id: zh2-08-qingtian, type: vocab, l2: "晴天", rom: "qíngtiān", l1: "a sunny day", ex: "明天是晴天。", ex_rom: "Míngtiān shì qíngtiān.", ex_l1: "Tomorrow will be sunny."}
       - {id: zh2-08-yintian, type: vocab, l2: "阴天", rom: "yīntiān", l1: "an overcast day", ex: "今天是阴天，没有太阳。", ex_rom: "Jīntiān shì yīntiān, méiyǒu tàiyáng.", ex_l1: "It's overcast today; there's no sun."}
+      - {id: zh2-08-taiyang, type: vocab, l2: "太阳", rom: "tàiyáng", l1: "the sun", ex: "今天有太阳，不冷。", ex_rom: "Jīntiān yǒu tàiyáng, bù lěng.", ex_l1: "The sun is out today; it isn't cold.", note: "Often said tàiyang, with a neutral second syllable."}
       - {id: zh2-08-du, type: vocab, l2: "度", rom: "dù", l1: "degree (of temperature)", ex: "今天二十五度。", ex_rom: "Jīntiān èrshíwǔ dù.", ex_l1: "It's 25 degrees today."}
       - {id: zh2-08-lingxia, type: vocab, l2: "零下", rom: "língxià", l1: "below zero", ex: "昨天零下十度。", ex_rom: "Zuótiān língxià shí dù.", ex_l1: "Yesterday it was minus ten."}
       - {id: zh2-08-nuanhuo, type: vocab, l2: "暖和", rom: "nuǎnhuo", l1: "warm (pleasantly)", alt: ["nuǎnhe"], ex: "春天很暖和。", ex_rom: "Chūntiān hěn nuǎnhuo.", ex_l1: "Spring is warm.", note: "The second syllable is neutral, said huo."}
@@ -702,7 +709,7 @@ units:
           - {who: B, l2: "不远，走路十分钟。", rom: "Bù yuǎn, zǒulù shí fēnzhōng.", l1: "Not far: a ten-minute walk.", alt: ["不太远，走路十分钟。", "Bú tài yuǎn, zǒulù shí fēnzhōng.", "不远，走十分钟。", "Bù yuǎn, zǒu shí fēnzhōng.", "不远，走路十分钟就到。", "Bù yuǎn, zǒulù shí fēnzhōng jiù dào."]}
           - {who: A, l2: "你是几点出发的？", rom: "Nǐ shì jǐ diǎn chūfā de?", l1: "What time did you set off?"}
           - {who: B, l2: "我是七点出发的。", rom: "Wǒ shì qī diǎn chūfā de.", l1: "I set off at seven.", alt: ["七点出发的。", "Qī diǎn chūfā de.", "我七点出发的。", "Wǒ qī diǎn chūfā de.", "七点。", "Qī diǎn."]}
-          - {who: A, l2: "那你一定饿了。快坐，我们吃饭吧！", rom: "Nà nǐ yídìng è le. Kuài zuò, wǒmen chī fàn ba!", l1: "Then you must be hungry. Sit down, let's eat!"}
+          - {who: A, l2: "那你饿了吧？快坐，我们吃饭吧！", rom: "Nà nǐ è le ba? Kuài zuò, wǒmen chī fàn ba!", l1: "Then you must be hungry, right? Sit down, let's eat!"}
 
   # ───────────────────────────────────────────────────────────────── 10
   - id: zh2-10
@@ -752,11 +759,12 @@ units:
       - {id: zh2-10-guoqu, type: vocab, l2: "过去", rom: "guòqu", l1: "to go over (there)", alt: ["guòqù"], ex: "银行在对面，我们走过去吧。", ex_rom: "Yínháng zài duìmiàn, wǒmen zǒu guòqu ba.", ex_l1: "The bank is opposite; let's walk over.", note: "Read guòqù it also means 'the past'."}
       - {id: zh2-10-guai, type: vocab, l2: "拐", rom: "guǎi", l1: "to turn (left or right)", alt: ["转", "zhuǎn"], ex: "到路口往左拐。", ex_rom: "Dào lùkǒu wǎng zuǒ guǎi.", ex_l1: "Turn left at the junction."}
       - {id: zh2-10-lukou, type: vocab, l2: "路口", rom: "lùkǒu", l1: "junction, crossroads", ex: "前面的路口有红绿灯。", ex_rom: "Qiánmiàn de lùkǒu yǒu hónglǜdēng.", ex_l1: "There are traffic lights at the junction ahead."}
-      - {id: zh2-10-malu, type: vocab, l2: "马路", rom: "mǎlù", l1: "road, street", ex: "过马路要小心。", ex_rom: "Guò mǎlù yào xiǎoxīn.", ex_l1: "Be careful crossing the road.", note: "过马路 = to cross the road."}
+      - {id: zh2-10-malu, type: vocab, l2: "马路", rom: "mǎlù", l1: "road, street", ex: "过马路要小心。", ex_rom: "Guò mǎlù yào xiǎoxīn.", ex_l1: "Be careful crossing the road.", note: "过马路 = to cross the road. 小心 (xiǎoxīn) = careful."}
       - {id: zh2-10-duimian, type: vocab, l2: "对面", rom: "duìmiàn", l1: "opposite, across from", ex: "超市在学校对面。", ex_rom: "Chāoshì zài xuéxiào duìmiàn.", ex_l1: "The supermarket is opposite the school."}
       - {id: zh2-10-loushang, type: vocab, l2: "楼上", rom: "lóushàng", l1: "upstairs", ex: "我住在楼上。", ex_rom: "Wǒ zhù zài lóushàng.", ex_l1: "I live upstairs."}
       - {id: zh2-10-louxia, type: vocab, l2: "楼下", rom: "lóuxià", l1: "downstairs", ex: "楼下有一个超市。", ex_rom: "Lóuxià yǒu yí ge chāoshì.", ex_l1: "There's a supermarket downstairs."}
       - {id: zh2-10-fujin, type: vocab, l2: "附近", rom: "fùjìn", l1: "nearby; the area around", ex: "我家附近有一个公园。", ex_rom: "Wǒ jiā fùjìn yǒu yí ge gōngyuán.", ex_l1: "There's a park near my home."}
+      - {id: zh2-10-gongyuan, type: vocab, l2: "公园", rom: "gōngyuán", l1: "park", ex: "我们去公园吧。", ex_rom: "Wǒmen qù gōngyuán ba.", ex_l1: "Let's go to the park."}
       - {id: zh2-10-dianti, type: vocab, l2: "电梯", rom: "diàntī", l1: "lift, elevator", ex: "电梯在那儿。", ex_rom: "Diàntī zài nàr.", ex_l1: "The lift is over there.", note: "'Electric ladder'."}
       - {id: zh2-10-ceng, type: vocab, l2: "层", rom: "céng", l1: "floor, storey (measure word)", ex: "这个楼有二十层。", ex_rom: "Zhège lóu yǒu èrshí céng.", ex_l1: "This building has twenty floors."}
       - {id: zh2-10-zhongjian, type: vocab, l2: "中间", rom: "zhōngjiān", l1: "the middle; between", ex: "银行在超市和医院中间。", ex_rom: "Yínháng zài chāoshì hé yīyuàn zhōngjiān.", ex_l1: "The bank is between the supermarket and the hospital."}
@@ -832,7 +840,7 @@ units:
       - {id: zh2-11-kanbing, type: vocab, l2: "看病", rom: "kàn bìng", l1: "to see a doctor", alt: ["看医生", "kàn yīshēng"], ex: "我下午去医院看病。", ex_rom: "Wǒ xiàwǔ qù yīyuàn kàn bìng.", ex_l1: "I'm going to the hospital to see a doctor this afternoon."}
       - {id: zh2-11-chiyao, type: vocab, l2: "吃药", rom: "chī yào", l1: "to take medicine", ex: "你吃药了吗？", ex_rom: "Nǐ chī yào le ma?", ex_l1: "Have you taken your medicine?", note: "Medicine is 'eaten', even syrup."}
       - {id: zh2-11-xiuxi, type: vocab, l2: "休息", rom: "xiūxi", l1: "to rest; a rest", ex: "我们休息一下吧。", ex_rom: "Wǒmen xiūxi yíxià ba.", ex_l1: "Let's have a short rest."}
-      - {id: zh2-11-shufu, type: vocab, l2: "舒服", rom: "shūfu", l1: "comfortable; well", ex: "这个沙发很舒服。", ex_rom: "Zhège shāfā hěn shūfu.", ex_l1: "This sofa is very comfortable.", note: "不舒服 = unwell, uncomfortable."}
+      - {id: zh2-11-shufu, type: vocab, l2: "舒服", rom: "shūfu", l1: "comfortable; well", ex: "这张床很舒服。", ex_rom: "Zhè zhāng chuáng hěn shūfu.", ex_l1: "This bed is very comfortable.", note: "不舒服 = unwell, uncomfortable."}
       - {id: zh2-11-yinggai, type: vocab, l2: "应该", rom: "yīnggāi", l1: "should, ought to", ex: "你应该去看医生。", ex_rom: "Nǐ yīnggāi qù kàn yīshēng.", ex_l1: "You should see a doctor."}
       - {id: zh2-11-buyong, type: vocab, l2: "不用", rom: "bú yòng", l1: "needn't; there's no need to", ex: "你不用来接我。", ex_rom: "Nǐ bú yòng lái jiē wǒ.", ex_l1: "You don't need to come and pick me up.", note: "Also a polite 'no thanks': 不用了."}
       - {id: zh2-11-jiancha, type: vocab, l2: "检查", rom: "jiǎnchá", l1: "to examine, to check; an examination", ex: "医生给我检查了一下。", ex_rom: "Yīshēng gěi wǒ jiǎnchá le yíxià.", ex_l1: "The doctor gave me a quick examination."}
@@ -973,6 +981,7 @@ units:
       - {id: zh2-13-gongsi, type: vocab, l2: "公司", rom: "gōngsī", l1: "company, firm", ex: "我在一家公司工作。", ex_rom: "Wǒ zài yì jiā gōngsī gōngzuò.", ex_l1: "I work for a company.", note: "Counted with 家."}
       - {id: zh2-13-jingli, type: vocab, l2: "经理", rom: "jīnglǐ", l1: "manager", ex: "王经理今天不在。", ex_rom: "Wáng jīnglǐ jīntiān bú zài.", ex_l1: "Manager Wang isn't in today.", note: "Like 老师, it follows the surname as a title."}
       - {id: zh2-13-tongshi, type: vocab, l2: "同事", rom: "tóngshì", l1: "colleague", ex: "我的同事都很好。", ex_rom: "Wǒ de tóngshì dōu hěn hǎo.", ex_l1: "My colleagues are all nice.", note: "都 (dōu) = all, both."}
+      - {id: zh2-13-dou, type: vocab, l2: "都", rom: "dōu", l1: "all, both (adverb, before the verb)", ex: "我们都是学生。", ex_rom: "Wǒmen dōu shì xuésheng.", ex_l1: "We are all students.", note: "It comes after the people or things it sums up: 他们都来了."}
       - {id: zh2-13-bangongshi, type: vocab, l2: "办公室", rom: "bàngōngshì", l1: "office", ex: "经理在办公室。", ex_rom: "Jīnglǐ zài bàngōngshì.", ex_l1: "The manager is in the office."}
       - {id: zh2-13-kaihui, type: vocab, l2: "开会", rom: "kāihuì", l1: "to have a meeting", ex: "我们下午三点开会。", ex_rom: "Wǒmen xiàwǔ sān diǎn kāihuì.", ex_l1: "We have a meeting at three this afternoon."}
       - {id: zh2-13-zhunbei, type: vocab, l2: "准备", rom: "zhǔnbèi", l1: "to prepare; to get ready", ex: "我在准备明天的会。", ex_rom: "Wǒ zài zhǔnbèi míngtiān de huì.", ex_l1: "I'm preparing for tomorrow's meeting."}
@@ -1141,7 +1150,7 @@ units:
       - {id: zh2-15-shafa, type: vocab, l2: "沙发", rom: "shāfā", l1: "sofa", ex: "猫在沙发上睡觉。", ex_rom: "Māo zài shāfā shang shuìjiào.", ex_l1: "The cat is sleeping on the sofa.", note: "Borrowed for its sound."}
       - {id: zh2-15-guizi, type: vocab, l2: "柜子", rom: "guìzi", l1: "cupboard, cabinet", ex: "衣服在柜子里。", ex_rom: "Yīfu zài guìzi li.", ex_l1: "The clothes are in the cupboard."}
       - {id: zh2-15-limian, type: vocab, l2: "里面", rom: "lǐmiàn", l1: "inside", alt: ["lǐmian", "里边", "lǐbian"], ex: "箱子里面有什么？", ex_rom: "Xiāngzi lǐmiàn yǒu shénme?", ex_l1: "What's inside the box?"}
-      - {id: zh2-15-guanshang, type: vocab, l2: "关上", rom: "guānshang", l1: "to shut, to close (fully)", ex: "请关上窗户。", ex_rom: "Qǐng guānshang chuānghu.", ex_l1: "Please shut the window."}
+      - {id: zh2-15-guanshang, type: vocab, l2: "关上", rom: "guānshang", l1: "to shut, to close (fully)", ex: "请关上门。", ex_rom: "Qǐng guānshang mén.", ex_l1: "Please shut the door."}
       - {id: zh2-15-bangmang, type: vocab, l2: "帮忙", rom: "bāngmáng", l1: "to help (out), to lend a hand", ex: "你能来帮忙吗？", ex_rom: "Nǐ néng lái bāngmáng ma?", ex_l1: "Can you come and help?", note: "帮 takes a person (帮我); 帮忙 takes none."}
       - {id: zh2-15-dishang, type: vocab, l2: "地上", rom: "dìshang", l1: "on the floor, on the ground", ex: "地上很脏。", ex_rom: "Dìshang hěn zāng.", ex_l1: "The floor is dirty."}
       - {id: zh2-15-bamenguanshang, type: phrase, l2: "请把门关上。", rom: "Qǐng bǎ mén guānshang.", l1: "Please shut the door.", alt: ["请把门关上吧。", "Qǐng bǎ mén guānshang ba.", "把门关上。", "Bǎ mén guānshang."]}
@@ -1167,7 +1176,7 @@ units:
           - {who: B, l2: "把书放在柜子里吧。", rom: "Bǎ shū fàng zài guìzi li ba.", l1: "Put the books in the cupboard.", alt: ["请把书放在柜子里。", "Qǐng bǎ shū fàng zài guìzi li.", "放在柜子里吧。", "Fàng zài guìzi li ba.", "把这些书放在柜子里吧。", "Bǎ zhèxiē shū fàng zài guìzi li ba.", "把书放在柜子里。", "Bǎ shū fàng zài guìzi li."]}
           - {who: A, l2: "好。我把垃圾也拿出去吧。", rom: "Hǎo. Wǒ bǎ lājī yě ná chūqu ba.", l1: "OK. I'll take the rubbish out too."}
           - {who: B, l2: "太好了，谢谢你帮忙！", rom: "Tài hǎo le, xièxie nǐ bāngmáng!", l1: "Great, thanks for helping!", alt: ["太好了，谢谢你！", "Tài hǎo le, xièxie nǐ!", "谢谢你帮忙！", "Xièxie nǐ bāngmáng!", "太好了，谢谢你的帮忙！", "Tài hǎo le, xièxie nǐ de bāngmáng!"]}
-          - {who: A, l2: "不客气。哎，你的钥匙呢？", rom: "Bú kèqi. Āi, nǐ de yàoshi ne?", l1: "You're welcome. Oh, where are your keys?"}
+          - {who: A, l2: "不客气。你的钥匙呢？", rom: "Bú kèqi. Nǐ de yàoshi ne?", l1: "You're welcome. Where are your keys?"}
           - {who: B, l2: "我把钥匙放在桌子上了。", rom: "Wǒ bǎ yàoshi fàng zài zhuōzi shang le.", l1: "I put the keys on the table.", alt: ["在桌子上。", "Zài zhuōzi shang.", "我放在桌子上了。", "Wǒ fàng zài zhuōzi shang le.", "钥匙在桌子上。", "Yàoshi zài zhuōzi shang."]}
 
   # ───────────────────────────────────────────────────────────────── 16
@@ -1235,7 +1244,7 @@ units:
       - {id: zh2-16-c1, type: cloze, text: "我的苹果___弟弟吃了。", answer: "被", alt: ["bèi", "让", "ràng", "叫", "jiào"], l1: "My apple got eaten by my younger brother."}
       - {id: zh2-16-c2, type: cloze, text: "他被老师___了，很难过。", answer: "批评", alt: ["pīpíng"], l1: "He was told off by the teacher and is very upset."}
       - {id: zh2-16-c3, type: cloze, text: "我的护照___了，怎么办？", answer: "丢", alt: ["diū", "不见", "bú jiàn"], l1: "I've lost my passport: what shall I do?"}
-      - {id: zh2-16-c4, type: cloze, text: "电脑被弟弟弄___了。", answer: "坏", alt: ["huài"], l1: "The computer got broken by my younger brother.", note: "弄坏 = to break (by doing something to it)."}
+      - {id: zh2-16-c4, type: cloze, text: "电脑被弟弟弄___了。", answer: "坏", alt: ["huài"], l1: "The computer got broken by my younger brother.", note: "弄坏 (nònghuài) = to break (by doing something to it)."}
       - {id: zh2-16-c5, type: cloze, text: "我的车被一辆出租车___了。", answer: "撞", alt: ["zhuàng"], l1: "My car was hit by a taxi."}
       - {id: zh2-16-c6, type: cloze, text: "别___，警察马上就来。", answer: "着急", alt: ["zháojí", "担心", "dānxīn", "害怕", "hàipà"], l1: "Don't panic; the police are coming right away."}
       - {id: zh2-16-c7, type: cloze, text: "我___狗，我不喜欢狗。", answer: "怕", alt: ["pà", "害怕", "hàipà"], l1: "I'm afraid of dogs; I don't like them."}

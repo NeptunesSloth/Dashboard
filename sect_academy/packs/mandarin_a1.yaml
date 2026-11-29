@@ -194,6 +194,7 @@ units:
       - {id: zh1-04-g-qing, type: glyph, l2: "请", rom: "qǐng", l1: "please; to invite", note: "The speech part 讠 again."}
       - {id: zh1-04-g-wen, type: glyph, l2: "问", rom: "wèn", l1: "to ask", note: "A mouth (口) in a doorway (门)."}
       - {id: zh1-04-g-nin, type: glyph, l2: "您", rom: "nín", l1: "you (polite, to one person)", note: "你 with a heart (心) underneath."}
+      - {id: zh1-04-g-wang, type: glyph, l2: "王", rom: "wáng", l1: "Wang (a very common surname); king", note: "Second tone. A title follows the surname: 王老师 = Teacher Wang."}
       - {id: zh1-04-ninhao, type: vocab, l2: "您好", rom: "nín hǎo", l1: "hello (polite: to an elder, a teacher, a customer)"}
       - {id: zh1-04-zaoshanghao, type: vocab, l2: "早上好", rom: "zǎoshang hǎo", l1: "good morning", alt: ["早", "zǎo", "早安", "zǎo'ān"], note: "早上 = early morning. Friends often just say 早！"}
       - {id: zh1-04-wanan, type: vocab, l2: "晚安", rom: "wǎn'ān", l1: "good night (going to bed)", note: "The apostrophe only shows where the syllables divide: wǎn + ān."}
@@ -217,7 +218,7 @@ units:
           - {who: B, l2: "我很好，谢谢。您呢？", rom: "Wǒ hěn hǎo, xièxie. Nín ne?", l1: "I'm fine, thank you. And you? (polite)", alt: ["很好，谢谢。您呢？", "Hěn hǎo, xièxie. Nín ne?", "我很好，谢谢您。您呢？", "Wǒ hěn hǎo, xièxie nín. Nín ne?"]}
           - {who: A, l2: "我也很好。", rom: "Wǒ yě hěn hǎo.", l1: "I'm fine too."}
           - {who: B, l2: "老师，再见！", rom: "Lǎoshī, zàijiàn!", l1: "Goodbye, teacher!", alt: ["再见，老师！", "Zàijiàn, lǎoshī!", "老师再见！", "王老师，再见！", "Wáng lǎoshī, zàijiàn!"]}
-          - {who: A, l2: "明天见！", rom: "Míngtiān jiàn!", l1: "See you tomorrow!"}
+          - {who: A, l2: "再见！", rom: "Zàijiàn!", l1: "Goodbye!"}
 
   # ───────────────────────────────────────────────────────────────── 5
   - id: zh1-05
@@ -249,6 +250,9 @@ units:
       认识你很高兴 is literally "knowing you, (I am) very glad". 很高兴认识你 means the same.
 
       什么 is said *shénme*: the second syllable is neutral.
+
+      ## Names in this course
+      王 (Wáng) is a surname, 王明 (Wáng Míng) a full name: surname first. Foreign names are written by sound: 安娜 (Ānnà) is Anna.
     items:
       - {id: zh1-05-g-jiao, type: glyph, l2: "叫", rom: "jiào", l1: "to be called; to call", note: "The mouth part 口 on the left."}
       - {id: zh1-05-g-ming, type: glyph, l2: "名", rom: "míng", l1: "name (first half of míngzi)"}
@@ -377,12 +381,15 @@ units:
       - {id: zh1-07-g-tian, type: glyph, l2: "天", rom: "tiān", l1: "day; sky"}
       - {id: zh1-07-g-jin, type: glyph, l2: "今", rom: "jīn", l1: "the present (first half of jīntiān)"}
       - {id: zh1-07-g-ming, type: glyph, l2: "明", rom: "míng", l1: "bright; next (first half of míngtiān)", note: "Sun (日) and moon (月) together."}
+      - {id: zh1-07-g-da, type: glyph, l2: "大", rom: "dà", l1: "big", note: "Fourth tone. A person (人) with arms stretched wide. 多大 = how old."}
       - {id: zh1-07-jintian, type: vocab, l2: "今天", rom: "jīntiān", l1: "today", ex: "今天是我妈妈的生日。", ex_rom: "Jīntiān shì wǒ māma de shēngrì.", ex_l1: "Today is my mum's birthday."}
       - {id: zh1-07-mingtian, type: vocab, l2: "明天", rom: "míngtiān", l1: "tomorrow", ex: "明天见！", ex_rom: "Míngtiān jiàn!", ex_l1: "See you tomorrow!"}
       - {id: zh1-07-xingqi, type: vocab, l2: "星期", rom: "xīngqī", l1: "week", ex: "一个星期有七天。", ex_rom: "Yí ge xīngqī yǒu qī tiān.", ex_l1: "A week has seven days."}
       - {id: zh1-07-xingqiyi, type: vocab, l2: "星期一", rom: "xīngqīyī", l1: "Monday", alt: ["周一", "zhōu yī"], note: "Week + one. Tuesday is 星期二, and so on to 星期六."}
       - {id: zh1-07-xingqitian, type: vocab, l2: "星期天", rom: "xīngqītiān", l1: "Sunday", alt: ["星期日", "xīngqīrì", "周日", "zhōu rì"], note: "The one weekday that is not a number."}
       - {id: zh1-07-shengri, type: vocab, l2: "生日", rom: "shēngrì", l1: "birthday", ex: "我的生日是三月五号。", ex_rom: "Wǒ de shēngrì shì sān yuè wǔ hào.", ex_l1: "My birthday is the 5th of March."}
+      - {id: zh1-07-duoda, type: phrase, l2: "你多大？", rom: "Nǐ duō dà?", l1: "How old are you? (to someone your own age or younger)", alt: ["你多大了？", "Nǐ duō dà le?"], note: "多 (how) + 大 (big). To a small child: 你几岁？ Politely, to an older person: 您多大年纪？"}
+      - {id: zh1-07-shengrikuaile, type: phrase, l2: "生日快乐！", rom: "Shēngrì kuàilè!", l1: "Happy birthday!", alt: ["祝你生日快乐！", "Zhù nǐ shēngrì kuàilè!"], note: "快乐 (kuàilè) = happy, joyful. The same pattern: 新年快乐, Happy New Year."}
       - {id: zh1-07-jiyuejihao, type: phrase, l2: "今天几月几号？", rom: "Jīntiān jǐ yuè jǐ hào?", l1: "What is the date today?", alt: ["今天是几月几号？", "Jīntiān shì jǐ yuè jǐ hào?", "今天几号？", "Jīntiān jǐ hào?"]}
       - {id: zh1-07-xingqiji, type: phrase, l2: "今天星期几？", rom: "Jīntiān xīngqī jǐ?", l1: "What day of the week is it today?", alt: ["今天是星期几？", "Jīntiān shì xīngqī jǐ?"]}
       - {id: zh1-07-c1, type: cloze, text: "明天是十月一___。", answer: "号", alt: ["hào", "日", "rì"], l1: "Tomorrow is the first of October.", note: "Month first, then the day + 号 (日 in writing)."}
@@ -444,6 +451,7 @@ units:
       - {id: zh1-08-xiawu, type: vocab, l2: "下午", rom: "xiàwǔ", l1: "afternoon", ex: "下午三点半", ex_rom: "xiàwǔ sān diǎn bàn", ex_l1: "half past three in the afternoon"}
       - {id: zh1-08-wanshang, type: vocab, l2: "晚上", rom: "wǎnshang", l1: "evening / night", ex: "今天晚上", ex_rom: "jīntiān wǎnshang", ex_l1: "this evening, tonight"}
       - {id: zh1-08-shenmeshihou, type: vocab, l2: "什么时候", rom: "shénme shíhou", l1: "when", ex: "你什么时候有时间？", ex_rom: "Nǐ shénme shíhou yǒu shíjiān?", ex_l1: "When do you have time?"}
+      - {id: zh1-08-shijian, type: vocab, l2: "时间", rom: "shíjiān", l1: "time", ex: "我今天没有时间。", ex_rom: "Wǒ jīntiān méiyǒu shíjiān.", ex_l1: "I have no time today.", note: "时 as in 什么时候; 间 is a space between."}
       - {id: zh1-08-liangdianban, type: vocab, l2: "两点半", rom: "liǎng diǎn bàn", l1: "half past two", note: "两, not 二, for two o'clock."}
       - {id: zh1-08-jidian, type: phrase, l2: "现在几点？", rom: "Xiànzài jǐ diǎn?", l1: "What time is it now?", alt: ["现在几点了？", "Xiànzài jǐ diǎn le?", "几点了？", "Jǐ diǎn le?"]}
       - {id: zh1-08-badian, type: phrase, l2: "现在八点十分。", rom: "Xiànzài bā diǎn shí fēn.", l1: "It is ten past eight now.", alt: ["现在是八点十分。", "Xiànzài shì bā diǎn shí fēn."]}
@@ -491,6 +499,8 @@ units:
       这儿 (here), 那儿 (there), 哪儿 (where). The final **r** is a Beijing habit; in the south people say 这里, 那里, 哪里. Both are standard.
 
       Like every question word, 哪儿 stays where the answer will go: 你去**哪儿**？ 我去**商店**。
+
+      An address runs from big to small: 北京路八号 (Běijīng Lù bā hào) is "8 Beijing Road". 路 (lù) is a road.
     items:
       - {id: zh1-09-g-zai, type: glyph, l2: "在", rom: "zài", l1: "to be at; at / in", note: "Same sound as 再 (again), a different character."}
       - {id: zh1-09-g-qu, type: glyph, l2: "去", rom: "qù", l1: "to go", note: "After q the letter u is really ü: lips rounded."}
@@ -505,6 +515,7 @@ units:
       - {id: zh1-09-yiyuan, type: vocab, l2: "医院", rom: "yīyuàn", l1: "hospital", ex: "我妈妈在医院。", ex_rom: "Wǒ māma zài yīyuàn.", ex_l1: "My mum is at the hospital."}
       - {id: zh1-09-shangdian, type: vocab, l2: "商店", rom: "shāngdiàn", l1: "shop / store", ex: "他去商店。", ex_rom: "Tā qù shāngdiàn.", ex_l1: "He is going to the shop."}
       - {id: zh1-09-xishoujian, type: vocab, l2: "洗手间", rom: "xǐshǒujiān", l1: "toilet / restroom", alt: ["厕所", "cèsuǒ", "卫生间", "wèishēngjiān"], note: "'Wash-hands room', the polite word. 厕所 is plainer."}
+      - {id: zh1-09-wei, type: vocab, l2: "喂", rom: "wéi", l1: "hello? (on the phone)", alt: ["wèi"], ex: "喂，你好！", ex_rom: "Wéi, nǐ hǎo!", ex_l1: "Hello? (answering the phone)", note: "Only on the phone. The dictionary tone is wèi, but on the phone most people say it rising: wéi."}
       - {id: zh1-09-xishoujianzainar, type: phrase, l2: "洗手间在哪儿？", rom: "Xǐshǒujiān zài nǎr?", l1: "Where is the toilet?", alt: ["洗手间在哪里？", "Xǐshǒujiān zài nǎlǐ?", "请问，洗手间在哪儿？", "Qǐngwèn, xǐshǒujiān zài nǎr?", "厕所在哪儿？", "Cèsuǒ zài nǎr?"]}
       - {id: zh1-09-wozhuzai, type: phrase, l2: "我住在北京。", rom: "Wǒ zhù zài Běijīng.", l1: "I live in Beijing.", alt: ["我在北京住。", "Wǒ zài Běijīng zhù."]}
       - {id: zh1-09-c1, type: cloze, text: "明天我___学校。", answer: "去", alt: ["qù"], l1: "Tomorrow I am going to school.", note: "去 + place, with no word for 'to'."}
@@ -568,6 +579,7 @@ units:
       - {id: zh1-10-chuzuche, type: vocab, l2: "出租车", rom: "chūzūchē", l1: "taxi", ex: "这儿没有出租车。", ex_rom: "Zhèr méiyǒu chūzūchē.", ex_l1: "There are no taxis here.", note: "'Rent-out vehicle'."}
       - {id: zh1-10-ditie, type: vocab, l2: "地铁", rom: "dìtiě", l1: "subway / underground", ex: "北京有地铁。", ex_rom: "Běijīng yǒu dìtiě.", ex_l1: "Beijing has a subway.", note: "'Ground iron'. A subway station is 地铁站."}
       - {id: zh1-10-huochezhan, type: vocab, l2: "火车站", rom: "huǒchēzhàn", l1: "railway station", ex: "火车站在哪儿？", ex_rom: "Huǒchēzhàn zài nǎr?", ex_l1: "Where is the railway station?", note: "火车 = 'fire vehicle', a train; 站 = station."}
+      - {id: zh1-10-yuan, type: vocab, l2: "远", rom: "yuǎn", l1: "far", ex: "火车站很远。", ex_rom: "Huǒchēzhàn hěn yuǎn.", ex_l1: "The railway station is a long way away.", note: "不远 = not far. Its opposite is 近 (jìn), near."}
       - {id: zh1-10-zuo, type: vocab, l2: "坐", rom: "zuò", l1: "to sit; to go by (taxi, train, subway)", ex: "我坐地铁去学校。", ex_rom: "Wǒ zuò dìtiě qù xuéxiào.", ex_l1: "I go to school by subway."}
       - {id: zh1-10-zenmezou, type: phrase, l2: "请问，地铁站怎么走？", rom: "Qǐngwèn, dìtiězhàn zěnme zǒu?", l1: "Excuse me, how do I get to the subway station?", alt: ["地铁站怎么走？", "Dìtiězhàn zěnme zǒu?", "请问，去地铁站怎么走？", "Qǐngwèn, qù dìtiězhàn zěnme zǒu?"]}
       - {id: zh1-10-yizhi, type: phrase, l2: "一直往前走。", rom: "Yìzhí wǎng qián zǒu.", l1: "Go straight ahead.", alt: ["一直走。", "Yìzhí zǒu.", "往前走。", "Wǎng qián zǒu."]}
@@ -677,6 +689,8 @@ units:
       **还** means "in addition, still": 还要别的吗？ (anything else?), 我还要一瓶水 (I'd also like a bottle of water).
 
       Call staff with 服务员！ It is the normal, polite way to get attention. When you are done: 买单！
+
+      To say "nothing else, thanks", answer 不要了 (bú yào le). 了 marks a change ("no more now"); unit 16 explains it.
     items:
       - {id: zh1-12-g-xiang, type: glyph, l2: "想", rom: "xiǎng", l1: "would like to; to think", note: "The heart part 心 underneath: wanting and thinking happen there."}
       - {id: zh1-12-g-yao, type: glyph, l2: "要", rom: "yào", l1: "to want; to be going to"}
@@ -753,6 +767,7 @@ units:
       - {id: zh1-13-yifu, type: vocab, l2: "衣服", rom: "yīfu", l1: "clothes", ex: "我想买衣服。", ex_rom: "Wǒ xiǎng mǎi yīfu.", ex_l1: "I'd like to buy clothes."}
       - {id: zh1-13-yijianyifu, type: vocab, l2: "一件衣服", rom: "yí jiàn yīfu", l1: "one piece of clothing", note: "件 is the measure word for clothes. 一 is yí before the fourth tone of jiàn."}
       - {id: zh1-13-zhege, type: vocab, l2: "这个", rom: "zhège", l1: "this one; this", alt: ["zhèige"], ex: "我要这个。", ex_rom: "Wǒ yào zhège.", ex_l1: "I want this one.", note: "'That one' is 那个 (nàge)."}
+      - {id: zh1-13-ba, type: vocab, l2: "吧", rom: "ba", l1: "(particle) let's …; softens a suggestion or an agreement", ex: "我们走吧。", ex_rom: "Wǒmen zǒu ba.", ex_l1: "Let's go.", note: "Neutral tone, at the end of the sentence. 好吧 = all right, then."}
       - {id: zh1-13-duoshaoqian, type: phrase, l2: "这个多少钱？", rom: "Zhège duōshao qián?", l1: "How much is this?", alt: ["这个多少钱一个？", "Zhège duōshao qián yí ge?", "这多少钱？", "Zhè duōshao qián?"]}
       - {id: zh1-13-taiguile, type: phrase, l2: "太贵了！", rom: "Tài guì le!", l1: "That's too expensive!"}
       - {id: zh1-13-pianyiyidianr, type: phrase, l2: "便宜一点儿，可以吗？", rom: "Piányi yìdiǎnr, kěyǐ ma?", l1: "A bit cheaper, OK?", alt: ["可以便宜一点儿吗？", "Kěyǐ piányi yìdiǎnr ma?", "便宜一点儿，好吗？", "Piányi yìdiǎnr, hǎo ma?", "便宜一点，可以吗？", "Piányi yì diǎn, kěyǐ ma?", "便宜一点儿吧。", "Piányi yìdiǎnr ba."], note: "可以 (kěyǐ) = may, all right; you will meet it properly in the next unit."}
@@ -801,6 +816,8 @@ units:
       Chinese likes a verb to have an object, so "to read" is 看书 ("look at books") and "to speak" is 说话. 看 covers looking, watching and reading: 看书, 看电影.
 
       The language has two names: **汉语** (the language of the Han people) and **中文**. Both are fine. 汉字 are Chinese characters.
+
+      You will be told 你说得很好 (nǐ shuō de hěn hǎo), "you speak very well". 得 (de) links a verb to how well it is done; A2 teaches it.
     items:
       - {id: zh1-14-g-hui, type: glyph, l2: "会", rom: "huì", l1: "can (to know how to)"}
       - {id: zh1-14-g-neng, type: glyph, l2: "能", rom: "néng", l1: "can (to be able to)"}
@@ -1002,7 +1019,7 @@ units:
       - {id: zh1-17-zenmeyang, type: vocab, l2: "怎么样", rom: "zěnmeyàng", l1: "how is it? / what is it like?", ex: "这个菜怎么样？", ex_rom: "Zhège cài zěnmeyàng?", ex_l1: "How is this dish?"}
       - {id: zh1-17-piaoliang, type: vocab, l2: "漂亮", rom: "piàoliang", l1: "pretty, beautiful", ex: "你女儿很漂亮。", ex_rom: "Nǐ nǚ'ér hěn piàoliang.", ex_l1: "Your daughter is pretty."}
       - {id: zh1-17-feichang, type: vocab, l2: "非常", rom: "fēicháng", l1: "extremely, very (stronger than hěn)", ex: "北京非常大。", ex_rom: "Běijīng fēicháng dà.", ex_l1: "Beijing is extremely big."}
-      - {id: zh1-17-juede, type: vocab, l2: "觉得", rom: "juéde", l1: "to think, to feel (to have an opinion)", ex: "我觉得汉语不太难。", ex_rom: "Wǒ juéde Hànyǔ bú tài nán.", ex_l1: "I think Chinese is not too hard."}
+      - {id: zh1-17-juede, type: vocab, l2: "觉得", rom: "juéde", l1: "to think, to feel (to have an opinion)", ex: "我觉得今天不太冷。", ex_rom: "Wǒ juéde jīntiān bú tài lěng.", ex_l1: "I think it isn't too cold today."}
       - {id: zh1-17-tianqizenmeyang, type: phrase, l2: "今天天气怎么样？", rom: "Jīntiān tiānqì zěnmeyàng?", l1: "What is the weather like today?", alt: ["今天的天气怎么样？", "Jīntiān de tiānqì zěnmeyàng?"]}
       - {id: zh1-17-butaileng, type: phrase, l2: "今天不太冷。", rom: "Jīntiān bú tài lěng.", l1: "It is not very cold today.", alt: ["今天天气不太冷。", "Jīntiān tiānqì bú tài lěng."]}
       - {id: zh1-17-xiayule, type: phrase, l2: "下雨了。", rom: "Xià yǔ le.", l1: "It's raining (the rain has started)."}
