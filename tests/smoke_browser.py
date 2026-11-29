@@ -495,9 +495,21 @@ def main() -> int:
               onPlace: Math.abs(cx - (art.left + art.width * p.x / 100)) < 1.5 && Math.abs(cy - (art.top + art.height * p.y / 100)) < 1.5,
               reach: Math.hypot(svg.left + Number(ln.getAttribute('x2')) - cx, svg.top + Number(ln.getAttribute('y2')) - cy) };
           });
+          // no two lines on the same side cross one another
+          const seg = (n) => { const l = box.querySelector(`[data-line="${n}"] .ink`); return ['x1', 'y1', 'x2', 'y2'].map((k) => Number(l.getAttribute(k))); };
+          const turn = (ax, ay, bx, by, cx, cy) => Math.sign((bx - ax) * (cy - ay) - (by - ay) * (cx - ax));
+          const left = (n) => !!box.querySelector(`.pic-side.l [data-pin="${n}"]`);
+          let crossed = 0;
+          for (const p of pins) for (const q of pins) {
+            if (p.n >= q.n || left(p.n) !== left(q.n)) continue;
+            const [a, b, c, d] = seg(p.n); const [e, f, g, h] = seg(q.n);
+            if (turn(a, b, c, d, e, f) * turn(a, b, c, d, g, h) < 0 && turn(e, f, g, h, a, b) * turn(e, f, g, h, c, d) < 0) crossed++;
+          }
+          out.forEach((o) => { o.crossed = crossed; });
           box.remove(); return out;
         }""")
         assert len(geo) == 5 and all(g["beside"] for g in geo), f"a number sits on the painting, over what it names: {geo}"
+        assert geo[0]["crossed"] == 0, f"two callout lines on one side cross: {geo}"
         assert all(g["onPlace"] and g["ring"] <= 20 and g["reach"] <= g["ring"] for g in geo), f"a ring or its line is off its place: {geo}"
 
         # 7) phone width, by day (the palette follows the system setting: Clay when it is light)

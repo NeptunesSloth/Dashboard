@@ -18,16 +18,16 @@ const SRC = /^\/art\/pic_[a-z][a-z0-9_]{1,31}\.webp$/;
  * The places are split by where they are across the painting, so a line never has to cross the whole picture:
  * about half go left and half right, cut at the widest gap near the middle of the row (so places stacked on one
  * line, like head, neck and chest, stay on one side). Each side runs top to bottom in the order of its places,
- * kept GAP apart.
+ * kept GAP apart, and then any two lines that cross swap slots, so no line crosses another on its side.
  */
 const GAP = 10.5; const SIDE = 8;
 function slots(pins) {
   const across = [...pins].sort((p, q) => pct(p.x) - pct(q.x) || pct(p.y) - pct(q.y));
-  const n = across.length; const mid = n / 2; const reach = Math.max(1, Math.round(n / 4));
+  const n = across.length; const mid = n / 2; const reach = Math.max(1, Math.round(n / 6));
   let half = n === 1 && pct(across[0].x) >= 50 ? 0 : Math.ceil(mid); let best = -1;       // one place: the nearer side
   for (let k = 1; k < n; k++) {
     if (Math.abs(k - mid) > reach || (n <= 2 * SIDE && (k > SIDE || n - k > SIDE))) continue;   // no side over SIDE slots
-    const gap = pct(across[k].x) - pct(across[k - 1].x) - Math.abs(k - mid) * 0.01;      // a tie goes to the even split
+    const gap = pct(across[k].x) - pct(across[k - 1].x) - Math.abs(k - mid) * 1.5;       // a wide gap, but near the even split
     if (gap > best) { best = gap; half = k; }
   }
   const out = new Map();
@@ -37,9 +37,24 @@ function slots(pins) {
     const ys = col.map((p) => pct(p.y));
     for (let i = 0; i < ys.length; i++) ys[i] = Math.max(ys[i], i ? ys[i - 1] + gap : gap / 2);
     for (let i = ys.length - 1; i >= 0; i--) ys[i] = Math.min(ys[i], i < ys.length - 1 ? ys[i + 1] - gap : 100 - gap / 2);
+    // Untangle: while two lines on this side cross, their places swap slots. Each swap shortens the lines, so it ends.
+    const ax = side === 'l' ? -4 : 104;                 // about where a slot's number sits, in percent of the painting
+    for (let again = true, guard = 0; again && guard < 60; guard++) {
+      again = false;
+      for (let i = 0; i < col.length; i++) for (let j = i + 1; j < col.length; j++) {
+        if (crosses([ax, ys[i]], [pct(col[i].x), pct(col[i].y)], [ax, ys[j]], [pct(col[j].x), pct(col[j].y)])) {
+          [col[i], col[j]] = [col[j], col[i]]; again = true;
+        }
+      }
+    }
     col.forEach((p, i) => out.set(p.n, { side, y: ys[i] }));
   });
   return out;
+}
+/** Do the segments a-b and c-d cross? */
+function crosses(a, b, c, d) {
+  const turn = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
+  return turn(a, b, c) * turn(a, b, d) < 0 && turn(c, d, a) * turn(c, d, b) < 0;
 }
 
 /** The painting with its places. pins: [{n, x, y, lit?}]; `buttons` makes the slots buttons (default) or plain marks. */

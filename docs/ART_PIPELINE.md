@@ -60,21 +60,11 @@ change.
 
 ### Where the round stands
 
-Eight repaints are live with their rings set: body, skeleton, face, clothes, house,
-kitchen, meal, sky. **Two need another try** (their candidates are still in
-`static/art/next/`, and their lessons keep the old paintings until then):
-
-- **`pic_classroom`**: the desk holds only one writing tool. The lesson names both a
-  **pen** and a **pencil**, so both must be on the front-left desk beside the open
-  book, clearly different (a pen with a cap or clip, a wooden pencil with a point
-  and an eraser end) and well apart from each other and from the book. Everything
-  else in the candidate is right: keep the composition.
-- **`pic_town`**: nothing reads as the **shop**. One of the five buildings along the
-  back (the right-hand one) must be an obvious shop: a wide ground-floor shop window
-  with goods on shelves behind the glass, a striped awning over it, a doorway beside
-  it; no writing. Keep the bank (columns, coin emblem), the hospital (red cross), the
-  school (bell tower), the station with its train, the restaurant, the park, the
-  traffic light, the bus stop and the crosswalk as they are in the candidate.
+All ten repaints are live with their rings set, and `static/art/next/` is empty.
+The first tries of two pictures were sent back and repainted: the classroom showed
+one writing tool where the lesson names a pen and a pencil, and nothing in the town
+read as the shop. Both are lessons for any later picture: **every named thing must
+be there, whole and unmistakable**, or the picture is not delivered.
 
 A faint watermark appeared in the bottom-right corner of one picture (the house); it
 was painted out here. Check the corners of each variant before choosing it.
