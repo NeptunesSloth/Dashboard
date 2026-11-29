@@ -43,9 +43,9 @@ function toast(text, ms = 4200) {
 let lastProblem = '';
 // Every field the UI prints as a bare number, by object. Strings are always esc()'d at the point of use.
 const NUMERIC = {
-  today: ['due', 'new_left', 'answers', 'correct', 'sessions', 'new', 'reviews'],
+  today: ['due', 'new_left', 'new_chars', 'answers', 'correct', 'sessions', 'new', 'reviews'],
   settings: ['new_per_day', 'session_size', 'retention', 'tz_offset_min'],
-  course: ['total', 'seen', 'mastered', 'due', 'new_left', 'strength', 'units_done'],
+  course: ['total', 'seen', 'mastered', 'due', 'new_left', 'new_chars', 'strength', 'units_done'],
   unit: ['items', 'seen', 'mastered'],
 };
 const fix = (o, keys) => { if (o && typeof o === 'object') keys.forEach((k) => { if (k in o && o[k] !== null) o[k] = num(o[k]); }); return o; };
@@ -54,7 +54,7 @@ function scrub(ov) {
   (ov.courses || []).forEach((c) => { fix(c, NUMERIC.course); (c.units || []).forEach((u) => fix(u, NUMERIC.unit)); });
   Object.values(ov.placements || {}).forEach((pl) => fix(pl, ['passed_units', 'units', 'placed', 'asked', 'right']));
   (ov.tracks || []).forEach((t) => {
-    fix(t, ['total', 'seen', 'mastered', 'due', 'new_left', 'strength', 'units']);
+    fix(t, ['total', 'seen', 'mastered', 'due', 'new_left', 'new_chars', 'strength', 'units']);
     (t.stages || []).forEach((x) => fix(x, ['total', 'seen', 'mastered', 'due', 'units', 'pct']));
     (t.addons || []).forEach((x) => fix(x, ['total', 'seen', 'due', 'new_left', 'units', 'soon']));
     if (t.placement) fix(t.placement, ['passed_units', 'units', 'placed', 'asked', 'right']);
@@ -338,6 +338,13 @@ function renderFounding() {
 }
 
 /* ================= sect home ================= */
+// New items today, said honestly: characters of a script unit count half, so a day of 8 holds 16 of them.
+const newWord = (n, chars) => (num(chars) > 0 && num(chars) >= num(n) ? `new character${num(n) === 1 ? '' : 's'}` : 'new');
+const newNote = (n, chars) => (num(chars) > 0 ? `${num(chars) >= num(n) ? 'Characters count' : `${num(chars)} of them are characters, which count`} half toward your ${num(OV.settings.new_per_day)} new a day.` : '');
+// Japanese: an entry with a kanji spelling (l2_k, ex_k) shows it as the main line and the kana as its reading underneath.
+const yomi = (kanji, kana) => (kanji ? `<span class="yomi" lang="ja">${esc(kana)}</span>` : '');
+// Where a conversation unit is best taken: "A1 unit 10: Shopping".
+const afterLabel = (a) => `${a.level ? `${esc(a.level)} ` : ''}unit ${num(a.n)}: ${esc(a.title)}`;
 const ago = (ts) => { const s = Date.now() / 1000 - ts; if (s < 90) return 'now'; if (s < 3600) return `${Math.round(s / 60)}m`; if (s < 86400) return `${Math.round(s / 3600)}h`; return `${Math.round(s / 86400)}d`; };
 
 const shortName = (c) => { const [a, b] = String(c.title).split(' — '); return c.kind === 'language' && b ? `${a} ${b.split(' ')[0]}` : a; };
@@ -355,8 +362,8 @@ function courseLabel(c) {
 }
 // What you study: one line per enrolled language (its current level), one per add-on or other course.
 function studyLines() {
-  const out = (OV.tracks || []).filter((t) => t.enrolled).map((t) => ({ id: t.id, label: `${t.language} · ${t.level}`, due: t.due, new_left: t.new_left, seen: t.seen, total: t.total, mastered: t.mastered, track: t }));
-  OV.courses.filter((c) => c.enrolled && !isStage(c)).forEach((c) => out.push({ id: c.id, label: courseLabel(c), due: c.due, new_left: c.new_left, seen: c.seen, total: c.total, mastered: c.mastered, course: c }));
+  const out = (OV.tracks || []).filter((t) => t.enrolled).map((t) => ({ id: t.id, label: `${t.language} · ${t.level}`, due: t.due, new_left: t.new_left, new_chars: t.new_chars, seen: t.seen, total: t.total, mastered: t.mastered, track: t }));
+  OV.courses.filter((c) => c.enrolled && !isStage(c)).forEach((c) => out.push({ id: c.id, label: courseLabel(c), due: c.due, new_left: c.new_left, new_chars: c.new_chars, seen: c.seen, total: c.total, mastered: c.mastered, course: c }));
   return out;
 }
 
@@ -374,7 +381,7 @@ function todayPanel() {
     btn = `<button class="btn primary big" data-act="unseclude">${sectOn() ? 'Reopen the gates' : 'End the holiday'}</button>`; tone = 'rest';
   } else if (work > 0) {
     head = g.studied_today ? 'There is more, if you wish' : 'Your study for today';
-    sub = `<span class="counts"><span class="count"><b class="num">${t.due}</b>to review</span><span class="count new"><b class="num">${t.new_left}</b>new</span></span>`;
+    sub = `<span class="counts"><span class="count"><b class="num">${t.due}</b>to review</span><span class="count new"><b class="num">${t.new_left}</b>${newWord(t.new_left, t.new_chars)}</span></span>${t.new_chars ? `<p class="dim small" style="margin:6px 0 0">${newNote(t.new_left, t.new_chars)}</p>` : ''}`;
     btn = `<a class="btn primary big" href="/study" data-link>${g.studied_today ? 'Keep studying' : 'Begin studying'}</a>`;
     mood = g.studied_today ? 'happy' : 'calm';
   } else {
@@ -402,7 +409,7 @@ function studyStrip() {
   if (!mine.length) { text = 'Choose an art to study.'; btn = '<a class="btn primary" href="/library" data-link>Library</a>'; }
   else if (g.seclusion) { text = 'The gates are sealed: the sect stands still.'; btn = '<button class="btn primary" data-act="unseclude">Reopen the gates</button>'; tone = 'rest'; }
   else if (work > 0) {
-    text = `${g.studied_today ? 'More if you wish' : 'Study today'}: <b class="num">${num(t.due)}</b> to review, <b class="num">${num(t.new_left)}</b> new${g.streak_at_risk ? ` <span class="small">(keeps your ${num(g.streak)}-day streak)</span>` : ''}`;
+    text = `${g.studied_today ? 'More if you wish' : 'Study today'}: <b class="num">${num(t.due)}</b> to review, <b class="num">${num(t.new_left)}</b> ${newWord(t.new_left, t.new_chars)}${g.streak_at_risk ? ` <span class="small">(keeps your ${num(g.streak)}-day streak)</span>` : ''}`;
     btn = `<a class="btn primary" href="/study" data-link>${g.studied_today ? 'Keep studying' : 'Begin'}</a>`;
   } else { text = 'Today\'s study is complete.'; btn = '<a class="btn" href="/study?practice=1" data-link>Practice</a>'; tone = 'rest'; }
   return `<section class="panel studystrip ${tone}" aria-label="Today's study"><span class="grow">${text}</span>${btn}
@@ -442,7 +449,7 @@ function renderHome() {
     ${todayPanel()}
     ${lines.length ? `<section class="panel"><h2>Your arts</h2>${lines.map((c) => `<div class="home-art"><div class="row small"><span class="grow"><b>${esc(c.label)}</b>
         <span class="dim num">${num(c.seen)}/${num(c.total)} learned, ${num(c.mastered)} mastered</span></span>
-        ${num(c.due) + num(c.new_left) ? `<a class="chip" href="/study?course=${encodeURIComponent(c.id)}" data-link>${num(c.due)} due · ${num(c.new_left)} new</a>` : '<span class="tag">Done today</span>'}</div>
+        ${num(c.due) + num(c.new_left) ? `<a class="chip" href="/study?course=${encodeURIComponent(c.id)}" data-link>${num(c.due)} due · ${num(c.new_left)} ${newWord(c.new_left, c.new_chars)}</a>` : '<span class="tag">Done today</span>'}</div>
       <div class="bar jade" style="margin-top:6px"><i style="width:${Math.round(100 * num(c.seen) / Math.max(num(c.total), 1))}%"></i></div></div>`).join('')}</section>` : ''}
     <div class="stats home-stats">
       <div class="stat"><b class="num">${streak}</b><span>day streak${num(g.best_streak) > streak ? ` (best ${num(g.best_streak)})` : ''}</span></div>
@@ -620,7 +627,11 @@ function runSession(s) {
   document.body.classList.add('in-session');
   const queue = s.exercises.slice();
   const notes = (s.notes || []).slice();
-  const total = queue.filter((e) => e.mode !== 'intro').length;
+  let total = queue.filter((e) => e.mode !== 'intro').length;
+  // A new item's second look later in the session (ex.echo) is practice: it is not tallied, and it is dropped when
+  // the first answer was a miss (that item already comes back "once more" until it is right) or was typed as a claim.
+  const dropEcho = (item) => { for (let i = queue.length - 1; i >= 0; i -= 1) if (queue[i].echo && queue[i].item === item) { queue.splice(i, 1); total -= 1; } };
+  const tag = (ex) => (ex.retry ? ' <span class="tag gold">once more</span>' : ex.echo ? ' <span class="tag jade">practice</span>' : '');
   const st = { done: 0, first: 0, correct: 0, qi: 0, insight: 0, start: Date.now(), events: [], finished: false };
   leaveGuard = async () => {
     if (st.finished || !st.first) return true;
@@ -711,8 +722,8 @@ function runSession(s) {
     let body;
     if (c.type === 'concept') body = `<div class="l2">${esc(c.term)}</div><div class="l1">${esc(c.def)}</div>`;
     else if (c.type === 'cloze') body = `<div class="l2">${esc(c.full)} ${sayBtn(c.full, lang)}</div><div class="l1">${esc(c.l1 || '')}</div>`;
-    else body = `<div class="l2 ${c.type === 'glyph' ? 'prompt big' : ''}" lang="${esc(lang)}">${esc(c.l2)} ${sayBtn(c.l2, lang)}</div>${c.rom ? `<div class="rom">${esc(c.rom)}</div>` : ''}<div class="l1">${esc(c.l1 || '')}</div>
-      ${c.ex ? `<div class="exm"><div lang="${esc(lang)}">${esc(c.ex)} ${sayBtn(c.ex, lang)}</div>${c.ex_rom ? `<div class="rom">${esc(c.ex_rom)}</div>` : ''}<div class="dim">${esc(c.ex_l1 || '')}</div></div>` : ''}`;
+    else body = `<div class="l2 ${c.type === 'glyph' ? 'prompt big' : ''}" lang="${esc(lang)}">${esc(c.l2_k || c.l2)} ${sayBtn(c.l2, lang)}</div>${yomi(c.l2_k, c.l2)}${c.rom ? `<div class="rom">${esc(c.rom)}</div>` : ''}<div class="l1">${esc(c.l1 || '')}</div>
+      ${c.ex ? `<div class="exm"><div lang="${esc(lang)}">${esc(c.ex_k || c.ex)} ${sayBtn(c.ex, lang)}</div>${yomi(c.ex_k, c.ex)}${c.ex_rom ? `<div class="rom">${esc(c.ex_rom)}</div>` : ''}<div class="dim">${esc(c.ex_l1 || '')}</div></div>` : ''}`;
     const canClaim = c.type !== 'concept';
     shell(`<div class="guide">${guide('calm')}<div class="speech">Something new. Read it, say it aloud, then continue.</div></div>
       <div class="introcard"><span class="newtag">New</span>${body}${c.note ? `<div class="note">${esc(c.note)}</div>` : ''}</div>
@@ -727,6 +738,7 @@ function runSession(s) {
         if (c.type === 'cloze') Object.assign(later, { mode: 'cloze_type', prompt: c.text, sub: c.l1 || '', ask: 'Type the missing word', claim: true });
         else Object.assign(later, { mode: 'type_l2', prompt: c.l1, ask: 'Type it from memory', claim: true });
         delete later.choices;
+        dropEcho(ex.item);
       }
       next();
     };
@@ -764,12 +776,14 @@ function runSession(s) {
   }
 
   // Sentence tiles: tap words into order. Returns {html, bind(onReady) -> read()}.
-  function tiles(bank) {
-    const html = `<div class="built" id="s-built" aria-label="Your sentence"></div><div class="bank" id="s-bank">${bank.map((w, i) => `<button class="tile" data-t="${i}">${esc(w)}</button>`).join('')}</div>`;
+  // ``roms``: the romanisation of each tile (pinyin, rōmaji, Revised Romanization), shown small under it.
+  function tiles(bank, roms) {
+    const face = (i) => `${esc(bank[i])}${roms && roms[i] ? `<small class="trom">${esc(roms[i])}</small>` : ''}`;
+    const html = `<div class="built" id="s-built" aria-label="Your sentence"></div><div class="bank" id="s-bank">${bank.map((w, i) => `<button class="tile" data-t="${i}">${face(i)}</button>`).join('')}</div>`;
     const bind = () => {
       const picked = [];
       const paint = () => {
-        $('#s-built').innerHTML = picked.map((i, k) => `<button class="tile on" data-k="${k}">${esc(bank[i])}</button>`).join('') || '<span class="dim">Tap the words in order</span>';
+        $('#s-built').innerHTML = picked.map((i, k) => `<button class="tile on" data-k="${k}">${face(i)}</button>`).join('') || '<span class="dim">Tap the words in order</span>';
         view.querySelectorAll('#s-bank .tile').forEach((b) => { b.disabled = picked.includes(+b.dataset.t); });
         view.querySelectorAll('#s-built .tile').forEach((b) => { b.onclick = () => { picked.splice(+b.dataset.k, 1); paint(); }; });
       };
@@ -794,7 +808,7 @@ function runSession(s) {
       }
       if (at >= ex.lines.length) return finishDialogue();
       const ln = ex.lines[at];
-      const t = build ? tiles(ln.bank) : null;
+      const t = build ? tiles(ln.bank, ln.bank_rom) : null;
       const accents = ACCENTS[(ex.lang || '').slice(0, 2)] || [];
       shell(`<div class="guide">${guide(ex.retry ? 'think' : 'calm')}<div class="speech">${esc(ex.title)}${ex.retry ? ' <span class="tag gold">once more</span>' : ''}</div></div>
         <p class="dim small" style="margin:-6px 0 10px">${esc(ex.scene)}</p>
@@ -863,6 +877,7 @@ function runSession(s) {
         done: (res) => {
           if (!ex.retry) tally(res, num(res.total), num(res.right));
           const wrong = (res.pins || []).filter((r) => !r.correct);
+          if (!ex.retry) wrong.forEach((r) => dropEcho(r.item));
           if (!wrong.length) st.done += 1;
           else {
             // the missed pins come back, with their own words, until each is placed right once
@@ -883,7 +898,8 @@ function runSession(s) {
       submit: async (given) => {
         const res = await api('/api/answer', { session: s.session, item: ex.item, mode: ex.mode, answer: given, retry: !!ex.retry });
         if (res.ok === false) { toast(res.error); return res; }
-        if (!ex.retry) tally(res, 1, res.correct ? 1 : 0);
+        if (!ex.retry && !ex.echo) tally(res, 1, res.correct ? 1 : 0);
+        if (!res.correct && !ex.retry && !ex.echo) dropEcho(ex.item);
         if (res.correct) st.done += 1; else queue.splice(Math.min(3, queue.length), 0, { ...ex, retry: true });
         feedback(ex, res, given);
         return res;
@@ -914,13 +930,13 @@ function runSession(s) {
     const long = (ex.prompt || '').length > 90;
     let top;
     if (ex.mode === 'listen') top = `<div style="text-align:center">${sayBtn(ex.say, lang, 'huge')}<p class="dim small">Tap to hear it again. <button class="btn quiet" id="s-mute" style="min-height:32px;padding:0 8px">I can't listen now</button></p></div>`;
-    else top = `${ex.picture ? figure(ex.picture, ex.pins, { buttons: false }) : ''}<div class="prompt ${long ? 'long' : ''} ${ex.big ? 'big' : ''}" lang="${esc(lang)}">${esc(ex.prompt)} ${ex.say ? sayBtn(ex.say, lang) : ''}</div>${ex.rom ? `<div class="rom">${esc(ex.rom)}</div>` : ''}${ex.sub ? `<div class="sub">${esc(ex.sub)}</div>` : ''}`;
-    const tile = TILES.has(ex.mode) ? tiles(ex.bank) : null;
+    else top = `${ex.picture ? figure(ex.picture, ex.pins, { buttons: false }) : ''}<div class="prompt ${long ? 'long' : ''} ${ex.big ? 'big' : ''}" lang="${esc(lang)}">${esc(ex.prompt_k || ex.prompt)} ${ex.say ? sayBtn(ex.say, lang) : ''}</div>${yomi(ex.prompt_k, ex.prompt)}${ex.rom ? `<div class="rom">${esc(ex.rom)}</div>` : ''}${ex.sub ? `<div class="sub">${esc(ex.sub)}</div>` : ''}`;
+    const tile = TILES.has(ex.mode) ? tiles(ex.bank, ex.bank_rom) : null;
     const accents = typed && !tile ? (ACCENTS[(lang || '').slice(0, 2)] || []) : [];
     const input = tile ? tile.html : typed ? `<div class="typed"><input type="text" id="s-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${esc(lang)}" aria-label="Your answer" enterkeyhint="done">
         ${accents.length ? `<div class="accents">${accents.map((a) => `<button type="button" data-acc="${a}" tabindex="-1">${a}</button>`).join('')}</div>` : ''}</div>`
-      : `<div class="opts">${ex.choices.map((c, i) => `<button class="opt" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(c)}</span></button>`).join('')}</div>`;
-    shell(`<div class="guide">${guide(ex.retry ? 'think' : 'calm')}<div class="speech">${esc(ex.ask || '')}${ex.retry ? ' <span class="tag gold">once more</span>' : ''}</div></div>${top}${input}
+      : `<div class="opts">${ex.choices.map((c, i) => { const k = (ex.choices_k || {})[c]; return `<button class="opt" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(k || c)}${yomi(k, c)}</span></button>`; }).join('')}</div>`;
+    shell(`<div class="guide">${guide(ex.retry ? 'think' : 'calm')}<div class="speech">${esc(ex.ask || '')}${tag(ex)}</div></div>${top}${input}
       <div class="foot" id="s-foot">${typed ? '<button class="btn primary big" id="s-check">Check</button>' : ''}</div>`);
     bindSay();
     if (ex.say && ex.mode !== 'choose_l2') speak(ex.say, lang);
@@ -929,9 +945,10 @@ function runSession(s) {
       if (locked) return; locked = true;
       const res = await api('/api/answer', { session: s.session, item: ex.item, mode: ex.mode, answer: given, retry: !!ex.retry, claim: !!ex.claim });
       if (res.ok === false) { locked = false; toast(res.error); return; }
-      if (!ex.retry) {
+      if (!ex.retry && !ex.echo) {
         st.first += 1; st.correct += res.correct ? 1 : 0; st.qi += (res.rewards && res.rewards.qi) || 0; st.insight += (res.rewards && res.rewards.insight) || 0;
         if (res.rewards && res.rewards.events && res.rewards.events.length) { st.events.push(...res.rewards.events); showEvents(res.rewards.events); }
+        if (!res.correct) dropEcho(ex.item);
       }
       if (res.correct) st.done += 1;
       else queue.splice(Math.min(3, queue.length), 0, { ...ex, retry: true, claim: false });   // it comes back until it is right
@@ -968,7 +985,7 @@ function runSession(s) {
     const flag = res.flag === 'tone' ? (zh ? 'Right — but mind the tones.' : 'Right — but mind the long vowels.') : res.flag === 'accent' ? 'Right — mind the accents.' : res.flag === 'typo' ? 'Right — with a small slip.' : 'Correct';
     // the right letters with no tone (or no long vowel): say so, instead of a bare "Not quite"
     const miss = res.flag === 'no_tone' ? (zh ? 'The right letters, but the tone is missing' : 'Nearly: the long vowel is missing') : 'Not quite';
-    const when = !ex.retry && !s.practice && res.next_days != null ? (num(res.next_days) <= 0 ? 'It returns later in this session.' : `Next review in ${num(res.next_days)} day${num(res.next_days) === 1 ? '' : 's'}.`) : '';
+    const when = ex.echo && !ex.retry ? 'A second look at something new. Practice only: its schedule does not change.' : !ex.retry && !s.practice && res.next_days != null ? (num(res.next_days) <= 0 ? 'It returns later in this session.' : `Next review in ${num(res.next_days)} day${num(res.next_days) === 1 ? '' : 's'}.`) : '';
     let detail;
     if (x.whys) {
       // Best-answer questions: say under each option why it is best or why it is weaker.
@@ -980,10 +997,10 @@ function runSession(s) {
     if (x.why) detail = `<p>${esc(x.why)}</p>`;
     else {
       // Show the pair once: the target-language form, then its meaning.
-      const pair = x.l2 ? `<div class="ans" lang="${esc(ex.lang)}">${esc(x.l2)}</div>${x.rom ? `<div class="rom">${esc(x.rom)}</div>` : ''}${x.l1 ? `<p class="dim">${esc(x.l1)}</p>` : ''}` : '';
-      const typedWrong = TYPED.has(ex.mode) && (!res.correct || res.flag) && res.expected !== x.l2 ? `<p>Answer: <b>${esc(res.expected)}</b></p>` : '';
+      const pair = x.l2 ? `<div class="ans" lang="${esc(ex.lang)}">${esc(x.l2_k || x.l2)}</div>${yomi(x.l2_k, x.l2)}${x.rom ? `<div class="rom">${esc(x.rom)}</div>` : ''}${x.l1 ? `<p class="dim">${esc(x.l1)}</p>` : ''}` : '';
+      const typedWrong = TYPED.has(ex.mode) && (!res.correct || res.flag) && res.expected !== x.l2 && res.expected !== x.l2_k ? `<p>Answer: <b>${esc(res.expected)}</b></p>` : '';
       // After a miss, the word in use: its example sentence is part of the correction.
-      const inUse = !res.correct && x.ex ? `<div class="exm small"><div lang="${esc(ex.lang)}">${esc(x.ex)}</div>${x.ex_rom ? `<div class="rom">${esc(x.ex_rom)}</div>` : ''}${x.ex_l1 ? `<div class="dim">${esc(x.ex_l1)}</div>` : ''}</div>` : '';
+      const inUse = !res.correct && x.ex ? `<div class="exm small"><div lang="${esc(ex.lang)}">${esc(x.ex_k || x.ex)}</div>${yomi(x.ex_k, x.ex)}${x.ex_rom ? `<div class="rom">${esc(x.ex_rom)}</div>` : ''}${x.ex_l1 ? `<div class="dim">${esc(x.ex_l1)}</div>` : ''}</div>` : '';
       detail = `${pair}${typedWrong}${x.note ? `<p class="dim small">${esc(x.note)}</p>` : ''}${inUse}`;
     }
     const showExpected = x.why && !res.correct && ex.mode !== 'order';
@@ -1095,7 +1112,7 @@ async function renderUnit(cid, uid) {
     else if (it.type === 'dialogue') { a = `<b>${esc(it.title)}</b>`; b = esc(it.scene || ''); }
     else if (it.type === 'cloze') { const full = it.full; a = `${esc(full)} ${canSpeak(lang) ? `<button class="say tiny" data-say="${esc(full)}" aria-label="Play audio">${ICON.sound}</button>` : ''}`; b = esc(it.l1 || ''); }
     else if (it.type === 'glyph') { a = `<span class="glyph" lang="${esc(lang)}">${esc(it.l2)}</span> ${canSpeak(lang) ? `<button class="say tiny" data-say="${esc(it.l2)}" aria-label="Play audio">${ICON.sound}</button>` : ''}`; b = `${esc(it.rom)}${it.l1 ? ` <span class="dim small">${esc(it.l1)}</span>` : ''}`; }
-    else { a = `<span lang="${esc(lang)}">${esc(it.l2)}</span>${it.rom ? ` <span class="rom">${esc(it.rom)}</span>` : ''} ${canSpeak(lang) ? `<button class="say tiny" data-say="${esc(it.l2)}" aria-label="Play audio">${ICON.sound}</button>` : ''}`; b = `${esc(it.l1)}${it.note ? `<br><span class="dim small">${esc(it.note)}</span>` : ''}`; }
+    else { a = `<span lang="${esc(lang)}">${esc(it.l2_k || it.l2)}</span>${it.l2_k ? ` <span class="yomi inline" lang="ja">${esc(it.l2)}</span>` : ''}${it.rom ? ` <span class="rom">${esc(it.rom)}</span>` : ''} ${canSpeak(lang) ? `<button class="say tiny" data-say="${esc(it.l2)}" aria-label="Play audio">${ICON.sound}</button>` : ''}`; b = `${esc(it.l1)}${it.note ? `<br><span class="dim small">${esc(it.note)}</span>` : ''}${it.ex ? `<br><span class="dim small" lang="${esc(lang)}">${esc(it.ex_k || it.ex)}${it.ex_k ? ` (${esc(it.ex)})` : ''}</span>` : ''}`; }
     const hide = (it.type === 'mcq' || it.type === 'multi' || it.type === 'order') && it.state === 'new';
     return `<tr><td><span class="dot ${esc(it.state)}" title="${esc(it.state)}"></span>${a}</td><td>${hide ? '<span class="dim">Answer hidden until you have met this question.</span>' : b}</td>
       <td class="dim small num" style="white-space:nowrap">${it.state === 'new' ? '' : `${num(it.strength)}%`}</td></tr>`;
