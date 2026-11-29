@@ -257,7 +257,7 @@ function renderSetup() {
     box.innerHTML = `<p class="lp-head"><b>${esc(t.language)}</b> <span class="dim">${esc(t.span)} · ${num(t.total).toLocaleString('en')} items</span></p>
       <p class="dim small">One course: it begins at ${esc((t.stages[0] || {}).level || '')} and moves on to the next level by itself as you learn.</p>
       ${t.addons.length ? `<p class="small lp-sub">Optional add-ons</p><div class="lp-addons">${t.addons.map((a) => `<button type="button" class="addon-pick" data-id="${esc(a.id)}" aria-pressed="false" ${a.units ? '' : 'disabled'}>
-        <b>${esc(ADDON_NAME[a.addon] || a.title)}</b><span>${a.units ? `${esc(ADDON_NOTE[a.addon] || '')} · ${num(a.total)} items` : 'Pictures coming soon'}</span></button>`).join('')}</div>` : ''}
+        <b>${esc(ADDON_NAME[a.addon] || a.title)}</b><span>${a.units ? `${esc(ADDON_NOTE[a.addon] || '')} · ${num(a.total)} ${a.addon === 'listen' ? 'conversations' : 'items'}` : 'Pictures coming soon'}</span></button>`).join('')}</div>` : ''}
       <button type="button" class="linkish small" data-unpick="${esc(t.id)}">Remove ${esc(t.language)}</button>`;
     sync();
   };
@@ -1024,7 +1024,7 @@ function renderLibrary(params) {
         ${t.seen < t.total ? `<button class="btn" data-place="${esc(t.id)}">${t.placement ? 'Retake the placement test' : 'Placement test'}</button>` : ''}
         <button class="btn quiet" data-drop="${esc(t.id)}">Stop studying</button></div>` : ''}
     ${addons.length ? `<div class="addons"><h3>Add-ons</h3>${addons.map((c) => `<div class="addon"><span class="grow"><b>${esc(addonName(c))}</b>
-        <span class="dim small">${c.units.length ? `${esc(ADDON_NOTE[c.addon] || '')} · ${num(c.total)} items${c.enrolled ? ` · ${num(c.seen)} learned` : ''}` : 'Pictures coming soon'}</span></span>
+        <span class="dim small">${c.units.length ? `${esc(ADDON_NOTE[c.addon] || '')} · ${num(c.total)} ${c.addon === 'listen' ? 'conversations' : 'items'}${c.enrolled ? ` · ${num(c.seen)} ${c.addon === 'listen' ? 'heard' : 'learned'}` : ''}` : 'Pictures coming soon'}</span></span>
         ${c.enrolled && c.due + c.new_left > 0 ? `<a class="btn" href="/study?course=${encodeURIComponent(c.id)}" data-link>Study <span class="num">${num(c.due + c.new_left)}</span></a>` : ''}
         <button type="button" class="toggle" role="switch" aria-checked="${c.enrolled}" data-addon="${esc(c.id)}" ${c.units.length || c.enrolled ? '' : 'disabled'} aria-label="${esc(addonName(c))}: ${c.enrolled ? 'on' : 'off'}"><i></i><span>${c.enrolled ? 'On' : 'Off'}</span></button></div>
         ${c.enrolled && c.hold && c.hold.held ? `<div class="addon held"><span class="grow small"><b>${esc(c.hold.title)}</b> opens after ${afterLabel(c.hold.after)}.
