@@ -180,7 +180,102 @@ function openSheet(html) {
 function closeSheet() { const s = $('#sheet'); s.hidden = true; s.innerHTML = ''; }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet(); });
 
-@@SETUP@@/* ================= home ================= */
+/* ================= first run: pick what to study ================= */
+function renderSetup() {
+  const courses = OV.courses;
+  const tracks = OV.tracks || [];
+  const LANGS = [
+    ['Spanish', 'Español'], ['French', 'Français'], ['Mandarin', '中文'], ['Japanese', '日本語'], ['Korean', '한국어'],
+  ];
+  const certName = (c) => String(c.title).split(' — ')[0].replace(/\s*\(.*\)$/, '');
+  const known = new Set(LANGS.map((l) => l[0]));
+  const langs = [...LANGS.filter(([l]) => tracks.some((t) => t.language === l)),
+    ...tracks.filter((t) => !known.has(t.language)).map((t) => [t.language, t.language])];
+  const trackFor = (l) => tracks.find((t) => t.language === l);
+  const certs = courses.filter((c) => c.kind !== 'language');
+  const picked = new Set();        // track ids, add-on ids, certificate ids
+  let openLang = null;
+
+  view.innerHTML = `<div class="setup-page">
+    <p class="setup-brand">${esc(appName())}</p>
+    <h1>What do you want to study?</h1>
+    <p class="lede">Pick one or two to start. Each language is one long course, from its first words upward, and adds about eight new items a day. You can add or remove courses later in the Library.</p>
+    <h2>Languages</h2>
+    <div class="langs" role="list">${langs.map(([l, native]) => `<button type="button" class="lang-tile" role="listitem" data-lang="${esc(l)}" aria-pressed="false" aria-expanded="false">
+        <span class="native" lang="${esc((trackFor(l) || {}).lang || '')}">${esc(native)}</span><span class="en">${esc(l)}</span></button>`).join('')}</div>
+    <div class="lang-panel" id="f-levels" hidden></div>
+    ${certs.length ? `<h2>IT certificates</h2>
+    <div class="certs">${certs.map((c) => `<button type="button" class="cert" data-id="${esc(c.id)}" aria-pressed="false" title="${esc(`${c.blurb} ${c.total} items.`)}">${esc(certName(c))}</button>`).join('')}</div>` : ''}
+    <div class="setup-foot"><p class="chosen" id="f-picked" aria-live="polite"></p>
+      <p id="f-err" class="err" role="alert"></p>
+      <button class="btn primary big" id="f-go">Begin</button></div>
+  </div>`;
+
+  const root = view.querySelector('.setup-page');
+  const sync = () => {
+    const names = [];
+    for (const t of tracks) {
+      if (!picked.has(t.id)) continue;
+      const extra = t.addons.filter((a) => picked.has(a.id)).map((a) => ADDON_NAME[a.addon] || a.title);
+      names.push(`${t.language} (${t.span})${extra.length ? ` with ${extra.join(' and ')}` : ''}`);
+    }
+    certs.forEach((c) => { if (picked.has(c.id)) names.push(certName(c)); });
+    root.querySelector('#f-picked').textContent = names.length ? `Chosen: ${names.join(', ')}` : 'Nothing chosen yet.';
+    root.querySelector('#f-err').textContent = '';
+    root.querySelectorAll('.lang-tile').forEach((b) => {
+      const t = trackFor(b.dataset.lang); const on = !!t && picked.has(t.id);
+      b.classList.toggle('open', b.dataset.lang === openLang);
+      b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-expanded', String(b.dataset.lang === openLang));
+    });
+    root.querySelectorAll('.cert').forEach((b) => { b.setAttribute('aria-pressed', String(picked.has(b.dataset.id))); });
+    root.querySelectorAll('.addon-pick').forEach((b) => b.setAttribute('aria-pressed', String(picked.has(b.dataset.id))));
+  };
+  // The open language's panel: the span of its one course, and its optional add-ons.
+  const paintLevels = () => {
+    const box = root.querySelector('#f-levels');
+    const t = openLang && trackFor(openLang);
+    if (!t) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = `<p class="lp-head"><b>${esc(t.language)}</b> <span class="dim">${esc(t.span)} · ${num(t.total).toLocaleString('en')} items</span></p>
+      <p class="dim small">One course: it begins at ${esc((t.stages[0] || {}).level || '')} and moves on to the next level by itself as you learn.</p>
+      ${t.addons.length ? `<p class="small lp-sub">Optional add-ons</p><div class="lp-addons">${t.addons.map((a) => `<button type="button" class="addon-pick" data-id="${esc(a.id)}" aria-pressed="false" ${a.units ? '' : 'disabled'}>
+        <b>${esc(ADDON_NAME[a.addon] || a.title)}</b><span>${a.units ? `${esc(ADDON_NOTE[a.addon] || '')} · ${num(a.total)} items` : 'Pictures coming soon'}</span></button>`).join('')}</div>` : ''}
+      <button type="button" class="linkish small" data-unpick="${esc(t.id)}">Remove ${esc(t.language)}</button>`;
+    sync();
+  };
+  root.addEventListener('click', (e) => {
+    const t = e.target.closest('button'); if (!t || !root.contains(t)) return;
+    if (t.classList.contains('lang-tile')) {
+      const tr = trackFor(t.dataset.lang); if (!tr) return;
+      if (!picked.has(tr.id)) { picked.add(tr.id); openLang = t.dataset.lang; }      // choosing a language takes up all of it
+      else openLang = openLang === t.dataset.lang ? null : t.dataset.lang;
+      paintLevels(); sync(); return;
+    }
+    if (t.matches('[data-unpick]')) {
+      const tr = tracks.find((x) => x.id === t.dataset.unpick);
+      if (tr) { picked.delete(tr.id); tr.addons.forEach((a) => picked.delete(a.id)); }
+      openLang = null; paintLevels(); sync(); return;
+    }
+    if (t.classList.contains('addon-pick')) {
+      const id = t.dataset.id; if (picked.has(id)) picked.delete(id); else picked.add(id);
+      const tr = tracks.find((x) => x.addons.some((a) => a.id === id)); if (tr && picked.has(id)) picked.add(tr.id);
+      sync(); return;
+    }
+    if (t.classList.contains('cert')) { const id = t.dataset.id; if (picked.has(id)) picked.delete(id); else picked.add(id); sync(); }
+  });
+  sync();
+  $('#f-go').onclick = async () => {
+    const list = [...picked];
+    if (!list.length) { $('#f-err').textContent = 'Choose at least one course to begin.'; return; }
+    const res = await api('/api/setup', { courses: list });
+    if (res.ok === false) { $('#f-err').textContent = res.error; return; }
+    await refresh();
+    document.body.classList.remove('setup');
+    offerPlacement(list);
+  };
+}
+
+/* ================= home ================= */
 // New items today, said honestly: characters of a script unit count half, so a day of 8 holds 16 of them.
 const newWord = (n, chars) => (num(chars) > 0 && num(chars) >= num(n) ? `new character${num(n) === 1 ? '' : 's'}` : 'new');
 const newNote = (n, chars) => (num(chars) > 0 ? `${num(chars) >= num(n) ? 'Characters count' : `${num(chars)} of them are characters, which count`} half toward your ${num(OV.settings.new_per_day)} new a day.` : '');
@@ -210,7 +305,61 @@ function studyLines() {
   return out;
 }
 
-@@HOME@@/* ================= placement ================= */
+const endHoliday = async () => { await api('/api/holiday', { on: false }); go('/', false); };
+
+function todayPanel() {
+  const t = OV.today, g = OV.streak;
+  const mine = OV.courses.filter((c) => c.enrolled);
+  const work = t.due + t.new_left;
+  let head, sub, btn;
+  if (!mine.length) {
+    head = 'Choose a course'; sub = '<p class="dim">You are not studying anything yet. Pick a course in the Library to begin.</p>';
+    btn = '<a class="btn primary big" href="/library" data-link>Open the Library</a>';
+  } else if (g.holiday) {
+    head = 'You are on holiday';
+    sub = '<p class="dim">Your study streak is frozen until you return. Studying ends the holiday.</p>';
+    btn = '<button class="btn primary big" data-act="end-holiday">End the holiday</button>';
+  } else if (work > 0) {
+    head = g.studied_today ? 'More, if you like' : 'Today';
+    sub = `<div class="counts"><span class="count"><b class="num">${t.due}</b><span>to review</span></span><span class="count"><b class="num">${t.new_left}</b><span>${newWord(t.new_left, t.new_chars)}</span></span></div>${t.new_chars ? `<p class="dim small">${newNote(t.new_left, t.new_chars)}</p>` : ''}`;
+    btn = `<a class="btn primary big" href="/study" data-link>${g.studied_today ? 'Keep studying' : 'Start studying'}</a>`;
+  } else {
+    head = 'Done for today'; sub = '<p class="dim">Nothing more is due until tomorrow. Read something, or practise your weakest items.</p>';
+    btn = '<a class="btn big" href="/study?practice=1" data-link>Practise weak items</a>';
+  }
+  const extras = [OV.mistakes ? `<a href="/study?kind=mistakes" data-link>Put right ${num(OV.mistakes)} mistake${num(OV.mistakes) === 1 ? '' : 's'}</a>` : '',
+    OV.can_listen && hasSpeech() ? '<a href="/study?kind=listen" data-link>Listening practice</a>' : ''].filter(Boolean).join('');
+  const risk = g.at_risk && !g.holiday && work > 0 ? `<p class="small risk">Study today to keep your ${num(g.streak)}-day streak${g.grace ? ` (${num(g.grace)} rest day${g.grace > 1 ? 's' : ''} in reserve)` : ''}.</p>` : '';
+  return `<section class="today"><h1>${head}</h1>${sub}${risk}
+    <div class="row today-act">${btn}${extras ? `<span class="links">${extras}</span>` : ''}</div></section>`;
+}
+
+/* The home page: what is due today, your courses, the streak. */
+function renderHome() {
+  const lines = studyLines();
+  const g = OV.streak;
+  const streak = num(g.streak);
+  const date = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  const row = (c) => {
+    const todo = num(c.due) + num(c.new_left);
+    return `<li class="course-row"><div class="cr-name"><b>${esc(c.label)}</b><span class="dim small num">${num(c.seen)} of ${num(c.total)} learned · ${num(c.mastered)} mastered</span></div>
+      <div class="bar thin" aria-hidden="true"><i style="width:${Math.round(100 * num(c.seen) / Math.max(num(c.total), 1))}%"></i></div>
+      ${todo ? `<a class="cr-go" href="/study?course=${encodeURIComponent(c.id)}" data-link><span class="num">${num(c.due)}</span> due · <span class="num">${num(c.new_left)}</span> ${newWord(c.new_left, c.new_chars)}</a>` : '<span class="cr-go dim">Done today</span>'}</li>`;
+  };
+  view.innerHTML = `<div class="home"><p class="date dim">${esc(date)}</p>
+    ${todayPanel()}
+    ${lines.length ? `<section><h2>Your courses</h2><ul class="course-list">${lines.map(row).join('')}</ul></section>` : ''}
+    <section><h2>Streak</h2><dl class="facts">
+      <div><dt>Current</dt><dd class="num">${streak} day${streak === 1 ? '' : 's'}</dd></div>
+      <div><dt>Best</dt><dd class="num">${num(g.best)} day${num(g.best) === 1 ? '' : 's'}</dd></div>
+      <div><dt>This week</dt><dd class="num">${num(g.week.days)} of ${num(g.week.goal)} study days</dd></div>
+      <div><dt>Today</dt><dd class="num">${num(OV.today.answers)} answer${num(OV.today.answers) === 1 ? '' : 's'}, ${num(OV.today.sessions)} session${num(OV.today.sessions) === 1 ? '' : 's'}</dd></div>
+    </dl></section>
+  </div>`;
+  view.querySelectorAll('[data-act="end-holiday"]').forEach((un) => { un.onclick = endHoliday; });
+}
+
+/* ================= placement ================= */
 function offerPlacement(ids) {
   // One test per language (it walks on through the levels) and one per other course.
   const placed = OV.placements || {};

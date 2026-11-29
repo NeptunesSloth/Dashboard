@@ -476,9 +476,20 @@ class Romance(Lang):
     def keys(self, word):
         return self._look(word)[0]
 
+    @staticmethod
+    def _parts(word: str) -> list[str]:
+        """excuse-moi, trente-cinq: a hyphenated word is also the words it is made of."""
+        return [x for x in word.split("-") if x] if "-" in word else []
+
+    def known(self, word, taught):
+        if self.keys(word) & taught["keys"]:
+            return True
+        parts = self._parts(word)
+        return bool(parts) and all(self.keys(x) & taught["keys"] for x in parts)
+
     def learn(self, it, taught):
         for t in _item_texts(it):
-            for w in self.words(t):
+            for w in [x for w in self.words(t) for x in (w, *self._parts(w))]:
                 keys, tenses = self._look(w)
                 taught["keys"] |= keys
                 taught["keys"].add("=" + w)                     # this very form was shown

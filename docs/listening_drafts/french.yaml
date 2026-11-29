@@ -408,7 +408,6 @@ units:
           - {stage: detail, kind: choose, q: "Where was the passport?", options: ["On the kitchen table at home", "In the car", "In the luggage", "At the airport desk"], answer: "On the kitchen table at home", lines: [7], why: "'À la maison, sur la table de la cuisine.'"}
           - {stage: detail, kind: choose, q: "When did their son reach the airport?", options: ["At half past seven", "At six", "At eight", "At half past eight"], answer: "At half past seven", lines: [9], why: "'Il est arrivé à sept heures et demie': after their arrival at six, before the flight at eight."}
           - {stage: detail, kind: tfn, q: "The stay in the mountains was a disappointment.", answer: "false", lines: [1], why: "'Le séjour était super.' Only the journey was a story."}
-          - {stage: detail, kind: tfn, q: "Their luggage was lost.", answer: "false", lines: [11], why: "'Ils sont arrivés à la montagne avec nous.'"}
           - {stage: detail, kind: tfn, q: "Their son stayed at home for the week.", answer: "not said", lines: [7, 9], why: "He brought the passport to the airport; what he did afterwards is not mentioned."}
           - {stage: detail, kind: order, q: "Put the morning in order.", items: ["They arrive at the airport", "His wife sees she has no passport", "Their son arrives with it", "They take their flight"], lines: [3, 5, 9], why: "Six o'clock at the airport, then the passport, the son at half past seven, the flight at eight."}
       - id: fr-ls-06-c
@@ -486,7 +485,7 @@ units:
           - {who: A, name: "Hélène", l2: "Oui, il y a un paquet dans la cuisine. Mais il n'y a plus de fromage.", l1: "Yes, there's a packet in the kitchen. But there's no cheese left."}
           - {who: B, name: "Maxime", l2: "Bon, j'en prends un morceau. Et pour ce soir, de la viande ou du poisson ?", l1: "Right, I'll get a piece. And for tonight, meat or fish?"}
           - {who: A, name: "Hélène", l2: "Du poisson. Tes parents ne mangent pas de viande.", l1: "Fish. Your parents don't eat meat."}
-          - {who: B, name: "Maxime", l2: "Ah oui ! Ils arrivent à quelle heure ?", l1: "Oh yes! What time are they coming?"}
+          - {who: B, name: "Maxime", l2: "Oui, c'est vrai ! Ils arrivent à quelle heure ?", l1: "Yes, that's true! What time are they coming?"}
           - {who: A, name: "Hélène", l2: "À sept heures. Tu as assez d'argent ?", l1: "At seven. Do you have enough money?"}
           - {who: B, name: "Maxime", l2: "J'ai vingt euros. C'est assez, non ?", l1: "I have twenty euros. That's enough, isn't it?"}
           - {who: A, name: "Hélène", l2: "Oui. Mais dépêche-toi : le marché ferme à midi !", l1: "Yes. But hurry up: the market closes at noon!"}
@@ -697,6 +696,6 @@ units:
           - {stage: detail, kind: choose, q: "What is wrong with Clara?", options: ["A temperature and a stomach ache", "A headache and a cough", "A cold and a sore back"], answer: "A temperature and a stomach ache", lines: [1], why: "'J'ai de la fièvre et mal au ventre.'"}
           - {stage: detail, kind: choose, q: "Why has she not seen a doctor?", options: ["There is no appointment before Thursday", "She has not phoned yet", "She does not like doctors", "The medicine has made her better"], answer: "There is no appointment before Thursday", lines: [5], why: "'J'ai déjà téléphoné. Il n'y a rien avant jeudi.'"}
           - {stage: detail, kind: choose, q: "What will Bruno bring her?", options: ["Two bottles of water", "Medicine from the chemist's", "Water and medicine", "Nothing"], answer: "Two bottles of water", lines: [8, 9, 10], why: "She has her medicine but no water: 'j'arrive avec deux bouteilles'."}
-          - {stage: detail, kind: tfn, q: "The medicine has helped Clara.", answer: "false", lines: [3], why: "'Je ne vais pas mieux.'"}
+          - {stage: detail, kind: choose, q: "What do you think 'si' means in Bruno's last line?", options: ["if", "yes", "because", "when"], answer: "if", lines: [10], why: "Going to hospital depends on a condition: 'si demain ça ne va pas mieux' — if it is no better tomorrow."}
           - {stage: detail, kind: tfn, q: "They will go to hospital tomorrow whatever happens.", answer: "false", lines: [10], why: "Only 'si demain ça ne va pas mieux'."}
           - {stage: detail, kind: tfn, q: "Bruno goes to the cinema without her tonight.", answer: "not said", lines: [0, 10], why: "He says he is coming over with water, but nothing about the film after that."}
