@@ -340,13 +340,17 @@ def _kanji_line(kana: str, kanji: str, taught: set[str]) -> list[str]:
 _KANA_ONLY = re.compile(r"[^ぁ-ゖァ-ヺー]")
 _NUMERIC = re.compile(r"[一二三四五六七八九十百千万]+[時分円人本つ目個枚歳日月年回階]?")
 JA_SAY_NAMES = {"田中": "たなか", "山田": "やまだ", "鈴木": "すずき"}      # family names the dictionary cuts in two
+# Readings the lookup does not offer first: 何時 as a clock time, 今日 + は (the reader takes it for こんにちは).
+JA_SAY_ALSO = {"何時": "なんじ", "今日は": "きょうは"}
 
 
 def _say_readings(w: str) -> set[str]:
     """Every way the dictionary reads a word of ``say``: each entry's readings, a conjugated word with its
     kanji stem read as in the dictionary form and its own kana kept."""
     from sect_academy.lexicon import ja
-    out = set()
+    out = {JA_SAY_ALSO[w]} if w in JA_SAY_ALSO else set()
+    if w[:1] == "来" and len(w) > 1:                              # 来る is irregular: 来ます ki-, 来ない ko-, 来る ku-
+        out |= {x + w[1:] for x in "きこく"}
     for _sc, i, term, why in ja.find(w):
         k = 0
         while k < min(len(term), len(w)) and term[k] == w[k]:
