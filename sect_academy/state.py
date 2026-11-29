@@ -73,6 +73,7 @@ def blank() -> dict:
         "open_placements": {},        # placement_id -> in-flight placement test
         "placements": {},             # course -> last placement result
         "mistakes": {},               # item_id -> {n, ts, given}: what you got wrong and still owe
+        "talk_open": [],              # conversation units opened early ("start anyway")
         "drills": {},                 # kind -> {best, runs}
         "colony": {},                 # the sect (see colony.py)
         "dict_user": {},              # word -> your own dictionary meaning (reader.py)
@@ -148,11 +149,14 @@ def _clean_days(raw) -> dict:
         if not isinstance(k, str) or len(k) != 10 or not isinstance(d, dict):
             continue
         nb = d.get("new_by_course") if isinstance(d.get("new_by_course"), dict) else {}
+        hb = d.get("half_by_course") if isinstance(d.get("half_by_course"), dict) else {}
         out[k] = {"answers": _int(d.get("answers"), 0, 0), "correct": _int(d.get("correct"), 0, 0),
                   "reviews": _int(d.get("reviews"), 0, 0), "new": _int(d.get("new"), 0, 0),
                   "sessions": _int(d.get("sessions"), 0, 0), "secs": _int(d.get("secs"), 0, 0),
                   "typed": _int(d.get("typed"), 0, 0),
                   "new_by_course": {_str(c, "", 64): _int(n, 0, 0) for c, n in nb.items() if isinstance(c, str)},
+                  # new characters of script units, which count half against the day's allowance
+                  "half_by_course": {_str(c, "", 64): _int(n, 0, 0) for c, n in hb.items() if isinstance(c, str)},
                   "courses": [_str(c, "", 64) for c in d.get("courses", []) if isinstance(c, str)]
                   if isinstance(d.get("courses"), list) else []}
     return out
@@ -194,6 +198,8 @@ def sanitize(data: dict) -> dict:
     st["trials"] = _clean_trials(data.get("trials"))
     # In-flight trials/sessions are not worth carrying across a restore.
     st["colony"] = colony.sanitize(data.get("colony"), time.time())
+    to = data.get("talk_open")
+    st["talk_open"] = list(dict.fromkeys(_str(u, "", 96) for u in to if isinstance(u, str) and u))[-200:] if isinstance(to, list) else []
     ms = data.get("mistakes")
     st["mistakes"] = {_str(k, "", 96): {"n": _int(v.get("n"), 1, 1, 9), "ts": float(_num(v.get("ts"), 0.0, 0.0)), "given": _str(v.get("given"), "", 200)}
                       for k, v in list(ms.items() if isinstance(ms, dict) else [])[:5000] if isinstance(k, str) and isinstance(v, dict)}

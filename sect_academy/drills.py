@@ -20,7 +20,7 @@ import re
 import unicodedata
 import uuid
 
-from . import drills_lang, drills_num, engine
+from . import drills_lang, drills_num, engine, packs, state
 
 SIZE = 10
 # (service, port, transport) as the Network+ and Security+ objectives list them
@@ -99,9 +99,34 @@ def options(lang: str) -> dict:
     if lang not in LANGS:
         return {"ok": False, "error": "unknown language"}
     out = {"ok": True, "lang": lang, "name": LANGS[lang], "num": drills_num.options(lang), "sizes": [10, 20, 30]}
+    out["num"]["range"] = reached_range(lang)         # the default: as far as the learner's course has counted
     if lang in CONJ_LANGS:
         out["conj"] = drills_lang.options(lang)
     return out
+
+
+_BIG = re.compile(r"\b(thousand|million)\b")
+
+
+def reached_range(lang: str) -> str:
+    """How big the numbers the learner's course has reached are: "100" until a word for a hundred has
+    been introduced, "1000" until one for a thousand, then "any". Read from the English of the items met."""
+    cards = state.get()["cards"]
+    top = "100"
+    for pack in packs.load_all().values():
+        if pack.get("kind") != "language" or pack.get("personal") or str(pack.get("lang", "")).split("-")[0] != lang:
+            continue
+        for u in pack["units"]:
+            for it in u["items"]:
+                l1 = str(it.get("l1", "")).lower()
+                if "hundred" not in l1 and "thousand" not in l1 and "million" not in l1:
+                    continue
+                if not (cards.get(it["id"]) or {}).get("reps"):
+                    continue
+                if _BIG.search(l1):
+                    return "any"
+                top = "1000"
+    return top
 
 
 def _ids(v, cap: int = 12) -> list[str]:
@@ -117,7 +142,8 @@ def _maker(kind: str, r: random.Random, opts: dict):
     if what == "conj":
         vset = opts.get("set") if isinstance(opts.get("set"), str) and opts["set"] in drills_lang.SETS else "all"
         return drills_lang.make(lang, r, _ids(opts.get("tenses")), vset)
-    return drills_num.make(lang, r, _ids(opts.get("kinds")))
+    top = opts.get("range") if opts.get("range") in ("100", "1000", "any") else reached_range(lang)
+    return drills_num.make(lang, r, _ids(opts.get("kinds")), top)
 
 
 def start(kind: str, seed: int | None = None, opts: dict | None = None) -> dict:

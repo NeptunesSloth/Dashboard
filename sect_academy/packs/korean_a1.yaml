@@ -290,6 +290,9 @@ units:
 
       ## Names
       Korean avoids the word "you". Use the person's name + **씨** (민수 씨), or a title such as 선생님.
+
+      ## Little sounds
+      Speech is full of them and they need no study: **아** (ah, oh), **어** (oh! / huh?), **와** (wow), **아이고** (oh dear / oh my).
     items:
       - {id: ko1-06-nyeong, type: glyph, l2: "녕", rom: "nyeong", l1: "ㄴ + ㅕ + ㅇ, as in 안녕 (peace, well-being)"}
       - {id: ko1-06-hap, type: glyph, l2: "합", rom: "hap", l1: "as in 합니다: alone 'hap', but 'ham' before ㄴ"}
@@ -306,6 +309,7 @@ units:
       - {id: ko1-06-jeogiyo, type: phrase, l2: "저기요!", rom: "jeogiyo", l1: "Excuse me! (to call a waiter or get a stranger's attention)"}
       - {id: ko1-06-ttomannayo, type: phrase, l2: "또 만나요.", rom: "tto mannayo", l1: "See you again.", note: "또 = again, 만나요 = (we) meet."}
       - {id: ko1-06-ssi, type: vocab, l2: "씨", rom: "ssi", l1: "Mr. / Ms. (polite, after a given name or full name)", ex: "민수 씨, 안녕하세요?", ex_rom: "minsu ssi, annyeonghaseyo?", ex_l1: "Hello, Minsu.", note: "Never use it for yourself, and not for teachers or bosses: use their title."}
+      - {id: ko1-06-geureom, type: vocab, l2: "그럼", rom: "geureom", l1: "then / well then (in that case)", ex: "그럼 또 만나요.", ex_rom: "geureom tto mannayo.", ex_l1: "See you again, then.", note: "Opens a sentence: 'in that case …'. Short for 그러면."}
       - {id: ko1-06-c1, type: cloze, text: "안녕히 ___.", answer: "계세요", alt: ["gyeseyo"], l1: "Goodbye. (you are leaving; the other person stays)", note: "The one who stays is told 계세요, 'please stay'."}
       - {id: ko1-06-c2, type: cloze, text: "감사___.", answer: "합니다", alt: ["hamnida", "habnida"], l1: "Thank you. (formal style)", note: "감사 (thanks) + 합니다 (do, formal). Said 'hamnida'."}
       - {id: ko1-06-c3, type: cloze, text: "민수 ___, 안녕하세요?", answer: "씨", alt: ["ssi"], l1: "Hello, Minsu. (polite)", note: "Name + 씨 replaces 'you'."}
@@ -355,6 +359,7 @@ units:
       - {id: ko1-07-hoesawon, type: vocab, l2: "회사원", rom: "hoesawon", l1: "office worker / company employee", ex: "제 친구는 회사원이에요.", ex_rom: "je chinguneun hoesawonieyo.", ex_l1: "My friend is an office worker."}
       - {id: ko1-07-daehaksaeng, type: vocab, l2: "대학생", rom: "daehaksaeng", l1: "university student", ex: "저는 대학생이에요.", ex_rom: "jeoneun daehaksaengieyo.", ex_l1: "I am a university student."}
       - {id: ko1-07-je, type: vocab, l2: "제", rom: "je", l1: "my (polite)", ex: "제 친구예요.", ex_rom: "je chinguyeyo.", ex_l1: "This is my friend.", note: "Short for 저의."}
+      - {id: ko1-07-geuraeyo, type: phrase, l2: "그래요?", rom: "geuraeyo", l1: "Is that so? / Really? (a reply that shows interest)", note: "With a rising tone it is a question. Said flat, 그래요. means 'That's right.' or 'All right.'"}
       - {id: ko1-07-haksaengieyo, type: phrase, l2: "저는 학생이에요.", rom: "jeoneun haksaengieyo", l1: "I am a student.", alt: ["학생이에요.", "haksaengieyo."], note: "학생 ends in a consonant, so 이에요."}
       - {id: ko1-07-ireumi, type: phrase, l2: "이름이 뭐예요?", rom: "ireumi mwoyeyo", l1: "What is your name?", alt: ["이름이 무엇이에요?", "ireumi mueosieyo?", "이름은 뭐예요?", "ireumeun mwoyeyo?"], note: "Literally 'name is what?'. No word for 'your' is needed."}
       - {id: ko1-07-jeireumeun, type: phrase, l2: "제 이름은 사라예요.", rom: "je ireumeun sarayeyo", l1: "My name is Sara.", alt: ["저는 사라예요.", "jeoneun sarayeyo"], note: "사라 ends in a vowel, so 예요."}
@@ -425,6 +430,8 @@ units:
       - {id: ko1-08-hyudaepon, type: vocab, l2: "휴대폰", rom: "hyudaepon", l1: "mobile phone", alt: ["핸드폰", "haendeupon"], ex: "휴대폰이 없어요.", ex_rom: "hyudaeponi eopseoyo.", ex_l1: "I don't have my phone."}
       - {id: ko1-08-don, type: vocab, l2: "돈", rom: "don", l1: "money", ex: "돈이 있어요?", ex_rom: "doni isseoyo?", ex_l1: "Do you have money?"}
       - {id: ko1-08-sigan, type: vocab, l2: "시간", rom: "sigan", l1: "time", ex: "시간이 없어요.", ex_rom: "sigani eopseoyo.", ex_l1: "I have no time."}
+      - {id: ko1-08-uija, type: vocab, l2: "의자", rom: "uija", l1: "chair", ex: "의자가 없어요.", ex_rom: "uijaga eopseoyo.", ex_l1: "There is no chair."}
+      - {id: ko1-08-wi, type: vocab, l2: "위", rom: "wi", l1: "top / on, above (a place word)", ex: "가방이 의자 위에 있어요.", ex_rom: "gabangi uija wie isseoyo.", ex_l1: "The bag is on the chair.", note: "Place words follow the noun: 의자 위에 = on (top of) the chair."}
       - {id: ko1-08-hwajangsil, type: vocab, l2: "화장실", rom: "hwajangsil", l1: "toilet / restroom", ex: "화장실이 여기에 있어요.", ex_rom: "hwajangsiri yeogie isseoyo.", ex_l1: "The toilet is here."}
       - {id: ko1-08-isseoyo, type: vocab, l2: "있어요", rom: "isseoyo", l1: "there is / (I) have", ex: "물이 있어요.", ex_rom: "muri isseoyo.", ex_l1: "There is water."}
       - {id: ko1-08-eopseoyo, type: vocab, l2: "없어요", rom: "eopseoyo", alt: ["eobseoyo"], l1: "there isn't / (I) don't have", ex: "우유가 없어요.", ex_rom: "uyuga eopseoyo.", ex_l1: "There is no milk."}
@@ -492,6 +499,7 @@ units:
       - {id: ko1-09-oneul, type: vocab, l2: "오늘", rom: "oneul", l1: "today", ex: "오늘은 오월 오 일이에요.", ex_rom: "oneureun owol o irieyo.", ex_l1: "Today is the 5th of May."}
       - {id: ko1-09-jeonhwabeonho, type: vocab, l2: "전화번호", rom: "jeonhwabeonho", l1: "phone number", ex: "전화번호가 뭐예요?", ex_rom: "jeonhwabeonhoga mwoyeyo?", ex_l1: "What is your phone number?"}
       - {id: ko1-09-eolmayeyo, type: phrase, l2: "얼마예요?", rom: "eolmayeyo", l1: "How much is it?", alt: ["이거 얼마예요?", "igeo eolmayeyo"]}
+      - {id: ko1-09-eoseooseyo, type: phrase, l2: "어서 오세요.", rom: "eoseo oseyo", l1: "Welcome. / Come in. (what shop and restaurant staff say)", note: "Literally 'come (in) quickly'. As the customer you answer 안녕하세요, or just nod."}
       - {id: ko1-09-myeochil, type: phrase, l2: "오늘 며칠이에요?", rom: "oneul myeochirieyo", l1: "What is the date today?", alt: ["오늘은 며칠이에요?", "oneureun myeochirieyo?", "오늘이 며칠이에요?", "oneuri myeochirieyo?", "오늘 몇 월 며칠이에요?", "oneul myeot wol myeochirieyo?"], note: "며칠 = which day of the month."}
       - {id: ko1-09-c1, type: cloze, text: "커피는 사천 ___이에요.", answer: "원", alt: ["won"], l1: "The coffee is 4,000 won.", note: "Prices: Sino-Korean number + 원."}
       - {id: ko1-09-c2, type: cloze, text: "제 생일은 삼___ 이 일이에요.", answer: "월", alt: ["wol"], l1: "My birthday is the 2nd of March.", note: "Month = Sino-Korean number + 월. 생일 = birthday."}
@@ -542,6 +550,8 @@ units:
       **몇** means "how many": 몇 개, 몇 명, 몇 살. To order, say the thing, the amount, and **주세요** ("please give me"): 커피 두 잔 주세요.
 
       Without a counter the full form is used: 커피 하나 주세요, "one coffee, please".
+
+      In a restaurant you will be asked **몇 분이세요?** ("how many of you are there?"). 분 here is the respectful counter for people; about yourselves you answer with 명: 두 명이에요.
     items:
       - {id: ko1-10-deol, type: glyph, l2: "덟", rom: "deol", l1: "as in 여덟 (eight): two finals, only ㄹ is said"}
       - {id: ko1-10-hana, type: vocab, l2: "하나", rom: "hana", l1: "one (native Korean)", note: "Before a counter: 한."}
@@ -559,6 +569,7 @@ units:
       - {id: ko1-10-sejan, type: vocab, l2: "세 잔", rom: "se jan", l1: "three cups / glasses (with the counter)", ex: "커피 세 잔 주세요.", ex_rom: "keopi se jan juseyo.", ex_l1: "Three coffees, please."}
       - {id: ko1-10-nebyeong, type: vocab, l2: "네 병", rom: "ne byeong", l1: "four bottles (with the counter)", ex: "물 네 병 주세요.", ex_rom: "mul ne byeong juseyo.", ex_l1: "Four bottles of water, please."}
       - {id: ko1-10-myeot, type: vocab, l2: "몇", rom: "myeot", l1: "how many", ex: "몇 개 있어요?", ex_rom: "myeot gae isseoyo?", ex_l1: "How many are there?"}
+      - {id: ko1-10-juseyo, type: vocab, l2: "주세요", rom: "juseyo", l1: "please give me … (said after the thing you want)", ex: "커피 주세요.", ex_rom: "keopi juseyo.", ex_l1: "A coffee, please.", note: "From 주다, to give. Thing + amount + 주세요: 물 한 병 주세요."}
       - {id: ko1-10-myeotsal, type: phrase, l2: "몇 살이에요?", rom: "myeot sarieyo", l1: "How old are you?", note: "Fine between equals. To an older person, 연세가 어떻게 되세요? is used."}
       - {id: ko1-10-seumusal, type: phrase, l2: "스무 살이에요.", rom: "seumu sarieyo", l1: "I am twenty years old.", alt: ["저는 스무 살이에요.", "jeoneun seumu sarieyo.", "20살이에요."], note: "스물 → 스무 before a counter. Age uses native numbers + 살."}
       - {id: ko1-10-c1, type: cloze, text: "물 한 ___ 주세요.", answer: "병", alt: ["byeong"], l1: "One bottle of water, please.", note: "병 counts bottles."}
@@ -825,7 +836,7 @@ units:
         lines:
           - {who: A, l2: "어서 오세요. 뭐 드릴까요?", rom: "eoseo oseyo. mwo deurilkkayo?", l1: "Welcome. What can I get you?"}
           - {who: B, l2: "비빔밥 하나 주세요.", rom: "bibimbap hana juseyo.", l1: "One bibimbap, please.", alt: ["비빔밥 한 개 주세요.", "bibimbap han gae juseyo.", "비빔밥 주세요.", "bibimbap juseyo.", "비빔밥 한 그릇 주세요.", "bibimbap han geureut juseyo."]}
-          - {who: A, l2: "비빔밥은 조금 매워요. 괜찮아요?", rom: "bibimbabeun jogeum maewoyo. gwaenchanayo?", l1: "The bibimbap is a little spicy. Is that all right?"}
+          - {who: A, l2: "비빔밥은 좀 매워요. 괜찮아요?", rom: "bibimbabeun jom maewoyo. gwaenchanayo?", l1: "The bibimbap is a little spicy. Is that all right?"}
           - {who: B, l2: "네, 괜찮아요. 물도 주세요.", rom: "ne, gwaenchanayo. muldo juseyo.", l1: "Yes, that's fine. Water too, please.", alt: ["네, 괜찮아요. 물도 좀 주세요.", "ne, gwaenchanayo. muldo jom juseyo.", "괜찮아요. 물도 주세요.", "gwaenchanayo. muldo juseyo."]}
           - {who: A, l2: "네, 여기 있어요. 맛있게 드세요.", rom: "ne, yeogi isseoyo. masitge deuseyo.", l1: "Here you are. Enjoy your meal."}
           - {who: B, l2: "감사합니다. 잘 먹겠습니다.", rom: "gamsahamnida. jal meokgesseumnida.", l1: "Thank you. (before eating) I will eat well.", alt: ["고맙습니다. 잘 먹겠습니다.", "gomapseumnida. jal meokgesseumnida.", "잘 먹겠습니다.", "jal meokgesseumnida.", "gamsahamnida. jal meokgetseumnida."]}
@@ -925,6 +936,8 @@ units:
 
       ## Sound
       왼쪽으로 is *oenjjogeuro* and 앞에 is *ape*: the final consonant moves over as always. 편의점 is written *pyeonuijeom* but usually said "pyeo-ni-jeom".
+
+      **걸어서** means "on foot" (from 걷다, to walk): 걸어서 오 분이에요 = it is five minutes on foot.
     items:
       - {id: ko1-16-jjok, type: glyph, l2: "쪽", rom: "jjok", l1: "side / direction, as in 왼쪽 and 오른쪽"}
       - {id: ko1-16-yeok, type: vocab, l2: "역", rom: "yeok", l1: "station (train or underground)", ex: "역에 가요.", ex_rom: "yeoge gayo.", ex_l1: "I am going to the station."}
@@ -937,6 +950,7 @@ units:
       - {id: ko1-16-yeop, type: vocab, l2: "옆", rom: "yeop", l1: "side / next to", ex: "제 옆에 있어요.", ex_rom: "je yeope isseoyo.", ex_l1: "It is next to me."}
       - {id: ko1-16-dwi, type: vocab, l2: "뒤", rom: "dwi", l1: "back / behind", ex: "집 뒤에 있어요.", ex_rom: "jip dwie isseoyo.", ex_l1: "It is behind the house."}
       - {id: ko1-16-geuncheo, type: vocab, l2: "근처", rom: "geuncheo", l1: "nearby area / vicinity", ex: "이 근처에 식당이 있어요?", ex_rom: "i geuncheoe sikdangi isseoyo?", ex_l1: "Is there a restaurant near here?"}
+      - {id: ko1-16-geurigo, type: vocab, l2: "그리고", rom: "geurigo", l1: "and / and then (joins two sentences)", ex: "똑바로 가세요. 그리고 왼쪽으로 가세요.", ex_rom: "ttokbaro gaseyo. geurigo oenjjogeuro gaseyo.", ex_l1: "Go straight on. Then go left.", note: "Between two nouns use 하고. 그리고 starts the next sentence."}
       - {id: ko1-16-meoreoyo, type: vocab, l2: "멀어요", rom: "meoreoyo", l1: "(it is) far", ex: "학교가 멀어요.", ex_rom: "hakgyoga meoreoyo.", ex_l1: "The school is far."}
       - {id: ko1-16-gakkawoyo, type: vocab, l2: "가까워요", rom: "gakkawoyo", l1: "(it is) near / close", ex: "역이 가까워요.", ex_rom: "yeogi gakkawoyo.", ex_l1: "The station is close."}
       - {id: ko1-16-sillyehamnida, type: phrase, l2: "실례합니다.", rom: "sillyehamnida", alt: ["sillyehabnida", "silryehamnida"], l1: "Excuse me. (formal, when stopping or disturbing someone)"}

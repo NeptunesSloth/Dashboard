@@ -620,7 +620,17 @@ FR_NOUNS = [("livre", "livres", False), ("an", "ans", False), ("jour", "jours", 
 UI_LANGS = {"es": "Spanish", "fr": "French", "zh": "Chinese", "ja": "Japanese", "ko": "Korean"}
 
 
+RANGES = [("100", "To 100"), ("1000", "To 1,000"), ("any", "Any size")]
+
+
 def _number(r: random.Random, lang: str) -> int:
+    top = getattr(r, "top", None)          # the range chosen for this run (make), None for any size
+    if top:
+        # a run kept to the numbers the learner has reached: the awkward ones of that range come up often
+        edges = [n for n in EDGES[lang] if n < top]
+        if edges and r.random() < 0.3:
+            return r.choice(edges)
+        return r.randint(0, 99) if top <= 100 or r.random() < 0.3 else r.randint(100, top - 1)
     roll = r.random()
     if roll < 0.25:
         return r.choice(EDGES[lang])
@@ -753,7 +763,7 @@ def _zh(r: random.Random, kind: str) -> dict:
 def _ja(r: random.Random, kind: str) -> dict:
     if kind in ("num", "read"):
         n = _number(r, "ja")
-        if r.random() < 0.15:
+        if not getattr(r, "top", None) and r.random() < 0.15:
             n = r.choice([1000, 10000, 100000, 1000000, 10000000, 30000, 80000])
         kana = ja_kana_variants(n)
         if kind == "read":
@@ -828,11 +838,15 @@ _MAKERS = {"es": _es, "fr": _fr, "zh": _zh, "ja": _ja, "ko": _ko}
 
 
 def options(lang: str) -> dict:
-    return {"kinds": [{"id": k, "name": n} for k, n in KINDS.get(lang, [])]}
+    return {"kinds": [{"id": k, "name": n} for k, n in KINDS.get(lang, [])],
+            "ranges": [{"id": k, "name": n} for k, n in RANGES]}
 
 
-def make(lang: str, r: random.Random, kinds: list[str]):
+def make(lang: str, r: random.Random, kinds: list[str], top: str = "any"):
+    """``top``: how big the plain numbers get ("100", "1000" or "any"); times, dates, prices and counters
+    keep their own everyday sizes."""
     if lang not in _MAKERS:
         return None
     chosen = [k for k, _ in KINDS[lang] if k in kinds] or [KINDS[lang][0][0]]
+    r.top = {"100": 100, "1000": 1000}.get(top)      # read by _number
     return lambda: _MAKERS[lang](r, r.choice(chosen))

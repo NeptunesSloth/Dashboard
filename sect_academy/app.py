@@ -431,6 +431,17 @@ def learn_more(body: LearnMoreIn):
     return engine.learn_more(body.course, body.n)
 
 
+class TalkOpenIn(BaseModel):
+    course: str = ""
+    unit: str = ""
+
+
+@app.post("/api/talk-open", dependencies=API)
+def talk_open(body: TalkOpenIn):
+    """"Start anyway": open a conversation unit that is waiting for its course unit."""
+    return engine.talk_open(body.course[:64], body.unit[:96])
+
+
 @app.post("/api/placement/start", dependencies=API)
 def placement_start(body: IdIn):
     return engine.placement_start(body.course)

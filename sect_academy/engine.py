@@ -27,6 +27,7 @@ from . import colony as game, fsrs, hand, packs, state
 MATURE_DAYS = 21.0        # stability at which an item counts as "mastered"
 MIN_SESSION_ANSWERS = 8   # answers needed for a session to count for the streak
 PRACTICE_SIZE = 12
+ECHO_MAX = 10             # new items a session asks a second time, one form up (unscheduled practice)
 
 
 # ---------------------------------------------------------------------------
@@ -66,7 +67,7 @@ def _review(st: dict, card: dict | None, grade: int, now: float) -> dict:
 def _day(st: dict, now: float) -> dict:
     return st["days"].setdefault(day_of(st, now), {
         "answers": 0, "correct": 0, "reviews": 0, "new": 0, "sessions": 0,
-        "secs": 0, "new_by_course": {}, "courses": [], "typed": 0})
+        "secs": 0, "new_by_course": {}, "half_by_course": {}, "courses": [], "typed": 0})
 
 
 # ---------------------------------------------------------------------------
@@ -120,25 +121,156 @@ def _quota(st: dict, now: float, *keys: str) -> int:
     return int(st["settings"]["new_per_day"]) + sum(int(extra.get(k, 0)) for k in keys)
 
 
+def script_unit(unit: dict) -> bool:
+    """A unit that mostly teaches characters (kana, Hangul, first hanzi): more than half its items are glyphs."""
+    items = unit.get("items") or []
+    return 2 * sum(1 for it in items if it["type"] == "glyph") > len(items)
+
+
+def _cost(it: dict, unit: dict) -> int:
+    """What a new item takes from the day's allowance, in halves: a character of a script unit counts
+    half (so the default 8 a day is 16 kana), anything else counts one."""
+    return 1 if it["type"] == "glyph" and script_unit(unit) else 2
+
+
+def _used_halves(st: dict, now: float, *pack_ids: str) -> int:
+    today = _day(st, now)
+    half = today.get("half_by_course", {})
+    return sum(2 * int(today["new_by_course"].get(p, 0)) - int(half.get(p, 0)) for p in pack_ids)
+
+
+def _fit(st: dict, pack: dict, halves: int, limit: int | None = None, one_unit: bool = False) -> tuple[list[dict], int, int]:
+    """The next unseen items of a pack, in order, that an allowance of ``halves`` covers (it stops at the
+    first one that does not fit) -> (items, halves left, how many are half-weight characters).
+    ``one_unit``: stay inside the first unit that still has any (its notes frame what is taught)."""
+    out: list[dict] = []
+    chars = 0
+    cards = st["cards"]
+    for u in pack["units"]:
+        unseen = [it for it in u["items"] if not (cards.get(it["id"]) or {}).get("reps")]
+        for it in unseen:
+            c = _cost(it, u)
+            if c > halves or (limit is not None and len(out) >= limit):
+                return out, halves, chars
+            out.append(it)
+            halves -= c
+            chars += c == 1
+        if unseen and one_unit:
+            break
+    return out, halves, chars
+
+
 def track_state(st: dict, t: dict, now: float) -> dict:
     """{current: the lowest stage with items not yet introduced (None when all are),
-    new_left: {stage: new items it may introduce today}, unseen: {stage: n}}.
+    new_left: {stage: new items it may introduce today}, chars: {stage: how many of those are
+    half-weight characters}, unseen: {stage: n}}.
 
     The allowance is the track's, not each stage's: it goes to the current stage first and
     only spills into the next one when the current stage has nothing left to introduce."""
-    today = _day(st, now)
-    used = sum(int(today["new_by_course"].get(s, 0)) for s in t["stages"])
-    left = max(0, _quota(st, now, t["id"], *t["stages"]) - used)
-    unseen, new_left, current = {}, {}, None
+    left = max(0, 2 * _quota(st, now, t["id"], *t["stages"]) - _used_halves(st, now, *t["stages"]))
+    unseen, new_left, chars, current = {}, {}, {}, None
     for sid in t["stages"]:
         pack = packs.get(sid)
         unseen[sid] = _unseen(st, pack) if pack else 0
         if current is None and unseen[sid] > 0:
             current = sid
-        take = min(unseen[sid], left)
-        new_left[sid] = take
-        left -= take
-    return {"current": current, "new_left": new_left, "unseen": unseen}
+        got, rest, chars[sid] = _fit(st, pack, left) if pack and left > 0 else ([], left, 0)
+        new_left[sid] = len(got)
+        # the allowance only moves on to the next stage when this one has nothing left to introduce
+        left = rest if len(got) >= unseen[sid] else 0
+    return {"current": current, "new_left": new_left, "chars": chars, "unseen": unseen}
+
+
+# ---------------------------------------------------------------------------
+# conversations add-on: each talk unit is best taken after a course unit, and waits for it
+# ---------------------------------------------------------------------------
+TALK_COVER = 0.6          # share of a talk unit's running words the course must have taught by then
+_TALK_AFTER: dict[str, tuple[int, dict]] = {}
+
+
+def _talk_words(it: dict, stem: bool) -> list[str]:
+    """Every word an item puts in front of the learner (its form, example, sentence, dialogue lines).
+    Korean words carry their particles and endings, so there a word is matched on its first two syllables."""
+    texts = [it[k] for k in ("l2", "ex") if it.get(k)]
+    if it["type"] == "cloze":
+        texts.append(fill_cloze(it))
+    texts += [ln["l2"] for ln in it.get("lines", [])]
+    words = [w for t in texts for w in _tiles(_norm(str(t)))]
+    return [w[:2] for w in words] if stem else words
+
+
+def talk_after(pack: dict, track: dict | None) -> dict[str, dict]:
+    """{talk unit id: the course unit it is best taken after}. A unit's own ``after`` (a course unit id)
+    wins when a pack carries one; otherwise it is worked out from vocabulary: the first course unit by
+    which the course has taught ``TALK_COVER`` of the talk unit's running words (or nine tenths of all the
+    course ever covers of them, if that is less), never earlier than the talk unit before it."""
+    if not track or pack.get("addon") != "talk":
+        return {}
+    hit = _TALK_AFTER.get(pack["id"])
+    stages = [packs.get(sid) for sid in track["stages"]]
+    key = hash((id(pack), *(id(p) for p in stages)))
+    if hit and hit[0] == key:
+        return hit[1]
+    stem = str(pack.get("lang", "")).startswith("ko")
+    course = [(p, i, u) for p in stages if p for i, u in enumerate(p["units"])]
+    where = {u["id"]: k for k, (_, _, u) in enumerate(course)}
+    known: set[str] = set()
+    cum: list[set[str]] = []
+    for _, _, u in course:
+        known |= {w for it in u["items"] for w in _talk_words(it, stem)}
+        cum.append(set(known))
+    out: dict[str, dict] = {}
+    floor = 0
+    for u in pack["units"]:
+        k = where.get(str(u.get("after", "")))
+        if k is None and course:
+            count: dict[str, int] = {}
+            for it in u["items"]:
+                for w in _talk_words(it, stem):
+                    count[w] = count.get(w, 0) + 1
+            cover = lambda c: sum(n for w, n in count.items() if w in c)      # noqa: E731
+            need = min(TALK_COVER * sum(count.values()), 0.9 * cover(known))
+            k = next((i for i, c in enumerate(cum) if cover(c) >= need), 0)
+        if k is None:
+            continue
+        floor = k = max(k, floor)
+        p, i, cu = course[k]
+        out[u["id"]] = {"course": p["id"], "unit": cu["id"], "title": cu["title"], "n": i + 1, "level": p.get("level", "")}
+    _TALK_AFTER[pack["id"]] = (key, out)
+    return out
+
+
+def talk_hold(st: dict, pack: dict, track: dict | None, role: str) -> dict | None:
+    """The next conversation unit and whether it is held back: it opens once the course unit it is best
+    taken after has been introduced, or when the learner says "start anyway" (``talk_open``). Never held
+    once begun, nor for a learner who does not take the course itself."""
+    if role != "addon" or pack.get("addon") != "talk":
+        return None
+    cards = st["cards"]
+    seen = lambda it: bool((cards.get(it["id"]) or {}).get("reps"))      # noqa: E731
+    unit = next((u for u in pack["units"] if not all(seen(it) for it in u["items"])), None)
+    after = talk_after(pack, track).get(unit["id"]) if unit else None
+    if not after:
+        return None
+    course = packs.get(after["course"])
+    cu = next(u for u in course["units"] if u["id"] == after["unit"])
+    enrolled = set(st["settings"].get("courses", []))
+    held = (not any(seen(it) for it in unit["items"]) and unit["id"] not in st.get("talk_open", [])
+            and any(sid in enrolled for sid in track["stages"]) and not all(seen(it) for it in cu["items"]))
+    return {"held": held, "unit": unit["id"], "title": unit["title"], "after": after}
+
+
+def talk_open(course: str, unit: str) -> dict:
+    """"Start anyway": open a held conversation unit before its course unit has been introduced."""
+    pack = packs.get(course)
+    if not pack or pack.get("addon") != "talk" or not any(u["id"] == unit for u in pack["units"]):
+        return {"ok": False, "error": "unknown unit"}
+    with state.LOCK:
+        st = state.get()
+        opened = [u for u in st.get("talk_open", []) if u != unit] + [unit]
+        st["talk_open"] = opened[-200:]
+        state.save()
+    return {"ok": True}
 
 
 def _lines(ids: list[str]) -> list[list[str]]:
@@ -254,16 +386,22 @@ def course_stats(st: dict, pack: dict, now: float) -> dict:
         if unlocked and u_seen < n and current is None:
             current = u["id"]
         unlocked = unlocked and u_seen >= n     # next unit opens once this one is fully introduced
-    today = _day(st, now)
     track, role = packs.track_of(pack["id"])
     current_stage = False
+    hold = talk_hold(st, pack, track, role)
     if role == "stage":
         ts = track_state(st, track, now)
-        new_left = ts["new_left"].get(pack["id"], 0)
+        new_left, new_chars = ts["new_left"].get(pack["id"], 0), ts["chars"].get(pack["id"], 0)
         current_stage = ts["current"] == pack["id"]
+    elif hold and hold["held"]:
+        new_left = new_chars = 0           # its next unit waits for the course (or for "start anyway")
     else:
-        quota = _quota(st, now, pack["id"])
-        new_left = max(0, min(total - seen, quota - int(today["new_by_course"].get(pack["id"], 0))))
+        got, _, new_chars = _fit(st, pack, max(0, 2 * _quota(st, now, pack["id"]) - _used_halves(st, now, pack["id"])))
+        new_left = len(got)
+    after = talk_after(pack, track) if role == "addon" else {}
+    for u in units:
+        if u["id"] in after:
+            u["after"] = after[u["id"]]
     return {
         "id": pack["id"], "title": pack["title"], "kind": pack["kind"], "blurb": pack.get("blurb", ""),
         "track": track["id"] if track else "", "level": pack.get("level", "") if role == "stage" else "",
@@ -272,6 +410,7 @@ def course_stats(st: dict, pack: dict, now: float) -> dict:
         "exam": ({k: pack["exam"][k] for k in ("name", "code", "questions", "minutes", "pass_pct")}
                  if pack["kind"] == "cert" else None),
         "total": total, "seen": seen, "mastered": mastered, "due": due, "new_left": new_left,
+        "new_chars": new_chars, "hold": hold,
         "strength": round(100 * strength_sum / seen) if seen else 0,
         "units": units, "current_unit": current,
         "units_done": sum(1 for u in units if u["done"]),
@@ -308,14 +447,15 @@ def track_views(st: dict, by_id: dict[str, dict]) -> list[dict]:
             "span": f"{stages[0]['level']} → {stages[-1]['level']}" if len(stages) > 1 else stages[0]["level"],
             "total": sum(c["total"] for c in stages), "seen": seen,
             "mastered": sum(c["mastered"] for c in stages), "due": sum(c["due"] for c in stages),
-            "new_left": sum(c["new_left"] for c in stages), "strength": round(weight / seen) if seen else 0,
+            "new_left": sum(c["new_left"] for c in stages), "new_chars": sum(c["new_chars"] for c in stages),
+            "strength": round(weight / seen) if seen else 0,
             "units": sum(len(c["units"]) for c in stages),
             "stages": [{"id": c["id"], "level": c["level"], "title": c["title"], "total": c["total"], "seen": c["seen"],
                         "mastered": c["mastered"], "due": c["due"], "units": len(c["units"]), "current": c["current_stage"],
                         "pct": round(100 * c["seen"] / c["total"]) if c["total"] else 0} for c in stages],
             "addons": [{"id": c["id"], "addon": c["addon"], "title": c["title"], "enrolled": c["enrolled"],
                         "total": c["total"], "seen": c["seen"], "due": c["due"], "new_left": c["new_left"],
-                        "units": len(c["units"]), "soon": len(c["soon"])} for c in addons],
+                        "units": len(c["units"]), "soon": len(c["soon"]), "hold": c["hold"]} for c in addons],
             "placement": dict(pl) if pl else None,
         })
     return out
@@ -338,7 +478,7 @@ def unit_detail(course: str, unit_id: str, now: float | None = None) -> dict:
 
 
 def _public_item(it: dict) -> dict:
-    keys = ("id", "type", "l1", "l2", "rom", "alt", "note", "ex", "ex_rom", "ex_l1", "text", "answer", "term", "def", "q", "why",
+    keys = ("id", "type", "l1", "l2", "l2_k", "rom", "alt", "note", "ex", "ex_k", "ex_rom", "ex_l1", "text", "answer", "term", "def", "q", "why",
             "title", "scene", "you", "lines", "best", "n", "x", "y")
     out = {k: it[k] for k in keys if k in it and it[k] not in ("", None, [])}
     if it["type"] == "mcq":
@@ -522,7 +662,8 @@ def _accepted(it: dict) -> list[str]:
         return [it["answer"], *it.get("alt", [])]
     if it["type"] == "glyph":
         return [it["rom"], *it.get("alt", []), it["l2"]]
-    return [it["l2"], *it.get("alt", []), *([it["rom"]] if it.get("rom") else [])]
+    # Japanese: the kanji spelling (l2_k, shown as the main line) is as good an answer as the kana
+    return [it["l2"], *([it["l2_k"]] if it.get("l2_k") else []), *it.get("alt", []), *([it["rom"]] if it.get("rom") else [])]
 
 
 # ---------------------------------------------------------------------------
@@ -554,6 +695,9 @@ def _mode_for(it: dict, card: dict | None, pack: dict) -> str:
     t = it["type"]
     if pack.get("personal") and t == "vocab":
         return _personal_mode(it, card)
+    if (card or {}).get("placed") and t in ("vocab", "phrase", "glyph", "cloze", "pin"):
+        # skipped by the placement test: its first return is the real check, typed from memory
+        return {"glyph": "glyph_type", "cloze": "cloze_type"}.get(t, "type_l2")
     if t in ("vocab", "phrase"):
         if rung == 0:
             return "choose_l1"
@@ -589,38 +733,112 @@ def _write_due(it: dict, card: dict | None, pack: dict) -> bool:
             and hand.can_write(it["l2"], pack.get("lang", "")))
 
 
-def _distractors(it: dict, pack: dict, field: str, rng: random.Random, n: int = 3) -> list[str]:
-    """Plausible wrong options: same field from sibling items, same unit first."""
-    truth = {_norm(it[field])} | ({_norm(a) for a in _accepted(it)} if field in ("l2", "answer") else set())
-    same_unit, others = [], []
-    for u in pack["units"]:
-        for o in u["items"]:
-            if o["id"] == it["id"] or field not in o:
-                continue
-            if (o["type"] == "glyph") != (it["type"] == "glyph"):
-                continue                               # characters are only ever confused with characters
-            if field in ("l1", "l2") and (o["type"] == "cloze"
-                                           or (o["type"] == "phrase") != (it["type"] == "phrase")):
-                continue
-            (same_unit if u["id"] == it["unit"] else others).append(o[field])
+def _met(st: dict | None = None) -> set[str]:
+    """The ids of every item the learner has been introduced to."""
+    return {iid for iid, c in (st or state.get())["cards"].items() if c.get("reps")}
+
+
+def _pos(o: dict) -> str:
+    """A rough part of speech, from what the entry itself shows: "to eat" is a verb, "the house" /
+    "la casa" a noun. Only used to prefer like with like among wrong options."""
+    l1, l2 = str(o.get("l1", "")).lower(), str(o.get("l2", "")).lower()
+    if l1.startswith("to "):
+        return "v"
+    if l1.startswith(("the ", "a ", "an ")) or l2.split(" ")[0] in _ARTICLES or l2.startswith("l'"):
+        return "n"
+    return ""
+
+
+def glyph_class(it: dict) -> str:
+    """The class a character is confused within: hiragana or katakana vowels / syllables / small-kana
+    pairs, Hangul vowels / consonants / blocks, hanzi. A vowel's wrong options are vowels."""
+    l2 = str(it.get("l2", ""))
+    o = ord(l2[:1] or " ")
+    if 0x3131 <= o <= 0x314E:
+        return "ko-c"
+    if 0x314F <= o <= 0x3163:
+        return "ko-v"
+    if 0xAC00 <= o <= 0xD7A3:
+        return "ko-s"
+    if 0x3041 <= o <= 0x30FF:
+        kind = "hira" if o <= 0x309F else "kata"
+        rom = _strip_accents(_norm(str(it.get("rom", ""))))
+        return f"{kind}-{'v' if rom in ('a', 'i', 'u', 'e', 'o') else 'y' if len(l2) > 1 else 'c'}"
+    return "han" if is_script(l2) else "abc"
+
+
+def _distractors(it: dict, pack: dict, field: str, rng: random.Random, n: int = 3, met: set[str] | None = None) -> list[str]:
+    """Plausible wrong options, from what the learner has met: first items already introduced (``met``:
+    in this course or the other levels of its track; like with like), then the rest of the unit, then
+    the rest of the course. A character is only ever set against characters already introduced or in
+    its own unit, its own class first. Never another accepted answer of the item, nor another item
+    with the same meaning."""
+    met = _met() if met is None else met
+    glyph = it["type"] == "glyph"
+    accepted = {_norm(a) for a in _accepted(it)} if it["type"] in ("vocab", "phrase", "glyph", "cloze", "pin") else set()
+    truth = {_norm(it[field])} | (accepted if field in ("l2", "answer", "rom") else set())
+    mine, cls, same_l1 = _pos(it), glyph_class(it) if glyph else "", _norm(str(it.get("l1", "")))
+    track, role = packs.track_of(pack["id"])
+    family = [p for p in (packs.get(sid) for sid in track["stages"]) if p] if role == "stage" else [pack]
+    known, same_unit, others, earlier = [], [], [], []            # (value, unlike): unlike sorts after like
+    before = True                                    # units ahead of this item's own, in course order
+    for p in family:
+        for u in p["units"]:
+            for o in u["items"]:
+                if o["id"] == it["id"] or field not in o:
+                    continue
+                if (o["type"] == "glyph") != glyph:
+                    continue                               # characters are only ever confused with characters
+                if field in ("l1", "l2") and (o["type"] == "cloze"
+                                               or (o["type"] == "phrase") != (it["type"] == "phrase")):
+                    continue
+                # the same word under another gloss, a synonym, a homophone: each would be a second right answer
+                if field == "l1" and (_norm(str(o.get("l2", ""))) in accepted or accepted & {_norm(a) for a in o.get("alt", [])}):
+                    continue
+                if field in ("l2", "rom") and not glyph and same_l1 and _norm(str(o.get("l1", ""))) == same_l1:
+                    continue
+                if glyph and _norm(str(o.get("rom", ""))) == _norm(str(it.get("rom", ""))):
+                    continue
+                row = (o[field], glyph_class(o) != cls if glyph else _pos(o) != mine)
+                home = p is pack and u["id"] == it["unit"]
+                if o["id"] in met:
+                    known.append(row)
+                elif home:
+                    same_unit.append(row)
+                elif glyph:
+                    (earlier if before else others).append(row)
+                elif p is pack:
+                    others.append(row)
+            if p is pack and u["id"] == it["unit"]:
+                before = False
     target = _norm(it[field])
 
     def clashes(v: str) -> bool:
         # An option that contains the answer (or is contained in it) is a trick, not a test.
         nv = _norm(v)
-        if it["type"] == "glyph":
+        if glyph:
             return nv in truth or not nv              # "a" and "ka" are honest neighbours, not a trick
         return nv in truth or not nv or nv in target or target in nv
 
     out: list[str] = []
-    pools = [(same_unit, set()), (others, set())]
-    if pack.get("personal") and field in ("l1", "l2") and len(set(same_unit + others)) < 2 * n:
-        pools.append(_course_vocab(pack, it, field))      # a small deck borrows wrong options from the courses
-    for pool, other_pos in pools:
-        pool = [v for v in dict.fromkeys(pool) if not clashes(v)]
+    pools = [known, same_unit, others]
+    if glyph:
+        # like with like across everything allowed (met or this unit) before any other class is used
+        allowed = known + same_unit
+        # (only when those cannot fill the options, e.g. a placement test into a unit with two kanji:
+        # characters of the units before this one, which the course order has put first, then any)
+        pools = [[r for r in allowed if not r[1]], [r for r in allowed if r[1]], earlier, others]
+    if pack.get("personal") and field in ("l1", "l2") and len({v for v, _ in known + same_unit + others}) < 2 * n:
+        vocab, other_pos = _course_vocab(pack, it, field)       # a small deck borrows wrong options from the courses
+        pools.append([(v, v in other_pos) for v in vocab])
+    for pool in pools:
+        unlike = {}
+        for v, u in pool:
+            unlike[v] = min(u, unlike.get(v, True))
+        pool = [v for v in unlike if not clashes(v)]
         rng.shuffle(pool)
-        # The same part of speech first (borrowed options), then a similar length, so the answer does not stand out.
-        pool.sort(key=lambda v: (v in other_pos, abs(len(v) - len(it[field])) > max(8, len(it[field]))))
+        # Like with like first (part of speech, class), then a similar length, so the answer does not stand out.
+        pool.sort(key=lambda v: (unlike[v], abs(len(v) - len(it[field])) > max(8, len(it[field]))))
         for v in pool:
             if v not in out and not any(_norm(v) in _norm(o) or _norm(o) in _norm(v) for o in out):
                 out.append(v)
@@ -665,14 +883,86 @@ def _script_hint(pack: dict, l2: str) -> str:
     return _tone_hint(pack) or " (romanised, or in the script)"
 
 
-def build_exercise(it: dict, mode: str, pack: dict, seed: int = 0) -> dict:
+_PINYIN = re.compile(r"(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(?:iang|iong|uang|ueng|ang|eng|ong|iao|ian|ing|uai|uan|ai|ei|ao|ou|an|en|er"
+                     r"|ia|ie|iu|in|ua|uo|ui|un|ue|a|o|e|i|u)|r|ng|m")
+
+
+def _pinyin_cuts(word: str) -> list[list[str]]:
+    """Every way a run of pinyin letters splits into syllables ("xian" is xian or xi-an)."""
+    plain = "".join(_strip_accents(ch)[:1] or ch for ch in word).lower()
+    if len(plain) != len(word):
+        return []
+    out: list[list[str]] = []
+
+    def walk(i: int, got: list[str]) -> None:
+        if len(out) >= 24:
+            return
+        if i == len(word):
+            out.append(got)
+            return
+        for j in range(min(len(word), i + 6), i, -1):
+            if _PINYIN.fullmatch(plain, i, j):
+                walk(j, got + [word[i:j]])
+
+    walk(0, [])
+    return out
+
+
+def tile_roms(l2: str, rom: str, lang: str) -> list[str]:
+    """The romanisation of each build tile of ``l2`` ("" where it cannot be told): the entry's own
+    romanisation, word for word where the words line up; pinyin cut into one syllable per character;
+    otherwise Revised Romanization (Korean) or the kana's own sound (Japanese), tile by tile."""
+    tiles = _tiles(l2)
+    lang = str(lang).split("-")[0]
+    if lang not in ("zh", "ja", "ko") or not tiles:
+        return []
+    words = [w for w in _PUNCT.sub(" ", str(rom or "")).replace("’", "'").lower().split() if w.strip("'-")]
+    if len(words) == len(tiles):
+        return words
+    if lang == "zh" and words:
+        # one syllable per character: the apostrophe (wǎn'ān) and the spaces are sure cuts, the rest is worked out
+        ways: list[list[str]] = [[]]
+        for chunk in (c for w in words for c in w.split("'") if c):
+            cuts = _pinyin_cuts(chunk)
+            ways = [a + b for a in ways for b in cuts][:200]
+        fit = [w for w in ways if len(w) == len(tiles)]
+        if len(fit) == 1 or (fit and all(f == fit[0] for f in fit)):
+            return fit[0]
+    if lang == "ko":
+        from .lexicon import ko
+        return [ko.romanise(t) if ko.hangul(t) else "" for t in tiles]
+    if lang == "ja":
+        from .lexicon import ja_rules
+        kana = lambda t: all(0x3041 <= ord(ch) <= 0x30FF for ch in t)      # noqa: E731
+        return [ja_rules.romaji(t, macrons=False) if kana(t) else "" for t in tiles]
+    return [""] * len(tiles)
+
+
+def _bank_roms(bank: list[str], sources: list[tuple[str, str]], lang: str) -> list[str]:
+    """Romanisation under each tile of a bank: each tile takes it from the first source sentence
+    (l2, rom) it appears in, so the answer's own words come first and decoys from where they were taken."""
+    known: dict[str, str] = {}
+    for l2, rom in sources:
+        for t, r in zip(_tiles(l2), tile_roms(l2, rom, lang)):
+            if r:
+                known.setdefault(t, r)
+    out = [known.get(t, "") for t in bank]
+    return out if any(out) else []
+
+
+def build_exercise(it: dict, mode: str, pack: dict, seed: int = 0, met: set[str] | None = None) -> dict:
     rng = random.Random(f"{it['id']}:{mode}:{seed}")
     ex: dict = {"item": it["id"], "course": pack["id"], "mode": mode, "type": it["type"],
                 "unit": it["unit"], "lang": pack.get("lang", "")}
 
     def choices(field: str, truth: str) -> list[str]:
-        opts = _distractors(it, pack, field, rng) + [truth]
+        opts = _distractors(it, pack, field, rng, met=met) + [truth]
         rng.shuffle(opts)
+        if field == "l2":
+            # Japanese: an option that has a kanji spelling shows it, with the kana as its reading
+            kanji = {o["l2"]: o["l2_k"] for u in pack["units"] for o in u["items"] if o.get("l2_k") and o.get("l2") in opts}
+            if kanji:
+                ex["choices_k"] = kanji
         return opts
 
     if mode == "intro":
@@ -681,6 +971,8 @@ def build_exercise(it: dict, mode: str, pack: dict, seed: int = 0) -> dict:
         ex.update(prompt=it["l2"], say=it["l2"], ask="What does this mean?", choices=choices("l1", it["l1"]))
         if it.get("rom"):
             ex["rom"] = it["rom"]
+        if it.get("l2_k"):
+            ex["prompt_k"] = it["l2_k"]      # the kanji spelling is the main line, the kana its reading
     elif mode == "glyph_choose":
         ex.update(prompt=it["l2"], say=it["l2"], ask="How is this read?", choices=choices("rom", it["rom"]), big=True)
     elif mode == "glyph_pick":
@@ -702,6 +994,11 @@ def build_exercise(it: dict, mode: str, pack: dict, seed: int = 0) -> dict:
         rng.shuffle(pool)
         bank = words + pool[:3]
         rng.shuffle(bank)
+        unit_items = next(u for u in pack["units"] if u["id"] == it["unit"])["items"]
+        roms = _bank_roms(bank, [(it["l2"], it.get("rom", ""))] + [(o["l2"], o.get("rom", "")) for o in unit_items if o.get("l2")],
+                          pack.get("lang", ""))
+        if roms:
+            ex["bank_rom"] = roms
         # one unspaced word in a script is spelled out of its characters: that is not "a sentence"
         ask = "Build the sentence" if len(str(it["l2"]).split()) > 1 or not is_script(it["l2"]) or _PUNCT.search(it["l2"]) \
             else "Put its characters in order"
@@ -745,6 +1042,10 @@ def build_exercise(it: dict, mode: str, pack: dict, seed: int = 0) -> dict:
                     bank = words + pool[:2]
                     rng.shuffle(bank)
                     row["bank"] = bank
+                    roms = _bank_roms(bank, [(ln["l2"], ln.get("rom", ""))] + [(o["l2"], o.get("rom", "")) for o in it["lines"]],
+                                      pack.get("lang", ""))
+                    if roms:
+                        row["bank_rom"] = roms
             else:
                 row["l2"] = ln["l2"]
                 if ln.get("rom"):
@@ -873,7 +1174,7 @@ def _explain(it: dict) -> dict:
     elif it["type"] == "concept":
         out["why"] = f"{it['term']} — {it['def']}"
     else:
-        for k in ("l1", "l2", "rom", "note", "ex", "ex_rom", "ex_l1"):
+        for k in ("l1", "l2", "l2_k", "rom", "note", "ex", "ex_k", "ex_rom", "ex_l1"):
             if it.get(k):
                 out[k] = it[k]
         if it["type"] == "cloze":
@@ -961,8 +1262,8 @@ def group_pictures(exercises: list[dict], seed: int = 0) -> list[dict]:
     done: set[str] = set()
     for ex in exercises:
         g = group_of.get(ex["item"])
-        if g is None:
-            out.append(ex)
+        if g is None or ex["mode"] not in ("intro", "pic_drag"):
+            out.append(ex)          # another item, or a pin's later practice (tapped, typed): left where it is
             continue
         if ex["mode"] == "intro" or g in done:
             continue            # folded into the picture's own intro and exercise
@@ -1049,15 +1350,20 @@ def _due_cards(st: dict, course_ids: list[str], now: float) -> list[tuple[dict, 
     return out
 
 
-def _new_items(st: dict, pack: dict, limit: int) -> list[dict]:
-    """Next unseen items, in order, from the first unit that still has any."""
-    out: list[dict] = []
-    for u in pack["units"]:
-        unseen = [it for it in u["items"] if not (st["cards"].get(it["id"]) or {}).get("reps")]
-        if unseen:
-            # Stay inside one unit per session so its notes frame what is taught.
-            return unseen[:limit]
-    return out
+def _new_items(st: dict, pack: dict, limit: int, halves: int | None = None) -> list[dict]:
+    """Next unseen items, in order, from the first unit that still has any (one unit per session, so its
+    notes frame what is taught): at most ``limit``, and no more than ``halves`` of session room covers
+    (a character of a script unit takes half the room of anything else)."""
+    return _fit(st, pack, 2 * limit if halves is None else halves, limit, one_unit=True)[0]
+
+
+def _echo_mode(it: dict, pack: dict) -> str | None:
+    """The form a new item comes back in later in the same session, one step up from the first choice:
+    built from tiles when it is a sentence, otherwise typed (a picture's pin: tapped). Unscheduled practice."""
+    t = it["type"]
+    if t in ("vocab", "phrase"):
+        return "build_l2" if len(_tiles(it["l2"])) >= 3 and not pack.get("personal") else "type_l2"
+    return {"glyph": "glyph_type", "cloze": "cloze_type", "pin": "pic_tap"}.get(t)
 
 
 def _miss(st: dict, iid: str, given, now: float) -> None:
@@ -1171,10 +1477,11 @@ def build_session(course: str | None = None, size: int | None = None, now: float
         room = size - len(reviews)
         new_budget = 0 if backlog > 2 * size else max(room, min(5, size // 4))
         seed = int(now // 60)
+        met = _met(st)
         exercises: list[dict] = []
         for it, card in reviews:
             pack = packs.get(it["pack"])
-            exercises.append(build_exercise(it, _mode_for(it, card, pack), pack, seed))
+            exercises.append(build_exercise(it, _mode_for(it, card, pack), pack, seed, met))
         random.Random(seed).shuffle(exercises)          # interleave courses and units
         new_exs: list[tuple[dict, dict]] = []
         unit_notes: list[dict] = []
@@ -1186,28 +1493,36 @@ def build_session(course: str | None = None, size: int | None = None, now: float
             if t:
                 # A track: only its current stage introduces; when that stage runs out of new
                 # items here, the next stage begins in the same session if there is room.
-                room_left, ts = per_line, track_state(st, t, now)
+                # (room is counted in halves: a character of a script unit takes half a place)
+                room_left, ts = 2 * per_line, track_state(st, t, now)
                 for cid in line:
-                    take = min(room_left, ts["new_left"].get(cid, 0))
-                    if take <= 0:
+                    if room_left <= 0 or ts["new_left"].get(cid, 0) <= 0:
                         continue
-                    got = _new_items(st, packs.get(cid), take)
+                    pack = packs.get(cid)
+                    got = _new_items(st, pack, ts["new_left"][cid], room_left)
                     fresh += [(cid, it) for it in got]
-                    room_left -= len(got)
+                    room_left -= sum(_cost(it, next(u for u in pack["units"] if u["id"] == it["unit"])) for it in got)
                     if len(got) < ts["unseen"][cid] or room_left <= 0:
                         break                  # this stage still has items to introduce: stay in it
             else:
                 pack = packs.get(line[0])
                 stats = course_stats(st, pack, now)
-                fresh += [(line[0], it) for it in _new_items(st, pack, min(per_line, stats["new_left"]))]
+                fresh += [(line[0], it) for it in _new_items(st, pack, stats["new_left"], 2 * per_line)]
+        # wrong options are drawn from what has been met: the words introduced in this session count
+        met |= {it["id"] for _, it in fresh}
+        echoes: dict[str, dict] = {}
         for cid, it in fresh:
             pack = packs.get(cid)
             # A new conversation is read through once (the whole exchange, both parts) before it is rehearsed.
             if it["type"] not in ("mcq", "multi", "order"):
-                new_exs.append((build_exercise(it, "intro", pack, seed),
-                                build_exercise(it, _mode_for(it, None, pack), pack, seed)))
+                new_exs.append((build_exercise(it, "intro", pack, seed, met),
+                                build_exercise(it, _mode_for(it, None, pack), pack, seed, met)))
             else:
-                new_exs.append((None, build_exercise(it, _mode_for(it, None, pack), pack, seed)))
+                new_exs.append((None, build_exercise(it, _mode_for(it, None, pack), pack, seed, met)))
+            again = _echo_mode(it, pack) if pack["kind"] == "language" else None
+            if again and again != new_exs[-1][1]["mode"] and len(echoes) < ECHO_MAX:
+                # each new item comes back once more in this session, one form up: practice, never scheduled
+                echoes[it["id"]] = {**build_exercise(it, again, pack, seed, met), "echo": True}
             unit = next(u for u in pack["units"] if u["id"] == it["unit"])
             first_time = not any((st["cards"].get(x["id"]) or {}).get("reps") for x in unit["items"])
             if first_time and not any(n["unit"] == unit["id"] for n in unit_notes):
@@ -1215,8 +1530,11 @@ def build_session(course: str | None = None, size: int | None = None, now: float
                                    "goal": unit.get("goal", ""), "notes": unit.get("notes", "")})
         # Weave new items in: a couple of warm-up reviews, then introduce in small
         # batches of 3 (meet three, then get tested on those three, shuffled).
+        # The second look at a batch (its echoes) comes after the next batch has been met and tested, so
+        # something else always sits in between; the last batch's comes at the very end.
         woven = exercises[:2]
         rest = exercises[2:]
+        owed: list[dict] = []
         for i in range(0, len(new_exs), 3):
             batch = new_exs[i:i + 3]
             woven += [intro for intro, test in batch if intro and test["type"] != "dialogue"]
@@ -1229,7 +1547,9 @@ def build_session(course: str | None = None, size: int | None = None, now: float
                 woven.append(test)
             woven += rest[:2]
             rest = rest[2:]
-        woven += rest
+            woven += owed
+            owed = [echoes[test["item"]] for test in tests if test["item"] in echoes]
+        woven += rest + owed
         for i, ex in enumerate(woven):
             ex["n"] = i
             ex["new"] = ex["mode"] == "intro" or not (st["cards"].get(ex["item"]) or {}).get("reps")
@@ -1325,6 +1645,7 @@ def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: boo
             grade = fsrs.GOOD
         new_card = _review(st, card, grade, now)
         new_card["ok"] = _rung(card) + (1 if res["correct"] else 0)      # right first answers: the exercise ladder (_mode_for)
+        new_card.pop("placed", None)         # the typed check after a placement skip has now been made
         st["cards"][item_id] = new_card
         d = _day(st, now)
         d["answers"] += 1
@@ -1336,6 +1657,10 @@ def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: boo
         if was_new:
             d["new"] += 1
             d["new_by_course"][it["pack"]] = d["new_by_course"].get(it["pack"], 0) + 1
+            unit = next((u for u in (packs.get(it["pack"]) or {}).get("units", []) if u["id"] == it["unit"]), None)
+            if unit and _cost(it, unit) == 1:      # a character of a script unit takes half a place of the day's allowance
+                hb = d.setdefault("half_by_course", {})
+                hb[it["pack"]] = hb.get(it["pack"], 0) + 1
         else:
             d["reviews"] += 1
         out["rewards"] = game.on_answer(st, it["pack"], correct=res["correct"], is_new=was_new,
@@ -1807,6 +2132,7 @@ def overview(now: float | None = None) -> dict:
             "courses": all_courses,
             "tracks": track_views(st, {c["id"]: c for c in all_courses}),
             "today": {"due": sum(c["due"] for c in mine), "new_left": sum(c["new_left"] for c in mine),
+                      "new_chars": sum(c["new_chars"] for c in mine),
                       "answers": d["answers"], "correct": d["correct"], "sessions": d["sessions"],
                       "new": d["new"], "reviews": d["reviews"], "day": day_of(st, now)},
             "settings": dict(st["settings"]),

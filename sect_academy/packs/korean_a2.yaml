@@ -69,6 +69,7 @@ units:
       - {id: ko2-01-makda, type: vocab, l2: "맑다", rom: "makda", l1: "to be clear (water) / sunny (weather)", ex: "물이 맑아요.", ex_rom: "muri malgayo.", ex_l1: "The water is clear."}
       - {id: ko2-01-bakda, type: vocab, l2: "밝다", rom: "bakda", l1: "to be bright", ex: "이 방은 밝아요.", ex_rom: "i bangeun balgayo.", ex_l1: "This room is bright."}
       - {id: ko2-01-bang, type: vocab, l2: "방", rom: "bang", l1: "room", ex: "제 방은 작아요.", ex_rom: "je bangeun jagayo.", ex_l1: "My room is small."}
+      - {id: ko2-01-meori, type: vocab, l2: "머리", rom: "meori", l1: "head / hair (on the head)", ex: "제 동생은 머리가 짧아요.", ex_rom: "je dongsaengeun meoriga jjalbayo.", ex_l1: "My younger sibling has short hair.", note: "One word for the head and the hair on it. 머리가 아파요 = I have a headache."}
       - {id: ko2-01-silta, type: vocab, l2: "싫다", rom: "silta", l1: "to be unwelcome (I don't like it / don't want to)", ex: "저는 비가 싫어요.", ex_rom: "jeoneun biga sireoyo.", ex_l1: "I don't like rain.", note: "싫다 describes the thing (비가 싫어요); 싫어하다 from A1 is the verb (비를 싫어해요)."}
       - {id: ko2-01-ireobeorida, type: vocab, l2: "잃어버리다", rom: "ireobeorida", l1: "to lose (an object)", ex: "휴대폰을 잃어버렸어요.", ex_rom: "hyudaeponeul ireobeoryeosseoyo.", ex_l1: "I have lost my phone."}
       - {id: ko2-01-kkeurida, type: vocab, l2: "끓이다", rom: "kkeurida", l1: "to boil (water, soup)", ex: "물을 끓여요.", ex_rom: "mureul kkeuryeoyo.", ex_l1: "I boil water."}
@@ -80,15 +81,16 @@ units:
       - {id: ko2-01-yeollak, type: vocab, l2: "연락", rom: "yeollak", l1: "contact / getting in touch", ex: "연락 주세요.", ex_rom: "yeollak juseyo.", ex_l1: "Please get in touch.", note: "연락하다 = to contact someone."}
       - {id: ko2-01-seollal, type: vocab, l2: "설날", rom: "seollal", l1: "Lunar New Year's Day (Seollal)", ex: "설날에 가족을 만나요.", ex_rom: "seollare gajogeul mannayo.", ex_l1: "I see my family at Lunar New Year."}
       - {id: ko2-01-gachi, type: vocab, l2: "같이", rom: "gachi", l1: "together", ex: "친구하고 같이 공부해요.", ex_rom: "chinguhago gachi gongbuhaeyo.", ex_l1: "I study together with a friend.", note: "함께 means the same and is a little more formal."}
-      - {id: ko2-01-chukahada, type: vocab, l2: "축하하다", rom: "chukahada", l1: "to congratulate", ex: "졸업 축하해요!", ex_rom: "joreop chukahaeyo!", ex_l1: "Congratulations on your graduation!"}
+      - {id: ko2-01-jeongmal, type: vocab, l2: "정말", rom: "jeongmal", l1: "really / truly", ex: "국물이 정말 맛있어요.", ex_rom: "gungmuri jeongmal masisseoyo.", ex_l1: "The broth is really tasty.", note: "On its own, 정말요? = Really?"}
+      - {id: ko2-01-chukahada, type: vocab, l2: "축하하다", rom: "chukahada", l1: "to congratulate", ex: "졸업 축하해요!", ex_rom: "joreop chukahaeyo!", ex_l1: "Congratulations on your graduation!", note: "졸업 = graduation (졸업하다, to graduate: unit 11)."}
       - {id: ko2-01-kkaekkeutada, type: vocab, l2: "깨끗하다", rom: "kkaekkeutada", l1: "to be clean", ex: "화장실이 깨끗해요.", ex_rom: "hwajangsiri kkaekkeutaeyo.", ex_l1: "The toilet is clean.", note: "ㅅ (said t) + ㅎ = t: kkae-kkeu-tae-yo."}
       - {id: ko2-01-anjeuseyo, type: phrase, l2: "여기 앉으세요.", rom: "yeogi anjeuseyo", l1: "Please sit here.", alt: ["여기에 앉으세요.", "yeogie anjeuseyo"]}
       - {id: ko2-01-saengil, type: phrase, l2: "생일 축하해요!", rom: "saengil chukahaeyo", l1: "Happy birthday! (polite)", alt: ["생일 축하합니다!", "saengil chukahamnida", "생일 축하드려요!", "saengil chukadeuryeoyo"]}
       - {id: ko2-01-manideuseyo, type: phrase, l2: "많이 드세요.", rom: "mani deuseyo", l1: "Eat plenty! / Help yourself. (to a guest)", note: "드세요 is the respectful 'please eat' (unit 15)."}
       - {id: ko2-01-dwaesseoyo, type: phrase, l2: "됐어요.", rom: "dwaesseoyo", l1: "That's enough, thanks. / No, I'm fine.", note: "Literally 'it has become (enough)'. Said with a smile to refuse more food; in a sharp voice it means 'forget it'."}
-      - {id: ko2-01-c1, type: cloze, text: "피곤해요. 의자에 ___.", answer: "앉아요", alt: ["anjayo", "앉을게요", "anjeulgeyo"], l1: "I'm tired. I'll sit on the chair.", note: "앉다 → 앉아요: the second final moves over."}
+      - {id: ko2-01-c1, type: cloze, text: "피곤해요. 의자에 ___.", answer: "앉아요", alt: ["anjayo", "앉을게요", "anjeulgeyo"], l1: "I'm tired. I'll sit on the chair.", note: "앉다 → 앉아요: the second final moves over. 피곤해요 = I am tired (unit 2)."}
       - {id: ko2-01-c2, type: cloze, text: "오늘 시장에 사람이 ___.", answer: "많아요", alt: ["manayo"], l1: "There are a lot of people at the market today.", note: "많다 → 많아요: the ㅎ goes silent."}
-      - {id: ko2-01-c3, type: cloze, text: "이 바지는 너무 ___.", answer: "짧아요", alt: ["jjalbayo"], l1: "These trousers are too short.", note: "짧다 → 짧아요: ㄼ splits, ㅂ moves over."}
+      - {id: ko2-01-c3, type: cloze, text: "이 바지는 너무 ___.", answer: "짧아요", alt: ["jjalbayo"], l1: "These trousers are too short.", note: "짧다 → 짧아요: ㄼ splits, ㅂ moves over. 바지 = trousers."}
       - {id: ko2-01-c4, type: cloze, text: "바다가 정말 ___.", answer: "맑아요", alt: ["malgayo"], l1: "The sea is really clear.", note: "맑다 → 맑아요: ㄺ splits, ㄱ moves over."}
       - {id: ko2-01-c5, type: cloze, text: "아버지하고 많이 ___.", answer: "닮았어요", alt: ["dalmasseoyo"], l1: "I look a lot like my father.", note: "닮다 is used in the past: 닮았어요."}
       - id: ko2-01-d1
@@ -135,6 +137,8 @@ units:
       - **처음** = (for) the first time: 처음 왔어요.
 
       Sound: 끝나다 is *kkeunnada*: ㅌ (said t) before ㄴ becomes n.
+
+      **지난** means "last / past" before a time word: 지난 주말 (last weekend), 지난주, 지난달.
     items:
       - {id: ko2-02-an, type: glyph, l2: "않", rom: "an", l1: "as in 않아요 (not): ㄶ, the ㅎ is silent before a vowel, a-na-yo"}
       - {id: ko2-02-eot, type: glyph, l2: "었", rom: "eot", l1: "as in 먹었어요: silent ㅇ + ㅓ + ㅆ, the past marker"}
@@ -142,7 +146,7 @@ units:
       - {id: ko2-02-kkeut, type: glyph, l2: "끝", rom: "kkeut", l1: "end, as in 끝나다: final ㅌ said t, and n before ㄴ"}
       - {id: ko2-02-jinandal, type: vocab, l2: "지난달", rom: "jinandal", l1: "last month", ex: "지난달에 서울에 갔어요.", ex_rom: "jinandare seoure gasseoyo.", ex_l1: "I went to Seoul last month."}
       - {id: ko2-02-geujeokke, type: vocab, l2: "그저께", rom: "geujeokke", l1: "the day before yesterday", ex: "그저께 친구를 만났어요.", ex_rom: "geujeokke chingureul mannasseoyo.", ex_l1: "I met a friend the day before yesterday."}
-      - {id: ko2-02-akka, type: vocab, l2: "아까", rom: "akka", l1: "a little while ago / earlier today", ex: "아까 전화했어요.", ex_rom: "akka jeonhwahaesseoyo.", ex_l1: "I called a little while ago."}
+      - {id: ko2-02-akka, type: vocab, l2: "아까", rom: "akka", l1: "a little while ago / earlier today", ex: "아까 밥을 먹었어요.", ex_rom: "akka babeul meogeosseoyo.", ex_l1: "I ate a little while ago."}
       - {id: ko2-02-banggeum, type: vocab, l2: "방금", rom: "banggeum", l1: "just now (a moment ago)", ex: "방금 왔어요.", ex_rom: "banggeum wasseoyo.", ex_l1: "I've just arrived."}
       - {id: ko2-02-beolsseo, type: vocab, l2: "벌써", rom: "beolsseo", l1: "already", ex: "벌써 열 시예요.", ex_rom: "beolsseo yeol siyeyo.", ex_l1: "It's already ten o'clock."}
       - {id: ko2-02-ajik, type: vocab, l2: "아직", rom: "ajik", l1: "still / (not) yet", ex: "아직 시간이 있어요.", ex_rom: "ajik sigani isseoyo.", ex_l1: "There is still time."}
@@ -156,12 +160,14 @@ units:
       - {id: ko2-02-gareuchida, type: vocab, l2: "가르치다", rom: "gareuchida", l1: "to teach", ex: "저는 영어를 가르쳐요.", ex_rom: "jeoneun yeongeoreul gareuchyeoyo.", ex_l1: "I teach English."}
       - {id: ko2-02-gidarida, type: vocab, l2: "기다리다", rom: "gidarida", l1: "to wait (for)", ex: "친구를 기다렸어요.", ex_rom: "chingureul gidaryeosseoyo.", ex_l1: "I waited for a friend.", note: "The person you wait for takes 을/를."}
       - {id: ko2-02-swida, type: vocab, l2: "쉬다", rom: "swida", l1: "to rest / to take a break", ex: "주말에 집에서 쉬었어요.", ex_rom: "jumare jibeseo swieosseoyo.", ex_l1: "I rested at home at the weekend."}
-      - {id: ko2-02-sijakada, type: vocab, l2: "시작하다", rom: "sijakada", l1: "to start / to begin", ex: "수업이 아홉 시에 시작해요.", ex_rom: "sueobi ahop sie sijakaeyo.", ex_l1: "Class starts at nine."}
+      - {id: ko2-02-sijakada, type: vocab, l2: "시작하다", rom: "sijakada", l1: "to start / to begin", ex: "영화가 아홉 시에 시작해요.", ex_rom: "yeonghwaga ahop sie sijakaeyo.", ex_l1: "The film starts at nine."}
       - {id: ko2-02-kkeunnada, type: vocab, l2: "끝나다", rom: "kkeunnada", l1: "to end / to finish (intransitive)", ex: "영화가 끝났어요.", ex_rom: "yeonghwaga kkeunnasseoyo.", ex_l1: "The film has finished."}
       - {id: ko2-02-pigonhada, type: vocab, l2: "피곤하다", rom: "pigonhada", l1: "to be tired", ex: "어제는 너무 피곤했어요.", ex_rom: "eojeneun neomu pigonhaesseoyo.", ex_l1: "I was so tired yesterday."}
+      - {id: ko2-02-keikeu, type: vocab, l2: "케이크", rom: "keikeu", l1: "cake", ex: "생일 케이크를 만들었어요.", ex_rom: "saengil keikeureul mandeureosseoyo.", ex_l1: "I made a birthday cake."}
       - {id: ko2-02-anmeogeosseoyo, type: phrase, l2: "아직 안 먹었어요.", rom: "ajik an meogeosseoyo", l1: "I haven't eaten yet.", alt: ["아직 먹지 않았어요.", "ajik meokji anasseoyo", "아직 밥 안 먹었어요.", "ajik bap an meogeosseoyo"]}
       - {id: ko2-02-beolsseokkeut, type: phrase, l2: "벌써 끝났어요?", rom: "beolsseo kkeunnasseoyo", l1: "Is it over already?"}
       - {id: ko2-02-cheoeumieyo, type: phrase, l2: "처음이에요.", rom: "cheoeumieyo", l1: "It's my first time.", alt: ["처음 왔어요.", "cheoeum wasseoyo"]}
+      - {id: ko2-02-mianhaeyo, type: phrase, l2: "미안해요.", rom: "mianhaeyo", l1: "I'm sorry. (해요 style: to friends and people your own age)", note: "Closer and softer than 죄송합니다, which you owe to strangers, elders and customers."}
       - {id: ko2-02-orae, type: phrase, l2: "많이 기다렸어요?", rom: "mani gidaryeosseoyo", l1: "Have you been waiting long?", alt: ["오래 기다렸어요?", "orae gidaryeosseoyo", "많이 기다리셨어요?", "mani gidarisyeosseoyo"]}
       - {id: ko2-02-c1, type: cloze, text: "어제 친구한테 선물을 ___.", answer: "받았어요", alt: ["badasseoyo"], l1: "Yesterday I got a present from a friend.", note: "받다 → 받아요 → 받았어요."}
       - {id: ko2-02-c2, type: cloze, text: "작년에는 학생들한테 한국어를 ___.", answer: "가르쳤어요", alt: ["gareuchyeosseoyo"], l1: "Last year I taught Korean to students.", note: "가르치 + 었어요 → 가르쳤어요."}
@@ -183,7 +189,7 @@ units:
           - {who: B, l2: "집에서 쉬었어요. 생일 파티는 어땠어요?", rom: "jibeseo swieosseoyo. saengil patineun eottaesseoyo?", l1: "I rested at home. How was your birthday party?", alt: ["집에서 쉬었어요. 파티는 어땠어요?", "jibeseo swieosseoyo. patineun eottaesseoyo?"]}
           - {who: A, l2: "재미있었어요. 친구들이 케이크를 만들었어요.", rom: "jaemiisseosseoyo. chingudeuri keikeureul mandeureosseoyo.", l1: "It was fun. My friends made a cake."}
           - {who: B, l2: "이거 선물이에요. 생일 축하해요!", rom: "igeo seonmurieyo. saengil chukahaeyo!", l1: "This is a present. Happy birthday!", alt: ["이거 선물이에요. 생일 축하합니다!", "igeo seonmurieyo. saengil chukahamnida!", "선물이에요. 생일 축하해요!", "seonmurieyo. saengil chukahaeyo!"]}
-          - {who: A, l2: "와, 고마워요! 아직 점심 안 먹었어요?", rom: "wa, gomawoyo! ajik jeomsim an meogeosseoyo?", l1: "Wow, thank you! Haven't you had lunch yet?"}
+          - {who: A, l2: "와, 고마워요! 아직 밥 안 먹었어요?", rom: "wa, gomawoyo! ajik bap an meogeosseoyo?", l1: "Wow, thank you! Haven't you eaten yet?"}
           - {who: B, l2: "네, 아직 안 먹었어요.", rom: "ne, ajik an meogeosseoyo.", l1: "That's right, I haven't eaten yet.", alt: ["네, 아직 먹지 않았어요.", "ne, ajik meokji anasseoyo.", "아직 안 먹었어요.", "ajik an meogeosseoyo."]}
 
   # ───────────────────────────────────────────────────────────────── 3
@@ -221,35 +227,37 @@ units:
       - {id: ko2-03-taeeonada, type: vocab, l2: "태어나다", rom: "taeeonada", l1: "to be born", ex: "저는 이천 년에 태어났어요.", ex_rom: "jeoneun icheon nyeone taeeonasseoyo.", ex_l1: "I was born in 2000."}
       - {id: ko2-03-cheung, type: vocab, l2: "층", rom: "cheung", l1: "floor / storey (with Sino-Korean numbers)", ex: "식당은 삼 층에 있어요.", ex_rom: "sikdangeun sam cheunge isseoyo.", ex_l1: "The restaurant is on the third floor.", note: "The ground floor is 일 층."}
       - {id: ko2-03-gwon, type: vocab, l2: "권", rom: "gwon", l1: "(counter for books)", ex: "책을 두 권 샀어요.", ex_rom: "chaegeul du gwon sasseoyo.", ex_l1: "I bought two books."}
-      - {id: ko2-03-jang, type: vocab, l2: "장", rom: "jang", l1: "(counter for tickets, sheets of paper, photos)", ex: "사진을 열 장 찍었어요.", ex_rom: "sajineul yeol jang jjigeosseoyo.", ex_l1: "I took ten photos."}
+      - {id: ko2-03-jang, type: vocab, l2: "장", rom: "jang", l1: "(counter for tickets, sheets of paper, photos)", ex: "표를 두 장 샀어요.", ex_rom: "pyoreul du jang sasseoyo.", ex_l1: "I bought two tickets."}
       - {id: ko2-03-mari, type: vocab, l2: "마리", rom: "mari", l1: "(counter for animals)", ex: "개가 두 마리 있어요.", ex_rom: "gaega du mari isseoyo.", ex_l1: "I have two dogs."}
       - {id: ko2-03-dae, type: vocab, l2: "대", rom: "dae", l1: "(counter for cars and machines)", ex: "차가 한 대 있어요.", ex_rom: "chaga han dae isseoyo.", ex_l1: "I have one car."}
       - {id: ko2-03-goyangi, type: vocab, l2: "고양이", rom: "goyangi", l1: "cat", ex: "고양이가 세 마리 있어요.", ex_rom: "goyangiga se mari isseoyo.", ex_l1: "I have three cats."}
-      - {id: ko2-03-gangaji, type: vocab, l2: "강아지", rom: "gangaji", l1: "puppy / (pet) dog", ex: "강아지가 정말 귀여워요.", ex_rom: "gangajiga jeongmal gwiyeowoyo.", ex_l1: "The puppy is really cute.", note: "Koreans often call any pet dog 강아지; 개 is 'dog' in general."}
-      - {id: ko2-03-pyo, type: vocab, l2: "표", rom: "pyo", l1: "ticket", ex: "기차표가 있어요?", ex_rom: "gichapyoga isseoyo?", ex_l1: "Do you have a train ticket?"}
+      - {id: ko2-03-gangaji, type: vocab, l2: "강아지", rom: "gangaji", l1: "puppy / (pet) dog", ex: "강아지가 한 마리 있어요.", ex_rom: "gangajiga han mari isseoyo.", ex_l1: "I have a puppy.", note: "Koreans often call any pet dog 강아지; 개 is 'dog' in general."}
+      - {id: ko2-03-pyo, type: vocab, l2: "표", rom: "pyo", l1: "ticket", ex: "기차표가 있어요?", ex_rom: "gichapyoga isseoyo?", ex_l1: "Do you have a train ticket?", note: "기차표 = 기차 + 표; a cinema ticket is 영화표."}
       - {id: ko2-03-dubeon, type: vocab, l2: "두 번", rom: "du beon", l1: "twice / two times", ex: "한국에 두 번 갔어요.", ex_rom: "hanguge du beon gasseoyo.", ex_l1: "I have been to Korea twice.", note: "Times take native numbers: 한 번, 두 번, 세 번."}
       - {id: ko2-03-dusigan, type: vocab, l2: "두 시간", rom: "du sigan", l1: "two hours (how long)", ex: "두 시간 기다렸어요.", ex_rom: "du sigan gidaryeosseoyo.", ex_l1: "I waited for two hours.", note: "두 시 is 'two o'clock'; 두 시간 is 'two hours'."}
       - {id: ko2-03-handal, type: vocab, l2: "한 달", rom: "han dal", l1: "one month (how long; native number)", ex: "한 달 동안 부산에 있었어요.", ex_rom: "han dal dongan busane isseosseoyo.", ex_l1: "I was in Busan for a month."}
       - {id: ko2-03-gaewol, type: vocab, l2: "삼 개월", rom: "sam gaewol", l1: "three months (how long; Sino-Korean count)", ex: "한국어를 삼 개월 배웠어요.", ex_rom: "hangugeoreul sam gaewol baewosseoyo.", ex_l1: "I learned Korean for three months.", note: "세 달 says the same with native numbers."}
       - {id: ko2-03-iljuil, type: vocab, l2: "일주일", rom: "iljuil", l1: "one week (how long)", ex: "일주일 동안 쉬었어요.", ex_rom: "iljuil dongan swieosseoyo.", ex_l1: "I rested for a week."}
-      - {id: ko2-03-dongan, type: vocab, l2: "동안", rom: "dongan", l1: "for (a length of time) / during", ex: "방학 동안 뭐 했어요?", ex_rom: "banghak dongan mwo haesseoyo?", ex_l1: "What did you do during the holidays?"}
-      - {id: ko2-03-jjeum, type: vocab, l2: "쯤", rom: "jjeum", l1: "about / around (after a number or time)", ex: "한 시간쯤 걸려요.", ex_rom: "han siganjjeum geollyeoyo.", ex_l1: "It takes about an hour.", note: "Written attached to the number word: 세 시쯤."}
+      - {id: ko2-03-dongan, type: vocab, l2: "동안", rom: "dongan", l1: "for (a length of time) / during", ex: "두 시간 동안 공부했어요.", ex_rom: "du sigan dongan gongbuhaesseoyo.", ex_l1: "I studied for two hours."}
+      - {id: ko2-03-jjeum, type: vocab, l2: "쯤", rom: "jjeum", l1: "about / around (after a number or time)", ex: "한 시간쯤 기다렸어요.", ex_rom: "han siganjjeum gidaryeosseoyo.", ex_l1: "I waited about an hour.", note: "Written attached to the number word: 세 시쯤."}
       - {id: ko2-03-simman, type: vocab, l2: "십만", rom: "simman", l1: "a hundred thousand", ex: "십만 원이에요.", ex_rom: "simman wonieyo.", ex_l1: "It's 100,000 won."}
       - {id: ko2-03-baengman, type: vocab, l2: "백만", rom: "baengman", l1: "a million", ex: "백만 원", ex_rom: "baengman won", ex_l1: "one million won", note: "ㄱ before ㅁ is said ng: baeng-man."}
-      - {id: ko2-03-nai, type: vocab, l2: "나이", rom: "nai", l1: "age", ex: "우리는 나이가 같아요.", ex_rom: "urineun naiga gatayo.", ex_l1: "We are the same age."}
+      - {id: ko2-03-nai, type: vocab, l2: "나이", rom: "nai", l1: "age", ex: "우리는 나이가 같아요.", ex_rom: "urineun naiga gatayo.", ex_l1: "We are the same age.", note: "같아요 = (they) are the same, from 같다."}
+      - {id: ko2-03-salda, type: vocab, l2: "살다", rom: "salda", l1: "to live (somewhere)", ex: "저는 학교 근처에 살아요.", ex_rom: "jeoneun hakgyo geuncheoe sarayo.", ex_l1: "I live near the school.", note: "ㄹ drops before ㄴ, ㅂ and ㅅ: 사는 곳, 삽니다, 사세요."}
+      - {id: ko2-03-gisuksa, type: vocab, l2: "기숙사", rom: "gisuksa", l1: "dormitory (student residence)", ex: "제 방은 기숙사 삼 층에 있어요.", ex_rom: "je bangeun gisuksa sam cheunge isseoyo.", ex_l1: "My room is on the third floor of the dormitory."}
       - {id: ko2-03-myeotcheung, type: phrase, l2: "몇 층이에요?", rom: "myeot cheungieyo", l1: "Which floor is it on?", alt: ["몇 층에 있어요?", "myeot cheunge isseoyo"]}
       - {id: ko2-03-naiga, type: phrase, l2: "나이가 어떻게 되세요?", rom: "naiga eotteoke doeseyo", l1: "May I ask how old you are? (polite, to an adult)", note: "Softer than 몇 살이에요?. To someone much older: 연세가 어떻게 되세요? (unit 15)."}
       - {id: ko2-03-myeonnyeon, type: phrase, l2: "몇 년에 태어났어요?", rom: "myeot nyeone taeeonasseoyo", l1: "What year were you born?", alt: ["몇 년생이에요?", "myeot nyeonsaengieyo"]}
       - {id: ko2-03-eolmadongan, type: phrase, l2: "얼마 동안 있을 거예요?", rom: "eolma dongan isseul geoyeyo", l1: "How long are you going to stay?", alt: ["얼마나 있을 거예요?", "eolmana isseul geoyeyo", "한국에 얼마 동안 있을 거예요?", "hanguge eolma dongan isseul geoyeyo"]}
       - {id: ko2-03-myeotbeon, type: phrase, l2: "한국에 몇 번 왔어요?", rom: "hanguge myeot beon wasseoyo", l1: "How many times have you been to Korea?", alt: ["한국에 몇 번 와 봤어요?", "hanguge myeot beon wa bwasseoyo"]}
-      - {id: ko2-03-c1, type: cloze, text: "도서관에서 책을 세 ___ 빌렸어요.", answer: "권", alt: ["gwon"], l1: "I borrowed three books from the library.", note: "권 counts books."}
+      - {id: ko2-03-c1, type: cloze, text: "책을 세 ___ 샀어요.", answer: "권", alt: ["gwon"], l1: "I bought three books.", note: "권 counts books."}
       - {id: ko2-03-c2, type: cloze, text: "영화표 두 ___ 주세요.", answer: "장", alt: ["jang"], l1: "Two cinema tickets, please.", note: "장 counts tickets and other flat things."}
       - {id: ko2-03-c3, type: cloze, text: "고양이가 한 ___ 있어요.", answer: "마리", alt: ["mari"], l1: "I have one cat.", note: "마리 counts animals."}
-      - {id: ko2-03-c4, type: cloze, text: "제 사무실은 오 ___에 있어요.", answer: "층", alt: ["cheung"], l1: "My office is on the fifth floor.", note: "Floors take Sino-Korean numbers: 오 층."}
+      - {id: ko2-03-c4, type: cloze, text: "화장실은 오 ___에 있어요.", answer: "층", alt: ["cheung"], l1: "The toilet is on the fifth floor.", note: "Floors take Sino-Korean numbers: 오 층."}
       - {id: ko2-03-c5, type: cloze, text: "어제 세 ___ 공부했어요.", answer: "시간", alt: ["sigan"], l1: "I studied for three hours yesterday.", note: "Native number + 시간 = so many hours."}
       - {id: ko2-03-c6, type: cloze, text: "저는 이천오 ___에 태어났어요.", answer: "년", alt: ["nyeon"], l1: "I was born in 2005.", note: "Years: Sino-Korean number + 년."}
       - {id: ko2-03-c7, type: cloze, text: "내일 두 시___ 만나요.", answer: "쯤", alt: ["jjeum"], l1: "Let's meet at around two tomorrow.", note: "쯤 = about, attached to the time."}
-      - {id: ko2-03-c8, type: cloze, text: "방학 ___ 한국에 있었어요.", answer: "동안", alt: ["dongan"], l1: "I was in Korea during the holidays.", note: "Period + 동안 = during / for."}
+      - {id: ko2-03-c8, type: cloze, text: "한 달 ___ 한국에 있었어요.", answer: "동안", alt: ["dongan"], l1: "I was in Korea for a month.", note: "Period + 동안 = during / for."}
       - id: ko2-03-d1
         type: dialogue
         title: "How long are you staying?"
@@ -260,7 +268,7 @@ units:
           - {who: B, l2: "지난달에 왔어요.", rom: "jinandare wasseoyo.", l1: "I came last month.", alt: ["지난달에 한국에 왔어요.", "jinandare hanguge wasseoyo.", "저는 지난달에 왔어요.", "jeoneun jinandare wasseoyo."]}
           - {who: A, l2: "한국에 몇 번 왔어요?", rom: "hanguge myeot beon wasseoyo?", l1: "How many times have you been to Korea?"}
           - {who: B, l2: "두 번 왔어요. 작년에도 왔어요.", rom: "du beon wasseoyo. jangnyeonedo wasseoyo.", l1: "Twice. I came last year too.", alt: ["두 번이에요. 작년에도 왔어요.", "du beonieyo. jangnyeonedo wasseoyo.", "두 번 왔어요.", "du beon wasseoyo."]}
-          - {who: A, l2: "그래요? 이번에는 얼마 동안 있을 거예요?", rom: "geuraeyo? ibeoneneun eolma dongan isseul geoyeyo?", l1: "Really? How long are you staying this time?"}
+          - {who: A, l2: "그래요? 얼마 동안 있을 거예요?", rom: "geuraeyo? eolma dongan isseul geoyeyo?", l1: "Really? How long are you staying?"}
           - {who: B, l2: "육 개월 동안 있을 거예요.", rom: "yuk gaewol dongan isseul geoyeyo.", l1: "I'm going to stay for six months.", alt: ["육 개월 있을 거예요.", "yuk gaewol isseul geoyeyo.", "여섯 달 동안 있을 거예요.", "yeoseot dal dongan isseul geoyeyo.", "여섯 달 있을 거예요.", "yeoseot dal isseul geoyeyo."]}
           - {who: A, l2: "와, 좋겠어요! 어디에 살아요?", rom: "wa, jokesseoyo! eodie sarayo?", l1: "Wow, lucky you! Where do you live?"}
           - {who: B, l2: "학교 근처에 살아요. 기숙사 삼 층이에요.", rom: "hakgyo geuncheoe sarayo. gisuksa sam cheungieyo.", l1: "I live near the school. It's the third floor of the dormitory.", alt: ["학교 근처에 살아요.", "hakgyo geuncheoe sarayo.", "학교 근처 기숙사에 살아요.", "hakgyo geuncheo gisuksae sarayo."]}
@@ -309,8 +317,9 @@ units:
       - {id: ko2-04-bigaoda, type: vocab, l2: "비가 오다", rom: "biga oda", l1: "to rain", alt: ["비가 내리다", "biga naerida"], ex: "밖에 비가 와요.", ex_rom: "bakke biga wayo.", ex_l1: "It's raining outside.", note: "Literally 'rain comes'."}
       - {id: ko2-04-nunioda, type: vocab, l2: "눈이 오다", rom: "nuni oda", l1: "to snow", alt: ["눈이 내리다", "nuni naerida"], ex: "어제 눈이 많이 왔어요.", ex_rom: "eoje nuni mani wasseoyo.", ex_l1: "It snowed a lot yesterday."}
       - {id: ko2-04-baramibulda, type: vocab, l2: "바람이 불다", rom: "barami bulda", l1: "the wind blows / to be windy", ex: "바람이 많이 불어요.", ex_rom: "barami mani bureoyo.", ex_l1: "It's very windy."}
-      - {id: ko2-04-haneul, type: vocab, l2: "하늘", rom: "haneul", l1: "the sky", ex: "하늘이 파래요.", ex_rom: "haneuri paraeyo.", ex_l1: "The sky is blue."}
+      - {id: ko2-04-haneul, type: vocab, l2: "하늘", rom: "haneul", l1: "the sky", ex: "하늘이 맑아요.", ex_rom: "haneuri malgayo.", ex_l1: "The sky is clear."}
       - {id: ko2-04-usan, type: vocab, l2: "우산", rom: "usan", l1: "umbrella", ex: "우산이 있어요?", ex_rom: "usani isseoyo?", ex_l1: "Do you have an umbrella?"}
+      - {id: ko2-04-gongwon, type: vocab, l2: "공원", rom: "gongwon", l1: "park", ex: "주말에 공원에 가요.", ex_rom: "jumare gongwone gayo.", ex_l1: "I go to the park at the weekend."}
       - {id: ko2-04-ilgiyebo, type: vocab, l2: "일기 예보", rom: "ilgi yebo", l1: "the weather forecast", alt: ["일기예보", "날씨 예보", "nalssi yebo"], ex: "일기 예보를 봤어요.", ex_rom: "ilgi yeboreul bwasseoyo.", ex_l1: "I watched the weather forecast."}
       - {id: ko2-04-olhae, type: vocab, l2: "올해", rom: "olhae", l1: "this year", ex: "올해 겨울은 따뜻해요.", ex_rom: "olhae gyeoureun ttatteutaeyo.", ex_l1: "This winter is mild."}
       - {id: ko2-04-naenyeon, type: vocab, l2: "내년", rom: "naenyeon", l1: "next year", ex: "내년에 한국에 갈 거예요.", ex_rom: "naenyeone hanguge gal geoyeyo.", ex_l1: "I'm going to Korea next year."}
@@ -367,6 +376,8 @@ units:
 
       ## Sound
       듣다 (to listen) changes its ㄷ to ㄹ before a vowel: 들어요, 들었어요. Before a consonant it stays: 듣고 있어요. 텔레비전 is *tellebijeon*: ㄹ + ㄹ is an l sound.
+
+      **후에** means "after / in" with a length of time: 삼십 분 후에 = in thirty minutes. (Unit 13 uses it after verbs.)
     items:
       - {id: ko2-05-deut, type: glyph, l2: "듣", rom: "deut", l1: "as in 듣다 (to listen): final ㄷ said t; before a vowel it turns into ㄹ, 들어요"}
       - {id: ko2-05-tel, type: glyph, l2: "텔", rom: "tel", l1: "as in 텔레비전: ㅌ + ㅔ + ㄹ"}
@@ -380,9 +391,9 @@ units:
       - {id: ko2-05-tonghwahada, type: vocab, l2: "통화하다", rom: "tonghwahada", l1: "to talk on the phone (with someone)", ex: "친구하고 한 시간 통화했어요.", ex_rom: "chinguhago han sigan tonghwahaesseoyo.", ex_l1: "I talked on the phone with a friend for an hour."}
       - {id: ko2-05-jeonhwabatda, type: vocab, l2: "전화를 받다", rom: "jeonhwareul batda", l1: "to answer the phone", ex: "왜 전화를 안 받았어요?", ex_rom: "wae jeonhwareul an badasseoyo?", ex_l1: "Why didn't you answer the phone?"}
       - {id: ko2-05-munja, type: vocab, l2: "문자", rom: "munja", l1: "text message", ex: "문자 보냈어요.", ex_rom: "munja bonaesseoyo.", ex_l1: "I sent you a text."}
-      - {id: ko2-05-bonaeda, type: vocab, l2: "보내다", rom: "bonaeda", l1: "to send / to spend (time)", ex: "친구한테 사진을 보냈어요.", ex_rom: "chinguhante sajineul bonaesseoyo.", ex_l1: "I sent a photo to a friend.", note: "Also 'spend (time)': 주말 잘 보냈어요?"}
+      - {id: ko2-05-bonaeda, type: vocab, l2: "보내다", rom: "bonaeda", l1: "to send / to spend (time)", ex: "친구한테 문자를 보냈어요.", ex_rom: "chinguhante munjareul bonaesseoyo.", ex_l1: "I sent a friend a text message.", note: "Also 'spend (time)': 주말 잘 보냈어요?"}
       - {id: ko2-05-eumak, type: vocab, l2: "음악", rom: "eumak", l1: "music", ex: "어떤 음악을 좋아해요?", ex_rom: "eotteon eumageul joahaeyo?", ex_l1: "What kind of music do you like?"}
-      - {id: ko2-05-deutda, type: vocab, l2: "듣다", rom: "deutda", l1: "to listen (to) / to hear", ex: "매일 한국 노래를 들어요.", ex_rom: "maeil hanguk noraereul deureoyo.", ex_l1: "I listen to Korean songs every day.", note: "ㄷ-irregular: 들어요, 들었어요, but 듣고."}
+      - {id: ko2-05-deutda, type: vocab, l2: "듣다", rom: "deutda", l1: "to listen (to) / to hear", ex: "저녁에 한국 노래를 들어요.", ex_rom: "jeonyeoge hanguk noraereul deureoyo.", ex_l1: "I listen to Korean songs in the evening.", note: "ㄷ-irregular: 들어요, 들었어요, but 듣고."}
       - {id: ko2-05-norae, type: vocab, l2: "노래", rom: "norae", l1: "song / singing", ex: "이 노래 알아요?", ex_rom: "i norae arayo?", ex_l1: "Do you know this song?"}
       - {id: ko2-05-tellebijeon, type: vocab, l2: "텔레비전", rom: "tellebijeon", l1: "television / TV", alt: ["티브이", "tibeui", "TV"], ex: "저녁에 텔레비전을 봐요.", ex_rom: "jeonyeoge tellebijeoneul bwayo.", ex_l1: "I watch TV in the evening."}
       - {id: ko2-05-sinmun, type: vocab, l2: "신문", rom: "sinmun", l1: "newspaper", ex: "아버지는 아침에 신문을 봐요.", ex_rom: "abeojineun achime sinmuneul bwayo.", ex_l1: "My father reads the paper in the morning.", note: "Korean usually 'sees' a newspaper: 신문을 보다."}
@@ -390,13 +401,14 @@ units:
       - {id: ko2-05-geim, type: vocab, l2: "게임", rom: "geim", l1: "(video) game", ex: "동생은 게임을 좋아해요.", ex_rom: "dongsaengeun geimeul joahaeyo.", ex_l1: "My younger sibling likes games.", note: "게임을 하다 = to play a game."}
       - {id: ko2-05-natjam, type: vocab, l2: "낮잠", rom: "natjam", l1: "a nap", ex: "오후에 낮잠을 잤어요.", ex_rom: "ohue natjameul jasseoyo.", ex_l1: "I had a nap in the afternoon.", note: "낮 (daytime) + 잠 (sleep). 낮잠을 자다 = to take a nap."}
       - {id: ko2-05-honja, type: vocab, l2: "혼자", rom: "honja", l1: "alone / on one's own", ex: "혼자 살아요.", ex_rom: "honja sarayo.", ex_l1: "I live alone."}
+      - {id: ko2-05-ittaga, type: vocab, l2: "이따가", rom: "ittaga", l1: "in a little while / later today", ex: "이따가 다시 전화해 주세요.", ex_rom: "ittaga dasi jeonhwahae juseyo.", ex_l1: "Please call again in a little while.", note: "Only for later the same day. 나중에 is any later time."}
       - {id: ko2-05-mwohagoisseoyo, type: phrase, l2: "지금 뭐 하고 있어요?", rom: "jigeum mwo hago isseoyo", l1: "What are you doing right now?", alt: ["지금 뭐 해요?", "jigeum mwo haeyo", "지금 뭐 하고 계세요?", "jigeum mwo hago gyeseyo"]}
       - {id: ko2-05-yeoboseyo, type: phrase, l2: "여보세요?", rom: "yeoboseyo", l1: "Hello? (on the phone only)"}
       - {id: ko2-05-jamkkanmanyo, type: phrase, l2: "잠깐만요.", rom: "jamkkanmanyo", l1: "Just a moment, please. / Hang on.", alt: ["잠깐만 기다려 주세요.", "jamkkanman gidaryeo juseyo", "잠시만요.", "jamsimanyo"]}
       - {id: ko2-05-bapmeokgo, type: phrase, l2: "지금 밥 먹고 있어요.", rom: "jigeum bap meokgo isseoyo", l1: "I'm eating right now.", alt: ["지금 밥을 먹고 있어요.", "jigeum babeul meokgo isseoyo", "밥 먹고 있어요.", "bap meokgo isseoyo"]}
       - {id: ko2-05-najunge, type: phrase, l2: "나중에 다시 전화해 주세요.", rom: "najunge dasi jeonhwahae juseyo", l1: "Please call again later.", alt: ["나중에 전화해 주세요.", "najunge jeonhwahae juseyo", "이따가 다시 전화해 주세요.", "ittaga dasi jeonhwahae juseyo"], note: "나중에 = later; 이따가 = later today."}
       - {id: ko2-05-c1, type: cloze, text: "동생은 지금 방에서 ___ 있어요.", answer: "자고", alt: ["jago"], l1: "My younger sibling is sleeping in their room now.", note: "자다 → 자고 있어요."}
-      - {id: ko2-05-c2, type: cloze, text: "어머니는 부엌에서 요리하___ 있어요.", answer: "고", alt: ["go"], l1: "My mother is cooking in the kitchen.", note: "Stem + 고 있어요, nothing else changes."}
+      - {id: ko2-05-c2, type: cloze, text: "어머니는 지금 요리하___ 있어요.", answer: "고", alt: ["go"], l1: "My mother is cooking right now.", note: "Stem + 고 있어요, nothing else changes."}
       - {id: ko2-05-c3, type: cloze, text: "저는 지금 음악을 듣고 ___.", answer: "있어요", alt: ["isseoyo"], l1: "I'm listening to music right now.", note: "듣다 stays 듣 before 고."}
       - {id: ko2-05-c4, type: cloze, text: "어제 여덟 시에는 텔레비전을 보고 ___.", answer: "있었어요", alt: ["isseosseoyo"], l1: "At eight o'clock yesterday I was watching TV.", note: "Past progressive: -고 있었어요."}
       - {id: ko2-05-c5, type: cloze, text: "언니는 친구하고 ___ 있어요.", answer: "통화하고", alt: ["tonghwahago", "전화하고", "jeonhwahago"], l1: "My older sister is on the phone with a friend.", note: "통화하다 → 통화하고 있어요."}
@@ -445,7 +457,7 @@ units:
       - {id: ko2-06-ucheguk, type: vocab, l2: "우체국", rom: "ucheguk", l1: "post office", ex: "우체국은 은행 옆에 있어요.", ex_rom: "uchegugeun eunhaeng yeope isseoyo.", ex_l1: "The post office is next to the bank."}
       - {id: ko2-06-doseogwan, type: vocab, l2: "도서관", rom: "doseogwan", l1: "library", ex: "도서관에서 공부해요.", ex_rom: "doseogwaneseo gongbuhaeyo.", ex_l1: "I study at the library."}
       - {id: ko2-06-seojeom, type: vocab, l2: "서점", rom: "seojeom", l1: "bookshop", alt: ["책방", "chaekbang"], ex: "서점에서 책을 샀어요.", ex_rom: "seojeomeseo chaegeul sasseoyo.", ex_l1: "I bought a book at the bookshop."}
-      - {id: ko2-06-yakguk, type: vocab, l2: "약국", rom: "yakguk", l1: "pharmacy / chemist's", ex: "약국이 몇 시에 문을 닫아요?", ex_rom: "yakgugi myeot sie muneul dadayo?", ex_l1: "What time does the pharmacy close?"}
+      - {id: ko2-06-yakguk, type: vocab, l2: "약국", rom: "yakguk", l1: "pharmacy / chemist's", ex: "약국이 몇 시에 문을 닫아요?", ex_rom: "yakgugi myeot sie muneul dadayo?", ex_l1: "What time does the pharmacy close?", note: "문을 닫다 = to close (literally 'to shut the door'); 문을 열다 = to open."}
       - {id: ko2-06-miyongsil, type: vocab, l2: "미용실", rom: "miyongsil", l1: "hair salon", ex: "미용실에 갔어요.", ex_rom: "miyongsire gasseoyo.", ex_l1: "I went to the hair salon."}
       - {id: ko2-06-baekwajeom, type: vocab, l2: "백화점", rom: "baekwajeom", alt: ["baekhwajeom"], l1: "department store", ex: "백화점은 비싸요.", ex_rom: "baekwajeomeun bissayo.", ex_l1: "Department stores are expensive.", note: "Said baek-kwa-jeom: ㄱ + ㅎ merge into k."}
       - {id: ko2-06-yeonghwagwan, type: vocab, l2: "영화관", rom: "yeonghwagwan", l1: "cinema (the building)", alt: ["극장", "geukjang"], ex: "영화관에서 영화를 봤어요.", ex_rom: "yeonghwagwaneseo yeonghwareul bwasseoyo.", ex_l1: "I saw a film at the cinema."}
@@ -453,13 +465,14 @@ units:
       - {id: ko2-06-ppangjip, type: vocab, l2: "빵집", rom: "ppangjip", l1: "bakery", ex: "빵집에서 빵을 사요.", ex_rom: "ppangjibeseo ppangeul sayo.", ex_l1: "I buy bread at the bakery."}
       - {id: ko2-06-mateu, type: vocab, l2: "마트", rom: "mateu", l1: "supermarket", ex: "마트에 우유가 없어요.", ex_rom: "mateue uyuga eopseoyo.", ex_l1: "There's no milk at the supermarket."}
       - {id: ko2-06-sinae, type: vocab, l2: "시내", rom: "sinae", l1: "the town centre / downtown", ex: "주말에 시내에 가요.", ex_rom: "jumare sinaee gayo.", ex_l1: "I go into town at the weekend."}
-      - {id: ko2-06-dongne, type: vocab, l2: "동네", rom: "dongne", l1: "neighbourhood (where you live)", ex: "우리 동네는 조용해요.", ex_rom: "uri dongneneun joyonghaeyo.", ex_l1: "My neighbourhood is quiet."}
+      - {id: ko2-06-dongne, type: vocab, l2: "동네", rom: "dongne", l1: "neighbourhood (where you live)", ex: "우리 동네는 깨끗해요.", ex_rom: "uri dongneneun kkaekkeutaeyo.", ex_l1: "My neighbourhood is clean."}
       - {id: ko2-06-billida, type: vocab, l2: "빌리다", rom: "billida", l1: "to borrow / to rent", ex: "친구한테 우산을 빌렸어요.", ex_rom: "chinguhante usaneul billyeosseoyo.", ex_l1: "I borrowed an umbrella from a friend."}
       - {id: ko2-06-sopo, type: vocab, l2: "소포", rom: "sopo", l1: "parcel", ex: "소포를 보냈어요.", ex_rom: "soporeul bonaesseoyo.", ex_l1: "I sent a parcel."}
       - {id: ko2-06-jareuda, type: vocab, l2: "자르다", rom: "jareuda", l1: "to cut", ex: "머리를 잘랐어요.", ex_rom: "meorireul jallasseoyo.", ex_l1: "I had my hair cut.", note: "르-irregular: 잘라요, 잘랐어요. 머리를 자르다 covers 'get a haircut'."}
       - {id: ko2-06-chatda, type: vocab, l2: "찾다", rom: "chatda", l1: "to look for / to find / to withdraw (money)", ex: "은행에서 돈을 찾았어요.", ex_rom: "eunhaengeseo doneul chajasseoyo.", ex_l1: "I took some money out at the bank."}
       - {id: ko2-06-sanchaekada, type: vocab, l2: "산책하다", rom: "sanchaekada", l1: "to go for a walk / stroll", ex: "저녁에 공원에서 산책해요.", ex_rom: "jeonyeoge gongwoneseo sanchaekaeyo.", ex_l1: "I take a walk in the park in the evening."}
       - {id: ko2-06-nolda, type: vocab, l2: "놀다", rom: "nolda", l1: "to play / to hang out / to have fun", ex: "친구 집에 놀러 갔어요.", ex_rom: "chingu jibe nolleo gasseoyo.", ex_l1: "I went round to a friend's house (to hang out).", note: "Adults 놀다 too: it means any free-time fun."}
+      - {id: ko2-06-ije, type: vocab, l2: "이제", rom: "ije", l1: "now (from this point on)", ex: "이제 집에 가요.", ex_rom: "ije jibe gayo.", ex_l1: "I'm going home now.", note: "지금 is 'at this moment'. 이제 marks a change: 'now (things are different)'."}
       - {id: ko2-06-gachigalkkayo, type: phrase, l2: "같이 갈까요?", rom: "gachi galkkayo", l1: "Shall we go together?"}
       - {id: ko2-06-eodieseo, type: phrase, l2: "어디에서 만날까요?", rom: "eodieseo mannalkkayo", l1: "Where shall we meet?", alt: ["어디서 만날까요?", "eodiseo mannalkkayo"]}
       - {id: ko2-06-myeotsie, type: phrase, l2: "몇 시에 만날까요?", rom: "myeot sie mannalkkayo", l1: "What time shall we meet?"}
@@ -530,18 +543,25 @@ units:
       - {id: ko2-07-tisyeocheu, type: vocab, l2: "티셔츠", rom: "tisyeocheu", l1: "T-shirt", ex: "티셔츠를 두 장 샀어요.", ex_rom: "tisyeocheureul du jang sasseoyo.", ex_l1: "I bought two T-shirts.", note: "Shirts and T-shirts are counted with 장 (or 벌 for clothes in general)."}
       - {id: ko2-07-wonpiseu, type: vocab, l2: "원피스", rom: "wonpiseu", l1: "dress (one-piece)", ex: "원피스가 정말 예뻐요.", ex_rom: "wonpiseuga jeongmal yeppeoyo.", ex_l1: "The dress is really pretty."}
       - {id: ko2-07-undonghwa, type: vocab, l2: "운동화", rom: "undonghwa", l1: "trainers / sneakers", ex: "새 운동화를 샀어요.", ex_rom: "sae undonghwareul sasseoyo.", ex_l1: "I bought new trainers."}
+      - {id: ko2-07-baji, type: vocab, l2: "바지", rom: "baji", l1: "trousers", ex: "이 바지는 너무 커요.", ex_rom: "i bajineun neomu keoyo.", ex_l1: "These trousers are too big."}
+      - {id: ko2-07-chima, type: vocab, l2: "치마", rom: "chima", l1: "skirt", ex: "치마를 입었어요.", ex_rom: "chimareul ibeosseoyo.", ex_l1: "I put on a skirt."}
+      - {id: ko2-07-koteu, type: vocab, l2: "코트", rom: "koteu", l1: "coat", ex: "겨울에는 코트를 입어요.", ex_rom: "gyeoureneun koteureul ibeoyo.", ex_l1: "I wear a coat in winter."}
+      - {id: ko2-07-gudu, type: vocab, l2: "구두", rom: "gudu", l1: "dress shoes / leather shoes", ex: "이 구두는 비싸요.", ex_rom: "i guduneun bissayo.", ex_l1: "These dress shoes are expensive.", note: "신발 is any footwear; 구두 are smart shoes, 운동화 trainers."}
+      - {id: ko2-07-yangmal, type: vocab, l2: "양말", rom: "yangmal", l1: "socks", ex: "양말을 샀어요.", ex_rom: "yangmareul sasseoyo.", ex_l1: "I bought socks."}
+      - {id: ko2-07-moja, type: vocab, l2: "모자", rom: "moja", l1: "hat / cap", ex: "모자가 예뻐요.", ex_rom: "mojaga yeppeoyo.", ex_l1: "The hat is pretty.", note: "A hat is worn with 쓰다 (as glasses are), not 입다: 모자를 써요."}
       - {id: ko2-07-ipda, type: vocab, l2: "입다", rom: "ipda", l1: "to wear / put on (clothes)", ex: "오늘은 코트를 입었어요.", ex_rom: "oneureun koteureul ibeosseoyo.", ex_l1: "I put on a coat today."}
       - {id: ko2-07-sinda, type: vocab, l2: "신다", rom: "sinda", l1: "to wear / put on (shoes, socks)", ex: "양말을 신어요.", ex_rom: "yangmareul sineoyo.", ex_l1: "I put on socks."}
       - {id: ko2-07-saijeu, type: vocab, l2: "사이즈", rom: "saijeu", l1: "size (clothes, shoes)", ex: "사이즈가 안 맞아요.", ex_rom: "saijeuga an majayo.", ex_l1: "The size doesn't fit."}
+      - {id: ko2-07-matda, type: vocab, l2: "맞다", rom: "matda", l1: "to fit / to be right (correct)", ex: "이 신발이 잘 맞아요.", ex_rom: "i sinbari jal majayo.", ex_l1: "These shoes fit well.", note: "네, 맞아요. = Yes, that is right."}
       - {id: ko2-07-bakkuda, type: vocab, l2: "바꾸다", rom: "bakkuda", l1: "to change / to exchange", ex: "이거 바꿀 수 있어요?", ex_rom: "igeo bakkul su isseoyo?", ex_l1: "Can I exchange this?"}
-      - {id: ko2-07-hwanbul, type: vocab, l2: "환불", rom: "hwanbul", l1: "a refund", ex: "환불돼요?", ex_rom: "hwanbuldwaeyo?", ex_l1: "Can I get a refund?"}
+      - {id: ko2-07-hwanbul, type: vocab, l2: "환불", rom: "hwanbul", l1: "a refund", ex: "환불돼요?", ex_rom: "hwanbuldwaeyo?", ex_l1: "Can I get a refund?", note: "환불 + 돼요, as in 카드 돼요? (unit 15 of A1)."}
       - {id: ko2-07-yeongsujeung, type: vocab, l2: "영수증", rom: "yeongsujeung", l1: "receipt", ex: "영수증 여기 있어요.", ex_rom: "yeongsujeung yeogi isseoyo.", ex_l1: "Here's the receipt."}
       - {id: ko2-07-harin, type: vocab, l2: "할인", rom: "harin", l1: "a discount", ex: "오늘 할인해요?", ex_rom: "oneul harinhaeyo?", ex_l1: "Is there a discount today?"}
       - {id: ko2-07-yeppeuda, type: vocab, l2: "예쁘다", rom: "yeppeuda", l1: "to be pretty", ex: "이 색이 예뻐요.", ex_rom: "i saegi yeppeoyo.", ex_l1: "This colour is pretty.", note: "ㅡ drops before 어: 예뻐요."}
       - {id: ko2-07-dareuda, type: vocab, l2: "다르다", rom: "dareuda", l1: "to be different", ex: "사이즈가 달라요.", ex_rom: "saijeuga dallayo.", ex_l1: "The sizes are different.", note: "르-irregular: 달라요. The opposite is 같다 (the same)."}
       - {id: ko2-07-deo, type: vocab, l2: "더", rom: "deo", l1: "more", ex: "더 싼 거 있어요?", ex_rom: "deo ssan geo isseoyo?", ex_l1: "Do you have a cheaper one?"}
       - {id: ko2-07-jeil, type: vocab, l2: "제일", rom: "jeil", l1: "the most (superlative)", alt: ["가장", "gajang"], ex: "이게 제일 싸요.", ex_rom: "ige jeil ssayo.", ex_l1: "This one is the cheapest."}
-      - {id: ko2-07-boda, type: vocab, l2: "보다", rom: "boda", l1: "than (particle after the thing compared)", ex: "버스가 택시보다 싸요.", ex_rom: "beoseuga taeksiboda ssayo.", ex_l1: "The bus is cheaper than a taxi.", note: "As a verb, 보다 is 'to see'. As a particle it is written attached to the noun."}
+      - {id: ko2-07-boda, type: vocab, l2: "보다", rom: "boda", l1: "than (particle after the thing compared)", ex: "버스가 기차보다 싸요.", ex_rom: "beoseuga gichaboda ssayo.", ex_l1: "The bus is cheaper than the train.", note: "As a verb, 보다 is 'to see'. As a particle it is written attached to the noun."}
       - {id: ko2-07-dareunsaek, type: phrase, l2: "다른 색 있어요?", rom: "dareun saek isseoyo", l1: "Do you have it in another colour?", alt: ["다른 색도 있어요?", "dareun saekdo isseoyo", "다른 색깔 있어요?", "dareun saekkkal isseoyo"]}
       - {id: ko2-07-deokeun, type: phrase, l2: "더 큰 사이즈 있어요?", rom: "deo keun saijeu isseoyo", l1: "Do you have a bigger size?", alt: ["더 큰 거 있어요?", "deo keun geo isseoyo", "큰 사이즈 있어요?", "keun saijeu isseoyo"]}
       - {id: ko2-07-yeongsujeungjuseyo, type: phrase, l2: "영수증 주세요.", rom: "yeongsujeung juseyo", l1: "Could I have a receipt, please?", alt: ["영수증 좀 주세요.", "yeongsujeung jom juseyo"]}
@@ -552,7 +572,7 @@ units:
       - {id: ko2-07-c3, type: cloze, text: "이 티셔츠가 ___ 싸요.", answer: "제일", alt: ["jeil", "가장", "gajang"], l1: "This T-shirt is the cheapest.", note: "제일 / 가장 = the most."}
       - {id: ko2-07-c4, type: cloze, text: "예쁘___ 너무 비싸요.", answer: "지만", alt: ["jiman"], l1: "It's pretty, but it's too expensive.", note: "Stem + 지만 = but."}
       - {id: ko2-07-c5, type: cloze, text: "작은 사이즈로 ___ 주세요.", answer: "바꿔", alt: ["bakkwo"], l1: "Please change it for a smaller size.", note: "바꾸 + 어 → 바꿔 주세요."}
-      - {id: ko2-07-c6, type: cloze, text: "저는 보통 운동화를 ___.", answer: "신어요", alt: ["sineoyo"], l1: "I usually wear trainers.", note: "Shoes: 신다."}
+      - {id: ko2-07-c6, type: cloze, text: "저는 주말에 운동화를 ___.", answer: "신어요", alt: ["sineoyo"], l1: "I wear trainers at the weekend.", note: "Shoes: 신다."}
       - {id: ko2-07-c7, type: cloze, text: "언니는 오늘 원피스를 ___ 있어요.", answer: "입고", alt: ["ipgo"], l1: "My older sister is wearing a dress today.", note: "-고 있다 with clothes: has it on."}
       - {id: ko2-07-c8, type: cloze, text: "이 색은 저 색하고 ___.", answer: "달라요", alt: ["dallayo"], l1: "This colour is different from that one.", note: "다르다 → 달라요."}
       - id: ko2-07-d1
@@ -563,7 +583,7 @@ units:
         lines:
           - {who: A, l2: "어서 오세요. 뭐 찾으세요?", rom: "eoseo oseyo. mwo chajeuseyo?", l1: "Welcome. What are you looking for?"}
           - {who: B, l2: "티셔츠를 사고 싶어요.", rom: "tisyeocheureul sago sipeoyo.", l1: "I'd like to buy a T-shirt.", alt: ["티셔츠 사고 싶어요.", "tisyeocheu sago sipeoyo.", "티셔츠를 찾고 있어요.", "tisyeocheureul chatgo isseoyo."]}
-          - {who: A, l2: "이거 어떠세요? 요즘 제일 인기가 많아요.", rom: "igeo eotteoseyo? yojeum jeil ingiga manayo.", l1: "How about this one? It's the most popular at the moment."}
+          - {who: A, l2: "이거 어떠세요? 이 색이 제일 예뻐요.", rom: "igeo eotteoseyo? i saegi jeil yeppeoyo.", l1: "How about this one? This colour is the prettiest."}
           - {who: B, l2: "예쁘지만 좀 작아요. 더 큰 사이즈 있어요?", rom: "yeppeujiman jom jagayo. deo keun saijeu isseoyo?", l1: "It's pretty, but a bit small. Do you have a bigger size?", alt: ["예쁘지만 좀 작아요. 더 큰 거 있어요?", "yeppeujiman jom jagayo. deo keun geo isseoyo?", "좀 작아요. 더 큰 사이즈 있어요?", "jom jagayo. deo keun saijeu isseoyo?"]}
           - {who: A, l2: "네, 여기 있어요.", rom: "ne, yeogi isseoyo.", l1: "Yes, here you are."}
           - {who: B, l2: "다른 색도 있어요?", rom: "dareun saekdo isseoyo?", l1: "Do you have other colours too?", alt: ["다른 색 있어요?", "dareun saek isseoyo?", "다른 색깔도 있어요?", "dareun saekkkaldo isseoyo?"]}
@@ -600,6 +620,8 @@ units:
       짜다 salty · 달다 sweet · 싱겁다 bland · 맵다 spicy. 싱겁다 is ㅂ-irregular: 싱거워요. 배부르다 (full) and 목마르다 (thirsty) are 르-irregular: 배불러요, 목말라요.
 
       Sound: 떡볶이 is *tteokbokki*; 목마르다 is *mongmareuda* (ㄱ before ㅁ → ng).
+
+      **남은** means "left over" (from 남다, to be left): 남은 김밥 = the gimbap that is left.
     items:
       - {id: ko2-08-bok, type: glyph, l2: "볶", rom: "bok", l1: "as in 떡볶이 and 볶음밥 (fried rice): final ㄲ said k"}
       - {id: ko2-08-gyeop, type: glyph, l2: "겹", rom: "gyeop", l1: "as in 삼겹살 (pork belly, 'three layers'): ㄱ + ㅕ + ㅂ"}
@@ -608,7 +630,7 @@ units:
       - {id: ko2-08-jumunhada, type: vocab, l2: "주문하다", rom: "jumunhada", l1: "to order (food)", alt: ["시키다", "sikida"], ex: "벌써 주문했어요.", ex_rom: "beolsseo jumunhaesseoyo.", ex_l1: "I've already ordered.", note: "In speech people also say 시키다."}
       - {id: ko2-08-gimbap, type: vocab, l2: "김밥", rom: "gimbap", l1: "gimbap (rice and fillings rolled in seaweed)", ex: "김밥 한 줄 주세요.", ex_rom: "gimbap han jul juseyo.", ex_l1: "One roll of gimbap, please.", note: "Rolls are counted with 줄 (line)."}
       - {id: ko2-08-tteokbokki, type: vocab, l2: "떡볶이", rom: "tteokbokki", l1: "tteokbokki (rice cakes in spicy sauce)", ex: "떡볶이가 좀 매워요.", ex_rom: "tteokbokkiga jom maewoyo.", ex_l1: "The tteokbokki is a bit spicy."}
-      - {id: ko2-08-ramyeon, type: vocab, l2: "라면", rom: "ramyeon", l1: "instant noodles / ramyeon", ex: "밤에 라면을 끓여 먹었어요.", ex_rom: "bame ramyeoneul kkeuryeo meogeosseoyo.", ex_l1: "I made some ramyeon at night and ate it."}
+      - {id: ko2-08-ramyeon, type: vocab, l2: "라면", rom: "ramyeon", l1: "instant noodles / ramyeon", ex: "저녁에 라면을 끓여 먹었어요.", ex_rom: "jeonyeoge ramyeoneul kkeuryeo meogeosseoyo.", ex_l1: "I made some ramyeon in the evening and ate it."}
       - {id: ko2-08-naengmyeon, type: vocab, l2: "냉면", rom: "naengmyeon", l1: "naengmyeon (cold noodles)", ex: "여름에는 냉면이 맛있어요.", ex_rom: "yeoreumeneun naengmyeoni masisseoyo.", ex_l1: "Cold noodles are good in summer."}
       - {id: ko2-08-samgyeopsal, type: vocab, l2: "삼겹살", rom: "samgyeopsal", l1: "samgyeopsal (grilled pork belly)", ex: "삼겹살 이 인분 주세요.", ex_rom: "samgyeopsal i inbun juseyo.", ex_l1: "Two portions of pork belly, please."}
       - {id: ko2-08-gimchijjigae, type: vocab, l2: "김치찌개", rom: "gimchijjigae", l1: "kimchi stew", ex: "김치찌개 하나 주세요.", ex_rom: "gimchijjigae hana juseyo.", ex_l1: "One kimchi stew, please."}
@@ -633,10 +655,10 @@ units:
       - {id: ko2-08-c2, type: cloze, text: "맛있는 음식 좀 추천해 ___.", answer: "주세요", alt: ["juseyo"], l1: "Please recommend some tasty food.", note: "-아/어 주세요: a request."}
       - {id: ko2-08-c3, type: cloze, text: "동생은 떡볶이를 먹고 싶어 ___.", answer: "해요", alt: ["haeyo"], l1: "My younger sibling wants to eat tteokbokki.", note: "Someone else's wish: -고 싶어 해요."}
       - {id: ko2-08-c4, type: cloze, text: "친구한테 김밥을 만들어 ___.", answer: "줬어요", alt: ["jwosseoyo"], l1: "I made gimbap for my friend.", note: "Past favour: -아/어 줬어요."}
-      - {id: ko2-08-c5, type: cloze, text: "이 찌개는 너무 ___. 물 좀 주세요.", answer: "짜요", alt: ["jjayo"], l1: "This stew is too salty. Some water, please.", note: "짜다 → 짜요."}
+      - {id: ko2-08-c5, type: cloze, text: "이 김치찌개는 너무 ___. 물 좀 주세요.", answer: "짜요", alt: ["jjayo"], l1: "This kimchi stew is too salty. Some water, please.", note: "짜다 → 짜요."}
       - {id: ko2-08-c6, type: cloze, text: "삼겹살 삼 ___ 주세요.", answer: "인분", alt: ["inbun"], l1: "Three portions of pork belly, please.", note: "Sino-Korean number + 인분."}
       - {id: ko2-08-c7, type: cloze, text: "남은 김밥은 ___ 주세요.", answer: "포장해", alt: ["pojanghae"], l1: "Please pack the leftover gimbap to take away.", note: "포장하다 → 포장해 주세요."}
-      - {id: ko2-08-c8, type: cloze, text: "제가 메뉴를 읽어 ___?", answer: "줄까요", alt: ["julkkayo", "드릴까요", "deurilkkayo"], l1: "Shall I read the menu for you?", note: "An offer: -아/어 줄까요?"}
+      - {id: ko2-08-c8, type: cloze, text: "제가 메뉴판을 읽어 ___?", answer: "줄까요", alt: ["julkkayo", "드릴까요", "deurilkkayo"], l1: "Shall I read the menu for you?", note: "An offer: -아/어 줄까요?"}
       - id: ko2-08-d1
         type: dialogue
         title: "What's good here?"
@@ -682,6 +704,8 @@ units:
       첫 번째, 두 번째, 세 번째: native numbers + 번째, but "first" is the special **첫**.
 
       돌다 (to turn) loses its ㄹ before ㅅ: 왼쪽으로 **도세요**.
+
+      **국립** means "national": 국립 박물관 = the National Museum.
     items:
       - {id: ko2-09-cheot, type: glyph, l2: "첫", rom: "cheot", l1: "first, as in 첫 번째: final ㅅ said t"}
       - {id: ko2-09-cheol, type: glyph, l2: "철", rom: "cheol", l1: "iron, as in 지하철 (subway)"}
@@ -692,7 +716,7 @@ units:
       - {id: ko2-09-chulgu, type: vocab, l2: "출구", rom: "chulgu", l1: "exit", ex: "삼 번 출구로 나가세요.", ex_rom: "sam beon chulguro nagaseyo.", ex_l1: "Go out of exit 3."}
       - {id: ko2-09-ipgu, type: vocab, l2: "입구", rom: "ipgu", l1: "entrance", ex: "입구에서 만나요.", ex_rom: "ipgueseo mannayo.", ex_l1: "Let's meet at the entrance."}
       - {id: ko2-09-tada, type: vocab, l2: "타다", rom: "tada", l1: "to get on / to ride / to take (a vehicle)", ex: "버스를 타요.", ex_rom: "beoseureul tayo.", ex_l1: "I take the bus."}
-      - {id: ko2-09-naerida, type: vocab, l2: "내리다", rom: "naerida", l1: "to get off (a vehicle)", ex: "다음 정류장에서 내려요.", ex_rom: "daeum jeongnyujangeseo naeryeoyo.", ex_l1: "I get off at the next stop."}
+      - {id: ko2-09-naerida, type: vocab, l2: "내리다", rom: "naerida", l1: "to get off (a vehicle)", ex: "다음 역에서 내려요.", ex_rom: "daeum yeogeseo naeryeoyo.", ex_l1: "I get off at the next station."}
       - {id: ko2-09-garatada, type: vocab, l2: "갈아타다", rom: "garatada", l1: "to change / transfer (trains, buses)", ex: "여기에서 갈아타요.", ex_rom: "yeogieseo garatayo.", ex_l1: "I change here."}
       - {id: ko2-09-geollida, type: vocab, l2: "걸리다", rom: "geollida", l1: "to take (an amount of time)", ex: "삼십 분쯤 걸려요.", ex_rom: "samsip bunjjeum geollyeoyo.", ex_l1: "It takes about thirty minutes."}
       - {id: ko2-09-geonneoda, type: vocab, l2: "건너다", rom: "geonneoda", l1: "to cross (a road, a river)", ex: "길을 건너세요.", ex_rom: "gireul geonneoseyo.", ex_l1: "Cross the road."}
@@ -702,7 +726,8 @@ units:
       - {id: ko2-09-sageori, type: vocab, l2: "사거리", rom: "sageori", l1: "crossroads / intersection", ex: "사거리에서 왼쪽으로 가세요.", ex_rom: "sageorieseo oenjjogeuro gaseyo.", ex_l1: "Go left at the crossroads."}
       - {id: ko2-09-hoseon, type: vocab, l2: "호선", rom: "hoseon", l1: "(subway) line (with Sino-Korean numbers)", ex: "사 호선을 타세요.", ex_rom: "sa hoseoneul taseyo.", ex_l1: "Take line 4.", note: "Usually written with a figure: 4호선."}
       - {id: ko2-09-gil, type: vocab, l2: "길", rom: "gil", l1: "road / street / way", ex: "길이 막혀요.", ex_rom: "giri makyeoyo.", ex_l1: "The traffic is bad. (the road is blocked)"}
-      - {id: ko2-09-gyotongkadeu, type: vocab, l2: "교통카드", rom: "gyotongkadeu", l1: "transport card (for buses and the subway)", alt: ["교통 카드"], ex: "교통카드를 충전해요.", ex_rom: "gyotongkadeureul chungjeonhaeyo.", ex_l1: "I top up my transport card."}
+      - {id: ko2-09-makida, type: vocab, l2: "막히다", rom: "makida", l1: "to be blocked / jammed (a road, traffic)", ex: "길이 많이 막혀요.", ex_rom: "giri mani makyeoyo.", ex_l1: "The traffic is very bad.", note: "Said ma-ki-da: ㄱ + ㅎ = k. 길이 막혀요 is the everyday way to say 'there is a traffic jam'."}
+      - {id: ko2-09-gyotongkadeu, type: vocab, l2: "교통카드", rom: "gyotongkadeu", l1: "transport card (for buses and the subway)", alt: ["교통 카드"], ex: "교통카드를 충전해요.", ex_rom: "gyotongkadeureul chungjeonhaeyo.", ex_l1: "I top up my transport card.", note: "충전하다 = to top up (a card) / to charge (a phone)."}
       - {id: ko2-09-cheotbeonjjae, type: vocab, l2: "첫 번째", rom: "cheot beonjjae", l1: "the first (in order)", ex: "첫 번째 사거리에서 도세요.", ex_rom: "cheot beonjjae sageorieseo doseyo.", ex_l1: "Turn at the first crossroads.", note: "두 번째 (second), 세 번째 (third)."}
       - {id: ko2-09-daeumyeok, type: vocab, l2: "다음 역", rom: "daeum yeok", l1: "the next station", ex: "다음 역에서 내리세요.", ex_rom: "daeum yeogeseo naeriseyo.", ex_l1: "Get off at the next station."}
       - {id: ko2-09-gonghangkkaji, type: phrase, l2: "공항까지 가 주세요.", rom: "gonghangkkaji ga juseyo", l1: "To the airport, please. (in a taxi)", alt: ["공항으로 가 주세요.", "gonghangeuro ga juseyo", "공항이요.", "gonghangiyo"]}
@@ -762,8 +787,8 @@ units:
       - {id: ko2-10-kot, type: glyph, l2: "콧", rom: "kot", l1: "as in 콧물 (runny nose): ㅅ said t, then n before ㅁ, kon-mul"}
       - {id: ko2-10-tong, type: glyph, l2: "통", rom: "tong", l1: "as in 두통 (headache, 통 = pain) and, with another meaning, 통화 (phone call)"}
       - {id: ko2-10-jeung, type: glyph, l2: "증", rom: "jeung", l1: "as in 증상 (symptom) and 영수증 (receipt)"}
-      - {id: ko2-10-apeuda, type: vocab, l2: "아프다", rom: "apeuda", l1: "to hurt / to be ill", ex: "배가 아파요.", ex_rom: "baega apayo.", ex_l1: "My stomach hurts.", note: "ㅡ drops before 아: 아파요, 아팠어요."}
-      - {id: ko2-10-gamgi, type: vocab, l2: "감기", rom: "gamgi", l1: "a cold", ex: "감기 조심하세요.", ex_rom: "gamgi josimhaseyo.", ex_l1: "Take care not to catch a cold."}
+      - {id: ko2-10-apeuda, type: vocab, l2: "아프다", rom: "apeuda", l1: "to hurt / to be ill", ex: "배가 아파요.", ex_rom: "baega apayo.", ex_l1: "My stomach hurts.", note: "ㅡ drops before 아: 아파요, 아팠어요. 배 = stomach, belly."}
+      - {id: ko2-10-gamgi, type: vocab, l2: "감기", rom: "gamgi", l1: "a cold", ex: "감기 조심하세요.", ex_rom: "gamgi josimhaseyo.", ex_l1: "Take care not to catch a cold.", note: "조심하다 = to be careful, to take care."}
       - {id: ko2-10-gamgiegeollida, type: vocab, l2: "감기에 걸리다", rom: "gamgie geollida", l1: "to catch a cold", ex: "감기에 걸렸어요.", ex_rom: "gamgie geollyeosseoyo.", ex_l1: "I've caught a cold."}
       - {id: ko2-10-yeorinada, type: vocab, l2: "열이 나다", rom: "yeori nada", l1: "to have a fever / temperature", ex: "아이가 열이 나요.", ex_rom: "aiga yeori nayo.", ex_l1: "The child has a temperature."}
       - {id: ko2-10-gichim, type: vocab, l2: "기침", rom: "gichim", l1: "a cough", ex: "기침을 많이 해요.", ex_rom: "gichimeul mani haeyo.", ex_l1: "I'm coughing a lot."}
@@ -776,11 +801,14 @@ units:
       - {id: ko2-10-puk, type: vocab, l2: "푹", rom: "puk", l1: "(rest / sleep) well, deeply", ex: "푹 쉬세요.", ex_rom: "puk swiseyo.", ex_l1: "Get plenty of rest."}
       - {id: ko2-10-natda, type: vocab, l2: "낫다", rom: "natda", l1: "to get better / to recover", ex: "감기가 다 나았어요.", ex_rom: "gamgiga da naasseoyo.", ex_l1: "My cold has completely cleared up.", note: "ㅅ-irregular: 나아요, 나았어요."}
       - {id: ko2-10-momsal, type: vocab, l2: "몸살", rom: "momsal", l1: "aches and chills (feeling run-down)", ex: "몸살이 났어요.", ex_rom: "momsari nasseoyo.", ex_l1: "I ache all over."}
-      - {id: ko2-10-geongang, type: vocab, l2: "건강", rom: "geongang", l1: "health", ex: "건강이 제일 중요해요.", ex_rom: "geongangi jeil jungyohaeyo.", ex_l1: "Health is the most important thing.", note: "건강하다 = to be healthy. 건강하세요! = stay well."}
-      - {id: ko2-10-haru, type: vocab, l2: "하루", rom: "haru", l1: "one day / a day", ex: "하루 종일 잤어요.", ex_rom: "haru jongil jasseoyo.", ex_l1: "I slept all day."}
+      - {id: ko2-10-geongang, type: vocab, l2: "건강", rom: "geongang", l1: "health", ex: "건강이 제일 중요해요.", ex_rom: "geongangi jeil jungyohaeyo.", ex_l1: "Health is the most important thing.", note: "건강하다 = to be healthy. 건강하세요! = stay well. 중요하다 = to be important."}
+      - {id: ko2-10-haru, type: vocab, l2: "하루", rom: "haru", l1: "one day / a day", ex: "하루 종일 잤어요.", ex_rom: "haru jongil jasseoyo.", ex_l1: "I slept all day.", note: "하루 종일 = all day long."}
       - {id: ko2-10-jeungsang, type: vocab, l2: "증상", rom: "jeungsang", l1: "symptom", ex: "증상이 어때요?", ex_rom: "jeungsangi eottaeyo?", ex_l1: "What are your symptoms like?"}
       - {id: ko2-10-allereugi, type: vocab, l2: "알레르기", rom: "allereugi", l1: "allergy", ex: "저는 알레르기가 있어요.", ex_rom: "jeoneun allereugiga isseoyo.", ex_l1: "I have an allergy."}
       - {id: ko2-10-hwanja, type: vocab, l2: "환자", rom: "hwanja", l1: "patient", ex: "병원에 환자가 많아요.", ex_rom: "byeongwone hwanjaga manayo.", ex_l1: "There are many patients at the hospital."}
+      - {id: ko2-10-bae, type: vocab, l2: "배", rom: "bae", l1: "stomach / belly", ex: "배가 많이 아파요.", ex_rom: "baega mani apayo.", ex_l1: "My stomach hurts a lot.", note: "The same sound also means a boat and a pear. 배고파요 and 배불러요 are built on it."}
+      - {id: ko2-10-son, type: vocab, l2: "손", rom: "son", l1: "hand", ex: "손이 아파요.", ex_rom: "soni apayo.", ex_l1: "My hand hurts."}
+      - {id: ko2-10-dari, type: vocab, l2: "다리", rom: "dari", l1: "leg", ex: "다리가 아파요.", ex_rom: "dariga apayo.", ex_l1: "My leg hurts.", note: "The same word also means a bridge."}
       - {id: ko2-10-eodiga, type: phrase, l2: "어디가 아프세요?", rom: "eodiga apeuseyo", l1: "Where does it hurt? / What's the matter? (doctor to patient)", alt: ["어디가 아파요?", "eodiga apayo"]}
       - {id: ko2-10-mogi, type: phrase, l2: "목이 아파요.", rom: "mogi apayo", l1: "I have a sore throat.", alt: ["목이 좀 아파요.", "mogi jom apayo"]}
       - {id: ko2-10-gamgiyak, type: phrase, l2: "감기약 주세요.", rom: "gamgiyak juseyo", l1: "Some cold medicine, please.", alt: ["감기약 좀 주세요.", "gamgiyak jom juseyo", "감기약 있어요?", "gamgiyak isseoyo"]}
@@ -806,7 +834,7 @@ units:
           - {who: B, l2: "어제부터 아팠어요.", rom: "eojebuteo apasseoyo.", l1: "Since yesterday.", alt: ["어제부터요.", "eojebuteoyo.", "어제부터 아파요.", "eojebuteo apayo."]}
           - {who: A, l2: "감기예요. 약을 먹고 푹 쉬어야 해요.", rom: "gamgiyeyo. yageul meokgo puk swieoya haeyo.", l1: "It's a cold. You need to take medicine and get plenty of rest."}
           - {who: B, l2: "약은 언제 먹어야 해요?", rom: "yageun eonje meogeoya haeyo?", l1: "When should I take the medicine?", alt: ["약은 언제 먹어요?", "yageun eonje meogeoyo?", "약은 언제 먹어야 돼요?", "yageun eonje meogeoya dwaeyo?"]}
-          - {who: A, l2: "하루에 세 번, 밥을 먹고 드세요. 열이 나니까 오늘은 일하지 마세요.", rom: "harue se beon, babeul meokgo deuseyo. yeori nanikka oneureun ilhaji maseyo.", l1: "Three times a day, after meals. You have a temperature, so don't work today."}
+          - {who: A, l2: "하루에 세 번, 밥을 먹고 드세요. 열이 나니까 오늘은 집에서 쉬세요.", rom: "harue se beon, babeul meokgo deuseyo. yeori nanikka oneureun jibeseo swiseyo.", l1: "Three times a day, after meals. You have a temperature, so stay at home and rest today."}
           - {who: B, l2: "네, 알겠습니다. 감사합니다.", rom: "ne, algesseumnida. gamsahamnida.", l1: "All right, I understand. Thank you.", alt: ["알겠습니다. 감사합니다.", "algesseumnida. gamsahamnida.", "네, 감사합니다.", "ne, gamsahamnida."]}
 
   # ───────────────────────────────────────────────────────────────── 11
@@ -844,7 +872,7 @@ units:
       - {id: ko2-11-chulgeunhada, type: vocab, l2: "출근하다", rom: "chulgeunhada", l1: "to go to work / to get to work", ex: "몇 시에 출근해요?", ex_rom: "myeot sie chulgeunhaeyo?", ex_l1: "What time do you start work?"}
       - {id: ko2-11-toegeunhada, type: vocab, l2: "퇴근하다", rom: "toegeunhada", l1: "to leave work / finish for the day", ex: "여섯 시에 퇴근해요.", ex_rom: "yeoseot sie toegeunhaeyo.", ex_l1: "I leave work at six."}
       - {id: ko2-11-samusil, type: vocab, l2: "사무실", rom: "samusil", l1: "office (the room you work in)", ex: "사무실이 몇 층에 있어요?", ex_rom: "samusiri myeot cheunge isseoyo?", ex_l1: "Which floor is the office on?"}
-      - {id: ko2-11-dongnyo, type: vocab, l2: "동료", rom: "dongnyo", l1: "colleague / co-worker", ex: "회사 동료하고 점심을 먹어요.", ex_rom: "hoesa dongnyohago jeomsimeul meogeoyo.", ex_l1: "I have lunch with colleagues."}
+      - {id: ko2-11-dongnyo, type: vocab, l2: "동료", rom: "dongnyo", l1: "colleague / co-worker", ex: "회사 동료하고 저녁을 먹어요.", ex_rom: "hoesa dongnyohago jeonyeogeul meogeoyo.", ex_l1: "I have dinner with colleagues."}
       - {id: ko2-11-ilhada, type: vocab, l2: "일하다", rom: "ilhada", l1: "to work", ex: "은행에서 일해요.", ex_rom: "eunhaengeseo ilhaeyo.", ex_l1: "I work at a bank."}
       - {id: ko2-11-wolgeup, type: vocab, l2: "월급", rom: "wolgeup", l1: "(monthly) salary", ex: "월급을 받았어요.", ex_rom: "wolgeubeul badasseoyo.", ex_l1: "I got paid."}
       - {id: ko2-11-yageun, type: vocab, l2: "야근", rom: "yageun", l1: "overtime / working late at night", ex: "어제 야근했어요.", ex_rom: "eoje yageunhaesseoyo.", ex_l1: "I worked late last night."}
@@ -852,8 +880,10 @@ units:
       - {id: ko2-11-sukje, type: vocab, l2: "숙제", rom: "sukje", l1: "homework", ex: "숙제를 다 했어요.", ex_rom: "sukjereul da haesseoyo.", ex_l1: "I've done all my homework."}
       - {id: ko2-11-siheom, type: vocab, l2: "시험", rom: "siheom", l1: "exam / test", ex: "다음 주에 시험이 있어요.", ex_rom: "daeum jue siheomi isseoyo.", ex_l1: "I have an exam next week.", note: "To take an exam: 시험을 보다."}
       - {id: ko2-11-sueop, type: vocab, l2: "수업", rom: "sueop", l1: "class / lesson", ex: "수업이 몇 시에 끝나요?", ex_rom: "sueobi myeot sie kkeunnayo?", ex_l1: "What time does class finish?"}
-      - {id: ko2-11-banghak, type: vocab, l2: "방학", rom: "banghak", l1: "school or university holidays", ex: "방학에 여행을 갈 거예요.", ex_rom: "banghage yeohaengeul gal geoyeyo.", ex_l1: "I'm going travelling in the holidays.", note: "Workers' time off is 휴가 (unit 14)."}
-      - {id: ko2-11-jeongong, type: vocab, l2: "전공", rom: "jeongong", l1: "major / main subject (at university)", ex: "제 전공은 경제학이에요.", ex_rom: "je jeongongeun gyeongjehagieyo.", ex_l1: "My major is economics."}
+      - {id: ko2-11-daehakgyo, type: vocab, l2: "대학교", rom: "daehakgyo", l1: "university", ex: "대학교에서 한국어를 공부해요.", ex_rom: "daehakgyoeseo hangugeoreul gongbuhaeyo.", ex_l1: "I study Korean at university.", note: "A student there is a 대학생."}
+      - {id: ko2-11-munbeop, type: vocab, l2: "문법", rom: "munbeop", l1: "grammar", ex: "문법 숙제가 많아요.", ex_rom: "munbeop sukjega manayo.", ex_l1: "There is a lot of grammar homework.", note: "Said mun-ppeop."}
+      - {id: ko2-11-banghak, type: vocab, l2: "방학", rom: "banghak", l1: "school or university holidays", ex: "방학에 한국에 갈 거예요.", ex_rom: "banghage hanguge gal geoyeyo.", ex_l1: "I'm going to Korea in the holidays.", note: "Workers' time off is 휴가 (unit 14)."}
+      - {id: ko2-11-jeongong, type: vocab, l2: "전공", rom: "jeongong", l1: "major / main subject (at university)", ex: "제 전공은 경제학이에요.", ex_rom: "je jeongongeun gyeongjehagieyo.", ex_l1: "My major is economics.", note: "경제학 = economics."}
       - {id: ko2-11-joreopada, type: vocab, l2: "졸업하다", rom: "joreopada", l1: "to graduate", ex: "작년에 대학교를 졸업했어요.", ex_rom: "jangnyeone daehakgyoreul joreopaesseoyo.", ex_l1: "I graduated from university last year."}
       - {id: ko2-11-eoryeopda, type: vocab, l2: "어렵다", rom: "eoryeopda", l1: "to be difficult", ex: "한국어 문법이 어려워요.", ex_rom: "hangugeo munbeobi eoryeowoyo.", ex_l1: "Korean grammar is difficult.", note: "ㅂ-irregular: 어려워요."}
       - {id: ko2-11-swipda, type: vocab, l2: "쉽다", rom: "swipda", l1: "to be easy", ex: "이 시험은 쉬웠어요.", ex_rom: "i siheomeun swiwosseoyo.", ex_l1: "This exam was easy.", note: "ㅂ-irregular: 쉬워요."}
@@ -880,13 +910,13 @@ units:
         scene: "You arrive late at the office. Your team leader is waiting."
         you: B
         lines:
-          - {who: A, l2: "왜 이렇게 늦었어요?", rom: "wae ireoke neujeosseoyo?", l1: "Why are you so late?"}
+          - {who: A, l2: "왜 늦었어요?", rom: "wae neujeosseoyo?", l1: "Why are you late?"}
           - {who: B, l2: "늦어서 죄송합니다. 길이 많이 막혀서 늦었어요.", rom: "neujeoseo joesonghamnida. giri mani makyeoseo neujeosseoyo.", l1: "I'm sorry I'm late. The traffic was very bad, so I was late.", alt: ["죄송합니다. 길이 많이 막혀서 늦었어요.", "joesonghamnida. giri mani makyeoseo neujeosseoyo.", "늦어서 죄송합니다. 길이 막혀서 늦었어요.", "neujeoseo joesonghamnida. giri makyeoseo neujeosseoyo."]}
           - {who: A, l2: "괜찮아요. 열 시에 회의가 있는데 준비했어요?", rom: "gwaenchanayo. yeol sie hoeuiga inneunde junbihaesseoyo?", l1: "That's all right. There's a meeting at ten. Have you prepared?"}
           - {who: B, l2: "네, 어제 다 준비했어요.", rom: "ne, eoje da junbihaesseoyo.", l1: "Yes, I prepared everything yesterday.", alt: ["네, 어제 준비했어요.", "ne, eoje junbihaesseoyo.", "네, 다 준비했어요.", "ne, da junbihaesseoyo."]}
           - {who: A, l2: "좋아요. 발표는 누가 해요?", rom: "joayo. balpyoneun nuga haeyo?", l1: "Good. Who's giving the presentation?"}
           - {who: B, l2: "제가 할 거예요.", rom: "jega hal geoyeyo.", l1: "I'm going to do it.", alt: ["제가 해요.", "jega haeyo.", "제가 하겠습니다.", "jega hagesseumnida."]}
-          - {who: A, l2: "그래요? 그럼 회의 끝나고 같이 점심 먹어요.", rom: "geuraeyo? geureom hoeui kkeunnago gachi jeomsim meogeoyo.", l1: "Really? Then let's have lunch together after the meeting."}
+          - {who: A, l2: "그래요? 그럼 회의 끝나고 같이 밥 먹어요.", rom: "geuraeyo? geureom hoeui kkeunnago gachi bap meogeoyo.", l1: "Really? Then let's eat together after the meeting."}
           - {who: B, l2: "네, 좋아요.", rom: "ne, joayo.", l1: "Yes, I'd like that.", alt: ["좋아요.", "joayo.", "네, 그래요.", "ne, geuraeyo."]}
 
   # ───────────────────────────────────────────────────────────────── 12
@@ -921,12 +951,14 @@ units:
       Sports and many hobbies take 하다: 수영하다, 등산하다, 축구를 하다.
 
       부르다 is 르-irregular: 불러요. 추다 + 어요 → 춰요.
+
+      Two words from later units come up in this unit's conversation: **산** (mountain) and **자주** (often): 산에 자주 가요 = I often go to the mountains.
     items:
       - {id: ko2-12-chum, type: glyph, l2: "춤", rom: "chum", l1: "dance: ㅊ + ㅜ + ㅁ"}
       - {id: ko2-12-chwi, type: glyph, l2: "취", rom: "chwi", l1: "as in 취미 (hobby): ㅊ + ㅟ"}
       - {id: ko2-12-nak, type: glyph, l2: "낚", rom: "nak", l1: "as in 낚시 (fishing): final ㄲ said k"}
       - {id: ko2-12-chwimi, type: vocab, l2: "취미", rom: "chwimi", l1: "hobby", ex: "제 취미는 요리예요.", ex_rom: "je chwimineun yoriyeyo.", ex_l1: "My hobby is cooking."}
-      - {id: ko2-12-undonghada, type: vocab, l2: "운동하다", rom: "undonghada", l1: "to exercise / to do sport", ex: "매일 아침 운동해요.", ex_rom: "maeil achim undonghaeyo.", ex_l1: "I exercise every morning."}
+      - {id: ko2-12-undonghada, type: vocab, l2: "운동하다", rom: "undonghada", l1: "to exercise / to do sport", ex: "아침에 운동해요.", ex_rom: "achime undonghaeyo.", ex_l1: "I exercise in the morning."}
       - {id: ko2-12-suyeong, type: vocab, l2: "수영", rom: "suyeong", l1: "swimming", ex: "여름에 수영을 배웠어요.", ex_rom: "yeoreume suyeongeul baewosseoyo.", ex_l1: "I learned to swim in the summer."}
       - {id: ko2-12-deungsan, type: vocab, l2: "등산", rom: "deungsan", l1: "hiking / mountain climbing", ex: "주말에 등산을 가요.", ex_rom: "jumare deungsaneul gayo.", ex_l1: "I go hiking at the weekend."}
       - {id: ko2-12-chukgu, type: vocab, l2: "축구", rom: "chukgu", l1: "football / soccer", ex: "친구들하고 축구를 했어요.", ex_rom: "chingudeulhago chukgureul haesseoyo.", ex_l1: "I played football with friends."}
@@ -1007,17 +1039,18 @@ units:
       - {id: ko2-13-chulbalhada, type: vocab, l2: "출발하다", rom: "chulbalhada", l1: "to depart / to set off", ex: "여덟 시에 출발해요.", ex_rom: "yeodeol sie chulbalhaeyo.", ex_l1: "I set off at eight."}
       - {id: ko2-13-dochakada, type: vocab, l2: "도착하다", rom: "dochakada", l1: "to arrive", ex: "회사에 아홉 시에 도착해요.", ex_rom: "hoesae ahop sie dochakaeyo.", ex_l1: "I arrive at the office at nine."}
       - {id: ko2-13-jeomsim, type: vocab, l2: "점심", rom: "jeomsim", l1: "lunch / midday", ex: "점심에 김밥을 먹었어요.", ex_rom: "jeomsime gimbabeul meogeosseoyo.", ex_l1: "I had gimbap for lunch."}
-      - {id: ko2-13-botong, type: vocab, l2: "보통", rom: "botong", l1: "usually / normally", ex: "보통 열한 시에 자요.", ex_rom: "botong yeolhan sie jayo.", ex_l1: "I usually go to bed at eleven."}
+      - {id: ko2-13-botong, type: vocab, l2: "보통", rom: "botong", l1: "usually / normally", ex: "보통 열한 시에 자요.", ex_rom: "botong yeolhan sie jayo.", ex_l1: "I usually go to bed at eleven.", note: "열하나 → 열한 before a counter: 열한 시 = eleven o'clock."}
       - {id: ko2-13-jaju, type: vocab, l2: "자주", rom: "jaju", l1: "often", ex: "영화를 자주 봐요.", ex_rom: "yeonghwareul jaju bwayo.", ex_l1: "I often watch films."}
       - {id: ko2-13-gakkeum, type: vocab, l2: "가끔", rom: "gakkeum", l1: "sometimes / now and then", ex: "가끔 택시를 타요.", ex_rom: "gakkeum taeksireul tayo.", ex_l1: "I sometimes take a taxi."}
       - {id: ko2-13-hangsang, type: vocab, l2: "항상", rom: "hangsang", l1: "always", alt: ["늘", "neul", "언제나", "eonjena"], ex: "항상 늦게 자요.", ex_rom: "hangsang neutge jayo.", ex_l1: "I always go to bed late."}
       - {id: ko2-13-maeil, type: vocab, l2: "매일", rom: "maeil", l1: "every day", ex: "매일 한국어를 공부해요.", ex_rom: "maeil hangugeoreul gongbuhaeyo.", ex_l1: "I study Korean every day."}
       - {id: ko2-13-iljjik, type: vocab, l2: "일찍", rom: "iljjik", l1: "early", ex: "오늘은 일찍 일어났어요.", ex_rom: "oneureun iljjik ireonasseoyo.", ex_l1: "I got up early today."}
       - {id: ko2-13-neutge, type: vocab, l2: "늦게", rom: "neutge", l1: "late (adverb)", ex: "어제 늦게 잤어요.", ex_rom: "eoje neutge jasseoyo.", ex_l1: "I went to bed late last night."}
-      - {id: ko2-13-allam, type: vocab, l2: "알람", rom: "allam", l1: "alarm (clock)", ex: "알람을 여섯 시에 맞췄어요.", ex_rom: "allameul yeoseot sie matchwosseoyo.", ex_l1: "I set the alarm for six."}
+      - {id: ko2-13-allam, type: vocab, l2: "알람", rom: "allam", l1: "alarm (clock)", ex: "알람을 여섯 시에 맞췄어요.", ex_rom: "allameul yeoseot sie matchwosseoyo.", ex_l1: "I set the alarm for six.", note: "맞추다 = to set (an alarm, a time)."}
       - {id: ko2-13-geudaeume, type: vocab, l2: "그다음에", rom: "geudaeume", l1: "after that / next", ex: "샤워해요. 그다음에 아침을 먹어요.", ex_rom: "syawohaeyo. geudaeume achimeul meogeoyo.", ex_l1: "I shower. After that, I have breakfast."}
       - {id: ko2-13-jeonhyeo, type: vocab, l2: "전혀", rom: "jeonhyeo", l1: "(not) at all / never (with a negative)", ex: "커피를 전혀 안 마셔요.", ex_rom: "keopireul jeonhyeo an masyeoyo.", ex_l1: "I never drink coffee."}
       - {id: ko2-13-geoui, type: vocab, l2: "거의", rom: "geoui", l1: "almost / (with a negative) hardly", ex: "거의 다 했어요.", ex_rom: "geoui da haesseoyo.", ex_l1: "I've almost finished.", note: "Said geo-i. 거의 안 + verb = hardly ever."}
+      - {id: ko2-13-kkok, type: vocab, l2: "꼭", rom: "kkok", l1: "definitely / without fail (be sure to)", ex: "아침을 꼭 먹어요.", ex_rom: "achimeul kkok meogeoyo.", ex_l1: "I never skip breakfast.", note: "With an invitation or a promise: 꼭 오세요 = do come; 꼭 갈게요 = I will be there."}
       - {id: ko2-13-botongmyeotsi, type: phrase, l2: "보통 몇 시에 일어나요?", rom: "botong myeot sie ireonayo", l1: "What time do you usually get up?", alt: ["보통 몇 시에 일어나세요?", "botong myeot sie ireonaseyo"]}
       - {id: ko2-13-eoryeosseul, type: phrase, l2: "어렸을 때 서울에 살았어요.", rom: "eoryeosseul ttae seoure sarasseoyo", l1: "I lived in Seoul when I was little.", alt: ["어릴 때 서울에 살았어요.", "eoril ttae seoure sarasseoyo"]}
       - {id: ko2-13-sonssiseuseyo, type: phrase, l2: "밥 먹기 전에 손을 씻으세요.", rom: "bap meokgi jeone soneul ssiseuseyo", l1: "Wash your hands before you eat.", alt: ["밥 먹기 전에 손 씻으세요.", "bap meokgi jeone son ssiseuseyo", "밥을 먹기 전에 손을 씻으세요.", "babeul meokgi jeone soneul ssiseuseyo"]}
@@ -1174,7 +1207,7 @@ units:
       - {id: ko2-15-boepda, type: vocab, l2: "뵙다", rom: "boepda", l1: "to meet / to see (humble, a respected person)", ex: "다음에 또 뵙겠습니다.", ex_rom: "daeume tto boepgesseumnida.", ex_l1: "I look forward to seeing you again."}
       - {id: ko2-15-jeohui, type: vocab, l2: "저희", rom: "jeohui", l1: "we / our (humble)", ex: "저희 회사에 오세요.", ex_rom: "jeohui hoesae oseyo.", ex_l1: "Come to our company.", note: "Use 저희 instead of 우리 with people you respect. Your country is always 우리나라, never 저희 나라."}
       - {id: ko2-15-sajangnim, type: vocab, l2: "사장님", rom: "sajangnim", l1: "company president / the boss / shop owner", ex: "사장님은 회의 중이세요.", ex_rom: "sajangnimeun hoeui jungiseyo.", ex_l1: "The boss is in a meeting.", note: "Also the polite way to address a restaurant or shop owner."}
-      - {id: ko2-15-sonnim, type: vocab, l2: "손님", rom: "sonnim", l1: "guest / customer", ex: "손님, 이쪽으로 오세요.", ex_rom: "sonnim, ijjogeuro oseyo.", ex_l1: "This way, please, sir / madam."}
+      - {id: ko2-15-sonnim, type: vocab, l2: "손님", rom: "sonnim", l1: "guest / customer", ex: "손님, 이쪽으로 오세요.", ex_rom: "sonnim, ijjogeuro oseyo.", ex_l1: "This way, please, sir / madam.", note: "이쪽 = this way, this side (like 왼쪽, 오른쪽)."}
       - {id: ko2-15-jeobun, type: vocab, l2: "저분", rom: "jeobun", l1: "that person over there (honorific)", ex: "저분이 우리 선생님이세요.", ex_rom: "jeobuni uri seonsaengnimiseyo.", ex_l1: "That person over there is our teacher.", note: "분 is the honorific word for a person (이분, 그분, 저분), and its counter: 몇 분이세요? Not the same word as 분, minute."}
       - {id: ko2-15-cheoeumboep, type: phrase, l2: "처음 뵙겠습니다.", rom: "cheoeum boepgesseumnida", alt: ["cheoeum boepgetseumnida"], l1: "How do you do? (very polite, at a first meeting)"}
       - {id: ko2-15-seonghami, type: phrase, l2: "성함이 어떻게 되세요?", rom: "seonghami eotteoke doeseyo", l1: "May I ask your name? (very polite)"}
@@ -1197,7 +1230,7 @@ units:
         lines:
           - {who: A, l2: "어서 와요. 민수 친구예요?", rom: "eoseo wayo. minsu chinguyeyo?", l1: "Come in. Are you Minsu's friend?"}
           - {who: B, l2: "네, 안녕하세요. 처음 뵙겠습니다. 저는 사라예요.", rom: "ne, annyeonghaseyo. cheoeum boepgesseumnida. jeoneun sarayeyo.", l1: "Yes, hello. How do you do? I'm Sara.", alt: ["안녕하세요. 처음 뵙겠습니다. 저는 사라예요.", "annyeonghaseyo. cheoeum boepgesseumnida. jeoneun sarayeyo.", "네, 처음 뵙겠습니다. 사라입니다.", "ne, cheoeum boepgesseumnida. saraimnida."]}
-          - {who: A, l2: "반가워요. 한국말을 잘하네요.", rom: "bangawoyo. hangungmareul jalhaneyo.", l1: "Nice to meet you. Your Korean is good."}
+          - {who: A, l2: "반가워요. 한국어를 잘하네요.", rom: "bangawoyo. hangugeoreul jalhaneyo.", l1: "Nice to meet you. Your Korean is good."}
           - {who: B, l2: "아니에요. 할머니, 이거 작은 선물이에요.", rom: "anieyo. halmeoni, igeo jageun seonmurieyo.", l1: "Not at all. Grandmother, this is a little present.", alt: ["아니에요. 이거 작은 선물이에요.", "anieyo. igeo jageun seonmurieyo.", "아니에요. 할머니, 이거 선물이에요.", "anieyo. halmeoni, igeo seonmurieyo."]}
           - {who: A, l2: "아이고, 고마워요. 점심은 먹었어요?", rom: "aigo, gomawoyo. jeomsimeun meogeosseoyo?", l1: "Oh my, thank you. Have you had lunch?"}
           - {who: B, l2: "아직 안 먹었어요. 할머니는 점심 드셨어요?", rom: "ajik an meogeosseoyo. halmeonineun jeomsim deusyeosseoyo?", l1: "Not yet. Have you had lunch, Grandmother?", alt: ["아직요. 할머니는 드셨어요?", "ajigyo. halmeonineun deusyeosseoyo?", "아직 안 먹었어요. 할머니는 드셨어요?", "ajik an meogeosseoyo. halmeonineun deusyeosseoyo?"]}
@@ -1250,9 +1283,12 @@ units:
       - {id: ko2-16-ttokttokada, type: vocab, l2: "똑똑하다", rom: "ttokttokada", l1: "to be clever / smart", ex: "그 학생은 정말 똑똑해요.", ex_rom: "geu haksaengeun jeongmal ttokttokaeyo.", ex_l1: "That student is really clever."}
       - {id: ko2-16-yeoja, type: vocab, l2: "여자", rom: "yeoja", l1: "woman / girl", ex: "저 여자는 누구예요?", ex_rom: "jeo yeojaneun nuguyeyo?", ex_l1: "Who is that woman?"}
       - {id: ko2-16-namja, type: vocab, l2: "남자", rom: "namja", l1: "man / boy", ex: "남자 화장실은 어디예요?", ex_rom: "namja hwajangsireun eodiyeyo?", ex_l1: "Where is the men's toilet?"}
+      - {id: ko2-16-agi, type: vocab, l2: "아기", rom: "agi", l1: "baby", ex: "아기가 자고 있어요.", ex_rom: "agiga jago isseoyo.", ex_l1: "The baby is sleeping."}
       - {id: ko2-16-sae, type: vocab, l2: "새", rom: "sae", l1: "new (only before a noun)", ex: "새 휴대폰을 샀어요.", ex_rom: "sae hyudaeponeul sasseoyo.", ex_l1: "I bought a new phone.", note: "새 is also the word for a bird."}
-      - {id: ko2-16-oraedoeda, type: vocab, l2: "오래되다", rom: "oraedoeda", l1: "to be old (of things) / to have been a long time", ex: "이 건물은 오래됐어요.", ex_rom: "i geonmureun oraedwaesseoyo.", ex_l1: "This building is old.", note: "For people, say 나이가 많다; 늙다 is blunt."}
+      - {id: ko2-16-oraedoeda, type: vocab, l2: "오래되다", rom: "oraedoeda", l1: "to be old (of things) / to have been a long time", ex: "이 식당은 오래됐어요.", ex_rom: "i sikdangeun oraedwaesseoyo.", ex_l1: "This restaurant has been here a long time.", note: "For people, say 나이가 많다; 늙다 is blunt."}
       - {id: ko2-16-eotteon, type: vocab, l2: "어떤", rom: "eotteon", l1: "what kind of / which", ex: "어떤 영화를 좋아해요?", ex_rom: "eotteon yeonghwareul joahaeyo?", ex_l1: "What kind of films do you like?"}
+      - {id: ko2-16-aju, type: vocab, l2: "아주", rom: "aju", l1: "very", ex: "제 친구는 키가 아주 커요.", ex_rom: "je chinguneun kiga aju keoyo.", ex_l1: "My friend is very tall.", note: "Neutral 'very'. 너무 is 'too', though in speech it is often just a strong 'very'; 정말 is 'really'."}
+      - {id: ko2-16-ama, type: vocab, l2: "아마", rom: "ama", l1: "probably / perhaps", ex: "아마 내일 비가 올 거예요.", ex_rom: "ama naeil biga ol geoyeyo.", ex_l1: "It will probably rain tomorrow.", note: "Goes with a guess: 아마 … -(으)ㄹ 거예요."}
       - {id: ko2-16-eotteonsaram, type: phrase, l2: "어떤 사람이에요?", rom: "eotteon saramieyo", l1: "What is he / she like? (what kind of person?)", alt: ["그 사람은 어떤 사람이에요?", "geu sarameun eotteon saramieyo"]}
       - {id: ko2-16-kigakeugo, type: phrase, l2: "키가 크고 친절해요.", rom: "kiga keugo chinjeolhaeyo", l1: "He's tall and kind."}
       - {id: ko2-16-joahaneun, type: phrase, l2: "제가 좋아하는 음식은 비빔밥이에요.", rom: "jega joahaneun eumsigeun bibimbabieyo", l1: "My favourite food is bibimbap. (the food I like)", alt: ["제가 제일 좋아하는 음식은 비빔밥이에요.", "jega jeil joahaneun eumsigeun bibimbabieyo"]}
@@ -1302,6 +1338,8 @@ units:
       Adjectives describe **your own** feelings: 기뻐요 (I'm glad), 슬퍼요 (I'm sad). For someone else, add **-아/어하다**, as with 싶어 하다 in unit 8: 동생이 슬퍼해요.
 
       **기분** is your mood: 기분이 좋아요 / 안 좋아요. To comfort someone: **걱정하지 마세요** ("don't worry").
+
+      **-아/어지다** means "to become": 좋다 → 좋아지다 (to get better), 기분이 좋아졌어요 = I feel better now.
     items:
       - {id: ko2-17-reot, type: glyph, l2: "렇", rom: "reot", l1: "as in 그렇다 (to be so): ㄹ + ㅓ + ㅎ; 그래요 drops the ㅎ"}
       - {id: ko2-17-rop, type: glyph, l2: "롭", rom: "rop", l1: "as in 외롭다 (lonely): ㄹ + ㅗ + ㅂ; 외로워요"}
@@ -1319,7 +1357,7 @@ units:
       - {id: ko2-17-ginjangdoeda, type: vocab, l2: "긴장되다", rom: "ginjangdoeda", l1: "to feel nervous", ex: "발표 전에 너무 긴장돼요.", ex_rom: "balpyo jeone neomu ginjangdwaeyo.", ex_l1: "I get really nervous before a presentation."}
       - {id: ko2-17-gibun, type: vocab, l2: "기분", rom: "gibun", l1: "mood / how you feel", ex: "오늘 기분이 어때요?", ex_rom: "oneul gibuni eottaeyo?", ex_l1: "How are you feeling today?"}
       - {id: ko2-17-bureopda, type: vocab, l2: "부럽다", rom: "bureopda", l1: "to be envious / (something) is enviable", ex: "친구가 부러워요.", ex_rom: "chinguga bureowoyo.", ex_l1: "I envy my friend."}
-      - {id: ko2-17-nollada, type: vocab, l2: "놀라다", rom: "nollada", l1: "to be surprised / startled", ex: "뉴스를 보고 놀랐어요.", ex_rom: "nyuseureul bogo nollasseoyo.", ex_l1: "I was surprised when I saw the news."}
+      - {id: ko2-17-nollada, type: vocab, l2: "놀라다", rom: "nollada", l1: "to be surprised / startled", ex: "뉴스를 보고 놀랐어요.", ex_rom: "nyuseureul bogo nollasseoyo.", ex_l1: "I was surprised when I saw the news.", note: "뉴스 = the news."}
       - {id: ko2-17-ulda, type: vocab, l2: "울다", rom: "ulda", l1: "to cry", ex: "아기가 울어요.", ex_rom: "agiga ureoyo.", ex_l1: "The baby is crying."}
       - {id: ko2-17-utda, type: vocab, l2: "웃다", rom: "utda", l1: "to laugh / to smile", ex: "친구가 항상 웃어요.", ex_rom: "chinguga hangsang useoyo.", ex_l1: "My friend is always smiling."}
       - {id: ko2-17-dopda, type: vocab, l2: "돕다", rom: "dopda", l1: "to help", alt: ["도와주다", "dowajuda"], ex: "친구를 도와요.", ex_rom: "chingureul dowayo.", ex_l1: "I help my friend.", note: "ㅂ-irregular with 오: 도와요. 도와주다 is the everyday 'help (me)'."}
