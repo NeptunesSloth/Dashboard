@@ -1,17 +1,22 @@
-# Listen-first conversations, Mandarin A1-A2 (drafts; the engine is built from these).
-# Checked by: python scripts/check_listening_drafts.py mandarin
-pack: mandarin-listen
+# Listen-first conversations, Mandarin A1-A2: heard before they are read (docs/ACADEMY_CONTENT.md, "Listening").
+# Checked by: python scripts/check_listening.py mandarin   (schema, giveaways, known-word coverage, romanisation)
+id: mandarin-listen
 title: "Mandarin — Listening"
+kind: language
+language: Mandarin
+lang: zh-CN
 track: mandarin
 addon: listen
-lang: zh
+hall: tongues_west
+blurb: "Conversations you hear before you read them: 27 short exchanges at A1 and A2, each with questions on the gist and the detail, then the transcript. They use the words the course has taught by then."
 units:
   # ───────────────────────────────────────────────────────────────── A1 · 1
   - id: zh-ls-01
     title: "Meeting someone new"
+    goal: "I can follow short conversations by ear: meeting someone new."
     after: zh1-05
     level: A1
-    note: "Listen for the names and for the word before 人: it tells you the country. 是 and 不是 carry the yes and the no."
+    notes: "Listen for the names and for the word before 人: it tells you the country. 是 and 不是 carry the yes and the no."
     items:
       - id: zh-ls-01-a
         type: listening
@@ -78,9 +83,10 @@ units:
   # ───────────────────────────────────────────────────────────────── A1 · 2
   - id: zh-ls-02
     title: "Family"
+    goal: "I can follow short conversations by ear: family."
     after: zh1-07
     level: A1
-    note: "Family words come in pairs by age (哥哥 / 弟弟, 姐姐 / 妹妹), and a number always has 个, 口 or 岁 after it. Catch the number, then the word after it."
+    notes: "Family words come in pairs by age (哥哥 / 弟弟, 姐姐 / 妹妹), and a number always has 个, 口 or 岁 after it. Catch the number, then the word after it."
     items:
       - id: zh-ls-02-a
         type: listening
@@ -144,9 +150,10 @@ units:
   # ───────────────────────────────────────────────────────────────── A1 · 3
   - id: zh-ls-03
     title: "When and where"
+    goal: "I can follow short conversations by ear: when and where."
     after: zh1-09
     level: A1
-    note: "A time is a number + 点 (and 半 for half past); a place comes after 在 or 去. Two or three times are said in each conversation: keep track of which is which."
+    notes: "A time is a number + 点 (and 半 for half past); a place comes after 在 or 去. Two or three times are said in each conversation: keep track of which is which."
     items:
       - id: zh-ls-03-a
         type: listening
@@ -211,9 +218,10 @@ units:
   # ───────────────────────────────────────────────────────────────── A1 · 4
   - id: zh-ls-04
     title: "Food and drink"
+    goal: "I can follow short conversations by ear: food and drink."
     after: zh1-12
     level: A1
-    note: "想 and 要 say what someone wants; 不 before the verb turns it down. Each speaker wants something different, so listen for who says which dish."
+    notes: "想 and 要 say what someone wants; 不 before the verb turns it down. Each speaker wants something different, so listen for who says which dish."
     items:
       - id: zh-ls-04-a
         type: listening
@@ -278,9 +286,10 @@ units:
   # ───────────────────────────────────────────────────────────────── A1 · 5
   - id: zh-ls-05
     title: "Shopping and prices"
+    goal: "I can follow short conversations by ear: shopping and prices."
     after: zh1-13
     level: A1
-    note: "A price is a number + 块. Two prices are said in each conversation: the one asked first is not always the one paid. 贵 is dear, 便宜 is cheap."
+    notes: "A price is a number + 块. Two prices are said in each conversation: the one asked first is not always the one paid. 贵 is dear, 便宜 is cheap."
     items:
       - id: zh-ls-05-a
         type: listening
@@ -347,9 +356,10 @@ units:
   # ───────────────────────────────────────────────────────────────── A2 · 1
   - id: zh-ls-06
     title: "At the restaurant"
+    goal: "I can follow short conversations by ear: at the restaurant."
     after: zh2-07
     level: A2
-    note: "有点儿 before a taste word is a mild complaint (有点儿咸: a bit salty). Listen for who orders what, and for what is turned down."
+    notes: "有点儿 before a taste word is a mild complaint (有点儿咸: a bit salty). Listen for who orders what, and for what is turned down."
     items:
       - id: zh-ls-06-a
         type: listening
@@ -431,9 +441,10 @@ units:
   # ───────────────────────────────────────────────────────────────── A2 · 2
   - id: zh-ls-07
     title: "Finding the way"
+    goal: "I can follow short conversations by ear: finding the way."
     after: zh2-10
     level: A2
-    note: "Directions come in steps: 往前走, then 到 … 路口, then 往左 / 往右拐. Hold on to the number of the turning and the side. 离 … 远 / 近 tells you how far."
+    notes: "Directions come in steps: 往前走, then 到 … 路口, then 往左 / 往右拐. Hold on to the number of the turning and the side. 离 … 远 / 近 tells you how far."
     items:
       - id: zh-ls-07-a
         type: listening
@@ -513,9 +524,10 @@ units:
   # ───────────────────────────────────────────────────────────────── A2 · 3
   - id: zh-ls-08
     title: "Not feeling well"
+    goal: "I can follow short conversations by ear: not feeling well."
     after: zh2-11
     level: A2
-    note: "Symptoms are short: 头疼, 发烧, 咳嗽. Advice comes with 应该 (should), 不用 (no need) and 别 (don't). Listen for which symptoms the person has and which they say they do not."
+    notes: "Symptoms are short: 头疼, 发烧, 咳嗽. Advice comes with 应该 (should), 不用 (no need) and 别 (don't). Listen for which symptoms the person has and which they say they do not."
     items:
       - id: zh-ls-08-a
         type: listening
@@ -598,9 +610,10 @@ units:
   # ───────────────────────────────────────────────────────────────── A2 · 4
   - id: zh-ls-09
     title: "Plans and invitations"
+    goal: "I can follow short conversations by ear: plans and invitations."
     after: zh2-18
     level: A2
-    note: "Plans hang on conditions: 如果 … 就 and 要是 … 就 (if … then). The day first proposed is often not the day agreed, so listen to the end."
+    notes: "Plans hang on conditions: 如果 … 就 and 要是 … 就 (if … then). The day first proposed is often not the day agreed, so listen to the end."
     items:
       - id: zh-ls-09-a
         type: listening

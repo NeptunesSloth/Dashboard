@@ -1,17 +1,22 @@
-# Listen-first conversations for French, A1 and A2 (draft: the engine is built from these).
-# Checked by: python scripts/check_listening_drafts.py french
-pack: french-listen
+# Listen-first conversations, French A1-A2: heard before they are read (docs/ACADEMY_CONTENT.md, "Listening").
+# Checked by: python scripts/check_listening.py french   (schema, giveaways, known-word coverage, romanisation)
+id: french-listen
 title: "French — Listening"
+kind: language
+language: French
+lang: fr-FR
 track: french
 addon: listen
-lang: fr
+hall: tongues_west
+blurb: "Conversations you hear before you read them: 27 short exchanges at A1 and A2, each with questions on the gist and the detail, then the transcript. They use the words the course has taught by then."
 units:
   # ------------------------------------------------------------------ A1
   - id: fr-ls-01
     title: "Meeting people"
+    goal: "I can follow short conversations by ear: meeting people."
     after: fr-04
     level: A1
-    note: "Listen for the names and for who is from where. Je suis de… gives the place; mon père, ma sœur tell you who they are talking about."
+    notes: "Listen for the names and for who is from where. Je suis de… gives the place; mon père, ma sœur tell you who they are talking about."
     items:
       - id: fr-ls-01-a
         type: listening
@@ -77,9 +82,10 @@ units:
 
   - id: fr-ls-02
     title: "Days and times"
+    goal: "I can follow short conversations by ear: days and times."
     after: fr-07
     level: A1
-    note: "Two things are easy to mix up: the day and the hour. Listen for jeudi, samedi… and for the number before heures; et quart, et demie and moins le quart come after it."
+    notes: "Two things are easy to mix up: the day and the hour. Listen for jeudi, samedi… and for the number before heures; et quart, et demie and moins le quart come after it."
     items:
       - id: fr-ls-02-a
         type: listening
@@ -146,9 +152,10 @@ units:
 
   - id: fr-ls-03
     title: "Ordering food and drink"
+    goal: "I can follow short conversations by ear: ordering food and drink."
     after: fr-08
     level: A1
-    note: "People often name several things before they choose. Listen for je voudrais and for non, pas de…: what is offered is not always what is taken."
+    notes: "People often name several things before they choose. Listen for je voudrais and for non, pas de…: what is offered is not always what is taken."
     items:
       - id: fr-ls-03-a
         type: listening
@@ -214,9 +221,10 @@ units:
 
   - id: fr-ls-04
     title: "Finding the way"
+    goal: "I can follow short conversations by ear: finding the way."
     after: fr-09
     level: A1
-    note: "Directions come in a chain. Hold on to the order: tout droit first, then à gauche or à droite, then what the place is near. Gauche and droite are easy to swap by ear."
+    notes: "Directions come in a chain. Hold on to the order: tout droit first, then à gauche or à droite, then what the place is near. Gauche and droite are easy to swap by ear."
     items:
       - id: fr-ls-04-a
         type: listening
@@ -282,9 +290,10 @@ units:
 
   - id: fr-ls-05
     title: "Shops and prices"
+    goal: "I can follow short conversations by ear: shops and prices."
     after: fr-13
     level: A1
-    note: "Several prices are said, and only one is paid. Listen for coûte and ça fait, and for which thing each number belongs to. Soixante-quinze and quatre-vingts are long: give them time."
+    notes: "Several prices are said, and only one is paid. Listen for coûte and ça fait, and for which thing each number belongs to. Soixante-quinze and quatre-vingts are long: give them time."
     items:
       - id: fr-ls-05-a
         type: listening
@@ -351,9 +360,10 @@ units:
   # ------------------------------------------------------------------ A2
   - id: fr-ls-06
     title: "Holiday stories"
+    goal: "I can follow short conversations by ear: holiday stories."
     after: fr2-03
     level: A2
-    note: "A story has a setting (il faisait beau, le vol partait à huit heures) and events (nous sommes arrivés, il a plu). Follow the events in order: d'abord, puis, alors, enfin."
+    notes: "A story has a setting (il faisait beau, le vol partait à huit heures) and events (nous sommes arrivés, il a plu). Follow the events in order: d'abord, puis, alors, enfin."
     items:
       - id: fr-ls-06-a
         type: listening
@@ -439,9 +449,10 @@ units:
 
   - id: fr-ls-07
     title: "At the market"
+    goal: "I can follow short conversations by ear: at the market."
     after: fr2-06
     level: A2
-    note: "Quantities come before the food: un kilo de, un morceau de, une bouteille de. The small word en stands for the food already named: il n'y en a plus, j'en prends un."
+    notes: "Quantities come before the food: un kilo de, un morceau de, une bouteille de. The small word en stands for the food already named: il n'y en a plus, j'en prends un."
     items:
       - id: fr-ls-07-a
         type: listening
@@ -526,9 +537,10 @@ units:
 
   - id: fr-ls-08
     title: "A place to live"
+    goal: "I can follow short conversations by ear: a place to live."
     after: fr2-08
     level: A2
-    note: "Flats are compared all the time: plus… que, moins… que, le meilleur. Listen for what is being compared with what, and for the numbers: the floor, the rent."
+    notes: "Flats are compared all the time: plus… que, moins… que, le meilleur. Listen for what is being compared with what, and for the numbers: the floor, the rent."
     items:
       - id: fr-ls-08-a
         type: listening
@@ -614,9 +626,10 @@ units:
 
   - id: fr-ls-09
     title: "Feeling ill"
+    goal: "I can follow short conversations by ear: feeling ill."
     after: fr2-10
     level: A2
-    note: "Listen for where it hurts (j'ai mal à…), since when (depuis…), and for the small negative words: ne… plus, ne… rien, ne… pas encore change the whole sentence."
+    notes: "Listen for where it hurts (j'ai mal à…), since when (depuis…), and for the small negative words: ne… plus, ne… rien, ne… pas encore change the whole sentence."
     items:
       - id: fr-ls-09-a
         type: listening

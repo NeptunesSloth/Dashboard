@@ -1,17 +1,22 @@
-# Listen-first conversations for Spanish, A1 and A2 (draft: the engine is built from these).
-# Checked by: python scripts/check_listening_drafts.py spanish
-pack: spanish-listen
+# Listen-first conversations, Spanish A1-A2: heard before they are read (docs/ACADEMY_CONTENT.md, "Listening").
+# Checked by: python scripts/check_listening.py spanish   (schema, giveaways, known-word coverage, romanisation)
+id: spanish-listen
 title: "Spanish — Listening"
+kind: language
+language: Spanish
+lang: es-ES
 track: spanish
 addon: listen
-lang: es
+hall: tongues_south
+blurb: "Conversations you hear before you read them: 27 short exchanges at A1 and A2, each with questions on the gist and the detail, then the transcript. They use the words the course has taught by then."
 units:
   # ------------------------------------------------------------------ A1
   - id: es-ls-01
     title: "Meeting people"
+    goal: "I can follow short conversations by ear: meeting people."
     after: es-04
     level: A1
-    note: "Listen for the names and for who is from where. Soy de… tells you the place; mi madre, mi hermano tell you who they are talking about."
+    notes: "Listen for the names and for who is from where. Soy de… tells you the place; mi madre, mi hermano tell you who they are talking about."
     items:
       - id: es-ls-01-a
         type: listening
@@ -76,9 +81,10 @@ units:
 
   - id: es-ls-02
     title: "Days and times"
+    goal: "I can follow short conversations by ear: days and times."
     after: es-08
     level: A1
-    note: "Two things are easy to mix up: the day and the hour. Listen for el martes, el sábado… and for a las… with the number after it."
+    notes: "Two things are easy to mix up: the day and the hour. Listen for el martes, el sábado… and for a las… with the number after it."
     items:
       - id: es-ls-02-a
         type: listening
@@ -144,9 +150,10 @@ units:
 
   - id: es-ls-03
     title: "Ordering food and drink"
+    goal: "I can follow short conversations by ear: ordering food and drink."
     after: es-09
     level: A1
-    note: "People often name several things before they choose. Listen for quiero and for no: what is asked for is not always what arrives."
+    notes: "People often name several things before they choose. Listen for quiero and for no: what is asked for is not always what arrives."
     items:
       - id: es-ls-03-a
         type: listening
@@ -212,9 +219,10 @@ units:
 
   - id: es-ls-04
     title: "Finding the way"
+    goal: "I can follow short conversations by ear: finding the way."
     after: es-10
     level: A1
-    note: "Directions come in a chain. Hold on to the order: todo recto first, then a la derecha or a la izquierda, then what the place is near."
+    notes: "Directions come in a chain. Hold on to the order: todo recto first, then a la derecha or a la izquierda, then what the place is near."
     items:
       - id: es-ls-04-a
         type: listening
@@ -280,9 +288,10 @@ units:
 
   - id: es-ls-05
     title: "Shops and prices"
+    goal: "I can follow short conversations by ear: shops and prices."
     after: es-13
     level: A1
-    note: "Several prices are said, and only one is paid. Listen for cuesta and son, and for which thing each number belongs to."
+    notes: "Several prices are said, and only one is paid. Listen for cuesta and son, and for which thing each number belongs to."
     items:
       - id: es-ls-05-a
         type: listening
@@ -349,9 +358,10 @@ units:
   # ------------------------------------------------------------------ A2
   - id: es-ls-06
     title: "How was the weekend?"
+    goal: "I can follow short conversations by ear: how was the weekend."
     after: es2-05
     level: A2
-    note: "Each speaker tells about more than one day. Keep Saturday and Sunday apart, and notice who did what: the endings (fui, fuiste, fuimos) tell you."
+    notes: "Each speaker tells about more than one day. Keep Saturday and Sunday apart, and notice who did what: the endings (fui, fuiste, fuimos) tell you."
     items:
       - id: es-ls-06-a
         type: listening
@@ -434,9 +444,10 @@ units:
 
   - id: es-ls-07
     title: "Presents, parcels and taking things back"
+    goal: "I can follow short conversations by ear: presents, parcels and taking things back."
     after: es2-06
     level: A2
-    note: "The little words carry the story here: me lo dio, te lo envié, se los damos. Ask yourself each time who gives, what, and to whom."
+    notes: "The little words carry the story here: me lo dio, te lo envié, se los damos. Ask yourself each time who gives, what, and to whom."
     items:
       - id: es-ls-07-a
         type: listening
@@ -520,9 +531,10 @@ units:
 
   - id: es-ls-08
     title: "Which way, and which bus?"
+    goal: "I can follow short conversations by ear: which way, and which bus."
     after: es2-09
     level: A2
-    note: "Now the directions are orders: siga, gire, cruce to a stranger; sigue, gira, cruza to a friend. Listen for the landmark that goes with each one."
+    notes: "Now the directions are orders: siga, gire, cruce to a stranger; sigue, gira, cruza to a friend. Listen for the landmark that goes with each one."
     items:
       - id: es-ls-08-a
         type: listening
@@ -604,9 +616,10 @@ units:
 
   - id: es-ls-09
     title: "Feeling ill"
+    goal: "I can follow short conversations by ear: feeling ill."
     after: es2-11
     level: A2
-    note: "Listen for what hurts (me duele…), since when, and what the person must do: tiene que, debe, hay que."
+    notes: "Listen for what hurts (me duele…), since when, and what the person must do: tiene que, debe, hay que."
     items:
       - id: es-ls-09-a
         type: listening

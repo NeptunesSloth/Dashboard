@@ -1,17 +1,22 @@
-# Listen-first conversations, Japanese A1-A2 (drafts; the engine is built from these).
-# Checked by: python scripts/check_listening_drafts.py japanese
-pack: japanese-listen
+# Listen-first conversations, Japanese A1-A2: heard before they are read (docs/ACADEMY_CONTENT.md, "Listening").
+# Checked by: python scripts/check_listening.py japanese   (schema, giveaways, known-word coverage, romanisation)
+id: japanese-listen
 title: "Japanese — Listening"
+kind: language
+language: Japanese
+lang: ja-JP
 track: japanese
 addon: listen
-lang: ja
+hall: tongues_west
+blurb: "Conversations you hear before you read them: 27 short exchanges at A1 and A2, each with questions on the gist and the detail, then the transcript. They use the words the course has taught by then."
 units:
   # ──────────────────────────────────────────────────────────── A1
   - id: ja-ls-01
     title: "Meeting someone new"
+    goal: "I can follow short conversations by ear: meeting someone new."
     after: ja1-10
     level: A1
-    note: "The pattern is always [person] は [what they are] です. Listen for the word just before です: a name, a country or a job. じゃ ありません is the no."
+    notes: "The pattern is always [person] は [what they are] です. Listen for the word just before です: a name, a country or a job. じゃ ありません is the no."
     items:
       - id: ja-ls-01-a
         type: listening
@@ -79,9 +84,10 @@ units:
   # ──────────────────────────────────────────────────────────── A1
   - id: ja-ls-02
     title: "Prices and counting"
+    goal: "I can follow short conversations by ear: prices and counting."
     after: ja1-12
     level: A1
-    note: "A price is a number + えん; things are counted ひとつ, ふたつ, みっつ. Each conversation has two prices: keep them apart."
+    notes: "A price is a number + えん; things are counted ひとつ, ふたつ, みっつ. Each conversation has two prices: keep them apart."
     items:
       - id: ja-ls-02-a
         type: listening
@@ -151,9 +157,10 @@ units:
   # ──────────────────────────────────────────────────────────── A1
   - id: ja-ls-03
     title: "Times and days"
+    goal: "I can follow short conversations by ear: times and days."
     after: ja1-14
     level: A1
-    note: "Times end in じ (はん is half past), days in ようび. に marks the time and へ the place someone goes. Several times and days are said: note who each belongs to."
+    notes: "Times end in じ (はん is half past), days in ようび. に marks the time and へ the place someone goes. Several times and days are said: note who each belongs to."
     items:
       - id: ja-ls-03-a
         type: listening
@@ -221,9 +228,10 @@ units:
   # ──────────────────────────────────────────────────────────── A1
   - id: ja-ls-04
     title: "Eating and going out together"
+    goal: "I can follow short conversations by ear: eating and going out together."
     after: ja1-16
     level: A1
-    note: "〜ません か invites and 〜ましょう agrees; 〜ました is the past, 〜ます a habit or a plan. Listen for whether something happened or is being proposed."
+    notes: "〜ません か invites and 〜ましょう agrees; 〜ました is the past, 〜ます a habit or a plan. Listen for whether something happened or is being proposed."
     items:
       - id: ja-ls-04-a
         type: listening
@@ -292,9 +300,10 @@ units:
   # ──────────────────────────────────────────────────────────── A1
   - id: ja-ls-05
     title: "Where things are"
+    goal: "I can follow short conversations by ear: where things are."
     after: ja1-18
     level: A1
-    note: "A place is given as [landmark] の まえ / となり / なか. あります is for things, います for people. Listen for the landmark, and for a landmark that is corrected."
+    notes: "A place is given as [landmark] の まえ / となり / なか. あります is for things, います for people. Listen for the landmark, and for a landmark that is corrected."
     items:
       - id: ja-ls-05-a
         type: listening
@@ -363,9 +372,10 @@ units:
   # ──────────────────────────────────────────────────────────── A2
   - id: ja-ls-06
     title: "Trips and outings"
+    goal: "I can follow short conversations by ear: trips and outings."
     after: ja2-07
     level: A2
-    note: "〜た こと が あります asks about experience; 〜たり 〜たり lists what someone did. One conversation is between close friends and uses the plain style (いく？ いった。): listen for the same verbs without ます."
+    notes: "〜た こと が あります asks about experience; 〜たり 〜たり lists what someone did. One conversation is between close friends and uses the plain style (いく？ いった。): listen for the same verbs without ます."
     items:
       - id: ja-ls-06-a
         type: listening
@@ -448,9 +458,10 @@ units:
   # ──────────────────────────────────────────────────────────── A2
   - id: ja-ls-07
     title: "Shopping for clothes"
+    goal: "I can follow short conversations by ear: shopping for clothes."
     after: ja2-11
     level: A2
-    note: "A colour comes before the thing (あかい セーター) and の stands in for it (くろい の: the black one). Listen for the colour and size that are wanted, and for which one is finally bought."
+    notes: "A colour comes before the thing (あかい セーター) and の stands in for it (くろい の: the black one). Listen for the colour and size that are wanted, and for which one is finally bought."
     items:
       - id: ja-ls-07-a
         type: listening
@@ -535,9 +546,10 @@ units:
   # ──────────────────────────────────────────────────────────── A2
   - id: ja-ls-08
     title: "Finding the way"
+    goal: "I can follow short conversations by ear: finding the way."
     after: ja2-13
     level: A2
-    note: "Directions come as a chain of 〜て ください with 〜と and 〜たら (when you …): go straight, turn at a corner, cross something. Hold the order, and listen for the side: みぎ or ひだり."
+    notes: "Directions come as a chain of 〜て ください with 〜と and 〜たら (when you …): go straight, turn at a corner, cross something. Hold the order, and listen for the side: みぎ or ひだり."
     items:
       - id: ja-ls-08-a
         type: listening
@@ -622,9 +634,10 @@ units:
   # ──────────────────────────────────────────────────────────── A2
   - id: ja-ls-09
     title: "A birthday"
+    goal: "I can follow short conversations by ear: a birthday."
     after: ja2-16
     level: A2
-    note: "あげる is to give; 〜そう says how something looks (おいしそう: looks tasty). Listen for who gives what to whom, and for what was given last time."
+    notes: "あげる is to give; 〜そう says how something looks (おいしそう: looks tasty). Listen for who gives what to whom, and for what was given last time."
     items:
       - id: ja-ls-09-a
         type: listening

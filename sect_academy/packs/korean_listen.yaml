@@ -1,17 +1,22 @@
-# Listen-first conversations, Korean A1-A2 (drafts; the engine is built from these).
-# Checked by: python scripts/check_listening_drafts.py korean
-pack: korean-listen
+# Listen-first conversations, Korean A1-A2: heard before they are read (docs/ACADEMY_CONTENT.md, "Listening").
+# Checked by: python scripts/check_listening.py korean   (schema, giveaways, known-word coverage, romanisation)
+id: korean-listen
 title: "Korean — Listening"
+kind: language
+language: Korean
+lang: ko-KR
 track: korean
 addon: listen
-lang: ko
+hall: tongues_west
+blurb: "Conversations you hear before you read them: 27 short exchanges at A1 and A2, each with questions on the gist and the detail, then the transcript. They use the words the course has taught by then."
 units:
   # ──────────────────────────────────────────────────────────── A1
   - id: ko-ls-01
     title: "Meeting someone new"
+    goal: "I can follow short conversations by ear: meeting someone new."
     after: ko1-07
     level: A1
-    note: "The word before 이에요 / 예요 is the answer: a name, a country or a job. 네 is yes, 아니요 is no, and a name + 씨 is how people say \"you\"."
+    notes: "The word before 이에요 / 예요 is the answer: a name, a country or a job. 네 is yes, 아니요 is no, and a name + 씨 is how people say \"you\"."
     items:
       - id: ko-ls-01-a
         type: listening
@@ -79,9 +84,10 @@ units:
   # ──────────────────────────────────────────────────────────── A1
   - id: ko-ls-02
     title: "Ordering and counting"
+    goal: "I can follow short conversations by ear: ordering and counting."
     after: ko1-10
     level: A1
-    note: "Things are counted with 한, 두, 세 + a counter (잔 for cups, 병 for bottles, 개 for things); prices use 천, 만 + 원. Listen for how many, then how much."
+    notes: "Things are counted with 한, 두, 세 + a counter (잔 for cups, 병 for bottles, 개 for things); prices use 천, 만 + 원. Listen for how many, then how much."
     items:
       - id: ko-ls-02-a
         type: listening
@@ -150,9 +156,10 @@ units:
   # ──────────────────────────────────────────────────────────── A1
   - id: ko-ls-03
     title: "Times and days"
+    goal: "I can follow short conversations by ear: times and days."
     after: ko1-12
     level: A1
-    note: "A time is a number + 시 (반 is half past) with 에 after it; a place someone goes also takes 에, and a place where something happens takes 에서. Two or three times are said: keep track of whose they are."
+    notes: "A time is a number + 시 (반 is half past) with 에 after it; a place someone goes also takes 에, and a place where something happens takes 에서. Two or three times are said: keep track of whose they are."
     items:
       - id: ko-ls-03-a
         type: listening
@@ -220,9 +227,10 @@ units:
   # ──────────────────────────────────────────────────────────── A1
   - id: ko-ls-04
     title: "Family"
+    goal: "I can follow short conversations by ear: family."
     after: ko1-13
     level: A1
-    note: "An older brother is 형 to a man and 오빠 to a woman; an older sister is 누나 to a man and 언니 to a woman. 하고 joins two people and 도 means \"too\". Listen for who has whom, and who has none."
+    notes: "An older brother is 형 to a man and 오빠 to a woman; an older sister is 누나 to a man and 언니 to a woman. 하고 joins two people and 도 means \"too\". Listen for who has whom, and who has none."
     items:
       - id: ko-ls-04-a
         type: listening
@@ -290,9 +298,10 @@ units:
   # ──────────────────────────────────────────────────────────── A1
   - id: ko-ls-05
     title: "Where is it?"
+    goal: "I can follow short conversations by ear: where is it."
     after: ko1-16
     level: A1
-    note: "A place is given as [landmark] + 앞에 / 옆에 / 뒤에 있어요. 가까워요 is near and 멀어요 is far. Listen for the landmark, and for which side."
+    notes: "A place is given as [landmark] + 앞에 / 옆에 / 뒤에 있어요. 가까워요 is near and 멀어요 is far. Listen for the landmark, and for which side."
     items:
       - id: ko-ls-05-a
         type: listening
@@ -360,9 +369,10 @@ units:
   # ──────────────────────────────────────────────────────────── A2
   - id: ko-ls-06
     title: "Shopping for clothes"
+    goal: "I can follow short conversations by ear: shopping for clothes."
     after: ko2-07
     level: A2
-    note: "Colours end in 색 (흰색, 파란색) and -지만 means \"but\". Listen for the colour and the size that are wanted, and for which one is finally bought."
+    notes: "Colours end in 색 (흰색, 파란색) and -지만 means \"but\". Listen for the colour and the size that are wanted, and for which one is finally bought."
     items:
       - id: ko-ls-06-a
         type: listening
@@ -446,9 +456,10 @@ units:
   # ──────────────────────────────────────────────────────────── A2
   - id: ko-ls-07
     title: "Eating out"
+    goal: "I can follow short conversations by ear: eating out."
     after: ko2-08
     level: A2
-    note: "-아/어 주세요 asks someone to do something (덜 맵게 해 주세요: make it less spicy), and taste words carry the opinions: 매워요, 짜요, 싱거워요. Listen for who orders what and what is changed."
+    notes: "-아/어 주세요 asks someone to do something (덜 맵게 해 주세요: make it less spicy), and taste words carry the opinions: 매워요, 짜요, 싱거워요. Listen for who orders what and what is changed."
     items:
       - id: ko-ls-07-a
         type: listening
@@ -532,9 +543,10 @@ units:
   # ──────────────────────────────────────────────────────────── A2
   - id: ko-ls-08
     title: "Getting around"
+    goal: "I can follow short conversations by ear: getting around."
     after: ko2-09
     level: A2
-    note: "Routes come in steps joined by -아/어서 (and then) and -(으)면 (if, when): take a line, get off, go out of an exit. Listen for the numbers: the line (호선), the exit (번 출구) and the minutes (분)."
+    notes: "Routes come in steps joined by -아/어서 (and then) and -(으)면 (if, when): take a line, get off, go out of an exit. Listen for the numbers: the line (호선), the exit (번 출구) and the minutes (분)."
     items:
       - id: ko-ls-08-a
         type: listening
@@ -617,9 +629,10 @@ units:
   # ──────────────────────────────────────────────────────────── A2
   - id: ko-ls-09
     title: "Trips and plans"
+    goal: "I can follow short conversations by ear: trips and plans."
     after: ko2-14
     level: A2
-    note: "-아/어 봤어요 asks about experience (\"have you ever\"), -(으)ㄹ 거예요 is a plan, and -(으)면 sets a condition. Listen for what has been done, what is planned, and what the plan depends on."
+    notes: "-아/어 봤어요 asks about experience (\"have you ever\"), -(으)ㄹ 거예요 is a plan, and -(으)면 sets a condition. Listen for what has been done, what is planned, and what the plan depends on."
     items:
       - id: ko-ls-09-a
         type: listening

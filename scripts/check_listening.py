@@ -1,27 +1,32 @@
-"""Check the listen-first conversation drafts in docs/listening_drafts/*.yaml.
+"""Check the listen-first conversations in sect_academy/packs/*_listen.yaml (the Listening add-ons).
 
-    python scripts/check_listening_drafts.py                 # every draft file; exit 1 on any problem
-    python scripts/check_listening_drafts.py mandarin -v     # one file (name without .yaml), with per-line detail
-    python scripts/check_listening_drafts.py --vocab ja ja1-12   # what the course has taught by that unit
+    python scripts/check_listening.py                 # every listening pack; exit 1 on any problem
+    python scripts/check_listening.py mandarin -v     # one language (the file name without _listen.yaml), with detail
+    python scripts/check_listening.py --vocab ja ja1-12   # what the course has taught by that unit
 
-Three checks per conversation (docs/research/notes/polyglot_methods_and_learner_differences.md,
-"The listen-first conversation, specified to build"):
+``python -m sect_academy.packs`` checks the shape of a ``listening`` item and the known-word rule; this is the
+whole content check (tests/test_listening.py runs it on every pack). Per conversation
+(docs/research/notes/polyglot_methods_and_learner_differences.md, "The listen-first conversation, specified to build"):
 
 * **schema**: ids unique, ``after`` names a course unit, every line has who / name / l2 / l1 (and ``rom`` in
   Chinese, Japanese, Korean), 6-8 questions with at least 2 gist and 3 detail, the answer among the options,
   ``lines`` indexes in range, one "not said" per unit, the prediction's words heard or not as it claims;
+* **giveaways**: the title and the scene are read before the first listen, so they must not hold the answer
+  to a gist question or the meaning of a word the prediction asks about (``giveaways``);
+* **names**: a name used in a question must be spoken in a line or shown in the scene, at every level;
 * **coverage**: the share of running words the course has taught by the unit's ``after`` (the level packs of
   the track, taken in order): 98% at A1, 95% at A2, names exempt, inflected forms counted through the
-  repo's lexicon modules; at most one unknown word, and then a "What do you think ... means?" question;
+  repo's lexicon modules, a short list of function words known from the start (``Lang.ALWAYS``); at most one
+  unknown word, and then a "What do you think ... means?" question that is about that word;
 * **romanisation** (zh / ja / ko): ``rom`` regenerated with the repo's tools the way tests/test_content_checks.py
   does; a Japanese ``l2_k`` uses only kanji taught by then and reads as its kana; ``say`` reads as the line.
 
 Spanish and French (``Romance``) also refuse a verb form in a tense the course has not reached and anything
 a voice may misread (digits, symbols, abbreviations).
 
-A language is checked by its entry in ``LANGS`` below. To add one: write a ``Lang`` subclass giving
-``words`` (the running words of a text) and ``keys`` (what a word counts as: itself and its dictionary form),
-and register it. A language with no entry gets the schema check only, and says so.
+What a word counts as lives in ``sect_academy/listening.py`` (``LANGS``: the run-time gate uses the same
+code); the classes here add the content-only checks (``extra``, ``rom_problems``). To add a language: a
+``Lang`` subclass there giving ``words`` and ``keys``, registered in its ``LANGS``, and its extras here.
 """
 from __future__ import annotations
 
@@ -38,12 +43,11 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from sect_academy import engine, packs  # noqa: E402
+from sect_academy import engine, listening, packs  # noqa: E402
+from sect_academy.listening import FLOOR, TFN, _bare, _item_texts, stages, taught_by  # noqa: E402
 
-DRAFTS = ROOT / "docs" / "listening_drafts"
-FLOOR = {"A1": 0.98, "A2": 0.95}
+PACKS = ROOT / "sect_academy" / "packs"
 LINES = {"A1": (4, 6), "A2": (8, 12)}
-TFN = ("true", "false", "not said")
 _HAN = re.compile(r"[一-鿿々]")
 _EDGE = "、。？！…「」『』・〜 ?!.,"
 
@@ -52,122 +56,11 @@ def _tight(s: str) -> str:
     return engine._norm(s).replace(" ", "").replace("'", "")
 
 
-def _bare(s: str) -> str:
-    """A word without the punctuation around it."""
-    return engine._PUNCT.sub(" ", str(s)).strip()
+def _names(item: dict) -> tuple[str, ...]:
+    return listening.names(item)
 
 
-# ---------------------------------------------------------------------------
-# the course: what has been taught by each unit
-# ---------------------------------------------------------------------------
-def _item_texts(it: dict) -> list[str]:
-    """Every target-language sentence or word an item shows the learner."""
-    out = []
-    if it["type"] == "glyph":
-        return out
-    for k in ("l2", "ex"):
-        if it.get(k):
-            out.append(str(it[k]))
-    if it["type"] == "cloze":
-        out.append(str(it["text"]).replace("___", str(it["answer"])))
-    for a in it.get("alt") or []:
-        if engine.is_script(str(a)) or it["type"] == "cloze":
-            out.append(str(a))
-    for ln in it.get("lines") or []:
-        out.append(str(ln["l2"]))
-    return out
-
-
-def stages(track_id: str) -> list[dict]:
-    track = packs.tracks()[track_id]
-    return [packs.get(pid) for pid in track["stages"]]
-
-
-class Lang:
-    """What a language needs for the coverage count. ``words(text, names)`` -> the running words (names
-    left out); ``keys(word)`` -> what the word counts as; a word is known when it shares a key with a
-    word the course has shown."""
-    code = ""
-    needs_rom = False
-
-    def words(self, text: str, names: tuple[str, ...] = ()) -> list[str]:
-        return [w for w in _bare(text).split() if w not in names]
-
-    def keys(self, word: str) -> set[str]:
-        return {word.lower()}
-
-    def known(self, word: str, taught: dict) -> bool:
-        return bool(self.keys(word) & taught["keys"])
-
-    def learn(self, it: dict, taught: dict) -> None:
-        for t in _item_texts(it):
-            for w in self.words(t):
-                taught["keys"] |= self.keys(w)
-
-    def extra(self, where: str, unit: dict, item: dict, taught: dict) -> list[str]:
-        return []
-
-    def rom_problems(self, ln: dict) -> list[str]:
-        return []
-
-
-class Zh(Lang):
-    """Mandarin: words by the reader's segmenter (``zh.segment``); every character must have been met too."""
-    code, needs_rom = "zh", True
-    # A word the segmenter joins that the course teaches as its parts, each checked by hand: the meaning is
-    # the parts' meaning (这 + 个), so it is not a new word to the learner.
-    PARTS_OK = {"这个", "那个", "哪个", "几个", "一个", "两个", "不是", "不好", "不要", "不会", "不去", "不想", "不能", "不在", "还有",
-                "很好", "我的", "你的",
-                "好朋友", "几岁", "知道了", "星期二", "星期三", "星期四", "星期五", "星期六", "中国人", "美国人"}
-    # A word the course only shows inside a longer one the segmenter keeps whole (在那儿): known once that is.
-    INSIDE = {"那儿": "在那儿"}
-    TITLES = ("老师", "医生", "大夫", "先生", "经理")
-
-    def _strip(self, text: str, names) -> str:
-        """The text without the speakers' names: 张老师 the teacher is also 张 when she gives her surname."""
-        for n in sorted(names, key=len, reverse=True):
-            text = text.replace(n, "，")
-        for n in names:
-            for t in self.TITLES:
-                if n.endswith(t) and len(n) > len(t):
-                    text = text.replace(n[:-len(t)], "，")
-        return text
-
-    def words(self, text, names=()):
-        from sect_academy.lexicon import zh
-        text = self._strip(text, names)
-        return [t["t"] for t in zh.segment(text) if t["k"] and _HAN.search(t["t"])]
-
-    def keys(self, word):
-        return {word}
-
-    def learn(self, it, taught):
-        if it["type"] == "glyph":
-            taught["chars"] |= set(_HAN.findall(str(it["l2"])))
-            if it.get("l1"):
-                taught["keys"].add(str(it["l2"]))
-            return
-        for t in _item_texts(it):
-            taught["chars"] |= set(_HAN.findall(t))
-            taught["keys"] |= set(self.words(t))
-
-    def known(self, word, taught):
-        from sect_academy.lexicon import zh
-        if word in taught["keys"]:
-            return True
-        if zh.number_value(word) is not None and set(word) <= taught["chars"]:
-            return True
-        if word in self.PARTS_OK:
-            return self._made_of(word, taught["keys"])
-        return self.INSIDE.get(word) in taught["keys"]
-
-    @staticmethod
-    def _made_of(word: str, keys: set[str]) -> bool:
-        ok = [True] + [False] * len(word)
-        for j in range(1, len(word) + 1):
-            ok[j] = any(ok[i] and word[i:j] in keys for i in range(j))
-        return ok[-1]
-
+class Zh(listening.Zh):
     def extra(self, where, unit, item, taught):
         out = []
         names = _names(item)
@@ -226,32 +119,7 @@ def _zh_readings(d, word: str) -> set[str]:
     return out or {word}
 
 
-class Ja(Lang):
-    """Japanese: the course writes kana with spaces between words, so a word is a spaced piece; a
-    conjugated form counts as its dictionary form (``ja.find``), a number with its counter by the counter."""
-    code, needs_rom = "ja", True
-
-    def words(self, text, names=()):
-        out = []
-        for w in _bare(text).split():
-            for h in ("さん", "くん", "ちゃん", "せんせい"):
-                if w.endswith(h) and w[:-len(h)] in names:
-                    w = h
-            if w not in names:
-                out.append(w)
-        return out
-
-    @lru_cache(maxsize=None)                                    # noqa: B019
-    def keys(self, word):
-        from sect_academy.lexicon import ja
-        out = {word}
-        num = ja.number_at(word, 0)
-        if num and num[0] == len(word):
-            return {"#" + str(ja.COUNTERS.get(num[2], num[2]))}
-        for _sc, _i, term, _why in ja.find(word):
-            out.add(term)
-        return frozenset(out)
-
+class Ja(listening.Ja):
     def extra(self, where, unit, item, taught):
         out = []
         for i, ln in enumerate(item["lines"]):
@@ -270,20 +138,6 @@ class Ja(Lang):
                 if p:
                     out.append(f"{where} line {i}: {p}")
         return out
-
-    def learn(self, it, taught):
-        if it["type"] == "glyph":
-            if _HAN.fullmatch(str(it["l2"])):
-                taught["kanji"].add(str(it["l2"]))
-            return
-        super().learn(it, taught)
-        pairs = [(it.get("l2"), it.get("l2_k")), (it.get("ex"), it.get("ex_k"))]
-        pairs += [(ln.get("l2"), ln.get("l2_k")) for ln in it.get("lines") or []]
-        for kana, kanji in pairs:
-            if kana and kanji and len(str(kana).split()) == len(str(kanji).split()):
-                for a, b in zip(str(kana).split(), str(kanji).split()):
-                    if a != b:
-                        taught["spell"][_bare(a)] = _bare(b)
 
     def rom_problems(self, ln):
         """As tests/test_content_checks.py ``_ja_romaji``: the kana letter for letter, は へ を as said."""
@@ -397,55 +251,7 @@ def _say_reads(say: str, kana: str) -> str:
     return f"say {say!r} does not read as the line {want!r} (check by hand; list it in SAY_OK when right)"
 
 
-class Ko(Lang):
-    """Korean: a word is a spaced piece with its particles and endings; it counts as the dictionary form
-    ``ko.lookup`` finds (and the other readings it offers), a Sino-Korean number as a number."""
-    code, needs_rom = "ko", True
-
-    def words(self, text, names=()):
-        out = []
-        for w in _bare(text).split():
-            if any(w.startswith(n) for n in names):
-                continue
-            out.append(w)
-        return out
-
-    @lru_cache(maxsize=None)                                    # noqa: B019
-    def keys(self, word):
-        from sect_academy.lexicon import ko
-        out = {word}
-        r = ko.lookup(word)
-        if r.get("found"):
-            out.add(r.get("lemma") or word)
-        return frozenset(out)
-
-    @lru_cache(maxsize=None)                                    # noqa: B019
-    def _also(self, word):
-        from sect_academy.lexicon import ko
-        r = ko.lookup(word)
-        return frozenset(a["lemma"] for a in r.get("also") or [] if a.get("lemma"))
-
-    # A compound written as one word whose parts the course teaches, checked by hand: 지하철 + 역.
-    PARTS_OK = {"지하철역": ("지하철", "역")}
-
-    @lru_cache(maxsize=None)                                    # noqa: B019
-    def _stems(self, word):
-        """The word with a particle taken off (민수가 -> 민수), for nouns the dictionary does not list."""
-        from sect_academy.lexicon import ko
-        return frozenset(c[0] for c in ko.candidates(word) if c[1] in ("particle", "exact") and len(c[0]) > 1)
-
-    def known(self, word, taught):
-        from sect_academy.lexicon import ko
-        if (self.keys(word) | self._also(word)) & taught["keys"]:
-            return True
-        for stem in self._stems(word):
-            if stem in taught["keys"] or ko.sino_number(stem) is not None:
-                return True
-            parts = self.PARTS_OK.get(stem)
-            if parts and all(self.known(x, taught) for x in parts):
-                return True
-        return False
-
+class Ko(listening.Ko):
     def extra(self, where, unit, item, taught):
         return [f"{where} line {i}: digits or Latin letters in the line" for i, ln in enumerate(item["lines"])
                 if re.search(r"[0-9０-９A-Za-z]", str(ln["l2"]))]
@@ -458,81 +264,10 @@ class Ko(Lang):
         return [f"romanisation differs from the sound rules: {ln.get('rom')!r}, expected {want!r}"]
 
 
-class Romance(Lang):
-    """Spanish and French: words by the reader's segmenter; a word counts as itself and the dictionary forms
-    ``lookup`` gives (quiero -> querer, l'addition -> addition, du -> de). Names are left out: the speakers'
-    labels and any word capitalised in mid-sentence (neither language capitalises anything else).
-    Counting an inflected form through its verb would let in a tense the course has not reached, so ``extra``
-    refuses a verb form none of whose readings is in a tense seen by then (unless that very form was shown),
-    and anything a voice may misread: digits, symbols, abbreviations."""
-    _STARTS = ".?!…¿¡:—–«»\"“”("
+class Romance(listening.Romance):
+    """Refuses a verb form none of whose readings is in a tense seen by then (unless that very form was
+    shown), and anything a voice may misread: digits, symbols, abbreviations."""
     _TRAPS = re.compile(r"[0-9€$%&/+=@#*]|\b(?:Sr|Sra|Srta|Dr|Dra|Ud|Uds|M|Mme|Mlle|etc|pág|tel|nº|n°)\.|\b(?:h|km|kg)\b")
-
-    def __init__(self, code: str):
-        self.code = code
-
-    @property
-    def _mod(self):
-        from sect_academy import lexicon
-        return lexicon.get(self.code)
-
-    def words(self, text, names=()):
-        skip = {t["k"] for n in names for t in self._mod.segment(str(n)) if t["k"]}
-        out, start = [], True
-        for t in self._mod.segment(str(text)):
-            if not t["k"]:
-                start = start or any(c in self._STARTS for c in t["t"])
-                continue
-            name = t["k"] in skip or (not start and t["t"][:1].isupper())
-            start = False
-            if not name:
-                out.append(t["k"])
-        return out
-
-    @lru_cache(maxsize=None)                                    # noqa: B019
-    def _look(self, word):
-        r = self._mod.lookup(word, {})
-        keys = {word}
-        if r.get("found"):
-            keys |= {str(x["lemma"]).lower() for x in [r, *(r.get("also") or [])] if x.get("lemma")}
-        return frozenset(keys), self._tenses(str(r.get("gram") or ""))
-
-    @staticmethod
-    def _tenses(gram: str) -> tuple[str, ...]:
-        """The tenses a form may be, first reading first: 'ser / ir, preterite, 1st person singular (yo)'."""
-        out = []
-        for reading in gram.split(" · "):
-            if "=" in reading.split(",")[0]:                    # an elision note, not a verb form
-                continue
-            for n, part in enumerate(reading.split(" + ")[0].split(";")):
-                f = [x.strip() for x in part.split(",")]
-                t = f[1] if n == 0 and len(f) > 1 else f[0] if n else ""
-                if t and t not in out:
-                    out.append(t)
-        return tuple(out)
-
-    def keys(self, word):
-        return self._look(word)[0]
-
-    @staticmethod
-    def _parts(word: str) -> list[str]:
-        """excuse-moi, trente-cinq: a hyphenated word is also the words it is made of."""
-        return [x for x in word.split("-") if x] if "-" in word else []
-
-    def known(self, word, taught):
-        if self.keys(word) & taught["keys"]:
-            return True
-        parts = self._parts(word)
-        return bool(parts) and all(self.keys(x) & taught["keys"] for x in parts)
-
-    def learn(self, it, taught):
-        for t in _item_texts(it):
-            for w in [x for w in self.words(t) for x in (w, *self._parts(w))]:
-                keys, tenses = self._look(w)
-                taught["keys"] |= keys
-                taught["keys"].add("=" + w)                     # this very form was shown
-                if tenses:
-                    taught["keys"].add("#" + tenses[0])         # a tense met (its first reading)
 
     def extra(self, where, unit, item, taught):
         out = []
@@ -549,7 +284,7 @@ class Romance(Lang):
         return out
 
 
-LANGS: dict[str, Lang] = {"zh": Zh(), "ja": Ja(), "ko": Ko(), "es": Romance("es"), "fr": Romance("fr")}
+LANGS: dict[str, listening.Lang] = {"zh": Zh(), "ja": Ja(), "ko": Ko(), "es": Romance("es"), "fr": Romance("fr")}
 
 # Lines whose ``say`` the dictionary reads another way than the kana line, each checked by hand: (say, kana line).
 SAY_OK: set[tuple[str, str]] = set()
@@ -557,28 +292,9 @@ SAY_OK: set[tuple[str, str]] = set()
 ROM_OK: set[tuple[str, str]] = set()
 
 
-@lru_cache(maxsize=None)
-def taught_by(track_id: str, lang: str) -> dict[str, dict]:
-    """{course unit id: what has been taught by the end of it} over the track's stages in order."""
-    h = LANGS[lang]
-    now = {"keys": set(), "chars": set(), "kanji": set(), "spell": {}}
-    out = {}
-    for p in stages(track_id):
-        for u in p["units"]:
-            for it in u["items"]:
-                h.learn(it, now)
-            out[u["id"]] = {"keys": set(now["keys"]), "chars": set(now["chars"]), "kanji": set(now["kanji"]),
-                            "spell": dict(now["spell"]), "level": p.get("level")}
-    return out
-
-
 # ---------------------------------------------------------------------------
-# one draft file
+# one pack file
 # ---------------------------------------------------------------------------
-def _names(item: dict) -> tuple[str, ...]:
-    return tuple(sorted({str(ln.get("name", "")) for ln in item.get("lines") or [] if ln.get("name")}, key=len, reverse=True))
-
-
 def _question(where: str, q: dict, n_lines: int) -> list[str]:
     out = []
     for k in ("stage", "kind", "q", "lines", "why"):
@@ -610,6 +326,178 @@ def _question(where: str, q: dict, n_lines: int) -> list[str]:
     return out
 
 
+def listening_files(wanted=()) -> list[Path]:
+    """The listening packs (``<language>_listen.yaml``), all or the languages named."""
+    return sorted(p for p in PACKS.glob("*_listen.yaml") if not wanted or p.stem.removesuffix("_listen") in wanted)
+
+
+# ---------------------------------------------------------------------------
+# what the learner reads before the first listen must not answer the questions
+# ---------------------------------------------------------------------------
+_STOP = set("""a an the of to in on at for with and or but is are was were be been it its this that these those he she they them his her
+their there here what who whom where when why how which do does did not no yes than then so as by from about into out up down over
+one two some any all each other another more most very just only also too can will would should could may might must have has had
+having get gets got going go goes come comes something someone thing things people person man woman two both first new same
+does doing done being i you we me my your our us if while because after before again still now ask asks asking tell tells say says
+said talk talks talking speak speaks speaking want wants wanted need needs like likes make makes take takes give gives""".split())
+
+
+def _stem(w: str) -> str:
+    w = w.lower()
+    for suf, cut in (("ies", 3), ("ing", 3), ("ed", 2), ("es", 2), ("s", 1)):
+        if w.endswith(suf) and len(w) - cut >= 3:
+            return w[:-cut] + ("y" if suf == "ies" else "")
+    return w
+
+
+def _content(text: str) -> list[str]:
+    """The content words of an English phrase, lightly stemmed."""
+    return [_stem(w) for w in re.findall(r"[A-Za-z][A-Za-z'’]*", str(text)) if w.lower() not in _STOP and len(w) > 2]
+
+
+@lru_cache(maxsize=None)
+def _glosses(track: str) -> dict[str, set[str]]:
+    """{a word or phrase of the course: the content words of its English meaning}, for the prediction's words."""
+    out: dict[str, set[str]] = {}
+    t = packs.tracks()[track]
+    for pid in [*t["stages"], *t["addons"]]:
+        for u in (packs.get(pid) or {}).get("units", []):
+            for it in u["items"]:
+                if it.get("l2") and it.get("l1") and it["type"] in ("vocab", "phrase", "pin", "glyph"):
+                    main = re.sub(r"\([^)]*\)", " ", str(it["l1"]))          # the meaning, not the note in brackets
+                    out.setdefault(_bare(str(it["l2"])).lower(), set()).update(_content(main))
+    return out
+
+
+# Giveaways looked at by hand and kept: (item id, the word). A scene has to say something.
+GIVEAWAY_OK: set[tuple[str, str]] = set()
+
+
+def giveaways(item: dict, track: str) -> list[str]:
+    """The title and the scene are on the page before the first listen. They may not contain the answer to a
+    gist question (every content word of the keyed answer, or two thirds of a longer one), nor the English of
+    a word the prediction asks about (that would say which words are coming)."""
+    shown = set(_content(f"{item.get('title', '')} {item.get('scene', '')}"))
+    out = []
+    iid = str(item.get("id"))
+    english = " ".join([str(item.get("scene", ""))] + [str(ln.get("l1", "")) for ln in item.get("lines") or []])
+    people = {_stem(w) for w in _caps(english)[0]}                 # names: who is there is not what happens
+    for q in item.get("questions") or []:
+        if q.get("stage") != "gist" or q.get("kind") != "choose":
+            continue
+        words = [w for w in dict.fromkeys(_content(q.get("answer", ""))) if w not in people]
+        hit = [w for w in words if w in shown]
+        if words and len(hit) >= max(1, -(-2 * len(words) // 3)) and (iid, " ".join(hit)) not in GIVEAWAY_OK:
+            others = [o for o in q.get("options") or [] if o != q.get("answer")]
+            # the same words in a wrong option too do not give the answer away (they are the topic, not the key)
+            if not any(all(w in _content(o) for w in hit) for o in others):
+                out.append(f"the title or scene gives away the gist answer {q.get('answer')!r} ({', '.join(hit)})")
+    pred = item.get("predict") or {}
+    gloss = _glosses(track)
+    for o in pred.get("options") or []:
+        hit = sorted(gloss.get(_bare(str(o)).lower(), set()) & shown)
+        raw = _bare(str(o)).lower()
+        if raw and raw in f"{item.get('title', '')} {item.get('scene', '')}".lower():
+            hit.append(raw)
+        if hit and (iid, str(o)) not in GIVEAWAY_OK:
+            out.append(f"the title or scene holds the prediction word {o} ({', '.join(hit)})")
+    return out
+
+
+# ---------------------------------------------------------------------------
+# a name in a question must be one the listener can attach to a voice
+# ---------------------------------------------------------------------------
+_NOT_NAMES = set("""I I'm I'll I've Mr Mrs Ms Miss Dr Sir Madam Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February
+March April May June July August September October November December True False Not""".split())
+_TITLES = {"señor", "señora", "señorita", "don", "doña", "monsieur", "madame", "mademoiselle", "docteur", "doctor", "doctora",
+           "profesor", "profesora", "el", "la"}
+# Names looked at by hand and kept: (item id, the name).
+NAME_OK: set[tuple[str, str]] = set()
+
+
+def _fold(s: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", str(s).lower()) if unicodedata.category(c) != "Mn")
+
+
+def _caps(text: str) -> tuple[set[str], set[str]]:
+    """(capitalised words in mid-sentence, capitalised words that open a sentence)."""
+    mid, first = set(), set()
+    for sent in re.split(r"(?<=[.?!:])\s+|\n", str(text)):
+        for i, m in enumerate(re.finditer(r"[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’\-]*", sent)):
+            w = m.group(0).replace("’s", "").replace("'s", "")
+            if w[:1].isupper() and w not in _NOT_NAMES:
+                (first if i == 0 else mid).add(w)
+    return mid, first
+
+
+_TITLE_EN = r"(?:Mr|Mrs|Ms|Miss|Dr|Mister|Madam|Madame|Monsieur|Señor|Señora|Teacher|Doctor|Professor)\.?"
+
+
+def _speaker_forms(item: dict, lang: str) -> set[str]:
+    """The speakers' names as an English question would write them (folded): the name itself in Spanish and
+    French, its romanisation in Chinese, Japanese and Korean."""
+    out: set[str] = set()
+    for n in _names(item):
+        if lang == "zh":
+            from sect_academy.lexicon import zh
+            n = " ".join(zh.romanise(t["t"]) or t["t"] for t in zh.segment(n) if t["k"])
+        elif lang == "ja":
+            from sect_academy.lexicon import ja_rules
+            n = ja_rules.romaji(n, macrons=False)
+        elif lang == "ko":
+            from sect_academy.lexicon import ko
+            n = ko.romanise(n)
+        out |= {_fold(w) for w in re.findall(r"[^\W\d_]+", n) if _fold(w) not in _TITLES and len(w) > 1}
+    return out - {"laoshi", "yisheng", "xiansheng", "jingli", "daifu", "san", "ssi"}
+
+
+def name_problems(item: dict, lang: str) -> list[str]:
+    """A person's name used in a question (its text, its keyed answer, the steps of an order question) must be
+    spoken in a line or shown in the scene: the listener has only voices and the scene to tell who is who.
+    A name is: a speaker's name, a word after a title (Mr Gil) or a possessive (Ana's). In Spanish and
+    French it must be in a line's own words; in Chinese, Japanese and Korean, where the question writes it
+    in English, it is matched through the line's romanisation or its translation."""
+    lines = item.get("lines") or []
+    script = lang in ("zh", "ja", "ko")
+    scene = _fold(item.get("scene", ""))
+    l1 = [_fold(ln.get("l1", "")) for ln in lines]
+    l2 = [_fold(ln.get("l2", "")) for ln in lines]
+    rom = [_fold(ln.get("rom", "")).replace(" ", "").replace("-", "") for ln in lines]
+    speakers = _speaker_forms(item, lang)
+    out = []
+    seen: set[str] = set()
+    for q in item.get("questions") or []:
+        parts = [str(q.get("q", ""))] + ([str(q.get("answer", ""))] if q.get("kind") == "choose" else []) + [str(x) for x in q.get("items") or []]
+        for text in parts:
+            cands = set(re.findall(rf"\b{_TITLE_EN}\s+([A-ZÀ-Ý][\w\-]+)", text))
+            cands |= set(re.findall(r"\b([A-ZÀ-Ý][\w\-]+)(?:'s|’s)", text))
+            cands |= {w for w in re.findall(r"[A-ZÀ-Ý][\w\-]+", text) if _fold(w) in speakers}
+            for w in sorted(cands - _NOT_NAMES):
+                f = _fold(w)
+                if w in seen or w.isupper() or (str(item.get("id")), w) in NAME_OK:
+                    continue
+                seen.add(w)
+                if re.search(rf"\b{re.escape(f)}\b", scene):
+                    continue
+                if script:
+                    ok = any(f in b or re.search(rf"\b{re.escape(f)}\b", a) for a, b in zip(l1, rom))
+                else:
+                    ok = any(re.search(rf"\b{re.escape(f)}\b", b) for b in l2)
+                if not ok:
+                    out.append(f"the name {w} is used in a question but is not spoken in a line or shown in the scene")
+    return out
+
+
+def _about(question: str, word: str, h) -> bool:
+    """Is a "What do you think X means?" question about this unknown word? It must name the word: as it is
+    said in the line, or its dictionary form."""
+    q = _fold(question)
+    forms = {word, *(h.keys(word) if h else ())}
+    if h and h.code == "ko":
+        forms |= set(h._stems(word))
+    return any(len(f) > 0 and not f.startswith(("#", "=")) and _fold(f) in q for f in forms)
+
+
 def check_file(path: Path, verbose: bool = False) -> tuple[list[str], list[dict]]:
     """(problems, one row per conversation: id, level, words, coverage, unknown)."""
     doc = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -617,7 +505,7 @@ def check_file(path: Path, verbose: bool = False) -> tuple[list[str], list[dict]
     rows: list[dict] = []
     lang = str(doc.get("lang", ""))[:2]
     h = LANGS.get(lang)
-    for k in ("pack", "title", "track", "addon", "lang", "units"):
+    for k in ("id", "title", "track", "addon", "lang", "units"):
         if not doc.get(k):
             bad.append(f"{path.name}: no {k}")
     if doc.get("addon") != "listen":
@@ -634,7 +522,7 @@ def check_file(path: Path, verbose: bool = False) -> tuple[list[str], list[dict]
     last_after = -1
     for unit in doc.get("units") or []:
         uid = str(unit.get("id"))
-        for k in ("id", "title", "after", "level", "note", "items"):
+        for k in ("id", "title", "goal", "after", "level", "notes", "items"):
             if not unit.get(k):
                 bad.append(f"{uid}: no {k}")
         if uid in seen:
@@ -688,6 +576,8 @@ def check_file(path: Path, verbose: bool = False) -> tuple[list[str], list[dict]
                 for n in who.values():
                     if n and str(n).lower() not in text.lower():
                         bad.append(f"{iid}: the name {n} is never said")
+            bad += [f"{iid}: {p}" for p in name_problems(item, lang)]
+            bad += [f"{iid}: {p}" for p in giveaways(item, track)]
             qs = item.get("questions") or []
             if not 6 <= len(qs) <= 8:
                 bad.append(f"{iid}: {len(qs)} questions, 6-8 wanted")
@@ -727,8 +617,12 @@ def check_file(path: Path, verbose: bool = False) -> tuple[list[str], list[dict]
                 bad.append(f"{iid}: coverage {cover:.1%} is under {FLOOR[level]:.0%} at {level}; unknown: {', '.join(kinds)}")
             if len(kinds) > 1:
                 bad.append(f"{iid}: {len(kinds)} unknown words ({', '.join(kinds)}), at most one")
-            elif len(kinds) == 1 and not any(str(q.get("q", "")).startswith("What do you think") for q in qs):
-                bad.append(f"{iid}: the unknown word {kinds[0]} needs a 'What do you think ... means?' question")
+            elif len(kinds) == 1:
+                asks = [str(q.get("q", "")) for q in qs if str(q.get("q", "")).startswith("What do you think")]
+                if not asks:
+                    bad.append(f"{iid}: the unknown word {kinds[0]} needs a 'What do you think ... means?' question")
+                elif not any(_about(a, kinds[0], h) for a in asks):
+                    bad.append(f"{iid}: the 'What do you think ... means?' question is not about the unknown word {kinds[0]}")
             for p in h.extra(iid, unit, item, known):
                 ln_i = re.search(r"line (\d+)", p)
                 ln = lines[int(ln_i.group(1))] if ln_i else {}
@@ -770,9 +664,9 @@ def main(argv: list[str]) -> int:
         return 0
     verbose = "-v" in argv
     wanted = [a for a in argv if not a.startswith("-")]
-    files = sorted(p for p in DRAFTS.glob("*.yaml") if not wanted or p.stem in wanted)
+    files = listening_files(wanted)
     if not files:
-        print(f"no draft files in {DRAFTS}")
+        print(f"no listening packs in {PACKS}")
         return 1
     failed = 0
     for path in files:
@@ -786,7 +680,7 @@ def main(argv: list[str]) -> int:
                 print(f"  {r['id']} ({r['words']} words, {r['cover']:.1%}): unknown {', '.join(r['unknown'])}")
         for b in bad:
             print("  PROBLEM", b)
-    print("all drafts pass" if not failed else f"{failed} problem(s)")
+    print("all conversations pass" if not failed else f"{failed} problem(s)")
     return 1 if failed else 0
 
 

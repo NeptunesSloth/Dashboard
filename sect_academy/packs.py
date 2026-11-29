@@ -26,6 +26,18 @@ Item types:
                     Each pin is expanded at load time into its own scheduled item, type ``pin``,
                     id ``<item id>-<pin id>``. A unit holding a picture whose painting
                     (static/art/pic_<picture>.webp) is missing is held back as "coming soon".
+    listening       {id, type, title, scene, predict?, lines, questions}: a conversation that is heard before
+                    it is read; only in a track's ``addon: listen`` pack, whose units carry ``after`` and
+                    ``level`` (A1, A2) and hold three conversations each.
+                    predict   {q, options [6], options_rom? (zh/ja/ko), heard [some of the options]}
+                    lines     4-12 of {who (A|B|C), name, l2, l1, rom (zh/ja/ko), l2_k?, say?}; ``say`` is what
+                              the voice is given when it would misread ``l2`` (Japanese kana: the kanji spelling)
+                    questions 6-8 of {stage (gist|detail), kind, q, lines [indexes], why} with
+                              kind choose: options [3-4], answer;  tfn: answer (true|false|not said);
+                              order: items [3-5, in the correct order]
+                    The known-word rule (98% of the running words taught by ``after`` at A1, 95% at A2) is
+                    checked by ``python -m sect_academy.packs`` with the lexicon (listening.py); the full
+                    content check is ``python scripts/check_listening.py``.
 
 A course can be split over several files: a *part* file holds only
 ``part_of: <pack id>`` and ``units: [...]``; its units are appended to that pack
@@ -51,7 +63,7 @@ import yaml
 
 PACK_DIR = Path(__file__).parent / "packs"
 KINDS = ("language", "cert")
-ITEM_TYPES = ("vocab", "phrase", "cloze", "dialogue", "glyph", "concept", "mcq", "multi", "order", "picture")
+ITEM_TYPES = ("vocab", "phrase", "cloze", "dialogue", "glyph", "concept", "mcq", "multi", "order", "picture", "listening")
 CERT_TYPES = ("concept", "mcq", "multi", "order")
 _ID = re.compile(r"^[a-z0-9][a-z0-9_.\-]{1,63}$")
 _Loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)      # the C loader is ~10x faster when present
@@ -282,8 +294,91 @@ def _validate_kanji_spelling(where: str, kana, kanji, lang: str, err) -> None:
         err(f"{where}: a word of the kanji spelling differs from the kana without being written in kanji")
 
 
+_TFN = ("true", "false", "not said")
+
+
+def _validate_listening(it: dict, iid: str, kind, lang: str, addon: str, err) -> None:
+    """A ``listening`` item: the conversation, its optional prediction and its questions."""
+    if kind != "language" or addon != "listen":
+        err(f"item {iid}: listening items belong in a track's listening add-on (addon: listen)")
+        return
+    extra = set(it) - {"id", "type", "title", "scene", "predict", "lines", "questions"}
+    if extra:
+        err(f"item {iid}: a listening item has only id, type, title, scene, predict, lines and questions (found {sorted(extra)})")
+    if not _s(it.get("title")) or not _s(it.get("scene")):
+        err(f"item {iid}: needs title and scene")
+    lines = it.get("lines")
+    if not isinstance(lines, list) or not 4 <= len(lines) <= 12 or not all(isinstance(ln, dict) for ln in lines):
+        err(f"item {iid}: needs 4-12 lines")
+        return
+    who: dict = {}
+    script = False
+    for n, ln in enumerate(lines):
+        if ln.get("who") not in ("A", "B", "C") or not all(_s(ln.get(k)) for k in ("name", "l2", "l1")):
+            err(f"item {iid}: line {n}: needs who (A, B or C), name, l2 and l1")
+            continue
+        if set(ln) - {"who", "name", "l2", "l1", "rom", "l2_k", "say"}:
+            err(f"item {iid}: line {n}: unknown keys {sorted(set(ln) - {'who', 'name', 'l2', 'l1', 'rom', 'l2_k', 'say'})}")
+        if who.setdefault(ln["who"], ln["name"]) != ln["name"]:
+            err(f"item {iid}: line {n}: speaker {ln['who']} has two names")
+        script = script or _script(ln["l2"])
+        if _script(ln["l2"]) and not _s(ln.get("rom")):
+            err(f"item {iid}: line {n}: rom is required when l2 is written in Chinese, Japanese or Korean script")
+        for key in ("rom", "say"):
+            if key in ln and not _s(ln.get(key)):
+                err(f"item {iid}: line {n}: {key} must be a non-empty string")
+        if "l2_k" in ln:
+            _validate_kanji_spelling(f"item {iid}: line {n}: l2_k", ln.get("l2"), ln.get("l2_k"), lang, err)
+    if not 2 <= len(who) <= 3:
+        err(f"item {iid}: a conversation has two or three speakers")
+    qs = it.get("questions")
+    if not isinstance(qs, list) or not 6 <= len(qs) <= 8 or not all(isinstance(q, dict) for q in qs):
+        err(f"item {iid}: needs 6-8 questions")
+        return
+    if sum(q.get("stage") == "gist" for q in qs) < 2 or sum(q.get("stage") == "detail" for q in qs) < 3:
+        err(f"item {iid}: needs at least 2 gist and 3 detail questions")
+    if len({_s(q.get("q")) for q in qs}) != len(qs):
+        err(f"item {iid}: a question is asked twice")
+    for n, q in enumerate(qs):
+        where = f"item {iid}: question {n}"
+        if q.get("stage") not in ("gist", "detail") or not _s(q.get("q")) or not _s(q.get("why")):
+            err(f"{where}: needs stage (gist or detail), q and why")
+        idx = q.get("lines")
+        if not isinstance(idx, list) or not idx or any(not isinstance(i, int) or isinstance(i, bool) or not 0 <= i < len(lines) for i in idx):
+            err(f"{where}: lines must list the indexes of the lines that answer it")
+        k = q.get("kind")
+        if k == "choose":
+            opts = q.get("options")
+            if not isinstance(opts, list) or not 3 <= len(opts) <= 4 or not all(_s(o) for o in opts) \
+                    or len({_s(o) for o in opts}) != len(opts):
+                err(f"{where}: choose needs 3-4 different options")
+            elif _s(q.get("answer")) not in [_s(o) for o in opts]:
+                err(f"{where}: the answer is not one of the options")
+        elif k == "tfn":
+            if q.get("answer") not in _TFN or "options" in q:
+                err(f"{where}: a tfn question has answer true, false or not said, and no options")
+        elif k == "order":
+            steps = q.get("items")
+            if not isinstance(steps, list) or not 3 <= len(steps) <= 5 or not all(_s(x) for x in steps) \
+                    or len({_s(x) for x in steps}) != len(steps):
+                err(f"{where}: order needs 3-5 different items, in the correct order")
+        else:
+            err(f"{where}: kind is choose, tfn or order")
+    pred = it.get("predict")
+    if pred is not None:
+        opts = pred.get("options") if isinstance(pred, dict) else None
+        heard = pred.get("heard") if isinstance(pred, dict) else None
+        if not isinstance(opts, list) or len(opts) != 6 or len({_s(o) for o in opts}) != 6 or not _s(pred.get("q")):
+            err(f"item {iid}: predict needs q and 6 different options")
+        elif not isinstance(heard, list) or not heard or not set(heard) < set(opts):
+            err(f"item {iid}: predict heard is some (not all) of the options")
+        elif script and (not isinstance(pred.get("options_rom"), list) or len(pred["options_rom"]) != 6
+                         or not all(_s(o) for o in pred["options_rom"])):
+            err(f"item {iid}: predict needs options_rom, one per option")
+
+
 def _validate_units(units, kind, domains: set[str], err, seen_units: set[str], seen_items: set[str],
-                    lang: str = "", addon: bool = False) -> None:
+                    lang: str = "", addon: str = "") -> None:
     if not isinstance(units, list) or not units:
         err("no units")
         return
@@ -302,9 +397,14 @@ def _validate_units(units, kind, domains: set[str], err, seen_units: set[str], s
             err(f"unit {uid}: after is the id of a course unit, and belongs to the units of a track add-on")
         if kind == "cert" and str(u.get("domain", "")) not in domains:
             err(f"unit {uid}: domain {u.get('domain')!r} not in exam.domains")
+        if addon == "listen" and (not isinstance(u.get("after"), str) or u.get("level") not in LEVELS):
+            err(f"unit {uid}: a listening unit needs after (a course unit) and level (A1, A2, ...)")
+        elif "level" in u and addon != "listen":
+            err(f"unit {uid}: level belongs to the units of a listening add-on")
         items = u.get("items")
-        if not isinstance(items, list) or sum(len(item_ids(it)) for it in items) < 4:
-            err(f"unit {uid}: needs at least 4 items")
+        least = 3 if addon == "listen" else 4
+        if not isinstance(items, list) or sum(len(item_ids(it)) for it in items) < least:
+            err(f"unit {uid}: needs at least {least} items")
             continue
         for it in items:
             if not isinstance(it, dict):
@@ -323,6 +423,11 @@ def _validate_units(units, kind, domains: set[str], err, seen_units: set[str], s
             if t == "picture":
                 _validate_picture_item(it, iid, kind, err, seen_items)
                 continue
+            if t == "listening":
+                _validate_listening(it, iid, kind, lang, addon, err)
+                continue
+            if addon == "listen":
+                err(f"item {iid}: a listening add-on holds listening items only")
             if kind == "language" and t in CERT_TYPES:
                 err(f"item {iid}: {t} items belong in cert packs")
             if kind == "cert" and t not in CERT_TYPES:
@@ -523,7 +628,7 @@ def validate_pack(pack, source: str = "", base: dict | None = None) -> list[str]
         seen_units = {u["id"] for u in base.get("units", [])}
         seen_items = {iid for u in base.get("units", []) for it in u["items"] for iid in item_ids(it)}
         _validate_units(pack.get("units"), base.get("kind"), domains, err, seen_units, seen_items, _s(base.get("lang")),
-                        bool(base.get("track") and base.get("addon")))
+                        _s(base.get("addon")) if base.get("track") else "")
         return errs
     pid = _s(pack.get("id"))
     if not _ID.match(pid):
@@ -567,7 +672,7 @@ def validate_pack(pack, source: str = "", base: dict | None = None) -> list[str]
             if doms and abs(total - 100) > 0.5:
                 err(f"exam domain weights sum to {total}, not 100")
     _validate_units(pack.get("units"), kind, domains, err, set(), set(), _s(pack.get("lang")),
-                    bool(pack.get("track") and pack.get("addon")))
+                    _s(pack.get("addon")) if pack.get("track") else "")
     return errs
 
 
@@ -740,6 +845,17 @@ def main(argv: list[str]) -> int:
         for t in found.values():
             print(f"ok   track {t['id']}: {' > '.join(t['levels']) or 'no stages'}"
                   + (f" + add-ons {', '.join(t['addons'])}" if t["addons"] else ""))
+        if not bad and any(p.get("addon") == "listen" for p in bases.values()):
+            # The known-word rule of the listening conversations needs the dictionaries, so it runs last
+            # and only on files that are otherwise sound.
+            from . import listening
+            cov = listening.coverage_problems()
+            for e in cov:
+                print("FAIL", e)
+            bad += bool(cov)
+            if not cov:
+                n = sum(1 for p in load_all().values() if p.get("addon") == "listen" for u in p["units"] for _ in u["items"])
+                print(f"ok   listening: {n} conversations keep the known-word rule (98% at A1, 95% at A2)")
     return 1 if bad else 0
 
 
