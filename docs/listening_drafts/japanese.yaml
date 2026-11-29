@@ -16,7 +16,7 @@ units:
       - id: ja-ls-01-a
         type: listening
         title: "At a welcome party"
-        scene: "Two people meet for the first time at a party."
+        scene: "Two people get talking at a party."
         predict:
           q: "Which of these words do you expect to hear?"
           options: ["がくせい", "せんせい", "かいしゃいん", "いしゃ", "ともだち", "かばん"]
@@ -58,7 +58,7 @@ units:
           - {stage: detail, kind: tfn, q: "Yamada has been to America.", answer: "not said", lines: [0], why: "America is only where Smith comes from."}
       - id: ja-ls-01-c
         type: listening
-        title: "Whose dictionary?"
+        title: "After the lesson"
         scene: "Two classmates who have hardly spoken are tidying up after a lesson."
         lines:
           - {who: A, name: "ブラウン", l2: "たなかさん、 これ は たなかさん の じしょ です か。", rom: "Tanaka-san, kore wa Tanaka-san no jisho desu ka.", say: "田中さん、これは田中さんの辞書ですか。", l1: "Mr. Tanaka, is this your dictionary?"}
@@ -85,7 +85,7 @@ units:
     items:
       - id: ja-ls-02-a
         type: listening
-        title: "Apples"
+        title: "At the fruit shop"
         scene: "A regular customer comes into a small fruit shop."
         predict:
           q: "Which of these words do you expect to hear?"
@@ -100,7 +100,7 @@ units:
           - {who: A, name: "やまだ", l2: "バナナ は いっぽん ごじゅう えん です。", l2_k: "バナナ は 一本 五十 円 です。", rom: "Banana wa ippon gojuu en desu.", say: "バナナは一本五十円です。", l1: "Bananas are fifty yen each."}
           - {who: B, name: "スミス", l2: "じゃ、 バナナ も にほん ください。", l2_k: "じゃ、 バナナ も 二本 ください。", rom: "Ja, banana mo nihon kudasai.", say: "じゃ、バナナも二本ください。", l1: "Then two bananas as well, please."}
         questions:
-          - {stage: gist, kind: choose, q: "Where is Smith?", options: ["In a café", "At a station", "In a shop", "At a bank"], answer: "In a shop", lines: [0, 1], why: "いらっしゃいませ greets a customer, and Smith asks いくら です か."}
+          - {stage: gist, kind: choose, q: "What does Smith ask about each thing before he buys it?", options: ["Where it is from", "Whether it is fresh", "The price", "How many there are"], answer: "The price", lines: [1, 3], why: "この りんご は いくら です か, then バナナ は いくら です か."}
           - {stage: gist, kind: choose, q: "What does Smith buy in the end?", options: ["Only apples", "Only bananas", "Nothing", "Apples and bananas"], answer: "Apples and bananas", lines: [3, 5], why: "りんご を みっつ ください, then バナナ も にほん ください."}
           - {stage: detail, kind: choose, q: "How much is one apple?", options: ["50 yen", "100 yen", "300 yen"], answer: "100 yen", lines: [2], why: "ひとつ ひゃく えん."}
           - {stage: detail, kind: choose, q: "How many apples does Smith ask for?", options: ["Two", "One", "Three"], answer: "Three", lines: [3], why: "みっつ."}
@@ -110,8 +110,8 @@ units:
           - {stage: detail, kind: tfn, q: "Smith pays by card.", answer: "not said", lines: [5], why: "Paying is never mentioned."}
       - id: ja-ls-02-b
         type: listening
-        title: "Coffee and cake"
-        scene: "Lee goes into a café where a classmate works behind the counter."
+        title: "Behind the counter"
+        scene: "Lee walks in and finds a classmate, Tanaka, working behind the counter."
         lines:
           - {who: A, name: "たなか", l2: "いらっしゃいませ。 リーさん、 こんにちは。", rom: "Irasshaimase. Rii-san, konnichiwa.", say: "いらっしゃいませ。リーさん、こんにちは。", l1: "Welcome. Hello, Ms. Lee."}
           - {who: B, name: "リー", l2: "こんにちは、 たなかさん。 コーヒー を ひとつ ください。", l2_k: "こんにちは、 たなかさん。 コーヒー を 一つ ください。", rom: "Konnichiwa, Tanaka-san. Koohii o hitotsu kudasai.", say: "こんにちは、田中さん。コーヒーを一つください。", l1: "Hello, Mr. Tanaka. One coffee, please."}
@@ -157,7 +157,7 @@ units:
     items:
       - id: ja-ls-03-a
         type: listening
-        title: "Away this week"
+        title: "Tomorrow"
         scene: "Two colleagues talk at the office."
         predict:
           q: "Which of these words do you expect to hear?"
@@ -181,7 +181,7 @@ units:
           - {stage: detail, kind: tfn, q: "Tanaka is going by bullet train.", answer: "not said", lines: [2], why: "He says where he is going, not how."}
       - id: ja-ls-03-b
         type: listening
-        title: "The weekend"
+        title: "See you on Monday"
         scene: "Two neighbours chat on a Friday."
         lines:
           - {who: A, name: "リー", l2: "やまださん、 しゅうまつ は どこ へ いきます か。", l2_k: "山田さん、 しゅうまつ は どこ へ いきます か。", rom: "Yamada-san, shuumatsu wa doko e ikimasu ka.", say: "山田さん、週末はどこへ行きますか。", l1: "Mr. Yamada, where are you going at the weekend?"}
@@ -200,7 +200,7 @@ units:
           - {stage: detail, kind: tfn, q: "Yamada comes back on Sunday.", answer: "not said", lines: [1, 3], why: "Only the day and time of leaving are given."}
       - id: ja-ls-03-c
         type: listening
-        title: "Before it shuts"
+        title: "What time is it?"
         scene: "Two friends are sitting in a café in the afternoon."
         lines:
           - {who: A, name: "ブラウン", l2: "たなかさん、 いま なんじ です か。", l2_k: "たなかさん、 今 何時 です か。", rom: "Tanaka-san, ima nanji desu ka.", say: "田中さん、今何時ですか。", l1: "Mr. Tanaka, what time is it now?"}
@@ -227,7 +227,7 @@ units:
     items:
       - id: ja-ls-04-a
         type: listening
-        title: "Lunch?"
+        title: "At midday"
         scene: "Two colleagues talk at midday."
         predict:
           q: "Which of these words do you expect to hear?"
@@ -251,7 +251,7 @@ units:
           - {stage: detail, kind: tfn, q: "Smith has eaten at that shop before.", answer: "not said", lines: [4], why: "Smith proposes the shop without saying anything about earlier visits."}
       - id: ja-ls-04-b
         type: listening
-        title: "Last weekend, next weekend"
+        title: "On Monday"
         scene: "Two classmates talk on a Monday."
         lines:
           - {who: A, name: "やまだ", l2: "リーさん、 しゅうまつ は なに を しました か。", l2_k: "リーさん、 しゅうまつ は 何 を しました か。", rom: "Rii-san, shuumatsu wa nani o shimashita ka.", say: "リーさん、週末は何をしましたか。", l1: "Ms. Lee, what did you do at the weekend?"}
@@ -271,8 +271,8 @@ units:
           - {stage: detail, kind: tfn, q: "Yamada plays tennis every week.", answer: "not said", lines: [4], why: "He accepts this one invitation; how often he plays is not mentioned."}
       - id: ja-ls-04-c
         type: listening
-        title: "Mornings"
-        scene: "Two neighbours talk about breakfast."
+        title: "Neighbours"
+        scene: "Two neighbours stop for a chat."
         lines:
           - {who: A, name: "ブラウン", l2: "たなかさん は まいあさ なに を たべます か。", l2_k: "たなかさん は まいあさ 何 を たべます か。", rom: "Tanaka-san wa maiasa nani o tabemasu ka.", say: "田中さんは毎朝何を食べますか。", l1: "What do you eat every morning, Mr. Tanaka?"}
           - {who: B, name: "たなか", l2: "パン を たべます。 それから、 コーヒー を のみます。 ブラウンさん は？", rom: "Pan o tabemasu. Sorekara, koohii o nomimasu. Buraun-san wa?", say: "パンを食べます。それから、コーヒーを飲みます。ブラウンさんは？", l1: "I eat bread. And I drink coffee. And you, Ms. Brown?"}
@@ -298,7 +298,7 @@ units:
     items:
       - id: ja-ls-05-a
         type: listening
-        title: "A convenience store"
+        title: "Near the station"
         scene: "Two colleagues are walking near the station."
         predict:
           q: "Which of these words do you expect to hear?"
@@ -322,7 +322,7 @@ units:
           - {stage: detail, kind: tfn, q: "The store is open now.", answer: "not said", lines: [1], why: "Tanaka says where it is, not whether it is open."}
       - id: ja-ls-05-b
         type: listening
-        title: "The toilet"
+        title: "In a big building"
         scene: "Two people from the same tour group are in a large building."
         lines:
           - {who: A, name: "リー", l2: "やまださん、 すみません。 トイレ は どこ です か。", l2_k: "山田さん、 すみません。 トイレ は どこ です か。", rom: "Yamada-san, sumimasen. Toire wa doko desu ka.", say: "山田さん、すみません。トイレはどこですか。", l1: "Excuse me, Mr. Yamada. Where is the toilet?"}
@@ -341,8 +341,8 @@ units:
           - {stage: detail, kind: tfn, q: "Lee's friend is eating.", answer: "not said", lines: [4], why: "The friend is in the restaurant; what the friend is doing is not said."}
       - id: ja-ls-05-c
         type: listening
-        title: "A quiet house"
-        scene: "Two colleagues talk about where they live."
+        title: "Near here?"
+        scene: "Two colleagues chat after work."
         lines:
           - {who: A, name: "ブラウン", l2: "たなかさん の うち は この ちかく です か。", l2_k: "田中さん の うち は この ちかく です か。", rom: "Tanaka-san no uchi wa kono chikaku desu ka.", say: "田中さんのうちはこの近くですか。", l1: "Is your home near here, Mr. Tanaka?"}
           - {who: B, name: "たなか", l2: "はい。 こうえん の となり に あります。 ちいさい うち です。", l2_k: "はい。 こうえん の となり に あります。 小さい うち です。", rom: "Hai. Kouen no tonari ni arimasu. Chiisai uchi desu.", say: "はい。公園の隣にあります。小さいうちです。", l1: "Yes. It's next to the park. It's a small house."}
@@ -385,11 +385,11 @@ units:
           - {who: B, name: "リー", l2: "ホテル に とまりました か。", rom: "Hoteru ni tomarimashita ka.", say: "ホテルに泊まりましたか。", l1: "Did you stay in a hotel?"}
           - {who: A, name: "すずき", l2: "いいえ、 ともだち の うち に とまりました。 けしき が とても きれい でした。", rom: "Iie, tomodachi no uchi ni tomarimashita. Keshiki ga totemo kirei deshita.", say: "いいえ、友達のうちに泊まりました。景色がとてもきれいでした。", l1: "No, I stayed at a friend's home. The scenery was very beautiful."}
           - {who: B, name: "リー", l2: "わたし も いきたい です。 おみやげ は かいました か。", l2_k: "私 も 行きたい です。 おみやげ は かいました か。", rom: "Watashi mo ikitai desu. Omiyage wa kaimashita ka.", say: "私も行きたいです。お土産は買いましたか。", l1: "I'd like to go too. Did you buy souvenirs?"}
-          - {who: A, name: "すずき", l2: "はい。 これ は リーさん の おみやげ です。 どうぞ。", rom: "Hai. Kore wa Rii-san no omiyage desu. Douzo.", say: "はい。これはリーさんのお土産です。どうぞ。", l1: "Yes. This is a souvenir for you. Here you are."}
+          - {who: A, name: "すずき", l2: "はい。 これ は リーさん へ の おみやげ です。 どうぞ。", rom: "Hai. Kore wa Rii-san e no omiyage desu. Douzo.", say: "はい。これはリーさんへのお土産です。どうぞ。", l1: "Yes. This is a souvenir for you. Here you are."}
           - {who: B, name: "リー", l2: "ありがとう ございます。", rom: "Arigatou gozaimasu.", say: "ありがとうございます。", l1: "Thank you."}
         questions:
-          - {stage: gist, kind: choose, q: "What is Suzuki telling Lee about?", options: ["A trip planned for next week", "A friend who lives abroad", "A trip to Okinawa last week", "A new hotel"], answer: "A trip to Okinawa last week", lines: [2], why: "せんしゅう はじめて いきました."}
-          - {stage: gist, kind: choose, q: "What happens at the end?", options: ["Lee decides to go too", "They book a flight", "Suzuki shows photos", "Suzuki gives Lee a souvenir"], answer: "Suzuki gives Lee a souvenir", lines: [8, 9], why: "これ は リーさん の おみやげ です。 どうぞ."}
+          - {stage: gist, kind: choose, q: "What is Suzuki telling Lee about?", options: ["A trip planned for next week", "A friend who lives abroad", "A trip made last week", "A new hotel"], answer: "A trip made last week", lines: [2], why: "せんしゅう はじめて いきました."}
+          - {stage: gist, kind: choose, q: "What happens at the end?", options: ["Lee decides to go too", "They book a flight", "Suzuki shows photos", "Suzuki gives Lee a souvenir"], answer: "Suzuki gives Lee a souvenir", lines: [8, 9], why: "これ は リーさん へ の おみやげ です。 どうぞ."}
           - {stage: detail, kind: tfn, q: "Lee has been to Okinawa.", answer: "false", lines: [0, 1], why: "Asked いった こと が あります か, Lee answers いいえ、 ありません."}
           - {stage: detail, kind: tfn, q: "It was Suzuki's first time there.", answer: "true", lines: [2], why: "はじめて いきました."}
           - {stage: detail, kind: choose, q: "How did Suzuki get there?", options: ["By ship", "By train", "By plane"], answer: "By plane", lines: [2], why: "ひこうき で いきました."}
@@ -398,7 +398,7 @@ units:
           - {stage: detail, kind: tfn, q: "Suzuki went with family.", answer: "not said", lines: [2, 6], why: "A friend's home is mentioned, but not who travelled with Suzuki."}
       - id: ja-ls-06-b
         type: listening
-        title: "Sunday"
+        title: "Are you free?"
         scene: "Ken and Yuki are close friends, so they speak in the plain, casual style."
         lines:
           - {who: A, name: "けん", l2: "ねえ、 ゆき、 しゅうまつ は ひま？", rom: "Nee, Yuki, shuumatsu wa hima?", say: "ねえ、ゆき、週末は暇？", l1: "Hey, Yuki, are you free at the weekend?"}
@@ -422,8 +422,8 @@ units:
           - {stage: detail, kind: tfn, q: "Ken has a car.", answer: "not said", lines: [4], why: "He offers the choice of train or car; whose car it would be is not said."}
       - id: ja-ls-06-c
         type: listening
-        title: "At the temple"
-        scene: "Two friends visit a temple; one of them speaks to a member of staff at the entrance."
+        title: "Sightseeing"
+        scene: "Two friends are sightseeing; one of them speaks to a member of staff at the entrance."
         lines:
           - {who: A, name: "スミス", l2: "たなかさん、 この おてら は ゆうめい です か。", l2_k: "田中さん、 この おてら は ゆうめい です か。", rom: "Tanaka-san, kono otera wa yuumei desu ka.", say: "田中さん、このお寺は有名ですか。", l1: "Mr. Tanaka, is this temple famous?"}
           - {who: B, name: "たなか", l2: "ええ、 とても ゆうめい です。 わたし は きょねん も きました。", l2_k: "ええ、 とても ゆうめい です。 私 は きょねん も 来ました。", rom: "Ee, totemo yuumei desu. Watashi wa kyonen mo kimashita.", say: "ええ、とても有名です。私は去年も来ました。", l1: "Yes, very famous. I came last year too."}
@@ -454,8 +454,8 @@ units:
     items:
       - id: ja-ls-07-a
         type: listening
-        title: "A sweater"
-        scene: "A customer speaks to an assistant in a department store."
+        title: "In the department store"
+        scene: "Smith, a customer, speaks to an assistant in a department store."
         predict:
           q: "Which of these words do you expect to hear?"
           options: ["セーター", "サイズ", "しちゃく", "ぼうし", "くつ", "ネクタイ"]
@@ -485,7 +485,7 @@ units:
           - {stage: detail, kind: tfn, q: "The sweater is a present for someone.", answer: "not said", lines: [1], why: "Smith says what he is looking for, not who it is for."}
       - id: ja-ls-07-b
         type: listening
-        title: "The hat"
+        title: "Out shopping"
         scene: "Yuki and Ken are close friends out shopping; they speak in the plain, casual style."
         lines:
           - {who: A, name: "ゆき", l2: "ねえ、 けん、 この あかい ぼうし、 どう？", l2_k: "ねえ、 けん、 この 赤い ぼうし、 どう？", rom: "Nee, Ken, kono akai boushi, dou?", say: "ねえ、けん、この赤い帽子、どう？", l1: "Hey, Ken, how's this red hat?"}
@@ -495,7 +495,7 @@ units:
           - {who: A, name: "ゆき", l2: "しろい の も いい ね。 いくら？", l2_k: "白い の も いい ね。 いくら？", rom: "Shiroi no mo ii ne. Ikura?", say: "白いのもいいね。いくら？", l1: "The white one is nice too. How much?"}
           - {who: B, name: "けん", l2: "しろい の は にせん えん。 あかい の は さんぜん えん だ よ。", l2_k: "白い の は 二千 円。 赤い の は 三千 円 だ よ。", rom: "Shiroi no wa nisen en. Akai no wa sanzen en da yo.", say: "白いのは二千円。赤いのは三千円だよ。", l1: "The white one is two thousand yen. The red one is three thousand."}
           - {who: A, name: "ゆき", l2: "じゃ、 しろい の を かう。 けん は なに か かう？", l2_k: "じゃ、 白い の を 買う。 けん は 何 か 買う？", rom: "Ja, shiroi no o kau. Ken wa nani ka kau?", say: "じゃ、白いのを買う。けんは何か買う？", l1: "Then I'll buy the white one. Are you buying anything, Ken?"}
-          - {who: B, name: "けん", l2: "くろい くつ が ほしい。 でも、 たかい。 きょう は かわない。", l2_k: "黒い くつ が ほしい。 でも、 たかい。 今日 は 買わない。", rom: "Kuroi kutsu ga hoshii. Demo, takai. Kyou wa kawanai.", say: "黒い靴が欲しい。でも、高い。今日は買わない。", l1: "I want black shoes. But they're expensive. I'm not buying today."}
+          - {who: B, name: "けん", l2: "くろい くつ が ほしい。 でも、 たかい から、 きょう は かわない。", l2_k: "黒い くつ が ほしい。 でも、 たかい から、 今日 は 買わない。", rom: "Kuroi kutsu ga hoshii. Demo, takai kara, kyou wa kawanai.", say: "黒い靴が欲しい。でも、高いから、今日は買わない。", l1: "I want black shoes. But they're expensive, so I'm not buying today."}
           - {who: A, name: "ゆき", l2: "そっか。 じゃ、 ちょっと まって。 これ を かって くる。", l2_k: "そっか。 じゃ、 ちょっと 待って。 これ を 買って くる。", rom: "Sokka. Ja, chotto matte. Kore o katte kuru.", say: "そっか。じゃ、ちょっと待って。これを買ってくる。", l1: "I see. Then wait a moment. I'll go and buy this."}
           - {who: B, name: "けん", l2: "うん、 ここ で まって いる。", l2_k: "うん、 ここ で 待って いる。", rom: "Un, koko de matte iru.", say: "うん、ここで待っている。", l1: "OK, I'll wait here."}
         questions:
@@ -504,12 +504,12 @@ units:
           - {stage: detail, kind: choose, q: "What is wrong with the blue hat?", options: ["It is dear", "It does not suit her", "It is a bit big"], answer: "It is a bit big", lines: [2], why: "あおい の は ちょっと おおきい."}
           - {stage: detail, kind: choose, q: "Which hat does she buy, and for how much?", options: ["The red one, 3,000 yen", "The white one, 3,000 yen", "The blue one, 2,000 yen", "The white one, 2,000 yen"], answer: "The white one, 2,000 yen", lines: [5, 6], why: "しろい の は にせん えん, and しろい の を かう."}
           - {stage: detail, kind: choose, q: "What does Ken want?", options: ["A black hat", "White shoes", "Black shoes"], answer: "Black shoes", lines: [7], why: "くろい くつ が ほしい."}
-          - {stage: detail, kind: choose, q: "Why does Ken not buy them today?", options: ["They are too small", "They are expensive", "The shop has none"], answer: "They are expensive", lines: [7], why: "でも、 たかい."}
+          - {stage: detail, kind: choose, q: "Why does Ken not buy them today?", options: ["They are too small", "They are expensive", "The shop has none"], answer: "They are expensive", lines: [7], why: "たかい から、 きょう は かわない: because they are expensive."}
           - {stage: detail, kind: tfn, q: "Ken waits while Yuki pays.", answer: "true", lines: [8, 9], why: "ここ で まって いる."}
           - {stage: detail, kind: tfn, q: "Yuki has a blue hat at home.", answer: "not said", lines: [2], why: "She only says the blue one in the shop is a bit big."}
       - id: ja-ls-07-c
         type: listening
-        title: "Too small"
+        title: "Back at the shop"
         scene: "Tanaka comes back to a clothes shop with a friend and speaks to the assistant."
         lines:
           - {who: A, name: "たなか", l2: "すみません。 きのう ここ で この シャツ を かいました。", l2_k: "すみません。 きのう ここ で この シャツ を 買いました。", rom: "Sumimasen. Kinou koko de kono shatsu o kaimashita.", say: "すみません。昨日ここでこのシャツを買いました。", l1: "Excuse me. I bought this shirt here yesterday."}
@@ -541,7 +541,7 @@ units:
     items:
       - id: ja-ls-08-a
         type: listening
-        title: "To the museum"
+        title: "Excuse me"
         scene: "Lee stops a passer-by in the street."
         predict:
           q: "Which of these words do you expect to hear?"
@@ -570,8 +570,8 @@ units:
           - {stage: detail, kind: tfn, q: "The museum is open today.", answer: "not said", lines: [1], why: "Suzuki explains the way, not the opening days."}
       - id: ja-ls-08-b
         type: listening
-        title: "To Shibuya"
-        scene: "Two friends are at a station; one of them asks a station employee for help."
+        title: "At the station"
+        scene: "Smith and Tanaka are at a station; Smith asks a station employee for help."
         lines:
           - {who: A, name: "スミス", l2: "すみません、 しぶや へ いきたい です。 どの でんしゃ に のれば いい です か。", l2_k: "すみません、 しぶや へ 行きたい です。 どの 電車 に のれば いい です か。", rom: "Sumimasen, Shibuya e ikitai desu. Dono densha ni noreba ii desu ka.", say: "すみません、渋谷へ行きたいです。どの電車に乗ればいいですか。", l1: "Excuse me, I want to go to Shibuya. Which train should I take?"}
           - {who: C, name: "えきいん", l2: "しぶや です か。 ここ から ちかてつ に のって、 とうきょうえき で のりかえて ください。", rom: "Shibuya desu ka. Koko kara chikatetsu ni notte, Toukyoueki de norikaete kudasai.", say: "渋谷ですか。ここから地下鉄に乗って、東京駅で乗り換えてください。", l1: "Shibuya? Take the underground from here and change at Tokyo Station."}
@@ -594,7 +594,7 @@ units:
           - {stage: detail, kind: tfn, q: "They already have their tickets for the film.", answer: "not said", lines: [6], why: "Only the starting time of the film is mentioned."}
       - id: ja-ls-08-c
         type: listening
-        title: "In the rain"
+        title: "Where are you now?"
         scene: "Yuki and Ken are close friends on the phone; they speak in the plain, casual style."
         lines:
           - {who: A, name: "ゆき", l2: "けん、 いま どこ？", l2_k: "けん、 今 どこ？", rom: "Ken, ima doko?", say: "けん、今どこ？", l1: "Ken, where are you now?"}
@@ -607,15 +607,15 @@ units:
           - {who: B, name: "けん", l2: "あめ が ふって いる。 いそいで いく ね。", l2_k: "あめ が ふって いる。 いそいで 行く ね。", rom: "Ame ga futte iru. Isoide iku ne.", say: "雨が降っている。急いで行くね。", l1: "It's raining. I'll hurry over."}
           - {who: A, name: "ゆき", l2: "かさ は ある？", rom: "Kasa wa aru?", say: "傘はある？", l1: "Do you have an umbrella?"}
           - {who: B, name: "けん", l2: "ううん、 もって いない。", l2_k: "ううん、 持って いない。", rom: "Uun, motte inai.", say: "ううん、持っていない。", l1: "No, I don't."}
-          - {who: A, name: "ゆき", l2: "あめ の なか を あるく と ぬれる よ。 えき で まって いて。 かさ を もって いく。", l2_k: "あめ の 中 を あるく と ぬれる よ。 駅 で 待って いて。 かさ を 持って 行く。", rom: "Ame no naka o aruku to nureru yo. Eki de matte ite. Kasa o motte iku.", say: "雨の中を歩くと濡れるよ。駅で待っていて。傘を持って行く。", l1: "If you walk in the rain you'll get wet. Wait at the station. I'll bring an umbrella."}
+          - {who: A, name: "ゆき", l2: "あめ の なか を あるく と ぬれる よ。 えき で まって いて。 かさ を もって いく。", l2_k: "あめ の 中 を あるく と ぬれる よ。 駅 で 待って いて。 かさ を 持って いく。", rom: "Ame no naka o aruku to nureru yo. Eki de matte ite. Kasa o motte iku.", say: "雨の中を歩くと濡れるよ。駅で待っていて。傘を持って行く。", l1: "If you walk in the rain you'll get wet. Wait at the station. I'll bring an umbrella."}
           - {who: B, name: "けん", l2: "ありがとう。", rom: "Arigatou.", say: "ありがとう。", l1: "Thanks."}
         questions:
-          - {stage: gist, kind: choose, q: "Why is Ken phoning?", options: ["To say he will be late", "To ask Yuki to the station", "To ask about the weather", "To ask the way to Yuki's home"], answer: "To ask the way to Yuki's home", lines: [1], why: "ゆき の うち まで どう いけば いい？"}
+          - {stage: gist, kind: choose, q: "What does Ken ask Yuki for?", options: ["More time to get there", "A lift from the station", "The weather forecast", "The way to her home"], answer: "The way to her home", lines: [1], why: "ゆき の うち まで どう いけば いい？"}
           - {stage: gist, kind: choose, q: "What changes at the end?", options: ["Ken goes home", "Ken takes a taxi", "Yuki will come to the station to fetch him", "They will meet tomorrow instead"], answer: "Yuki will come to the station to fetch him", lines: [10], why: "えき で まって いて。 かさ を もって いく."}
           - {stage: detail, kind: choose, q: "Where is Ken now?", options: ["At the crossroads", "In front of the station", "At Yuki's home"], answer: "In front of the station", lines: [1], why: "えき の まえ."}
           - {stage: detail, kind: order, q: "Put Yuki's directions in order.", items: ["Walk straight from the station", "Turn left at the crossroads", "Go to the end of the road", "Turn right"], lines: [2, 4], why: "まっすぐ あるいて, こうさてん を ひだり, つきあたり まで いったら、 みぎ."}
           - {stage: detail, kind: choose, q: "How far is it?", options: ["About five minutes on foot", "About fifteen minutes on foot", "Too far to walk"], answer: "About five minutes on foot", lines: [6], why: "あるいて ごふん ぐらい."}
-          - {stage: detail, kind: choose, q: "What do you think ぬれる means?", options: ["To get lost", "To be late", "To get wet", "To catch a cold"], answer: "To get wet", lines: [10], why: "It is what happens when you walk in the rain (あめ の なか を あるく と) with no umbrella, and Yuki's answer is to bring one."}
+          - {stage: detail, kind: choose, q: "What do you think ぬれる means?", options: ["To get lost", "To be late", "To get wet", "To get hungry"], answer: "To get wet", lines: [10], why: "It is what happens when you walk in the rain (あめ の なか を あるく と) with no umbrella, and Yuki's answer is to bring one."}
           - {stage: detail, kind: choose, q: "Why does Yuki tell Ken to wait?", options: ["She is not at home", "He would get lost", "It is raining and he has no umbrella"], answer: "It is raining and he has no umbrella", lines: [7, 9, 10], why: "あめ が ふって いる, かさ は … もって いない, so えき で まって いて."}
           - {stage: detail, kind: tfn, q: "Yuki has a car.", answer: "not said", lines: [10], why: "She says she will bring an umbrella; how she comes is not said."}
 
@@ -628,8 +628,8 @@ units:
     items:
       - id: ja-ls-09-a
         type: listening
-        title: "Tomorrow is the day"
-        scene: "Two colleagues talk at the office."
+        title: "Did you know?"
+        scene: "Suzuki and Lee, two colleagues, talk at the office."
         predict:
           q: "Which of these words do you expect to hear?"
           options: ["プレゼント", "はな", "ケーキ", "てがみ", "えほん", "セーター"]
@@ -657,8 +657,8 @@ units:
           - {stage: detail, kind: tfn, q: "Yamada knows about the present.", answer: "not said", lines: [9], why: "They only say he will be pleased."}
       - id: ja-ls-09-b
         type: listening
-        title: "For you"
-        scene: "Tanaka hands something to Smith at work."
+        title: "A surprise"
+        scene: "Tanaka and Smith talk at work."
         lines:
           - {who: A, name: "たなか", l2: "スミスさん、 おたんじょうび おめでとう ございます。 これ、 プレゼント です。 どうぞ。", rom: "Sumisu-san, otanjoubi omedetou gozaimasu. Kore, purezento desu. Douzo.", say: "スミスさん、お誕生日おめでとうございます。これ、プレゼントです。どうぞ。", l1: "Mr. Smith, happy birthday. This is a present. Here you are."}
           - {who: B, name: "スミス", l2: "ありがとう ございます。 あけて も いい です か。", rom: "Arigatou gozaimasu. Akete mo ii desu ka.", say: "ありがとうございます。開けてもいいですか。", l1: "Thank you. May I open it?"}
@@ -669,7 +669,7 @@ units:
           - {who: A, name: "たなか", l2: "よかった です。 サイズ は だいじょうぶ です か。", rom: "Yokatta desu. Saizu wa daijoubu desu ka.", say: "よかったです。サイズは大丈夫ですか。", l1: "I'm glad. Is the size all right?"}
           - {who: B, name: "スミス", l2: "はい、 だいじょうぶ です。", rom: "Hai, daijoubu desu.", say: "はい、大丈夫です。", l1: "Yes, it's fine."}
           - {who: A, name: "たなか", l2: "あおい いろ は スミスさん に にあう と おもいます よ。", l2_k: "青い 色 は スミスさん に にあう と 思います よ。", rom: "Aoi iro wa Sumisu-san ni niau to omoimasu yo.", say: "青い色はスミスさんに似合うと思いますよ。", l1: "I think blue suits you."}
-          - {who: B, name: "スミス", l2: "たなかさん の たんじょうび は いつ です か。", l2_k: "田中さん の たんじょうび は いつ です か。", rom: "Tanaka-san no tanjoubi wa itsu desu ka.", say: "田中さんの誕生日はいつですか。", l1: "When is your birthday, Ms. Tanaka?"}
+          - {who: B, name: "スミス", l2: "たなかさん の たんじょうび は いつ です か。", l2_k: "田中さん の たんじょうび は いつ です か。", rom: "Tanaka-san no tanjoubi wa itsu desu ka.", say: "田中さんの誕生日はいつですか。", l1: "When is your birthday, Mr. Tanaka?"}
           - {who: A, name: "たなか", l2: "らいげつ です。", l2_k: "来月 です。", rom: "Raigetsu desu.", say: "来月です。", l1: "Next month."}
           - {who: B, name: "スミス", l2: "じゃ、 らいげつ は わたし が プレゼント を あげます ね。", l2_k: "じゃ、 来月 は 私 が プレゼント を あげます ね。", rom: "Ja, raigetsu wa watashi ga purezento o agemasu ne.", say: "じゃ、来月は私がプレゼントをあげますね。", l1: "Then next month I'll give you a present."}
         questions:
@@ -683,8 +683,8 @@ units:
           - {stage: detail, kind: tfn, q: "Tanaka bought it at a department store.", answer: "not said", lines: [0], why: "Where it was bought is never mentioned."}
       - id: ja-ls-09-c
         type: listening
-        title: "At the cake shop"
-        scene: "Two friends are in a cake shop and talk to the assistant."
+        title: "In the shop"
+        scene: "Lee and Suzuki are in a shop and talk to the assistant."
         lines:
           - {who: C, name: "てんいん", l2: "いらっしゃいませ。", rom: "Irasshaimase.", say: "いらっしゃいませ。", l1: "Welcome."}
           - {who: A, name: "リー", l2: "すみません、 たんじょうび の ケーキ を さがして います。", rom: "Sumimasen, tanjoubi no keeki o sagashite imasu.", say: "すみません、誕生日のケーキを探しています。", l1: "Excuse me, we're looking for a birthday cake."}
