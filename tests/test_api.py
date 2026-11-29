@@ -92,6 +92,9 @@ def test_first_day_placement_study_and_the_sect():
         if ex["mode"] == "intro":
             continue
         r = client.post("/api/answer", json={"session": s["session"], "item": ex["item"], "mode": ex["mode"], "answer": _truth(ex)}).json()
+        if ex.get("echo"):
+            assert r["correct"] and r["rewards"] == {}       # a new item's second look: practice, nothing paid
+            continue
         assert r["correct"] and r["rewards"]["qi"] > 0 and r["rewards"]["insight"] == 1
         n += 1
     assert client.post("/api/answer", json={"item": "fr-01-bonjour", "mode": "choose_l1", "answer": "x"}).status_code == 422
