@@ -22,7 +22,7 @@ import time
 import unicodedata
 import uuid
 
-from . import fsrs, hand, packs, state, streak
+from . import fsrs, hand, listening, packs, state, streak
 
 # The app's name, in one place: the page title, the nav and every screen read it from the overview ("app").
 # A placeholder until the owner picks the real name; the package and its env vars keep their old names for now.
@@ -143,15 +143,16 @@ def _used_halves(st: dict, now: float, *pack_ids: str) -> int:
     return sum(2 * int(today["new_by_course"].get(p, 0)) - int(half.get(p, 0)) for p in pack_ids)
 
 
-def _fit(st: dict, pack: dict, halves: int, limit: int | None = None, one_unit: bool = False) -> tuple[list[dict], int, int]:
+def _fit(st: dict, pack: dict, halves: int, limit: int | None = None, one_unit: bool = False, ok=None) -> tuple[list[dict], int, int]:
     """The next unseen items of a pack, in order, that an allowance of ``halves`` covers (it stops at the
     first one that does not fit) -> (items, halves left, how many are half-weight characters).
-    ``one_unit``: stay inside the first unit that still has any (its notes frame what is taught)."""
+    ``one_unit``: stay inside the first unit that still has any (its notes frame what is taught).
+    ``ok``: a test an item must pass to be offered yet (the listening add-on's known-word gate)."""
     out: list[dict] = []
     chars = 0
     cards = st["cards"]
     for u in pack["units"]:
-        unseen = [it for it in u["items"] if not (cards.get(it["id"]) or {}).get("reps")]
+        unseen = [it for it in u["items"] if not (cards.get(it["id"]) or {}).get("reps") and (ok is None or ok(it))]
         for it in unseen:
             c = _cost(it, u)
             if c > halves or (limit is not None and len(out) >= limit):
@@ -188,6 +189,7 @@ def track_state(st: dict, t: dict, now: float) -> dict:
 # ---------------------------------------------------------------------------
 # conversations add-on: each talk unit is best taken after a course unit, and waits for it
 # ---------------------------------------------------------------------------
+HELD_ADDONS = ("talk", "listen")   # add-ons whose units wait for a course unit (and can be started anyway)
 TALK_COVER = 0.6          # share of a talk unit's running words the course must have taught by then
 _TALK_AFTER: dict[str, tuple[int, dict]] = {}
 
@@ -211,7 +213,7 @@ def talk_after(pack: dict, track: dict | None) -> dict[str, dict]:
     wins when a pack carries one; otherwise it is worked out from vocabulary: the first course unit by
     which the course has taught ``TALK_COVER`` of the talk unit's running words (or nine tenths of all the
     course ever covers of them, if that is less), never earlier than the talk unit before it."""
-    if not track or pack.get("addon") != "talk":
+    if not track or pack.get("addon") not in HELD_ADDONS:
         return {}
     hit = _TALK_AFTER.get(pack["id"])
     stages = [packs.get(sid) for sid in track["stages"]]
@@ -252,7 +254,7 @@ def talk_hold(st: dict, pack: dict, track: dict | None, role: str) -> dict | Non
     taken after has been introduced, or when the learner says "start anyway" (``talk_open``). Never held
     once begun, nor for a learner who does not take the course itself. ``open`` counts the items not yet
     introduced in the units that are open now (the day's new items never reach into a held unit)."""
-    if role != "addon" or pack.get("addon") != "talk":
+    if role != "addon" or pack.get("addon") not in HELD_ADDONS:
         return None
     cards = st["cards"]
     seen = lambda it: bool((cards.get(it["id"]) or {}).get("reps"))      # noqa: E731
@@ -279,7 +281,7 @@ def talk_hold(st: dict, pack: dict, track: dict | None, role: str) -> dict | Non
 def talk_open(course: str, unit: str) -> dict:
     """"Start anyway": open a held conversation unit before its course unit has been introduced."""
     pack = packs.get(course)
-    if not pack or pack.get("addon") != "talk" or not any(u["id"] == unit for u in pack["units"]):
+    if not pack or pack.get("addon") not in HELD_ADDONS or not any(u["id"] == unit for u in pack["units"]):
         return {"ok": False, "error": "unknown unit"}
     with state.LOCK:
         st = state.get()
@@ -360,7 +362,20 @@ def _card_view(card: dict | None, now: float) -> dict:
             "lapses": card.get("lapses", 0)}
 
 
-def course_stats(st: dict, pack: dict, now: float) -> dict:
+def listen_gate(st: dict, pack: dict):
+    """The listening add-on's run-time gate, as a test for ``_fit`` (None for any other course)."""
+    if pack.get("addon") != "listen" or not pack.get("track"):
+        return None
+    return lambda it: listening.ready(st, it)
+
+
+def _listen_left(st: dict, pack: dict, now: float) -> int:
+    """New conversations still allowed today (a conversation takes minutes, so the day holds few)."""
+    extra = st.get("extra_new", {}).get(day_of(st, now), {}).get(pack["id"], 0)
+    return max(0, listening.NEW_PER_DAY + int(extra) - int(_day(st, now)["new_by_course"].get(pack["id"], 0)))
+
+
+def course_stats(st: dict, pack: dict, now: float, voices: set[str] | None = None) -> dict:
     cards = st["cards"]
     eod = end_of_day(st, now)
     total = seen = mastered = due = 0
@@ -391,16 +406,30 @@ def course_stats(st: dict, pack: dict, now: float) -> dict:
         unlocked = unlocked and u_seen >= n     # next unit opens once this one is fully introduced
     track, role = packs.track_of(pack["id"])
     current_stage = False
+    listen = None
     hold = talk_hold(st, pack, track, role)
     if role == "stage":
         ts = track_state(st, track, now)
         new_left, new_chars = ts["new_left"].get(pack["id"], 0), ts["chars"].get(pack["id"], 0)
         current_stage = ts["current"] == pack["id"]
+    elif pack.get("addon") == "listen" and role == "addon":
+        # Listening: a few conversations a day, only from open units, and only ones the learner knows 95% of the
+        # words of. The gate needs the dictionaries, so it is worked out for a learner who takes the add-on only.
+        enrolled = pack["id"] in st["settings"].get("courses", [])
+        new_left = new_chars = 0
+        if enrolled:
+            gate = listen_gate(st, pack)
+            limit = min(_listen_left(st, pack, now), hold["open"]) if hold else _listen_left(st, pack, now)
+            new_left = len(_fit(st, pack, 10 ** 6, limit, ok=gate)[0])
+            listen = _listen_view(st, pack, hold, gate)
     else:
         # (a conversations add-on: only as far as its open units; the next one waits for the course or "start anyway")
         got, _, new_chars = _fit(st, pack, max(0, 2 * _quota(st, now, pack["id"]) - _used_halves(st, now, pack["id"])),
                                  hold["open"] if hold else None)
         new_left = len(got)
+    silent = bool(pack.get("addon") == "listen" and voices is not None and listening.stem(pack) not in voices)
+    if silent:                     # no voice on this device for the language: nothing is issued as listening
+        due = new_left = 0
     after = talk_after(pack, track) if role == "addon" else {}
     for u in units:
         if u["id"] in after:
@@ -413,13 +442,40 @@ def course_stats(st: dict, pack: dict, now: float) -> dict:
         "exam": ({k: pack["exam"][k] for k in ("name", "code", "questions", "minutes", "pass_pct")}
                  if pack["kind"] == "cert" else None),
         "total": total, "seen": seen, "mastered": mastered, "due": due, "new_left": new_left,
-        "new_chars": new_chars, "hold": hold,
+        "new_chars": new_chars, "hold": hold, "listen": listen, "silent": silent,
         "strength": round(100 * strength_sum / seen) if seen else 0,
         "units": units, "current_unit": current,
         "units_done": sum(1 for u in units if u["done"]),
         "enrolled": pack["id"] in st["settings"].get("courses", []),
         "soon": [{"id": u["id"], "title": u["title"], "goal": u.get("goal", "")} for u in pack.get("soon", [])],
     }
+
+
+def _listen_view(st: dict, pack: dict, hold: dict | None, gate) -> dict:
+    """What the Library says about the listening add-on's gate: how many conversations of the open units
+    can be heard now, and the next one that cannot yet (with the share of its words the learner knows)."""
+    cards = st["cards"]
+    opened = set(st.get("talk_open", []))
+    ready, wait, held_ready = 0, None, False
+    held_from = hold["unit"] if hold and hold["held"] else None
+    held = False
+    for u in pack["units"]:
+        held = held or u["id"] == held_from
+        for it in u["items"]:
+            if (cards.get(it["id"]) or {}).get("reps"):
+                continue
+            ok = gate(it)
+            if held:
+                held_ready = held_ready or (u["id"] == held_from and ok)
+            elif ok:
+                ready += 1
+            elif wait is None:
+                wait = {"item": it["id"], "title": it["title"], "unit": u["title"], "share": int(100 * listening.share(st, it)),
+                        "opened": u["id"] in opened}
+        if held and u["id"] != held_from:
+            break
+    return {"ready": ready, "wait": wait, "need": round(100 * listening.GATE), "held_ready": held_ready,
+            "per_day": listening.NEW_PER_DAY}
 
 
 def courses(now: float | None = None) -> list[dict]:
@@ -458,7 +514,8 @@ def track_views(st: dict, by_id: dict[str, dict]) -> list[dict]:
                         "pct": round(100 * c["seen"] / c["total"]) if c["total"] else 0} for c in stages],
             "addons": [{"id": c["id"], "addon": c["addon"], "title": c["title"], "enrolled": c["enrolled"],
                         "total": c["total"], "seen": c["seen"], "due": c["due"], "new_left": c["new_left"],
-                        "units": len(c["units"]), "soon": len(c["soon"]), "hold": c["hold"]} for c in addons],
+                        "units": len(c["units"]), "soon": len(c["soon"]), "hold": c["hold"], "listen": c["listen"],
+                        "silent": c["silent"]} for c in addons],
             "placement": dict(pl) if pl else None,
         })
     return out
@@ -475,6 +532,9 @@ def unit_detail(course: str, unit_id: str, now: float | None = None) -> dict:
         items = []
         for it in unit["items"]:
             v = _card_view(st["cards"].get(it["id"]), now)
+            if it["type"] == "listening":            # a conversation's words stay unread until it has been heard
+                items.append({**listening.public(it, v["state"] != "new"), **v})
+                continue
             items.append({**_public_item(it), **v})
     return {"ok": True, "id": unit["id"], "title": unit["title"], "goal": unit.get("goal", ""),
             "notes": unit.get("notes", ""), "items": items, "lang": pack.get("lang", "")}
@@ -970,6 +1030,8 @@ def build_exercise(it: dict, mode: str, pack: dict, seed: int = 0, met: set[str]
 
     if mode == "intro":
         ex["card"] = _public_item(it)
+    elif mode == "listening":
+        listening.exercise(ex, it, pack, seed)      # what to speak and what to ask; never an answer or the text
     elif mode == "choose_l1":
         ex.update(prompt=it["l2"], say=it["l2"], ask="What does this mean?", choices=choices("l1", it["l1"]))
         if it.get("rom"):
@@ -1097,6 +1159,7 @@ _MODES = {"multi": {"multi"}, "order": {"order"}, "dialogue": {"dialogue_build",
           "glyph": {"glyph_choose", "glyph_pick", "glyph_type"},
           "concept": {"choose_term", "choose_def"},
           "mcq": {"mcq"},
+          "listening": set(),      # graded question by question in listening.py, which then calls answer() itself
           "pin": {"pic_drag", "pic_tap", "type_l2"}}
 
 
@@ -1151,6 +1214,8 @@ def check(it: dict, mode: str, answer) -> dict:
         return hand.check(it, answer, (packs.get(it.get("pack", "")) or {}).get("lang", ""))
     if it["type"] == "glyph" and mode == "glyph_self":      # "I wrote it on paper": a self-report, Hard at best
         return {**hand.check_self(answer), "expected": it["l2"]}
+    if it["type"] == "listening" and mode == "listening":   # the tally of its questions, made by listening.answer
+        return listening.check(it, answer)
     if mode not in _MODES[it["type"]]:
         return {"correct": False, "flag": None, "expected": "", "error": "bad mode"}
     if it["type"] == "dialogue":
@@ -1364,11 +1429,11 @@ def _due_cards(st: dict, course_ids: list[str], now: float) -> list[tuple[dict, 
     return out
 
 
-def _new_items(st: dict, pack: dict, limit: int, halves: int | None = None) -> list[dict]:
+def _new_items(st: dict, pack: dict, limit: int, halves: int | None = None, ok=None) -> list[dict]:
     """Next unseen items, in order, from the first unit that still has any (one unit per session, so its
     notes frame what is taught): at most ``limit``, and no more than ``halves`` of session room covers
     (a character of a script unit takes half the room of anything else)."""
-    return _fit(st, pack, 2 * limit if halves is None else halves, limit, one_unit=True)[0]
+    return _fit(st, pack, 2 * limit if halves is None else halves, limit, one_unit=True, ok=ok)[0]
 
 
 def _echo_mode(it: dict, pack: dict) -> str | None:
@@ -1458,6 +1523,8 @@ def build_special(kind: str, course: str | None = None, now: float | None = None
             # hardest for the ear first: longer phrases you know least well
             pool.sort(key=lambda t: (fsrs.retrievability(max(0.0, (now - t[0]["last"]) / fsrs.DAY), t[0]["s"]), -len(t[1]["l2"])))
             picked = [(it, "listen") for _, it in pool[:PRACTICE_SIZE]]
+        elif kind == "read":
+            return _build_reading(st, course, seed, now)
         else:
             return {"ok": False, "error": "unknown session"}
         exs = [build_exercise(it, mode, packs.get(it["pack"]), seed) for it, mode in picked]
@@ -1473,6 +1540,36 @@ def build_special(kind: str, course: str | None = None, now: float | None = None
                 "error": None if exs else ("No mistakes are waiting. Well done." if kind == "mistakes" else "Learn some words first; listening practice draws on what you know.")}
 
 
+def _build_reading(st: dict, course: str | None, seed: int, now: float) -> dict:
+    """The reading version of the listening add-on, for a device with no voice for the language: the next
+    conversation (one that is due, else the next new one that is open and passes the gate) with its text
+    shown and the same questions. A practice session: the listening card is neither made nor moved, so
+    the conversation is still heard for the first time once a voice is installed."""
+    pack = packs.get(course or "")
+    if not pack or pack.get("addon") != "listen":
+        return {"ok": False, "error": "unknown course", "exercises": []}
+    track, role = packs.track_of(pack["id"])
+    hold = talk_hold(st, pack, track, role)
+    due = [it for it, _ in _due_cards(st, [pack["id"]], now) if it["type"] == "listening"]
+    last = listening._block(st).get("read")
+    fresh = _fit(st, pack, 10 ** 6, hold["open"] if hold else None, ok=listen_gate(st, pack))[0]
+    # a conversation already read is not offered again at once: the next one, then round again
+    order = due + fresh
+    pick = next((it for it in order if it["id"] != last), order[0] if order else None)
+    if not pick:
+        return {"ok": False, "exercises": [], "practice": True, "kind": "read",
+                "error": "No conversation is open yet. They open as the course teaches their words."}
+    ex = build_exercise(pick, "listening", pack, seed)
+    listening.exercise(ex, pick, pack, seed, reading=True)
+    ex["n"], ex["new"] = 0, False
+    sid = _open_session(st, [pick["id"]], True, now)
+    st["sessions"][sid]["kind"] = "read"
+    listening.opened(st, sid, [ex], reading=True)
+    st["listen"]["read"] = pick["id"]
+    state.save()
+    return {"ok": True, "exercises": [ex], "notes": [], "practice": True, "kind": "read", "courses": [pack["id"]], "session": sid}
+
+
 def _open_session(st: dict, items: list[str], practice: bool, now: float) -> str:
     """Remember what a session issued, so only those items — once each — are
     scheduled and paid, and the session can be closed exactly once."""
@@ -1485,15 +1582,32 @@ def _open_session(st: dict, items: list[str], practice: bool, now: float) -> str
     return sid
 
 
-def build_session(course: str | None = None, size: int | None = None, now: float | None = None) -> dict:
+def _listen_due(due: list[tuple[dict, dict]], voices: set[str] | None) -> list[tuple[dict, dict]]:
+    """The due cards a session may draw on: a conversation is left out when its language has no voice on
+    this device, and one session holds at most ``listening.PER_SESSION`` of them (the rest stay due)."""
+    out, n = [], 0
+    for it, card in due:
+        if it["type"] == "listening":
+            if (voices is not None and listening.stem(packs.get(it["pack"])) not in voices) or n >= listening.PER_SESSION:
+                continue
+            n += 1
+        out.append((it, card))
+    return out
+
+
+def build_session(course: str | None = None, size: int | None = None, now: float | None = None,
+                  voices: list[str] | None = None) -> dict:
+    """``voices``: the languages (es, ja, ...) this device has a local voice for, as the page reports
+    them; None (tests, scripts) means "not said", and every listening item may be issued."""
     now = now or time.time()
+    voices = None if voices is None else {str(v)[:8].lower() for v in voices}
     with state.LOCK:
         st = state.get()
         ids = _course_ids(st, course)
         if not ids:
             return {"ok": False, "error": "no course", "exercises": []}
         size = int(min(max(int(size or st["settings"]["session_size"]), 5), 60))
-        due = _due_cards(st, ids, now)
+        due = _listen_due(_due_cards(st, ids, now), voices)
         backlog = len(due)
         reviews = due[:size]
         # Review debt comes first: when the backlog is deep, hold new material back.
@@ -1529,15 +1643,18 @@ def build_session(course: str | None = None, size: int | None = None, now: float
                         break                  # this stage still has items to introduce: stay in it
             else:
                 pack = packs.get(line[0])
-                stats = course_stats(st, pack, now)
-                fresh += [(line[0], it) for it in _new_items(st, pack, stats["new_left"], 2 * per_line)]
+                stats = course_stats(st, pack, now, voices)
+                limit = stats["new_left"]
+                if pack.get("addon") == "listen":      # one new conversation a session, fewer when some are due in it
+                    limit = min(limit, 1, max(0, listening.PER_SESSION - sum(1 for it, _ in reviews if it["type"] == "listening")))
+                fresh += [(line[0], it) for it in _new_items(st, pack, limit, 2 * per_line, ok=listen_gate(st, pack))]
         # wrong options are drawn from what has been met: the words introduced in this session count
         met |= {it["id"] for _, it in fresh}
         echoes: dict[str, dict] = {}
         for cid, it in fresh:
             pack = packs.get(cid)
             # A new conversation is read through once (the whole exchange, both parts) before it is rehearsed.
-            if it["type"] not in ("mcq", "multi", "order"):
+            if it["type"] not in ("mcq", "multi", "order", "listening"):      # (a conversation to hear is never read first)
                 new_exs.append((build_exercise(it, "intro", pack, seed, met),
                                 build_exercise(it, _mode_for(it, None, pack), pack, seed, met)))
             else:
@@ -1580,6 +1697,7 @@ def build_session(course: str | None = None, size: int | None = None, now: float
         for i, ex in enumerate(woven):
             ex["n"] = i
         sid = _open_session(st, issued_items(woven), False, now)
+        listening.opened(st, sid, woven)
         state.save()
         return {"ok": True, "exercises": woven, "notes": unit_notes, "due_total": backlog,
                 "reviews": len(reviews), "new": len(new_exs), "courses": ids,
@@ -1596,7 +1714,7 @@ def build_practice(course: str | None = None, now: float | None = None) -> dict:
         known = []
         for iid, c in st["cards"].items():
             it = index.get(iid)
-            if it and c.get("reps") and it["pack"] in ids:
+            if it and c.get("reps") and it["pack"] in ids and it["type"] != "listening":
                 known.append((fsrs.retrievability(max(0.0, (now - c["last"]) / fsrs.DAY), c["s"]), it, c))
         known.sort(key=lambda t: t[0])
         seed = int(now // 60)
@@ -1652,7 +1770,7 @@ def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: boo
         if not retry:
             if res["correct"]:
                 _unmiss(st, item_id)
-            elif not practice:
+            elif not practice and it["type"] != "listening":     # a conversation is not a fact to "put right"
                 _miss(st, item_id, given, now)
         if retry or practice:
             if practice and not retry:
@@ -1667,7 +1785,8 @@ def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: boo
         else:
             grade = fsrs.GOOD
         new_card = _review(st, card, grade, now)
-        new_card["ok"] = _rung(card) + (1 if res["correct"] else 0)      # right first answers: the exercise ladder (_mode_for)
+        # right first answers: the exercise ladder (_mode_for). A conversation counts as understood on Good only.
+        new_card["ok"] = _rung(card) + (1 if res["correct"] and not (it["type"] == "listening" and res["flag"]) else 0)
         new_card.pop("placed", None)         # the typed check after a placement skip has now been made
         st["cards"][item_id] = new_card
         d = _day(st, now)
@@ -1815,6 +1934,8 @@ def trial_info(course: str, now: float | None = None) -> dict:
     pack = packs.get(course)
     if not pack:
         return {"ok": False, "error": "unknown course"}
+    if pack.get("addon") == "listen":
+        return {"ok": False, "error": "The listening conversations have no test: each one is its own."}
     with state.LOCK:
         st = state.get()
         full = None
@@ -2009,6 +2130,8 @@ def placement_start(course: str, now: float | None = None) -> dict:
     pack = packs.get(course) if not t else None
     if not t and not pack:
         return {"ok": False, "error": "unknown course"}
+    if pack and pack.get("addon") == "listen":
+        return {"ok": False, "error": "The listening conversations have no placement test."}
     with state.LOCK:
         st = state.get()
         if t:
@@ -2140,12 +2263,15 @@ def placement_answer(placement_id: str, answers: list, now: float | None = None,
 # ---------------------------------------------------------------------------
 # overview + stats
 # ---------------------------------------------------------------------------
-def overview(now: float | None = None) -> dict:
+def overview(now: float | None = None, voices: list[str] | None = None) -> dict:
+    """``voices``: the languages this device has a local voice for (None: not said). A listening add-on
+    whose language has none shows nothing due or new (``silent``): it is not issued as listening."""
     now = now or time.time()
+    heard = None if voices is None else {str(v)[:8].lower() for v in voices}
     with state.LOCK:
         st = state.get()
         migrate_tracks(st)
-        all_courses = [course_stats(st, p, now) for p in packs.load_all().values()]
+        all_courses = [course_stats(st, p, now, heard) for p in packs.load_all().values()]
         mine = [c for c in all_courses if c["enrolled"]]
         events = []
         d = _day(st, now)

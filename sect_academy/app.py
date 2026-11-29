@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import secrets
 import time
 from pathlib import Path
@@ -21,7 +22,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel
 
-from . import drills, engine, hand, packs, reader, state, streak
+from . import drills, engine, hand, listening, packs, reader, state, streak
 
 STATIC = Path(__file__).parent / "static"
 app = FastAPI(title=engine.APP_NAME, docs_url=None, redoc_url=None, openapi_url=None)
@@ -123,6 +124,11 @@ def handwriting_js():
     return _file("handwriting.js", "text/javascript")
 
 
+@app.get("/listening.js")
+def listening_js():
+    return _file("listening.js", "text/javascript")
+
+
 @app.get("/voices.js")
 def voices_js():
     return _file("voices.js", "text/javascript")
@@ -202,6 +208,7 @@ class SessionIn(BaseModel):
     size: int = 0
     practice: bool = False
     kind: str = ""
+    voices: list[str] | None = None      # the languages this device has a local voice for (None: not said)
 
 
 class DrillIn(BaseModel):
@@ -255,6 +262,13 @@ class IdIn(BaseModel):
     answers: list[str | list[str] | None] = []
 
 
+def _voices(v) -> list[str] | None:
+    """Language stems (es, ja) as the page reports them; anything else is dropped."""
+    if v is None:
+        return None
+    return [x.strip().lower() for x in v[:20] if isinstance(x, str) and re.fullmatch(r"[a-zA-Z]{2,3}", x.strip())]
+
+
 def _clip(a):
     if isinstance(a, list):
         return [str(x)[:400] for x in a[:12]]
@@ -265,10 +279,11 @@ def _clip(a):
 # study
 # ---------------------------------------------------------------------------
 @app.get("/api/overview", dependencies=API)
-def overview(tz: int | None = Query(default=None)):
+def overview(tz: int | None = Query(default=None), voices: str | None = Query(default=None, max_length=200)):
+    """``voices``: the languages with a local voice on this device, comma-separated ("" = none; absent = not known yet)."""
     if tz is not None and -840 <= tz <= 840 and state.get()["settings"].get("tz_offset_min") != tz:
         engine.set_settings({"tz_offset_min": tz})
-    return engine.overview()
+    return engine.overview(voices=None if voices is None else _voices(voices.split(",")))
 
 
 @app.post("/api/setup", dependencies=API)
@@ -320,7 +335,54 @@ def session(body: SessionIn):
         return engine.build_special(body.kind, body.course or None)
     if body.practice:
         return engine.build_practice(body.course or None)
-    return engine.build_session(body.course or None, body.size or None)
+    return engine.build_session(body.course or None, body.size or None, voices=_voices(body.voices))
+
+
+# Listening conversations (listening.py): the questions are graded one by one, the card when the last is in.
+class ListenIn(BaseModel):
+    session: str
+    item: str
+    n: int = -1                              # the question, or the line for a dictation
+    answer: str | list[str] = ""
+    what: str = ""
+
+
+def _listen(res: dict) -> dict:
+    if not res.get("ok"):
+        raise HTTPException(400, res.get("error") or "bad request")
+    return res
+
+
+@app.post("/api/listen/answer", dependencies=API)
+def listen_answer(body: ListenIn):
+    return _listen(listening.answer(body.session[:32], body.item[:80], body.n, _clip(body.answer)))
+
+
+@app.post("/api/listen/reveal", dependencies=API)
+def listen_reveal(body: ListenIn):
+    """Open the transcript (before every question is answered, this caps the conversation at Hard)."""
+    return _listen(listening.reveal(body.session[:32], body.item[:80]))
+
+
+@app.post("/api/listen/heard", dependencies=API)
+def listen_heard(body: ListenIn):
+    return _listen(listening.heard(body.session[:32], body.item[:80]))
+
+
+@app.post("/api/listen/read", dependencies=API)
+def listen_read(body: ListenIn):
+    """The reading version (no voice, or the voice failed): the card is not touched."""
+    return _listen(listening.read(body.session[:32], body.item[:80]))
+
+
+@app.post("/api/listen/hard", dependencies=API)
+def listen_hard(body: ListenIn):
+    return _listen(listening.hard(body.session[:32], body.item[:80], body.what[:16]))
+
+
+@app.post("/api/listen/dictation", dependencies=API)
+def listen_dictation(body: ListenIn):
+    return _listen(listening.dictation(body.session[:32], body.item[:80], body.n, body.answer[:400] if isinstance(body.answer, str) else ""))
 
 
 @app.post("/api/answer", dependencies=API)

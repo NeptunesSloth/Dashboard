@@ -814,6 +814,8 @@ def sanitize(raw) -> dict:
     for k, v in list(slow.items() if isinstance(slow, dict) else [])[:50]:
         if isinstance(k, str) and isinstance(v, int) and not isinstance(v, bool):
             out["slow"][k[:64]] = min(3, max(0, v))
+    if isinstance(raw.get("read"), str):
+        out["read"] = raw["read"][:64]          # the conversation last given as reading (the next one comes next)
     why = raw.get("hard")
     for k in HARD:
         v = why.get(k) if isinstance(why, dict) else None

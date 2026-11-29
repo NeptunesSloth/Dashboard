@@ -3,10 +3,11 @@
 // Vanilla JS, no build step. All server/user text goes through esc() before innerHTML.
 
 import { ICON } from '/art.js';
-import { renderRead } from '/reader.js';
+import { renderRead, wordTokens, lookupWord, closeLookup } from '/reader.js';
 import { figure, label as pinLabel, introHtml as pictureIntro, labelAll, dragExercise, tapExercise } from '/pictures.js';
 import { writeExercise } from '/handwriting.js';
-import { hasSpeech, voiceFor, speak as say, noVoiceOnce, voiceNote, onVoices, voicesKnown, WINDOWS_HINT } from '/voices.js';
+import { hasSpeech, voiceFor, speak as say, noVoiceOnce, voiceNote, onVoices, voicesKnown, spokenLangs, hush, WINDOWS_HINT } from '/voices.js';
+import { listenExercise, noVoiceHtml } from '/listening.js';
 import { renderPlay, PLAY_ICON } from '/games.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -118,7 +119,16 @@ function voiceRows() {
     ${rows.length ? `<ul class="voices">${rows.join('')}</ul>` : '<span>Enrol in a language to see its voice here.</span>'}
     ${missing ? `<span>Adding one: ${esc(WINDOWS_HINT.replace('On Windows: ', 'on Windows, '))} Then restart the browser.</span>` : ''}`;
 }
-onVoices(() => { const el = document.getElementById('voices-row'); if (el) el.innerHTML = voiceRows(); });
+// The languages this device can speak (es, ja, ...), once its voices are known; before that, null ("not said").
+// The server needs it: a listening conversation is only issued for a language with a local voice.
+const LANG_STEMS = ['es', 'fr', 'zh', 'ja', 'ko'];
+const heardLangs = () => (hasSpeech() ? (voicesKnown() ? spokenLangs(LANG_STEMS) : null) : []);
+const takesListening = () => !!OV && (OV.courses || []).some((c) => c.addon === 'listen' && c.enrolled);
+onVoices(() => {
+  const el = document.getElementById('voices-row'); if (el) el.innerHTML = voiceRows();
+  // the voices arrived after the page was drawn: the listening counts on Home and in the Library depend on them
+  if (takesListening() && !document.body.classList.contains('in-session') && ['/', '/library'].includes(location.pathname)) go(location.pathname + location.search, false);
+});
 
 /* ---------------- routing ---------------- */
 // The reader lives in its own module; it gets the shell's helpers rather than copies of them.
@@ -137,7 +147,8 @@ function drawNav() {
 }
 async function refresh() {
   const tz = -new Date().getTimezoneOffset();
-  const ov = await api(`/api/overview?tz=${tz}`);
+  const heard = heardLangs();
+  const ov = await api(`/api/overview?tz=${tz}${heard ? `&voices=${encodeURIComponent(heard.join(','))}` : ''}`);
   if (ov && ov.courses) {
     OV = scrub(ov);
     if (ov.events && ov.events.length) showEvents(ov.events);
@@ -155,6 +166,7 @@ async function go(path, push = true) {
   }
   leaveGuard = null; keyHandler = null;
   document.body.classList.remove('in-session');
+  hush();                                    // a conversation being played stops when the page is left
   closeSheet();
   if (push && path !== location.pathname + location.search) history.pushState({}, '', path);
   herePath = path;
@@ -293,8 +305,9 @@ const ago = (ts) => { const s = Date.now() / 1000 - ts; if (s < 90) return 'now'
 
 const shortName = (c) => { const [a, b] = String(c.title).split(' — '); return c.kind === 'language' && b ? `${a} ${b.split(' ')[0]}` : a; };
 // A language's levels are one course (a track, OV.tracks); conversations, picture lessons and swearing are its add-ons.
-const ADDON_NAME = { talk: 'Conversations', pictures: 'Picture lessons', swear: 'Swearing & slang' };
-const ADDON_NOTE = { talk: 'Spoken exchanges', pictures: 'Words on pictures', swear: 'Opt-in: rude words, to understand real speech' };
+const ADDON_NAME = { talk: 'Conversations', pictures: 'Picture lessons', swear: 'Swearing & slang', listen: 'Listening' };
+const ADDON_NOTE = { talk: 'Spoken exchanges', pictures: 'Words on pictures', swear: 'Opt-in: rude words, to understand real speech',
+  listen: 'Conversations you hear before you read them' };
 const trackOf = (id) => (OV.tracks || []).find((t) => t.id === id) || null;
 const addonName = (c) => ADDON_NAME[c.addon] || String(c.title).split(' — ').pop();
 const isStage = (c) => !!c.track && !c.addon;
@@ -510,8 +523,8 @@ async function renderStudy(params) {
   const practice = params && params.get('practice') === '1';
   const course = (params && params.get('course')) || '';
   view.innerHTML = '<p class="loading">Preparing your session…</p>';
-  const kind = params && ['mistakes', 'listen'].includes(params.get('kind')) ? params.get('kind') : '';
-  const s = await api('/api/session', { course, practice, kind });
+  const kind = params && ['mistakes', 'listen', 'read'].includes(params.get('kind')) ? params.get('kind') : '';
+  const s = await api('/api/session', { course, practice, kind, voices: heardLangs() });
   if (!s.exercises || !s.exercises.length) {
     const t = OV.today;
     view.innerHTML = `<div class="summary empty"><h1>${kind ? 'Nothing here yet' : practice ? 'Nothing to practise yet' : 'Nothing is due'}</h1>
@@ -572,7 +585,7 @@ function runSession(s) {
     leaveGuard = null;
     const acc = st.first ? Math.round(100 * st.correct / st.first) : 0;
     const events = [...st.events, ...((res && res.events) || [])];
-    view.innerHTML = `<div class="session summary"><h1>${s.practice ? 'Practice complete' : 'Session complete'}</h1>
+    view.innerHTML = `<div class="session summary"><h1>${s.kind === 'read' ? 'Read, not heard' : s.practice ? 'Practice complete' : 'Session complete'}</h1>
       <p class="dim">${acc >= 90 ? 'Clean recall.' : acc >= 70 ? 'Solid work. The misses will come back until they stick.' : 'A hard session is where memory is built. The misses come back until they stick.'}</p>
       <div class="gains"><div><b class="num">${acc}%</b><span>right first time</span></div><div><b class="num">${num(st.first)}</b><span>answered</span></div>${res && res.streak ? `<div><b class="num">${num(res.streak)}</b><span>day streak</span></div>` : ''}</div>
       ${res && res.counted === false && !s.practice ? '<p class="dim small">Finish a whole session for it to count toward your streak.</p>' : ''}
@@ -596,6 +609,7 @@ function runSession(s) {
     const ex = queue.shift();
     if (!ex) return finish(false);
     if (ex.mode === 'intro') return intro(ex);
+    if (ex.mode === 'listening') return listening(ex);      // it says itself when the language has no voice here
     tellNoVoice(ex.lang);
     if (ex.mode === 'listen' && !canSpeak(ex.lang)) { ex.mode = 'type_l2'; ex.prompt = ex.hint; ex.ask = 'Type the translation'; }
     exercise(ex);
@@ -807,6 +821,16 @@ function runSession(s) {
       } });
   }
 
+  // A conversation to hear (listening.js plays it and asks; the server grades each answer and schedules the one card).
+  function listening(ex) {
+    listenExercise(ex, { view, shell, api, toast, next, audioOn, questionHtml, bindQuestion, session: s.session,
+      setKeys: (fn) => { keyHandler = fn; },
+      tally: (ok) => { st.first += 1; st.correct += ok ? 1 : 0; st.done += 1; },
+      words: (text, lang) => wordTokens(readCtx, text, String(lang).slice(0, 2)),
+      lookup: (word, lang, sentence, around, el) => lookupWord(readCtx, word, String(lang).slice(0, 2), sentence, around, el),
+      closeLookup });
+  }
+
   // Handwriting (handwriting.js draws and hints; the server replays the strokes and grades them).
   function writing(ex) {
     return writeExercise(ex, { view, shell, sayBtn, bindSay, speak,
@@ -961,6 +985,16 @@ function renderLibrary(params) {
     ${units(c, c.enrolled, c.enrolled && few, '')}
   </section>`;
   };
+  // The Listening add-on: what it needs (a voice on this device) and what it is waiting for (words you know).
+  const listenNote = (c) => {
+    const novoice = hasSpeech() ? (voicesKnown() && !voiceFor(c.lang)) : true;
+    const g = c.listen || {};
+    const wait = g.wait && !num(g.ready) ? `<div class="addon held"><span class="grow small"><b>${esc(g.wait.title)}</b> opens when you know ${num(g.need)}% of its words: you know ${num(g.wait.share)}% now.
+      <span class="dim">A conversation is only played once nearly every word in it is one you have met.</span></span></div>` : '';
+    return `${novoice ? `<div class="addon ls-novoice">${noVoiceHtml(c.lang, c.language)}
+        <p class="small">Until then: <a href="/study?kind=read&course=${encodeURIComponent(c.id)}" data-link>read the next conversation</a> and answer the same questions. Read, it is not counted as listening.</p></div>` : ''}${wait}
+      ${!novoice && !wait ? `<div class="addon"><span class="grow small dim">Up to ${num(g.per_day)} new conversations a day, each about five minutes: listen, answer, then read. Replays are free.</span></div>` : ''}`;
+  };
   // One card per language: its levels as one strip, its add-ons below, each level's units to browse.
   const trackCard = (t) => {
     const mark = LANG_MARK[String(t.lang).slice(0, 2)] || String(t.language).slice(0, 2);
@@ -989,7 +1023,8 @@ function renderLibrary(params) {
         <button type="button" class="toggle" role="switch" aria-checked="${c.enrolled}" data-addon="${esc(c.id)}" ${c.units.length || c.enrolled ? '' : 'disabled'} aria-label="${esc(addonName(c))}: ${c.enrolled ? 'on' : 'off'}"><i></i><span>${c.enrolled ? 'On' : 'Off'}</span></button></div>
         ${c.enrolled && c.hold && c.hold.held ? `<div class="addon held"><span class="grow small"><b>${esc(c.hold.title)}</b> opens after ${afterLabel(c.hold.after)}.
           <span class="dim">Its conversations use words the course teaches by then.</span></span>
-          <button type="button" class="btn" data-talk-open="${esc(c.hold.unit)}" data-course="${esc(c.id)}">Start anyway</button></div>` : ''}
+          ${c.addon !== 'listen' || (c.listen && c.listen.held_ready) ? `<button type="button" class="btn" data-talk-open="${esc(c.hold.unit)}" data-course="${esc(c.id)}">Start anyway</button>` : ''}</div>` : ''}
+        ${c.addon === 'listen' && c.enrolled ? listenNote(c) : ''}
         ${c.enrolled ? units(c, true, false, `${esc(addonName(c))}: `) : ''}`).join('')}</div>` : ''}
     ${stages.map((c, i) => units(c, t.enrolled, t.enrolled && few && c.current_stage, `<b>${esc(c.level)}</b> ${esc(c.title.split(' — ').pop().replace(/^[A-C][12]\s*/, ''))}: `, curIdx >= 0 && i > curIdx)).join('')}
   </section>`;
@@ -1017,6 +1052,10 @@ async function renderUnit(cid, uid) {
     if (it.type === 'concept') { a = esc(it.term); b = esc(it.def); }
     else if (it.type === 'mcq' || it.type === 'multi' || it.type === 'order') { a = esc(it.q); b = `<span class="dim">${esc(it.correct)}.</span> ${esc(it.why || '')}`; }
     else if (it.type === 'dialogue') { a = `<b>${esc(it.title)}</b>`; b = esc(it.scene || ''); }
+    else if (it.type === 'listening') {
+      a = `<b>${esc(it.title)}</b>`;
+      b = `${esc(it.scene || '')}${it.lines ? `<details class="ls-heardtext"><summary>The text</summary>${it.lines.map((l) => `<p><span class="dim small">${esc(l.name)}</span> <span lang="${esc(lang)}">${esc(l.l2_k || l.l2)}</span>${l.rom ? ` <span class="rom">${esc(l.rom)}</span>` : ''}<br><span class="dim small">${esc(l.l1)}</span></p>`).join('')}</details>` : '<br><span class="dim small">The text is shown once you have heard it.</span>'}`;
+    }
     else if (it.type === 'cloze') { const full = it.full; a = `${esc(full)} ${canSpeak(lang) ? `<button class="say tiny" data-say="${esc(full)}" aria-label="Play audio">${ICON.sound}</button>` : ''}`; b = esc(it.l1 || ''); }
     else if (it.type === 'glyph') { a = `<span class="glyph" lang="${esc(lang)}">${esc(it.l2)}</span> ${canSpeak(lang) ? `<button class="say tiny" data-say="${esc(it.l2)}" aria-label="Play audio">${ICON.sound}</button>` : ''}`; b = `${esc(it.rom)}${it.l1 ? ` <span class="dim small">${esc(it.l1)}</span>` : ''}`; }
     else { a = `<span lang="${esc(lang)}">${esc(it.l2_k || it.l2)}</span>${it.l2_k ? ` <span class="yomi inline" lang="ja">${esc(it.l2)}</span>` : ''}${it.rom ? ` <span class="rom">${esc(it.rom)}</span>` : ''} ${canSpeak(lang) ? `<button class="say tiny" data-say="${esc(it.l2)}" aria-label="Play audio">${ICON.sound}</button>` : ''}`; b = `${esc(it.l1)}${it.note ? `<br><span class="dim small">${esc(it.note)}</span>` : ''}`; }

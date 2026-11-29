@@ -79,6 +79,7 @@ def blank() -> dict:
         "words": {},                  # word -> {l1, form, ctx, ts}: saved to learn ("My words")
         "book_pos": {},               # book id -> reading position (character offset); the books sit beside this file
         "games": {},                  # the minigames' own log (games.py); never read by the scheduler
+        "listen": {"last": {}, "slow": {}, "hard": {}},   # listening.py: last draw of questions, "slower" steps, reasons
     }
 
 
@@ -216,6 +217,8 @@ def sanitize(data: dict) -> dict:
                         for k, v in (pl.items() if isinstance(pl, dict) else []) if isinstance(k, str) and isinstance(v, dict)}
     from . import games              # local import, as above
     st["games"] = games.sanitize(data.get("games"))
+    from . import listening          # local import, as above
+    st["listen"] = listening.sanitize(data.get("listen"))
     return st
 
 

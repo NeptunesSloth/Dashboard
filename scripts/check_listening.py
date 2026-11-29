@@ -343,7 +343,7 @@ said talk talks talking speak speaks speaking want wants wanted need needs like 
 
 
 def _stem(w: str) -> str:
-    w = w.lower()
+    w = re.sub(r"['’]s?$", "", w.lower())
     for suf, cut in (("ies", 3), ("ing", 3), ("ed", 2), ("es", 2), ("s", 1)):
         if w.endswith(suf) and len(w) - cut >= 3:
             return w[:-cut] + ("y" if suf == "ies" else "")
@@ -352,7 +352,7 @@ def _stem(w: str) -> str:
 
 def _content(text: str) -> list[str]:
     """The content words of an English phrase, lightly stemmed."""
-    return [_stem(w) for w in re.findall(r"[A-Za-z][A-Za-z'’]*", str(text)) if w.lower() not in _STOP and len(w) > 2]
+    return [_stem(w) for w in re.findall(r"[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’]*", str(text)) if w.lower() not in _STOP and len(w) > 2]
 
 
 @lru_cache(maxsize=None)
@@ -385,7 +385,9 @@ def giveaways(item: dict, track: str) -> list[str]:
     for q in item.get("questions") or []:
         if q.get("stage") != "gist" or q.get("kind") != "choose":
             continue
-        words = [w for w in dict.fromkeys(_content(q.get("answer", ""))) if w not in people]
+        front = f"{item.get('title', '')} {item.get('scene', '')}"
+        proper = {_stem(w) for w in re.findall(r"[A-ZÀ-Ý][A-Za-zÀ-ÿ'’]*", str(q.get("answer", ""))) if re.search(rf"\b{re.escape(w)}\b", front)}
+        words = [w for w in dict.fromkeys(_content(q.get("answer", ""))) if w not in people | proper]
         hit = [w for w in words if w in shown]
         if words and len(hit) >= max(1, -(-2 * len(words) // 3)) and (iid, " ".join(hit)) not in GIVEAWAY_OK:
             others = [o for o in q.get("options") or [] if o != q.get("answer")]

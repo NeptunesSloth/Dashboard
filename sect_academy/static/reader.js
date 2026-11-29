@@ -393,6 +393,18 @@ function bindCard(word, lang, r) {
 }
 
 
+/* ---------------- the same card, for other pages (the transcript of a listening conversation) ---------------- */
+/** Cut a line into tappable words ({t, k}) the way a page is. ``ctx``: academy.js's helpers. */
+export async function wordTokens(ctx, text, lang) { C = C || ctx; await loadLangs(); return tokens(String(text), lang); }
+/** Open the lookup card on a word: its meanings, "Save word" to My words. ``sentence`` is kept with a saved word. */
+export async function lookupWord(ctx, word, lang, sentence = '', around = null, tapped = null) {
+  C = C || ctx; await loadLangs();
+  document.querySelectorAll('.w.on').forEach((x) => x.classList.remove('on'));
+  if (tapped) tapped.classList.add('on');
+  return showCard(String(word), lang, String(sentence).slice(0, 240), around, tapped);
+}
+export function closeLookup() { if (C) closeCard(); const el = document.getElementById('lk'); if (el) el.remove(); }
+
 /* ---------------- views ---------------- */
 const TABS = [['books', 'Books'], ['dict', 'Dictionary'], ['words', 'My words']];
 function tabs(on) {
