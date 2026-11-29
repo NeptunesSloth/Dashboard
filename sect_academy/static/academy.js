@@ -116,7 +116,7 @@ function voiceRows() {
   }
   return `<span>Only voices installed on this device are used, so nothing you study is sent anywhere. A language with no voice is read and typed instead of spoken.</span>
     ${rows.length ? `<ul class="voices">${rows.join('')}</ul>` : '<span>Enrol in a language to see its voice here.</span>'}
-    ${missing ? `<span>To add a voice. ${esc(WINDOWS_HINT)} Then restart the browser.</span>` : ''}`;
+    ${missing ? `<span>Adding one: ${esc(WINDOWS_HINT.replace('On Windows: ', 'on Windows, '))} Then restart the browser.</span>` : ''}`;
 }
 onVoices(() => { const el = document.getElementById('voices-row'); if (el) el.innerHTML = voiceRows(); });
 

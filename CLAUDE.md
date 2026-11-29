@@ -81,10 +81,11 @@ sect_academy/
                 reader.js (Read: shelf, pages, lookup card, dictionary, My words),
                 pictures.js (picture lessons: pins, drag/tap exercises),
                 handwriting.js (writing pad, live stroke hints, demo, self-check),
+                voices.js (speech: local voices only; every other file speaks through it),
                 art.js (places the painted art: the room grid, tiles, scenes, emblems), art/*.webp, academy.css, sw.js,
                 vendor/pdfjs/ (Mozilla pdf.js 3.11.174, Apache-2.0, LICENSE there)
 tests/          test_engine.py, test_learner.py, test_tracks.py, test_sect_optional.py, test_drills_lang.py, test_colony.py, test_dao.py, test_api.py, test_reader.py, test_reader_words.py, test_lexicon_fr_ko.py,
-                test_handwriting.py, test_overhaul.py (the sect overhaul, stage by stage),
+                test_handwriting.py, test_learner.py, test_content_checks.py, test_kanji_lines.py, test_voices.py, test_overhaul.py (the sect overhaul, stage by stage),
                 test_lexicon_zh_ja.py, lexicon_quality.py (zh/ja hit rate and word boundaries on the courses),
                 balance.py + test_balance.py (scripted 150-day games),
                 smoke_browser.py
@@ -223,6 +224,29 @@ docs/           ACADEMY_CONTENT.md, the design spec, research
   or romanisation, spacing ignored, pinyin tone numbers accepted, no typo
   forgiveness). An alternative answer written in the script needs its own
   romanisation listed in `alt` too.
+- **Language sessions** (`engine.py`; tests in `test_learner.py`): a new item gets a second look
+  later in the same session, one form up (`echo`, at most `ECHO_MAX`): practice only, never scheduled
+  or paid, dropped if the first answer was a miss. Wrong options come from items the learner has met
+  (`_distractors(..., met)`: this track, like with like; a character only against characters of its
+  class), never another accepted answer or a same-meaning item. Characters of a script unit count
+  half toward new-a-day (8 a day = 16 kana). A talk unit names the course unit it follows (`after`)
+  and is held until that unit is introduced, or "start anyway" (`talk_open`). A card skipped by
+  placement (`placed`) comes back typed first. Number drills take a range (`drills_num.RANGES`),
+  defaulting to what the course has reached.
+- **Kanji spellings** (Japanese only): `l2_k` / `ex_k` on vocab and phrase items, `l2_k` on dialogue
+  lines. `l2` / `ex` stay kana (what is graded, spoken and cut into build tiles); the kanji is the
+  main line with the kana under it (`yomi` in `academy.js`), and is accepted as a typed answer
+  (`_accepted`, `check_line`). Lines go to the page through `engine.line_view`; a result carries
+  `expected` (kana) and `expected_k`. Only kanji the course has taught (validator + content checks).
+- **Content checks** (`tests/test_content_checks.py`): per language (`LANGS`), every key and
+  alternative grades as correct, choices have one right answer, cloze shape, punctuation and article
+  rules, romanisation matches the script, kanji spellings read as their kana. A new language is added
+  to `LANGS` with its rules.
+- **Voices are local only** (`static/voices.js`, the one file that touches `speechSynthesis`): only
+  `localService === true` voices are listed or used; a remote voice would send text off the machine.
+  No local voice for a language = no speech: listening falls back to typing, the reason is said once
+  (with the Windows path), and Settings "Voices" lists the voice per enrolled language. The smoke
+  test offers a remote and a local voice per language and fails if a remote one speaks.
 - **Exam versions**: CySA+ is CS0-004 (June 2026). CCNA follows v2.0 (first
   test 3 February 2027; v1.1 is live until then). Topics v2.0 dropped sit in
   `cn-bg-*` units under domain `x` (weight 0), so trials never draw them.
