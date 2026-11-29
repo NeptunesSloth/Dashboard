@@ -545,7 +545,7 @@ function questionHtml(q, value, idp) {
     return `${head}<p class="dim small">Choose ${num(q.pick)}.</p>
       <div class="opts">${q.choices.map((c, i) => `<button class="opt ${picked.includes(c) ? 'picked' : ''}" data-multi="${i}"><kbd>${picked.includes(c) ? '✓' : ''}</kbd><span>${esc(c)}</span></button>`).join('')}</div>`;
   }
-  if (TYPED.has(q.mode)) {
+  if (isTyped(q.mode)) {
     const accents = ACCENTS[(q.lang || '').slice(0, 2)] || [];
     return `${head}<div class="typed"><input type="text" id="${idp}-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(typeof value === 'string' ? value : '')}" aria-label="Your answer">
       ${accents.length ? `<div class="accents">${accents.map((a) => `<button type="button" data-acc="${a}" tabindex="-1">${a}</button>`).join('')}</div>` : ''}</div>`;
@@ -593,6 +593,8 @@ const ACCENTS = { fr: 'é è ê à ç ù â î ô û ë ï œ'.split(' '), es: '
   zh: 'ā á ǎ à ē é ě è ī í ǐ ì ō ó ǒ ò ū ú ǔ ù ǖ ǘ ǚ ǜ'.split(' '), ja: 'ā ī ū ē ō'.split(' ') };
 const TYPED = new Set(['type_l2', 'listen', 'cloze_type', 'build_l2', 'glyph_type']);
 const TILES = new Set(['build_l2']);
+// A question answered by typing: the typed modes, and one line of a conversation asked on its own (placement, trials).
+const isTyped = (m) => TYPED.has(m) || /^line:\d+$/.test(String(m));
 
 async function renderStudy(params) {
   const practice = params && params.get('practice') === '1';
@@ -693,6 +695,16 @@ function runSession(s) {
         <div class="introcard">${pictureIntro(c, lang, sayBtn)}</div>
         <div class="foot"><button class="btn primary big" id="s-next">Got it</button></div>`);
       labelAll(view, c.pins); bindSay();
+      $('#s-next').onclick = next; $('#s-next').focus();
+      return;
+    }
+    if (c.type === 'dialogue') {
+      // A new conversation: the whole exchange, both parts, to read aloud before playing your own part.
+      const mine = (l) => l.who === c.you;
+      shell(`<div class="guide">${guide('calm')}<div class="speech">A new conversation. Read it through aloud, both parts. Then you play your part.</div></div>
+        <div class="introcard"><span class="newtag">New conversation</span><h2 style="margin:2px 0 4px">${esc(c.title)}</h2><p class="dim small">${esc(c.scene || '')}</p>
+        <div class="chat full">${(c.lines || []).map((l) => `<div class="say ${mine(l) ? 'me' : 'them'}"><div class="l2" lang="${esc(lang)}">${esc(l.l2)}</div>${l.rom ? `<div class="rom">${esc(l.rom)}</div>` : ''}<div class="l1">${esc(l.l1)}</div></div>`).join('')}</div></div>
+        <div class="foot"><button class="btn primary big" id="s-next">I have read it</button></div>`);
       $('#s-next').onclick = next; $('#s-next').focus();
       return;
     }
@@ -952,7 +964,10 @@ function runSession(s) {
   function feedback(ex, res, given) {
     const x = res.explain || {};
     if (ex.picture && x.pin && ex.mode !== 'pic_tap') pinLabel(view, x.pin.n, x.l2, res.correct ? 'ok' : 'no');   // the word, on its place
-    const flag = res.flag === 'tone' ? 'Right — but mind the tones.' : res.flag === 'accent' ? 'Right — mind the accents.' : res.flag === 'typo' ? 'Right — with a small slip.' : 'Correct';
+    const zh = String(ex.lang || '').startsWith('zh');
+    const flag = res.flag === 'tone' ? (zh ? 'Right — but mind the tones.' : 'Right — but mind the long vowels.') : res.flag === 'accent' ? 'Right — mind the accents.' : res.flag === 'typo' ? 'Right — with a small slip.' : 'Correct';
+    // the right letters with no tone (or no long vowel): say so, instead of a bare "Not quite"
+    const miss = res.flag === 'no_tone' ? (zh ? 'The right letters, but the tone is missing' : 'Nearly: the long vowel is missing') : 'Not quite';
     const when = !ex.retry && !s.practice && res.next_days != null ? (num(res.next_days) <= 0 ? 'It returns later in this session.' : `Next review in ${num(res.next_days)} day${num(res.next_days) === 1 ? '' : 's'}.`) : '';
     let detail;
     if (x.whys) {
@@ -967,10 +982,12 @@ function runSession(s) {
       // Show the pair once: the target-language form, then its meaning.
       const pair = x.l2 ? `<div class="ans" lang="${esc(ex.lang)}">${esc(x.l2)}</div>${x.rom ? `<div class="rom">${esc(x.rom)}</div>` : ''}${x.l1 ? `<p class="dim">${esc(x.l1)}</p>` : ''}` : '';
       const typedWrong = TYPED.has(ex.mode) && (!res.correct || res.flag) && res.expected !== x.l2 ? `<p>Answer: <b>${esc(res.expected)}</b></p>` : '';
-      detail = `${pair}${typedWrong}${x.note ? `<p class="dim small">${esc(x.note)}</p>` : ''}`;
+      // After a miss, the word in use: its example sentence is part of the correction.
+      const inUse = !res.correct && x.ex ? `<div class="exm small"><div lang="${esc(ex.lang)}">${esc(x.ex)}</div>${x.ex_rom ? `<div class="rom">${esc(x.ex_rom)}</div>` : ''}${x.ex_l1 ? `<div class="dim">${esc(x.ex_l1)}</div>` : ''}</div>` : '';
+      detail = `${pair}${typedWrong}${x.note ? `<p class="dim small">${esc(x.note)}</p>` : ''}${inUse}`;
     }
     const showExpected = x.why && !res.correct && ex.mode !== 'order';
-    $('#s-foot').innerHTML = `<div class="verdict ${res.correct ? 'ok' : 'no'}" role="status">${guide(res.correct ? 'happy' : 'oops', 52)}<div class="grow"><h3>${res.correct ? flag : 'Not quite'}</h3>
+    $('#s-foot').innerHTML = `<div class="verdict ${res.correct ? 'ok' : 'no'}" role="status">${guide(res.correct ? 'happy' : 'oops', 52)}<div class="grow"><h3>${res.correct ? flag : miss}</h3>
       ${showExpected ? `<div class="ans">${esc(res.expected)}</div>` : ''}${detail}
       ${when ? `<p class="dim small">${when}${!ex.retry && res.rewards && res.rewards.qi ? ` +${num(res.rewards.qi)} qi` : ''}</p>` : ''}</div></div>
       <button class="btn ${res.correct ? 'primary' : 'seal'} big" id="s-next">Continue</button>`;
@@ -1197,7 +1214,7 @@ async function runDrill(kind, opts) {
       if (res.ok === false) { toast(res.error); locked = false; return; }
       if (res.correct) score += 1;
       view.querySelectorAll('.opt').forEach((o) => { o.disabled = true; if (q.choices[+o.dataset.c] === res.expected) o.classList.add('right'); else if (q.choices[+o.dataset.c] === val) o.classList.add('wrong'); });
-      const slip = res.flag === 'accent' ? 'Right — mind the accents' : res.flag === 'tone' ? 'Right — mind the tones' : 'Right';
+      const slip = res.flag === 'accent' ? 'Right — mind the accents' : res.flag === 'tone' ? (q.lang === 'zh' ? 'Right — mind the tones' : 'Right — mind the long vowels') : 'Right';
       $('#d-foot').innerHTML = `<div class="verdict ${res.correct ? 'ok' : 'no'}" role="status">${guide(res.correct ? 'happy' : 'oops', 52)}<div class="grow"><h3>${res.correct ? slip : 'Not quite'}</h3>
         <div class="ans" lang="${esc(q.lang || '')}">${esc(res.expected)}</div><p class="small">${esc(res.why)}</p></div></div><button class="btn ${res.correct ? 'primary' : 'seal'} big" id="d-next">Continue</button>`;
       const b = $('#d-next'); b.focus(); b.onclick = () => { cur += 1; if (cur >= d.questions.length) done(); else draw(); };
@@ -1226,7 +1243,7 @@ async function startTrial(course, full) {
     return true;
   };
   const draw = () => {
-    const q = qs[cur]; const typed = TYPED.has(q.mode); const listq = q.mode === 'multi' || q.mode === 'order';
+    const q = qs[cur]; const typed = isTyped(q.mode); const listq = q.mode === 'multi' || q.mode === 'order';
     view.innerHTML = `<div class="session"><div class="top"><b class="grow">${esc(t.name)}</b><span class="timer" id="t-clock"></span></div>
       <div class="ex"><p class="ask">Question ${cur + 1} of ${qs.length}. ${esc(q.ask || '')}</p>
       ${questionHtml(q, answers[cur], 't')}

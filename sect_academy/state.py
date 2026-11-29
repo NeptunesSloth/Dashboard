@@ -134,7 +134,9 @@ def _clean_cards(raw) -> dict:
         out[k[:64]] = {"s": s, "d": float(_num(c.get("d"), 5.0, 1.0, 10.0)),
                        "due": float(_num(c.get("due"), 0.0, 0.0)), "last": float(_num(c.get("last"), 0.0, 0.0)),
                        "reps": reps, "lapses": _int(c.get("lapses"), 0, 0),
-                       "seen": float(_num(c.get("seen"), 0.0, 0.0)), **({"placed": True} if c.get("placed") is True else {})}
+                       "seen": float(_num(c.get("seen"), 0.0, 0.0)), **({"placed": True} if c.get("placed") is True else {}),
+                       # right first answers (the exercise ladder); absent on older saves
+                       **({"ok": min(reps, _int(c.get("ok"), 0, 0))} if "ok" in c else {})}
     return out
 
 

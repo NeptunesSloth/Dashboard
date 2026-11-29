@@ -302,6 +302,7 @@ input[type=text]:focus, input[type=number]:focus { outline: none; border-color: 
 @media (prefers-color-scheme: dark) { .verdict.ok { color: #7fe9c3; } .verdict.no { color: #ffada0; } }
 .verdict h3 { font-size: 1.2rem; margin-bottom: 2px; } .verdict .ans { font-size: 1.15rem; font-weight: 800; color: var(--ink); }
 .verdict p { margin: 3px 0 0; color: var(--ink); font-weight: 600; } .verdict .dim { color: var(--dim); }
+.verdict .exm { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); display: grid; gap: 2px; color: var(--ink); font-weight: 600; }
 @media (prefers-reduced-motion: no-preference) { .verdict { animation: pop .28s cubic-bezier(.2,1.4,.4,1); } .opt.right { animation: yes .35s ease; } .opt.wrong { animation: shake .35s ease; } }
 @keyframes pop { from { transform: translateY(14px) scale(.97); opacity: 0; } }
 @keyframes yes { 40% { transform: scale(1.03); } }

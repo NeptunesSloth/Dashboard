@@ -1,6 +1,7 @@
 """Mechanical checks on the language courses, one language at a time: what the answer key says is right
 must grade as right, a multiple-choice question must have one right option, and the house rules of each
-writing system hold (¿…? in Spanish, the space before ? ! in French, the article that matches the noun).
+writing system hold (¿…? in Spanish, the space before ? ! in French, the article that matches the noun;
+for Chinese, Japanese and Korean, the romanisation: it is shown to the learner and accepted as an answer).
 
 To put another language under these checks, add it to ``LANGS`` with the rules that apply to it. The
 checks every language gets are the ``test_*`` functions with no rule name in their ``_needs`` call.
@@ -15,6 +16,9 @@ from sect_academy import engine, packs
 LANGS = {
     "es": {"spaced_words", "cloze_case", "inverted_marks", "article_gender"},
     "fr": {"spaced_words", "cloze_case", "space_before_marks", "article_gender"},
+    "zh": {"romanised", "pinyin"},
+    "ja": {"romanised", "romaji", "alt_romanised"},
+    "ko": {"romanised", "revised_romanization", "alt_romanised"},
 }
 SEEDS = range(3)                 # each choice question is built this many times
 
@@ -192,3 +196,209 @@ def test_an_example_gives_the_noun_the_gender_of_its_headword(lang):
                     continue
                 bad.append((it["id"], it["l2"], it["ex"]))
     assert not bad, bad
+
+
+# ---------------------------------------------------------------------------
+# Chinese, Japanese, Korean: the romanisation
+# ---------------------------------------------------------------------------
+_HAN = re.compile(r"[\u4e00-\u9fff々]")
+_OTHER = re.compile(r"[0-9A-Za-z０-９]")
+_MARKED = {c: (v, i + 1) for v, row in engine._TONES.items() for i, c in enumerate(row[:4])}
+
+
+def _tight(s: str) -> str:
+    return engine._norm(s).replace(" ", "").replace("'", "")
+
+
+def _answers(it: dict):
+    """(where, the forms accepted, the alternatives listed) for everything a learner types for an item."""
+    if it["type"] == "dialogue":
+        for i in engine.my_lines(it):
+            ln = it["lines"][i]
+            yield f"{it['id']} line {i}", [ln["l2"], *ln.get("alt", []), *([ln["rom"]] if ln.get("rom") else [])], ln.get("alt", [])
+    elif it["type"] in ("vocab", "phrase", "pin", "cloze", "glyph"):
+        yield it["id"], engine._accepted(it), it.get("alt", [])
+
+
+def _shown(it: dict):
+    """(where, script, romanisation) for everything shown with its romanisation."""
+    if it["type"] in ("vocab", "phrase", "pin"):
+        yield it["id"], it["l2"], it.get("rom", "")
+        if it.get("ex"):
+            yield it["id"] + " ex", it["ex"], it.get("ex_rom", "")
+    for i, ln in enumerate(it.get("lines") or []):
+        yield f"{it['id']} line {i}", ln["l2"], ln.get("rom", "")
+
+
+@pytest.mark.parametrize("lang", sorted(LANGS))
+def test_everything_in_the_script_is_shown_with_its_romanisation(lang):
+    """``rom`` on words, phrases, pins, glyphs and every dialogue line; ``ex_rom`` on every example."""
+    _needs(lang, "romanised")
+    bad = [where for _p, it in _items(lang) for where, _l2, rom in _shown(it) if not str(rom).strip()]
+    bad += [it["id"] for _p, it in _items(lang) if it["type"] == "glyph" and not it.get("rom")]
+    assert not bad, bad[:20]
+
+
+def _ja_romaji(kana: str) -> "re.Pattern":
+    """The course's rōmaji for spaced kana, as a pattern: kana as written (gakkou, koohii), the particles
+    は へ を as they are said (wa, e, o), and は at the end of こんにちは / では said wa."""
+    from sect_academy.lexicon import ja_rules
+    out = []
+    for w in engine._PUNCT.sub(" ", kana).split():
+        r = re.escape(ja_rules.romaji(w, macrons=False).replace("'", ""))
+        if w == "は":
+            r = "(?:wa|ha)"                  # the particle, or the word は (tooth)
+        elif w == "へ":
+            r = "(?:e|he)"
+        elif w == "を":
+            r = "o"
+        elif w.endswith("は"):
+            r = r[:-2] + "(?:wa|ha)"
+        out.append(r)
+    return re.compile("".join(out))
+
+
+@pytest.mark.parametrize("lang", sorted(LANGS))
+def test_japanese_romaji_spells_the_kana(lang):
+    """Every ``rom`` and ``ex_rom`` is the kana, letter for letter (the course writes its sentences in kana).
+    A macron in ``rom`` (ō) would be a second convention: the course types long vowels as written."""
+    _needs(lang, "romaji")
+    bad = []
+    for _p, it in _items(lang):
+        for where, l2, rom in _shown(it):
+            if _HAN.search(l2) or _OTHER.search(l2) or "ー" == l2:
+                continue
+            if not _ja_romaji(l2).fullmatch(_tight(rom)):
+                bad.append((where, l2, rom))
+    assert not bad, bad[:20]
+
+
+_RR_AS_SAID = {"넓적다리뼈": "neopjeokdarippyeo"}       # 넓 is said 넙 in 넓적-, an exception the rules do not cover
+
+
+@pytest.mark.parametrize("lang", sorted(LANGS))
+def test_korean_romanisation_follows_the_sound_rules(lang):
+    """Revised Romanization as the word is said (합니다 hamnida, 같이 gachi, 좋다 jota), word by word: the
+    same rules the dictionary uses (``lexicon.ko.romanise``)."""
+    _needs(lang, "revised_romanization")
+    from sect_academy.lexicon import ko
+    bad = [(where, l2, rom) for _p, it in _items(lang) for where, l2, rom in _shown(it)
+           if _tight(rom) != _tight(_RR_AS_SAID.get(l2, ko.romanise(l2)))]
+    assert not bad, bad[:20]
+
+
+def _romanised(lang: str, text: str) -> list[str]:
+    from sect_academy.lexicon import ja_rules, ko
+    if lang == "ko":
+        return [ko.romanise(text)]
+    words = engine._PUNCT.sub(" ", text).split()
+    said = {"は": "wa", "へ": "e", "を": "o"}
+    return [" ".join(said.get(w, ja_rules.romaji(w, macrons=False)) for w in words),
+            " ".join(ja_rules.romaji(w, macrons=False) for w in words)]
+
+
+@pytest.mark.parametrize("lang", sorted(LANGS))
+def test_an_alternative_in_the_script_can_also_be_typed_romanised(lang):
+    """CLAUDE.md: "An alternative answer written in the script needs its own romanisation listed in alt
+    too." A learner who types romanised must not be marked wrong for an answer the key accepts."""
+    _needs(lang, "alt_romanised")
+    bad = []
+    for _p, it in _items(lang):
+        for where, accepted, alts in _answers(it):
+            for a in alts:
+                if not engine.is_script(a) or _HAN.search(a) or _OTHER.search(a) or "ー" in a or a.endswith("っ"):
+                    continue                 # kanji and digits have no one reading; ー and a clipped っ no one spelling
+                if not any(engine.check_typed(r, accepted)["correct"] for r in _romanised(lang, a)):
+                    bad.append((where, a, _romanised(lang, a)[0]))
+    assert not bad, bad[:20]
+
+
+def _tone_numbers(rom: str) -> str | None:
+    """Pinyin with tone marks as a learner types it with numbers (nǐ hǎo -> ni3 hao3). None where a word
+    has a neutral syllable inside it (gēbozhǒu), which is typed with a space or a 5 there."""
+    out = []
+    for word in re.split(r"([\s'’-]+)", rom.lower()):
+        groups = re.findall(r"[aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+", word)
+        marks = [c for c in word if c in _MARKED]
+        if len(marks) > 1 and len(marks) != len(groups):
+            return None
+        i, typed = 0, ""
+        while i < len(word):
+            c = word[i]
+            if c in _MARKED:
+                typed += _MARKED[c][0]
+                i += 1
+                while i < len(word) and word[i] in "aeiouü":
+                    typed += word[i]
+                    i += 1
+                typed += str(_MARKED[c][1])
+                continue
+            typed += c
+            i += 1
+        out.append(typed)
+    return "".join(out)
+
+
+@pytest.mark.parametrize("lang", sorted(LANGS))
+def test_pinyin_can_be_typed_with_tone_numbers_and_a_wrong_tone_is_wrong(lang):
+    """Every romanised answer in the key is also right typed with tone numbers; typed with no tones it is
+    a flagged slip from four letters up; and the same letters with another tone are not accepted unless
+    the key lists that reading too."""
+    _needs(lang, "pinyin")
+    bad, n = [], 0
+    for _p, it in _items(lang):
+        for where, accepted, _alts in _answers(it):
+            forms = {_tight(a) for a in accepted}
+            for a in accepted:
+                if engine.is_script(a) or not any(c in _MARKED for c in a):
+                    continue
+                typed = _tone_numbers(a)
+                if typed is None:
+                    continue
+                n += 1
+                r = engine.check_typed(typed, accepted)
+                if not r["correct"] or r["flag"]:
+                    bad.append((where, a, typed))
+                plain = engine._strip_accents(a)
+                if len(_tight(plain)) >= 4 and _tight(plain) not in forms:
+                    r = engine.check_typed(plain, accepted)
+                    if not r["correct"] or r["flag"] != "tone":
+                        bad.append((where, a, "no tones", r["flag"]))
+                first = next(c for c in a if c in _MARKED)
+                v, t = _MARKED[first]
+                wrong = a.replace(first, engine._TONES[v][t % 4], 1)
+                if _tight(wrong) not in forms and engine.check_typed(wrong, accepted)["correct"]:
+                    bad.append((where, a, "wrong tone accepted", wrong))
+    assert n > 2000 and not bad, bad[:20]
+
+
+@pytest.mark.parametrize("lang", sorted(LANGS))
+def test_a_chinese_alternative_sentence_has_its_pinyin_next_to_it(lang):
+    """A different wording in characters (four or more) is followed by its pinyin in ``alt``, unless it is
+    the key again with other punctuation, or one of two spellings that share the pinyin after them."""
+    _needs(lang, "pinyin")
+    bad = []
+    for _p, it in _items(lang):
+        for where, accepted, alts in _answers(it):
+            for k, a in enumerate(alts):
+                if not engine.is_script(a) or _OTHER.search(a) or len(_HAN.findall(a)) < 4 or _tight(a) == _tight(accepted[0]):
+                    continue
+                after = alts[k + 1:k + 3]
+                if not any(not engine.is_script(x) for x in after):
+                    bad.append((where, a))
+    assert not bad, bad[:20]
+
+
+@pytest.mark.parametrize("lang", sorted(LANGS))
+def test_the_course_is_in_simplified_characters(lang):
+    """Mainland simplified, except where an item is about Taiwan and says so in its meaning."""
+    _needs(lang, "pinyin")
+    traditional = set("幹機車這個們學說話時間電國語還沒對請問謝會來愛媽馬嗎給買賣錢點誰麼樣開關門見東車過長書讀寫聽歲兩樓飯館麵雞魚湯飲藥醫")
+    bad = []
+    for _p, it in _items(lang):
+        if "Taiwan" in str(it.get("l1", "")):
+            continue
+        for _where, s in _sentences(it):
+            if traditional & set(s):
+                bad.append((it["id"], s))
+    assert not bad, bad[:20]

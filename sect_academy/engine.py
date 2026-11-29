@@ -434,11 +434,17 @@ def _check_script(answer: str, accepted: list[str]) -> dict:
     forms = [tight(a) for a in accepted if a]
     if got in forms:
         return {"correct": True, "flag": None, "expected": expected}
-    plain = _strip_accents(got)
+    # Pinyin has no letter v: keyboards type it for ü (lv, nv), with or without a tone.
+    plain = _strip_accents(got).replace("v", "u")
+    toneless = got.replace("v", "u").replace("ü", "u") == plain
     for a, f in zip(accepted, forms):
         # no tones typed at all is a slip; the wrong tone is the wrong word
-        if not is_script(a) and got == plain and len(plain) >= 4 and plain == _strip_accents(f):
+        if not is_script(a) and toneless and len(plain) >= 4 and plain == _strip_accents(f).replace("v", "u"):
             return {"correct": True, "flag": "tone", "expected": a}
+    for a, f in zip(accepted, forms):
+        # a short answer with the right letters and no tone is still wrong, but the feedback can say what was missing
+        if not is_script(a) and toneless and plain == _strip_accents(f).replace("v", "u"):
+            return {"correct": False, "flag": "no_tone", "expected": a}
     return {"correct": False, "flag": None, "expected": expected}
 
 
@@ -517,35 +523,44 @@ def _personal_mode(it: dict, card: dict | None) -> str:
     return "cloze_type" if it.get("cloze") and reps % 2 else "type_l2"
 
 
+def _rung(card: dict | None) -> int:
+    """How far up the ladder of exercise forms a card has climbed: its right first answers. A miss does not
+    climb (so a word failed as a choice is not asked typed next); a card saved before "ok" was kept
+    counts its reviews less its lapses."""
+    c = card or {}
+    reps = int(c.get("reps", 0))
+    return max(0, min(reps, int(c.get("ok", reps - int(c.get("lapses", 0))))))
+
+
 def _mode_for(it: dict, card: dict | None, pack: dict) -> str:
-    reps = int((card or {}).get("reps", 0))
+    reps, rung = int((card or {}).get("reps", 0)), _rung(card)
     t = it["type"]
     if pack.get("personal") and t == "vocab":
         return _personal_mode(it, card)
     if t in ("vocab", "phrase"):
-        if reps == 0:
+        if rung == 0:
             return "choose_l1"
-        if reps == 1:
+        if rung == 1:
             return "choose_l2"
-        if reps == 2 and len(_tiles(it["l2"])) >= 3:
+        if rung == 2 and len(_tiles(it["l2"])) >= 3:
             return "build_l2"            # assemble the sentence from tiles before typing it cold
-        if pack.get("lang") and reps >= 3 and reps % 3 == 0:
+        if pack.get("lang") and rung >= 3 and reps % 3 == 0:
             return "listen"
         return "type_l2"
     if t == "glyph":
         if _write_due(it, card, pack):
             return "glyph_write"         # known well enough: write it from its sound (handwriting.js)
         # see it and pick its sound; hear the sound and pick it; then read it cold
-        return "glyph_choose" if reps == 0 else "glyph_pick" if reps == 1 else "glyph_type"
+        return "glyph_choose" if rung == 0 else "glyph_pick" if rung == 1 else "glyph_type"
     if t == "cloze":
-        return "cloze_choose" if reps == 0 else "cloze_type"
+        return "cloze_choose" if rung == 0 else "cloze_type"
     if t == "pin":
-        return _pin_mode(reps)
+        return _pin_mode(reps, rung)
     if t == "concept":
         return "choose_term" if reps % 2 == 0 else "choose_def"
     if t == "dialogue":
         # First rehearsals arrange the words; after that you answer from memory.
-        return "dialogue_build" if reps < 2 else "dialogue_type"
+        return "dialogue_build" if rung < 2 else "dialogue_type"
     return t          # mcq, multi, order: always the test itself
 
 
@@ -619,6 +634,20 @@ def _course_vocab(pack: dict, it: dict, field: str) -> tuple[list[str], set[str]
     return pool, other
 
 
+def _tone_hint(pack: dict, what: str = "") -> str:
+    """Mandarin: say how a tone is typed. A syllable typed without its tone is marked wrong, so the
+    instruction has to say so before the learner finds out the hard way."""
+    if not str(pack.get("lang", "")).startswith("zh"):
+        return ""
+    return " (pinyin with its tone: nǐ or ni3)" if what == "glyph" else " (in characters, or pinyin with tones: nǐ hǎo or ni3 hao3)"
+
+
+def _script_hint(pack: dict, l2: str) -> str:
+    if not is_script(l2):
+        return ""
+    return _tone_hint(pack) or " (romanised, or in the script)"
+
+
 def build_exercise(it: dict, mode: str, pack: dict, seed: int = 0) -> dict:
     rng = random.Random(f"{it['id']}:{mode}:{seed}")
     ex: dict = {"item": it["id"], "course": pack["id"], "mode": mode, "type": it["type"],
@@ -640,7 +669,7 @@ def build_exercise(it: dict, mode: str, pack: dict, seed: int = 0) -> dict:
     elif mode == "glyph_pick":
         ex.update(prompt=it["rom"], say=it["l2"], sub=it.get("l1", ""), ask="Which one is it?", choices=choices("l2", it["l2"]), big=True)
     elif mode == "glyph_type":
-        ex.update(prompt=it["l2"], sub=it.get("l1", ""), ask="Type how it is read", big=True)
+        ex.update(prompt=it["l2"], sub=it.get("l1", ""), ask="Type how it is read" + _tone_hint(pack, "glyph"), big=True)
     elif mode == "glyph_write":
         ex.update(prompt=it["rom"], say=it["l2"], sub=it.get("l1", ""), ask="Write it, stroke by stroke",
                   chars=hand.public(it["l2"], pack.get("lang", "")), credit=hand.credit(pack.get("lang", "")))
@@ -648,7 +677,7 @@ def build_exercise(it: dict, mode: str, pack: dict, seed: int = 0) -> dict:
         ex.update(prompt=it["l1"], ask=f"Choose the {pack.get('language', 'translation')}", choices=choices("l2", it["l2"]))
     elif mode == "type_l2":
         ex.update(prompt=it["l1"], ask=f"Type it in {pack.get('language', 'the language')}"
-                  + (" (romanised, or in the script)" if is_script(it["l2"]) else ""))
+                  + _script_hint(pack, it["l2"]))
     elif mode == "build_l2":
         words = _tiles(it["l2"])
         pool = [w for o in next(u for u in pack["units"] if u["id"] == it["unit"])["items"]
@@ -656,9 +685,12 @@ def build_exercise(it: dict, mode: str, pack: dict, seed: int = 0) -> dict:
         rng.shuffle(pool)
         bank = words + pool[:3]
         rng.shuffle(bank)
-        ex.update(prompt=it["l1"], ask="Build the sentence", bank=bank)
+        # one unspaced word in a script is spelled out of its characters: that is not "a sentence"
+        ask = "Build the sentence" if len(str(it["l2"]).split()) > 1 or not is_script(it["l2"]) or _PUNCT.search(it["l2"]) \
+            else "Put its characters in order"
+        ex.update(prompt=it["l1"], ask=ask, bank=bank)
     elif mode == "listen":
-        ex.update(say=it["l2"], hint=it["l1"], ask="Type what you hear" + (" (romanised, or in the script)" if is_script(it["l2"]) else ""))
+        ex.update(say=it["l2"], hint=it["l1"], ask="Type what you hear" + _script_hint(pack, it["l2"]))
     elif mode == "cloze_choose":
         ex.update(prompt=it["text"], sub=it.get("l1", ""), ask="Fill the blank", choices=choices("answer", it["answer"]))
     elif mode == "cloze_type" and it["type"] == "vocab":     # a saved word, blanked in the sentence it was saved from
@@ -835,9 +867,11 @@ PIC_MODES = ("pic_drag", "pic_tap")
 PIC_DECOYS = 2          # spare word chips on a drag exercise, when the picture has other pins
 
 
-def _pin_mode(reps: int) -> str:
-    """New: put the words on the picture. Met once: tap the pin a word names. Then type it."""
-    return "pic_drag" if reps == 0 else "pic_tap" if reps == 1 else "type_l2"
+def _pin_mode(reps: int, rung: int | None = None) -> str:
+    """New: put the words on the picture. Then tap the pin a word names, until that has gone right once
+    (``rung``: right first answers so far). Then type it."""
+    rung = reps if rung is None else rung
+    return "pic_drag" if reps == 0 else "pic_tap" if rung <= 1 else "type_l2"
 
 
 def _pic_view(it: dict) -> dict:
@@ -1034,8 +1068,11 @@ def mistakes(course: str | None = None, limit: int = 40) -> dict:
                 continue
             pack = packs.get(it["pack"])
             rows.append({"item": iid, "course": pack["title"], "n": m["n"], "ts": m["ts"], "given": m["given"],
-                         "prompt": it.get("q") or it.get("l1") or it.get("term") or it.get("title") or it.get("text", ""),
-                         "expected": _explain(it).get("answer") or (it.get("l2") or it.get("def") or it.get("answer") or "")})
+                         # a character is asked by its shape and answered by its sound
+                         "prompt": (it["l2"] if it["type"] == "glyph" else "") or it.get("q") or it.get("l1") or it.get("term")
+                                   or it.get("title") or it.get("text", ""),
+                         "expected": (it["rom"] if it["type"] == "glyph" else "") or _explain(it).get("answer")
+                                     or (it.get("l2") or it.get("def") or it.get("answer") or "")})
         rows.sort(key=lambda r: (-r["n"], -r["ts"]))
         return {"ok": True, "count": len(rows), "items": rows[:limit]}
 
@@ -1141,7 +1178,8 @@ def build_session(course: str | None = None, size: int | None = None, now: float
                 fresh += [(line[0], it) for it in _new_items(st, pack, min(per_line, stats["new_left"]))]
         for cid, it in fresh:
             pack = packs.get(cid)
-            if it["type"] not in ("mcq", "multi", "order", "dialogue"):
+            # A new conversation is read through once (the whole exchange, both parts) before it is rehearsed.
+            if it["type"] not in ("mcq", "multi", "order"):
                 new_exs.append((build_exercise(it, "intro", pack, seed),
                                 build_exercise(it, _mode_for(it, None, pack), pack, seed)))
             else:
@@ -1157,10 +1195,14 @@ def build_session(course: str | None = None, size: int | None = None, now: float
         rest = exercises[2:]
         for i in range(0, len(new_exs), 3):
             batch = new_exs[i:i + 3]
-            woven += [intro for intro, _ in batch if intro]
+            woven += [intro for intro, test in batch if intro and test["type"] != "dialogue"]
+            model = {test["item"]: intro for intro, test in batch if intro and test["type"] == "dialogue"}
             tests = [test for _, test in batch]
             random.Random(seed + i).shuffle(tests)
-            woven += tests
+            for test in tests:
+                if test["item"] in model:
+                    woven.append(model[test["item"]])      # a conversation: read it, then play your part at once
+                woven.append(test)
             woven += rest[:2]
             rest = rest[2:]
         woven += rest
@@ -1258,6 +1300,7 @@ def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: boo
         else:
             grade = fsrs.GOOD
         new_card = _review(st, card, grade, now)
+        new_card["ok"] = _rung(card) + (1 if res["correct"] else 0)      # right first answers: the exercise ladder (_mode_for)
         st["cards"][item_id] = new_card
         d = _day(st, now)
         d["answers"] += 1
@@ -1563,8 +1606,8 @@ def _placement_block(st: dict, pl: dict) -> list[dict]:
     picks = rng.sample(pool, min(PLACEMENT_PER_UNIT[pack["kind"]], len(pool)))
     block = []
     for it in picks:
-        if it["type"] in ("cloze", "vocab", "phrase", "dialogue", "pin"):
-            mode = _typed_mode(it, rng)
+        if it["type"] in ("cloze", "vocab", "phrase", "dialogue", "pin", "glyph"):
+            mode = _typed_mode(it, rng)          # a glyph is read cold: see it, type its sound
         elif it["type"] == "concept":
             mode = "choose_term"
         else:
