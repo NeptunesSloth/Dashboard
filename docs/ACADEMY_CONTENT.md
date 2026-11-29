@@ -1,4 +1,4 @@
-# Sect Academy — content authoring guide
+# Content authoring guide
 
 Courses are plain YAML "packs" in `sect_academy/packs/`. They are
 curated, original, and work with no LLM and no network. Validate with:
@@ -26,7 +26,7 @@ level: A1                     # with track: a stage (A1-C2; stages run in level 
 exam:                         # cert packs only
   name: CompTIA Security+
   code: SY0-701
-  questions: 30               # length of the quick in-app trial (mock exam)
+  questions: 30               # length of the quick in-app test (mock exam)
   minutes: 30
   pass_pct: 85                # in-app pass mark: deliberately above the real exam's
   full: {questions: 90, minutes: 90}   # optional full-length mock
@@ -329,7 +329,7 @@ and `l1` only to override the English):
   since あし is both leg and foot). Pins are numbered in the picture's order.
 - Within one picture no two pins may share an `l2`.
 - **The painting** is `sect_academy/static/art/pic_<id>.webp` (1200x900; brief in
-  `docs/ART_PIPELINE.md`, "Round 3"). A unit holding a picture that has not been
+  `docs/ART_PIPELINE.md`). A unit holding a picture that has not been
   painted yet is **held back**: it is listed as "Picture coming soon" and nothing
   asks for the image. So put each picture in **its own unit**. Progress is kept by
   item id, so a lesson simply opens when its painting lands (on the next start).
@@ -337,8 +337,8 @@ and `l1` only to override the English):
 
 **How it is practised.** New pins: the picture with all its new words is
 introduced, then **put the words on the picture** (one exercise for the picture,
-but every pin is answered, graded, scheduled and paid on its own; only the first
+but every pin is answered, graded and scheduled on its own; only the first
 answer to each issued pin counts). Met once: **tap the place** the word names.
 After that: **type the word** for a lit pin (the ordinary typed answer: accents,
-articles and CJK romanisation graded exactly as in `type_l2`). Trials, placement
+articles and CJK romanisation graded exactly as in `type_l2`). Tests, placement
 and the mistakes session ask pins typed.
