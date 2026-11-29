@@ -169,15 +169,13 @@ def test_saved_words_become_a_scheduled_deck_that_pays():
     tests = [e for e in s["exercises"] if e["mode"] != "intro"]
     assert tests and all(e["item"].startswith("my-es-") for e in s["exercises"])
     ex = tests[0]
-    qi_before = state.get()["colony"]["insight"]
     r = client.post("/api/answer", json={"session": s["session"], "item": ex["item"], "mode": ex["mode"], "answer": _truth(ex)}).json()
-    assert r["correct"] and r["rewards"]["insight"] == 1
-    assert state.get()["colony"]["insight"] == qi_before + 1
+    assert r["correct"] and "next_days" in r
     card = state.get()["cards"][ex["item"]]
     assert card["reps"] == 1 and card["due"] > 0                      # scheduled by FSRS
     # only the first answer to an issued item counts
     again = client.post("/api/answer", json={"session": s["session"], "item": ex["item"], "mode": ex["mode"], "answer": _truth(ex)}).json()
-    assert again["rewards"] == {} and state.get()["cards"][ex["item"]]["reps"] == 1
+    assert "next_days" not in again and state.get()["cards"][ex["item"]]["reps"] == 1
     # an item the session did not issue is graded for feedback but never scheduled
     other = next(i["id"] for i in pack["units"][0]["items"] if i["id"] not in {e["item"] for e in s["exercises"]}) \
         if len(s["exercises"]) < 10 else None

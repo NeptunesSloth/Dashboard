@@ -345,7 +345,7 @@ def test_a_new_item_comes_back_once_in_the_session_one_form_up_and_only_its_firs
     for ex, res in played:
         assert res["ok"] and res["correct"]
         if ex.get("echo"):
-            assert res["rewards"] == {} and "next_days" not in res          # practice: nothing paid, nothing scheduled
+            assert "next_days" not in res                                   # practice: nothing scheduled
     assert all(cards[i]["reps"] == 1 and cards[i]["ok"] == 1 for i in new)
     assert state.get()["days"][engine.day_of(state.get(), T0)]["answers"] == len(new)
     fin = engine.finish_session(session=s["session"], now=T0 + 60)

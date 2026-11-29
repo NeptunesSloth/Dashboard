@@ -136,14 +136,14 @@ def test_personal_cloze_over_http_is_scheduled_only_when_issued():
     ex = next(e for e in s["exercises"] if e["item"] == a)
     assert ex["mode"] == "cloze_type" and ex["prompt"] == "El gato ___ la puerta."
     r = client.post("/api/answer", json={"session": s["session"], "item": a, "mode": "cloze_type", "answer": "rascaba"}).json()
-    assert r["correct"] and r["rewards"] and r["expected"] == "rascaba"
+    assert r["correct"] and "next_days" in r and r["expected"] == "rascaba"
     assert state.get()["cards"][a]["reps"] == 4
     again = client.post("/api/answer", json={"session": s["session"], "item": a, "mode": "cloze_type", "answer": "rascaba"}).json()
-    assert again["rewards"] == {} and state.get()["cards"][a]["reps"] == 4  # only the first answer counts
+    assert "next_days" not in again and state.get()["cards"][a]["reps"] == 4  # only the first answer counts
     _post("es", "perro", "dog", "perro", "Mi perro come.")                    # saved after the session was issued
     c = reader.my_item_id("es", "perro")
     r = client.post("/api/answer", json={"session": s["session"], "item": c, "mode": "cloze_type", "answer": "perro"}).json()
-    assert r["correct"] and r["rewards"] == {} and c not in state.get()["cards"]
+    assert r["correct"] and "next_days" not in r and c not in state.get()["cards"]
     wrong = client.post("/api/answer", json={"session": s["session"], "item": c, "mode": "cloze_type", "answer": "gato"}).json()
     assert not wrong["correct"] and c not in state.get()["cards"]
 

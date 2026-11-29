@@ -258,20 +258,20 @@ def test_new_pins_are_one_drag_exercise_but_each_pin_is_its_own_card():
     placements[2]["answer"] = "el brazo"
     res = engine.answer_picture(placements, session=s["session"], now=T0 + 60)
     assert res["ok"] and (res["right"], res["total"]) == (4, 6) and not res["correct"]
-    assert res["rewards"]["insight"] == 4                                # paid per pin, like any item
+    assert all(r["next_days"] is not None for r in res["pins"])           # every pin scheduled, like any item
     assert [r["correct"] for r in res["pins"]] == [True, False, False, True, True, True]
     assert res["pins"][1]["expected"] == "el brazo" and res["pins"][1]["explain"]["pin"]["n"] == 2
     cards = state.get()["cards"]
     assert all(cards[p["item"]]["reps"] == 1 for p in drag["pins"])
     assert cards["pc-body-arm"]["lapses"] == 0 and cards["pc-body-arm"]["due"] < cards["pc-body-head"]["due"]
     assert set(state.get()["mistakes"]) == {"pc-body-arm", "pc-body-hand"}
-    # the same answers again (a retry, or a replay) schedule and pay nothing
+    # the same answers again (a retry, or a replay) schedule nothing
     before = {k: dict(v) for k, v in cards.items()}
     again = engine.answer_picture(placements, session=s["session"], now=T0 + 120)
-    assert again["ok"] and again["rewards"]["insight"] == 0 and state.get()["cards"] == before
-    # a pin this session did not issue is graded, never scheduled or paid
+    assert again["ok"] and all(r["next_days"] is None for r in again["pins"]) and state.get()["cards"] == before
+    # a pin this session did not issue is graded, never scheduled
     other = engine.answer_picture([{"item": "pc-sky-sun", "answer": "el sol"}], session=s["session"], now=T0 + 130)
-    assert other["ok"] and other["correct"] and other["rewards"]["qi"] == 0 and "pc-sky-sun" not in state.get()["cards"]
+    assert other["ok"] and other["correct"] and other["pins"][0]["next_days"] is None and "pc-sky-sun" not in state.get()["cards"]
     assert engine._day(state.get(), T0)["answers"] == 6
     fin = engine.finish_session(session=s["session"], now=T0 + 200)
     assert fin["ok"]
@@ -348,8 +348,8 @@ def test_tap_the_word_names_a_pin_by_number_only():
     assert len(taps) == 6 and all(e["picture"]["src"] == "/art/pic_tbody.webp" for e in taps)
     knee = next(e for e in taps if e["item"] == "pc-body-knee")
     r = engine.answer("pc-body-knee", "pic_tap", "4", session=s["session"], now=T0 + 5)
-    assert r["correct"] and r["explain"]["pin"] == {"n": 4, "x": 45.0, "y": 75.0} and r["rewards"]["qi"] > 0
-    assert engine.answer("pc-body-knee", "pic_tap", "4", session=s["session"], now=T0 + 6)["rewards"] == {}
+    assert r["correct"] and r["explain"]["pin"] == {"n": 4, "x": 45.0, "y": 75.0} and "next_days" in r
+    assert engine.answer("pc-body-knee", "pic_tap", "4", session=s["session"], now=T0 + 6)
     assert knee["say"] == "la rodilla"
 
 

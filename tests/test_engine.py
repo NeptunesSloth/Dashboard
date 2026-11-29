@@ -200,7 +200,7 @@ def test_retry_and_practice_do_not_reschedule():
     p = engine.build_practice(now=T0 + 120)
     assert p["ok"] and p["practice"]
     r = engine.answer("t-01-a", "choose_l2", "bonjour", practice=True, now=T0 + 120)
-    assert state.get()["cards"]["t-01-a"] == before and r["rewards"]["qi"] == 0     # practice changes nothing
+    assert state.get()["cards"]["t-01-a"] == before and "next_days" not in r     # practice changes nothing
 
 
 def test_formats_harden_as_cards_mature_and_reviews_come_due():
@@ -368,11 +368,11 @@ def test_sessions_are_recorded_server_side():
     ex = next(e for e in s["exercises"] if e["mode"] != "intro")
     r1 = engine.answer(ex["item"], ex["mode"], _truth(ex), session=sid, now=T0)
     card = dict(state.get()["cards"][ex["item"]])
-    insight = state.get()["colony"]["insight"]
+    tally = state.get()["days"][engine.day_of(state.get(), T0)]["answers"]
     r2 = engine.answer(ex["item"], ex["mode"], _truth(ex), session=sid, now=T0 + 5)      # replayed
-    assert r1["rewards"]["qi"] > 0 and r2["rewards"] == {} and state.get()["cards"][ex["item"]] == card
+    assert "next_days" in r1 and "next_days" not in r2 and state.get()["cards"][ex["item"]] == card
     r3 = engine.answer("t-02-d", "choose_l1", "four", session=sid, now=T0)               # never issued
-    assert r3["correct"] and "t-02-d" not in state.get()["cards"] and state.get()["colony"]["insight"] == insight
+    assert r3["correct"] and "t-02-d" not in state.get()["cards"] and state.get()["days"][engine.day_of(state.get(), T0)]["answers"] == tally
     assert not engine.answer(ex["item"], ex["mode"], "x", session="nope", now=T0)["ok"]
     for e in s["exercises"]:
         if e["mode"] != "intro":

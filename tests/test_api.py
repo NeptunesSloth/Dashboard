@@ -33,11 +33,11 @@ def _truth(ex):
 
 def test_shell_is_self_contained_and_offline():
     """Every page and asset is served locally, and nothing references another origin."""
-    for path in ("/", "/study", "/library", "/trials", "/progress"):
+    for path in ("/", "/study", "/read", "/library", "/tests", "/trials", "/progress"):
         r = client.get(path)
-        assert r.status_code == 200 and "Sect Academy" in r.text
+        assert r.status_code == 200 and f"<title>{engine.APP_NAME}</title>" in r.text and "{{" not in r.text
         assert "default-src 'self'" in r.headers["content-security-policy"]
-    for asset in ("/academy.js", "/sect.js", "/art.js", "/pictures.js", "/academy.css", "/sw.js", "/manifest.webmanifest", "/icon.svg"):
+    for asset in ("/academy.js", "/art.js", "/pictures.js", "/academy.css", "/sw.js", "/manifest.webmanifest", "/icon.svg"):
         r = client.get(asset)
         assert r.status_code == 200, asset
         body = r.text.replace("http://www.w3.org/", "")           # the SVG namespace is a name, not a request
@@ -71,12 +71,13 @@ def test_courses_are_complete_and_every_item_can_be_asked():
                     assert engine.check(it, mode, _truth(ex))["correct"], (it["id"], mode)
 
 
-def test_first_day_placement_study_and_the_sect():
+def test_first_day_setup_placement_and_study():
     assert not client.get("/api/overview?tz=60").json()["onboarded"]
-    ov = client.post("/api/setup", json={"name": "Azure Lantern", "master": "Jay", "courses": ["french-a1", "isc2-cc"],
-                                         "storyteller": "calm"}).json()
-    assert ov["onboarded"] and ov["sect"]["name"] == "Azure Lantern" and ov["sect"]["storyteller"] == "calm"
-    assert len(ov["sect"]["pawns"]) == 3 and ov["settings"]["tz_offset_min"] == 60
+    ov = client.post("/api/setup", json={"courses": ["french-a1", "isc2-cc"]}).json()
+    assert ov["onboarded"] and ov["app"] == engine.APP_NAME and "sect" not in ov
+    assert ov["streak"] == {"streak": 0, "best": 0, "studied_today": False, "at_risk": False, "grace": 2, "holiday": False,
+                            "week": {"days": 0, "goal": 5}}
+    assert ov["settings"]["tz_offset_min"] == 60 and not any(k.startswith("sect") for k in ov["settings"])
     # placement: knows unit one, not unit two
     p = client.post("/api/placement/start", json={"course": "french-a1"}).json()
     r = client.post("/api/placement/answer", json={"placement": p["placement"], "answers": [_truth(q) for q in p["questions"]]}).json()
@@ -93,38 +94,29 @@ def test_first_day_placement_study_and_the_sect():
             continue
         r = client.post("/api/answer", json={"session": s["session"], "item": ex["item"], "mode": ex["mode"], "answer": _truth(ex)}).json()
         if ex.get("echo"):
-            assert r["correct"] and r["rewards"] == {}       # a new item's second look: practice, nothing paid
+            assert r["correct"] and "next_days" not in r     # a new item's second look: practice, nothing scheduled
             continue
-        assert r["correct"] and r["rewards"]["qi"] > 0 and r["rewards"]["insight"] == 1
+        assert r["correct"] and "next_days" in r and "rewards" not in r
         n += 1
     assert client.post("/api/answer", json={"item": "fr-01-bonjour", "mode": "choose_l1", "answer": "x"}).status_code == 422
     fin = client.post("/api/session/finish", json={"session": s["session"], "secs": 300}).json()
     assert fin["counted"] and fin["streak"] == 1
     assert client.post("/api/session/finish", json={"session": s["session"], "secs": 1}).json()["already"]
+    assert n >= 8
     ov = client.get("/api/overview").json()
-    assert ov["sect"]["insight"] == n and ov["sect"]["studied_today"]
-    assert any(t["label"].startswith("The Master lectured") for t in ov["sect"]["pawns"][1]["thoughts"])
-    # the sect: orders, time, research
-    pawn = ov["sect"]["pawns"][1]["id"]
-    assert client.post("/api/sect/priority", json={"pawn": pawn, "job": "wood", "level": 1}).json()["ok"]
-    assert client.post("/api/sect/research", json={"tech": "irrigation"}).json()["ok"]
-    r = client.post("/api/sect/tick", json={"hours": 5}).json()
-    assert r["ok"] and r["hours"] >= 1 and r["sect"]["hour"] > ov["sect"]["hour"]
-    assert client.post("/api/sect/build", json={"room": "nonsense"}).json()["ok"] is False
-    assert client.post("/api/sect/nonsense", json={}).status_code == 404
-    # a result scene waits in the view until it is dismissed
-    from sect_academy import colony
-    colony._scene(state.get()["colony"], "festival", True, "The Winter Vigil")
-    sc = client.post("/api/sect/tick", json={"hours": 0}).json()["sect"]["scenes"]
-    assert sc and sc[-1]["title"] == "The Winter Vigil" and isinstance(sc[-1]["painted"], bool)
-    r = client.post("/api/sect/scene-seen", json={"index": sc[-1]["id"]}).json()
-    assert r["ok"] and all(x["id"] != sc[-1]["id"] for x in r["sect"]["scenes"])
-    assert client.post("/api/sect/scene-seen", json={"index": sc[-1]["id"]}).json()["ok"] is False
+    assert ov["streak"]["streak"] == 1 and ov["streak"]["studied_today"] and ov["streak"]["week"]["days"] == 1
+    # holiday mode freezes the streak; the game's old routes are gone
+    assert client.post("/api/holiday", json={"on": True}).json() == {"ok": True, "holiday": True}
+    assert client.get("/api/overview").json()["streak"]["holiday"]
+    assert client.post("/api/holiday", json={"on": False}).json() == {"ok": True, "holiday": False}
+    for gone in ("/api/sect/tick", "/api/sect/seclusion", "/api/sect-mode"):
+        assert client.post(gone, json={}).status_code in (404, 405), gone
+    assert client.get("/sect.js").status_code == 404 and client.get("/art/hq_grid.webp").status_code == 404
     assert client.get("/api/stats").json()["cards"] >= 28
 
 
 def test_full_length_mock_backup_and_token():
-    client.post("/api/setup", json={"name": "S", "master": "M", "courses": ["security-plus"]})
+    client.post("/api/setup", json={"courses": ["security-plus"]})
     info = client.get("/api/trial", params={"course": "security-plus"}).json()
     assert info["ready"] and info["full"] == {"questions": 90, "minutes": 90} and not info["readiness"]["ready"]
     t = client.post("/api/trial/start", json={"course": "security-plus", "full": True}).json()
@@ -139,19 +131,20 @@ def test_full_length_mock_backup_and_token():
     state.reset_for_tests()
     assert not client.get("/api/overview").json()["onboarded"]
     assert client.post("/api/import", json=blob).json()["ok"]
-    assert client.get("/api/overview").json()["sect"]["name"] == "S"
+    assert client.get("/api/overview").json()["onboarded"] and len(client.get("/api/export").json()["trials"]) == 1
     assert client.post("/api/import", json={"nope": 1}).status_code == 400
     assert client.post("/api/import", content=b"{not json").status_code == 400
     assert client.post("/api/import", content=b" " * (state.MAX_IMPORT_BYTES + 1)).status_code == 413
-    bad = client.post("/api/import", json={"cards": {}, "days": [], "colony": {"hour": "x", "streak": "<img>"}})
-    assert bad.status_code == 200 and not client.get("/api/overview").json()["onboarded"]   # the sect restarts; nothing crashes
+    bad = client.post("/api/import", json={"cards": {}, "days": [], "streak": {"n": "<img>", "week": 3}, "colony": {"hour": "x", "streak": "<img>"}})
+    ov = client.get("/api/overview").json()
+    assert bad.status_code == 200 and not ov["onboarded"] and ov["streak"]["streak"] == 0   # nothing crashes, nothing leaks through
 
 
 def test_optional_token(monkeypatch):
     monkeypatch.setenv("SECT_ACADEMY_TOKEN", "s3cret")
     assert client.get("/").status_code == 200                                    # the shell itself is public
     assert client.get("/api/overview").status_code == 401
-    assert client.post("/api/sect/tick", json={"hours": 1}).status_code == 401
+    assert client.post("/api/holiday", json={"on": True}).status_code == 401
     assert client.get("/api/overview", headers={"x-academy-token": "s3cret"}).status_code == 200
 
 
@@ -194,7 +187,7 @@ def test_another_site_cannot_write_and_import_needs_json():
     blob = client.get("/api/export").json()
     assert client.post("/api/import", content=b'{"cards":{}}', headers={"content-type": "text/plain"}).status_code == 400
     assert client.post("/api/import", json=blob, headers={"origin": "http://evil.example"}).status_code == 403
-    assert client.post("/api/sect/tick", json={"hours": 1}, headers={"sec-fetch-site": "cross-site"}).status_code == 403
+    assert client.post("/api/holiday", json={"on": True}, headers={"sec-fetch-site": "cross-site"}).status_code == 403
     assert client.post("/api/import", json=blob, headers={"origin": "http://testserver", "sec-fetch-site": "same-origin"}).json()["ok"]
 
 
@@ -221,7 +214,7 @@ def test_the_paintings_are_served_from_a_fixed_list():
 
 
 def test_mistakes_are_remembered_until_put_right():
-    client.post("/api/setup", json={"name": "S", "master": "M", "courses": ["security-plus"]})
+    client.post("/api/setup", json={"courses": ["security-plus"]})
     s = client.post("/api/session", json={"course": "security-plus"}).json()
     ex = next(e for e in s["exercises"] if e.get("mode") not in (None, "intro", "multi", "order"))
     client.post("/api/answer", json={"session": s["session"], "item": ex["item"], "mode": ex["mode"], "answer": "definitely wrong"})
