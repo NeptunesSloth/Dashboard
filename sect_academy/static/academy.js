@@ -353,7 +353,7 @@ function renderHome() {
       <div><dt>Current</dt><dd class="num">${streak} day${streak === 1 ? '' : 's'}</dd></div>
       <div><dt>Best</dt><dd class="num">${num(g.best)} day${num(g.best) === 1 ? '' : 's'}</dd></div>
       <div><dt>This week</dt><dd class="num">${num(g.week.days)} of ${num(g.week.goal)} study days</dd></div>
-      <div><dt>Today</dt><dd class="num">${num(OV.today.answers)} answer${num(OV.today.answers) === 1 ? '' : 's'}, ${num(OV.today.sessions)} session${num(OV.today.sessions) === 1 ? '' : 's'}</dd></div>
+      <div><dt>Today</dt><dd class="num">${num(OV.today.answers)} answer${num(OV.today.answers) === 1 ? '' : 's'}</dd></div>
     </dl></section>
   </div>`;
   view.querySelectorAll('[data-act="end-holiday"]').forEach((un) => { un.onclick = endHoliday; });

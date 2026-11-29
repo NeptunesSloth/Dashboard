@@ -122,7 +122,7 @@ units:
           - {stage: detail, kind: choose, q: "Whose restaurant is it?", options: ["Julie's brother's", "Karim's brother's", "Julie's father's"], answer: "Julie's brother's", lines: [4], why: "'Le restaurant de mon frère', and Julie is speaking."}
           - {stage: detail, kind: tfn, q: "The dinner is at eight.", answer: "true", lines: [2, 3], why: "'À huit heures', said by both."}
           - {stage: detail, kind: tfn, q: "The restaurant is in front of the school.", answer: "true", lines: [4], why: "'Il est devant l'école.'"}
-          - {stage: detail, kind: tfn, q: "Karim has eaten at this restaurant before.", answer: "false", lines: [3], why: "He has to ask 'où est le restaurant ?'."}
+          - {stage: detail, kind: tfn, q: "The dinner is at Julie's house.", answer: "false", lines: [2], why: "'Nous mangeons au restaurant.'"}
           - {stage: detail, kind: tfn, q: "Karim's birthday is on Sunday.", answer: "not said", lines: [2], why: "Only Julie's birthday is mentioned."}
       - id: fr-ls-02-c
         type: listening
@@ -153,7 +153,7 @@ units:
       - id: fr-ls-03-a
         type: listening
         title: "Madame Roux in the morning"
-        scene: "Madame Roux goes into a café she knows well."
+        scene: "Madame Roux goes into a place she knows well."
         predict:
           q: "Which of these words do you expect to hear?"
           options: ["lait", "fromage", "poisson", "viande", "euros", "pomme"]
@@ -176,7 +176,7 @@ units:
       - id: fr-ls-03-b
         type: listening
         title: "A call in the evening"
-        scene: "A man phones a restaurant to order his dinner."
+        scene: "A man makes a phone call in the evening."
         lines:
           - {who: A, name: "Sophie", l2: "Restaurant Lyon, bonsoir ! Ici Sophie.", l1: "Restaurant Lyon, good evening! Sophie speaking."}
           - {who: B, name: "Monsieur Blanc", l2: "Bonsoir, Sophie. Ici monsieur Blanc. Je voudrais du poisson avec des légumes, s'il vous plaît.", l1: "Good evening, Sophie. This is Mr Blanc. I'd like fish with vegetables, please."}
@@ -289,7 +289,7 @@ units:
       - id: fr-ls-05-a
         type: listening
         title: "Alice and Monsieur Henri"
-        scene: "Alice is in a clothes shop where she often buys."
+        scene: "Alice is in a clothes shop where she often shops."
         predict:
           q: "Which of these words do you expect to hear?"
           options: ["robe", "carte", "belle", "argent", "prix", "magasin"]
@@ -331,13 +331,13 @@ units:
       - id: fr-ls-05-c
         type: listening
         title: "Élise pays"
-        scene: "Élise is at the till with three things. Monsieur Noël has the shop."
+        scene: "Élise is at the till with three things. Monsieur Noël owns the shop."
         lines:
           - {who: A, name: "Élise", l2: "Monsieur Noël, ça fait combien ?", l1: "Mr Noël, how much is that?"}
           - {who: B, name: "Monsieur Noël", l2: "Un sac rouge et deux livres… Ça fait soixante-quinze euros, Élise.", l1: "A red bag and two books… That's seventy-five euros, Élise."}
           - {who: A, name: "Élise", l2: "Soixante-quinze ? Non ! Le sac coûte trente euros et les livres, vingt. Ça fait cinquante.", l1: "Seventy-five? No! The bag costs thirty euros and the books, twenty. That's fifty."}
           - {who: B, name: "Monsieur Noël", l2: "Excusez-moi, Élise. Oui : trente et vingt, ça fait cinquante euros.", l1: "I'm sorry, Élise. Yes: thirty and twenty, that's fifty euros."}
-          - {who: A, name: "Élise", l2: "Merci. Je n'ai pas d'argent. Je peux payer par carte ?", l1: "Thank you. I have no cash. Can I pay by card?"}
+          - {who: A, name: "Élise", l2: "Merci. Je n'ai pas d'argent sur moi. Je peux payer par carte ?", l1: "Thank you. I have no money on me. Can I pay by card?"}
           - {who: B, name: "Monsieur Noël", l2: "Oui, Élise. Par carte, cinquante euros.", l1: "Yes, Élise. By card, fifty euros."}
         questions:
           - {stage: gist, kind: choose, q: "What goes wrong?", options: ["Mr Noël asks for too much money", "Élise has lost her card", "The shop does not have the books", "Élise wants to give the bag back"], answer: "Mr Noël asks for too much money", lines: [1, 2, 3], why: "He says seventy-five, Élise adds it up to fifty, and he says sorry."}
@@ -345,7 +345,7 @@ units:
           - {stage: detail, kind: choose, q: "What is Élise buying?", options: ["A red bag and two books", "Two red bags and a book", "A red bag and three books"], answer: "A red bag and two books", lines: [1], why: "'Un sac rouge et deux livres.'"}
           - {stage: detail, kind: choose, q: "How much does Élise pay in the end?", options: ["Fifty euros", "Seventy-five euros", "Thirty euros"], answer: "Fifty euros", lines: [3, 5], why: "'Trente et vingt, ça fait cinquante euros', and fifty again at the end."}
           - {stage: detail, kind: choose, q: "How much do the two books cost together?", options: ["Twenty euros", "Thirty euros", "Fifty euros"], answer: "Twenty euros", lines: [2], why: "'Le sac coûte trente euros et les livres, vingt.'"}
-          - {stage: detail, kind: tfn, q: "Élise pays by card.", answer: "true", lines: [4, 5], why: "She has no cash and Mr Noël says 'par carte'."}
+          - {stage: detail, kind: tfn, q: "Élise pays by card.", answer: "true", lines: [4, 5], why: "She has no money on her and Mr Noël says 'par carte'."}
           - {stage: detail, kind: tfn, q: "The books are in English.", answer: "not said", lines: [1, 2], why: "We hear how many books and what they cost, nothing else about them."}
 
   # ------------------------------------------------------------------ A2
@@ -386,7 +386,7 @@ units:
           - {stage: detail, kind: tfn, q: "Julien's sister lives in Italy.", answer: "not said", lines: [1], why: "She went with him; where she lives is never mentioned."}
       - id: fr-ls-06-b
         type: listening
-        title: "Quelle histoire !"
+        title: "What a journey!"
         scene: "Nadia asks her colleague Éric about his week away."
         lines:
           - {who: A, name: "Nadia", l2: "Bonjour, Éric. Alors, ce séjour à la montagne ?", l1: "Good morning, Éric. So, that stay in the mountains?"}
@@ -413,7 +413,7 @@ units:
       - id: fr-ls-06-c
         type: listening
         title: "Ten at night"
-        scene: "A couple walks into a hotel late in the evening."
+        scene: "Thomas and Sarah walk into a hotel late in the evening. Mrs Leroy is at the desk."
         lines:
           - {who: A, name: "Thomas Garnier", l2: "Bonsoir, madame. Nous avons réservé une chambre pour le week-end.", l1: "Good evening. We have booked a room for the weekend."}
           - {who: B, name: "Madame Leroy", l2: "Bonsoir, monsieur. Vous vous appelez comment ?", l1: "Good evening. What is your name?"}
@@ -445,14 +445,14 @@ units:
     items:
       - id: fr-ls-07-a
         type: listening
-        title: "A kilo of…"
-        scene: "A woman shops at a small grocer's."
+        title: "Red or green?"
+        scene: "Mrs Colin speaks to Mr Robert one morning."
         predict:
           q: "Which of these words do you expect to hear?"
           options: ["kilo", "morceau", "bouteille", "tranche", "salade", "poisson"]
           heard: ["kilo", "morceau", "salade"]
         lines:
-          - {who: A, name: "Monsieur Robert", l2: "Bonjour, madame ! Qu'est-ce que vous voulez aujourd'hui ?", l1: "Good morning, madam! What would you like today?"}
+          - {who: A, name: "Monsieur Robert", l2: "Bonjour, madame ! Qu'est-ce qu'il vous faut aujourd'hui ?", l1: "Good morning, madam! What would you like today?"}
           - {who: B, name: "Madame Colin", l2: "Bonjour. Je voudrais un kilo de pommes, s'il vous plaît.", l1: "Good morning. I'd like a kilo of apples, please."}
           - {who: A, name: "Monsieur Robert", l2: "Des rouges ou des vertes ?", l1: "Red ones or green ones?"}
           - {who: B, name: "Madame Colin", l2: "Des rouges. Mes enfants n'aiment pas les vertes.", l1: "Red ones. My children don't like the green ones."}
@@ -501,7 +501,7 @@ units:
       - id: fr-ls-07-c
         type: listening
         title: "Twenty euros"
-        scene: "Antoine goes into the baker's, as he does most mornings."
+        scene: "Antoine goes into a shop, as he does most mornings."
         lines:
           - {who: A, name: "Madame Aubry", l2: "Bonjour, Antoine ! Qu'est-ce que je vous donne ?", l1: "Good morning, Antoine! What can I get you?"}
           - {who: B, name: "Antoine", l2: "Bonjour, madame Aubry. Deux pains, s'il vous plaît, et une boîte de chocolats.", l1: "Good morning, Mrs Aubry. Two loaves, please, and a box of chocolates."}
@@ -522,7 +522,7 @@ units:
           - {stage: detail, kind: choose, q: "How much does everything cost?", options: ["Seventeen euros", "Fifteen euros", "Twenty euros", "Ten euros"], answer: "Seventeen euros", lines: [6], why: "'Quinze et deux… dix-sept euros.'"}
           - {stage: detail, kind: tfn, q: "In the end Antoine gets three euros back in all.", answer: "true", lines: [8, 10], why: "Two euros first, then 'voici un euro'."}
           - {stage: detail, kind: tfn, q: "The two loaves cost eight euros.", answer: "false", lines: [4, 6], why: "'Quinze et deux': the bread is two euros. Eight is the price of the small box."}
-          - {stage: detail, kind: tfn, q: "His mother's birthday is today.", answer: "not said", lines: [3], why: "He says it is her birthday, but not on which day."}
+          - {stage: detail, kind: tfn, q: "Antoine's mother lives nearby.", answer: "not said", lines: [3], why: "He says it is her birthday and that she likes chocolate, never where she lives."}
 
   - id: fr-ls-08
     title: "A place to live"
@@ -533,7 +533,7 @@ units:
       - id: fr-ls-08-a
         type: listening
         title: "The visit"
-        scene: "A man rings at a door. A woman opens."
+        scene: "Nicolas rings at a door. Mrs Fabre opens."
         predict:
           q: "Which of these words do you expect to hear?"
           options: ["loyer", "ascenseur", "chauffage", "jardin", "voisin", "banlieue"]
@@ -585,10 +585,10 @@ units:
           - {stage: detail, kind: choose, q: "What settles the choice?", options: ["Marion wants the quiet and the garden", "Damien does not want to take the train", "The suburb flat is nearer the office"], answer: "Marion wants the quiet and the garden", lines: [10, 11], why: "'Moi, je préfère le calme et le jardin.' — 'Bon. Alors…'"}
           - {stage: detail, kind: tfn, q: "The flat in the suburbs is smaller than the one in the centre.", answer: "false", lines: [3], why: "The centre flat 'est plus petit'."}
           - {stage: detail, kind: tfn, q: "From the suburbs, Damien's train journey takes forty minutes.", answer: "true", lines: [6, 7], why: "'Tu vas prendre le train tous les jours ?' — 'Oui, quarante minutes.'"}
-          - {stage: detail, kind: tfn, q: "Marion has seen both flats herself.", answer: "not said", lines: [0], why: "She asks whether Damien has seen them; nothing is said about her own visits."}
+          - {stage: detail, kind: tfn, q: "The flat in the suburbs has two bedrooms.", answer: "not said", lines: [3, 5], why: "We hear its rent and that it has a garden, never how many rooms it has."}
       - id: fr-ls-08-c
         type: listening
-        title: "Since last night"
+        title: "A call to Monsieur Roche"
         scene: "A tenant phones the owner of her flat."
         lines:
           - {who: A, name: "Pauline Meyer", l2: "Bonjour, monsieur Roche. C'est Pauline Meyer, la locataire du troisième étage.", l1: "Good morning, Mr Roche. It's Pauline Meyer, the tenant on the third floor."}
@@ -607,7 +607,7 @@ units:
           - {stage: gist, kind: choose, q: "What do they arrange?", options: ["He will come tomorrow at noon", "He will come this evening", "He will come tomorrow morning", "He will send someone next week"], answer: "He will come tomorrow at noon", lines: [7, 8], why: "'Demain à midi ?' — 'Oui, à midi, je serai à la maison.'"}
           - {stage: detail, kind: choose, q: "On which floor does Mrs Meyer live?", options: ["The third", "The first", "The second"], answer: "The third", lines: [0], why: "'La locataire du troisième étage.' The first floor is the neighbour she asked."}
           - {stage: detail, kind: choose, q: "How do they know the problem is only in her flat?", options: ["A neighbour's heating works fine", "Mr Roche has already been to look", "The lift works"], answer: "A neighbour's heating works fine", lines: [4, 5], why: "'Chez lui, le chauffage marche bien.' — 'Alors c'est dans votre appartement.'"}
-          - {stage: detail, kind: choose, q: "Why can he not come tomorrow morning?", options: ["She will be at work", "He will be at work", "The neighbour will be out"], answer: "She will be at work", lines: [5, 6], why: "He offers tomorrow morning; she says 'demain matin, je travaille'."}
+          - {stage: detail, kind: choose, q: "Why is tomorrow morning no good?", options: ["She will be at work", "He will be at work", "The neighbour will be out"], answer: "She will be at work", lines: [5, 6], why: "He offers tomorrow morning; she says 'demain matin, je travaille'."}
           - {stage: detail, kind: tfn, q: "The lift is working now.", answer: "true", lines: [9, 10], why: "'Oui, il marche mieux que la semaine dernière.'"}
           - {stage: detail, kind: tfn, q: "The heating stopped working this morning.", answer: "false", lines: [2], why: "'Depuis hier soir.'"}
           - {stage: detail, kind: tfn, q: "Mr Roche lives in the same building.", answer: "not said", lines: [5, 7], why: "He says when he can come, never where he lives."}
@@ -621,7 +621,7 @@ units:
       - id: fr-ls-09-a
         type: listening
         title: "Monsieur Carré"
-        scene: "A man sits down in a doctor's room."
+        scene: "Mr Carré has come to see Mrs Lemoine."
         predict:
           q: "Which of these words do you expect to hear?"
           options: ["fièvre", "rhume", "ordonnance", "hôpital", "ventre", "pharmacie"]
@@ -651,28 +651,28 @@ units:
       - id: fr-ls-09-b
         type: listening
         title: "A phone call at nine"
-        scene: "A man phones his doctor's office. Sandrine answers."
+        scene: "Paul Vidal phones a doctor's office. Sandrine answers."
         lines:
-          - {who: A, name: "Sandrine", l2: "Bonjour, ici le bureau de madame Lemoine.", l1: "Good morning, Mrs Lemoine's office."}
+          - {who: A, name: "Sandrine", l2: "Bonjour, ici le cabinet de madame Lemoine.", l1: "Good morning, Mrs Lemoine's practice."}
           - {who: B, name: "Paul Vidal", l2: "Bonjour, madame. Je voudrais prendre rendez-vous, s'il vous plaît.", l1: "Good morning. I'd like to make an appointment, please."}
           - {who: A, name: "Sandrine", l2: "Qu'est-ce qui ne va pas ?", l1: "What's the matter?"}
           - {who: B, name: "Paul Vidal", l2: "J'ai très mal au dos depuis une semaine. Je ne peux plus dormir.", l1: "My back has hurt a lot for a week. I can't sleep any more."}
           - {who: A, name: "Sandrine", l2: "Aujourd'hui, il n'y a plus de rendez-vous. Demain matin à neuf heures et demie, c'est possible ?", l1: "Today there are no appointments left. Tomorrow morning at half past nine, is that possible?"}
           - {who: B, name: "Paul Vidal", l2: "Demain matin, je travaille. Vous n'avez rien demain soir ?", l1: "I'm working tomorrow morning. Do you have nothing tomorrow evening?"}
-          - {who: A, name: "Sandrine", l2: "Il y a quelque chose à cinq heures et quart.", l1: "There is something at quarter past five."}
-          - {who: B, name: "Paul Vidal", l2: "Très bien, à cinq heures et quart.", l1: "Very good, at quarter past five."}
+          - {who: A, name: "Sandrine", l2: "Il y a quelque chose à six heures et quart.", l1: "There is something at quarter past six."}
+          - {who: B, name: "Paul Vidal", l2: "Très bien, à six heures et quart.", l1: "Very good, at quarter past six."}
           - {who: A, name: "Sandrine", l2: "Vous vous appelez comment ?", l1: "What is your name?"}
           - {who: B, name: "Paul Vidal", l2: "Paul Vidal.", l1: "Paul Vidal."}
-          - {who: A, name: "Sandrine", l2: "Merci, monsieur Vidal. À demain, cinq heures et quart.", l1: "Thank you, Mr Vidal. See you tomorrow, quarter past five."}
+          - {who: A, name: "Sandrine", l2: "Merci, monsieur Vidal. À demain, six heures et quart.", l1: "Thank you, Mr Vidal. See you tomorrow, quarter past six."}
           - {who: B, name: "Paul Vidal", l2: "Merci, madame. Au revoir.", l1: "Thank you. Goodbye."}
         questions:
           - {stage: gist, kind: choose, q: "Why is Mr Vidal phoning?", options: ["To make an appointment with the doctor", "To cancel an appointment", "To ask for medicine", "To say he cannot come to work"], answer: "To make an appointment with the doctor", lines: [1], why: "'Je voudrais prendre rendez-vous.'"}
-          - {stage: gist, kind: choose, q: "Does he get what he wants?", options: ["Yes, for tomorrow", "Yes, for today", "No, there is nothing this week"], answer: "Yes, for tomorrow", lines: [4, 7, 10], why: "Nothing today, but 'à demain, cinq heures et quart'."}
+          - {stage: gist, kind: choose, q: "Does he get what he wants?", options: ["Yes, for tomorrow", "Yes, for today", "No, there is nothing this week"], answer: "Yes, for tomorrow", lines: [4, 7, 10], why: "Nothing today, but 'à demain, six heures et quart'."}
           - {stage: detail, kind: choose, q: "What is wrong with Mr Vidal?", options: ["His back hurts and he cannot sleep", "His head hurts and he cannot work", "He has a temperature and a cough"], answer: "His back hurts and he cannot sleep", lines: [3], why: "'J'ai très mal au dos' … 'je ne peux plus dormir'."}
           - {stage: detail, kind: choose, q: "Why does he not take the appointment at half past nine?", options: ["He works in the morning", "It is too early for him", "He cannot sleep at night", "The doctor is not there"], answer: "He works in the morning", lines: [4, 5], why: "'Demain matin, je travaille.'"}
-          - {stage: detail, kind: choose, q: "When is his appointment?", options: ["Tomorrow at quarter past five", "Tomorrow at half past nine", "Today at quarter past five", "Tomorrow at quarter to five"], answer: "Tomorrow at quarter past five", lines: [6, 7, 10], why: "'À demain, cinq heures et quart'; half past nine was the time he turned down."}
+          - {stage: detail, kind: choose, q: "When is his appointment?", options: ["Tomorrow at quarter past six", "Tomorrow at half past nine", "Today at quarter past six", "Tomorrow at quarter to six"], answer: "Tomorrow at quarter past six", lines: [6, 7, 10], why: "'À demain, six heures et quart'; half past nine was the time he turned down."}
           - {stage: detail, kind: tfn, q: "His back has been hurting for a week.", answer: "true", lines: [3], why: "'Depuis une semaine.'"}
-          - {stage: detail, kind: tfn, q: "There is an appointment free today.", answer: "false", lines: [4], why: "'Aujourd'hui, il n'y a plus de rendez-vous.'"}
+          - {stage: detail, kind: choose, q: "What do you think 'cabinet' means in Sandrine's first line?", options: ["the rooms where a doctor sees patients", "a hospital", "a chemist's shop", "the doctor's home"], answer: "the rooms where a doctor sees patients", lines: [0, 1, 4], why: "Mr Vidal phones it to make an appointment and Sandrine gives out the times: 'le cabinet' is a doctor's practice. An office where people work at desks is 'un bureau'."}
           - {stage: detail, kind: tfn, q: "Mr Vidal has seen this doctor before.", answer: "not said", lines: [8, 9], why: "Sandrine asks his name, but nobody says whether he has been before."}
       - id: fr-ls-09-c
         type: listening
