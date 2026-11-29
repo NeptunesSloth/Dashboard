@@ -425,8 +425,26 @@ class Ko(Lang):
         r = ko.lookup(word)
         return frozenset(a["lemma"] for a in r.get("also") or [] if a.get("lemma"))
 
+    # A compound written as one word whose parts the course teaches, checked by hand: 지하철 + 역.
+    PARTS_OK = {"지하철역": ("지하철", "역")}
+
+    @lru_cache(maxsize=None)                                    # noqa: B019
+    def _stems(self, word):
+        """The word with a particle taken off (민수가 -> 민수), for nouns the dictionary does not list."""
+        from sect_academy.lexicon import ko
+        return frozenset(c[0] for c in ko.candidates(word) if c[1] in ("particle", "exact") and len(c[0]) > 1)
+
     def known(self, word, taught):
-        return bool((self.keys(word) | self._also(word)) & taught["keys"])
+        from sect_academy.lexicon import ko
+        if (self.keys(word) | self._also(word)) & taught["keys"]:
+            return True
+        for stem in self._stems(word):
+            if stem in taught["keys"] or ko.sino_number(stem) is not None:
+                return True
+            parts = self.PARTS_OK.get(stem)
+            if parts and all(self.known(x, taught) for x in parts):
+                return True
+        return False
 
     def extra(self, where, unit, item, taught):
         return [f"{where} line {i}: digits or Latin letters in the line" for i, ln in enumerate(item["lines"])

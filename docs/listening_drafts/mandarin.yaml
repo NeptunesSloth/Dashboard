@@ -508,7 +508,7 @@ units:
           - {stage: detail, kind: tfn, q: "The toilet is to the left of the lift.", answer: "false", lines: [6, 7], why: "不是，在右边."}
           - {stage: detail, kind: tfn, q: "Wang Ming will buy water for David as well.", answer: "true", lines: [3, 4], why: "你要吗？— 要，给我买一瓶."}
           - {stage: detail, kind: choose, q: "What is the toilet between?", options: ["A bank and a shop", "A bank and a supermarket", "The lift and a shop"], answer: "A bank and a shop", lines: [7], why: "在银行和商店中间."}
-          - {stage: detail, kind: tfn, q: "The supermarket is in the same building.", answer: "not said", lines: [3], why: "Wang Ming says it is 对面, opposite; opposite what is not made clear."}
+          - {stage: detail, kind: tfn, q: "The bank on the second floor is open today.", answer: "not said", lines: [7], why: "The bank is only named as a landmark; nothing is said about whether it is open."}
 
   # ───────────────────────────────────────────────────────────────── A2 · 3
   - id: zh-ls-08
