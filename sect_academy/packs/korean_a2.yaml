@@ -22,7 +22,7 @@ units:
       | final | said | example |
       |---|---|---|
       | ㄵ ㄶ | n | 앉다 *anda*, 많다 *manta* |
-      | ㄺ | k | 맑다 *makda*, 닭 *dak* |
+      | ㄺ | k (l before ㄱ in a verb: 맑게 *malge*) | 맑다 *makda*, 닭 *dak* |
       | ㄻ | m | 젊다 *jeomda* |
       | ㄼ ㄾ ㅀ | l | 넓다 *neolda*, 싫다 *silta* |
       | ㅄ ㄳ | p / k | 없다 *eopda* |
@@ -45,7 +45,7 @@ units:
       - {id: ko2-01-jeom, type: glyph, l2: "젊", rom: "jeom", l1: "as in 젊다 (young): ㄻ, only ㅁ is said; 젊어요 = jeolmeoyo"}
       - {id: ko2-01-dam, type: glyph, l2: "닮", rom: "dam", l1: "as in 닮다 (to resemble): ㄻ, only ㅁ is said"}
       - {id: ko2-01-sam, type: glyph, l2: "삶", rom: "sam", l1: "life; as in 삶다 (to boil in water): ㄻ"}
-      - {id: ko2-01-mak, type: glyph, l2: "맑", rom: "mak", l1: "as in 맑다 (clear): ㄺ, only ㄱ is said; 맑아요 = malgayo"}
+      - {id: ko2-01-mak, type: glyph, l2: "맑", rom: "mak", l1: "as in 맑다 (clear): ㄺ, only ㄱ is said, except before ㄱ, where it is ㄹ (맑게 = malge); 맑아요 = malgayo"}
       - {id: ko2-01-bak, type: glyph, l2: "밝", rom: "bak", l1: "as in 밝다 (bright): ㄺ, only ㄱ is said, except before ㄱ, where it is ㄹ (밝고 = balgo); 밝아요 = balgayo"}
       - {id: ko2-01-heuk, type: glyph, l2: "흙", rom: "heuk", l1: "soil, earth: ㄺ, only ㄱ is said"}
       - {id: ko2-01-sil, type: glyph, l2: "싫", rom: "sil", l1: "as in 싫다 (unwanted): ㅀ; 싫어요 = sireoyo"}
@@ -816,7 +816,7 @@ units:
       - {id: ko2-10-sohwa, type: phrase, l2: "소화가 안 돼요.", rom: "sohwaga an dwaeyo", l1: "I have indigestion. (my food won't go down)"}
       - {id: ko2-10-c1, type: cloze, text: "감기에 걸렸어요. 약을 먹어___ 해요.", answer: "야", alt: ["ya"], l1: "I've caught a cold. I have to take medicine.", note: "-아/어야 해요 = must."}
       - {id: ko2-10-c2, type: cloze, text: "열이 나요. 오늘은 푹 ___ 해요.", answer: "쉬어야", alt: ["swieoya"], l1: "I have a temperature. I must rest properly today.", note: "쉬다 → 쉬어 → 쉬어야 해요."}
-      - {id: ko2-10-c3, type: cloze, text: "비가 ___ 우산을 가져가세요.", answer: "오니까", alt: ["onikka"], l1: "It's raining, so take an umbrella.", note: "A reason followed by advice: -(으)니까."}
+      - {id: ko2-10-c3, type: cloze, text: "비가 ___ 우산을 가져가세요.", answer: "오니까", alt: ["onikka", "오는데", "oneunde"], l1: "It's raining, so take an umbrella.", note: "A reason followed by advice: -(으)니까. 오는데 (the situation, then the advice) is said too."}
       - {id: ko2-10-c4, type: cloze, text: "감기에 걸렸___ 집에서 쉬세요.", answer: "으니까", alt: ["eunikka", "는데", "neunde"], l1: "You've caught a cold, so rest at home.", note: "After the past 었: 으니까."}
       - {id: ko2-10-c5, type: cloze, text: "머리가 너무 ___.", answer: "아파요", alt: ["apayo"], l1: "I have a bad headache. (my head hurts a lot)", note: "아프다 → 아파요."}
       - {id: ko2-10-c6, type: cloze, text: "이 약은 하루에 세 ___ 드세요.", answer: "번", alt: ["beon"], l1: "Take this medicine three times a day.", note: "Times: native number + 번."}
