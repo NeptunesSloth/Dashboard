@@ -55,7 +55,7 @@ export function voicesFor(lang) {
   return [...all.filter((v) => tag(v) === want), ...all.filter((v) => tag(v) !== want)];
 }
 /** The local voice used for a language, or null. */
-export const voiceFor = (lang) => voicesFor(lang)[0] || null;
+export function voiceFor(lang) { return voicesFor(lang)[0] || null; }
 /** The languages (es, ja, ...) among ``langs`` that have a local voice on this device. */
 export const spokenLangs = (langs) => [...new Set((langs || []).map(base))].filter((b) => b && !!voiceFor(b));
 
