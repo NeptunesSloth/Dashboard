@@ -7,6 +7,7 @@ import { mountSect } from '/sect.js';
 import { renderRead } from '/reader.js';
 import { figure, label as pinLabel, introHtml as pictureIntro, labelAll, dragExercise, tapExercise } from '/pictures.js';
 import { writeExercise } from '/handwriting.js';
+import { hasSpeech, voiceFor, speak as say, noVoiceOnce, voiceNote, onVoices, voicesKnown, WINDOWS_HINT } from '/voices.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -90,24 +91,34 @@ function md(src) {
   return `<div class="md">${out}</div>`;
 }
 
-/* ---------------- speech ---------------- */
-let voices = [];
-const synth = window.speechSynthesis;
-function loadVoices() { try { voices = synth ? synth.getVoices() : []; } catch (_) { voices = []; } }
-if (synth) { loadVoices(); try { synth.addEventListener('voiceschanged', loadVoices); } catch (_) { /* old Safari */ } }
-function voiceFor(lang) {
-  if (!lang) return null;
-  const norm = (v) => String(v.lang || '').replace('_', '-').toLowerCase();
-  const want = lang.toLowerCase(); const base = want.split('-')[0];
-  return voices.find((v) => norm(v) === want) || voices.find((v) => norm(v).split('-')[0] === base) || null;
-}
-const audioOn = () => !!(OV && OV.settings.audio) && !!synth;
+/* ---------------- speech (voices.js: voices on this device only, never a remote one) ---------------- */
+const audioOn = () => !!(OV && OV.settings.audio) && hasSpeech();
 const canSpeak = (lang) => audioOn() && !!voiceFor(lang);
 function speak(text, lang) {
   if (!audioOn() || !text) return;
-  const v = voiceFor(lang); if (!v) return;
-  try { synth.cancel(); const u = new SpeechSynthesisUtterance(String(text).replace(/_+/g, ' ')); u.voice = v; u.lang = v.lang.replace('_', '-'); u.rate = 0.9; synth.speak(u); } catch (_) { /* ignore */ }
+  say(String(text).replace(/_+/g, ' '), lang);
 }
+// A language with no voice on this device is read and typed, not spoken; say so once, plainly.
+function tellNoVoice(lang) {
+  if (!audioOn() || !lang) return;
+  const note = noVoiceOnce(lang); if (note) toast(note, 14000);
+}
+// Settings: the voice each enrolled language will be spoken with (or that none is installed).
+function voiceRows() {
+  if (!hasSpeech()) return `<span>${esc(voiceNote(''))}</span>`;
+  const seen = new Set(); const rows = []; let missing = false;
+  for (const c of (OV && OV.courses) || []) {
+    const b = String(c.lang || '').split('-')[0];
+    if (!c.enrolled || c.kind !== 'language' || !b || seen.has(b)) continue;
+    seen.add(b); const v = voiceFor(c.lang); const known = voicesKnown();
+    if (!v && known) missing = true;
+    rows.push(`<li><b>${esc(c.language || b)}</b>: ${v ? `${esc(v.name)} <span class="dim">(${esc(String(v.lang).replace('_', '-'))}, on this device)</span>` : (known ? '<span class="novoice">none installed</span>' : '<span class="dim">checking…</span>')}</li>`);
+  }
+  return `<span>Only voices installed on this device are used, so nothing you study is sent anywhere. A language with no voice is read and typed instead of spoken.</span>
+    ${rows.length ? `<ul class="voices">${rows.join('')}</ul>` : '<span>Enrol in a language to see its voice here.</span>'}
+    ${missing ? `<span>To add a voice. ${esc(WINDOWS_HINT)} Then restart the browser.</span>` : ''}`;
+}
+onVoices(() => { const el = document.getElementById('voices-row'); if (el) el.innerHTML = voiceRows(); });
 
 /* ---------------- routing ---------------- */
 // The reader lives in its own module; it gets the shell's helpers rather than copies of them.
@@ -389,7 +400,7 @@ function todayPanel() {
     btn = `<a class="btn big" href="/study?practice=1" data-link>Practice weak items</a>`; mood = 'happy'; tone = 'rest';
   }
   const extras = [OV.mistakes ? `<a class="chip" href="/study?kind=mistakes" data-link>Put right ${num(OV.mistakes)} mistake${num(OV.mistakes) === 1 ? '' : 's'}</a>` : '',
-    OV.can_listen && synth ? '<a class="chip" href="/study?kind=listen" data-link>Listening practice</a>' : ''].join('');
+    OV.can_listen && hasSpeech() ? '<a class="chip" href="/study?kind=listen" data-link>Listening practice</a>' : ''].join('');
   const risk = g.streak_at_risk && !g.seclusion && work > 0 ? `<p class="small" style="margin:6px 0 0;font-weight:700">Study today to keep your ${g.streak}-day streak${g.grace ? ` (${g.grace} rest day${g.grace > 1 ? 's' : ''} in reserve)` : ''}.</p>` : '';
   const lines = studyLines();
   const chips = lines.length > 1 && work > 0 && !g.seclusion ? `<div class="chips">${lines.filter((c) => c.due + c.new_left > 0).map((c) =>
@@ -694,6 +705,7 @@ function runSession(s) {
     const ex = queue.shift();
     if (!ex) return finish(false);
     if (ex.mode === 'intro') return intro(ex);
+    tellNoVoice(ex.lang);
     if (ex.mode === 'listen' && !canSpeak(ex.lang)) { ex.mode = 'type_l2'; ex.prompt = ex.hint; ex.ask = 'Type the translation'; }
     exercise(ex);
   }
@@ -980,7 +992,7 @@ function runSession(s) {
   }
 
   function feedback(ex, res, given) {
-    const x = res.explain || {};
+    const x = res.line || res.explain || {};      // one line of a conversation asked alone: that line is the pair shown
     if (ex.picture && x.pin && ex.mode !== 'pic_tap') pinLabel(view, x.pin.n, x.l2, res.correct ? 'ok' : 'no');   // the word, on its place
     const zh = String(ex.lang || '').startsWith('zh');
     const flag = res.flag === 'tone' ? (zh ? 'Right — but mind the tones.' : 'Right — but mind the long vowels.') : res.flag === 'accent' ? 'Right — mind the accents.' : res.flag === 'typo' ? 'Right — with a small slip.' : 'Correct';
@@ -1331,7 +1343,7 @@ async function startTrial(course, full) {
       ${res.domains.length > 1 ? `<section class="panel" style="text-align:left"><h2>By domain</h2>${res.domains.map((d) => `<div style="margin-top:10px"><div class="row small"><span class="grow">${esc(d.title)}</span><b class="num">${num(d.pct)}%</b></div>
         <div class="bar ${num(d.pct) >= num(res.pass_pct) ? 'jade' : ''}"><i style="width:${num(d.pct)}%"></i></div></div>`).join('')}</section>` : ''}
       ${misses.length ? `<section class="panel" style="text-align:left"><h2>What you missed</h2><ul class="list">${misses.map((m) => `<li><b>${esc(m.prompt)}</b>
-        <div class="small"><span style="color:#ff9a8a">${m.given ? esc(m.given) : 'No answer'}</span> <span class="dim">should be</span> <span style="color:var(--jade)" lang="${esc(res.lang || '')}">${esc(m.expected_k || m.expected)}</span>${m.expected_k ? ` <span class="yomi inline" lang="ja">${esc(m.expected)}</span>` : ''}</div>
+        <div class="small"><span style="color:#ff9a8a">${m.given ? esc(m.given) : 'No answer'}</span> <span class="dim">should be</span> <span style="color:var(--jade)">${esc(m.expected_k || m.expected)}</span>${m.expected_k ? ` <span class="yomi inline" lang="ja">${esc(m.expected)}</span>` : ''}</div>
         ${m.explain.whys && m.explain.whys[m.given] ? `<div class="small">Your choice: ${esc(m.explain.whys[m.given])}</div>` : ''}
         ${m.explain.why ? `<div class="dim small">${esc(m.explain.why)}</div>` : ''}</li>`).join('')}</ul></section>` : ''}
       <div class="row" style="justify-content:center;margin-top:16px"><a class="btn" href="/trials" data-link>Back to trials</a><a class="btn primary" href="/" data-link>${homeLabel()}</a></div></div>`;
@@ -1373,8 +1385,9 @@ async function renderProgress() {
       <div class="setting"><div class="grow"><b>Session length</b><span>The number of exercises in one session.</span></div><input type="number" id="set-size" min="5" max="60" value="${set.session_size}"></div>
       <div class="setting"><div class="grow"><b>Target recall</b><span>How sure you want to be of remembering an item when it comes back. Higher means more reviews.</span></div>
         <select class="in" id="set-ret" style="width:110px">${[0.85, 0.9, 0.93].map((r) => `<option value="${r}" ${Math.abs(set.retention - r) < 0.005 ? 'selected' : ''}>${Math.round(r * 100)}%</option>`).join('')}</select></div>
-      <div class="setting"><div class="grow"><b>Spoken audio</b><span>${synth ? 'Uses the voices installed on this device.' : 'This browser has no speech voices, so listening exercises become typing ones.'}</span></div>
+      <div class="setting"><div class="grow"><b>Spoken audio</b><span>${hasSpeech() ? 'Words and sentences are read aloud, and some exercises are by ear.' : 'This browser cannot speak aloud, so listening exercises become typing ones.'}</span></div>
         <input type="checkbox" id="set-audio" style="width:24px;height:24px;accent-color:var(--jade)" ${set.audio ? 'checked' : ''}></div>
+      <div class="setting"><div class="grow"><b>Voices</b><div id="voices-row" class="voices-row">${voiceRows()}</div></div></div>
       <div class="setting"><div class="grow"><b>Handwriting</b><span>Known characters are sometimes asked written, stroke by stroke, on a writing pad. Turn it off if you only type.</span></div>
         <input type="checkbox" id="set-hand" style="width:24px;height:24px;accent-color:var(--jade)" ${set.handwriting !== false ? 'checked' : ''}></div>
       <div class="setting" id="sect-row"><div class="grow"><b>The sect</b><span>${sectOn()

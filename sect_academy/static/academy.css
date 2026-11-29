@@ -1203,3 +1203,10 @@ span.lthumb { cursor: default; }
 .rrow.fit-full .rname, .rrow.fit-none .rname { color: #8a7b62; }
 @media (max-width: 899px) { .rail { display: grid; gap: 2px; } .rail .rfloor { position: static; height: auto !important; } .rcap { height: auto !important; } }
 @media (min-width: 900px) { .rail .rfloor { position: absolute; left: 0; right: 0; } }
+/* conversations: a line written with kanji, its kana reading under it */
+.chat .yomi { font-size: .9rem; margin-top: 0; } .introcard .chat .yomi { font-size: .95rem; }
+.sub .yomi { font-size: .95rem; font-weight: 600; }
+/* Settings: the voice each language is spoken with */
+.voices-row { display: grid; gap: 6px; margin-top: 2px; }
+.voices { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: .92rem; }
+.voices .novoice { color: var(--gold); font-weight: 700; }

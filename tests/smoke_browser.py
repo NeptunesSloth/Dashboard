@@ -66,8 +66,26 @@ def _epub(text: str) -> bytes:
     return buf.getvalue()
 
 
+# The device's voices, as the page sees them: for every language a REMOTE voice (the browser would send the text
+# to a speech service) listed first, then a local one; Korean has only the remote one. The app must only ever
+# speak with a local voice, and stay silent in Korean.
+VOICES = """(() => {
+  const mk = (name, lang, local) => ({ name, lang, localService: local, default: false, voiceURI: name });
+  const voices = [];
+  for (const l of ['fr-FR', 'es-ES', 'zh-CN', 'ja-JP', 'ko-KR', 'en-GB']) {
+    voices.push(mk('Remote ' + l, l, false));
+    if (l !== 'ko-KR') voices.push(mk('Local ' + l, l, true));
+  }
+  const synth = { getVoices: () => voices, cancel() {}, addEventListener() {}, removeEventListener() {}, speaking: false, pending: false,
+    speak(u) { window.smokeSpoke(u && u.voice ? String(u.voice.name) : '', !!(u && u.voice && u.voice.localService === true)); } };
+  Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
+  window.SpeechSynthesisUtterance = function (text) { this.text = text; this.voice = null; this.lang = ''; this.rate = 1; };
+})();"""
+
+
 def main() -> int:
     errors: list[str] = []
+    spoken: list[tuple[str, bool]] = []
     outside: list[str] = []
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=_EXE) if _EXE else p.chromium.launch(args=["--no-sandbox"])
@@ -81,6 +99,8 @@ def main() -> int:
             return route.continue_()
 
         ctx.route("**/*", gate)
+        ctx.expose_function("smokeSpoke", lambda name, local: spoken.append((name, bool(local))))
+        ctx.add_init_script(VOICES)
         pg = ctx.new_page()
         pg.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
         pg.on("console", lambda m: errors.append(f"console: {m.text}") if m.type == "error" else None)
@@ -155,12 +175,16 @@ def main() -> int:
                 answered += 1
             pg.wait_for_timeout(60)
         assert answered >= 1, "the study session produced no answerable exercise"
+        assert spoken, "the study session spoke nothing, though the language has a voice on the device"
 
         # 4) every other page renders
         for path, sel in (("/library", ".course"), ("/trials", "h1"), ("/progress", ".stats")):
             pg.goto(BASE + path, wait_until="load", timeout=25000)
             pg.wait_for_selector(sel, timeout=10000)
             pg.wait_for_timeout(300)
+            if path == "/progress":           # Settings names the voice each language is spoken with: the local one
+                voices = pg.inner_text("#voices-row")
+                assert "Local " in voices and "Remote" not in voices, f"Settings does not name the local voice: {voices}"
             if path == "/trials" and pg.query_selector("[data-ldrill]"):       # a language drill: choose, start, answer one
                 pg.click("[data-ldrill]")
                 pg.wait_for_selector("#d-go", timeout=10000)
@@ -208,6 +232,9 @@ def main() -> int:
                 assert ("吾輩は猫である。" in page_text) if lang == "ja" else ("图书馆" in page_text), page_text
             pg.locator("#rd .w", has_text=tap).first.click()
             pg.wait_for_selector(".lookup .lk-senses", timeout=10000)
+            if lang == "ko":                  # only a remote Korean voice exists: silent, and the card says why (once)
+                assert "No Korean voice is installed" in pg.inner_text(".lookup .lk-note"), pg.inner_text(".lookup")
+                assert not pg.query_selector(".lookup [data-say]"), "a Korean word offers audio with no local voice"
             where = ".lookup .lk-path" if lang in ("ko", "fr") else ".lookup"
             assert want in pg.inner_text(where), f"{name}: {tap} gave {pg.inner_text('.lookup')}"
 
@@ -235,8 +262,11 @@ def main() -> int:
         b.close()
 
     assert not outside, f"the app tried to reach outside hosts: {outside[:5]}"
+    remote = [name or "(the browser's default voice)" for name, local in spoken if not local]
+    assert not remote, f"the app spoke with a voice that is not on the device: {remote[:5]}"
+    assert len({name for name, _ in spoken}) >= 2, f"expected speech in the course and in the reader: {spoken[:5]}"
     assert not errors, f"JS errors: {errors[:5]}"
-    print("smoke OK (offline: no request left the app; sect, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, trials, progress, sect off and on, phone)")
+    print("smoke OK (offline: no request left the app, only local voices spoke; sect, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, trials, progress, sect off and on, phone)")
     return 0
 
 

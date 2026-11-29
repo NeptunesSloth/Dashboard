@@ -4,15 +4,12 @@
 // sees the same shelf. Lookups and saved words go to the server's offline dictionary.
 // Every string from a book, the dictionary or the server goes through esc() before innerHTML.
 
+import { voiceFor, speak as say, voiceNote, noVoiceOnce } from '/voices.js';
+
 let C = null;                // context from academy.js: { api, esc, num, toast, go, ICON, ov, setKeys }
 const $ = (sel, root = document) => root.querySelector(sel);
 
-/* ---------------- speech (the device's own voices: they work offline) ---------------- */
-const synth = window.speechSynthesis;
-let voices = [];
-const loadVoices = () => { try { voices = synth ? synth.getVoices() : []; } catch (_) { voices = []; } };
-if (synth) { loadVoices(); try { synth.addEventListener('voiceschanged', loadVoices); } catch (_) { /* old Safari */ } }
-const SPEECH = { es: 'es-ES', fr: 'fr-FR', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR', en: 'en-GB', pt: 'pt-PT', it: 'it-IT', de: 'de-DE' };
+/* ---------------- speech (voices.js: voices on this device only, never a remote one) ---------------- */
 let LANG_NAME = { es: 'Spanish', fr: 'French', zh: 'Mandarin Chinese', ja: 'Japanese', ko: 'Korean', en: 'English', pt: 'Portuguese', it: 'Italian', de: 'German', other: 'this language' };
 let LOOKUP = ['es'];          // languages the server has a dictionary for (from /api/dict/langs)
 let langsLoaded = false;
@@ -27,33 +24,10 @@ async function loadLangs() {
 }
 const hasLookup = (lang) => LOOKUP.includes(lang);
 const noLookupNote = (lang) => `Lookup for ${LANG_NAME[lang] || 'this language'} is coming; for now it covers ${LOOKUP.map((l) => LANG_NAME[l] || l).join(', ')}.`;
-function voiceFor(lang) {
-  const want = SPEECH[lang]; if (!want) return null;
-  loadVoices();
-  const norm = (v) => String(v.lang || '').replace('_', '-').toLowerCase();
-  const base = want.split('-')[0].toLowerCase();
-  const local = voices.filter((v) => v.localService !== false);
-  const pool = local.length ? local : voices;
-  return pool.find((v) => norm(v) === want.toLowerCase()) || pool.find((v) => norm(v).split('-')[0] === base) || null;
-}
-function speechNote(lang) {
-  if (!synth) return 'This browser cannot speak words aloud.';
-  if (!voiceFor(lang)) return `No ${LANG_NAME[lang] || 'matching'} voice is installed on this device, so words cannot be spoken. Add one in your system's speech or language settings.`;
-  return '';
-}
+const speechNote = (lang) => voiceNote(lang, LANG_NAME);
 /** The "no voice" explanation is shown in full once per session (per language); after that a muted icon carries it. */
-const noteSeen = new Set();
-function noteFirstTime(lang) {
-  let seen = noteSeen.has(lang);
-  try { seen = seen || sessionStorage.getItem(`rd-voice-${lang}`) === '1'; } catch (_) { /* storage blocked */ }
-  if (!seen) { noteSeen.add(lang); try { sessionStorage.setItem(`rd-voice-${lang}`, '1'); } catch (_) { /* storage blocked */ } }
-  return !seen;
-}
-function speak(text, lang, slow = false) {
-  const v = voiceFor(lang); if (!v || !text) return false;
-  try { synth.cancel(); const u = new SpeechSynthesisUtterance(String(text)); u.voice = v; u.lang = String(v.lang).replace('_', '-'); u.rate = slow ? 0.55 : 0.9; synth.speak(u); } catch (_) { return false; }
-  return true;
-}
+const noteFirstTime = (lang) => !!noVoiceOnce(lang, LANG_NAME);
+const speak = (text, lang, slow = false) => say(text, lang, { rate: slow ? 0.55 : 0.9 });
 
 /* ---------------- turning files into text ---------------- */
 const MAX_ENTRY = 32 * 1024 * 1024;           // one file inside an EPUB, unpacked

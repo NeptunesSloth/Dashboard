@@ -126,6 +126,11 @@ def handwriting_js():
     return _file("handwriting.js", "text/javascript")
 
 
+@app.get("/voices.js")
+def voices_js():
+    return _file("voices.js", "text/javascript")
+
+
 @app.get("/art.js")
 def art_js():
     return _file("art.js", "text/javascript")
