@@ -261,8 +261,8 @@ class Ja(Lang):
             if ln.get("l2_k"):
                 out += [f"{where} line {i}: {p}" for p in _kanji_line(l2, str(ln["l2_k"]), taught["kanji"])]
             else:
-                hint = [f"{w}={taught['spell'][w]}" for w in l2.split() if _bare(w) in taught["spell"]]
-                hint = [f"{_bare(w)}={taught['spell'][_bare(w)]}" for w in l2.split() if _bare(w) in taught["spell"]]
+                hint = [f"{_bare(w)}={taught['spell'][_bare(w)]}" for w in l2.split()
+                        if len(_bare(w)) > 1 and _bare(w) in taught["spell"]]         # に is the particle, not 二
                 if hint:
                     out.append(f"{where} line {i}: no l2_k, but the course writes {', '.join(hint)} by {unit['after']}")
             if ln.get("say"):
@@ -341,7 +341,7 @@ _KANA_ONLY = re.compile(r"[^ぁ-ゖァ-ヺー]")
 _NUMERIC = re.compile(r"[一二三四五六七八九十百千万]+[時分円人本つ目個枚歳日月年回階]?")
 JA_SAY_NAMES = {"田中": "たなか", "山田": "やまだ", "鈴木": "すずき"}      # family names the dictionary cuts in two
 # Readings the lookup does not offer first: 何時 as a clock time, 今日 + は (the reader takes it for こんにちは).
-JA_SAY_ALSO = {"何時": "なんじ", "今日は": "きょうは"}
+JA_SAY_ALSO = {"何時": "なんじ", "何時まで": "なんじまで", "今日は": "きょうは"}
 
 
 def _say_readings(w: str) -> set[str]:

@@ -98,7 +98,7 @@ units:
           - {who: A, name: "やまだ", l2: "ひとつ ひゃく えん です。", l2_k: "一つ 百 円 です。", rom: "Hitotsu hyaku en desu.", say: "一つ百円です。", l1: "A hundred yen each."}
           - {who: B, name: "スミス", l2: "じゃ、 りんご を みっつ ください。 バナナ は いくら です か。", l2_k: "じゃ、 りんご を 三つ ください。 バナナ は いくら です か。", rom: "Ja, ringo o mittsu kudasai. Banana wa ikura desu ka.", say: "じゃ、りんごを三つください。バナナはいくらですか。", l1: "Then three apples, please. How much are the bananas?"}
           - {who: A, name: "やまだ", l2: "バナナ は いっぽん ごじゅう えん です。", l2_k: "バナナ は 一本 五十 円 です。", rom: "Banana wa ippon gojuu en desu.", say: "バナナは一本五十円です。", l1: "Bananas are fifty yen each."}
-          - {who: B, name: "スミス", l2: "じゃ、 バナナ も にほん ください。", rom: "Ja, banana mo Nihon kudasai.", say: "じゃ、バナナも二本ください。", l1: "Then two bananas as well, please."}
+          - {who: B, name: "スミス", l2: "じゃ、 バナナ も にほん ください。", l2_k: "じゃ、 バナナ も 二本 ください。", rom: "Ja, banana mo nihon kudasai.", say: "じゃ、バナナも二本ください。", l1: "Then two bananas as well, please."}
         questions:
           - {stage: gist, kind: choose, q: "Where is Smith?", options: ["In a café", "At a station", "In a shop", "At a bank"], answer: "In a shop", lines: [0, 1], why: "いらっしゃいませ greets a customer, and Smith asks いくら です か."}
           - {stage: gist, kind: choose, q: "What does Smith buy in the end?", options: ["Only apples", "Only bananas", "Nothing", "Apples and bananas"], answer: "Apples and bananas", lines: [3, 5], why: "りんご を みっつ ください, then バナナ も にほん ください."}
@@ -166,11 +166,11 @@ units:
           heard: ["あした", "かいしゃ", "とうきょう"]
         lines:
           - {who: A, name: "たなか", l2: "スミスさん、 あした も かいしゃ へ きます か。", rom: "Sumisu-san, ashita mo kaisha e kimasu ka.", say: "スミスさん、明日も会社へ来ますか。", l1: "Mr. Smith, are you coming to the office tomorrow as well?"}
-          - {who: B, name: "スミス", l2: "はい、 きます。 くじ に きます。", l2_k: "はい、 きます。 九時 二 きます。", rom: "Hai, kimasu. Kuji ni kimasu.", say: "はい、来ます。九時に来ます。", l1: "Yes, I am. I'm coming at nine."}
+          - {who: B, name: "スミス", l2: "はい、 きます。 くじ に きます。", l2_k: "はい、 きます。 九時 に きます。", rom: "Hai, kimasu. Kuji ni kimasu.", say: "はい、来ます。九時に来ます。", l1: "Yes, I am. I'm coming at nine."}
           - {who: A, name: "たなか", l2: "わたし は あした、 とうきょう へ いきます。 かいしゃ へ きません。", l2_k: "私 は あした、 とうきょう へ いきます。 かいしゃ へ きません。", rom: "Watashi wa ashita, Toukyou e ikimasu. Kaisha e kimasen.", say: "私は明日、東京へ行きます。会社へ来ません。", l1: "I'm going to Tokyo tomorrow. I won't come to the office."}
           - {who: B, name: "スミス", l2: "そう です か。 たなかさん は いつ かえります か。", rom: "Sou desu ka. Tanaka-san wa itsu kaerimasu ka.", say: "そうですか。田中さんはいつ帰りますか。", l1: "I see. When are you coming back, Mr. Tanaka?"}
-          - {who: A, name: "たなか", l2: "もくようび の よる に かえります。", l2_k: "木よう日 の よる 二 かえります。", rom: "Mokuyoubi no yoru ni kaerimasu.", say: "木曜日の夜に帰ります。", l1: "I'm coming back on Thursday night."}
-          - {who: B, name: "スミス", l2: "じゃ、 また きんようび に。", l2_k: "じゃ、 また 金よう日 二。", rom: "Ja, mata kin'youbi ni.", say: "じゃ、また金曜日に。", l1: "Then see you on Friday."}
+          - {who: A, name: "たなか", l2: "もくようび の よる に かえります。", l2_k: "木よう日 の よる に かえります。", rom: "Mokuyoubi no yoru ni kaerimasu.", say: "木曜日の夜に帰ります。", l1: "I'm coming back on Thursday night."}
+          - {who: B, name: "スミス", l2: "じゃ、 また きんようび に。", l2_k: "じゃ、 また 金よう日 に。", rom: "Ja, mata kin'youbi ni.", say: "じゃ、また金曜日に。", l1: "Then see you on Friday."}
         questions:
           - {stage: gist, kind: choose, q: "What does Tanaka tell Smith?", options: ["That he is ill", "That he will be away", "That the office is closed tomorrow", "That he is going home now"], answer: "That he will be away", lines: [2], why: "とうきょう へ いきます。 かいしゃ へ きません."}
           - {stage: gist, kind: choose, q: "When will the two see each other again?", options: ["Tomorrow", "Thursday", "Saturday", "Friday"], answer: "Friday", lines: [5], why: "また きんようび に."}
@@ -185,11 +185,11 @@ units:
         scene: "Two neighbours chat on a Friday."
         lines:
           - {who: A, name: "リー", l2: "やまださん、 しゅうまつ は どこ へ いきます か。", l2_k: "山田さん、 しゅうまつ は どこ へ いきます か。", rom: "Yamada-san, shuumatsu wa doko e ikimasu ka.", say: "山田さん、週末はどこへ行きますか。", l1: "Mr. Yamada, where are you going at the weekend?"}
-          - {who: B, name: "やまだ", l2: "どようび に きょうと へ いきます。", l2_k: "土よう日 二 きょうと へ いきます。", rom: "Doyoubi ni Kyouto e ikimasu.", say: "土曜日に京都へ行きます。", l1: "I'm going to Kyoto on Saturday."}
+          - {who: B, name: "やまだ", l2: "どようび に きょうと へ いきます。", l2_k: "土よう日 に きょうと へ いきます。", rom: "Doyoubi ni Kyouto e ikimasu.", say: "土曜日に京都へ行きます。", l1: "I'm going to Kyoto on Saturday."}
           - {who: A, name: "リー", l2: "いい です ね。 しんかんせん で いきます か。", rom: "Ii desu ne. Shinkansen de ikimasu ka.", say: "いいですね。新幹線で行きますか。", l1: "That's nice. Are you going by bullet train?"}
-          - {who: B, name: "やまだ", l2: "はい。 ごぜん しちじ の しんかんせん です。 リーさん は？", l2_k: "はい。 五千 七時 の しんかんせん です。 リーさん は？", rom: "Hai. Gozen shichiji no shinkansen desu. Rii-san wa?", say: "はい。午前七時の新幹線です。リーさんは？", l1: "Yes. The seven a.m. bullet train. And you, Ms. Lee?"}
-          - {who: A, name: "リー", l2: "わたし は にちようび に としょかん へ いきます。", l2_k: "私 は 日よう日 二 としょかん へ いきます。", rom: "Watashi wa nichiyoubi ni toshokan e ikimasu.", say: "私は日曜日に図書館へ行きます。", l1: "I'm going to the library on Sunday."}
-          - {who: B, name: "やまだ", l2: "そう です か。 じゃ、 また げつようび に。", l2_k: "そう です か。 じゃ、 また 月よう日 二。", rom: "Sou desu ka. Ja, mata getsuyoubi ni.", say: "そうですか。じゃ、また月曜日に。", l1: "I see. Then see you on Monday."}
+          - {who: B, name: "やまだ", l2: "はい。 ごぜん しちじ の しんかんせん です。 リーさん は？", l2_k: "はい。 ごぜん 七時 の しんかんせん です。 リーさん は？", rom: "Hai. Gozen shichiji no shinkansen desu. Rii-san wa?", say: "はい。午前七時の新幹線です。リーさんは？", l1: "Yes. The seven a.m. bullet train. And you, Ms. Lee?"}
+          - {who: A, name: "リー", l2: "わたし は にちようび に としょかん へ いきます。", l2_k: "私 は 日よう日 に としょかん へ いきます。", rom: "Watashi wa nichiyoubi ni toshokan e ikimasu.", say: "私は日曜日に図書館へ行きます。", l1: "I'm going to the library on Sunday."}
+          - {who: B, name: "やまだ", l2: "そう です か。 じゃ、 また げつようび に。", l2_k: "そう です か。 じゃ、 また 月よう日 に。", rom: "Sou desu ka. Ja, mata getsuyoubi ni.", say: "そうですか。じゃ、また月曜日に。", l1: "I see. Then see you on Monday."}
         questions:
           - {stage: gist, kind: choose, q: "What are they talking about?", options: ["Last weekend", "Their jobs", "A train that is late", "Their plans for the weekend"], answer: "Their plans for the weekend", lines: [0], why: "しゅうまつ は どこ へ いきます か."}
           - {stage: gist, kind: choose, q: "Who is travelling to another city?", options: ["Lee", "Yamada", "Both", "Neither"], answer: "Yamada", lines: [1, 4], why: "Yamada goes to Kyoto; Lee goes to the library."}
@@ -237,7 +237,7 @@ units:
         lines:
           - {who: A, name: "スミス", l2: "たなかさん、 ひるごはん を たべました か。", rom: "Tanaka-san, hirugohan o tabemashita ka.", say: "田中さん、昼ご飯を食べましたか。", l1: "Mr. Tanaka, have you had lunch?"}
           - {who: B, name: "たなか", l2: "いいえ。 けさ も なに も たべませんでした。", l2_k: "いいえ。 けさ も 何 も たべませんでした。", rom: "Iie. Kesa mo nani mo tabemasendeshita.", say: "いいえ。今朝も何も食べませんでした。", l1: "No. I didn't eat anything this morning either."}
-          - {who: A, name: "スミス", l2: "じゃ、 いっしょ に ラーメン を たべません か。", l2_k: "じゃ、 いっしょ 二 ラーメン を たべません か。", rom: "Ja, issho ni raamen o tabemasen ka.", say: "じゃ、一緒にラーメンを食べませんか。", l1: "Then won't you have ramen with me?"}
+          - {who: A, name: "スミス", l2: "じゃ、 いっしょ に ラーメン を たべません か。", rom: "Ja, issho ni raamen o tabemasen ka.", say: "じゃ、一緒にラーメンを食べませんか。", l1: "Then won't you have ramen with me?"}
           - {who: B, name: "たなか", l2: "いい です ね、 スミスさん。 どこ で たべます か。", rom: "Ii desu ne, Sumisu-san. Doko de tabemasu ka.", say: "いいですね、スミスさん。どこで食べますか。", l1: "That sounds good, Mr. Smith. Where shall we eat?"}
           - {who: A, name: "スミス", l2: "えき の あの みせ は どう です か。", rom: "Eki no ano mise wa dou desu ka.", say: "駅のあの店はどうですか。", l1: "How about that place at the station?"}
           - {who: B, name: "たなか", l2: "ええ、 いきましょう。", rom: "Ee, ikimashou.", say: "ええ、行きましょう。", l1: "Yes, let's go."}
@@ -255,9 +255,9 @@ units:
         scene: "Two classmates talk on a Monday."
         lines:
           - {who: A, name: "やまだ", l2: "リーさん、 しゅうまつ は なに を しました か。", l2_k: "リーさん、 しゅうまつ は 何 を しました か。", rom: "Rii-san, shuumatsu wa nani o shimashita ka.", say: "リーさん、週末は何をしましたか。", l1: "Ms. Lee, what did you do at the weekend?"}
-          - {who: B, name: "リー", l2: "どようび に ともだち と すし を たべました。 それから、 えいが を みました。", l2_k: "土よう日 二 ともだち と すし を たべました。 それから、 えいが を みました。", rom: "Doyoubi ni tomodachi to sushi o tabemashita. Sorekara, eiga o mimashita.", say: "土曜日に友達と寿司を食べました。それから、映画を見ました。", l1: "On Saturday I ate sushi with a friend. Then we saw a film."}
+          - {who: B, name: "リー", l2: "どようび に ともだち と すし を たべました。 それから、 えいが を みました。", l2_k: "土よう日 に ともだち と すし を たべました。 それから、 えいが を みました。", rom: "Doyoubi ni tomodachi to sushi o tabemashita. Sorekara, eiga o mimashita.", say: "土曜日に友達と寿司を食べました。それから、映画を見ました。", l1: "On Saturday I ate sushi with a friend. Then we saw a film."}
           - {who: A, name: "やまだ", l2: "いい です ね。 わたし は うち で テレビ を みました。", l2_k: "いい です ね。 私 は うち で テレビ を みました。", rom: "Ii desu ne. Watashi wa uchi de terebi o mimashita.", say: "いいですね。私はうちでテレビを見ました。", l1: "That's nice. I watched TV at home."}
-          - {who: B, name: "リー", l2: "やまださん、 らいしゅう の どようび に いっしょ に テニス を しません か。", l2_k: "山田さん、 らいしゅう の 土よう日 二 いっしょ 二 テニス を しません か。", rom: "Yamada-san, raishuu no doyoubi ni issho ni tenisu o shimasen ka.", say: "山田さん、来週の土曜日に一緒にテニスをしませんか。", l1: "Mr. Yamada, won't you play tennis with me next Saturday?"}
+          - {who: B, name: "リー", l2: "やまださん、 らいしゅう の どようび に いっしょ に テニス を しません か。", l2_k: "山田さん、 らいしゅう の 土よう日 に いっしょ に テニス を しません か。", rom: "Yamada-san, raishuu no doyoubi ni issho ni tenisu o shimasen ka.", say: "山田さん、来週の土曜日に一緒にテニスをしませんか。", l1: "Mr. Yamada, won't you play tennis with me next Saturday?"}
           - {who: A, name: "やまだ", l2: "ええ、 いい です ね。 こうえん で しましょう。", rom: "Ee, ii desu ne. Kouen de shimashou.", say: "ええ、いいですね。公園でしましょう。", l1: "Yes, I'd like that. Let's play in the park."}
           - {who: B, name: "リー", l2: "はい。 たのしみ です。", rom: "Hai. Tanoshimi desu.", say: "はい。楽しみです。", l1: "Yes. I'm looking forward to it."}
         questions:
@@ -279,7 +279,7 @@ units:
           - {who: A, name: "ブラウン", l2: "わたし は あさごはん を あまり たべません。 ときどき バナナ を たべます。", l2_k: "私 は あさごはん を あまり たべません。 時々 バナナ を たべます。", rom: "Watashi wa asagohan o amari tabemasen. Tokidoki banana o tabemasu.", say: "私は朝ご飯をあまり食べません。時々バナナを食べます。", l1: "I don't eat much breakfast. Sometimes I eat a banana."}
           - {who: B, name: "たなか", l2: "そう です か。 コーヒー は のみます か。", rom: "Sou desu ka. Koohii wa nomimasu ka.", say: "そうですか。コーヒーは飲みますか。", l1: "I see. Do you drink coffee?"}
           - {who: A, name: "ブラウン", l2: "いいえ、 いつも おちゃ を のみます。", rom: "Iie, itsumo ocha o nomimasu.", say: "いいえ、いつもお茶を飲みます。", l1: "No, I always drink tea."}
-          - {who: B, name: "たなか", l2: "じゃ、 あした の あさ、 いっしょ に おちゃ を のみましょう。", l2_k: "じゃ、 あした の あさ、 いっしょ 二 おちゃ を のみましょう。", rom: "Ja, ashita no asa, issho ni ocha o nomimashou.", say: "じゃ、明日の朝、一緒にお茶を飲みましょう。", l1: "Then let's have tea together tomorrow morning."}
+          - {who: B, name: "たなか", l2: "じゃ、 あした の あさ、 いっしょ に おちゃ を のみましょう。", rom: "Ja, ashita no asa, issho ni ocha o nomimashou.", say: "じゃ、明日の朝、一緒にお茶を飲みましょう。", l1: "Then let's have tea together tomorrow morning."}
         questions:
           - {stage: gist, kind: choose, q: "What are they talking about?", options: ["Lunch at work", "A café they like", "What they have in the morning", "Shopping for food"], answer: "What they have in the morning", lines: [0], why: "まいあさ なに を たべます か."}
           - {stage: gist, kind: choose, q: "What does Tanaka propose at the end?", options: ["Breakfast at a café", "Coffee together now", "Buying bananas", "Tea together tomorrow morning"], answer: "Tea together tomorrow morning", lines: [5], why: "あした の あさ、 いっしょ に おちゃ を のみましょう."}
@@ -306,8 +306,8 @@ units:
           options_rom: ["Konbini", "Ginkou", "Hoteru", "Toire", "Kouen", "Gakkou"]
           heard: ["コンビニ", "ぎんこう", "ホテル"]
         lines:
-          - {who: A, name: "スミス", l2: "たなかさん、 この ちかく に コンビニ は あります か。", l2_k: "田中さん、 この ちかく 二 コンビニ は あります か。", rom: "Tanaka-san, kono chikaku ni konbini wa arimasu ka.", say: "田中さん、この近くにコンビニはありますか。", l1: "Mr. Tanaka, is there a convenience store near here?"}
-          - {who: B, name: "たなか", l2: "はい、 あります。 えき の まえ に あります。", l2_k: "はい、 あります。 えき の まえ 二 あります。", rom: "Hai, arimasu. Eki no mae ni arimasu.", say: "はい、あります。駅の前にあります。", l1: "Yes, there is. It's in front of the station."}
+          - {who: A, name: "スミス", l2: "たなかさん、 この ちかく に コンビニ は あります か。", l2_k: "田中さん、 この ちかく に コンビニ は あります か。", rom: "Tanaka-san, kono chikaku ni konbini wa arimasu ka.", say: "田中さん、この近くにコンビニはありますか。", l1: "Mr. Tanaka, is there a convenience store near here?"}
+          - {who: B, name: "たなか", l2: "はい、 あります。 えき の まえ に あります。", rom: "Hai, arimasu. Eki no mae ni arimasu.", say: "はい、あります。駅の前にあります。", l1: "Yes, there is. It's in front of the station."}
           - {who: A, name: "スミス", l2: "えき の まえ です か。 ぎんこう の となり です か。", rom: "Eki no mae desu ka. Ginkou no tonari desu ka.", say: "駅の前ですか。銀行の隣ですか。", l1: "In front of the station? Is it next to the bank?"}
           - {who: B, name: "たなか", l2: "いいえ、 ぎんこう の となり じゃ ありません。 ホテル の となり です。", rom: "Iie, ginkou no tonari ja arimasen. Hoteru no tonari desu.", say: "いいえ、銀行の隣じゃありません。ホテルの隣です。", l1: "No, not next to the bank. It's next to the hotel."}
           - {who: A, name: "スミス", l2: "わかりました。 みず を かいたい です。", l2_k: "わかりました。 水 を かいたい です。", rom: "Wakarimashita. Mizu o kaitai desu.", say: "分かりました。水を買いたいです。", l1: "I see. I want to buy some water."}
@@ -326,10 +326,10 @@ units:
         scene: "Two people from the same tour group are in a large building."
         lines:
           - {who: A, name: "リー", l2: "やまださん、 すみません。 トイレ は どこ です か。", l2_k: "山田さん、 すみません。 トイレ は どこ です か。", rom: "Yamada-san, sumimasen. Toire wa doko desu ka.", say: "山田さん、すみません。トイレはどこですか。", l1: "Excuse me, Mr. Yamada. Where is the toilet?"}
-          - {who: B, name: "やまだ", l2: "トイレ は あそこ です。 レストラン の ひだり に あります。", l2_k: "トイレ は あそこ です。 レストラン の ひだり 二 あります。", rom: "Toire wa asoko desu. Resutoran no hidari ni arimasu.", say: "トイレはあそこです。レストランの左にあります。", l1: "The toilet is over there. It's to the left of the restaurant."}
+          - {who: B, name: "やまだ", l2: "トイレ は あそこ です。 レストラン の ひだり に あります。", rom: "Toire wa asoko desu. Resutoran no hidari ni arimasu.", say: "トイレはあそこです。レストランの左にあります。", l1: "The toilet is over there. It's to the left of the restaurant."}
           - {who: A, name: "リー", l2: "ひだり です ね。 ありがとう ございます。", rom: "Hidari desu ne. Arigatou gozaimasu.", say: "左ですね。ありがとうございます。", l1: "On the left. Thank you."}
-          - {who: B, name: "やまだ", l2: "リーさん の ともだち は どこ に います か。", l2_k: "リーさん の ともだち は どこ 二 います か。", rom: "Rii-san no tomodachi wa doko ni imasu ka.", say: "リーさんの友達はどこにいますか。", l1: "Where is your friend, Ms. Lee?"}
-          - {who: A, name: "リー", l2: "レストラン の なか に います。", l2_k: "レストラン の なか 二 います。", rom: "Resutoran no naka ni imasu.", say: "レストランの中にいます。", l1: "Inside the restaurant."}
+          - {who: B, name: "やまだ", l2: "リーさん の ともだち は どこ に います か。", rom: "Rii-san no tomodachi wa doko ni imasu ka.", say: "リーさんの友達はどこにいますか。", l1: "Where is your friend, Ms. Lee?"}
+          - {who: A, name: "リー", l2: "レストラン の なか に います。", rom: "Resutoran no naka ni imasu.", say: "レストランの中にいます。", l1: "Inside the restaurant."}
           - {who: B, name: "やまだ", l2: "じゃ、 わたし も レストラン へ いきます。", l2_k: "じゃ、 私 も レストラン へ いきます。", rom: "Ja, watashi mo resutoran e ikimasu.", say: "じゃ、私もレストランへ行きます。", l1: "Then I'll go to the restaurant too."}
         questions:
           - {stage: gist, kind: choose, q: "What does Lee ask about?", options: ["The restaurant", "A friend", "The toilet", "The way out"], answer: "The toilet", lines: [0], why: "トイレ は どこ です か."}
@@ -345,10 +345,10 @@ units:
         scene: "Two colleagues talk about where they live."
         lines:
           - {who: A, name: "ブラウン", l2: "たなかさん の うち は この ちかく です か。", l2_k: "田中さん の うち は この ちかく です か。", rom: "Tanaka-san no uchi wa kono chikaku desu ka.", say: "田中さんのうちはこの近くですか。", l1: "Is your home near here, Mr. Tanaka?"}
-          - {who: B, name: "たなか", l2: "はい。 こうえん の となり に あります。 ちいさい うち です。", l2_k: "はい。 こうえん の となり 二 あります。 小さい うち です。", rom: "Hai. Kouen no tonari ni arimasu. Chiisai uchi desu.", say: "はい。公園の隣にあります。小さいうちです。", l1: "Yes. It's next to the park. It's a small house."}
+          - {who: B, name: "たなか", l2: "はい。 こうえん の となり に あります。 ちいさい うち です。", l2_k: "はい。 こうえん の となり に あります。 小さい うち です。", rom: "Hai. Kouen no tonari ni arimasu. Chiisai uchi desu.", say: "はい。公園の隣にあります。小さいうちです。", l1: "Yes. It's next to the park. It's a small house."}
           - {who: A, name: "ブラウン", l2: "しずか です か。", rom: "Shizuka desu ka.", say: "静かですか。", l1: "Is it quiet?"}
-          - {who: B, name: "たなか", l2: "ええ、 とても しずか です。 でも、 えき は ちかく に ありません。", l2_k: "ええ、 とても しずか です。 でも、 えき は ちかく 二 ありません。", rom: "Ee, totemo shizuka desu. Demo, eki wa chikaku ni arimasen.", say: "ええ、とても静かです。でも、駅は近くにありません。", l1: "Yes, very quiet. But there's no station nearby."}
-          - {who: A, name: "ブラウン", l2: "そう です か。 わたし の へや は えき の まえ に あります。 しずか じゃ ありません。", l2_k: "そう です か。 私 の へや は えき の まえ 二 あります。 しずか じゃ ありません。", rom: "Sou desu ka. Watashi no heya wa eki no mae ni arimasu. Shizuka ja arimasen.", say: "そうですか。私の部屋は駅の前にあります。静かじゃありません。", l1: "I see. My room is in front of the station. It isn't quiet."}
+          - {who: B, name: "たなか", l2: "ええ、 とても しずか です。 でも、 えき は ちかく に ありません。", rom: "Ee, totemo shizuka desu. Demo, eki wa chikaku ni arimasen.", say: "ええ、とても静かです。でも、駅は近くにありません。", l1: "Yes, very quiet. But there's no station nearby."}
+          - {who: A, name: "ブラウン", l2: "そう です か。 わたし の へや は えき の まえ に あります。 しずか じゃ ありません。", l2_k: "そう です か。 私 の へや は えき の まえ に あります。 しずか じゃ ありません。", rom: "Sou desu ka. Watashi no heya wa eki no mae ni arimasu. Shizuka ja arimasen.", say: "そうですか。私の部屋は駅の前にあります。静かじゃありません。", l1: "I see. My room is in front of the station. It isn't quiet."}
           - {who: B, name: "たなか", l2: "でも、 ブラウンさん、 えき の まえ は いい です ね。", rom: "Demo, Buraun-san, eki no mae wa ii desu ne.", say: "でも、ブラウンさん、駅の前はいいですね。", l1: "But in front of the station is nice, Ms. Brown."}
         questions:
           - {stage: gist, kind: choose, q: "What are they comparing?", options: ["Their jobs", "Two parks", "Where they live", "Two stations"], answer: "Where they live", lines: [0, 4], why: "たなかさん の うち, then わたし の へや."}
@@ -382,8 +382,8 @@ units:
           - {who: A, name: "すずき", l2: "わたし は せんしゅう はじめて いきました。 ひこうき で いきました。", l2_k: "私 は せんしゅう はじめて 行きました。 ひこうき で 行きました。", rom: "Watashi wa senshuu hajimete ikimashita. Hikouki de ikimashita.", say: "私は先週初めて行きました。飛行機で行きました。", l1: "I went for the first time last week. I went by plane."}
           - {who: B, name: "リー", l2: "いい です ね。 おきなわ で なに を しました か。", l2_k: "いい です ね。 おきなわ で 何 を しました か。", rom: "Ii desu ne. Okinawa de nani o shimashita ka.", say: "いいですね。沖縄で何をしましたか。", l1: "How nice. What did you do in Okinawa?"}
           - {who: A, name: "すずき", l2: "うみ で およいだり、 しゃしん を とったり しました。", l2_k: "海 で およいだり、 写真 を とったり しました。", rom: "Umi de oyoidari, shashin o tottari shimashita.", say: "海で泳いだり、写真を撮ったりしました。", l1: "I swam in the sea, took photos and so on."}
-          - {who: B, name: "リー", l2: "ホテル に とまりました か。", l2_k: "ホテル 二 とまりました か。", rom: "Hoteru ni tomarimashita ka.", say: "ホテルに泊まりましたか。", l1: "Did you stay in a hotel?"}
-          - {who: A, name: "すずき", l2: "いいえ、 ともだち の うち に とまりました。 けしき が とても きれい でした。", l2_k: "いいえ、 ともだち の うち 二 とまりました。 けしき が とても きれい でした。", rom: "Iie, tomodachi no uchi ni tomarimashita. Keshiki ga totemo kirei deshita.", say: "いいえ、友達のうちに泊まりました。景色がとてもきれいでした。", l1: "No, I stayed at a friend's home. The scenery was very beautiful."}
+          - {who: B, name: "リー", l2: "ホテル に とまりました か。", rom: "Hoteru ni tomarimashita ka.", say: "ホテルに泊まりましたか。", l1: "Did you stay in a hotel?"}
+          - {who: A, name: "すずき", l2: "いいえ、 ともだち の うち に とまりました。 けしき が とても きれい でした。", rom: "Iie, tomodachi no uchi ni tomarimashita. Keshiki ga totemo kirei deshita.", say: "いいえ、友達のうちに泊まりました。景色がとてもきれいでした。", l1: "No, I stayed at a friend's home. The scenery was very beautiful."}
           - {who: B, name: "リー", l2: "わたし も いきたい です。 おみやげ は かいました か。", l2_k: "私 も 行きたい です。 おみやげ は かいました か。", rom: "Watashi mo ikitai desu. Omiyage wa kaimashita ka.", say: "私も行きたいです。お土産は買いましたか。", l1: "I'd like to go too. Did you buy souvenirs?"}
           - {who: A, name: "すずき", l2: "はい。 これ は リーさん の おみやげ です。 どうぞ。", rom: "Hai. Kore wa Rii-san no omiyage desu. Douzo.", say: "はい。これはリーさんのお土産です。どうぞ。", l1: "Yes. This is a souvenir for you. Here you are."}
           - {who: B, name: "リー", l2: "ありがとう ございます。", rom: "Arigatou gozaimasu.", say: "ありがとうございます。", l1: "Thank you."}
@@ -403,13 +403,13 @@ units:
         lines:
           - {who: A, name: "けん", l2: "ねえ、 ゆき、 しゅうまつ は ひま？", rom: "Nee, Yuki, shuumatsu wa hima?", say: "ねえ、ゆき、週末は暇？", l1: "Hey, Yuki, are you free at the weekend?"}
           - {who: B, name: "ゆき", l2: "どようび は いそがしい。 でも、 にちようび は ひま だ よ。", l2_k: "土よう日 は いそがしい。 でも、 日よう日 は ひま だ よ。", rom: "Doyoubi wa isogashii. Demo, nichiyoubi wa hima da yo.", say: "土曜日は忙しい。でも、日曜日は暇だよ。", l1: "I'm busy on Saturday. But I'm free on Sunday."}
-          - {who: A, name: "けん", l2: "じゃ、 にちようび に はこね へ いかない？", l2_k: "じゃ、 日よう日 二 はこね へ 行かない？", rom: "Ja, nichiyoubi ni Hakone e ikanai?", say: "じゃ、日曜日に箱根へ行かない？", l1: "Then shall we go to Hakone on Sunday?"}
-          - {who: B, name: "ゆき", l2: "はこね？ いい ね。 おんせん に はいりたい。", l2_k: "はこね？ いい ね。 おんせん 二 はいりたい。", rom: "Hakone? Ii ne. Onsen ni hairitai.", say: "箱根？いいね。温泉に入りたい。", l1: "Hakone? Nice. I want to get into a hot spring."}
+          - {who: A, name: "けん", l2: "じゃ、 にちようび に はこね へ いかない？", l2_k: "じゃ、 日よう日 に はこね へ 行かない？", rom: "Ja, nichiyoubi ni Hakone e ikanai?", say: "じゃ、日曜日に箱根へ行かない？", l1: "Then shall we go to Hakone on Sunday?"}
+          - {who: B, name: "ゆき", l2: "はこね？ いい ね。 おんせん に はいりたい。", rom: "Hakone? Ii ne. Onsen ni hairitai.", say: "箱根？いいね。温泉に入りたい。", l1: "Hakone? Nice. I want to get into a hot spring."}
           - {who: A, name: "けん", l2: "うん。 でんしゃ で いく？ くるま で いく？", l2_k: "うん。 でんしゃ で 行く？ くるま で 行く？", rom: "Un. Densha de iku? Kuruma de iku?", say: "うん。電車で行く？車で行く？", l1: "Yeah. Shall we go by train? Or by car?"}
-          - {who: B, name: "ゆき", l2: "でんしゃ が いい。 けん は はこね に いった こと が ある？", l2_k: "でんしゃ が いい。 けん は はこね 二 行った こと が ある？", rom: "Densha ga ii. Ken wa Hakone ni itta koto ga aru?", say: "電車がいい。けんは箱根に行ったことがある？", l1: "The train is better. Have you ever been to Hakone, Ken?"}
+          - {who: B, name: "ゆき", l2: "でんしゃ が いい。 けん は はこね に いった こと が ある？", l2_k: "でんしゃ が いい。 けん は はこね に 行った こと が ある？", rom: "Densha ga ii. Ken wa Hakone ni itta koto ga aru?", say: "電車がいい。けんは箱根に行ったことがある？", l1: "The train is better. Have you ever been to Hakone, Ken?"}
           - {who: A, name: "けん", l2: "ううん、 はじめて。 ゆき は？", rom: "Uun, hajimete. Yuki wa?", say: "ううん、初めて。ゆきは？", l1: "No, it's my first time. And you, Yuki?"}
           - {who: B, name: "ゆき", l2: "きょねん かぞく と いった。 すごく たのしかった よ。", l2_k: "きょねん かぞく と 行った。 すごく たのしかった よ。", rom: "Kyonen kazoku to itta. Sugoku tanoshikatta yo.", say: "去年家族と行った。すごく楽しかったよ。", l1: "I went with my family last year. It was really fun."}
-          - {who: A, name: "けん", l2: "じゃ、 あさ はちじ に えき で あおう。", l2_k: "じゃ、 朝 八時 二 えき で あおう。", rom: "Ja, asa hachiji ni eki de aou.", say: "じゃ、朝八時に駅で会おう。", l1: "Then let's meet at the station at eight in the morning."}
+          - {who: A, name: "けん", l2: "じゃ、 あさ はちじ に えき で あおう。", l2_k: "じゃ、 朝 八時 に えき で あおう。", rom: "Ja, asa hachiji ni eki de aou.", say: "じゃ、朝八時に駅で会おう。", l1: "Then let's meet at the station at eight in the morning."}
           - {who: B, name: "ゆき", l2: "わかった。 たのしみ！", rom: "Wakatta. Tanoshimi!", say: "分かった。楽しみ！", l1: "Got it. I can't wait!"}
         questions:
           - {stage: gist, kind: choose, q: "What are Ken and Yuki arranging?", options: ["A family holiday", "A day out together", "A party on Saturday", "A drive to the sea"], answer: "A day out together", lines: [2, 8], why: "はこね へ いかない？ and then a time and place to meet."}
@@ -426,14 +426,14 @@ units:
         scene: "Two friends visit a temple; one of them speaks to a member of staff at the entrance."
         lines:
           - {who: A, name: "スミス", l2: "たなかさん、 この おてら は ゆうめい です か。", l2_k: "田中さん、 この おてら は ゆうめい です か。", rom: "Tanaka-san, kono otera wa yuumei desu ka.", say: "田中さん、このお寺は有名ですか。", l1: "Mr. Tanaka, is this temple famous?"}
-          - {who: B, name: "たなか", l2: "ええ、 とても ゆうめい です。 わたし は きょねん も きました。", l2_k: "ええ、 とても ゆうめい です。 私 は きょねん も 着ました。", rom: "Ee, totemo yuumei desu. Watashi wa kyonen mo kimashita.", say: "ええ、とても有名です。私は去年も来ました。", l1: "Yes, very famous. I came last year too."}
-          - {who: A, name: "スミス", l2: "そう です か。 すみません、 なか で しゃしん を とって も いい です か。", l2_k: "そう です か。 住みません、 中 で 写真 を とって も いい です か。", rom: "Sou desu ka. Sumimasen, naka de shashin o totte mo ii desu ka.", say: "そうですか。すみません、中で写真を撮ってもいいですか。", l1: "I see. Excuse me, may I take photos inside?"}
+          - {who: B, name: "たなか", l2: "ええ、 とても ゆうめい です。 わたし は きょねん も きました。", l2_k: "ええ、 とても ゆうめい です。 私 は きょねん も 来ました。", rom: "Ee, totemo yuumei desu. Watashi wa kyonen mo kimashita.", say: "ええ、とても有名です。私は去年も来ました。", l1: "Yes, very famous. I came last year too."}
+          - {who: A, name: "スミス", l2: "そう です か。 すみません、 なか で しゃしん を とって も いい です か。", l2_k: "そう です か。 すみません、 中 で 写真 を とって も いい です か。", rom: "Sou desu ka. Sumimasen, naka de shashin o totte mo ii desu ka.", say: "そうですか。すみません、中で写真を撮ってもいいですか。", l1: "I see. Excuse me, may I take photos inside?"}
           - {who: C, name: "かかり", l2: "なか は だめ です。 にわ で とって ください。", l2_k: "中 は だめ です。 にわ で とって ください。", rom: "Naka wa dame desu. Niwa de totte kudasai.", say: "中はだめです。庭で撮ってください。", l1: "Not inside. Please take them in the garden."}
           - {who: A, name: "スミス", l2: "わかりました。", rom: "Wakarimashita.", say: "分かりました。", l1: "I understand."}
           - {who: C, name: "かかり", l2: "それから、 ここ で くつ を ぬいで ください。", rom: "Sorekara, koko de kutsu o nuide kudasai.", say: "それから、ここで靴を脱いでください。", l1: "Also, please take your shoes off here."}
           - {who: B, name: "たなか", l2: "スミスさん、 かばん は わたし が もちます よ。", l2_k: "スミスさん、 かばん は 私 が 持ちます よ。", rom: "Sumisu-san, kaban wa watashi ga mochimasu yo.", say: "スミスさん、かばんは私が持ちますよ。", l1: "Mr. Smith, I'll hold your bag."}
-          - {who: A, name: "スミス", l2: "ありがとう ございます。 すみません、 でぐち は どこ です か。", l2_k: "ありがとう ございます。 住みません、 でぐち は どこ です か。", rom: "Arigatou gozaimasu. Sumimasen, deguchi wa doko desu ka.", say: "ありがとうございます。すみません、出口はどこですか。", l1: "Thank you. Excuse me, where is the exit?"}
-          - {who: C, name: "かかり", l2: "でぐち は あそこ です。 いりぐち の みぎ に あります。", l2_k: "でぐち は あそこ です。 いりぐち の みぎ 二 あります。", rom: "Deguchi wa asoko desu. Iriguchi no migi ni arimasu.", say: "出口はあそこです。入口の右にあります。", l1: "The exit is over there. It's to the right of the entrance."}
+          - {who: A, name: "スミス", l2: "ありがとう ございます。 すみません、 でぐち は どこ です か。", rom: "Arigatou gozaimasu. Sumimasen, deguchi wa doko desu ka.", say: "ありがとうございます。すみません、出口はどこですか。", l1: "Thank you. Excuse me, where is the exit?"}
+          - {who: C, name: "かかり", l2: "でぐち は あそこ です。 いりぐち の みぎ に あります。", rom: "Deguchi wa asoko desu. Iriguchi no migi ni arimasu.", say: "出口はあそこです。入口の右にあります。", l1: "The exit is over there. It's to the right of the entrance."}
           - {who: B, name: "たなか", l2: "じゃ、 あと で にわ で しゃしん を とりましょう。", l2_k: "じゃ、 後 で にわ で 写真 を とりましょう。", rom: "Ja, ato de niwa de shashin o torimashou.", say: "じゃ、後で庭で写真を撮りましょう。", l1: "Then let's take photos in the garden afterwards."}
         questions:
           - {stage: gist, kind: choose, q: "Where are they?", options: ["At a museum", "At a hotel", "At a temple", "In a park"], answer: "At a temple", lines: [0], why: "この おてら."}
@@ -473,7 +473,7 @@ units:
           - {who: A, name: "てんいん", l2: "はい。 エルサイズ は こちら です。", rom: "Hai. Erusaizu wa kochira desu.", say: "はい。エルサイズはこちらです。", l1: "Yes. This is the L size."}
           - {who: B, name: "スミス", l2: "これ は いい です ね。 いくら です か。", rom: "Kore wa ii desu ne. Ikura desu ka.", say: "これはいいですね。いくらですか。", l1: "This one is good. How much is it?"}
           - {who: A, name: "てんいん", l2: "ごせん えん です。", l2_k: "五千 円 です。", rom: "Gosen en desu.", say: "五千円です。", l1: "Five thousand yen."}
-          - {who: B, name: "スミス", l2: "じゃ、 これ に します。", l2_k: "じゃ、 これ 二 します。", rom: "Ja, kore ni shimasu.", say: "じゃ、これにします。", l1: "Then I'll take this one."}
+          - {who: B, name: "スミス", l2: "じゃ、 これ に します。", rom: "Ja, kore ni shimasu.", say: "じゃ、これにします。", l1: "Then I'll take this one."}
         questions:
           - {stage: gist, kind: choose, q: "What is Smith shopping for?", options: ["A shirt", "A coat", "A hat", "A sweater"], answer: "A sweater", lines: [1], why: "セーター を さがして います."}
           - {stage: gist, kind: choose, q: "What happens in the end?", options: ["Smith leaves without buying", "Smith buys the red one", "Smith buys a black one in a bigger size", "Smith orders one for later"], answer: "Smith buys a black one in a bigger size", lines: [3, 8, 11], why: "Black instead of red, then the L size, then これ に します."}
@@ -512,16 +512,16 @@ units:
         title: "Too small"
         scene: "Tanaka comes back to a clothes shop with a friend and speaks to the assistant."
         lines:
-          - {who: A, name: "たなか", l2: "すみません。 きのう ここ で この シャツ を かいました。", l2_k: "住みません。 きのう ここ で この シャツ を 買いました。", rom: "Sumimasen. Kinou koko de kono shatsu o kaimashita.", say: "すみません。昨日ここでこのシャツを買いました。", l1: "Excuse me. I bought this shirt here yesterday."}
+          - {who: A, name: "たなか", l2: "すみません。 きのう ここ で この シャツ を かいました。", l2_k: "すみません。 きのう ここ で この シャツ を 買いました。", rom: "Sumimasen. Kinou koko de kono shatsu o kaimashita.", say: "すみません。昨日ここでこのシャツを買いました。", l1: "Excuse me. I bought this shirt here yesterday."}
           - {who: C, name: "てんいん", l2: "はい。 ありがとう ございます。", rom: "Hai. Arigatou gozaimasu.", say: "はい。ありがとうございます。", l1: "Yes. Thank you."}
           - {who: A, name: "たなか", l2: "でも、 サイズ が ちいさい です。 おおきい サイズ が ほしい です。", l2_k: "でも、 サイズ が 小さい です。 大きい サイズ が ほしい です。", rom: "Demo, saizu ga chiisai desu. Ookii saizu ga hoshii desu.", say: "でも、サイズが小さいです。大きいサイズが欲しいです。", l1: "But the size is small. I'd like a big size."}
           - {who: C, name: "てんいん", l2: "エルサイズ です ね。 しろい の は ありません。 あおい の は いかが です か。", l2_k: "エルサイズ です ね。 白い の は ありません。 青い の は いかが です か。", rom: "Erusaizu desu ne. Shiroi no wa arimasen. Aoi no wa ikaga desu ka.", say: "エルサイズですね。白いのはありません。青いのはいかがですか。", l1: "The L size, then. We have no white ones. How about a blue one?"}
           - {who: A, name: "たなか", l2: "あおい の です か。 リーさん、 どう おもいます か。", l2_k: "青い の です か。 リーさん、 どう 思います か。", rom: "Aoi no desu ka. Rii-san, dou omoimasu ka.", say: "青いのですか。リーさん、どう思いますか。", l1: "A blue one? What do you think, Ms. Lee?"}
-          - {who: B, name: "リー", l2: "あおい の も たなかさん に にあう と おもいます よ。", l2_k: "青い の も 田中さん 二 にあう と 思います よ。", rom: "Aoi no mo Tanaka-san ni niau to omoimasu yo.", say: "青いのも田中さんに似合うと思いますよ。", l1: "I think blue would suit you too, Mr. Tanaka."}
+          - {who: B, name: "リー", l2: "あおい の も たなかさん に にあう と おもいます よ。", l2_k: "青い の も 田中さん に にあう と 思います よ。", rom: "Aoi no mo Tanaka-san ni niau to omoimasu yo.", say: "青いのも田中さんに似合うと思いますよ。", l1: "I think blue would suit you too, Mr. Tanaka."}
           - {who: A, name: "たなか", l2: "そう です か。 しちゃく して も いい です か。", rom: "Sou desu ka. Shichaku shite mo ii desu ka.", say: "そうですか。試着してもいいですか。", l1: "You think so? May I try it on?"}
           - {who: C, name: "てんいん", l2: "はい、 こちら へ どうぞ。", rom: "Hai, kochira e douzo.", say: "はい、こちらへどうぞ。", l1: "Yes, this way, please."}
           - {who: B, name: "リー", l2: "いい です ね。 よく にあって います。", rom: "Ii desu ne. Yoku niatte imasu.", say: "いいですね。よく似合っています。", l1: "That's good. It suits you well."}
-          - {who: A, name: "たなか", l2: "じゃ、 これ に します。", l2_k: "じゃ、 これ 二 します。", rom: "Ja, kore ni shimasu.", say: "じゃ、これにします。", l1: "Then I'll take this one."}
+          - {who: A, name: "たなか", l2: "じゃ、 これ に します。", rom: "Ja, kore ni shimasu.", say: "じゃ、これにします。", l1: "Then I'll take this one."}
         questions:
           - {stage: gist, kind: choose, q: "Why has Tanaka come back to the shop?", options: ["To buy a second shirt", "The shirt is the wrong colour", "To get his money back", "The shirt he bought is too small"], answer: "The shirt he bought is too small", lines: [0, 2], why: "きのう … かいました。 でも、 サイズ が ちいさい です."}
           - {stage: gist, kind: choose, q: "How is it settled?", options: ["He keeps the white shirt", "He gets a white one in L", "He takes a blue shirt in a bigger size", "He leaves with nothing"], answer: "He takes a blue shirt in a bigger size", lines: [3, 9], why: "No white in L, so the assistant offers blue; in the end これ に します."}
@@ -549,16 +549,16 @@ units:
           options_rom: ["Massugu", "Kado", "Hashi", "Kousaten", "Kippu", "Chikatetsu"]
           heard: ["まっすぐ", "かど", "はし"]
         lines:
-          - {who: A, name: "リー", l2: "すみません。 はくぶつかん は どこ です か。", l2_k: "住みません。 はくぶつかん は どこ です か。", rom: "Sumimasen. Hakubutsukan wa doko desu ka.", say: "すみません。博物館はどこですか。", l1: "Excuse me. Where is the museum?"}
+          - {who: A, name: "リー", l2: "すみません。 はくぶつかん は どこ です か。", rom: "Sumimasen. Hakubutsukan wa doko desu ka.", say: "すみません。博物館はどこですか。", l1: "Excuse me. Where is the museum?"}
           - {who: B, name: "すずき", l2: "はくぶつかん です か。 この みち を まっすぐ いって ください。", l2_k: "はくぶつかん です か。 この 道 を まっすぐ 行って ください。", rom: "Hakubutsukan desu ka. Kono michi o massugu itte kudasai.", say: "博物館ですか。この道をまっすぐ行ってください。", l1: "The museum? Go straight along this road."}
           - {who: A, name: "リー", l2: "まっすぐ です ね。", rom: "Massugu desu ne.", say: "まっすぐですね。", l1: "Straight on."}
-          - {who: B, name: "すずき", l2: "はい。 ふたつめ の かど を みぎ に まがって ください。", l2_k: "はい。 ふたつめ の かど を 右 二 まがって ください。", rom: "Hai. Futatsume no kado o migi ni magatte kudasai.", say: "はい。二つ目の角を右に曲がってください。", l1: "Yes. Turn right at the second corner."}
+          - {who: B, name: "すずき", l2: "はい。 ふたつめ の かど を みぎ に まがって ください。", l2_k: "はい。 ふたつめ の かど を 右 に まがって ください。", rom: "Hai. Futatsume no kado o migi ni magatte kudasai.", say: "はい。二つ目の角を右に曲がってください。", l1: "Yes. Turn right at the second corner."}
           - {who: A, name: "リー", l2: "ふたつめ の かど を みぎ です ね。", l2_k: "ふたつめ の かど を 右 です ね。", rom: "Futatsume no kado o migi desu ne.", say: "二つ目の角を右ですね。", l1: "Right at the second corner."}
-          - {who: B, name: "すずき", l2: "それから、 はし を わたる と、 ひだり に あります。", l2_k: "それから、 はし を わたる と、 左 二 あります。", rom: "Sorekara, hashi o wataru to, hidari ni arimasu.", say: "それから、橋を渡ると、左にあります。", l1: "Then, when you cross the bridge, it's on the left."}
+          - {who: B, name: "すずき", l2: "それから、 はし を わたる と、 ひだり に あります。", l2_k: "それから、 はし を わたる と、 左 に あります。", rom: "Sorekara, hashi o wataru to, hidari ni arimasu.", say: "それから、橋を渡ると、左にあります。", l1: "Then, when you cross the bridge, it's on the left."}
           - {who: A, name: "リー", l2: "ここ から あるいて なんぷん ぐらい かかります か。", l2_k: "ここ から あるいて 何分 ぐらい かかります か。", rom: "Koko kara aruite nanpun gurai kakarimasu ka.", say: "ここから歩いて何分ぐらいかかりますか。", l1: "About how many minutes does it take on foot from here?"}
           - {who: B, name: "すずき", l2: "じゅうごふん ぐらい です。 バス も あります よ。", l2_k: "十五分 ぐらい です。 バス も あります よ。", rom: "Juugofun gurai desu. Basu mo arimasu yo.", say: "十五分ぐらいです。バスもありますよ。", l1: "About fifteen minutes. There's a bus too."}
           - {who: A, name: "リー", l2: "いいえ、 あるいて いきます。 ありがとう ございました。", l2_k: "いいえ、 あるいて 行きます。 ありがとう ございました。", rom: "Iie, aruite ikimasu. Arigatou gozaimashita.", say: "いいえ、歩いて行きます。ありがとうございました。", l1: "No, I'll walk. Thank you very much."}
-          - {who: B, name: "すずき", l2: "いいえ。 き を つけて。", l2_k: "いいえ。 気 を 着けて。", rom: "Iie. Ki o tsukete.", say: "いいえ。気をつけて。", l1: "Not at all. Take care."}
+          - {who: B, name: "すずき", l2: "いいえ。 き を つけて。", l2_k: "いいえ。 気 を つけて。", rom: "Iie. Ki o tsukete.", say: "いいえ。気をつけて。", l1: "Not at all. Take care."}
         questions:
           - {stage: gist, kind: choose, q: "Where does Lee want to go?", options: ["To a station", "To a bridge", "To a museum", "To a bus stop"], answer: "To a museum", lines: [0], why: "はくぶつかん は どこ です か."}
           - {stage: gist, kind: choose, q: "How will Lee get there?", options: ["By bus", "By taxi", "By underground", "On foot"], answer: "On foot", lines: [8], why: "あるいて いきます."}
@@ -573,15 +573,15 @@ units:
         title: "To Shibuya"
         scene: "Two friends are at a station; one of them asks a station employee for help."
         lines:
-          - {who: A, name: "スミス", l2: "すみません、 しぶや へ いきたい です。 どの でんしゃ に のれば いい です か。", l2_k: "住みません、 しぶや へ 行きたい です。 どの 電車 二 のれば いい です か。", rom: "Sumimasen, Shibuya e ikitai desu. Dono densha ni noreba ii desu ka.", say: "すみません、渋谷へ行きたいです。どの電車に乗ればいいですか。", l1: "Excuse me, I want to go to Shibuya. Which train should I take?"}
-          - {who: C, name: "えきいん", l2: "しぶや です か。 ここ から ちかてつ に のって、 とうきょうえき で のりかえて ください。", l2_k: "しぶや です か。 ここ から ちかてつ 二 のって、 とうきょうえき で のりかえて ください。", rom: "Shibuya desu ka. Koko kara chikatetsu ni notte, Toukyoueki de norikaete kudasai.", say: "渋谷ですか。ここから地下鉄に乗って、東京駅で乗り換えてください。", l1: "Shibuya? Take the underground from here and change at Tokyo Station."}
+          - {who: A, name: "スミス", l2: "すみません、 しぶや へ いきたい です。 どの でんしゃ に のれば いい です か。", l2_k: "すみません、 しぶや へ 行きたい です。 どの 電車 に のれば いい です か。", rom: "Sumimasen, Shibuya e ikitai desu. Dono densha ni noreba ii desu ka.", say: "すみません、渋谷へ行きたいです。どの電車に乗ればいいですか。", l1: "Excuse me, I want to go to Shibuya. Which train should I take?"}
+          - {who: C, name: "えきいん", l2: "しぶや です か。 ここ から ちかてつ に のって、 とうきょうえき で のりかえて ください。", rom: "Shibuya desu ka. Koko kara chikatetsu ni notte, Toukyoueki de norikaete kudasai.", say: "渋谷ですか。ここから地下鉄に乗って、東京駅で乗り換えてください。", l1: "Shibuya? Take the underground from here and change at Tokyo Station."}
           - {who: A, name: "スミス", l2: "とうきょうえき で のりかえます ね。 きっぷ は いくら です か。", rom: "Toukyoueki de norikaemasu ne. Kippu wa ikura desu ka.", say: "東京駅で乗り換えますね。切符はいくらですか。", l1: "Change at Tokyo Station. How much is the ticket?"}
           - {who: C, name: "えきいん", l2: "さんびゃく えん です。", l2_k: "三百 円 です。", rom: "Sanbyaku en desu.", say: "三百円です。", l1: "Three hundred yen."}
           - {who: B, name: "たなか", l2: "しぶや まで なんぷん ぐらい かかります か。", l2_k: "しぶや まで 何分 ぐらい かかります か。", rom: "Shibuya made nanpun gurai kakarimasu ka.", say: "渋谷まで何分ぐらいかかりますか。", l1: "About how many minutes does it take to Shibuya?"}
           - {who: C, name: "えきいん", l2: "さんじゅっぷん ぐらい かかります。", l2_k: "三十分 ぐらい かかります。", rom: "Sanjuppun gurai kakarimasu.", say: "三十分ぐらいかかります。", l1: "It takes about thirty minutes."}
-          - {who: B, name: "たなか", l2: "スミスさん、 いま よじ じゅうごふん です。 えいが は ごじ に はじまります。", l2_k: "スミスさん、 今 四時 十五分 です。 映画 は 五時 二 はじまります。", rom: "Sumisu-san, ima yoji juugofun desu. Eiga wa goji ni hajimarimasu.", say: "スミスさん、今四時十五分です。映画は五時に始まります。", l1: "Mr. Smith, it's four fifteen now. The film starts at five."}
+          - {who: B, name: "たなか", l2: "スミスさん、 いま よじ じゅうごふん です。 えいが は ごじ に はじまります。", l2_k: "スミスさん、 今 四時 十五分 です。 映画 は 五時 に はじまります。", rom: "Sumisu-san, ima yoji juugofun desu. Eiga wa goji ni hajimarimasu.", say: "スミスさん、今四時十五分です。映画は五時に始まります。", l1: "Mr. Smith, it's four fifteen now. The film starts at five."}
           - {who: A, name: "スミス", l2: "じゃ、 だいじょうぶ です ね。 でも、 いそぎましょう。", rom: "Ja, daijoubu desu ne. Demo, isogimashou.", say: "じゃ、大丈夫ですね。でも、急ぎましょう。", l1: "Then we're all right. But let's hurry."}
-          - {who: C, name: "えきいん", l2: "ちかてつ は よじ にじゅっぷん に でます。", l2_k: "ちかてつ は 四時 二十分 二 出ます。", rom: "Chikatetsu wa yoji nijuppun ni demasu.", say: "地下鉄は四時二十分に出ます。", l1: "The underground leaves at four twenty."}
+          - {who: C, name: "えきいん", l2: "ちかてつ は よじ にじゅっぷん に でます。", l2_k: "ちかてつ は 四時 二十分 に 出ます。", rom: "Chikatetsu wa yoji nijuppun ni demasu.", say: "地下鉄は四時二十分に出ます。", l1: "The underground leaves at four twenty."}
           - {who: A, name: "スミス", l2: "わかりました。 ありがとう ございました。", rom: "Wakarimashita. Arigatou gozaimashita.", say: "分かりました。ありがとうございました。", l1: "I see. Thank you very much."}
         questions:
           - {stage: gist, kind: choose, q: "What do Smith and Tanaka need?", options: ["A place to eat", "Tickets for a film", "The way to Shibuya by train", "A taxi"], answer: "The way to Shibuya by train", lines: [0], why: "しぶや へ いきたい です。 どの でんしゃ に のれば いい です か."}
@@ -599,9 +599,9 @@ units:
         lines:
           - {who: A, name: "ゆき", l2: "けん、 いま どこ？", l2_k: "けん、 今 どこ？", rom: "Ken, ima doko?", say: "けん、今どこ？", l1: "Ken, where are you now?"}
           - {who: B, name: "けん", l2: "えき の まえ。 ゆき の うち まで どう いけば いい？", l2_k: "駅 の 前。 ゆき の うち まで どう 行けば いい？", rom: "Eki no mae. Yuki no uchi made dou ikeba ii?", say: "駅の前。ゆきのうちまでどう行けばいい？", l1: "In front of the station. How do I get to your place?"}
-          - {who: A, name: "ゆき", l2: "えき から まっすぐ あるいて。 こうさてん を ひだり に まがって。", l2_k: "駅 から まっすぐ あるいて。 こうさてん を 左 二 まがって。", rom: "Eki kara massugu aruite. Kousaten o hidari ni magatte.", say: "駅からまっすぐ歩いて。交差点を左に曲がって。", l1: "Walk straight from the station. Turn left at the crossroads."}
+          - {who: A, name: "ゆき", l2: "えき から まっすぐ あるいて。 こうさてん を ひだり に まがって。", l2_k: "駅 から まっすぐ あるいて。 こうさてん を 左 に まがって。", rom: "Eki kara massugu aruite. Kousaten o hidari ni magatte.", say: "駅からまっすぐ歩いて。交差点を左に曲がって。", l1: "Walk straight from the station. Turn left at the crossroads."}
           - {who: B, name: "けん", l2: "こうさてん を ひだり だ ね。 それから？", l2_k: "こうさてん を 左 だ ね。 それから？", rom: "Kousaten o hidari da ne. Sorekara?", say: "交差点を左だね。それから？", l1: "Left at the crossroads. And then?"}
-          - {who: A, name: "ゆき", l2: "つきあたり まで いったら、 みぎ に まがって。 ふたつめ の いえ だ よ。", l2_k: "つきあたり まで 行ったら、 右 二 まがって。 ふたつめ の 言え だ よ。", rom: "Tsukiatari made ittara, migi ni magatte. Futatsume no ie da yo.", say: "突き当たりまで行ったら、右に曲がって。二つ目の家だよ。", l1: "When you get to the end of the road, turn right. It's the second house."}
+          - {who: A, name: "ゆき", l2: "つきあたり まで いったら、 みぎ に まがって。 ふたつめ の いえ だ よ。", l2_k: "つきあたり まで 行ったら、 右 に まがって。 ふたつめ の いえ だ よ。", rom: "Tsukiatari made ittara, migi ni magatte. Futatsume no ie da yo.", say: "突き当たりまで行ったら、右に曲がって。二つ目の家だよ。", l1: "When you get to the end of the road, turn right. It's the second house."}
           - {who: B, name: "けん", l2: "わかった。 とおい？", rom: "Wakatta. Tooi?", say: "分かった。遠い？", l1: "Got it. Is it far?"}
           - {who: A, name: "ゆき", l2: "ううん、 ちかい よ。 あるいて ごふん ぐらい。", l2_k: "ううん、 ちかい よ。 あるいて 五分 ぐらい。", rom: "Uun, chikai yo. Aruite gofun gurai.", say: "ううん、近いよ。歩いて五分ぐらい。", l1: "No, it's close. About five minutes on foot."}
           - {who: B, name: "けん", l2: "あめ が ふって いる。 いそいで いく ね。", l2_k: "あめ が ふって いる。 いそいで 行く ね。", rom: "Ame ga futte iru. Isoide iku ne.", say: "雨が降っている。急いで行くね。", l1: "It's raining. I'll hurry over."}
@@ -636,16 +636,16 @@ units:
           options_rom: ["Purezento", "Hana", "Keeki", "Tegami", "Ehon", "Seetaa"]
           heard: ["プレゼント", "はな", "ケーキ"]
         lines:
-          - {who: A, name: "すずき", l2: "リーさん、 あした は やまださん の たんじょうび です よ。", l2_k: "リーさん、 あした は 山田さん の たんじょうび です よ。", rom: "Rii-san, ashita wa yamadasan no tanjoubi desu yo.", say: "リーさん、明日は山田さんの誕生日ですよ。", l1: "Ms. Lee, tomorrow is Mr. Yamada's birthday, you know."}
+          - {who: A, name: "すずき", l2: "リーさん、 あした は やまださん の たんじょうび です よ。", l2_k: "リーさん、 あした は 山田さん の たんじょうび です よ。", rom: "Rii-san, ashita wa Yamada-san no tanjoubi desu yo.", say: "リーさん、明日は山田さんの誕生日ですよ。", l1: "Ms. Lee, tomorrow is Mr. Yamada's birthday, you know."}
           - {who: B, name: "リー", l2: "そう です か。 しりませんでした。 プレゼント を あげましょう か。", l2_k: "そう です か。 知りませんでした。 プレゼント を あげましょう か。", rom: "Sou desu ka. Shirimasendeshita. Purezento o agemashou ka.", say: "そうですか。知りませんでした。プレゼントをあげましょうか。", l1: "Is it? I didn't know. Shall we give him a present?"}
           - {who: A, name: "すずき", l2: "ええ。 なに が いい でしょう か。", l2_k: "ええ。 何 が いい でしょう か。", rom: "Ee. Nani ga ii deshou ka.", say: "ええ。何がいいでしょうか。", l1: "Yes. What would be good, I wonder?"}
           - {who: B, name: "リー", l2: "はな は どう です か。", l2_k: "花 は どう です か。", rom: "Hana wa dou desu ka.", say: "花はどうですか。", l1: "How about flowers?"}
-          - {who: A, name: "すずき", l2: "はな は きょねん あげました。 やまださん は あまい おかし が すき です よ。", l2_k: "花 は きょねん あげました。 山田さん は あまい おかし が すき です よ。", rom: "Hana wa kyonen agemashita. Yamadasan wa amai okashi ga suki desu yo.", say: "花は去年あげました。山田さんは甘いお菓子が好きですよ。", l1: "We gave flowers last year. Mr. Yamada likes sweet things, you know."}
+          - {who: A, name: "すずき", l2: "はな は きょねん あげました。 やまださん は あまい おかし が すき です よ。", l2_k: "花 は きょねん あげました。 山田さん は あまい おかし が すき です よ。", rom: "Hana wa kyonen agemashita. Yamada-san wa amai okashi ga suki desu yo.", say: "花は去年あげました。山田さんは甘いお菓子が好きですよ。", l1: "We gave flowers last year. Mr. Yamada likes sweet things, you know."}
           - {who: B, name: "リー", l2: "じゃ、 ケーキ は どう です か。 えき の まえ の みせ の ケーキ は おいしそう です。", l2_k: "じゃ、 ケーキ は どう です か。 駅 の 前 の 店 の ケーキ は おいしそう です。", rom: "Ja, keeki wa dou desu ka. Eki no mae no mise no keeki wa oishisou desu.", say: "じゃ、ケーキはどうですか。駅の前の店のケーキはおいしそうです。", l1: "Then how about a cake? The cakes at the shop in front of the station look delicious."}
-          - {who: A, name: "すずき", l2: "いい です ね。 わたし が きょう かえる まえ に かいます。", l2_k: "いい です ね。 私 が 今日 帰る 前 二 買います。", rom: "Ii desu ne. Watashi ga kyou kaeru mae ni kaimasu.", say: "いいですね。私が今日帰る前に買います。", l1: "Good idea. I'll buy one today before I go home."}
+          - {who: A, name: "すずき", l2: "いい です ね。 わたし が きょう かえる まえ に かいます。", l2_k: "いい です ね。 私 が 今日 帰る 前 に 買います。", rom: "Ii desu ne. Watashi ga kyou kaeru mae ni kaimasu.", say: "いいですね。私が今日帰る前に買います。", l1: "Good idea. I'll buy one today before I go home."}
           - {who: B, name: "リー", l2: "ありがとう ございます。 じゃ、 わたし は カード を かきます。", l2_k: "ありがとう ございます。 じゃ、 私 は カード を 書きます。", rom: "Arigatou gozaimasu. Ja, watashi wa kaado o kakimasu.", say: "ありがとうございます。じゃ、私はカードを書きます。", l1: "Thank you. Then I'll write the card."}
           - {who: A, name: "すずき", l2: "おねがいします。", rom: "Onegaishimasu.", say: "お願いします。", l1: "Yes, please."}
-          - {who: B, name: "リー", l2: "やまださん、 うれしい でしょう ね。", l2_k: "山田さん、 うれしい でしょう ね。", rom: "Yamadasan, ureshii deshou ne.", say: "山田さん、嬉しいでしょうね。", l1: "Mr. Yamada will be pleased, won't he?"}
+          - {who: B, name: "リー", l2: "やまださん、 うれしい でしょう ね。", l2_k: "山田さん、 うれしい でしょう ね。", rom: "Yamada-san, ureshii deshou ne.", say: "山田さん、嬉しいでしょうね。", l1: "Mr. Yamada will be pleased, won't he?"}
         questions:
           - {stage: gist, kind: choose, q: "What are Suzuki and Lee planning?", options: ["A trip", "A party for Lee", "Lunch tomorrow", "A birthday present for a colleague"], answer: "A birthday present for a colleague", lines: [0, 1], why: "やまださん の たんじょうび, then プレゼント を あげましょう か."}
           - {stage: gist, kind: choose, q: "What do they settle on?", options: ["Flowers", "A cake and a card", "Sweets and flowers", "Nothing yet"], answer: "A cake and a card", lines: [5, 6, 7], why: "ケーキ は どう です か. いい です ね; and Lee will write the card."}
@@ -668,7 +668,7 @@ units:
           - {who: B, name: "スミス", l2: "あおい いろ が すき です。 とても うれしい です。", l2_k: "青い 色 が すき です。 とても うれしい です。", rom: "Aoi iro ga suki desu. Totemo ureshii desu.", say: "青い色が好きです。とても嬉しいです。", l1: "I like blue. I'm very pleased."}
           - {who: A, name: "たなか", l2: "よかった です。 サイズ は だいじょうぶ です か。", rom: "Yokatta desu. Saizu wa daijoubu desu ka.", say: "よかったです。サイズは大丈夫ですか。", l1: "I'm glad. Is the size all right?"}
           - {who: B, name: "スミス", l2: "はい、 だいじょうぶ です。", rom: "Hai, daijoubu desu.", say: "はい、大丈夫です。", l1: "Yes, it's fine."}
-          - {who: A, name: "たなか", l2: "あおい いろ は スミスさん に にあう と おもいます よ。", l2_k: "青い 色 は スミスさん 二 にあう と 思います よ。", rom: "Aoi iro wa Sumisu-san ni niau to omoimasu yo.", say: "青い色はスミスさんに似合うと思いますよ。", l1: "I think blue suits you."}
+          - {who: A, name: "たなか", l2: "あおい いろ は スミスさん に にあう と おもいます よ。", l2_k: "青い 色 は スミスさん に にあう と 思います よ。", rom: "Aoi iro wa Sumisu-san ni niau to omoimasu yo.", say: "青い色はスミスさんに似合うと思いますよ。", l1: "I think blue suits you."}
           - {who: B, name: "スミス", l2: "たなかさん の たんじょうび は いつ です か。", l2_k: "田中さん の たんじょうび は いつ です か。", rom: "Tanaka-san no tanjoubi wa itsu desu ka.", say: "田中さんの誕生日はいつですか。", l1: "When is your birthday, Ms. Tanaka?"}
           - {who: A, name: "たなか", l2: "らいげつ です。", l2_k: "来月 です。", rom: "Raigetsu desu.", say: "来月です。", l1: "Next month."}
           - {who: B, name: "スミス", l2: "じゃ、 らいげつ は わたし が プレゼント を あげます ね。", l2_k: "じゃ、 来月 は 私 が プレゼント を あげます ね。", rom: "Ja, raigetsu wa watashi ga purezento o agemasu ne.", say: "じゃ、来月は私がプレゼントをあげますね。", l1: "Then next month I'll give you a present."}
@@ -687,13 +687,13 @@ units:
         scene: "Two friends are in a cake shop and talk to the assistant."
         lines:
           - {who: C, name: "てんいん", l2: "いらっしゃいませ。", rom: "Irasshaimase.", say: "いらっしゃいませ。", l1: "Welcome."}
-          - {who: A, name: "リー", l2: "すみません、 たんじょうび の ケーキ を さがして います。", l2_k: "住みません、 たんじょうび の ケーキ を さがして います。", rom: "Sumimasen, tanjoubi no keeki o sagashite imasu.", say: "すみません、誕生日のケーキを探しています。", l1: "Excuse me, we're looking for a birthday cake."}
+          - {who: A, name: "リー", l2: "すみません、 たんじょうび の ケーキ を さがして います。", rom: "Sumimasen, tanjoubi no keeki o sagashite imasu.", say: "すみません、誕生日のケーキを探しています。", l1: "Excuse me, we're looking for a birthday cake."}
           - {who: C, name: "てんいん", l2: "こちら の ケーキ は いかが です か。 あまり あまくない です よ。", rom: "Kochira no keeki wa ikaga desu ka. Amari amakunai desu yo.", say: "こちらのケーキはいかがですか。あまり甘くないですよ。", l1: "How about this cake? It isn't very sweet."}
           - {who: A, name: "リー", l2: "おいしそう です ね。 すずきさん、 どう おもいます か。", l2_k: "おいしそう です ね。 すずきさん、 どう 思います か。", rom: "Oishisou desu ne. Suzuki-san, dou omoimasu ka.", say: "おいしそうですね。鈴木さん、どう思いますか。", l1: "It looks delicious. What do you think, Mr. Suzuki?"}
-          - {who: B, name: "すずき", l2: "いい です ね。 でも、 ちょっと ちいさい です。 パーティー に ともだち が たくさん きます よ。", l2_k: "いい です ね。 でも、 ちょっと 小さい です。 パーティー 二 友だち が たくさん 着ます よ。", rom: "Ii desu ne. Demo, chotto chiisai desu. Paatii ni tomodachi ga takusan kimasu yo.", say: "いいですね。でも、ちょっと小さいです。パーティーに友達がたくさん来ますよ。", l1: "It's nice. But it's a bit small. A lot of friends are coming to the party."}
+          - {who: B, name: "すずき", l2: "いい です ね。 でも、 ちょっと ちいさい です。 パーティー に ともだち が たくさん きます よ。", l2_k: "いい です ね。 でも、 ちょっと 小さい です。 パーティー に 友だち が たくさん 来ます よ。", rom: "Ii desu ne. Demo, chotto chiisai desu. Paatii ni tomodachi ga takusan kimasu yo.", say: "いいですね。でも、ちょっと小さいです。パーティーに友達がたくさん来ますよ。", l1: "It's nice. But it's a bit small. A lot of friends are coming to the party."}
           - {who: C, name: "てんいん", l2: "じゃ、 こちら の おおきい の は いかが です か。 さんぜん えん です。", l2_k: "じゃ、 こちら の 大きい の は いかが です か。 三千 円 です。", rom: "Ja, kochira no ookii no wa ikaga desu ka. Sanzen en desu.", say: "じゃ、こちらの大きいのはいかがですか。三千円です。", l1: "Then how about this big one? It's three thousand yen."}
           - {who: A, name: "リー", l2: "じゃ、 それ を ください。", rom: "Ja, sore o kudasai.", say: "じゃ、それをください。", l1: "Then we'll take that one, please."}
-          - {who: C, name: "てんいん", l2: "ありがとう ございます。 ケーキ に おなまえ を かきましょう か。", l2_k: "ありがとう ございます。 ケーキ 二 おなまえ を 書きましょう か。", rom: "Arigatou gozaimasu. Keeki ni onamae o kakimashou ka.", say: "ありがとうございます。ケーキにお名前を書きましょうか。", l1: "Thank you. Shall I write a name on the cake?"}
+          - {who: C, name: "てんいん", l2: "ありがとう ございます。 ケーキ に おなまえ を かきましょう か。", l2_k: "ありがとう ございます。 ケーキ に おなまえ を 書きましょう か。", rom: "Arigatou gozaimasu. Keeki ni onamae o kakimashou ka.", say: "ありがとうございます。ケーキにお名前を書きましょうか。", l1: "Thank you. Shall I write a name on the cake?"}
           - {who: B, name: "すずき", l2: "いいえ、 けっこう です。", rom: "Iie, kekkou desu.", say: "いいえ、結構です。", l1: "No, thank you."}
           - {who: A, name: "リー", l2: "すずきさん、 そら が くらい です。 あめ が ふりそう です ね。", l2_k: "すずきさん、 空 が くらい です。 雨 が ふりそう です ね。", rom: "Suzuki-san, sora ga kurai desu. Ame ga furisou desu ne.", say: "鈴木さん、空が暗いです。雨が降りそうですね。", l1: "Mr. Suzuki, the sky is dark. It looks like rain."}
           - {who: B, name: "すずき", l2: "ええ。 かさ を もって いません。 いそいで かえりましょう。", l2_k: "ええ。 かさ を 持って いません。 いそいで 帰りましょう。", rom: "Ee. Kasa o motte imasen. Isoide kaerimashou.", say: "ええ。傘を持っていません。急いで帰りましょう。", l1: "Yes. I haven't got an umbrella. Let's hurry back."}
