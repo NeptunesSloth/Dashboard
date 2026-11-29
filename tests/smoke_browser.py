@@ -325,8 +325,12 @@ def main() -> int:
             if pg.query_selector(".ls-open"):
                 break
             assert not pg.query_selector(".ls-text"), "the text is on the page before every question is answered"
-            if pg.query_selector("#s-next"):
-                pg.click("#s-next")
+            nxt = pg.query_selector("#s-next")
+            if nxt:
+                nxt.click()
+                # this very button must be gone before anything else is pressed: the last one ("See the text")
+                # waits for the server, and a second press on the stale button would hang
+                pg.wait_for_function("b => !b.isConnected", arg=nxt, timeout=10000)
             elif pg.query_selector(".ls-ahead"):
                 pg.click("#ls-next")              # the second listen: straight on to the detail questions
             elif pg.query_selector(".opt[data-step]"):

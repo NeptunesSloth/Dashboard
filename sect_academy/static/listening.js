@@ -220,7 +220,9 @@ export function listenExercise(ex, ctx) {
         ${!res.correct && q.kind !== 'order' ? `<div class="ans">${esc(res.expected)}</div>` : ''}
         ${res.why ? `<p>${esc(res.why)}</p>` : `<p class="dim small">${res.correct ? '' : 'The line that answers it is shown with the text, at the end.'}</p>`}</div></div>
         <button class="btn primary big" id="s-next">${esc(after.label)}</button>`;
-      const b = $('#s-next'); b.onclick = after.go; b.focus(); ctx.setKeys(null);
+      // Held once pressed: the last one waits for the server before the text is shown.
+      const b = $('#s-next'); b.onclick = async () => { if (b.disabled) return; b.disabled = true; try { await after.go(); } finally { if (b.isConnected) b.disabled = false; } };
+      b.focus(); ctx.setKeys(null);
     };
     if (q.kind === 'order') {
       const read = ctx.bindQuestion({ mode: 'order', steps: q.steps }, null, () => {});
