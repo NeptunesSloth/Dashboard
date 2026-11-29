@@ -29,7 +29,7 @@ python -m sect_academy
 | French Conversations | 8 units, 56 dialogues | Rehearsed exchanges, A1 to B1: you speak one side |
 | Spanish A1, A2, B1, B2, C1 | 20 + 12 + 12 + 16 + 12 units | Spain Spanish, Latin American variants accepted; C1 (first of three parts): register, nuance, se and the subjunctive in full |
 | Spanish Conversations | 8 units, 56 dialogues | Rehearsed exchanges, A1 to B1: you speak one side |
-| Mandarin Chinese A1, A2, B1 | 18 + 18 + 12 units, 1,419 items | Pinyin and tones first; ~390 characters; simplified script; complements, 把 and 被, comparisons |
+| Mandarin Chinese A1, A2, B1 | 18 + 18 + 24 units, 1,818 items | Pinyin and tones first; ~510 characters; simplified script; complements, 把 and 被, comparisons, the rest of HSK 4 |
 | Mandarin Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
 | Japanese A1, A2, B1 | 18 + 18 + 24 units, 2,021 items | All kana, ~405 kanji; polite and plain style, conditionals, passive and causative, keigo, the rest of N3 |
 | Japanese Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
