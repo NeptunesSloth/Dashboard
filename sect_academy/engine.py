@@ -246,21 +246,30 @@ def talk_after(pack: dict, track: dict | None) -> dict[str, dict]:
 def talk_hold(st: dict, pack: dict, track: dict | None, role: str) -> dict | None:
     """The next conversation unit and whether it is held back: it opens once the course unit it is best
     taken after has been introduced, or when the learner says "start anyway" (``talk_open``). Never held
-    once begun, nor for a learner who does not take the course itself."""
+    once begun, nor for a learner who does not take the course itself. ``open`` counts the items not yet
+    introduced in the units that are open now (the day's new items never reach into a held unit)."""
     if role != "addon" or pack.get("addon") != "talk":
         return None
     cards = st["cards"]
     seen = lambda it: bool((cards.get(it["id"]) or {}).get("reps"))      # noqa: E731
-    unit = next((u for u in pack["units"] if not all(seen(it) for it in u["items"])), None)
-    after = talk_after(pack, track).get(unit["id"]) if unit else None
-    if not after:
-        return None
-    course = packs.get(after["course"])
-    cu = next(u for u in course["units"] if u["id"] == after["unit"])
-    enrolled = set(st["settings"].get("courses", []))
-    held = (not any(seen(it) for it in unit["items"]) and unit["id"] not in st.get("talk_open", [])
-            and any(sid in enrolled for sid in track["stages"]) and not all(seen(it) for it in cu["items"]))
-    return {"held": held, "unit": unit["id"], "title": unit["title"], "after": after}
+    after_all = talk_after(pack, track)
+    takes_course = any(sid in set(st["settings"].get("courses", [])) for sid in track["stages"])
+    first, can = None, 0
+    for unit in pack["units"]:
+        unseen = sum(1 for it in unit["items"] if not seen(it))
+        if not unseen:
+            continue
+        after = after_all.get(unit["id"])
+        held = False
+        if after and takes_course and unseen == len(unit["items"]) and unit["id"] not in st.get("talk_open", []):
+            cu = next(u for u in packs.get(after["course"])["units"] if u["id"] == after["unit"])
+            held = not all(seen(it) for it in cu["items"])
+        if first is None:
+            first = {"held": held, "unit": unit["id"], "title": unit["title"], "after": after}
+        if held:
+            break
+        can += unseen
+    return {**first, "open": can} if first and first["after"] else None
 
 
 def talk_open(course: str, unit: str) -> dict:
@@ -396,10 +405,10 @@ def course_stats(st: dict, pack: dict, now: float) -> dict:
         ts = track_state(st, track, now)
         new_left, new_chars = ts["new_left"].get(pack["id"], 0), ts["chars"].get(pack["id"], 0)
         current_stage = ts["current"] == pack["id"]
-    elif hold and hold["held"]:
-        new_left = new_chars = 0           # its next unit waits for the course (or for "start anyway")
     else:
-        got, _, new_chars = _fit(st, pack, max(0, 2 * _quota(st, now, pack["id"]) - _used_halves(st, now, pack["id"])))
+        # (a conversations add-on: only as far as its open units; the next one waits for the course or "start anyway")
+        got, _, new_chars = _fit(st, pack, max(0, 2 * _quota(st, now, pack["id"]) - _used_halves(st, now, pack["id"])),
+                                 hold["open"] if hold else None)
         new_left = len(got)
     after = talk_after(pack, track) if role == "addon" else {}
     for u in units:
