@@ -97,7 +97,7 @@ def test_real_language_tracks_keep_their_pack_and_item_ids(monkeypatch):
     assert tr["spanish"]["stages"] == ["spanish-a1", "spanish-a2", "spanish-b1", "spanish-b2"]
     for lang in ("mandarin", "japanese", "korean"):
         assert tr[lang]["stages"] == [f"{lang}-a1", f"{lang}-a2"]
-        assert sorted(tr[lang]["addons"]) == [f"{lang}-pictures", f"{lang}-swear", f"{lang}-talk"]
+        assert sorted(tr[lang]["addons"]) == [f"{lang}-listen", f"{lang}-pictures", f"{lang}-swear", f"{lang}-talk"]
     assert packs.item_index()["fr-01-bonjour"]["pack"] == "french-a1"
     assert all(p.get("track") is None for p in packs.load_all().values() if p["kind"] == "cert")
 
