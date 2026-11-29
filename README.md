@@ -1,7 +1,7 @@
 # Study
 
 A self-hosted app for studying every day: languages (French and Spanish A1 to
-B2; Mandarin, Japanese and Korean A1 to A2; conversations, picture lessons, a
+B2; Mandarin, Japanese and Korean A1 to B1; conversations, listening, picture lessons, a
 reader with offline dictionaries) and IT certificates (Security+, Network+,
 ISC2 CC, A+, CySA+, CCNA), in short daily sessions scheduled by spaced
 repetition.
@@ -29,11 +29,11 @@ python -m sect_academy
 | French Conversations | 8 units, 56 dialogues | Rehearsed exchanges, A1 to B1: you speak one side |
 | Spanish A1, A2, B1, B2 | 20 + 12 + 12 + 16 units | Spain Spanish, Latin American variants accepted |
 | Spanish Conversations | 8 units, 56 dialogues | Rehearsed exchanges, A1 to B1: you speak one side |
-| Mandarin Chinese A1, A2 | 18 + 18 units, 1,002 items | Pinyin and tones first; ~260 characters; simplified script |
+| Mandarin Chinese A1, A2, B1 | 18 + 18 + 12 units, 1,419 items | Pinyin and tones first; ~390 characters; simplified script; complements, 把 and 被, comparisons |
 | Mandarin Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
-| Japanese A1, A2 | 18 + 18 units, 1,202 items | All kana, ~170 kanji; polite and plain style, conditionals, giving and receiving |
+| Japanese A1, A2, B1 | 18 + 18 + 12 units, 1,621 items | All kana, ~290 kanji; polite and plain style, conditionals, passive and causative, keigo |
 | Japanese Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
-| Korean A1, A2 | 18 + 17 units, 1,028 items | Hangul first, then polite and formal speech, honorifics, irregular verbs; Revised Romanization |
+| Korean A1, A2, B1 | 18 + 17 + 12 units, 1,445 items | Hangul first, then polite and formal speech, honorifics, reported speech, passives and causatives; Revised Romanization |
 | Korean Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
 | Picture lessons (all five languages) | 10 pictures, ~103 words each | Drag the words onto the body, skeleton, house, town… |
 | CompTIA Security+ (SY0-801) | 25 units | Every exam domain, plus exam-hard practice |
