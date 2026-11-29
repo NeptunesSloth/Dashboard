@@ -290,7 +290,7 @@ gist, hears it again with the detail questions in view, answers those, and only 
 transcript. One card per conversation (all right before the transcript was opened = Good, one wrong
 = Hard, more = Again). A pack holds `listening` items only; a unit holds three conversations on one
 situation, with different speakers, and carries `after` (the course unit whose vocabulary it uses)
-and `level` (A1 or A2). From the transcript the learner can also say the conversation with the
+and `level` (A1, A2 or B1; B2 is accepted). From the transcript the learner can also say the conversation with the
 voices, line by line with a silence after each (nothing listens, nothing is marked); nothing needs
 authoring for it, but it is one more reason every line must read well aloud.
 
@@ -311,11 +311,11 @@ authoring for it, but it is one more reason every line must read well aloud.
           options: ["estudiante", "madre", "hermano", "profesor", "gusto", "perro"]    # six
           heard: ["estudiante", "madre", "gusto"]                                      # the ones that are said
           # options_rom: [...]  one per option, in Chinese, Japanese and Korean
-        lines:                  # 4-6 at A1, 8-12 at A2; two speakers (one conversation a unit may have a third at A2)
+        lines:                  # 4-6 at A1, 8-12 at A2, 10-14 at B1; two speakers (one conversation a unit may have a third at A2)
           - {who: A, name: "Marta", l2: "Hola, me llamo Marta. ¿Y tú, cómo te llamas?", l1: "Hi, my name is Marta. And you, what's your name?"}
           # zh / ja / ko: rom on every line; Japanese: l2 in kana, l2_k (kanji taught by then), and
           # say: the line in ordinary spelling for the voice (初めまして。田中です。)
-        questions:              # 6-8, at least 2 gist and 3 detail; a visit asks 4-5, a later visit others
+        questions:              # 6-8, at least 2 gist and 3 detail (from B1: 7-8, at least 4 detail, one an inference); a visit asks 4-5
           - {stage: gist, kind: choose, q: "What is happening?", options: ["…", "…", "…"], answer: "…", lines: [0, 1, 2], why: "…"}
           - {stage: detail, kind: tfn, q: "Pablo's father is English.", answer: "not said", lines: [5], why: "…"}     # true | false | not said
           - {stage: detail, kind: order, q: "Put what happens in order.", items: ["first", "then", "last"], lines: [0, 2, 5], why: "…"}
@@ -324,7 +324,7 @@ authoring for it, but it is one more reason every line must read well aloud.
 Authoring rules (`python scripts/check_listening.py [language]` checks every one it can; a test runs it
 on all five packs, and `python -m sect_academy.packs` checks the shape and the known-word rule):
 
-- **Known words.** 98% of a conversation's running words at A1, 95% at A2, must be words the course
+- **Known words.** 98% of a conversation's running words at A1, 95% from A2, must be words the course
   has taught by the unit's `after` (names are exempt; an inflected form counts through the lexicon
   modules; a short list of function words counts as known from the start, `Lang.ALWAYS` in
   `listening.py`). At most **one** unknown word, and then one question "What do you think X means?"
@@ -341,7 +341,14 @@ on all five packs, and `python -m sect_academy.packs` checks the shape and the k
 - **Wrong options are things that were said** (the other speaker's order, the time that was
   rejected), so catching one word is not enough. Anything about a speaker's attitude must be
   answerable from the words: an installed voice carries no tone of voice. Every unit has at least
-  one "not said". Questions are in English at A1 and A2.
+  one "not said". Questions are in English at A1, A2 and B1.
+- **The right answer must not stand out.** The key is not the longest option as a habit, and no detail
+  question's wording or options may answer another's: all the detail questions are on the page together
+  during the second listen. The scene must not rule options out.
+- **From B1**: a real problem, opinion or change of plan to follow; one inference question whose answer
+  follows from two lines and is not said outright; only grammar and set phrases the course has taught by
+  the unit's `after` (the checker counts single words: it cannot see a later-taught chunk made of known
+  words); a name that is not a speaker's must not open a sentence (the checker would count it a word).
 - **What a voice may misread stays out of `l2`**: no digits, symbols or abbreviations (Spanish and
   French); Japanese gives `say`. A misread is a content error: before release every line needs to be
   heard on the common installed voices.

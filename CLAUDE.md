@@ -233,7 +233,8 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   games. **When one is offered**: units wait for `after` like the Conversations add-on (`HELD_ADDONS`,
   `talk_hold`, "Start anyway"), and each conversation waits until the learner has met `GATE` (95%) of its
   words (`listening.ready`; "Start anyway" lifts the hold, never the gate); `NEW_PER_DAY` (2) new a day and
-  one new a session (`PER_SESSION`). The first hearing is at 0.8 (A1) / 0.9 (A2) with the scene; once
+  one new a session (`PER_SESSION`). The first hearing is at 0.8 (A1) / 0.9 (A2) / 1.0 from B1 (`RATE` names
+  only the slowed levels) with the scene; once
   understood (Good) it returns at 1.0 with the title only; "too fast" lowers the next ones a step
   (`state["listen"]`: last draw, slow steps, reasons). **Voices**: `voices.js` only; one utterance per line
   (`speakLine`), two local voices when the language has two, else a pitch shift (`cast`); Mandarin never
@@ -241,7 +242,9 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   `/api/overview`); a language with none gets no listening items (`silent`), the Library says "Listening
   needs a … voice on this device" with the steps, and `/study?kind=read` (`engine._build_reading`) or
   `/api/listen/read` gives the reading version: text shown, same questions, a practice session that never
-  makes or moves the card. The known-word rule (98% A1 / 95% A2) is enforced by `python -m sect_academy.packs`;
+  makes or moves the card. The known-word rule (98% at A1, 95% from A2: `listening.FLOOR`) is enforced by
+  `python -m sect_academy.packs`; levels so far: A1 and A2 in all five languages, B1 in French and Spanish
+  (units 10-13: 10-14 lines, 8 questions with an inference, only grammar and set phrases taught by `after`);
   `scripts/check_listening.py` is the full content check (giveaways in title/scene, names, romanisation,
   tenses) and `tests/test_listening.py` runs it on all five packs. The transcript page: from 1100px wide the
   lookup card opens in a column beside the text (`.ls-side`: a hint until a word is tapped, your answers under

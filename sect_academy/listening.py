@@ -5,7 +5,7 @@ specified to build". Three things live here:
 
 * **coverage**: what a word counts as in each language (``LANGS``), what the course has taught by a unit
   (``taught_by``), and so the share of a conversation's running words a learner knows. The same code is
-  used three times: ``python -m sect_academy.packs`` (98% at A1, 95% at A2, against the course up to the
+  used three times: ``python -m sect_academy.packs`` (98% at A1, 95% from A2, against the course up to the
   unit's ``after``), ``scripts/check_listening.py`` (the full content checker) and the run-time gate
   (``ready``: a conversation is offered only when the learner has met ``GATE`` of its words).
 * **the visit**: which 4-5 of a conversation's 6-8 questions are asked (``draw``; a different draw on
@@ -449,7 +449,7 @@ def cover(item: dict, lang: str, taught: dict) -> tuple[int, list[str]]:
 
 def coverage_problems(all_packs: dict[str, dict] | None = None) -> list[str]:
     """The known-word rule for every listening pack: each conversation against what the course has
-    taught by its unit's ``after`` (98% at A1, 95% at A2; names exempt). Used by ``python -m sect_academy.packs``."""
+    taught by its unit's ``after`` (98% at A1, 95% from A2; names exempt). Used by ``python -m sect_academy.packs``."""
     all_packs = all_packs or packs.load_all()
     out: list[str] = []
     for p in all_packs.values():
