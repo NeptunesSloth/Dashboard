@@ -595,6 +595,16 @@ a { color: var(--gold); }
 
 /* Chinese, Japanese, Korean */
 .rom { color: var(--gold); font-size: .9rem; font-weight: 600; letter-spacing: .01em; }
+/* Japanese: the kana reading under a kanji spelling (l2_k / ex_k) */
+.yomi { display: block; color: var(--dim); font-size: 1rem; font-weight: 600; line-height: 1.3; margin-top: 2px; }
+.yomi.inline { display: inline; font-size: .85rem; margin: 0 0 0 4px; }
+.opt .yomi { font-size: .82rem; }
+.prompt + .yomi { text-align: center; font-size: 1.1rem; }
+/* build tiles: the romanisation under each tile (pinyin, rōmaji, Revised Romanization) */
+.tile .trom { display: block; color: var(--gold); font-size: .72rem; font-weight: 600; line-height: 1.2; margin-top: 1px; }
+/* conversations: the course unit a talk unit is best taken after */
+.step .after { display: block; color: var(--dim); margin-top: 2px; } .step .after.held { color: var(--gold); font-weight: 700; }
+.addon.held { padding-top: 0; align-items: center; } .addon.held b { display: inline; }
 .glyph { font-size: 1.6rem; font-weight: 700; }
 .prompt.big { font-size: clamp(3rem, 14vw, 5.5rem); line-height: 1.15; text-align: center; margin: 6px 0; }
 :lang(zh), :lang(ja), :lang(ko) { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "Noto Sans CJK KR", "PingFang SC", "Hiragino Sans", "Yu Gothic", "Malgun Gothic", "Microsoft YaHei", system-ui, sans-serif; }

@@ -1036,10 +1036,13 @@ function renderLibrary(params) {
     const cur = enrolled && !later ? c.units.find((u) => u.unlocked && !u.done) : null;
     return `<details class="units" ${open ? 'open' : ''}><summary>${label}${num(c.units.length + (c.soon || []).length)} units${enrolled ? `, ${num(c.units_done)} finished` : ''}</summary>
     <div class="path">${c.units.map((u, i) => {
-      const state = !enrolled ? '' : u.done ? 'done' : (cur && cur.id === u.id) ? 'now' : (u.unlocked && !later) ? '' : 'locked';
+      // a conversation unit waiting for its course unit shows as locked, with what opens it
+      const held = enrolled && c.hold && c.hold.held && c.hold.unit === u.id;
+      const state = !enrolled ? '' : u.done ? 'done' : held ? 'locked' : (cur && cur.id === u.id) ? 'now' : (u.unlocked && !later) ? '' : 'locked';
       return `<button class="step ${state}" data-unit="${esc(u.id)}" data-course="${esc(c.id)}">
         <span class="node">${state === 'done' ? ICON.check : state === 'locked' ? ICON.lock : i + 1}</span>
         <span><b>${esc(u.title)}</b><span class="dim small">${esc(u.goal)}</span>
+        ${u.after ? `<span class="small after ${held ? 'held' : ''}">${held ? 'Opens after' : 'Best after'} ${afterLabel(u.after)}</span>` : ''}
         ${enrolled && u.seen > 0 && !u.done ? `<span class="bar thin jade" style="display:block"><i style="width:${Math.round(100 * u.seen / Math.max(u.items, 1))}%"></i></span>` : ''}</span></button>`;
     }).join('')}${(c.soon || []).map((u) => `<div class="step locked soon"><span class="node">${ICON.lock}</span>
         <span><b>${esc(u.title)}</b><span class="dim small">Picture coming soon: this lesson opens once its painting is in.</span></span></div>`).join('')}</div></details>`;
@@ -1085,6 +1088,9 @@ function renderLibrary(params) {
         <span class="dim small">${c.units.length ? `${esc(ADDON_NOTE[c.addon] || '')} · ${num(c.total)} items${c.enrolled ? ` · ${num(c.seen)} learned` : ''}` : 'Pictures coming soon'}</span></span>
         ${c.enrolled && c.due + c.new_left > 0 ? `<a class="btn" href="/study?course=${encodeURIComponent(c.id)}" data-link>Study <span class="num">${num(c.due + c.new_left)}</span></a>` : ''}
         <button type="button" class="toggle" role="switch" aria-checked="${c.enrolled}" data-addon="${esc(c.id)}" ${c.units.length || c.enrolled ? '' : 'disabled'} aria-label="${esc(addonName(c))}: ${c.enrolled ? 'on' : 'off'}"><i></i><span>${c.enrolled ? 'On' : 'Off'}</span></button></div>
+        ${c.enrolled && c.hold && c.hold.held ? `<div class="addon held"><span class="grow small"><b>${esc(c.hold.title)}</b> opens after ${afterLabel(c.hold.after)}.
+          <span class="dim">Its conversations use words the course teaches by then.</span></span>
+          <button type="button" class="btn" data-talk-open="${esc(c.hold.unit)}" data-course="${esc(c.id)}">Start anyway</button></div>` : ''}
         ${c.enrolled ? units(c, true, false, `${esc(addonName(c))}: `) : ''}`).join('')}</div>` : ''}
     ${stages.map((c, i) => units(c, t.enrolled, t.enrolled && few && c.current_stage, `<b>${esc(c.level)}</b> ${esc(c.title.split(' — ').pop().replace(/^[A-C][12]\s*/, ''))}: `, curIdx >= 0 && i > curIdx)).join('')}
   </section>`;
@@ -1097,6 +1103,8 @@ function renderLibrary(params) {
   view.querySelectorAll('[data-drop]').forEach((b) => { b.onclick = async () => { if (!confirm('Set this art aside? Your progress is kept, and you can take it up again any time.')) return; await api('/api/enroll', { course: b.dataset.drop, on: false }); go('/library', false); }; });
   view.querySelectorAll('[data-addon]').forEach((b) => { b.onclick = async () => { const on = b.getAttribute('aria-checked') !== 'true'; const r = await api('/api/enroll', { course: b.dataset.addon, on }); if (r.ok === false) toast(r.error);
     const y = window.scrollY; await refresh(); renderLibrary(); window.scrollTo(0, y); }; });
+  view.querySelectorAll('[data-talk-open]').forEach((b) => { b.onclick = async () => { const r = await api('/api/talk-open', { course: b.dataset.course, unit: b.dataset.talkOpen });
+    if (r.ok === false) { toast(r.error); return; } const y = window.scrollY; await refresh(); renderLibrary(); window.scrollTo(0, y); toast('Opened. Its conversations are in your next session.'); }; });
   view.querySelectorAll('[data-more]').forEach((b) => { b.onclick = async () => { const r = await api('/api/learn-more', { course: b.dataset.more, n: 5 }); if (r.ok !== false) { toast('5 more new items added to today.'); go(`/study?course=${encodeURIComponent(b.dataset.more)}`); } else toast(r.error); }; });
 }
 
@@ -1112,7 +1120,7 @@ async function renderUnit(cid, uid) {
     else if (it.type === 'dialogue') { a = `<b>${esc(it.title)}</b>`; b = esc(it.scene || ''); }
     else if (it.type === 'cloze') { const full = it.full; a = `${esc(full)} ${canSpeak(lang) ? `<button class="say tiny" data-say="${esc(full)}" aria-label="Play audio">${ICON.sound}</button>` : ''}`; b = esc(it.l1 || ''); }
     else if (it.type === 'glyph') { a = `<span class="glyph" lang="${esc(lang)}">${esc(it.l2)}</span> ${canSpeak(lang) ? `<button class="say tiny" data-say="${esc(it.l2)}" aria-label="Play audio">${ICON.sound}</button>` : ''}`; b = `${esc(it.rom)}${it.l1 ? ` <span class="dim small">${esc(it.l1)}</span>` : ''}`; }
-    else { a = `<span lang="${esc(lang)}">${esc(it.l2_k || it.l2)}</span>${it.l2_k ? ` <span class="yomi inline" lang="ja">${esc(it.l2)}</span>` : ''}${it.rom ? ` <span class="rom">${esc(it.rom)}</span>` : ''} ${canSpeak(lang) ? `<button class="say tiny" data-say="${esc(it.l2)}" aria-label="Play audio">${ICON.sound}</button>` : ''}`; b = `${esc(it.l1)}${it.note ? `<br><span class="dim small">${esc(it.note)}</span>` : ''}${it.ex ? `<br><span class="dim small" lang="${esc(lang)}">${esc(it.ex_k || it.ex)}${it.ex_k ? ` (${esc(it.ex)})` : ''}</span>` : ''}`; }
+    else { a = `<span lang="${esc(lang)}">${esc(it.l2_k || it.l2)}</span>${it.l2_k ? ` <span class="yomi inline" lang="ja">${esc(it.l2)}</span>` : ''}${it.rom ? ` <span class="rom">${esc(it.rom)}</span>` : ''} ${canSpeak(lang) ? `<button class="say tiny" data-say="${esc(it.l2)}" aria-label="Play audio">${ICON.sound}</button>` : ''}`; b = `${esc(it.l1)}${it.note ? `<br><span class="dim small">${esc(it.note)}</span>` : ''}`; }
     const hide = (it.type === 'mcq' || it.type === 'multi' || it.type === 'order') && it.state === 'new';
     return `<tr><td><span class="dot ${esc(it.state)}" title="${esc(it.state)}"></span>${a}</td><td>${hide ? '<span class="dim">Answer hidden until you have met this question.</span>' : b}</td>
       <td class="dim small num" style="white-space:nowrap">${it.state === 'new' ? '' : `${num(it.strength)}%`}</td></tr>`;
@@ -1184,10 +1192,15 @@ async function drillSetup(kind) {
   const sets = part.sets || [];
   const vset = sets.some((x) => x.id === prev.set) ? prev.set : (sets[0] || {}).id;
   const script = ['ja', 'ko', 'zh'].includes(o.lang);
+  // how big the plain numbers get: the learner's last choice, else as far as their course has counted
+  const ranges = what === 'num' ? (part.ranges || []) : [];
+  const range = ranges.some((x) => x.id === prev.range) ? prev.range : part.range;
   view.innerHTML = `<h1>${esc(o.name)} ${what === 'conj' ? 'verbs' : 'numbers'}</h1>
     <p class="dim" style="max-width:68ch">${what === 'conj' ? 'Each question names a verb, a tense or form, and a person; type the form. Choose only what you have studied.' : 'Numbers both ways, clock times, dates, prices and counters. Choose the kinds you want.'} ${script ? 'Answer in the script or in its romanisation.' : 'A missing accent is accepted and pointed out.'}</p>
     <section class="panel"><h2>${what === 'conj' ? 'Tenses and forms' : 'Questions'}</h2><div class="optset" id="d-pick">${list.map((t) => `<label><input type="checkbox" value="${esc(t.id)}" ${on.has(t.id) ? 'checked' : ''}><span lang="${esc(o.lang)}">${esc(t.name)}</span>${t.en && t.en !== t.name ? `<span class="dim small">${esc(t.en)}</span>` : ''}</label>`).join('')}</div>
     ${sets.length > 1 ? `<h3>Verbs</h3><div class="optset" id="d-set">${sets.map((x) => `<label><input type="radio" name="d-set" value="${esc(x.id)}" ${x.id === vset ? 'checked' : ''}><span>${esc(x.name)}</span></label>`).join('')}</div>` : ''}
+    ${ranges.length ? `<h3>Number size</h3><div class="optset" id="d-range">${ranges.map((x) => `<label><input type="radio" name="d-range" value="${esc(x.id)}" ${x.id === range ? 'checked' : ''}><span>${esc(x.name)}</span>${x.id === part.range ? '<span class="dim small">where your course has reached</span>' : ''}</label>`).join('')}</div>
+      <p class="dim small" style="margin:6px 0 0">For the plain number questions. Times, dates, prices and counters keep their everyday sizes.</p>` : ''}
     <h3>Questions in a run</h3><div class="optset" id="d-size">${[10, 20, 30].map((n) => `<label><input type="radio" name="d-size" value="${n}" ${n === size ? 'checked' : ''}><span class="num">${n}</span></label>`).join('')}</div>
     <div class="row" style="margin-top:16px"><a class="btn" href="/trials" data-link>Back</a><button class="btn primary grow" id="d-go">Start</button></div></section>`;
   $('#d-go').onclick = () => {
@@ -1196,7 +1209,9 @@ async function drillSetup(kind) {
     const setIn = view.querySelector('#d-set input:checked');
     const opts = { size: num((view.querySelector('#d-size input:checked') || {}).value) || 10, set: setIn ? setIn.value : vset };
     opts[what === 'conj' ? 'tenses' : 'kinds'] = pick;
-    drillPrefs(kind, { pick, size: opts.size, set: opts.set });
+    const rangeIn = view.querySelector('#d-range input:checked');
+    if (rangeIn) opts.range = rangeIn.value;
+    drillPrefs(kind, { pick, size: opts.size, set: opts.set, range: opts.range });
     runDrill(kind, opts);
   };
 }
@@ -1353,7 +1368,7 @@ async function renderProgress() {
       ${c.track ? `<div class="small dim levels-line">${c.track.stages.map((x) => `<span class="${x.current ? 'now' : ''}">${esc(x.level)} ${num(x.pct)}%</span>`).join(' ▸ ')}</div>` : ''}</div>`).join('')}</section>
     <section class="panel" id="mistakes-panel" hidden></section>
     <section class="panel"><h2>Settings</h2>
-      <div class="setting"><div class="grow"><b>New items a day, per art</b><span>A language counts as one art, whatever its level. More items now means more reviews later. 8 is a steady pace.</span></div><input type="number" id="set-new" min="0" max="40" value="${set.new_per_day}"></div>
+      <div class="setting"><div class="grow"><b>New items a day, per art</b><span>A language counts as one art, whatever its level. More items now means more reviews later. 8 is a steady pace. Characters in a script unit (kana, Hangul, first hanzi) count half, so 8 a day is 16 of them.</span></div><input type="number" id="set-new" min="0" max="40" value="${set.new_per_day}"></div>
       <div class="setting"><div class="grow"><b>Session length</b><span>The number of exercises in one session.</span></div><input type="number" id="set-size" min="5" max="60" value="${set.session_size}"></div>
       <div class="setting"><div class="grow"><b>Target recall</b><span>How sure you want to be of remembering an item when it comes back. Higher means more reviews.</span></div>
         <select class="in" id="set-ret" style="width:110px">${[0.85, 0.9, 0.93].map((r) => `<option value="${r}" ${Math.abs(set.retention - r) < 0.005 ? 'selected' : ''}>${Math.round(r * 100)}%</option>`).join('')}</select></div>

@@ -517,6 +517,7 @@ units:
       - {id: ja1-09-isha, type: vocab, l2: "いしゃ", rom: "isha", l1: "doctor (medical)", alt: ["医者"], ex: "やまださん は いしゃ です。", ex_rom: "Yamada-san wa isha desu.", ex_l1: "Mr. Yamada is a doctor.", note: "Kanji: 医者."}
       - {id: ja1-09-anata, type: vocab, l2: "あなた", rom: "anata", l1: "you (avoid it when you know the person's name)", alt: ["貴方"], ex: "あなた は がくせい です か。", ex_rom: "Anata wa gakusei desu ka.", ex_l1: "Are you a student?", note: "To someone whose name you know, say the name + さん instead; あなた can sound distant or too direct. Kanji 貴方 is rare."}
       - {id: ja1-09-hajimemashite, type: phrase, l2: "はじめまして。", rom: "Hajimemashite.", l1: "How do you do? (the first thing you say when you meet someone)", alt: ["初めまして"], note: "Literally 'for the first time'. Only at a first meeting. With kanji: 初めまして"}
+      - {id: ja1-09-kochirakoso, type: phrase, l2: "こちらこそ。", rom: "Kochirakoso.", l1: "Likewise. / The pleasure is mine. (reply to a greeting or to thanks)", note: "こちら ('this side', me) + こそ (emphasis): 'it is I who should say so'."}
       - {id: ja1-09-yoroshiku, type: phrase, l2: "どうぞ よろしく おねがいします。", rom: "Douzo yoroshiku onegaishimasu.", l1: "Pleased to meet you. (the closing line of a self-introduction)", alt: ["どうぞよろしくお願いします", "Dōzo yoroshiku onegaishimasu.", "よろしく おねがいします。", "Yoroshiku onegaishimasu.", "どうぞ よろしく。", "Douzo yoroshiku.", "Dōzo yoroshiku.", "よろしくお願いします"], note: "Literally 'please treat me well'. Shorter: よろしく おねがいします. With kanji: どうぞよろしくお願いします"}
       - {id: ja1-09-watashi-wa-sumisu, type: phrase, l2: "わたし は スミス です。", rom: "Watashi wa Sumisu desu.", l1: "I am Smith. / My name is Smith.", alt: ["私はスミスです", "Watashi ha Sumisu desu.", "スミス です。", "Sumisu desu."], note: "The everyday way to give your name. With kanji: 私はスミスです"}
       - {id: ja1-09-gakusei-janai, type: phrase, l2: "わたし は がくせい じゃ ありません。", rom: "Watashi wa gakusei ja arimasen.", l1: "I am not a student.", alt: ["私は学生じゃありません", "Watashi ha gakusei ja arimasen.", "わたし は がくせい では ありません。", "Watashi wa gakusei dewa arimasen.", "Watashi ha gakusei deha arimasen.", "がくせい じゃ ありません。", "Gakusei ja arimasen.", "がくせい では ありません。", "Gakusei dewa arimasen.", "Gakusei deha arimasen.", "私は学生ではありません"], note: "じゃ ありません is the negative of です. More formal: では ありません. With kanji: 私は学生じゃありません"}
@@ -615,7 +616,7 @@ units:
           - {who: B, l2: "それ は わたし の かさ です。", rom: "Sore wa watashi no kasa desu.", l1: "That is my umbrella.", alt: ["Sore ha watashi no kasa desu.", "それ は わたし の です。", "Sore wa watashi no desu.", "Sore ha watashi no desu.", "わたし の かさ です。", "Watashi no kasa desu.", "わたし の です。", "Watashi no desu."]}
           - {who: A, l2: "そう です か。 どうぞ。", rom: "Sou desu ka. Douzo.", l1: "I see. Here you are."}
           - {who: B, l2: "ありがとう ございます。", rom: "Arigatou gozaimasu.", l1: "Thank you.", alt: ["Arigatō gozaimasu.", "どうも ありがとう ございます。", "Doumo arigatou gozaimasu.", "Dōmo arigatō gozaimasu."]}
-          - {who: A, l2: "あの かばん も スミスさん の です か。", rom: "Ano kaban mo Sumisu-san no desu ka.", l1: "Is that bag over there yours too, Mr. Smith?"}
+          - {who: A, l2: "あれ も スミスさん の かばん です か。", rom: "Are mo Sumisu-san no kaban desu ka.", l1: "Is that one over there your bag too, Mr. Smith?"}
           - {who: B, l2: "いいえ、 あれ は やまださん の です。", rom: "Iie, are wa Yamada-san no desu.", l1: "No, that one is Mr. Yamada's.", alt: ["Iie, are ha Yamada-san no desu.", "いいえ、 あれ は やまださん の かばん です。", "Iie, are wa Yamada-san no kaban desu.", "Iie, are ha Yamada-san no kaban desu.", "いいえ、 やまださん の です。", "Iie, Yamada-san no desu."]}
           - {who: A, l2: "わかりました。", rom: "Wakarimashita.", l1: "Understood."}
 
@@ -734,6 +735,7 @@ units:
       - {id: ja1-12-kono, type: vocab, l2: "この", rom: "kono", l1: "this … (before a noun)", ex: "この かさ は わたし の です。", ex_rom: "Kono kasa wa watashi no desu.", ex_l1: "This umbrella is mine."}
       - {id: ja1-12-sono, type: vocab, l2: "その", rom: "sono", l1: "that … (before a noun; near you)", ex: "その ペン を ください。", ex_rom: "Sono pen o kudasai.", ex_l1: "That pen, please."}
       - {id: ja1-12-ano, type: vocab, l2: "あの", rom: "ano", l1: "that … over there (before a noun)", ex: "あの ひと は やまださん です。", ex_rom: "Ano hito wa Yamada-san desu.", ex_l1: "That person over there is Mr. Yamada."}
+      - {id: ja1-12-dono, type: vocab, l2: "どの", rom: "dono", l1: "which … (before a noun)", ex: "どの かばん です か。", ex_rom: "Dono kaban desu ka.", ex_l1: "Which bag is it?", note: "The question word of the set この, その, あの. On its own: どれ."}
       - {id: ja1-12-hitotsu, type: vocab, l2: "ひとつ", rom: "hitotsu", l1: "one (thing; general counter)", alt: ["一つ", "1つ"], ex: "ケーキ を ひとつ ください。", ex_rom: "Keeki o hitotsu kudasai.", ex_l1: "One cake, please.", note: "Kanji: 一つ."}
       - {id: ja1-12-futatsu, type: vocab, l2: "ふたつ", rom: "futatsu", l1: "two (things; general counter)", alt: ["二つ", "2つ"], ex: "りんご を ふたつ ください。", ex_rom: "Ringo o futatsu kudasai.", ex_l1: "Two apples, please.", note: "Kanji: 二つ."}
       - {id: ja1-12-mittsu, type: vocab, l2: "みっつ", rom: "mittsu", l1: "three (things; general counter)", alt: ["三つ", "3つ"], ex: "トマト を みっつ ください。", ex_rom: "Tomato o mittsu kudasai.", ex_l1: "Three tomatoes, please.", note: "Kanji: 三つ."}
@@ -768,7 +770,7 @@ units:
           - {who: B, l2: "すみません、 この ケーキ は いくら です か。", rom: "Sumimasen, kono keeki wa ikura desu ka.", l1: "Excuse me, how much is this cake?", alt: ["Sumimasen, kono keeki ha ikura desu ka.", "Sumimasen, kono kēki wa ikura desu ka.", "Sumimasen, kono kēki ha ikura desu ka.", "すみません、 これ は いくら です か。", "Sumimasen, kore wa ikura desu ka.", "Sumimasen, kore ha ikura desu ka."]}
           - {who: A, l2: "さんびゃく ごじゅう えん です。", rom: "Sanbyaku gojuu en desu.", l1: "It's 350 yen."}
           - {who: B, l2: "じゃ、 これ を ふたつ ください。", rom: "Ja, kore o futatsu kudasai.", l1: "Then two of these, please.", alt: ["Ja, kore wo futatsu kudasai.", "じゃ、 ふたつ ください。", "Ja, futatsu kudasai.", "じゃあ、 これ を ふたつ ください。", "Jaa, kore o futatsu kudasai.", "Jaa, kore wo futatsu kudasai.", "Jā, kore o futatsu kudasai.", "Jā, kore wo futatsu kudasai.", "では、 これ を ふたつ ください。", "Dewa, kore o futatsu kudasai.", "Dewa, kore wo futatsu kudasai.", "Deha, kore o futatsu kudasai.", "Deha, kore wo futatsu kudasai."]}
-          - {who: A, l2: "はい。 ぜんぶ で ななひゃく えん です。", rom: "Hai. Zenbu de nanahyaku en desu.", l1: "Certainly. That is 700 yen altogether."}
+          - {who: A, l2: "はい。 ななひゃく えん です。", rom: "Hai. Nanahyaku en desu.", l1: "Certainly. That is 700 yen."}
           - {who: B, l2: "カード で おねがいします。", rom: "Kaado de onegaishimasu.", l1: "By card, please.", alt: ["Kādo de onegaishimasu."]}
           - {who: A, l2: "はい、 ありがとう ございます。", rom: "Hai, arigatou gozaimasu.", l1: "Certainly, thank you."}
 
@@ -817,6 +819,7 @@ units:
       - {id: ja1-13-hiru, type: vocab, l2: "ひる", rom: "hiru", l1: "noon / daytime", alt: ["昼"], ex: "いま ひる の じゅうにじ です。", ex_rom: "Ima hiru no juuniji desu.", ex_l1: "It is twelve noon now.", note: "Kanji: 昼."}
       - {id: ja1-13-yoru, type: vocab, l2: "よる", rom: "yoru", l1: "night / evening", alt: ["夜"], ex: "よる じゅういちじ に ねます。", ex_rom: "Yoru juuichiji ni nemasu.", ex_l1: "I go to bed at eleven at night.", note: "Kanji: 夜."}
       - {id: ja1-13-mainichi, type: vocab, l2: "まいにち", rom: "mainichi", l1: "every day", alt: ["毎日"], ex: "まいにち ろくじ に おきます。", ex_rom: "Mainichi rokuji ni okimasu.", ex_l1: "I get up at six every day.", note: "Kanji: 毎日."}
+      - {id: ja1-13-doumo-arigatou, type: phrase, l2: "どうも ありがとう ございました。", rom: "Doumo arigatou gozaimashita.", l1: "Thank you very much. (for something that has been done)", alt: ["Dōmo arigatō gozaimashita.", "ありがとう ございました。", "Arigatou gozaimashita.", "Arigatō gozaimashita."], note: "どうも adds weight; on its own it is a light 'thanks'. ございました is the past of ございます: the favour is complete."}
       - {id: ja1-13-ginkou, type: vocab, l2: "ぎんこう", rom: "ginkou", l1: "bank", alt: ["銀行", "ginkō"], ex: "ぎんこう は さんじ まで です。", ex_rom: "Ginkou wa sanji made desu.", ex_l1: "The bank is open until three.", note: "Kanji: 銀行."}
       - {id: ja1-13-okimasu, type: vocab, l2: "おきます", rom: "okimasu", l1: "to get up (polite ～ます form)", alt: ["起きます"], ex: "あさ しちじ に おきます。", ex_rom: "Asa shichiji ni okimasu.", ex_l1: "I get up at seven in the morning.", note: "Kanji: 起きます."}
       - {id: ja1-13-nemasu, type: vocab, l2: "ねます", rom: "nemasu", l1: "to go to bed / to sleep (polite ～ます form)", alt: ["寝ます"], ex: "じゅうにじ に ねます。", ex_rom: "Juuniji ni nemasu.", ex_l1: "I go to bed at twelve.", note: "Kanji: 寝ます."}
@@ -891,7 +894,7 @@ units:
       - {id: ja1-14-nichiyoubi, type: vocab, l2: "にちようび", rom: "nichiyoubi", l1: "Sunday", alt: ["日曜日", "nichiyōbi"], ex: "にちようび に としょかん へ いきます。", ex_rom: "Nichiyoubi ni toshokan e ikimasu.", ex_l1: "I go to the library on Sunday.", note: "Kanji: 日曜日."}
       - {id: ja1-14-nan-youbi, type: vocab, l2: "なんようび", rom: "nan'youbi", l1: "what day of the week", alt: ["何曜日", "nan'yōbi"], ex: "テスト は なんようび です か。", ex_rom: "Tesuto wa nan'youbi desu ka.", ex_l1: "What day is the test?", note: "Kanji: 何曜日."}
       - {id: ja1-14-kyou, type: vocab, l2: "きょう", rom: "kyou", l1: "today", alt: ["今日", "kyō"], ex: "きょう は げつようび です。", ex_rom: "Kyou wa getsuyoubi desu.", ex_l1: "Today is Monday.", note: "Kanji: 今日."}
-      - {id: ja1-14-ashita, type: vocab, l2: "あした", rom: "ashita", l1: "tomorrow", alt: ["明日"], ex: "あした は やすみ です。", ex_rom: "Ashita wa yasumi desu.", ex_l1: "Tomorrow is a day off.", note: "Kanji: 明日."}
+      - {id: ja1-14-ashita, type: vocab, l2: "あした", rom: "ashita", l1: "tomorrow", alt: ["明日"], ex: "あした は にちようび です。", ex_rom: "Ashita wa nichiyoubi desu.", ex_l1: "Tomorrow is Sunday.", note: "Kanji: 明日."}
       - {id: ja1-14-itsu, type: vocab, l2: "いつ", rom: "itsu", l1: "when", ex: "いつ にほん へ いきます か。", ex_rom: "Itsu Nihon e ikimasu ka.", ex_l1: "When are you going to Japan?"}
       - {id: ja1-14-doko, type: vocab, l2: "どこ", rom: "doko", l1: "where", ex: "がっこう は どこ です か。", ex_rom: "Gakkou wa doko desu ka.", ex_l1: "Where is the school?"}
       - {id: ja1-14-uchi, type: vocab, l2: "うち", rom: "uchi", l1: "home / my place", alt: ["家"], ex: "ろくじ に うち へ かえります。", ex_rom: "Rokuji ni uchi e kaerimasu.", ex_l1: "I go home at six.", note: "Your own home. Usually in kana; the kanji is 家, the same as いえ (a house)."}
@@ -973,6 +976,7 @@ units:
       - {id: ja1-15-eiga, type: vocab, l2: "えいが", rom: "eiga", l1: "movie / film", alt: ["映画"], ex: "ともだち と えいが を みます。", ex_rom: "Tomodachi to eiga o mimasu.", ex_l1: "I watch a movie with a friend.", note: "Kanji: 映画."}
       - {id: ja1-15-ongaku, type: vocab, l2: "おんがく", rom: "ongaku", l1: "music", alt: ["音楽"], ex: "まいにち おんがく を ききます。", ex_rom: "Mainichi ongaku o kikimasu.", ex_l1: "I listen to music every day.", note: "Kanji: 音楽."}
       - {id: ja1-15-itsumo, type: vocab, l2: "いつも", rom: "itsumo", l1: "always", ex: "いつも バス で いきます。", ex_rom: "Itsumo basu de ikimasu.", ex_l1: "I always go by bus."}
+      - {id: ja1-15-sugoi, type: vocab, l2: "すごい", rom: "sugoi", l1: "amazing / great (い-adjective; on its own: Wow!)", alt: ["凄い"], ex: "すごい です ね。", ex_rom: "Sugoi desu ne.", ex_l1: "That's amazing, isn't it?", note: "The everyday word of admiration. As an adverb, すごく = really, extremely: すごく おいしい. Usually written in kana."}
       - {id: ja1-15-tokidoki, type: vocab, l2: "ときどき", rom: "tokidoki", l1: "sometimes", alt: ["時々"], ex: "ときどき レストラン で たべます。", ex_rom: "Tokidoki resutoran de tabemasu.", ex_l1: "I sometimes eat at a restaurant.", note: "Kanji: 時々."}
       - {id: ja1-15-sorekara, type: vocab, l2: "それから", rom: "sorekara", l1: "and then / after that", ex: "ごはん を たべます。 それから テレビ を みます。", ex_rom: "Gohan o tabemasu. Sorekara terebi o mimasu.", ex_l1: "I eat. And then I watch TV."}
       - {id: ja1-15-maiasa-koohii, type: phrase, l2: "まいあさ コーヒー を のみます。", rom: "Maiasa koohii o nomimasu.", l1: "I drink coffee every morning.", alt: ["毎朝コーヒーを飲みます", "Maiasa koohii wo nomimasu.", "Maiasa kōhī o nomimasu.", "Maiasa kōhī wo nomimasu."], note: "まいあさ = every morning (まい 'every' + あさ). With kanji: 毎朝コーヒーを飲みます"}
@@ -1041,6 +1045,8 @@ units:
       - {id: ja1-16-aimasu, type: vocab, l2: "あいます", rom: "aimasu", l1: "to meet (a person; polite ～ます form)", alt: ["会います"], ex: "あした ともだち に あいます。", ex_rom: "Ashita tomodachi ni aimasu.", ex_l1: "I am meeting a friend tomorrow.", note: "The person met takes に (or と). Kanji: 会います."}
       - {id: ja1-16-yasumimasu, type: vocab, l2: "やすみます", rom: "yasumimasu", l1: "to rest / to take time off (polite ～ます form)", alt: ["休みます"], ex: "きのう かいしゃ を やすみました。", ex_rom: "Kinou kaisha o yasumimashita.", ex_l1: "I took yesterday off work.", note: "Kanji: 休みます."}
       - {id: ja1-16-yasumi, type: vocab, l2: "やすみ", rom: "yasumi", l1: "a day off / holiday / break", alt: ["休み"], ex: "あした は やすみ です。", ex_rom: "Ashita wa yasumi desu.", ex_l1: "Tomorrow is a day off.", note: "Kanji: 休み."}
+      - {id: ja1-16-tanoshimi, type: vocab, l2: "たのしみ", rom: "tanoshimi", l1: "something to look forward to (たのしみ です = I am looking forward to it)", alt: ["楽しみ"], ex: "にちようび が たのしみ です。", ex_rom: "Nichiyoubi ga tanoshimi desu.", ex_l1: "I'm looking forward to Sunday.", note: "Kanji: 楽しみ."}
+      - {id: ja1-16-dou, type: vocab, l2: "どう", rom: "dou", l1: "how (… は どう です か = how is …? / how about …?)", alt: ["dō"], ex: "どようび は どう です か。", ex_rom: "Doyoubi wa dou desu ka.", ex_l1: "How about Saturday?", note: "Asks for an opinion, or makes a suggestion."}
       - {id: ja1-16-issho-ni, type: vocab, l2: "いっしょ に", rom: "issho ni", l1: "together", alt: ["一緒に"], ex: "いっしょ に かえりましょう。", ex_rom: "Issho ni kaerimashou.", ex_l1: "Let's go home together.", note: "Kanji: 一緒に."}
       - {id: ja1-16-kouen, type: vocab, l2: "こうえん", rom: "kouen", l1: "park", alt: ["公園", "kōen"], ex: "こうえん で ひるごはん を たべました。", ex_rom: "Kouen de hirugohan o tabemashita.", ex_l1: "I ate lunch in the park.", note: "Kanji: 公園."}
       - {id: ja1-16-tenisu, type: vocab, l2: "テニス", rom: "tenisu", l1: "tennis", ex: "どようび に テニス を します。", ex_rom: "Doyoubi ni tenisu o shimasu.", ex_l1: "I play tennis on Saturdays.", note: "Sports and games take を します."}
@@ -1104,6 +1110,9 @@ units:
 
       ## Kanji
       大 and 小 are in おおきい 大きい and ちいさい 小さい. Sizes are often labelled 大・中・小 (*dai, chuu, shou*): large, medium, small.
+
+      ## A compliment and its answer
+      You will hear にほんご が **じょうず** です ね ("your Japanese is good"; じょうず = skilful). The modest answer is いいえ、 **まだまだ** です: "no, not yet".
     items:
       - {id: ja1-17-k-dai, type: glyph, l2: "大", rom: "dai", l1: "big (だい in だいがく; おお in おおきい)", alt: ["oo", "ō"]}
       - {id: ja1-17-k-shou, type: glyph, l2: "小", rom: "shou", l1: "small (しょう; ちい in ちいさい)", alt: ["shō", "chii"]}
@@ -1127,6 +1136,7 @@ units:
       - {id: ja1-17-amari, type: vocab, l2: "あまり", rom: "amari", l1: "not very / not much (used with a negative)", ex: "きょう は あまり さむくない です。", ex_rom: "Kyou wa amari samukunai desu.", ex_l1: "It is not very cold today."}
       - {id: ja1-17-heya, type: vocab, l2: "へや", rom: "heya", l1: "room", alt: ["部屋"], ex: "この ホテル の へや は おおきい です。", ex_rom: "Kono hoteru no heya wa ookii desu.", ex_l1: "This hotel's rooms are big.", note: "Kanji: 部屋."}
       - {id: ja1-17-machi, type: vocab, l2: "まち", rom: "machi", l1: "town / city", alt: ["町", "街"], ex: "きょうと は ふるい まち です。", ex_rom: "Kyouto wa furui machi desu.", ex_l1: "Kyoto is an old city.", note: "Kanji: 町."}
+      - {id: ja1-17-tabemono, type: vocab, l2: "たべもの", rom: "tabemono", l1: "food (things to eat)", alt: ["食べ物"], ex: "にほん の たべもの は おいしい です。", ex_rom: "Nihon no tabemono wa oishii desu.", ex_l1: "Japanese food is delicious.", note: "たべます + もの (thing). A drink is のみもの. Kanji: 食べ物."}
       - {id: ja1-17-demo, type: vocab, l2: "でも", rom: "demo", l1: "but (at the start of a sentence)", ex: "この レストラン は おいしい です。 でも、 たかい です。", ex_rom: "Kono resutoran wa oishii desu. Demo, takai desu.", ex_l1: "This restaurant is good. But it is expensive."}
       - {id: ja1-17-heya-ookikunai, type: phrase, l2: "この へや は あまり おおきくない です。", rom: "Kono heya wa amari ookikunai desu.", l1: "This room is not very big.", alt: ["この部屋はあまり大きくないです", "Kono heya ha amari ookikunai desu.", "Kono heya wa amari ōkikunai desu.", "Kono heya ha amari ōkikunai desu.", "この へや は あまり おおきく ありません。", "Kono heya wa amari ookiku arimasen.", "Kono heya ha amari ookiku arimasen.", "Kono heya wa amari ōkiku arimasen.", "Kono heya ha amari ōkiku arimasen.", "この部屋はあまり大きくありません"], note: "おおきい → おおきくない. With kanji: この部屋はあまり大きくないです"}
       - {id: ja1-17-sushi-ga-suki, type: phrase, l2: "すし が すき です。", rom: "Sushi ga suki desu.", l1: "I like sushi.", alt: ["寿司が好きです", "わたし は すし が すき です。", "Watashi wa sushi ga suki desu.", "Watashi ha sushi ga suki desu.", "すしが好きです"], note: "With kanji: 寿司が好きです"}
@@ -1196,6 +1206,7 @@ units:
       - {id: ja1-18-futari, type: vocab, l2: "ふたり", rom: "futari", l1: "two people", alt: ["二人", "2人"], ex: "がくせい が ふたり います。", ex_rom: "Gakusei ga futari imasu.", ex_l1: "There are two students.", note: "From three on: さんにん, よにん, ごにん … Kanji: 二人."}
       - {id: ja1-18-kazoku, type: vocab, l2: "かぞく", rom: "kazoku", l1: "family", alt: ["家族"], ex: "かぞく は アメリカ に います。", ex_rom: "Kazoku wa Amerika ni imasu.", ex_l1: "My family is in America.", note: "Kanji: 家族."}
       - {id: ja1-18-kodomo, type: vocab, l2: "こども", rom: "kodomo", l1: "child", alt: ["子供", "子ども"], ex: "こうえん に こども が います。", ex_rom: "Kouen ni kodomo ga imasu.", ex_l1: "There are children in the park.", note: "Kanji: 子供."}
+      - {id: ja1-18-ki-o-tsukete, type: phrase, l2: "き を つけて。", rom: "Ki o tsukete.", l1: "Take care. / Be careful.", alt: ["気をつけて", "き を つけて ください。", "Ki o tsukete kudasai."], note: "Short for き を つけて ください. Said to someone who is leaving. Kanji: 気をつけて."}
       - {id: ja1-18-toire-doko, type: phrase, l2: "トイレ は どこ です か。", rom: "Toire wa doko desu ka.", l1: "Where is the toilet?", alt: ["トイレはどこですか", "Toire ha doko desu ka.", "トイレ は どこ に あります か。", "Toire wa doko ni arimasu ka.", "Toire ha doko ni arimasu ka."], note: "With kanji: トイレはどこですか"}
       - {id: ja1-18-mizu-nomitai, type: phrase, l2: "みず を のみたい です。", rom: "Mizu o nomitai desu.", l1: "I want to drink water.", alt: ["水を飲みたいです", "Mizu wo nomitai desu.", "みず が のみたい です。", "Mizu ga nomitai desu.", "水が飲みたいです"], note: "のみます → のみたい です. が is also used: みず が のみたい です. With kanji: 水を飲みたいです"}
       - {id: ja1-18-nihon-ikitai, type: phrase, l2: "にほん へ いきたい です。", rom: "Nihon e ikitai desu.", l1: "I want to go to Japan.", alt: ["日本へ行きたいです", "Nihon he ikitai desu.", "にほん に いきたい です。", "Nihon ni ikitai desu.", "日本に行きたいです"], note: "With kanji: 日本へ行きたいです"}
