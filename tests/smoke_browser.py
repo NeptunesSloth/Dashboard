@@ -83,7 +83,7 @@ VOICES = """(() => {
     if (l !== 'ko-KR') voices.push(mk('Local ' + l, l, true));
   }
   voices.push(mk('Remote es-MX', 'es-MX', false), mk('Local es-MX', 'es-MX', true));
-  window.smokeLast = '';
+  window.smokeLast = ''; window.smokeCount = 0; window.smokeHold = false;      // smokeHold: an utterance does not end by itself
   // a microphone and speech recognition are there to be had: the app must never reach for either
   window.smokeListened = [];
   const heard = (what) => function () { window.smokeListened.push(what); };
@@ -91,8 +91,8 @@ VOICES = """(() => {
   try { Object.defineProperty(navigator.mediaDevices, 'getUserMedia', { value: () => { window.smokeListened.push('microphone'); return Promise.reject(new Error('refused')); } }); } catch (_) { /* no mediaDevices here */ }
   const synth = { getVoices: () => voices, cancel() {}, addEventListener() {}, removeEventListener() {}, speaking: false, pending: false,
     speak(u) { window.smokeSpoke(u && u.voice ? String(u.voice.name) : '', !!(u && u.voice && u.voice.localService === true), String((u && u.text) || ''));
-      window.smokeLast = u && u.voice ? String(u.voice.name) : '(none)';
-      setTimeout(() => { if (u && u.onend) u.onend({}); }, 25); } };
+      window.smokeLast = u && u.voice ? String(u.voice.name) : '(none)'; window.smokeCount += 1;
+      if (!window.smokeHold) setTimeout(() => { if (u && u.onend) u.onend({}); }, 25); } };
   Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
   window.SpeechSynthesisUtterance = function (text) { this.text = text; this.voice = null; this.lang = ''; this.rate = 1; };
 })();"""
@@ -358,24 +358,35 @@ def main() -> int:
 
         pg.on("request", note)
         before = len(said)
+        n = len(shown)
+        # (Nothing here has to be done inside a time window. The first line is held: the voice does not finish until
+        # it is paused. After that the step runs by itself, and what a silence looks like is read in one look.)
+        pg.evaluate("window.smokeHold = true")
         pg.click("#ls-along")
-        pg.wait_for_selector("#ls-sh[data-phase='gap'][data-line='0'][data-paused='0']", timeout=10000)     # said, and now the silence
-        assert said[before:] == [shown[0]] and pg.inner_text("#ls-now .l2").strip() == shown[0], f"the first line was not said and shown: {said[before:]}"
-        assert "your turn" in pg.inner_text("#ls-status").lower(), pg.inner_text("#ls-status")
-        assert pg.get_attribute(".ls-who.on", "data-who") == "you", "the silence does not show that it is the learner's turn"
-        pg.click("#ls-pause")
+        pg.wait_for_selector("#ls-sh[data-phase='line'][data-line='0'][data-paused='0']", timeout=10000)
+        assert pg.inner_text("#ls-now .l2").strip() == shown[0] and pg.get_attribute(".ls-who.on", "data-who") == "A", "the line being said is not shown with its speaker"
+        pg.click("#ls-pause")                                                                            # in mid-line
         pg.wait_for_selector("#ls-sh[data-paused='1']", timeout=5000)
-        assert pg.inner_text("#ls-pause") == "Continue" and len(said) == before + 1
-        pg.click("#ls-pause")
-        pg.wait_for_selector("#ls-sh[data-paused='0']", timeout=5000)
-        pg.click("#ls-again")                                                                            # the same line once more
+        assert pg.inner_text("#ls-pause") == "Continue" and "paused" in pg.inner_text("#ls-status") and said[before:] == [shown[0]]
+        pg.evaluate("window.smokeHold = false")
+        pg.click("#ls-pause")                                                                            # Continue: the line again, then on
+        # a silence, whichever line it follows: the learner's marker is lit, the words say so, the line is still shown, the bar runs
+        silence = pg.wait_for_function("""(lines) => { const el = document.querySelector('#ls-sh'); const on = document.querySelector('.ls-who.on');
+          return !!el && el.dataset.phase === 'gap' && el.dataset.paused === '0' && !!on && on.dataset.who === 'you'
+            && /your turn/i.test(document.querySelector('#ls-status').textContent)
+            && document.querySelector('#ls-now .l2').textContent.trim() === lines[Number(el.dataset.line)]
+            && parseFloat(document.querySelector('#ls-gapbar').style.width) > 0; }""", arg=shown, timeout=30000)
+        assert silence, "after a line there is no silence that says it is the learner's turn"
         pg.wait_for_selector("#ls-sh[data-phase='end']", timeout=60000)
+        assert pg.inner_text("#ls-now .l2").strip() == shown[-1] and pg.inner_text("#ls-stop") == "Back to the text" and pg.inner_text("#ls-pause") == "From the top"
+        count = pg.evaluate("window.smokeCount")
+        pg.click("#ls-again")                                                                            # the last line once more
+        pg.wait_for_function("(want) => window.smokeCount >= want && document.querySelector('#ls-sh').dataset.phase === 'end'", arg=count + 1, timeout=20000)
         heard, voices_used, times = said[before:], spoken[before:], when[before:]
-        assert heard == [shown[0], *shown], f"the lines were not said one by one, in order: {heard}"
+        assert heard == [shown[0], *shown, shown[-1]], f"the lines were not said one by one, in order: {heard}"
         assert all(local for _, local in voices_used) and {name for name, _ in voices_used} == cast, f"the say-it step did not use the player's local voices: {voices_used}"
-        gaps = [round(b - a, 2) for a, b in zip(times[1:], times[2:])]
-        assert all(g >= 1.0 for g in gaps), f"no silence was left after a line to say it in: {gaps}"
-        assert pg.inner_text("#ls-now .l2").strip() == shown[-1] and pg.inner_text("#ls-stop") == "Back to the text"
+        gaps = [round(b - a, 2) for a, b in zip(times[1:n + 1], times[2:n + 1])]                        # from each line to the next, left to run
+        assert len(gaps) == n - 1 and all(g >= 1.0 for g in gaps), f"no silence was left after a line to say it in: {gaps}"
         pg.remove_listener("request", note)
         assert not asked, f"the say-it step talked to the server: {asked}"
         assert pg.evaluate("window.smokeListened") == [], f"the app listened: {pg.evaluate('window.smokeListened')}"
@@ -420,6 +431,7 @@ def main() -> int:
         pg.click("#s-check")
         pg.wait_for_selector(".verdict", timeout=10000)
         assert pg.evaluate(cards) == cards_before, "a follow-up made or moved a card"
+        assert pg.evaluate("window.smokeListened") == [], f"the app listened: {pg.evaluate('window.smokeListened')}"      # the whole conversation, to here
         pg.click("#s-next")
         pg.wait_for_selector(".gains", timeout=10000)
 
@@ -457,9 +469,11 @@ def main() -> int:
         assert reader_voice() == "Local es-MX", "the reader did not speak with the chosen voice"
         pg.evaluate("localStorage.setItem('sect.voices', JSON.stringify({ es: { a: 'Remote es-ES', b: 'A voice since removed' } }))")
         assert reader_voice() == "Local es-ES", "a saved voice that is not on the device was not passed over for the default"
+        assert pg.evaluate("window.smokeListened") == [], f"the reader listened: {pg.evaluate('window.smokeListened')}"
         pg.goto(BASE + "/progress", wait_until="load", timeout=25000)
         pg.wait_for_selector(first, timeout=10000)
         assert pg.input_value(first) == "Local es-ES", "a saved voice that is not on the device was shown as the choice"
+        assert pg.evaluate("window.smokeListened") == [], f"Settings listened: {pg.evaluate('window.smokeListened')}"
 
         # 6b) picture lessons: only a small ring sits on the paint, on the exact place. Each number is in the margin
         #     beside the painting, and its line ends on its ring, so what a number points to is never covered.

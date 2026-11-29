@@ -254,7 +254,7 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   **What made it hard** decides the follow-up, one each: too fast = slower next time, unknown words = lookup,
   lost the thread = replay with pauses, nothing = none, and **couldn't pick the words apart** = fill the gaps,
   then one whole line. `/api/listen/hard` returns `dictation` (the two shortest lines tied to the wrong answers,
-  as before; the page now types the shortest one whole) and `gaps`: up to two of those lines, the ones whose
+  as before; the page now types the shortest one whole) and `gaps`: up to two of the tied lines, the ones whose
   words answer what was missed first, each with one to three words blanked (`gap_words`: 1 of up to 4 words, 2
   of up to 8, else 3; never a name; content words before the course's own common words (`_common`: heard in a
   fifth of its conversations); first the words a wrong question's `why` quotes, then the longer; a word said
