@@ -7,7 +7,7 @@ update it when the shape of the project changes.
 
 **Study** (a placeholder name) — an offline, self-hosted study app: French and
 Spanish A1 to B2 plus conversation courses, Mandarin, Japanese and Korean A1–A2
-plus conversation courses, picture lessons, a reader with dictionaries, Security+,
+plus conversation courses, listen-first conversations, picture lessons, a reader with dictionaries, Security+,
 Network+, ISC2 CC, A+ Core 1 and 2, CySA+, CCNA. One FastAPI process, one JSON
 state file, a vanilla-JS front end. No network, no database, no LLM.
 
@@ -63,6 +63,8 @@ sect_academy/
                 (ja/: KanjiVG, CC BY-SA 3.0; zh/: Make Me a Hanzi, Arphic Public
                 License, ARPHICPL.TXT kept unaltered beside it)
   engine.py     enrolment, sessions, server-side grading, placement, tests (mock exams); APP_NAME
+  listening.py  the Listening add-on: what a word counts as per language (coverage, used by the validator,
+                the checker and the run-time gate), the draw of questions, grading a conversation, the routes' logic
   streak.py     the study streak: rest days in reserve, holiday mode (state["streak"])
   state.py      one JSON file, always on; sanitises everything it loads (and drops the old game's keys)
   reader.py     the Read section: routes lookups to lexicon/, your own entries and
@@ -86,12 +88,13 @@ sect_academy/
                 pictures.js (picture lessons: pins, drag/tap exercises),
                 handwriting.js (writing pad, live stroke hints, demo, self-check),
                 voices.js (speech: local voices only; every other file speaks through it),
+                listening.js (a conversation heard before it is read: player, questions, transcript, follow-ups),
                 art.js (the line icons, nothing else), art/pic_*.webp (the picture lessons' paintings),
                 academy.css (the whole look: tokens at the top), sw.js,
                 vendor/pdfjs/ (Mozilla pdf.js 3.11.174, Apache-2.0, LICENSE there)
 tests/          test_engine.py, test_learner.py, test_tracks.py, test_drills_lang.py, test_api.py, test_reader.py,
                 test_reader_words.py, test_lexicon_fr_ko.py, test_handwriting.py, test_pictures.py, test_content_checks.py,
-                test_kanji_lines.py, test_voices.py, test_shelf.py,
+                test_kanji_lines.py, test_voices.py, test_shelf.py, test_listening.py, test_games.py,
                 test_old_saves.py (a save from the game days loads, studies and saves clean; data/old_save_with_colony.json),
                 test_lexicon_zh_ja.py, lexicon_quality.py (zh/ja hit rate and word boundaries on the courses),
                 smoke_browser.py
@@ -179,6 +182,29 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   No local voice for a language = no speech: listening falls back to typing, the reason is said once
   (with the Windows path), and Settings "Voices" lists the voice per enrolled language. The smoke
   test offers a remote and a local voice per language and fails if a remote one speaks.
+- **Listening** (`listening.py`, `static/listening.js`, packs `<language>_listen.yaml` with `addon: listen`; spec:
+  docs/research/notes/polyglot_methods_and_learner_differences.md; authoring rules in docs/ACADEMY_CONTENT.md):
+  item type `listening`, one card per conversation. The page gets what to speak and what to ask
+  (`listening.exercise`: `say` per line, 4-5 of the 6-8 questions by `draw`, a different draw on return;
+  never an answer, a reason or a translation). `/api/listen/answer` grades each question (first answers
+  only); when the last is in, `listening.answer` calls `engine.answer(..., "listening", tally)` itself (the
+  tally carries a module-private token, so `/api/answer` cannot grade one): all right before the transcript
+  was opened = Good, one wrong = Hard, more = Again; `/api/listen/reveal` before the last answer caps it at
+  Hard. A miss is not logged as a mistake, and conversations stay out of practice, tests, placement and the
+  games. **When one is offered**: units wait for `after` like the Conversations add-on (`HELD_ADDONS`,
+  `talk_hold`, "Start anyway"), and each conversation waits until the learner has met `GATE` (95%) of its
+  words (`listening.ready`; "Start anyway" lifts the hold, never the gate); `NEW_PER_DAY` (2) new a day and
+  one new a session (`PER_SESSION`). The first hearing is at 0.8 (A1) / 0.9 (A2) with the scene; once
+  understood (Good) it returns at 1.0 with the title only; "too fast" lowers the next ones a step
+  (`state["listen"]`: last draw, slow steps, reasons). **Voices**: `voices.js` only; one utterance per line
+  (`speakLine`), two local voices when the language has two, else a pitch shift (`cast`); Mandarin never
+  takes a Cantonese voice. The page reports the languages it can speak (`voices` on `/api/session` and
+  `/api/overview`); a language with none gets no listening items (`silent`), the Library says "Listening
+  needs a … voice on this device" with the steps, and `/study?kind=read` (`engine._build_reading`) or
+  `/api/listen/read` gives the reading version: text shown, same questions, a practice session that never
+  makes or moves the card. The known-word rule (98% A1 / 95% A2) is enforced by `python -m sect_academy.packs`;
+  `scripts/check_listening.py` is the full content check (giveaways in title/scene, names, romanisation,
+  tenses) and `tests/test_listening.py` runs it on all five packs.
 - **Exam versions**: CySA+ is CS0-004 (June 2026). CCNA follows v2.0 (first
   test 3 February 2027; v1.1 is live until then). Topics v2.0 dropped sit in
   `cn-bg-*` units under domain `x` (weight 0), so tests never draw them.
@@ -251,7 +277,7 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   painting to set coordinates; brief in docs/ART_PIPELINE.md.
 - **Tracks** (`packs.tracks()`): a language's levels are one course to the learner.
   A pack header with `track: french` + `level: A1` is a stage; `track: french` +
-  `addon: talk` is an add-on (conversations, pictures, `swear`: swearing & slang, opt-in), never a stage. Pack and item
+  `addon: talk` is an add-on (conversations, pictures, `listen`: listening, `swear`: swearing & slang, opt-in), never a stage. Pack and item
   ids are unchanged; `settings.courses` still holds pack ids, but enrolling any
   stage (or the track id) enrols every stage, and `engine.migrate_tracks` widens
   old saves on load. Only the current stage (the lowest with unseen items) gets
@@ -307,3 +333,5 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   `games.sanitize`, `app.py` includes `games.pages` and `games.api`, and `academy.js` adds
   the route, the nav entry and the icon in one block. Every clock has an off switch; a
   quarter of the weak and secure pools is held back each day (`games._held`).
+  The Play page and the rounds use the shared components (panel, btn, opts, verdict, the session frame); the
+  "play" block at the end of `academy.css` adds layout only, through the tokens (a test refuses a hard-coded colour there).

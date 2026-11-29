@@ -22,7 +22,7 @@ language: French              # language packs only
 lang: fr-FR                   # language packs only: BCP-47 tag used for speech
 track: french                 # optional, language packs: the language's one long course
 level: A1                     # with track: a stage (A1-C2; stages run in level order) …
-# addon: talk                 # … or instead an add-on of the track (talk, pictures, swear)
+# addon: talk                 # … or instead an add-on of the track (talk, pictures, swear, listen)
 exam:                         # cert packs only
   name: CompTIA Security+
   code: SY0-701
@@ -280,6 +280,76 @@ real speech. Like every add-on it is off until the learner turns it on. Rules:
   where an origin is disputed, say that instead of choosing one.
 - No slurs aimed at race, ethnicity, religion, disability, sexuality or gender
   identity, including common words built on one (Korean 병신, 지랄; Chinese 弱智).
+
+## Listening (`addon: listen`)
+
+Each language has a Listening add-on (`<language>_listen.yaml`, item ids `es-ls-…`, `fr-ls-…`,
+`zh-ls-…`, `ja-ls-…`, `ko-ls-…`): short conversations that are **heard before they are read**. The
+learner reads one line of scene, hears the conversation with nothing on the page, answers on the
+gist, hears it again with the detail questions in view, answers those, and only then sees the
+transcript. One card per conversation (all right before the transcript was opened = Good, one wrong
+= Hard, more = Again). A pack holds `listening` items only; a unit holds three conversations on one
+situation, with different speakers, and carries `after` (the course unit whose vocabulary it uses)
+and `level` (A1 or A2).
+
+```yaml
+  - id: es-ls-01
+    title: "Meeting people"
+    goal: "I can follow short conversations by ear: meeting people."
+    after: es-04                # the course unit it waits for (the learner can "start anyway")
+    level: A1
+    notes: "Listen for the names and for who is from where."     # shown once, before the unit's first conversation
+    items:
+      - id: es-ls-01-a
+        type: listening
+        title: "First day"
+        scene: "Two young people speak before a class."
+        predict:                # optional, unscored: confirmed after the first listen
+          q: "Which of these words do you expect to hear?"
+          options: ["estudiante", "madre", "hermano", "profesor", "gusto", "perro"]    # six
+          heard: ["estudiante", "madre", "gusto"]                                      # the ones that are said
+          # options_rom: [...]  one per option, in Chinese, Japanese and Korean
+        lines:                  # 4-6 at A1, 8-12 at A2; two speakers (one conversation a unit may have a third at A2)
+          - {who: A, name: "Marta", l2: "Hola, me llamo Marta. ¿Y tú, cómo te llamas?", l1: "Hi, my name is Marta. And you, what's your name?"}
+          # zh / ja / ko: rom on every line; Japanese: l2 in kana, l2_k (kanji taught by then), and
+          # say: the line in ordinary spelling for the voice (初めまして。田中です。)
+        questions:              # 6-8, at least 2 gist and 3 detail; a visit asks 4-5, a later visit others
+          - {stage: gist, kind: choose, q: "What is happening?", options: ["…", "…", "…"], answer: "…", lines: [0, 1, 2], why: "…"}
+          - {stage: detail, kind: tfn, q: "Pablo's father is English.", answer: "not said", lines: [5], why: "…"}     # true | false | not said
+          - {stage: detail, kind: order, q: "Put what happens in order.", items: ["first", "then", "last"], lines: [0, 2, 5], why: "…"}
+```
+
+Authoring rules (`python scripts/check_listening.py [language]` checks every one it can; a test runs it
+on all five packs, and `python -m sect_academy.packs` checks the shape and the known-word rule):
+
+- **Known words.** 98% of a conversation's running words at A1, 95% at A2, must be words the course
+  has taught by the unit's `after` (names are exempt; an inflected form counts through the lexicon
+  modules; a short list of function words counts as known from the start, `Lang.ALWAYS` in
+  `listening.py`). At most **one** unknown word, and then one question "What do you think X means?"
+  that names that word. `python scripts/check_listening.py --vocab es es-08` prints what has been
+  taught by a unit. At run time the same code holds a conversation back until the learner has met
+  95% of its words.
+- **No giveaways.** The title and the scene are read before the first listen. They must not contain
+  the answer to a gist question, nor the English of any word the prediction asks about (heard or
+  not). "The wrong bus" as a title answers "What is her problem?"; "at the office" tells the learner
+  that かいしゃ is coming. Say who and where only as far as the listener needs to start.
+- **Names.** A person's name used in a question must be spoken in a line or shown in the scene, at
+  every level: the listener has two voices and the scene, and nothing else, to tell who is who. At A1
+  the two speakers also use each other's names.
+- **Wrong options are things that were said** (the other speaker's order, the time that was
+  rejected), so catching one word is not enough. Anything about a speaker's attitude must be
+  answerable from the words: an installed voice carries no tone of voice. Every unit has at least
+  one "not said". Questions are in English at A1 and A2.
+- **What a voice may misread stays out of `l2`**: no digits, symbols or abbreviations (Spanish and
+  French); Japanese gives `say`. A misread is a content error: before release every line needs to be
+  heard on the common installed voices.
+- **`lines` on a question** are the indexes of the lines that answer it. After a wrong answer the
+  transcript points at them, and "couldn't pick the words apart" turns them into a short dictation.
+- **Romanisation** is checked against the repo's tools as everywhere (pinyin by the dictionary,
+  rōmaji letter for letter, Revised Romanization by the sound rules). Korean compounds that add an
+  n (알약 allyak, 지하철역 jihacheollyeok) are listed in `lexicon/ko.py` (`_N_INSERT`).
+- Never rename an item id; never edit a conversation's words without the checker clean and a second,
+  independent check.
 
 ## Picture lessons
 
