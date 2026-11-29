@@ -380,7 +380,7 @@ function offerPlacement(ids) {
   };
   const todo = rows.filter((r) => !r.p);
   view.innerHTML = `<div class="found"><h1>${todo.length ? 'Find your level' : 'Your levels are set'}</h1>
-    <p class="dim">A short test checks a course a unit at a time and stops when it finds your level. Units you already know are skipped (they come back as reviews, so a lucky guess is caught). You can test again later from the library.</p>
+    <p class="dim">A short test checks a course a unit at a time and stops when it finds your level. Units you already know are skipped (they come back as reviews, so a lucky guess is caught). You can test again later from the Library.</p>
     ${rows.map((r) => `<div class="place-row ${r.p ? 'done' : 'test'}"><span class="grow"><b>${esc(r.title)}</b><br>${line(r)}</span>
       ${r.p ? '<span class="tag">Done</span>' : `<button class="btn primary" data-place="${esc(r.id)}">Take the test</button>`}</div>`).join('')}
     <div class="foot"><button class="btn ${todo.length ? '' : 'primary'} big" id="pl-skip">${todo.length ? 'Skip the tests and start from the beginning' : 'Continue'}</button></div></div>`;
