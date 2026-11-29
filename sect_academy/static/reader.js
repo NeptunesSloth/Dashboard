@@ -334,7 +334,7 @@ async function showCard(word, lang, ctx = '', around = null, tapped = null) {
   const sense = (s) => {
     const parts = glosses(s);
     const sr = many && s.read ? `<b lang="${L}" class="lk-sr">${esc(s.read)}</b>${s.rom && s.rom !== s.read ? ` <i class="dim">${esc(s.rom)}</i>` : ''} ` : '';
-    return `<li><span class="tag ${s.src === 'mine' ? 'jade' : s.src === 'core' ? 'gold' : ''}">${esc(SRC[s.src] || s.src)}</span> ${sr}${parts.slice(0, 6).map(gl).join('<span class="dim">; </span>')}${s.src === 'mine' ? ` <button class="btn quiet small" data-unmine="${esc(r.lemma)}">Delete my meaning</button>` : ''}</li>`;
+    return `<li><span class="tag ${s.src === 'mine' ? 'on' : ''}">${esc(SRC[s.src] || s.src)}</span> ${sr}${parts.slice(0, 6).map(gl).join('<span class="dim">; </span>')}${s.src === 'mine' ? ` <button class="btn quiet small" data-unmine="${esc(r.lemma)}">Delete my meaning</button>` : ''}</li>`;
   };
   const all = r.senses || [];
   const shown = all.slice(0, 2).map(sense).join('');
@@ -347,7 +347,7 @@ async function showCard(word, lang, ctx = '', around = null, tapped = null) {
     ${r.found ? `<ol class="lk-senses">${shown}</ol>${r.weak ? '<p class="dim small">The dictionary only knows this spelling as a name; its everyday meaning may be missing. Add your own below.</p>' : ''}`
     : '<p class="lk-only">Not in the dictionary yet.</p>'}
     ${more}
-    ${r.saved ? `<p class="small"><span class="tag jade">Saved</span> in My words. <button class="btn quiet small" data-unsave="${esc(target)}">Remove</button></p>`
+    ${r.saved ? `<p class="small"><span class="tag good">Saved</span> in My words. <button class="btn quiet small" data-unsave="${esc(target)}">Remove</button></p>`
     : `<form class="lk-save" data-save><label class="small dim" for="lk-m">${r.found ? `Save <b lang="${L}">${esc(target)}</b> to My words as` : 'Add the English meaning'}</label>
       <div class="row"><input type="text" id="lk-m" maxlength="200" value="${esc(pick)}" autocomplete="off" placeholder="English meaning">
       <button class="btn primary" type="submit">${r.found ? 'Save word' : 'Add and save'}</button></div>
@@ -396,7 +396,7 @@ function bindCard(word, lang, r) {
 /* ---------------- views ---------------- */
 const TABS = [['books', 'Books'], ['dict', 'Dictionary'], ['words', 'My words']];
 function tabs(on) {
-  return `<h1 style="margin-bottom:10px">Read</h1><div class="tabs" role="tablist">${TABS.map(([k, n]) =>
+  return `<h1>Read</h1><div class="tabs" role="tablist">${TABS.map(([k, n]) =>
     `<button role="tab" data-rtab="${k}" aria-selected="${k === on}" class="${k === on ? 'on' : ''}">${n}</button>`).join('')}</div>`;
 }
 function bindTabs() { C.view.querySelectorAll('[data-rtab]').forEach((b) => { b.onclick = () => C.go(b.dataset.rtab === 'books' ? '/read' : `/read?tab=${b.dataset.rtab}`); }); }
@@ -418,13 +418,13 @@ let starter = [];
 function shelfCss() {
   if (document.getElementById('rd-shelf-css')) return;
   const s = document.createElement('style'); s.id = 'rd-shelf-css';
-  s.textContent = `.st-langs{margin:6px 0 4px}.st-langs .chip[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-soft)}
-.st-h{margin:14px 0 2px;font-size:.82rem;color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
-.st-row .bk-title{font-weight:800}.st-row .btn{min-height:38px}
+  s.textContent = `.st-langs{margin:6px 0 4px}.st-langs .chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.st-h{margin:16px 0 2px;font-size:.95rem;font-weight:650}
+.st-row .bk-title{font-weight:600}.st-row .btn{min-height:38px}
 .poem .pm-l{margin:0 0 .55em}.poem .pm-gap{height:.9em}
 .poem .pm-r{color:var(--dim);font-size:.86em;line-height:1.35}.poem .pm-en{color:var(--dim);font-style:italic;font-size:.86em;line-height:1.35}
 .poem.no-r .pm-r,.poem.no-en .pm-en{display:none}
-.pm-tog{justify-content:center;margin:0 auto 12px;max-width:68ch}.pm-tog .chip[aria-pressed="true"]{border-color:var(--jade);background:var(--jade-soft)}
+.pm-tog{justify-content:center;margin:0 auto 12px;max-width:68ch}.pm-tog .chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
 .st-credit{max-width:68ch;margin:10px auto 0;text-align:center}`;
   document.head.appendChild(s);
 }
@@ -446,7 +446,7 @@ function starterHtml(list) {
     const texts = starter.filter((e) => e.lang === l && e.kind !== 'poem'), poems = starter.filter((e) => e.lang === l && e.kind === 'poem');
     return `<div data-stl="${esc(l)}" ${l === on ? '' : 'hidden'}>
       ${texts.length ? `<h3 class="st-h">Stories</h3><ul class="list">${texts.map(row).join('')}</ul>` : ''}
-      ${poems.length ? `<h3 class="st-h">Poems <span class="dim small" style="text-transform:none;letter-spacing:0">with an English line to show or hide</span></h3><ul class="list">${poems.map(row).join('')}</ul>` : ''}</div>`;
+      ${poems.length ? `<h3 class="st-h">Poems <span class="dim small">with an English line to show or hide</span></h3><ul class="list">${poems.map(row).join('')}</ul>` : ''}</div>`;
   };
   return `<section class="panel shelf starter"><h2>Starter shelf</h2>
     <p class="dim small" style="margin:0">Short public-domain stories and famous poems, ready to read with lookup. They come with the app and don't count against your shelf.</p>
@@ -548,7 +548,7 @@ async function renderBooks() {
       const pct = readPct(num(b.pos), num(b.chars));
       return `<li class="row bk-row"><div class="grow"><a href="/read?book=${encodeURIComponent(b.id)}" data-link class="bk-title">${esc(b.title)}</a>
         <div class="dim small">${esc(b.language)} · ${chars(num(b.chars))} characters · ${pct}% read</div>
-        <div class="bar thin jade" style="margin-top:6px"><i style="width:${pct}%"></i></div></div>
+        <div class="bar thin"><i style="width:${pct}%"></i></div></div>
         <a class="btn" href="/read?book=${encodeURIComponent(b.id)}" data-link>${num(b.pos) ? 'Continue' : 'Open'}</a>
         <button class="btn quiet" data-ren="${esc(b.id)}" data-title="${esc(b.title)}">Rename</button>
         <button class="btn quiet" data-del="${esc(b.id)}" data-title="${esc(b.title)}">Delete</button></li>`;
@@ -668,7 +668,7 @@ function renderDict() {
     if (r.ok === false) { $('#dr').innerHTML = `<p class="dim">${esc(r.error)}</p>`; return; }
     credit.textContent = base + (r.credit || '');
     $('#dr').innerHTML = r.results.length ? `<ul class="list">${r.results.map((x) => `<li><button class="dict-row" data-w="${esc(x.w)}"><b lang="${esc(dictLang)}">${esc(x.w)}</b>${x.read ? ` <span lang="${esc(dictLang)}">${esc(x.read)}</span>` : ''}${x.rom ? ` <span class="dim small">${esc(x.rom)}</span>` : ''}
-      ${x.src === 'mine' ? '<span class="tag jade">yours</span>' : ''}<span class="dim">${esc(String(x.en).slice(0, 160))}</span></button></li>`).join('')}</ul>`
+      ${x.src === 'mine' ? '<span class="tag on">yours</span>' : ''}<span class="dim">${esc(String(x.en).slice(0, 160))}</span></button></li>`).join('')}</ul>`
       : '<p class="dim" style="margin:10px 0 0">No match. You can add it as your own entry below.</p>';
     $('#dr').querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => showCard(b.dataset.w, dictLang); });
   };
@@ -698,7 +698,7 @@ async function renderWords() {
       ${n ? (r.enrolled ? `<a class="btn primary" href="/study?course=${encodeURIComponent(r.course)}" data-link>Study my words</a>`
     : '<button class="btn primary" id="mw-enrol">Add to my studies</button>') : ''}</div></section>
     <section class="panel">${n ? `<ul class="list">${r.words.map((w) => `<li class="row"><div class="grow"><b lang="${esc(wordsLang)}">${esc(w.word)}</b>${w.rom ? ` <i class="dim">${esc(w.rom)}</i>` : ''}
-        <span class="tag ${w.state === 'mastered' ? 'jade' : w.state === 'learning' ? 'blue' : ''}">${esc(w.state)}${w.state !== 'new' ? ` ${num(w.strength)}%` : ''}</span>
+        <span class="tag ${w.state === 'mastered' ? 'good' : ''}">${esc(w.state)}${w.state !== 'new' ? ` ${num(w.strength)}%` : ''}</span>
         <div>${esc(w.l1)}</div>${w.ctx ? `<div class="dim small" lang="${esc(wordsLang)}">“${esc(w.ctx)}”</div>` : ''}</div>
         <button class="say tiny" data-say="${esc(w.word)}" aria-label="Hear ${esc(w.word)}" ${canHear ? '' : `disabled title="${esc(speechNote(wordsLang))}"`}>${C.ICON.sound}</button>
         <button class="btn quiet" data-del="${esc(w.word)}">Delete</button></li>`).join('')}</ul>`

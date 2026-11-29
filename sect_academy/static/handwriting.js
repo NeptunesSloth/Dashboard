@@ -122,7 +122,7 @@ export function writeExercise(ex, ctx) {
   const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const chars = (ex.chars || []).filter((c) => Array.isArray(c.m) && c.m.length);
   const lang = ex.lang;
-  ctx.shell(`<p class="ask">${esc(ex.ask || 'Write it')}${ex.retry ? ' <span class="tag gold">once more</span>' : ''}</p>
+  ctx.shell(`<p class="ask">${esc(ex.ask || 'Write it')}${ex.retry ? ' <span class="tag">once more</span>' : ''}</p>
     <div class="prompt big">${esc(ex.prompt)} ${ex.say ? ctx.sayBtn(ex.say, lang) : ''}</div>${ex.sub ? `<div class="sub">${esc(ex.sub)}</div>` : ''}
     <div class="hw">
       <div class="hw-pad" id="hw-pad" role="img" aria-label="Writing pad: draw the strokes here with a mouse, finger or pen"></div>
@@ -270,7 +270,7 @@ export function writeExercise(ex, ctx) {
     demo();
     const foot = ctx.view.querySelector('#s-foot');
     foot.innerHTML = `<div class="hw-self panel"><p><b>Self-check.</b> <span class="dim">Your own verdict counts as Hard at best, so a written answer always schedules better.</span></p>
-      <div class="row"><button class="btn primary grow" id="hw-right">I wrote it right</button><button class="btn seal grow" id="hw-wrong">I got it wrong</button></div></div>`;
+      <div class="row"><button class="btn primary grow" id="hw-right">I wrote it right</button><button class="btn grow" id="hw-wrong">I got it wrong</button></div></div>`;
     const send = async (verdict) => {
       foot.querySelectorAll('button').forEach((b) => { b.disabled = true; });
       const res = await ctx.submit({ self: true, verdict });
