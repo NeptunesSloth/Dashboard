@@ -527,6 +527,12 @@ async function renderStudy(params) {
   const s = await api('/api/session', { course, practice, kind, voices: heardLangs() });
   if (!s.exercises || !s.exercises.length) {
     const t = OV.today;
+    const quiet = OV.courses.find((c) => c.id === course && c.addon === 'listen' && c.enrolled && c.silent);
+    if (quiet && !kind) {                       // the Listening add-on on a device with no voice for the language
+      view.innerHTML = `<div class="summary empty left"><div class="panel ls-novoice">${noVoiceHtml(quiet.lang, quiet.language)}</div>
+        <div class="row center"><a class="btn primary" href="/study?kind=read&course=${encodeURIComponent(quiet.id)}" data-link>Read the next conversation instead</a><a class="btn" href="/library" data-link>Library</a></div></div>`;
+      return;
+    }
     view.innerHTML = `<div class="summary empty"><h1>${kind ? 'Nothing here yet' : practice ? 'Nothing to practise yet' : 'Nothing is due'}</h1>
       <p class="dim">${kind ? esc(s.error || '') : practice ? 'Practice draws on items you have already learned. Finish a first session and come back.'
         : (t.sessions ? 'You have finished today\'s reviews and new items. They will return when your memory needs them.' : 'There is nothing scheduled right now.')}</p>
