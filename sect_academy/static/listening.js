@@ -490,11 +490,12 @@ export function listenExercise(ex, ctx) {
       const g = list[k]; if (!g) return dictation(whole);
       const ln = ex.lines[g.line]; const n = num(g.n);
       const sayIt = playLine(ln);
-      const box = (j) => `<input type="text" class="ls-gap" data-gap="${num(j)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${esc(lang)}" aria-label="Missing word ${num(j + 1)} of ${n}" enterkeyhint="${j + 1 < n ? 'next' : 'done'}">`;
+      const box = (j) => `<span class="ls-slot"><input type="text" class="ls-gap" data-gap="${num(j)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${esc(lang)}" aria-label="Missing word ${num(j + 1)} of ${n}" enterkeyhint="${j + 1 < n ? 'next' : 'done'}"></span>`;
       const line = (chunks, slot) => chunks.map((c, j) => `${esc(c)}${j < chunks.length - 1 ? slot(j) : ''}`).join('');
       const hollow = () => '<span class="ls-hole" aria-hidden="true"></span>';
-      const accents = ctx.accents ? ctx.accents(lang) : [];
-      const how = g.roman ? `Type each word in the script or in its romanisation${/^zh/.test(lang) ? ' (pinyin with tones: nǐ hǎo or ni3 hao3)' : ''}.`
+      // the keys under the line: accents (French, Spanish) and pinyin tone marks; rōmaji is typed as the kana is written, with no macron
+      const accents = ctx.accents && !/^(ja|ko)/.test(lang) ? ctx.accents(lang) : [];
+      const how = g.roman ? `Type each word in the script or in its romanisation${/^zh/.test(lang) ? ' (pinyin with tones: nǐ hǎo or ni3 hao3)' : /^ja/.test(lang) ? ' (as the kana is written: gakkou)' : ''}.`
         : 'A missing accent is accepted and pointed out; capitals do not matter.';
       show(`${head(`fill the gaps (${k + 1} of ${list.length})`)}<div class="ls-stage"><h2 class="ls-title">${n === 1 ? 'Type the missing word' : 'Type the missing words'}</h2>
         <p class="dim small">The line is played, as often as you like. ${esc(how)} Practice only.</p>

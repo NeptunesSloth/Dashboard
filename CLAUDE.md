@@ -21,7 +21,7 @@ rename piecemeal): the package directory `sect_academy`, the command
 `python -m sect_academy`, the env vars `SECT_ACADEMY_*`, the state file name
 `academy_state.json`, the header `x-academy-token`, the file names `academy.js` /
 `academy.css` / `art.js`, the `localStorage` keys (`sect.token`, `sect.drill.*`,
-`sect.hw.seen`, `sect.look`), the inert `hall:` key in pack headers, and the older word
+`sect.hw.seen`, `sect.look`, `sect.voices`), the inert `hall:` key in pack headers, and the older word
 "trial" in state keys, API routes (`/api/trial*`) and engine function names for
 what the learner sees as a **test**. The name the learner sees is `APP_NAME` in
 `engine.py`, **the one place it is written**: the overview sends it (`app`), and
@@ -64,7 +64,8 @@ sect_academy/
                 License, ARPHICPL.TXT kept unaltered beside it)
   engine.py     enrolment, sessions, server-side grading, placement, tests (mock exams); APP_NAME
   listening.py  the Listening add-on: what a word counts as per language (coverage, used by the validator,
-                the checker and the run-time gate), the draw of questions, grading a conversation, the routes' logic
+                the checker and the run-time gate), the draw of questions, grading a conversation, the follow-ups
+                (which words of a line are blanked, grading them), the routes' logic
   streak.py     the study streak: rest days in reserve, holiday mode (state["streak"])
   state.py      one JSON file, always on; sanitises everything it loads (and drops the old game's keys)
   reader.py     the Read section: routes lookups to lexicon/, your own entries and
@@ -88,8 +89,8 @@ sect_academy/
                 tests, progress and settings), reader.js (Read: shelf, pages, lookup card, dictionary, My words),
                 pictures.js (picture lessons: pins, drag/tap exercises),
                 handwriting.js (writing pad, live stroke hints, demo, self-check),
-                voices.js (speech: local voices only; every other file speaks through it),
-                listening.js (a conversation heard before it is read: player, questions, transcript, follow-ups),
+                voices.js (speech: local voices only, and the learner's choice among them; every other file speaks through it),
+                listening.js (a conversation heard before it is read: player, questions, transcript, the say-it step, follow-ups),
                 art.js (everything drawn inline: the icons, the sloth mark, a course's ring, the week's
                 pebbles / moons, the Home still life and the Neptune canvas), art/pic_*.webp (the picture
                 lessons' paintings; plus home_day.webp / home_night.webp if the owner has painted the Home
@@ -208,8 +209,18 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
 - **Voices are local only** (`static/voices.js`, the one file that touches `speechSynthesis`): only
   `localService === true` voices are listed or used; a remote voice would send text off the machine.
   No local voice for a language = no speech: listening falls back to typing, the reason is said once
-  (with the Windows path), and Settings "Voices" lists the voice per enrolled language. The smoke
+  (with the Windows path), and Settings "Voices" says "none installed" with the steps. The smoke
   test offers a remote and a local voice per language and fails if a remote one speaks.
+  **The voice is the learner's choice** (Settings "Voices", `voiceRows` / `drawVoices` in `academy.js`): per
+  enrolled language a select of its local voices and, where it has two or more, one for the second speaker of a
+  conversation; "Hear it" speaks a sample (`sample`, texts in `SAMPLE`). The choice is kept by `voices.js` alone
+  (`localStorage` `sect.voices`: `{es: {a, b}}`, voice ids) and applied inside `voicesFor`, so `speak`, `cast`,
+  cards, listening and the reader follow it with no code of their own. A saved id is looked for among the local
+  voices of that language only: one that was removed, a remote one, or a Cantonese one for Mandarin matches
+  nothing and the default order (exact region first) is used, silently; the two speakers never share a voice
+  while there are two. `tests/test_voices.py` runs these rules in Node against `voices.js` itself.
+  **Nothing listens**: no microphone, no speech recognition, anywhere (browser recognition sends audio off the
+  machine). A test refuses the APIs by name in every static file; the smoke test offers both and fails on use.
 - **Listening** (`listening.py`, `static/listening.js`, packs `<language>_listen.yaml` with `addon: listen`; spec:
   docs/research/notes/polyglot_methods_and_learner_differences.md; authoring rules in docs/ACADEMY_CONTENT.md):
   item type `listening`, one card per conversation. The page gets what to speak and what to ask
@@ -235,6 +246,25 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   tenses) and `tests/test_listening.py` runs it on all five packs. The transcript page: from 1100px wide the
   lookup card opens in a column beside the text (`.ls-side`: a hint until a word is tapped, your answers under
   it), so the text never moves and is never covered; narrower, the card is a sheet at the bottom.
+  **Say it with them** (`sayAlong` in `listening.js`, offered on the transcript where the player is: a local
+  voice and sound on): one line with the player's cast, its text shown, then a silence about as long as the line
+  took (`gapFor`: 1.1x plus 0.3 s, 1.2 to 15 s) to say it aloud, then the next; Replay this line, Slower, Pause /
+  Continue, Stop. It is the page's alone: no route, no request, no state, nothing graded (a test and the smoke
+  test hold that it asks the server for nothing).
+  **What made it hard** decides the follow-up, one each: too fast = slower next time, unknown words = lookup,
+  lost the thread = replay with pauses, nothing = none, and **couldn't pick the words apart** = fill the gaps,
+  then one whole line. `/api/listen/hard` returns `dictation` (the two shortest lines tied to the wrong answers,
+  as before; the page now types the shortest one whole) and `gaps`: up to two of those lines, the ones whose
+  words answer what was missed first, each with one to three words blanked (`gap_words`: 1 of up to 4 words, 2
+  of up to 8, else 3; never a name; content words before the course's own common words (`_common`: heard in a
+  fifth of its conversations); first the words a wrong question's `why` quotes, then the longer; a word said
+  twice in the line is left alone). The cut is `Lang.pieces`, the same cut as `words` (Chinese by `zh.segment`,
+  names left whole). The page gets the text around the gaps only (`_gap_view`: no word, no `rom`, no English);
+  `/api/listen/gaps` (`gapfill`) grades each word with `engine.check_typed` like the whole-line dictation: a
+  missing accent or one slip in a longer word is accepted and flagged, Chinese / Japanese / Korean take the
+  script or the romanisation cut from the line's own `rom` (`_piece_roms`; pinyin by `_zh_roms`, tones as the
+  line writes them; also kana as written, the kanji spelling, a Korean word romanised alone), spacing ignored.
+  Both follow-ups are practice: they write nothing (the session's record keeps which gaps were issued).
 - **Exam versions**: CySA+ is CS0-004 (June 2026). CCNA follows v2.0 (first
   test 3 February 2027; v1.1 is live until then). Topics v2.0 dropped sit in
   `cn-bg-*` units under domain `x` (weight 0), so tests never draw them.

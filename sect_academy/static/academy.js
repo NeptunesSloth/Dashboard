@@ -139,7 +139,7 @@ function drawVoices(focus) {
   el.innerHTML = voiceRows();
   el.querySelectorAll('select[data-voice]').forEach((sel) => { sel.onchange = () => {
     if (!chooseVoice(sel.dataset.voice, sel.dataset.slot, sel.value)) toast('That voice is no longer on this device.');
-    drawVoices(`select[data-voice="${sel.dataset.voice}"][data-slot="${sel.dataset.slot}"]`);
+    drawVoices(`select[data-voice="${CSS.escape(sel.dataset.voice)}"][data-slot="${sel.dataset.slot === 'b' ? 'b' : 'a'}"]`);      // the row is drawn again: keep the place
   }; });
   el.querySelectorAll('[data-hear]').forEach((b) => { b.onclick = () => { if (!hearVoice(b.dataset.hear, b.dataset.second === '1')) toast('That voice could not be played.'); }; });
   const back = focus && el.querySelector(focus); if (back) back.focus();

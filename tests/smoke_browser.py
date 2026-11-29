@@ -5,8 +5,10 @@ Fails on any uncaught JS error, any console error, or any request to a host
 other than the app itself — which is how "works completely offline" is enforced.
 """
 import io
+import json
 import os
 import sys
+import time
 import zipfile
 from urllib.parse import urlparse
 
@@ -71,7 +73,8 @@ def _epub(text: str) -> bytes:
 
 # The device's voices, as the page sees them: for every language a REMOTE voice (the browser would send the text
 # to a speech service) listed first, then a local one; Korean has only the remote one. The app must only ever
-# speak with a local voice, and stay silent in Korean.
+# speak with a local voice, and stay silent in Korean. Spanish has a second local voice (es-MX): a conversation
+# is then cast with two voices, and Settings offers the choice.
 VOICES = """(() => {
   const mk = (name, lang, local) => ({ name, lang, localService: local, default: false, voiceURI: name });
   const voices = [];
@@ -79,8 +82,16 @@ VOICES = """(() => {
     voices.push(mk('Remote ' + l, l, false));
     if (l !== 'ko-KR') voices.push(mk('Local ' + l, l, true));
   }
+  voices.push(mk('Remote es-MX', 'es-MX', false), mk('Local es-MX', 'es-MX', true));
+  window.smokeLast = '';
+  // a microphone and speech recognition are there to be had: the app must never reach for either
+  window.smokeListened = [];
+  const heard = (what) => function () { window.smokeListened.push(what); };
+  window.SpeechRecognition = heard('recognition'); window.webkitSpeechRecognition = heard('recognition');
+  try { Object.defineProperty(navigator.mediaDevices, 'getUserMedia', { value: () => { window.smokeListened.push('microphone'); return Promise.reject(new Error('refused')); } }); } catch (_) { /* no mediaDevices here */ }
   const synth = { getVoices: () => voices, cancel() {}, addEventListener() {}, removeEventListener() {}, speaking: false, pending: false,
     speak(u) { window.smokeSpoke(u && u.voice ? String(u.voice.name) : '', !!(u && u.voice && u.voice.localService === true), String((u && u.text) || ''));
+      window.smokeLast = u && u.voice ? String(u.voice.name) : '(none)';
       setTimeout(() => { if (u && u.onend) u.onend({}); }, 25); } };
   Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
   window.SpeechSynthesisUtterance = function (text) { this.text = text; this.voice = null; this.lang = ''; this.rate = 1; };
@@ -104,10 +115,12 @@ def main() -> int:
 
         ctx.route("**/*", gate)
         said: list[str] = []                 # the text of every utterance, in order
+        when: list[float] = []               # and when it began
 
         def spoke(name, local, text=""):
             spoken.append((name, bool(local)))
             said.append(text)
+            when.append(time.monotonic())
 
         ctx.expose_function("smokeSpoke", spoke)
         ctx.add_init_script(VOICES)
@@ -329,10 +342,124 @@ def main() -> int:
         shown = [t.strip() for t in pg.locator(".ls-text .ls-line .l2").all_inner_texts()]
         assert shown == lines[:len(shown)] and len(shown) == len(set(lines)), f"the lines spoken are not the transcript, in order: {lines} / {shown}"
         assert pg.query_selector(".ls-marks li"), "the answers are not shown with the transcript"
+        cast = {name for name, _ in spoken[before:]}
+        assert cast == {"Local es-ES", "Local es-MX"}, f"two speakers were not given the two local voices: {cast}"
+
+        # 6c) say it with them (from the transcript): each line is spoken with a local voice, the line is on the
+        # page, then comes a silence to say it in (the page says whose turn it is) before the next line. Pause holds
+        # it, Replay says the line again. Nothing listens, and the step asks the server for nothing at all.
+        saved = "fetch('/api/export').then((r) => r.json()).then((s) => JSON.stringify(s))"
+        state_before = pg.evaluate(saved)
+        asked: list[str] = []
+
+        def note(req):
+            if "/api/" in req.url:
+                asked.append(f"{req.method} {urlparse(req.url).path}")
+
+        pg.on("request", note)
+        before = len(said)
+        pg.click("#ls-along")
+        pg.wait_for_selector("#ls-sh[data-phase='gap'][data-line='0'][data-paused='0']", timeout=10000)     # said, and now the silence
+        assert said[before:] == [shown[0]] and pg.inner_text("#ls-now .l2").strip() == shown[0], f"the first line was not said and shown: {said[before:]}"
+        assert "your turn" in pg.inner_text("#ls-status").lower(), pg.inner_text("#ls-status")
+        assert pg.get_attribute(".ls-who.on", "data-who") == "you", "the silence does not show that it is the learner's turn"
+        pg.click("#ls-pause")
+        pg.wait_for_selector("#ls-sh[data-paused='1']", timeout=5000)
+        assert pg.inner_text("#ls-pause") == "Continue" and len(said) == before + 1
+        pg.click("#ls-pause")
+        pg.wait_for_selector("#ls-sh[data-paused='0']", timeout=5000)
+        pg.click("#ls-again")                                                                            # the same line once more
+        pg.wait_for_selector("#ls-sh[data-phase='end']", timeout=60000)
+        heard, voices_used, times = said[before:], spoken[before:], when[before:]
+        assert heard == [shown[0], *shown], f"the lines were not said one by one, in order: {heard}"
+        assert all(local for _, local in voices_used) and {name for name, _ in voices_used} == cast, f"the say-it step did not use the player's local voices: {voices_used}"
+        gaps = [round(b - a, 2) for a, b in zip(times[1:], times[2:])]
+        assert all(g >= 1.0 for g in gaps), f"no silence was left after a line to say it in: {gaps}"
+        assert pg.inner_text("#ls-now .l2").strip() == shown[-1] and pg.inner_text("#ls-stop") == "Back to the text"
+        pg.remove_listener("request", note)
+        assert not asked, f"the say-it step talked to the server: {asked}"
+        assert pg.evaluate("window.smokeListened") == [], f"the app listened: {pg.evaluate('window.smokeListened')}"
+        assert pg.evaluate(saved) == state_before, "the say-it step changed the saved state"
+        pg.click("#ls-stop")
+        pg.wait_for_selector(".ls-open .ls-text .ls-line", timeout=10000)                                # back at the text
+
+        # 6d) "I couldn't pick the words apart": a line with words blanked. The page is not given the words (they are
+        # worked out here from the transcript); typed in, they are right. Then a whole line to type. Practice: no card moves.
         pg.click("#ls-next")
-        pg.wait_for_selector("[data-hard='nothing']", timeout=5000)
-        pg.click("[data-hard='nothing']")
+        pg.wait_for_selector("[data-hard='apart']", timeout=5000)
+        cards = "fetch('/api/export').then((r) => r.json()).then((s) => JSON.stringify(s.cards))"
+        cards_before = pg.evaluate(cards)
+        pg.click("[data-hard='apart']")
+        rounds = 0
+        while True:
+            pg.wait_for_selector(".ls-gap:not(:disabled), #s-in:not(:disabled)", timeout=10000)
+            if not pg.query_selector(".ls-gap"):
+                break
+            chunks = pg.evaluate("""() => { const out = ['']; document.querySelector('.ls-gapline .l2').childNodes.forEach((n) => {
+              if (n.nodeType === 3) out[out.length - 1] += n.textContent; else out.push(''); }); return out; }""")
+            boxes = pg.locator(".ls-gap").count()
+            assert 1 <= boxes <= 3 and len(chunks) == boxes + 1, f"a gapped line has {boxes} boxes for {chunks}"
+            line = next((ln for ln in shown if ln.startswith(chunks[0]) and ln.endswith(chunks[-1]) and all(c in ln for c in chunks)), None)
+            assert line, f"the gapped line is not a line of the conversation: {chunks}"
+            words, rest = [], line[len(chunks[0]):]
+            for c in chunks[1:]:
+                at = rest.index(c) if c else len(rest)
+                words.append(rest[:at])
+                rest = rest[at + len(c):]
+            assert all(words) and not any(w in "".join(chunks).split() for w in words), f"the page shows a word it asks for: {chunks} / {words}"
+            for i, w in enumerate(words):
+                pg.fill(f".ls-gap >> nth={i}", w if rounds == 0 else "zzz")
+            pg.click("#s-check")
+            pg.wait_for_selector(".verdict.ok" if rounds == 0 else ".verdict.no", timeout=10000)          # the first round right, the next wrong
+            assert pg.locator(".ls-gap:disabled").count() == boxes and pg.locator(".ls-mk.ok" if rounds == 0 else ".ls-mk.no").count() == boxes
+            assert line in pg.inner_text(".verdict"), "the verdict does not give the line back"
+            rounds += 1
+            pg.click("#s-next")
+        assert rounds >= 1, "no line was offered with gaps to fill"
+        pg.fill("#s-in", "no lo sé")                                                                     # then one whole line
+        pg.click("#s-check")
+        pg.wait_for_selector(".verdict", timeout=10000)
+        assert pg.evaluate(cards) == cards_before, "a follow-up made or moved a card"
+        pg.click("#s-next")
         pg.wait_for_selector(".gains", timeout=10000)
+
+        # 6e) Settings, Voices: the voice is a choice among the LOCAL voices; "Hear it" speaks a sample with it, and so
+        # does the next thing that speaks (here the reader, after a reload). A saved voice that is not there any more,
+        # or is not on the device, is passed over without a word.
+        pg.goto(BASE + "/progress", wait_until="load", timeout=25000)
+        first = "#voices-row select[data-voice='es'][data-slot='a']"
+        pg.wait_for_selector(first, timeout=10000)
+        offered = pg.locator(f"{first} option").all_inner_texts()
+        assert len(offered) == 2 and all(o.startswith("Local es-") for o in offered), f"the picker lists something other than the local voices: {offered}"
+        assert pg.input_value(first) == "Local es-ES" and pg.input_value(first.replace("'a'", "'b'")) == "Local es-MX"
+        pg.select_option(first, "Local es-MX")
+        pg.wait_for_function("(sel) => document.querySelector(sel) && document.querySelector(sel).value === 'Local es-MX'", arg=first, timeout=5000)
+        assert pg.input_value(first.replace("'a'", "'b'")) == "Local es-ES", "the two speakers were left with one voice"
+        for second, want in (("0", "Local es-MX"), ("1", "Local es-ES")):
+            pg.evaluate("window.smokeLast = ''")
+            pg.click(f"[data-hear='es'][data-second='{second}']")
+            pg.wait_for_function("window.smokeLast !== ''", timeout=5000)
+            assert pg.evaluate("window.smokeLast") == want and said[-1].startswith("Hola"), f"Hear it spoke with {pg.evaluate('window.smokeLast')}: {said[-1]!r}"
+        assert json.loads(pg.evaluate("localStorage.getItem('sect.voices')")) == {"es": {"a": "Local es-MX"}}, "the choice was not kept on the device"
+
+        def reader_voice() -> str:
+            """Reload, look a Spanish word up in the reader, press its audio button: the voice that spoke."""
+            pg.goto(BASE + "/read?tab=dict", wait_until="load", timeout=25000)
+            pg.fill("#dq", "casa")
+            pg.wait_for_selector(".dict-row", timeout=10000)
+            pg.click(".dict-row")
+            pg.wait_for_selector(".lookup [data-say]", timeout=10000)
+            pg.evaluate("window.smokeLast = ''")
+            pg.click(".lookup [data-say] >> nth=0")
+            pg.wait_for_function("window.smokeLast !== ''", timeout=5000)
+            return pg.evaluate("window.smokeLast")
+
+        assert reader_voice() == "Local es-MX", "the reader did not speak with the chosen voice"
+        pg.evaluate("localStorage.setItem('sect.voices', JSON.stringify({ es: { a: 'Remote es-ES', b: 'A voice since removed' } }))")
+        assert reader_voice() == "Local es-ES", "a saved voice that is not on the device was not passed over for the default"
+        pg.goto(BASE + "/progress", wait_until="load", timeout=25000)
+        pg.wait_for_selector(first, timeout=10000)
+        assert pg.input_value(first) == "Local es-ES", "a saved voice that is not on the device was shown as the choice"
 
         # 6b) picture lessons: only a small ring sits on the paint, on the exact place. Each number is in the margin
         #     beside the painting, and its line ends on its ring, so what a number points to is never covered.
@@ -437,7 +564,7 @@ def main() -> int:
     assert not remote, f"the app spoke with a voice that is not on the device: {remote[:5]}"
     assert len({name for name, _ in spoken}) >= 2, f"expected speech in the course and in the reader: {spoken[:5]}"
     assert not errors, f"JS errors: {errors[:5]}"
-    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, tests, drills, progress, settings and holiday mode, a listening conversation, phone, a picture lesson's callouts, both palettes and the Look setting, a painted Home picture)")
+    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, tests, drills, progress, settings and holiday mode, a listening conversation with its say-it step, its gaps to fill and its whole line, the voice picker, phone, a picture lesson's callouts, both palettes and the Look setting, a painted Home picture)")
     return 0
 
 

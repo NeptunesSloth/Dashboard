@@ -852,6 +852,23 @@ def test_the_page_speaks_through_voices_js_only_and_never_with_a_cantonese_voice
     assert "listen: 'Listening'" in academy and "kind=read" in academy
 
 
+def test_the_listening_extras_use_the_shared_look_and_hold_their_buttons():
+    static = ROOT / "sect_academy" / "static"
+    css = (static / "academy.css").read_text(encoding="utf-8")
+    block = css[css.index("listening: a conversation heard"):css.index("play: the minigames")]
+    assert not re.search(r"#[0-9a-fA-F]{3,8}\b", block), "a hard-coded colour in the listening styles"
+    for cls in (".ls-now", ".ls-you", ".ls-gapbar", ".ls-gapline", "input.ls-gap", ".ls-mk", ".ls-hole"):
+        assert cls in block, cls
+    # right and wrong are a shape and a mark as well as a colour: a solid ring and a tick, a dashed ring and a cross
+    assert "input.ls-gap.ok { outline: 3px solid var(--good)" in block and "input.ls-gap.no { outline: 3px dashed var(--bad)" in block
+    assert "var(--i-tick)" in block and "var(--i-cross)" in block
+    assert "animation" not in block and "transition" not in block           # motion lives under the reduced-motion guard only
+    js = (static / "listening.js").read_text(encoding="utf-8")
+    assert "'/api/listen/gaps'" in js and "aria-label=\"Missing word" in js and "prefers-reduced-motion: reduce" in js
+    assert js.count("held.forEach((o) => { o.disabled = true; });") >= 3     # the questions, the gaps, the whole line
+    assert "role=\"status\" aria-live=\"polite\"" in js[js.index("function sayAlong()"):]      # whose turn it is, said to a screen reader
+
+
 def test_the_play_page_uses_the_plain_tokens():
     static = ROOT / "sect_academy" / "static"
     css = (static / "academy.css").read_text(encoding="utf-8")

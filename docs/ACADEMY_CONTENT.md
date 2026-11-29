@@ -290,7 +290,9 @@ gist, hears it again with the detail questions in view, answers those, and only 
 transcript. One card per conversation (all right before the transcript was opened = Good, one wrong
 = Hard, more = Again). A pack holds `listening` items only; a unit holds three conversations on one
 situation, with different speakers, and carries `after` (the course unit whose vocabulary it uses)
-and `level` (A1 or A2).
+and `level` (A1 or A2). From the transcript the learner can also say the conversation with the
+voices, line by line with a silence after each (nothing listens, nothing is marked); nothing needs
+authoring for it, but it is one more reason every line must read well aloud.
 
 ```yaml
   - id: es-ls-01
@@ -344,7 +346,15 @@ on all five packs, and `python -m sect_academy.packs` checks the shape and the k
   French); Japanese gives `say`. A misread is a content error: before release every line needs to be
   heard on the common installed voices.
 - **`lines` on a question** are the indexes of the lines that answer it. After a wrong answer the
-  transcript points at them, and "couldn't pick the words apart" turns them into a short dictation.
+  transcript points at them, and "couldn't pick the words apart" turns them into a short dictation:
+  first a line with one to three words blanked, then one whole line.
+- **`why` should quote the words that carry the answer** as they are said ('soy de Sevilla',
+  我是英国人, ちゅうごく です): those are the words blanked first when the question is missed. Names
+  are never blanked, so a reason that only quotes a name gives nothing to ask for.
+- **`rom` must spell the line word for word** (Chinese, Japanese, Korean): a blanked word is accepted in
+  the romanisation cut from the line's own `rom`, so a syllable left out or a word run into its
+  neighbour leaves that word answerable in the script only. A test holds that every word of every
+  line lines up.
 - **Romanisation** is checked against the repo's tools as everywhere (pinyin by the dictionary,
   rōmaji letter for letter, Revised Romanization by the sound rules). Korean compounds that add an
   n (알약 allyak, 지하철역 jihacheollyeok) are listed in `lexicon/ko.py` (`_N_INSERT`).
