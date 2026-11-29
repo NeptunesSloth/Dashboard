@@ -159,7 +159,8 @@ def test_registry_and_speech():
         for name in ("LANG", "NAME", "SPEECH", "CREDIT", "norm_word", "lookup", "search", "segment"):
             assert hasattr(mod, name), name
         assert mod.SPEECH == speech == lexicon.SPEECH[mod.LANG]
-    assert "fr: 'fr-FR'" in client.get("/reader.js").text and "ko: 'ko-KR'" in client.get("/reader.js").text
+    voices = client.get("/voices.js").text                     # the speech tags live with the voice picker
+    assert "fr: 'fr-FR'" in voices and "ko: 'ko-KR'" in voices
 
 
 def test_my_words_ids_and_decks():
