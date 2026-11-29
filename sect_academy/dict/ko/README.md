@@ -50,6 +50,24 @@ particle and ending rules in `lexicon/ko.py`, which can be wrong on
 homographs (삽니다 is 사다 "buy" first, 살다 "live" under "Also"; 할, 갈, 볼
 are read as verbs, not the nouns "tenth", "reed", "cheek"). No frequency data
 beyond the curated homograph list. Personal names (민수)
-are not in it. Glosses are Wiktionary's.
+are not in it. Glosses are Wiktionary's. Many 하다 / 되다 / 드리다 verbs have
+only their noun here (취직, 지연, 부탁): the lookup reads the verb as that noun
+and says so. Wiktionary's romanisation seldom writes an added n (집안일
+*jibanil*, 지하철역 *jihacheoryeok*): for the compounds in the romaniser's word
+lists the lookup shows the romaniser's (*jibannil*, *jihacheollyeok*), which is
+what the course teaches.
+
+## `core_ko_en.tsv`: our own glosses
+
+`core_ko_en.tsv` (`L <tab> word <tab> gloss`, a few lines, our own, under this
+repository's terms, not Wiktionary's) holds words the Korean courses use that
+`ko_en.tsv.gz` has no entry for and no rule reaches: 분실물, 인분, 기차표,
+여쭤보다 … The lookup shows such a gloss with the source "Core". Rules for it:
+only a word the data does not have (a test refuses a second opinion on a
+headword), written in the dictionary form, with a gloss that agrees with the
+course item that teaches the word. It is read by `lookup` and so by the
+headword search; the English → Korean search goes through the Wiktionary
+glosses only. `ko_en.tsv.gz` itself is never edited by hand: it is rebuilt by
+the script.
 
 Your own entries live in the state file, not here.

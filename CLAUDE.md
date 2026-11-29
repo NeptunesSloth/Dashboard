@@ -188,7 +188,11 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   answers in these scripts are graded by `_check_script` in engine.py (script
   or romanisation, spacing ignored, pinyin tone numbers accepted, no typo
   forgiveness). An alternative answer written in the script needs its own
-  romanisation listed in `alt` too.
+  romanisation listed in `alt` too. Korean `rom` is Revised Romanization of the standard pronunciation,
+  word by word, and must equal `lexicon.ko.romanise` (a content check). What the spelling cannot tell is in
+  word lists in `lexicon/ko.py` (`_N_INSERT` 집안일 *jibannil*, `_NN` 판단력 *pandannyeok*, `_LINK` 첫인상
+  *cheodinsang*): a new word of that kind goes into its list with a test case, never into a pack with a
+  romanisation the test would refuse. 요 after a consonant is written as spelled (잠깐만요 *jamkkanmanyo*).
 - **Language sessions** (`engine.py`; tests in `test_learner.py`): a new item gets a second look
   later in the same session, one form up (`echo`, at most `ECHO_MAX`): practice only, never scheduled, dropped if the first answer was a miss. Wrong options come from items the learner has met
   (`_distractors(..., met)`: this track, like with like; a character only against characters of its
@@ -305,8 +309,11 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   orders common Korean homographs); `C` lines hold each verb form's
   tense/person, given as `gram` ("ser / ir, preterite, 3rd person singular").
   `dict/<lang>/function_*.tsv` (ours) gives function words a learner's gloss
-  shown first (src "core"). `python scripts/lexicon_hit_rate.py es fr ko`
-  measures lookup on every course sentence (99.7% / 99.9% / 99.7% when built;
+  shown first (src "core"); `dict/ko/core_ko_en.tsv` (ours) glosses the few
+  course words the Korean data has no entry for (never a word it has; the
+  kaikki-built files are not edited by hand). `python scripts/lexicon_hit_rate.py es fr ko`
+  measures lookup on every course sentence (99.7% / 99.9% / 99.7% when built,
+  Korean 99.1% with B1 in, the misses mostly people's names;
   `tests/test_lexicon_fr_ko.py` holds a floor), and `tests/lexicon_common.py`
   checks the first meaning of ~200 common words per language (all five; held
   at 100% by `tests/test_lexicon_common.py`). Korean results carry `rom`,

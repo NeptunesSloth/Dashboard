@@ -5,18 +5,26 @@ one eojeol back to a dictionary entry the way a learner would:
 
 * **particles** come off the end of a noun (학교에서 -> 학교 + 에서), longest first and up to three stacked
   (친구들에게는), each checked against the batchim it needs (은 after a consonant, 는 after a vowel);
-  the copula (이에요, 예요, 입니다 ...) is treated the same way;
+  the copula (이에요, 예요, 입니다 ...) is treated the same way, and so is 님 after a title (부장님께서는);
 * **verb and adjective endings** come off a stem, which is then given its dictionary form in -다: polite,
   formal, past, honorific, future and connective endings (먹었어요 -> 먹다, "past polite"), 하다 verbs
   (공부했습니다 -> 공부하다), contracted vowels (가요, 봐요, 줘요, 해요, 돼요) and the common irregular
   verbs (ㅂ 더워요 -> 덥다, ㄷ 들어요 -> 듣다 or 들다, ㅡ 써요 -> 쓰다, 르 몰라요 -> 모르다, ㅅ 나아요 -> 낫다,
-  ㅎ 그래요 -> 그렇다, ㄹ 삽니다 -> 살다);
+  ㅎ 그래요 -> 그렇다, ㄹ 삽니다 -> 살다); the endings of the B1 course too: reported speech (간다고, 가냐고,
+  가라고, 가자고, and short 간대요, 가냬요, 가래요, 가재요), -거든요, -(으)면서, -(으)ㄴ가 / -나 (보다),
+  -(으)ㄹ게, -(으)ㄹ래, -더라고요, -던데요, -잖아요;
+* a 하다, 되다 or 드리다 verb the data lacks is read as its noun (취직하다, 지연됐어요, 부탁드립니다);
 * every analysis that reaches a real entry is ranked by how much it had to assume; the best is the answer,
   the next ones are listed under "also".
 
+A word of the courses that the data has no entry for, and no rule reaches, has our own gloss in
+``dict/ko/core_ko_en.tsv`` (src "core").
+
 All of this is done on Hangul jamo by Unicode arithmetic (a syllable is 0xAC00 + (initial*21 + vowel)*28 +
-final). ``romanise`` gives Revised Romanization with the usual sound changes (liaison, nasalisation,
-aspiration, ㄹ assimilation), for headwords the data has no romanisation for and for the tapped word itself.
+final). ``romanise`` gives Revised Romanization of the standard pronunciation (liaison, nasalisation, aspiration,
+ㄹ assimilation, palatalisation, the double finals), for headwords the data has no romanisation for and for the
+tapped word itself; what cannot be read off the spelling (ㄴ-insertion, 판단력 pandannyeok, 첫인상 cheodinsang) is
+in short word lists.
 """
 from __future__ import annotations
 
@@ -87,19 +95,83 @@ _SPLIT = {"ㄳ": ("ㄱ", "ㅅ"), "ㄵ": ("ㄴ", "ㅈ"), "ㄶ": ("", "ㄴ"), "ㄺ
 _ASP = {"ㄱ": "ㅋ", "ㄷ": "ㅌ", "ㅂ": "ㅍ", "ㅈ": "ㅊ"}
 
 
+# The words in the four lists below are said in a way their spelling does not give. Each is a fact about that
+# word, not a rule of spelling, so the words are listed: {compound: the syllable that changes}.
+
 # ㄴ-insertion (표준 발음법 29): in some compounds a second part that begins with i or y is said with an added n,
-# which then follows the usual rules (알약 al-lyak, 색연필 saeng-nyeon-pil). It is a fact about each word, not a
-# rule of spelling, so the words are listed: {compound: the syllable the n is added to}.
-_N_INSERT = {"알약": 1, "물약": 1, "내복약": 2, "서울역": 2, "지하철역": 3, "색연필": 1, "한여름": 1, "꽃잎": 1, "깻잎": 1,
-             "나뭇잎": 2, "솜이불": 1, "담요": 1, "식용유": 2, "휘발유": 2, "볼일": 1, "눈요기": 1, "막일": 1, "물엿": 1}
+# which then follows the usual rules (알약 al-lyak, 색연필 saeng-nyeon-pil, 꽃잎 kkon-nip): the syllable the n is
+# added to. These hold wherever the compound stands in a word (십육 in 이십육, 장염 in 위장염).
+_N_INSERT = {
+    "알약": 1, "물약": 1, "내복약": 2, "소독약": 2, "구급약": 2, "두통약": 2, "서울역": 2, "지하철역": 3, "전철역": 2,
+    "종착역": 2, "부산역": 2, "강남역": 2, "시청역": 2, "색연필": 1, "한여름": 1, "늦여름": 1, "첫여름": 1, "꽃잎": 1,
+    "깻잎": 1, "나뭇잎": 2, "풀잎": 1, "솔잎": 1, "단풍잎": 2, "은행잎": 2, "솜이불": 1, "홑이불": 1, "식용유": 2,
+    "찻잎": 1, "휘발유": 2, "윤활유": 2, "영업용": 2, "눈요기": 1, "물엿": 1, "옛날이야기": 2, "옛이야기": 1, "낯익": 1,
+    "짓이기": 1, "일일이": 1, "올여름": 1, "신혼여행": 2, "남존여비": 2, "직행열차": 2, "급행열차": 2, "백분율": 2,
+    "불문율": 2, "태평양": 2, "장염": 1, "관절염": 2, "십육": 1, "열여섯": 1, "열여덟": 1, "스물여섯": 2,
+    "스물여덟": 2, "서른여섯": 2, "서른여덟": 2,
+}
+# ... and these only where the compound begins the word, because their second part is spelled like something that
+# follows any noun: 일 "will be" and 입니다 (the copula), the polite 요. 마지막일 is 마지막 + 일 (majimagil), not
+# 막일; 농담요 is 농담 + 요, not 담요. Not listed at all, since the other reading is the commoner one: 큰일
+# (keunil, "a serious matter"), 밤일, 낮일.
+_N_INSERT_START = {"담요": 1, "한입": 1, "맨입": 1, "볼일": 1, "막일": 1, "집안일": 2, "부엌일": 2, "밭일": 1,
+                   "바깥일": 2, "앞일": 1, "뒷일": 1, "옛일": 1, "훗일": 1, "허드렛일": 3, "나랏일": 2}
+# Sino-Korean ㄴ + ㄹ is ll (신라 silla, 연락 yeollak), but nn where a one-syllable ending in ㄹ (력 량 란 로 료 론 령
+# 례 류) is added to a word that stands by itself (표준 발음법 20, 다만): the syllable whose ㄹ is said ㄴ. Which
+# words do this cannot be read off the spelling (신선로 is sinseollo, 대관령 daegwallyeong).
+_NN = {"판단력": 2, "결단력": 2, "생산력": 2, "정신력": 2, "표현력": 2, "추진력": 2, "공권력": 2, "생산량": 2, "발전량": 2,
+       "주문량": 2, "의견란": 2, "구인란": 2, "임진란": 2, "등산로": 2, "횡단로": 2, "신문로": 2, "입원료": 2, "출연료": 2,
+       "보관료": 2, "향신료": 2, "이원론": 2, "음운론": 2, "무신론": 2, "유신론": 2, "범신론": 2, "동원령": 2, "상견례": 2,
+       "구근류": 2}
+# A final before a second part that begins with a vowel and is a word in itself (표준 발음법 15): the final is first
+# reduced to the sound it has at the end of a word, and that sound moves over: 첫인상 cheot + insang = cheodinsang,
+# 겉옷 geodot. The syllable whose final it is; looked for at the start of a word. (Before 없다 it is a rule, below.)
+# 맛있다 and 멋있다 are left as the course writes them (masitda, meositda: the standard allows both), and nothing is
+# done across a space: 옷 안 is said od an and written ot an, as every other pair of words is (몇 월 myeot wol).
+_LINK = {"첫인상": 0, "첫인사": 0, "첫아이": 0, "첫아들": 0, "겉옷": 0, "윗옷": 0, "웃옷": 0, "웃어른": 0, "헛웃음": 0,
+         "값어치": 0, "값있": 0, "뜻있": 0, "곧이어": 0}
+# Verb and adjective stems that end in ㄺ or ㄼ, by their last syllable. A noun in ㄺ / ㄼ ends in another one
+# (닭, 흙, 칡, 삵, 기슭; 여덟), so the syllable tells the two apart.
+_LG_STEM = frozenset("갉굵긁낡늙맑묽밝붉얽옭읽")
+_LB_STEM = frozenset("넓떫밟섧얇엷짧")
+
+
+def _listed(w: str, words: dict[str, int], start: bool = False):
+    """The place in ``w`` of the marked syllable of each listed compound it holds (or, ``start``, begins with)."""
+    for word, at in words.items():
+        k = (0 if w.startswith(word) else -1) if start else w.find(word)
+        if k >= 0:
+            yield k + at
+
+
+def _syllables(w: str) -> list[list[str]]:
+    """``w`` as [initial, vowel, final] per syllable, after the changes that belong to a word, not to its letters."""
+    sy = [list(jamo(c)) for c in w]
+    for i in (*_listed(w, _N_INSERT), *_listed(w, _N_INSERT_START, True)):
+        if sy[i][0] == "ㅇ" and w[i:i + 2] != "입니":           # 한입 a mouthful; 한 + 입니다 is not it
+            sy[i][0] = "ㄴ"
+    for i in _listed(w, _NN):
+        if sy[i][0] == "ㄹ":
+            sy[i][0] = "ㄴ"
+    # 없다 is always a word in itself, so the same holds before every 없: 맛없다 madeopda, 끝없이 kkeudeopsi,
+    # 값없다 gabeopda (a final that is already its own end sound moves as it is: 상관없다 sanggwaneopda)
+    for i in {*_listed(w, _LINK, True), *(i for i in range(len(w) - 1) if w[i + 1] == "없")}:
+        f = sy[i][2]
+        if f and sy[i + 1][0] == "ㅇ" and _REP[f] != "ㅇ" and f not in ("ㅎ", "ㄶ", "ㅀ"):
+            sy[i + 1][0], sy[i][2] = _REP[f], ""
+    for i, c in enumerate(w):
+        # 표준 발음법 10: 밟 is said 밥 before a consonant (밟다 bapda, 밟는 bamneun), 넓 is 넙 in 넓적-, 넓죽-, 넓둥-
+        if c == "밟" and (sy[i + 1][0] if i + 1 < len(sy) else "") not in ("ㅇ", "ㅎ"):
+            sy[i][2] = "ㅂ"
+        elif c == "넓" and w[i + 1:i + 2] in ("적", "죽", "둥"):
+            sy[i][2] = "ㅂ"
+    return sy
 
 
 def _romanise_word(w: str) -> str:
-    sy = [list(jamo(c)) for c in w]
-    for word, at in _N_INSERT.items():
-        k = w.find(word)
-        if k >= 0 and sy[k + at][0] == "ㅇ":
-            sy[k + at][0] = "ㄴ"
+    # 요 after a consonant (거든요, 잠깐만요, 정말요) is said with an added n or l (geodeunnyo, jeongmallyo). The course
+    # writes it as it is spelled: jamkkanmanyo, geodeunyo, jeongmaryo. So 요 is never in the lists above; a test pins it.
+    sy = _syllables(w)
     out = []
     for i, (lead, v, f) in enumerate(sy):
         nxt = sy[i + 1] if i + 1 < len(sy) else None
@@ -112,14 +184,29 @@ def _romanise_word(w: str) -> str:
                     if move and move != "ㅇ":
                         nxt[0] = move
                 else:
-                    if f in ("ㄷ", "ㅌ") and nxt[1] == "ㅣ":    # palatalisation: 같이 gachi, 굳이 guji
+                    # palatalisation (표준 발음법 17): ㄷ, ㅌ before 이, and before 여 = 이 + 어: 같이 gachi, 굳이 guji,
+                    # 붙여요 buchyeoyo
+                    if f in ("ㄷ", "ㅌ") and nxt[1] in ("ㅣ", "ㅕ"):
                         nxt[0] = "ㅈ" if f == "ㄷ" else "ㅊ"
                     else:
                         nxt[0] = f
                     f = ""
+            elif n == "ㅎ" and (f == "ㄵ" or (f == "ㄺ" and w[i] in _LG_STEM) or (f == "ㄼ" and w[i] in _LB_STEM)):
+                # a stem's double final keeps its first letter, the second joins ㅎ (표준 발음법 12): 앉히다 anchida,
+                # 읽히다 ilkida, 밝히다 balkida, 넓히다 neolpida, 밟히다 balpida (a noun: 닭하고 dakago)
+                nxt[0] = {"ㄵ": "ㅊ", "ㄺ": "ㅋ", "ㄼ": "ㅍ"}[f]
+                f = "ㄴ" if f == "ㄵ" else "ㄹ"
             elif n == "ㅎ" and _REP[f] in ("ㄱ", "ㄷ", "ㅂ") and f not in ("ㅎ", "ㄶ", "ㅀ"):
-                nxt[0] = "ㅊ" if f == "ㅈ" else _ASP[_REP[f]]
+                if f == "ㄷ" and nxt[1] in ("ㅣ", "ㅕ") and nxt[2] != "ㅇ":
+                    # ㄷ + the suffix 히 is 치 (표준 발음법 17): 닫히다 dachida, 닫혀요 dachyeoyo, 묻힌 muchin. The one
+                    # word where ㄷ meets another 혀 is 맏형 (matyeong), told by its final ㅇ.
+                    nxt[0] = "ㅊ"
+                else:
+                    nxt[0] = "ㅊ" if f == "ㅈ" else _ASP[_REP[f]]
                 f = ""                                        # aspiration: 축하 chuka
+            elif f == "ㄺ" and n == "ㄱ" and w[i] in _LG_STEM:
+                # a stem's ㄺ is ㄹ before ㄱ (표준 발음법 11): 읽고 ilgo, 맑게 malge. A noun keeps ㄱ: 닭과 dakgwa
+                f = "ㄹ"
             elif f in ("ㅎ", "ㄶ", "ㅀ") and n in ("ㄱ", "ㄷ", "ㅈ"):
                 nxt[0] = _ASP[n]                              # 좋다 jota, 않다 anta
                 f = {"ㅎ": "", "ㄶ": "ㄴ", "ㅀ": "ㄹ"}[f]
@@ -154,6 +241,12 @@ def romanise(s: str) -> str:
     if not isinstance(s, str):
         return ""
     return re.sub(r"[가-힣]+", lambda m: _romanise_word(m.group(0)), s[:400])
+
+
+def _listed_word(w: str) -> bool:
+    """Is ``w`` (or its beginning) one of the words the lists above say how to pronounce?"""
+    return any(True for _ in (*_listed(w, _N_INSERT), *_listed(w, _N_INSERT_START, True), *_listed(w, _NN),
+                              *_listed(w, _LINK, True)))
 
 
 # ---------------------------------------------------------------------------
@@ -191,6 +284,10 @@ PARTICLES: dict[str, tuple[str, str]] = {
     "일까요": ("C", "could it be? (copula)"), "일": ("C", "to be (copula, future)"), "인": ("C", "being (copula)"),
     "이면": ("C", "if it is (copula)"), "이라면": ("C", "if it is (copula)"), "라면": ("V", "if it is (copula)"),
     "이네요": ("C", "is! (copula)"), "네요": ("V", "is! (copula)"),
+    "이래요": ("C", "they say it is (copula, = 이라고 해요)"), "래요": ("V", "they say it is (copula, = 라고 해요)"),
+    "이기": ("C", "being (copula, -기: 학생이기 때문에)"), "이십니다": ("C", "is (copula, honorific formal)"),
+    # not a particle, but it comes off a noun in the same way and particles follow it: 부장님, 사장님께서는
+    "님": ("A", "honorific, after a title or a name (-님)"),
 }
 _PARTS = sorted(PARTICLES, key=len, reverse=True)
 _PART_FIRST = {"ㄹ"}             # a particle written as a final on the noun (날 = 나 + ㄹ)
@@ -264,6 +361,31 @@ STEM_TAILS: dict[str, str] = {
     "겠네요": "must be (-겠네요)", "겠죠": "will …, right? (-겠죠)", "겠지요": "will …, right? (-겠지요)",
     "고있어요": "is …-ing", "잖아요": "you know (-잖아요)",
 }
+# The endings of the B1 course, after the bare stem like the ones above. Kept apart because they are tried a hair
+# later (``_LATER``): a word that an older ending also explains is read as it was before these were added (자라고 is
+# 자라다 + 고 first, then 자다 + 라고; 살게 is 살다 + 게, then 사다 + ㄹ게; 기대요 is 기대다 + 요, then 기다 + 대요).
+B1_STEM_TAILS: dict[str, str] = {
+    # reported speech: -다고, -냐고, -(으)라고, -자고 (하다), and the short forms -대요, -냬요, -(으)래요, -재요
+    "다고": "that … (reported, -다고)", "ㄴ다고": "that … (reported, -ㄴ다고)", "는다고": "that … (reported, -는다고)",
+    "냐고": "whether … (reported question, -냐고)", "느냐고": "whether … (reported question, -느냐고)",
+    "으냐고": "whether … (reported question, -으냐고)", "라고": "to … (reported order or request, -라고)",
+    "으라고": "to … (reported order or request, -으라고)", "자고": "let's … (reported suggestion, -자고)",
+    "대요": "they say … (-대요 = -다고 해요)", "ㄴ대요": "they say … (-ㄴ대요 = -ㄴ다고 해요)",
+    "는대요": "they say … (-는대요 = -는다고 해요)", "냬요": "… asks whether (-냬요 = -냐고 해요)",
+    "으냬요": "… asks whether (-으냬요 = -으냐고 해요)", "래요": "… says to (-래요 = -라고 해요)",
+    "으래요": "… says to (-으래요 = -으라고 해요)", "재요": "… suggests we (-재요 = -자고 해요)",
+    "거든요": "because, you see (-거든요)", "거든": "if / because, you see (-거든)",
+    "면서": "while (-면서)", "으면서": "while (-으면서)",
+    "ㄴ가": "is it …? / it seems (-ㄴ가, -ㄴ가 보다)", "은가": "is it …? / it seems (-은가, -은가 보다)",
+    "는가": "does it …? / it seems (-는가, -는가 보다)", "나": "does it …? / it seems (-나, -나 보다)",
+    "ㄴ가요": "question (-ㄴ가요)", "은가요": "question (-은가요)",
+    "을게": "I will (-을게)", "ㄹ게": "I will (-ㄹ게)", "을래": "I want to (-을래)", "ㄹ래": "I want to (-ㄹ래)",
+    "더라고요": "I found that … (-더라고요)", "더라고": "I found that … (-더라고)", "던데요": "… I noticed (-던데요)",
+    "던데": "… I noticed (-던데)", "잖아": "you know (-잖아)", "겠습니까": "will you …? (-겠-), formal",
+}
+# -나 is also how 만나, 지나 end, and the particle 나 ("or"): it comes after every other reading (비나 눈 is 비 + 나)
+_LATER = {**dict.fromkeys(B1_STEM_TAILS, 0.05), "나": 0.55}
+STEM_TAILS.update(B1_STEM_TAILS)
 # endings after the infinitive (the -아/-어 form: 먹어, 가, 해, 봐)
 INF_TAILS: dict[str, str] = {
     "요": "polite (-아요/-어요)", "": "informal (-아/-어)", "서": "so / and then (-아서)", "서요": "so (-아서요)",
@@ -278,6 +400,14 @@ PAST_TAILS: dict[str, str] = {
     "으면": "past, if", "을까요": "past, do you think …?", "겠어요": "past, must have", "겠네요": "past, must have",
     "나요": "past question", "니": "past question", "으니까": "past, because", "기": "past (-었기)", "어서": "past, so",
     "는지": "past, whether",
+    # the B1 course: reported speech and the endings of what the speaker saw or expects the listener to know
+    "다고": "past, that … (reported, -었다고)", "냐고": "past, whether … (reported question, -었냐고)",
+    "느냐고": "past, whether … (reported question, -었느냐고)", "대요": "past, they say … (-었대요 = -었다고 해요)",
+    "냬요": "past, … asks whether (-었냬요 = -었냐고 해요)", "거든요": "past, because, you see (-었거든요)",
+    "거든": "past, if / because, you see (-었거든)", "나": "past, did it …? / it seems (-었나, -었나 보다)",
+    "더라고요": "past, I found that … (-었더라고요)", "더라고": "past, I found that … (-었더라고)",
+    "던데요": "past, … I noticed (-었던데요)", "던데": "past, … I noticed (-었던데)", "잖아요": "past, you know (-었잖아요)",
+    "잖아": "past, you know (-었잖아)", "군요": "past, I see, … (-었군요)",
 }
 _STEM_ORDER = sorted(STEM_TAILS, key=len, reverse=True)
 _INF_ORDER = sorted(INF_TAILS, key=len, reverse=True)
@@ -312,7 +442,8 @@ def _stem_variants(stem: str, tail: str) -> list[tuple[str, float, str]]:
         return out
     last = stem[-1]
     f = final(last)
-    if not f and (tail[:1] in ("ㄴ", "ㅂ", "ㄹ") or tail.startswith(("세", "셨", "십", "시", "신", "실", "니", "네", "는"))):
+    if not f and (tail[:1] in ("ㄴ", "ㅂ", "ㄹ")
+                  or tail.startswith(("세", "셨", "십", "시", "신", "실", "니", "네", "는", "나", "냐", "느"))):
         out.append((stem[:-1] + with_final(last, "ㄹ"), 0.2, "ㄹ dropped"))        # 삽니다 살다, 만드세요 만들다, 아는 알다
     if not f and tail[:1] in ("ㄴ", "ㄹ", "면", "니") or (not f and tail.startswith(("네", "은"))):
         out.append((stem[:-1] + with_final(last, "ㅎ"), 0.4, "ㅎ irregular"))      # 그런 그렇다, 빨간 빨갛다
@@ -416,8 +547,23 @@ def verb_analyses(w: str) -> list[tuple[str, float, str]]:
             add(_honorific(_inf_stems(inf)), 1.0 if tail else 1.4, INF_TAILS[tail])
     for tail in _STEM_ORDER:
         for stem in _cut(w, tail):
-            add(_honorific(_stem_variants(stem, tail)), 1.0, STEM_TAILS[tail])
+            add(_honorific(_stem_variants(stem, tail)), 1.0 + _LATER.get(tail, 0.0), STEM_TAILS[tail])
     return out
+
+
+# A noun that becomes a verb with 하다, 되다 or 드리다 after it: Wiktionary has the noun far more often than the verb
+# (취직, 지연, 부탁 but not 취직하다, 지연되다, 부탁드리다)
+_LIGHT = {"하다": "noun + 하다 (do …)", "되다": "noun + 되다 (be …ed)", "드리다": "noun + 드리다 (do … for someone, humble)"}
+
+
+def _light(key: str) -> tuple[str, str] | None:
+    """취직하다 -> (취직, "noun + 하다 (do …)"): the noun (two syllables or more) such a verb is made from. For 되다
+    and 드리다 the noun must be a headword: 도와드리다 is 돕다 + 드리다, not a noun."""
+    for tail, label in _LIGHT.items():
+        noun = key[: -len(tail)]
+        if key.endswith(tail) and len(noun) >= 2 and (tail == "하다" or noun in dictionary().lem or noun in CORE):
+            return noun, label
+    return None
 
 
 # pronouns and the commonest nouns: with a particle on, they beat a verb form spelled the same (나는 "I + topic",
@@ -428,6 +574,7 @@ COMMON_NOUNS = {"나", "저", "너", "우리", "저희", "그", "그녀", "이",
 
 # endings that mark a word as a verb (so a verb reading beats a noun spelled the same: 가요 "go", not "song")
 VERB_LIKE = {"할", "갈", "볼", "올", "될", "할까", "갈까"}      # far more often a verb (-ㄹ) than the noun spelled so
+VERB_NA = {"오나", "보나", "자나", "주나"}                    # 오나 (봐요) is 오다 + 나 far more often than 오 "five" + 나 "or"
 # Sino-Korean digits: the number is a sense of its own (Wiktionary files most of them under the hanja); first where
 # the other meaning is rare (육 "meat", 칠 "lacquer"), second where it is common (팔 "arm", 일 "work")
 SINO_FIRST = {"육", "칠", "삼", "오", "십", "구"}
@@ -444,6 +591,22 @@ def segment(text: str) -> list[dict]:
 
 
 TABLE = kaikki.Table(LANG)
+
+
+def _tsv(name: str) -> dict[str, str]:
+    out: dict[str, str] = {}
+    path = kaikki.DICT_ROOT / LANG / name
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            p = line.split("\t")
+            if len(p) == 3 and p[0] == "L":
+                out.setdefault(p[1], p[2])
+    return out
+
+
+# our own glosses (``dict/ko/core_ko_en.tsv``, src "core") for words of the courses that the Wiktionary data has no
+# entry for and no rule here reaches (분실물, 인분): never a second opinion on a word the data has
+CORE: dict[str, str] = _tsv("core_ko_en.tsv")
 # a gloss that is only a name, or only says which word this is a form of ("topic-marked form of 나"), is weak
 _WEAK = re.compile(r"^(?:(?:(?:a |an )?(?:korean )?(?:male |female )?(?:given name|surname|family name)[^;]*|"
                    r"[^;]*\b(?:marked|tense|honorific|polite|informal|formal|plain|indicative|assertive|interrogative|"
@@ -488,12 +651,18 @@ def candidates(word: str) -> list[tuple[str, str, str, float]]:
     out: list[tuple[str, str, str, float]] = []
     verbal = bool(_VERBAL.search(word)) or any(final(c) == "ㅆ" for c in word[-3:-1])
     out.append((word, "exact", "", 0.0))
+    light = _light(word)
+    if light and not dictionary().known(word):                       # the dictionary form itself: 취직하다, 지연되다
+        out.append((light[0], "ending", f"plain form; {light[1]}", 2.2))
     for key, cost, label in verb_analyses(word):
         out.append((key, "ending", label, cost - (0.6 if key in PREFER else 0.0)))
-        if key.endswith("하다") and len(key) > 3:                     # a 하다 verb the data lacks: its noun
-            out.append((key[:-2], "ending", f"{label}; noun + 하다 (do …)", cost + 1.2))
+        light = _light(key)
+        if light:                                                     # a 하다 / 되다 verb the data lacks: its noun
+            out.append((light[0], "ending", f"{label}; {light[1]}", cost + 1.2))
     for noun, ps in _strip_particles(word):
-        cost = 0.1 * len(ps) if noun in COMMON_NOUNS else 0.9 * len(ps) + (0.6 if len(noun) == 1 else 0.0)
+        common = noun in COMMON_NOUNS and "래요" not in ps           # 그래요 is 그렇다, 이래요 이렇다: never 그 + 래요 first
+        cost = 0.1 * len(ps) if common else 0.9 * len(ps) + (0.6 if len(noun) == 1 else 0.0)
+        cost += 0.1 if word in VERB_NA else 0.0
         label = " + ".join(f"{p}: {PARTICLES[p][1]}" for p in ps)
         out.append((noun, "particle", label, cost))
     if (verbal or word in VERB_LIKE) and word not in dictionary().phrases:
@@ -516,6 +685,8 @@ def _senses(key: str, mine: dict) -> list[dict]:
     out = []
     if key in mine:
         out.append({"src": "mine", "text": mine[key]})
+    if key in CORE:
+        out.append({"src": "core", "text": CORE[key]})
     # one sense per Wiktionary entry, the usual word first (시장: market, mayor, hunger)
     wik = [{"src": "wiktionary", "text": t, "pos": p} for p, t in d.senses(key)]
     if wik and (key in _DIGIT or key in _UNIT or key == "만") and not any(s["pos"] == "num" for s in wik):
@@ -540,7 +711,7 @@ def lookup(raw, mine: dict | None = None) -> dict:
     hits: list[tuple[float, int, dict]] = []
     n = 0
     cands = candidates(word)
-    labels = {k: g for k, h, g, _ in sorted(cands, key=lambda c: c[3]) if h == "ending" and "noun + 하다" not in g}
+    labels = {k: g for k, h, g, _ in sorted(cands, key=lambda c: c[3]) if h == "ending" and "noun + " not in g}
     for key, how, gram, cost in cands:
         tries = [(key, how, gram, cost)]
         if how != "particle" or key not in d.lem or not _strong(_senses(key, {})):
@@ -560,8 +731,10 @@ def lookup(raw, mine: dict | None = None) -> dict:
             path = [word] if lem == word else ([word, key, lem] if key not in (word, lem) else [word, lem])
             if not _strong(senses):
                 c += 5
-            hits.append((c, n, {"lemma": lem, "path": path, "how": h, "gram": g, "senses": senses,
-                                "lemma_rom": d.rom.get(lem) or romanise(lem)}))
+            # the data's romanisation, unless the word lists know the word: Wiktionary writes few of the added
+            # sounds (집안일 jibanil for jibannil, 지하철역 jihacheoryeok), and the course goes by the lists
+            rom = romanise(lem) if _listed_word(lem) else d.rom.get(lem) or romanise(lem)
+            hits.append((c, n, {"lemma": lem, "path": path, "how": h, "gram": g, "senses": senses, "lemma_rom": rom}))
             n += 1
     hits.sort(key=lambda x: (x[0], x[1]))
     out = {"ok": True, "word": word, "rom": romanise(word), "credit": CREDIT}

@@ -111,6 +111,79 @@ def test_korean_rules_without_the_form_table(monkeypatch):
     assert both["lemma"] == "듣다" and "들다" in [a["lemma"] for a in both["also"]]
 
 
+@pytest.mark.parametrize("word,lemma,gram", [
+    # reported speech (B1 unit 9): -ㄴ/는다고, -다고, -냐고 / -느냐고, -(으)라고, -자고 ...
+    ("간다고", "가다", "-ㄴ다고"), ("먹는다고", "먹다", "-는다고"), ("바쁘다고", "바쁘다", "-다고"), ("갔다고", "가다", "-었다고"),
+    ("가냐고", "가다", "-냐고"), ("먹느냐고", "먹다", "-느냐고"), ("좋으냐고", "좋다", "-으냐고"), ("갔냐고", "가다", "-었냐고"),
+    ("기다리라고", "기다리다", "-라고"), ("먹으라고", "먹다", "-으라고"), ("가자고", "가다", "-자고"),
+    # ... and the short forms -대요, -냬요, -(으)래요, -재요
+    ("간대요", "가다", "-ㄴ대요"), ("먹는대요", "먹다", "-는대요"), ("바쁘대요", "바쁘다", "-대요"), ("갔대요", "가다", "-었대요"),
+    ("가냬요", "가다", "-냬요"), ("갔냬요", "가다", "-었냬요"), ("쉬래요", "쉬다", "-래요"), ("먹으래요", "먹다", "-으래요"),
+    ("먹재요", "먹다", "-재요"),
+    # -거든(요), -(으)면서
+    ("많거든요", "많다", "-거든요"), ("가거든", "가다", "-거든"), ("갔거든요", "가다", "-었거든요"),
+    ("보면서", "보다", "-면서"), ("먹으면서", "먹다", "-으면서"), ("들으면서", "듣다", "ㄷ irregular"),
+    # -(으)ㄴ가 / -나 (보다)
+    ("바쁜가", "바쁘다", "-ㄴ가"), ("좋은가", "좋다", "-은가"), ("먹나", "먹다", "-나"), ("바뀌었나", "바뀌다", "-었나"),
+    # -(으)ㄹ게 / -(으)ㄹ래, with and without 요
+    ("먹을게", "먹다", "-을게"), ("할게", "하다", "-ㄹ게"), ("먹을게요", "먹다", "-을게요"), ("할게요", "하다", "-ㄹ게요"),
+    ("먹을래", "먹다", "-을래"), ("할래", "하다", "-ㄹ래"), ("먹을래요", "먹다", "-을래요"), ("할래요", "하다", "-ㄹ래요"),
+    # what the speaker saw, and what the listener knows
+    ("가더라고요", "가다", "-더라고요"), ("갔더라고요", "가다", "-었더라고요"), ("좋던데요", "좋다", "-던데요"),
+    ("알잖아요", "알다", "-잖아요"), ("했잖아요", "하다", "-었잖아요"), ("좋네요", "좋다", "-네요"), ("갔네요", "가다", "-었네요"),
+    ("좋군요", "좋다", "-군요"), ("갔군요", "가다", "-었군요"),
+])
+def test_korean_lookup_takes_off_the_endings_of_b1(word, lemma, gram, monkeypatch):
+    """By the ending rules alone (the form table emptied): the dictionary form, and ``gram`` naming the ending."""
+    monkeypatch.setattr(ko.dictionary(), "frm", {})
+    r = ko.lookup(word, {})
+    assert r["found"] and r["lemma"] == lemma and r["how"] == "ending" and gram in r["gram"] and not r["weak"], r
+
+
+def test_an_older_reading_is_not_displaced_by_a_b1_ending():
+    """자라고 is 자라다 + 고 before it is 자다 + 라고; 그래요 is 그렇다, not 그 + 래요; 비나 is 비 + 나 ("or")."""
+    for word, lemma in [("자라고", "자라다"), ("살게", "살다"), ("그래요", "그렇다"), ("이래요", "이렇다"), ("기대요", "기대다"),
+                        ("달래요", "달래다"), ("만나", "만나다"), ("비나", "비"), ("하나", "하나"), ("누나", "누나"),
+                        ("의사라고", "의사"), ("시대요", "시대"), ("빨래요", "빨래")]:
+        assert ko.lookup(word, {})["lemma"] == lemma, word
+    for word, lemma in [("자라고", "자다"), ("살게", "사다"), ("하나", "하다")]:      # the new reading is offered under "also"
+        assert lemma in [a["lemma"] for a in ko.lookup(word, {})["also"]], word
+    assert ko.lookup("오나", {})["lemma"] == "오다"                 # 비가 오나 봐요: the verb, not 오 "five" + 나 "or"
+
+
+@pytest.mark.parametrize("word,lemma,how,gram", [
+    ("부장님", "부장", "particle", "님: honorific"), ("부장님께서는", "부장", "particle", "님: honorific"),
+    ("사장님이", "사장", "particle", "님: honorific"), ("선생님", "선생님", "exact", ""),     # a headword stays whole
+    ("취직하다", "취직", "ending", "noun + 하다"), ("감동하다", "감동", "ending", "noun + 하다"),
+    ("지연되다", "지연", "ending", "noun + 되다"), ("지연됐어요", "지연", "ending", "noun + 되다"),
+    ("부탁드립니다", "부탁", "ending", "noun + 드리다"), ("부탁드려요", "부탁", "ending", "noun + 드리다"),
+    ("학생이래요", "학생", "particle", "이래요"), ("학생이기", "학생", "particle", "이기"),
+    ("분실물", "분실물", "exact", ""), ("인분에", "인분", "particle", "에:"), ("여쭤볼게요", "여쭤보다", "ending", "-ㄹ게요"),
+])
+def test_korean_titles_noun_verbs_and_our_own_glosses(word, lemma, how, gram):
+    """님 comes off a title; a 하다 / 되다 / 드리다 verb the data lacks is read as its noun; a course word the
+    data has no entry for at all has our own gloss (``dict/ko/core_ko_en.tsv``, src "core")."""
+    r = look(word, "ko")
+    assert r["found"] and r["lemma"] == lemma and r["how"] == how and gram in r["gram"] and not r["weak"], r
+
+
+def test_our_own_korean_glosses_only_fill_gaps():
+    d = ko.dictionary()
+    assert 10 <= len(ko.CORE) <= 100 and not set(ko.CORE) & set(d.lem)          # never a second opinion
+    r = look("분실물", "ko")
+    assert r["senses"][0]["src"] == "core" and "lost property" in r["senses"][0]["text"] and r["lemma_rom"] == "bunsilmul"
+    assert client.get("/api/dict/search", params={"q": "분실물", "lang": "ko"}).json()["results"][0]["w"] == "분실물"
+
+
+def test_a_listed_compound_is_shown_with_the_romanisers_reading():
+    """Wiktionary's romanisation leaves out most added sounds (집안일 jibanil, 지하철역 jihacheoryeok). For a word the
+    romaniser's lists know, the card shows what the course teaches; any other headword keeps the data's."""
+    d = ko.dictionary()
+    for word, rom in [("집안일", "jibannil"), ("지하철역", "jihacheollyeok"), ("알약", "allyak"), ("겉옷", "geodot")]:
+        assert d.rom[word] != rom and look(word, "ko")["lemma_rom"] == rom == ko.romanise(word), word
+    assert look("학교", "ko")["lemma_rom"] == d.rom["학교"] == "hakgyo"
+
+
 def test_korean_grammar_note_and_romanisation():
     r = look("먹었어요", "ko")
     assert r["path"] == ["먹었어요", "먹다"] and r["gram"].startswith("past polite")
@@ -139,6 +212,86 @@ def test_romanisation_matches_the_course():
     assert len(pairs) > 300 and not bad, bad[:5]
     for w, r in [("국립", "gungnip"), ("신라", "silla"), ("같이", "gachi"), ("좋다", "jota"), ("싫어해요", "sireohaeyo")]:
         assert ko.romanise(w) == r
+
+
+@pytest.mark.parametrize("rule,cases", [
+    ("ㄷ + the suffix 히 is said 치 (표준 발음법 17), so 혀 = 히 + 어 is 쳐; 맏형 is 맏 + 형, not that suffix",
+     {"닫히다": "dachida", "닫혀요": "dachyeoyo", "닫혔어요": "dachyeosseoyo", "닫힌": "dachin", "닫힙니다": "dachimnida",
+      "묻히다": "muchida", "굳히다": "guchida", "갇히다": "gachida", "맏형": "matyeong", "못해요": "motaeyo"}),
+    ("ㄷ, ㅌ before 이 are j, ch, and before 여 = 이 + 어 too; before any other vowel they move over unchanged",
+     {"같이": "gachi", "굳이": "guji", "해돋이": "haedoji", "끝이": "kkeuchi", "붙여요": "buchyeoyo", "같아요": "gatayo",
+      "닫아요": "dadayo", "믿어요": "mideoyo"}),
+    ("a stem's ㄺ is said ㄹ before ㄱ (표준 발음법 11), ㄱ before any other consonant, and both letters before a vowel",
+     {"밝고": "balgo", "읽고": "ilgo", "맑게": "malge", "읽기": "ilgi", "읽거나": "ilgeona", "읽겠어요": "ilgesseoyo",
+      "늙고": "neulgo", "굵기": "gulgi", "읽다": "ikda", "읽지": "ikji", "읽는": "ingneun", "밝네요": "bangneyo",
+      "읽어요": "ilgeoyo", "밝아요": "balgayo"}),
+    ("a noun in ㄺ keeps ㄱ before ㄱ: the romaniser knows a stem by its last syllable (읽 밝 맑 …), a noun by another",
+     {"닭": "dak", "흙과": "heukgwa", "닭고기": "dakgogi", "닭과": "dakgwa", "닭이": "dalgi", "흙이": "heulgi", "닭하고": "dakago"}),
+    ("a stem's double final before ㅎ keeps its first letter and the second joins the ㅎ (표준 발음법 12)",
+     {"읽히다": "ilkida", "앉히다": "anchida", "넓히다": "neolpida", "밝히다": "balkida", "밟히다": "balpida",
+      "밝혀요": "balkyeoyo", "얹히다": "eonchida", "얽히다": "eolkida", "여덟하고": "yeodeolhago"}),
+    ("밟 is said 밥 before a consonant, the one exception to ㄼ = ㄹ (표준 발음법 10); 넓 is 넙 in 넓적-, 넓죽-, 넓둥-",
+     {"밟다": "bapda", "밟고": "bapgo", "밟지": "bapji", "밟는": "bamneun", "밟아요": "balbayo", "넓다": "neolda",
+      "짧다": "jjalda", "짧게": "jjalge", "여덟": "yeodeol", "넓적다리": "neopjeokdari", "넓어요": "neolbeoyo"}),
+    ("Sino-Korean ㄴ + ㄹ is ll; in the listed words (a one-syllable ending on a free word) it is nn (표준 발음법 20)",
+     {"판단력": "pandannyeok", "생산량": "saengsannyang", "의견란": "uigyeonnan", "등산로": "deungsanno",
+      "입원료": "ibwonnyo", "결단력": "gyeoldannyeok", "판단력이": "pandannyeogi", "신라": "silla", "연락": "yeollak",
+      "편리해요": "pyeollihaeyo", "한라산": "hallasan", "난로": "nallo", "권력": "gwollyeok"}),
+    ("ㄴ-insertion in the listed compounds (표준 발음법 29): the added n then follows the usual rules",
+     {"집안일": "jibannil", "한입": "hannip", "부엌일": "bueongnil", "늦여름": "neunnyeoreum", "영업용": "yeongeomnyong",
+      "식용유": "sigyongnyu", "색연필": "saengnyeonpil", "꽃잎": "kkonnip", "나뭇잎": "namunnip", "알약": "allyak",
+      "서울역": "seoullyeok", "담요": "damnyo", "십육": "simnyuk", "이십육": "isimnyuk", "집안일을": "jibannireul",
+      "일일이": "illiri", "신혼여행": "sinhonnyeohaeng", "옛날이야기": "yennalliyagi"}),
+    ("... and not in a word that only looks like one: the copula 일 / 입니다 and the polite 요 after another noun",
+     {"마지막일": "majimagil", "제한입니다": "jehanimnida", "한입니다": "hanimnida", "농담요": "nongdamyo",
+      "큰일": "keunil", "생일": "saengil", "금요일": "geumyoil", "할인": "harin", "동영상": "dongyeongsang"}),
+    ("a final before a vowel-initial word inside a compound is first reduced to its end sound (표준 발음법 15): "
+     "always before 없다, otherwise in the listed compounds; 맛있다 and 멋있다 stay as the course writes them",
+     {"맛없다": "madeopda", "맛없어요": "madeopseoyo", "맛없는": "madeomneun", "첫인상": "cheodinsang", "겉옷": "geodot",
+      "끝없이": "kkeudeopsi", "값어치": "gabeochi", "곧이어": "godieo", "맛있다": "masitda", "맛있어요": "masisseoyo",
+      "멋있다": "meositda", "재미없어요": "jaemieopseoyo", "상관없어요": "sanggwaneopseoyo", "소용없다": "soyongeopda",
+      "옷이": "osi", "옷을": "oseul", "꽃이": "kkochi"}),
+])
+def test_romanisation_sound_rules(rule, cases):
+    """Revised Romanization of the standard pronunciation: each rule the romaniser knows beyond liaison, nasal
+    sounds and ㅎ, with the cases that show where it applies and where it must not."""
+    bad = {w: (ko.romanise(w), r) for w, r in cases.items() if ko.romanise(w) != r}
+    assert not bad, (rule, bad)
+
+
+def test_the_listed_words_have_the_shape_their_list_is_about():
+    """A typo in a list would silently do nothing: every entry marks the syllable the rule is about."""
+    iy = set("ㅣㅑㅕㅛㅠㅒㅖ")
+    for word, at in {**ko._N_INSERT, **ko._N_INSERT_START}.items():
+        lead, vowel, _ = ko.jamo(word[at])
+        assert lead == "ㅇ" and vowel in iy and ko.final(word[at - 1]), word       # consonant + i / y
+    for word, at in ko._NN.items():
+        assert ko.jamo(word[at])[0] == "ㄹ" and ko.final(word[at - 1]) == "ㄴ", word
+    for word, at in ko._LINK.items():
+        assert ko.final(word[at]) and ko.jamo(word[at + 1])[0] == "ㅇ", word
+    assert not set(ko._N_INSERT) & set(ko._N_INSERT_START)
+    assert all(ko.final(c) == "ㄺ" for c in ko._LG_STEM) and all(ko.final(c) == "ㄼ" for c in ko._LB_STEM)
+    d = ko.dictionary()                              # every ㄺ / ㄼ stem the dictionary has is in the sets
+    for k in d.keys:
+        if len(k) >= 2 and k.endswith("다") and ko.hangul(k) and ko.final(k[-2]) in ("ㄺ", "ㄼ") and k != "갋다":
+            assert k[-2] in ko._LG_STEM | ko._LB_STEM, k
+
+
+def test_polite_yo_after_a_consonant_is_written_as_it_is_spelled():
+    """거든요 is said [거든뇨] and 정말요 [정말료], with an added n or l. The course does not write that sound
+    (A2 잠깐만요 = jamkkanmanyo): the romaniser must keep to the course, or typed answers stop matching."""
+    for w, r in [("잠깐만요", "jamkkanmanyo"), ("거든요", "geodeunyo"), ("많거든요", "mankeodeunyo"), ("그럼요", "geureomyo"),
+                 ("아직요", "ajigyo"), ("정말요", "jeongmaryo"), ("진짜요", "jinjjayo")]:
+        assert ko.romanise(w) == r, w
+    packs.load_all()
+    assert packs.item_index()["ko2-05-jamkkanmanyo"]["rom"] == "jamkkanmanyo"
+
+
+def test_romanisation_is_word_by_word():
+    """A sound change never crosses a space: 옷 안 is said [오단] and 몇 월 [며둴], and both are written as two
+    words, each as it is said alone (the course: 몇 월 = myeot wol)."""
+    for w, r in [("옷 안", "ot an"), ("몇 월", "myeot wol"), ("못 해요", "mot haeyo"), ("한 일", "han il"), ("할 일", "hal il")]:
+        assert ko.romanise(w) == r, w
 
 
 def test_korean_search_both_ways():
