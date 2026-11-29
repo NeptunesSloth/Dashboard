@@ -12,6 +12,7 @@ specified to build". Three things live here:
   return), the exercise the page gets (``exercise``: what to speak, never the answers), and
 * **grading**, all server-side: ``answer`` (first answers only), ``reveal`` (the transcript; opened before
   every question was answered caps the result at Hard), ``hard`` (what made it hard, and the follow-up),
+  ``gapfill`` (a line with one to three words blanked: hear it, type the words; ``gap_words`` chooses them),
   ``dictation`` (hear a line, type it), ``read`` (the reading version: nothing is scheduled).
 
 One card per conversation: every issued question right, before the transcript was opened, is Good; one
@@ -22,6 +23,7 @@ from __future__ import annotations
 import random
 import re
 import time
+from collections import Counter
 from functools import lru_cache
 
 from . import packs, state
@@ -34,8 +36,11 @@ NEW_PER_DAY = 2                   # new conversations a day (plus any "learn mor
 PER_SESSION = 2                   # conversations one session holds (each takes minutes)
 TFN = ("true", "false", "not said")
 HARD = ("fast", "words", "apart", "thread", "nothing")
+GAPS_MAX = 3                      # "fill the gaps": at most this many words of a line are blanked
+COMMON = 0.2                      # a word heard in this share of a course's conversations is asked for last (de, です, 的)
 _HAN = re.compile(r"[一-鿿々]")
 _PUNCT = re.compile(r"[¿¡?!.,;:\"“”«»()\[\]…。，、？！：；「」『』（）《》·〜～]")
+_EDGES = re.compile(rf"^({_PUNCT.pattern}*)(.*?)({_PUNCT.pattern}*)$", re.S)
 
 
 def _bare(s: str) -> str:
@@ -86,6 +91,23 @@ class Lang:
     def words(self, text: str, names: tuple[str, ...] = ()) -> list[str]:
         return [w for w in _bare(text).split() if w not in names]
 
+    def pieces(self, text: str, names: tuple[str, ...] = ()) -> list[tuple[str, bool]]:
+        """The text cut into pieces that join back to it, each with whether it is a word that can be asked
+        for (blanked in "fill the gaps"): never a name, punctuation or a space. The same cut as ``words``."""
+        out: list[tuple[str, bool]] = []
+        for chunk in re.split(r"(\s+)", str(text)):
+            if not chunk:
+                continue
+            if chunk.isspace():
+                out.append((chunk, False))
+                continue
+            lead, core, tail = _EDGES.match(chunk).groups()
+            out += [(x, ask) for x, ask in ((lead, False), (core, bool(core) and self._askable(core, names)), (tail, False)) if x]
+        return out
+
+    def _askable(self, word: str, names: tuple[str, ...]) -> bool:
+        return word not in names
+
     def keys(self, word: str) -> set[str]:
         return {word.lower()}
 
@@ -132,6 +154,18 @@ class Zh(Lang):
         text = self._strip(text, names)
         return [t["t"] for t in zh.segment(text) if t["k"] and _HAN.search(t["t"])]
 
+    def pieces(self, text, names=()):
+        from .lexicon import zh
+        who = set(names) | {n[:-len(t)] for n in names for t in self.TITLES if n.endswith(t) and len(n) > len(t)}
+        cut = re.compile("(" + "|".join(re.escape(n) for n in sorted(who, key=len, reverse=True)) + ")") if who else None
+        out = []
+        for chunk in (cut.split(str(text)) if cut else [str(text)]):
+            if chunk in who:
+                out.append((chunk, False))
+            elif chunk:
+                out += [(t["t"], bool(t["k"]) and bool(_HAN.search(t["t"]))) for t in zh.segment(chunk)]
+        return out
+
     def keys(self, word):
         return {word}
 
@@ -167,16 +201,20 @@ class Ja(Lang):
     """Japanese: the course writes kana with spaces between words, so a word is a spaced piece; a
     conjugated form counts as its dictionary form (``ja.find``), a number with its counter by the counter."""
     code, needs_rom = "ja", True
+    HONORIFICS = ("さん", "くん", "ちゃん", "せんせい")
 
     def words(self, text, names=()):
         out = []
         for w in _bare(text).split():
-            for h in ("さん", "くん", "ちゃん", "せんせい"):
+            for h in self.HONORIFICS:
                 if w.endswith(h) and w[:-len(h)] in names:
                     w = h
             if w not in names:
                 out.append(w)
         return out
+
+    def _askable(self, word, names):
+        return word not in names and not any(word.endswith(h) and word[:-len(h)] in names for h in self.HONORIFICS)
 
     @lru_cache(maxsize=None)                                    # noqa: B019
     def keys(self, word):
@@ -216,6 +254,9 @@ class Ko(Lang):
                 continue
             out.append(w)
         return out
+
+    def _askable(self, word, names):
+        return not any(word.startswith(n) for n in names)
 
     @lru_cache(maxsize=None)                                    # noqa: B019
     def keys(self, word):
@@ -283,6 +324,19 @@ class Romance(Lang):
             start = False
             if not name:
                 out.append(t["k"])
+        return out
+
+    def pieces(self, text, names=()):
+        skip = {t["k"] for n in names for t in self._mod.segment(str(n)) if t["k"]}
+        out, start = [], True
+        for t in self._mod.segment(str(text)):
+            if not t["k"]:
+                start = start or any(c in self._STARTS for c in t["t"])
+                out.append((t["t"], False))
+                continue
+            name = t["k"] in skip or (not start and t["t"][:1].isupper())
+            start = False
+            out.append((t["t"], not name and not t["t"].endswith(("'", "’"))))      # never the l' of l'addition alone
         return out
 
     @lru_cache(maxsize=None)                                    # noqa: B019
@@ -743,8 +797,9 @@ def read(sid: str, item_id: str) -> dict:
 
 
 def hard(sid: str, item_id: str, what: str) -> dict:
-    """"What made it hard?" One tap chooses the follow-up: a short dictation of the lines tied to the
-    wrong answers, a replay with pauses, the words to look up, or a slower voice next time."""
+    """"What made it hard?" One tap chooses the follow-up: for "couldn't pick the words apart" the lines
+    tied to the wrong answers, first with a few words blanked (``gaps``), then one whole (``dictation``);
+    a replay with pauses; the words to look up; or a slower voice next time."""
     if what not in HARD:
         return {"ok": False, "error": "unknown answer"}
     with state.LOCK:
@@ -767,10 +822,15 @@ def hard(sid: str, item_id: str, what: str) -> dict:
         out = {"ok": True, "what": what, "follow": {"fast": "slower", "words": "lookup", "apart": "dictation",
                                                      "thread": "pauses", "nothing": "none"}[what]}
         if what == "apart":
-            tied = sorted({i for n, qi in enumerate(L["q"]) if L["a"].get(str(n)) is False for i in it["questions"][qi]["lines"]})
+            wrong = [qi for n, qi in enumerate(L["q"]) if L["a"].get(str(n)) is False]
+            tied = sorted({i for qi in wrong for i in it["questions"][qi]["lines"]})
             pool = tied or list(range(len(it["lines"])))
-            pool = sorted(pool, key=lambda i: len(str(it["lines"][i]["l2"])))[:2]
-            out["dictation"] = [{"line": i, "who": it["lines"][i]["who"]} for i in sorted(pool)]
+            short = sorted(pool, key=lambda i: len(str(it["lines"][i]["l2"])))[:2]
+            out["dictation"] = [{"line": i, "who": it["lines"][i]["who"]} for i in sorted(short)]
+            # the same lines' words first: a line with one to three words blanked (never the words themselves)
+            plans = gap_lines(it, pool, wrong)
+            L["gaps"] = {str(i): idx for i, idx in plans}
+            out["gaps"] = [_gap_view(it, i, idx) for i, idx in plans]
         return out
 
 
@@ -790,6 +850,215 @@ def dictation(sid: str, item_id: str, line: int, given: str) -> dict:
         res = engine.check_typed(given if isinstance(given, str) else "",
                                  [ln["l2"], *([ln["l2_k"]] if ln.get("l2_k") else []), *([ln["rom"]] if ln.get("rom") else [])])
         return {"ok": True, "correct": res["correct"], "flag": res["flag"], **_text_line(ln, l1=True)}
+
+
+# ---------------------------------------------------------------------------
+# fill the gaps: a line with one to three of its words blanked, the line played, the words typed
+# ---------------------------------------------------------------------------
+def _lang_of(it: dict) -> str:
+    return stem(packs.get(it["pack"]) or {})
+
+
+@lru_cache(maxsize=None)
+def _common(pack_id: str, lang: str, _token: int) -> frozenset:
+    """The words heard in at least ``COMMON`` of a course's conversations: its function words, in effect
+    (de, です, 的, 저는). They are asked for only when a line has nothing else."""
+    h = LANGS[lang]
+    seen: Counter = Counter()
+    n = 0
+    for u in (packs.get(pack_id) or {}).get("units", []):
+        for it in u["items"]:
+            if it.get("type") == "listening":
+                n += 1
+                who = names(it)
+                seen.update({p.lower() for ln in it["lines"] for p, ask in h.pieces(str(ln["l2"]), who) if ask})
+    return frozenset(w for w, c in seen.items() if c >= max(2, COMMON * n))
+
+
+def gap_words(it: dict, line: int, whys: list[str] | tuple[str, ...] = ()) -> tuple[list[int], bool]:
+    """Which words of a line are blanked: (their indexes in the line's ``pieces``, whether one of them is a
+    word the reasons quote). One word of a line of up to four, two of up to eight, else three. Never a
+    name. Content words before function words; among them the ones a reason in ``whys`` quotes (the
+    words that carry the answer: 'soy de Sevilla', 我是英国人), then the longer. A word said twice in the
+    line is left alone: its twin would give it away."""
+    lang = _lang_of(it)
+    if lang not in LANGS or not 0 <= line < len(it["lines"]):
+        return [], False
+    h = LANGS[lang]
+    who = names(it)
+    ps = h.pieces(str(it["lines"][line]["l2"]), who)
+    words = [i for i, (_p, ask) in enumerate(ps) if ask]
+    if not words:
+        return [], False
+    key = {i: ps[i][0].lower() for i in words}
+    count = Counter(key.values())
+    once = [i for i in words if count[key[i]] == 1] or words
+    common = _common(it["pack"], lang, id(packs.load_all()))
+    pool = [i for i in once if key[i] not in common] or once
+    quoted = {p.lower() for why in whys for p, ask in h.pieces(str(why), who) if ask}
+    n = min(GAPS_MAX, 1 if len(words) <= 4 else 2 if len(words) <= 8 else 3, len(pool))
+    picked = sorted(pool, key=lambda i: (key[i] not in quoted, -len(key[i]), i))[:n]
+    return sorted(picked), any(key[i] in quoted for i in picked)
+
+
+def gap_lines(it: dict, pool: list[int], wrong: list[int]) -> list[tuple[int, list[int]]]:
+    """Up to two lines of ``pool`` to fill the gaps of, in the order they are said: [(line, blanked pieces)].
+    The lines whose blanked words carry an answer the learner got wrong come first (``wrong``: indexes of
+    those questions; with none, every question's reason counts), then the shorter."""
+    asked = wrong or list(range(len(it["questions"])))
+    plans = []
+    for i in pool:
+        idx, carried = gap_words(it, i, [it["questions"][qi]["why"] for qi in asked if i in it["questions"][qi]["lines"]])
+        if idx:
+            plans.append((not carried, len(str(it["lines"][i]["l2"])), i, idx))
+    return [(i, idx) for _c, _n, i, idx in sorted(sorted(plans)[:2], key=lambda p: p[2])]
+
+
+def _chunks(ps: list[tuple[str, bool]], idx: list[int]) -> list[str]:
+    """The text around the blanked pieces: one more chunk than there are gaps."""
+    out = [""]
+    for i, (p, _ask) in enumerate(ps):
+        if i in idx:
+            out.append("")
+        else:
+            out[-1] += p
+    return out
+
+
+def _kanji_pieces(ln: dict, ps: list[tuple[str, bool]]) -> list[tuple[str, bool]] | None:
+    """The line's kanji spelling cut like its kana, when the two line up piece for piece (else None)."""
+    if not ln.get("l2_k"):
+        return None
+    pk = Lang().pieces(str(ln["l2_k"]))
+    same = len(pk) == len(ps) and all(bool(_bare(a[0])) == bool(_bare(b[0])) for a, b in zip(pk, ps))
+    return pk if same else None
+
+
+def _gap_view(it: dict, line: int, idx: list[int]) -> dict:
+    """What the page gets for one line: who says it and the text around the gaps. Never the blanked words,
+    nor anything that spells them (the romanisation, the English)."""
+    ln = it["lines"][line]
+    lang = _lang_of(it)
+    ps = LANGS[lang].pieces(str(ln["l2"]), names(it))
+    out = {"line": line, "who": ln["who"], "name": ln.get("name", ""), "n": len(idx), "text": _chunks(ps, idx),
+           "roman": bool(LANGS[lang].needs_rom)}
+    pk = _kanji_pieces(ln, ps)
+    if pk:
+        out["text_k"] = _chunks(pk, idx)
+    return out
+
+
+def _zh_roms(rom: str, ps: list[tuple[str, bool]]) -> dict[int, str]:
+    """Mandarin: the pinyin of each piece of a line, cut out of the line's own pinyin. The pieces are walked
+    along the pinyin's letters; each takes the letters of one of its dictionary readings, or of its
+    characters' readings one by one, tones aside (so 不 before a fourth tone, a neutral tone and 这儿 zhèr
+    all fit). What comes out is the line's own spelling, tones included. {} when the two do not fit."""
+    import unicodedata
+
+    from .lexicon import zh
+    marked = [ch for ch in unicodedata.normalize("NFC", str(rom).lower()) if zh._plain(ch)]
+    plain = "".join(zh._plain(ch) for ch in marked)
+    if len(plain) != len(marked):
+        return {}
+    d = zh.dictionary()
+    read = lru_cache(maxsize=None)(lambda w: frozenset(zh._plain(d.pin[i]) for i in d.head.get(w, [])) - {""})
+    dead: set[tuple[int, int]] = set()
+
+    def chars(word: str, k: int, at: int):
+        """Every place the pinyin can have reached after the characters of ``word`` from the k-th on."""
+        if k == len(word):
+            yield at
+            return
+        for r in read(word[k]):
+            if plain.startswith(r, at):
+                yield from chars(word, k + 1, at + len(r))
+
+    def walk(i: int, at: int) -> list[tuple[int, int]] | None:
+        if i == len(ps):
+            return [] if at == len(plain) else None
+        if (i, at) in dead:
+            return None
+        p = ps[i][0]
+        if _HAN.search(p):
+            ends = [at + len(r) for r in read(p) if plain.startswith(r, at)] + list(chars(p, 0, at))
+        else:
+            latin = zh._plain(p)                                    # letters in a Chinese line (KTV) are written as they are
+            ends = [at + len(latin)] if plain.startswith(latin, at) else []
+        for end in dict.fromkeys(ends):
+            rest = walk(i + 1, end)
+            if rest is not None:
+                return [(at, end), *rest]
+        dead.add((i, at))
+        return None
+
+    spans = walk(0, 0)
+    return {i: "".join(marked[a:b]) for i, (a, b) in enumerate(spans or []) if b > a}
+
+
+def _piece_roms(ln: dict, lang: str, ps: list[tuple[str, bool]]) -> dict[int, str]:
+    """The romanisation of each piece of a line, cut from the line's own ``rom`` where the two line up:
+    rōmaji and Revised Romanization word for word, pinyin by ``_zh_roms``. {} when they do not line up."""
+    if not ln.get("rom"):
+        return {}
+    if lang == "zh":
+        return _zh_roms(str(ln["rom"]), ps)
+    cores = [i for i, (p, _ask) in enumerate(ps) if _bare(p)]
+    words = [w for w in _PUNCT.sub(" ", str(ln["rom"])).replace("’", "'").lower().split() if w.strip("'-")]
+    return dict(zip(cores, words)) if len(cores) == len(words) else {}
+
+
+def gap_answers(it: dict, line: int, idx: list[int]) -> list[list[str]]:
+    """For each blanked word, what is accepted: the word as written, its kanji spelling (Japanese), and for
+    Chinese, Japanese and Korean its romanisation (from the line's own; Japanese also kana as written,
+    Korean also the word romanised alone)."""
+    ln = it["lines"][line]
+    lang = _lang_of(it)
+    ps = LANGS[lang].pieces(str(ln["l2"]), names(it))
+    pk = _kanji_pieces(ln, ps)
+    roms = _piece_roms(ln, lang, ps) if LANGS[lang].needs_rom else {}
+    out = []
+    for i in idx:
+        word = ps[i][0]
+        forms = [word] + ([pk[i][0]] if pk and pk[i][0] != word else []) + ([roms[i]] if roms.get(i) else [])
+        if lang == "ja":
+            from .lexicon import ja_rules
+            if all(0x3041 <= ord(ch) <= 0x30FF for ch in word):
+                forms.append(ja_rules.romaji(word, macrons=False))
+        elif lang == "ko":
+            from .lexicon import ko
+            forms.append(ko.romanise(word))
+        out.append(list(dict.fromkeys(f for f in forms if f)))
+    return out
+
+
+def gapfill(sid: str, item_id: str, line: int, given) -> dict:
+    """Fill the gaps of a line: each typed word is graded like any hear-and-type answer (a missing accent
+    is accepted and flagged; Chinese, Japanese and Korean in the script or its romanisation, spacing
+    ignored). Only a line ``hard`` issued gaps for, with one answer per gap. Practice only: it reads the
+    conversation and the session's record and writes nothing."""
+    from . import engine
+    with state.LOCK:
+        st = state.get()
+        _rec_, L, err = _rec(st, sid, item_id)
+        if err:
+            return {"ok": False, "error": err}
+        it = packs.item_index()[item_id]
+        idx = (L.get("gaps") or {}).get(str(line)) if isinstance(line, int) and not isinstance(line, bool) else None
+        if not L["opened"] or not idx:
+            return {"ok": False, "error": "unknown line"}
+        if not isinstance(given, (list, tuple)) or len(given) != len(idx):
+            return {"ok": False, "error": "one answer for each gap"}
+        ln = it["lines"][line]
+        ps = LANGS[_lang_of(it)].pieces(str(ln["l2"]), names(it))
+        pk = _kanji_pieces(ln, ps)
+        gaps = []
+        for i, forms, typed in zip(idx, gap_answers(it, line, idx), given):
+            res = engine.check_typed(typed if isinstance(typed, str) else "", forms)
+            gap = {"correct": res["correct"], "flag": res["flag"], "expected": ps[i][0]}
+            if pk and pk[i][0] != ps[i][0]:
+                gap["expected_k"] = pk[i][0]
+            gaps.append(gap)
+        return {"ok": True, "correct": all(g["correct"] for g in gaps), "gaps": gaps, **_text_line(ln, l1=True)}
 
 
 def public(it: dict, seen: bool) -> dict:

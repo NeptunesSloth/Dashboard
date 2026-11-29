@@ -361,7 +361,7 @@ def session(body: SessionIn):
 class ListenIn(BaseModel):
     session: str
     item: str
-    n: int = -1                              # the question, or the line for a dictation
+    n: int = -1                              # the question, or the line for a dictation / for its gaps
     answer: str | list[str] = ""
     what: str = ""
 
@@ -402,6 +402,13 @@ def listen_hard(body: ListenIn):
 @app.post("/api/listen/dictation", dependencies=API)
 def listen_dictation(body: ListenIn):
     return _listen(listening.dictation(body.session[:32], body.item[:80], body.n, body.answer[:400] if isinstance(body.answer, str) else ""))
+
+
+@app.post("/api/listen/gaps", dependencies=API)
+def listen_gaps(body: ListenIn):
+    """Fill the gaps of a line (practice only: it never makes or moves the card). ``n``: the line, ``answer``: a word per gap."""
+    given = [str(x)[:80] for x in body.answer[:listening.GAPS_MAX + 1]] if isinstance(body.answer, list) else []
+    return _listen(listening.gapfill(body.session[:32], body.item[:80], body.n, given))
 
 
 @app.post("/api/answer", dependencies=API)
