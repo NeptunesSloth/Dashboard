@@ -325,7 +325,7 @@ def _kanji_line(kana: str, kanji: str, taught: set[str]) -> list[str]:
         return [f"l2_k has {len(b)} words, l2 has {len(a)}"]
     if not _HAN.search(kanji):
         out.append("l2_k has no kanji")
-    new = sorted(set(_HAN.findall(kanji)) - taught)
+    new = sorted(set(_HAN.findall(kanji)) - taught - {"々"})
     if new:
         out.append(f"l2_k uses kanji not taught yet: {''.join(new)}")
     reads = _content_checks()._reads_as
@@ -338,43 +338,59 @@ def _kanji_line(kana: str, kanji: str, taught: set[str]) -> list[str]:
 
 
 _KANA_ONLY = re.compile(r"[^ぁ-ゖァ-ヺー]")
+_NUMERIC = re.compile(r"[一二三四五六七八九十百千万]+[時分円人本つ目個枚歳日月年回階]?")
+JA_SAY_NAMES = {"田中": "たなか", "山田": "やまだ", "鈴木": "すずき"}      # family names the dictionary cuts in two
+
+
+def _say_readings(w: str) -> set[str]:
+    """Every way the dictionary reads a word of ``say``: each entry's readings, a conjugated word with its
+    kanji stem read as in the dictionary form and its own kana kept."""
+    from sect_academy.lexicon import ja
+    out = set()
+    for _sc, i, term, why in ja.find(w):
+        k = 0
+        while k < min(len(term), len(w)) and term[k] == w[k]:
+            k += 1
+        while k and not _HAN.search(term[:k][-1]):
+            k -= 1                                                # back to the end of the kanji they share
+        tail = len(term) - k
+        for reading, _common, only in ja._readings(i):
+            if only and term not in only:
+                continue
+            if not why and term == w:
+                out.add(reading)
+            elif tail and reading.endswith(term[k:]):
+                out.add(reading[:len(reading) - tail] + w[k:])
+            elif not tail:
+                out.add(reading + w[k:])
+    return out
 
 
 def _say_reads(say: str, kana: str) -> str:
-    """``say`` (ordinary spelling, for the voice) read back through the dictionary should be the kana line.
-    A voice may still misread it: this only catches a ``say`` that is a different sentence."""
+    """``say`` (ordinary spelling, for the voice) must be readable as the kana line: word by word, one of
+    the dictionary's readings; a number with its counter is taken on trust. This catches a ``say`` that is
+    a different sentence; whether a voice picks the right reading still has to be heard."""
     from sect_academy.lexicon import ja, ja_rules
     want = ja_rules.to_hiragana(_KANA_ONLY.sub("", kana))
-    got = ""
+    for k, v in JA_SAY_NAMES.items():
+        say = say.replace(k, v)
+    pat = []
     for t in ja.segment(say):
         w = t["t"]
         if not t["k"]:
             continue
         if not _HAN.search(w):
-            got += w
-            continue
-        num = ja.number_at(w, 0)
-        found = ja.find(w)
-        got += ja.reading_for(found[0][1], found[0][2]) if found else w
-        if found and found[0][3]:                               # conjugated: the ending is kana already
-            got = got[:-len(ja.reading_for(found[0][1], found[0][2]))] + _conj_reading(w, found[0], ja)
-        del num
-    got = ja_rules.to_hiragana(_KANA_ONLY.sub("", got)) if not _HAN.search(got) else got
-    if got == want:
+            pat.append(re.escape(ja_rules.to_hiragana(_KANA_ONLY.sub("", w))))
+        elif _NUMERIC.fullmatch(w):
+            pat.append("[ぁ-ゖ]{1,14}?")
+        else:
+            alts = {ja_rules.to_hiragana(r) for r in _say_readings(w)}
+            if not alts:
+                return f"say: the dictionary has no reading for {w!r} (check by hand; list the line in SAY_OK when right)"
+            pat.append("(?:" + "|".join(sorted(map(re.escape, alts), key=len, reverse=True)) + ")")
+    if re.fullmatch("".join(pat), want):
         return ""
-    return f"say reads {got!r}, the line is {want!r} (check by hand; list it in SAY_OK when right)"
-
-
-def _conj_reading(surface: str, hit: tuple, ja) -> str:
-    """The reading of a conjugated kanji word: the kanji stem read as in its dictionary form, the kana kept."""
-    _sc, i, term, _why = hit
-    reading = ja.reading_for(i, term)
-    k = 0
-    while k < min(len(term), len(surface)) and term[k] == surface[k] and _HAN.search(term[k]):
-        k += 1
-    tail = len(term) - k                                         # kana after the kanji in the dictionary form
-    stem = reading[:len(reading) - tail] if tail else reading
-    return stem + surface[k:]
+    return f"say {say!r} does not read as the line {want!r} (check by hand; list it in SAY_OK when right)"
 
 
 class Ko(Lang):
@@ -664,6 +680,7 @@ def check_file(path: Path, verbose: bool = False) -> tuple[list[str], list[dict]
             if pred:
                 opts, heard = pred.get("options") or [], pred.get("heard") or []
                 text = "".join(str(ln.get("l2")) for ln in lines).replace(" ", "")
+                spoken = {_bare(w) for ln in lines for w in str(ln.get("l2")).split()}
                 if len(opts) != 6 or len(set(opts)) != 6 or not pred.get("q"):
                     bad.append(f"{iid}: predict needs q and 6 different options")
                 if h and h.needs_rom and len(pred.get("options_rom") or []) != len(opts):
@@ -671,7 +688,8 @@ def check_file(path: Path, verbose: bool = False) -> tuple[list[str], list[dict]
                 if not heard or not set(heard) < set(opts):
                     bad.append(f"{iid}: predict heard is some (not all) of the options")
                 for o in opts:
-                    if (str(o).replace(" ", "") in text) != (o in heard):
+                    said = o in spoken if lang == "ja" else str(o).replace(" ", "") in text
+                    if said != (o in heard):
                         bad.append(f"{iid}: predict option {o} is {'not ' if o in heard else ''}in the conversation")
             if not h:
                 continue
@@ -681,7 +699,7 @@ def check_file(path: Path, verbose: bool = False) -> tuple[list[str], list[dict]
             words = [w for ln in lines for w in h.words(str(ln.get("l2", "")), names)]
             unknown = [w for w in words if not h.known(w, known)]
             cover = 1 - len(unknown) / max(1, len(words))
-            kinds = sorted({min(h.keys(w), key=len) if lang != "zh" else w for w in unknown})
+            kinds = sorted(set(unknown))
             rows.append({"id": iid, "level": level, "words": len(words), "cover": cover, "unknown": kinds, "after": after})
             if cover < FLOOR[level]:
                 bad.append(f"{iid}: coverage {cover:.1%} is under {FLOOR[level]:.0%} at {level}; unknown: {', '.join(kinds)}")
@@ -692,7 +710,7 @@ def check_file(path: Path, verbose: bool = False) -> tuple[list[str], list[dict]
             for p in h.extra(iid, unit, item, known):
                 ln_i = re.search(r"line (\d+)", p)
                 ln = lines[int(ln_i.group(1))] if ln_i else {}
-                if "say reads" in p and (str(ln.get("say")), str(ln.get("l2"))) in SAY_OK:
+                if "say" in p and "SAY_OK" in p and (str(ln.get("say")), str(ln.get("l2"))) in SAY_OK:
                     continue
                 bad.append(p)
             if verbose:

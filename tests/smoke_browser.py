@@ -233,8 +233,8 @@ def main() -> int:
         pg.goto(BASE + "/", wait_until="load", timeout=25000)
         pg.wait_for_selector("[data-act='end-holiday']", timeout=10000)
         pg.click("[data-act='end-holiday']")
+        pg.wait_for_selector("[data-act='end-holiday']", state="detached", timeout=10000)     # the holiday ended
         pg.wait_for_selector(".home .today", timeout=10000)
-        assert not pg.query_selector("[data-act='end-holiday']"), "the holiday did not end"
         # the page's old address still opens it
         pg.goto(BASE + "/trials", wait_until="load", timeout=25000)
         pg.wait_for_selector("[data-trial]", timeout=10000)

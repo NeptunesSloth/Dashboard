@@ -238,7 +238,7 @@ units:
           - {who: A, name: "スミス", l2: "たなかさん、 ひるごはん を たべました か。", rom: "Tanaka-san, hirugohan o tabemashita ka.", say: "田中さん、昼ご飯を食べましたか。", l1: "Mr. Tanaka, have you had lunch?"}
           - {who: B, name: "たなか", l2: "いいえ。 けさ も なに も たべませんでした。", l2_k: "いいえ。 けさ も 何 も たべませんでした。", rom: "Iie. Kesa mo nani mo tabemasendeshita.", say: "いいえ。今朝も何も食べませんでした。", l1: "No. I didn't eat anything this morning either."}
           - {who: A, name: "スミス", l2: "じゃ、 いっしょ に ラーメン を たべません か。", l2_k: "じゃ、 いっしょ 二 ラーメン を たべません か。", rom: "Ja, issho ni raamen o tabemasen ka.", say: "じゃ、一緒にラーメンを食べませんか。", l1: "Then won't you have ramen with me?"}
-          - {who: B, name: "たなか", l2: "いい です ね。 どこ で たべます か。", rom: "Ii desu ne. Doko de tabemasu ka.", say: "いいですね。どこで食べますか。", l1: "That sounds good. Where shall we eat?"}
+          - {who: B, name: "たなか", l2: "いい です ね、 スミスさん。 どこ で たべます か。", rom: "Ii desu ne, Sumisu-san. Doko de tabemasu ka.", say: "いいですね、スミスさん。どこで食べますか。", l1: "That sounds good, Mr. Smith. Where shall we eat?"}
           - {who: A, name: "スミス", l2: "えき の あの みせ は どう です か。", rom: "Eki no ano mise wa dou desu ka.", say: "駅のあの店はどうですか。", l1: "How about that place at the station?"}
           - {who: B, name: "たなか", l2: "ええ、 いきましょう。", rom: "Ee, ikimashou.", say: "ええ、行きましょう。", l1: "Yes, let's go."}
         questions:
@@ -311,7 +311,7 @@ units:
           - {who: A, name: "スミス", l2: "えき の まえ です か。 ぎんこう の となり です か。", rom: "Eki no mae desu ka. Ginkou no tonari desu ka.", say: "駅の前ですか。銀行の隣ですか。", l1: "In front of the station? Is it next to the bank?"}
           - {who: B, name: "たなか", l2: "いいえ、 ぎんこう の となり じゃ ありません。 ホテル の となり です。", rom: "Iie, ginkou no tonari ja arimasen. Hoteru no tonari desu.", say: "いいえ、銀行の隣じゃありません。ホテルの隣です。", l1: "No, not next to the bank. It's next to the hotel."}
           - {who: A, name: "スミス", l2: "わかりました。 みず を かいたい です。", l2_k: "わかりました。 水 を かいたい です。", rom: "Wakarimashita. Mizu o kaitai desu.", say: "分かりました。水を買いたいです。", l1: "I see. I want to buy some water."}
-          - {who: B, name: "たなか", l2: "そう です か。 き を つけて。", rom: "Sou desu ka. Ki o tsukete.", say: "そうですか。気をつけて。", l1: "I see. Take care."}
+          - {who: B, name: "たなか", l2: "そう です か。 スミスさん、 き を つけて。", rom: "Sou desu ka. Sumisu-san, ki o tsukete.", say: "そうですか。スミスさん、気をつけて。", l1: "I see. Take care, Mr. Smith."}
         questions:
           - {stage: gist, kind: choose, q: "What is Smith looking for?", options: ["A bank", "A hotel", "The station", "A convenience store"], answer: "A convenience store", lines: [0], why: "コンビニ は あります か."}
           - {stage: gist, kind: choose, q: "Why?", options: ["To get money", "To buy water", "To meet a friend", "To use the toilet"], answer: "To buy water", lines: [4], why: "みず を かいたい です."}
@@ -349,7 +349,7 @@ units:
           - {who: A, name: "ブラウン", l2: "しずか です か。", rom: "Shizuka desu ka.", say: "静かですか。", l1: "Is it quiet?"}
           - {who: B, name: "たなか", l2: "ええ、 とても しずか です。 でも、 えき は ちかく に ありません。", l2_k: "ええ、 とても しずか です。 でも、 えき は ちかく 二 ありません。", rom: "Ee, totemo shizuka desu. Demo, eki wa chikaku ni arimasen.", say: "ええ、とても静かです。でも、駅は近くにありません。", l1: "Yes, very quiet. But there's no station nearby."}
           - {who: A, name: "ブラウン", l2: "そう です か。 わたし の へや は えき の まえ に あります。 しずか じゃ ありません。", l2_k: "そう です か。 私 の へや は えき の まえ 二 あります。 しずか じゃ ありません。", rom: "Sou desu ka. Watashi no heya wa eki no mae ni arimasu. Shizuka ja arimasen.", say: "そうですか。私の部屋は駅の前にあります。静かじゃありません。", l1: "I see. My room is in front of the station. It isn't quiet."}
-          - {who: B, name: "たなか", l2: "でも、 えき の まえ は いい です ね。", rom: "Demo, eki no mae wa ii desu ne.", say: "でも、駅の前はいいですね。", l1: "But in front of the station is nice."}
+          - {who: B, name: "たなか", l2: "でも、 ブラウンさん、 えき の まえ は いい です ね。", rom: "Demo, Buraun-san, eki no mae wa ii desu ne.", say: "でも、ブラウンさん、駅の前はいいですね。", l1: "But in front of the station is nice, Ms. Brown."}
         questions:
           - {stage: gist, kind: choose, q: "What are they comparing?", options: ["Their jobs", "Two parks", "Where they live", "Two stations"], answer: "Where they live", lines: [0, 4], why: "たなかさん の うち, then わたし の へや."}
           - {stage: gist, kind: choose, q: "What is the difference between the two homes?", options: ["One is new, one is old", "One is quiet, the other is by the station", "One is cheap, one is dear", "One is big, one is small"], answer: "One is quiet, the other is by the station", lines: [3, 4], why: "Tanaka's is とても しずか but far from a station; Brown's is えき の まえ and not quiet."}
@@ -690,7 +690,7 @@ units:
           - {who: A, name: "リー", l2: "すみません、 たんじょうび の ケーキ を さがして います。", l2_k: "住みません、 たんじょうび の ケーキ を さがして います。", rom: "Sumimasen, tanjoubi no keeki o sagashite imasu.", say: "すみません、誕生日のケーキを探しています。", l1: "Excuse me, we're looking for a birthday cake."}
           - {who: C, name: "てんいん", l2: "こちら の ケーキ は いかが です か。 あまり あまくない です よ。", rom: "Kochira no keeki wa ikaga desu ka. Amari amakunai desu yo.", say: "こちらのケーキはいかがですか。あまり甘くないですよ。", l1: "How about this cake? It isn't very sweet."}
           - {who: A, name: "リー", l2: "おいしそう です ね。 すずきさん、 どう おもいます か。", l2_k: "おいしそう です ね。 すずきさん、 どう 思います か。", rom: "Oishisou desu ne. Suzuki-san, dou omoimasu ka.", say: "おいしそうですね。鈴木さん、どう思いますか。", l1: "It looks delicious. What do you think, Mr. Suzuki?"}
-          - {who: B, name: "すずき", l2: "いい です ね。 でも、 ちょっと ちいさい です。 ごにん で たべます よ。", l2_k: "いい です ね。 でも、 ちょっと 小さい です。 ごにん で 食べます よ。", rom: "Ii desu ne. Demo, chotto chiisai desu. Gonin de tabemasu yo.", say: "いいですね。でも、ちょっと小さいです。五人で食べますよ。", l1: "It's nice. But it's a bit small. Five of us are going to eat it."}
+          - {who: B, name: "すずき", l2: "いい です ね。 でも、 ちょっと ちいさい です。 パーティー に ともだち が たくさん きます よ。", l2_k: "いい です ね。 でも、 ちょっと 小さい です。 パーティー 二 友だち が たくさん 着ます よ。", rom: "Ii desu ne. Demo, chotto chiisai desu. Paatii ni tomodachi ga takusan kimasu yo.", say: "いいですね。でも、ちょっと小さいです。パーティーに友達がたくさん来ますよ。", l1: "It's nice. But it's a bit small. A lot of friends are coming to the party."}
           - {who: C, name: "てんいん", l2: "じゃ、 こちら の おおきい の は いかが です か。 さんぜん えん です。", l2_k: "じゃ、 こちら の 大きい の は いかが です か。 三千 円 です。", rom: "Ja, kochira no ookii no wa ikaga desu ka. Sanzen en desu.", say: "じゃ、こちらの大きいのはいかがですか。三千円です。", l1: "Then how about this big one? It's three thousand yen."}
           - {who: A, name: "リー", l2: "じゃ、 それ を ください。", rom: "Ja, sore o kudasai.", say: "じゃ、それをください。", l1: "Then we'll take that one, please."}
           - {who: C, name: "てんいん", l2: "ありがとう ございます。 ケーキ に おなまえ を かきましょう か。", l2_k: "ありがとう ございます。 ケーキ 二 おなまえ を 書きましょう か。", rom: "Arigatou gozaimasu. Keeki ni onamae o kakimashou ka.", say: "ありがとうございます。ケーキにお名前を書きましょうか。", l1: "Thank you. Shall I write a name on the cake?"}
@@ -702,7 +702,7 @@ units:
           - {stage: gist, kind: choose, q: "Why do they hurry at the end?", options: ["The shop is closing", "They are late for the party", "It looks like rain and they have no umbrella", "The cake is heavy"], answer: "It looks like rain and they have no umbrella", lines: [9, 10], why: "あめ が ふりそう です; かさ を もって いません。 いそいで かえりましょう."}
           - {stage: detail, kind: tfn, q: "The first cake is very sweet.", answer: "false", lines: [2], why: "あまり あまくない: not very sweet."}
           - {stage: detail, kind: choose, q: "What is wrong with the first cake?", options: ["Too sweet", "Too dear", "Too small"], answer: "Too small", lines: [4], why: "ちょっと ちいさい です."}
-          - {stage: detail, kind: choose, q: "How many people will eat it?", options: ["Three", "Five", "Two"], answer: "Five", lines: [4], why: "ごにん で たべます."}
+          - {stage: detail, kind: choose, q: "Why do they need a bigger cake?", options: ["It is a present", "Many friends are coming to the party", "The big one is cheaper"], answer: "Many friends are coming to the party", lines: [4], why: "パーティー に ともだち が たくさん きます."}
           - {stage: detail, kind: choose, q: "How much is the cake they buy?", options: ["2,000 yen", "5,000 yen", "3,000 yen"], answer: "3,000 yen", lines: [5, 6], why: "さんぜん えん, and それ を ください."}
           - {stage: detail, kind: tfn, q: "They have a name written on the cake.", answer: "false", lines: [7, 8], why: "いいえ、 けっこう です turns the offer down."}
           - {stage: detail, kind: tfn, q: "The birthday is today.", answer: "not said", lines: [1], why: "They say it is a birthday cake, not when the birthday is."}
