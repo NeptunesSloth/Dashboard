@@ -1390,6 +1390,8 @@ def _miss(st: dict, iid: str, given, now: float) -> None:
     if len(m) > 2000:
         for old in sorted(m, key=lambda k: m[k]["ts"])[:len(m) - 2000]:
             m.pop(old, None)
+    from . import games                      # the minigames keep their own log of misses (games.py); nothing else reads it
+    games.note_miss(st, iid, given, now)
 
 
 def _unmiss(st: dict, iid: str) -> None:

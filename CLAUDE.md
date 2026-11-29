@@ -293,3 +293,17 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   data covers all kana and every CJK character in the ja/zh course files;
   after adding characters run `python scripts/build_strokes.py` (the coverage
   test names what is missing). Korean needs no file: `hangul.py` is ours.
+- **Minigames** (`games.py`, `static/games.js`, the Play page at `/play`; spec in
+  docs/research/notes/learning_minigames.md): Rematch (today's misses, typed), Near misses
+  (choices built from the learner's own wrong answers), Subnet and Port runs (generated,
+  timed against a personal best), Quick recall (time trial on items with stability >=
+  `QUICK_MIN_S`), Flash and type (a known sentence shown, hidden, typed). **A game never
+  touches the schedule**: it reads the cards and writes only `state["games"]`
+  (`tests/test_games.py` holds every other part of the state byte-identical across a round),
+  pays nothing, and never shows a new item or one due today and not yet reviewed
+  (`games._eligible`). Grading is `engine.check` / `check_typed` / `drills.grade`; rounds
+  live in memory (`games._open`). The only hooks outside those files: `engine._miss` calls
+  `games.note_miss` (the miss log and the confusion pairs), `state.sanitize` calls
+  `games.sanitize`, `app.py` includes `games.pages` and `games.api`, and `academy.js` adds
+  the route, the nav entry and the icon in one block. Every clock has an off switch; a
+  quarter of the weak and secure pools is held back each day (`games._held`).

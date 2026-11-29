@@ -462,6 +462,13 @@ def drill_answer(body: DrillIn):
     return res
 
 
+# minigames (games.py): the Play page and its script, then its API behind the same token guard
+from . import games  # noqa: E402
+
+app.include_router(games.pages)
+app.include_router(games.api, dependencies=API)
+
+
 @app.get("/api/stats", dependencies=API)
 def stats(days: int = Query(default=60, ge=7, le=365)):
     return engine.stats(days)

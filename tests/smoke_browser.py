@@ -180,6 +180,18 @@ def main() -> int:
                 pg.click("#d-check")
                 pg.wait_for_selector(".verdict", timeout=5000)
 
+        # 4b) Play: the five games are listed; a port run (always there) starts, grades a typed answer and stops
+        pg.goto(BASE + "/play", wait_until="load", timeout=25000)
+        pg.wait_for_selector(".play .game", timeout=10000)
+        assert len(pg.query_selector_all(".play .game")) == 5, "the Play page does not list five games"
+        pg.click("[data-start='ports']")
+        pg.wait_for_selector("#g-in", timeout=10000)
+        pg.fill("#g-in", "22")
+        pg.click("#g-check")
+        pg.wait_for_selector(".verdict", timeout=5000)
+        pg.click("#g-exit")
+        pg.wait_for_selector(".play .game", timeout=10000)
+
         # 5) Read: a dictionary lookup, then a PDF (through the vendored pdf.js and its worker) and an EPUB
         #    imported, opened and a word tapped — all of it with the outside world blocked.
         pg.goto(BASE + "/read?tab=dict", wait_until="load", timeout=25000)
