@@ -305,6 +305,24 @@ docs/           ACADEMY_CONTENT.md, the design spec, research
   when every unit of the stage was passed (`PLACEMENT_MAX_QUESTIONS` per stage,
   `PLACEMENT_TRACK_MAX` overall), saved under the track id. The UI deals in
   `OV.tracks` (library card with a level strip, "French · A2" in today/progress).
+- **How a language is taught** (`tests/test_learner.py` pins each): a new item is met, chosen, then comes
+  back once later in the same session one form up (`engine._echo_mode`: typed, built from tiles for a
+  sentence, tapped for a pin; `echo: True`, at most `ECHO_MAX`). That second answer is practice: the server
+  already treats a session's second answer for an item as a retry, so nothing is scheduled or paid, and the
+  page drops it after a first-answer miss. Wrong options (`_distractors`) come from what the learner has met
+  (`_met`, plus the items introduced in the same session; like with like via `_pos` / `glyph_class`), then the
+  unit, then the course; a character only meets characters already introduced or in its unit, never another
+  accepted answer or a same-meaning item. A character of a script unit (`script_unit`: mostly glyphs) costs
+  half a place of the day's allowance: allowances are counted in halves (`_cost`, `_fit`, day record
+  `half_by_course`), views carry `new_chars`, and the page says "15 new characters". A card skipped by
+  placement (`placed`) is asked typed on its first return, then the flag is dropped. Conversations add-on:
+  `talk_after` maps each talk unit to the course unit it follows (a unit's own `after` if a pack carries one,
+  else the first course unit by which `TALK_COVER` of its running words have been taught), `talk_hold` keeps
+  the next unit back until that course unit is introduced, `talk_open` ("Start anyway", `POST /api/talk-open`)
+  overrides. Build tiles carry `bank_rom` (`tile_roms`: pinyin cut one syllable per character, rōmaji, RR).
+  Japanese items may carry `l2_k` / `ex_k` (kanji spellings): shown as the main line with the kana under it
+  (`yomi` in `academy.js`), accepted as a typed answer, never required. Number drills take `range`
+  (100 / 1000 / any; default `drills.reached_range`).
 - One process only: state is held in memory.
 - **Handwriting** (`glyph_write`): a glyph item that is known (FSRS stability >=
   `hand.WRITE_MIN_S`, every other review, setting `handwriting` on) is asked

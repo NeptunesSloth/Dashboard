@@ -1200,7 +1200,7 @@ async function drillSetup(kind) {
     <section class="panel"><h2>${what === 'conj' ? 'Tenses and forms' : 'Questions'}</h2><div class="optset" id="d-pick">${list.map((t) => `<label><input type="checkbox" value="${esc(t.id)}" ${on.has(t.id) ? 'checked' : ''}><span lang="${esc(o.lang)}">${esc(t.name)}</span>${t.en && t.en !== t.name ? `<span class="dim small">${esc(t.en)}</span>` : ''}</label>`).join('')}</div>
     ${sets.length > 1 ? `<h3>Verbs</h3><div class="optset" id="d-set">${sets.map((x) => `<label><input type="radio" name="d-set" value="${esc(x.id)}" ${x.id === vset ? 'checked' : ''}><span>${esc(x.name)}</span></label>`).join('')}</div>` : ''}
     ${ranges.length ? `<h3>Number size</h3><div class="optset" id="d-range">${ranges.map((x) => `<label><input type="radio" name="d-range" value="${esc(x.id)}" ${x.id === range ? 'checked' : ''}><span>${esc(x.name)}</span>${x.id === part.range ? '<span class="dim small">where your course has reached</span>' : ''}</label>`).join('')}</div>
-      <p class="dim small" style="margin:6px 0 0">For the plain number questions. Times, dates, prices and counters keep their everyday sizes.</p>` : ''}
+      <p class="dim small" style="margin:6px 0 12px">For the plain number questions. Times, dates, prices and counters keep their everyday sizes.</p>` : ''}
     <h3>Questions in a run</h3><div class="optset" id="d-size">${[10, 20, 30].map((n) => `<label><input type="radio" name="d-size" value="${n}" ${n === size ? 'checked' : ''}><span class="num">${n}</span></label>`).join('')}</div>
     <div class="row" style="margin-top:16px"><a class="btn" href="/trials" data-link>Back</a><button class="btn primary grow" id="d-go">Start</button></div></section>`;
   $('#d-go').onclick = () => {
