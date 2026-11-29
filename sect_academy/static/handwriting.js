@@ -1,4 +1,4 @@
-// Sect Academy — handwriting: write a glyph stroke by stroke on a square pad.
+// Handwriting: write a glyph stroke by stroke on a square pad.
 // The learner draws with a mouse, finger or pen (pointer events). Each stroke is checked as
 // it lands, with the same matcher the server uses (hand.py), only to give hints: a stroke
 // that misses shakes red, after two misses the expected stroke flashes, after three it stays
@@ -117,7 +117,7 @@ function markSeen(id) {
   try { const s = seen(); s.add(id); localStorage.setItem(SEEN_KEY, JSON.stringify([...s].slice(-2000))); } catch (_) { /* private window: the outline just shows again */ }
 }
 
-/** A glyph_write exercise. ctx: {view, shell, guide, sayBtn, bindSay, speak, submit(body) -> Promise<res>}. */
+/** A glyph_write exercise. ctx: {view, shell, sayBtn, bindSay, speak, submit(body) -> Promise<res>}. */
 export function writeExercise(ex, ctx) {
   const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const chars = (ex.chars || []).filter((c) => Array.isArray(c.m) && c.m.length);

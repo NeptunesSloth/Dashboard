@@ -1,4 +1,4 @@
-// Sect Academy — speech. The ONE place the app touches speechSynthesis.
+// Speech. The ONE place the app touches speechSynthesis.
 // Offline is a hard rule, and a voice that is not on the device (localService false: the browser sends the
 // text to a speech service) would break it without any request the page itself makes. So only voices with
 // `localService === true` are ever listed, chosen or spoken with. A language with no such voice is not

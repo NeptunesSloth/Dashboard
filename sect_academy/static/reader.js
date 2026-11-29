@@ -1,4 +1,4 @@
-// Sect Academy — Read: a book shelf, a paginated reader with tap-to-translate, offline dictionaries and "My words".
+// Read: a book shelf, a paginated reader with tap-to-translate, offline dictionaries and "My words".
 // Books are turned into plain text here in the browser (EPUB unzipped by hand, PDF through the vendored
 // pdf.js, loaded from this origin only when a PDF is imported), then kept by the server so every device
 // sees the same shelf. Lookups and saved words go to the server's offline dictionary.
@@ -467,7 +467,7 @@ function creditHtml(b) {
   const { esc, num } = C;
   if (!b.readonly) return '';
   let host = ''; try { host = new URL(String(b.source)).hostname; } catch (_) { /* no source */ }
-  return `<p class="dim small st-credit">${esc(b.author)} (died ${num(b.died)}) · ${b.first_published_in ? esc(b.first_published_in) : `first published ${num(b.published)}`} · public domain${host ? ` · text from ${esc(host)}` : ''}${b.kind === 'poem' ? ' · English lines by Sect Academy' : ''}</p>`;
+  return `<p class="dim small st-credit">${esc(b.author)} (died ${num(b.died)}) · ${b.first_published_in ? esc(b.first_published_in) : `first published ${num(b.published)}`} · public domain${host ? ` · text from ${esc(host)}` : ''}${b.kind === 'poem' ? ' · English lines written for this app' : ''}</p>`;
 }
 /** A poem's lines: the original (tappable), then its reading and an English line, each shown or hidden by a toggle. */
 function poemHtml(toks, lines) {
@@ -537,8 +537,8 @@ async function renderBooks() {
   if (Array.isArray(r.lookup)) LOOKUP = r.lookup.map(String);
   const langs = r.langs || {};
   C.view.innerHTML = `${tabs('books')}
-    <section class="panel shelf-hero" style="background-image:linear-gradient(90deg,#120d0af2 0%,#120d0ad9 55%,#120d0a80 100%),url(/art/bg_library.webp)"><h2>Add a book</h2>
-      <p class="dim small">EPUB, PDF, plain text, Markdown or HTML. The text is taken out here on this device and kept by your Sect Academy server, so your phone and your computer share one shelf. Scanned PDFs (pictures of pages) have no text to read.</p>
+    <section class="panel"><h2>Add a book</h2>
+      <p class="dim small">EPUB, PDF, plain text, Markdown or HTML. The text is taken out here on this device and kept by this app's server, so your phone and your computer share one shelf. Scanned PDFs (pictures of pages) have no text to read.</p>
       <div class="row imp"><label class="field grow" style="margin:0"><span>Language of the book</span>
         <select class="in" id="rb-lang">${Object.entries(langs).map(([k, v]) => `<option value="${esc(k)}" ${k === 'es' ? 'selected' : ''}>${esc(v)}${hasLookup(k) || k === 'other' ? '' : ' (lookup coming)'}</option>`).join('')}</select></label>
       <label class="btn primary">Choose a file<input type="file" id="rb-file" accept=".epub,.pdf,.txt,.md,.html,.htm,application/epub+zip,application/pdf,text/plain" hidden></label></div>
@@ -694,7 +694,7 @@ async function renderWords() {
   const n = r.words.length, name = LANG_NAME[wordsLang] || wordsLang, canHear = !!voiceFor(wordsLang);
   C.view.innerHTML = `${tabs('words')}
     <section class="panel"><div class="row"><div class="grow" style="flex:1 1 260px"><div class="row"><h2>My words (${esc(name)})</h2>${langPicker('w-lang', wordsLang)}</div>
-      <p class="dim small" style="margin:2px 0 0">${num(n)} saved. They are a course of their own: reviewed on the same schedule as everything else${(C.ov() || {}).settings && C.ov().settings.sect_enabled === false ? '' : ', and every answer pays qi and insight like any other study'}. A new word is met by choosing its meaning; once it holds, you type it from the English, or into the sentence you found it in.</p></div>
+      <p class="dim small" style="margin:2px 0 0">${num(n)} saved. They are a course of their own: reviewed on the same schedule as everything else. A new word is met by choosing its meaning; once it holds, you type it from the English, or into the sentence you found it in.</p></div>
       ${n ? (r.enrolled ? `<a class="btn primary" href="/study?course=${encodeURIComponent(r.course)}" data-link>Study my words</a>`
     : '<button class="btn primary" id="mw-enrol">Add to my studies</button>') : ''}</div></section>
     <section class="panel">${n ? `<ul class="list">${r.words.map((w) => `<li class="row"><div class="grow"><b lang="${esc(wordsLang)}">${esc(w.word)}</b>${w.rom ? ` <i class="dim">${esc(w.rom)}</i>` : ''}

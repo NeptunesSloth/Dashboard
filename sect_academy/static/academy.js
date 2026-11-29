@@ -401,7 +401,7 @@ async function runPlacement(course, done) {
     const draw = () => {
       const q = qs[cur];
       view.innerHTML = `<div class="session"><div class="top"><button aria-label="Stop the test" id="pl-exit">✕</button>
-          <div class="bar azure"><i style="width:${Math.round(100 * num(b.unit) / Math.max(num(b.units), 1))}%"></i></div><span class="dim small num">unit ${num(b.unit) + 1}/${num(b.units)}</span></div>
+          <div class="bar"><i style="width:${Math.round(100 * num(b.unit) / Math.max(num(b.units), 1))}%"></i></div><span class="dim small num">unit ${num(b.unit) + 1}/${num(b.units)}</span></div>
         <div class="ex"><p class="ask">${b.level ? `${esc(b.level)} · ` : ''}${esc(b.unit_title)}: ${esc(q.ask || '')}</p>
           ${questionHtml(q, answers[cur], 'pl')}
           <div class="foot"><div class="row"><button class="btn grow" id="pl-idk">I don't know</button><button class="btn primary big grow" id="pl-next">Next</button></div></div></div></div>`;
@@ -708,7 +708,7 @@ function runSession(s) {
       const t = build ? tiles(ln.bank, ln.bank_rom) : null;
       const accents = ACCENTS[(ex.lang || '').slice(0, 2)] || [];
       shell(`<p class="ask">${esc(ex.title)}${ex.retry ? ' <span class="tag">once more</span>' : ''}</p>
-        <p class="dim small" style="margin:-6px 0 10px">${esc(ex.scene)}</p>
+        <p class="dim small scene">${esc(ex.scene)}</p>
         <div class="chat">${log.join('')}<div class="say me cue"><div class="l1">Say: ${esc(ln.l1)}</div></div></div>
         ${build ? t.html : `<div class="typed"><input type="text" id="s-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${esc(ex.lang)}" aria-label="Your reply" enterkeyhint="done">
           ${accents.length ? `<div class="accents">${accents.map((a) => `<button type="button" data-acc="${a}" tabindex="-1">${a}</button>`).join('')}</div>` : ''}</div>`}
@@ -824,7 +824,7 @@ function runSession(s) {
     const lang = ex.lang; const typed = TYPED.has(ex.mode);
     const long = (ex.prompt || '').length > 90;
     let top;
-    if (ex.mode === 'listen') top = `<div style="text-align:center">${sayBtn(ex.say, lang, 'huge')}<p class="dim small">Tap to hear it again. <button class="btn quiet" id="s-mute" style="min-height:32px;padding:0 8px">I can't listen now</button></p></div>`;
+    if (ex.mode === 'listen') top = `<div class="listen">${sayBtn(ex.say, lang, 'huge')}<p class="dim small">Press to hear it again. <button class="linkish" id="s-mute">I can't listen now</button></p></div>`;
     else top = `${ex.picture ? figure(ex.picture, ex.pins, { buttons: false }) : ''}<div class="prompt ${long ? 'long' : ''} ${ex.big ? 'big' : ''}" lang="${esc(lang)}">${esc(ex.prompt_k || ex.prompt)} ${ex.say ? sayBtn(ex.say, lang) : ''}</div>${yomi(ex.prompt_k, ex.prompt)}${ex.rom ? `<div class="rom">${esc(ex.rom)}</div>` : ''}${ex.sub ? `<div class="sub">${esc(ex.sub)}${yomi(ex.sub_kana, ex.sub_kana)}</div>` : ''}`;
     const tile = TILES.has(ex.mode) ? tiles(ex.bank, ex.bank_rom) : null;
     const accents = typed && !tile ? (ACCENTS[(lang || '').slice(0, 2)] || []) : [];
@@ -922,8 +922,7 @@ function renderLibrary(params) {
   const tracks = OV.tracks || [];
   const myTracks = tracks.filter((t) => t.enrolled), restTracks = tracks.filter((t) => !t.enrolled);
   const few = myTracks.length + mine.length <= 2;
-  const HUE = { tongues_west: ['#5bb6ff', 'Fr'], tongues_south: ['#ff8a5c', 'Es'], ward_hall: ['#2fd39a', 'Sec'] };
-  const LANG_HUE = { fr: ['#5bb6ff', 'Fr'], es: ['#ff8a5c', 'Es'], zh: ['#f2b84b', '中'], ja: ['#ec8fae', '日'], ko: ['#7fd1c7', '한'] };
+  const LANG_MARK = { fr: 'Fr', es: 'Es', zh: '中', ja: '日', ko: '한' };      // a language's mark, in its own script
   const byId = (id) => OV.courses.find((c) => c.id === id);
   // A course's units as a path. ``later``: a level not reached yet, so its units show as locked.
   const units = (c, enrolled, open, label, later = false) => {
@@ -937,47 +936,47 @@ function renderLibrary(params) {
         <span class="node">${state === 'done' ? ICON.check : state === 'locked' ? ICON.lock : i + 1}</span>
         <span><b>${esc(u.title)}</b><span class="dim small">${esc(u.goal)}</span>
         ${u.after ? `<span class="small after ${held ? 'held' : ''}">${held ? 'Opens after' : 'Best after'} ${afterLabel(u.after)}</span>` : ''}
-        ${enrolled && u.seen > 0 && !u.done ? `<span class="bar thin jade" style="display:block"><i style="width:${Math.round(100 * u.seen / Math.max(u.items, 1))}%"></i></span>` : ''}</span></button>`;
+        ${enrolled && u.seen > 0 && !u.done ? `<span class="bar thin"><i style="width:${Math.round(100 * u.seen / Math.max(u.items, 1))}%"></i></span>` : ''}</span></button>`;
     }).join('')}${(c.soon || []).map((u) => `<div class="step locked soon"><span class="node">${ICON.lock}</span>
-        <span><b>${esc(u.title)}</b><span class="dim small">Picture coming soon: this lesson opens once its painting is in.</span></span></div>`).join('')}</div></details>`;
+        <span><b>${esc(u.title)}</b><span class="dim small">Picture coming soon: this lesson opens once its picture is ready.</span></span></div>`).join('')}</div></details>`;
   };
   const card = (c) => {
-    const [hue, mark] = HUE[c.hall] || ['#a78bfa', '·'];
+    const mark = c.kind === 'cert' ? String((c.exam && c.exam.code) || c.title).slice(0, 3) : String(c.title).slice(0, 2);
     return `<section class="panel course">
-    <header><span class="crest" style="background:${hue};color:#10233f" aria-hidden="true">${c.hall === 'ward_hall' ? esc((c.exam && c.exam.code || 'Sec').slice(0, 3)) : mark}</span>
-      <div class="grow"><h2>${esc(c.title)}</h2><p class="dim small" style="margin:2px 0 0">${esc(c.blurb)}</p></div>
-      ${c.enrolled ? `<span class="tag jade">Enrolled</span>` : !c.units.length && (c.soon || []).length ? '<span class="tag gold">Pictures coming soon</span>' : `<button class="btn primary" data-enroll="${esc(c.id)}">Begin this course</button>`}</header>
-    ${c.enrolled ? `<div class="row small"><span class="grow dim">${num(c.seen)} of ${num(c.total)} learned · ${num(c.mastered)} mastered · memory ${num(c.strength)}%</span></div>
-      <div class="bar jade" style="margin:6px 0 12px"><i style="width:${Math.round(100 * c.seen / Math.max(c.total, 1))}%"></i></div>
-      <div class="row"><a class="btn primary" href="/study?course=${encodeURIComponent(c.id)}" data-link>Study this art <span class="num">${num(c.due + c.new_left)}</span></a>
+    <header><span class="crest" aria-hidden="true">${esc(mark)}</span>
+      <div class="grow"><h2>${esc(c.title)}</h2><p class="dim small">${esc(c.blurb)}</p></div>
+      ${c.enrolled ? '<span class="tag on">Studying</span>' : !c.units.length && (c.soon || []).length ? '<span class="tag">Pictures coming soon</span>' : `<button class="btn primary" data-enroll="${esc(c.id)}">Start this course</button>`}</header>
+    ${c.enrolled ? `<p class="small dim meta">${num(c.seen)} of ${num(c.total)} learned · ${num(c.mastered)} mastered · memory ${num(c.strength)}%</p>
+      <div class="bar"><i style="width:${Math.round(100 * c.seen / Math.max(c.total, 1))}%"></i></div>
+      <div class="row acts"><a class="btn primary" href="/study?course=${encodeURIComponent(c.id)}" data-link>Study <span class="num">${num(c.due + c.new_left)}</span></a>
         ${c.seen < c.total ? `<button class="btn" data-more="${esc(c.id)}">Learn 5 more today</button>` : ''}
         ${c.seen < c.total ? `<button class="btn" data-place="${esc(c.id)}">${(OV.placements || {})[c.id] ? 'Retake the placement test' : 'Placement test'}</button>` : ''}
-        <button class="btn quiet" data-drop="${esc(c.id)}">Set aside</button></div>` : ''}
+        <button class="btn quiet" data-drop="${esc(c.id)}">Stop studying</button></div>` : ''}
     ${units(c, c.enrolled, c.enrolled && few, '')}
   </section>`;
   };
   // One card per language: its levels as one strip, its add-ons below, each level's units to browse.
   const trackCard = (t) => {
-    const [hue, mark] = LANG_HUE[String(t.lang).slice(0, 2)] || ['#a78bfa', '·'];
+    const mark = LANG_MARK[String(t.lang).slice(0, 2)] || String(t.language).slice(0, 2);
     const stages = t.stages.map((x) => byId(x.id)).filter(Boolean);
     const curIdx = t.stages.findIndex((x) => x.current);
-    const strip = `<ol class="stages" aria-label="Levels">${t.stages.map((x, i) => {
+    const strip = `<ol class="stages" aria-label="Levels">${t.stages.map((x) => {
       const cls = t.enrolled && x.current ? 'now' : x.pct >= 100 ? 'done' : '';
       return `<li class="stage ${cls}" ${t.enrolled && x.current ? 'aria-current="step"' : ''} title="${esc(x.title)}: ${num(x.seen)} of ${num(x.total)} met">
-        <b>${esc(x.level)}</b><span class="bar thin ${cls === 'now' ? 'gold' : 'jade'}"><i style="width:${num(x.pct)}%"></i></span><span class="pct num">${num(x.pct)}%</span>${i < t.stages.length - 1 ? '<span class="arrow" aria-hidden="true">▸</span>' : ''}</li>`;
+        <b>${esc(x.level)}</b><span class="bar thin"><i style="width:${num(x.pct)}%"></i></span><span class="pct num">${num(x.pct)}%</span></li>`;
     }).join('')}</ol>`;
     const cur = curIdx >= 0 ? t.stages[curIdx] : null;
     const addons = t.addons.map((a) => byId(a.id)).filter(Boolean);
     return `<section class="panel course langcourse">
-    <header><span class="crest" style="background:${hue};color:#10233f" aria-hidden="true" lang="${esc(t.lang)}">${esc(mark)}</span>
-      <div class="grow"><h2>${esc(t.language)}</h2><p class="dim small" style="margin:2px 0 0">One course, ${esc(t.span)}: ${num(t.total).toLocaleString('en')} items in ${num(t.units)} units. Each level opens as you finish introducing the one before.</p></div>
-      ${t.enrolled ? `<span class="tag jade">Enrolled · ${esc(t.level)}</span>` : `<button class="btn primary" data-enroll="${esc(t.id)}">Begin ${esc(t.language)}</button>`}</header>
+    <header><span class="crest" aria-hidden="true" lang="${esc(t.lang)}">${esc(mark)}</span>
+      <div class="grow"><h2>${esc(t.language)}</h2><p class="dim small">One course, ${esc(t.span)}: ${num(t.total).toLocaleString('en')} items in ${num(t.units)} units. Each level opens as you finish introducing the one before.</p></div>
+      ${t.enrolled ? `<span class="tag on">Studying · ${esc(t.level)}</span>` : `<button class="btn primary" data-enroll="${esc(t.id)}">Start ${esc(t.language)}</button>`}</header>
     ${strip}
-    ${t.enrolled ? `<div class="row small"><span class="grow dim">${cur ? `Now: <b>${esc(cur.title.split(' — ').pop())}</b> · ` : ''}${num(t.seen)} of ${num(t.total)} learned · ${num(t.mastered)} mastered · memory ${num(t.strength)}%</span></div>
-      <div class="row" style="margin-top:10px"><a class="btn primary" href="/study?course=${encodeURIComponent(t.id)}" data-link>Study ${esc(t.language)} <span class="num">${num(t.due + t.new_left)}</span></a>
+    ${t.enrolled ? `<p class="small dim meta">${cur ? `Now: <b>${esc(cur.title.split(' — ').pop())}</b> · ` : ''}${num(t.seen)} of ${num(t.total)} learned · ${num(t.mastered)} mastered · memory ${num(t.strength)}%</p>
+      <div class="row acts"><a class="btn primary" href="/study?course=${encodeURIComponent(t.id)}" data-link>Study ${esc(t.language)} <span class="num">${num(t.due + t.new_left)}</span></a>
         ${t.seen < t.total ? `<button class="btn" data-more="${esc(t.id)}">Learn 5 more today</button>` : ''}
         ${t.seen < t.total ? `<button class="btn" data-place="${esc(t.id)}">${t.placement ? 'Retake the placement test' : 'Placement test'}</button>` : ''}
-        <button class="btn quiet" data-drop="${esc(t.id)}">Set aside</button></div>` : ''}
+        <button class="btn quiet" data-drop="${esc(t.id)}">Stop studying</button></div>` : ''}
     ${addons.length ? `<div class="addons"><h3>Add-ons</h3>${addons.map((c) => `<div class="addon"><span class="grow"><b>${esc(addonName(c))}</b>
         <span class="dim small">${c.units.length ? `${esc(ADDON_NOTE[c.addon] || '')} · ${num(c.total)} items${c.enrolled ? ` · ${num(c.seen)} learned` : ''}` : 'Pictures coming soon'}</span></span>
         ${c.enrolled && c.due + c.new_left > 0 ? `<a class="btn" href="/study?course=${encodeURIComponent(c.id)}" data-link>Study <span class="num">${num(c.due + c.new_left)}</span></a>` : ''}
@@ -989,12 +988,12 @@ function renderLibrary(params) {
     ${stages.map((c, i) => units(c, t.enrolled, t.enrolled && few && c.current_stage, `<b>${esc(c.level)}</b> ${esc(c.title.split(' — ').pop().replace(/^[A-C][12]\s*/, ''))}: `, curIdx >= 0 && i > curIdx)).join('')}
   </section>`;
   };
-  view.innerHTML = `<h1 style="margin-bottom:14px">Library</h1>${myTracks.map(trackCard).join('')}${mine.map(card).join('')}
-    ${restTracks.length + rest.length ? `<h2 style="margin:22px 0 10px">Other arts you can take up</h2>${restTracks.map(trackCard).join('')}${rest.map(card).join('')}` : ''}`;
+  view.innerHTML = `<h1>Library</h1>${myTracks.length + mine.length ? '<h2 class="sec">Your courses</h2>' : ''}${myTracks.map(trackCard).join('')}${mine.map(card).join('')}
+    ${restTracks.length + rest.length ? `<h2 class="sec">More courses</h2>${restTracks.map(trackCard).join('')}${rest.map(card).join('')}` : ''}`;
   view.querySelectorAll('[data-unit]').forEach((b) => { b.onclick = () => go(`/library?course=${encodeURIComponent(b.dataset.course)}&unit=${encodeURIComponent(b.dataset.unit)}`); });
   view.querySelectorAll('[data-enroll]').forEach((b) => { b.onclick = async () => { const r = await api('/api/enroll', { course: b.dataset.enroll, on: true }); if (r.ok === false) { toast(r.error); return; } await refresh(); offerPlacement([b.dataset.enroll]); }; });
   view.querySelectorAll('[data-place]').forEach((b) => { b.onclick = () => runPlacement(b.dataset.place, () => go('/library', false)); });
-  view.querySelectorAll('[data-drop]').forEach((b) => { b.onclick = async () => { if (!confirm('Set this art aside? Your progress is kept, and you can take it up again any time.')) return; await api('/api/enroll', { course: b.dataset.drop, on: false }); go('/library', false); }; });
+  view.querySelectorAll('[data-drop]').forEach((b) => { b.onclick = async () => { if (!confirm('Stop studying this course? Your progress is kept, and you can start it again any time.')) return; await api('/api/enroll', { course: b.dataset.drop, on: false }); go('/library', false); }; });
   view.querySelectorAll('[data-addon]').forEach((b) => { b.onclick = async () => { const on = b.getAttribute('aria-checked') !== 'true'; const r = await api('/api/enroll', { course: b.dataset.addon, on }); if (r.ok === false) toast(r.error);
     const y = window.scrollY; await refresh(); renderLibrary(); window.scrollTo(0, y); }; });
   view.querySelectorAll('[data-talk-open]').forEach((b) => { b.onclick = async () => { const r = await api('/api/talk-open', { course: b.dataset.course, unit: b.dataset.talkOpen });
@@ -1003,9 +1002,9 @@ function renderLibrary(params) {
 }
 
 async function renderUnit(cid, uid) {
-  view.innerHTML = '<p class="loading">Unrolling the scroll…</p>';
+  view.innerHTML = '<p class="loading">Loading…</p>';
   const u = await api(`/api/unit?course=${encodeURIComponent(cid)}&unit=${encodeURIComponent(uid)}`);
-  if (u.ok === false) { view.innerHTML = `<div class="panel"><p>${esc(u.error)}</p><a class="btn" href="/library" data-link>Back to the library</a></div>`; return; }
+  if (u.ok === false) { view.innerHTML = `<div class="panel"><p>${esc(u.error)}</p><a class="btn" href="/library" data-link>Back to the Library</a></div>`; return; }
   const lang = u.lang;
   const row = (it) => {
     let a, b;
@@ -1017,33 +1016,33 @@ async function renderUnit(cid, uid) {
     else { a = `<span lang="${esc(lang)}">${esc(it.l2_k || it.l2)}</span>${it.l2_k ? ` <span class="yomi inline" lang="ja">${esc(it.l2)}</span>` : ''}${it.rom ? ` <span class="rom">${esc(it.rom)}</span>` : ''} ${canSpeak(lang) ? `<button class="say tiny" data-say="${esc(it.l2)}" aria-label="Play audio">${ICON.sound}</button>` : ''}`; b = `${esc(it.l1)}${it.note ? `<br><span class="dim small">${esc(it.note)}</span>` : ''}`; }
     const hide = (it.type === 'mcq' || it.type === 'multi' || it.type === 'order') && it.state === 'new';
     return `<tr><td><span class="dot ${esc(it.state)}" title="${esc(it.state)}"></span>${a}</td><td>${hide ? '<span class="dim">Answer hidden until you have met this question.</span>' : b}</td>
-      <td class="dim small num" style="white-space:nowrap">${it.state === 'new' ? '' : `${num(it.strength)}%`}</td></tr>`;
+      <td class="dim small num nowrap">${it.state === 'new' ? '' : `${num(it.strength)}%`}</td></tr>`;
   };
-  view.innerHTML = `<p><a href="/library" data-link>Library</a></p><h1>${esc(u.title)}</h1><p class="dim">${esc(u.goal)}</p>
+  view.innerHTML = `<p class="crumb"><a href="/library" data-link>Library</a></p><h1>${esc(u.title)}</h1><p class="dim lede">${esc(u.goal)}</p>
     <section class="panel">${md(u.notes)}</section>
-    <section class="panel"><h2>Items</h2><p class="dim small"><span class="dot"></span>new <span class="dot learning" style="margin-left:10px"></span>learning <span class="dot mastered" style="margin-left:10px"></span>mastered. The percentage is the chance you would recall it right now.</p>
+    <section class="panel"><h2>Items</h2><p class="dim small"><span class="dot"></span>new <span class="dot learning"></span>learning <span class="dot mastered"></span>mastered. The percentage is the chance you would recall it right now.</p>
       <div class="scroll-x"><table class="items">${u.items.map(row).join('')}</table></div></section>`;
   view.querySelectorAll('[data-say]').forEach((b) => { b.onclick = () => speak(b.dataset.say, lang); });
 }
 
-/* ================= trials ================= */
-async function renderTrials() {
+/* ================= tests (mock exams, checkpoints) and drills ================= */
+async function renderTests() {
   // A language's levels each have a checkpoint, shown once the level is begun (or is the current one).
   const mine = OV.courses.filter((c) => c.enrolled && (!isStage(c) || c.seen > 0 || c.current_stage));
-  view.innerHTML = '<p class="loading">Reading the heavens…</p>';
+  view.innerHTML = '<p class="loading">Loading…</p>';
   const infos = await Promise.all(mine.map((c) => api(`/api/trial?course=${encodeURIComponent(c.id)}`)));
-  view.innerHTML = `<h1>Trials</h1><p class="dim" style="max-width:68ch">A trial is a timed test with no hints and no feedback until the end. The pass mark here is set above the real exam's, and the questions are harder, so that passing here means something. ${sectOn() ? 'Passing lifts the whole sect; anything' : 'Anything'} you get wrong that you have studied goes back into your review queue.</p>
+  view.innerHTML = `<h1>Tests</h1><p class="dim lede">A test is timed, with no hints and no feedback until the end. The pass mark here is set above the real exam's, and the questions are harder, so that passing here means something. Anything you get wrong that you have studied goes back into your review queue.</p>
     ${infos.map((t, i) => (t.ok === false ? '' : `<section class="panel"><div class="row"><div class="grow"><h2>${esc(t.name)}</h2>
-        <p class="dim small" style="margin:2px 0 0">${num(t.questions)} questions, ${num(t.minutes)} minutes, ${num(t.pass_pct)}% to pass${t.best != null ? `. Your best: ${num(t.best)}%` : ''}</p></div>
-        <button class="btn seal" data-trial="${esc(mine[i].id)}" ${t.ready ? '' : 'disabled'}>Quick trial</button>
+        <p class="dim small">${num(t.questions)} questions, ${num(t.minutes)} minutes, ${num(t.pass_pct)}% to pass${t.best != null ? `. Your best: ${num(t.best)}%` : ''}</p></div>
+        <button class="btn primary" data-trial="${esc(mine[i].id)}" ${t.ready ? '' : 'disabled'}>Quick test</button>
         ${t.full ? `<button class="btn" data-full="${esc(mine[i].id)}">Full mock: ${num(t.full.questions)} questions, ${num(t.full.minutes)} min</button>` : ''}</div>
-        ${t.need ? `<p class="dim small" style="margin:8px 0 0">${esc(t.need)}</p>` : ''}
-        ${mine[i].exam ? `<p class="dim small" style="margin:8px 0 0">Modelled on ${esc(mine[i].exam.name)} ${esc(mine[i].exam.code)}: questions are drawn across the official domains by their exam weights, including choose-two and put-in-order questions.</p>` : ''}
+        ${t.need ? `<p class="dim small note-line">${esc(t.need)}</p>` : ''}
+        ${mine[i].exam ? `<p class="dim small note-line">Modelled on ${esc(mine[i].exam.name)} ${esc(mine[i].exam.code)}: questions are drawn across the official domains by their exam weights, including choose-two and put-in-order questions.</p>` : ''}
         ${t.readiness ? `<div class="ready ${t.readiness.ready ? 'yes' : ''}"><b>${t.readiness.ready ? 'You are ready to book the real exam.' : 'Ready for the real exam when all four are ticked:'}</b>
           <ul class="list">${t.readiness.checks.map((c) => `<li class="quest ${c.ok ? 'done' : ''}"><span class="mark">${c.ok ? ICON.check : ''}</span><span class="grow">${esc(c.label)}</span><span class="dim small">${esc(c.detail)}</span></li>`).join('')}</ul></div>` : ''}
-        ${t.weak && t.weak.length ? `<p class="small" style="margin:8px 0 0"><b>Where the marks are going</b> (last three trials): ${t.weak.map((w) => `${esc(w.title)} <span class="tag ${num(w.pct) >= num(t.pass_pct) ? 'jade' : 'red'}">${num(w.pct)}%</span>`).join(' · ')}</p>` : ''}
-        ${t.history.length ? `<ul class="list small" style="margin-top:8px">${t.history.slice().reverse().slice(0, 5).map((h) => `<li><span class="tag ${h.passed ? 'jade' : 'red'}">${h.passed ? 'Passed' : 'Failed'}</span> ${num(h.pct)}% (${num(h.right)}/${num(h.total)})${h.full ? ' full mock' : ''} <span class="dim">${ago(num(h.ts))} ago</span></li>`).join('')}</ul>` : ''}
-      </section>`)).join('') || '<div class="panel dim">Enrol in a course to unlock its trial.</div>'}`;
+        ${t.weak && t.weak.length ? `<p class="small note-line"><b>Where the marks are going</b> (last three tests): ${t.weak.map((w) => `${esc(w.title)} <span class="tag ${num(w.pct) >= num(t.pass_pct) ? 'good' : 'bad'}">${num(w.pct)}%</span>`).join(' · ')}</p>` : ''}
+        ${t.history.length ? `<ul class="list small history">${t.history.slice().reverse().slice(0, 5).map((h) => `<li><span class="tag ${h.passed ? 'good' : 'bad'}">${h.passed ? 'Passed' : 'Failed'}</span> ${num(h.pct)}% (${num(h.right)}/${num(h.total)})${h.full ? ' full mock' : ''} <span class="dim">${ago(num(h.ts))} ago</span></li>`).join('')}</ul>` : ''}
+      </section>`)).join('') || '<div class="panel dim">Start a course to unlock its test.</div>'}`;
   if (mine.some((c) => c.kind === 'cert')) {
     const best = (k) => (OV.drills && OV.drills[k] ? ` <span class="dim small">best ${num(OV.drills[k].best)}%, ${num(OV.drills[k].runs)} run${num(OV.drills[k].runs) === 1 ? '' : 's'}</span>` : '');
     view.insertAdjacentHTML('beforeend', `<section class="panel"><h2>Drills</h2><p class="dim small">Ten fresh questions made on the spot, with the working shown. Speed at these comes only from doing a great many.</p>
@@ -1057,10 +1056,10 @@ async function renderTrials() {
       ${dlangs.map((l) => `<div class="row drill-row"><b class="grow">${esc(DRILL_LANGS[l])}</b>${l !== 'zh' ? `<button class="btn" data-ldrill="conj-${l}">Verbs</button>${best(`conj-${l}`)}` : ''}<button class="btn" data-ldrill="num-${l}">Numbers</button>${best(`num-${l}`)}</div>`).join('')}</section>`);
     view.querySelectorAll('[data-ldrill]').forEach((b) => { b.onclick = () => drillSetup(b.dataset.ldrill); });
   }
-  if (OV.mistakes) view.insertAdjacentHTML('beforeend', `<section class="panel"><h2>Missed questions</h2><p class="dim small">${num(OV.mistakes)} question${num(OV.mistakes) === 1 ? '' : 's'} you got wrong, in sessions or trials, and have not yet put right.</p>
+  if (OV.mistakes) view.insertAdjacentHTML('beforeend', `<section class="panel"><h2>Missed questions</h2><p class="dim small">${num(OV.mistakes)} question${num(OV.mistakes) === 1 ? '' : 's'} you got wrong, in sessions or tests, and have not yet put right.</p>
     <a class="btn primary" href="/study?kind=mistakes" data-link>Work through them</a></section>`);
-  view.querySelectorAll('[data-trial]').forEach((b) => { b.onclick = () => startTrial(b.dataset.trial, false); });
-  view.querySelectorAll('[data-full]').forEach((b) => { b.onclick = () => startTrial(b.dataset.full, true); });
+  view.querySelectorAll('[data-trial]').forEach((b) => { b.onclick = () => startTest(b.dataset.trial, false); });
+  view.querySelectorAll('[data-full]').forEach((b) => { b.onclick = () => startTest(b.dataset.full, true); });
 }
 
 const DRILL_LANGS = { es: 'Spanish', fr: 'French', zh: 'Chinese', ja: 'Japanese', ko: 'Korean' };
@@ -1090,13 +1089,13 @@ async function drillSetup(kind) {
   const ranges = what === 'num' ? (part.ranges || []) : [];
   const range = ranges.some((x) => x.id === prev.range) ? prev.range : part.range;
   view.innerHTML = `<h1>${esc(o.name)} ${what === 'conj' ? 'verbs' : 'numbers'}</h1>
-    <p class="dim" style="max-width:68ch">${what === 'conj' ? 'Each question names a verb, a tense or form, and a person; type the form. Choose only what you have studied.' : 'Numbers both ways, clock times, dates, prices and counters. Choose the kinds you want.'} ${script ? 'Answer in the script or in its romanisation.' : 'A missing accent is accepted and pointed out.'}</p>
+    <p class="dim lede">${what === 'conj' ? 'Each question names a verb, a tense or form, and a person; type the form. Choose only what you have studied.' : 'Numbers both ways, clock times, dates, prices and counters. Choose the kinds you want.'} ${script ? 'Answer in the script or in its romanisation.' : 'A missing accent is accepted and pointed out.'}</p>
     <section class="panel"><h2>${what === 'conj' ? 'Tenses and forms' : 'Questions'}</h2><div class="optset" id="d-pick">${list.map((t) => `<label><input type="checkbox" value="${esc(t.id)}" ${on.has(t.id) ? 'checked' : ''}><span lang="${esc(o.lang)}">${esc(t.name)}</span>${t.en && t.en !== t.name ? `<span class="dim small">${esc(t.en)}</span>` : ''}</label>`).join('')}</div>
     ${sets.length > 1 ? `<h3>Verbs</h3><div class="optset" id="d-set">${sets.map((x) => `<label><input type="radio" name="d-set" value="${esc(x.id)}" ${x.id === vset ? 'checked' : ''}><span>${esc(x.name)}</span></label>`).join('')}</div>` : ''}
     ${ranges.length ? `<h3>Number size</h3><div class="optset" id="d-range">${ranges.map((x) => `<label><input type="radio" name="d-range" value="${esc(x.id)}" ${x.id === range ? 'checked' : ''}><span>${esc(x.name)}</span>${x.id === part.range ? '<span class="dim small">where your course has reached</span>' : ''}</label>`).join('')}</div>
-      <p class="dim small" style="margin:6px 0 12px">For the plain number questions. Times, dates, prices and counters keep their everyday sizes.</p>` : ''}
+      <p class="dim small">For the plain number questions. Times, dates, prices and counters keep their everyday sizes.</p>` : ''}
     <h3>Questions in a run</h3><div class="optset" id="d-size">${[10, 20, 30].map((n) => `<label><input type="radio" name="d-size" value="${n}" ${n === size ? 'checked' : ''}><span class="num">${n}</span></label>`).join('')}</div>
-    <div class="row" style="margin-top:16px"><a class="btn" href="/trials" data-link>Back</a><button class="btn primary grow" id="d-go">Start</button></div></section>`;
+    <div class="row acts"><a class="btn" href="/tests" data-link>Back</a><button class="btn primary grow" id="d-go">Start</button></div></section>`;
   $('#d-go').onclick = () => {
     const pick = [...view.querySelectorAll('#d-pick input:checked')].map((i) => i.value);
     if (!pick.length) { toast('Choose at least one.'); return; }
@@ -1120,19 +1119,19 @@ async function runDrill(kind, opts) {
     document.body.classList.remove('in-session');
     view.innerHTML = `<div class="session summary"><h1>${esc(d.name)}: ${score}/${d.questions.length}</h1>
       <p class="dim">${score === d.questions.length ? 'Clean. Do it again tomorrow, faster.' : 'Read the working on the ones you missed, then go again.'}</p>
-      <div class="foot"><div class="row"><button class="btn grow" id="d-again">${d.questions.length === 10 ? 'Another ten' : `Another ${num(d.questions.length)}`}</button><a class="btn primary grow" href="/trials" data-link>Done</a></div></div></div>`;
+      <div class="foot"><div class="row"><button class="btn grow" id="d-again">${d.questions.length === 10 ? 'Another ten' : `Another ${num(d.questions.length)}`}</button><a class="btn primary grow" href="/tests" data-link>Done</a></div></div></div>`;
     $('#d-again').onclick = () => runDrill(kind, opts);
     refresh();
   };
   const draw = () => {
     const q = d.questions[cur];
-    view.innerHTML = `<div class="session"><div class="top"><button aria-label="Stop the drill" id="d-exit">✕</button><div class="bar azure"><i style="width:${Math.round(100 * cur / d.questions.length)}%"></i></div><span class="dim small num">${cur + 1}/${d.questions.length}</span></div>
+    view.innerHTML = `<div class="session"><div class="top"><button aria-label="Stop the drill" id="d-exit">✕</button><div class="bar"><i style="width:${Math.round(100 * cur / d.questions.length)}%"></i></div><span class="dim small num">${cur + 1}/${d.questions.length}</span></div>
       <div class="ex"><p class="ask">${esc(d.name)}${q.hint ? ` · ${esc(q.hint)}` : ''}</p><h2 class="prompt" lang="${esc(q.lang || '')}">${esc(q.q)}</h2>
       ${q.choices ? `<div class="opts">${q.choices.map((c, i) => `<button class="opt" data-c="${i}"><span>${esc(c)}</span></button>`).join('')}</div>`
         : `<div class="typed"><input type="text" id="d-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer" enterkeyhint="done" lang="${esc(q.lang || '')}">
           ${(ACCENTS[q.lang] || []).length ? `<div class="accents">${ACCENTS[q.lang].map((a) => `<button type="button" data-acc="${esc(a)}" tabindex="-1">${esc(a)}</button>`).join('')}</div>` : ''}</div>`}
       <div class="foot" id="d-foot">${q.choices ? '' : '<button class="btn primary big" id="d-check">Check</button>'}</div></div></div>`;
-    $('#d-exit').onclick = () => { document.body.classList.remove('in-session'); go('/trials', false); };
+    $('#d-exit').onclick = () => { document.body.classList.remove('in-session'); go('/tests', false); };
     let locked = false;
     const send = async (val) => {
       if (locked || !String(val).trim()) return; locked = true;
@@ -1154,7 +1153,7 @@ async function runDrill(kind, opts) {
   draw();
 }
 
-async function startTrial(course, full) {
+async function startTest(course, full) {
   const t = await api('/api/trial/start', { course, full: !!full });
   if (t.ok === false) { toast(t.error); return; }
   document.body.classList.add('in-session');
@@ -1163,8 +1162,8 @@ async function startTrial(course, full) {
   let timer = null;
   leaveGuard = async () => {
     if (over) return true;
-    if (!confirm('Abandon this trial? Nothing will be recorded.')) return false;
-    over = true; clearInterval(timer);                       // this trial's clock must never fire again
+    if (!confirm('Abandon this test? Nothing will be recorded.')) return false;
+    over = true; clearInterval(timer);                       // this test's clock must never fire again
     api('/api/trial/abandon', { trial: t.trial });
     return true;
   };
@@ -1176,7 +1175,7 @@ async function startTrial(course, full) {
       <p class="flagrow"><button class="btn quiet" id="t-flag" aria-pressed="${flagged.has(cur)}">${flagged.has(cur) ? '⚑ Flagged for review (tap to clear)' : '⚐ Flag for review'}</button></p>
       <div class="qnav">${qs.map((_, i) => `<button class="${i === cur ? 'cur' : ''} ${answers[i] ? 'done' : ''} ${flagged.has(i) ? 'flag' : ''}" data-q="${i}" aria-label="Question ${i + 1}${flagged.has(i) ? ', flagged' : ''}${answers[i] ? '' : ', unanswered'}">${i + 1}</button>`).join('')}</div>
       <div class="foot"><div class="row"><button class="btn grow" id="t-prev" ${cur ? '' : 'disabled'}>Back</button>
-        ${cur < qs.length - 1 ? '<button class="btn primary grow" id="t-next">Next</button>' : '<button class="btn seal grow" id="t-done">Submit trial</button>'}</div></div></div></div>`;
+        ${cur < qs.length - 1 ? '<button class="btn primary grow" id="t-next">Next</button>' : '<button class="btn primary grow" id="t-done">Submit test</button>'}</div></div></div></div>`;
     const read = bindQuestion(q, answers[cur], (v) => {
       answers[cur] = v;
       if (!typed && !listq && v) { if (cur < qs.length - 1) move(cur + 1); else draw(); }
@@ -1218,16 +1217,16 @@ async function startTrial(course, full) {
     leaveGuard = null; document.body.classList.remove('in-session');
     showEvents(res.events);
     const misses = res.review.filter((r) => !r.correct);
-    view.innerHTML = `<div class="summary" style="max-width:720px;margin:0 auto"><h1>${res.passed ? 'You passed the trial' : 'The trial stands unbroken'}</h1>
-      <p class="dim">${res.passed ? 'Your foundation holds.' : res.overtime ? 'The time ran out before you finished.' : `You need ${num(res.pass_pct)}% to pass. What you missed is listed below, and the ones you have studied are back in your review queue.`}</p>
-      <div class="gains"><div><b class="num">${num(res.pct)}%</b><span>score</span></div><div><b class="num">${num(res.right)}/${num(res.total)}</b><span>correct</span></div><div><b class="num">${res.passed ? '✓' : '—'}</b><span>${res.passed ? (sectOn() ? 'the sect surges' : 'passed') : 'try again'}</span></div></div>
-      ${res.domains.length > 1 ? `<section class="panel" style="text-align:left"><h2>By domain</h2>${res.domains.map((d) => `<div style="margin-top:10px"><div class="row small"><span class="grow">${esc(d.title)}</span><b class="num">${num(d.pct)}%</b></div>
-        <div class="bar ${num(d.pct) >= num(res.pass_pct) ? 'jade' : ''}"><i style="width:${num(d.pct)}%"></i></div></div>`).join('')}</section>` : ''}
-      ${misses.length ? `<section class="panel" style="text-align:left"><h2>What you missed</h2><ul class="list">${misses.map((m) => `<li><b>${esc(m.prompt)}</b>
-        <div class="small"><span style="color:#ff9a8a">${m.given ? esc(m.given) : 'No answer'}</span> <span class="dim">should be</span> <span style="color:var(--jade)">${esc(m.expected_k || m.expected)}</span>${m.expected_k ? ` <span class="yomi inline" lang="ja">${esc(m.expected)}</span>` : ''}</div>
+    view.innerHTML = `<div class="summary result"><h1>${res.passed ? 'You passed' : 'Not passed this time'}</h1>
+      <p class="dim">${res.passed ? 'A pass at this level is a good sign for the real thing.' : res.overtime ? 'The time ran out before you finished.' : `You need ${num(res.pass_pct)}% to pass. What you missed is listed below, and the ones you have studied are back in your review queue.`}</p>
+      <div class="gains"><div><b class="num">${num(res.pct)}%</b><span>score</span></div><div><b class="num">${num(res.right)}/${num(res.total)}</b><span>correct</span></div><div><b class="num">${num(res.pass_pct)}%</b><span>pass mark</span></div></div>
+      ${res.domains.length > 1 ? `<section class="panel left"><h2>By domain</h2>${res.domains.map((d) => `<div class="meter"><div class="row small"><span class="grow">${esc(d.title)}</span><b class="num">${num(d.pct)}%</b></div>
+        <div class="bar ${num(d.pct) >= num(res.pass_pct) ? 'good' : 'bad'}"><i style="width:${num(d.pct)}%"></i></div></div>`).join('')}</section>` : ''}
+      ${misses.length ? `<section class="panel left"><h2>What you missed</h2><ul class="list">${misses.map((m) => `<li><b>${esc(m.prompt)}</b>
+        <div class="small"><span class="was">${m.given ? esc(m.given) : 'No answer'}</span> <span class="dim">should be</span> <span class="is">${esc(m.expected_k || m.expected)}</span>${m.expected_k ? ` <span class="yomi inline" lang="ja">${esc(m.expected)}</span>` : ''}</div>
         ${m.explain.whys && m.explain.whys[m.given] ? `<div class="small">Your choice: ${esc(m.explain.whys[m.given])}</div>` : ''}
         ${m.explain.why ? `<div class="dim small">${esc(m.explain.why)}</div>` : ''}</li>`).join('')}</ul></section>` : ''}
-      <div class="row" style="justify-content:center;margin-top:16px"><a class="btn" href="/trials" data-link>Back to trials</a><a class="btn primary" href="/" data-link>Home</a></div></div>`;
+      <div class="row center"><a class="btn" href="/tests" data-link>Back to tests</a><a class="btn primary" href="/" data-link>Home</a></div></div>`;
     window.scrollTo(0, 0); refresh();
   };
   draw();
@@ -1235,10 +1234,10 @@ async function startTrial(course, full) {
 
 /* ================= progress ================= */
 async function renderProgress() {
-  view.innerHTML = '<p class="loading">Counting the days…</p>';
+  view.innerHTML = '<p class="loading">Loading…</p>';
   const s = await api('/api/stats?days=119');
   if (s.ok === false) { view.innerHTML = `<div class="panel">${esc(s.error)}</div>`; return; }
-  const set = OV.settings; const g = OV.sect;
+  const set = OV.settings; const g = OV.streak;
   ['cards', 'mastered', 'minutes', 'active_days', 'answers'].forEach((k) => { s[k] = num(s[k]); });
   s.accuracy = s.accuracy == null ? null : num(s.accuracy);
   s.forecast = (s.forecast || []).map(num); s.days.forEach((d) => { d.answers = num(d.answers); });
@@ -1246,87 +1245,61 @@ async function renderProgress() {
   const first = new Date(`${s.days[0].day}T12:00:00`); const pad = (first.getDay() + 6) % 7;
   const heat = `${'<i style="visibility:hidden"></i>'.repeat(pad)}${s.days.map((d) => `<i class="${d.answers >= 40 ? 'l3' : d.answers >= 15 ? 'l2' : d.answers ? 'l1' : ''}" title="${esc(d.day)}: ${d.answers} answers"></i>`).join('')}`;
   const mine = studyLines();
-  view.innerHTML = `<h1 style="margin-bottom:14px">Progress</h1>
+  view.innerHTML = `<h1>Progress</h1>
     <div class="stats">
       <div class="stat"><b class="num">${s.cards}</b><span>items learned</span></div>
       <div class="stat"><b class="num">${s.mastered}</b><span>mastered (3+ weeks stable)</span></div>
       <div class="stat"><b class="num">${s.accuracy == null ? '–' : `${s.accuracy}%`}</b><span>first-try accuracy</span></div>
       <div class="stat"><b class="num">${s.minutes}</b><span>minutes studied over ${s.active_days} day${s.active_days === 1 ? '' : 's'}</span></div>
     </div>
-    <section class="panel" style="margin-top:14px"><h2>The last 17 weeks</h2><p class="dim small">Each square is a day. Brighter means more answers. Best streak: ${g.best_streak} day${g.best_streak === 1 ? '' : 's'}.</p><div class="heat">${heat}</div></section>
+    <section class="panel"><h2>The last 17 weeks</h2><p class="dim small">Each square is a day. Stronger means more answers. Best streak: ${num(g.best)} day${num(g.best) === 1 ? '' : 's'}.</p><div class="heat">${heat}</div></section>
     <section class="panel"><h2>Reviews coming due</h2><p class="dim small">How many items your memory will need you to revisit over the next two weeks.</p>
-      <div class="cols" style="margin-top:22px">${s.forecast.map((n, i) => `<div class="${i ? '' : 'today'}" style="height:${Math.round(100 * n / max)}%" title="${i ? `In ${i} day${i > 1 ? 's' : ''}` : 'Today'}: ${n}"><span>${n || ''}</span></div>`).join('')}</div>
-      <div class="row small dim" style="justify-content:space-between;margin-top:4px"><span>Today</span><span>In 2 weeks</span></div></section>
-    <section class="panel"><h2>Arts</h2>${mine.map((c) => `<div style="margin-top:12px"><div class="row small"><span class="grow"><b>${esc(c.label)}</b></span><span class="dim num">${num(c.seen)}/${num(c.total)} learned, ${num(c.mastered)} mastered</span></div>
-      <div class="bar jade" style="margin-top:4px"><i style="width:${Math.round(100 * num(c.seen) / Math.max(num(c.total), 1))}%"></i></div>
-      ${c.track ? `<div class="small dim levels-line">${c.track.stages.map((x) => `<span class="${x.current ? 'now' : ''}">${esc(x.level)} ${num(x.pct)}%</span>`).join(' ▸ ')}</div>` : ''}</div>`).join('')}</section>
+      <div class="cols">${s.forecast.map((n, i) => `<div class="${i ? '' : 'today'}" style="height:${Math.round(100 * n / max)}%" title="${i ? `In ${i} day${i > 1 ? 's' : ''}` : 'Today'}: ${n}"><span>${n || ''}</span></div>`).join('')}</div>
+      <div class="row small dim between"><span>Today</span><span>In 2 weeks</span></div></section>
+    <section class="panel"><h2>Courses</h2>${mine.map((c) => `<div class="meter"><div class="row small"><span class="grow"><b>${esc(c.label)}</b></span><span class="dim num">${num(c.seen)} of ${num(c.total)} learned, ${num(c.mastered)} mastered</span></div>
+      <div class="bar"><i style="width:${Math.round(100 * num(c.seen) / Math.max(num(c.total), 1))}%"></i></div>
+      ${c.track ? `<div class="small dim levels-line">${c.track.stages.map((x) => `<span class="${x.current ? 'now' : ''}">${esc(x.level)} ${num(x.pct)}%</span>`).join(' · ')}</div>` : ''}</div>`).join('')}</section>
     <section class="panel" id="mistakes-panel" hidden></section>
     <section class="panel"><h2>Settings</h2>
-      <div class="setting"><div class="grow"><b>New items a day, per art</b><span>A language counts as one art, whatever its level. More items now means more reviews later. 8 is a steady pace. Characters in a script unit (kana, Hangul, first hanzi) count half, so 8 a day is 16 of them.</span></div><input type="number" id="set-new" min="0" max="40" value="${set.new_per_day}"></div>
+      <div class="setting"><div class="grow"><b>New items a day, per course</b><span>A language counts as one course, whatever its level. More items now means more reviews later. 8 is a steady pace. Characters in a script unit (kana, Hangul, first hanzi) count half, so 8 a day is 16 of them.</span></div><input type="number" id="set-new" min="0" max="40" value="${set.new_per_day}"></div>
       <div class="setting"><div class="grow"><b>Session length</b><span>The number of exercises in one session.</span></div><input type="number" id="set-size" min="5" max="60" value="${set.session_size}"></div>
       <div class="setting"><div class="grow"><b>Target recall</b><span>How sure you want to be of remembering an item when it comes back. Higher means more reviews.</span></div>
-        <select class="in" id="set-ret" style="width:110px">${[0.85, 0.9, 0.93].map((r) => `<option value="${r}" ${Math.abs(set.retention - r) < 0.005 ? 'selected' : ''}>${Math.round(r * 100)}%</option>`).join('')}</select></div>
+        <select class="in" id="set-ret">${[0.85, 0.9, 0.93].map((r) => `<option value="${r}" ${Math.abs(set.retention - r) < 0.005 ? 'selected' : ''}>${Math.round(r * 100)}%</option>`).join('')}</select></div>
       <div class="setting"><div class="grow"><b>Spoken audio</b><span>${hasSpeech() ? 'Words and sentences are read aloud, and some exercises are by ear.' : 'This browser cannot speak aloud, so listening exercises become typing ones.'}</span></div>
-        <input type="checkbox" id="set-audio" style="width:24px;height:24px;accent-color:var(--jade)" ${set.audio ? 'checked' : ''}></div>
+        <input type="checkbox" id="set-audio" ${set.audio ? 'checked' : ''}></div>
       <div class="setting"><div class="grow"><b>Voices</b><div id="voices-row" class="voices-row">${voiceRows()}</div></div></div>
       <div class="setting"><div class="grow"><b>Handwriting</b><span>Known characters are sometimes asked written, stroke by stroke, on a writing pad. Turn it off if you only type.</span></div>
-        <input type="checkbox" id="set-hand" style="width:24px;height:24px;accent-color:var(--jade)" ${set.handwriting !== false ? 'checked' : ''}></div>
-      <div class="setting" id="sect-row"><div class="grow"><b>The sect</b><span>${sectOn()
-          ? 'A cultivation sim that runs beside your study. Turn it off to just study: it is paused, and nothing is deleted.'
-          : g.founded ? 'Off: you just study. Your sect is paused where you left it; turn it on to reopen it.'
-            : 'Off: you just study. Turn it on to found a sect whose disciples grow with your study.'}</span>
-          <div class="sect-found" id="sect-found" hidden>
-            <label class="field"><span>Name of the sect</span><input type="text" id="sf-name" maxlength="40" autocomplete="off" value="${esc(set.sect_name || '')}" placeholder="${esc(sectName())}"></label>
-            <label class="field"><span>Your name as Sect Master</span><input type="text" id="sf-master" maxlength="30" autocomplete="off" value="${esc(set.sect_master || '')}" placeholder="Master Jay"></label>
-            <div class="row"><button class="btn quiet" id="sf-cancel">Not now</button><button class="btn primary" id="sf-go">Found the sect</button></div></div></div>
-        <input type="checkbox" id="set-sect" aria-label="The sect" style="width:24px;height:24px;accent-color:var(--jade)" ${sectOn() ? 'checked' : ''}></div>
-      <div class="setting"><div class="grow"><b>${sectOn() ? 'Seclusion' : 'Holiday mode'}</b><span>${sectOn() ? 'Holiday mode: freezes your study streak and the sect until you return.' : 'Freezes your study streak until you return.'}</span></div>
-        <button class="btn" id="set-sec">${g.seclusion ? (sectOn() ? 'Reopen the gates' : 'End the holiday') : (sectOn() ? 'Enter seclusion' : 'Start a holiday')}</button></div>
-      ${sectOn() ? `<div class="setting"><div class="grow"><b>Storyteller</b><span>How often trouble finds the sect.</span></div>
-        <select class="in" id="set-tell" style="width:190px">${g.storytellers.map((t) => `<option value="${esc(t.id)}" ${t.id === g.storyteller ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></div>` : ''}
-      <div class="setting"><div class="grow"><b>Backup</b><span>Download everything (progress${sectOn() || g.founded ? ' and sect' : ''}) as one file, or restore from one.</span></div>
+        <input type="checkbox" id="set-hand" ${set.handwriting !== false ? 'checked' : ''}></div>
+      <div class="setting"><div class="grow"><b>Holiday mode</b><span>Freezes your study streak until you return. Studying ends it.</span></div>
+        <button class="btn" id="set-hol">${g.holiday ? 'End the holiday' : 'Start a holiday'}</button></div>
+      <div class="setting"><div class="grow"><b>Backup</b><span>Download all your progress as one file, or restore from one.</span></div>
         <button class="btn" id="set-exp">Download backup</button><label class="btn">Restore<input type="file" id="set-imp" accept="application/json" hidden></label></div>
     </section>
-    <p class="dim small" style="margin-top:18px">Everything runs on this device: no account, no internet, nothing sent anywhere.</p>`;
+    <p class="dim small foot-note">Everything runs on this device: no account, no internet, nothing sent anywhere.</p>`;
   const save = async (patch) => { const r = await api('/api/settings', patch, 'PUT'); if (r.ok === false) toast(r.error); else { Object.assign(OV.settings, r); toast('Saved.'); } };
   api('/api/mistakes').then((m) => {
     const el = $('#mistakes-panel'); if (!el || m.ok === false || !m.count) return;
     el.hidden = false;
-    el.innerHTML = `<h2>Mistakes to put right <span class="tag red">${num(m.count)}</span></h2>
-      <p class="dim small">Everything you answered wrong in a session or a trial stays here until you get it right. The number is how many times it still has to be answered correctly.</p>
-      <ul class="list">${m.items.slice(0, 20).map((x) => `<li><b>${esc(x.prompt)}</b> <span class="tag red">×${num(x.n)}</span> <span class="dim small">${esc(x.course)}</span>
-        <div class="small"><span style="color:#ff9a8a">${x.given ? esc(x.given) : 'No answer'}</span> <span class="dim">should be</span> <span style="color:var(--jade)">${esc(x.expected_k || x.expected)}</span>${x.expected_k ? ` <span class="yomi inline" lang="ja">${esc(x.expected)}</span>` : ''}</div></li>`).join('')}</ul>
-      <a class="btn primary" href="/study?kind=mistakes" data-link style="margin-top:10px">Work through them</a>`;
+    el.innerHTML = `<h2>Mistakes to put right <span class="tag bad">${num(m.count)}</span></h2>
+      <p class="dim small">Everything you answered wrong in a session or a test stays here until you get it right. The number is how many times it still has to be answered correctly.</p>
+      <ul class="list">${m.items.slice(0, 20).map((x) => `<li><b>${esc(x.prompt)}</b> <span class="tag bad">×${num(x.n)}</span> <span class="dim small">${esc(x.course)}</span>
+        <div class="small"><span class="was">${x.given ? esc(x.given) : 'No answer'}</span> <span class="dim">should be</span> <span class="is">${esc(x.expected_k || x.expected)}</span>${x.expected_k ? ` <span class="yomi inline" lang="ja">${esc(x.expected)}</span>` : ''}</div></li>`).join('')}</ul>
+      <a class="btn primary" href="/study?kind=mistakes" data-link>Work through them</a>`;
   });
   $('#set-new').onchange = (e) => save({ new_per_day: +e.target.value });
   $('#set-size').onchange = (e) => save({ session_size: +e.target.value });
   $('#set-ret').onchange = (e) => save({ retention: +e.target.value });
   $('#set-audio').onchange = (e) => save({ audio: e.target.checked });
   $('#set-hand').onchange = (e) => save({ handwriting: e.target.checked });
-  $('#set-sec').onclick = async () => { await api('/api/sect/seclusion', { on: !g.seclusion }); go('/progress', false); };
-  if ($('#set-tell')) $('#set-tell').onchange = async (e) => { await api('/api/sect/storyteller', { storyteller: e.target.value }); toast('Saved.'); };
-  // The sect on or off. On, when it was never founded, asks for its name first (prefilled with the one kept at setup).
-  const sectMode = async (body) => {
-    const r = await api('/api/sect-mode', body);
-    if (r.ok === false) { toast(r.error); $('#set-sect').checked = sectOn(); return; }
-    toast(body.on ? (g.founded ? 'The sect is open again. Its clock starts from now.' : 'Your sect is founded.') : 'The sect is paused. Nothing is lost.');
-    if (body.on && !g.founded) go('/'); else go('/progress', false);
-  };
-  $('#set-sect').onchange = (e) => {
-    if (!e.target.checked) { sectMode({ on: false }); return; }
-    if (g.founded) { sectMode({ on: true }); return; }
-    $('#sect-found').hidden = false; $('#sf-name').focus();
-  };
-  $('#sf-cancel').onclick = () => { $('#sect-found').hidden = true; $('#set-sect').checked = false; };
-  $('#sf-go').onclick = () => sectMode({ on: true, name: $('#sf-name').value || $('#sf-name').placeholder, master: $('#sf-master').value });
+  $('#set-hol').onclick = async () => { await api('/api/holiday', { on: !g.holiday }); go('/progress', false); };
   $('#set-exp').onclick = async () => {
     const data = await api('/api/export'); if (data.ok === false) { toast(data.error); return; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
-    a.download = `sect-academy-${esc(OV.today.day)}.json`; a.click(); URL.revokeObjectURL(a.href);
+    a.download = `${appName().toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'study'}-backup-${esc(OV.today.day)}.json`; a.click(); URL.revokeObjectURL(a.href);
   };
   $('#set-imp').onchange = async (e) => {
     const f = e.target.files[0]; if (!f) return;
-    let data; try { data = JSON.parse(await f.text()); } catch (_) { toast('That file is not a Sect Academy backup.'); return; }
+    let data; try { data = JSON.parse(await f.text()); } catch (_) { toast('That file is not a backup of this app.'); return; }
     if (!confirm('Replace all current progress with this backup?')) return;
     const r = await api('/api/import', data); if (r.ok === false) toast(r.error); else { toast('Backup restored.'); go('/', false); }
   };

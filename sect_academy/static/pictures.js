@@ -1,4 +1,4 @@
-// Sect Academy — picture lessons: a painting with numbered pins.
+// Picture lessons: a picture with numbered pins.
 // Three exercises: put the word chips on the pins (drag on a desktop; on a phone tap a
 // pin then a word; by keyboard focus a pin, press Enter, then choose a word), tap the
 // pin a word names, and type the word for a lit pin (the ordinary typed exercise, with
@@ -54,7 +54,7 @@ export function introHtml(card, lang, sayBtn) {
 export function labelAll(root, pins) { (pins || []).forEach((p) => label(root, p.n, p.l2)); }
 
 /**
- * Put the words on the picture. ctx: {view, shell, guide, retry, submit(placements) -> Promise<res>, done(res, placements)}.
+ * Put the words on the picture. ctx: {view, shell, retry, submit(placements) -> Promise<res>, done(res, placements)}.
  * placements: [{item, answer}] (one per pin of the exercise).
  */
 export function dragExercise(ex, ctx) {
@@ -133,7 +133,7 @@ export function dragExercise(ex, ctx) {
   const first = targets[0]; if (first) pinEl(first.n).focus();
 }
 
-/** Tap the pin a word names. ctx: {view, shell, guide, sayBtn, bindSay, speak, submit(answer, el) -> Promise<res>}. */
+/** Tap the pin a word names. ctx: {view, shell, sayBtn, bindSay, speak, submit(answer, el) -> Promise<res>}. */
 export function tapExercise(ex, ctx) {
   const { view } = ctx;
   let locked = false;
