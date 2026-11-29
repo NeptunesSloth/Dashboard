@@ -57,6 +57,14 @@ statement), `notes` (the teaching text, shown before the unit's first items and 
 the Library) and `items` (at least 4). Cert units also need `domain` (an
 `exam.domains` id).
 
+A unit of an add-on (the conversations) may name **`after: <course unit id>`**:
+the unit of the same language's course after which it is best taken. The
+conversation unit waits until that course unit has been introduced (the learner
+can still open it early). Pick the earliest course unit by which the unit's core
+words are known, and keep the units in course order. Without `after` the engine
+works the unit out from shared vocabulary, which is too late for Korean (endings
+hide the match), so name it.
+
 `notes` is light Markdown: paragraphs, `**bold**`, `*italic*`, `-` bullets,
 `## headings`, and simple `| a | b |` tables. Keep them short (roughly 80–200
 words): the item reviews do the teaching, the notes orient.
@@ -230,8 +238,8 @@ items. So that a learner **reads** the kanji they have learnt, a Japanese
 - `l2`, `ex` and `rom` **do not change**: they stay in kana, they are what is
   graded and read aloud, and they are the reading of the kanji line.
 - Use **only kanji the course has already taught** as glyph items, in that unit
-  or an earlier one (A1, then A2; an add-on such as the conversations may use
-  the A1 kanji only). Everything else stays in kana: 今日 は がっこう へ
+  or an earlier one (A1, then A2; a conversation unit may use what its `after`
+  unit has taught by then). Everything else stays in kana: 今日 は がっこう へ
   いきます is right until 学, 校 and 行 have all been taught.
 - A word is written in kanji **whole or not at all** (がっこう, not 学こう), with
   the same spaces as the kana line, word for word. The exceptions are the days

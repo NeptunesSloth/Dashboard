@@ -13,6 +13,7 @@ units:
   - id: ja-talk-01
     title: "Introductions"
     goal: "I can introduce myself, ask the same questions back, react to what I hear, ask people to repeat or explain a word, and take my leave politely."
+    after: ja1-09
     notes: |
       A Japanese first meeting follows a script that everyone knows, so learn it as whole chunks and say them aloud.
 
@@ -33,7 +34,7 @@ units:
         lines:
           - {who: A, l2: "おはよう ございます。 となり に ひっこして きた かた です か。", rom: "Ohayou gozaimasu. Tonari ni hikkoshite kita kata desu ka.", l1: "Good morning. Are you the person who's just moved in next door?"}
           - {who: B, l2: "はい、 スミス です。 はじめまして。", rom: "Hai, Sumisu desu. Hajimemashite.", l1: "Yes, I'm Smith. How do you do?", alt: ["はい。 はじめまして、 スミス です。", "Hai. Hajimemashite, Sumisu desu.", "はい、 スミス と もうします。 はじめまして。", "Hai, Sumisu to moushimasu. Hajimemashite.", "Hai, Sumisu to mōshimasu. Hajimemashite."]}
-          - {who: A, l2: "はじめまして。 となり の やまだ です。 どちら から いらっしゃいました か。", l2_k: "はじめまして。 となり の 山田 です。 どちら から いらっしゃいました か。", rom: "Hajimemashite. Tonari no Yamada desu. Dochira kara irasshaimashita ka.", l1: "How do you do? I'm Yamada from next door. Where have you come from?"}
+          - {who: A, l2: "はじめまして。 となり の やまだ です。 どちら から いらっしゃいました か。", rom: "Hajimemashite. Tonari no Yamada desu. Dochira kara irasshaimashita ka.", l1: "How do you do? I'm Yamada from next door. Where have you come from?"}
           - {who: B, l2: "イギリス から きました。", rom: "Igirisu kara kimashita.", l1: "I came from Britain.", alt: ["イギリス です。", "Igirisu desu.", "イギリス から きました。 ロンドン です。", "Igirisu kara kimashita. Rondon desu."]}
           - {who: A, l2: "そう です か。 にほん は はじめて です か。", l2_k: "そう です か。 日本 は はじめて です か。", rom: "Sou desu ka. Nihon wa hajimete desu ka.", l1: "Really? Is this your first time in Japan?"}
           - {who: B, l2: "はい、 はじめて です。", rom: "Hai, hajimete desu.", l1: "Yes, it's my first time.", alt: ["ええ、 はじめて です。", "Ee, hajimete desu.", "Ē, hajimete desu."]}
@@ -48,9 +49,9 @@ units:
           - {who: A, l2: "こんにちは。 ここ、 いい です か。", rom: "Konnichiwa. Koko, ii desu ka.", l1: "Hi. Is it OK if I sit here?", alt: ["Konnichiha. Koko, ii desu ka.", "Konnichiha. Koko ni suwatte mo ii desu ka.", "すみません、 ここ、 いい です か。", "Sumimasen, koko, ii desu ka.", "こんにちは。 ここ に すわって も いい です か。", "Konnichiwa. Koko ni suwatte mo ii desu ka."]}
           - {who: B, l2: "どうぞ、 どうぞ。 はじめまして。 けんた です。", rom: "Douzo, douzo. Hajimemashite. Kenta desu.", l1: "Sure, go ahead. Nice to meet you. I'm Kenta."}
           - {who: A, l2: "はじめまして。 アレックス です。 よろしく。", rom: "Hajimemashite. Arekkusu desu. Yoroshiku.", l1: "Nice to meet you. I'm Alex. Good to meet you.", alt: ["はじめまして。 アレックス です。 よろしく おねがいします。", "Hajimemashite. Arekkusu desu. Yoroshiku onegaishimasu."]}
-          - {who: B, l2: "アレックスさん は がくせい です か。", l2_k: "アレックスさん は 学生 です か。", rom: "Arekkusu-san wa gakusei desu ka.", l1: "Are you a student, Alex?"}
+          - {who: B, l2: "アレックスさん は がくせい です か。", rom: "Arekkusu-san wa gakusei desu ka.", l1: "Are you a student, Alex?"}
           - {who: A, l2: "いいえ、 かいしゃいん です。 けんたさん は？", rom: "Iie, kaishain desu. Kenta-san wa?", l1: "No, I work for a company. What about you, Kenta?", alt: ["いいえ、 かいしゃいん です。 けんたさん は がくせい です か。", "Iie, kaishain desu. Kenta-san wa gakusei desu ka.", "Iie, kaishain desu. Kenta-san ha?", "Iie, kaishain desu. Kenta-san ha gakusei desu ka."]}
-          - {who: B, l2: "ぼく は だいがくせい です。 えいご を べんきょう して います。", l2_k: "ぼく は 大学生 です。 えいご を べんきょう して います。", rom: "Boku wa daigakusei desu. Eigo o benkyou shite imasu.", l1: "I'm a university student. I'm studying English."}
+          - {who: B, l2: "ぼく は だいがくせい です。 えいご を べんきょう して います。", rom: "Boku wa daigakusei desu. Eigo o benkyou shite imasu.", l1: "I'm a university student. I'm studying English."}
           - {who: A, l2: "そう です か。 わたし は にほんご を べんきょう して います。", l2_k: "そう です か。 私 は にほんご を べんきょう して います。", rom: "Sou desu ka. Watashi wa Nihongo o benkyou shite imasu.", l1: "Oh, I see. I'm studying Japanese.", alt: ["へえ。 わたし は にほんご を べんきょう して います。", "Hee. Watashi wa Nihongo o benkyou shite imasu.", "Sou desu ka. Watashi wa Nihongo wo benkyou shite imasu.", "Sou desu ka. Watashi ha Nihongo o benkyou shite imasu.", "Sou desu ka. Watashi ha Nihongo wo benkyou shite imasu.", "Sō desu ka. Watashi wa Nihongo o benkyō shite imasu.", "Sō desu ka. Watashi wa Nihongo wo benkyō shite imasu.", "Sō desu ka. Watashi ha Nihongo o benkyō shite imasu.", "Sō desu ka. Watashi ha Nihongo wo benkyō shite imasu.", "Hee. Watashi wa Nihongo wo benkyou shite imasu.", "Hee. Watashi ha Nihongo o benkyou shite imasu.", "Hee. Watashi ha Nihongo wo benkyou shite imasu.", "Hē. Watashi wa Nihongo o benkyō shite imasu.", "Hē. Watashi wa Nihongo wo benkyō shite imasu.", "Hē. Watashi ha Nihongo o benkyō shite imasu.", "Hē. Watashi ha Nihongo wo benkyō shite imasu."]}
           - {who: B, l2: "じゃ、 いっしょ に がんばりましょう！", rom: "Ja, issho ni ganbarimashou!", l1: "Then let's both do our best!"}
       - id: ja-talk-01-compliment
@@ -62,8 +63,8 @@ units:
           - {who: A, l2: "にほんご、 じょうず です ね！", rom: "Nihongo, jouzu desu ne!", l1: "Your Japanese is really good!"}
           - {who: B, l2: "いいえ、 まだまだ です。", rom: "Iie, madamada desu.", l1: "Oh no, I've still got a long way to go.", alt: ["いえいえ、 まだまだ です。", "Ieie, madamada desu.", "いいえ、 まだまだ です よ。", "Iie, madamada desu yo."]}
           - {who: A, l2: "どの ぐらい べんきょう して います か。", rom: "Dono gurai benkyou shite imasu ka.", l1: "How long have you been studying?"}
-          - {who: B, l2: "いちねん ぐらい です。", l2_k: "一年 ぐらい です。", rom: "Ichinen gurai desu.", l1: "About a year.", alt: ["いちねん ぐらい べんきょう して います。", "Ichinen gurai benkyou shite imasu.", "いちねん ぐらい です ね。", "Ichinen gurai desu ne.", "Ichinen gurai benkyō shite imasu."]}
-          - {who: A, l2: "いちねん で？ すごい です ね。 どう やって べんきょう しました か。", l2_k: "一年 で？ すごい です ね。 どう やって べんきょう しました か。", rom: "Ichinen de? Sugoi desu ne. Dou yatte benkyou shimashita ka.", l1: "In a year? That's amazing. How did you study?"}
+          - {who: B, l2: "いちねん ぐらい です。", rom: "Ichinen gurai desu.", l1: "About a year.", alt: ["いちねん ぐらい べんきょう して います。", "Ichinen gurai benkyou shite imasu.", "いちねん ぐらい です ね。", "Ichinen gurai desu ne.", "Ichinen gurai benkyō shite imasu."]}
+          - {who: A, l2: "いちねん で？ すごい です ね。 どう やって べんきょう しました か。", rom: "Ichinen de? Sugoi desu ne. Dou yatte benkyou shimashita ka.", l1: "In a year? That's amazing. How did you study?"}
           - {who: B, l2: "がっこう と アプリ で べんきょう しました。", rom: "Gakkou to apuri de benkyou shimashita.", l1: "At a language school and with an app.", alt: ["がっこう と アプリ です。", "Gakkou to apuri desu.", "Gakkō to apuri de benkyō shimashita.", "Gakkō to apuri desu."]}
           - {who: A, l2: "そう なんです か。 わたし も えいご を べんきょう したい ん です。", l2_k: "そう なんです か。 私 も えいご を べんきょう したい ん です。", rom: "Sou nan desu ka. Watashi mo eigo o benkyou shitai n desu.", l1: "Is that right? I want to study English too."}
           - {who: B, l2: "じゃ、 こんど いっしょ に べんきょう しましょう。", rom: "Ja, kondo issho ni benkyou shimashou.", l1: "Then let's study together some time.", alt: ["じゃ、 こんど いっしょ に べんきょう しません か。", "Ja, kondo issho ni benkyou shimasen ka.", "じゃあ、 こんど いっしょ に べんきょう しましょう。", "Jaa, kondo issho ni benkyou shimashou.", "Ja, kondo issho ni benkyō shimashō.", "Ja, kondo issho ni benkyō shimasen ka.", "Jā, kondo issho ni benkyō shimashō."]}
@@ -74,8 +75,8 @@ units:
         you: B
         lines:
           - {who: A, l2: "スミスさん、 しゅっしん は どちら です か。", rom: "Sumisu-san, shusshin wa dochira desu ka.", l1: "Mr. Smith, where are you from originally?"}
-          - {who: B, l2: "すみません、 しゅっしん って なん です か。", l2_k: "すみません、 しゅっしん って 何 です か。", rom: "Sumimasen, shusshin tte nan desu ka.", l1: "Sorry, what does 'shusshin' mean?", alt: ["すみません、 「しゅっしん」 って なん です か。", "すみません、 しゅっしん は どういう いみ です か。", "Sumimasen, shusshin wa dou iu imi desu ka.", "Sumimasen, shusshin ha dou iu imi desu ka.", "Sumimasen, shusshin wa dō iu imi desu ka.", "Sumimasen, shusshin ha dō iu imi desu ka."]}
-          - {who: A, l2: "ああ、 うまれた ところ です。 どこ で うまれました か。", l2_k: "ああ、 生まれた ところ です。 どこ で 生まれました か。", rom: "Aa, umareta tokoro desu. Doko de umaremashita ka.", l1: "Oh, the place you were born. Where were you born?"}
+          - {who: B, l2: "すみません、 しゅっしん って なん です か。", rom: "Sumimasen, shusshin tte nan desu ka.", l1: "Sorry, what does 'shusshin' mean?", alt: ["すみません、 「しゅっしん」 って なん です か。", "すみません、 しゅっしん は どういう いみ です か。", "Sumimasen, shusshin wa dou iu imi desu ka.", "Sumimasen, shusshin ha dou iu imi desu ka.", "Sumimasen, shusshin wa dō iu imi desu ka.", "Sumimasen, shusshin ha dō iu imi desu ka."]}
+          - {who: A, l2: "ああ、 うまれた ところ です。 どこ で うまれました か。", rom: "Aa, umareta tokoro desu. Doko de umaremashita ka.", l1: "Oh, the place you were born. Where were you born?"}
           - {who: B, l2: "ああ、 わかりました。 マンチェスター です。", rom: "Aa, wakarimashita. Manchesutaa desu.", l1: "Ah, I see. Manchester.", alt: ["わかりました。 マンチェスター です。", "Wakarimashita. Manchesutaa desu.", "ああ、 わかりました。 マンチェスター で うまれました。", "Aa, wakarimashita. Manchesutaa de umaremashita.", "Ā, wakarimashita. Manchesutā desu.", "Wakarimashita. Manchesutā desu.", "Ā, wakarimashita. Manchesutā de umaremashita."]}
           - {who: A, l2: "マンチェスター？ サッカー で ゆうめい な まち です よね。", rom: "Manchesutaa? Sakkaa de yuumei na machi desu yo ne.", l1: "Manchester? That's the city famous for football, isn't it?"}
           - {who: B, l2: "すみません、 もう すこし ゆっくり おねがいします。", rom: "Sumimasen, mou sukoshi yukkuri onegaishimasu.", l1: "Sorry, a little more slowly, please.", alt: ["すみません、 ゆっくり おねがいします。", "Sumimasen, yukkuri onegaishimasu.", "すみません、 もう すこし ゆっくり はなして ください。", "Sumimasen, mou sukoshi yukkuri hanashite kudasai.", "Sumimasen, mō sukoshi yukkuri onegaishimasu.", "Sumimasen, mō sukoshi yukkuri hanashite kudasai."]}
@@ -87,7 +88,7 @@ units:
         scene: "You are Smith, visiting a client company in Tokyo. Mr. Tanaka meets you in reception."
         you: B
         lines:
-          - {who: A, l2: "はじめまして。 さくら しょうじ の たなか と もうします。", l2_k: "はじめまして。 さくら しょうじ の 田中 と もうします。", rom: "Hajimemashite. Sakura Shouji no Tanaka to moushimasu.", l1: "How do you do? My name is Tanaka, of Sakura Trading."}
+          - {who: A, l2: "はじめまして。 さくら しょうじ の たなか と もうします。", rom: "Hajimemashite. Sakura Shouji no Tanaka to moushimasu.", l1: "How do you do? My name is Tanaka, of Sakura Trading."}
           - {who: B, l2: "はじめまして。 スミス と もうします。", rom: "Hajimemashite. Sumisu to moushimasu.", l1: "How do you do? My name is Smith.", alt: ["はじめまして。 スミス です。", "Hajimemashite. Sumisu desu.", "はじめまして。 わたくし は スミス と もうします。", "Hajimemashite. Watakushi wa Sumisu to moushimasu.", "Hajimemashite. Sumisu to mōshimasu.", "Hajimemashite. Watakushi ha Sumisu to moushimasu.", "Hajimemashite. Watakushi wa Sumisu to mōshimasu.", "Hajimemashite. Watakushi ha Sumisu to mōshimasu."]}
           - {who: A, l2: "こちら、 わたくし の めいし です。 どうぞ よろしく おねがいします。", l2_k: "こちら、 私 の めいし です。 どうぞ よろしく おねがいします。", rom: "Kochira, watakushi no meishi desu. Douzo yoroshiku onegaishimasu.", l1: "Here is my card. I look forward to working with you."}
           - {who: B, l2: "ありがとう ございます。 わたし の めいし です。", l2_k: "ありがとう ございます。 私 の めいし です。", rom: "Arigatou gozaimasu. Watashi no meishi desu.", l1: "Thank you. And here is mine.", alt: ["ちょうだい します。 わたし の めいし です。", "Choudai shimasu. Watashi no meishi desu.", "ありがとう ございます。 こちら が わたし の めいし です。", "Arigatou gozaimasu. Kochira ga watashi no meishi desu.", "Arigatō gozaimasu. Watashi no meishi desu.", "Chōdai shimasu. Watashi no meishi desu.", "Arigatō gozaimasu. Kochira ga watashi no meishi desu."]}
@@ -102,7 +103,7 @@ units:
         you: A
         lines:
           - {who: A, l2: "あ、 すみません。 そろそろ しつれいします。", rom: "A, sumimasen. Sorosoro shitsurei shimasu.", l1: "Oh, sorry. I'd better be going.", alt: ["すみません、 そろそろ しつれいします。", "Sumimasen, sorosoro shitsurei shimasu.", "あ、 すみません。 そろそろ かえります。", "A, sumimasen. Sorosoro kaerimasu."]}
-          - {who: B, l2: "そう です か。 きょう は たのしかった です。", l2_k: "そう です か。 今日 は たのしかった です。", rom: "Sou desu ka. Kyou wa tanoshikatta desu.", l1: "Oh, OK. Today was fun."}
+          - {who: B, l2: "そう です か。 きょう は たのしかった です。", rom: "Sou desu ka. Kyou wa tanoshikatta desu.", l1: "Oh, OK. Today was fun."}
           - {who: A, l2: "わたし も たのしかった です。", l2_k: "私 も たのしかった です。", rom: "Watashi mo tanoshikatta desu.", l1: "I enjoyed it too.", alt: ["わたし も です。", "Watashi mo desu.", "こちらこそ、 たのしかった です。", "Kochirakoso, tanoshikatta desu."]}
           - {who: B, l2: "また あいましょう。 れんらく します ね。", rom: "Mata aimashou. Renraku shimasu ne.", l1: "Let's meet again. I'll be in touch."}
           - {who: A, l2: "はい、 ぜひ。 また あいましょう。", rom: "Hai, zehi. Mata aimashou.", l1: "Yes, I'd love to. Let's meet again.", alt: ["ぜひ。 また あいましょう。", "Zehi. Mata aimashou.", "はい、 ぜひ。", "Hai, zehi.", "Hai, zehi. Mata aimashō.", "Zehi. Mata aimashō."]}
@@ -113,6 +114,7 @@ units:
   - id: ja-talk-02
     title: "At a restaurant"
     goal: "I can get a table, order food and drink, ask what something is and what is recommended, explain what I can't eat, sort out a mistake and pay."
+    after: ja1-12
     notes: |
       Japanese restaurants run on set phrases from the staff, so most of your job is to understand them and answer briefly.
 
@@ -133,7 +135,7 @@ units:
         lines:
           - {who: A, l2: "いらっしゃいませ！ なんめいさま です か。", rom: "Irasshaimase! Nanmeisama desu ka.", l1: "Welcome! How many people?"}
           - {who: B, l2: "ふたり です。", l2_k: "二人 です。", rom: "Futari desu.", l1: "Two.", alt: ["ふたり おねがいします。", "Futari onegaishimasu.", "二人です"]}
-          - {who: A, l2: "すみません、 いま まんせき です。 じゅっぷん ぐらい おまち いただけます か。", l2_k: "すみません、 今 まんせき です。 十分 ぐらい おまち いただけます か。", rom: "Sumimasen, ima manseki desu. Juppun gurai omachi itadakemasu ka.", l1: "I'm sorry, we're full at the moment. Could you wait about ten minutes?"}
+          - {who: A, l2: "すみません、 いま まんせき です。 じゅっぷん ぐらい おまち いただけます か。", rom: "Sumimasen, ima manseki desu. Juppun gurai omachi itadakemasu ka.", l1: "I'm sorry, we're full at the moment. Could you wait about ten minutes?"}
           - {who: B, l2: "はい、 まちます。", rom: "Hai, machimasu.", l1: "Yes, we'll wait.", alt: ["はい、 だいじょうぶ です。", "Hai, daijoubu desu.", "はい、 まちます よ。", "Hai, machimasu yo.", "Hai, daijōbu desu."]}
           - {who: A, l2: "では、 こちら に おなまえ を おねがいします。", rom: "Dewa, kochira ni onamae o onegaishimasu.", l1: "Then could I have your name here, please?"}
           - {who: B, l2: "スミス です。", rom: "Sumisu desu.", l1: "It's Smith.", alt: ["スミス で おねがいします。", "Sumisu de onegaishimasu."]}
@@ -160,7 +162,7 @@ units:
         you: B
         lines:
           - {who: B, l2: "すみません。 おすすめ は なん です か。", l2_k: "すみません。 おすすめ は 何 です か。", rom: "Sumimasen. Osusume wa nan desu ka.", l1: "Excuse me. What do you recommend?", alt: ["すみません、 おすすめ は なん です か。", "Sumimasen, osusume wa nan desu ka.", "すみません、 おすすめ は？", "Sumimasen, osusume wa?", "Sumimasen. Osusume ha nan desu ka.", "Sumimasen, osusume ha nan desu ka.", "Sumimasen, osusume ha?"]}
-          - {who: A, l2: "きょう は さかな が いい です よ。 さしみ の もりあわせ が おすすめ です。", l2_k: "今日 は さかな が いい です よ。 さしみ の もりあわせ が おすすめ です。", rom: "Kyou wa sakana ga ii desu yo. Sashimi no moriawase ga osusume desu.", l1: "The fish is good today. I recommend the assorted sashimi."}
+          - {who: A, l2: "きょう は さかな が いい です よ。 さしみ の もりあわせ が おすすめ です。", rom: "Kyou wa sakana ga ii desu yo. Sashimi no moriawase ga osusume desu.", l1: "The fish is good today. I recommend the assorted sashimi."}
           - {who: B, l2: "さしみ は ちょっと…。 ほか に なに が あります か。", l2_k: "さしみ は ちょっと…。 ほか に 何 が あります か。", rom: "Sashimi wa chotto…. Hoka ni nani ga arimasu ka.", l1: "Sashimi's not really my thing... What else is there?", alt: ["さしみ は ちょっと…。 ほか に は？", "Sashimi wa chotto…. Hoka ni wa?", "Sashimi ha chotto…. Hoka ni nani ga arimasu ka.", "Sashimi wa chotto…. Hoka ni ha?", "Sashimi ha chotto…. Hoka ni wa?", "Sashimi ha chotto…. Hoka ni ha?"]}
           - {who: A, l2: "じゃ、 やきとり は どう です か。 とり の にく を くし で やいた もの です。", rom: "Ja, yakitori wa dou desu ka. Tori no niku o kushi de yaita mono desu.", l1: "Then how about yakitori? It's chicken grilled on skewers."}
           - {who: B, l2: "いい です ね。 それ を ください。", rom: "Ii desu ne. Sore o kudasai.", l1: "Sounds good. I'll have that.", alt: ["いい です ね。 それ に します。", "Ii desu ne. Sore ni shimasu.", "じゃ、 それ を おねがいします。", "Ja, sore o onegaishimasu.", "Ii desu ne. Sore wo kudasai.", "Ja, sore wo onegaishimasu."]}
@@ -186,8 +188,8 @@ units:
         scene: "You are out with two colleagues at an izakaya, and you order for the table."
         you: A
         lines:
-          - {who: A, l2: "すみません、 なまビール を みっつ ください。", l2_k: "すみません、 生ビール を 三つ ください。", rom: "Sumimasen, namabiiru o mittsu kudasai.", l1: "Excuse me, three draught beers, please.", alt: ["すみません、 なまビール みっつ おねがいします。", "Sumimasen, namabiiru mittsu onegaishimasu.", "なまビール を みっつ おねがいします。", "Namabiiru o mittsu onegaishimasu.", "Sumimasen, namabiiru wo mittsu kudasai.", "Sumimasen, namabīru o mittsu kudasai.", "Sumimasen, namabīru wo mittsu kudasai.", "Sumimasen, namabīru mittsu onegaishimasu.", "Namabiiru wo mittsu onegaishimasu.", "Namabīru o mittsu onegaishimasu.", "Namabīru wo mittsu onegaishimasu."]}
-          - {who: B, l2: "なま みっつ です ね。 おつまみ は いかが です か。", l2_k: "生 三つ です ね。 おつまみ は いかが です か。", rom: "Nama mittsu desu ne. Otsumami wa ikaga desu ka.", l1: "Three draughts. Anything to nibble?"}
+          - {who: A, l2: "すみません、 なまビール を みっつ ください。", l2_k: "すみません、 なまビール を 三つ ください。", rom: "Sumimasen, namabiiru o mittsu kudasai.", l1: "Excuse me, three draught beers, please.", alt: ["すみません、 なまビール みっつ おねがいします。", "Sumimasen, namabiiru mittsu onegaishimasu.", "なまビール を みっつ おねがいします。", "Namabiiru o mittsu onegaishimasu.", "Sumimasen, namabiiru wo mittsu kudasai.", "Sumimasen, namabīru o mittsu kudasai.", "Sumimasen, namabīru wo mittsu kudasai.", "Sumimasen, namabīru mittsu onegaishimasu.", "Namabiiru wo mittsu onegaishimasu.", "Namabīru o mittsu onegaishimasu.", "Namabīru wo mittsu onegaishimasu."]}
+          - {who: B, l2: "なま みっつ です ね。 おつまみ は いかが です か。", l2_k: "なま 三つ です ね。 おつまみ は いかが です か。", rom: "Nama mittsu desu ne. Otsumami wa ikaga desu ka.", l1: "Three draughts. Anything to nibble?"}
           - {who: A, l2: "えだまめ と からあげ を ください。", rom: "Edamame to karaage o kudasai.", l1: "Edamame and fried chicken, please.", alt: ["えだまめ と からあげ を おねがいします。", "Edamame to karaage o onegaishimasu.", "Edamame to karaage wo kudasai.", "Edamame to karāge o kudasai.", "Edamame to karāge wo kudasai.", "Edamame to karaage wo onegaishimasu.", "Edamame to karāge o onegaishimasu.", "Edamame to karāge wo onegaishimasu."]}
           - {who: B, l2: "はい。 ほか に は？", rom: "Hai. Hoka ni wa?", l1: "Right. Anything else?"}
           - {who: A, l2: "とりあえず、 いじょう です。", rom: "Toriaezu, ijou desu.", l1: "That's all for now.", alt: ["とりあえず、 それ で おねがいします。", "Toriaezu, sore de onegaishimasu.", "いじょう です。", "Ijou desu.", "Toriaezu, ijō desu.", "Ijō desu."]}
@@ -225,6 +227,7 @@ units:
   - id: ja-talk-03
     title: "Shopping"
     goal: "I can answer a cashier's questions, ask whether a shop has something, try things on, buy medicine, ask for gift wrapping and exchange a purchase."
+    after: ja1-12
     notes: |
       Shop staff ask the same few questions everywhere, and **はい、 おねがいします** or **いいえ、 だいじょうぶ です** answers almost all of them.
 
@@ -268,7 +271,7 @@ units:
           - {who: A, l2: "この あおい の は いくら です か。", rom: "Kono aoi no wa ikura desu ka.", l1: "How much is this blue one?", alt: ["この あおい かさ は いくら です か。", "Kono aoi kasa wa ikura desu ka.", "これ は いくら です か。", "Kore wa ikura desu ka.", "Kono aoi no ha ikura desu ka.", "Kono aoi kasa ha ikura desu ka.", "Kore ha ikura desu ka."]}
           - {who: B, l2: "にせん はっぴゃく えん です。 おりたたみがさ なら こちら に も ございます よ。", l2_k: "二千 八百 円 です。 おりたたみがさ なら こちら に も ございます よ。", rom: "Nisen happyaku en desu. Oritatamigasa nara kochira ni mo gozaimasu yo.", l1: "2,800 yen. If you'd like an oritatami-gasa, we have those here too."}
           - {who: A, l2: "すみません、 おりたたみがさ って なん です か。", l2_k: "すみません、 おりたたみがさ って 何 です か。", rom: "Sumimasen, oritatamigasa tte nan desu ka.", l1: "Sorry, what's an 'oritatami-gasa'?", alt: ["おりたたみがさ って なん です か。", "Oritatamigasa tte nan desu ka."]}
-          - {who: B, l2: "ちいさく たためる かさ です。 かばん に はいります よ。", l2_k: "小さく たためる かさ です。 かばん に はいります よ。", rom: "Chiisaku tatameru kasa desu. Kaban ni hairimasu yo.", l1: "An umbrella that folds up small. It fits in your bag."}
+          - {who: B, l2: "ちいさく たためる かさ です。 かばん に はいります よ。", rom: "Chiisaku tatameru kasa desu. Kaban ni hairimasu yo.", l1: "An umbrella that folds up small. It fits in your bag."}
           - {who: A, l2: "いい です ね。 じゃ、 それ に します。", rom: "Ii desu ne. Ja, sore ni shimasu.", l1: "Great. I'll take one of those, then.", alt: ["いい です ね。 じゃ、 それ を ください。", "Ii desu ne. Ja, sore o kudasai.", "じゃ、 それ に します。", "Ja, sore ni shimasu.", "Ii desu ne. Ja, sore wo kudasai."]}
       - id: ja-talk-03-trying-on
         type: dialogue
@@ -280,8 +283,8 @@ units:
           - {who: A, l2: "はい、 どうぞ。 しちゃくしつ は あちら です。", rom: "Hai, douzo. Shichakushitsu wa achira desu.", l1: "Of course. The fitting room is over there."}
           - {who: B, l2: "ありがとう ございます。", rom: "Arigatou gozaimasu.", l1: "Thank you.", alt: ["どうも。", "Doumo.", "Arigatō gozaimasu.", "Dōmo."]}
           - {who: A, l2: "いかが です か。", rom: "Ikaga desu ka.", l1: "How is it?"}
-          - {who: B, l2: "ちょっと おおきい です。 エム は あります か。", l2_k: "ちょっと 大きい です。 エム は あります か。", rom: "Chotto ookii desu. Emu wa arimasu ka.", l1: "It's a bit big. Do you have a medium?", alt: ["ちょっと おおきい です。 エムサイズ は あります か。", "Chotto ookii desu. Emusaizu wa arimasu ka.", "ちょっと おおきい です。 もう すこし ちいさい の は あります か。", "Chotto ookii desu. Mou sukoshi chiisai no wa arimasu ka.", "Chotto ookii desu. Emu ha arimasu ka.", "Chotto ōkii desu. Emu wa arimasu ka.", "Chotto ōkii desu. Emu ha arimasu ka.", "Chotto ookii desu. Emusaizu ha arimasu ka.", "Chotto ōkii desu. Emusaizu wa arimasu ka.", "Chotto ōkii desu. Emusaizu ha arimasu ka.", "Chotto ookii desu. Mou sukoshi chiisai no ha arimasu ka.", "Chotto ōkii desu. Mō sukoshi chiisai no wa arimasu ka.", "Chotto ōkii desu. Mō sukoshi chiisai no ha arimasu ka."]}
-          - {who: A, l2: "もうしわけ ございません。 エム は いま きらして おりまして…。", l2_k: "もうしわけ ございません。 エム は 今 きらして おりまして…。", rom: "Moushiwake gozaimasen. Emu wa ima kirashite orimashite….", l1: "I'm terribly sorry. We're out of mediums at the moment..."}
+          - {who: B, l2: "ちょっと おおきい です。 エム は あります か。", rom: "Chotto ookii desu. Emu wa arimasu ka.", l1: "It's a bit big. Do you have a medium?", alt: ["ちょっと おおきい です。 エムサイズ は あります か。", "Chotto ookii desu. Emusaizu wa arimasu ka.", "ちょっと おおきい です。 もう すこし ちいさい の は あります か。", "Chotto ookii desu. Mou sukoshi chiisai no wa arimasu ka.", "Chotto ookii desu. Emu ha arimasu ka.", "Chotto ōkii desu. Emu wa arimasu ka.", "Chotto ōkii desu. Emu ha arimasu ka.", "Chotto ookii desu. Emusaizu ha arimasu ka.", "Chotto ōkii desu. Emusaizu wa arimasu ka.", "Chotto ōkii desu. Emusaizu ha arimasu ka.", "Chotto ookii desu. Mou sukoshi chiisai no ha arimasu ka.", "Chotto ōkii desu. Mō sukoshi chiisai no wa arimasu ka.", "Chotto ōkii desu. Mō sukoshi chiisai no ha arimasu ka."]}
+          - {who: A, l2: "もうしわけ ございません。 エム は いま きらして おりまして…。", rom: "Moushiwake gozaimasen. Emu wa ima kirashite orimashite….", l1: "I'm terribly sorry. We're out of mediums at the moment..."}
           - {who: B, l2: "そう です か。 じゃ、 ちょっと かんがえます。", rom: "Sou desu ka. Ja, chotto kangaemasu.", l1: "I see. Then I'll think about it.", alt: ["そう です か。 また きます。", "Sou desu ka. Mata kimasu.", "わかりました。 ちょっと かんがえます。", "Wakarimashita. Chotto kangaemasu.", "Sō desu ka. Ja, chotto kangaemasu.", "Sō desu ka. Mata kimasu."]}
           - {who: A, l2: "はい。 また どうぞ。", rom: "Hai. Mata douzo.", l1: "Of course. Please come again."}
       - id: ja-talk-03-pharmacy
@@ -317,10 +320,10 @@ units:
         scene: "Yesterday you bought a pair of trainers, but they pinch. You take them back to the shop with the receipt."
         you: A
         lines:
-          - {who: A, l2: "すみません、 きのう この くつ を かいました が、 ちょっと ちいさい です。", l2_k: "すみません、 きのう この くつ を かいました が、 ちょっと 小さい です。", rom: "Sumimasen, kinou kono kutsu o kaimashita ga, chotto chiisai desu.", l1: "Excuse me, I bought these shoes yesterday, but they're a bit small.", alt: ["すみません、 きのう この くつ を かいました。 でも、 ちょっと ちいさい です。", "Sumimasen, kinou kono kutsu o kaimashita. Demo, chotto chiisai desu.", "Sumimasen, kinou kono kutsu wo kaimashita ga, chotto chiisai desu.", "Sumimasen, kinō kono kutsu o kaimashita ga, chotto chiisai desu.", "Sumimasen, kinō kono kutsu wo kaimashita ga, chotto chiisai desu.", "Sumimasen, kinou kono kutsu wo kaimashita. Demo, chotto chiisai desu.", "Sumimasen, kinō kono kutsu o kaimashita. Demo, chotto chiisai desu.", "Sumimasen, kinō kono kutsu wo kaimashita. Demo, chotto chiisai desu."]}
+          - {who: A, l2: "すみません、 きのう この くつ を かいました が、 ちょっと ちいさい です。", rom: "Sumimasen, kinou kono kutsu o kaimashita ga, chotto chiisai desu.", l1: "Excuse me, I bought these shoes yesterday, but they're a bit small.", alt: ["すみません、 きのう この くつ を かいました。 でも、 ちょっと ちいさい です。", "Sumimasen, kinou kono kutsu o kaimashita. Demo, chotto chiisai desu.", "Sumimasen, kinou kono kutsu wo kaimashita ga, chotto chiisai desu.", "Sumimasen, kinō kono kutsu o kaimashita ga, chotto chiisai desu.", "Sumimasen, kinō kono kutsu wo kaimashita ga, chotto chiisai desu.", "Sumimasen, kinou kono kutsu wo kaimashita. Demo, chotto chiisai desu.", "Sumimasen, kinō kono kutsu o kaimashita. Demo, chotto chiisai desu.", "Sumimasen, kinō kono kutsu wo kaimashita. Demo, chotto chiisai desu."]}
           - {who: B, l2: "そう です か。 レシート は おもち です か。", rom: "Sou desu ka. Reshiito wa omochi desu ka.", l1: "I see. Do you have the receipt?"}
           - {who: A, l2: "はい、 これ です。", rom: "Hai, kore desu.", l1: "Yes, here it is.", alt: ["はい、 あります。", "Hai, arimasu.", "はい、 どうぞ。", "Hai, douzo.", "Hai, dōzo."]}
-          - {who: B, l2: "では、 おおきい サイズ と こうかん しましょう か。", l2_k: "では、 大きい サイズ と こうかん しましょう か。", rom: "Dewa, ookii saizu to koukan shimashou ka.", l1: "Then shall we exchange them for a bigger size?"}
+          - {who: B, l2: "では、 おおきい サイズ と こうかん しましょう か。", rom: "Dewa, ookii saizu to koukan shimashou ka.", l1: "Then shall we exchange them for a bigger size?"}
           - {who: A, l2: "はい。 にじゅうなな センチ は あります か。", l2_k: "はい。 二十七 センチ は あります か。", rom: "Hai. Nijuunana senchi wa arimasu ka.", l1: "Yes. Do you have a 27?", alt: ["はい。 にじゅうなな センチ を おねがいします。", "Hai. Nijuunana senchi o onegaishimasu.", "はい、 おねがいします。 にじゅうなな センチ は あります か。", "Hai, onegaishimasu. Nijuunana senchi wa arimasu ka.", "Hai. Nijuunana senchi ha arimasu ka.", "Hai. Nijūnana senchi wa arimasu ka.", "Hai. Nijūnana senchi ha arimasu ka.", "Hai. Nijuunana senchi wo onegaishimasu.", "Hai. Nijūnana senchi o onegaishimasu.", "Hai. Nijūnana senchi wo onegaishimasu.", "Hai, onegaishimasu. Nijuunana senchi ha arimasu ka.", "Hai, onegaishimasu. Nijūnana senchi wa arimasu ka.", "Hai, onegaishimasu. Nijūnana senchi ha arimasu ka."]}
           - {who: B, l2: "しょうしょう おまち ください。 … はい、 ございます。 どうぞ はいて みて ください。", rom: "Shoushou omachi kudasai. … Hai, gozaimasu. Douzo haite mite kudasai.", l1: "One moment, please. ... Yes, we have them. Please try them on."}
           - {who: A, l2: "ちょうど いい です。 これ で おねがいします。", rom: "Choudo ii desu. Kore de onegaishimasu.", l1: "These are just right. I'll take these, please.", alt: ["ちょうど いい です。 これ に します。", "Choudo ii desu. Kore ni shimasu.", "Chōdo ii desu. Kore de onegaishimasu.", "Chōdo ii desu. Kore ni shimasu."]}
@@ -329,6 +332,7 @@ units:
   - id: ja-talk-04
     title: "Asking the way"
     goal: "I can stop someone politely, ask for a place, follow and check directions, find the right exit, platform or bus, and give simple directions myself."
+    after: ja1-18
     notes: |
       - **Stop someone**: すみません、 ちょっと いい です か. Then [place] は どこ です か, or [place] へ は どう いけば いい です か.
       - **Understand the answer**: listen for まっすぐ, みぎ, ひだり, 〜を わたって, 〜めの かど, つきあたり and landmarks: コンビニ, しんごう (traffic lights), こうさてん.
@@ -424,6 +428,7 @@ units:
   - id: ja-talk-05
     title: "At the doctor's"
     goal: "I can register at a clinic, describe my symptoms and since when, understand instructions for medicine, ask what I may and may not do, and call in sick."
+    after: ja1-18
     notes: |
       Clinics in Japan start at the reception desk with your **ほけんしょう** (insurance card) and a **もんしんひょう** (health questionnaire). Ask for an English one if you need it: えいご の は あります か.
 
@@ -525,6 +530,7 @@ units:
   - id: ja-talk-06
     title: "Making plans"
     goal: "I can invite someone, accept or decline politely, settle a day, time and place, change a plan, warn that I'm running late, and make plans casually with friends."
+    after: ja1-18
     notes: |
       - **Invite softly**: 〜ません か (polite) or 〜ない？ (casual): こんど いっしょ に ごはん を たべません か.
       - **Accept**: いい です ね！ **ぜひ** (I'd love to) · たのしみ に して います.
@@ -630,6 +636,7 @@ units:
   - id: ja-talk-07
     title: "On the phone"
     goal: "I can book a table by phone, ask for someone at a company, leave a message, deal with a wrong number or a bad line, and phone a friend."
+    after: ja1-18
     notes: |
       Phone Japanese is more formal than face-to-face Japanese, and it is full of fixed phrases.
 
@@ -732,6 +739,7 @@ units:
   - id: ja-talk-08
     title: "Hotel and station"
     goal: "I can check in and out, ask about breakfast, Wi-Fi and luggage, report a problem in my room, buy a Shinkansen ticket and get help with lost property."
+    after: ja1-18
     notes: |
       Hotel and station staff speak polished keigo. You don't need to answer in kind: clear です/ます is perfect.
 

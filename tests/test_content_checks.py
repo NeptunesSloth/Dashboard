@@ -507,8 +507,8 @@ def test_a_kanji_spelling_reads_as_the_kana_beside_it(lang):
 @pytest.mark.parametrize("lang", sorted(LANGS))
 def test_a_kanji_spelling_uses_only_kanji_the_course_has_taught(lang):
     """Every kanji in a kanji spelling is a glyph item of that unit or an earlier one, the stages of the
-    track taken in order (A1, then A2). An add-on is taken beside the course from the start, so it may
-    use the kanji of the first stage only."""
+    track taken in order (A1, then A2). A unit of an add-on may use what has been taught by the course
+    unit it waits for (its ``after``), or the kanji of the first stage where it names none."""
     _needs(lang, "kanji_spelling")
     track = next(t for t in packs.tracks().values() if str(t["lang"])[:2] == lang)
     known: set[str] = set()
@@ -523,9 +523,53 @@ def test_a_kanji_spelling_uses_only_kanji_the_course_has_taught(lang):
     assert len(first) >= 30 and len(known) > len(first)
     bad = []
     for p, it in _items(lang):
-        allowed = taught.get(it["unit"], first) if p["id"] in track["stages"] else first
+        if p["id"] in track["stages"]:
+            allowed = taught[it["unit"]]
+        else:                                           # an add-on unit: what the course unit it waits for has taught
+            unit = next(u for u in p["units"] if u["id"] == it["unit"])
+            allowed = taught.get(unit.get("after"), first)
         for where, _kana, kanji in _kanji_spellings(it):
             extra = set(_HAN.findall(kanji)) - allowed - {"々"}
             if extra:
                 bad.append((where, kanji, "".join(sorted(extra))))
     assert not bad, bad[:30]
+
+
+def test_a_real_japanese_item_carries_its_kanji_spelling_through_the_engine():
+    """packs.py keeps ``l2_k`` / ``ex_k`` on the loaded item, and the engine sends them where the learner
+    reads the word: the card that introduces it, the exercise, and the feedback after an answer."""
+    it = next(i for _p, i in _items("ja") if i["type"] == "vocab" and i.get("l2_k") and i.get("ex_k"))
+    pack = packs.get(it["pack"])
+    assert packs.item_index()[it["id"]]["l2_k"] == it["l2_k"] and not _HAN.search(it["l2"])
+    card = engine._public_item(it)
+    assert (card["l2"], card["l2_k"], card["ex"], card["ex_k"]) == (it["l2"], it["l2_k"], it["ex"], it["ex_k"])
+    assert engine.build_exercise(it, "choose_l1", pack, 0)["prompt_k"] == it["l2_k"]
+    shown = engine._explain(it)
+    assert shown["l2_k"] == it["l2_k"] and shown["ex_k"] == it["ex_k"] and shown["l2"] == it["l2"]
+    assert it["l2_k"] in engine._accepted(it)
+    for typed in (it["l2"], it["l2_k"], it["rom"]):
+        r = engine.check(it, "type_l2", typed)
+        assert r["correct"] and not r["flag"], typed
+
+
+def test_a_conversation_unit_names_a_course_unit_of_its_own_track_to_wait_for():
+    """``after`` on a talk unit is validated (a unit of a stage of the same track) and is what the engine
+    uses; the three courses name one for every conversation unit, in course order."""
+    assert packs.check_after(packs.load_all()) == []
+    for tid in ("mandarin", "japanese", "korean"):
+        track = packs.tracks()[tid]
+        talk = next(packs.get(pid) for pid in track["addons"] if packs.get(pid).get("addon") == "talk")
+        order = [u["id"] for sid in track["stages"] for u in packs.get(sid)["units"]]
+        named = [u.get("after") for u in talk["units"]]
+        assert all(a in order for a in named), (tid, named)
+        assert [order.index(a) for a in named] == sorted(order.index(a) for a in named), (tid, named)
+        assert [engine.talk_after(talk, track)[u["id"]]["unit"] for u in talk["units"]] == named
+    other = {**packs.load_all()}
+    ko = packs.get("korean-talk")
+    other["korean-talk"] = {**ko, "units": [{**ko["units"][0], "after": "ja1-09"}, *ko["units"][1:]]}
+    assert packs.check_after(other)
+    unit = {"id": "kk-u", "title": "t", "goal": "g", "notes": "n", "after": "kk-u0",
+            "items": [{"id": f"kk-{i}", "type": "vocab", "l2": f"a{i}", "l1": f"b{i}"} for i in range(4)]}
+    head = {"id": "kk-test", "title": "t", "blurb": "b", "hall": "h", "kind": "language", "language": "x", "lang": "fr-FR"}
+    assert packs.validate_pack({**head, "units": [unit]})                                   # not an add-on
+    assert packs.validate_pack({**head, "track": "kk", "addon": "talk", "units": [unit]}) == []

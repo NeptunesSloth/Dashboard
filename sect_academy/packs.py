@@ -8,7 +8,9 @@ A pack is one course (a language level or a certification). Schema — see
                      track? + (level? | addon?)  — see "Tracks" below
     cert packs:      exam {name, code, questions, minutes, pass_pct,
                            domains: [{id, title, weight}]}
-    units: [{id, title, goal, notes, domain?, items: [...]}]
+    units: [{id, title, goal, notes, domain?, after?, items: [...]}]
+                     ``after`` (units of an add-on only): the id of the course unit, in one of the stages of
+                     the same track, after which this unit is best taken (the conversations wait for it).
 
 Item types:
     vocab / phrase  {id, type, l2, l1, alt?, note?, ex?, ex_l1?, rom?, ex_rom?, l2_k?, ex_k?}
@@ -281,7 +283,7 @@ def _validate_kanji_spelling(where: str, kana, kanji, lang: str, err) -> None:
 
 
 def _validate_units(units, kind, domains: set[str], err, seen_units: set[str], seen_items: set[str],
-                    lang: str = "") -> None:
+                    lang: str = "", addon: bool = False) -> None:
     if not isinstance(units, list) or not units:
         err("no units")
         return
@@ -296,6 +298,8 @@ def _validate_units(units, kind, domains: set[str], err, seen_units: set[str], s
         for key in ("title", "goal", "notes"):
             if not _s(u.get(key)):
                 err(f"unit {uid}: missing {key}")
+        if "after" in u and (not addon or not isinstance(u.get("after"), str) or not _ID.match(u["after"])):
+            err(f"unit {uid}: after is the id of a course unit, and belongs to the units of a track add-on")
         if kind == "cert" and str(u.get("domain", "")) not in domains:
             err(f"unit {uid}: domain {u.get('domain')!r} not in exam.domains")
         items = u.get("items")
@@ -463,6 +467,19 @@ def build_tracks(all_packs: dict[str, dict]) -> tuple[dict[str, dict], list[str]
     return {k: v for k, v in out.items() if v["stages"] or v["addons"]}, errs
 
 
+def check_after(all_packs: dict[str, dict], found: dict[str, dict] | None = None) -> list[str]:
+    """Problems with ``after`` on add-on units: each must name a unit of a stage pack of the same track."""
+    found = build_tracks(all_packs)[0] if found is None else found
+    errs: list[str] = []
+    for t in found.values():
+        course = {u.get("id") for sid in t["stages"] for u in all_packs[sid].get("units", [])}
+        for pid in t["addons"]:
+            for u in all_packs[pid].get("units", []):
+                if "after" in u and u["after"] not in course:
+                    errs.append(f"{pid}: unit {u.get('id')}: after {u['after']!r} is not a unit of {' / '.join(t['stages']) or 'any stage'}")
+    return errs
+
+
 def tracks() -> dict[str, dict]:
     """The language tracks (see "Tracks" above), by track id, from the YAML courses."""
     global _tracks
@@ -505,7 +522,8 @@ def validate_pack(pack, source: str = "", base: dict | None = None) -> list[str]
         domains = {str(d["id"]) for d in (base.get("exam") or {}).get("domains", [])}
         seen_units = {u["id"] for u in base.get("units", [])}
         seen_items = {iid for u in base.get("units", []) for it in u["items"] for iid in item_ids(it)}
-        _validate_units(pack.get("units"), base.get("kind"), domains, err, seen_units, seen_items, _s(base.get("lang")))
+        _validate_units(pack.get("units"), base.get("kind"), domains, err, seen_units, seen_items, _s(base.get("lang")),
+                        bool(base.get("track") and base.get("addon")))
         return errs
     pid = _s(pack.get("id"))
     if not _ID.match(pid):
@@ -548,7 +566,8 @@ def validate_pack(pack, source: str = "", base: dict | None = None) -> list[str]
             total = sum(d.get("weight", 0) for d in doms if isinstance(d, dict))
             if doms and abs(total - 100) > 0.5:
                 err(f"exam domain weights sum to {total}, not 100")
-    _validate_units(pack.get("units"), kind, domains, err, set(), set(), _s(pack.get("lang")))
+    _validate_units(pack.get("units"), kind, domains, err, set(), set(), _s(pack.get("lang")),
+                    bool(pack.get("track") and pack.get("addon")))
     return errs
 
 
@@ -626,6 +645,14 @@ def _load_files() -> dict[str, dict]:
         if base is None or validate_pack(part, name, base):
             continue
         base["units"] = base["units"] + part["units"]
+    found = build_tracks(out)[0]
+    if check_after(out, found):                    # an ``after`` that names no course unit is ignored, not fatal
+        for t in found.values():
+            course = {u["id"] for sid in t["stages"] for u in out[sid]["units"]}
+            for pid in t["addons"]:
+                for u in out[pid]["units"]:
+                    if u.get("after") not in course:
+                        u.pop("after", None)
     ids: set[str] = set()
     for pid in list(out):                          # item ids are global: drop a pack that collides
         out[pid] = _expand_pictures(out[pid])
@@ -706,6 +733,7 @@ def main(argv: list[str]) -> int:
             print(f"ok   {path.name} [{label}]: {len(pack['units'])} units, {n} items {kinds}")
     if not only:
         found, terrs = build_tracks(bases)
+        terrs += check_after(bases, found)
         for e in terrs:
             print("FAIL", e)
         bad += bool(terrs)
