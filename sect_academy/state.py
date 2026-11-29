@@ -79,6 +79,7 @@ def blank() -> dict:
         "dict_user": {},              # word -> your own dictionary meaning (reader.py)
         "words": {},                  # word -> {l1, form, ctx, ts}: saved to learn ("My words")
         "book_pos": {},               # book id -> reading position (character offset); the books sit beside this file
+        "games": {},                  # the minigames' own log (games.py); never read by the scheduler
     }
 
 
@@ -213,6 +214,8 @@ def sanitize(data: dict) -> dict:
     st["placements"] = {_str(k, "", 64): {**{x: _int(v.get(x), 0, 0) for x in ("passed_units", "units", "placed", "asked", "right")},
                                           **{x: _str(v.get(x), "", 64) for x in ("level", "stage")}}
                         for k, v in (pl.items() if isinstance(pl, dict) else []) if isinstance(k, str) and isinstance(v, dict)}
+    from . import games              # local import, as above
+    st["games"] = games.sanitize(data.get("games"))
     return st
 
 

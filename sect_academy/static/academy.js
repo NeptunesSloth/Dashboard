@@ -8,6 +8,7 @@ import { renderRead } from '/reader.js';
 import { figure, label as pinLabel, introHtml as pictureIntro, labelAll, dragExercise, tapExercise } from '/pictures.js';
 import { writeExercise } from '/handwriting.js';
 import { hasSpeech, voiceFor, speak as say, noVoiceOnce, voiceNote, onVoices, voicesKnown, WINDOWS_HINT } from '/voices.js';
+import { renderPlay, PLAY_ICON } from '/games.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -176,6 +177,11 @@ document.addEventListener('click', (e) => {
   e.preventDefault(); go(a.getAttribute('href'));
 });
 window.addEventListener('popstate', () => go(location.pathname + location.search, false));
+
+/* ---------------- play: the minigames live in games.js; this is their whole hook ---------------- */
+ICON.play = PLAY_ICON;
+ROUTES['/play'] = (params) => renderPlay(params, { api, esc, num, toast, view, go: (p) => go(p), setKeys: (fn) => { keyHandler = fn; } });
+NAV.splice(NAV.length - 1, 0, ['/play', 'play', 'Play']);
 
 /* ---------------- sheet ---------------- */
 function openSheet(html) {
