@@ -1,4 +1,4 @@
-# Listen-first conversations, French A1-A2: heard before they are read (docs/ACADEMY_CONTENT.md, "Listening").
+# Listen-first conversations, French A1-B1: heard before they are read (docs/ACADEMY_CONTENT.md, "Listening").
 # Checked by: python scripts/check_listening.py french   (schema, giveaways, known-word coverage, romanisation)
 id: french-listen
 title: "French — Listening"
@@ -8,7 +8,7 @@ lang: fr-FR
 track: french
 addon: listen
 hall: tongues_west
-blurb: "Conversations you hear before you read them: 27 short exchanges at A1 and A2, each with questions on the gist and the detail, then the transcript. They use the words the course has taught by then."
+blurb: "Conversations you hear before you read them: 39 exchanges from A1 to B1, each with questions on the gist and the detail, then the transcript. They use the words the course has taught by then."
 units:
   # ------------------------------------------------------------------ A1
   - id: fr-ls-01
@@ -712,3 +712,381 @@ units:
           - {stage: detail, kind: choose, q: "What do you think 'si' means in Bruno's last line?", options: ["if", "yes", "because", "when"], answer: "if", lines: [10], why: "Going to hospital depends on a condition: 'si demain ça ne va pas mieux' — if it is no better tomorrow."}
           - {stage: detail, kind: tfn, q: "They will go to hospital tomorrow whatever happens.", answer: "false", lines: [10], why: "Only 'si demain ça ne va pas mieux'."}
           - {stage: detail, kind: tfn, q: "Bruno goes to the cinema without her tonight.", answer: "not said", lines: [0, 10], why: "He says he is coming over with water, but nothing about the film after that."}
+
+  # ------------------------------------------------------------------ B1
+  - id: fr-ls-10
+    title: "Decisions and advice"
+    goal: "I can follow longer conversations by ear: decisions and advice."
+    after: fr3-03
+    level: B1
+    notes: "People think aloud before they decide. Keep apart what is real (j'ai, je vais) and what is only imagined (si j'avais…, je ferais…), and listen for il faut que and je veux que: what someone needs or wants to happen."
+    items:
+      - id: fr-ls-10-a
+        type: listening
+        title: "A call to her brother"
+        scene: "Inès phones her brother Karim one evening."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["patron", "emploi", "choix", "salaire", "collègue", "examen"]
+          heard: ["patron", "emploi", "choix"]
+        lines:
+          - {who: A, name: "Inès", l2: "Salut, Karim ! Tu as cinq minutes ? Il faut que je te parle de quelque chose.", l1: "Hi, Karim! Do you have five minutes? I need to talk to you about something."}
+          - {who: B, name: "Karim", l2: "Oui, bien sûr. Qu'est-ce qui se passe ?", l1: "Yes, of course. What's going on?"}
+          - {who: A, name: "Inès", l2: "Mon entreprise ouvre un bureau à Londres, et mon patron veut que j'y aille pour deux ans.", l1: "My company is opening an office in London, and my boss wants me to go there for two years."}
+          - {who: B, name: "Karim", l2: "À Londres ? Mais c'est génial ! Tu rêves de vivre à l'étranger depuis des années.", l1: "In London? But that's brilliant! You've been dreaming of living abroad for years."}
+          - {who: A, name: "Inès", l2: "Oui, je sais. Mais je doute que ce soit le bon moment. Maman a été malade tout l'hiver, et je viens de déménager.", l1: "Yes, I know. But I doubt it's the right moment. Mum was ill all winter, and I've only just moved."}
+          - {who: B, name: "Karim", l2: "Écoute, maman va beaucoup mieux. Et ton appartement, tu pourrais le louer à quelqu'un.", l1: "Listen, Mum is much better. And your flat, you could let it to someone."}
+          - {who: A, name: "Inès", l2: "Et si je ne trouvais pas d'amis ? Je ne connais personne à Londres.", l1: "And what if I didn't find any friends? I don't know anyone in London."}
+          - {who: B, name: "Karim", l2: "Si j'étais toi, j'accepterais. Si ça ne te plaît pas, tu rentreras en France, c'est tout.", l1: "If I were you, I'd accept. If you don't like it, you'll come back to France, that's all."}
+          - {who: A, name: "Inès", l2: "Tu crois ? Il faut que je donne ma réponse avant vendredi.", l1: "Do you think so? I have to give my answer before Friday."}
+          - {who: B, name: "Karim", l2: "Tu en as parlé à Julien ? Qu'est-ce qu'il en pense ?", l1: "Have you talked to Julien about it? What does he think?"}
+          - {who: A, name: "Inès", l2: "Il est content pour moi, mais il a peur que je parte sans lui. Il ne peut pas quitter son emploi.", l1: "He's pleased for me, but he's afraid I'll go without him. He can't leave his job."}
+          - {who: B, name: "Karim", l2: "Alors il faut que vous en parliez ce soir, tous les deux. Ce choix, vous devez le faire ensemble.", l1: "Then the two of you need to talk about it this evening. This is a choice you have to make together."}
+          - {who: A, name: "Inès", l2: "Tu as raison. Je te téléphone demain. Merci, Karim !", l1: "You're right. I'll phone you tomorrow. Thanks, Karim!"}
+        questions:
+          - {stage: gist, kind: choose, q: "What does Inès want to talk about?", options: ["A job her company wants her to take abroad", "Their mother's illness", "Her move to a new flat", "A holiday she is planning in London"], answer: "A job her company wants her to take abroad", lines: [2], why: "'Mon entreprise ouvre un bureau à Londres, et mon patron veut que j'y aille pour deux ans.'"}
+          - {stage: gist, kind: choose, q: "What does Karim think she should do?", options: ["Say yes", "Say no, because of their mother", "Wait until Julien can come too"], answer: "Say yes", lines: [3, 7], why: "'C'est génial !' and then 'si j'étais toi, j'accepterais'."}
+          - {stage: detail, kind: choose, q: "How long would Inès be in London?", options: ["Two years", "One winter", "Several years"], answer: "Two years", lines: [2], why: "'Pour deux ans.' The winter is when their mother was ill, and 'des années' is how long Inès has dreamed of living abroad."}
+          - {stage: detail, kind: choose, q: "Why does Inès doubt that this is the right moment?", options: ["Their mother has been ill and she has only just moved", "She has only just started in this job", "Julien has just lost his job", "She does not want to live abroad"], answer: "Their mother has been ill and she has only just moved", lines: [4], why: "'Maman a été malade tout l'hiver, et je viens de déménager.'"}
+          - {stage: detail, kind: tfn, q: "Their mother is still very ill.", answer: "false", lines: [4, 5], why: "She was ill all winter, but Karim says 'maman va beaucoup mieux'."}
+          - {stage: detail, kind: choose, q: "What does Karim suggest she does with her flat?", options: ["Let it to someone", "Sell it", "Leave it to Julien"], answer: "Let it to someone", lines: [5], why: "'Ton appartement, tu pourrais le louer à quelqu'un.'"}
+          - {stage: detail, kind: choose, q: "Could Julien go to London with her?", options: ["It seems not: he cannot leave his job", "Yes, he is looking forward to it", "Nobody has asked him yet"], answer: "It seems not: he cannot leave his job", lines: [9, 10], why: "Nobody says it outright, but he is afraid she will go 'sans lui' and 'il ne peut pas quitter son emploi'."}
+          - {stage: detail, kind: tfn, q: "Inès speaks good English.", answer: "not said", lines: [2, 6], why: "She worries about finding friends in London; the language is never mentioned."}
+      - id: fr-ls-10-b
+        type: listening
+        title: "Claire and Marc"
+        scene: "Two colleagues talk at the office."
+        lines:
+          - {who: A, name: "Claire", l2: "Marc, tu as parlé au patron ce matin ? Il veut le rapport vendredi, pas lundi.", l1: "Marc, did you speak to the boss this morning? He wants the report on Friday, not Monday."}
+          - {who: B, name: "Marc", l2: "Vendredi ? Mais c'est dans deux jours ! Le délai est beaucoup trop court.", l1: "Friday? But that's in two days! The deadline is far too short."}
+          - {who: A, name: "Claire", l2: "Je sais. Mais le client vient vendredi après-midi. Il faut qu'on finisse avant midi.", l1: "I know. But the client is coming on Friday afternoon. We have to finish before noon."}
+          - {who: B, name: "Marc", l2: "Écoute, Claire, je voudrais bien t'aider, mais ce soir il faut que j'aille chercher mes enfants à cinq heures.", l1: "Listen, Claire, I'd like to help you, but this evening I have to fetch my children at five."}
+          - {who: A, name: "Claire", l2: "Et demain matin ? Si tu t'occupais des prix, je pourrais écrire le reste ce soir.", l1: "And tomorrow morning? If you dealt with the prices, I could write the rest this evening."}
+          - {who: B, name: "Marc", l2: "Demain matin, j'ai une réunion avec l'équipe de Lyon, de neuf heures à dix heures.", l1: "Tomorrow morning I have a meeting with the Lyon team, from nine to ten."}
+          - {who: A, name: "Claire", l2: "Alors après dix heures. J'ai besoin d'un coup de main, Marc, s'il te plaît.", l1: "After ten, then. I need a hand, Marc, please."}
+          - {who: B, name: "Marc", l2: "D'accord. Après la réunion, je m'occupe des prix. Mais je doute qu'on puisse tout finir à temps.", l1: "All right. After the meeting, I'll deal with the prices. But I doubt we can finish everything in time."}
+          - {who: A, name: "Claire", l2: "Si on n'a pas fini jeudi soir, je préviens le patron. Il faut qu'il sache que le délai était trop court.", l1: "If we haven't finished by Thursday evening, I'll warn the boss. He needs to know that the deadline was too short."}
+          - {who: B, name: "Marc", l2: "Tu ne veux pas le prévenir maintenant ? À ta place, je lui parlerais aujourd'hui.", l1: "Don't you want to warn him now? If I were you, I'd speak to him today."}
+          - {who: A, name: "Claire", l2: "Non, pas encore. Je préfère qu'on essaie d'abord.", l1: "No, not yet. I'd rather we tried first."}
+          - {who: B, name: "Marc", l2: "Bon, si tu préfères. Envoie-moi le rapport, je le lirai ce soir à la maison.", l1: "All right, if you prefer. Send me the report, I'll read it at home this evening."}
+          - {who: A, name: "Claire", l2: "Merci. Je te tiens au courant.", l1: "Thanks. I'll keep you posted."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is the problem?", options: ["A report is now wanted earlier than planned", "A client has cancelled a visit", "Marc has made mistakes in a report", "The boss has given the report to another team"], answer: "A report is now wanted earlier than planned", lines: [0, 1], why: "'Il veut le rapport vendredi, pas lundi.' — 'Le délai est beaucoup trop court.'"}
+          - {stage: gist, kind: choose, q: "What do they agree in the end?", options: ["Marc will work on it tomorrow after his meeting, and they will try to finish", "Marc will stay late this evening", "Claire will tell the boss today that it cannot be done", "They will ask the client to come on Monday"], answer: "Marc will work on it tomorrow after his meeting, and they will try to finish", lines: [7, 10, 11], why: "'Après la réunion, je m'occupe des prix', and Claire prefers 'qu'on essaie d'abord'."}
+          - {stage: detail, kind: choose, q: "Why does the boss want it sooner?", options: ["The client is coming on Friday afternoon", "The team from Lyon needs it for a meeting", "He will be away on Monday"], answer: "The client is coming on Friday afternoon", lines: [2], why: "'Le client vient vendredi après-midi.'"}
+          - {stage: detail, kind: choose, q: "Why can Marc not help this evening?", options: ["He has to fetch his children at five", "He has a meeting with the team from Lyon", "He wants to read the report at home first"], answer: "He has to fetch his children at five", lines: [3], why: "'Ce soir il faut que j'aille chercher mes enfants à cinq heures.' The meeting is tomorrow morning."}
+          - {stage: detail, kind: tfn, q: "Marc is sure they will finish in time.", answer: "false", lines: [7], why: "'Je doute qu'on puisse tout finir à temps.'"}
+          - {stage: detail, kind: choose, q: "What do Claire and Marc not agree about?", options: ["When to warn the boss", "Who should do the prices", "Whether the client should come"], answer: "When to warn the boss", lines: [8, 9, 10], why: "Marc would speak to him today ('à ta place, je lui parlerais aujourd'hui'); Claire will only do it on Thursday evening, if they have not finished."}
+          - {stage: detail, kind: choose, q: "On which day are they speaking?", options: ["Wednesday", "Thursday", "Monday", "Friday"], answer: "Wednesday", lines: [1, 8], why: "Nobody names the day, but Friday is 'dans deux jours' and Thursday evening is still to come: it is Wednesday."}
+          - {stage: detail, kind: tfn, q: "The client is from Lyon.", answer: "not said", lines: [2, 5], why: "Lyon is where the team Marc meets tomorrow comes from; nobody says where the client is from."}
+      - id: fr-ls-10-c
+        type: listening
+        title: "Sophie and Antoine"
+        scene: "A couple talk at home one evening."
+        lines:
+          - {who: A, name: "Sophie", l2: "Tu sais, Antoine, j'ai encore rêvé de la maison au bord de la mer.", l1: "You know, Antoine, I've been dreaming of the house by the sea again."}
+          - {who: B, name: "Antoine", l2: "Encore ? Sophie, on en a déjà parlé. On n'a pas assez d'argent pour acheter une maison.", l1: "Again? Sophie, we've already talked about it. We don't have enough money to buy a house."}
+          - {who: A, name: "Sophie", l2: "Si on vendait l'appartement, on pourrait. Et les enfants seraient si heureux près de la plage !", l1: "If we sold the flat, we could. And the children would be so happy near the beach!"}
+          - {who: B, name: "Antoine", l2: "Et mon travail ? Mon bureau est ici, à Paris. Tu voudrais que je prenne le train tous les jours ?", l1: "And my work? My office is here, in Paris. Would you want me to take the train every day?"}
+          - {who: A, name: "Sophie", l2: "Tu pourrais travailler à la maison trois jours par semaine. Ton patron est d'accord, non ?", l1: "You could work from home three days a week. Your boss agrees, doesn't he?"}
+          - {who: B, name: "Antoine", l2: "Peut-être. Mais j'ai peur que tu regrettes la ville. L'hiver, au bord de la mer, il n'y a personne et les magasins sont fermés.", l1: "Perhaps. But I'm afraid you'd miss the town. In winter, by the sea, there's nobody and the shops are closed."}
+          - {who: A, name: "Sophie", l2: "Ça m'étonnerait. J'ai habité dans un village quand j'étais petite, et j'étais très heureuse.", l1: "I doubt it. I lived in a village when I was little, and I was very happy."}
+          - {who: B, name: "Antoine", l2: "Tu avais dix ans ! Écoute, je ne veux pas qu'on fasse une erreur.", l1: "You were ten! Listen, I don't want us to make a mistake."}
+          - {who: A, name: "Sophie", l2: "Alors qu'est-ce que tu ferais, à ma place ?", l1: "Then what would you do in my place?"}
+          - {who: B, name: "Antoine", l2: "Je louerais une maison au bord de la mer pour les vacances, cet été. Si ça nous plaît à tous les quatre, on en parlera encore.", l1: "I'd rent a house by the sea for the holidays, this summer. If all four of us like it, we'll talk about it again."}
+          - {who: A, name: "Sophie", l2: "Pour les vacances ? Bon. Ça vaudrait la peine d'essayer.", l1: "For the holidays? All right. It would be worth trying."}
+          - {who: B, name: "Antoine", l2: "Alors je cherche une maison à louer pour août. Mais on ne vend rien avant l'automne !", l1: "Then I'll look for a house to rent for August. But we're not selling anything before the autumn!"}
+        questions:
+          - {stage: gist, kind: choose, q: "What does Sophie want?", options: ["To move the family to a house by the sea", "To buy a second house, just for the holidays", "To find a bigger flat in Paris", "To go back to the village where she was a child"], answer: "To move the family to a house by the sea", lines: [0, 2, 4], why: "She dreams of 'la maison au bord de la mer', would sell the flat to buy it, and has an answer for Antoine's work in Paris."}
+          - {stage: gist, kind: choose, q: "What do they decide?", options: ["To rent a house by the sea for the summer holidays first", "To sell the flat this summer", "To forget the idea and stay in Paris"], answer: "To rent a house by the sea for the summer holidays first", lines: [9, 10, 11], why: "'Je louerais une maison au bord de la mer pour les vacances, cet été.' — 'Ça vaudrait la peine d'essayer.'"}
+          - {stage: detail, kind: choose, q: "How does Sophie think they could pay for a house?", options: ["By selling their flat", "By letting their flat", "With the money they already have"], answer: "By selling their flat", lines: [1, 2], why: "Antoine says they do not have enough money; she answers 'si on vendait l'appartement, on pourrait'."}
+          - {stage: detail, kind: choose, q: "What is Sophie's answer to the problem of Antoine's work?", options: ["He could work from home three days a week", "He could take the train every day", "He could look for a job near the sea"], answer: "He could work from home three days a week", lines: [3, 4], why: "'Tu pourrais travailler à la maison trois jours par semaine.' The daily train is Antoine's worry, not her answer."}
+          - {stage: detail, kind: tfn, q: "Antoine is afraid that Sophie would miss the town.", answer: "true", lines: [5], why: "'J'ai peur que tu regrettes la ville.'"}
+          - {stage: detail, kind: tfn, q: "Sophie has always lived in a big town.", answer: "false", lines: [6], why: "'J'ai habité dans un village quand j'étais petite.'"}
+          - {stage: detail, kind: choose, q: "How many children do they have?", options: ["Two", "One", "Three", "Four"], answer: "Two", lines: [2, 9], why: "Nobody gives the number, but they speak of 'les enfants' and then of 'tous les quatre': the two parents and two children."}
+          - {stage: detail, kind: tfn, q: "The village where Sophie lived as a child was by the sea.", answer: "not said", lines: [6], why: "She says she lived in a village and was happy there, never where it was."}
+
+  - id: fr-ls-11
+    title: "When things go wrong"
+    goal: "I can follow longer conversations by ear: when things go wrong."
+    after: fr3-06
+    level: B1
+    notes: "A story is not always told in order: the end may come first. Avait or était with a past participle (j'avais oublié, il était parti) is what had already happened. And when words are passed on (il m'a dit que…), ask yourself who really said what."
+    items:
+      - id: fr-ls-11-a
+        type: listening
+        title: "Madame Lambert"
+        scene: "Mrs Lambert speaks to a railway clerk at a station."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["retard", "panne", "réclamation", "grève", "valise", "passeport"]
+          heard: ["retard", "panne", "réclamation"]
+        lines:
+          - {who: A, name: "Madame Lambert", l2: "Bonjour, monsieur. Je viens de rater ma correspondance pour Bordeaux.", l1: "Hello. I've just missed my connection for Bordeaux."}
+          - {who: B, name: "Monsieur Roy", l2: "Bonjour, madame. Vous arrivez d'où ?", l1: "Hello, madam. Where have you come from?"}
+          - {who: A, name: "Madame Lambert", l2: "De Paris. Mon train avait quarante minutes de retard. Quand il est arrivé ici, l'autre était déjà parti.", l1: "From Paris. My train was forty minutes late. When it got here, the other one had already left."}
+          - {who: B, name: "Monsieur Roy", l2: "Oui, il y a eu une panne ce matin. Malheureusement, le prochain train pour Bordeaux part à dix-huit heures.", l1: "Yes, there was a breakdown this morning. Unfortunately, the next train for Bordeaux leaves at six in the evening."}
+          - {who: A, name: "Madame Lambert", l2: "À dix-huit heures ? Mais il est midi ! J'avais un rendez-vous important à quinze heures.", l1: "At six in the evening? But it's noon! I had an important appointment at three."}
+          - {who: B, name: "Monsieur Roy", l2: "Je comprends, madame. Ce n'est pas de votre faute : vous n'avez pas besoin d'acheter un autre billet.", l1: "I understand, madam. It isn't your fault: you don't need to buy another ticket."}
+          - {who: A, name: "Madame Lambert", l2: "Et il n'y a rien avant ? Un bus, peut-être ?", l1: "And is there nothing before that? A bus, perhaps?"}
+          - {who: B, name: "Monsieur Roy", l2: "Il y a un bus à treize heures, mais le voyage est long : il arrive à dix-sept heures.", l1: "There is a bus at one, but the journey is long: it arrives at five."}
+          - {who: A, name: "Madame Lambert", l2: "Alors je préfère attendre le train. Mais je voudrais faire une réclamation. On peut me rembourser mon billet ?", l1: "Then I'd rather wait for the train. But I'd like to make a complaint. Can my ticket be refunded?"}
+          - {who: B, name: "Monsieur Roy", l2: "Pour un retard de plus de trente minutes, on vous rembourse le quart du prix. Écrivez votre adresse ici, s'il vous plaît.", l1: "For a delay of more than thirty minutes, you get a quarter of the price back. Write your address here, please."}
+          - {who: A, name: "Madame Lambert", l2: "Bon. Et pour le train de dix-huit heures, je dois réserver une place ?", l1: "All right. And for the six o'clock train, do I have to book a seat?"}
+          - {who: B, name: "Monsieur Roy", l2: "Je le fais pour vous. Voilà : voiture six, place vingt-deux.", l1: "I'll do it for you. There you are: coach six, seat twenty-two."}
+          - {who: A, name: "Madame Lambert", l2: "Merci. Maintenant, il faut que je téléphone à mon client pour annuler le rendez-vous.", l1: "Thank you. Now I have to phone my client to cancel the appointment."}
+        questions:
+          - {stage: gist, kind: choose, q: "What has happened to Mrs Lambert?", options: ["She has missed her connecting train", "She has lost her ticket", "Her train has been cancelled because of a strike", "She has got on the wrong train"], answer: "She has missed her connecting train", lines: [0, 2], why: "'Je viens de rater ma correspondance': her first train was late and the other had already left."}
+          - {stage: gist, kind: choose, q: "What does she decide to do?", options: ["Wait for the next train and ask for money back", "Take the bus at one o'clock", "Go back to Paris", "Buy a new ticket for tomorrow"], answer: "Wait for the next train and ask for money back", lines: [8, 10], why: "'Je préfère attendre le train', and then 'je voudrais faire une réclamation'."}
+          - {stage: detail, kind: choose, q: "Why was her first train late?", options: ["There was a breakdown this morning", "There was a strike", "It waited for another train"], answer: "There was a breakdown this morning", lines: [2, 3], why: "'Il y a eu une panne ce matin.'"}
+          - {stage: detail, kind: choose, q: "How late was her train from Paris?", options: ["Forty minutes", "Thirty minutes", "A quarter of an hour"], answer: "Forty minutes", lines: [2], why: "'Quarante minutes de retard.' Thirty minutes is the delay from which money is paid back, and 'le quart' is how much of the price."}
+          - {stage: detail, kind: choose, q: "Why is the bus no use to her?", options: ["It would arrive two hours after her appointment", "It leaves before she can get a ticket", "It costs more than the train", "There are no seats left on it"], answer: "It would arrive two hours after her appointment", lines: [4, 7], why: "She does not say why, but her appointment was at three ('quinze heures') and the bus arrives at five ('dix-sept heures')."}
+          - {stage: detail, kind: tfn, q: "She has to buy a new ticket for the six o'clock train.", answer: "false", lines: [5], why: "'Vous n'avez pas besoin d'acheter un autre billet.'"}
+          - {stage: detail, kind: choose, q: "How much of the ticket price will she get back?", options: ["A quarter", "Half", "All of it"], answer: "A quarter", lines: [9], why: "'On vous rembourse le quart du prix.'"}
+          - {stage: detail, kind: tfn, q: "Mrs Lambert lives in Paris.", answer: "not said", lines: [1, 2], why: "Her train came from Paris; where she lives is never said."}
+      - id: fr-ls-11-b
+        type: listening
+        title: "Manon has a story"
+        scene: "Manon meets her friend Hugo in the street."
+        lines:
+          - {who: A, name: "Manon", l2: "Hugo ! Tu ne sais pas ce qui m'est arrivé hier.", l1: "Hugo! You don't know what happened to me yesterday."}
+          - {who: B, name: "Hugo", l2: "Non, raconte !", l1: "No, tell me!"}
+          - {who: A, name: "Manon", l2: "On m'a rendu mon sac ! Et il ne manquait rien : mes clés, ma carte bancaire, mon portable.", l1: "I got my bag back! And nothing was missing: my keys, my bank card, my mobile."}
+          - {who: B, name: "Hugo", l2: "Ton sac ? Tu l'avais perdu ?", l1: "Your bag? Had you lost it?"}
+          - {who: A, name: "Manon", l2: "Je pensais qu'on m'avait volé mon sac dans le métro ! Lundi soir, chez moi, je me suis rendu compte que je ne l'avais plus.", l1: "I thought my bag had been stolen in the metro! On Monday evening, at home, I realised I didn't have it any more."}
+          - {who: B, name: "Hugo", l2: "Et qu'est-ce que tu as fait ?", l1: "And what did you do?"}
+          - {who: A, name: "Manon", l2: "J'ai téléphoné à la banque le même soir pour annuler ma carte. J'étais vraiment en colère.", l1: "I phoned the bank that same evening to cancel my card. I was really angry."}
+          - {who: B, name: "Hugo", l2: "Et alors, où était-il, ce sac ?", l1: "So where was it, this bag?"}
+          - {who: A, name: "Manon", l2: "Au café en face de mon bureau ! J'y avais déjeuné lundi midi, et j'avais oublié le sac sous la table.", l1: "At the café opposite my office! I'd had lunch there on Monday, and I'd left the bag under the table."}
+          - {who: B, name: "Hugo", l2: "Et personne ne l'avait pris ?", l1: "And nobody had taken it?"}
+          - {who: A, name: "Manon", l2: "Non. Le patron du café l'avait vu et l'avait mis dans son bureau. Hier, il a téléphoné à mon bureau : il avait trouvé le numéro dans le sac.", l1: "No. The café owner had seen it and put it in his office. Yesterday he phoned my office: he had found the number in the bag."}
+          - {who: B, name: "Hugo", l2: "Tu as eu de la chance ! Mais ta carte bancaire, alors ?", l1: "You were lucky! But what about your bank card, then?"}
+          - {who: A, name: "Manon", l2: "Annulée ! Il faut que j'attende la nouvelle pendant dix jours. Mais ce n'est pas grave.", l1: "Cancelled! I have to wait ten days for the new one. But it doesn't matter."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is Manon's story about?", options: ["A bag she thought had been stolen", "A bank card that would not work", "A phone she lost in the metro", "A café owner who was rude to her"], answer: "A bag she thought had been stolen", lines: [2, 4], why: "'On m'a rendu mon sac !' … 'Je pensais qu'on m'avait volé mon sac dans le métro !'"}
+          - {stage: gist, kind: choose, q: "How does the story end?", options: ["She has everything back, but her bank card is no longer any good", "She has the bag back, but her keys are missing", "The bag is never found"], answer: "She has everything back, but her bank card is no longer any good", lines: [2, 12], why: "'Il ne manquait rien', but the card is 'annulée': she had it cancelled herself."}
+          - {stage: detail, kind: choose, q: "Where had the bag been all the time?", options: ["At the café opposite her office", "In the metro", "At her bank", "At home"], answer: "At the café opposite her office", lines: [8], why: "'Au café en face de mon bureau !' The metro is only where she thought it had been stolen."}
+          - {stage: detail, kind: choose, q: "When did she notice that the bag was gone?", options: ["On Monday evening, at home", "On Monday at lunchtime", "Yesterday, at her office"], answer: "On Monday evening, at home", lines: [4], why: "'Lundi soir, chez moi, je me suis rendu compte que je ne l'avais plus.'"}
+          - {stage: detail, kind: choose, q: "How did the café owner get in touch with her?", options: ["He rang her office: the number was in the bag", "He rang her mobile phone", "He saw her in the café the next day"], answer: "He rang her office: the number was in the bag", lines: [2, 10], why: "'Il a téléphoné à mon bureau : il avait trouvé le numéro dans le sac.' Her mobile was in the bag itself."}
+          - {stage: detail, kind: choose, q: "Why can she not use her bank card now?", options: ["She had it cancelled before she knew the bag was safe", "Someone took it out of the bag", "The café owner gave it to the bank", "It was not in the bag"], answer: "She had it cancelled before she knew the bag was safe", lines: [6, 12], why: "She rang the bank on Monday evening 'pour annuler ma carte'; the bag only came back yesterday, so the card in it is 'annulée'."}
+          - {stage: detail, kind: order, q: "Put what happened in order.", items: ["She has lunch at the café", "At home, she sees that the bag is gone", "She phones the bank", "The café owner rings her office"], lines: [4, 6, 8, 10], why: "She tells the end first. In fact: lunch on Monday ('j'y avais déjeuné lundi midi'), Monday evening at home, the bank 'le même soir', and the call 'hier'."}
+          - {stage: detail, kind: tfn, q: "The café owner already knew Manon.", answer: "not said", lines: [8, 10], why: "She had had lunch there, and he found a number in the bag; whether he knew her is never said."}
+      - id: fr-ls-11-c
+        type: listening
+        title: "Nora and Yanis"
+        scene: "Nora and Yanis, two colleagues, talk at the coffee machine."
+        lines:
+          - {who: A, name: "Nora", l2: "Yanis, tu as entendu la nouvelle ? La réunion de lundi est annulée.", l1: "Yanis, have you heard the news? Monday's meeting is cancelled."}
+          - {who: B, name: "Yanis", l2: "Annulée ? Qui t'a dit ça ?", l1: "Cancelled? Who told you that?"}
+          - {who: A, name: "Nora", l2: "C'est Sophie. Elle m'a dit que le patron l'avait annoncé hier soir.", l1: "It was Sophie. She told me the boss had announced it yesterday evening."}
+          - {who: B, name: "Yanis", l2: "Ça m'étonnerait. Ce matin, le patron m'a demandé si je pouvais venir plus tôt lundi.", l1: "I doubt it. This morning the boss asked me if I could come earlier on Monday."}
+          - {who: A, name: "Nora", l2: "Plus tôt ? Pourquoi ?", l1: "Earlier? Why?"}
+          - {who: B, name: "Yanis", l2: "Il a dit que la réunion aurait lieu à neuf heures, et pas à dix heures.", l1: "He said the meeting would take place at nine, and not at ten."}
+          - {who: A, name: "Nora", l2: "Alors Sophie n'a pas bien compris ?", l1: "So Sophie didn't understand properly?"}
+          - {who: B, name: "Yanis", l2: "Je crois que ce qui est annulé, c'est le déjeuner avec les clients italiens. Il paraît qu'il y a une grève à l'aéroport de Rome.", l1: "I think what's cancelled is the lunch with the Italian clients. Apparently there's a strike at Rome airport."}
+          - {who: A, name: "Nora", l2: "Je vois. Donc pas de déjeuner, mais la réunion a bien lieu. Et à neuf heures !", l1: "I see. So no lunch, but the meeting is still on. And at nine!"}
+          - {who: B, name: "Yanis", l2: "Oui. Pourquoi ? Il y a quelque chose qui ne va pas ?", l1: "Yes. Why? Is something wrong?"}
+          - {who: A, name: "Nora", l2: "Oui ! Je pensais que c'était annulé, alors j'ai pris rendez-vous chez le médecin à neuf heures et demie.", l1: "Yes! I thought it was cancelled, so I made a doctor's appointment for half past nine."}
+          - {who: B, name: "Yanis", l2: "Il faut que tu l'annules, alors. Ou demande au patron si tu peux arriver en retard.", l1: "You'll have to cancel it, then. Or ask the boss if you can arrive late."}
+          - {who: A, name: "Nora", l2: "Non, je vais appeler le médecin. Et la prochaine fois, je demanderai au patron, pas à Sophie !", l1: "No, I'll ring the doctor. And next time I'll ask the boss, not Sophie!"}
+        questions:
+          - {stage: gist, kind: choose, q: "What has Nora got wrong?", options: ["She thinks a meeting is off, but it is only earlier", "She thinks a meeting is today, but it is on Monday", "She thinks the boss is away on Monday", "She thinks the clients are coming to the meeting"], answer: "She thinks a meeting is off, but it is only earlier", lines: [0, 5, 8], why: "'La réunion de lundi est annulée', she says; in fact it 'aurait lieu à neuf heures, et pas à dix heures'."}
+          - {stage: gist, kind: choose, q: "What is really cancelled, according to Yanis?", options: ["The lunch with the Italian clients", "The meeting on Monday", "The boss's trip to Rome"], answer: "The lunch with the Italian clients", lines: [7], why: "'Ce qui est annulé, c'est le déjeuner avec les clients italiens.'"}
+          - {stage: detail, kind: choose, q: "Who told Nora that the meeting was cancelled?", options: ["Sophie", "The boss", "A client"], answer: "Sophie", lines: [1, 2], why: "'Qui t'a dit ça ?' — 'C'est Sophie.' Sophie said the boss had announced it; Nora did not hear him herself."}
+          - {stage: detail, kind: choose, q: "At what time will the meeting be on Monday?", options: ["Nine o'clock", "Ten o'clock", "Half past nine"], answer: "Nine o'clock", lines: [5], why: "'À neuf heures, et pas à dix heures.' Half past nine is Nora's appointment with the doctor."}
+          - {stage: detail, kind: choose, q: "Why can the Italian clients not come?", options: ["There is a strike at Rome airport", "Their flight was full", "The boss asked them to come another day"], answer: "There is a strike at Rome airport", lines: [7], why: "'Il paraît qu'il y a une grève à l'aéroport de Rome.'"}
+          - {stage: detail, kind: choose, q: "Why is the new time a problem for Nora?", options: ["Her doctor's appointment is during the meeting", "She cannot get to work before ten", "She has a lunch with clients", "She has to ring Sophie at nine"], answer: "Her doctor's appointment is during the meeting", lines: [5, 10], why: "The meeting is now at nine, and she has made an appointment 'chez le médecin à neuf heures et demie'."}
+          - {stage: detail, kind: choose, q: "What will Nora do about it?", options: ["Ring the doctor about her appointment", "Ask the boss if she can come late", "Miss the meeting"], answer: "Ring the doctor about her appointment", lines: [11, 12], why: "Yanis suggests asking the boss; she answers 'non, je vais appeler le médecin'."}
+          - {stage: detail, kind: tfn, q: "Sophie heard the boss's announcement herself.", answer: "not said", lines: [2], why: "Nora only passes on what Sophie told her; whether Sophie was there is never said."}
+
+  - id: fr-ls-12
+    title: "Changing habits"
+    goal: "I can follow longer conversations by ear: changing habits."
+    after: fr3-09
+    level: B1
+    notes: "People bargain: one offer, then another, until both say yes. Hold on to the last offer, not the first. En with a verb in -ant tells you how something is done: en allant au travail, en marchant."
+    items:
+      - id: fr-ls-12-a
+        type: listening
+        title: "Julie and Thomas"
+        scene: "Julie runs into Thomas, an old friend, in the street."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["kilos", "régime", "sucre", "médecin", "fumer", "ventre"]
+          heard: ["kilos", "régime", "sucre"]
+        lines:
+          - {who: A, name: "Julie", l2: "Thomas ! Ça fait longtemps ! Tu as l'air en forme.", l1: "Thomas! It's been a long time! You look well."}
+          - {who: B, name: "Thomas", l2: "Merci ! J'ai maigri de huit kilos depuis janvier.", l1: "Thanks! I've lost eight kilos since January."}
+          - {who: A, name: "Julie", l2: "Huit kilos ! Tu as fait un régime ?", l1: "Eight kilos! Have you been on a diet?"}
+          - {who: B, name: "Thomas", l2: "Pas vraiment. J'ai arrêté de prendre la voiture : je vais au bureau à vélo. Et j'évite le sucre.", l1: "Not really. I've stopped taking the car: I cycle to the office. And I avoid sugar."}
+          - {who: A, name: "Julie", l2: "C'est tout ? Moi, j'ai essayé de faire du sport le soir, mais après le travail je suis crevée.", l1: "Is that all? I've tried doing sport in the evening, but after work I'm shattered."}
+          - {who: B, name: "Thomas", l2: "Le soir, on est trop fatigué. Moi, je fais du sport en allant au travail : je n'ai pas le choix.", l1: "In the evening you're too tired. I do my sport on the way to work: I have no choice."}
+          - {who: A, name: "Julie", l2: "Mais moi, j'habite trop loin du bureau pour y aller à vélo !", l1: "But I live too far from the office to cycle there!"}
+          - {who: B, name: "Thomas", l2: "Alors descends du bus deux arrêts plus tôt. En marchant vingt minutes matin et soir, tu te sentiras mieux dans un mois.", l1: "Then get off the bus two stops early. By walking twenty minutes morning and evening, you'll feel better in a month."}
+          - {who: A, name: "Julie", l2: "Peut-être. Et le sommeil ? Je dors très mal en ce moment.", l1: "Perhaps. And sleep? I'm sleeping very badly at the moment."}
+          - {who: B, name: "Thomas", l2: "Tu regardes ton portable au lit ? Moi, j'ai arrêté. Depuis, je m'endors en dix minutes.", l1: "Do you look at your phone in bed? I've stopped. Since then, I fall asleep in ten minutes."}
+          - {who: A, name: "Julie", l2: "Tu as vraiment changé ! Bon, je commence lundi.", l1: "You really have changed! Right, I'll start on Monday."}
+          - {who: B, name: "Thomas", l2: "Pourquoi lundi ? Demain, c'est samedi, et le samedi matin je m'entraîne au parc avec des amis. Viens avec nous !", l1: "Why Monday? Tomorrow is Saturday, and on Saturday mornings I train in the park with some friends. Come with us!"}
+          - {who: A, name: "Julie", l2: "Le samedi matin, je dors ! Bon, d'accord. À quelle heure ?", l1: "On Saturday mornings I sleep! Oh, all right. What time?"}
+          - {who: B, name: "Thomas", l2: "À neuf heures, devant le parc. Et prends de l'eau !", l1: "At nine, in front of the park. And bring some water!"}
+        questions:
+          - {stage: gist, kind: choose, q: "What are Julie and Thomas mostly talking about?", options: ["How Thomas got fitter, and how Julie could too", "A diet their doctor has given them", "A sports club they both go to", "Why Thomas has sold his car"], answer: "How Thomas got fitter, and how Julie could too", lines: [1, 3, 7], why: "He has lost eight kilos by cycling to work and avoiding sugar, and he tells her how she could begin."}
+          - {stage: gist, kind: choose, q: "What does Julie agree to do?", options: ["Train in the park with Thomas tomorrow morning", "Start cycling to work on Monday", "Go on a diet with him", "Stop taking the bus"], answer: "Train in the park with Thomas tomorrow morning", lines: [11, 12, 13], why: "'Viens avec nous !' — 'Bon, d'accord. À quelle heure ?'"}
+          - {stage: detail, kind: choose, q: "How did Thomas lose weight?", options: ["By cycling to work and avoiding sugar", "By going on a diet", "By doing sport in the evening", "By walking twenty minutes a day"], answer: "By cycling to work and avoiding sugar", lines: [2, 3], why: "Asked about a diet he says 'pas vraiment': 'je vais au bureau à vélo. Et j'évite le sucre.'"}
+          - {stage: detail, kind: choose, q: "Why can Julie not cycle to work?", options: ["She lives too far from her office", "She has no bicycle", "She is too tired in the morning"], answer: "She lives too far from her office", lines: [6], why: "'J'habite trop loin du bureau pour y aller à vélo.'"}
+          - {stage: detail, kind: choose, q: "What does Thomas tell her to do on her way to work?", options: ["Get off the bus two stops early and walk", "Stay on the bus two stops longer", "Walk all the way", "Leave home twenty minutes earlier"], answer: "Get off the bus two stops early and walk", lines: [7], why: "'Descends du bus deux arrêts plus tôt. En marchant vingt minutes matin et soir…'"}
+          - {stage: detail, kind: tfn, q: "Thomas has stopped looking at his phone in bed.", answer: "true", lines: [9], why: "'Tu regardes ton portable au lit ? Moi, j'ai arrêté.'"}
+          - {stage: detail, kind: choose, q: "What day is it today?", options: ["Friday", "Saturday", "Sunday", "Monday"], answer: "Friday", lines: [11], why: "Nobody names today, but 'demain, c'est samedi'. Monday is when Julie first wanted to start."}
+          - {stage: detail, kind: tfn, q: "Julie has put on weight since January.", answer: "not said", lines: [1, 4, 8], why: "January is when Thomas began to lose weight. Julie says she is tired and sleeps badly; she says nothing about her weight."}
+      - id: fr-ls-12-b
+        type: listening
+        title: "Lucie and Maxime"
+        scene: "Two flatmates talk in their kitchen."
+        lines:
+          - {who: A, name: "Lucie", l2: "Maxime, il faut qu'on parle. Tu as encore mis les bouteilles avec le reste des déchets.", l1: "Maxime, we need to talk. You've put the bottles in with the rest of the rubbish again."}
+          - {who: B, name: "Maxime", l2: "C'est vrai ? Excuse-moi, je n'ai pas fait attention.", l1: "Have I? Sorry, I wasn't paying attention."}
+          - {who: A, name: "Lucie", l2: "C'est la troisième fois cette semaine ! Ici, les déchets sont triés : le verre dans le sac vert, le reste dans le sac noir.", l1: "It's the third time this week! Here the rubbish is sorted: glass in the green bag, the rest in the black bag."}
+          - {who: B, name: "Maxime", l2: "Écoute, Lucie, il paraît qu'après, tout est mis ensemble. Ça ne sert à rien.", l1: "Listen, Lucie, apparently it all gets put together afterwards. It's pointless."}
+          - {who: A, name: "Lucie", l2: "Qui t'a dit ça ? Ce n'est pas vrai. Dans notre ville, le verre est utilisé pour faire de nouvelles bouteilles.", l1: "Who told you that? It isn't true. In our town, the glass is used to make new bottles."}
+          - {who: B, name: "Maxime", l2: "Peut-être. Mais je rentre tard, je suis crevé, et je n'ai pas envie de penser aux déchets.", l1: "Perhaps. But I get home late, I'm shattered, and I don't feel like thinking about rubbish."}
+          - {who: A, name: "Lucie", l2: "Ça prend une minute ! Et le propriétaire a dit que si les déchets n'étaient pas triés, les charges augmenteraient.", l1: "It takes a minute! And the owner said that if the rubbish wasn't sorted, the service charges would go up."}
+          - {who: B, name: "Maxime", l2: "Les charges ? Je ne savais pas. Bon, d'accord, je ferai un effort.", l1: "The charges? I didn't know. Right, all right, I'll make an effort."}
+          - {who: A, name: "Lucie", l2: "Merci. Et moi, j'arrêterai de me plaindre.", l1: "Thank you. And I'll stop complaining."}
+          - {who: B, name: "Maxime", l2: "Mais toi, tu gaspilles l'eau : tu restes une demi-heure sous la douche tous les matins !", l1: "But you waste water: you spend half an hour in the shower every morning!"}
+          - {who: A, name: "Lucie", l2: "Une demi-heure ? Dix minutes !", l1: "Half an hour? Ten minutes!"}
+          - {who: B, name: "Maxime", l2: "Vingt, au moins. Chacun doit faire un effort, non ?", l1: "Twenty, at least. Everyone has to make an effort, don't they?"}
+          - {who: A, name: "Lucie", l2: "Bon, d'accord. Dix minutes, pas plus. Et toi, le verre dans le sac vert.", l1: "Oh, all right. Ten minutes, no more. And you, the glass in the green bag."}
+          - {who: B, name: "Maxime", l2: "D'accord.", l1: "All right."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is Lucie unhappy about at the start?", options: ["Maxime does not sort the rubbish", "Maxime comes home too late", "Maxime has not paid his share of the charges", "Maxime uses too much water"], answer: "Maxime does not sort the rubbish", lines: [0, 2], why: "'Tu as encore mis les bouteilles avec le reste des déchets.'"}
+          - {stage: gist, kind: choose, q: "How does the conversation end?", options: ["Each of them agrees to change one habit", "Maxime decides to move out", "Lucie agrees to sort everything herself", "They decide to ask the owner what to do"], answer: "Each of them agrees to change one habit", lines: [12, 13], why: "'Dix minutes, pas plus. Et toi, le verre dans le sac vert.' — 'D'accord.'"}
+          - {stage: detail, kind: choose, q: "Where does the glass go?", options: ["In the green bag", "In the black bag", "With the rest of the rubbish"], answer: "In the green bag", lines: [2], why: "'Le verre dans le sac vert, le reste dans le sac noir.'"}
+          - {stage: detail, kind: choose, q: "Why does Maxime think sorting is pointless?", options: ["He has heard that everything is put together afterwards", "He thinks glass cannot be used again", "The owner told him so"], answer: "He has heard that everything is put together afterwards", lines: [3], why: "'Il paraît qu'après, tout est mis ensemble. Ça ne sert à rien.'"}
+          - {stage: detail, kind: choose, q: "What makes Maxime change his mind?", options: ["He learns that the charges could go up", "Lucie tells him what the glass is used for", "Lucie promises to stop complaining", "He sees that it only takes a minute"], answer: "He learns that the charges could go up", lines: [4, 5, 6, 7], why: "He does not say so, but the new bottles only get a 'peut-être'; it is at 'les charges augmenteraient' that he answers 'je ne savais pas. Bon, d'accord'."}
+          - {stage: detail, kind: tfn, q: "This is the first time this week that Maxime has got it wrong.", answer: "false", lines: [2], why: "'C'est la troisième fois cette semaine !'"}
+          - {stage: detail, kind: choose, q: "How long may Lucie stay in the shower from now on?", options: ["Ten minutes", "Twenty minutes", "Half an hour"], answer: "Ten minutes", lines: [9, 10, 11, 12], why: "He says half an hour, she says ten minutes, he says 'vingt, au moins'; what she accepts is 'dix minutes, pas plus'."}
+          - {stage: detail, kind: tfn, q: "Lucie pays more of the charges than Maxime.", answer: "not said", lines: [6, 7], why: "The owner says the charges would go up; how the two share them is never said."}
+      - id: fr-ls-12-c
+        type: listening
+        title: "Théo and his mother"
+        scene: "Late at night, Théo's mother comes into his room."
+        lines:
+          - {who: A, name: "Nathalie", l2: "Théo, il est minuit ! Tu es encore devant ton écran ?", l1: "Théo, it's midnight! Are you still in front of your screen?"}
+          - {who: B, name: "Théo", l2: "J'ai bientôt fini, maman. Je parle avec des copains en ligne.", l1: "I've nearly finished, Mum. I'm talking to some friends online."}
+          - {who: A, name: "Nathalie", l2: "Tu as dit la même chose hier. Et ce matin, tu t'es endormi en cours !", l1: "You said the same thing yesterday. And this morning you fell asleep in class!"}
+          - {who: B, name: "Théo", l2: "Qui t'a dit ça ?", l1: "Who told you that?"}
+          - {who: A, name: "Nathalie", l2: "Ton professeur m'a téléphoné. Il paraît que tu manques de sommeil et que tu n'écoutes plus.", l1: "Your teacher phoned me. Apparently you're short of sleep and you've stopped listening."}
+          - {who: B, name: "Théo", l2: "Ce n'est pas vrai ! Bon, je suis un peu fatigué, c'est tout.", l1: "That's not true! Well, I'm a bit tired, that's all."}
+          - {who: A, name: "Nathalie", l2: "Écoute. Je ne veux pas t'interdire l'ordinateur. Mais il faut que tu dormes au moins huit heures.", l1: "Listen. I don't want to ban the computer. But you must sleep at least eight hours."}
+          - {who: B, name: "Théo", l2: "Alors j'arrête à onze heures ?", l1: "So I stop at eleven?"}
+          - {who: A, name: "Nathalie", l2: "À dix heures. Et ton portable reste dans le salon pendant la nuit.", l1: "At ten. And your phone stays in the living room overnight."}
+          - {who: B, name: "Théo", l2: "Dix heures ! Mes copains se connectent à neuf heures et demie ! Dix heures et demie, s'il te plaît.", l1: "Ten! My friends come online at half past nine! Half past ten, please."}
+          - {who: A, name: "Nathalie", l2: "D'accord pour dix heures et demie. Mais si tes résultats ne sont pas meilleurs dans un mois, ce sera dix heures.", l1: "All right, half past ten. But if your results aren't better in a month, it will be ten."}
+          - {who: B, name: "Théo", l2: "Et le week-end ?", l1: "And at the weekend?"}
+          - {who: A, name: "Nathalie", l2: "Le vendredi et le samedi, tu peux rester en ligne plus tard. Mais pas après minuit.", l1: "On Fridays and Saturdays you can stay online later. But not after midnight."}
+          - {who: B, name: "Théo", l2: "D'accord. Bonne nuit, maman.", l1: "All right. Good night, Mum."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is Théo's mother worried about?", options: ["He is at his computer so late that he does not sleep enough", "He has stopped seeing his friends", "He talks online to people she does not know", "He has stopped going to school"], answer: "He is at his computer so late that he does not sleep enough", lines: [0, 4, 6], why: "'Tu es encore devant ton écran ?' … 'tu manques de sommeil' … 'il faut que tu dormes au moins huit heures'."}
+          - {stage: gist, kind: choose, q: "What do they agree?", options: ["A time to stop each evening, later on Fridays and Saturdays", "No computer at all for a month", "The computer only at the weekend", "That Théo will choose the time himself"], answer: "A time to stop each evening, later on Fridays and Saturdays", lines: [10, 12, 13], why: "'D'accord pour dix heures et demie'; on Fridays and Saturdays later, 'mais pas après minuit'. — 'D'accord.'"}
+          - {stage: detail, kind: choose, q: "How does his mother know that he fell asleep in class?", options: ["His teacher phoned her", "Théo told her himself", "One of his friends told her"], answer: "His teacher phoned her", lines: [2, 3, 4], why: "'Qui t'a dit ça ?' — 'Ton professeur m'a téléphoné.'"}
+          - {stage: detail, kind: choose, q: "What time does his mother ask for first?", options: ["Ten o'clock", "Eleven o'clock", "Half past ten", "Midnight"], answer: "Ten o'clock", lines: [7, 8], why: "Théo offers eleven; she answers 'à dix heures'. Half past ten is what they agree afterwards."}
+          - {stage: detail, kind: choose, q: "Why does Théo want more than ten o'clock?", options: ["His friends only come online at half past nine", "He has homework to finish", "He is not tired before eleven"], answer: "His friends only come online at half past nine", lines: [9], why: "'Mes copains se connectent à neuf heures et demie !'"}
+          - {stage: detail, kind: choose, q: "On a Tuesday evening, when will Théo have to stop?", options: ["At half past ten", "At ten", "At eleven", "At midnight"], answer: "At half past ten", lines: [10, 12], why: "Tuesday is not named, but half past ten is the rule and only 'le vendredi et le samedi' may he stay later."}
+          - {stage: detail, kind: tfn, q: "If his results are no better in a month, he will have to stop at ten.", answer: "true", lines: [10], why: "'Si tes résultats ne sont pas meilleurs dans un mois, ce sera dix heures.'"}
+          - {stage: detail, kind: tfn, q: "Théo's father agrees with the new rule.", answer: "not said", lines: [8, 10], why: "Only his mother speaks; a father is never mentioned."}
+
+  - id: fr-ls-13
+    title: "Favours and mix-ups"
+    goal: "I can follow longer conversations by ear: favours and mix-ups."
+    after: fr3-12
+    level: B1
+    notes: "Spoken French is full of small words: du coup (so), en fait (actually), bref (anyway), bof (not really), tant pis (too bad). They tell you how the speaker feels. And le, la, les, lui, en stand for things already named: in je te la prête, ask yourself what la is."
+    items:
+      - id: fr-ls-13-a
+        type: listening
+        title: "Romain and Camille"
+        scene: "Romain goes to see his friend Camille."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["voiture", "grève", "clés", "panne", "billet", "valise"]
+          heard: ["voiture", "grève", "clés"]
+        lines:
+          - {who: A, name: "Romain", l2: "Camille, tu peux me rendre service ? J'ai besoin de ta voiture ce week-end.", l1: "Camille, can you do me a favour? I need your car this weekend."}
+          - {who: B, name: "Camille", l2: "Encore ? La dernière fois, tu me l'as rendue avec deux jours de retard.", l1: "Again? Last time you gave it back to me two days late."}
+          - {who: A, name: "Romain", l2: "Je sais, excuse-moi. Mais cette fois, c'est important : j'emmène Léa à la mer pour son anniversaire.", l1: "I know, I'm sorry. But this time it's important: I'm taking Léa to the sea for her birthday."}
+          - {who: B, name: "Camille", l2: "Et le train ?", l1: "What about the train?"}
+          - {who: A, name: "Romain", l2: "Il y a une grève samedi. Du coup, sans voiture, on ne peut pas partir.", l1: "There's a strike on Saturday. So without a car, we can't go."}
+          - {who: B, name: "Camille", l2: "Bon. En fait, j'en ai besoin samedi matin pour aller au marché. Je peux te la prêter à partir de midi.", l1: "Well. Actually, I need it on Saturday morning to go to the market. I can lend it to you from noon."}
+          - {who: A, name: "Romain", l2: "Midi, ça marche. Et je te la rends dimanche soir, promis.", l1: "Noon works. And I'll give it back to you on Sunday evening, I promise."}
+          - {who: B, name: "Camille", l2: "Dimanche avant vingt heures. Lundi, je pars au travail à sept heures.", l1: "Sunday before eight in the evening. On Monday I leave for work at seven."}
+          - {who: A, name: "Romain", l2: "D'accord, avant vingt heures.", l1: "All right, before eight."}
+          - {who: B, name: "Camille", l2: "Et tu me la rends propre ! La dernière fois, elle était vraiment sale.", l1: "And you give it back to me clean! Last time it was really dirty."}
+          - {who: A, name: "Romain", l2: "Franchement, ce n'était pas moi, c'était le chien de Léa !", l1: "Honestly, that wasn't me, it was Léa's dog!"}
+          - {who: B, name: "Camille", l2: "Ça m'est égal. Pas de chien dans ma voiture, cette fois.", l1: "I don't care. No dog in my car this time."}
+          - {who: A, name: "Romain", l2: "Bon, tant pis, le chien restera chez mes parents. Merci, Camille, tu es géniale !", l1: "Oh well, too bad, the dog will stay at my parents'. Thanks, Camille, you're brilliant!"}
+          - {who: B, name: "Camille", l2: "De rien. Je te donne les clés samedi à midi.", l1: "You're welcome. I'll give you the keys on Saturday at noon."}
+        questions:
+          - {stage: gist, kind: choose, q: "What does Romain want from Camille?", options: ["To borrow her car for the weekend", "To go to the sea with her", "To leave his dog with her", "To get a lift to the station"], answer: "To borrow her car for the weekend", lines: [0], why: "'J'ai besoin de ta voiture ce week-end.'"}
+          - {stage: gist, kind: choose, q: "What is Camille's answer in the end?", options: ["Yes, but with several conditions", "No, because of last time", "Yes, and for as long as he likes", "She will think about it"], answer: "Yes, but with several conditions", lines: [5, 7, 9, 11], why: "She lends it from Saturday noon, and wants it back on Sunday before eight, clean, and with no dog in it."}
+          - {stage: detail, kind: choose, q: "Why can Romain and Léa not go by train?", options: ["There is a strike on Saturday", "No train goes to the sea", "The tickets cost too much"], answer: "There is a strike on Saturday", lines: [3, 4], why: "'Il y a une grève samedi.'"}
+          - {stage: detail, kind: choose, q: "From when can he have the car?", options: ["Saturday at noon", "Saturday morning", "Friday evening", "Sunday morning"], answer: "Saturday at noon", lines: [5, 13], why: "She needs it 'samedi matin pour aller au marché', so 'à partir de midi'."}
+          - {stage: detail, kind: choose, q: "Why must the car be back before eight on Sunday evening?", options: ["Camille leaves for work at seven on Monday", "Camille goes to the market on Monday", "There is a strike on Monday"], answer: "Camille leaves for work at seven on Monday", lines: [7], why: "'Lundi, je pars au travail à sept heures.'"}
+          - {stage: detail, kind: tfn, q: "Last time, Romain brought the car back two days late.", answer: "true", lines: [1], why: "'Tu me l'as rendue avec deux jours de retard.'"}
+          - {stage: detail, kind: choose, q: "Why does Camille want no dog in the car?", options: ["Last time the car came back dirty, and Romain says the dog did it", "She is afraid of dogs", "Léa's dog is ill", "The dog would not like the sea"], answer: "Last time the car came back dirty, and Romain says the dog did it", lines: [9, 10, 11], why: "She gives no reason, but it follows: 'elle était vraiment sale' — 'c'était le chien de Léa !' — 'pas de chien dans ma voiture'."}
+          - {stage: detail, kind: tfn, q: "It is Léa's thirtieth birthday.", answer: "not said", lines: [2], why: "'Pour son anniversaire': her age is never mentioned."}
+      - id: fr-ls-13-b
+        type: listening
+        title: "Élise and Bastien"
+        scene: "Early one evening in town. Élise sees Bastien coming."
+        lines:
+          - {who: A, name: "Élise", l2: "Te voilà enfin ! Ça fait une demi-heure que je t'attends devant le cinéma !", l1: "There you are at last! I've been waiting for you outside the cinema for half an hour!"}
+          - {who: B, name: "Bastien", l2: "Devant le cinéma ? Mais moi, je t'attendais devant le théâtre !", l1: "Outside the cinema? But I was waiting for you outside the theatre!"}
+          - {who: A, name: "Élise", l2: "Le théâtre ? Mais je t'ai écrit : rendez-vous devant le cinéma !", l1: "The theatre? But I wrote to you: meet outside the cinema!"}
+          - {who: B, name: "Bastien", l2: "Ce matin, tu m'as écrit : sept heures, le film ou la pièce de théâtre, j'hésite encore. Du coup, j'ai pensé qu'on allait voir la pièce.", l1: "This morning you wrote: seven o'clock, the film or the play, I still can't decide. So I thought we were going to see the play."}
+          - {who: A, name: "Élise", l2: "Mais je t'ai envoyé un autre mail cet après-midi !", l1: "But I sent you another email this afternoon!"}
+          - {who: B, name: "Bastien", l2: "Je ne l'ai pas reçu. Je n'ai plus de batterie depuis midi.", l1: "I didn't get it. I've been out of battery since noon."}
+          - {who: A, name: "Élise", l2: "C'est pour ça que tu ne répondais pas ! Je t'ai appelé trois fois.", l1: "That's why you weren't answering! I rang you three times."}
+          - {who: B, name: "Bastien", l2: "Bref, je suis là. Le film commence à quelle heure ?", l1: "Anyway, I'm here. What time does the film start?"}
+          - {who: A, name: "Élise", l2: "Il a commencé il y a vingt minutes. C'est trop tard.", l1: "It started twenty minutes ago. It's too late."}
+          - {who: B, name: "Bastien", l2: "Tant pis. Et la pièce de théâtre ? Elle commence à huit heures, j'ai vu ça en t'attendant.", l1: "Too bad. And the play? It starts at eight, I saw that while I was waiting for you."}
+          - {who: A, name: "Élise", l2: "Bof. Il paraît qu'elle est longue et ennuyeuse.", l1: "Not really. Apparently it's long and boring."}
+          - {who: B, name: "Bastien", l2: "Franchement, moi, ça m'est égal. On mange quelque chose et on revient pour le film de dix heures ?", l1: "Honestly, I don't mind. Shall we eat something and come back for the ten o'clock film?"}
+          - {who: A, name: "Élise", l2: "Bonne idée. En fait, j'ai faim. Mais c'est toi qui paies le restaurant !", l1: "Good idea. Actually, I'm hungry. But you're paying for the restaurant!"}
+          - {who: B, name: "Bastien", l2: "Quoi ? Ce n'est pas de ma faute ! Bon, d'accord.", l1: "What? It isn't my fault! Oh, all right."}
+        questions:
+          - {stage: gist, kind: choose, q: "What went wrong this evening?", options: ["They waited for each other in two different places", "Bastien forgot that they were going out", "Élise came on the wrong day", "The cinema was closed"], answer: "They waited for each other in two different places", lines: [0, 1], why: "'Je t'attends devant le cinéma !' — 'Moi, je t'attendais devant le théâtre !'"}
+          - {stage: gist, kind: choose, q: "What will they do now?", options: ["Eat first, then see the film at ten", "See the play at eight", "Go home", "Go in and see the rest of the film"], answer: "Eat first, then see the film at ten", lines: [11, 12], why: "'On mange quelque chose et on revient pour le film de dix heures ?' — 'Bonne idée.'"}
+          - {stage: detail, kind: choose, q: "Why did Bastien go to the theatre and not the cinema?", options: ["He never got the message that named the cinema", "Élise wrote that she wanted to see the play", "He had already bought tickets for the play"], answer: "He never got the message that named the cinema", lines: [3, 4, 5], why: "In the morning she was still hesitating, so he guessed the play. The afternoon message never reached him: 'je n'ai plus de batterie depuis midi'."}
+          - {stage: detail, kind: choose, q: "Why did Bastien not answer when Élise rang?", options: ["His phone has had no battery since noon", "He had left his phone at home", "He was inside the theatre"], answer: "His phone has had no battery since noon", lines: [5, 6], why: "'Je n'ai plus de batterie depuis midi.' — 'C'est pour ça que tu ne répondais pas !'"}
+          - {stage: detail, kind: choose, q: "When did the film start?", options: ["Twenty minutes ago", "Half an hour ago", "It starts at eight"], answer: "Twenty minutes ago", lines: [8], why: "'Il a commencé il y a vingt minutes.' Half an hour is how long Élise has waited; eight is when the play starts."}
+          - {stage: detail, kind: choose, q: "Why does Élise not want to see the play?", options: ["She has heard that it is long and boring", "It starts too late", "She would rather go home"], answer: "She has heard that it is long and boring", lines: [10], why: "'Bof. Il paraît qu'elle est longue et ennuyeuse.'"}
+          - {stage: detail, kind: tfn, q: "Bastien thinks the mix-up is his fault.", answer: "false", lines: [13], why: "'Ce n'est pas de ma faute !' He agrees to pay all the same."}
+          - {stage: detail, kind: tfn, q: "The restaurant they are going to is next to the cinema.", answer: "not said", lines: [11, 12], why: "They will eat and come back for the film; no restaurant is named or placed."}
+      - id: fr-ls-13-c
+        type: listening
+        title: "Madame Perrin"
+        scene: "Mrs Perrin knocks on the door of her young neighbour, Lucas."
+        lines:
+          - {who: A, name: "Madame Perrin", l2: "Bonsoir, Lucas. Je peux vous parler une minute ?", l1: "Good evening, Lucas. May I speak to you for a minute?"}
+          - {who: B, name: "Lucas", l2: "Bonsoir, madame Perrin. Bien sûr. Il y a un problème ?", l1: "Good evening, Mrs Perrin. Of course. Is there a problem?"}
+          - {who: A, name: "Madame Perrin", l2: "Oui. La musique, hier soir. Je n'ai pas dormi avant deux heures du matin.", l1: "Yes. The music, last night. I didn't sleep until two in the morning."}
+          - {who: B, name: "Lucas", l2: "Excusez-moi. C'était l'anniversaire de ma copine. Je ne me suis pas rendu compte qu'on faisait tant de bruit.", l1: "I'm sorry. It was my girlfriend's birthday. I didn't realise we were making so much noise."}
+          - {who: A, name: "Madame Perrin", l2: "Je comprends, vous êtes jeune. Mais je me lève à cinq heures : je travaille à la boulangerie. Franchement, je n'en peux plus.", l1: "I understand, you're young. But I get up at five: I work at the baker's. Honestly, I can't take any more."}
+          - {who: B, name: "Lucas", l2: "Vous avez raison. Ça n'arrivera plus.", l1: "You're right. It won't happen again."}
+          - {who: A, name: "Madame Perrin", l2: "C'est ce que vous avez dit le mois dernier, pourtant.", l1: "And yet that's what you said last month."}
+          - {who: B, name: "Lucas", l2: "C'est vrai. Écoutez, je vous propose quelque chose. En semaine, pas de musique après dix heures.", l1: "That's true. Listen, let me suggest something. During the week, no music after ten."}
+          - {who: A, name: "Madame Perrin", l2: "Et le week-end ?", l1: "And at the weekend?"}
+          - {who: B, name: "Lucas", l2: "Le samedi, si des amis viennent chez moi, je vous préviens avant. Et on arrête à minuit.", l1: "On Saturdays, if friends come round, I'll let you know beforehand. And we stop at midnight."}
+          - {who: A, name: "Madame Perrin", l2: "Minuit, le samedi, d'accord. Je ne travaille pas le dimanche.", l1: "Midnight on Saturdays, all right. I don't work on Sundays."}
+          - {who: B, name: "Lucas", l2: "Merci, madame Perrin. Au fait, il reste du dessert d'hier. Je vous en apporte ?", l1: "Thank you, Mrs Perrin. By the way, there's some dessert left from yesterday. Shall I bring you some?"}
+          - {who: A, name: "Madame Perrin", l2: "Ce n'est pas la peine. Bon, un petit morceau, alors. Mais pas de musique ce soir !", l1: "There's no need. Oh well, a small piece, then. But no music this evening!"}
+          - {who: B, name: "Lucas", l2: "Promis !", l1: "I promise!"}
+        questions:
+          - {stage: gist, kind: choose, q: "Why has Mrs Perrin come to see Lucas?", options: ["To complain about the noise last night", "To invite him to a birthday", "To ask him to turn the music down now", "To bring him some dessert"], answer: "To complain about the noise last night", lines: [2, 4], why: "'La musique, hier soir. Je n'ai pas dormi avant deux heures du matin.'"}
+          - {stage: gist, kind: choose, q: "How does the conversation end?", options: ["They agree on rules for the music, on good terms", "Mrs Perrin says she will write to the owner", "Lucas refuses to change anything", "Lucas decides to move out"], answer: "They agree on rules for the music, on good terms", lines: [7, 9, 10, 12], why: "No music after ten in the week, midnight on Saturdays: 'd'accord', and she even accepts a piece of dessert."}
+          - {stage: detail, kind: choose, q: "What was happening at Lucas's last night?", options: ["His girlfriend's birthday party", "A party for his own birthday", "A party at the end of his exams"], answer: "His girlfriend's birthday party", lines: [3], why: "'C'était l'anniversaire de ma copine.'"}
+          - {stage: detail, kind: choose, q: "Why does Mrs Perrin get up at five?", options: ["She works at a baker's", "She has young children", "She cannot sleep any longer"], answer: "She works at a baker's", lines: [4], why: "'Je me lève à cinq heures : je travaille à la boulangerie.'"}
+          - {stage: detail, kind: tfn, q: "This is the first time Mrs Perrin has had to speak to him about noise.", answer: "false", lines: [5, 6], why: "'Ça n'arrivera plus.' — 'C'est ce que vous avez dit le mois dernier, pourtant.'"}
+          - {stage: detail, kind: choose, q: "What does Lucas offer for weekdays?", options: ["No music after ten", "No music after midnight", "No music at all", "No friends in the flat"], answer: "No music after ten", lines: [7], why: "'En semaine, pas de musique après dix heures.' Midnight is for Saturdays."}
+          - {stage: detail, kind: choose, q: "Why can Mrs Perrin accept midnight on Saturdays?", options: ["She does not have to get up early on Sundays", "She goes out on Saturday evenings", "Lucas will invite her to his parties", "She sleeps better at the weekend"], answer: "She does not have to get up early on Sundays", lines: [4, 10], why: "She does not say it in one sentence, but she gets up at five to work at the baker's, and 'je ne travaille pas le dimanche'."}
+          - {stage: detail, kind: tfn, q: "Lucas is a student.", answer: "not said", lines: [3, 4], why: "She says 'vous êtes jeune'; what he does is never mentioned."}

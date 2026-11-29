@@ -1,4 +1,4 @@
-# Listen-first conversations, Spanish A1-A2: heard before they are read (docs/ACADEMY_CONTENT.md, "Listening").
+# Listen-first conversations, Spanish A1-B1: heard before they are read (docs/ACADEMY_CONTENT.md, "Listening").
 # Checked by: python scripts/check_listening.py spanish   (schema, giveaways, known-word coverage, romanisation)
 id: spanish-listen
 title: "Spanish — Listening"
@@ -8,7 +8,7 @@ lang: es-ES
 track: spanish
 addon: listen
 hall: tongues_south
-blurb: "Conversations you hear before you read them: 27 short exchanges at A1 and A2, each with questions on the gist and the detail, then the transcript. They use the words the course has taught by then."
+blurb: "Conversations you hear before you read them: 39 exchanges from A1 to B1, each with questions on the gist and the detail, then the transcript. They use the words the course has taught by then."
 units:
   # ------------------------------------------------------------------ A1
   - id: es-ls-01
@@ -702,3 +702,385 @@ units:
           - {stage: detail, kind: tfn, q: "The tablet has helped Eva.", answer: "false", lines: [3], why: "'He tomado una pastilla, pero estoy peor.'"}
           - {stage: detail, kind: tfn, q: "They will go to hospital tomorrow whatever happens.", answer: "false", lines: [10], why: "Only 'si mañana estás peor'."}
           - {stage: detail, kind: tfn, q: "Nacho goes to the cinema without her tonight.", answer: "not said", lines: [0, 10], why: "He says he is coming over now, but nothing about the film after that."}
+
+  # ------------------------------------------------------------------ B1
+  - id: es-ls-10
+    title: "Sharing a flat"
+    goal: "I can follow longer conversations by ear: sharing a flat."
+    after: es3-03
+    level: B1
+    notes: "When people want something from each other, the verb changes: quiero que hables, espero que puedas, no creo que sea. Listen for who wants what from whom, and for the answer: a yes, a no, or a yes, but…"
+    items:
+      - id: es-ls-10-a
+        type: listening
+        title: "Marta and Dani"
+        scene: "Two flatmates talk at home in the afternoon."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["tareas", "horario", "salón", "alquiler", "vecino", "ruido"]
+          heard: ["tareas", "horario", "salón"]
+        lines:
+          - {who: A, name: "Marta", l2: "Dani, ¿tienes un minuto? Quiero que hablemos de la cocina.", l1: "Dani, do you have a minute? I want us to talk about the kitchen."}
+          - {who: B, name: "Dani", l2: "¿De la cocina? ¿Qué pasa?", l1: "About the kitchen? What's the matter?"}
+          - {who: A, name: "Marta", l2: "Que está muy sucia. Me molesta que dejes todo en la mesa después de cenar.", l1: "It's very dirty. It bothers me that you leave everything on the table after dinner."}
+          - {who: B, name: "Dani", l2: "Lo siento, Marta. Esta semana he llegado muy tarde del trabajo.", l1: "I'm sorry, Marta. This week I've got home very late from work."}
+          - {who: A, name: "Marta", l2: "Ya lo sé, pero yo también trabajo. Y ayer recogí yo tu ropa del salón.", l1: "I know, but I work too. And yesterday it was me who tidied your clothes out of the living room."}
+          - {who: B, name: "Dani", l2: "Tienes razón. ¿Y si hacemos un horario para las tareas de la casa?", l1: "You're right. What if we make a timetable for the housework?"}
+          - {who: A, name: "Marta", l2: "Me parece buena idea. Yo prefiero cocinar. No me gusta nada limpiar el baño.", l1: "That seems a good idea to me. I prefer cooking. I don't like cleaning the bathroom at all."}
+          - {who: B, name: "Dani", l2: "De acuerdo. Entonces tú cocinas, y yo limpio la cocina y el baño.", l1: "All right. Then you cook, and I clean the kitchen and the bathroom."}
+          - {who: A, name: "Marta", l2: "¿Y el salón?", l1: "And the living room?"}
+          - {who: B, name: "Dani", l2: "El salón, una semana tú y una semana yo.", l1: "The living room, one week you and one week me."}
+          - {who: A, name: "Marta", l2: "Muy bien. Pero es importante que lo hagas el mismo día, no tres días después.", l1: "Very good. But it's important that you do it the same day, not three days later."}
+          - {who: B, name: "Dani", l2: "Sí, sí. Espero que no te enfades si un día llego tarde.", l1: "Yes, yes. I hope you won't get angry if I'm late one day."}
+          - {who: A, name: "Marta", l2: "Si me avisas, no me enfado. ¿Empezamos hoy?", l1: "If you let me know, I won't get angry. Shall we start today?"}
+          - {who: B, name: "Dani", l2: "Hoy he quedado con unos amigos a las ocho. Pero recojo la cocina antes de salir, y mañana empezamos con el horario.", l1: "Today I'm meeting some friends at eight. But I'll tidy the kitchen before I go out, and tomorrow we start with the timetable."}
+        questions:
+          - {stage: gist, kind: choose, q: "What does Marta want to talk about?", options: ["The dirty kitchen: Dani does not clear up after himself", "The rent for the flat", "Dani's friends coming to the flat", "The noise Dani makes when he comes home late"], answer: "The dirty kitchen: Dani does not clear up after himself", lines: [0, 2], why: "'Quiero que hablemos de la cocina' … 'está muy sucia. Me molesta que dejes todo en la mesa después de cenar'."}
+          - {stage: gist, kind: choose, q: "What do they decide?", options: ["To share the housework by a timetable", "That Dani will do all the cleaning", "To pay someone to clean the flat", "That each of them cleans up only their own things"], answer: "To share the housework by a timetable", lines: [5, 6, 7, 9], why: "'¿Y si hacemos un horario para las tareas de la casa?' — 'Me parece buena idea.'"}
+          - {stage: detail, kind: choose, q: "Why has Dani not tidied up this week, according to him?", options: ["He has come home very late from work", "He has been ill", "He thought it was Marta's turn"], answer: "He has come home very late from work", lines: [3], why: "'Esta semana he llegado muy tarde del trabajo.'"}
+          - {stage: detail, kind: choose, q: "Who will cook from now on?", options: ["Marta", "Dani", "One week each"], answer: "Marta", lines: [6, 7], why: "'Yo prefiero cocinar', says Marta. — 'Entonces tú cocinas.' One week each is for the living room."}
+          - {stage: detail, kind: choose, q: "What will Dani clean?", options: ["The kitchen and the bathroom", "Only the bathroom", "The kitchen and the living room"], answer: "The kitchen and the bathroom", lines: [7], why: "'Yo limpio la cocina y el baño.'"}
+          - {stage: detail, kind: tfn, q: "Yesterday Marta tidied Dani's clothes out of the living room.", answer: "true", lines: [4], why: "'Ayer recogí yo tu ropa del salón.'"}
+          - {stage: detail, kind: choose, q: "If Marta tidies the living room this week, who does it next week?", options: ["Dani", "Marta again", "Whoever comes home first"], answer: "Dani", lines: [8, 9], why: "Next week is not named, but the rule is 'una semana tú y una semana yo'."}
+          - {stage: detail, kind: tfn, q: "Dani is having dinner with his friends tonight.", answer: "not said", lines: [13], why: "'He quedado con unos amigos a las ocho': he is meeting them; what they will do is never said."}
+      - id: es-ls-10-b
+        type: listening
+        title: "Lucía and Pablo"
+        scene: "Lucía speaks to her flatmate Pablo at breakfast."
+        lines:
+          - {who: A, name: "Lucía", l2: "Pablo, necesito pedirte un favor.", l1: "Pablo, I need to ask you a favour."}
+          - {who: B, name: "Pablo", l2: "Sí, dime.", l1: "Yes, go on."}
+          - {who: A, name: "Lucía", l2: "El jueves tengo cita con el médico a las diez. ¿Me acompañas? No quiero ir sola.", l1: "On Thursday I have a doctor's appointment at ten. Will you come with me? I don't want to go alone."}
+          - {who: B, name: "Pablo", l2: "¿El jueves por la mañana? Lo siento, Lucía, tengo una entrevista de trabajo a las once.", l1: "On Thursday morning? I'm sorry, Lucía, I have a job interview at eleven."}
+          - {who: A, name: "Lucía", l2: "¡Es verdad, la entrevista! Espero que consigas el trabajo.", l1: "That's true, the interview! I hope you get the job."}
+          - {who: B, name: "Pablo", l2: "¡Ojalá! Pero ¿por qué no quieres ir sola? ¿Es algo grave?", l1: "I hope so! But why don't you want to go alone? Is it something serious?"}
+          - {who: A, name: "Lucía", l2: "No creo que sea grave. Pero me da miedo ir sola al hospital.", l1: "I don't think it's serious. But I'm scared of going to the hospital alone."}
+          - {who: B, name: "Pablo", l2: "¿Y tu hermana? ¿No puede ir contigo?", l1: "And your sister? Can't she go with you?"}
+          - {who: A, name: "Lucía", l2: "Está de viaje hasta el domingo.", l1: "She's away until Sunday."}
+          - {who: B, name: "Pablo", l2: "Espera. Tu cita es a las diez y mi entrevista, a las once, en el centro. ¿Dónde está el hospital?", l1: "Wait. Your appointment is at ten and my interview at eleven, in the centre. Where is the hospital?"}
+          - {who: A, name: "Lucía", l2: "Al lado de la estación, a diez minutos del centro.", l1: "Next to the station, ten minutes from the centre."}
+          - {who: B, name: "Pablo", l2: "Entonces sí puedo. Te acompaño, pero tengo que salir de allí a las diez y media.", l1: "Then I can. I'll come with you, but I have to leave there at half past ten."}
+          - {who: A, name: "Lucía", l2: "¡Gracias! Me alegro mucho de que vengas. Después de tu entrevista, comemos en el centro y pago yo.", l1: "Thank you! I'm very glad you're coming. After your interview, we'll have lunch in the centre and I'll pay."}
+        questions:
+          - {stage: gist, kind: choose, q: "What does Lucía ask Pablo for?", options: ["To go with her to a doctor's appointment", "To lend her money for the doctor", "To take her sister to the station", "To help her get ready for an interview"], answer: "To go with her to a doctor's appointment", lines: [0, 2], why: "'Tengo cita con el médico a las diez. ¿Me acompañas?'"}
+          - {stage: gist, kind: choose, q: "What is Pablo's answer in the end?", options: ["Yes, but he must leave at half past ten", "No, because of his interview", "Yes, if she changes the day", "He will ask her sister to go"], answer: "Yes, but he must leave at half past ten", lines: [11], why: "'Entonces sí puedo. Te acompaño, pero tengo que salir de allí a las diez y media.'"}
+          - {stage: detail, kind: choose, q: "Why does Pablo say no at first?", options: ["He has a job interview at eleven", "He is working on Thursday morning", "He has an appointment at the same hospital"], answer: "He has a job interview at eleven", lines: [3], why: "'Tengo una entrevista de trabajo a las once.'"}
+          - {stage: detail, kind: choose, q: "Why can Lucía's sister not go with her?", options: ["She is away until Sunday", "She is ill", "She has an interview too"], answer: "She is away until Sunday", lines: [7, 8], why: "'Está de viaje hasta el domingo.'"}
+          - {stage: detail, kind: choose, q: "What do you think 'sola' means in 'no quiero ir sola'?", options: ["alone", "late", "on foot", "ill"], answer: "alone", lines: [2, 5, 7], why: "She asks him to come with her, and he asks whether her sister cannot go 'contigo': she does not want to go on her own. A man says 'solo'."}
+          - {stage: detail, kind: choose, q: "Why can Pablo do both things on Thursday morning after all?", options: ["The hospital is only ten minutes from where his interview is", "His interview has been moved to the afternoon", "Lucía's appointment is now on Friday", "The interview is at the hospital"], answer: "The hospital is only ten minutes from where his interview is", lines: [9, 10, 11], why: "He does not explain, but her appointment is at ten, his interview at eleven in the centre, and the hospital is 'a diez minutos del centro': leaving at half past ten, he is in time."}
+          - {stage: detail, kind: tfn, q: "Lucía thinks that what she has is serious.", answer: "false", lines: [5, 6], why: "'No creo que sea grave. Pero me da miedo ir sola al hospital.'"}
+          - {stage: detail, kind: tfn, q: "Pablo has had other interviews this month.", answer: "not said", lines: [3, 4], why: "We hear the day and the time of this interview, nothing about any other."}
+      - id: es-ls-10-c
+        type: listening
+        title: "Elena and Jorge"
+        scene: "Elena and Jorge share a flat. She has just had a phone call."
+        lines:
+          - {who: A, name: "Elena", l2: "Jorge, tengo que decirte algo. Ha llamado el señor Vidal: quiere subir el alquiler.", l1: "Jorge, I have to tell you something. Mr Vidal has rung: he wants to put the rent up."}
+          - {who: B, name: "Jorge", l2: "¿Otra vez? ¿Cuánto?", l1: "Again? How much?"}
+          - {who: A, name: "Elena", l2: "Cien euros más al mes. Empieza en enero.", l1: "A hundred euros more a month. It starts in January."}
+          - {who: B, name: "Jorge", l2: "¡Cien euros! Yo no puedo pagar cincuenta euros más. Ya sabes que ahora trabajo menos horas.", l1: "A hundred euros! I can't pay fifty euros more. You know I'm working fewer hours now."}
+          - {who: A, name: "Elena", l2: "Yo tampoco. Por eso he pensado algo: ¿y si buscamos a otra persona para la habitación pequeña?", l1: "Neither can I. So I've had a thought: what if we look for another person for the small room?"}
+          - {who: B, name: "Jorge", l2: "¿La habitación pequeña? Pero allí tengo mi mesa y mi ordenador. No creo que sea buena idea.", l1: "The small room? But I have my desk and my computer in there. I don't think it's a good idea."}
+          - {who: A, name: "Elena", l2: "Puedes poner la mesa en tu dormitorio. Y con tres personas, pagamos menos que ahora.", l1: "You can put the desk in your bedroom. And with three people, we pay less than now."}
+          - {who: B, name: "Jorge", l2: "Sí, pero también compartimos el baño y la cocina con alguien que no conocemos. Me da miedo que sea una persona difícil.", l1: "Yes, but we also share the bathroom and the kitchen with someone we don't know. I'm afraid it might be a difficult person."}
+          - {who: A, name: "Elena", l2: "Yo conozco a alguien. Se llama Nuria, es una compañera de trabajo. Busca habitación y es muy tranquila.", l1: "I know someone. Her name is Nuria, she's a colleague from work. She's looking for a room and she's very quiet."}
+          - {who: B, name: "Jorge", l2: "No sé. ¿Y si no nos llevamos bien con ella?", l1: "I don't know. What if we don't get on with her?"}
+          - {who: A, name: "Elena", l2: "Podemos quedar con ella el sábado para tomar un café. Si no te gusta, buscamos a otra persona.", l1: "We can meet her on Saturday for a coffee. If you don't like her, we'll look for someone else."}
+          - {who: B, name: "Jorge", l2: "De acuerdo. Pero quiero que sea por seis meses, para ver qué tal.", l1: "All right. But I want it to be for six months, to see how it goes."}
+          - {who: A, name: "Elena", l2: "Me parece bien. La llamo ahora.", l1: "That seems fine to me. I'll ring her now."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is Elena's news?", options: ["The owner wants to raise the rent", "The owner wants them to leave", "A colleague wants to move in", "The owner wants to sell the flat"], answer: "The owner wants to raise the rent", lines: [0, 2], why: "'Ha llamado el señor Vidal: quiere subir el alquiler.'"}
+          - {stage: gist, kind: choose, q: "What do they decide to do?", options: ["Meet someone who might take the small room", "Look for a cheaper flat", "Tell the owner they will not pay", "Each pay fifty euros more"], answer: "Meet someone who might take the small room", lines: [10, 11, 12], why: "'Podemos quedar con ella el sábado para tomar un café.' — 'De acuerdo.'"}
+          - {stage: detail, kind: choose, q: "How much more does the owner want each month?", options: ["A hundred euros", "Fifty euros", "Three hundred euros"], answer: "A hundred euros", lines: [2, 3], why: "'Cien euros más al mes.' Fifty is what Jorge says he cannot pay."}
+          - {stage: detail, kind: choose, q: "Why does Jorge not like the idea at first?", options: ["He uses the small room to work in", "He wants the small room for a friend", "The small room is his bedroom"], answer: "He uses the small room to work in", lines: [5], why: "'Allí tengo mi mesa y mi ordenador. No creo que sea buena idea.'"}
+          - {stage: detail, kind: choose, q: "Who is Nuria?", options: ["Someone Elena works with", "A friend of Jorge's", "The owner's daughter", "Someone who lived in the flat before"], answer: "Someone Elena works with", lines: [8], why: "'Se llama Nuria, es una compañera de trabajo.'"}
+          - {stage: detail, kind: choose, q: "How many people live in the flat now?", options: ["Two", "Three", "One", "Four"], answer: "Two", lines: [2, 3, 6], why: "Nobody says the number, but a hundred euros more means 'cincuenta euros más' for Jorge, and 'con tres personas' would be one more than now."}
+          - {stage: detail, kind: tfn, q: "Jorge wants to try it for six months first.", answer: "true", lines: [11], why: "'Quiero que sea por seis meses, para ver qué tal.'"}
+          - {stage: detail, kind: tfn, q: "Nuria has already seen the small room.", answer: "not said", lines: [8], why: "Elena says she is looking for a room and is very quiet; nothing about a visit."}
+
+  - id: es-ls-11
+    title: "Travel problems"
+    goal: "I can follow longer conversations by ear: travel problems."
+    after: es3-06
+    level: B1
+    notes: "Plans change as the speakers talk. Podría, me gustaría, yo que tú… are offers and advice, not yet facts. And cuando or en cuanto with llegue, sepas, tengamos is about something that has not happened yet."
+    items:
+      - id: es-ls-11-a
+        type: listening
+        title: "Señor Molina"
+        scene: "Mr Molina goes up to a desk at Madrid airport. Mrs Vega works there."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["huelga", "maleta", "reclamación", "avería", "pasaporte", "retraso"]
+          heard: ["huelga", "maleta", "reclamación"]
+        lines:
+          - {who: A, name: "Señor Molina", l2: "Buenas tardes. Han cancelado mi vuelo a Sevilla. ¿Podría ayudarme, por favor?", l1: "Good afternoon. My flight to Seville has been cancelled. Could you help me, please?"}
+          - {who: B, name: "Señora Vega", l2: "Buenas tardes. Sí, lo siento mucho. Hay huelga en el aeropuerto de Sevilla hasta esta noche.", l1: "Good afternoon. Yes, I'm very sorry. There is a strike at Seville airport until tonight."}
+          - {who: A, name: "Señor Molina", l2: "¿Y qué puedo hacer? Tengo una reunión allí mañana a las diez.", l1: "And what can I do? I have a meeting there tomorrow at ten."}
+          - {who: B, name: "Señora Vega", l2: "Hay un vuelo mañana a las siete de la mañana. Llega a las ocho y cuarto.", l1: "There is a flight tomorrow at seven in the morning. It arrives at quarter past eight."}
+          - {who: A, name: "Señor Molina", l2: "¿Mañana? Me gustaría salir hoy. ¿No hay otro vuelo esta noche?", l1: "Tomorrow? I'd like to leave today. Isn't there another flight tonight?"}
+          - {who: B, name: "Señora Vega", l2: "Hoy no sale ningún avión a Sevilla. Pero podría ir en tren: hay uno a las seis y llega a las nueve menos cuarto de la noche.", l1: "No plane is leaving for Seville today. But you could go by train: there's one at six and it arrives at quarter to nine at night."}
+          - {who: A, name: "Señor Molina", l2: "¿Y el billete de tren lo pago yo?", l1: "And do I pay for the train ticket?"}
+          - {who: B, name: "Señora Vega", l2: "No, no se preocupe. Nosotros le cambiamos el billete de avión por uno de tren.", l1: "No, don't worry. We'll change your plane ticket for a train ticket."}
+          - {who: A, name: "Señor Molina", l2: "Muy bien. Pero ya he facturado la maleta.", l1: "Very good. But I've already checked in my suitcase."}
+          - {who: B, name: "Señora Vega", l2: "Eso no es un problema. En cuanto la tengamos, se la damos aquí, en este mostrador. Espere unos veinte minutos.", l1: "That's no problem. As soon as we have it, we'll give it to you here, at this desk. Wait about twenty minutes."}
+          - {who: A, name: "Señor Molina", l2: "De acuerdo. Pero quiero poner una reclamación. Nadie me avisó de la huelga.", l1: "All right. But I want to make a complaint. Nobody told me about the strike."}
+          - {who: B, name: "Señora Vega", l2: "Sí, señor. Puede escribirla aquí mientras espera la maleta.", l1: "Yes, sir. You can write it here while you wait for the suitcase."}
+          - {who: A, name: "Señor Molina", l2: "Gracias. ¿Y a qué hora tengo que estar en la estación?", l1: "Thank you. And what time do I have to be at the station?"}
+          - {who: B, name: "Señora Vega", l2: "A las cinco y media. No tiene mucho tiempo: ya son las cuatro.", l1: "At half past five. You don't have much time: it's already four."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is Mr Molina's problem?", options: ["His flight has been cancelled", "He has missed his flight", "His suitcase has been lost", "His flight is two hours late"], answer: "His flight has been cancelled", lines: [0], why: "'Han cancelado mi vuelo a Sevilla.'"}
+          - {stage: gist, kind: choose, q: "How will he get to Seville?", options: ["By train this evening", "By plane tomorrow morning", "By plane tonight", "He will not go"], answer: "By train this evening", lines: [5, 7, 12], why: "She offers the six o'clock train and changes his ticket; he asks when he has to be at the station."}
+          - {stage: detail, kind: choose, q: "Why has the flight been cancelled?", options: ["There is a strike at Seville airport", "The plane has broken down", "The plane was full"], answer: "There is a strike at Seville airport", lines: [1], why: "'Hay huelga en el aeropuerto de Sevilla hasta esta noche.'"}
+          - {stage: detail, kind: choose, q: "When does tomorrow's flight arrive?", options: ["At quarter past eight", "At seven", "At quarter to nine", "At ten"], answer: "At quarter past eight", lines: [3], why: "It leaves at seven and 'llega a las ocho y cuarto'. Quarter to nine is when tonight's train arrives; ten is his meeting."}
+          - {stage: detail, kind: tfn, q: "Mr Molina has to pay for the train ticket himself.", answer: "false", lines: [6, 7], why: "'Nosotros le cambiamos el billete de avión por uno de tren.'"}
+          - {stage: detail, kind: choose, q: "What will happen to his suitcase?", options: ["He will get it back at the same desk in about twenty minutes", "It will go to Seville by plane tomorrow", "He must fetch it at the station"], answer: "He will get it back at the same desk in about twenty minutes", lines: [8, 9], why: "'Se la damos aquí, en este mostrador. Espere unos veinte minutos.'"}
+          - {stage: detail, kind: choose, q: "Will he be in Seville in time for his meeting?", options: ["Yes: he will arrive the evening before", "Yes, but only just: he will arrive at quarter past eight in the morning", "No: he will arrive after ten"], answer: "Yes: he will arrive the evening before", lines: [2, 5], why: "Nobody says so, but the meeting is tomorrow at ten and the train arrives tonight at quarter to nine."}
+          - {stage: detail, kind: tfn, q: "The airline will pay for a hotel in Seville.", answer: "not said", lines: [7], why: "She changes his ticket; a hotel is never mentioned."}
+      - id: es-ls-11-b
+        type: listening
+        title: "Carmen and Andrés"
+        scene: "Carmen is on a train, on her way home. She phones her husband Andrés."
+        lines:
+          - {who: A, name: "Carmen", l2: "Andrés, soy yo. ¿Estás ya en la estación?", l1: "Andrés, it's me. Are you at the station already?"}
+          - {who: B, name: "Andrés", l2: "Todavía no. Son las ocho y media, salgo ahora de casa. ¿Por qué? ¿Ya has llegado?", l1: "Not yet. It's half past eight, I'm leaving home now. Why? Have you arrived already?"}
+          - {who: A, name: "Carmen", l2: "¡No! El tren lleva media hora de retraso. Estamos en el campo, cerca de Toledo, y de aquí no salimos.", l1: "No! The train is running half an hour late. We're in the countryside, near Toledo, and we're not moving from here."}
+          - {who: B, name: "Andrés", l2: "¿Qué ha pasado?", l1: "What's happened?"}
+          - {who: A, name: "Carmen", l2: "Dicen que hay una avería. No saben cuándo vamos a salir.", l1: "They say there's a breakdown. They don't know when we're going to leave."}
+          - {who: B, name: "Andrés", l2: "Entonces no salgo todavía. Avísame en cuanto sepas algo.", l1: "Then I won't leave yet. Let me know as soon as you know anything."}
+          - {who: A, name: "Carmen", l2: "Mira, no me esperes en la estación. Cuando llegue, cojo un taxi.", l1: "Look, don't wait for me at the station. When I arrive, I'll get a taxi."}
+          - {who: B, name: "Andrés", l2: "¿Un taxi? ¡No, mujer! Yo voy a buscarte. Los taxis son carísimos de noche.", l1: "A taxi? No, no! I'll come and fetch you. Taxis are terribly expensive at night."}
+          - {who: A, name: "Carmen", l2: "Pero no sé a qué hora voy a llegar. Puede ser a las once o a las doce.", l1: "But I don't know what time I'm going to arrive. It could be eleven or twelve."}
+          - {who: B, name: "Andrés", l2: "No importa. Llámame cuando el tren salga, y yo voy a la estación.", l1: "It doesn't matter. Ring me when the train leaves, and I'll go to the station."}
+          - {who: A, name: "Carmen", l2: "De acuerdo. ¿Y la cena con mis padres? Mi madre reservó mesa para las nueve y media.", l1: "All right. And the dinner with my parents? My mother booked a table for half past nine."}
+          - {who: B, name: "Andrés", l2: "Voy a cancelar la reserva. Cenamos en casa cuando llegues. Yo hago la cena.", l1: "I'll cancel the booking. We'll have dinner at home when you arrive. I'll make dinner."}
+          - {who: A, name: "Carmen", l2: "Gracias, Andrés. Espera, ¡ya salimos! Dicen que llegamos dentro de una hora.", l1: "Thanks, Andrés. Wait, we're leaving now! They say we'll arrive in an hour."}
+          - {who: B, name: "Andrés", l2: "¡Qué bien! Entonces te veo en la estación dentro de una hora.", l1: "Good! Then I'll see you at the station in an hour."}
+        questions:
+          - {stage: gist, kind: choose, q: "Why is Carmen phoning?", options: ["Her train is running late", "She has missed her train", "She wants Andrés to book a restaurant", "She has arrived early"], answer: "Her train is running late", lines: [2, 4], why: "'El tren lleva media hora de retraso', and it is not moving."}
+          - {stage: gist, kind: choose, q: "What do they arrange in the end?", options: ["Andrés will meet her at the station and they will eat at home", "Carmen will take a taxi and they will eat at the restaurant", "Carmen will stay the night in Toledo", "Andrés will have dinner with her parents without her"], answer: "Andrés will meet her at the station and they will eat at home", lines: [9, 11, 13], why: "'Yo voy a la estación' … 'Cenamos en casa cuando llegues' … 'te veo en la estación'."}
+          - {stage: detail, kind: choose, q: "What has happened to the train?", options: ["There is a breakdown", "There is a strike", "It is waiting for another train"], answer: "There is a breakdown", lines: [3, 4], why: "'Dicen que hay una avería.'"}
+          - {stage: detail, kind: choose, q: "Why does Andrés not want her to take a taxi?", options: ["Taxis are very expensive at night", "There are no taxis at the station", "He is already at the station"], answer: "Taxis are very expensive at night", lines: [6, 7], why: "'Yo voy a buscarte. Los taxis son carísimos de noche.'"}
+          - {stage: detail, kind: choose, q: "What will happen to the table Carmen's mother booked?", options: ["Andrés will cancel it", "They will go later, at eleven", "Her parents will eat there without them"], answer: "Andrés will cancel it", lines: [10, 11], why: "'Voy a cancelar la reserva.'"}
+          - {stage: detail, kind: tfn, q: "Andrés was already at the station when Carmen phoned.", answer: "false", lines: [0, 1], why: "'Todavía no… salgo ahora de casa.'"}
+          - {stage: detail, kind: choose, q: "At about what time will Carmen arrive?", options: ["About half past nine", "About half past eight", "About eleven", "About twelve"], answer: "About half past nine", lines: [1, 12, 13], why: "Nobody says the time, but it is half past eight ('son las ocho y media') and they arrive 'dentro de una hora'. Eleven and twelve were only her fears."}
+          - {stage: detail, kind: tfn, q: "Carmen's parents live in Toledo.", answer: "not said", lines: [2, 10], why: "Toledo is only where the train is standing; where her parents live is never said."}
+      - id: es-ls-11-c
+        type: listening
+        title: "A call to Tomás"
+        scene: "It is a winter evening. Raúl phones his friend Tomás."
+        lines:
+          - {who: A, name: "Raúl", l2: "Tomás, tenemos un problema. El coche ha tenido una avería.", l1: "Tomás, we have a problem. The car has broken down."}
+          - {who: B, name: "Tomás", l2: "¡No me digas! ¿Dónde estáis?", l1: "You don't say! Where are you?"}
+          - {who: A, name: "Raúl", l2: "Cerca de Burgos, a media hora de tu casa.", l1: "Near Burgos, half an hour from your house."}
+          - {who: B, name: "Tomás", l2: "¿Habéis llamado al seguro?", l1: "Have you rung the insurance?"}
+          - {who: A, name: "Raúl", l2: "Sí. Dicen que van a venir, pero dentro de dos horas.", l1: "Yes. They say they'll come, but in two hours."}
+          - {who: B, name: "Tomás", l2: "¡Dos horas! Yo que tú, no esperaría en el coche con los niños. Hace mucho frío esta noche.", l1: "Two hours! If I were you, I wouldn't wait in the car with the children. It's very cold tonight."}
+          - {who: A, name: "Raúl", l2: "Ya, pero no podemos dejar el coche. Tengo que estar aquí cuando lleguen los del seguro.", l1: "I know, but we can't leave the car. I have to be here when the insurance people arrive."}
+          - {who: B, name: "Tomás", l2: "Entonces voy yo. Recojo a Marta y a los niños, y tú te quedas con el coche.", l1: "Then I'll come. I'll pick up Marta and the children, and you stay with the car."}
+          - {who: A, name: "Raúl", l2: "¿Harías eso? Me da pena que salgas de casa a estas horas.", l1: "Would you do that? I feel bad about you leaving home at this hour."}
+          - {who: B, name: "Tomás", l2: "No te preocupes. Llego en media hora. Dime dónde estáis.", l1: "Don't worry. I'll be there in half an hour. Tell me where you are."}
+          - {who: A, name: "Raúl", l2: "Delante de un restaurante que se llama La Parada, al lado de un puente.", l1: "In front of a restaurant called La Parada, beside a bridge."}
+          - {who: B, name: "Tomás", l2: "Lo conozco. ¿Los niños han cenado?", l1: "I know it. Have the children had dinner?"}
+          - {who: A, name: "Raúl", l2: "Todavía no. Íbamos a cenar en tu casa.", l1: "Not yet. We were going to have dinner at your house."}
+          - {who: B, name: "Tomás", l2: "Entonces cenan aquí conmigo. Y cuando termines con el seguro, vienes tú también.", l1: "Then they'll have dinner here with me. And when you've finished with the insurance, you come too."}
+        questions:
+          - {stage: gist, kind: choose, q: "What has happened?", options: ["Raúl's car has broken down on the way to Tomás's house", "Raúl has had an accident near Burgos", "Raúl cannot find Tomás's house", "Raúl's car has been stolen at a restaurant"], answer: "Raúl's car has broken down on the way to Tomás's house", lines: [0, 2, 12], why: "'El coche ha tenido una avería', half an hour from Tomás's house, where they were going to have dinner."}
+          - {stage: gist, kind: choose, q: "How does Tomás help?", options: ["He will come and fetch Marta and the children", "He will ring the insurance for them", "He will bring them something to eat", "He will lend Raúl his car"], answer: "He will come and fetch Marta and the children", lines: [7, 9], why: "'Entonces voy yo. Recojo a Marta y a los niños.'"}
+          - {stage: detail, kind: choose, q: "When will the people from the insurance come?", options: ["In two hours", "In half an hour", "Tomorrow morning"], answer: "In two hours", lines: [4], why: "'Van a venir, pero dentro de dos horas.' Half an hour is how far away Tomás lives."}
+          - {stage: detail, kind: choose, q: "Why does Raúl have to stay where he is?", options: ["He must be there when the insurance people come", "He wants to mend the car himself", "There is no room for him in Tomás's car"], answer: "He must be there when the insurance people come", lines: [6], why: "'Tengo que estar aquí cuando lleguen los del seguro.'"}
+          - {stage: detail, kind: choose, q: "Where exactly are they?", options: ["In front of a restaurant, beside a bridge", "On a bridge, near a station", "In front of a hotel, near a bridge"], answer: "In front of a restaurant, beside a bridge", lines: [10], why: "'Delante de un restaurante que se llama La Parada, al lado de un puente.'"}
+          - {stage: detail, kind: tfn, q: "The children have already had dinner.", answer: "false", lines: [11, 12], why: "'Todavía no. Íbamos a cenar en tu casa.'"}
+          - {stage: detail, kind: choose, q: "Who will reach the car first?", options: ["Tomás, long before the insurance people", "The insurance people, long before Tomás", "They will arrive at about the same time"], answer: "Tomás, long before the insurance people", lines: [4, 9], why: "Nobody compares them, but Tomás says 'llego en media hora' and the insurance people come 'dentro de dos horas'."}
+          - {stage: detail, kind: tfn, q: "The car is new.", answer: "not said", lines: [0], why: "We hear that it has broken down, nothing about how old it is."}
+
+  - id: es-ls-12
+    title: "What happened to me"
+    goal: "I can follow longer conversations by ear: stories of what happened."
+    after: es3-09
+    level: B1
+    notes: "A story often starts with its end. Había with a past participle (había dejado, se había ido) is what had already happened before; resulta que brings the surprise. Put the events back in their real order as you listen."
+    items:
+      - id: es-ls-12-a
+        type: listening
+        title: "Irene has a story"
+        scene: "Irene is having a coffee with her friend Fran."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["llaves", "vecina", "sofá", "ascensor", "paraguas", "taxi"]
+          heard: ["llaves", "vecina", "sofá"]
+        lines:
+          - {who: A, name: "Irene", l2: "¿A que no sabes qué me pasó anoche?", l1: "You'll never guess what happened to me last night."}
+          - {who: B, name: "Fran", l2: "No. ¿Qué te pasó?", l1: "No. What happened to you?"}
+          - {who: A, name: "Irene", l2: "Dormí en casa de mi vecina.", l1: "I slept at my neighbour's."}
+          - {who: B, name: "Fran", l2: "¿En casa de tu vecina? ¿Por qué?", l1: "At your neighbour's? Why?"}
+          - {who: A, name: "Irene", l2: "Resulta que llegué a casa a las doce de la noche y me di cuenta de que no tenía las llaves.", l1: "It turns out I got home at midnight and realised I didn't have my keys."}
+          - {who: B, name: "Fran", l2: "¿Las habías perdido?", l1: "Had you lost them?"}
+          - {who: A, name: "Irene", l2: "No. Las había dejado en la oficina, encima de la mesa. Y la oficina ya estaba cerrada.", l1: "No. I had left them at the office, on my desk. And the office was already closed."}
+          - {who: B, name: "Fran", l2: "¿Y tu compañera de piso? ¿No estaba en casa?", l1: "And your flatmate? Wasn't she at home?"}
+          - {who: A, name: "Irene", l2: "Se había ido a Valencia por la mañana. Y yo no me acordaba.", l1: "She had gone to Valencia in the morning. And I didn't remember."}
+          - {who: B, name: "Fran", l2: "¡Qué mala suerte! ¿Y entonces llamaste a la vecina?", l1: "What bad luck! And so you called on your neighbour?"}
+          - {who: A, name: "Irene", l2: "Al principio no quería molestarla. Estuve en el bar de enfrente hasta que cerraron, a la una. Pero hacía mucho frío en la calle.", l1: "At first I didn't want to bother her. I stayed in the bar opposite until they closed, at one. But it was very cold in the street."}
+          - {who: B, name: "Fran", l2: "¿Y qué te dijo la vecina?", l1: "And what did the neighbour say to you?"}
+          - {who: A, name: "Irene", l2: "Menos mal que todavía no se había acostado. Me dejó dormir en su sofá. ¡Y esta mañana me ha hecho el desayuno!", l1: "Thank goodness she hadn't gone to bed yet. She let me sleep on her sofa. And this morning she made me breakfast!"}
+          - {who: B, name: "Fran", l2: "¡Qué suerte tienes con tus vecinos!", l1: "How lucky you are with your neighbours!"}
+        questions:
+          - {stage: gist, kind: choose, q: "What happened to Irene last night?", options: ["She could not get into her flat", "She lost her keys in a bar", "She had an argument with her flatmate", "Her neighbour kept her awake"], answer: "She could not get into her flat", lines: [4, 6], why: "She got home at midnight 'y me di cuenta de que no tenía las llaves'."}
+          - {stage: gist, kind: choose, q: "Where did she sleep in the end?", options: ["On her neighbour's sofa", "At the office", "In her own bed, very late", "At a friend's in Valencia"], answer: "On her neighbour's sofa", lines: [2, 12], why: "'Dormí en casa de mi vecina' … 'me dejó dormir en su sofá'."}
+          - {stage: detail, kind: choose, q: "Where were her keys?", options: ["On her desk at the office", "In the bar opposite", "With her flatmate in Valencia", "At her neighbour's"], answer: "On her desk at the office", lines: [5, 6], why: "'Las había dejado en la oficina, encima de la mesa.'"}
+          - {stage: detail, kind: choose, q: "Why could her flatmate not let her in?", options: ["She had gone to Valencia that morning", "She was already asleep", "She had lost her keys too"], answer: "She had gone to Valencia that morning", lines: [7, 8], why: "'Se había ido a Valencia por la mañana.'"}
+          - {stage: detail, kind: tfn, q: "Irene went to her neighbour's as soon as she saw she had no keys.", answer: "false", lines: [10], why: "'Al principio no quería molestarla': first she stayed in the bar opposite until it closed."}
+          - {stage: detail, kind: choose, q: "At about what time did she go to her neighbour's?", options: ["After one in the morning", "At midnight", "At eleven at night", "At eight in the morning"], answer: "After one in the morning", lines: [4, 10], why: "She does not give the time, but she got home at twelve and then stayed in the bar 'hasta que cerraron, a la una'."}
+          - {stage: detail, kind: order, q: "Put what happened in order.", items: ["Her flatmate leaves for Valencia", "Irene gets home and has no keys", "She waits in the bar opposite", "She sleeps on the neighbour's sofa"], lines: [4, 8, 10, 12], why: "She tells the end first. In fact the flatmate left 'por la mañana'; Irene got home at twelve, stayed in the bar until one, and then slept at the neighbour's."}
+          - {stage: detail, kind: tfn, q: "Irene has her keys again now.", answer: "not said", lines: [6], why: "We hear where the keys were last night, not whether she has been to fetch them."}
+      - id: es-ls-12-b
+        type: listening
+        title: "Nerea and Álvaro"
+        scene: "Nerea runs into her friend Álvaro in the street."
+        lines:
+          - {who: A, name: "Nerea", l2: "¿Qué tal la obra del sábado? Tenías muchas ganas de verla, ¿no?", l1: "How was the play on Saturday? You were really looking forward to seeing it, weren't you?"}
+          - {who: B, name: "Álvaro", l2: "No la vimos.", l1: "We didn't see it."}
+          - {who: A, name: "Nerea", l2: "¿Cómo que no? ¿No habías comprado las entradas hace un mes?", l1: "What do you mean, you didn't? Hadn't you bought the tickets a month ago?"}
+          - {who: B, name: "Álvaro", l2: "Sí. Pero cuando llegamos, el chico de la puerta miró las entradas: no eran para ese día.", l1: "Yes. But when we arrived, the young man at the door looked at the tickets: they weren't for that day."}
+          - {who: A, name: "Nerea", l2: "¿Te habías equivocado de día?", l1: "Had you got the wrong day?"}
+          - {who: B, name: "Álvaro", l2: "De día no: de mes. Las había comprado para el doce de abril, no para el doce de marzo.", l1: "Not the day: the month. I had bought them for the twelfth of April, not for the twelfth of March."}
+          - {who: A, name: "Nerea", l2: "¡No me digas! ¿Y qué dijo Sara?", l1: "You don't say! And what did Sara say?"}
+          - {who: B, name: "Álvaro", l2: "Al principio se enfadó un poco. Se había puesto su vestido nuevo.", l1: "At first she got a bit angry. She had put on her new dress."}
+          - {who: A, name: "Nerea", l2: "¿Y no había entradas para esa noche?", l1: "And weren't there any tickets for that night?"}
+          - {who: B, name: "Álvaro", l2: "Había dos, pero costaban sesenta euros. Demasiado caro para nosotros.", l1: "There were two, but they cost sixty euros. Too expensive for us."}
+          - {who: A, name: "Nerea", l2: "¿Entonces volvisteis a casa?", l1: "So did you go back home?"}
+          - {who: B, name: "Álvaro", l2: "No. Fuimos a cenar a un sitio donde se come muy bien. Nos gustó tanto que Sara se olvidó de la obra.", l1: "No. We went for dinner at a place where the food is very good. We liked it so much that Sara forgot about the play."}
+          - {who: A, name: "Nerea", l2: "Menos mal. ¿Y las entradas de abril?", l1: "Just as well. And the April tickets?"}
+          - {who: B, name: "Álvaro", l2: "Las tenemos todavía. ¡Esta vez no me equivoco de día!", l1: "We still have them. This time I won't get the day wrong!"}
+        questions:
+          - {stage: gist, kind: choose, q: "What went wrong on Saturday?", options: ["Álvaro had bought tickets for the wrong date", "The play was cancelled", "Sara did not want to go", "They arrived after the play had started"], answer: "Álvaro had bought tickets for the wrong date", lines: [3, 5], why: "'No eran para ese día': he had bought them for the twelfth of April, not the twelfth of March."}
+          - {stage: gist, kind: choose, q: "How did the evening turn out?", options: ["Well: they had a very good dinner instead", "Badly: they went home angry", "Well: they got in with other tickets", "Badly: Sara went home without him"], answer: "Well: they had a very good dinner instead", lines: [10, 11], why: "'Fuimos a cenar a un sitio donde se come muy bien. Nos gustó tanto que Sara se olvidó de la obra.'"}
+          - {stage: detail, kind: choose, q: "Who saw that the tickets were not right?", options: ["The young man at the door", "Sara", "A woman selling tickets"], answer: "The young man at the door", lines: [3], why: "'El chico de la puerta miró las entradas: no eran para ese día.'"}
+          - {stage: detail, kind: choose, q: "How did Sara take it at first?", options: ["She was a little angry", "She laughed", "She did not mind at all"], answer: "She was a little angry", lines: [6, 7], why: "'Al principio se enfadó un poco. Se había puesto su vestido nuevo.'"}
+          - {stage: detail, kind: choose, q: "Why did they not buy other tickets for that night?", options: ["The two that were left cost too much", "There were none left", "Sara no longer wanted to see the play"], answer: "The two that were left cost too much", lines: [8, 9], why: "'Había dos, pero costaban sesenta euros. Demasiado caro para nosotros.'"}
+          - {stage: detail, kind: choose, q: "On what date did they go to see the play?", options: ["The twelfth of March", "The twelfth of April", "The twelfth of May"], answer: "The twelfth of March", lines: [3, 5], why: "He does not say the date outright, but the tickets were 'para el doce de abril, no para el doce de marzo': the day they went was the twelfth of March."}
+          - {stage: detail, kind: tfn, q: "They can still see the play.", answer: "true", lines: [12, 13], why: "'Las tenemos todavía': the tickets for April are still to be used."}
+          - {stage: detail, kind: tfn, q: "It was Sara who had chosen the play.", answer: "not said", lines: [0, 2], why: "Álvaro bought the tickets and was looking forward to it; who chose the play is never said."}
+      - id: es-ls-12-c
+        type: listening
+        title: "Clara and Mario"
+        scene: "Clara phones her friend Mario."
+        lines:
+          - {who: A, name: "Clara", l2: "Mario, ayer me equivoqué como nunca.", l1: "Mario, yesterday I got something wrong like never before."}
+          - {who: B, name: "Mario", l2: "¿Por qué? ¿Qué pasó?", l1: "Why? What happened?"}
+          - {who: A, name: "Clara", l2: "Fui a la exposición de la que te hablé, la de los cuadros del mar.", l1: "I went to the exhibition I told you about, the one with the paintings of the sea."}
+          - {who: B, name: "Mario", l2: "Sí, me acuerdo. ¿Y qué tal?", l1: "Yes, I remember. And how was it?"}
+          - {who: A, name: "Clara", l2: "Los cuadros no me gustaron nada. Había un hombre a mi lado, y le di mi opinión: para mí, el que teníamos delante era el peor de todos.", l1: "I didn't like the paintings at all. There was a man beside me, and I gave him my opinion: for me, the one in front of us was the worst of all."}
+          - {who: B, name: "Mario", l2: "¿Y qué dijo él?", l1: "And what did he say?"}
+          - {who: A, name: "Clara", l2: "Me preguntó por qué. Y yo le expliqué todo lo que estaba mal: los colores, el mar, el precio.", l1: "He asked me why. And I explained to him everything that was wrong: the colours, the sea, the price."}
+          - {who: B, name: "Mario", l2: "No me digas que lo había hecho él.", l1: "Don't tell me he had made it."}
+          - {who: A, name: "Clara", l2: "¡Sí! Resulta que era el hombre que había hecho todos los cuadros. Me di cuenta cuando una señora le pidió una foto.", l1: "Yes! It turns out he was the man who had made all the paintings. I realised when a lady asked him for a photo."}
+          - {who: B, name: "Mario", l2: "¡No puede ser! ¿Y qué hiciste?", l1: "It can't be! And what did you do?"}
+          - {who: A, name: "Clara", l2: "Quería irme enseguida. Pero él no se enfadó: quería saber más de mi opinión.", l1: "I wanted to leave straight away. But he didn't get angry: he wanted to know more about my opinion."}
+          - {who: B, name: "Mario", l2: "¡Qué simpático! ¿Y después?", l1: "How nice of him! And then?"}
+          - {who: A, name: "Clara", l2: "Hablamos media hora más. Y al final le compré un cuadro pequeño, el más barato. ¡No podía irme sin comprar nada!", l1: "We talked for another half an hour. And in the end I bought a small painting from him, the cheapest. I couldn't leave without buying anything!"}
+          - {who: B, name: "Mario", l2: "¡Entonces ahora tienes en casa un cuadro que no te gusta!", l1: "So now you have a painting at home that you don't like!"}
+        questions:
+          - {stage: gist, kind: choose, q: "What was Clara's mistake?", options: ["She criticised a painting to the man who had made it", "She went to the wrong exhibition", "She broke a painting", "She forgot to pay for a painting"], answer: "She criticised a painting to the man who had made it", lines: [4, 8], why: "She told the man beside her that the painting was the worst of all, and 'resulta que era el hombre que había hecho todos los cuadros'."}
+          - {stage: gist, kind: choose, q: "How did the man take it?", options: ["Kindly: he wanted to hear her opinion", "Badly: he asked her to leave", "He did not hear what she said", "He said nothing and walked away"], answer: "Kindly: he wanted to hear her opinion", lines: [10], why: "'Él no se enfadó: quería saber más de mi opinión.'"}
+          - {stage: detail, kind: choose, q: "What were the paintings of?", options: ["The sea", "The mountains", "People in a city"], answer: "The sea", lines: [2], why: "'La de los cuadros del mar.'"}
+          - {stage: detail, kind: choose, q: "How did Clara find out who the man was?", options: ["A woman asked him for a photo", "He told her his name", "Mario had told her about him", "She saw his name beside a painting"], answer: "A woman asked him for a photo", lines: [8], why: "'Me di cuenta cuando una señora le pidió una foto.'"}
+          - {stage: detail, kind: choose, q: "Which of these did Clara NOT say was wrong with the painting?", options: ["Its size", "Its colours", "Its price", "The sea in it"], answer: "Its size", lines: [6], why: "'Los colores, el mar, el precio.' Size only comes up later: the painting she buys is small."}
+          - {stage: detail, kind: choose, q: "When did Clara learn who the man was?", options: ["Only after she had told him everything that was wrong", "Before she spoke to him", "When she paid for the painting", "When Mario told her on the phone"], answer: "Only after she had told him everything that was wrong", lines: [6, 8], why: "She does not say when, but first 'le expliqué todo lo que estaba mal', and she only realised 'cuando una señora le pidió una foto'."}
+          - {stage: detail, kind: tfn, q: "Clara bought the cheapest painting.", answer: "true", lines: [12], why: "'Le compré un cuadro pequeño, el más barato.'"}
+          - {stage: detail, kind: tfn, q: "The man sold many paintings that day.", answer: "not said", lines: [12], why: "We only hear about the one Clara bought."}
+
+  - id: es-ls-13
+    title: "Messages and mix-ups"
+    goal: "I can follow longer conversations by ear: messages and mix-ups."
+    after: es3-12
+    level: B1
+    notes: "Words get passed on: me dijo que vendría, dice que la llames, preguntó si podíamos. Ask yourself who really said it, and whether it was passed on right. The small words help: pues and bueno buy time, es que brings an excuse, la verdad es que brings the real reason."
+    items:
+      - id: es-ls-13-a
+        type: listening
+        title: "Alba and Diego"
+        scene: "Alba comes home. Diego has been in all afternoon."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["cumpleaños", "abuela", "fútbol", "regalo", "fiesta", "hermana"]
+          heard: ["cumpleaños", "abuela", "fútbol"]
+        lines:
+          - {who: A, name: "Diego", l2: "Alba, ha llamado tu madre. Dice que la llames.", l1: "Alba, your mother rang. She says you should ring her."}
+          - {who: B, name: "Alba", l2: "¿Ha dicho algo más?", l1: "Did she say anything else?"}
+          - {who: A, name: "Diego", l2: "A ver. Me dijo que vendría el sábado a comer.", l1: "Let's see. She told me she would come for lunch on Saturday."}
+          - {who: B, name: "Alba", l2: "¿El sábado? ¡Pero si el sábado nos vamos a la playa!", l1: "On Saturday? But we're going to the beach on Saturday!"}
+          - {who: A, name: "Diego", l2: "Pues eso dijo. O sea, creo. Es que yo estaba viendo el fútbol.", l1: "Well, that's what she said. I mean, I think so. The thing is, I was watching the football."}
+          - {who: B, name: "Alba", l2: "¡Diego! ¿Dijo el sábado o el domingo?", l1: "Diego! Did she say Saturday or Sunday?"}
+          - {who: A, name: "Diego", l2: "La verdad es que no me acuerdo. Dijo algo de un cumpleaños.", l1: "To be honest, I don't remember. She said something about a birthday."}
+          - {who: B, name: "Alba", l2: "¿Un cumpleaños? El cumpleaños de mi abuela es el domingo. Seguro que preguntó si iríamos a comer a casa de la abuela.", l1: "A birthday? My grandmother's birthday is on Sunday. I'm sure she asked if we would go for lunch at Grandma's."}
+          - {who: A, name: "Diego", l2: "Sí, puede ser. Entonces no viene ella: vamos nosotros.", l1: "Yes, that could be it. So she isn't coming: we're going."}
+          - {who: B, name: "Alba", l2: "¡Eso es! Menos mal que te he preguntado. ¿Y le dijiste que sí?", l1: "That's it! Just as well I asked you. And did you tell her yes?"}
+          - {who: A, name: "Diego", l2: "Le dije que te lo preguntaría a ti.", l1: "I told her I would ask you."}
+          - {who: B, name: "Alba", l2: "Bueno. La llamo ahora. Y la próxima vez, por favor, escríbelo.", l1: "All right. I'll ring her now. And next time, please, write it down."}
+          - {who: A, name: "Diego", l2: "Vale, vale. Por cierto, también preguntó si podíamos llevar el vino.", l1: "OK, OK. By the way, she also asked if we could bring the wine."}
+          - {who: B, name: "Alba", l2: "¿Ves? ¡De eso sí te acuerdas!", l1: "You see? That you do remember!"}
+        questions:
+          - {stage: gist, kind: choose, q: "What is the problem with the message?", options: ["Diego was not listening properly and has it wrong", "Alba's mother rang the wrong number", "Diego forgot to say that her mother had rung", "Alba's mother has changed her plans twice"], answer: "Diego was not listening properly and has it wrong", lines: [4, 6], why: "'O sea, creo. Es que yo estaba viendo el fútbol' … 'La verdad es que no me acuerdo.'"}
+          - {stage: gist, kind: choose, q: "What does Alba think her mother really asked?", options: ["Whether they would come to lunch at her grandmother's on Sunday", "Whether she could come to lunch on Saturday", "Whether they wanted to go to the beach with her", "Whether they had bought a present"], answer: "Whether they would come to lunch at her grandmother's on Sunday", lines: [7, 8], why: "'El cumpleaños de mi abuela es el domingo. Seguro que preguntó si iríamos a comer a casa de la abuela.'"}
+          - {stage: detail, kind: choose, q: "What was Diego doing when Alba's mother rang?", options: ["Watching football", "Cooking", "Sleeping"], answer: "Watching football", lines: [4], why: "'Es que yo estaba viendo el fútbol.'"}
+          - {stage: detail, kind: choose, q: "What have Alba and Diego planned for Saturday?", options: ["To go to the beach", "To have lunch with her mother", "To go to a birthday"], answer: "To go to the beach", lines: [3], why: "'¡Pero si el sábado nos vamos a la playa!'"}
+          - {stage: detail, kind: choose, q: "What did Diego answer about the lunch?", options: ["That he would ask Alba", "That they would come", "That they could not come"], answer: "That he would ask Alba", lines: [9, 10], why: "'¿Y le dijiste que sí?' — 'Le dije que te lo preguntaría a ti.'"}
+          - {stage: detail, kind: choose, q: "If Alba is right, can they still go to the beach on Saturday?", options: ["Yes: the lunch is on Sunday", "No: her mother is coming on Saturday", "No: the birthday is on Saturday"], answer: "Yes: the lunch is on Sunday", lines: [3, 7, 8], why: "Nobody says it, but if the lunch is for her grandmother's birthday, it is on Sunday, and nobody is coming on Saturday."}
+          - {stage: detail, kind: tfn, q: "Diego remembers that they were asked to bring the wine.", answer: "true", lines: [12, 13], why: "'También preguntó si podíamos llevar el vino.' — '¡De eso sí te acuerdas!'"}
+          - {stage: detail, kind: tfn, q: "Alba's grandmother will be eighty on Sunday.", answer: "not said", lines: [7], why: "It is her birthday on Sunday; her age is never mentioned."}
+      - id: es-ls-13-b
+        type: listening
+        title: "Señora Ruiz"
+        scene: "Javier has just stopped his car in a street. Mrs Ruiz comes up to him."
+        lines:
+          - {who: A, name: "Señora Ruiz", l2: "Perdone, joven. Aquí no se puede aparcar.", l1: "Excuse me, young man. You can't park here."}
+          - {who: B, name: "Javier", l2: "¿Cómo que no? No veo ningún cartel.", l1: "What do you mean, I can't? I don't see any sign."}
+          - {who: A, name: "Señora Ruiz", l2: "El cartel está en la puerta. Por aquí entran y salen los coches de los vecinos.", l1: "The sign is on the door. The neighbours' cars go in and out this way."}
+          - {who: B, name: "Javier", l2: "Es que son cinco minutos. Voy a la farmacia de enfrente y vuelvo enseguida.", l1: "It's only five minutes. I'm going to the chemist's opposite and I'll be straight back."}
+          - {who: A, name: "Señora Ruiz", l2: "Eso dicen todos, y luego tardan una hora. Además, la semana pasada le pusieron una multa de cien euros a un chico que dejó el coche aquí.", l1: "That's what they all say, and then they take an hour. Besides, last week a young man who left his car here was fined a hundred euros."}
+          - {who: B, name: "Javier", l2: "¿En serio? ¿Cien euros?", l1: "Really? A hundred euros?"}
+          - {who: A, name: "Señora Ruiz", l2: "Y se llevaron el coche. Tuvo que ir a buscarlo al otro lado de la ciudad.", l1: "And they took the car away. He had to go and fetch it from the other side of the city."}
+          - {who: B, name: "Javier", l2: "Vale, vale, ya me voy. Pero ¿dónde se puede aparcar en este barrio? Llevo media hora buscando.", l1: "OK, OK, I'm going. But where can you park in this neighbourhood? I've been looking for half an hour."}
+          - {who: A, name: "Señora Ruiz", l2: "En esta calle es muy difícil. Pero detrás del supermercado hay un sitio donde se puede aparcar sin pagar.", l1: "In this street it's very difficult. But behind the supermarket there's a place where you can park without paying."}
+          - {who: B, name: "Javier", l2: "¿Está lejos?", l1: "Is it far?"}
+          - {who: A, name: "Señora Ruiz", l2: "¡Qué va! Está a dos minutos a pie. Siga recto y gire a la derecha en el semáforo.", l1: "Not at all! It's two minutes on foot. Go straight on and turn right at the traffic lights."}
+          - {who: B, name: "Javier", l2: "Muchas gracias, señora. Y perdone.", l1: "Thank you very much, madam. And I'm sorry."}
+          - {who: A, name: "Señora Ruiz", l2: "No pasa nada. Pero aunque sean cinco minutos, la multa es la misma.", l1: "No harm done. But even if it's five minutes, the fine is the same."}
+        questions:
+          - {stage: gist, kind: choose, q: "What does Mrs Ruiz want Javier to do?", options: ["Move his car", "Pay to park", "Help her find a chemist's", "Take her to the supermarket"], answer: "Move his car", lines: [0, 2], why: "'Aquí no se puede aparcar': the neighbours' cars go in and out there."}
+          - {stage: gist, kind: choose, q: "What does Javier do in the end?", options: ["He agrees to go and park somewhere else", "He stays for five minutes all the same", "He pays a fine", "He leaves the car and walks to the supermarket"], answer: "He agrees to go and park somewhere else", lines: [7, 11], why: "'Vale, vale, ya me voy', and he asks where he can park."}
+          - {stage: detail, kind: choose, q: "Where is the sign?", options: ["On the door", "At the traffic lights", "There is no sign"], answer: "On the door", lines: [1, 2], why: "He sees no sign; she answers 'el cartel está en la puerta'."}
+          - {stage: detail, kind: choose, q: "Where was Javier going?", options: ["To the chemist's opposite", "To the supermarket", "To a neighbour's house"], answer: "To the chemist's opposite", lines: [3], why: "'Voy a la farmacia de enfrente.'"}
+          - {stage: detail, kind: choose, q: "What happened last week to a young man who parked there?", options: ["He was fined a hundred euros and his car was taken away", "He was fined fifty euros", "A neighbour's car hit his", "He had to wait an hour for his car"], answer: "He was fined a hundred euros and his car was taken away", lines: [4, 6], why: "'Le pusieron una multa de cien euros' … 'Y se llevaron el coche.'"}
+          - {stage: detail, kind: choose, q: "Where can he park without paying?", options: ["Behind the supermarket", "In front of the chemist's", "At the traffic lights"], answer: "Behind the supermarket", lines: [8], why: "'Detrás del supermercado hay un sitio donde se puede aparcar sin pagar.'"}
+          - {stage: detail, kind: choose, q: "Why does Mrs Ruiz tell him about the other young man?", options: ["To show him what could happen to him too", "Because the young man was her son", "Because she wants him to pay the fine", "To show him that the sign is new"], answer: "To show him what could happen to him too", lines: [3, 4, 12], why: "She does not say why, but he has just said it is only five minutes, and she ends with 'aunque sean cinco minutos, la multa es la misma'."}
+          - {stage: detail, kind: tfn, q: "Mrs Ruiz keeps a car of her own behind that door.", answer: "not said", lines: [2], why: "She says the neighbours' cars go in and out; whether she has one is never said."}
+      - id: es-ls-13-c
+        type: listening
+        title: "Paula and Rubén"
+        scene: "Paula is planning a dinner for a group of friends. She phones Rubén."
+        lines:
+          - {who: A, name: "Paula", l2: "Rubén, ¿vienes a la cena del viernes o no? Tengo que reservar mañana.", l1: "Rubén, are you coming to the dinner on Friday or not? I have to book tomorrow."}
+          - {who: B, name: "Rubén", l2: "Pues no sé. Es que tengo mucho trabajo esta semana.", l1: "Well, I don't know. The thing is, I have a lot of work this week."}
+          - {who: A, name: "Paula", l2: "¿El viernes por la noche? ¿En serio?", l1: "On Friday night? Seriously?"}
+          - {who: B, name: "Rubén", l2: "Bueno, y además estoy un poco cansado.", l1: "Well, and besides I'm a bit tired."}
+          - {who: A, name: "Paula", l2: "Rubén, te conozco. ¿Qué pasa de verdad?", l1: "Rubén, I know you. What's really the matter?"}
+          - {who: B, name: "Rubén", l2: "La verdad es que no tengo ganas de ver a Óscar. Discutimos hace un mes y todavía no hemos hablado.", l1: "To be honest, I don't feel like seeing Óscar. We argued a month ago and we still haven't spoken."}
+          - {who: A, name: "Paula", l2: "¿Todavía estáis enfadados? Pues Óscar me dijo que quería llamarte, pero que no sabía cómo empezar.", l1: "Are you two still angry? Well, Óscar told me he wanted to ring you, but he didn't know how to begin."}
+          - {who: B, name: "Rubén", l2: "¿Eso te dijo? Pues a mí no me ha llamado.", l1: "He told you that? Well, he hasn't rung me."}
+          - {who: A, name: "Paula", l2: "Mira, yo creo que a los dos os da miedo dar el primer paso.", l1: "Look, I think you're both afraid to take the first step."}
+          - {who: B, name: "Rubén", l2: "Puede ser. Pero no quiero discutir con él delante de todos.", l1: "Maybe. But I don't want to argue with him in front of everyone."}
+          - {who: A, name: "Paula", l2: "Entonces, ¿por qué no quedáis antes? El jueves, por ejemplo, para tomar un café.", l1: "Then why don't you two meet beforehand? On Thursday, for example, for a coffee."}
+          - {who: B, name: "Rubén", l2: "No sé si él querrá.", l1: "I don't know if he'll want to."}
+          - {who: A, name: "Paula", l2: "Yo se lo digo. Y si todo sale bien, venís los dos el viernes.", l1: "I'll tell him. And if it all goes well, you both come on Friday."}
+          - {who: B, name: "Rubén", l2: "Vale. Pero no reserves para mí hasta que hable con él.", l1: "OK. But don't book for me until I've talked to him."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is the real reason Rubén does not want to come?", options: ["He does not want to see Óscar, after an argument", "He has too much work", "He is too tired", "He does not like the restaurant"], answer: "He does not want to see Óscar, after an argument", lines: [5], why: "Work and tiredness come first; then 'la verdad es que no tengo ganas de ver a Óscar. Discutimos hace un mes'."}
+          - {stage: gist, kind: choose, q: "What does Paula suggest?", options: ["That the two men meet for a coffee before the dinner", "That Rubén stays at home this time", "That she does not invite Óscar", "That they sort it out at the dinner"], answer: "That the two men meet for a coffee before the dinner", lines: [10, 12], why: "'¿Por qué no quedáis antes? El jueves, por ejemplo, para tomar un café.'"}
+          - {stage: detail, kind: choose, q: "Which excuse does Rubén give first?", options: ["He has a lot of work this week", "He is a little tired", "He has another dinner"], answer: "He has a lot of work this week", lines: [1, 3], why: "'Es que tengo mucho trabajo esta semana.' Being tired comes second."}
+          - {stage: detail, kind: choose, q: "How long ago did Rubén and Óscar argue?", options: ["A month ago", "A week ago", "Last Friday"], answer: "A month ago", lines: [5], why: "'Discutimos hace un mes.'"}
+          - {stage: detail, kind: choose, q: "What did Óscar tell Paula?", options: ["That he wanted to ring Rubén but did not know how to begin", "That he would not come if Rubén came", "That Rubén should ring him first"], answer: "That he wanted to ring Rubén but did not know how to begin", lines: [6], why: "'Óscar me dijo que quería llamarte, pero que no sabía cómo empezar.'"}
+          - {stage: detail, kind: tfn, q: "Óscar has already rung Rubén.", answer: "false", lines: [7], why: "'A mí no me ha llamado.'"}
+          - {stage: detail, kind: choose, q: "When would the two men meet, if Óscar agrees?", options: ["The day before the dinner", "On the morning of the dinner", "The day after the dinner", "This evening"], answer: "The day before the dinner", lines: [0, 10], why: "Nobody says 'the day before', but the dinner is on Friday and Paula suggests 'el jueves'."}
+          - {stage: detail, kind: tfn, q: "Paula knows what the argument was about.", answer: "not said", lines: [5, 6], why: "She knows that they are angry with each other; what it was about is never mentioned."}

@@ -87,16 +87,25 @@ def _play(s, ex, wrong=0, now=T0, reveal_after=None):
 # ---------------------------------------------------------------------------
 # the packs: validator, coverage, the content checker
 # ---------------------------------------------------------------------------
+B1_PACKS = ("french", "spanish")          # the languages whose conversations go on to B1 (units 10-13)
+
+
 def test_the_five_listening_packs_load_as_addons_with_their_drafted_ids():
     tr = packs.tracks()
     for lang, code in (("spanish", "es"), ("french", "fr"), ("mandarin", "zh"), ("japanese", "ja"), ("korean", "ko")):
         p = packs.get(f"{lang}-listen")
         assert p and p["addon"] == "listen" and f"{lang}-listen" in tr[lang]["addons"]
         ids = [it["id"] for u in p["units"] for it in u["items"]]
-        assert len(ids) == 27 and all(it["type"] == "listening" for u in p["units"] for it in u["items"])
-        assert ids[0] == f"{code}-ls-01-a" and ids[-1] == f"{code}-ls-09-c"            # ids as drafted: never renamed
-        assert all(re.fullmatch(rf"{code}-ls-0[1-9]-[abc]", i) for i in ids)
-        assert all(u.get("after") and u.get("level") in ("A1", "A2") for u in p["units"])
+        assert all(it["type"] == "listening" for u in p["units"] for it in u["items"])
+        assert ids[0] == f"{code}-ls-01-a" and ids[26] == f"{code}-ls-09-c"            # ids as drafted: never renamed
+        assert all(re.fullmatch(rf"{code}-ls-(0[1-9]|1[0-3])-[abc]", i) for i in ids)
+        levels = [u.get("level") for u in p["units"]]
+        if lang in B1_PACKS:
+            assert len(ids) == 39 and ids[-1] == f"{code}-ls-13-c" and levels == ["A1"] * 5 + ["A2"] * 4 + ["B1"] * 4
+            assert [u["after"] for u in p["units"][9:]] == [f"{code}3-{n}" for n in ("03", "06", "09", "12")]
+        else:
+            assert len(ids) == 27 and levels == ["A1"] * 5 + ["A2"] * 4
+        assert all(u.get("after") for u in p["units"])
 
 
 def _raw_pack():
@@ -118,7 +127,8 @@ def test_the_validator_knows_the_listening_type():
     assert "lines must list the indexes" in broken(lambda it, p: it["questions"][0].update(lines=[99]))
     assert "6-8 questions" in broken(lambda it, p: it.update(questions=it["questions"][:4]))
     assert "at least 2 gist and 3 detail" in broken(lambda it, p: [q.update(stage="detail") for q in it["questions"]])
-    assert "4-12 lines" in broken(lambda it, p: it.update(lines=it["lines"][:2]))
+    assert "4-14 lines" in broken(lambda it, p: it.update(lines=it["lines"][:2]))
+    assert "4-14 lines" in broken(lambda it, p: it.update(lines=it["lines"] * 3))            # 18: more than a B1 conversation has
     assert "who (A, B or C), name, l2 and l1" in broken(lambda it, p: it["lines"][0].pop("l1"))
     assert "has two names" in broken(lambda it, p: it["lines"][2].update(name="Otra"))
     assert "heard is some (not all)" in broken(lambda it, p: it["predict"].update(heard=["nada"]))
@@ -141,9 +151,9 @@ def test_the_validator_knows_the_listening_type():
 
 
 def test_the_known_word_rule_is_part_of_the_packs_gate(monkeypatch):
-    """98% at A1, 95% at A2, against what the course has taught by the unit's ``after``."""
+    """98% at A1, 95% from A2, against what the course has taught by the unit's ``after``."""
     assert listening.coverage_problems() == []
-    assert listening.FLOOR == {"A1": 0.98, "A2": 0.95}
+    assert listening.FLOOR == {"A1": 0.98, "A2": 0.95, "B1": 0.95, "B2": 0.95}
     it = packs.item_index()["es-ls-01-a"]
     early = listening.taught_by("spanish", "es")["es-01"]           # the same conversation, held against unit 1 only
     n, unknown = listening.cover(it, "es", early)
@@ -170,7 +180,47 @@ def test_the_content_checker_passes_every_pack():
     for path in files:
         bad, rows = chk.check_file(path)
         assert bad == [], bad[:10]
-        assert len(rows) == 27 and all(r["cover"] >= listening.FLOOR[r["level"]] for r in rows)
+        b1 = path.stem.removesuffix("_listen") in B1_PACKS
+        assert len(rows) == (39 if b1 else 27) and all(r["cover"] >= listening.FLOOR[r["level"]] for r in rows)
+        assert sum(r["level"] == "B1" for r in rows) == (12 if b1 else 0)
+
+
+def test_b1_conversations_keep_the_floor_and_are_longer():
+    """A B1 unit follows a B1 course unit and is held to 95% of that; a B1 conversation has 10-14 lines, two
+    speakers and 7-8 questions (at least 4 on detail), and each unit asks one "not said"."""
+    chk = _checker()
+    assert chk.LINES["B1"] == (10, 14) and set(chk.LINES) == set(listening.FLOOR)
+    for lang, code in (("french", "fr"), ("spanish", "es")):
+        course = {u["id"] for u in packs.get(f"{lang}-b1")["units"]}
+        taught = listening.taught_by(lang, code)
+        for u in packs.get(f"{lang}-listen")["units"][9:]:
+            assert u["level"] == "B1" and u["after"] in course and len(u["items"]) == 3
+            assert any(q["kind"] == "tfn" and q["answer"] == "not said" for it in u["items"] for q in it["questions"])
+            for it in u["items"]:
+                n, unknown = listening.cover(it, code, taught[u["after"]])
+                assert 1 - len(unknown) / n >= listening.FLOOR["B1"] and len(set(unknown)) <= 1, it["id"]
+                assert 10 <= len(it["lines"]) <= 14 and len({ln["who"] for ln in it["lines"]}) == 2, it["id"]
+                qs = it["questions"]
+                assert 7 <= len(qs) <= 8 and sum(q["stage"] == "gist" for q in qs) >= 2, it["id"]
+                assert sum(q["stage"] == "detail" for q in qs) >= 4, it["id"]
+    # the same conversation held against an A2 unit has words the course has not reached
+    early = listening.taught_by("french", "fr")["fr2-06"]
+    n, unknown = listening.cover(packs.item_index()["fr-ls-10-a"], "fr", early)
+    assert early["level"] == "A2" and len(set(unknown)) > 1
+
+
+def test_the_checker_holds_a_b1_conversation_to_its_length(tmp_path):
+    import yaml
+    chk = _checker()
+    doc = yaml.safe_load((packs.PACK_DIR / "french_listen.yaml").read_text(encoding="utf-8"))
+    conv = doc["units"][9]["items"][0]
+    assert conv["id"] == "fr-ls-10-a"
+    conv["lines"], conv["questions"] = conv["lines"][:8], conv["questions"][:6]
+    path = tmp_path / "french_listen.yaml"
+    path.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    bad = chk.check_file(path)[0]
+    assert any("fr-ls-10-a: 8 lines, 10-14 at B1" in b for b in bad)
+    assert any("fr-ls-10-a: from B1, 7-8 questions with at least 4 on detail" in b for b in bad)
 
 
 def test_the_checker_catches_giveaways_names_and_the_unknown_word_question():
@@ -291,6 +341,24 @@ def test_japanese_speaks_the_say_text_at_the_level_rate():
     a2 = next(i for u in packs.get("japanese-listen")["units"] if u["level"] == "A2" for i in u["items"])
     ex2 = engine.build_exercise(a2, "listening", packs.get("japanese-listen"))
     assert ex2["rate"] == 0.9
+
+
+def test_a_b1_conversation_is_played_at_full_speed_from_the_first_hearing():
+    """0.8 at A1, 0.9 at A2, 1.0 from B1 (``RATE`` names only the levels that are slowed); the turns follow
+    each other more closely too. "Too fast" still lowers the next ones a step."""
+    assert listening.RATE == {"A1": 0.8, "A2": 0.9}
+    for course in ("french-listen", "spanish-listen"):
+        pack = packs.get(course)
+        for level, rate in (("A1", 0.8), ("A2", 0.9), ("B1", 1.0)):
+            it = next(i for u in pack["units"] if u["level"] == level for i in u["items"])
+            ex = engine.build_exercise(it, "listening", pack)
+            assert ex["rate"] == rate and ex["level"] == level, (course, level)
+            assert ex["first"] and ex["scene"] == it["scene"]              # a first hearing: the scene is still shown
+        b1 = next(i for u in pack["units"] if u["level"] == "B1" for i in u["items"])
+        ex = engine.build_exercise(b1, "listening", pack)
+        assert 0 < ex["pause"] < listening.PAUSE["A2"] and 4 <= len(ex["questions"]) <= 5
+        listening._block(state.get())["slow"][course] = 1
+        assert engine.build_exercise(b1, "listening", pack)["rate"] == 0.9
 
 
 def test_a_draw_asks_four_or_five_and_differs_on_return():
@@ -541,6 +609,35 @@ def test_the_routes_play_a_conversation_end_to_end():
     ov = client.get("/api/overview?voices=").json()
     assert next(c for c in ov["courses"] if c["id"] == "spanish-listen")["silent"]
     assert client.get("/listening.js").status_code == 200 and "'/listening.js'" in client.get("/sw.js").text
+
+
+def test_a_b1_unit_waits_for_its_b1_course_unit_then_plays_through_the_routes():
+    for lang, code in (("french", "fr"), ("spanish", "es")):
+        state.reset_for_tests()
+        engine.enroll(lang)
+        engine.enroll(f"{lang}-listen")
+        _meet(f"{lang}-a1", 99)
+        _meet(f"{lang}-a2", 99)
+        _meet(f"{lang}-listen", 9)                                    # every A1 and A2 conversation has been heard
+        c = next(c for c in engine.courses(T0) if c["id"] == f"{lang}-listen")
+        assert c["hold"]["held"] and c["hold"]["unit"] == f"{code}-ls-10" and c["new_left"] == 0
+        assert c["hold"]["after"]["unit"] == f"{code}3-03" and c["hold"]["after"]["level"] == "B1"
+        s = client.post("/api/session", json={"course": f"{lang}-listen", "voices": [code]}).json()
+        assert not any(e["mode"] == "listening" for e in s.get("exercises", []))
+        _meet(f"{lang}-b1", 3)                                        # the learner reaches the unit's ``after``
+        s = client.post("/api/session", json={"course": f"{lang}-listen", "voices": [code]}).json()
+        ex = next(e for e in s["exercises"] if e["mode"] == "listening")
+        assert ex["item"] == f"{code}-ls-10-a" and ex["level"] == "B1" and ex["rate"] == 1.0 and ex["first"]
+        assert 10 <= len(ex["lines"]) <= 14 and len(ex["questions"]) == 5 and ex["scene"]
+        body = {"session": s["session"], "item": ex["item"]}
+        for q in ex["questions"]:
+            r = client.post("/api/listen/answer", json={**body, "n": q["n"], "answer": _key(ex["item"], q)}).json()
+            assert r["correct"], q["q"]
+        assert r["result"]["grade"] == "good" and r["result"]["scheduled"]
+        card = state.get()["cards"][ex["item"]]
+        assert card["reps"] == 1 and card["ok"] == 1                 # the card is made, and understood
+        rev = client.post("/api/listen/reveal", json=body).json()
+        assert len(rev["lines"]) == len(ex["lines"]) and not rev["early"]
 
 
 def test_the_page_speaks_through_voices_js_only_and_never_with_a_cantonese_voice():
