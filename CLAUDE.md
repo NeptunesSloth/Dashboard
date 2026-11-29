@@ -5,15 +5,27 @@ update it when the shape of the project changes.
 
 ## What this is
 
-**Sect Academy** — an offline, self-hosted study app (French and Spanish A1 to
-B2 plus conversation courses, Mandarin, Japanese and Korean A1–A2 plus conversation
-courses, picture lessons, a reader with dictionaries, Security+,
-Network+, ISC2 CC, A+ Core 1 and 2, CySA+, CCNA)
-wrapped in a cultivation-world colony sim. One FastAPI process, one JSON state file, a
-vanilla-JS front end. No network, no database, no LLM.
+**Study** (a placeholder name) — an offline, self-hosted study app: French and
+Spanish A1 to B2 plus conversation courses, Mandarin, Japanese and Korean A1–A2
+plus conversation courses, picture lessons, a reader with dictionaries, Security+,
+Network+, ISC2 CC, A+ Core 1 and 2, CySA+, CCNA. One FastAPI process, one JSON
+state file, a vanilla-JS front end. No network, no database, no LLM.
 
-(The repo used to be "MayBot Control Center", a fleet dashboard. That code was
-removed; it lives on in git history before the `sect_academy` restructure.)
+History: the repo was first "MayBot Control Center" (a fleet dashboard), then
+"Sect Academy", the same study app wrapped in a cultivation-world colony sim. The
+owner scrapped the sim **and its theme** completely; both live on only in git
+history. Do not bring back game mechanics, rewards for study, or themed wording.
+
+**Known leftovers of the old name, pending the app's real name** (allowed; do not
+rename piecemeal): the package directory `sect_academy`, the command
+`python -m sect_academy`, the env vars `SECT_ACADEMY_*`, the state file name
+`academy_state.json`, the header `x-academy-token`, the file names `academy.js` /
+`academy.css` / `art.js`, the `localStorage` keys (`sect.token`, `sect.drill.*`,
+`sect.hw.seen`), the inert `hall:` key in pack headers, and the older word
+"trial" in state keys, API routes (`/api/trial*`) and engine function names for
+what the learner sees as a **test**. The name the learner sees is `APP_NAME` in
+`engine.py`, **the one place it is written**: the overview sends it (`app`), and
+`app.py` puts it in the page title and the web manifest.
 
 ## Run / test
 
@@ -35,7 +47,7 @@ if anything tries to leave the app — that is how "fully offline" is enforced.
 
 ```
 sect_academy/
-  app.py        the whole server: study API, sect API, static shell
+  app.py        the whole server: study API, reader API, static shell (page title and manifest carry APP_NAME)
   packs.py      load + validate packs/*.yaml (courses and their part files)
   packs/        the courses (see docs/ACADEMY_CONTENT.md)
   packs/pictures/  shared picture-lesson pictures: pin ids + positions, one file each
@@ -50,17 +62,9 @@ sect_academy/
   strokes/<lang>/  stroke data, each folder with a README naming source and licence
                 (ja/: KanjiVG, CC BY-SA 3.0; zh/: Make Me a Hanzi, Arphic Public
                 License, ARPHICPL.TXT kept unaltered beside it)
-  engine.py     enrolment, sessions, server-side grading, placement, trials
-  colony.py     the sect: pawns, needs, work, building, research, storyteller,
-                breakthroughs, rival sects, choice events (see _RESOLVERS)
-  lore.py       names and tables for the cultivation world (data only)
-  dao.py        the deeper systems (lineage, companions, heart demons, precepts,
-                merit, council, alchemy, paths, kingdom, alliances, sieges,
-                demonic path, succession); colony.py calls its small hooks
-  road.py       staffed expeditions, master-disciple trust, named rivals,
-                meridians, per-realm requirements, standing orders (dao.py
-                calls its hooks)
-  state.py      one JSON file, always on; sanitises everything it loads
+  engine.py     enrolment, sessions, server-side grading, placement, tests (mock exams); APP_NAME
+  streak.py     the study streak: rest days in reserve, holiday mode (state["streak"])
+  state.py      one JSON file, always on; sanitises everything it loads (and drops the old game's keys)
   reader.py     the Read section: routes lookups to lexicon/, your own entries and
                 saved words (per language, in the state), the "My words" courses
                 (served to packs via packs.set_personal), the book shelf
@@ -77,19 +81,22 @@ sect_academy/
   dict/<lang>/  dictionary data, one folder per language, each with a README
                 naming source and licence (es/, fr/, ko/: English Wiktionary via
                 kaikki.org, CC BY-SA 4.0 — those files are under that licence, not ours)
-  static/       index.html, academy.js (shell + study), sect.js (colony UI),
-                reader.js (Read: shelf, pages, lookup card, dictionary, My words),
+  static/       index.html (title filled in by app.py), academy.js (shell: setup, home, study, library,
+                tests, progress and settings), reader.js (Read: shelf, pages, lookup card, dictionary, My words),
                 pictures.js (picture lessons: pins, drag/tap exercises),
                 handwriting.js (writing pad, live stroke hints, demo, self-check),
                 voices.js (speech: local voices only; every other file speaks through it),
-                art.js (places the painted art: the room grid, tiles, scenes, emblems), art/*.webp, academy.css, sw.js,
+                art.js (the line icons, nothing else), art/pic_*.webp (the picture lessons' paintings),
+                academy.css (the whole look: tokens at the top), sw.js,
                 vendor/pdfjs/ (Mozilla pdf.js 3.11.174, Apache-2.0, LICENSE there)
-tests/          test_engine.py, test_learner.py, test_tracks.py, test_sect_optional.py, test_drills_lang.py, test_colony.py, test_dao.py, test_api.py, test_reader.py, test_reader_words.py, test_lexicon_fr_ko.py,
-                test_handwriting.py, test_learner.py, test_content_checks.py, test_kanji_lines.py, test_voices.py, test_overhaul.py (the sect overhaul, stage by stage),
+tests/          test_engine.py, test_learner.py, test_tracks.py, test_drills_lang.py, test_api.py, test_reader.py,
+                test_reader_words.py, test_lexicon_fr_ko.py, test_handwriting.py, test_pictures.py, test_content_checks.py,
+                test_kanji_lines.py, test_voices.py, test_shelf.py,
+                test_old_saves.py (a save from the game days loads, studies and saves clean; data/old_save_with_colony.json),
                 test_lexicon_zh_ja.py, lexicon_quality.py (zh/ja hit rate and word boundaries on the courses),
-                balance.py + test_balance.py (scripted 150-day games),
                 smoke_browser.py
-docs/           ACADEMY_CONTENT.md, the design spec, research
+docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture lessons only), research
+                (docs/research keeps notes on cultivation/colony games as history)
 ```
 
 ## Things to know before changing anything
@@ -100,122 +107,48 @@ docs/           ACADEMY_CONTENT.md, the design spec, research
   items need the validator clean and a second, independent check.
 - **Cert courses are meant to be harder than the exam**: scenario stems, 85%
   pass mark, `multi` (choose N) and `order` items, a full-length mock.
-- **The sect must not depend on study.** Everyone cultivates by meditating; study
-  adds Master qi, research insight and mood. Don't make progress study-gated.
-- **The sect is optional** (`settings.sect_enabled`, default True; `colony.enabled`).
-  Off = study only: founding's "Just study, no sect" (`/api/setup` with
-  `study_only`, names kept in `settings.sect_name`/`sect_master`) or the Settings
-  toggle (`POST /api/sect-mode`). While off: `colony.ensure` pins `last_real` to
-  now (no catch-up), `/api/sect/*` answers 409 except `seclusion` (holiday mode),
-  study pays no qi/insight/mood (the streak still counts), and the UI shows a
-  study home at `/` (`renderHome`) with no Sect tab. Turning it on founds it if
-  needed and restarts its clock from now. Study routes never read sect state.
-- **Work choice** (`colony._pick_job`): meditation is not a chore; level with the
-  work a disciple would do it takes half their hours (`MED_SHARE`), and any
-  store under `LOW_STORE_DAYS` of use (not share of capacity) comes first. The
-  stall alert names the exact priority to set (`stall_advice`).
-- **Mid-game risk** (tuned by `tests/balance.py`): great-realm breakthrough odds
-  are capped per realm (`BT_CAP`, shown as a ledger row; pills give less at
-  deeper realms), tournaments draw a field scaled to the sect (`tournament_field`,
-  odds shown match the resolver's roll), rival pairs are capped (`rival_cap`) and
-  mend daily, and disciples at home add research each evening (`PAVILION_READ`,
-  in the research ledger) so research never needs study.
-- **Nothing bad happens while the app is closed**: time away runs in quiet mode
-  (no events, no starvation damage, no deaths), capped at 48 sim hours.
+  The learner calls these **Tests** (nav, `/tests`; `/trials` still opens the page).
+- **Study only, and plain.** There is no game: no rewards, currencies, levels or
+  characters. Words the learner must never see again: sect, arts, cultivate,
+  trials, Sect Master, qi, realm, disciple, elder (the smoke test checks the home
+  page for them). Say course, test, study, streak.
+- **Setup** (`renderSetup`): a fresh state has no courses, so the page shows one
+  screen, "What do you want to study?" (language tiles in their own script,
+  certificate chips), then Begin (`POST /api/setup` with the ids) and the
+  placement offer. `overview.onboarded` is simply "enrolled in something"; with
+  nothing enrolled the nav is hidden and every route shows setup.
+- **Streak** (`streak.py`): a counted session marks the day; 2 rest days in
+  reserve (one earned back every 7 days); a day with nothing scheduled counts by
+  itself (`credit_rest_day`, from the overview); holiday mode (`POST /api/holiday`)
+  freezes it and studying ends it. `streak.view` casts every number.
+- **Old saves must keep loading.** `state.sanitize` drops unknown keys, so a save
+  with a `colony` block and `sect_*` settings loads with all study data; the one
+  thing read from `colony` is the streak (`streak.sanitize(..., legacy=)`).
+  `tests/test_old_saves.py` holds this with a real exported save.
 - **Exercise forms climb on right answers** (`engine._rung`: the card's `ok` count, kept by `state.py`;
   older cards use reps less lapses): choose the meaning, choose the word, build, type. A miss repeats the
   step. A new conversation is read through first (an `intro` card with every line) and rehearsed at once.
   Cloze options are shown in one case (`_cloze_case`: capitals where the blank opens a sentence, also
-  after ¿ ¡), graded case-blind. Placement and trials ask characters as `glyph_type` and a conversation
+  after ¿ ¡), graded case-blind. Placement and tests ask characters as `glyph_type` and a conversation
   as one typed line (`line:<n>`, `isTyped` in `academy.js`). Mandarin asks say how a tone is typed; one
   syllable with no tone is wrong but flagged `no_tone` so the page can say so (tests: `test_learner.py`).
 - **Grading and scheduling are server-side.** The server records what each
-  session issued; only an issued item's first answer is scheduled and paid.
+  session issued; only an issued item's first answer is scheduled (an answer that was scheduled
+  carries `next_days`; one that was not does not).
 - **Don't hand-tune FSRS constants.**
-- **Escape every string** with `esc()` before `innerHTML`. `colony.view()` casts
-  every number server-side; `academy.js` passes other numbers through `num()`.
-  `art.js` takes numbers and known ids only — never user text.
-- **The art is painted, not vector.** The owner disliked the bright vector look;
-  keep the lantern-night palette that matches `static/art/`. New images go in
-  `static/art/` as WebP and are served from the fixed list in `app.py`.
-- **Sect overhaul** (`docs/SECT_OVERHAUL_PLAN.md`, approved; built stage by stage):
-  the home map has no upgrade badges and nothing boxed on the painting (a room's name
-  is carved on the beam under it with its level as a numeral, and warms to gold when affordable; crews stand on
-  the floor line; slots, fit and the rest show on hover, focus or while dragging; `MAP_LOOK` in `sect.js` is a
-  temporary A/B: names on the beams, or a ledger rail beside the map, until the owner picks; the Build tab is a ledger: lantern timers, rooms sorted by
-  ready / short of materials / waiting on the Hall — the owner's picks, one path only);
-  `colony.trays` lights a room with what its crew made since dawn (view
-  only until stage 4); `colony.hall_next` feeds the "Main Hall n" card under the map.
-  **Builders** (stage 2): building is builder slots (`builders`, ledger `builder_rows`:
-  2, +1 at Hall 3/6/9, +1 while the Master is lent by a week of study). The first
-  `builders(c)` jobs in `c["builds"]` each gain one sim hour an hour (`_tick_builds`)
-  whether or not anyone helps; disciples on Build are helpers (`HELPER_X` each, two
-  per job, ledger `build_rate_rows`). Times are `ROOM_HOURS`/`HALL_HOURS` (sim hours,
-  none over 36). While an event waits, only the builders work on, at the away rate
-  (`_builders_wait`); sealed gates stop them too. A counted session draws a Master's
-  Blueprint (`use_blueprint`: 25% off one job, one a real day, 3 kept). The old
-  `build_stall` alert is gone: a builder cannot stall.
-  **Main Hall ladder** (stage 3): Hall 1–10, rooms to 8 (Trade Post 3). `HALL_LADDER`
-  says which rooms each level opens and the room cap (never above Hall+1);
-  `build_block` gives the reason a build is refused (also the view's `locked`), and
-  raising the Hall to n+1 needs `HALL_ROOMS_NEEDED` other rooms at level n
-  (`hall_rooms_check`, the card's checklist). Costs: base × `COST_CURVE`**level,
-  spirit stones from level 4. Old saves above the new caps keep their rooms.
-  Builders still idle most hours: with timers capped at 36 h, materials pace the
-  ladder (balance columns `idle_builder`, `want_mat`, `hall`).
-  **Room play** (stage 4): the roster under the map posts a disciple by drag (or tap,
-  then a room): `set_post` makes the room's job(s) (`POSTS`) first priority, within
-  `room_slots`; the Work grid stays as the detailed view (setting a post's job off 1
-  clears the post). A tray (`trays`, since dawn or the last look) is already in the
-  stores; tapping it (`inspect_tray`) only cheers the crew (+3 mood, 12 h, once a room
-  a day), so never tapping loses nothing (balance profile `collect` pins it). `rush`
-  (room: 6 h of its work now; build: finished now) rolls the odds `rush_rows` and
-  `contain_rows` show; an uncontained incident idles the room 6 h (`room_idle`,
-  checked in `_job_open`) or sets the build back, wounds but never kills, and queues
-  an `incident` scene.
-  **Grid and merging** (stage 5): the home map is `hq_grid.webp` (5 floors × 6 alcoves) with a painted tile per room
-  (`room_<type>.webp`; `art.js` `cellRect` holds the alcove borders, measured on the painting). One room of each kind:
-  its level stays in `c["rooms"]`, where it stands is `c["plots"]` (`{room: {f, s, w}}`, floor 0 = the ground; the Hall
-  is always 2 wide, the vault 1). `colony._layout` runs on every `_c` and in `_repair`: every standing room, the Hall and
-  the vault get alcoves (an old save lands on `DEFAULT_CELL`), nothing overlaps, so tests may still poke `c["rooms"]`.
-  Floors open with the Hall (`FLOOR_HALL`); the page shows only the floors in use, cut under the roof. A new room takes
-  the empty alcove you pick (`queue_build(..., cell)`; none given = its usual place). **Merging**: `widen` builds a wing
-  (a build job with `wing: [f, s]`, cost `wing_cost` = every level so far, a builder like any job) in the empty alcove
-  beside a room; when done the room is one alcove wider (2 from Hall 3, 3 from Hall 5, `WIDE_HALL`). Width gives
-  places/beds × width and yield `WIDE_X` (1.1 / 1.2), and later levels cost `WIDE_COST` and take `WIDE_TIME` (never
-  over 36 h); every one is a ledger row (`merge_rows` in the room and alcove sheets, plus rows in `farm_rows`,
-  `research_rows`, `qi_rate`). No level while a wing is built (the halls must match), and a wing is refused if it
-  would leave fewer empty alcoves than rooms not yet built. `move_room` is free. Count queued levels with
-  `colony._queued` (a wing is not a level). Balance profile `merge` (wings whenever affordable) is pinned level with careful.
-- **World map** (`sect.js` `worldMap`): a list of places beside the painting, a
-  hanging banner per landmark, the chosen place's card opened under its row in the
-  list (never on the painting, so it hides no label). Markers are **painted emblems
-  only**: `static/art/place_<kind>.webp` (`colony.PLACE_KINDS`; the view gives each
-  place its `emblem` and lists the files that exist in `place_art`, `art.place()`
-  builds the path). Until an emblem is painted there is no icon: the banner hangs
-  from a soft point of lantern light (cinnabar rival, jade ally, dim not-yet-known)
-  and the list row is name + status with a thin coloured left rule. Never draw a
-  marker in CSS: the owner rejected dots, flat shapes and both seal looks. Status
-  stays in words ("Hostile −26", "Sworn ally", "Not yet known").
-- **Result scenes**: big outcomes (raid, tournament, festival, funeral,
-  tribulation, breakthrough, realm) queue a card via `colony._scene` (cap 5,
-  repaired on load). Painting `static/art/scene_<kind>.webp` is used when the
-  file exists; until then `art.scene()` falls back to a backdrop.
-- **Time waits for the player**: while an event is pending or the gates are
-  sealed the sim does not advance (watching or away). Great-realm breakthroughs
-  are never automatic; the player orders them (`colony.attempt`).
-- **Difficulty is tuned by simulation, not by feel.** Before changing yields,
-  appetite or threat strength, run a 150-day scripted game on each storyteller
-  with an idle profile and a careful one: idle should starve or lose people on
-  balanced/harsh, careful should survive balanced. `python tests/balance.py 150
-  12345,7,99` prints the table; `tests/test_balance.py` pins its shape. Daily
-  costs (eating, winter, repairs, spoilage) all come from `colony.upkeep`.
-- **A new event needs** a branch in `_daily_event`, a `_res_<kind>` in
-  `_RESOLVERS`, and to survive `test_every_trope_event_can_be_raised...`.
-- **Every number the player is affected by must appear in a ledger** (mood,
-  cultivation speed, breakthrough odds, breakthrough grade). Opaque systems are
-  the genre's standing complaint (docs/research/notes/competitors_cultivation_games.md).
-  A new modifier goes through the `dao.*_rows` hooks, not a hidden multiplier.
+- **Escape every string** with `esc()` before `innerHTML`; `academy.js` passes
+  every number it prints through `num()`.
+- **The look** (`academy.css`, tokens in `:root`): quiet and type-led. System
+  font stacks only (sans for the interface, a serif for h1 and large numerals),
+  one accent colour (`--accent`, a periwinkle blue) plus green/red only for
+  right/wrong, flat surfaces with 1px hairlines, dark by default and a light
+  palette under `prefers-color-scheme: light`, a visible focus ring, motion only
+  under `prefers-reduced-motion: no-preference`. No gradients, no emoji icons, no
+  all-caps labels, no decorative pictures. The owner has called earlier looks
+  "ugly" and "AI-ish" when they were cluttered or decorative: restyle through the
+  tokens and shared components, do not add ornament.
+- **The only pictures are the picture lessons'** (`static/art/pic_<id>.webp`,
+  painted; `app.py` serves exactly the `pic_*.webp` files that exist).
 - **Only known hostnames are answered** (`_allowed_hosts` in `app.py`); serving
   on a LAN name needs `SECT_ACADEMY_HOSTS`.
 - **Chinese, Japanese, Korean**: `rom` (romanisation) on items and dialogue
@@ -225,8 +158,7 @@ docs/           ACADEMY_CONTENT.md, the design spec, research
   forgiveness). An alternative answer written in the script needs its own
   romanisation listed in `alt` too.
 - **Language sessions** (`engine.py`; tests in `test_learner.py`): a new item gets a second look
-  later in the same session, one form up (`echo`, at most `ECHO_MAX`): practice only, never scheduled
-  or paid, dropped if the first answer was a miss. Wrong options come from items the learner has met
+  later in the same session, one form up (`echo`, at most `ECHO_MAX`): practice only, never scheduled, dropped if the first answer was a miss. Wrong options come from items the learner has met
   (`_distractors(..., met)`: this track, like with like; a character only against characters of its
   class), never another accepted answer or a same-meaning item. Characters of a script unit count
   half toward new-a-day (8 a day = 16 kana). A talk unit names the course unit it follows (`after`)
@@ -249,7 +181,7 @@ docs/           ACADEMY_CONTENT.md, the design spec, research
   test offers a remote and a local voice per language and fails if a remote one speaks.
 - **Exam versions**: CySA+ is CS0-004 (June 2026). CCNA follows v2.0 (first
   test 3 February 2027; v1.1 is live until then). Topics v2.0 dropped sit in
-  `cn-bg-*` units under domain `x` (weight 0), so trials never draw them.
+  `cn-bg-*` units under domain `x` (weight 0), so tests never draw them.
 - **Offline is a hard rule**: no CDN, no web font, no external URL in anything
   the page loads. The CSP in `app.py` is `default-src 'self'`.
 - **State safety** (`state.py`): atomic fsynced writes, a daily `.bak`, a
@@ -316,7 +248,7 @@ docs/           ACADEMY_CONTENT.md, the design spec, research
   `engine.answer` once per pin), then `pic_tap`, then `type_l2` with the pin lit.
   A unit whose `static/art/pic_<id>.webp` is missing is held back (`pack["soon"]`,
   "Picture coming soon"). `scripts/pin_preview.py <id>` draws the pins on the
-  painting to set coordinates; brief in docs/ART_PIPELINE.md "Round 3".
+  painting to set coordinates; brief in docs/ART_PIPELINE.md.
 - **Tracks** (`packs.tracks()`): a language's levels are one course to the learner.
   A pack header with `track: french` + `level: A1` is a stage; `track: french` +
   `addon: talk` is an add-on (conversations, pictures, `swear`: swearing & slang, opt-in), never a stage. Pack and item
@@ -332,7 +264,7 @@ docs/           ACADEMY_CONTENT.md, the design spec, research
 - **How a language is taught** (`tests/test_learner.py` pins each): a new item is met, chosen, then comes
   back once later in the same session one form up (`engine._echo_mode`: typed, built from tiles for a
   sentence, tapped for a pin; `echo: True`, at most `ECHO_MAX`). That second answer is practice: the server
-  already treats a session's second answer for an item as a retry, so nothing is scheduled or paid, and the
+  already treats a session's second answer for an item as a retry, so nothing is scheduled, and the
   page drops it after a first-answer miss. Wrong options (`_distractors`) come from what the learner has met
   (`_met`, plus the items introduced in the same session; like with like via `_pos` / `glyph_class`), then the
   unit, then the course; a character only meets characters already introduced or in its unit, never another
@@ -357,7 +289,7 @@ docs/           ACADEMY_CONTENT.md, the design spec, research
   outline/demo, makes it Hard). Keep `TOL` in `handwriting.js` equal to the
   constants in `hand.py` (a test compares them). "I wrote it on paper" is
   `glyph_self`, a self-report capped at Hard. Both modes are handled before the
-  `_MODES` check in `engine.check` (they are never asked in trials). Stroke
+  `_MODES` check in `engine.check` (they are never asked in tests). Stroke
   data covers all kana and every CJK character in the ja/zh course files;
   after adding characters run `python scripts/build_strokes.py` (the coverage
   test names what is missing). Korean needs no file: `hangul.py` is ours.
