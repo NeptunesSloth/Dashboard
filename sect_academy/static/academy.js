@@ -379,12 +379,11 @@ function offerPlacement(ids) {
     return `<span class="dim small">Tested: ${num(r.p.right)}/${num(r.p.asked)} right, ${num(r.p.passed_units)} unit${num(r.p.passed_units) === 1 ? '' : 's'} known${where}</span>`;
   };
   const todo = rows.filter((r) => !r.p);
-  view.innerHTML = `<div class="found"><p class="ask">${todo.length ? 'Before we begin: how much do you already know?' : 'Your levels are set.'}</p>
-    <h1>Find your level</h1>
+  view.innerHTML = `<div class="found"><h1>${todo.length ? 'Find your level' : 'Your levels are set'}</h1>
     <p class="dim">A short test checks a course a unit at a time and stops when it finds your level. Units you already know are skipped (they come back as reviews, so a lucky guess is caught). You can test again later from the library.</p>
-    ${rows.map((r) => `<div class="pick place-row ${r.p ? 'done' : 'test'}" style="cursor:default"><span class="grow"><b>${esc(r.title)}</b><br>${line(r)}</span>
+    ${rows.map((r) => `<div class="place-row ${r.p ? 'done' : 'test'}"><span class="grow"><b>${esc(r.title)}</b><br>${line(r)}</span>
       ${r.p ? '<span class="tag">Done</span>' : `<button class="btn primary" data-place="${esc(r.id)}">Take the test</button>`}</div>`).join('')}
-    <div class="foot"><button class="btn ${todo.length ? '' : 'primary'} big" id="pl-skip">${todo.length ? 'Skip the tests and start from the beginning' : sectOn() ? 'Continue to the sect' : 'Continue'}</button></div></div>`;
+    <div class="foot"><button class="btn ${todo.length ? '' : 'primary'} big" id="pl-skip">${todo.length ? 'Skip the tests and start from the beginning' : 'Continue'}</button></div></div>`;
   view.querySelectorAll('[data-place]').forEach((b) => { b.onclick = () => runPlacement(b.dataset.place, () => offerPlacement(ids)); });
   $('#pl-skip').onclick = () => go('/', false);
 }
@@ -436,7 +435,7 @@ async function runPlacement(course, done) {
   block(first);
 }
 
-/* A question with no feedback (placement, trials): text box, single choice, choose-N or put-in-order. */
+/* A question with no feedback (placement, tests): text box, single choice, choose-N or put-in-order. */
 function questionHtml(q, value, idp) {
   const long = (q.prompt || '').length > 90;
   const head = `${q.picture ? figure(q.picture, q.pins, { buttons: false }) : ''}<div class="prompt ${long ? 'long' : ''} ${q.big ? 'big' : ''}" lang="${esc(q.lang || '')}">${esc(q.prompt || '')}</div>${q.rom ? `<div class="rom">${esc(q.rom)}</div>` : ''}${q.sub ? `<div class="sub">${esc(q.sub)}${yomi(q.sub_kana, q.sub_kana)}</div>` : ''}`;
@@ -498,7 +497,7 @@ const ACCENTS = { fr: 'é è ê à ç ù â î ô û ë ï œ'.split(' '), es: '
   zh: 'ā á ǎ à ē é ě è ī í ǐ ì ō ó ǒ ò ū ú ǔ ù ǖ ǘ ǚ ǜ'.split(' '), ja: 'ā ī ū ē ō'.split(' ') };
 const TYPED = new Set(['type_l2', 'listen', 'cloze_type', 'build_l2', 'glyph_type']);
 const TILES = new Set(['build_l2']);
-// A question answered by typing: the typed modes, and one line of a conversation asked on its own (placement, trials).
+// A question answered by typing: the typed modes, and one line of a conversation asked on its own (placement, tests).
 const isTyped = (m) => TYPED.has(m) || /^line:\d+$/.test(String(m));
 
 async function renderStudy(params) {
@@ -509,13 +508,13 @@ async function renderStudy(params) {
   const s = await api('/api/session', { course, practice, kind });
   if (!s.exercises || !s.exercises.length) {
     const t = OV.today;
-    view.innerHTML = `<div class="panel summary" style="max-width:560px;margin:8vh auto"><h1>${kind ? 'Nothing here yet' : practice ? 'Nothing to practice yet' : 'Nothing is due'}</h1>
+    view.innerHTML = `<div class="summary empty"><h1>${kind ? 'Nothing here yet' : practice ? 'Nothing to practise yet' : 'Nothing is due'}</h1>
       <p class="dim">${kind ? esc(s.error || '') : practice ? 'Practice draws on items you have already learned. Finish a first session and come back.'
         : (t.sessions ? 'You have finished today\'s reviews and new items. They will return when your memory needs them.' : 'There is nothing scheduled right now.')}</p>
-      <div class="row" style="justify-content:center;margin-top:16px">
-        ${!practice && OV.courses.some((c) => c.seen > 0) ? '<a class="btn" href="/study?practice=1" data-link>Practice weak items</a>' : ''}
+      <div class="row center">
+        ${!practice && OV.courses.some((c) => c.seen > 0) ? '<a class="btn" href="/study?practice=1" data-link>Practise weak items</a>' : ''}
         ${!practice ? '<a class="btn" href="/library" data-link>Learn more today</a>' : ''}
-        <a class="btn primary" href="/" data-link>${homeLabel()}</a></div></div>`;
+        <a class="btn primary" href="/" data-link>Home</a></div></div>`;
     return;
   }
   runSession(s);
@@ -529,8 +528,8 @@ function runSession(s) {
   // A new item's second look later in the session (ex.echo) is practice: it is not tallied, and it is dropped when
   // the first answer was a miss (that item already comes back "once more" until it is right) or was typed as a claim.
   const dropEcho = (item) => { for (let i = queue.length - 1; i >= 0; i -= 1) if (queue[i].echo && queue[i].item === item) { queue.splice(i, 1); total -= 1; } };
-  const tag = (ex) => (ex.retry ? ' <span class="tag gold">once more</span>' : ex.echo ? ' <span class="tag jade">practice</span>' : '');
-  const st = { done: 0, first: 0, correct: 0, qi: 0, insight: 0, start: Date.now(), events: [], finished: false };
+  const tag = (ex) => (ex.retry ? ' <span class="tag">once more</span>' : ex.echo ? ' <span class="tag">practice</span>' : '');
+  const st = { done: 0, first: 0, correct: 0, start: Date.now(), events: [], finished: false };
   leaveGuard = async () => {
     if (st.finished || !st.first) return true;
     if (!confirm('Leave this session? Your answers so far are saved.')) return false;
@@ -554,7 +553,7 @@ function runSession(s) {
     if (res.ok === false) {
       leaveGuard = null;
       view.innerHTML = `<div class="session summary"><h1>Your answers are saved</h1>
-        <p class="dim">The session could not be closed, so today's reward has not been paid yet: ${esc(res.error)}</p>
+        <p class="dim">The session could not be closed, so it has not been counted for today yet: ${esc(res.error)}</p>
         <div class="foot"><button class="btn primary big" id="s-again">Try again</button></div></div>`;
       $('#s-again').onclick = () => { st.finished = false; finish(false); };
       return res;
@@ -567,22 +566,21 @@ function runSession(s) {
     leaveGuard = null;
     const acc = st.first ? Math.round(100 * st.correct / st.first) : 0;
     const events = [...st.events, ...((res && res.events) || [])];
-    const petals = acc >= 70 ? `<div class="petals" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="left:${(i * 53) % 100}%;animation-delay:${(i % 6) * 0.18}s"></i>`).join('')}</div>` : '';
-    view.innerHTML = `<div class="session summary">${petals}<h1>${s.practice ? 'Practice complete' : 'Session complete'}</h1>
-      <p class="dim">${acc >= 90 ? (sectOn() ? 'Clean recall. The sect grows stronger.' : 'Clean recall.') : acc >= 70 ? 'Solid work. The misses will come back until they stick.' : 'A hard session is where memory is built. The misses come back until they stick.'}</p>
-      <div class="gains"><div><b class="num">${acc}%</b><span>first try</span></div>${sectOn() ? `<div><b class="num">+${num(st.qi)}</b><span>qi</span></div><div><b class="num">+${num(st.insight)}</b><span>insight</span></div>` : `<div><b class="num">${num(st.first)}</b><span>answered</span></div>`}</div>
+    view.innerHTML = `<div class="session summary"><h1>${s.practice ? 'Practice complete' : 'Session complete'}</h1>
+      <p class="dim">${acc >= 90 ? 'Clean recall.' : acc >= 70 ? 'Solid work. The misses will come back until they stick.' : 'A hard session is where memory is built. The misses come back until they stick.'}</p>
+      <div class="gains"><div><b class="num">${acc}%</b><span>right first time</span></div><div><b class="num">${num(st.first)}</b><span>answered</span></div>${res && res.streak ? `<div><b class="num">${num(res.streak)}</b><span>day streak</span></div>` : ''}</div>
       ${res && res.counted === false && !s.practice ? '<p class="dim small">Finish a whole session for it to count toward your streak.</p>' : ''}
       ${events.length ? `<ul class="list panel">${events.map((e) => `<li>${esc(e.text)}</li>`).join('')}</ul>` : ''}
       <div class="foot"><div class="row">
         ${res && res.due_left > 0 && !s.practice ? '<a class="btn grow" href="/study" data-link>Keep going</a>' : ''}
-        <a class="btn primary grow" href="/" data-link>${homeLabel()}</a></div></div></div>`;
+        <a class="btn primary grow" href="/" data-link>Home</a></div></div></div>`;
     refresh();
   }
 
   function showNotes() {
     const n = notes.shift();
-    shell(`<p class="ask">A new chapter opens. Read this once, then we practise.</p>
-      <div class="introcard"><span class="newtag">New unit</span><h2 style="margin:2px 0 4px">${esc(n.title)}</h2>
+    shell(`<p class="ask">A new unit. Read this once, then practise.</p>
+      <div class="introcard"><span class="newtag">New unit</span><h2>${esc(n.title)}</h2>
       <p class="dim">${esc(n.goal)}</p>${md(n.notes)}</div><div class="foot"><button class="btn primary big" id="s-next">Start learning</button></div>`);
     $('#s-next').onclick = next; $('#s-next').focus();
   }
@@ -600,7 +598,7 @@ function runSession(s) {
   function intro(ex) {
     const c = ex.card; const lang = ex.lang;
     if (c.type === 'picture') {
-      // A picture's new words, all on the painting at once.
+      // A picture's new words, all on the picture at once.
       shell(`<p class="ask">A new picture. Read each word on it aloud, then put them back yourself.</p>
         <div class="introcard">${pictureIntro(c, lang, sayBtn)}</div>
         <div class="foot"><button class="btn primary big" id="s-next">Got it</button></div>`);
@@ -612,7 +610,7 @@ function runSession(s) {
       // A new conversation: the whole exchange, both parts, to read aloud before playing your own part.
       const mine = (l) => l.who === c.you;
       shell(`<p class="ask">A new conversation. Read it through aloud, both parts. Then you play your part.</p>
-        <div class="introcard"><span class="newtag">New conversation</span><h2 style="margin:2px 0 4px">${esc(c.title)}</h2><p class="dim small">${esc(c.scene || '')}</p>
+        <div class="introcard"><span class="newtag">New conversation</span><h2>${esc(c.title)}</h2><p class="dim small">${esc(c.scene || '')}</p>
         <div class="chat full">${(c.lines || []).map((l) => `<div class="say ${mine(l) ? 'me' : 'them'}"><div class="l2" lang="${esc(lang)}">${esc(l.l2_k || l.l2)}</div>${yomi(l.l2_k, l.l2)}${l.rom ? `<div class="rom">${esc(l.rom)}</div>` : ''}<div class="l1">${esc(l.l1)}</div></div>`).join('')}</div></div>
         <div class="foot"><button class="btn primary big" id="s-next">I have read it</button></div>`);
       $('#s-next').onclick = next; $('#s-next').focus();
@@ -646,7 +644,7 @@ function runSession(s) {
   // "Choose TWO" and "put these in order": build the answer, then check it.
   function listExercise(ex) {
     let locked = false;
-    shell(`<p class="ask">${esc(ex.ask || '')}${ex.retry ? ' <span class="tag gold">once more</span>' : ''}</p>
+    shell(`<p class="ask">${esc(ex.ask || '')}${ex.retry ? ' <span class="tag">once more</span>' : ''}</p>
       ${questionHtml(ex, null, 's')}<div class="foot" id="s-foot"><button class="btn primary big" id="s-check">Check</button></div>`);
     const read = bindQuestion(ex, null, () => {});
     keyHandler = null;
@@ -660,8 +658,7 @@ function runSession(s) {
       const res = await api('/api/answer', { session: s.session, item: ex.item, mode: ex.mode, answer: given, retry: !!ex.retry });
       if (res.ok === false) { locked = false; toast(res.error); return; }
       if (!ex.retry) {
-        st.first += 1; st.correct += res.correct ? 1 : 0; st.qi += (res.rewards && res.rewards.qi) || 0; st.insight += (res.rewards && res.rewards.insight) || 0;
-        if (res.rewards && res.rewards.events && res.rewards.events.length) { st.events.push(...res.rewards.events); showEvents(res.rewards.events); }
+        st.first += 1; st.correct += res.correct ? 1 : 0;
       }
       if (res.correct) st.done += 1; else queue.splice(Math.min(3, queue.length), 0, { ...ex, retry: true });
       const want = res.expected_list || [];
@@ -710,7 +707,7 @@ function runSession(s) {
       const ln = ex.lines[at];
       const t = build ? tiles(ln.bank, ln.bank_rom) : null;
       const accents = ACCENTS[(ex.lang || '').slice(0, 2)] || [];
-      shell(`<p class="ask">${esc(ex.title)}${ex.retry ? ' <span class="tag gold">once more</span>' : ''}</p>
+      shell(`<p class="ask">${esc(ex.title)}${ex.retry ? ' <span class="tag">once more</span>' : ''}</p>
         <p class="dim small" style="margin:-6px 0 10px">${esc(ex.scene)}</p>
         <div class="chat">${log.join('')}<div class="say me cue"><div class="l1">Say: ${esc(ln.l1)}</div></div></div>
         ${build ? t.html : `<div class="typed"><input type="text" id="s-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${esc(ex.lang)}" aria-label="Your reply" enterkeyhint="done">
@@ -737,7 +734,7 @@ function runSession(s) {
         $('#s-foot').innerHTML = `<div class="verdict ${res.correct ? 'ok' : 'no'}" role="status"><div class="grow">
             <h3>${res.correct ? (res.flag ? 'Right, with a small slip' : 'Good') : 'A native speaker would say'}</h3><div class="ans" lang="${esc(ex.lang)}">${esc(res.l2_k || res.l2 || res.expected)}</div>${yomi(res.l2_k, res.l2)}${res.rom ? `<div class="rom">${esc(res.rom)}</div>` : ''}
             ${res.correct ? '' : `<p class="dim small">You said: ${esc(said)}</p>`}<p class="dim small">Now say it aloud.</p></div></div>
-          <button class="btn ${res.correct ? 'primary' : 'seal'} big" id="s-next">Continue</button>`;
+          <button class="btn primary big" id="s-next">Continue</button>`;
         const b = $('#s-next'); b.focus(); b.onclick = () => { at += 1; step(); };
       };
       keyHandler = null;
@@ -746,8 +743,7 @@ function runSession(s) {
       const res = await api('/api/answer', { session: s.session, item: ex.item, mode: ex.mode, answer: given, retry: !!ex.retry });
       if (res.ok === false) { toast(res.error); return; }
       if (!ex.retry) {
-        st.first += 1; st.correct += res.correct ? 1 : 0; st.qi += (res.rewards && res.rewards.qi) || 0; st.insight += (res.rewards && res.rewards.insight) || 0;
-        if (res.rewards && res.rewards.events && res.rewards.events.length) { st.events.push(...res.rewards.events); showEvents(res.rewards.events); }
+        st.first += 1; st.correct += res.correct ? 1 : 0;
       }
       if (res.correct) st.done += 1; else queue.splice(Math.min(3, queue.length), 0, { ...ex, retry: true });
       const right = marks.filter(Boolean).length;
@@ -762,11 +758,10 @@ function runSession(s) {
 
   // Picture lessons (pictures.js draws them; the scoring is the same as every other exercise).
   const tally = (res, n, right) => {      // first answers only (callers skip retries)
-    st.first += n; st.correct += right; st.qi += (res.rewards && num(res.rewards.qi)) || 0; st.insight += (res.rewards && num(res.rewards.insight)) || 0;
-    if (res.rewards && res.rewards.events && res.rewards.events.length) { st.events.push(...res.rewards.events); showEvents(res.rewards.events); }
+    st.first += n; st.correct += right;
   };
   function picture(ex) {
-    const ctx = { view, shell, guide, sayBtn, bindSay, speak };
+    const ctx = { view, shell, sayBtn, bindSay, speak };
     if (ex.mode === 'pic_drag') {
       return dragExercise(ex, { ...ctx,
         submit: async (placements) => {
@@ -789,8 +784,8 @@ function runSession(s) {
           $('#s-foot').innerHTML = `<div class="verdict ${wrong.length ? 'no' : 'ok'}" role="status"><div class="grow">
             <h3>${wrong.length ? `${num(res.right)} of ${num(res.total)} in place` : 'Every word in its place'}</h3>
             ${wrong.length ? `<p class="dim small">The red labels show where each word belongs. ${wrong.length === 1 ? 'That one comes' : 'Those come'} back in a moment.</p>` : ''}
-            ${!ex.retry && !s.practice && nd.length ? `<p class="dim small">${Math.min(...nd.map(num)) <= 0 ? 'Some return later in this session.' : `Next review in ${Math.min(...nd.map(num))} day${Math.min(...nd.map(num)) === 1 ? '' : 's'}.`}${res.rewards && res.rewards.qi ? ` +${num(res.rewards.qi)} qi` : ''}</p>` : ''}</div></div>
-            <button class="btn ${wrong.length ? 'seal' : 'primary'} big" id="s-next">Continue</button>`;
+            ${!ex.retry && !s.practice && nd.length ? `<p class="dim small">${Math.min(...nd.map(num)) <= 0 ? 'Some return later in this session.' : `Next review in ${Math.min(...nd.map(num))} day${Math.min(...nd.map(num)) === 1 ? '' : 's'}.`}</p>` : ''}</div></div>
+            <button class="btn primary big" id="s-next">Continue</button>`;
           const b = $('#s-next'); b.onclick = next; b.focus(); keyHandler = null;
         } });
     }
@@ -808,7 +803,7 @@ function runSession(s) {
 
   // Handwriting (handwriting.js draws and hints; the server replays the strokes and grades them).
   function writing(ex) {
-    return writeExercise(ex, { view, shell, guide, sayBtn, bindSay, speak,
+    return writeExercise(ex, { view, shell, sayBtn, bindSay, speak,
       submit: async (body) => {
         const res = await api(body.self ? '/api/answer' : '/api/answer/write', body.self
           ? { session: s.session, item: ex.item, mode: 'glyph_self', answer: body.verdict === 'right' ? 'right' : 'wrong', retry: !!ex.retry }
@@ -846,8 +841,7 @@ function runSession(s) {
       const res = await api('/api/answer', { session: s.session, item: ex.item, mode: ex.mode, answer: given, retry: !!ex.retry, claim: !!ex.claim });
       if (res.ok === false) { locked = false; toast(res.error); return; }
       if (!ex.retry && !ex.echo) {
-        st.first += 1; st.correct += res.correct ? 1 : 0; st.qi += (res.rewards && res.rewards.qi) || 0; st.insight += (res.rewards && res.rewards.insight) || 0;
-        if (res.rewards && res.rewards.events && res.rewards.events.length) { st.events.push(...res.rewards.events); showEvents(res.rewards.events); }
+        st.first += 1; st.correct += res.correct ? 1 : 0;
         if (!res.correct) dropEcho(ex.item);
       }
       if (res.correct) st.done += 1;
@@ -906,8 +900,8 @@ function runSession(s) {
     const showExpected = x.why && !res.correct && ex.mode !== 'order';
     $('#s-foot').innerHTML = `<div class="verdict ${res.correct ? 'ok' : 'no'}" role="status"><div class="grow"><h3>${res.correct ? flag : miss}</h3>
       ${showExpected ? `<div class="ans">${esc(res.expected)}</div>` : ''}${detail}
-      ${when ? `<p class="dim small">${when}${!ex.retry && res.rewards && res.rewards.qi ? ` +${num(res.rewards.qi)} qi` : ''}</p>` : ''}</div></div>
-      <button class="btn ${res.correct ? 'primary' : 'seal'} big" id="s-next">Continue</button>`;
+      ${when ? `<p class="dim small">${when}</p>` : ''}</div></div>
+      <button class="btn primary big" id="s-next">Continue</button>`;
     if (TYPED.has(ex.mode) || ex.mode === 'choose_l2') speak(x.l2 || res.expected, ex.lang);
     const b = $('#s-next'); b.onclick = next; b.focus();
     keyHandler = null;
@@ -1148,7 +1142,7 @@ async function runDrill(kind, opts) {
       view.querySelectorAll('.opt').forEach((o) => { o.disabled = true; if (q.choices[+o.dataset.c] === res.expected) o.classList.add('right'); else if (q.choices[+o.dataset.c] === val) o.classList.add('wrong'); });
       const slip = res.flag === 'accent' ? 'Right — mind the accents' : res.flag === 'tone' ? (q.lang === 'zh' ? 'Right — mind the tones' : 'Right — mind the long vowels') : 'Right';
       $('#d-foot').innerHTML = `<div class="verdict ${res.correct ? 'ok' : 'no'}" role="status"><div class="grow"><h3>${res.correct ? slip : 'Not quite'}</h3>
-        <div class="ans" lang="${esc(q.lang || '')}">${esc(res.expected)}</div><p class="small">${esc(res.why)}</p></div></div><button class="btn ${res.correct ? 'primary' : 'seal'} big" id="d-next">Continue</button>`;
+        <div class="ans" lang="${esc(q.lang || '')}">${esc(res.expected)}</div><p class="small">${esc(res.why)}</p></div></div><button class="btn primary big" id="d-next">Continue</button>`;
       const b = $('#d-next'); b.focus(); b.onclick = () => { cur += 1; if (cur >= d.questions.length) done(); else draw(); };
     };
     if (q.choices) view.querySelectorAll('.opt').forEach((o) => { o.onclick = () => send(q.choices[+o.dataset.c]); });
@@ -1179,7 +1173,7 @@ async function startTrial(course, full) {
     view.innerHTML = `<div class="session"><div class="top"><b class="grow">${esc(t.name)}</b><span class="timer" id="t-clock"></span></div>
       <div class="ex"><p class="ask">Question ${cur + 1} of ${qs.length}. ${esc(q.ask || '')}</p>
       ${questionHtml(q, answers[cur], 't')}
-      <p style="margin:10px 0 0"><button class="btn quiet" id="t-flag" aria-pressed="${flagged.has(cur)}">${flagged.has(cur) ? '⚑ Flagged for review (tap to clear)' : '⚐ Flag for review'}</button></p>
+      <p class="flagrow"><button class="btn quiet" id="t-flag" aria-pressed="${flagged.has(cur)}">${flagged.has(cur) ? '⚑ Flagged for review (tap to clear)' : '⚐ Flag for review'}</button></p>
       <div class="qnav">${qs.map((_, i) => `<button class="${i === cur ? 'cur' : ''} ${answers[i] ? 'done' : ''} ${flagged.has(i) ? 'flag' : ''}" data-q="${i}" aria-label="Question ${i + 1}${flagged.has(i) ? ', flagged' : ''}${answers[i] ? '' : ', unanswered'}">${i + 1}</button>`).join('')}</div>
       <div class="foot"><div class="row"><button class="btn grow" id="t-prev" ${cur ? '' : 'disabled'}>Back</button>
         ${cur < qs.length - 1 ? '<button class="btn primary grow" id="t-next">Next</button>' : '<button class="btn seal grow" id="t-done">Submit trial</button>'}</div></div></div></div>`;
@@ -1233,7 +1227,7 @@ async function startTrial(course, full) {
         <div class="small"><span style="color:#ff9a8a">${m.given ? esc(m.given) : 'No answer'}</span> <span class="dim">should be</span> <span style="color:var(--jade)">${esc(m.expected_k || m.expected)}</span>${m.expected_k ? ` <span class="yomi inline" lang="ja">${esc(m.expected)}</span>` : ''}</div>
         ${m.explain.whys && m.explain.whys[m.given] ? `<div class="small">Your choice: ${esc(m.explain.whys[m.given])}</div>` : ''}
         ${m.explain.why ? `<div class="dim small">${esc(m.explain.why)}</div>` : ''}</li>`).join('')}</ul></section>` : ''}
-      <div class="row" style="justify-content:center;margin-top:16px"><a class="btn" href="/trials" data-link>Back to trials</a><a class="btn primary" href="/" data-link>${homeLabel()}</a></div></div>`;
+      <div class="row" style="justify-content:center;margin-top:16px"><a class="btn" href="/trials" data-link>Back to trials</a><a class="btn primary" href="/" data-link>Home</a></div></div>`;
     window.scrollTo(0, 0); refresh();
   };
   draw();

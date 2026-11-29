@@ -435,7 +435,7 @@ units:
           - {stage: detail, kind: choose, q: "Why does Sarah accept the room although it is expensive?", options: ["It is late and she is tired", "The room is big", "Breakfast is included"], answer: "It is late and she is tired", lines: [9], why: "'Il est déjà dix heures du soir et je suis fatiguée.'"}
           - {stage: detail, kind: tfn, q: "The room they take costs ninety euros.", answer: "true", lines: [8], why: "'Elle coûte quatre-vingt-dix euros.'"}
           - {stage: detail, kind: tfn, q: "The room they take is a big one.", answer: "false", lines: [8], why: "'Il reste une petite chambre.'"}
-          - {stage: detail, kind: tfn, q: "They will stay for two nights.", answer: "not said", lines: [0, 7], why: "They booked 'pour le week-end' and now ask for tonight; how long they will stay is not settled."}
+          - {stage: detail, kind: tfn, q: "Breakfast is included in the price of the room.", answer: "not said", lines: [8, 11], why: "We hear the price and the time of breakfast, not whether one includes the other."}
 
   - id: fr-ls-07
     title: "At the market"
