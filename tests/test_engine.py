@@ -90,8 +90,8 @@ def _truth(ex):
 def _play(session, now, wrong=()):
     n = c = 0
     for ex in session["exercises"]:
-        if ex["mode"] == "intro":
-            continue
+        if ex["mode"] == "intro" or ex.get("echo"):
+            continue            # (a new item's second look is practice; without a session id it would be scheduled twice)
         ans = "zzz" if ex["item"] in wrong else _truth(ex)
         r = engine.answer(ex["item"], ex["mode"], ans, now=now)
         assert r["ok"]
@@ -413,8 +413,10 @@ def test_concurrent_answers_keep_the_state_consistent():
     for t in threads:
         t.join()
     st = state.get()
-    assert not errors and st["sessions"][s["session"]]["n"] == len(todo)
-    assert st["days"][engine.day_of(st, T0)]["answers"] == len(todo)
+    firsts = len({e["item"] for e in todo})             # a new item's second look in the session is never counted
+    assert len(todo) > firsts
+    assert not errors and st["sessions"][s["session"]]["n"] == firsts
+    assert st["days"][engine.day_of(st, T0)]["answers"] == firsts
     assert all(st["cards"][e["item"]]["reps"] == 1 for e in todo)
 
 

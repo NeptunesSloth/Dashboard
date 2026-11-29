@@ -210,6 +210,9 @@ def test_addons_have_their_own_allowance_only_when_turned_on():
     assert "tl-talk" not in {ex["course"] for ex in s["exercises"]}
     engine.enroll("tl-talk")
     engine.set_settings({"new_per_day": 8})
+    # conversations wait for the course unit they follow, unless the learner starts them anyway
+    assert "tl-talk" not in {ex["course"] for ex in engine.build_session(size=40, now=T0 + 30)["exercises"]}
+    assert engine.talk_open("tl-talk", "u-tk")["ok"]
     s = engine.build_session(size=40, now=T0 + 60)
     by = {}
     for i in _new_items(s):

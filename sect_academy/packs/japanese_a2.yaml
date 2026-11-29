@@ -40,12 +40,12 @@ units:
       A Japanese listener keeps reacting. **へえ** shows surprise or interest ("oh, really?"), **ああ** is "ah, I see", and **ねえ** calls a friend's attention ("hey").
     items:
       - {id: ja2-01-k-shoku, type: glyph, l2: "食", rom: "shoku", l1: "eat; food (た in 食べる たべる; しょく in 食事 しょくじ, a meal)", alt: ["ta"]}
-      - {id: ja2-01-k-no, type: glyph, l2: "飲", rom: "no", l1: "drink (の in 飲む のむ; いん in 飲食 いんしょく, food and drink)", alt: ["in"]}
-      - {id: ja2-01-k-mi, type: glyph, l2: "見", rom: "mi", l1: "see; look (み in 見る みる; けん in 見学 けんがく, a study visit)", alt: ["ken"]}
-      - {id: ja2-01-k-ki, type: glyph, l2: "聞", rom: "ki", l1: "hear; ask (き in 聞く きく; ぶん in 新聞 しんぶん)", alt: ["bun"]}
-      - {id: ja2-01-k-yo, type: glyph, l2: "読", rom: "yo", l1: "read (よ in 読む よむ; どく in 読書 どくしょ, reading)", alt: ["doku"]}
-      - {id: ja2-01-k-ka, type: glyph, l2: "書", rom: "ka", l1: "write (か in 書く かく; しょ in 辞書 じしょ)", alt: ["sho"]}
-      - {id: ja2-01-k-hana, type: glyph, l2: "話", rom: "hana", l1: "speak; talk (はな in 話す はなす; わ in 電話 でんわ)", alt: ["wa"]}
+      - {id: ja2-01-k-no, type: glyph, l2: "飲", rom: "no", l1: "drink (の in 飲む のむ nomu; いん in 飲食 いんしょく, food and drink)", alt: ["in", "nomu"], note: "no is only a piece of a word. Learn it in 飲む (nomu); the whole word is accepted as the answer too."}
+      - {id: ja2-01-k-mi, type: glyph, l2: "見", rom: "mi", l1: "see; look (み in 見る みる miru; けん in 見学 けんがく, a study visit)", alt: ["ken", "miru"], note: "mi is only a piece of a word. Learn it in 見る (miru); the whole word is accepted as the answer too."}
+      - {id: ja2-01-k-ki, type: glyph, l2: "聞", rom: "ki", l1: "hear; ask (き in 聞く きく kiku; ぶん in 新聞 しんぶん)", alt: ["bun", "kiku"], note: "ki is only a piece of a word. Learn it in 聞く (kiku); the whole word is accepted as the answer too."}
+      - {id: ja2-01-k-yo, type: glyph, l2: "読", rom: "yo", l1: "read (よ in 読む よむ yomu; どく in 読書 どくしょ, reading)", alt: ["doku", "yomu"], note: "yo is only a piece of a word. Learn it in 読む (yomu); the whole word is accepted as the answer too."}
+      - {id: ja2-01-k-ka, type: glyph, l2: "書", rom: "ka", l1: "write (か in 書く かく kaku; しょ in 辞書 じしょ)", alt: ["sho", "kaku"], note: "ka is only a piece of a word. Learn it in 書く (kaku); the whole word is accepted as the answer too."}
+      - {id: ja2-01-k-hana, type: glyph, l2: "話", rom: "hana", l1: "speak; talk (はな in 話す はなす hanasu; わ in 電話 でんわ)", alt: ["wa", "hanasu"], note: "hana is only a piece of a word. Learn it in 話す (hanasu); the whole word is accepted as the answer too."}
       - {id: ja2-01-shumi, type: vocab, l2: "しゅみ", rom: "shumi", l1: "hobby / pastime", alt: ["趣味"], ex: "わたし の しゅみ は テニス です。", ex_rom: "Watashi no shumi wa tenisu desu.", ex_l1: "My hobby is tennis.", note: "Kanji: 趣味."}
       - {id: ja2-01-koto, type: vocab, l2: "こと", rom: "koto", l1: "thing, matter (abstract); turns a verb into a noun", alt: ["事"], ex: "およぐ こと が すき です。", ex_rom: "Oyogu koto ga suki desu.", ex_l1: "I like swimming.", note: "A thing you can touch is もの. In this use こと is written in kana. Kanji: 事."}
       - {id: ja2-01-dekiru, type: vocab, l2: "できる", rom: "dekiru", l1: "to be able to / can (dictionary form)", alt: ["出来る"], ex: "スミスさん は にほんご が できます。", ex_rom: "Sumisu-san wa Nihongo ga dekimasu.", ex_l1: "Mr. Smith can speak Japanese.", note: "What you can do takes が. ます form: できます. Usually in kana."}
@@ -122,13 +122,13 @@ units:
 
       The host opens the door with **いらっしゃい** ("welcome, come in": the everyday form of いらっしゃいませ).
     items:
-      - {id: ja2-02-k-i, type: glyph, l2: "言", rom: "i", l1: "say; word (い in 言う いう; こと in 言葉 ことば)", alt: ["koto"]}
-      - {id: ja2-02-k-ma, type: glyph, l2: "待", rom: "ma", l1: "wait (ま in 待つ まつ; たい in 招待 しょうたい, an invitation)", alt: ["tai"]}
-      - {id: ja2-02-k-mo, type: glyph, l2: "持", rom: "mo", l1: "hold; carry (も in 持つ もつ and 持って いく, take along)"}
-      - {id: ja2-02-k-tsuka, type: glyph, l2: "使", rom: "tsuka", l1: "use (つか in 使う つかう; し in 大使館 たいしかん, an embassy)", alt: ["shi"]}
-      - {id: ja2-02-k-ta, type: glyph, l2: "立", rom: "ta", l1: "stand (た in 立つ たつ; りつ in 国立 こくりつ, national)", alt: ["ritsu"]}
-      - {id: ja2-02-k-hai, type: glyph, l2: "入", rom: "hai", l1: "enter (はい in 入る はいる; い in 入れる いれる, put in; いり in 入口 いりぐち)", alt: ["i", "iri"]}
-      - {id: ja2-02-k-de, type: glyph, l2: "出", rom: "de", l1: "go out (で in 出る でる and 出口 でぐち; だ in 出す だす, take out)", alt: ["da"]}
+      - {id: ja2-02-k-i, type: glyph, l2: "言", rom: "i", l1: "say; word (い in 言う いう iu; こと in 言葉 ことば)", alt: ["koto", "iu"], note: "i is only a piece of a word. Learn it in 言う (iu); the whole word is accepted as the answer too."}
+      - {id: ja2-02-k-ma, type: glyph, l2: "待", rom: "ma", l1: "wait (ま in 待つ まつ matsu; たい in 招待 しょうたい, an invitation)", alt: ["tai", "matsu"], note: "ma is only a piece of a word. Learn it in 待つ (matsu); the whole word is accepted as the answer too."}
+      - {id: ja2-02-k-mo, type: glyph, l2: "持", rom: "mo", l1: "hold; carry (も in 持つ もつ motsu and 持って いく, take along)", alt: ["motsu"], note: "mo is only a piece of a word. Learn it in 持つ (motsu); the whole word is accepted as the answer too."}
+      - {id: ja2-02-k-tsuka, type: glyph, l2: "使", rom: "tsuka", l1: "use (つか in 使う つかう tsukau; し in 大使館 たいしかん, an embassy)", alt: ["shi", "tsukau"], note: "tsuka is only a piece of a word. Learn it in 使う (tsukau); the whole word is accepted as the answer too."}
+      - {id: ja2-02-k-ta, type: glyph, l2: "立", rom: "ta", l1: "stand (た in 立つ たつ tatsu; りつ in 国立 こくりつ, national)", alt: ["ritsu", "tatsu"], note: "ta is only a piece of a word. Learn it in 立つ (tatsu); the whole word is accepted as the answer too."}
+      - {id: ja2-02-k-hai, type: glyph, l2: "入", rom: "hai", l1: "enter (はい in 入る はいる hairu; い in 入れる いれる ireru, put in; いり in 入口 いりぐち)", alt: ["i", "iri", "hairu", "ireru"], note: "hai is only a piece of a word. Learn it in 入る (hairu); the whole word is accepted as the answer too."}
+      - {id: ja2-02-k-de, type: glyph, l2: "出", rom: "de", l1: "go out (で in 出る でる deru and 出口 でぐち; だ in 出す だす dasu, take out)", alt: ["da", "deru", "dasu"], note: "de is only a piece of a word. Learn it in 出る (deru); the whole word is accepted as the answer too."}
       - {id: ja2-02-akeru, type: vocab, l2: "あける", rom: "akeru", l1: "to open (something)", alt: ["開ける"], ex: "まど を あけて ください。", ex_rom: "Mado o akete kudasai.", ex_l1: "Please open the window.", note: "る-verb: あけます, あけて. Kanji: 開ける."}
       - {id: ja2-02-shimeru, type: vocab, l2: "しめる", rom: "shimeru", l1: "to close / shut (something)", alt: ["閉める"], ex: "ドア を しめて ください。", ex_rom: "Doa o shimete kudasai.", ex_l1: "Please shut the door.", note: "る-verb: しめます, しめて. Kanji: 閉める."}
       - {id: ja2-02-tsukeru, type: vocab, l2: "つける", rom: "tsukeru", l1: "to turn on (a light, the TV)", ex: "テレビ を つけて ください。", ex_rom: "Terebi o tsukete kudasai.", ex_l1: "Please turn on the TV.", note: "る-verb. Usually in kana (kanji 点ける)."}
@@ -206,10 +206,10 @@ units:
       ## Words in the conversation
       **ししゃ** is a branch office, **しょうかい する** is "to introduce", **どうして** asks "why?" (unit 14) and **なんでも ありません** means "it's nothing".
     items:
-      - {id: ja2-03-k-su, type: glyph, l2: "住", rom: "su", l1: "live, reside (す in 住む すむ; じゅう in 住所 じゅうしょ, address)", alt: ["juu", "jū"]}
-      - {id: ja2-03-k-shi, type: glyph, l2: "知", rom: "shi", l1: "know (し in 知る しる; ち in 知人 ちじん, an acquaintance)", alt: ["chi"]}
-      - {id: ja2-03-k-hatara, type: glyph, l2: "働", rom: "hatara", l1: "work (はたら in 働く はたらく; どう in 労働 ろうどう, labour)", alt: ["dou", "dō"]}
-      - {id: ja2-03-k-ki, type: glyph, l2: "着", rom: "ki", l1: "wear; arrive (き in 着る きる, to wear; つ in 着く つく, to arrive)", alt: ["tsu"]}
+      - {id: ja2-03-k-su, type: glyph, l2: "住", rom: "su", l1: "live, reside (す in 住む すむ sumu; じゅう in 住所 じゅうしょ, address)", alt: ["juu", "jū", "sumu"], note: "su is only a piece of a word. Learn it in 住む (sumu); the whole word is accepted as the answer too."}
+      - {id: ja2-03-k-shi, type: glyph, l2: "知", rom: "shi", l1: "know (し in 知る しる shiru; ち in 知人 ちじん, an acquaintance)", alt: ["chi", "shiru"], note: "shi is only a piece of a word. Learn it in 知る (shiru); the whole word is accepted as the answer too."}
+      - {id: ja2-03-k-hatara, type: glyph, l2: "働", rom: "hatara", l1: "work (はたら in 働く はたらく hataraku; どう in 労働 ろうどう, labour)", alt: ["dou", "dō", "hataraku"], note: "hatara is only a piece of a word. Learn it in 働く (hataraku); the whole word is accepted as the answer too."}
+      - {id: ja2-03-k-ki, type: glyph, l2: "着", rom: "ki", l1: "wear; arrive (き in 着る きる kiru, to wear; つ in 着く つく tsuku, to arrive)", alt: ["tsu", "kiru", "tsuku"], note: "ki is only a piece of a word. Learn it in 着る (kiru); the whole word is accepted as the answer too."}
       - {id: ja2-03-k-fuku, type: glyph, l2: "服", rom: "fuku", l1: "clothes (ふく in 服 ふく and 洋服 ようふく, Western clothes)"}
       - {id: ja2-03-k-otoko, type: glyph, l2: "男", rom: "otoko", l1: "man; male (おとこ in 男の人; だん in 男性 だんせい)", alt: ["dan"]}
       - {id: ja2-03-k-onna, type: glyph, l2: "女", rom: "onna", l1: "woman; female (おんな in 女の人; じょ in 女性 じょせい)", alt: ["jo"]}
@@ -297,7 +297,7 @@ units:
 
       At a temple or museum, bags go in a **ロッカー** (locker).
     items:
-      - {id: ja2-04-k-a, type: glyph, l2: "開", rom: "a", l1: "open (あ in 開ける あける and 開く あく; かい in 開店 かいてん, opening of a shop)", alt: ["kai"]}
+      - {id: ja2-04-k-a, type: glyph, l2: "開", rom: "a", l1: "open (あ in 開ける あける akeru and 開く あく aku; かい in 開店 かいてん, opening of a shop)", alt: ["kai", "akeru", "aku"], note: "a is only a piece of a word. Learn it in 開ける (akeru); the whole word is accepted as the answer too."}
       - {id: ja2-04-k-mise, type: glyph, l2: "店", rom: "mise", l1: "shop (みせ on its own; てん in 店員 てんいん, shop assistant)", alt: ["ten"]}
       - {id: ja2-04-k-ya, type: glyph, l2: "屋", rom: "ya", l1: "shop; roof (や in 本屋 ほんや and 部屋 へや; おく in 屋上 おくじょう, the rooftop)", alt: ["oku"]}
       - {id: ja2-04-k-kan, type: glyph, l2: "館", rom: "kan", l1: "large building, hall (かん in 図書館 としょかん and 美術館 びじゅつかん)"}
@@ -548,9 +548,9 @@ units:
       Bringing **おみやげ** for colleagues and friends after a trip is close to obligatory in Japan: usually a box of local sweets to share.
     items:
       - {id: ja2-07-k-ryo, type: glyph, l2: "旅", rom: "ryo", l1: "travel (りょ in 旅行 りょこう; たび on its own, a journey)", alt: ["tabi"]}
-      - {id: ja2-07-k-i, type: glyph, l2: "行", rom: "i", l1: "go (い in 行く いく; こう in 旅行 りょこう and 銀行 ぎんこう)", alt: ["kou", "kō"]}
-      - {id: ja2-07-k-ku, type: glyph, l2: "来", rom: "ku", l1: "come (く in 来る くる; き in 来ます きます; らい in 来週 らいしゅう)", alt: ["ki", "rai"]}
-      - {id: ja2-07-k-kae, type: glyph, l2: "帰", rom: "kae", l1: "return home (かえ in 帰る かえる; き in 帰国 きこく, returning to your country)", alt: ["ki"]}
+      - {id: ja2-07-k-i, type: glyph, l2: "行", rom: "i", l1: "go (い in 行く いく iku; こう in 旅行 りょこう and 銀行 ぎんこう)", alt: ["kou", "kō", "iku"], note: "i is only a piece of a word. Learn it in 行く (iku); the whole word is accepted as the answer too."}
+      - {id: ja2-07-k-ku, type: glyph, l2: "来", rom: "ku", l1: "come (く in 来る くる kuru; き in 来ます きます kimasu; らい in 来週 らいしゅう)", alt: ["ki", "rai", "kuru", "kimasu"], note: "ku is only a piece of a word. Learn it in 来る (kuru); the whole word is accepted as the answer too."}
+      - {id: ja2-07-k-kae, type: glyph, l2: "帰", rom: "kae", l1: "return home (かえ in 帰る かえる kaeru; き in 帰国 きこく, returning to your country)", alt: ["ki", "kaeru"], note: "kae is only a piece of a word. Learn it in 帰る (kaeru); the whole word is accepted as the answer too."}
       - {id: ja2-07-k-umi, type: glyph, l2: "海", rom: "umi", l1: "sea (うみ; かい in 海外 かいがい, overseas)", alt: ["kai"]}
       - {id: ja2-07-k-kuni, type: glyph, l2: "国", rom: "kuni", l1: "country (くに; こく in 外国 がいこく; ごく in 中国 ちゅうごく)", alt: ["koku", "goku"]}
       - {id: ja2-07-k-soto, type: glyph, l2: "外", rom: "soto", l1: "outside (そと; がい in 外国 がいこく)", alt: ["gai"]}
@@ -632,7 +632,7 @@ units:
       - {id: ja2-08-k-ei, type: glyph, l2: "映", rom: "ei", l1: "reflect; project (えい in 映画 えいが and 映画館 えいがかん)"}
       - {id: ja2-08-k-ga, type: glyph, l2: "画", rom: "ga", l1: "picture (が in 映画 えいが and 画家 がか, a painter)"}
       - {id: ja2-08-k-hana, type: glyph, l2: "花", rom: "hana", l1: "flower (はな; also in 花火 はなび, fireworks)"}
-      - {id: ja2-08-k-hashi, type: glyph, l2: "走", rom: "hashi", l1: "run (はし in 走る はしる; そう in 競走 きょうそう, a race)", alt: ["sou", "sō"]}
+      - {id: ja2-08-k-hashi, type: glyph, l2: "走", rom: "hashi", l1: "run (はし in 走る はしる hashiru; そう in 競走 きょうそう, a race)", alt: ["sou", "sō", "hashiru"], note: "hashi is only a piece of a word. Learn it in 走る (hashiru); the whole word is accepted as the answer too."}
       - {id: ja2-08-toki, type: vocab, l2: "とき", rom: "toki", l1: "time / when (noun)", alt: ["時"], ex: "ひま な とき は まんが を よみます。", ex_rom: "Hima na toki wa manga o yomimasu.", ex_l1: "When I'm free, I read manga.", note: "こども の とき = as a child; ねる とき = when I go to bed. Kanji: 時."}
       - {id: ja2-08-kyoumi, type: vocab, l2: "きょうみ", rom: "kyoumi", l1: "interest (in something)", alt: ["興味", "kyōmi"], ex: "にほん の りょうり に きょうみ が あります。", ex_rom: "Nihon no ryouri ni kyoumi ga arimasu.", ex_l1: "I'm interested in Japanese cooking.", note: "[thing] に きょうみ が あります. Kanji: 興味."}
       - {id: ja2-08-donna, type: vocab, l2: "どんな", rom: "donna", l1: "what kind of (before a noun)", ex: "どんな ほん を よみます か。", ex_rom: "Donna hon o yomimasu ka.", ex_l1: "What kind of books do you read?"}
@@ -780,7 +780,7 @@ units:
       ## Becoming
       [noun] **に なる** = to become: いしゃ に なりたい です.
     items:
-      - {id: ja2-10-k-omo, type: glyph, l2: "思", rom: "omo", l1: "think (おも in 思う おもう; し in 意思 いし, intention)", alt: ["shi"]}
+      - {id: ja2-10-k-omo, type: glyph, l2: "思", rom: "omo", l1: "think (おも in 思う おもう omou; し in 意思 いし, intention)", alt: ["shi", "omou"], note: "omo is only a piece of a word. Learn it in 思う (omou); the whole word is accepted as the answer too."}
       - {id: ja2-10-k-shi-test, type: glyph, l2: "試", rom: "shi", l1: "test; try (し in 試験 しけん and 試合 しあい, a match)"}
       - {id: ja2-10-k-ken, type: glyph, l2: "験", rom: "ken", l1: "test; effect (けん in 試験 しけん and 経験 けいけん, experience)"}
       - {id: ja2-10-k-ben, type: glyph, l2: "勉", rom: "ben", l1: "effort (べん in 勉強 べんきょう)"}
@@ -861,8 +861,8 @@ units:
 
       Shop staff make a verb polite with **お** + stem + **です**: **おさがし** です か (are you looking for something?, from さがす), よく **おにあい** です (it suits you well, from にあう). **エルサイズ** is size L.
     items:
-      - {id: ja2-11-k-ka, type: glyph, l2: "買", rom: "ka", l1: "buy (か in 買う かう and 買い物 かいもの; ばい in 売買 ばいばい, buying and selling)", alt: ["bai"]}
-      - {id: ja2-11-k-u, type: glyph, l2: "売", rom: "u", l1: "sell (う in 売る うる; ばい in 売店 ばいてん, a kiosk)", alt: ["bai"]}
+      - {id: ja2-11-k-ka, type: glyph, l2: "買", rom: "ka", l1: "buy (か in 買う かう kau and 買い物 かいもの; ばい in 売買 ばいばい, buying and selling)", alt: ["bai", "kau"], note: "ka is only a piece of a word. Learn it in 買う (kau); the whole word is accepted as the answer too."}
+      - {id: ja2-11-k-u, type: glyph, l2: "売", rom: "u", l1: "sell (う in 売る うる uru; ばい in 売店 ばいてん, a kiosk)", alt: ["bai", "uru"], note: "u is only a piece of a word. Learn it in 売る (uru); the whole word is accepted as the answer too."}
       - {id: ja2-11-k-aka, type: glyph, l2: "赤", rom: "aka", l1: "red (あか in 赤い あかい; せき in 赤道 せきどう, the equator)", alt: ["seki"]}
       - {id: ja2-11-k-ao, type: glyph, l2: "青", rom: "ao", l1: "blue (あお in 青い あおい; せい in 青年 せいねん, a young man)", alt: ["sei"]}
       - {id: ja2-11-k-shiro, type: glyph, l2: "白", rom: "shiro", l1: "white (しろ in 白い しろい; はく in 白紙 はくし, blank paper)", alt: ["haku"]}
@@ -1095,13 +1095,13 @@ units:
 
       **〜でしょう** after a plain form is a sympathetic guess: つかれた でしょう = "you must be tired".
     items:
-      - {id: ja2-14-k-yasu, type: glyph, l2: "安", rom: "yasu", l1: "cheap; peaceful (やす in 安い やすい; あん in 安心 あんしん, relief)", alt: ["an"]}
+      - {id: ja2-14-k-yasu, type: glyph, l2: "安", rom: "yasu", l1: "cheap; peaceful (やす in 安い やすい yasui; あん in 安心 あんしん, relief)", alt: ["an", "yasui"], note: "yasu is only a piece of a word. Learn it in 安い (yasui); the whole word is accepted as the answer too."}
       - {id: ja2-14-k-shin, type: glyph, l2: "心", rom: "shin", l1: "heart; mind (しん in 安心 あんしん and 心配 しんぱい; こころ on its own)", alt: ["kokoro"]}
-      - {id: ja2-14-k-waru, type: glyph, l2: "悪", rom: "waru", l1: "bad (わる in 悪い わるい; あく in 最悪 さいあく, the worst)", alt: ["aku"]}
-      - {id: ja2-14-k-haya, type: glyph, l2: "早", rom: "haya", l1: "early (はや in 早い はやい; そう in 早朝 そうちょう, early morning)", alt: ["sou", "sō"]}
-      - {id: ja2-14-k-iso, type: glyph, l2: "急", rom: "iso", l1: "hurry; sudden (いそ in 急ぐ いそぐ; きゅう in 急行 きゅうこう, an express train)", alt: ["kyuu", "kyū"]}
-      - {id: ja2-14-k-chika, type: glyph, l2: "近", rom: "chika", l1: "near (ちか in 近い ちかい and 近く ちかく; きん in 近所 きんじょ, the neighbourhood)", alt: ["kin"]}
-      - {id: ja2-14-k-too, type: glyph, l2: "遠", rom: "too", l1: "far (とお in 遠い とおい; えん in 遠足 えんそく, a school outing)", alt: ["en", "tō"]}
+      - {id: ja2-14-k-waru, type: glyph, l2: "悪", rom: "waru", l1: "bad (わる in 悪い わるい warui; あく in 最悪 さいあく, the worst)", alt: ["aku", "warui"], note: "waru is only a piece of a word. Learn it in 悪い (warui); the whole word is accepted as the answer too."}
+      - {id: ja2-14-k-haya, type: glyph, l2: "早", rom: "haya", l1: "early (はや in 早い はやい hayai; そう in 早朝 そうちょう, early morning)", alt: ["sou", "sō", "hayai"], note: "haya is only a piece of a word. Learn it in 早い (hayai); the whole word is accepted as the answer too."}
+      - {id: ja2-14-k-iso, type: glyph, l2: "急", rom: "iso", l1: "hurry; sudden (いそ in 急ぐ いそぐ isogu; きゅう in 急行 きゅうこう, an express train)", alt: ["kyuu", "kyū", "isogu"], note: "iso is only a piece of a word. Learn it in 急ぐ (isogu); the whole word is accepted as the answer too."}
+      - {id: ja2-14-k-chika, type: glyph, l2: "近", rom: "chika", l1: "near (ちか in 近い ちかい chikai and 近く ちかく chikaku; きん in 近所 きんじょ, the neighbourhood)", alt: ["kin", "chikai", "chikaku"], note: "chika is only a piece of a word. Learn it in 近い (chikai); the whole word is accepted as the answer too."}
+      - {id: ja2-14-k-too, type: glyph, l2: "遠", rom: "too", l1: "far (とお in 遠い とおい tooi; えん in 遠足 えんそく, a school outing)", alt: ["en", "tō", "tooi"], note: "too is only a piece of a word. Learn it in 遠い (tooi); the whole word is accepted as the answer too."}
       - {id: ja2-14-ureshii, type: vocab, l2: "うれしい", rom: "ureshii", l1: "glad / happy (about something that happened)", alt: ["嬉しい"], ex: "しけん に ごうかく して、 とても うれしい です。", ex_rom: "Shiken ni goukaku shite, totemo ureshii desu.", ex_l1: "I passed the exam and I'm really happy.", note: "Your own feelings. Kanji: 嬉しい."}
       - {id: ja2-14-kanashii, type: vocab, l2: "かなしい", rom: "kanashii", l1: "sad", alt: ["悲しい"], ex: "かなしい えいが を みて、 なきました。", ex_rom: "Kanashii eiga o mite, nakimashita.", ex_l1: "I watched a sad film and cried.", note: "なく = to cry. Kanji: 悲しい."}
       - {id: ja2-14-sabishii, type: vocab, l2: "さびしい", rom: "sabishii", l1: "lonely; missing someone", alt: ["寂しい"], ex: "ひとり で すんで いる ので、 ときどき さびしい です。", ex_rom: "Hitori de sunde iru node, tokidoki sabishii desu.", ex_l1: "I live on my own, so I sometimes get lonely.", note: "Kanji: 寂しい."}
@@ -1167,9 +1167,9 @@ units:
 
       Thanking for a favour: [て-form] **くれて ありがとう**.
     items:
-      - {id: ja2-15-k-oku, type: glyph, l2: "送", rom: "oku", l1: "send (おく in 送る おくる; そう in 送料 そうりょう, postage)", alt: ["sou", "sō"]}
-      - {id: ja2-15-k-ka-lend, type: glyph, l2: "貸", rom: "ka", l1: "lend (か in 貸す かす; たい in 賃貸 ちんたい, renting out)", alt: ["tai"]}
-      - {id: ja2-15-k-ka-borrow, type: glyph, l2: "借", rom: "ka", l1: "borrow (か in 借りる かりる; しゃっ in 借金 しゃっきん, debt)", alt: ["shaku"]}
+      - {id: ja2-15-k-oku, type: glyph, l2: "送", rom: "oku", l1: "send (おく in 送る おくる okuru; そう in 送料 そうりょう, postage)", alt: ["sou", "sō", "okuru"], note: "oku is only a piece of a word. Learn it in 送る (okuru); the whole word is accepted as the answer too."}
+      - {id: ja2-15-k-ka-lend, type: glyph, l2: "貸", rom: "ka", l1: "lend (か in 貸す かす kasu; たい in 賃貸 ちんたい, renting out)", alt: ["tai", "kasu"], note: "ka is only a piece of a word. Learn it in 貸す (kasu); the whole word is accepted as the answer too."}
+      - {id: ja2-15-k-ka-borrow, type: glyph, l2: "借", rom: "ka", l1: "borrow (か in 借りる かりる kariru; しゃっ in 借金 しゃっきん, debt)", alt: ["shaku", "kariru"], note: "ka is only a piece of a word. Learn it in 借りる (kariru); the whole word is accepted as the answer too."}
       - {id: ja2-15-k-kami, type: glyph, l2: "紙", rom: "kami", l1: "paper (かみ; がみ in 手紙 てがみ, a letter)", alt: ["gami"]}
       - {id: ja2-15-k-mono, type: glyph, l2: "物", rom: "mono", l1: "thing (もの in 食べ物 たべもの and 買い物 かいもの; ぶつ in 動物 どうぶつ, animal)", alt: ["butsu"]}
       - {id: ja2-15-k-ie, type: glyph, l2: "家", rom: "ie", l1: "house; home (いえ or うち; か in 家族 かぞく)", alt: ["uchi", "ka"]}
@@ -1330,10 +1330,10 @@ units:
       - {id: ja2-17-k-natsu, type: glyph, l2: "夏", rom: "natsu", l1: "summer (なつ; also in 夏休み なつやすみ)"}
       - {id: ja2-17-k-aki, type: glyph, l2: "秋", rom: "aki", l1: "autumn (あき; しゅう in 秋分 しゅうぶん, the autumn equinox)", alt: ["shuu", "shū"]}
       - {id: ja2-17-k-fuyu, type: glyph, l2: "冬", rom: "fuyu", l1: "winter (ふゆ; とう in 冬季 とうき, the winter season)", alt: ["tou", "tō"]}
-      - {id: ja2-17-k-oo, type: glyph, l2: "多", rom: "oo", l1: "many (おお in 多い おおい; た in 多分 たぶん, probably)", alt: ["ta", "ō"]}
-      - {id: ja2-17-k-suko, type: glyph, l2: "少", rom: "suko", l1: "few; a little (すこ in 少し すこし; すく in 少ない すくない; しょう in 少年 しょうねん, a boy)", alt: ["suku", "shou", "shō"]}
-      - {id: ja2-17-k-naga, type: glyph, l2: "長", rom: "naga", l1: "long; head (なが in 長い ながい; ちょう in 社長 しゃちょう, company president)", alt: ["chou", "chō"]}
-      - {id: ja2-17-k-taka, type: glyph, l2: "高", rom: "taka", l1: "tall; expensive (たか in 高い たかい; こう in 高校 こうこう, high school)", alt: ["kou", "kō"]}
+      - {id: ja2-17-k-oo, type: glyph, l2: "多", rom: "oo", l1: "many (おお in 多い おおい ooi; た in 多分 たぶん, probably)", alt: ["ta", "ō", "ooi"], note: "oo is only a piece of a word. Learn it in 多い (ooi); the whole word is accepted as the answer too."}
+      - {id: ja2-17-k-suko, type: glyph, l2: "少", rom: "suko", l1: "few; a little (すこ in 少し すこし sukoshi; すく in 少ない すくない sukunai; しょう in 少年 しょうねん, a boy)", alt: ["suku", "shou", "shō", "sukoshi", "sukunai"], note: "suko is only a piece of a word. Learn it in 少し (sukoshi); the whole word is accepted as the answer too."}
+      - {id: ja2-17-k-naga, type: glyph, l2: "長", rom: "naga", l1: "long; head (なが in 長い ながい nagai; ちょう in 社長 しゃちょう, company president)", alt: ["chou", "chō", "nagai"], note: "naga is only a piece of a word. Learn it in 長い (nagai); the whole word is accepted as the answer too."}
+      - {id: ja2-17-k-taka, type: glyph, l2: "高", rom: "taka", l1: "tall; expensive (たか in 高い たかい takai; こう in 高校 こうこう, high school)", alt: ["kou", "kō", "takai"], note: "taka is only a piece of a word. Learn it in 高い (takai); the whole word is accepted as the answer too."}
       - {id: ja2-17-haru, type: vocab, l2: "はる", rom: "haru", l1: "spring (the season)", alt: ["春"], ex: "はる は あたたかい です。", ex_rom: "Haru wa atatakai desu.", ex_l1: "Spring is warm.", note: "Kanji: 春."}
       - {id: ja2-17-natsu, type: vocab, l2: "なつ", rom: "natsu", l1: "summer", alt: ["夏"], ex: "なつ に うみ へ いきます。", ex_rom: "Natsu ni umi e ikimasu.", ex_l1: "I go to the seaside in summer.", note: "Kanji: 夏."}
       - {id: ja2-17-aki, type: vocab, l2: "あき", rom: "aki", l1: "autumn / fall", alt: ["秋"], ex: "あき は くだもの が おいしい です。", ex_rom: "Aki wa kudamono ga oishii desu.", ex_l1: "Fruit is delicious in autumn.", note: "Kanji: 秋."}
@@ -1408,8 +1408,8 @@ units:
       - {id: ja2-18-k-in, type: glyph, l2: "員", rom: "in", l1: "member (いん in 会社員 かいしゃいん and 店員 てんいん)"}
       - {id: ja2-18-k-na, type: glyph, l2: "名", rom: "na", l1: "name (な in 名前 なまえ; めい in 名刺 めいし, a business card)", alt: ["mei"]}
       - {id: ja2-18-k-hou, type: glyph, l2: "方", rom: "hou", l1: "direction; side; person (ほう in A の方が, comparisons; かた in あの方 あのかた, that person, polite)", alt: ["kata", "hō"]}
-      - {id: ja2-18-k-haji, type: glyph, l2: "始", rom: "haji", l1: "begin (はじ in 始まる はじまる and 始める はじめる; し in 開始 かいし, start)", alt: ["shi"]}
-      - {id: ja2-18-k-o, type: glyph, l2: "終", rom: "o", l1: "end (お in 終わる おわる; しゅう in 終電 しゅうでん, the last train)", alt: ["shuu", "shū"]}
+      - {id: ja2-18-k-haji, type: glyph, l2: "始", rom: "haji", l1: "begin (はじ in 始まる はじまる hajimaru and 始める はじめる hajimeru; し in 開始 かいし, start)", alt: ["shi", "hajimaru", "hajimeru"], note: "haji is only a piece of a word. Learn it in 始まる (hajimaru); the whole word is accepted as the answer too."}
+      - {id: ja2-18-k-o, type: glyph, l2: "終", rom: "o", l1: "end (お in 終わる おわる owaru; しゅう in 終電 しゅうでん, the last train)", alt: ["shuu", "shū", "owaru"], note: "o is only a piece of a word. Learn it in 終わる (owaru); the whole word is accepted as the answer too."}
       - {id: ja2-18-irasshaimasu, type: vocab, l2: "いらっしゃいます", rom: "irasshaimasu", l1: "is / goes / comes (honorific, about others)", ex: "しゃちょう は いま かいぎしつ に いらっしゃいます。", ex_rom: "Shachou wa ima kaigishitsu ni irasshaimasu.", ex_l1: "The president is in the meeting room now.", note: "Honorific for いる, いく and くる. Shop greeting: いらっしゃいませ."}
       - {id: ja2-18-meshiagarimasu, type: vocab, l2: "めしあがります", rom: "meshiagarimasu", l1: "eats / drinks (honorific)", alt: ["召し上がります"], ex: "なに を めしあがります か。", ex_rom: "Nani o meshiagarimasu ka.", ex_l1: "What would you like to eat? (to a guest)", note: "Honorific for たべる and のむ. Kanji: 召し上がります."}
       - {id: ja2-18-osshaimasu, type: vocab, l2: "おっしゃいます", rom: "osshaimasu", l1: "says (honorific)", ex: "せんせい は あした やすみ だ と おっしゃいました。", ex_rom: "Sensei wa ashita yasumi da to osshaimashita.", ex_l1: "The teacher said that tomorrow is a holiday.", note: "Honorific for いう. Watch the small っ: o-s-sha-i-ma-su."}

@@ -242,8 +242,10 @@ def _session():
 def test_new_pins_are_one_drag_exercise_but_each_pin_is_its_own_card():
     s = _session()
     modes = [e["mode"] for e in s["exercises"]]
-    assert modes == ["intro", "pic_drag"]                                # one picture intro, one exercise
-    intro, drag = s["exercises"]
+    assert modes[:2] == ["intro", "pic_drag"]                            # one picture intro, one exercise
+    # then each new pin once more, tapped on the picture: practice, never scheduled
+    assert modes[2:] == ["pic_tap"] * 6 and all(e.get("echo") for e in s["exercises"][2:])
+    intro, drag = s["exercises"][:2]
     assert intro["card"]["type"] == "picture" and len(intro["card"]["pins"]) == 6
     assert drag["picture"] == {"id": "tbody", "src": "/art/pic_tbody.webp", "title": "The test body"}
     assert [p["item"] for p in drag["pins"]] == [f"pc-body-{q}" for q in ("head", "arm", "hand", "knee", "foot", "back")]
@@ -342,7 +344,7 @@ def test_tap_the_word_names_a_pin_by_number_only():
     for q in ("head", "arm", "hand", "knee", "foot", "back"):
         _met(f"pc-body-{q}", 1)
     s = engine.build_session("picish", now=T0)
-    taps = [e for e in s["exercises"] if e["mode"] == "pic_tap"]
+    taps = [e for e in s["exercises"] if e["mode"] == "pic_tap" and not e.get("echo")]
     assert len(taps) == 6 and all(e["picture"]["src"] == "/art/pic_tbody.webp" for e in taps)
     knee = next(e for e in taps if e["item"] == "pc-body-knee")
     r = engine.answer("pc-body-knee", "pic_tap", "4", session=s["session"], now=T0 + 5)
