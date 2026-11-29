@@ -1,7 +1,7 @@
 # Study
 
 A self-hosted app for studying every day: languages (French and Spanish A1 to
-B2; Mandarin, Japanese and Korean A1 to B1; conversations, listening, picture lessons, a
+C1; Mandarin, Japanese and Korean A1 to B1; conversations, listening, picture lessons, a
 reader with offline dictionaries) and IT certificates (Security+, Network+,
 ISC2 CC, A+, CySA+, CCNA), in short daily sessions scheduled by spaced
 repetition.
@@ -27,7 +27,7 @@ python -m sect_academy
 |---|---|---|
 | French A1, A2, B1, B2, C1 | 20 + 12 + 12 + 16 + 12 units | From zero to advanced; C1 (first of three parts): register, nuance, literary forms |
 | French Conversations | 8 units, 56 dialogues | Rehearsed exchanges, A1 to B1: you speak one side |
-| Spanish A1, A2, B1, B2 | 20 + 12 + 12 + 16 units | Spain Spanish, Latin American variants accepted |
+| Spanish A1, A2, B1, B2, C1 | 20 + 12 + 12 + 16 + 12 units | Spain Spanish, Latin American variants accepted; C1 (first of three parts): register, nuance, se and the subjunctive in full |
 | Spanish Conversations | 8 units, 56 dialogues | Rehearsed exchanges, A1 to B1: you speak one side |
 | Mandarin Chinese A1, A2, B1 | 18 + 18 + 12 units, 1,419 items | Pinyin and tones first; ~390 characters; simplified script; complements, 把 and 被, comparisons |
 | Mandarin Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |

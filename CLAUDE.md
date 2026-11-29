@@ -5,8 +5,8 @@ update it when the shape of the project changes.
 
 ## What this is
 
-**Study** (a placeholder name) — an offline, self-hosted study app: French A1 to C1
-(C1 being written in three parts), Spanish A1 to B2 plus conversation courses, Mandarin, Japanese and Korean A1 to B1
+**Study** (a placeholder name) — an offline, self-hosted study app: French and Spanish
+A1 to C1 (C1 being written in three parts) plus conversation courses, Mandarin, Japanese and Korean A1 to B1
 plus conversation courses, listen-first conversations, picture lessons, a reader with dictionaries, Security+,
 Network+, ISC2 CC, A+ Core 1 and 2, CySA+, CCNA. One FastAPI process, one JSON
 state file, a vanilla-JS front end. No network, no database, no LLM.
