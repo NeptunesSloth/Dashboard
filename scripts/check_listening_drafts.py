@@ -16,7 +16,10 @@ Three checks per conversation (docs/research/notes/polyglot_methods_and_learner_
 * **romanisation** (zh / ja / ko): ``rom`` regenerated with the repo's tools the way tests/test_content_checks.py
   does; a Japanese ``l2_k`` uses only kanji taught by then and reads as its kana; ``say`` reads as the line.
 
-A language is checked by its entry in ``LANGS`` below. To add one (es, fr): write a ``Lang`` subclass giving
+Spanish and French (``Romance``) also refuse a verb form in a tense the course has not reached and anything
+a voice may misread (digits, symbols, abbreviations).
+
+A language is checked by its entry in ``LANGS`` below. To add one: write a ``Lang`` subclass giving
 ``words`` (the running words of a text) and ``keys`` (what a word counts as: itself and its dictionary form),
 and register it. A language with no entry gets the schema check only, and says so.
 """
@@ -407,7 +410,87 @@ class Ko(Lang):
         return [f"romanisation differs from the sound rules: {ln.get('rom')!r}, expected {want!r}"]
 
 
-LANGS: dict[str, Lang] = {"zh": Zh(), "ja": Ja(), "ko": Ko()}
+class Romance(Lang):
+    """Spanish and French: words by the reader's segmenter; a word counts as itself and the dictionary forms
+    ``lookup`` gives (quiero -> querer, l'addition -> addition, du -> de). Names are left out: the speakers'
+    labels and any word capitalised in mid-sentence (neither language capitalises anything else).
+    Counting an inflected form through its verb would let in a tense the course has not reached, so ``extra``
+    refuses a verb form none of whose readings is in a tense seen by then (unless that very form was shown),
+    and anything a voice may misread: digits, symbols, abbreviations."""
+    _STARTS = ".?!…¿¡:—–«»\"“”("
+    _TRAPS = re.compile(r"[0-9€$%&/+=@#*]|\b(?:Sr|Sra|Srta|Dr|Dra|Ud|Uds|M|Mme|Mlle|etc|pág|tel|nº|n°)\.|\b(?:h|km|kg)\b")
+
+    def __init__(self, code: str):
+        self.code = code
+
+    @property
+    def _mod(self):
+        from sect_academy import lexicon
+        return lexicon.get(self.code)
+
+    def words(self, text, names=()):
+        skip = {t["k"] for n in names for t in self._mod.segment(str(n)) if t["k"]}
+        out, start = [], True
+        for t in self._mod.segment(str(text)):
+            if not t["k"]:
+                start = start or any(c in self._STARTS for c in t["t"])
+                continue
+            name = t["k"] in skip or (not start and t["t"][:1].isupper())
+            start = False
+            if not name:
+                out.append(t["k"])
+        return out
+
+    @lru_cache(maxsize=None)                                    # noqa: B019
+    def _look(self, word):
+        r = self._mod.lookup(word, {})
+        keys = {word}
+        if r.get("found"):
+            keys |= {str(x["lemma"]).lower() for x in [r, *(r.get("also") or [])] if x.get("lemma")}
+        return frozenset(keys), self._tenses(str(r.get("gram") or ""))
+
+    @staticmethod
+    def _tenses(gram: str) -> tuple[str, ...]:
+        """The tenses a form may be, first reading first: 'ser / ir, preterite, 1st person singular (yo)'."""
+        out = []
+        for reading in gram.split(" · "):
+            if "=" in reading.split(",")[0]:                    # an elision note, not a verb form
+                continue
+            for n, part in enumerate(reading.split(" + ")[0].split(";")):
+                f = [x.strip() for x in part.split(",")]
+                t = f[1] if n == 0 and len(f) > 1 else f[0] if n else ""
+                if t and t not in out:
+                    out.append(t)
+        return tuple(out)
+
+    def keys(self, word):
+        return self._look(word)[0]
+
+    def learn(self, it, taught):
+        for t in _item_texts(it):
+            for w in self.words(t):
+                keys, tenses = self._look(w)
+                taught["keys"] |= keys
+                taught["keys"].add("=" + w)                     # this very form was shown
+                if tenses:
+                    taught["keys"].add("#" + tenses[0])         # a tense met (its first reading)
+
+    def extra(self, where, unit, item, taught):
+        out = []
+        names = _names(item)
+        for i, ln in enumerate(item["lines"]):
+            for k in ("l2", "say"):
+                m = self._TRAPS.search(str(ln.get(k) or ""))
+                if m:
+                    out.append(f"{where} line {i}: {m.group(0)!r} in {k} (a digit, symbol or abbreviation a voice may misread)")
+            for w in self.words(str(ln.get("l2", "")), names):
+                tenses = self._look(w)[1]
+                if tenses and "=" + w not in taught["keys"] and not any("#" + t in taught["keys"] for t in tenses):
+                    out.append(f"{where} line {i}: {w} is {' / '.join(tenses)}, a tense not met by {unit.get('after')}")
+        return out
+
+
+LANGS: dict[str, Lang] = {"zh": Zh(), "ja": Ja(), "ko": Ko(), "es": Romance("es"), "fr": Romance("fr")}
 
 # Lines whose ``say`` the dictionary reads another way than the kana line, each checked by hand: (say, kana line).
 SAY_OK: set[tuple[str, str]] = set()
@@ -544,7 +627,7 @@ def check_file(path: Path, verbose: bool = False) -> tuple[list[str], list[dict]
             if level == "A1":                                    # two speakers who use each other's names
                 text = " ".join(str(ln.get("l2")) for ln in lines)
                 for n in who.values():
-                    if n and str(n) not in text:
+                    if n and str(n).lower() not in text.lower():
                         bad.append(f"{iid}: the name {n} is never said")
             qs = item.get("questions") or []
             if not 6 <= len(qs) <= 8:
