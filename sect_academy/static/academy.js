@@ -541,7 +541,7 @@ async function runPlacement(course, done) {
 /* A question with no feedback (placement, trials): text box, single choice, choose-N or put-in-order. */
 function questionHtml(q, value, idp) {
   const long = (q.prompt || '').length > 90;
-  const head = `${q.picture ? figure(q.picture, q.pins, { buttons: false }) : ''}<div class="prompt ${long ? 'long' : ''} ${q.big ? 'big' : ''}" lang="${esc(q.lang || '')}">${esc(q.prompt || '')}</div>${q.rom ? `<div class="rom">${esc(q.rom)}</div>` : ''}${q.sub ? `<div class="sub">${esc(q.sub)}</div>` : ''}`;
+  const head = `${q.picture ? figure(q.picture, q.pins, { buttons: false }) : ''}<div class="prompt ${long ? 'long' : ''} ${q.big ? 'big' : ''}" lang="${esc(q.lang || '')}">${esc(q.prompt || '')}</div>${q.rom ? `<div class="rom">${esc(q.rom)}</div>` : ''}${q.sub ? `<div class="sub">${esc(q.sub)}${yomi(q.sub_kana, q.sub_kana)}</div>` : ''}`;
   if (q.mode === 'order') {
     const picked = Array.isArray(value) ? value : [];
     return `${head}<p class="dim small">Tap the steps in the order they happen. Tap a numbered step to take it back.</p>
@@ -714,7 +714,7 @@ function runSession(s) {
       const mine = (l) => l.who === c.you;
       shell(`<div class="guide">${guide('calm')}<div class="speech">A new conversation. Read it through aloud, both parts. Then you play your part.</div></div>
         <div class="introcard"><span class="newtag">New conversation</span><h2 style="margin:2px 0 4px">${esc(c.title)}</h2><p class="dim small">${esc(c.scene || '')}</p>
-        <div class="chat full">${(c.lines || []).map((l) => `<div class="say ${mine(l) ? 'me' : 'them'}"><div class="l2" lang="${esc(lang)}">${esc(l.l2)}</div>${l.rom ? `<div class="rom">${esc(l.rom)}</div>` : ''}<div class="l1">${esc(l.l1)}</div></div>`).join('')}</div></div>
+        <div class="chat full">${(c.lines || []).map((l) => `<div class="say ${mine(l) ? 'me' : 'them'}"><div class="l2" lang="${esc(lang)}">${esc(l.l2_k || l.l2)}</div>${yomi(l.l2_k, l.l2)}${l.rom ? `<div class="rom">${esc(l.rom)}</div>` : ''}<div class="l1">${esc(l.l1)}</div></div>`).join('')}</div></div>
         <div class="foot"><button class="btn primary big" id="s-next">I have read it</button></div>`);
       $('#s-next').onclick = next; $('#s-next').focus();
       return;
@@ -801,10 +801,11 @@ function runSession(s) {
     const given = []; const marks = [];
     let at = 0;                                   // index into ex.lines
     const log = [];                               // rendered bubbles so far
-    const bubble = (who, l2, l1, cls = '', rom = '') => `<div class="say ${who === 'me' ? 'me' : 'them'} ${cls}"><div class="l2" lang="${esc(ex.lang)}">${esc(l2)}</div>${rom ? `<div class="rom">${esc(rom)}</div>` : ''}<div class="l1">${esc(l1)}</div></div>`;
+    // ``kanji``: the line written with kanji (Japanese), shown as the main line with the kana under it
+    const bubble = (who, l2, l1, cls = '', rom = '', kanji = '') => `<div class="say ${who === 'me' ? 'me' : 'them'} ${cls}"><div class="l2" lang="${esc(ex.lang)}">${esc(kanji || l2)}</div>${yomi(kanji, l2)}${rom ? `<div class="rom">${esc(rom)}</div>` : ''}<div class="l1">${esc(l1)}</div></div>`;
     const step = () => {
       while (at < ex.lines.length && !ex.lines[at].mine) {
-        const ln = ex.lines[at]; log.push(bubble('them', ln.l2, ln.l1, '', ln.rom)); speak(ln.l2, ex.lang); at += 1;
+        const ln = ex.lines[at]; log.push(bubble('them', ln.l2, ln.l1, '', ln.rom, ln.l2_k)); speak(ln.l2, ex.lang); at += 1;
       }
       if (at >= ex.lines.length) return finishDialogue();
       const ln = ex.lines[at];
@@ -832,10 +833,10 @@ function runSession(s) {
         const res = await api('/api/line', { item: ex.item, index: ln.index, answer: said });
         if (res.ok === false) { locked = false; toast(res.error); return; }
         given.push(said); marks.push(!!res.correct);
-        log.push(bubble('me', res.l2 || res.expected, ln.l1, res.correct ? 'ok' : 'no', res.rom));
-        speak(res.expected, ex.lang);
+        log.push(bubble('me', res.l2 || res.expected, ln.l1, res.correct ? 'ok' : 'no', res.rom, res.l2_k));
+        speak(res.l2 || res.expected, ex.lang);
         $('#s-foot').innerHTML = `<div class="verdict ${res.correct ? 'ok' : 'no'}" role="status">${guide(res.correct ? 'happy' : 'oops', 52)}<div class="grow">
-            <h3>${res.correct ? (res.flag ? 'Right, with a small slip' : 'Good') : 'A native speaker would say'}</h3><div class="ans" lang="${esc(ex.lang)}">${esc(res.l2 || res.expected)}</div>${res.rom ? `<div class="rom">${esc(res.rom)}</div>` : ''}
+            <h3>${res.correct ? (res.flag ? 'Right, with a small slip' : 'Good') : 'A native speaker would say'}</h3><div class="ans" lang="${esc(ex.lang)}">${esc(res.l2_k || res.l2 || res.expected)}</div>${yomi(res.l2_k, res.l2)}${res.rom ? `<div class="rom">${esc(res.rom)}</div>` : ''}
             ${res.correct ? '' : `<p class="dim small">You said: ${esc(said)}</p>`}<p class="dim small">Now say it aloud.</p></div></div>
           <button class="btn ${res.correct ? 'primary' : 'seal'} big" id="s-next">Continue</button>`;
         const b = $('#s-next'); b.focus(); b.onclick = () => { at += 1; step(); };
@@ -852,7 +853,7 @@ function runSession(s) {
       if (res.correct) st.done += 1; else queue.splice(Math.min(3, queue.length), 0, { ...ex, retry: true });
       const right = marks.filter(Boolean).length;
       shell(`<div class="guide">${guide(res.correct ? 'happy' : 'think')}<div class="speech">${res.correct ? (right === mine.length ? 'That conversation went well.' : 'You got through it. A few lines to polish.') : 'Let us run that conversation again.'}</div></div>
-        <div class="chat full">${(res.explain.dialogue || []).map((l) => bubble(l.mine ? 'me' : 'them', l.l2, l.l1, '', l.rom)).join('')}</div>
+        <div class="chat full">${(res.explain.dialogue || []).map((l) => bubble(l.mine ? 'me' : 'them', l.l2, l.l1, '', l.rom, l.l2_k)).join('')}</div>
         <p class="dim small">${right} of ${mine.length} of your lines were right${!ex.retry && res.next_days != null ? (num(res.next_days) <= 0 ? '. It returns later in this session.' : `. Next rehearsal in ${num(res.next_days)} day${num(res.next_days) === 1 ? '' : 's'}.`) : '.'}</p>
         <div class="foot"><button class="btn primary big" id="s-next">Continue</button></div>`);
       const b = $('#s-next'); b.onclick = next; b.focus();
@@ -930,7 +931,7 @@ function runSession(s) {
     const long = (ex.prompt || '').length > 90;
     let top;
     if (ex.mode === 'listen') top = `<div style="text-align:center">${sayBtn(ex.say, lang, 'huge')}<p class="dim small">Tap to hear it again. <button class="btn quiet" id="s-mute" style="min-height:32px;padding:0 8px">I can't listen now</button></p></div>`;
-    else top = `${ex.picture ? figure(ex.picture, ex.pins, { buttons: false }) : ''}<div class="prompt ${long ? 'long' : ''} ${ex.big ? 'big' : ''}" lang="${esc(lang)}">${esc(ex.prompt_k || ex.prompt)} ${ex.say ? sayBtn(ex.say, lang) : ''}</div>${yomi(ex.prompt_k, ex.prompt)}${ex.rom ? `<div class="rom">${esc(ex.rom)}</div>` : ''}${ex.sub ? `<div class="sub">${esc(ex.sub)}</div>` : ''}`;
+    else top = `${ex.picture ? figure(ex.picture, ex.pins, { buttons: false }) : ''}<div class="prompt ${long ? 'long' : ''} ${ex.big ? 'big' : ''}" lang="${esc(lang)}">${esc(ex.prompt_k || ex.prompt)} ${ex.say ? sayBtn(ex.say, lang) : ''}</div>${yomi(ex.prompt_k, ex.prompt)}${ex.rom ? `<div class="rom">${esc(ex.rom)}</div>` : ''}${ex.sub ? `<div class="sub">${esc(ex.sub)}${yomi(ex.sub_kana, ex.sub_kana)}</div>` : ''}`;
     const tile = TILES.has(ex.mode) ? tiles(ex.bank, ex.bank_rom) : null;
     const accents = typed && !tile ? (ACCENTS[(lang || '').slice(0, 2)] || []) : [];
     const input = tile ? tile.html : typed ? `<div class="typed"><input type="text" id="s-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${esc(lang)}" aria-label="Your answer" enterkeyhint="done">
@@ -1330,7 +1331,7 @@ async function startTrial(course, full) {
       ${res.domains.length > 1 ? `<section class="panel" style="text-align:left"><h2>By domain</h2>${res.domains.map((d) => `<div style="margin-top:10px"><div class="row small"><span class="grow">${esc(d.title)}</span><b class="num">${num(d.pct)}%</b></div>
         <div class="bar ${num(d.pct) >= num(res.pass_pct) ? 'jade' : ''}"><i style="width:${num(d.pct)}%"></i></div></div>`).join('')}</section>` : ''}
       ${misses.length ? `<section class="panel" style="text-align:left"><h2>What you missed</h2><ul class="list">${misses.map((m) => `<li><b>${esc(m.prompt)}</b>
-        <div class="small"><span style="color:#ff9a8a">${m.given ? esc(m.given) : 'No answer'}</span> <span class="dim">should be</span> <span style="color:var(--jade)">${esc(m.expected)}</span></div>
+        <div class="small"><span style="color:#ff9a8a">${m.given ? esc(m.given) : 'No answer'}</span> <span class="dim">should be</span> <span style="color:var(--jade)" lang="${esc(res.lang || '')}">${esc(m.expected_k || m.expected)}</span>${m.expected_k ? ` <span class="yomi inline" lang="ja">${esc(m.expected)}</span>` : ''}</div>
         ${m.explain.whys && m.explain.whys[m.given] ? `<div class="small">Your choice: ${esc(m.explain.whys[m.given])}</div>` : ''}
         ${m.explain.why ? `<div class="dim small">${esc(m.explain.why)}</div>` : ''}</li>`).join('')}</ul></section>` : ''}
       <div class="row" style="justify-content:center;margin-top:16px"><a class="btn" href="/trials" data-link>Back to trials</a><a class="btn primary" href="/" data-link>${homeLabel()}</a></div></div>`;
@@ -1400,7 +1401,7 @@ async function renderProgress() {
     el.innerHTML = `<h2>Mistakes to put right <span class="tag red">${num(m.count)}</span></h2>
       <p class="dim small">Everything you answered wrong in a session or a trial stays here until you get it right. The number is how many times it still has to be answered correctly.</p>
       <ul class="list">${m.items.slice(0, 20).map((x) => `<li><b>${esc(x.prompt)}</b> <span class="tag red">×${num(x.n)}</span> <span class="dim small">${esc(x.course)}</span>
-        <div class="small"><span style="color:#ff9a8a">${x.given ? esc(x.given) : 'No answer'}</span> <span class="dim">should be</span> <span style="color:var(--jade)">${esc(x.expected)}</span></div></li>`).join('')}</ul>
+        <div class="small"><span style="color:#ff9a8a">${x.given ? esc(x.given) : 'No answer'}</span> <span class="dim">should be</span> <span style="color:var(--jade)">${esc(x.expected_k || x.expected)}</span>${x.expected_k ? ` <span class="yomi inline" lang="ja">${esc(x.expected)}</span>` : ''}</div></li>`).join('')}</ul>
       <a class="btn primary" href="/study?kind=mistakes" data-link style="margin-top:10px">Work through them</a>`;
   });
   $('#set-new').onchange = (e) => save({ new_per_day: +e.target.value });

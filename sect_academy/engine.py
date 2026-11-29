@@ -1060,6 +1060,8 @@ def build_exercise(it: dict, mode: str, pack: dict, seed: int = 0, met: set[str]
                         row["bank_rom"] = roms
             else:
                 row["l2"] = ln["l2"]
+                if ln.get("l2_k"):
+                    row["l2_k"] = ln["l2_k"]     # shown as the main line, the kana under it (as on an item)
                 if ln.get("rom"):
                     row["rom"] = ln["rom"]
             lines.append(row)
@@ -1071,7 +1073,9 @@ def build_exercise(it: dict, mode: str, pack: dict, seed: int = 0, met: set[str]
         title = str(it["title"]) + ("" if str(it["title"])[-1:] in ".?!…" else ".")       # "Where are you?" needs no full stop
         ex.update(prompt=it["lines"][i]["l1"],
                   ask=f"Say it in {pack.get('language', 'the language')}" + _script_hint(pack, it["lines"][i]["l2"]),
-                  sub=(f"{title} They said: “{prev['l2']}”" if prev else f"{title} You speak first."))
+                  sub=(f"{title} They said: “{prev.get('l2_k') or prev['l2']}”" if prev else f"{title} You speak first."))
+        if prev and prev.get("l2_k"):
+            ex["sub_kana"] = prev["l2"]          # the reading of the kanji line just quoted
     elif mode in PIC_MODES:
         _pic_exercise(ex, it, mode, pack, rng)
     elif mode == "order":
@@ -1115,7 +1119,20 @@ def check_line(it: dict, index: int, answer: str) -> dict:
     if it["type"] != "dialogue" or index not in my_lines(it):
         return {"correct": False, "flag": None, "expected": "", "error": "not one of your lines"}
     ln = it["lines"][index]
-    return check_typed(answer if isinstance(answer, str) else "", [ln["l2"], *ln.get("alt", []), *([ln["rom"]] if ln.get("rom") else [])])
+    # Japanese: the line written with kanji (l2_k) is as good an answer as the kana, as on an item
+    res = check_typed(answer if isinstance(answer, str) else "",
+                      [ln["l2"], *([ln["l2_k"]] if ln.get("l2_k") else []), *ln.get("alt", []), *([ln["rom"]] if ln.get("rom") else [])])
+    if ln.get("l2_k") and res["expected"] == ln["l2"]:
+        res["expected_k"] = ln["l2_k"]           # shown as the main line, ``expected`` (kana) under it
+    return res
+
+
+def line_view(ln: dict) -> dict:
+    """One dialogue line as the page shows it: kana, its kanji spelling if it has one, romanisation, meaning."""
+    out = {"l2": ln["l2"], "l1": ln["l1"], "rom": ln.get("rom", "")}
+    if ln.get("l2_k"):
+        out["l2_k"] = ln["l2_k"]
+    return out
 
 
 def truth_list(it: dict) -> list[str]:
@@ -1155,7 +1172,7 @@ def check(it: dict, mode: str, answer) -> dict:
         ok = right == len(mine) or right / len(mine) >= 0.6
         return {"correct": ok, "flag": None if right == len(mine) and not flagged else ("slips" if ok else None),
                 "expected": " / ".join(truth_list(it)), "expected_list": truth_list(it),
-                "lines": [{"correct": r["correct"], "expected": r["expected"]} for r in results]}
+                "lines": [{k: r[k] for k in ("correct", "expected", "expected_k") if k in r} for r in results]}
     if mode in LIST_MODES:
         # Choices come from the server, so they are compared exactly: "a::b" is not "a:b".
         given = [str(a).strip() for a in answer] if isinstance(answer, (list, tuple)) else []
@@ -1182,7 +1199,7 @@ def _explain(it: dict) -> dict:
             # per-choice reasons, keyed by the choice text (the choices are shuffled when asked)
             out["whys"] = {str(c): str(w) for c, w in zip(it["choices"], it["whys"])}
     elif it["type"] == "dialogue":
-        out["dialogue"] = [{"who": ln["who"], "l2": ln["l2"], "l1": ln["l1"], "rom": ln.get("rom", ""), "mine": ln["who"] == it["you"]} for ln in it["lines"]]
+        out["dialogue"] = [{"who": ln["who"], **line_view(ln), "mine": ln["who"] == it["you"]} for ln in it["lines"]]
     elif it["type"] == "concept":
         out["why"] = f"{it['term']} — {it['def']}"
     else:
@@ -1415,6 +1432,13 @@ def mistakes(course: str | None = None, limit: int = 40) -> dict:
                                    or it.get("title") or it.get("text", ""),
                          "expected": (it["rom"] if it["type"] == "glyph" else "") or _explain(it).get("answer")
                                      or (it.get("l2") or it.get("def") or it.get("answer") or "")})
+            if it["type"] == "dialogue":             # a conversation: your lines, with kanji where the pack gives them
+                mine = [it["lines"][i] for i in my_lines(it)]
+                rows[-1]["expected"] = " / ".join(ln["l2"] for ln in mine)
+                if any(ln.get("l2_k") for ln in mine):
+                    rows[-1]["expected_k"] = " / ".join(ln.get("l2_k") or ln["l2"] for ln in mine)
+            elif it.get("l2_k") and rows[-1]["expected"] == it["l2"]:
+                rows[-1]["expected_k"] = it["l2_k"]
         rows.sort(key=lambda r: (-r["n"], -r["ts"]))
         return {"ok": True, "count": len(rows), "items": rows[:limit]}
 
@@ -1636,6 +1660,8 @@ def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: boo
                "explain": _explain(it), "rewards": {}, "events": []}
         if "expected_list" in res:
             out["expected_list"] = res["expected_list"]
+        if mode.startswith("line:") and it["type"] == "dialogue":
+            out["line"] = line_view(it["lines"][int(mode.split(":", 1)[1])])     # the one line asked, to show as the pair
         if not retry:
             if res["correct"]:
                 _unmiss(st, item_id)
@@ -1922,7 +1948,10 @@ def submit_trial(trial_id: str, answers: list, now: float | None = None) -> dict
             by_dom[dom][0] += ok
             by_dom[dom][1] += 1
             review.append({"n": i, "correct": ok, "given": shown, "expected": res["expected"],
-                           "prompt": it.get("q") or it.get("l1") or it.get("text", ""), "explain": _explain(it)})
+                           **({"expected_k": res["expected_k"]} if res.get("expected_k") else {}),
+                           "prompt": it.get("q") or it.get("l1") or it.get("text", "")
+                                     or (it["lines"][int(mode.split(":", 1)[1])]["l1"] if mode.startswith("line:") else ""),
+                           "explain": _explain(it)})
             # A wrong answer on something you have studied sends it back to the review
             # queue. Unanswered questions and items you have not met yet change nothing:
             # a trial must never mark material as learned or punish a timeout.
@@ -2075,7 +2104,7 @@ def placement_answer(placement_id: str, answers: list, now: float | None = None,
             right += ok
             if ok:
                 proven.add(iid)
-            feedback.append({"correct": ok, "expected": res["expected"]})
+            feedback.append({"correct": ok, "expected": res["expected"], **({"expected_k": res["expected_k"]} if res.get("expected_k") else {})})
         n = len(pl.get("block", []))
         pl["asked"] += n
         pl["stage_asked"] += n
