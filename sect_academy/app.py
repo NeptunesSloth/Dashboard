@@ -172,15 +172,26 @@ def icon():
     return _file("icon.svg", "image/svg+xml")
 
 
-# The pictures of the picture lessons (pic_<id>.webp). Nothing else is painted.
-ART = {f.name for f in (STATIC / "art").glob("pic_*.webp")}
+# The pictures of the picture lessons (pic_<id>.webp), and the two Home pictures if the owner has painted them
+# (home_day.webp, home_night.webp: optional; without them Home draws its own, see docs/ART_PIPELINE.md).
+ART_DIR = STATIC / "art"
+ART = {f.name for f in ART_DIR.glob("pic_*.webp")}
+HOME_ART = {"day": "home_day.webp", "night": "home_night.webp"}
+
+
+def home_art() -> list[str]:
+    """Which Home pictures are painted ("day", "night"). Looked up each time, so dropping a file in is the whole step."""
+    return [look for look, name in HOME_ART.items() if (ART_DIR / name).is_file()]
 
 
 @app.get("/art/{name}")
 def art(name: str):
+    if name in HOME_ART.values() and (ART_DIR / name).is_file():
+        # two fixed names; revalidated each time, so a repainted picture is seen at once
+        return FileResponse(ART_DIR / name, media_type="image/webp", headers={"Cache-Control": "no-cache"})
     if name not in ART:                       # a fixed list: nothing outside static/art can be reached
         raise HTTPException(404, "no such picture")
-    return FileResponse(STATIC / "art" / name, media_type="image/webp", headers={"Cache-Control": "public, max-age=604800"})
+    return FileResponse(ART_DIR / name, media_type="image/webp", headers={"Cache-Control": "public, max-age=604800"})
 
 
 @app.get("/healthz")
@@ -289,7 +300,9 @@ def overview(tz: int | None = Query(default=None), voices: str | None = Query(de
     """``voices``: the languages with a local voice on this device, comma-separated ("" = none; absent = not known yet)."""
     if tz is not None and -840 <= tz <= 840 and state.get()["settings"].get("tz_offset_min") != tz:
         engine.set_settings({"tz_offset_min": tz})
-    return engine.overview(voices=None if voices is None else _voices(voices.split(",")))
+    ov = engine.overview(voices=None if voices is None else _voices(voices.split(",")))
+    ov["home_art"] = home_art()               # the Home pictures that are painted; the page draws the others itself
+    return ov
 
 
 @app.post("/api/setup", dependencies=API)

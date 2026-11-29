@@ -368,13 +368,27 @@ function todayPanel(date) {
 }
 
 // The picture on Home: a still life by day (inside the block), Neptune by night (behind the page, running off its corner).
+// Each is drawn by art.js unless the owner has painted it (static/art/home_day.webp, home_night.webp; the overview's
+// home_art names the ones that are there). A painted still life carries no course mark: its top card stays blank.
+const HOME_PIC = { day: '/art/home_day.webp', night: '/art/home_night.webp' };
 let homeMark = ['', ''];
 function homeArt() {
   const home = view.querySelector('.home'); if (!home) return;
-  const night = lookNow() === 'night';
+  const look = lookNow(); const night = look === 'night';
   const slot = home.querySelector('.hero-art'); const sky = home.querySelector('.sky');
-  if (slot) slot.innerHTML = night ? '' : stillLife(homeMark[0], homeMark[1]);
-  if (sky) { sky.textContent = ''; if (night) sky.appendChild(neptune()); }
+  const drawn = () => {
+    if (slot) slot.innerHTML = night ? '' : stillLife(homeMark[0], homeMark[1]);
+    if (sky) { sky.textContent = ''; if (night) sky.appendChild(neptune()); }
+  };
+  if (!OV || !Array.isArray(OV.home_art) || !OV.home_art.includes(look)) { drawn(); return; }
+  const img = new Image();
+  img.className = night ? 'neptune' : 'still'; img.alt = ''; img.decoding = 'async'; img.draggable = false;
+  img.onload = () => img.classList.add('on');
+  img.onerror = () => { if (img.isConnected) drawn(); };          // the file went away: the drawn one takes its place
+  img.src = HOME_PIC[look];
+  if (slot) slot.textContent = '';
+  if (sky) sky.textContent = '';
+  const into = night ? sky : slot; if (into) into.appendChild(img);
 }
 document.addEventListener('lookchange', homeArt);
 
@@ -1041,14 +1055,45 @@ function tidy() {
     const n = wide(p.textContent.trim());
     p.dataset.len = p.classList.contains('long') || p.classList.contains('big') ? 'x' : n <= 16 ? 's' : n <= 44 ? 'm' : 'l';
   });
+  view.querySelectorAll('.ex:not([data-air])').forEach(settle);
   const v = view.querySelector('.foot > .verdict:not([data-seen])');
   if (v) { v.dataset.seen = '1'; clearOfSheet(v.parentElement); }
+}
+// A question that does not fill the window is set down from the bar by a share of the room it leaves, so it sits
+// composed on the page instead of under the bar with a void below. Measured once, when the question is drawn (the
+// verdict sheet coming up moves nothing), and never so far that the sheet would have to cover what was answered:
+// where a verdict will come (a foot with an id: s-foot, d-foot, g-foot) the room of a sheet is kept under it.
+const SHEET_ROOM = 330;
+function settle(ex) {
+  ex.dataset.air = '1';
+  if (!document.body.classList.contains('in-session') || window.innerWidth < 700 || ex.querySelector('.chat:not(.full)')) return;
+  const kids = [...ex.children].filter((k) => k.getClientRects().length);
+  if (!kids.length) return;
+  const room = window.innerHeight - (Math.max(...kids.map((k) => k.getBoundingClientRect().bottom)) + window.scrollY);
+  const keep = ex.querySelector('.foot[id]') ? SHEET_ROOM : 48;
+  const air = Math.round(Math.min(room * 0.42, room - keep, 170));
+  if (air > 0) ex.style.setProperty('--air', `${air}px`);
 }
 new MutationObserver(tidy).observe(view, { childList: true, subtree: true });
 
 let keyHandler = null;
 document.addEventListener('keydown', (e) => { if (keyHandler && !e.metaKey && !e.ctrlKey && !e.altKey) keyHandler(e); });
 window.addEventListener('beforeunload', (e) => { if (leaveGuard && document.body.classList.contains('in-session')) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------------- ledgers (Library, Tests): a line each, "Details" opens a line in place ---------------- */
+// What the learner opened or closed is kept while the page lives, so a redraw (a switch flipped) leaves it as it was.
+const rowsOpen = new Map();
+const rowOpen = (key, dflt = false) => (rowsOpen.has(key) ? rowsOpen.get(key) : dflt);
+const rowId = (key) => `rw-${String(key).replace(/[^a-zA-Z0-9_-]/g, '_')}`;
+const rowToggle = (key, label, dflt = false) => `<button type="button" class="rw-more" data-row="${esc(key)}" aria-expanded="${rowOpen(key, dflt)}" aria-controls="${rowId(key)}" aria-label="Details: ${esc(label)}" title="Details"></button>`;
+const rowBody = (key, html, dflt = false) => `<div class="rw-body" id="${rowId(key)}" ${rowOpen(key, dflt) ? '' : 'hidden'}>${html}</div>`;
+function bindRows() {
+  view.querySelectorAll('.rw-more[data-row]').forEach((b) => { b.onclick = () => {
+    const body = document.getElementById(rowId(b.dataset.row)); if (!body) return;
+    const open = body.hidden;
+    body.hidden = !open; b.setAttribute('aria-expanded', String(open)); rowsOpen.set(b.dataset.row, open);
+  }; });
+}
 
 /* ================= library ================= */
 function renderLibrary(params) {
@@ -1059,6 +1104,9 @@ function renderLibrary(params) {
   const tracks = OV.tracks || [];
   const myTracks = tracks.filter((t) => t.enrolled), restTracks = tracks.filter((t) => !t.enrolled);
   const few = myTracks.length + mine.length <= 2;
+  // Up to three courses: each is a card, as before. More than that: one ledger, a line per course (its ring, how far it
+  // is, today's work), and "Details" opens a line in place. What is not being studied is always a tighter ledger.
+  const stack = myTracks.length + mine.length <= 3;
   const byId = (id) => OV.courses.find((c) => c.id === id);
   // A course's units as a path. ``later``: a level not reached yet, so its units show as locked.
   const units = (c, enrolled, open, label, later = false) => {
@@ -1076,18 +1124,24 @@ function renderLibrary(params) {
     }).join('')}${(c.soon || []).map((u) => `<div class="step locked soon"><span class="node">${ICON.lock}</span>
         <span><b>${esc(u.title)}</b><span class="dim small">Picture coming soon: this lesson opens once its picture is ready.</span></span></div>`).join('')}</div></details>`;
   };
+  const crest = (o, name) => ring(o.seen, o.mastered, o.total, { glyph: markOf(o.lang, name), lang: o.lang, label: false });
+  const study = (id, n, name = '') => `<a class="btn primary" href="/study?course=${encodeURIComponent(id)}" data-link>Study${name ? ` ${esc(name)}` : ''} <span class="num">${num(n)}</span></a>`;
+  // what else can be done with a course being studied: more today, the placement test, stopping
+  const manage = (o, placed) => `${o.seen < o.total ? `<button class="btn" data-more="${esc(o.id)}">Learn 5 more today</button>` : ''}
+        ${o.seen < o.total ? `<button class="btn" data-place="${esc(o.id)}">${placed ? 'Retake the placement test' : 'Placement test'}</button>` : ''}
+        <button class="btn quiet" data-drop="${esc(o.id)}">Stop studying</button>`;
+  // a certificate's name in two parts: "A+ Core 2" and "220-1202"
+  const named = (c) => { const m = /^(.*?)\s*\(([^)]+)\)$/.exec(shortName(c)); return m ? [m[1], m[2]] : [shortName(c), '']; };
   const card = (c) => {
     return `<section class="panel course">
-    <header><span class="crest">${ring(c.seen, c.mastered, c.total, { glyph: markOf(c.lang, shortName(c)), lang: c.lang, label: false })}</span>
+    <header><span class="crest">${crest(c, shortName(c))}</span>
       <div class="grow"><h2>${esc(c.title)}</h2><p class="dim small">${esc(c.blurb)}</p></div>
-      ${c.enrolled ? '<span class="tag on">Studying</span>' : !c.units.length && (c.soon || []).length ? '<span class="tag">Pictures coming soon</span>' : `<button class="btn primary" data-enroll="${esc(c.id)}">Start this course</button>`}</header>
-    ${c.enrolled ? `<p class="small dim meta">${num(c.seen)} of ${num(c.total)} learned · ${num(c.mastered)} mastered · memory ${num(c.strength)}%</p>
+      <span class="tag on">Studying</span></header>
+    <p class="small dim meta">${num(c.seen)} of ${num(c.total)} learned · ${num(c.mastered)} mastered · memory ${num(c.strength)}%</p>
       <div class="bar"><i style="width:${Math.round(100 * c.seen / Math.max(c.total, 1))}%"></i></div>
-      <div class="row acts"><a class="btn primary" href="/study?course=${encodeURIComponent(c.id)}" data-link>Study <span class="num">${num(c.due + c.new_left)}</span></a>
-        ${c.seen < c.total ? `<button class="btn" data-more="${esc(c.id)}">Learn 5 more today</button>` : ''}
-        ${c.seen < c.total ? `<button class="btn" data-place="${esc(c.id)}">${(OV.placements || {})[c.id] ? 'Retake the placement test' : 'Placement test'}</button>` : ''}
-        <button class="btn quiet" data-drop="${esc(c.id)}">Stop studying</button></div>` : ''}
-    ${units(c, c.enrolled, c.enrolled && few, '')}
+      <div class="row acts">${study(c.id, c.due + c.new_left)}
+        ${manage(c, (OV.placements || {})[c.id])}</div>
+    ${units(c, true, few, '')}
   </section>`;
   };
   // The Listening add-on: what it needs (a voice on this device) and what it is waiting for (words you know).
@@ -1100,8 +1154,8 @@ function renderLibrary(params) {
         <p class="small">Until then: <a href="/study?kind=read&course=${encodeURIComponent(c.id)}" data-link>read the next conversation</a> and answer the same questions. Read, it is not counted as listening.</p></div>` : ''}${wait}
       ${!novoice && !wait ? `<div class="addon"><span class="grow small dim">Up to ${num(g.per_day)} new conversations a day, each about five minutes: listen, answer, then read. Replays are free.</span></div>` : ''}`;
   };
-  // One card per language: its levels as one strip, its add-ons below, each level's units to browse.
-  const trackCard = (t) => {
+  // A language's parts, shared by its card and its ledger line: the levels as one strip, the add-ons, each level's units.
+  const trackParts = (t) => {
     const stages = t.stages.map((x) => byId(x.id)).filter(Boolean);
     const curIdx = t.stages.findIndex((x) => x.current);
     const strip = `<ol class="stages" aria-label="Levels">${t.stages.map((x) => {
@@ -1111,17 +1165,8 @@ function renderLibrary(params) {
     }).join('')}</ol>`;
     const cur = curIdx >= 0 ? t.stages[curIdx] : null;
     const addons = t.addons.map((a) => byId(a.id)).filter(Boolean);
-    return `<section class="panel course langcourse">
-    <header><span class="crest">${ring(t.seen, t.mastered, t.total, { glyph: markOf(t.lang, t.language), lang: t.lang, label: false })}</span>
-      <div class="grow"><h2>${esc(t.language)}</h2><p class="dim small">One course, ${esc(t.span)}: ${num(t.total).toLocaleString('en')} items in ${num(t.units)} units. Each level opens as you finish introducing the one before.</p></div>
-      ${t.enrolled ? `<span class="tag on">Studying · ${esc(t.level)}</span>` : `<button class="btn primary" data-enroll="${esc(t.id)}">Start ${esc(t.language)}</button>`}</header>
-    ${strip}
-    ${t.enrolled ? `<p class="small dim meta">${cur ? `Now: <b>${esc(cur.title.split(' — ').pop())}</b> · ` : ''}${num(t.seen)} of ${num(t.total)} learned · ${num(t.mastered)} mastered · memory ${num(t.strength)}%</p>
-      <div class="row acts"><a class="btn primary" href="/study?course=${encodeURIComponent(t.id)}" data-link>Study ${esc(t.language)} <span class="num">${num(t.due + t.new_left)}</span></a>
-        ${t.seen < t.total ? `<button class="btn" data-more="${esc(t.id)}">Learn 5 more today</button>` : ''}
-        ${t.seen < t.total ? `<button class="btn" data-place="${esc(t.id)}">${t.placement ? 'Retake the placement test' : 'Placement test'}</button>` : ''}
-        <button class="btn quiet" data-drop="${esc(t.id)}">Stop studying</button></div>` : ''}
-    ${addons.length ? `<div class="addons"><h3>Add-ons</h3>${addons.map((c) => `<div class="addon"><span class="grow"><b>${esc(addonName(c))}</b>
+    const about = `One course, ${esc(t.span)}: ${num(t.total).toLocaleString('en')} items in ${num(t.units)} units. Each level opens as you finish introducing the one before.`;
+    const extras = `${addons.length ? `<div class="addons"><h3>Add-ons</h3>${addons.map((c) => `<div class="addon"><span class="grow"><b>${esc(addonName(c))}</b>
         <span class="dim small">${c.units.length ? `${esc(ADDON_NOTE[c.addon] || '')} · ${num(c.total)} ${c.addon === 'listen' ? 'conversations' : 'items'}${c.enrolled ? ` · ${num(c.seen)} ${c.addon === 'listen' ? 'heard' : 'learned'}` : ''}` : 'Pictures coming soon'}</span></span>
         ${c.enrolled && c.due + c.new_left > 0 ? `<a class="btn" href="/study?course=${encodeURIComponent(c.id)}" data-link>Study <span class="num">${num(c.due + c.new_left)}</span></a>` : ''}
         <button type="button" class="toggle" role="switch" aria-checked="${c.enrolled}" data-addon="${esc(c.id)}" ${c.units.length || c.enrolled ? '' : 'disabled'} aria-label="${esc(addonName(c))}: ${c.enrolled ? 'on' : 'off'}"><i></i><span>${c.enrolled ? 'On' : 'Off'}</span></button></div>
@@ -1130,11 +1175,65 @@ function renderLibrary(params) {
           ${c.addon !== 'listen' || (c.listen && c.listen.held_ready) ? `<button type="button" class="btn" data-talk-open="${esc(c.hold.unit)}" data-course="${esc(c.id)}">Start anyway</button>` : ''}</div>` : ''}
         ${c.addon === 'listen' && c.enrolled ? listenNote(c) : ''}
         ${c.enrolled ? units(c, true, false, `${esc(addonName(c))}: `) : ''}`).join('')}</div>` : ''}
-    ${stages.map((c, i) => units(c, t.enrolled, t.enrolled && few && c.current_stage, `<b>${esc(c.level)}</b> ${esc(c.title.split(' — ').pop().replace(/^[A-C][12]\s*/, ''))}: `, curIdx >= 0 && i > curIdx)).join('')}
+    ${stages.map((c, i) => units(c, t.enrolled, t.enrolled && stack && few && c.current_stage, `<b>${esc(c.level)}</b> ${esc(c.title.split(' — ').pop().replace(/^[A-C][12]\s*/, ''))}: `, curIdx >= 0 && i > curIdx)).join('')}`;
+    return { strip, cur, about, extras };
+  };
+  // One card per language: its levels as one strip, its add-ons below, each level's units to browse.
+  const trackCard = (t) => {
+    const x = trackParts(t);
+    return `<section class="panel course langcourse">
+    <header><span class="crest">${crest(t, t.language)}</span>
+      <div class="grow"><h2>${esc(t.language)}</h2><p class="dim small">${x.about}</p></div>
+      <span class="tag on">Studying · ${esc(t.level)}</span></header>
+    ${x.strip}
+    <p class="small dim meta">${x.cur ? `Now: <b>${esc(x.cur.title.split(' — ').pop())}</b> · ` : ''}${num(t.seen)} of ${num(t.total)} learned · ${num(t.mastered)} mastered · memory ${num(t.strength)}%</p>
+      <div class="row acts">${study(t.id, t.due + t.new_left, t.language)}
+        ${manage(t, t.placement)}</div>
+    ${x.extras}
   </section>`;
   };
-  view.innerHTML = `<h1>Library</h1>${myTracks.length + mine.length ? '<h2 class="sec">Your courses</h2>' : ''}${myTracks.map(trackCard).join('')}${mine.map(card).join('')}
-    ${restTracks.length + rest.length ? `<h2 class="sec">More courses</h2>${restTracks.map(trackCard).join('')}${rest.map(card).join('')}` : ''}`;
+  // A ledger line. ``key`` names it (so it stays open across a redraw); ``body`` is what "Details" opens in place.
+  const line = (key, label, { ringHtml, name, tag = '', sub = '', stat = '', acts = '', body = '' }) => `<div class="rw course">
+    <div class="rw-line"><span class="rw-ring">${ringHtml}</span>
+      <div class="rw-name"><h3>${esc(name)}${tag ? ` <small>${esc(tag)}</small>` : ''}</h3>${sub ? `<p class="dim small">${sub}</p>` : ''}</div>
+      <div class="rw-stat">${stat}</div>
+      <div class="rw-acts">${acts}${rowToggle(key, label)}</div></div>
+    ${rowBody(key, body)}</div>`;
+  const far = (o) => `<span class="num"><b>${num(o.seen)}</b> of ${num(o.total)} learned</span><span class="bar thin"><i style="width:${Math.round(100 * num(o.seen) / Math.max(num(o.total), 1))}%"></i></span>`;
+  const today = (id, n) => `<a class="btn rw-go" href="/study?course=${encodeURIComponent(id)}" data-link>Study <span class="num">${num(n)}</span></a>`;
+  // a course being studied, as a line of the ledger
+  const trackLine = (t) => {
+    const x = trackParts(t);
+    return line(`lib-${t.id}`, t.language, { ringHtml: crest(t, t.language), name: t.language, tag: t.level,
+      sub: `${x.cur ? `${esc(x.cur.title.split(' — ').pop())} · ` : ''}${num(t.mastered)} mastered · memory ${num(t.strength)}%`,
+      stat: far(t), acts: today(t.id, t.due + t.new_left),
+      body: `<p class="dim small">${x.about}</p>${x.strip}<div class="row acts">${manage(t, t.placement)}</div>${x.extras}` });
+  };
+  const courseLine = (c) => {
+    const [name, tag] = named(c);
+    return line(`lib-${c.id}`, name, { ringHtml: crest(c, shortName(c)), name, tag, sub: `${num(c.mastered)} mastered · memory ${num(c.strength)}%`,
+      stat: far(c), acts: today(c.id, c.due + c.new_left),
+      body: `<p class="dim small">${esc(c.blurb)}</p><div class="row acts">${manage(c, (OV.placements || {})[c.id])}</div>${units(c, true, false, '')}` });
+  };
+  // a course not being studied: its name, its size, Start; "Details" shows what is in it (levels, add-ons, units)
+  const size = (items, n) => `<span class="num">${num(items).toLocaleString('en')} items</span><span class="dim small num">${num(n)} units</span>`;
+  const restTrack = (t) => {
+    const x = trackParts(t);
+    return line(`lib-${t.id}`, t.language, { ringHtml: crest(t, t.language), name: t.language, tag: t.span, sub: `<span class="rw-clip">${esc((byId((t.stages[0] || {}).id) || {}).blurb || '')}</span>`,
+      stat: size(t.total, t.units), acts: `<button class="btn" data-enroll="${esc(t.id)}" aria-label="Start ${esc(t.language)}">Start</button>`,
+      body: `<p class="dim small">${x.about}</p>${x.strip}${x.extras}` });
+  };
+  const restCourse = (c) => {
+    const [name, tag] = named(c); const soon = !c.units.length && (c.soon || []).length;
+    return line(`lib-${c.id}`, name, { ringHtml: crest(c, shortName(c)), name, tag, sub: `<span class="rw-clip">${esc(c.blurb)}</span>`,
+      stat: size(c.total, c.units.length + (c.soon || []).length), acts: soon ? '<span class="tag">Pictures coming soon</span>' : `<button class="btn" data-enroll="${esc(c.id)}" aria-label="Start ${esc(name)}">Start</button>`,
+      body: `<p class="dim small">${esc(c.title)}. ${esc(c.blurb)}</p>${units(c, false, false, '')}` });
+  };
+  const yours = myTracks.length + mine.length;
+  view.innerHTML = `<h1>Library</h1>${yours ? '<h2 class="sec">Your courses</h2>' : ''}
+    ${stack ? `${myTracks.map(trackCard).join('')}${mine.map(card).join('')}` : `<div class="panel rows">${myTracks.map(trackLine).join('')}${mine.map(courseLine).join('')}</div>`}
+    ${restTracks.length + rest.length ? `<h2 class="sec">More courses</h2><div class="panel rows tight">${restTracks.map(restTrack).join('')}${rest.map(restCourse).join('')}</div>` : ''}`;
+  bindRows();
   view.querySelectorAll('[data-unit]').forEach((b) => { b.onclick = () => go(`/library?course=${encodeURIComponent(b.dataset.course)}&unit=${encodeURIComponent(b.dataset.unit)}`); });
   view.querySelectorAll('[data-enroll]').forEach((b) => { b.onclick = async () => { const r = await api('/api/enroll', { course: b.dataset.enroll, on: true }); if (r.ok === false) { toast(r.error); return; } await refresh(); offerPlacement([b.dataset.enroll]); }; });
   view.querySelectorAll('[data-place]').forEach((b) => { b.onclick = () => runPlacement(b.dataset.place, () => go('/library', false)); });
@@ -1180,18 +1279,41 @@ async function renderTests() {
   const mine = OV.courses.filter((c) => c.enrolled && (!isStage(c) || c.seen > 0 || c.current_stage));
   view.innerHTML = '<p class="loading">Loading…</p>';
   const infos = await Promise.all(mine.map((c) => api(`/api/trial?course=${encodeURIComponent(c.id)}`)));
-  view.innerHTML = `<h1>Tests</h1><p class="dim lede">A test is timed, with no hints and no feedback until the end. The pass mark here is set above the real exam's, and the questions are harder, so that passing here means something. Anything you get wrong that you have studied goes back into your review queue.</p>
-    ${infos.map((t, i) => (t.ok === false ? '' : `<section class="panel"><div class="row"><div class="grow"><h2>${esc(t.name)}</h2>
-        <p class="dim small">${num(t.questions)} questions, ${num(t.minutes)} minutes, ${num(t.pass_pct)}% to pass${t.best != null ? `. Your best: ${num(t.best)}%` : ''}</p></div>
-        <button class="btn primary" data-trial="${esc(mine[i].id)}" ${t.ready ? '' : 'disabled'}>Quick test</button>
-        ${t.full ? `<button class="btn" data-full="${esc(mine[i].id)}">Full mock: ${num(t.full.questions)} questions, ${num(t.full.minutes)} min</button>` : ''}</div>
-        ${t.need ? `<p class="dim small note-line">${esc(t.need)}</p>` : ''}
-        ${mine[i].exam ? `<p class="dim small note-line">Modelled on ${esc(mine[i].exam.name)} ${esc(mine[i].exam.code)}: questions are drawn across the official domains by their exam weights, including choose-two and put-in-order questions.</p>` : ''}
-        ${t.readiness ? `<div class="ready ${t.readiness.ready ? 'yes' : ''}"><b>${t.readiness.ready ? 'You are ready to book the real exam.' : 'Ready for the real exam when all four are ticked:'}</b>
-          <ul class="list">${t.readiness.checks.map((c) => `<li class="quest ${c.ok ? 'done' : ''}"><span class="mark">${c.ok ? ICON.check : ''}</span><span class="grow">${esc(c.label)}</span><span class="dim small">${esc(c.detail)}</span></li>`).join('')}</ul></div>` : ''}
+  // One ledger line per test: its course's ring, what it asks, where you stand, and its buttons. What else there is to
+  // say (the readiness list, where the marks went, past results) opens in place under "Details". Mock exams come
+  // first, then the checkpoints of the languages; with one or two exams their details start open.
+  const rows = infos.map((t, i) => ({ t, c: mine[i] })).filter((r) => r.t.ok !== false);
+  const exams = rows.filter((r) => r.c.kind !== 'language'), checks = rows.filter((r) => r.c.kind === 'language');
+  const openExams = exams.length <= 2;
+  const testLine = ({ t, c }, _i, group) => {
+    const key = `test-${c.id}`; const dflt = c.kind !== 'language' && openExams;
+    const rd = t.readiness; const ticked = rd ? rd.checks.filter((x) => x.ok).length : 0;
+    const last = t.history.length ? t.history[t.history.length - 1] : null;
+    const detail = `${t.full ? `<p class="dim small note-line">Full mock: ${num(t.full.questions)} questions, ${num(t.full.minutes)} min.</p>` : ''}${c.exam ? `<p class="dim small note-line">Modelled on ${esc(c.exam.name)} ${esc(c.exam.code)}: questions are drawn across the official domains by their exam weights, including choose-two and put-in-order questions.</p>` : ''}
+        ${rd ? `<div class="ready ${rd.ready ? 'yes' : ''}"><b>${rd.ready ? 'You are ready to book the real exam.' : 'Ready for the real exam when all four are ticked:'}</b>
+          <ul class="list">${rd.checks.map((x) => `<li class="quest ${x.ok ? 'done' : ''}"><span class="mark">${x.ok ? ICON.check : ''}</span><span class="grow">${esc(x.label)}</span><span class="dim small">${esc(x.detail)}</span></li>`).join('')}</ul></div>` : ''}
         ${t.weak && t.weak.length ? `<p class="small note-line"><b>Where the marks are going</b> (last three tests): ${t.weak.map((w) => `${esc(w.title)} <span class="tag ${num(w.pct) >= num(t.pass_pct) ? 'good' : 'bad'}">${num(w.pct)}%</span>`).join(' · ')}</p>` : ''}
-        ${t.history.length ? `<ul class="list small history">${t.history.slice().reverse().slice(0, 5).map((h) => `<li><span class="tag ${h.passed ? 'good' : 'bad'}">${h.passed ? 'Passed' : 'Failed'}</span> ${num(h.pct)}% (${num(h.right)}/${num(h.total)})${h.full ? ' full mock' : ''} <span class="dim">${ago(num(h.ts))} ago</span></li>`).join('')}</ul>` : ''}
-      </section>`)).join('') || '<div class="panel dim">Start a course to unlock its test.</div>'}`;
+        ${t.history.length ? `<ul class="list small history">${t.history.slice().reverse().slice(0, 5).map((h) => `<li><span class="tag ${h.passed ? 'good' : 'bad'}">${h.passed ? 'Passed' : 'Failed'}</span> ${num(h.pct)}% (${num(h.right)}/${num(h.total)})${h.full ? ' full mock' : ''} <span class="dim">${ago(num(h.ts))} ago</span></li>`).join('')}</ul>` : ''}`;
+    const more = (r) => !!(r.c.exam || r.t.readiness || (r.t.weak && r.t.weak.length) || r.t.history.length);
+    const has = more({ t, c });
+    return `<div class="rw test">
+      <div class="rw-line"><span class="rw-ring">${ring(c.seen, c.mastered, c.total, { glyph: markOf(c.lang, shortName(c)), lang: c.lang, label: false })}</span>
+        <div class="rw-name"><h3>${esc(t.name)}</h3>
+          <p class="dim small">${num(t.questions)} questions, ${num(t.minutes)} minutes, ${num(t.pass_pct)}% to pass</p>
+          ${t.need ? `<p class="dim small">${esc(t.need)}</p>` : ''}
+          ${rd || last || t.best != null ? `<p class="small rw-ready">${!rd ? '' : rd.ready ? '<span class="tag good">Ready for the real exam</span>' : `<span class="rw-pips"><span class="pips" aria-hidden="true">${rd.checks.map((x) => `<i class="${x.ok ? 'on' : ''}"></i>`).join('')}</span><span class="dim">${num(ticked)} of ${num(rd.checks.length)} ticked for the real exam</span></span>`}
+            ${last ? `<span class="rw-last"><span class="tag ${last.passed ? 'good' : 'bad'}">${last.passed ? 'Passed' : 'Failed'} ${num(last.pct)}%</span> <span class="dim">${ago(num(last.ts)) === 'now' ? 'just now' : `${ago(num(last.ts))} ago`}</span></span>` : ''}
+            ${t.best != null ? `<span class="dim rw-last">Your best: ${num(t.best)}%</span>` : ''}</p>` : ''}</div>
+        <div class="rw-stat"></div>
+        <div class="rw-acts"><button class="btn rw-go" data-trial="${esc(c.id)}" ${t.ready ? '' : 'disabled'}>Quick test</button>
+          ${t.full ? `<button class="btn rw-full" data-full="${esc(c.id)}" title="Full mock: ${num(t.full.questions)} questions, ${num(t.full.minutes)} min"><span class="num">Full mock · ${num(t.full.minutes)} min</span></button>` : ''}${has ? rowToggle(key, t.name, dflt) : group.some(more) ? '<span class="rw-nomore"></span>' : ''}</div></div>
+      ${has ? rowBody(key, detail, dflt) : ''}</div>`;
+  };
+  view.innerHTML = `<h1>Tests</h1><p class="dim lede">A test is timed, with no hints and no feedback until the end. The pass mark here is set above the real exam's, and the questions are harder, so that passing here means something. Anything you get wrong that you have studied goes back into your review queue.</p>
+    ${exams.length ? `<h2 class="sec">Mock exams</h2><div class="panel rows">${exams.map(testLine).join('')}</div>` : ''}
+    ${checks.length ? `<h2 class="sec">Checkpoints</h2><div class="panel rows">${checks.map(testLine).join('')}</div>` : ''}
+    ${rows.length ? '' : '<div class="panel dim">Start a course to unlock its test.</div>'}`;
+  bindRows();
   if (mine.some((c) => c.kind === 'cert')) {
     const best = (k) => (OV.drills && OV.drills[k] ? ` <span class="dim small">best ${num(OV.drills[k].best)}%, ${num(OV.drills[k].runs)} run${num(OV.drills[k].runs) === 1 ? '' : 's'}</span>` : '');
     view.insertAdjacentHTML('beforeend', `<section class="panel"><h2>Drills</h2><p class="dim small">Ten fresh questions made on the spot, with the working shown. Speed at these comes only from doing a great many.</p>

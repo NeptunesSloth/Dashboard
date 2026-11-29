@@ -92,7 +92,8 @@ sect_academy/
                 listening.js (a conversation heard before it is read: player, questions, transcript, follow-ups),
                 art.js (everything drawn inline: the icons, the sloth mark, a course's ring, the week's
                 pebbles / moons, the Home still life and the Neptune canvas), art/pic_*.webp (the picture
-                lessons' paintings), academy.css (the whole look: the two palettes' tokens at the top), sw.js,
+                lessons' paintings; plus home_day.webp / home_night.webp if the owner has painted the Home
+                pictures), academy.css (the whole look: the two palettes' tokens at the top), sw.js,
                 vendor/pdfjs/ (Mozilla pdf.js 3.11.174, Apache-2.0, LICENSE there)
 tests/          test_engine.py, test_learner.py, test_tracks.py, test_drills_lang.py, test_api.py, test_reader.py,
                 test_reader_words.py, test_lexicon_fr_ko.py, test_handwriting.py, test_pictures.py, test_content_checks.py,
@@ -100,7 +101,7 @@ tests/          test_engine.py, test_learner.py, test_tracks.py, test_drills_lan
                 test_old_saves.py (a save from the game days loads, studies and saves clean; data/old_save_with_colony.json),
                 test_lexicon_zh_ja.py, lexicon_quality.py (zh/ja hit rate and word boundaries on the courses),
                 smoke_browser.py
-docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture lessons only), research
+docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture lessons, the two Home pictures), research
                 (docs/research keeps notes on cultivation/colony games as history)
 ```
 
@@ -155,16 +156,27 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   a ring per course (`art.ring`); the week as seven pebbles, seven moons by night, today's open until studied
   (`art.week`); in a session a flat page with no decoration and the verdict as a sheet at the bottom
   (`.foot:has(> .verdict)`: sticky, so nothing is covered that cannot be scrolled up; `tidy` in `academy.js`
-  scrolls the marked answers clear of it and sets the layout hints `data-cols` / `data-len`). Type: system
+  scrolls the marked answers clear of it and sets the layout hints `data-cols` / `data-len`, and `settle` sets a
+  short question down from the bar, `--air`, measured once so the sheet moves nothing). Type: system
   fonts only, the serif (`--display`) for headings and numerals, the sans for the interface. Right and wrong
   are never colour alone (a tick or cross, solid or dashed, words). A visible focus ring. Motion only under
   `prefers-reduced-motion: no-preference`. No emoji icons, no all-caps labels, no identical-card grids.
+  The writing pad (`--pad*`: paper by day, a slate by night) and a picture lesson's mat and pins (`--mat`,
+  `--pin*`) are on tokens like the rest.
   **Home**: today (the hero), the streak band, then the courses: those with work today as up to three cards
   of different size and colour, the rest as a ledger table. The Home picture differs by palette and stays on
   Home: by day a still life inside the hero, by night Neptune behind the page, painted ONCE into a canvas
-  (`art.neptune`: its SVG filters must never be left live in the page).
+  (`art.neptune`: its SVG filters must never be left live in the page). Both are drawn stand-ins: a painted
+  `home_day.webp` / `home_night.webp` takes a drawn one's place when the file is there (`homeArt` in
+  `academy.js`; edges faded in CSS, no mark written on a painted still life, the page's glow off behind a
+  painted sky). **Library and Tests** are ledgers (`.rows`: a line each, a round button opens its details in
+  place, `rowsOpen` keeps what is open across a redraw): with up to three courses the Library shows each as a
+  card, with more a line each, and courses not being studied are always a tighter ledger.
 - **Pictures**: the only picture files are the picture lessons' (`static/art/pic_<id>.webp`, painted; `app.py`
-  serves exactly the `pic_*.webp` files that exist). Everything else is drawn inline by `art.js`.
+  serves exactly the `pic_*.webp` files that exist) and, optionally, the two Home paintings
+  (`static/art/home_day.webp`, `home_night.webp`: exactly those names, served only while the file exists and
+  listed as `home_art` in the overview, so dropping one in is the whole step; brief and prompts in
+  docs/ART_PIPELINE.md). Everything else is drawn inline by `art.js`.
 - **Only known hostnames are answered** (`_allowed_hosts` in `app.py`); serving
   on a LAN name needs `SECT_ACADEMY_HOSTS`.
 - **Chinese, Japanese, Korean**: `rom` (romanisation) on items and dialogue
@@ -217,7 +229,9 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   `/api/listen/read` gives the reading version: text shown, same questions, a practice session that never
   makes or moves the card. The known-word rule (98% A1 / 95% A2) is enforced by `python -m sect_academy.packs`;
   `scripts/check_listening.py` is the full content check (giveaways in title/scene, names, romanisation,
-  tenses) and `tests/test_listening.py` runs it on all five packs.
+  tenses) and `tests/test_listening.py` runs it on all five packs. The transcript page: from 1100px wide the
+  lookup card opens in a column beside the text (`.ls-side`: a hint until a word is tapped, your answers under
+  it), so the text never moves and is never covered; narrower, the card is a sheet at the bottom.
 - **Exam versions**: CySA+ is CS0-004 (June 2026). CCNA follows v2.0 (first
   test 3 February 2027; v1.1 is live until then). Topics v2.0 dropped sit in
   `cn-bg-*` units under domain `x` (weight 0), so tests never draw them.

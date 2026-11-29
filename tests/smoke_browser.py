@@ -25,6 +25,9 @@ AOZORA = ("吾輩は猫である\n夏目漱石\n\n" + "-" * 55 + "\n【テキス
 HANZI = ("我喜欢学习中文。他们在图书馆看书。我们已经学了三年中文了，但是说得还不太好。"
          "從前有座山，山裡有座廟，廟裡有個老和尚在給小和尚講故事。").encode("gb18030")
 KO_STORY = "어제 저는 친구와 학교에서 밥을 먹었어요. 날씨가 너무 더워요. 그래서 우리는 집에 갔어요. 오늘은 한국어를 공부했습니다."
+# one transparent pixel (PNG): stands in for a painted Home picture, which the repository may not hold
+PIXEL = bytes.fromhex("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63"
+                      "60e554f80f000173012e2096bac60000000049454e44ae426082")
 FR_STORY = ("The Project Gutenberg eBook of Petit conte\n\n*** START OF THE PROJECT GUTENBERG EBOOK PETIT CONTE ***\n\n"
             "Le matin, nous allons au marché. « Où est l'homme ? » dit-il. Les chevaux étaient déjà là, "
             "et l'été arrivait doucement sur le village.\n\n*** END OF THE PROJECT GUTENBERG EBOOK PETIT CONTE ***\n"
@@ -178,6 +181,18 @@ def main() -> int:
             if path == "/progress":           # Settings names the voice each language is spoken with: the local one
                 voices = pg.inner_text("#voices-row")
                 assert "Local " in voices and "Remote" not in voices, f"Settings does not name the local voice: {voices}"
+            if path == "/library":            # what is not being studied is a ledger: a line each, Start, details in place
+                assert pg.query_selector(".rows.tight [data-enroll]"), "a course that is not being studied cannot be started"
+                more = pg.locator(".rows.tight .rw-more").first
+                assert more.get_attribute("aria-expanded") == "false"
+                body = "#" + more.get_attribute("aria-controls")
+                assert not pg.is_visible(body), "a ledger line's details are open before they are asked for"
+                more.click()
+                pg.wait_for_selector(f"{body} details.units", state="visible", timeout=5000)
+                assert more.get_attribute("aria-expanded") == "true"
+            if path == "/tests":              # one line per test; with a single exam its readiness list starts open
+                assert pg.query_selector(".rw.test [data-trial]"), "the tests are not listed as lines"
+                assert pg.is_visible(".rw.test .ready"), "the one exam's readiness list is not shown"
             if path == "/tests" and pg.query_selector("[data-ldrill]"):       # a language drill: choose, start, answer one
                 pg.click("[data-ldrill]")
                 pg.wait_for_selector("#d-go", timeout=10000)
@@ -329,8 +344,9 @@ def main() -> int:
         assert mp.is_visible("#nav a[href='/tests']"), "the phone nav is missing"
         assert mp.get_attribute("html", "data-look") == "day", "a light system setting did not give the day palette"
 
-        # 8) by night: a dark system setting gives Neptune, painted once into a canvas with nothing fetched; the Look
-        #    choice in Settings overrides the system setting and is still there after a reload
+        # 8) by night: a dark system setting gives Neptune (drawn once into a canvas with nothing fetched, or the
+        #    owner's painting if static/art holds one); the Look choice in Settings overrides the system setting and
+        #    is still there after a reload
         n = b.new_context(viewport={"width": 1280, "height": 900}, color_scheme="dark")
         n.route("**/*", gate)
         npg = n.new_page()
@@ -339,7 +355,10 @@ def main() -> int:
         npg.goto(BASE + "/", wait_until="load", timeout=25000)
         npg.wait_for_selector(".home .today", timeout=10000)
         assert npg.get_attribute("html", "data-look") == "night", "a dark system setting did not give the night palette"
-        npg.wait_for_selector(".home .sky canvas.on", state="attached", timeout=20000)        # the planet was painted
+        painted = npg.evaluate("fetch('/api/overview').then((r) => r.json()).then((o) => o.home_art)")
+        assert set(painted) <= {"day", "night"}, f"the overview names Home pictures that cannot exist: {painted}"
+        sky = ".home .sky img.neptune.on" if "night" in painted else ".home .sky canvas.neptune.on"
+        npg.wait_for_selector(sky, state="attached", timeout=20000)                             # the planet is on the page
         assert not npg.query_selector(".home .still"), "the day picture is on the night page"
         assert npg.locator("#nav .brand svg").count() == 1, "the mark is missing beside the name"
         npg.goto(BASE + "/progress", wait_until="load", timeout=25000)
@@ -347,12 +366,45 @@ def main() -> int:
         npg.click("#set-look [data-pick='day']")
         assert npg.get_attribute("html", "data-look") == "day", "choosing Day did not change the palette"
         npg.goto(BASE + "/", wait_until="load", timeout=25000)
-        npg.wait_for_selector(".home .still", state="attached", timeout=10000)                 # the still life, remembered across a reload
-        assert npg.get_attribute("html", "data-look") == "day" and not npg.query_selector(".home .sky canvas")
+        still = ".home img.still" if "day" in painted else ".home svg.still"
+        npg.wait_for_selector(still, state="attached", timeout=10000)                          # the still life, remembered across a reload
+        assert npg.get_attribute("html", "data-look") == "day" and not npg.query_selector(".home .sky .neptune")
         npg.goto(BASE + "/progress", wait_until="load", timeout=25000)
         npg.wait_for_selector("#set-look", timeout=10000)
         npg.click("#set-look [data-pick='auto']")
         assert npg.get_attribute("html", "data-look") == "night", "Auto did not go back to the system setting"
+
+        # 8b) a painted Home picture: when the server says one is there (static/art/home_night.webp: here the answer is
+        #     given to the page in the server's place) it is shown instead of the drawn one, from this origin only;
+        #     and if the file is gone after all, the drawn planet takes its place. (No service worker in this
+        #     context: the picture's request must reach the stand-in below, not the worker's own fetch.)
+        pc = b.new_context(viewport={"width": 1280, "height": 900}, color_scheme="dark", service_workers="block")
+        pc.route("**/*", gate)
+
+        def says_painted(route):
+            resp = route.fetch()
+            ov = resp.json()
+            ov["home_art"] = ["night"]
+            route.fulfill(response=resp, json=ov)
+
+        for there in (True, False):
+            pp = pc.new_page()
+            pp.on("pageerror", lambda e: errors.append(f"pageerror(painted): {e}"))
+            pp.route("**/api/overview*", says_painted)
+            if there:
+                pp.route("**/art/home_night.webp", lambda route: route.fulfill(body=PIXEL, content_type="image/png"))
+            else:                                 # gone, whether or not the repository holds a painting
+                pp.route("**/art/home_night.webp", lambda route: route.fulfill(status=404, body=""))
+            pp.goto(BASE + "/", wait_until="load", timeout=25000)
+            pp.wait_for_selector(".home .today", timeout=10000)
+            if there:
+                pp.wait_for_selector(".home .sky img.neptune.on", state="attached", timeout=10000)
+                assert not pp.query_selector(".home .sky canvas"), "the drawn planet is on the page with the painted one"
+                assert pp.get_attribute(".home .sky img", "src") == "/art/home_night.webp"
+            else:
+                pp.wait_for_selector(".home .sky canvas.neptune.on", state="attached", timeout=20000)
+                assert not pp.query_selector(".home .sky img"), "a picture that failed to load was left on the page"
+            pp.close()
         b.close()
 
     assert not outside, f"the app tried to reach outside hosts: {outside[:5]}"
@@ -360,7 +412,7 @@ def main() -> int:
     assert not remote, f"the app spoke with a voice that is not on the device: {remote[:5]}"
     assert len({name for name, _ in spoken}) >= 2, f"expected speech in the course and in the reader: {spoken[:5]}"
     assert not errors, f"JS errors: {errors[:5]}"
-    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, tests, drills, progress, settings and holiday mode, a listening conversation, phone, both palettes and the Look setting)")
+    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, tests, drills, progress, settings and holiday mode, a listening conversation, phone, both palettes and the Look setting, a painted Home picture)")
     return 0
 
 

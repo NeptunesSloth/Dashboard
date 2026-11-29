@@ -1,4 +1,4 @@
-# Art pipeline: painting the picture lessons with ComfyUI on the owner's PC
+# Art pipeline: painting the picture lessons and the Home pictures with ComfyUI on the owner's PC
 
 A brief for a Claude Code session running **on the owner's Windows PC**, next to
 ComfyUI Desktop. The cloud session that wrote this cannot reach the PC, so this
@@ -36,13 +36,16 @@ session does the generating; the owner chooses between variants.
 
 ## What is painted
 
-Only the **picture lessons** (`pic_<id>.webp`, below). The app itself is plain: no
-backdrops, portraits or scenes. (Earlier rounds of this brief painted a game that
-has since been removed; they are in git history.)
+The **picture lessons** (`pic_<id>.webp`, below) and, optionally, the **two Home
+pictures** (`home_day.webp`, `home_night.webp`: their own section at the end, with
+their own look and prompts). The rest of the app is plain: no backdrops, portraits
+or scenes. (Earlier rounds of this brief painted a game that has since been
+removed; they are in git history.)
 
-The ten pictures share one look, and a new one should match them: painterly
+The ten lesson pictures share one look, and a new one should match them: painterly
 pixel-art, softly lit at dusk, warm lamp light against deep indigo shadows, rich
-fine detail; not bright, flat or vector. Start every prompt with:
+fine detail; not bright, flat or vector. Start every lesson picture's prompt with (the two Home pictures do **not** take
+this line: see their section):
 
 > detailed painterly pixel-art, dusk, warm lamp light, deep indigo shadows, rich fine detail,
 
@@ -132,3 +135,79 @@ python scripts/pin_preview.py --all             # every picture
 Pin ids never change (they are the keys of the learner's progress); only `x` and
 `y` move. Commit each delivered painting as "Art: picture <id>"; the lesson opens
 on the next start of the app.
+
+## Home pictures (optional)
+
+Home shows one picture per palette. The app draws both itself as stand-ins
+(`sect_academy/static/art.js`: a flat vector still life by day, Neptune by night),
+and the two do not match each other. The owner may paint either or both. A painted
+one simply takes the drawn one's place: **dropping the file in is the whole step**
+(no code change, no restart: reload the page). Delete the file and the drawn one is
+back. With neither file the app is exactly as before.
+
+| File | Paint at | Shown at | Where it sits on the page |
+|---|---|---|---|
+| `sect_academy/static/art/home_day.webp` | **1680x1520** | about 420x380 | By day ("Clay"), inside the terracotta block at the top of Home ("Today"), in its lower right corner, to the right of the day's numbers and the Start button. The block is the flat colour `#bd4b26` (`--hero` in `academy.css`). |
+| `sect_academy/static/art/home_night.webp` | **2800x2360** | about 700x590 | By night ("Neptune"), behind the page at its top right corner; the day's numbers stand to its left on open sky, and the streak band crosses under its lower edge. The page there is the flat colour `#050920` (`--bg` by night). |
+
+The names are exact: the app serves these two and the `pic_*.webp` files, nothing
+else in the folder. On a narrow window the pictures are shown smaller, and on a
+phone not at all.
+
+### What both need
+
+- **The house opening line does NOT apply here.** "detailed painterly pixel-art,
+  dusk, warm lamp light…" is for the lesson pictures. These two are not pixel art
+  and not dusk: use the prompts below as they are written. Z-Image-Turbo ignores a
+  negative prompt, so the "no text…" words stay in the prompt.
+- **The ground is one exact flat colour, edge to edge**, so the picture has no
+  visible edge on the page: `#bd4b26` by day, `#050920` by night (both checked
+  against the tokens in `academy.css`; if a token is ever changed, repaint or
+  re-level to the new value). After generating, read the four corners with Pillow.
+  If the model drifted, level the ground to the exact hex (flood-fill from the
+  corners with a small tolerance, or paint the ground over) before saving.
+- **Keep the edges clear.** The app fades the picture out at its edges, so that a
+  ground a shade off never shows as a box: by day about a tenth of the width and
+  height on every side; by night the left sixth and the bottom seventh (the top
+  and right edges are the corner of the page and are not faded). Nothing that
+  matters may sit in those bands.
+- **No text of any kind**, as everywhere.
+
+### Day: the still life
+
+- **The top card stays blank.** The drawn still life has the mark of today's first
+  course written on its top card by the app (あ, ñ, Se…). A painting carries no
+  text, and the app writes nothing on a painted picture: paint the top card
+  completely blank and leave it blank.
+- The picture is shown small (420x380) beside large white numerals: clear shapes
+  and a calm ground matter more than fine detail in the corners.
+
+> Painterly still life in soft gouache with modelled clay-like forms, rich fine detail, late-morning sunlight from the upper left, warm umber cast shadows, no outlines, no pixel grid. On a flat terracotta-red ground (#bd4b26, the same colour fills the whole background so the picture has no visible edge): a small plum-purple ceramic pot (#5b2f4b) with three broad sage-green leaves, a cream stoneware cup of coffee with two wisps of steam, and a loose stack of three cream flashcards, the top card completely blank and tilted toward the viewer. Behind them a large saffron-yellow disc (#edb03a) like a low sun or a paper lamp. Palette limited to sand, cream, terracotta, saffron, sage and plum. Objects grouped in the lower right, a soft contact shadow under them, nothing cropped. No text, no letters, no people, no animals.
+
+(The plum `#5b2f4b` is the streak band's colour and the saffron `#edb03a` the
+second course card's, so the picture belongs to the page.)
+
+### Night: Neptune
+
+- **The composition is fixed by the page**: the planet fills the top right and
+  runs off both of those edges; the lower left of the picture is empty space, where
+  the page's own text and stars show beside it. As a guide, the drawn stand-in has
+  the planet's centre about 80% across and 11% down the frame with a radius of 63%
+  of the frame's width: its limb leaves the top edge about 500 px from the left
+  and meets the right edge about 1930 px down (of 2800x2360).
+- **No stars and no glow in the picture.** The page draws its own stars around
+  it, and switches its own sky glow off behind a painted picture.
+- The three blues in the prompt are the drawn planet's own.
+
+> Detailed painterly, deep indigo shadows, rich fine detail: the planet Neptune seen close, a huge sphere whose centre lies beyond the top right corner of the picture, so only its lower left part is in frame and its limb sweeps from the top edge down to the right edge. Cold sunlight from the upper left. The lit side in layered blues (#6ea4ff, #2c52cf, #1b2f8c) with long brush strokes following the curved cloud bands, a few thin white cirrus streaks, one dark oval storm. A soft terminator falling to near-black indigo at the lower right, and a thin pale-blue rim of atmosphere on the lit edge. Background flat deep space #050920 with no stars and no nebula. No text, no spacecraft, no rings, no moons.
+
+### Delivering the Home pictures
+
+Make 3 variants of each and a contact sheet, as for the lessons; it helps the
+owner to see each variant pasted onto a screenshot of Home (or onto a flat
+`#bd4b26` / `#050920` card of the right size) rather than alone. For the chosen
+one: fit to the exact size above (`ImageOps.fit(img, size, Image.LANCZOS)`), level
+the ground, and save as WebP, quality about 88 (roughly 150-400 KB by day,
+300-800 KB by night), with the exact filename, into `sect_academy/static/art/`.
+Commit as "Art: Home picture day" / "Art: Home picture night" and push. The tests
+and the offline smoke test pass with either picture, both, or neither.

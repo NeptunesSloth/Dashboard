@@ -1,6 +1,8 @@
 // Everything the app draws itself, inline (nothing is fetched): the icons, the mark, a course's ring,
 // the week's seven pebbles (moons by night) and the two Home pictures, a still life by day and Neptune by night.
 // The only pictures the app ships as files are the picture lessons' (static/art/pic_<id>.webp, placed by pictures.js).
+// The two Home pictures here are stand-ins the owner may replace with paintings (static/art/home_day.webp and
+// home_night.webp: academy.js uses a painted one when the server says it is there, else the drawing below).
 // Colours come from the tokens in academy.css (classes below), except inside the two paintings.
 // Text that reaches this file (a course's mark, a label) is escaped here; numbers are forced to numbers.
 

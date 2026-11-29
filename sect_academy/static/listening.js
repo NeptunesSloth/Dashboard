@@ -276,15 +276,17 @@ export function listenExercise(ex, ctx) {
     const verdict = res.grade === 'good' ? 'You followed it' : res.grade === 'hard' ? (res.early && !num(res.wrong) ? 'Right, with the text open' : 'Nearly all of it') : 'This one needs another hearing';
     const marks = r.marks || [];
     show(`${head('the text')}
+      <div class="ls-cols"><div class="ls-main">
       <div class="verdict ${res.grade === 'again' ? 'no' : 'ok'} ls-result" role="status"><h3>${esc(verdict)}</h3>
         <p>${num(right)} of ${num(res.asked)} right${res.early ? ', and the text was opened before the last answer' : ''}. <span class="dim">${esc(when)}</span></p></div>
       <div class="ls-open">${title()}
         <div class="row ls-ctl">${st.reading || !voiceFor(lang) || !ctx.audioOn() ? '' : '<button class="btn" id="ls-play">Play it with the text</button><button class="btn" id="ls-slow" aria-pressed="false">Slower</button>'}
           <button class="btn" id="ls-allen" aria-pressed="false">English for every line</button><span class="dim small" id="ls-rate"></span></div>
         <p class="dim small" id="ls-status" role="status" aria-live="polite">Tap any word to look it up or save it to My words.</p>
-        ${textHtml(r.lines, { marks, english: true })}</div>
+        ${textHtml(r.lines, { marks, english: true })}</div></div>
+      <div class="ls-side">${cardSlot}
       <section class="ls-marks"><h3>Your answers</h3><ol>${marks.map((m) => `<li class="${m.correct ? 'ok' : 'no'}"><p><span class="tag ${m.correct ? 'good' : 'bad'}">${m.correct ? 'Right' : 'Wrong'}</span> ${esc(m.q)}</p>
-        <p class="small"><b>${esc(Array.isArray(m.expected) ? m.expected.join(' → ') : m.expected)}</b>. ${esc(m.why)} <button type="button" class="linkish small" data-show="${(m.lines || []).map(num).join(',')}">Show the line${(m.lines || []).length === 1 ? '' : 's'}</button></p></li>`).join('')}</ol></section>
+        <p class="small"><b>${esc(Array.isArray(m.expected) ? m.expected.join(' → ') : m.expected)}</b>. ${esc(m.why)} <button type="button" class="linkish small" data-show="${(m.lines || []).map(num).join(',')}">Show the line${(m.lines || []).length === 1 ? '' : 's'}</button></p></li>`).join('')}</ol></section></div></div>
       <div class="foot"><button class="btn primary big" id="ls-next">Continue</button></div>`);
     view.querySelectorAll('[data-en]').forEach((b) => { b.onclick = () => { const el = view.querySelector(`[data-l1="${num(b.dataset.en)}"]`); el.hidden = !el.hidden; b.setAttribute('aria-expanded', String(!el.hidden)); }; });
     const all = $('#ls-allen');
@@ -299,6 +301,10 @@ export function listenExercise(ex, ctx) {
     $('#ls-next').onclick = () => { leave(); if (st.reading) ctx.next(); else whatWasHard(); };
   }
   // each word of the transcript opens the reader's lookup card (meanings, "Save word" to My words)
+  // Where the card opens: on a wide screen in the column beside the text (a hint holds the place until a word is
+  // tapped), so the text never moves and is never covered; on a narrow one the card is a sheet at the bottom.
+  const cardSlot = `<p class="ls-hint dim small">Tap a word in the text: its meaning and a way to save it appear here, beside the text.</p>
+        <aside id="lk" class="lookup" aria-live="polite" hidden></aside>`;
   async function wordsIn(lines) {
     for (let i = 0; i < lines.length; i += 1) {
       const el = view.querySelector(`[data-l2="${i}"]`); if (!el) return;
@@ -339,9 +345,9 @@ export function listenExercise(ex, ctx) {
   }
   function lookupWords() {
     const r = st.opened;
-    show(`${head('the words')}<div class="ls-open"><h2 class="ls-title">Tap the words you did not know</h2>
+    show(`${head('the words')}<div class="ls-cols"><div class="ls-main"><div class="ls-open"><h2 class="ls-title">Tap the words you did not know</h2>
       <p class="dim small" id="ls-status">Each one opens with its meanings. “Save word” puts it in My words, and it will be taught to you.</p>
-      ${textHtml(r.lines, { english: true })}</div>
+      ${textHtml(r.lines, { english: true })}</div></div><div class="ls-side">${cardSlot}</div></div>
       <div class="foot"><button class="btn primary big" id="ls-next">Continue</button></div>`);
     view.querySelectorAll('[data-en]').forEach((b) => { b.onclick = () => { const el = view.querySelector(`[data-l1="${num(b.dataset.en)}"]`); el.hidden = !el.hidden; }; });
     wordsIn(r.lines);

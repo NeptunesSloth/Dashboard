@@ -2,12 +2,14 @@
 
 What is held here: the palette is put on <html> by a plain script in <head> (no inline script: the CSP allows none),
 both palettes define the same tokens, text in both is readable (4.5:1 or better), and the two Home pictures are
-drawn by the app itself. (tests/smoke_browser.py checks the same in a real browser.)"""
+drawn by the app itself unless the owner has painted them (two fixed file names, served only when they exist).
+(tests/smoke_browser.py checks the same in a real browser.)"""
 import re
 from pathlib import Path
 
 from fastapi.testclient import TestClient
 
+from sect_academy import app as server
 from sect_academy.app import app
 
 client = TestClient(app)
@@ -64,7 +66,8 @@ def test_text_is_readable_in_both_palettes():
                 assert _contrast(pal[text], pal[ground]) >= 4.5, (name, text, ground, round(_contrast(pal[text], pal[ground]), 2))
         for text, ground in (("--accent-ink", "--accent"), ("--good-ink", "--good-soft"), ("--bad-ink", "--bad-soft"), ("--dim", "--raise"),
                              ("--streak-ink", "--streak"), ("--card-a-ink", "--card-a"), ("--card-b-ink", "--card-b"), ("--card-c-ink", "--card-c"),
-                             ("--hero-btn-ink", "--hero-btn"), ("--on-fill", "--good"), ("--on-fill", "--bad")):
+                             ("--hero-btn-ink", "--hero-btn"), ("--on-fill", "--good"), ("--on-fill", "--bad"),
+                             ("--pin-ink", "--pin"), ("--pin-lit-ink", "--pin-lit")):
             assert _contrast(pal[text], pal[ground]) >= 4.5, (name, text, ground, round(_contrast(pal[text], pal[ground]), 2))
     assert _contrast(DAY["--hero-ink"], DAY["--hero"]) >= 4.5                # by day the hero is a terracotta block
     assert _contrast(NIGHT["--hero-ink"], NIGHT["--bg"]) >= 4.5              # by night it is open sky
@@ -87,3 +90,66 @@ def test_the_home_pictures_and_the_mark_are_drawn_by_the_app():
     assert "lookchange" in academy and "studyLook" in academy and 'id="set-look"' in academy
     icon = client.get("/icon.svg").text
     assert "<svg" in icon and "<script" not in icon
+
+
+def test_painted_home_pictures_are_optional_and_served_under_two_names_only(tmp_path, monkeypatch):
+    """home_day.webp / home_night.webp in static/art replace the drawn Home pictures; nothing else there is opened up."""
+    art = tmp_path / "art"
+    art.mkdir()
+    monkeypatch.setattr(server, "ART_DIR", art)
+    # neither is painted: the overview says so, and the names answer 404 (the page then draws its own)
+    assert client.get("/api/overview").json()["home_art"] == []
+    assert client.get("/art/home_day.webp").status_code == 404 and client.get("/art/home_night.webp").status_code == 404
+    # one dropped in: it is served at once (no restart), and only it
+    (art / "home_night.webp").write_bytes(b"RIFF\x04\x00\x00\x00WEBP")
+    for other in ("home_noon.webp", "home_day.png", "home_night.webp.bak", "notes.txt", "pic_new.webp"):
+        (art / other).write_bytes(b"x")
+    assert client.get("/api/overview").json()["home_art"] == ["night"]
+    r = client.get("/art/home_night.webp")
+    assert r.status_code == 200 and r.headers["content-type"] == "image/webp" and r.headers["cache-control"] == "no-cache"
+    assert client.get("/art/home_day.webp").status_code == 404
+    for other in ("home_noon.webp", "home_day.png", "home_night.webp.bak", "notes.txt", "pic_new.webp", "HOME_NIGHT.WEBP",
+                  "..%2Fhome_night.webp", "home_night.webp%2F..%2Fnotes.txt", ""):
+        assert client.get(f"/art/{other}").status_code == 404, other
+    assert client.get("/art").status_code == 404                              # no listing of the folder
+    (art / "home_day.webp").write_bytes(b"RIFF\x04\x00\x00\x00WEBP")
+    assert client.get("/api/overview").json()["home_art"] == ["day", "night"]
+    assert client.get("/art/home_day.webp").status_code == 200
+    monkeypatch.undo()
+    assert client.get("/art/pic_body.webp").status_code == 200              # the picture lessons: the fixed list made at start
+
+
+def test_the_page_uses_a_painted_home_picture_only_when_the_server_says_it_is_there():
+    academy = (STATIC / "academy.js").read_text(encoding="utf-8")
+    assert "home_art" in academy and "'/art/home_day.webp'" in academy and "'/art/home_night.webp'" in academy
+    assert "stillLife(" in academy and "neptune()" in academy                 # the drawn ones stay as the fallback
+    sw = client.get("/sw.js").text
+    shell = sw[sw.index("const SHELL"):sw.index("];", sw.index("const SHELL"))]
+    assert "/art/" not in shell, "a picture that may not exist must not be a condition of installing the offline shell"
+    assert "url(" not in CSS[CSS.index("home: today"):CSS.index("placement offer")].replace('url("data:image/svg+xml,', "")
+
+
+def test_the_writing_pad_and_the_picture_pins_follow_the_palette():
+    """The pad is paper by day and a dark slate by night, and every stroke drawn on it shows on both; the pins of a
+    picture lesson and the mat round the painting take their colours from the palette too."""
+    hand = CSS[CSS.index("handwriting (handwriting.js)"):CSS.index("listening: a conversation heard")]
+    pins = CSS[CSS.index("picture lessons (pictures.js)"):CSS.index("handwriting (handwriting.js)")]
+    for name, part in (("the writing pad", hand), ("the picture lessons", pins)):
+        assert not re.search(r"#[0-9a-fA-F]{3,8}\b", part), f"a hard-coded colour in {name}"
+    for cls in (".hw-pad", ".hw-grid", ".hw-ghost", ".hw-done", ".hw-hint", ".hw-demo", ".hw-ink"):
+        assert cls in hand, cls                                         # every layer handwriting.js draws is styled here
+    for name, pal in (("day", DAY), ("night", NIGHT)):
+        assert _contrast(pal["--pad-ink"], pal["--pad"]) >= 7, name               # written strokes, the demo, the live line
+        assert _contrast(pal["--pad-hint"], pal["--pad"]) >= 3, name              # the stroke shown after two misses
+        assert _contrast(pal["--pad-ghost"], pal["--pad"]) >= 2, name             # the outline to trace (drawn fainter still)
+        assert _contrast(pal["--pin-rim"], pal["--pin"]) >= 4.5, name             # the rim that parts a pin from the paint
+    assert re.search(r"\.hw-ghost \.hw-line \{[^}]*opacity: \.[1-5]", hand), "the outline to trace is no longer faint"
+    assert _lum(DAY["--pad"]) > .8 and _lum(NIGHT["--pad"]) < .05, "the pad is paper by day and dark by night"
+    assert ".pin.ok::after" in pins and ".pin.no::after" in pins and "dashed" in pins     # right and wrong are shapes too
+
+
+def test_the_night_course_cards_are_of_one_weight():
+    """No card of the three shouts: by night their grounds stay within a narrow band of lightness."""
+    lums = [_lum(NIGHT[k]) for k in ("--card-a", "--card-b", "--card-c")]
+    assert max(lums) < .2, [round(v, 3) for v in lums]
+    assert _contrast(NIGHT["--card-b"], NIGHT["--card-a"]) < 1.6          # the first two sit side by side as equals
