@@ -37,7 +37,7 @@ import uuid
 from pathlib import Path
 
 from fastapi import APIRouter
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel
 
 from . import drills, engine, packs, state
@@ -824,7 +824,9 @@ api = APIRouter()
 
 @pages.get("/play")
 def play_page():
-    return FileResponse(_STATIC / "index.html", headers={"Cache-Control": "no-cache"})
+    # The same one page as every other route, with the app's name filled in (engine.APP_NAME).
+    html = (_STATIC / "index.html").read_text(encoding="utf-8").replace("{{APP}}", engine.APP_NAME)
+    return HTMLResponse(html, headers={"Cache-Control": "no-cache"})
 
 
 @pages.get("/games.js")

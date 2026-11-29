@@ -385,7 +385,9 @@ function streakBand() {
       ${week(wk.marks, wk.today)}
       <dl class="facts">
         <div><dt>Best</dt><dd class="num">${num(g.best)} day${num(g.best) === 1 ? '' : 's'}</dd></div>
-        <div><dt>This week</dt><dd class="num">${num(wk.days)} of ${num(wk.goal)} study days</dd></div>
+        <div><dt>This week</dt><dd class="num">${num(wk.days) > num(wk.goal)
+    ? `${num(wk.days)} study days (goal ${num(wk.goal)})`
+    : `${num(wk.days)} of ${num(wk.goal)} study days`}</dd></div>
         <div><dt>Today</dt><dd class="num">${num(OV.today.answers)} answer${num(OV.today.answers) === 1 ? '' : 's'}</dd></div>
       </dl></section>`;
 }

@@ -456,6 +456,7 @@ def test_the_log_survives_a_save_and_garbage_is_dropped():
 def test_the_http_surface():
     seed(now=__import__("time").time())
     assert client.get("/play").status_code == 200 and "academy.js" in client.get("/play").text
+    assert "{{APP}}" not in client.get("/play").text       # the title carries the app's name, as on every page
     js = client.get("/games.js")
     assert js.status_code == 200 and "renderPlay" in js.text and "http://" not in js.text and "https://" not in js.text
     menu = client.get("/api/games").json()
