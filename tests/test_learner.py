@@ -107,7 +107,7 @@ JA_TALK = "\n".join([
     *_talk_unit("ljt-01", "Things", [("A", "これ は ほん です か。", "Kore wa hon desu ka.", "Is this a book?"),
                                      ("B", "これ は ほん です。", "Kore wa hon desu.", "This is a book.")]),
     *_talk_unit("ljt-02", "Places", [("A", "えき は どこ です か。", "Eki wa doko desu ka.", "Where is the station?"),
-                                     ("B", "みせ は どこ です か。", "Mise wa doko desu ka.", "Where is the shop?")]),
+                                     ("B", "みせ は みち です。", "Mise wa michi desu.", "The shop is the road.")]),
 ]) + "\n"
 KO = textwrap.dedent("""
     id: learner-ko

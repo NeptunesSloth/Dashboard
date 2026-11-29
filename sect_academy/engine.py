@@ -188,15 +188,18 @@ TALK_COVER = 0.6          # share of a talk unit's running words the course must
 _TALK_AFTER: dict[str, tuple[int, dict]] = {}
 
 
-def _talk_words(it: dict, stem: bool) -> list[str]:
+def _talk_words(it: dict, how: str) -> list[str]:
     """Every word an item puts in front of the learner (its form, example, sentence, dialogue lines).
-    Korean words carry their particles and endings, so there a word is matched on its first two syllables."""
+    ``how``: "zh" Chinese is written without spaces, so each character is a word; "ko" Korean words carry
+    their particles and endings, so a word is matched on its first two syllables; else whole words."""
     texts = [it[k] for k in ("l2", "ex") if it.get(k)]
     if it["type"] == "cloze":
         texts.append(fill_cloze(it))
     texts += [ln["l2"] for ln in it.get("lines", [])]
-    words = [w for t in texts for w in _tiles(_norm(str(t)))]
-    return [w[:2] for w in words] if stem else words
+    words = [w for t in texts for w in _norm(str(t)).split()]
+    if how == "zh":
+        return [ch for w in words for ch in w]
+    return [w[:2] for w in words] if how == "ko" else words
 
 
 def talk_after(pack: dict, track: dict | None) -> dict[str, dict]:
@@ -211,7 +214,7 @@ def talk_after(pack: dict, track: dict | None) -> dict[str, dict]:
     key = hash((id(pack), *(id(p) for p in stages)))
     if hit and hit[0] == key:
         return hit[1]
-    stem = str(pack.get("lang", "")).startswith("ko")
+    stem = str(pack.get("lang", "")).split("-")[0]
     course = [(p, i, u) for p in stages if p for i, u in enumerate(p["units"])]
     where = {u["id"]: k for k, (_, _, u) in enumerate(course)}
     known: set[str] = set()
@@ -627,7 +630,7 @@ def _tiles(text: str) -> list[str]:
         return [ch for ch in _PUNCT.sub("", text) if not ch.isspace()]
     out = []
     for w in str(text).split():
-        w = w.strip(".,!?;:…«»¿¡\"“”")
+        w = w.strip(".,!?;:…«»¿¡\"“”。、？！「」『』")
         if w:
             out.append(w)
     return out
