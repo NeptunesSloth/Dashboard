@@ -2,8 +2,17 @@
 // The page only renders: every answer is graded by the server, and nothing here touches the review schedule.
 // It gets the shell's helpers from academy.js (ctx) rather than copies of them.
 
-export const PLAY_ICON = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 8.2v7.6l6-3.8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
+export const PLAY_ICON = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="11" rx="5.5" fill="currentColor" opacity=".22"/><rect x="3" y="7.5" width="18" height="11" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7.5 11v4M5.5 13h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="14.5" r="1.3" fill="currentColor"/><circle cx="17.8" cy="11.6" r="1.3" fill="currentColor"/></svg>';
 
+// Each game's own drawing, in the app's line (a soft fill under a round stroke). They take the colour of their block.
+const G = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const GAME_ICON = {
+  rematch: G('<circle cx="12" cy="12" r="7.5" fill="currentColor" stroke="none" opacity=".2"/><path d="M19.5 12a7.5 7.5 0 1 1-2.600-5.700"/><path d="M17.200 2.800v3.700h-3.700"/><path d="M9.5 12.200l1.800 1.800 3.400-3.800"/>'),
+  near: G('<circle cx="9" cy="12" r="5.5" fill="currentColor" stroke="none" opacity=".2"/><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/>'),
+  runs: G('<circle cx="12" cy="13.5" r="7" fill="currentColor" stroke="none" opacity=".2"/><circle cx="12" cy="13.5" r="7"/><path d="M10 3.5h4M12 3.5v3M12 13.5l3-3.200M18.200 7.300l1.300-1.300"/>'),
+  quick: G('<path d="M13.5 3 6 13.5h5L10.5 21 18 10.5h-5z" fill="currentColor" stroke="none" opacity=".2"/><path d="M13.5 3 6 13.5h5L10.5 21 18 10.5h-5z"/>'),
+  flash: G('<path d="M2.5 12c2.400-4 5.600-6 9.5-6s7.100 2 9.5 6c-2.400 4-5.600 6-9.5 6s-7.100-2-9.5-6z" fill="currentColor" stroke="none" opacity=".2"/><path d="M2.5 12c2.400-4 5.600-6 9.5-6s7.100 2 9.5 6c-2.400 4-5.600 6-9.5 6s-7.100-2-9.5-6z"/><circle cx="12" cy="12" r="2.800"/>'),
+};
 const ACCENTS = { fr: 'é è ê à ç ù â î ô û ë ï œ'.split(' '), es: 'á é í ó ú ñ ü ¿ ¡'.split(' '),
   zh: 'ā á ǎ à ē é ě è ī í ǐ ì ō ó ǒ ò ū ú ǔ ù ǖ ǘ ǚ ǜ'.split(' '), ja: 'ā ī ū ē ō'.split(' ') };
 const PREFS_KEY = 'play.prefs';
@@ -38,6 +47,7 @@ export async function renderPlay(params, ctx) {
     const bests = g.id === 'runs' ? g.kinds.map((k) => ((k.best || k.best_untimed) ? `<p class="small g-best">${esc(k.name)}, your best: ${[k.best ? `${esc(k.best)} (timed)` : '', k.best_untimed ? `${esc(k.best_untimed)} (no clock)` : ''].filter(Boolean).join(' · ')}</p>` : '')).join('')
       : g.id === 'flash' ? (g.best ? `<p class="small g-best">Your best: ${esc(g.best)} clean on the first look</p>` : '') : best(g.best, g.best_untimed);
     return `<section class="panel game${g.available ? '' : ' off'}" aria-labelledby="gh-${esc(g.id)}">
+      <span class="g-ico">${GAME_ICON[g.id] || ''}</span>
       <div class="g-text"><h2 id="gh-${esc(g.id)}">${esc(g.name)}</h2><p>${esc(g.line)}</p>
         ${g.available ? `<p class="small dim">${esc(g.draws)}</p>` : `<p class="small g-why" id="why-${esc(g.id)}">${esc(g.reason)}</p>`}${bests}</div>
       <div class="g-ctl">${ctl}</div></section>`;
@@ -115,7 +125,7 @@ async function startRound(game, opts, ctx) {
     const t0 = performance.now();
     let locked = false; let looks = 1;
     const head = `<div class="top"><button id="g-exit" class="g-stop">Stop</button><div class="bar" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax="${qs.length}" aria-valuenow="${cur}"><i style="width:${Math.round(100 * cur / qs.length)}%"></i></div>
-      <span class="dim small num">${cur + 1}/${qs.length}</span>${rd.timed ? '<span class="g-clock num" id="g-clock" role="timer" aria-label="Time so far"></span>' : ''}</div>`;
+      <span class="tally num"><b>${cur + 1}</b> of ${qs.length}</span>${rd.timed ? '<span class="g-clock num" id="g-clock" role="timer" aria-label="Time so far"></span>' : ''}</div>`;
     const ask = `<p class="ask">${esc(rd.name)}${q.course ? ` · ${esc(q.course)}` : ''} · ${esc(q.ask || '')}${q.again ? ' · once more' : ''}</p>`;
     const promptHtml = q.prompt_k
       ? `<h2 class="prompt" lang="${esc(q.plang || '')}">${esc(q.prompt_k)} <span class="yomi" lang="ja">${esc(q.prompt)}</span></h2>`

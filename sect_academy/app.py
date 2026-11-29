@@ -139,6 +139,12 @@ def art_js():
     return _file("art.js", "text/javascript")
 
 
+@app.get("/look.js")
+def look_js():
+    # A plain script in <head>: it puts the palette (day or night) on <html> before the first paint.
+    return _file("look.js", "text/javascript")
+
+
 @app.get("/academy.css")
 def css():
     return _file("academy.css", "text/css")
@@ -156,7 +162,7 @@ def manifest():
         "name": engine.APP_NAME, "short_name": engine.APP_NAME,
         "description": "Daily study of languages and IT certificates, fully offline.",
         "start_url": "/", "scope": "/", "display": "standalone", "orientation": "any",
-        "background_color": "#16181c", "theme_color": "#16181c",
+        "background_color": "#f1dfc6", "theme_color": "#f1dfc6",
         "icons": [{"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}],
     }, media_type="application/manifest+json", headers={"Cache-Control": "no-cache"})
 

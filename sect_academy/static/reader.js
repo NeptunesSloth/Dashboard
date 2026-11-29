@@ -427,24 +427,10 @@ function langPicker(id, cur) {
 const store = { get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (_) { /* private mode */ } } };
 const SHELF_LANGS = ['es', 'fr', 'zh', 'ja', 'ko'];
 let starter = [];
-function shelfCss() {
-  if (document.getElementById('rd-shelf-css')) return;
-  const s = document.createElement('style'); s.id = 'rd-shelf-css';
-  s.textContent = `.st-langs{margin:6px 0 4px}.st-langs .chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
-.st-h{margin:16px 0 2px;font-size:.95rem;font-weight:650}
-.st-row .bk-title{font-weight:600}.st-row .btn{min-height:38px}
-.poem .pm-l{margin:0 0 .55em}.poem .pm-gap{height:.9em}
-.poem .pm-r{color:var(--dim);font-size:.86em;line-height:1.35}.poem .pm-en{color:var(--dim);font-style:italic;font-size:.86em;line-height:1.35}
-.poem.no-r .pm-r,.poem.no-en .pm-en{display:none}
-.pm-tog{justify-content:center;margin:0 auto 12px;max-width:68ch}.pm-tog .chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
-.st-credit{max-width:68ch;margin:10px auto 0;text-align:center}`;
-  document.head.appendChild(s);
-}
 function starterHtml(list) {
   const { esc, num } = C;
   starter = list.filter((e) => e && SHELF_LANGS.includes(String(e.lang)));
   if (!starter.length) return '';
-  shelfCss();
   let on = store.get('sa-starter-lang');
   if (!SHELF_LANGS.includes(on)) on = starter[0].lang;
   const langs = SHELF_LANGS.filter((l) => starter.some((e) => e.lang === l));
@@ -512,7 +498,6 @@ function bindWords(el, text, lang) {
 }
 async function renderPoem(id, r) {
   const { esc, num } = C;
-  shelfCss();
   const b = r.book, text = String(r.text || ''), lang = String(b.lang);
   const lines = (Array.isArray(r.lines) ? r.lines : []).map((x) => ({ t: String((x && x.t) || ''), r: String((x && x.r) || ''), en: String((x && x.en) || '') }));
   const hasR = lines.some((x) => x.r);

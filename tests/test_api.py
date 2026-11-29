@@ -37,7 +37,7 @@ def test_shell_is_self_contained_and_offline():
         r = client.get(path)
         assert r.status_code == 200 and f"<title>{engine.APP_NAME}</title>" in r.text and "{{" not in r.text
         assert "default-src 'self'" in r.headers["content-security-policy"]
-    for asset in ("/academy.js", "/art.js", "/pictures.js", "/academy.css", "/sw.js", "/manifest.webmanifest", "/icon.svg"):
+    for asset in ("/look.js", "/academy.js", "/art.js", "/pictures.js", "/academy.css", "/sw.js", "/manifest.webmanifest", "/icon.svg"):
         r = client.get(asset)
         assert r.status_code == 200, asset
         body = r.text.replace("http://www.w3.org/", "")           # the SVG namespace is a name, not a request
@@ -75,8 +75,11 @@ def test_first_day_setup_placement_and_study():
     assert not client.get("/api/overview?tz=60").json()["onboarded"]
     ov = client.post("/api/setup", json={"courses": ["french-a1", "isc2-cc"]}).json()
     assert ov["onboarded"] and ov["app"] == engine.APP_NAME and "sect" not in ov
+    # the week also says which of its seven days were studied and which one is today (the Home page draws them)
+    today = ov["streak"]["week"].pop("today")
+    assert today in range(7)
     assert ov["streak"] == {"streak": 0, "best": 0, "studied_today": False, "at_risk": False, "grace": 2, "holiday": False,
-                            "week": {"days": 0, "goal": 5}}
+                            "week": {"days": 0, "goal": 5, "marks": [False] * 7}}
     assert ov["settings"]["tz_offset_min"] == 60 and not any(k.startswith("sect") for k in ov["settings"])
     # placement: knows unit one, not unit two
     p = client.post("/api/placement/start", json={"course": "french-a1"}).json()
@@ -105,6 +108,8 @@ def test_first_day_setup_placement_and_study():
     assert n >= 8
     ov = client.get("/api/overview").json()
     assert ov["streak"]["streak"] == 1 and ov["streak"]["studied_today"] and ov["streak"]["week"]["days"] == 1
+    wk = ov["streak"]["week"]
+    assert wk["marks"].count(True) == 1 and wk["marks"][wk["today"]] is True          # today's mark is the one filled
     # holiday mode freezes the streak; the game's old routes are gone
     assert client.post("/api/holiday", json={"on": True}).json() == {"ok": True, "holiday": True}
     assert client.get("/api/overview").json()["streak"]["holiday"]

@@ -317,7 +317,7 @@ def main() -> int:
         pg.click("[data-hard='nothing']")
         pg.wait_for_selector(".gains", timeout=10000)
 
-        # 7) phone width, light mode (the default is dark)
+        # 7) phone width, by day (the palette follows the system setting: Clay when it is light)
         m = b.new_context(viewport={"width": 390, "height": 800}, color_scheme="light")
         m.route("**/*", gate)
         mp = m.new_page()
@@ -325,6 +325,32 @@ def main() -> int:
         mp.goto(BASE + "/", wait_until="load", timeout=25000)
         mp.wait_for_selector(".home .today", timeout=10000)
         assert mp.is_visible("#nav a[href='/tests']"), "the phone nav is missing"
+        assert mp.get_attribute("html", "data-look") == "day", "a light system setting did not give the day palette"
+
+        # 8) by night: a dark system setting gives Neptune, painted once into a canvas with nothing fetched; the Look
+        #    choice in Settings overrides the system setting and is still there after a reload
+        n = b.new_context(viewport={"width": 1280, "height": 900}, color_scheme="dark")
+        n.route("**/*", gate)
+        npg = n.new_page()
+        npg.on("pageerror", lambda e: errors.append(f"pageerror(night): {e}"))
+        npg.on("console", lambda msg: errors.append(f"console(night): {msg.text}") if msg.type == "error" else None)
+        npg.goto(BASE + "/", wait_until="load", timeout=25000)
+        npg.wait_for_selector(".home .today", timeout=10000)
+        assert npg.get_attribute("html", "data-look") == "night", "a dark system setting did not give the night palette"
+        npg.wait_for_selector(".home .sky canvas.on", state="attached", timeout=20000)        # the planet was painted
+        assert not npg.query_selector(".home .still"), "the day picture is on the night page"
+        assert npg.locator("#nav .brand svg").count() == 1, "the mark is missing beside the name"
+        npg.goto(BASE + "/progress", wait_until="load", timeout=25000)
+        npg.wait_for_selector("#set-look", timeout=10000)
+        npg.click("#set-look [data-pick='day']")
+        assert npg.get_attribute("html", "data-look") == "day", "choosing Day did not change the palette"
+        npg.goto(BASE + "/", wait_until="load", timeout=25000)
+        npg.wait_for_selector(".home .still", state="attached", timeout=10000)                 # the still life, remembered across a reload
+        assert npg.get_attribute("html", "data-look") == "day" and not npg.query_selector(".home .sky canvas")
+        npg.goto(BASE + "/progress", wait_until="load", timeout=25000)
+        npg.wait_for_selector("#set-look", timeout=10000)
+        npg.click("#set-look [data-pick='auto']")
+        assert npg.get_attribute("html", "data-look") == "night", "Auto did not go back to the system setting"
         b.close()
 
     assert not outside, f"the app tried to reach outside hosts: {outside[:5]}"
@@ -332,7 +358,7 @@ def main() -> int:
     assert not remote, f"the app spoke with a voice that is not on the device: {remote[:5]}"
     assert len({name for name, _ in spoken}) >= 2, f"expected speech in the course and in the reader: {spoken[:5]}"
     assert not errors, f"JS errors: {errors[:5]}"
-    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, tests, drills, progress, settings and holiday mode, a listening conversation, phone)")
+    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, tests, drills, progress, settings and holiday mode, a listening conversation, phone, both palettes and the Look setting)")
     return 0
 
 

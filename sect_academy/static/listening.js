@@ -204,7 +204,8 @@ export function listenExercise(ex, ctx) {
       view.querySelectorAll('.opt').forEach((o) => {
         o.disabled = true; const text = o.querySelector('span').textContent;
         if (q.kind === 'order') { const want = res.expected || []; const ok = want.indexOf(text) === given.indexOf(text); o.classList.remove('picked'); o.classList.add(ok ? 'right' : 'wrong'); o.querySelector('kbd').textContent = want.indexOf(text) + 1; }
-        else if (text === res.expected) o.classList.add('right'); else if (o === btn) o.classList.add('wrong');
+        else if (text === res.expected) { o.classList.add('right'); o.insertAdjacentHTML('beforeend', '<em class="mk">Right answer</em>'); }
+        else if (o === btn) { o.classList.add('wrong'); o.insertAdjacentHTML('beforeend', '<em class="mk">Your answer</em>'); }
       });
       const after = nextStep(q);
       $('#s-foot').innerHTML = `<div class="verdict ${res.correct ? 'ok' : 'no'}" role="status"><div class="grow"><h3>${res.correct ? 'Correct' : 'Not quite'}</h3>

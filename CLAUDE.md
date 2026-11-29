@@ -21,7 +21,7 @@ rename piecemeal): the package directory `sect_academy`, the command
 `python -m sect_academy`, the env vars `SECT_ACADEMY_*`, the state file name
 `academy_state.json`, the header `x-academy-token`, the file names `academy.js` /
 `academy.css` / `art.js`, the `localStorage` keys (`sect.token`, `sect.drill.*`,
-`sect.hw.seen`), the inert `hall:` key in pack headers, and the older word
+`sect.hw.seen`, `sect.look`), the inert `hall:` key in pack headers, and the older word
 "trial" in state keys, API routes (`/api/trial*`) and engine function names for
 what the learner sees as a **test**. The name the learner sees is `APP_NAME` in
 `engine.py`, **the one place it is written**: the overview sends it (`app`), and
@@ -83,18 +83,20 @@ sect_academy/
   dict/<lang>/  dictionary data, one folder per language, each with a README
                 naming source and licence (es/, fr/, ko/: English Wiktionary via
                 kaikki.org, CC BY-SA 4.0 — those files are under that licence, not ours)
-  static/       index.html (title filled in by app.py), academy.js (shell: setup, home, study, library,
+  static/       index.html (title filled in by app.py), look.js (a plain script in <head>: puts the palette, day or
+                night, on <html> before the first paint), academy.js (shell: setup, home, study, library,
                 tests, progress and settings), reader.js (Read: shelf, pages, lookup card, dictionary, My words),
                 pictures.js (picture lessons: pins, drag/tap exercises),
                 handwriting.js (writing pad, live stroke hints, demo, self-check),
                 voices.js (speech: local voices only; every other file speaks through it),
                 listening.js (a conversation heard before it is read: player, questions, transcript, follow-ups),
-                art.js (the line icons, nothing else), art/pic_*.webp (the picture lessons' paintings),
-                academy.css (the whole look: tokens at the top), sw.js,
+                art.js (everything drawn inline: the icons, the sloth mark, a course's ring, the week's
+                pebbles / moons, the Home still life and the Neptune canvas), art/pic_*.webp (the picture
+                lessons' paintings), academy.css (the whole look: the two palettes' tokens at the top), sw.js,
                 vendor/pdfjs/ (Mozilla pdf.js 3.11.174, Apache-2.0, LICENSE there)
 tests/          test_engine.py, test_learner.py, test_tracks.py, test_drills_lang.py, test_api.py, test_reader.py,
                 test_reader_words.py, test_lexicon_fr_ko.py, test_handwriting.py, test_pictures.py, test_content_checks.py,
-                test_kanji_lines.py, test_voices.py, test_shelf.py, test_listening.py, test_games.py,
+                test_kanji_lines.py, test_voices.py, test_shelf.py, test_listening.py, test_games.py, test_look.py,
                 test_old_saves.py (a save from the game days loads, studies and saves clean; data/old_save_with_colony.json),
                 test_lexicon_zh_ja.py, lexicon_quality.py (zh/ja hit rate and word boundaries on the courses),
                 smoke_browser.py
@@ -111,8 +113,9 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
 - **Cert courses are meant to be harder than the exam**: scenario stems, 85%
   pass mark, `multi` (choose N) and `order` items, a full-length mock.
   The learner calls these **Tests** (nav, `/tests`; `/trials` still opens the page).
-- **Study only, and plain.** There is no game: no rewards, currencies, levels or
-  characters. Words the learner must never see again: sect, arts, cultivate,
+- **Study only.** There is no game: no rewards, currencies, levels or
+  characters (the sloth is a mark beside the name: it has no moods, reacts to nothing and never speaks).
+  Game feel comes only from how things answer input. Words the learner must never see again: sect, arts, cultivate,
   trials, Sect Master, qi, realm, disciple, elder (the smoke test checks the home
   page for them). Say course, test, study, streak.
 - **Setup** (`renderSetup`): a fresh state has no courses, so the page shows one
@@ -123,7 +126,8 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
 - **Streak** (`streak.py`): a counted session marks the day; 2 rest days in
   reserve (one earned back every 7 days); a day with nothing scheduled counts by
   itself (`credit_rest_day`, from the overview); holiday mode (`POST /api/holiday`)
-  freezes it and studying ends it. `streak.view` casts every number.
+  freezes it and studying ends it. `streak.view` casts every number and gives the week as the page draws it
+  (`week.marks`: seven booleans, Monday first; `week.today`).
 - **Old saves must keep loading.** `state.sanitize` drops unknown keys, so a save
   with a `colony` block and `sect_*` settings loads with all study data; the one
   thing read from `colony` is the streak (`streak.sanitize(..., legacy=)`).
@@ -141,17 +145,26 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
 - **Don't hand-tune FSRS constants.**
 - **Escape every string** with `esc()` before `innerHTML`; `academy.js` passes
   every number it prints through `num()`.
-- **The look** (`academy.css`, tokens in `:root`): quiet and type-led. System
-  font stacks only (sans for the interface, a serif for h1 and large numerals),
-  one accent colour (`--accent`, a periwinkle blue) plus green/red only for
-  right/wrong, flat surfaces with 1px hairlines, dark by default and a light
-  palette under `prefers-color-scheme: light`, a visible focus ring, motion only
-  under `prefers-reduced-motion: no-preference`. No gradients, no emoji icons, no
-  all-caps labels, no decorative pictures. The owner has called earlier looks
-  "ugly" and "AI-ish" when they were cluttered or decorative: restyle through the
-  tokens and shared components, do not add ornament.
-- **The only pictures are the picture lessons'** (`static/art/pic_<id>.webp`,
-  painted; `app.py` serves exactly the `pic_*.webp` files that exist).
+- **The look** (`academy.css`; `tests/test_look.py` and the smoke test hold it): ONE set of components in
+  TWO palettes, "Clay" by day and "Neptune" by night. `look.js` (in `<head>`, no inline script) sets
+  `<html data-look="day|night">` before the first paint: the system setting by default, or the Look choice in
+  Settings (Auto / Day / Night, `localStorage` `sect.look`). `:root` holds the day tokens and
+  `:root[data-look="night"]` the same tokens for night; restyle through them and the shared components, and
+  keep both palettes' text at 4.5:1 or better. The components: round corners; surfaces pressed from clay (a
+  highlight inside the top edge, a solid lower edge: `--hi`, `--edge`); thick buttons that sink when pressed;
+  a ring per course (`art.ring`); the week as seven pebbles, seven moons by night, today's open until studied
+  (`art.week`); in a session a flat page with no decoration and the verdict as a sheet at the bottom
+  (`.foot:has(> .verdict)`: sticky, so nothing is covered that cannot be scrolled up; `tidy` in `academy.js`
+  scrolls the marked answers clear of it and sets the layout hints `data-cols` / `data-len`). Type: system
+  fonts only, the serif (`--display`) for headings and numerals, the sans for the interface. Right and wrong
+  are never colour alone (a tick or cross, solid or dashed, words). A visible focus ring. Motion only under
+  `prefers-reduced-motion: no-preference`. No emoji icons, no all-caps labels, no identical-card grids.
+  **Home**: today (the hero), the streak band, then the courses: those with work today as up to three cards
+  of different size and colour, the rest as a ledger table. The Home picture differs by palette and stays on
+  Home: by day a still life inside the hero, by night Neptune behind the page, painted ONCE into a canvas
+  (`art.neptune`: its SVG filters must never be left live in the page).
+- **Pictures**: the only picture files are the picture lessons' (`static/art/pic_<id>.webp`, painted; `app.py`
+  serves exactly the `pic_*.webp` files that exist). Everything else is drawn inline by `art.js`.
 - **Only known hostnames are answered** (`_allowed_hosts` in `app.py`); serving
   on a LAN name needs `SECT_ACADEMY_HOSTS`.
 - **Chinese, Japanese, Korean**: `rom` (romanisation) on items and dialogue
@@ -334,4 +347,4 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   the route, the nav entry and the icon in one block. Every clock has an off switch; a
   quarter of the weak and secure pools is held back each day (`games._held`).
   The Play page and the rounds use the shared components (panel, btn, opts, verdict, the session frame); the
-  "play" block at the end of `academy.css` adds layout only, through the tokens (a test refuses a hard-coded colour there).
+  "play" block at the end of `academy.css` adds layout and each game's icon block, through the tokens (a test refuses a hard-coded colour there).

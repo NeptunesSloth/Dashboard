@@ -30,7 +30,7 @@ sect_academy/
   engine.py  sessions, grading, placement, tests, readiness, stats
   streak.py  the study streak, rest days, holiday mode
   state.py   one JSON file; sanitises what it loads
-  static/    academy.js, reader.js, pictures.js, handwriting.js, academy.css, sw.js
+  static/    look.js, academy.js, art.js, reader.js, pictures.js, handwriting.js, academy.css, sw.js
 ```
 
 ## Study
@@ -78,11 +78,16 @@ string and casts every number it prints.
 
 ## Visual design
 
-Type-led and plain: system fonts, a serif for headings and large numerals, one
-accent colour, flat surfaces with hairlines, dark by default with a light
-palette under `prefers-color-scheme: light`, visible keyboard focus, and no
-motion under `prefers-reduced-motion`. The only pictures are the picture
-lessons' paintings.
+One set of components in two palettes: "Clay" by day (sand, cream, terracotta)
+and "Neptune" by night (deep blues, periwinkle), chosen by the system setting
+or by the Look choice in Settings. Round clay surfaces with a solid lower
+edge, thick buttons that sink when pressed, a ring per course, the week as
+seven pebbles (moons by night), and in a session a flat page with the verdict
+as a sheet at the bottom. System fonts only: a serif for headings and
+numerals, a sans for the interface. Visible keyboard focus, right and wrong
+never by colour alone, no motion under `prefers-reduced-motion`. The Home
+picture (a still life by day, Neptune by night) and the sloth mark are drawn
+inline; the only picture files are the picture lessons' paintings.
 
 ## Decisions made on the builder's call
 

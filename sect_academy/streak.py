@@ -145,7 +145,11 @@ def view(st: dict, now: float) -> dict:
     lost = bool(last) and not s["holiday"] and gap > 1 and s["grace"] < gap - 1
     iso = _date(day).isocalendar()
     this_week = s["week"]["id"] == f"{iso[0]}-W{iso[1]:02d}"
+    # the week as the page draws it: seven marks, Monday first (studied or not), and which of them is today
+    monday = _date(day) - _dt.timedelta(days=iso[2] - 1)
+    studied = set(s["week"]["days"]) if this_week else set()
+    marks = [(monday + _dt.timedelta(days=i)).isoformat() in studied for i in range(7)]
     return {"streak": 0 if lost else int(s["n"]), "best": int(s["best"]), "studied_today": last == day,
             "at_risk": bool(last) and not s["holiday"] and gap >= 1 and not lost and s["n"] > 0,
             "grace": int(s["grace"]), "holiday": bool(s["holiday"]),
-            "week": {"days": len(s["week"]["days"]) if this_week else 0, "goal": WEEK_GOAL}}
+            "week": {"days": len(s["week"]["days"]) if this_week else 0, "goal": WEEK_GOAL, "marks": marks, "today": int(iso[2] - 1)}}

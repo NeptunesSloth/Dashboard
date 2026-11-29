@@ -2,7 +2,7 @@
 // Everything is served from this origin; nothing is fetched from anywhere else.
 // Vanilla JS, no build step. All server/user text goes through esc() before innerHTML.
 
-import { ICON } from '/art.js';
+import { ICON, MARK, ring, week, stillLife, neptune } from '/art.js';
 import { renderRead, wordTokens, lookupWord, closeLookup } from '/reader.js';
 import { figure, label as pinLabel, introHtml as pictureIntro, labelAll, dragExercise, tapExercise } from '/pictures.js';
 import { writeExercise } from '/handwriting.js';
@@ -142,7 +142,7 @@ function drawNav() {
   let path = ROUTES[location.pathname] ? location.pathname : '/';
   if (path === '/trials') path = '/tests';
   const due = OV ? OV.today.due : 0;
-  $('#nav').innerHTML = `<span class="brand">${esc(appName())}</span>` + NAV.map(([href, glyph, label]) =>
+  $('#nav').innerHTML = `<span class="brand">${MARK}<span>${esc(appName())}</span></span>` + NAV.map(([href, glyph, label]) =>
     `<a href="${href}" data-link ${href === path ? 'aria-current="page"' : ''}>${ICON[glyph]}<span class="lbl">${label}</span>${href === '/study' && due ? `<span class="badge" aria-label="${due} to review">${due > 99 ? '99+' : due}</span>` : ''}</a>`).join('');
 }
 async function refresh() {
@@ -215,7 +215,7 @@ function renderSetup() {
   let openLang = null;
 
   view.innerHTML = `<div class="setup-page">
-    <p class="setup-brand">${esc(appName())}</p>
+    <p class="setup-brand">${MARK}<span>${esc(appName())}</span></p>
     <h1>What do you want to study?</h1>
     <p class="lede">Pick one or two to start. Each language is one long course, from its first words upward, and adds about eight new items a day. You can add or remove courses later in the Library.</p>
     <h2>Languages</h2>
@@ -317,65 +317,119 @@ function courseLabel(c) {
   if (!t) return shortName(c);
   return c.addon ? `${t.language} · ${addonName(c)}` : `${t.language} · ${t.level}`;
 }
+// A course's mark, for its ring: a letter of the language's own script, or the first letters of a certificate's name.
+const LANG_MARK = { fr: 'é', es: 'ñ', zh: '中', ja: 'あ', ko: '한' };
+const markOf = (lang, name) => LANG_MARK[String(lang || '').slice(0, 2)] || String(name || '').replace(/\s+/g, '').slice(0, 2);
 // What you study: one line per enrolled language (its current level), one per add-on or other course.
+// ``name`` and ``tag`` are the label in two parts ("Japanese" + "A1", "A+ Core 2" + "220-1202").
 function studyLines() {
-  const out = (OV.tracks || []).filter((t) => t.enrolled).map((t) => ({ id: t.id, label: `${t.language} · ${t.level}`, due: t.due, new_left: t.new_left, new_chars: t.new_chars, seen: t.seen, total: t.total, mastered: t.mastered, track: t }));
-  OV.courses.filter((c) => c.enrolled && !isStage(c)).forEach((c) => out.push({ id: c.id, label: courseLabel(c), due: c.due, new_left: c.new_left, new_chars: c.new_chars, seen: c.seen, total: c.total, mastered: c.mastered, course: c }));
+  const out = (OV.tracks || []).filter((t) => t.enrolled).map((t) => ({ id: t.id, label: `${t.language} · ${t.level}`, name: t.language, tag: t.level, lang: t.lang, mark: markOf(t.lang, t.language),
+    due: t.due, new_left: t.new_left, new_chars: t.new_chars, seen: t.seen, total: t.total, mastered: t.mastered, track: t }));
+  OV.courses.filter((c) => c.enrolled && !isStage(c)).forEach((c) => {
+    const t = c.track ? trackOf(c.track) : null;
+    const m = t ? null : /^(.*?)\s*\(([^)]+)\)$/.exec(shortName(c));
+    const name = t ? t.language : m ? m[1] : shortName(c);
+    out.push({ id: c.id, label: courseLabel(c), name, tag: t ? addonName(c) : m ? m[2] : '', lang: c.lang, mark: markOf(c.lang, name),
+      due: c.due, new_left: c.new_left, new_chars: c.new_chars, seen: c.seen, total: c.total, mastered: c.mastered, course: c });
+  });
   return out;
 }
 
 const endHoliday = async () => { await api('/api/holiday', { on: false }); go('/', false); };
 
-function todayPanel() {
+// Which palette is on the page (look.js sets it on <html> before the first paint).
+const lookNow = () => (window.studyLook ? window.studyLook.now() : 'day');
+
+function todayPanel(date) {
   const t = OV.today, g = OV.streak;
   const mine = OV.courses.filter((c) => c.enrolled);
   const work = t.due + t.new_left;
   let head, sub, btn;
   if (!mine.length) {
-    head = 'Choose a course'; sub = '<p class="dim">You are not studying anything yet. Pick a course in the Library to begin.</p>';
+    head = 'Choose a course'; sub = '<p>You are not studying anything yet. Pick a course in the Library to begin.</p>';
     btn = '<a class="btn primary big" href="/library" data-link>Open the Library</a>';
   } else if (g.holiday) {
     head = 'You are on holiday';
-    sub = '<p class="dim">Your study streak is frozen until you return. Studying ends the holiday.</p>';
+    sub = '<p>Your study streak is frozen until you return. Studying ends the holiday.</p>';
     btn = '<button class="btn primary big" data-act="end-holiday">End the holiday</button>';
   } else if (work > 0) {
     head = g.studied_today ? 'More, if you like' : 'Today';
-    sub = `<div class="counts"><span class="count"><b class="num">${t.due}</b><span>to review</span></span><span class="count"><b class="num">${t.new_left}</b><span>${newWord(t.new_left, t.new_chars)}</span></span></div>${t.new_chars ? `<p class="dim small">${newNote(t.new_left, t.new_chars)}</p>` : ''}`;
-    btn = `<a class="btn primary big" href="/study" data-link>${g.studied_today ? 'Keep studying' : 'Start studying'}</a>`;
+    sub = `<div class="counts"><span class="count"><b class="num">${t.due}</b><span>to review</span></span><span class="count new"><b class="num">${t.new_left}</b><span>${newWord(t.new_left, t.new_chars)}</span></span></div>${t.new_chars ? `<p class="hero-note">${newNote(t.new_left, t.new_chars)}</p>` : ''}`;
+    btn = `<a class="btn primary big" href="/study" data-link data-enter>${g.studied_today ? 'Keep studying' : 'Start studying'}<span class="kbd">Enter</span></a>`;
   } else {
-    head = 'Done for today'; sub = '<p class="dim">Nothing more is due until tomorrow. Read something, or practise your weakest items.</p>';
-    btn = '<a class="btn big" href="/study?practice=1" data-link>Practise weak items</a>';
+    head = 'Done for today'; sub = '<p>Nothing more is due until tomorrow. Read something, or practise your weakest items.</p>';
+    btn = '<a class="btn primary big" href="/study?practice=1" data-link>Practise weak items</a>';
   }
   const extras = [OV.mistakes ? `<a href="/study?kind=mistakes" data-link>Put right ${num(OV.mistakes)} mistake${num(OV.mistakes) === 1 ? '' : 's'}</a>` : '',
     OV.can_listen && hasSpeech() ? '<a href="/study?kind=listen" data-link>Listening practice</a>' : ''].filter(Boolean).join('');
-  const risk = g.at_risk && !g.holiday && work > 0 ? `<p class="small risk">Study today to keep your ${num(g.streak)}-day streak${g.grace ? ` (${num(g.grace)} rest day${g.grace > 1 ? 's' : ''} in reserve)` : ''}.</p>` : '';
-  return `<section class="today"><h1>${head}</h1>${sub}${risk}
-    <div class="row today-act">${btn}${extras ? `<span class="links">${extras}</span>` : ''}</div></section>`;
+  const risk = g.at_risk && !g.holiday && work > 0 ? `<p class="risk">Study today to keep your ${num(g.streak)}-day streak${g.grace ? ` (${num(g.grace)} rest day${g.grace > 1 ? 's' : ''} in reserve)` : ''}.</p>` : '';
+  return `<section class="today hero ${work > 0 && mine.length && !g.holiday ? 'work' : 'idle'}"><div class="hero-text"><h1>${head}</h1><p class="date">${esc(date)}</p>${sub}${risk}
+    <div class="row today-act">${btn}${extras ? `<span class="links">${extras}</span>` : ''}</div></div><div class="hero-art" aria-hidden="true"></div></section>`;
 }
 
-/* The home page: what is due today, your courses, the streak. */
+// The picture on Home: a still life by day (inside the block), Neptune by night (behind the page, running off its corner).
+let homeMark = ['', ''];
+function homeArt() {
+  const home = view.querySelector('.home'); if (!home) return;
+  const night = lookNow() === 'night';
+  const slot = home.querySelector('.hero-art'); const sky = home.querySelector('.sky');
+  if (slot) slot.innerHTML = night ? '' : stillLife(homeMark[0], homeMark[1]);
+  if (sky) { sky.textContent = ''; if (night) sky.appendChild(neptune()); }
+}
+document.addEventListener('lookchange', homeArt);
+
+// The streak: the number, the week as seven pebbles (seven moons by night), three plain facts.
+function streakBand() {
+  const g = OV.streak; const wk = g.week || {}; const n = num(g.streak);
+  return `<section class="streak" aria-label="Your streak"><p class="st-n"><b class="num">${n}</b><span>day${n === 1 ? '' : 's'} in a row</span></p>
+      ${week(wk.marks, wk.today)}
+      <dl class="facts">
+        <div><dt>Best</dt><dd class="num">${num(g.best)} day${num(g.best) === 1 ? '' : 's'}</dd></div>
+        <div><dt>This week</dt><dd class="num">${num(wk.days)} of ${num(wk.goal)} study days</dd></div>
+        <div><dt>Today</dt><dd class="num">${num(OV.today.answers)} answer${num(OV.today.answers) === 1 ? '' : 's'}</dd></div>
+      </dl></section>`;
+}
+
+/* The home page: what is due today, the streak and its week, your courses. */
 function renderHome() {
   const lines = studyLines();
-  const g = OV.streak;
-  const streak = num(g.streak);
   const date = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-  const row = (c) => {
-    const todo = num(c.due) + num(c.new_left);
-    return `<li class="course-row"><div class="cr-name"><b>${esc(c.label)}</b><span class="dim small num">${num(c.seen)} of ${num(c.total)} learned · ${num(c.mastered)} mastered</span></div>
-      <div class="bar thin" aria-hidden="true"><i style="width:${Math.round(100 * num(c.seen) / Math.max(num(c.total), 1))}%"></i></div>
-      ${todo ? `<a class="cr-go" href="/study?course=${encodeURIComponent(c.id)}" data-link><span class="num">${num(c.due)}</span> due · <span class="num">${num(c.new_left)}</span> ${newWord(c.new_left, c.new_chars)}</a>` : '<span class="cr-go dim">Done today</span>'}</li>`;
+  const todo = (c) => num(c.due) + num(c.new_left);
+  // What has work today comes first, as cards (three at most); everything else is a line in the ledger.
+  const busy = lines.filter((c) => todo(c) > 0).sort((a, b) => todo(b) - todo(a));
+  const cards = busy.slice(0, 3);
+  if (lines.length <= 3) lines.forEach((c) => { if (!cards.includes(c)) cards.push(c); });
+  const rest = lines.filter((c) => !cards.includes(c)).sort((a, b) => todo(b) - todo(a));
+  homeMark = cards.length ? [cards[0].mark, cards[0].lang] : lines.length ? [lines[0].mark, lines[0].lang] : ['', ''];
+  const title = (c) => `${esc(c.name)}${c.tag ? `<small${String(c.tag).length > 3 ? ' class="own"' : ''}>${esc(c.tag)}</small>` : ''}`;
+  const counts = (c) => `${num(c.due) ? `<div><b class="num">${num(c.due)}</b>due</div>` : ''}${num(c.new_left) ? `<div><b class="num">${num(c.new_left)}</b>${newWord(c.new_left, c.new_chars)}</div>` : ''}`;
+  const card = (c) => {
+    const inner = `<div class="cc-top"><div><h3>${title(c)}</h3><p class="num"><b>${num(c.seen)}</b> of ${num(c.total)} learned<br><b>${num(c.mastered)}</b> mastered</p></div>
+        <span class="cc-ring">${ring(c.seen, c.mastered, c.total, { glyph: c.mark, lang: c.lang, label: false })}</span></div>
+      <div class="cc-nums">${todo(c) ? counts(c) : '<div class="cc-done">Done today</div>'}</div>`;
+    return `<li class="course-row">${todo(c) ? `<a href="/study?course=${encodeURIComponent(c.id)}" data-link>${inner}</a>` : `<div class="cc-box">${inner}</div>`}</li>`;
   };
-  view.innerHTML = `<div class="home"><p class="date dim">${esc(date)}</p>
-    ${todayPanel()}
-    ${lines.length ? `<section><h2>Your courses</h2><ul class="course-list">${lines.map(row).join('')}</ul></section>` : ''}
-    <section><h2>Streak</h2><dl class="facts">
-      <div><dt>Current</dt><dd class="num">${streak} day${streak === 1 ? '' : 's'}</dd></div>
-      <div><dt>Best</dt><dd class="num">${num(g.best)} day${num(g.best) === 1 ? '' : 's'}</dd></div>
-      <div><dt>This week</dt><dd class="num">${num(g.week.days)} of ${num(g.week.goal)} study days</dd></div>
-      <div><dt>Today</dt><dd class="num">${num(OV.today.answers)} answer${num(OV.today.answers) === 1 ? '' : 's'}</dd></div>
-    </dl></section>
+  // a ledger line: the course (its name opens its session when there is work), then its numbers in columns
+  const line = (c) => `<tr class="course-row${todo(c) ? '' : ' rest'}"><td class="lg-ring">${ring(c.seen, c.mastered, c.total, { glyph: c.mark, lang: c.lang, label: false })}</td>
+      <th scope="row" class="lg-name">${todo(c) ? `<a href="/study?course=${encodeURIComponent(c.id)}" data-link>${title(c)}</a>` : title(c)}</th>
+      <td class="num"><b>${num(c.seen)}</b> <span class="dim">of ${num(c.total)}</span></td><td class="num lg-m">${num(c.mastered)}</td>
+      ${todo(c) ? `<td class="num lg-d">${num(c.due) || ''}</td><td class="num lg-n">${num(c.new_left) || ''}${num(c.new_left) && newWord(c.new_left, c.new_chars) !== 'new' ? ' <small>characters</small>' : ''}</td>`
+    : '<td colspan="2" class="lg-done dim">Done today</td>'}</tr>`;
+  view.innerHTML = `<div class="home"><div class="sky" aria-hidden="true"></div>
+    ${todayPanel(date)}
+    ${streakBand()}
+    ${lines.length ? `<section class="courses"><h2 class="sr">Your courses</h2>
+      ${cards.length ? `<ul class="course-list cards k${cards.length}">${cards.map(card).join('')}</ul>` : ''}
+      ${rest.length ? `<table class="ledger"><thead><tr><td></td><th scope="col">${cards.length ? 'Also studying' : 'Course'}</th><th scope="col">learned</th><th scope="col" class="lg-m">mastered</th><th scope="col">due</th><th scope="col">new</th></tr></thead>
+        <tbody>${rest.map(line).join('')}</tbody></table>` : ''}</section>` : ''}
   </div>`;
+  homeArt();
   view.querySelectorAll('[data-act="end-holiday"]').forEach((un) => { un.onclick = endHoliday; });
+  // Enter starts today's session, unless a link or a button has the focus (it then does its own thing)
+  keyHandler = (e) => {
+    if (e.key !== 'Enter' || (e.target.closest && e.target.closest('a, button, input, select, textarea, summary'))) return;
+    const cta = view.querySelector('[data-enter]'); if (cta) { e.preventDefault(); cta.click(); }
+  };
 }
 
 /* ================= placement ================= */
@@ -419,8 +473,8 @@ async function runPlacement(course, done) {
     const qs = b.questions; const answers = qs.map(() => null); let cur = 0; let sending = false;
     const draw = () => {
       const q = qs[cur];
-      view.innerHTML = `<div class="session"><div class="top"><button aria-label="Stop the test" id="pl-exit">✕</button>
-          <div class="bar"><i style="width:${Math.round(100 * num(b.unit) / Math.max(num(b.units), 1))}%"></i></div><span class="dim small num">unit ${num(b.unit) + 1}/${num(b.units)}</span></div>
+      view.innerHTML = `<div class="session"><div class="top"><button aria-label="Stop the test" id="pl-exit">Stop</button><span class="where">${esc(title)} <span>placement</span></span>
+          <div class="bar"><i style="width:${Math.round(100 * num(b.unit) / Math.max(num(b.units), 1))}%"></i></div><span class="tally num">unit <b>${num(b.unit) + 1}</b> of ${num(b.units)}</span></div>
         <div class="ex"><p class="ask">${b.level ? `${esc(b.level)} · ` : ''}${esc(b.unit_title)}: ${esc(q.ask || '')}</p>
           ${questionHtml(q, answers[cur], 'pl')}
           <div class="foot"><div class="row"><button class="btn grow" id="pl-idk">I don't know</button><button class="btn primary big grow" id="pl-next">Next</button></div></div></div></div>`;
@@ -560,10 +614,16 @@ function runSession(s) {
     if (!confirm('Leave this session? Your answers so far are saved.')) return false;
     await finish(true); return true;
   };
+  let cur = null;               // the exercise on the page: the top line says which course and unit it is from
+  const where = () => {
+    const c = cur && OV.courses.find((x) => x.id === cur.course); if (!c) return '';
+    const u = (c.units || []).find((x) => x.id === cur.unit);
+    return `<span class="where">${esc(courseLabel(c))}${u ? ` <span>${esc(u.title)}</span>` : ''}</span>`;
+  };
   const shell = (inner) => {
-    view.innerHTML = `<div class="session"><div class="top"><button aria-label="Leave session" id="s-exit">✕</button>
+    view.innerHTML = `<div class="session"><div class="top"><button aria-label="Leave session" id="s-exit">Leave</button>${where()}
       <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${st.done}"><i style="width:${Math.round(100 * st.done / Math.max(total, 1))}%"></i></div>
-      <span class="dim small num">${st.done}/${total}</span></div><div class="ex">${inner}</div></div>`;
+      <span class="tally num"><b>${st.done}</b> of ${total}</span></div><div class="ex">${inner}</div></div>`;
     $('#s-exit').onclick = () => go('/');
   };
   const sayBtn = (text, lang, cls = '') => (canSpeak(lang) ? `<button class="say ${cls}" data-say="${esc(text)}" data-lang="${esc(lang)}" aria-label="Play audio">${ICON.sound}</button>` : '');
@@ -593,17 +653,22 @@ function runSession(s) {
     const events = [...st.events, ...((res && res.events) || [])];
     view.innerHTML = `<div class="session summary"><h1>${s.kind === 'read' ? 'Read, not heard' : s.practice ? 'Practice complete' : 'Session complete'}</h1>
       <p class="dim">${acc >= 90 ? 'Clean recall.' : acc >= 70 ? 'Solid work. The misses will come back until they stick.' : 'A hard session is where memory is built. The misses come back until they stick.'}</p>
-      <div class="gains"><div><b class="num">${acc}%</b><span>right first time</span></div><div><b class="num">${num(st.first)}</b><span>answered</span></div>${res && res.streak ? `<div><b class="num">${num(res.streak)}</b><span>day streak</span></div>` : ''}</div>
+      <div class="gains"><div><b class="num">${acc}%</b><span>right first time</span></div><div><b class="num">${num(st.first)}</b><span>answered</span></div>${res && res.streak ? `<div id="s-streak"><b class="num">${num(res.streak)}</b><span>day streak</span></div>` : ''}</div>
       ${res && res.counted === false && !s.practice ? '<p class="dim small">Finish a whole session for it to count toward your streak.</p>' : ''}
+      <div id="s-week"></div>
       ${events.length ? `<ul class="list panel">${events.map((e) => `<li>${esc(e.text)}</li>`).join('')}</ul>` : ''}
       <div class="foot"><div class="row">
         ${res && res.due_left > 0 && !s.practice ? '<a class="btn grow" href="/study" data-link>Keep going</a>' : ''}
         <a class="btn primary grow" href="/" data-link>Home</a></div></div></div>`;
-    refresh();
+    // a session that counted: the week, with today's mark now filled
+    refresh().then(() => {
+      const el = $('#s-week'); if (!el || !OV || !res || res.counted === false || !res.streak || s.practice) return;
+      el.innerHTML = streakBand(); const dup = $('#s-streak'); if (dup) dup.remove();      // the band says the streak
+    });
   }
 
   function showNotes() {
-    const n = notes.shift();
+    const n = notes.shift(); cur = null;
     shell(`<p class="ask">A new unit. Read this once, then practise.</p>
       <div class="introcard"><span class="newtag">New unit</span><h2>${esc(n.title)}</h2>
       <p class="dim">${esc(n.goal)}</p>${md(n.notes)}</div><div class="foot"><button class="btn primary big" id="s-next">Start learning</button></div>`);
@@ -614,6 +679,7 @@ function runSession(s) {
     if (notes.length) return showNotes();
     const ex = queue.shift();
     if (!ex) return finish(false);
+    cur = ex;
     if (ex.mode === 'intro') return intro(ex);
     if (ex.mode === 'listening') return listening(ex);      // it says itself when the language has no voice here
     tellNoVoice(ex.lang);
@@ -649,7 +715,7 @@ function runSession(s) {
       ${c.ex ? `<div class="exm"><div lang="${esc(lang)}">${esc(c.ex_k || c.ex)} ${sayBtn(c.ex, lang)}</div>${yomi(c.ex_k, c.ex)}${c.ex_rom ? `<div class="rom">${esc(c.ex_rom)}</div>` : ''}<div class="dim">${esc(c.ex_l1 || '')}</div></div>` : ''}`;
     const canClaim = c.type !== 'concept';
     shell(`<p class="ask">Something new. Read it, say it aloud, then continue.</p>
-      <div class="introcard"><span class="newtag">New</span>${body}${c.note ? `<div class="note">${esc(c.note)}</div>` : ''}</div>
+      <div class="introcard word"><span class="newtag">New</span>${body}${c.note ? `<div class="note">${esc(c.note)}</div>` : ''}</div>
       <div class="foot"><div class="row">${canClaim ? '<button class="btn grow" id="s-know">I know this already</button>' : ''}<button class="btn primary big grow" id="s-next">Got it</button></div></div>`);
     bindSay();
     if (c.type !== 'concept') speak(c.type === 'cloze' ? c.full : c.l2, lang);
@@ -884,9 +950,11 @@ function runSession(s) {
       else queue.splice(Math.min(3, queue.length), 0, { ...ex, retry: true, claim: false });   // it comes back until it is right
       view.querySelectorAll('.opt').forEach((o) => {
         o.disabled = true; const txt = ex.choices[+o.dataset.i];
-        if (txt === res.expected) o.classList.add('right'); else if (o === btn) o.classList.add('wrong');
+        if (txt === res.expected) { o.classList.add('right'); o.insertAdjacentHTML('beforeend', '<em class="mk">Right answer</em>'); }
+        else if (o === btn) { o.classList.add('wrong'); o.insertAdjacentHTML('beforeend', '<em class="mk">Your answer</em>'); }
       });
-      const inp = $('#s-in'); if (inp) inp.disabled = true;
+      const inp = $('#s-in'); if (inp) { inp.disabled = true; inp.classList.add(res.correct ? 'ok' : 'no'); }
+      const built = $('#s-built'); if (built) built.classList.add(res.correct ? 'ok' : 'no');
       feedback(ex, res, given);
     };
     if (tile) {
@@ -945,6 +1013,37 @@ function runSession(s) {
 
   next();
 }
+/* ---------------- layout hints, set here for every module that draws a question ---------------- */
+// Choices short enough to sit two abreast do; a short prompt is set large. When the verdict sheet comes up, what the
+// learner answered (the marked choices, the box they typed in) is scrolled clear of it: the sheet never covers them.
+const wide = (s) => { let n = 0; for (const ch of String(s)) n += /[\u1100-\u11ff\u2e80-\u9fff\uac00-\ud7af\uff00-\uffef]/.test(ch) ? 2 : 1; return n; };
+function clearOfSheet(foot) {
+  const ex = foot.closest('.ex') || view;
+  const box = (sel) => [...ex.querySelectorAll(sel)].map((m) => m.getBoundingClientRect());
+  const marked = box('.opt.right, .opt.wrong, .typed input, .built, .pic, .hw-pad, .chat');      // the answer given, and the right one
+  if (!marked.length) return;
+  const all = [...marked, ...box('.opt')];                                                         // and, where there is room, every choice
+  const top = window.innerHeight - foot.offsetHeight + (parseFloat(getComputedStyle(foot).borderTopWidth) || 0);      // where the sheet's edge comes to rest
+  const clear = (rects) => Math.max(...rects.map((r) => r.bottom)) - top + 22;
+  const room = Math.min(...marked.map((r) => r.top)) - 12;      // further than this and the marked answer would leave the top of the window
+  const by = Math.max(clear(marked), Math.min(clear(all), room));
+  if (by > 0) window.scrollBy({ top: by, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+function tidy() {
+  view.querySelectorAll('.opts:not([data-cols])').forEach((box) => {
+    const opts = [...box.children].filter((o) => o.classList.contains('opt'));
+    const longest = Math.max(0, ...opts.map((o) => wide((o.querySelector('span') || o).textContent.trim())));
+    box.dataset.cols = opts.length >= 2 && opts.length % 2 === 0 && longest <= 24 ? '2' : '1';
+  });
+  view.querySelectorAll('.prompt:not([data-len])').forEach((p) => {
+    const n = wide(p.textContent.trim());
+    p.dataset.len = p.classList.contains('long') || p.classList.contains('big') ? 'x' : n <= 16 ? 's' : n <= 44 ? 'm' : 'l';
+  });
+  const v = view.querySelector('.foot > .verdict:not([data-seen])');
+  if (v) { v.dataset.seen = '1'; clearOfSheet(v.parentElement); }
+}
+new MutationObserver(tidy).observe(view, { childList: true, subtree: true });
+
 let keyHandler = null;
 document.addEventListener('keydown', (e) => { if (keyHandler && !e.metaKey && !e.ctrlKey && !e.altKey) keyHandler(e); });
 window.addEventListener('beforeunload', (e) => { if (leaveGuard && document.body.classList.contains('in-session')) { e.preventDefault(); e.returnValue = ''; } });
@@ -958,7 +1057,6 @@ function renderLibrary(params) {
   const tracks = OV.tracks || [];
   const myTracks = tracks.filter((t) => t.enrolled), restTracks = tracks.filter((t) => !t.enrolled);
   const few = myTracks.length + mine.length <= 2;
-  const LANG_MARK = { fr: 'Fr', es: 'Es', zh: '中', ja: '日', ko: '한' };      // a language's mark, in its own script
   const byId = (id) => OV.courses.find((c) => c.id === id);
   // A course's units as a path. ``later``: a level not reached yet, so its units show as locked.
   const units = (c, enrolled, open, label, later = false) => {
@@ -977,9 +1075,8 @@ function renderLibrary(params) {
         <span><b>${esc(u.title)}</b><span class="dim small">Picture coming soon: this lesson opens once its picture is ready.</span></span></div>`).join('')}</div></details>`;
   };
   const card = (c) => {
-    const mark = c.kind === 'cert' ? String((c.exam && c.exam.code) || c.title).slice(0, 3) : String(c.title).slice(0, 2);
     return `<section class="panel course">
-    <header><span class="crest" aria-hidden="true">${esc(mark)}</span>
+    <header><span class="crest">${ring(c.seen, c.mastered, c.total, { glyph: markOf(c.lang, shortName(c)), lang: c.lang, label: false })}</span>
       <div class="grow"><h2>${esc(c.title)}</h2><p class="dim small">${esc(c.blurb)}</p></div>
       ${c.enrolled ? '<span class="tag on">Studying</span>' : !c.units.length && (c.soon || []).length ? '<span class="tag">Pictures coming soon</span>' : `<button class="btn primary" data-enroll="${esc(c.id)}">Start this course</button>`}</header>
     ${c.enrolled ? `<p class="small dim meta">${num(c.seen)} of ${num(c.total)} learned · ${num(c.mastered)} mastered · memory ${num(c.strength)}%</p>
@@ -1003,7 +1100,6 @@ function renderLibrary(params) {
   };
   // One card per language: its levels as one strip, its add-ons below, each level's units to browse.
   const trackCard = (t) => {
-    const mark = LANG_MARK[String(t.lang).slice(0, 2)] || String(t.language).slice(0, 2);
     const stages = t.stages.map((x) => byId(x.id)).filter(Boolean);
     const curIdx = t.stages.findIndex((x) => x.current);
     const strip = `<ol class="stages" aria-label="Levels">${t.stages.map((x) => {
@@ -1014,7 +1110,7 @@ function renderLibrary(params) {
     const cur = curIdx >= 0 ? t.stages[curIdx] : null;
     const addons = t.addons.map((a) => byId(a.id)).filter(Boolean);
     return `<section class="panel course langcourse">
-    <header><span class="crest" aria-hidden="true" lang="${esc(t.lang)}">${esc(mark)}</span>
+    <header><span class="crest">${ring(t.seen, t.mastered, t.total, { glyph: markOf(t.lang, t.language), lang: t.lang, label: false })}</span>
       <div class="grow"><h2>${esc(t.language)}</h2><p class="dim small">One course, ${esc(t.span)}: ${num(t.total).toLocaleString('en')} items in ${num(t.units)} units. Each level opens as you finish introducing the one before.</p></div>
       ${t.enrolled ? `<span class="tag on">Studying · ${esc(t.level)}</span>` : `<button class="btn primary" data-enroll="${esc(t.id)}">Start ${esc(t.language)}</button>`}</header>
     ${strip}
@@ -1176,7 +1272,7 @@ async function runDrill(kind, opts) {
   };
   const draw = () => {
     const q = d.questions[cur];
-    view.innerHTML = `<div class="session"><div class="top"><button aria-label="Stop the drill" id="d-exit">✕</button><div class="bar"><i style="width:${Math.round(100 * cur / d.questions.length)}%"></i></div><span class="dim small num">${cur + 1}/${d.questions.length}</span></div>
+    view.innerHTML = `<div class="session"><div class="top"><button aria-label="Stop the drill" id="d-exit">Stop</button><div class="bar"><i style="width:${Math.round(100 * cur / d.questions.length)}%"></i></div><span class="tally num"><b>${cur + 1}</b> of ${d.questions.length}</span></div>
       <div class="ex"><p class="ask">${esc(d.name)}${q.hint ? ` · ${esc(q.hint)}` : ''}</p><h2 class="prompt" lang="${esc(q.lang || '')}">${esc(q.q)}</h2>
       ${q.choices ? `<div class="opts">${q.choices.map((c, i) => `<button class="opt" data-c="${i}"><span>${esc(c)}</span></button>`).join('')}</div>`
         : `<div class="typed"><input type="text" id="d-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer" enterkeyhint="done" lang="${esc(q.lang || '')}">
@@ -1189,7 +1285,12 @@ async function runDrill(kind, opts) {
       const res = await api('/api/drill/answer', { drill: d.drill, n: q.n, answer: String(val) });
       if (res.ok === false) { toast(res.error); locked = false; return; }
       if (res.correct) score += 1;
-      view.querySelectorAll('.opt').forEach((o) => { o.disabled = true; if (q.choices[+o.dataset.c] === res.expected) o.classList.add('right'); else if (q.choices[+o.dataset.c] === val) o.classList.add('wrong'); });
+      const box = $('#d-in'); if (box) { box.disabled = true; box.classList.add(res.correct ? 'ok' : 'no'); }
+      view.querySelectorAll('.opt').forEach((o) => {
+        o.disabled = true;
+        if (q.choices[+o.dataset.c] === res.expected) { o.classList.add('right'); o.insertAdjacentHTML('beforeend', '<em class="mk">Right answer</em>'); }
+        else if (q.choices[+o.dataset.c] === val) { o.classList.add('wrong'); o.insertAdjacentHTML('beforeend', '<em class="mk">Your answer</em>'); }
+      });
       const slip = res.flag === 'accent' ? 'Right — mind the accents' : res.flag === 'tone' ? (q.lang === 'zh' ? 'Right — mind the tones' : 'Right — mind the long vowels') : 'Right';
       $('#d-foot').innerHTML = `<div class="verdict ${res.correct ? 'ok' : 'no'}" role="status"><div class="grow"><h3>${res.correct ? slip : 'Not quite'}</h3>
         <div class="ans" lang="${esc(q.lang || '')}">${esc(res.expected)}</div><p class="small">${esc(res.why)}</p></div></div><button class="btn primary big" id="d-next">Continue</button>`;
@@ -1220,8 +1321,8 @@ async function startTest(course, full) {
   };
   const draw = () => {
     const q = qs[cur]; const typed = isTyped(q.mode); const listq = q.mode === 'multi' || q.mode === 'order';
-    view.innerHTML = `<div class="session"><div class="top"><b class="grow">${esc(t.name)}</b><span class="timer" id="t-clock"></span></div>
-      <div class="ex"><p class="ask">Question ${cur + 1} of ${qs.length}. ${esc(q.ask || '')}</p>
+    view.innerHTML = `<div class="session"><div class="top"><span class="where grow">${esc(t.name)}</span><span class="tally num">question <b>${cur + 1}</b> of ${qs.length}</span><span class="timer" id="t-clock" role="timer" aria-label="Time left"></span></div>
+      <div class="ex"><p class="ask">${esc(q.ask || '')}</p>
       ${questionHtml(q, answers[cur], 't')}
       <p class="flagrow"><button class="btn quiet" id="t-flag" aria-pressed="${flagged.has(cur)}">${flagged.has(cur) ? '⚑ Flagged for review (tap to clear)' : '⚐ Flag for review'}</button></p>
       <div class="qnav">${qs.map((_, i) => `<button class="${i === cur ? 'cur' : ''} ${answers[i] ? 'done' : ''} ${flagged.has(i) ? 'flag' : ''}" data-q="${i}" aria-label="Question ${i + 1}${flagged.has(i) ? ', flagged' : ''}${answers[i] ? '' : ', unanswered'}">${i + 1}</button>`).join('')}</div>
@@ -1321,6 +1422,8 @@ async function renderProgress() {
       <div class="setting"><div class="grow"><b>Voices</b><div id="voices-row" class="voices-row">${voiceRows()}</div></div></div>
       <div class="setting"><div class="grow"><b>Handwriting</b><span>Known characters are sometimes asked written, stroke by stroke, on a writing pad. Turn it off if you only type.</span></div>
         <input type="checkbox" id="set-hand" ${set.handwriting !== false ? 'checked' : ''}></div>
+      <div class="setting"><div class="grow"><b>Look</b><span>Clay by day, Neptune by night. Auto follows this device's light or dark setting. Your choice is remembered on this device only.</span></div>
+        <div class="tabs seg" role="group" aria-label="Look" id="set-look">${[['auto', 'Auto'], ['day', 'Day'], ['night', 'Night']].map(([k, v]) => `<button type="button" data-pick="${k}" aria-pressed="${(window.studyLook ? window.studyLook.pref() : 'auto') === k}">${v}</button>`).join('')}</div></div>
       <div class="setting"><div class="grow"><b>Holiday mode</b><span>Freezes your study streak until you return. Studying ends it.</span></div>
         <button class="btn" id="set-hol">${g.holiday ? 'End the holiday' : 'Start a holiday'}</button></div>
       <div class="setting"><div class="grow"><b>Backup</b><span>Download all your progress as one file, or restore from one.</span></div>
@@ -1342,6 +1445,10 @@ async function renderProgress() {
   $('#set-ret').onchange = (e) => save({ retention: +e.target.value });
   $('#set-audio').onchange = (e) => save({ audio: e.target.checked });
   $('#set-hand').onchange = (e) => save({ handwriting: e.target.checked });
+  view.querySelectorAll('#set-look button').forEach((b) => { b.onclick = () => {
+    if (window.studyLook) window.studyLook.set(b.dataset.pick);
+    view.querySelectorAll('#set-look button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }; });
   $('#set-hol').onclick = async () => { await api('/api/holiday', { on: !g.holiday }); go('/progress', false); };
   $('#set-exp').onclick = async () => {
     const data = await api('/api/export'); if (data.ok === false) { toast(data.error); return; }
