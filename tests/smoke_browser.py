@@ -77,7 +77,8 @@ VOICES = """(() => {
     if (l !== 'ko-KR') voices.push(mk('Local ' + l, l, true));
   }
   const synth = { getVoices: () => voices, cancel() {}, addEventListener() {}, removeEventListener() {}, speaking: false, pending: false,
-    speak(u) { window.smokeSpoke(u && u.voice ? String(u.voice.name) : '', !!(u && u.voice && u.voice.localService === true)); } };
+    speak(u) { window.smokeSpoke(u && u.voice ? String(u.voice.name) : '', !!(u && u.voice && u.voice.localService === true), String((u && u.text) || ''));
+      setTimeout(() => { if (u && u.onend) u.onend({}); }, 25); } };
   Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
   window.SpeechSynthesisUtterance = function (text) { this.text = text; this.voice = null; this.lang = ''; this.rate = 1; };
 })();"""
@@ -99,7 +100,13 @@ def main() -> int:
             return route.continue_()
 
         ctx.route("**/*", gate)
-        ctx.expose_function("smokeSpoke", lambda name, local: spoken.append((name, bool(local))))
+        said: list[str] = []                 # the text of every utterance, in order
+
+        def spoke(name, local, text=""):
+            spoken.append((name, bool(local)))
+            said.append(text)
+
+        ctx.expose_function("smokeSpoke", spoke)
         ctx.add_init_script(VOICES)
         pg = ctx.new_page()
         pg.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
@@ -251,6 +258,65 @@ def main() -> int:
         pg.goto(BASE + "/trials", wait_until="load", timeout=25000)
         pg.wait_for_selector("[data-trial]", timeout=10000)
 
+        # 6b) a listening conversation: heard line by line with a local voice, in order, the text hidden until
+        # the questions are answered. (The words of the first four Spanish units are marked as met, as a
+        # learner who reached unit 4 would have them: a conversation is only offered when its words are known.)
+        status = pg.evaluate("""async () => {
+          const post = (p, b) => fetch(p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) });
+          await post('/api/enroll', { course: 'spanish', on: true });
+          await post('/api/enroll', { course: 'spanish-listen', on: true });
+          const st = await (await fetch('/api/export')).json();
+          const now = Date.now() / 1000;
+          for (const u of ['es-01', 'es-02', 'es-03', 'es-04']) {
+            const d = await (await fetch('/api/unit?course=spanish-a1&unit=' + u)).json();
+            for (const it of d.items) st.cards[it.id] = { s: 30, d: 5, due: now + 20 * 86400, last: now - 86400, reps: 3, lapses: 0, seen: now - 5 * 86400, ok: 3 };
+          }
+          return (await post('/api/import', st)).status;
+        }""")
+        assert status == 200, f"could not prepare the listening step: {status}"
+        pg.goto(BASE + "/library", wait_until="load", timeout=25000)
+        pg.wait_for_selector("[data-addon='spanish-listen'][aria-checked='true']", timeout=10000)
+        assert "Listening" in pg.inner_text(".addons"), "the Library does not name the Listening add-on"
+        pg.goto(BASE + "/study?course=spanish-listen", wait_until="load", timeout=25000)
+        pg.wait_for_selector("#ls-go, #s-next", timeout=10000)
+        if not pg.query_selector("#ls-go"):
+            pg.click("#s-next")                   # the unit's notes come first
+        pg.wait_for_selector("#ls-go", timeout=10000)
+        before = len(said)
+        pg.click("#ls-go")
+        pg.wait_for_selector(".ls-who", timeout=5000)
+        assert not pg.query_selector(".ls-text"), "the text is on the page during the first listen"
+        pg.wait_for_selector("#ls-next:not([disabled])", timeout=20000)
+        lines = said[before:]
+        assert len(lines) >= 4 and all(lines), f"the conversation was not spoken line by line: {lines}"
+        assert all(local for _, local in spoken[before:]), "a conversation line was spoken with a voice that is not on the device"
+        assert not pg.query_selector(".ls-text") and lines[0] not in pg.inner_text(".ex"), "the text was shown before the questions"
+        pg.click("#ls-next")
+        for _ in range(30):
+            pg.wait_for_selector(".opt:not(:disabled), #s-next, #ls-next, .ls-open", timeout=10000)
+            if pg.query_selector(".ls-open"):
+                break
+            assert not pg.query_selector(".ls-text"), "the text is on the page before every question is answered"
+            if pg.query_selector("#s-next"):
+                pg.click("#s-next")
+            elif pg.query_selector(".ls-ahead"):
+                pg.click("#ls-next")              # the second listen: straight on to the detail questions
+            elif pg.query_selector(".opt[data-step]"):
+                for o in pg.query_selector_all(".opt[data-step]"):
+                    o.click()
+                pg.click("#s-check")
+            else:
+                pg.click(".opt[data-i]:not(:disabled)")
+            pg.wait_for_timeout(60)
+        pg.wait_for_selector(".ls-open .ls-text", timeout=10000)     # revealed only now
+        shown = [t.strip() for t in pg.locator(".ls-text .ls-line .l2").all_inner_texts()]
+        assert shown == lines[:len(shown)] and len(shown) == len(set(lines)), f"the lines spoken are not the transcript, in order: {lines} / {shown}"
+        assert pg.query_selector(".ls-marks li"), "the answers are not shown with the transcript"
+        pg.click("#ls-next")
+        pg.wait_for_selector("[data-hard='nothing']", timeout=5000)
+        pg.click("[data-hard='nothing']")
+        pg.wait_for_selector(".gains", timeout=10000)
+
         # 7) phone width, light mode (the default is dark)
         m = b.new_context(viewport={"width": 390, "height": 800}, color_scheme="light")
         m.route("**/*", gate)
@@ -266,7 +332,7 @@ def main() -> int:
     assert not remote, f"the app spoke with a voice that is not on the device: {remote[:5]}"
     assert len({name for name, _ in spoken}) >= 2, f"expected speech in the course and in the reader: {spoken[:5]}"
     assert not errors, f"JS errors: {errors[:5]}"
-    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, tests, drills, progress, settings and holiday mode, phone)")
+    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, tests, drills, progress, settings and holiday mode, a listening conversation, phone)")
     return 0
 
 

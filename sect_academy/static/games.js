@@ -114,7 +114,7 @@ async function startRound(game, opts, ctx) {
     const q = qs[cur];
     const t0 = performance.now();
     let locked = false; let looks = 1;
-    const head = `<div class="top"><button id="g-exit" class="g-stop">Stop</button><div class="bar azure" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax="${qs.length}" aria-valuenow="${cur}"><i style="width:${Math.round(100 * cur / qs.length)}%"></i></div>
+    const head = `<div class="top"><button id="g-exit" class="g-stop">Stop</button><div class="bar" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax="${qs.length}" aria-valuenow="${cur}"><i style="width:${Math.round(100 * cur / qs.length)}%"></i></div>
       <span class="dim small num">${cur + 1}/${qs.length}</span>${rd.timed ? '<span class="g-clock num" id="g-clock" role="timer" aria-label="Time so far"></span>' : ''}</div>`;
     const ask = `<p class="ask">${esc(rd.name)}${q.course ? ` · ${esc(q.course)}` : ''} · ${esc(q.ask || '')}${q.again ? ' · once more' : ''}</p>`;
     const promptHtml = q.prompt_k
@@ -170,8 +170,8 @@ async function startRound(game, opts, ctx) {
       const mineTyped = !ok && typeof picked === 'string' && picked && !q.choices ? `<p class="small dim">You typed: ${esc(picked)}</p>` : '';
       const added = !ok && rd.timed && num(rd.miss_adds_ms) ? `<p class="small dim">${clock(num(rd.miss_adds_ms), true)} added to your time.</p>` : '';
       const back = res.added && res.added.length ? '<p class="small dim">It comes back once at the end of the round.</p>' : '';
-      $('#g-foot').innerHTML = `<div class="verdict ${ok ? 'ok' : 'no'}" role="status"><span class="g-sign" aria-hidden="true">${ok ? '✓' : '✗'}</span><div class="grow"><h3>${title}</h3>${expected}${mineTyped}${explainHtml(res, q)}${added}${back}</div></div>
-        <button class="btn ${ok ? 'primary' : 'g-after-miss'} big" id="g-next">${res.finished ? 'See the result' : 'Continue'}</button>`;
+      $('#g-foot').innerHTML = `<div class="verdict ${ok ? 'ok' : 'no'}" role="status"><div class="grow"><h3>${title}</h3>${expected}${mineTyped}${explainHtml(res, q)}${added}${back}</div></div>
+        <button class="btn primary big" id="g-next">${res.finished ? 'See the result' : 'Continue'}</button>`;
       const b = $('#g-next'); b.focus();
       b.onclick = () => { if (res.finished && res.summary) { end(res.summary); return; } cur += 1; if (cur >= qs.length) { leave(); return; } draw(); };
       ctx.setKeys(null);

@@ -37,6 +37,7 @@ export function listenExercise(ex, ctx) {
   const st = { reading: !!ex.reading, text: ex.text || null, slow: 0, played: 0, answers: {}, result: null, opened: null,
     guess: new Set(), heard: null, stop: null, token: 0, tallied: false };
   ctx.setKeys(null);
+  const show = (html) => { ctx.shell(html); window.scrollTo(0, 0); };      // each step starts at the top of the page
   const leave = () => { st.token += 1; if (st.stop) st.stop(); hush(); ctx.closeLookup(); };
   const head = (step) => `<p class="ask">${st.reading ? 'Reading version' : 'Listening'} · ${esc(step)}${st.reading ? ' <span class="tag">not counted as listening</span>' : ''}</p>`;
   const title = () => `<h2 class="ls-title">${esc(ex.title)}</h2>${ex.scene ? `<p class="ls-scene">${esc(ex.scene)}</p>` : ''}`;
@@ -94,7 +95,7 @@ export function listenExercise(ex, ctx) {
   }
   function voiceFailed() {
     leave();
-    ctx.shell(`${head('the voice stopped')}<div class="introcard">${title()}
+    show(`${head('the voice stopped')}<div class="introcard">${title()}
       <p>The voice on this device stopped part of the way through, so the conversation cannot be played right now.</p>
       <p class="dim small">You can try again, or read it instead. Read, it does not count as listening: it will be played to you another day.</p></div>
       <div class="foot"><div class="row"><button class="btn grow" id="ls-read">Read it instead</button><button class="btn primary grow" id="ls-retry">Try again</button></div></div>`);
@@ -114,20 +115,20 @@ export function listenExercise(ex, ctx) {
     if (!ctx.audioOn() && hasSpeech()) return noSound();
     if (!hasSpeech() || (voicesKnown() && !voiceFor(lang))) return noVoice();
     if (!voicesKnown()) {
-      ctx.shell(`${head('checking this device’s voices')}<p class="loading">One moment…</p>`);
+      show(`${head('checking this device’s voices')}<p class="loading">One moment…</p>`);
       const off = onVoices(() => { off(); start(); });
       return null;
     }
     return scene();
   }
   function noVoice() {
-    ctx.shell(`${head('no voice')}<div class="introcard ls-novoice">${noVoiceHtml(lang, ex.language)}
+    show(`${head('no voice')}<div class="introcard ls-novoice">${noVoiceHtml(lang, ex.language)}
       <p class="dim small">Until then you can read this conversation and answer the same questions. Read, it is not counted as understood by ear: it will still be played to you the first time a voice is there.</p></div>
       <div class="foot"><div class="row"><button class="btn grow" id="ls-skip">Skip it for now</button><button class="btn primary grow" id="ls-read">Read it instead</button></div></div>`);
     $('#ls-read').onclick = toReading; $('#ls-skip').onclick = () => { leave(); ctx.next(); };
   }
   function noSound() {
-    ctx.shell(`${head('sound is off')}<div class="introcard"><h2>Sound is switched off</h2>
+    show(`${head('sound is off')}<div class="introcard"><h2>Sound is switched off</h2>
       <p class="dim">This is a conversation to listen to. Sound is switched off in Settings, so it cannot be played.</p></div>
       <div class="foot"><div class="row"><button class="btn grow" id="ls-skip">Skip it for now</button><button class="btn grow" id="ls-read">Read it instead</button><button class="btn primary grow" id="ls-on">Play it anyway</button></div></div>`);
     $('#ls-read').onclick = toReading; $('#ls-skip').onclick = () => { leave(); ctx.next(); };
@@ -137,7 +138,7 @@ export function listenExercise(ex, ctx) {
   /* ---------- 1: the scene, and a guess ---------- */
   function scene() {
     const p = ex.predict;
-    ctx.shell(`${head('before you listen')}
+    show(`${head('before you listen')}
       <div class="introcard"><span class="newtag">${ex.first ? 'A new conversation to hear' : 'A conversation you have heard, again'}</span>${title()}
       ${p ? `<div class="ls-predict"><p><b>${esc(p.q)}</b> <span class="dim small">A guess, not marked. You find out after the first listen.</span></p>
         <div class="bank">${p.options.map((o, i) => `<button type="button" class="tile ls-guess" data-g="${i}" aria-pressed="false" lang="${esc(lang)}">${esc(o)}${p.options_rom ? `<small class="trom">${esc(p.options_rom[i])}</small>` : ''}</button>`).join('')}</div></div>` : ''}
@@ -152,7 +153,7 @@ export function listenExercise(ex, ctx) {
   function bindGiveUp() { const b = $('#ls-open'); if (b) b.onclick = async () => { if (await reveal()) { st.early = true; ask(nextUnanswered()); } }; }
   const nextUnanswered = () => qs.find((q) => !(q.n in st.answers)) || null;
   function first() {
-    ctx.shell(`${head('first listen')}<div class="ls-stage">${title()}
+    show(`${head('first listen')}<div class="ls-stage">${title()}
       <p class="dim small">Nothing to read yet. The marker shows who is speaking.</p>${playerHtml('')}</div>
       <div class="foot"><button class="btn primary big" id="ls-next" disabled>Answer two questions</button>${giveUp}</div>`);
     const nx = $('#ls-next');
@@ -186,7 +187,7 @@ export function listenExercise(ex, ctx) {
     const of = `${qs.indexOf(q) + 1} of ${qs.length}`;
     const opts = q.kind === 'order' ? ctx.questionHtml({ mode: 'order', steps: q.steps, prompt: '' }, null, 'ls')
       : `<div class="opts">${q.options.map((c, i) => `<button class="opt" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(c)}</span></button>`).join('')}</div>`;
-    ctx.shell(`${head(stage)}${predictionHtml()}
+    show(`${head(stage)}${predictionHtml()}
       ${st.reading && !st.opened ? `<details class="ls-reread" open><summary>The conversation</summary>${textHtml(st.text || [])}</details>` : ''}
       ${st.opened ? `<details class="ls-reread"><summary>The text (open)</summary>${textHtml(st.opened.lines)}</details>` : ''}
       <p class="ls-qn dim small">Question ${esc(of)}${q.kind === 'tfn' ? ' · true, false, or not said?' : ''}</p>
@@ -231,7 +232,7 @@ export function listenExercise(ex, ctx) {
   /* ---------- 4: second listen, the detail questions in view ---------- */
   function second() {
     st.secondDone = true;
-    ctx.shell(`${head('second listen')}<div class="ls-stage">${title()}
+    show(`${head('second listen')}<div class="ls-stage">${title()}
       <p class="dim small">Read the questions first. Then listen again for these details.</p>
       <ol class="ls-ahead">${detail.map((q) => `<li>${esc(q.q)}${q.kind === 'tfn' ? ' <span class="dim small">(true, false, or not said)</span>' : q.kind === 'order' ? ` <span class="dim small">(${q.steps.map(esc).join(' · ')})</span>` : ''}</li>`).join('')}</ol>
       ${playerHtml('Press Play when you have read the questions.')}</div>
@@ -244,7 +245,7 @@ export function listenExercise(ex, ctx) {
 
   /* ---------- the reading version: the text from the start ---------- */
   function readingStage() {
-    ctx.shell(`${head('read it')}<div class="introcard"><span class="newtag">To read, not to hear</span>${title()}
+    show(`${head('read it')}<div class="introcard"><span class="newtag">To read, not to hear</span>${title()}
       ${textHtml(st.text || [])}
       <p class="dim small ls-how">The same questions follow. This is practice: the conversation is still played to you, for the first time, once a voice is there.</p></div>
       <div class="foot"><button class="btn primary big" id="ls-go">Answer the questions</button></div>`);
@@ -270,7 +271,7 @@ export function listenExercise(ex, ctx) {
       : (res.reading ? 'Read, not heard: nothing is scheduled. It will be played to you once a voice is there.' : 'Practice: its schedule does not change.');
     const verdict = res.grade === 'good' ? 'You followed it' : res.grade === 'hard' ? (res.early && !num(res.wrong) ? 'Right, with the text open' : 'Nearly all of it') : 'This one needs another hearing';
     const marks = r.marks || [];
-    ctx.shell(`${head('the text')}
+    show(`${head('the text')}
       <div class="verdict ${res.grade === 'again' ? 'no' : 'ok'} ls-result" role="status"><h3>${esc(verdict)}</h3>
         <p>${num(right)} of ${num(res.asked)} right${res.early ? ', and the text was opened before the last answer' : ''}. <span class="dim">${esc(when)}</span></p></div>
       <div class="ls-open">${title()}
@@ -302,7 +303,8 @@ export function listenExercise(ex, ctx) {
       try { toks = await ctx.words(text, lang); } catch (_) { toks = null; }
       if (!toks || !el.isConnected) continue;
       let at = 0;
-      el.innerHTML = toks.map((t) => { const s = String(t.t); const o = at; at += s.length; return t.k ? `<span class="w" data-o="${o}">${esc(s)}</span>` : esc(s); }).join('');
+      const who = new Set(lines.flatMap((l) => String(l.name || '').split(/\s+/)));      // a speaker's name is not a word to look up
+      el.innerHTML = toks.map((t) => { const s = String(t.t); const o = at; at += s.length; return t.k && !who.has(s) ? `<span class="w" data-o="${o}">${esc(s)}</span>` : esc(s); }).join('');
       el.querySelectorAll('.w').forEach((w) => { w.onclick = () => {
         const o = num(w.dataset.o); const word = w.textContent;
         ctx.lookup(word, lang, lines[i].l2, { pre: text.slice(Math.max(0, o - 6), o), post: text.slice(o + word.length, o + word.length + 6) }, w);
@@ -312,7 +314,7 @@ export function listenExercise(ex, ctx) {
 
   /* ---------- 7: what made it hard, and the follow-up ---------- */
   function whatWasHard() {
-    ctx.shell(`${head('one last thing')}<div class="ls-stage"><h2 class="ls-title">What made it hard?</h2>
+    show(`${head('one last thing')}<div class="ls-stage"><h2 class="ls-title">What made it hard?</h2>
       <p class="dim">One tap. It chooses what comes next, and how the next conversation is played.</p>
       <div class="opts ls-hard">${HARD.map(([k, label]) => `<button class="opt" data-hard="${k}"><span>${esc(label)}</span></button>`).join('')}</div></div>
       <div class="foot" id="s-foot"></div>`);
@@ -327,13 +329,13 @@ export function listenExercise(ex, ctx) {
     }; });
   }
   function followNote(h, p) {
-    ctx.shell(`${head('noted')}<div class="introcard"><h2>${esc(h)}</h2><p class="dim">${esc(p)}</p></div>
+    show(`${head('noted')}<div class="introcard"><h2>${esc(h)}</h2><p class="dim">${esc(p)}</p></div>
       <div class="foot"><button class="btn primary big" id="ls-next">Continue</button></div>`);
     $('#ls-next').onclick = () => { leave(); ctx.next(); }; $('#ls-next').focus();
   }
   function lookupWords() {
     const r = st.opened;
-    ctx.shell(`${head('the words')}<div class="ls-open"><h2 class="ls-title">Tap the words you did not know</h2>
+    show(`${head('the words')}<div class="ls-open"><h2 class="ls-title">Tap the words you did not know</h2>
       <p class="dim small" id="ls-status">Each one opens with its meanings. “Save word” puts it in My words, and it will be taught to you.</p>
       ${textHtml(r.lines, { english: true })}</div>
       <div class="foot"><button class="btn primary big" id="ls-next">Continue</button></div>`);
@@ -343,7 +345,7 @@ export function listenExercise(ex, ctx) {
   }
   function pauses() {
     const r = st.opened;
-    ctx.shell(`${head('once more, with pauses')}<div class="ls-open"><h2 class="ls-title">One line at a time</h2>
+    show(`${head('once more, with pauses')}<div class="ls-open"><h2 class="ls-title">One line at a time</h2>
       <p class="dim small" id="ls-status" role="status">A long pause after every line. Follow the text as it is said.</p>
       <div class="row ls-ctl"><button class="btn" id="ls-play">Play with pauses</button><button class="btn" id="ls-slow" aria-pressed="false">Slower</button><span class="dim small" id="ls-rate"></span></div>
       ${textHtml(r.lines, { english: true })}</div>
@@ -368,7 +370,7 @@ export function listenExercise(ex, ctx) {
       const d = list[k]; if (!d) return ctx.next();
       const ln = ex.lines[d.line];
       const sayIt = async () => { const parts = cast(lang, ex.speakers); st.token += 1; if (st.stop) st.stop(); const [done, stop] = speakLine(ln.say, parts[ln.who], { rate: rate() }); st.stop = stop; const how = await done; if (how === 'error') ctx.toast('The voice stopped.'); };
-      ctx.shell(`${head(`hear it, type it (${k + 1} of ${list.length})`)}<div class="ls-stage"><h2 class="ls-title">Type the line you hear</h2>
+      show(`${head(`hear it, type it (${k + 1} of ${list.length})`)}<div class="ls-stage"><h2 class="ls-title">Type the line you hear</h2>
         <p class="dim small">One line of the conversation, as often as you like. ${/^(zh|ja|ko)/.test(lang) ? 'You can type it in the script or in its romanisation.' : 'Spelling counts; capitals and punctuation do not.'} Practice only.</p>
         <div class="row ls-ctl"><button class="btn" id="ls-say">Play the line</button><button class="btn" id="ls-slow" aria-pressed="${st.slow > 0}">Slower</button></div>
         <div class="typed"><input type="text" id="s-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${esc(lang)}" aria-label="What you heard" enterkeyhint="done"></div></div>

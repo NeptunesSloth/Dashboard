@@ -365,7 +365,9 @@ def _glosses(track: str) -> dict[str, set[str]]:
             for it in u["items"]:
                 if it.get("l2") and it.get("l1") and it["type"] in ("vocab", "phrase", "pin", "glyph"):
                     main = re.sub(r"\([^)]*\)", " ", str(it["l1"]))          # the meaning, not the note in brackets
-                    out.setdefault(_bare(str(it["l2"])).lower(), set()).update(_content(main))
+                    key = _bare(str(it["l2"])).lower()
+                    for k in {key, re.sub(r"^(?:el|la|los|las|un|una|le|les|une|des|l['’])\s*", "", key)}:      # el estudiante -> estudiante
+                        out.setdefault(k, set()).update(_content(main))
     return out
 
 

@@ -87,8 +87,19 @@ _SPLIT = {"ㄳ": ("ㄱ", "ㅅ"), "ㄵ": ("ㄴ", "ㅈ"), "ㄶ": ("", "ㄴ"), "ㄺ
 _ASP = {"ㄱ": "ㅋ", "ㄷ": "ㅌ", "ㅂ": "ㅍ", "ㅈ": "ㅊ"}
 
 
+# ㄴ-insertion (표준 발음법 29): in some compounds a second part that begins with i or y is said with an added n,
+# which then follows the usual rules (알약 al-lyak, 색연필 saeng-nyeon-pil). It is a fact about each word, not a
+# rule of spelling, so the words are listed: {compound: the syllable the n is added to}.
+_N_INSERT = {"알약": 1, "물약": 1, "내복약": 2, "서울역": 2, "지하철역": 3, "색연필": 1, "한여름": 1, "꽃잎": 1, "깻잎": 1,
+             "나뭇잎": 2, "솜이불": 1, "담요": 1, "식용유": 2, "휘발유": 2, "볼일": 1, "눈요기": 1, "막일": 1, "물엿": 1}
+
+
 def _romanise_word(w: str) -> str:
     sy = [list(jamo(c)) for c in w]
+    for word, at in _N_INSERT.items():
+        k = w.find(word)
+        if k >= 0 and sy[k + at][0] == "ㅇ":
+            sy[k + at][0] = "ㄴ"
     out = []
     for i, (lead, v, f) in enumerate(sy):
         nxt = sy[i + 1] if i + 1 < len(sy) else None
