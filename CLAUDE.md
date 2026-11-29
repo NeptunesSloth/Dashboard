@@ -83,7 +83,7 @@ sect_academy/
                 handwriting.js (writing pad, live stroke hints, demo, self-check),
                 art.js (places the painted art: the room grid, tiles, scenes, emblems), art/*.webp, academy.css, sw.js,
                 vendor/pdfjs/ (Mozilla pdf.js 3.11.174, Apache-2.0, LICENSE there)
-tests/          test_engine.py, test_tracks.py, test_sect_optional.py, test_drills_lang.py, test_colony.py, test_dao.py, test_api.py, test_reader.py, test_reader_words.py, test_lexicon_fr_ko.py,
+tests/          test_engine.py, test_learner.py, test_tracks.py, test_sect_optional.py, test_drills_lang.py, test_colony.py, test_dao.py, test_api.py, test_reader.py, test_reader_words.py, test_lexicon_fr_ko.py,
                 test_handwriting.py, test_overhaul.py (the sect overhaul, stage by stage),
                 test_lexicon_zh_ja.py, lexicon_quality.py (zh/ja hit rate and word boundaries on the courses),
                 balance.py + test_balance.py (scripted 150-day games),
@@ -121,6 +121,13 @@ docs/           ACADEMY_CONTENT.md, the design spec, research
   in the research ledger) so research never needs study.
 - **Nothing bad happens while the app is closed**: time away runs in quiet mode
   (no events, no starvation damage, no deaths), capped at 48 sim hours.
+- **Exercise forms climb on right answers** (`engine._rung`: the card's `ok` count, kept by `state.py`;
+  older cards use reps less lapses): choose the meaning, choose the word, build, type. A miss repeats the
+  step. A new conversation is read through first (an `intro` card with every line) and rehearsed at once.
+  Cloze options are shown in one case (`_cloze_case`: capitals where the blank opens a sentence, also
+  after ¿ ¡), graded case-blind. Placement and trials ask characters as `glyph_type` and a conversation
+  as one typed line (`line:<n>`, `isTyped` in `academy.js`). Mandarin asks say how a tone is typed; one
+  syllable with no tone is wrong but flagged `no_tone` so the page can say so (tests: `test_learner.py`).
 - **Grading and scheduling are server-side.** The server records what each
   session issued; only an issued item's first answer is scheduled and paid.
 - **Don't hand-tune FSRS constants.**
