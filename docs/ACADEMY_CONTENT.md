@@ -363,8 +363,11 @@ on all five packs, and `python -m sect_academy.packs` checks the shape and the k
   neighbour leaves that word answerable in the script only. A test holds that every word of every
   line lines up.
 - **Romanisation** is checked against the repo's tools as everywhere (pinyin by the dictionary,
-  rōmaji letter for letter, Revised Romanization by the sound rules). Korean compounds that add an
-  n (알약 allyak, 지하철역 jihacheollyeok) are listed in `lexicon/ko.py` (`_N_INSERT`).
+  rōmaji letter for letter, Revised Romanization by the sound rules). Korean words said in a way the
+  spelling does not give are listed in `lexicon/ko.py`: compounds that add an n (`_N_INSERT`: 알약 allyak,
+  지하철역 jihacheollyeok, 집안일 jibannil), Sino-Korean ㄴ + ㄹ said nn (`_NN`: 판단력 pandannyeok), and a
+  final reduced before a vowel-initial word (`_LINK`: 첫인상 cheodinsang; before 없다 always: 맛없다
+  madeopda). A new word of that kind is added to its list, with a case in `tests/test_lexicon_fr_ko.py`.
 - Never rename an item id; never edit a conversation's words without the checker clean and a second,
   independent check.
 

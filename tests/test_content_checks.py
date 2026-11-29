@@ -275,7 +275,9 @@ def test_japanese_romaji_spells_the_kana(lang):
     assert not bad, bad[:20]
 
 
-_RR_AS_SAID = {"넓적다리뼈": "neopjeokdarippyeo"}       # 넓 is said 넙 in 넓적-, an exception the rules do not cover
+# A word said in a way that neither the rules nor the word lists of ``lexicon.ko`` give: {l2: its romanisation}.
+# None at present (넓적다리뼈, 넓 said 넙, was the one entry until the romaniser learned 넓적-).
+_RR_AS_SAID: dict[str, str] = {}
 
 
 @pytest.mark.parametrize("lang", sorted(LANGS))

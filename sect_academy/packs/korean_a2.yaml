@@ -46,7 +46,7 @@ units:
       - {id: ko2-01-dam, type: glyph, l2: "닮", rom: "dam", l1: "as in 닮다 (to resemble): ㄻ, only ㅁ is said"}
       - {id: ko2-01-sam, type: glyph, l2: "삶", rom: "sam", l1: "life; as in 삶다 (to boil in water): ㄻ"}
       - {id: ko2-01-mak, type: glyph, l2: "맑", rom: "mak", l1: "as in 맑다 (clear): ㄺ, only ㄱ is said; 맑아요 = malgayo"}
-      - {id: ko2-01-bak, type: glyph, l2: "밝", rom: "bak", l1: "as in 밝다 (bright): ㄺ, only ㄱ is said; 밝아요 = balgayo"}
+      - {id: ko2-01-bak, type: glyph, l2: "밝", rom: "bak", l1: "as in 밝다 (bright): ㄺ, only ㄱ is said, except before ㄱ, where it is ㄹ (밝고 = balgo); 밝아요 = balgayo"}
       - {id: ko2-01-heuk, type: glyph, l2: "흙", rom: "heuk", l1: "soil, earth: ㄺ, only ㄱ is said"}
       - {id: ko2-01-sil, type: glyph, l2: "싫", rom: "sil", l1: "as in 싫다 (unwanted): ㅀ; 싫어요 = sireoyo"}
       - {id: ko2-01-il, type: glyph, l2: "잃", rom: "il", l1: "as in 잃어버리다 (to lose): ㅀ, the ㅎ is silent before a vowel"}
@@ -736,7 +736,7 @@ units:
       - {id: ko2-09-gilireo, type: phrase, l2: "길을 잃어버렸어요.", rom: "gireul ireobeoryeosseoyo", l1: "I'm lost. (I have lost my way)", alt: ["길을 잃었어요.", "gireul ireosseoyo"]}
       - {id: ko2-09-myeotbeonchulgu, type: phrase, l2: "몇 번 출구로 나가요?", rom: "myeot beon chulguro nagayo", l1: "Which exit number do I take?", alt: ["몇 번 출구예요?", "myeot beon chulguyeyo", "몇 번 출구로 나가야 해요?", "myeot beon chulguro nagaya haeyo"]}
       - {id: ko2-09-c1, type: cloze, text: "오른쪽으로 가___ 은행이 있어요.", answer: "면", alt: ["myeon"], l1: "If you go right, there's a bank.", note: "Vowel stem (가): 면."}
-      - {id: ko2-09-c2, type: cloze, text: "이 길을 건너___ 왼쪽으로 가세요.", answer: "서", alt: ["seo"], l1: "Cross this road and then go left.", note: "건너 + 어서 → 건너서: the next step happens there."}
+      - {id: ko2-09-c2, type: cloze, text: "이 길을 건너___ 왼쪽으로 가세요.", answer: "서", alt: ["seo", "고", "go", "면", "myeon"], l1: "Cross this road and then go left.", note: "건너 + 어서 → 건너서: the next step happens there."}
       - {id: ko2-09-c3, type: cloze, text: "버스에서 ___ 조금 걸어가세요.", answer: "내려서", alt: ["naeryeoseo"], l1: "Get off the bus and then walk a little.", note: "내리 + 어서 → 내려서."}
       - {id: ko2-09-c4, type: cloze, text: "저는 지하철을 ___ 회사에 가요.", answer: "타고", alt: ["tago"], l1: "I take the subway to work.", note: "With 타다, use -고, not -아서."}
       - {id: ko2-09-c5, type: cloze, text: "다음 역에서 삼 호선으로 ___.", answer: "갈아타세요", alt: ["garataseyo"], l1: "Change to line 3 at the next station.", note: "갈아타다 + 세요."}
@@ -817,7 +817,7 @@ units:
       - {id: ko2-10-c1, type: cloze, text: "감기에 걸렸어요. 약을 먹어___ 해요.", answer: "야", alt: ["ya"], l1: "I've caught a cold. I have to take medicine.", note: "-아/어야 해요 = must."}
       - {id: ko2-10-c2, type: cloze, text: "열이 나요. 오늘은 푹 ___ 해요.", answer: "쉬어야", alt: ["swieoya"], l1: "I have a temperature. I must rest properly today.", note: "쉬다 → 쉬어 → 쉬어야 해요."}
       - {id: ko2-10-c3, type: cloze, text: "비가 ___ 우산을 가져가세요.", answer: "오니까", alt: ["onikka"], l1: "It's raining, so take an umbrella.", note: "A reason followed by advice: -(으)니까."}
-      - {id: ko2-10-c4, type: cloze, text: "감기에 걸렸___ 집에서 쉬세요.", answer: "으니까", alt: ["eunikka"], l1: "You've caught a cold, so rest at home.", note: "After the past 었: 으니까."}
+      - {id: ko2-10-c4, type: cloze, text: "감기에 걸렸___ 집에서 쉬세요.", answer: "으니까", alt: ["eunikka", "는데", "neunde"], l1: "You've caught a cold, so rest at home.", note: "After the past 었: 으니까."}
       - {id: ko2-10-c5, type: cloze, text: "머리가 너무 ___.", answer: "아파요", alt: ["apayo"], l1: "I have a bad headache. (my head hurts a lot)", note: "아프다 → 아파요."}
       - {id: ko2-10-c6, type: cloze, text: "이 약은 하루에 세 ___ 드세요.", answer: "번", alt: ["beon"], l1: "Take this medicine three times a day.", note: "Times: native number + 번."}
       - {id: ko2-10-c7, type: cloze, text: "어제 다리를 ___.", answer: "다쳤어요", alt: ["dachyeosseoyo"], l1: "I hurt my leg yesterday.", note: "다치 + 었어요 → 다쳤어요."}
@@ -900,7 +900,7 @@ units:
       - {id: ko2-11-c1, type: cloze, text: "늦___ 죄송해요.", answer: "어서", alt: ["eoseo"], l1: "I'm sorry I'm late.", note: "늦다 → 늦어서: the reason for the apology."}
       - {id: ko2-11-c2, type: cloze, text: "어제는 ___ 회의에 못 갔어요.", answer: "바빠서", alt: ["bappaseo"], l1: "I was busy yesterday, so I couldn't go to the meeting.", note: "No past before 아서: 바빠서, then 갔어요 at the end."}
       - {id: ko2-11-c3, type: cloze, text: "시험이 ___ 열심히 공부해요.", answer: "어려워서", alt: ["eoryeowoseo", "어려우니까", "eoryeounikka"], l1: "The exam is difficult, so I study hard.", note: "어렵다 → 어려워서."}
-      - {id: ko2-11-c4, type: cloze, text: "내일 발표가 있___ 아직 준비를 못 했어요.", answer: "는데", alt: ["neunde"], l1: "I have a presentation tomorrow, but I haven't been able to prepare yet.", note: "있다 + 는데: background, then the contrast."}
+      - {id: ko2-11-c4, type: cloze, text: "내일 발표가 있___ 아직 준비를 못 했어요.", answer: "는데", alt: ["neunde", "지만", "jiman"], l1: "I have a presentation tomorrow, but I haven't been able to prepare yet.", note: "있다 + 는데: background, then the contrast."}
       - {id: ko2-11-c5, type: cloze, text: "저는 회사원___ 요즘 너무 바빠요.", answer: "인데", alt: ["inde"], l1: "I'm an office worker, and I'm really busy these days.", note: "Noun + 인데."}
       - {id: ko2-11-c6, type: cloze, text: "저는 아침 아홉 시에 ___.", answer: "출근해요", alt: ["chulgeunhaeyo"], l1: "I start work at nine in the morning."}
       - {id: ko2-11-c7, type: cloze, text: "내년에 대학교를 ___.", answer: "졸업해요", alt: ["joreopaeyo", "졸업할 거예요", "joreopal geoyeyo"], l1: "I graduate from university next year.", note: "Said jo-reo-pae-yo: ㅂ + ㅎ = p."}
