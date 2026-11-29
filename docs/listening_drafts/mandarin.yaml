@@ -476,14 +476,14 @@ units:
           - {who: B, name: "马丽", l2: "三点半。现在已经两点了。", rom: "Sān diǎn bàn. Xiànzài yǐjīng liǎng diǎn le.", l1: "Half past three. It's already two o'clock."}
           - {who: A, name: "李华", l2: "那我们坐地铁吧。地铁站离这儿很近。", rom: "Nà wǒmen zuò dìtiě ba. Dìtiězhàn lí zhèr hěn jìn.", l1: "Then let's take the metro. The metro station is very close to here."}
           - {who: B, name: "马丽", l2: "好。坐地铁要换车吗？", rom: "Hǎo. Zuò dìtiě yào huàn chē ma?", l1: "OK. Do we have to change on the metro?"}
-          - {who: A, name: "李华", l2: "不用换，坐四站就到了。", rom: "Bú yòng huàn, zuò sì zhàn jiù dào le.", l1: "No change; four stops and we're there."}
+          - {who: A, name: "李华", l2: "不换车，坐四站就到了。", rom: "Bú huàn chē, zuò sì zhàn jiù dào le.", l1: "No change; four stops and we're there."}
           - {who: B, name: "马丽", l2: "太好了，那我们不会迟到。快走吧！", rom: "Tài hǎo le, nà wǒmen bú huì chídào. Kuài zǒu ba!", l1: "Great, then we won't be late. Let's go, quickly!"}
         questions:
           - {stage: gist, kind: choose, q: "What are they deciding?", options: ["How to get to the railway station", "Which train to take", "Whether to travel today", "Where to buy tickets"], answer: "How to get to the railway station", lines: [0], why: "我们怎么去火车站: how do we get to the station."}
           - {stage: gist, kind: choose, q: "What do they choose?", options: ["The metro", "The bus", "A taxi", "Walking"], answer: "The metro", lines: [6, 7], why: "那我们坐地铁吧, and Ma Li agrees: 好."}
           - {stage: detail, kind: choose, q: "Why not a taxi?", options: ["It would be stuck in traffic and costs a lot", "There are no taxis near here", "It is slower than the bus"], answer: "It would be stuck in traffic and costs a lot", lines: [3], why: "打车也堵车，还很贵."}
           - {stage: detail, kind: choose, q: "How long is it until the train leaves?", options: ["An hour and a half", "Half an hour", "Two hours", "Three and a half hours"], answer: "An hour and a half", lines: [5], why: "The train leaves at 三点半 and it is 两点 now."}
-          - {stage: detail, kind: tfn, q: "They have to change lines on the metro.", answer: "false", lines: [8], why: "不用换，坐四站就到了: no need to change, four stops."}
+          - {stage: detail, kind: tfn, q: "They have to change lines on the metro.", answer: "false", lines: [8], why: "不换车，坐四站就到了: no change, four stops."}
           - {stage: detail, kind: tfn, q: "The metro station is close to where they are.", answer: "true", lines: [6], why: "地铁站离这儿很近."}
           - {stage: detail, kind: tfn, q: "They have already bought their train tickets.", answer: "not said", lines: [4, 5], why: "They talk about the departure time only; tickets never come up."}
       - id: zh-ls-07-c
@@ -615,7 +615,7 @@ units:
           - {who: A, name: "马丽", l2: "张伟，这个星期六晚上你有空吗？", rom: "Zhāng Wěi, zhège xīngqīliù wǎnshang nǐ yǒu kòng ma?", l1: "Zhang Wei, are you free this Saturday evening?"}
           - {who: B, name: "张伟", l2: "有空。怎么了？", rom: "Yǒu kòng. Zěnme le?", l1: "I am. What's up?"}
           - {who: A, name: "马丽", l2: "星期六是我的生日，我打算在家里开一个聚会。你能来吗？", rom: "Xīngqīliù shì wǒ de shēngrì, wǒ dǎsuàn zài jiāli kāi yí ge jùhuì. Nǐ néng lái ma?", l1: "Saturday is my birthday; I'm planning to have a party at home. Can you come?"}
-          - {who: B, name: "张伟", l2: "能来！我一定去。聚会几点开始？", rom: "Néng lái! Wǒ yídìng qù. Jùhuì jǐ diǎn kāishǐ?", l1: "I can! I'll definitely be there. What time does the party start?"}
+          - {who: B, name: "张伟", l2: "能来！我一定去。聚会是几点？", rom: "Néng lái! Wǒ yídìng qù. Jùhuì shì jǐ diǎn?", l1: "I can! I'll definitely be there. What time is the party?"}
           - {who: A, name: "马丽", l2: "晚上六点半。你知道我家在哪儿吗？", rom: "Wǎnshang liù diǎn bàn. Nǐ zhīdào wǒ jiā zài nǎr ma?", l1: "Half past six in the evening. Do you know where I live?"}
           - {who: B, name: "张伟", l2: "知道，在公园对面。我需要带什么东西吗？", rom: "Zhīdào, zài gōngyuán duìmiàn. Wǒ xūyào dài shénme dōngxi ma?", l1: "Yes, opposite the park. Do I need to bring anything?"}
           - {who: A, name: "马丽", l2: "不用带东西，我已经买了蛋糕和饮料。", rom: "Bú yòng dài dōngxi, wǒ yǐjīng mǎi le dàngāo hé yǐnliào.", l1: "No need to bring anything; I've already bought a cake and drinks."}
