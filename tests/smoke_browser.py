@@ -7,6 +7,7 @@ other than the app itself — which is how "works completely offline" is enforce
 import io
 import json
 import os
+import re
 import sys
 import time
 import zipfile
@@ -507,6 +508,33 @@ def main() -> int:
                 pg.click("#d-check")
                 pg.wait_for_selector(".verdict", timeout=5000)
 
+        # 4a) Search (learned.js): "/" from any page opens the Library's box; a word is found, in a ledger, with its state;
+        # "Open in its unit" marks its line there. Progress gives the reviews, the time and the courses' standing.
+        pg.goto(BASE + "/", wait_until="load", timeout=25000)
+        pg.wait_for_selector(".home .today", timeout=10000)
+        pg.keyboard.press("/")
+        pg.wait_for_selector("#find-q:focus", timeout=10000)
+        pg.keyboard.type("h")
+        pg.wait_for_function("() => /at least two/.test(document.querySelector('#find-say').textContent)", timeout=5000)
+        pg.keyboard.type("ola")
+        pg.wait_for_selector(".rows.hits .rw", timeout=10000)
+        assert "q=hola" in pg.url, pg.url
+        first = pg.inner_text(".rows.hits .rw")
+        assert "hola" in first.lower() and re.search(r"Not met|Learning|Known|Mastered|Set aside", first), first
+        pg.fill("#find-q", "zzqqxxnothing")
+        pg.wait_for_function("() => /Nothing in your courses matches/.test(document.querySelector('#find-say').textContent)", timeout=5000)
+        assert not pg.query_selector(".rows.hits")
+        pg.fill("#find-q", "hola")
+        pg.wait_for_selector(".rows.hits .rw a.btn", timeout=10000)
+        pg.click(".rows.hits .rw a.btn")
+        pg.wait_for_selector("table.items tr.is-hit", timeout=10000)
+        pg.go_back()
+        pg.wait_for_selector(".rows.hits .rw", timeout=10000)                 # Back returns to the results
+        pg.goto(BASE + "/progress", wait_until="load", timeout=25000)
+        pg.wait_for_selector("#standing-panel .st-time", timeout=10000)
+        st_text = pg.inner_text("#standing-panel")
+        assert "Reviews right, 30 days" in st_text and "right in three or more sessions" in st_text and "this week" in st_text, st_text
+
         # 4b) Play: the five games are listed; a port run (always there) starts, grades a typed answer and stops
         pg.goto(BASE + "/play", wait_until="load", timeout=25000)
         pg.wait_for_selector(".play .game", timeout=10000)
@@ -905,7 +933,7 @@ def main() -> int:
     assert not remote, f"the app spoke with a voice that is not on the device: {remote[:5]}"
     assert len({name for name, _ in spoken}) >= 2, f"expected speech in the course and in the reader: {spoken[:5]}"
     assert not errors, f"JS errors: {errors[:5]}"
-    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, tests, drills, progress, settings and holiday mode, a card set aside in a session and brought back (the list, the Library count, its unit's page), a listening conversation with its say-it step, its gaps to fill and its whole line, the voice picker, hands-on questions (a table, a log, a match and a terminal in a study session by day, a mock opening with one by night, every part marked), phone, a picture lesson's callouts, both palettes and the Look setting, a painted Home picture)")
+    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, tests, drills, progress, settings and holiday mode, search (the / key, a result opened in its unit) and the numbers on Progress, a card set aside in a session and brought back (the list, the Library count, its unit's page), a listening conversation with its say-it step, its gaps to fill and its whole line, the voice picker, hands-on questions (a table, a log, a match and a terminal in a study session by day, a mock opening with one by night, every part marked), phone, a picture lesson's callouts, both palettes and the Look setting, a painted Home picture)")
     return 0
 
 

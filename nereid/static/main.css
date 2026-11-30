@@ -1179,3 +1179,36 @@ input.ls-gap.ok { outline: 3px solid var(--good); outline-offset: 0; } input.ls-
 .pace-row { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; }
 .pace-row .grow { display: grid; gap: 2px; min-width: 0; }
 .pace-row input[type=number] { width: 88px; }
+/* ---------------- search and the numbers on Progress (learned.js): layout only, through the tokens ---------------- */
+.find { display: grid; gap: 8px; padding: 18px 24px; }
+.find-l b { margin-right: 6px; }
+.find-say { margin: 0; min-height: 1.3em; }
+.find-say:empty { display: none; }
+#find-out .rows { margin-top: 14px; }
+.rows.hits .rw-line, .st-rows .rw-line { grid-template-columns: minmax(0, 1fr) auto auto; }
+.rows.hits .rw-name h3 { font-size: 1.14rem; overflow-wrap: anywhere; }
+.rows.hits .rw-name h3.long { font: 600 1rem/1.4 var(--sans); }
+.rows.hits .rw-body, .st-rows .rw-body { padding-left: 0; }
+.rows.hits .glyph { font-size: 1.5rem; }
+.find-state { font-weight: 650; }
+.find-aside:empty { display: none; }
+.find-aside { padding: 0 0 16px; }
+.dot.known { border-color: var(--good); background: linear-gradient(90deg, var(--good) 75%, transparent 75%); }
+.dot.aside { border-style: dashed; }
+table.items tr.is-hit td { background: var(--accent-soft); color: var(--ink); }
+table.items tr.is-hit td:first-child { box-shadow: inset 5px 0 0 var(--accent); padding-left: 12px; }
+.standing .st-time p { margin: 4px 0 8px; font-size: 1.05rem; }
+.standing table.items th { text-align: left; font-weight: 600; color: var(--dim); padding: 8px 12px 8px 0; font-size: .9rem; white-space: nowrap; }
+.standing table.items td { font-weight: 400; }
+.standing table.items td:first-child { font-weight: 600; }
+.standing caption { text-align: left; padding-top: 10px; }
+.st-weeks td, .st-days td { white-space: nowrap; }
+.st-rows { padding: 0; margin-top: 18px; border-top: 1px solid var(--line); }
+.st-rows .rw-stat { font-size: .95rem; }
+.st-domains { padding: 0 0 18px; }
+.st-h { margin: 6px 0 4px; font: 650 1rem/1.3 var(--sans); }
+.st-split { display: block; }
+.st-aside { margin: 14px 0 0; }
+.rows.hits .rw-stat { white-space: normal; max-width: 15rem; }
+.standing table.items td.num { white-space: nowrap; }
+.standing .st-days th, .standing .st-days td { padding-right: 6px; font-size: .86rem; }

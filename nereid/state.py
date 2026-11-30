@@ -169,6 +169,7 @@ def blank() -> dict:
         "aside": {},                  # item_id -> {ts, note}: cards the learner has set aside (aside.py); their own data stays in "cards"
         "clock": clock.blank(),       # the instants the date is checked against (clock.py)
         "pace": {},                   # course -> {per_day, exam, final}: a pace per course, an exam date (pace.py)
+        "tally": {"since": "", "days": {}, "all": {}},   # reviews answered / right per course and day (standing.py): the pass rate on Progress
     }
 
 
@@ -317,6 +318,8 @@ def sanitize(data: dict) -> dict:
     st["clock"] = clock.sanitize(data.get("clock"), st["cards"])
     from . import pace               # local import, as above
     st["pace"] = pace.sanitize(data.get("pace"))
+    from . import standing           # local import, as above
+    st["tally"] = standing.sanitize(data.get("tally"))
     return st
 
 

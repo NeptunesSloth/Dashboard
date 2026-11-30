@@ -11,6 +11,7 @@ import { hasSpeech, voiceFor, speak as say, noVoiceOnce, voiceNote, onVoices, vo
 import { listenExercise, noVoiceHtml } from '/listening.js';
 import { renderPlay, PLAY_ICON } from '/games.js';
 import { timesHtml, fullStart, renderReview, paceLine, examHtml, bindExam, drawPace } from '/tests.js';
+import { findHtml, bindFind, drawStanding } from '/learned.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -254,6 +255,18 @@ window.addEventListener('popstate', () => go(location.pathname + location.search
 ICON.play = PLAY_ICON;
 ROUTES['/play'] = (params) => renderPlay(params, { api, esc, num, toast, view, go: (p) => go(p), setKeys: (fn) => { keyHandler = fn; } });
 NAV.splice(NAV.length - 1, 0, ['/play', 'play', 'Play']);
+
+/* ---------------- search and the numbers on Progress live in learned.js; this is their hook ---------------- */
+// (built when used: the helpers it is given are declared further down)
+const learnedCtx = () => ({ api, esc, num, toast, view, go: (p) => go(p), ov: () => OV, refresh, courseLabel, asideForm, rowToggle, rowBody, bindRows });
+// "/" outside a session, a test, a typing box, the reader and the games (their keys are their own): the Library's search box
+document.addEventListener('keydown', async (e) => {
+  if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || leaveGuard || !OV || !OV.onboarded || ['/read', '/play'].includes(location.pathname)) return;
+  if (document.body.classList.contains('in-session') || e.target.closest('input, textarea, select, [contenteditable]')) return;
+  e.preventDefault();
+  if (!$('#find-q')) await go('/library');
+  const box = $('#find-q'); if (box) { box.focus(); box.select(); }
+});
 
 /* ---------------- sheet ---------------- */
 function openSheet(html) {
@@ -1344,6 +1357,7 @@ function bindRows() {
 function renderLibrary(params) {
   const cid = params && params.get('course'); const uid = params && params.get('unit');
   if (cid && uid) return renderUnit(cid, uid);
+  const findQ = (params && params.get('q')) || '';         // search (learned.js): the query is kept in the address
   const others = OV.courses.filter((c) => !c.track);
   const mine = others.filter((c) => c.enrolled), rest = others.filter((c) => !c.enrolled);
   const tracks = OV.tracks || [];
@@ -1481,10 +1495,11 @@ function renderLibrary(params) {
       body: `<p class="dim small">${esc(c.title)}. ${esc(c.blurb)}</p>${units(c, false, false, '')}` });
   };
   const yours = myTracks.length + mine.length;
-  view.innerHTML = `<h1>Library</h1>${yours ? '<h2 class="sec">Your courses</h2>' : ''}
+  view.innerHTML = `<h1>Library</h1>${findHtml(findQ, esc)}${yours ? '<h2 class="sec">Your courses</h2>' : ''}
     ${stack ? `${myTracks.map(trackCard).join('')}${mine.map(card).join('')}` : `<div class="panel rows">${myTracks.map(trackLine).join('')}${mine.map(courseLine).join('')}</div>`}
     ${restTracks.length + rest.length ? `<h2 class="sec">More courses</h2><div class="panel rows tight">${restTracks.map(restTrack).join('')}${rest.map(restCourse).join('')}</div>` : ''}`;
   bindRows();
+  bindFind(learnedCtx(), findQ);
   view.querySelectorAll('[data-unit]').forEach((b) => { b.onclick = () => go(`/library?course=${encodeURIComponent(b.dataset.course)}&unit=${encodeURIComponent(b.dataset.unit)}`); });
   view.querySelectorAll('[data-enroll]').forEach((b) => { b.onclick = async () => { const r = await api('/api/enroll', { course: b.dataset.enroll, on: true }); if (r.ok === false) { toast(r.error); return; } await refresh(); offerPlacement([b.dataset.enroll]); }; });
   view.querySelectorAll('[data-place]').forEach((b) => { b.onclick = () => runPlacement(b.dataset.place, () => go('/library', false)); });
@@ -1519,7 +1534,7 @@ async function renderUnit(cid, uid, keep) {
     const name = it.l2_k || it.l2 || it.term || it.q || it.title || it.full || '';
     const act = it.aside ? `<button type="button" class="linkish aside-open" data-back="${esc(it.id)}" aria-label="Bring back: ${esc(name)}">Bring back</button>`
       : `<button type="button" class="linkish aside-open" data-aside="${esc(it.id)}" aria-expanded="false" aria-label="Set aside: ${esc(name)}">Set aside</button>`;
-    return `<tr class="${it.aside ? 'is-aside' : ''}"><td><span class="dot ${esc(it.state)}" title="${esc(it.state)}"></span>${a}</td><td>${hide ? '<span class="dim">Answer hidden until you have met this question.</span>' : b}</td>
+    return `<tr class="${it.aside ? 'is-aside' : ''}" data-item="${esc(it.id)}"><td><span class="dot ${esc(it.state)}" title="${esc(it.state)}"></span>${a}</td><td>${hide ? '<span class="dim">Answer hidden until you have met this question.</span>' : b}</td>
       <td class="dim small num nowrap">${it.aside ? '<span class="tag">set aside</span>' : it.state === 'new' ? '' : `${num(it.strength)}%`}</td><td class="it-act">${act}</td></tr>`;
   };
   view.innerHTML = `<p class="crumb"><a href="/library" data-link>Library</a></p><h1>${esc(u.title)}</h1><p class="dim lede">${esc(u.goal)}</p>
@@ -1547,6 +1562,10 @@ async function renderUnit(cid, uid, keep) {
     if (r.ok === false) { b.disabled = false; toast(r.error); return; }
     toast('Brought back. It is in your schedule again, as it was.'); again(b.dataset.back);
   }; });
+  // opened from a search result (learned.js): that card's line, marked and in view
+  const found = !keep && new URLSearchParams(location.search).get('item');
+  const hit = found && [...view.querySelectorAll('tr[data-item]')].find((x) => x.dataset.item === found);
+  if (hit) { hit.classList.add('is-hit'); setTimeout(() => hit.scrollIntoView({ block: 'center' }), 0); }
   if (keep) {
     window.scrollTo(0, keep.y);
     const b = [...view.querySelectorAll('[data-aside], [data-back]')].find((x) => (x.dataset.aside || x.dataset.back) === keep.item); if (b) b.focus({ preventScroll: true });
@@ -1887,6 +1906,7 @@ async function renderProgress(params) {
     <section class="panel"><h2>Courses</h2>${mine.map((c) => `<div class="meter"><div class="row small"><span class="grow"><b>${esc(c.label)}</b></span><span class="dim num">${num(c.seen)} of ${num(c.total)} learned, ${num(c.mastered)} mastered</span></div>
       <div class="bar"><i style="width:${Math.round(100 * num(c.seen) / Math.max(num(c.total), 1))}%"></i></div>
       ${c.track ? `<div class="small dim levels-line">${c.track.stages.map((x) => `<span class="${x.current ? 'now' : ''}">${esc(x.level)} ${num(x.pct)}%</span>`).join(' · ')}</div>` : ''}</div>`).join('')}</section>
+    <section class="panel standing" id="standing-panel" aria-labelledby="st-h"><h2 id="st-h">Reviews and time</h2></section>
     <section class="panel" id="mistakes-panel" hidden></section>
     <section class="panel" id="aside-panel" aria-labelledby="aside-h"><h2 id="aside-h" tabindex="-1">Cards set aside</h2></section>
     <section class="panel"><h2>Settings</h2>
@@ -1911,6 +1931,7 @@ async function renderProgress(params) {
   const save = async (patch) => { const r = await api('/api/settings', patch, 'PUT'); if (r.ok === false) toast(r.error); else { Object.assign(OV.settings, r); toast('Saved.'); } };
   drawVoices();
   drawPace($('#pace-rows'), { api, esc, num, toast });      // new items a day per course (tests.js)
+  drawStanding($('#standing-panel'), learnedCtx());          // (learned.js)
   drawAside(params && params.get('show') === 'aside');      // (a course's "3 set aside" in the Library leads here)
   api('/api/mistakes').then((m) => {
     const el = $('#mistakes-panel'); if (!el || m.ok === false || !m.count) return;
