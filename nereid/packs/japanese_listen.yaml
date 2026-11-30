@@ -34,8 +34,8 @@ units:
           - {who: A, name: "たなか", l2: "いいえ、 かいしゃいん じゃ ありません。 にほんご の せんせい です。", rom: "Iie, kaishain ja arimasen. Nihongo no sensei desu.", say: "いいえ、会社員じゃありません。日本語の先生です。", l1: "No, I'm not a company employee. I'm a Japanese teacher."}
           - {who: B, name: "リー", l2: "そう です か。 わたし は がくせい です。", l2_k: "そう です か。 私 は がくせい です。", rom: "Sou desu ka. Watashi wa gakusei desu.", say: "そうですか。私は学生です。", l1: "I see. I'm a student."}
         questions:
-          - {stage: gist, kind: choose, q: "What are the two people doing?", options: ["Saying goodbye", "Introducing themselves", "Looking for a lost bag", "Talking about a friend"], answer: "Introducing themselves", lines: [0, 1], why: "Both open with はじめまして and give a name."}
-          - {stage: gist, kind: choose, q: "What do they learn about each other?", options: ["Age and country", "Job and family", "Country and job", "Only names"], answer: "Country and job", lines: [2, 3, 4, 5], why: "おくに は どちら asks the country; かいしゃいん, せんせい and がくせい are jobs."}
+          - {stage: gist, kind: choose, q: "What are the two people doing?", options: ["Saying goodbye", "Introducing themselves", "Ordering some food", "Asking the way"], answer: "Introducing themselves", lines: [0, 1], why: "Both open with はじめまして and give a name."}
+          - {stage: gist, kind: choose, q: "What do they learn about each other?", options: ["Job and age", "Job and family", "Country and job", "Job and hobbies"], answer: "Country and job", lines: [2, 3, 4, 5], why: "おくに は どちら asks the country; かいしゃいん, せんせい and がくせい are jobs."}
           - {stage: detail, kind: choose, q: "Where is Lee from?", options: ["Japan", "China", "America"], answer: "China", lines: [3], why: "ちゅうごく です."}
           - {stage: detail, kind: tfn, q: "Tanaka is a company employee.", answer: "false", lines: [4], why: "かいしゃいん じゃ ありません."}
           - {stage: detail, kind: choose, q: "What does Tanaka do?", options: ["Teaches English", "Studies Japanese", "Teaches Japanese"], answer: "Teaches Japanese", lines: [4], why: "にほんご の せんせい です."}
@@ -43,8 +43,8 @@ units:
           - {stage: detail, kind: tfn, q: "Lee is studying Japanese.", answer: "not said", lines: [5], why: "Lee says only がくせい; what Lee studies is not mentioned."}
       - id: ja-ls-01-b
         type: listening
-        title: "Two newcomers"
-        scene: "Two people start talking at a language exchange evening."
+        title: "A language exchange"
+        scene: "Two people are talking at a language exchange evening."
         lines:
           - {who: A, name: "スミス", l2: "こんにちは。 スミス です。 アメリカ から きました。", rom: "Konnichiwa. Sumisu desu. Amerika kara kimashita.", say: "こんにちは。スミスです。アメリカから来ました。", l1: "Hello. I'm Smith. I'm from America."}
           - {who: B, name: "やまだ", l2: "はじめまして。 やまだ です。 スミスさん は かいしゃいん です か。", l2_k: "はじめまして。 山田 です。 スミスさん は かいしゃいん です か。", rom: "Hajimemashite. Yamada desu. Sumisu-san wa kaishain desu ka.", say: "初めまして。山田です。スミスさんは会社員ですか。", l1: "How do you do? I'm Yamada. Are you a company employee, Mr. Smith?"}
@@ -53,17 +53,17 @@ units:
           - {who: A, name: "スミス", l2: "そう です か。 わたし の ともだち も いしゃ です。", l2_k: "そう です か。 私 の ともだち も いしゃ です。", rom: "Sou desu ka. Watashi no tomodachi mo isha desu.", say: "そうですか。私の友達も医者です。", l1: "I see. A friend of mine is a doctor too."}
           - {who: B, name: "やまだ", l2: "そう です か。 どうぞ よろしく おねがいします。", rom: "Sou desu ka. Douzo yoroshiku onegaishimasu.", say: "そうですか。どうぞよろしくお願いします。", l1: "Is that so? Pleased to meet you."}
         questions:
-          - {stage: gist, kind: choose, q: "What is happening?", options: ["A doctor is seeing a patient", "Two old friends meet again", "Two people are getting to know each other", "A teacher is calling the register"], answer: "Two people are getting to know each other", lines: [0, 1], why: "はじめまして and two names, then questions about what each one does."}
-          - {stage: gist, kind: choose, q: "Who says what their own job is?", options: ["Only Smith", "Only Yamada", "Both of them"], answer: "Both of them", lines: [2, 3], why: "Smith: がくせい. Yamada: いしゃ."}
+          - {stage: gist, kind: choose, q: "What is happening?", options: ["One is helping the other with homework", "Two old friends are catching up", "They are meeting for the first time", "A teacher is starting a lesson"], answer: "They are meeting for the first time", lines: [0, 1], why: "はじめまして and two names, then questions about what each one does."}
+          - {stage: gist, kind: choose, q: "Who says what they themselves do?", options: ["Only Smith", "Only Yamada", "Both of them"], answer: "Both of them", lines: [2, 3], why: "Smith: がくせい. Yamada: いしゃ."}
           - {stage: detail, kind: choose, q: "Where is Smith from?", options: ["Britain", "China", "America"], answer: "America", lines: [0], why: "アメリカ から きました."}
           - {stage: detail, kind: tfn, q: "Smith works for a company.", answer: "false", lines: [1, 2], why: "Asked かいしゃいん です か, Smith answers いいえ、 だいがく の がくせい です."}
           - {stage: detail, kind: choose, q: "What is Yamada's job?", options: ["Teacher", "Doctor", "Company employee"], answer: "Doctor", lines: [3], why: "わたし は いしゃ です."}
-          - {stage: detail, kind: choose, q: "Who else is a doctor?", options: ["Smith's teacher", "Yamada's friend", "Smith's friend"], answer: "Smith's friend", lines: [4], why: "わたし の ともだち も いしゃ です, said by Smith."}
-          - {stage: detail, kind: tfn, q: "Yamada has been to America.", answer: "not said", lines: [0], why: "America is only where Smith comes from."}
+          - {stage: detail, kind: choose, q: "What is Smith's friend's job?", options: ["Teacher", "Doctor", "Student"], answer: "Doctor", lines: [4], why: "わたし の ともだち も いしゃ です, said by Smith."}
+          - {stage: detail, kind: tfn, q: "Yamada has been to Smith's country.", answer: "not said", lines: [0], why: "Smith says where he comes from; whether Yamada has ever been there is not mentioned."}
       - id: ja-ls-01-c
         type: listening
-        title: "After the lesson"
-        scene: "Two classmates who have hardly spoken are tidying up after a lesson."
+        title: "Tidying up"
+        scene: "Two people who have hardly spoken are tidying a room."
         lines:
           - {who: A, name: "ブラウン", l2: "たなかさん、 これ は たなかさん の じしょ です か。", rom: "Tanaka-san, kore wa Tanaka-san no jisho desu ka.", say: "田中さん、これは田中さんの辞書ですか。", l1: "Mr. Tanaka, is this your dictionary?"}
           - {who: B, name: "たなか", l2: "いいえ、 それ は わたし の ともだち の じしょ です。", l2_k: "いいえ、 それ は 私 の ともだち の じしょ です。", rom: "Iie, sore wa watashi no tomodachi no jisho desu.", say: "いいえ、それは私の友達の辞書です。", l1: "No, that's my friend's dictionary."}
@@ -72,13 +72,13 @@ units:
           - {who: A, name: "ブラウン", l2: "はい、 がくせい です。 イギリス から きました。 どうぞ よろしく。", rom: "Hai, gakusei desu. Igirisu kara kimashita. Douzo yoroshiku.", say: "はい、学生です。イギリスから来ました。どうぞよろしく。", l1: "Yes, I am. I'm from Britain. Pleased to meet you."}
           - {who: B, name: "たなか", l2: "こちらこそ、 よろしく おねがいします。", rom: "Kochirakoso, yoroshiku onegaishimasu.", say: "こちらこそ、よろしくお願いします。", l1: "Likewise, pleased to meet you."}
         questions:
-          - {stage: gist, kind: choose, q: "What does Brown want to know first?", options: ["Tanaka's name", "Where the teacher is", "Whose dictionary it is", "What time it is"], answer: "Whose dictionary it is", lines: [0], why: "これ は たなかさん の じしょ です か."}
-          - {stage: gist, kind: choose, q: "How does the conversation end?", options: ["They say goodbye", "Brown finds the owner", "Tanaka takes the dictionary", "They introduce themselves properly"], answer: "They introduce themselves properly", lines: [4, 5], why: "どうぞ よろしく and こちらこそ are the set phrases of an introduction."}
-          - {stage: detail, kind: choose, q: "Whose dictionary is it?", options: ["Tanaka's", "Brown's", "A friend of Tanaka's"], answer: "A friend of Tanaka's", lines: [1], why: "わたし の ともだち の じしょ です."}
+          - {stage: gist, kind: choose, q: "What does Brown want to know first?", options: ["Tanaka's name", "Where the door key has gone", "Whose dictionary it is", "What time it is"], answer: "Whose dictionary it is", lines: [0], why: "これ は たなかさん の じしょ です か."}
+          - {stage: gist, kind: choose, q: "How does the conversation end?", options: ["They say goodbye until tomorrow", "Brown asks to borrow the dictionary", "Tanaka takes the dictionary home", "They introduce themselves properly"], answer: "They introduce themselves properly", lines: [4, 5], why: "どうぞ よろしく and こちらこそ are the set phrases of an introduction."}
+          - {stage: detail, kind: choose, q: "Whose dictionary is it?", options: ["Tanaka's", "Brown's friend's", "Tanaka's friend's"], answer: "Tanaka's friend's", lines: [1], why: "わたし の ともだち の じしょ です."}
           - {stage: detail, kind: tfn, q: "It is an English dictionary.", answer: "false", lines: [2, 3], why: "いいえ、 にほんご の じしょ です."}
-          - {stage: detail, kind: choose, q: "Where is Brown from?", options: ["America", "Britain", "Japan"], answer: "Britain", lines: [4], why: "イギリス から きました."}
+          - {stage: detail, kind: choose, q: "Where is Brown from?", options: ["America", "Britain", "Australia"], answer: "Britain", lines: [4], why: "イギリス から きました."}
           - {stage: detail, kind: tfn, q: "Brown is a student.", answer: "true", lines: [3, 4], why: "はい、 がくせい です."}
-          - {stage: detail, kind: tfn, q: "Tanaka's friend is in the room.", answer: "not said", lines: [1], why: "Tanaka says whose it is, not where the friend is."}
+          - {stage: detail, kind: tfn, q: "The dictionary's owner is in the room.", answer: "not said", lines: [1], why: "Tanaka says whose it is, not where that person is."}
 
   # ──────────────────────────────────────────────────────────── A1
   - id: ja-ls-02
@@ -94,9 +94,9 @@ units:
         scene: "A regular customer comes into a small fruit shop."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["りんご", "バナナ", "いくら", "たまご", "きって", "ケーキ"]
-          options_rom: ["Ringo", "Banana", "Ikura", "Tamago", "Kitte", "Keeki"]
-          heard: ["りんご", "バナナ", "いくら"]
+          options: ["りんご", "バナナ", "いらっしゃいませ", "たまご", "きって", "ケーキ"]
+          options_rom: ["Ringo", "Banana", "Irasshaimase", "Tamago", "Kitte", "Keeki"]
+          heard: ["りんご", "バナナ", "いらっしゃいませ"]
         lines:
           - {who: A, name: "やまだ", l2: "いらっしゃいませ。 スミスさん、 こんにちは。", rom: "Irasshaimase. Sumisu-san, konnichiwa.", say: "いらっしゃいませ。スミスさん、こんにちは。", l1: "Welcome. Hello, Mr. Smith."}
           - {who: B, name: "スミス", l2: "こんにちは、 やまださん。 この りんご は いくら です か。", l2_k: "こんにちは、 山田さん。 この りんご は いくら です か。", rom: "Konnichiwa, Yamada-san. Kono ringo wa ikura desu ka.", say: "こんにちは、山田さん。このりんごはいくらですか。", l1: "Hello, Ms. Yamada. How much are these apples?"}
@@ -105,13 +105,13 @@ units:
           - {who: A, name: "やまだ", l2: "バナナ は いっぽん ごじゅう えん です。", l2_k: "バナナ は 一本 五十 円 です。", rom: "Banana wa ippon gojuu en desu.", say: "バナナは一本五十円です。", l1: "Bananas are fifty yen each."}
           - {who: B, name: "スミス", l2: "じゃ、 バナナ も にほん ください。", l2_k: "じゃ、 バナナ も 二本 ください。", rom: "Ja, banana mo nihon kudasai.", say: "じゃ、バナナも二本ください。", l1: "Then two bananas as well, please."}
         questions:
-          - {stage: gist, kind: choose, q: "What does Smith ask about each thing before he buys it?", options: ["Where it is from", "Whether it is fresh", "The price", "How many there are"], answer: "The price", lines: [1, 3], why: "この りんご は いくら です か, then バナナ は いくら です か."}
-          - {stage: gist, kind: choose, q: "What does Smith buy in the end?", options: ["Only apples", "Only bananas", "Nothing", "Apples and bananas"], answer: "Apples and bananas", lines: [3, 5], why: "りんご を みっつ ください, then バナナ も にほん ください."}
+          - {stage: gist, kind: choose, q: "What does Smith ask about each thing before he buys it?", options: ["Where it is from", "Whether it is fresh", "How much it costs", "How many there are"], answer: "How much it costs", lines: [1, 3], why: "この りんご は いくら です か, then バナナ は いくら です か."}
+          - {stage: gist, kind: choose, q: "What does Smith buy in the end?", options: ["Only the apples", "Only the bananas", "Nothing at all", "Apples and bananas"], answer: "Apples and bananas", lines: [3, 5], why: "りんご を みっつ ください, then バナナ も にほん ください."}
           - {stage: detail, kind: choose, q: "How much is one apple?", options: ["50 yen", "100 yen", "300 yen"], answer: "100 yen", lines: [2], why: "ひとつ ひゃく えん."}
           - {stage: detail, kind: choose, q: "How many apples does Smith ask for?", options: ["Two", "One", "Three"], answer: "Three", lines: [3], why: "みっつ."}
           - {stage: detail, kind: choose, q: "How much is one banana?", options: ["50 yen", "100 yen", "500 yen"], answer: "50 yen", lines: [4], why: "いっぽん ごじゅう えん."}
           - {stage: detail, kind: tfn, q: "Smith buys two bananas.", answer: "true", lines: [5], why: "にほん: two long things."}
-          - {stage: detail, kind: choose, q: "How much do the three apples cost together?", options: ["100 yen", "350 yen", "300 yen"], answer: "300 yen", lines: [2, 3], why: "One is ひゃく えん and Smith takes みっつ."}
+          - {stage: detail, kind: tfn, q: "Smith asks about the bananas before the apples.", answer: "false", lines: [1, 3], why: "この りんご は いくら です か comes first; バナナ は いくら です か comes after he has asked for the apples."}
           - {stage: detail, kind: tfn, q: "Smith pays by card.", answer: "not said", lines: [5], why: "Paying is never mentioned."}
       - id: ja-ls-02-b
         type: listening
@@ -126,11 +126,11 @@ units:
           - {who: B, name: "リー", l2: "じゃ、 ケーキ も ひとつ ください。 カード で おねがいします。", l2_k: "じゃ、 ケーキ も 一つ ください。 カード で おねがいします。", rom: "Ja, keeki mo hitotsu kudasai. Kaado de onegaishimasu.", say: "じゃ、ケーキも一つください。カードでお願いします。", l1: "Then one cake as well, please. By card, please."}
         questions:
           - {stage: gist, kind: choose, q: "What is Lee doing?", options: ["Asking the way", "Paying a friend back", "Ordering at a café", "Buying a present"], answer: "Ordering at a café", lines: [1, 5], why: "コーヒー を ひとつ ください, then ケーキ も ひとつ ください."}
-          - {stage: gist, kind: choose, q: "What does Lee order?", options: ["Coffee only", "Two coffees", "Cake only", "Coffee and cake"], answer: "Coffee and cake", lines: [1, 5], why: "One coffee, then one cake as well (も)."}
+          - {stage: gist, kind: choose, q: "What does Lee order?", options: ["A drink and nothing else", "Something to eat and nothing else", "Two different drinks", "A drink and something to eat"], answer: "A drink and something to eat", lines: [1, 5], why: "コーヒー を ひとつ ください, then ケーキ も ひとつ ください: one coffee, and one cake as well (も)."}
           - {stage: detail, kind: choose, q: "How much is the coffee?", options: ["300 yen", "400 yen", "700 yen"], answer: "300 yen", lines: [2], why: "さんびゃく えん."}
           - {stage: detail, kind: choose, q: "How much is the cake?", options: ["300 yen", "400 yen", "100 yen"], answer: "400 yen", lines: [4], why: "よんひゃく えん."}
           - {stage: detail, kind: choose, q: "How does Lee pay?", options: ["In cash", "By card", "It is not said"], answer: "By card", lines: [5], why: "カード で おねがいします."}
-          - {stage: detail, kind: choose, q: "How much does Lee pay altogether?", options: ["400 yen", "300 yen", "700 yen"], answer: "700 yen", lines: [2, 4], why: "300 for the coffee and 400 for the cake."}
+          - {stage: detail, kind: choose, q: "Which price does Lee ask for?", options: ["Only the coffee's", "Only the cake's", "Both of the prices"], answer: "Only the cake's", lines: [2, 3], why: "Tanaka gives the price of the coffee himself (コーヒー は さんびゃく えん です); Lee asks only この ケーキ は いくら です か."}
           - {stage: detail, kind: tfn, q: "Lee orders two cakes.", answer: "false", lines: [5], why: "ケーキ も ひとつ: one."}
           - {stage: detail, kind: tfn, q: "Lee drinks the coffee in the café.", answer: "not said", lines: [1], why: "Lee orders; where the coffee is drunk is not mentioned."}
       - id: ja-ls-02-c
@@ -146,12 +146,12 @@ units:
           - {who: B, name: "たなか", l2: "はい。 ありがとう ございます、 ブラウンさん。", rom: "Hai. Arigatou gozaimasu, Buraun-san.", say: "はい。ありがとうございます、ブラウンさん。", l1: "Certainly. Thank you, Ms. Brown."}
         questions:
           - {stage: gist, kind: choose, q: "What is Brown doing?", options: ["Selling a watch", "Asking the time", "Buying a watch", "Looking for a lost watch"], answer: "Buying a watch", lines: [0, 4], why: "いくら です か asks the price and あれ を ください asks for it."}
-          - {stage: gist, kind: choose, q: "Which watch does Brown take?", options: ["The first one", "Both", "Neither", "The second, cheaper one"], answer: "The second, cheaper one", lines: [3, 4], why: "あの とけい is the 800-yen one, and Brown says あれ を ください."}
+          - {stage: gist, kind: choose, q: "Which watch does Brown take?", options: ["The first one", "The second one", "Both", "Neither"], answer: "The second one", lines: [3, 4], why: "あの とけい is the second one Tanaka names, and Brown says あれ を ください."}
           - {stage: detail, kind: choose, q: "How much is the first watch?", options: ["800 yen", "300 yen", "3,000 yen", "8,000 yen"], answer: "3,000 yen", lines: [1], why: "さんぜん えん."}
-          - {stage: detail, kind: choose, q: "How much does Brown pay?", options: ["3,000 yen", "800 yen", "3,800 yen"], answer: "800 yen", lines: [3, 4], why: "The watch Brown takes is はっぴゃく えん."}
+          - {stage: detail, kind: choose, q: "How much does Brown pay?", options: ["3,000 yen", "800 yen", "8,000 yen", "300 yen"], answer: "800 yen", lines: [3, 4], why: "The watch Brown takes is はっぴゃく えん."}
           - {stage: detail, kind: choose, q: "Why does Tanaka say the first price twice?", options: ["Brown thinks it is too dear", "Tanaka got it wrong", "Brown asks to hear it again"], answer: "Brown asks to hear it again", lines: [2], why: "もう いちど おねがいします: once more, please."}
-          - {stage: detail, kind: tfn, q: "Brown buys two watches.", answer: "false", lines: [4], why: "あれ を ください: that one."}
-          - {stage: detail, kind: tfn, q: "The cheaper watch is old.", answer: "not said", lines: [3], why: "Only its price is given."}
+          - {stage: detail, kind: tfn, q: "Tanaka tells Brown the second price without being asked.", answer: "true", lines: [2, 3], why: "Brown only asks to hear the first price again (もう いちど おねがいします); Tanaka repeats it and adds あの とけい は はっぴゃく えん です."}
+          - {stage: detail, kind: tfn, q: "The watch Brown takes is old.", answer: "not said", lines: [3], why: "Only its price is given."}
 
   # ──────────────────────────────────────────────────────────── A1
   - id: ja-ls-03
@@ -167,9 +167,9 @@ units:
         scene: "Two colleagues talk at the end of the day."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["あした", "かいしゃ", "とうきょう", "きょうと", "がっこう", "しんかんせん"]
-          options_rom: ["Ashita", "Kaisha", "Toukyou", "Kyouto", "Gakkou", "Shinkansen"]
-          heard: ["あした", "かいしゃ", "とうきょう"]
+          options: ["あした", "かいしゃ", "いつ", "がっこう", "ぎんこう", "としょかん"]
+          options_rom: ["Ashita", "Kaisha", "Itsu", "Gakkou", "Ginkou", "Toshokan"]
+          heard: ["あした", "かいしゃ", "いつ"]
         lines:
           - {who: A, name: "たなか", l2: "スミスさん、 あした も かいしゃ へ きます か。", rom: "Sumisu-san, ashita mo kaisha e kimasu ka.", say: "スミスさん、明日も会社へ来ますか。", l1: "Mr. Smith, are you coming to the office tomorrow as well?"}
           - {who: B, name: "スミス", l2: "はい、 きます。 くじ に きます。", l2_k: "はい、 きます。 九時 に きます。", rom: "Hai, kimasu. Kuji ni kimasu.", say: "はい、来ます。九時に来ます。", l1: "Yes, I am. I'm coming at nine."}
@@ -178,17 +178,17 @@ units:
           - {who: A, name: "たなか", l2: "もくようび の よる に かえります。", l2_k: "木よう日 の よる に かえります。", rom: "Mokuyoubi no yoru ni kaerimasu.", say: "木曜日の夜に帰ります。", l1: "I'm coming back on Thursday night."}
           - {who: B, name: "スミス", l2: "じゃ、 また きんようび に。", l2_k: "じゃ、 また 金よう日 に。", rom: "Ja, mata kin'youbi ni.", say: "じゃ、また金曜日に。", l1: "Then see you on Friday."}
         questions:
-          - {stage: gist, kind: choose, q: "What does Tanaka tell Smith?", options: ["That he is ill", "That he will be away", "That the office is closed tomorrow", "That he is going home now"], answer: "That he will be away", lines: [2], why: "とうきょう へ いきます。 かいしゃ へ きません."}
+          - {stage: gist, kind: choose, q: "What does Tanaka tell Smith?", options: ["That he has been unwell", "That he will be away", "That the office is closed tomorrow", "That he is going home now"], answer: "That he will be away", lines: [2], why: "とうきょう へ いきます。 かいしゃ へ きません."}
           - {stage: gist, kind: choose, q: "When will the two see each other again?", options: ["Tomorrow", "Thursday", "Saturday", "Friday"], answer: "Friday", lines: [5], why: "また きんようび に."}
           - {stage: detail, kind: choose, q: "What time does Smith come to the office tomorrow?", options: ["Eight", "Nine", "Ten"], answer: "Nine", lines: [1], why: "くじ に きます."}
-          - {stage: detail, kind: choose, q: "Where is Tanaka going?", options: ["Kyoto", "Home", "Tokyo"], answer: "Tokyo", lines: [2], why: "とうきょう へ いきます."}
-          - {stage: detail, kind: choose, q: "When does Tanaka come back?", options: ["Thursday morning", "Friday night", "Thursday night"], answer: "Thursday night", lines: [4], why: "もくようび の よる."}
-          - {stage: detail, kind: tfn, q: "Smith is coming to the office tomorrow.", answer: "true", lines: [0, 1], why: "はい、 きます."}
+          - {stage: detail, kind: choose, q: "Where is Tanaka going?", options: ["Kyoto", "Osaka", "Tokyo"], answer: "Tokyo", lines: [2], why: "とうきょう へ いきます."}
+          - {stage: detail, kind: choose, q: "When does Tanaka come back?", options: ["Thursday morning", "Wednesday night", "Thursday night"], answer: "Thursday night", lines: [4], why: "もくようび の よる."}
+          - {stage: detail, kind: tfn, q: "Tanaka's trip starts today.", answer: "false", lines: [2], why: "わたし は あした … いきます: tomorrow."}
           - {stage: detail, kind: tfn, q: "Tanaka is going by bullet train.", answer: "not said", lines: [2], why: "He says where he is going, not how."}
       - id: ja-ls-03-b
         type: listening
-        title: "See you on Monday"
-        scene: "Two neighbours chat on a Friday."
+        title: "In the lift"
+        scene: "Two neighbours meet in the lift."
         lines:
           - {who: A, name: "リー", l2: "やまださん、 しゅうまつ は どこ へ いきます か。", l2_k: "山田さん、 しゅうまつ は どこ へ いきます か。", rom: "Yamada-san, shuumatsu wa doko e ikimasu ka.", say: "山田さん、週末はどこへ行きますか。", l1: "Mr. Yamada, where are you going at the weekend?"}
           - {who: B, name: "やまだ", l2: "どようび に きょうと へ いきます。", l2_k: "土よう日 に きょうと へ いきます。", rom: "Doyoubi ni Kyouto e ikimasu.", say: "土曜日に京都へ行きます。", l1: "I'm going to Kyoto on Saturday."}
@@ -197,13 +197,13 @@ units:
           - {who: A, name: "リー", l2: "わたし は にちようび に としょかん へ いきます。", l2_k: "私 は 日よう日 に としょかん へ いきます。", rom: "Watashi wa nichiyoubi ni toshokan e ikimasu.", say: "私は日曜日に図書館へ行きます。", l1: "I'm going to the library on Sunday."}
           - {who: B, name: "やまだ", l2: "そう です か。 じゃ、 また げつようび に。", l2_k: "そう です か。 じゃ、 また 月よう日 に。", rom: "Sou desu ka. Ja, mata getsuyoubi ni.", say: "そうですか。じゃ、また月曜日に。", l1: "I see. Then see you on Monday."}
         questions:
-          - {stage: gist, kind: choose, q: "What are they talking about?", options: ["Last weekend", "Their jobs", "A train that is late", "Their plans for the weekend"], answer: "Their plans for the weekend", lines: [0], why: "しゅうまつ は どこ へ いきます か."}
+          - {stage: gist, kind: choose, q: "What are they talking about?", options: ["What they did last weekend", "What they do at work", "A noisy neighbour upstairs", "Their plans for the weekend"], answer: "Their plans for the weekend", lines: [0], why: "しゅうまつ は どこ へ いきます か."}
           - {stage: gist, kind: choose, q: "Who is travelling to another city?", options: ["Lee", "Yamada", "Both", "Neither"], answer: "Yamada", lines: [1, 4], why: "Yamada goes to Kyoto; Lee goes to the library."}
           - {stage: detail, kind: choose, q: "On which day does Yamada go to Kyoto?", options: ["Friday", "Sunday", "Saturday"], answer: "Saturday", lines: [1], why: "どようび に."}
           - {stage: detail, kind: choose, q: "How does Yamada travel?", options: ["By underground", "By bullet train", "By bus"], answer: "By bullet train", lines: [2, 3], why: "しんかんせん で いきます か. はい."}
-          - {stage: detail, kind: choose, q: "What time is the train?", options: ["Seven in the morning", "Seven in the evening", "Nine in the morning"], answer: "Seven in the morning", lines: [3], why: "ごぜん しちじ."}
-          - {stage: detail, kind: choose, q: "Where does Lee go on Sunday?", options: ["To Kyoto", "To school", "To the library"], answer: "To the library", lines: [4], why: "としょかん へ いきます."}
-          - {stage: detail, kind: tfn, q: "Yamada comes back on Sunday.", answer: "not said", lines: [1, 3], why: "Only the day and time of leaving are given."}
+          - {stage: detail, kind: choose, q: "What time does Yamada leave?", options: ["Seven in the morning", "Seven in the evening", "Nine in the morning"], answer: "Seven in the morning", lines: [3], why: "ごぜん しちじ."}
+          - {stage: detail, kind: choose, q: "Where is Lee going?", options: ["To the park", "To the swimming pool", "To the library"], answer: "To the library", lines: [4], why: "としょかん へ いきます."}
+          - {stage: detail, kind: tfn, q: "The two will next meet on Monday.", answer: "true", lines: [5], why: "じゃ、 また げつようび に."}
       - id: ja-ls-03-c
         type: listening
         title: "What time is it?"
@@ -216,11 +216,11 @@ units:
           - {who: A, name: "ブラウン", l2: "はい、 いま いきます。", l2_k: "はい、 今 いきます。", rom: "Hai, ima ikimasu.", say: "はい、今行きます。", l1: "Yes, I'm going now."}
           - {who: B, name: "たなか", l2: "そう です か。 じゃ、 また あした。", rom: "Sou desu ka. Ja, mata ashita.", say: "そうですか。じゃ、また明日。", l1: "I see. Then see you tomorrow."}
         questions:
-          - {stage: gist, kind: choose, q: "Why does Brown ask the time?", options: ["She has a train to catch", "She is late for work", "She wants to get to the bank before it closes", "She wants to go home"], answer: "She wants to get to the bank before it closes", lines: [2, 4], why: "She asks how long the bank is open and then says いま いきます."}
+          - {stage: gist, kind: choose, q: "What does Brown want to find out?", options: ["When the café closes", "What time her train leaves", "Whether the bank is still open", "Whether Tanaka is free tomorrow"], answer: "Whether the bank is still open", lines: [0, 2], why: "She asks いま なんじ です か, and then ぎんこう は なんじ まで です か."}
           - {stage: gist, kind: choose, q: "What does Brown do at the end?", options: ["Stays with Tanaka", "Goes home", "Phones the bank", "Leaves for the bank"], answer: "Leaves for the bank", lines: [4, 5], why: "いま いきます, and Tanaka says また あした."}
           - {stage: detail, kind: choose, q: "What time is it now?", options: ["2:14", "2:40", "3:00", "4:20"], answer: "2:40", lines: [1], why: "にじ よんじゅっぷん."}
-          - {stage: detail, kind: choose, q: "Until what time is the bank open?", options: ["Two", "Four", "Three"], answer: "Three", lines: [3], why: "さんじ まで."}
-          - {stage: detail, kind: tfn, q: "The bank closes in twenty minutes.", answer: "true", lines: [1, 3], why: "It is 2:40 and the bank is open until three."}
+          - {stage: detail, kind: choose, q: "Until what time is the bank open?", options: ["Half past three", "Four", "Three"], answer: "Three", lines: [3], why: "さんじ まで."}
+          - {stage: detail, kind: tfn, q: "Tanaka asks whether Brown is going to the bank today.", answer: "true", lines: [3], why: "きょう ぎんこう へ いきます か."}
           - {stage: detail, kind: tfn, q: "Tanaka goes to the bank with Brown.", answer: "false", lines: [5], why: "He says じゃ、 また あした: see you tomorrow."}
           - {stage: detail, kind: tfn, q: "The bank opens at nine.", answer: "not said", lines: [3], why: "Only the closing time is given."}
 
@@ -238,9 +238,9 @@ units:
         scene: "Two colleagues talk at midday."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["ひるごはん", "ラーメン", "いっしょ", "すし", "コーヒー", "テニス"]
-          options_rom: ["Hirugohan", "Raamen", "Issho", "Sushi", "Koohii", "Tenisu"]
-          heard: ["ひるごはん", "ラーメン", "いっしょ"]
+          options: ["ひるごはん", "けさ", "なに", "コーヒー", "テニス", "えいが"]
+          options_rom: ["Hirugohan", "Kesa", "Nani", "Koohii", "Tenisu", "Eiga"]
+          heard: ["ひるごはん", "けさ", "なに"]
         lines:
           - {who: A, name: "スミス", l2: "たなかさん、 ひるごはん を たべました か。", rom: "Tanaka-san, hirugohan o tabemashita ka.", say: "田中さん、昼ご飯を食べましたか。", l1: "Mr. Tanaka, have you had lunch?"}
           - {who: B, name: "たなか", l2: "いいえ。 けさ も なに も たべませんでした。", l2_k: "いいえ。 けさ も 何 も たべませんでした。", rom: "Iie. Kesa mo nani mo tabemasendeshita.", say: "いいえ。今朝も何も食べませんでした。", l1: "No. I didn't eat anything this morning either."}
@@ -249,9 +249,9 @@ units:
           - {who: A, name: "スミス", l2: "えき の あの みせ は どう です か。", rom: "Eki no ano mise wa dou desu ka.", say: "駅のあの店はどうですか。", l1: "How about that place at the station?"}
           - {who: B, name: "たなか", l2: "ええ、 いきましょう。", rom: "Ee, ikimashou.", say: "ええ、行きましょう。", l1: "Yes, let's go."}
         questions:
-          - {stage: gist, kind: choose, q: "What does Smith suggest?", options: ["Going home early", "Eating lunch together", "Making ramen at home", "Meeting tomorrow morning"], answer: "Eating lunch together", lines: [2], why: "いっしょ に ラーメン を たべません か."}
-          - {stage: gist, kind: choose, q: "What does Tanaka think of the idea?", options: ["He says no", "He wants sushi instead", "He has already eaten", "He agrees"], answer: "He agrees", lines: [3, 5], why: "いい です ね, then ええ、 いきましょう."}
-          - {stage: detail, kind: tfn, q: "Tanaka has had lunch.", answer: "false", lines: [0, 1], why: "Asked ひるごはん を たべました か, he answers いいえ."}
+          - {stage: gist, kind: choose, q: "What does Smith suggest?", options: ["Eating at their desks", "Going out to eat together", "Having lunch tomorrow instead", "Cooking at his home"], answer: "Going out to eat together", lines: [2, 4], why: "いっしょ に ラーメン を たべません か, and then えき の あの みせ は どう です か."}
+          - {stage: gist, kind: choose, q: "What does Tanaka think of the idea?", options: ["He says he is too busy", "He would rather go later", "He wants to eat alone", "He is happy to go"], answer: "He is happy to go", lines: [3, 5], why: "いい です ね, then ええ、 いきましょう."}
+          - {stage: detail, kind: tfn, q: "Tanaka asks where they will eat.", answer: "true", lines: [3], why: "どこ で たべます か."}
           - {stage: detail, kind: tfn, q: "Tanaka ate breakfast this morning.", answer: "false", lines: [1], why: "けさ も なに も たべませんでした."}
           - {stage: detail, kind: choose, q: "What will they eat?", options: ["Sushi", "Bread", "Ramen"], answer: "Ramen", lines: [2], why: "ラーメン を たべません か."}
           - {stage: detail, kind: choose, q: "Where is the place Smith suggests?", options: ["At the office", "At the station", "In the park"], answer: "At the station", lines: [4], why: "えき の あの みせ."}
@@ -268,14 +268,14 @@ units:
           - {who: A, name: "やまだ", l2: "ええ、 いい です ね。 こうえん で しましょう。", rom: "Ee, ii desu ne. Kouen de shimashou.", say: "ええ、いいですね。公園でしましょう。", l1: "Yes, I'd like that. Let's play in the park."}
           - {who: B, name: "リー", l2: "はい。 たのしみ です。", rom: "Hai. Tanoshimi desu.", say: "はい。楽しみです。", l1: "Yes. I'm looking forward to it."}
         questions:
-          - {stage: gist, kind: choose, q: "What two things do they talk about?", options: ["Work and school", "Food and prices", "A film and a book", "What they did, and a plan to meet"], answer: "What they did, and a plan to meet", lines: [0, 3], why: "しゅうまつ は なに を しました か is the past; テニス を しません か is an invitation."}
+          - {stage: gist, kind: choose, q: "What two things do they talk about?", options: ["Last weekend and homework", "A test and its result", "A new teacher and a class", "Last weekend and a plan"], answer: "Last weekend and a plan", lines: [0, 3], why: "しゅうまつ は なに を しました か is the past; テニス を しません か is an invitation."}
           - {stage: gist, kind: choose, q: "What do they agree to do?", options: ["See a film", "Eat sushi", "Play tennis", "Watch TV"], answer: "Play tennis", lines: [3, 4], why: "テニス を しません か. ええ、 いい です ね."}
-          - {stage: detail, kind: choose, q: "What did Lee do on Saturday?", options: ["Watched TV at home", "Played tennis", "Ate sushi and saw a film"], answer: "Ate sushi and saw a film", lines: [1], why: "すし を たべました。 それから、 えいが を みました."}
+          - {stage: detail, kind: choose, q: "What did Lee do on Saturday after eating?", options: ["Watched TV", "Played tennis", "Saw a film"], answer: "Saw a film", lines: [1], why: "すし を たべました。 それから、 えいが を みました."}
           - {stage: detail, kind: choose, q: "Who was Lee with?", options: ["Yamada", "A friend", "Nobody"], answer: "A friend", lines: [1], why: "ともだち と."}
-          - {stage: detail, kind: choose, q: "Where did Yamada spend the weekend?", options: ["At home", "In the park", "At the cinema"], answer: "At home", lines: [2], why: "うち で テレビ を みました."}
-          - {stage: detail, kind: choose, q: "When will they play?", options: ["Tomorrow", "Next Sunday", "Saturday of next week"], answer: "Saturday of next week", lines: [3], why: "らいしゅう の どようび."}
-          - {stage: detail, kind: choose, q: "Where will they play?", options: ["At school", "In the park", "It is not decided"], answer: "In the park", lines: [4], why: "こうえん で しましょう."}
-          - {stage: detail, kind: tfn, q: "Yamada plays tennis every week.", answer: "not said", lines: [4], why: "He accepts this one invitation; how often he plays is not mentioned."}
+          - {stage: detail, kind: choose, q: "Where did Yamada spend the weekend?", options: ["At home", "At a café", "At the cinema"], answer: "At home", lines: [2], why: "うち で テレビ を みました."}
+          - {stage: detail, kind: choose, q: "When will they play?", options: ["Saturday this week", "Sunday next week", "Saturday next week"], answer: "Saturday next week", lines: [3], why: "らいしゅう の どようび."}
+          - {stage: detail, kind: choose, q: "Where will they play?", options: ["At the school", "In the park", "It is not decided"], answer: "In the park", lines: [4], why: "こうえん で しましょう."}
+          - {stage: detail, kind: tfn, q: "It is Lee who suggests playing tennis.", answer: "true", lines: [3], why: "やまださん、 … いっしょ に テニス を しません か: the one who asks is speaking to Yamada."}
       - id: ja-ls-04-c
         type: listening
         title: "Neighbours"
@@ -288,11 +288,11 @@ units:
           - {who: A, name: "ブラウン", l2: "いいえ、 いつも おちゃ を のみます。", rom: "Iie, itsumo ocha o nomimasu.", say: "いいえ、いつもお茶を飲みます。", l1: "No, I always drink tea."}
           - {who: B, name: "たなか", l2: "じゃ、 あした の あさ、 いっしょ に おちゃ を のみましょう。", rom: "Ja, ashita no asa, issho ni ocha o nomimashou.", say: "じゃ、明日の朝、一緒にお茶を飲みましょう。", l1: "Then let's have tea together tomorrow morning."}
         questions:
-          - {stage: gist, kind: choose, q: "What are they talking about?", options: ["Lunch at work", "A café they like", "What they have in the morning", "Shopping for food"], answer: "What they have in the morning", lines: [0], why: "まいあさ なに を たべます か."}
-          - {stage: gist, kind: choose, q: "What does Tanaka propose at the end?", options: ["Breakfast at a café", "Coffee together now", "Buying bananas", "Tea together tomorrow morning"], answer: "Tea together tomorrow morning", lines: [5], why: "あした の あさ、 いっしょ に おちゃ を のみましょう."}
-          - {stage: detail, kind: choose, q: "What does Tanaka have every morning?", options: ["Tea and a banana", "Bread and coffee", "Rice and tea"], answer: "Bread and coffee", lines: [1], why: "パン を たべます。 コーヒー を のみます."}
+          - {stage: gist, kind: choose, q: "What are they talking about?", options: ["What they have for lunch at work", "Which café they like", "What they have in the morning", "Where they shop for food"], answer: "What they have in the morning", lines: [0], why: "まいあさ なに を たべます か."}
+          - {stage: gist, kind: choose, q: "What does Tanaka propose at the end?", options: ["A drink together right now", "Breakfast together on Sunday morning", "Lunch together tomorrow", "A drink together tomorrow morning"], answer: "A drink together tomorrow morning", lines: [5], why: "あした の あさ、 いっしょ に おちゃ を のみましょう."}
+          - {stage: detail, kind: choose, q: "What does Tanaka have every morning?", options: ["Bread and tea", "Bread and coffee", "Rice and coffee"], answer: "Bread and coffee", lines: [1], why: "パン を たべます。 それから、 コーヒー を のみます."}
           - {stage: detail, kind: tfn, q: "Brown eats a big breakfast.", answer: "false", lines: [2], why: "あさごはん を あまり たべません: not much."}
-          - {stage: detail, kind: choose, q: "What does Brown sometimes eat?", options: ["Bread", "Cake", "A banana"], answer: "A banana", lines: [2], why: "ときどき バナナ を たべます."}
+          - {stage: detail, kind: choose, q: "What does Brown sometimes eat?", options: ["Bread", "An apple", "A banana"], answer: "A banana", lines: [2], why: "ときどき バナナ を たべます."}
           - {stage: detail, kind: tfn, q: "Brown drinks coffee in the morning.", answer: "false", lines: [3, 4], why: "いいえ、 いつも おちゃ を のみます."}
           - {stage: detail, kind: tfn, q: "Tanaka likes tea.", answer: "not said", lines: [5], why: "He proposes tea but never says whether he likes it."}
 
@@ -310,8 +310,8 @@ units:
         scene: "Two colleagues are walking near the station."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["コンビニ", "ぎんこう", "ホテル", "トイレ", "こうえん", "がっこう"]
-          options_rom: ["Konbini", "Ginkou", "Hoteru", "Toire", "Kouen", "Gakkou"]
+          options: ["コンビニ", "ぎんこう", "ホテル", "としょかん", "だいがく", "がっこう"]
+          options_rom: ["Konbini", "Ginkou", "Hoteru", "Toshokan", "Daigaku", "Gakkou"]
           heard: ["コンビニ", "ぎんこう", "ホテル"]
         lines:
           - {who: A, name: "スミス", l2: "たなかさん、 この ちかく に コンビニ は あります か。", l2_k: "田中さん、 この ちかく に コンビニ は あります か。", rom: "Tanaka-san, kono chikaku ni konbini wa arimasu ka.", say: "田中さん、この近くにコンビニはありますか。", l1: "Mr. Tanaka, is there a convenience store near here?"}
@@ -321,12 +321,12 @@ units:
           - {who: A, name: "スミス", l2: "わかりました。 みず を かいたい です。", l2_k: "わかりました。 水 を かいたい です。", rom: "Wakarimashita. Mizu o kaitai desu.", say: "分かりました。水を買いたいです。", l1: "I see. I want to buy some water."}
           - {who: B, name: "たなか", l2: "そう です か。 スミスさん、 き を つけて。", rom: "Sou desu ka. Sumisu-san, ki o tsukete.", say: "そうですか。スミスさん、気をつけて。", l1: "I see. Take care, Mr. Smith."}
         questions:
-          - {stage: gist, kind: choose, q: "What is Smith looking for?", options: ["A bank", "A hotel", "The station", "A convenience store"], answer: "A convenience store", lines: [0], why: "コンビニ は あります か."}
-          - {stage: gist, kind: choose, q: "Why?", options: ["To get money", "To buy water", "To meet a friend", "To use the toilet"], answer: "To buy water", lines: [4], why: "みず を かいたい です."}
-          - {stage: detail, kind: choose, q: "Where is it?", options: ["In front of the station", "Inside the station", "In front of the bank"], answer: "In front of the station", lines: [1], why: "えき の まえ に あります."}
+          - {stage: gist, kind: choose, q: "What is Smith looking for?", options: ["The nearest bank", "The nearest hotel", "The station entrance", "A convenience store"], answer: "A convenience store", lines: [0], why: "コンビニ は あります か."}
+          - {stage: gist, kind: choose, q: "Why is Smith looking for it?", options: ["To get money", "To buy water", "To meet a friend", "To use the toilet"], answer: "To buy water", lines: [4], why: "みず を かいたい です."}
+          - {stage: detail, kind: choose, q: "Where is it?", options: ["In front of the station", "Just behind the station", "In front of the bank"], answer: "In front of the station", lines: [1], why: "えき の まえ に あります."}
           - {stage: detail, kind: choose, q: "What is it next to?", options: ["The bank", "The park", "The hotel"], answer: "The hotel", lines: [2, 3], why: "ホテル の となり です."}
-          - {stage: detail, kind: tfn, q: "The store is next to the bank.", answer: "false", lines: [3], why: "ぎんこう の となり じゃ ありません."}
-          - {stage: detail, kind: tfn, q: "There is a convenience store near where they are.", answer: "true", lines: [0, 1], why: "はい、 あります."}
+          - {stage: detail, kind: tfn, q: "Smith asks whether the store is next to the bank.", answer: "true", lines: [2], why: "ぎんこう の となり です か."}
+          - {stage: detail, kind: choose, q: "What does Tanaka say to Smith at the end?", options: ["Take care", "See you tomorrow", "Thanks a lot"], answer: "Take care", lines: [5], why: "き を つけて."}
           - {stage: detail, kind: tfn, q: "The store is open now.", answer: "not said", lines: [1], why: "Tanaka says where it is, not whether it is open."}
       - id: ja-ls-05-b
         type: listening
@@ -340,12 +340,12 @@ units:
           - {who: A, name: "リー", l2: "レストラン の なか に います。", rom: "Resutoran no naka ni imasu.", say: "レストランの中にいます。", l1: "Inside the restaurant."}
           - {who: B, name: "やまだ", l2: "じゃ、 わたし も レストラン へ いきます。", l2_k: "じゃ、 私 も レストラン へ いきます。", rom: "Ja, watashi mo resutoran e ikimasu.", say: "じゃ、私もレストランへ行きます。", l1: "Then I'll go to the restaurant too."}
         questions:
-          - {stage: gist, kind: choose, q: "What does Lee ask about?", options: ["The restaurant", "A friend", "The toilet", "The way out"], answer: "The toilet", lines: [0], why: "トイレ は どこ です か."}
+          - {stage: gist, kind: choose, q: "What does Lee ask about?", options: ["The restaurant", "A friend of hers", "The toilet", "The way out"], answer: "The toilet", lines: [0], why: "トイレ は どこ です か."}
           - {stage: gist, kind: choose, q: "What does Yamada want to know?", options: ["Where the toilet is", "What time it is", "What Lee wants to eat", "Where Lee's friend is"], answer: "Where Lee's friend is", lines: [3], why: "リーさん の ともだち は どこ に います か."}
-          - {stage: detail, kind: choose, q: "Where is the toilet?", options: ["To the right of the restaurant", "Inside the restaurant", "To the left of the restaurant"], answer: "To the left of the restaurant", lines: [1], why: "レストラン の ひだり に あります."}
+          - {stage: detail, kind: choose, q: "Where is the toilet?", options: ["To the right of the restaurant", "Round the back of the restaurant", "To the left of the restaurant"], answer: "To the left of the restaurant", lines: [1], why: "レストラン の ひだり に あります."}
           - {stage: detail, kind: choose, q: "Where is Lee's friend?", options: ["Next to the toilet", "Inside the restaurant", "Outside the building"], answer: "Inside the restaurant", lines: [4], why: "レストラン の なか に います."}
-          - {stage: detail, kind: choose, q: "Where does Yamada go next?", options: ["To the toilet", "Home", "To the restaurant"], answer: "To the restaurant", lines: [5], why: "わたし も レストラン へ いきます."}
-          - {stage: detail, kind: tfn, q: "Yamada knows where the toilet is.", answer: "true", lines: [1], why: "He answers at once: あそこ です."}
+          - {stage: detail, kind: choose, q: "Where does Yamada go next?", options: ["To the toilet", "Back to the bus", "To the restaurant"], answer: "To the restaurant", lines: [5], why: "わたし も レストラン へ いきます."}
+          - {stage: detail, kind: choose, q: "What does Yamada say about the toilet first?", options: ["That it is over there", "That it is right here", "That it is upstairs"], answer: "That it is over there", lines: [1], why: "トイレ は あそこ です."}
           - {stage: detail, kind: tfn, q: "Lee's friend is eating.", answer: "not said", lines: [4], why: "The friend is in the restaurant; what the friend is doing is not said."}
       - id: ja-ls-05-c
         type: listening
@@ -359,14 +359,14 @@ units:
           - {who: A, name: "ブラウン", l2: "そう です か。 わたし の へや は えき の まえ に あります。 しずか じゃ ありません。", l2_k: "そう です か。 私 の へや は えき の まえ に あります。 しずか じゃ ありません。", rom: "Sou desu ka. Watashi no heya wa eki no mae ni arimasu. Shizuka ja arimasen.", say: "そうですか。私の部屋は駅の前にあります。静かじゃありません。", l1: "I see. My room is in front of the station. It isn't quiet."}
           - {who: B, name: "たなか", l2: "でも、 ブラウンさん、 えき の まえ は いい です ね。", rom: "Demo, Buraun-san, eki no mae wa ii desu ne.", say: "でも、ブラウンさん、駅の前はいいですね。", l1: "But in front of the station is nice, Ms. Brown."}
         questions:
-          - {stage: gist, kind: choose, q: "What are they comparing?", options: ["Their jobs", "Two parks", "Where they live", "Two stations"], answer: "Where they live", lines: [0, 4], why: "たなかさん の うち, then わたし の へや."}
-          - {stage: gist, kind: choose, q: "What is the difference between the two homes?", options: ["One is new, one is old", "One is quiet, the other is by the station", "One is cheap, one is dear", "One is big, one is small"], answer: "One is quiet, the other is by the station", lines: [3, 4], why: "Tanaka's is とても しずか but far from a station; Brown's is えき の まえ and not quiet."}
+          - {stage: gist, kind: choose, q: "What are they comparing?", options: ["Their jobs", "Two parks near here", "Where they live", "Two stations"], answer: "Where they live", lines: [0, 4], why: "たなかさん の うち, then わたし の へや."}
+          - {stage: gist, kind: choose, q: "How does the conversation end?", options: ["Brown says she would like to move", "Tanaka praises where Brown lives", "Tanaka invites Brown to visit", "They agree that quiet is best"], answer: "Tanaka praises where Brown lives", lines: [5], why: "でも、 … えき の まえ は いい です ね."}
           - {stage: detail, kind: choose, q: "Where is Tanaka's house?", options: ["In front of the station", "Next to the office", "Next to the park"], answer: "Next to the park", lines: [1], why: "こうえん の となり."}
           - {stage: detail, kind: tfn, q: "Tanaka's house is big.", answer: "false", lines: [1], why: "ちいさい うち です."}
           - {stage: detail, kind: tfn, q: "There is a station near Tanaka's house.", answer: "false", lines: [3], why: "えき は ちかく に ありません."}
-          - {stage: detail, kind: choose, q: "What is Brown's room like?", options: ["Quiet", "Small", "Not quiet"], answer: "Not quiet", lines: [4], why: "しずか じゃ ありません."}
-          - {stage: detail, kind: choose, q: "What does Tanaka think of living in front of the station?", options: ["It is too noisy", "It is good", "He does not say"], answer: "It is good", lines: [5], why: "えき の まえ は いい です ね."}
-          - {stage: detail, kind: tfn, q: "Brown's room is expensive.", answer: "not said", lines: [4], why: "Brown gives the place and the noise; the rent is not mentioned."}
+          - {stage: detail, kind: choose, q: "What is Brown's room like?", options: ["Quiet", "Small", "Noisy"], answer: "Noisy", lines: [4], why: "しずか じゃ ありません: not quiet."}
+          - {stage: detail, kind: choose, q: "Where is Brown's room?", options: ["In front of the station", "Right next to the park", "Above a small shop"], answer: "In front of the station", lines: [4], why: "わたし の へや は えき の まえ に あります."}
+          - {stage: detail, kind: tfn, q: "Tanaka's house is very quiet.", answer: "true", lines: [3], why: "ええ、 とても しずか です."}
 
   # ──────────────────────────────────────────────────────────── A2
   - id: ja-ls-06
@@ -382,9 +382,9 @@ units:
         scene: "Two colleagues talk during a break."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["ひこうき", "うみ", "おみやげ", "おんせん", "でんしゃ", "きもの"]
-          options_rom: ["Hikouki", "Umi", "Omiyage", "Onsen", "Densha", "Kimono"]
-          heard: ["ひこうき", "うみ", "おみやげ"]
+          options: ["けしき", "きれい", "ホテル", "きもの", "しごと", "えいが"]
+          options_rom: ["Keshiki", "Kirei", "Hoteru", "Kimono", "Shigoto", "Eiga"]
+          heard: ["けしき", "きれい", "ホテル"]
         lines:
           - {who: A, name: "すずき", l2: "リーさん、 おきなわ へ いった こと が あります か。", l2_k: "リーさん、 おきなわ へ 行った こと が あります か。", rom: "Rii-san, Okinawa e itta koto ga arimasu ka.", say: "リーさん、沖縄へ行ったことがありますか。", l1: "Ms. Lee, have you ever been to Okinawa?"}
           - {who: B, name: "リー", l2: "いいえ、 ありません。 すずきさん は？", rom: "Iie, arimasen. Suzuki-san wa?", say: "いいえ、ありません。鈴木さんは？", l1: "No, I haven't. Have you, Mr. Suzuki?"}
@@ -397,13 +397,13 @@ units:
           - {who: A, name: "すずき", l2: "はい。 これ は リーさん へ の おみやげ です。 どうぞ。", rom: "Hai. Kore wa Rii-san e no omiyage desu. Douzo.", say: "はい。これはリーさんへのお土産です。どうぞ。", l1: "Yes. This is a souvenir for you. Here you are."}
           - {who: B, name: "リー", l2: "ありがとう ございます。", rom: "Arigatou gozaimasu.", say: "ありがとうございます。", l1: "Thank you."}
         questions:
-          - {stage: gist, kind: choose, q: "What is Suzuki telling Lee about?", options: ["A trip planned for next week", "A friend who lives abroad", "A trip made last week", "A new hotel"], answer: "A trip made last week", lines: [2], why: "せんしゅう はじめて いきました."}
-          - {stage: gist, kind: choose, q: "What happens at the end?", options: ["Lee decides to go too", "They book a flight", "Suzuki shows photos", "Suzuki gives Lee a souvenir"], answer: "Suzuki gives Lee a souvenir", lines: [8, 9], why: "これ は リーさん へ の おみやげ です。 どうぞ."}
+          - {stage: gist, kind: choose, q: "What is Suzuki telling Lee about?", options: ["A trip planned for next week", "A colleague who has moved away", "A trip made last week", "A new hotel"], answer: "A trip made last week", lines: [2], why: "せんしゅう はじめて いきました."}
+          - {stage: gist, kind: choose, q: "What happens at the end?", options: ["Lee decides to go there too", "They plan a trip together", "Suzuki invites Lee to come along", "Suzuki gives Lee a souvenir"], answer: "Suzuki gives Lee a souvenir", lines: [8, 9], why: "これ は リーさん へ の おみやげ です。 どうぞ."}
           - {stage: detail, kind: tfn, q: "Lee has been to Okinawa.", answer: "false", lines: [0, 1], why: "Asked いった こと が あります か, Lee answers いいえ、 ありません."}
           - {stage: detail, kind: tfn, q: "It was Suzuki's first time there.", answer: "true", lines: [2], why: "はじめて いきました."}
           - {stage: detail, kind: choose, q: "How did Suzuki get there?", options: ["By ship", "By train", "By plane"], answer: "By plane", lines: [2], why: "ひこうき で いきました."}
-          - {stage: detail, kind: choose, q: "What did Suzuki do there?", options: ["Swam and took photos", "Climbed a mountain and bathed in a hot spring", "Went shopping and slept"], answer: "Swam and took photos", lines: [4], why: "およいだり、 しゃしん を とったり しました."}
-          - {stage: detail, kind: choose, q: "Where did Suzuki stay?", options: ["In a hotel", "At a friend's home", "At a hot-spring inn"], answer: "At a friend's home", lines: [5, 6], why: "いいえ、 ともだち の うち に とまりました."}
+          - {stage: detail, kind: choose, q: "What did Suzuki do there?", options: ["Swam and took photos", "Went hiking and took photos", "Swam and went shopping"], answer: "Swam and took photos", lines: [4], why: "およいだり、 しゃしん を とったり しました."}
+          - {stage: detail, kind: choose, q: "Where did Suzuki stay?", options: ["In a hotel", "At a friend's home", "At a seaside inn"], answer: "At a friend's home", lines: [5, 6], why: "いいえ、 ともだち の うち に とまりました."}
           - {stage: detail, kind: tfn, q: "Suzuki went with family.", answer: "not said", lines: [2, 6], why: "A friend's home is mentioned, but not who travelled with Suzuki."}
       - id: ja-ls-06-b
         type: listening
@@ -421,13 +421,13 @@ units:
           - {who: A, name: "けん", l2: "じゃ、 あさ はちじ に えき で あおう。", l2_k: "じゃ、 朝 八時 に えき で あおう。", rom: "Ja, asa hachiji ni eki de aou.", say: "じゃ、朝八時に駅で会おう。", l1: "Then let's meet at the station at eight in the morning."}
           - {who: B, name: "ゆき", l2: "わかった。 たのしみ！", rom: "Wakatta. Tanoshimi!", say: "分かった。楽しみ！", l1: "Got it. I can't wait!"}
         questions:
-          - {stage: gist, kind: choose, q: "What are Ken and Yuki arranging?", options: ["A family holiday", "A day out together", "A party on Saturday", "A drive to the sea"], answer: "A day out together", lines: [2, 8], why: "はこね へ いかない？ and then a time and place to meet."}
-          - {stage: gist, kind: choose, q: "Which day do they choose, and why?", options: ["Saturday, because Ken is free", "Sunday, because of the weather", "Sunday, because Yuki is busy on Saturday", "Saturday, because trains are cheaper"], answer: "Sunday, because Yuki is busy on Saturday", lines: [1, 2], why: "どようび は いそがしい。 にちようび は ひま だ よ."}
-          - {stage: detail, kind: choose, q: "What does Yuki want to do in Hakone?", options: ["Take photos", "Climb a mountain", "Bathe in a hot spring"], answer: "Bathe in a hot spring", lines: [3], why: "おんせん に はいりたい."}
+          - {stage: gist, kind: choose, q: "What are Ken and Yuki arranging?", options: ["A holiday abroad next year", "A day out together", "A party on Saturday", "A whole week by the sea"], answer: "A day out together", lines: [2, 8], why: "はこね へ いかない？ and then a time and place to meet."}
+          - {stage: gist, kind: choose, q: "Which day do they choose, and why?", options: ["Saturday, because Ken is free", "Sunday, because of the weather", "Sunday, because Yuki is busy on Saturday", "Saturday, because Ken is working on Sunday"], answer: "Sunday, because Yuki is busy on Saturday", lines: [1, 2], why: "どようび は いそがしい。 でも、 にちようび は ひま だ よ."}
+          - {stage: detail, kind: choose, q: "What does Yuki want to do in Hakone?", options: ["Take photos of the hills", "Climb a mountain nearby", "Bathe in a hot spring"], answer: "Bathe in a hot spring", lines: [3], why: "おんせん に はいりたい."}
           - {stage: detail, kind: choose, q: "How will they travel?", options: ["By car", "By train", "By bus"], answer: "By train", lines: [4, 5], why: "でんしゃ が いい."}
           - {stage: detail, kind: tfn, q: "Ken has been to Hakone before.", answer: "false", lines: [5, 6], why: "ううん、 はじめて."}
-          - {stage: detail, kind: choose, q: "Who did Yuki go with last year?", options: ["Ken", "Friends", "Family"], answer: "Family", lines: [7], why: "かぞく と いった."}
-          - {stage: detail, kind: choose, q: "Where and when do they meet?", options: ["At the station at eight in the morning", "At Yuki's home at eight", "At the station at nine"], answer: "At the station at eight in the morning", lines: [8], why: "あさ はちじ に えき で あおう."}
+          - {stage: detail, kind: choose, q: "Who did Yuki go with last year?", options: ["Alone", "Friends", "Family"], answer: "Family", lines: [7], why: "かぞく と いった."}
+          - {stage: detail, kind: choose, q: "Where and when do they meet?", options: ["At the station at eight", "At Yuki's home at eight", "At the station at nine"], answer: "At the station at eight", lines: [8], why: "あさ はちじ に えき で あおう."}
           - {stage: detail, kind: tfn, q: "Ken has a car.", answer: "not said", lines: [4], why: "He offers the choice of train or car; whose car it would be is not said."}
       - id: ja-ls-06-c
         type: listening
@@ -446,13 +446,13 @@ units:
           - {who: B, name: "たなか", l2: "じゃ、 あと で にわ で しゃしん を とりましょう。", l2_k: "じゃ、 後 で にわ で 写真 を とりましょう。", rom: "Ja, ato de niwa de shashin o torimashou.", say: "じゃ、後で庭で写真を撮りましょう。", l1: "Then let's take photos in the garden afterwards."}
         questions:
           - {stage: gist, kind: choose, q: "Where are they?", options: ["At a museum", "At a hotel", "At a temple", "In a park"], answer: "At a temple", lines: [0], why: "この おてら."}
-          - {stage: gist, kind: choose, q: "What does Smith find out from the member of staff?", options: ["The opening hours", "The price of a ticket", "The history of the place", "What visitors may and may not do"], answer: "What visitors may and may not do", lines: [3, 5], why: "なか は だめ です, にわ で とって ください, くつ を ぬいで ください."}
+          - {stage: gist, kind: choose, q: "What does Smith find out from the member of staff?", options: ["The opening hours", "The price of a ticket", "The history of the place", "The rules for visitors"], answer: "The rules for visitors", lines: [3, 5], why: "なか は だめ です, にわ で とって ください, くつ を ぬいで ください."}
           - {stage: detail, kind: tfn, q: "Photos are allowed inside.", answer: "false", lines: [2, 3], why: "なか は だめ です."}
-          - {stage: detail, kind: choose, q: "Where may they take photos?", options: ["Nowhere", "At the entrance", "In the garden"], answer: "In the garden", lines: [3], why: "にわ で とって ください."}
-          - {stage: detail, kind: choose, q: "What must they do before going in?", options: ["Leave their bags", "Take off their shoes", "Buy a ticket"], answer: "Take off their shoes", lines: [5], why: "ここ で くつ を ぬいで ください."}
-          - {stage: detail, kind: choose, q: "Who holds Smith's bag?", options: ["Tanaka", "The member of staff", "Smith keeps it"], answer: "Tanaka", lines: [6], why: "かばん は わたし が もちます, said by Tanaka."}
+          - {stage: detail, kind: choose, q: "What does the member of staff say about the garden?", options: ["Photos may be taken there", "No photos may be taken there", "Photos there cost extra"], answer: "Photos may be taken there", lines: [3], why: "にわ で とって ください."}
+          - {stage: detail, kind: choose, q: "What must they do before going in?", options: ["Leave their bags outside", "Take off their shoes", "Buy a ticket at the door"], answer: "Take off their shoes", lines: [5], why: "ここ で くつ を ぬいで ください."}
+          - {stage: detail, kind: choose, q: "Who offers to hold Smith's bag?", options: ["His friend Tanaka", "The member of staff", "Another visitor there"], answer: "His friend Tanaka", lines: [6], why: "かばん は わたし が もちます, said by Tanaka."}
           - {stage: detail, kind: choose, q: "Where is the exit?", options: ["To the left of the entrance", "In the garden", "To the right of the entrance"], answer: "To the right of the entrance", lines: [8], why: "いりぐち の みぎ に あります."}
-          - {stage: detail, kind: tfn, q: "This is Tanaka's first visit.", answer: "false", lines: [1], why: "きょねん も きました: he came last year too."}
+          - {stage: detail, kind: tfn, q: "Tanaka has been to this temple before.", answer: "true", lines: [1], why: "きょねん も きました: he came last year too."}
 
   # ──────────────────────────────────────────────────────────── A2
   - id: ja-ls-07
@@ -468,9 +468,9 @@ units:
         scene: "Smith, a customer, speaks to an assistant in a department store."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["セーター", "サイズ", "しちゃく", "ぼうし", "くつ", "ネクタイ"]
-          options_rom: ["Seetaa", "Saizu", "Shichaku", "Boushi", "Kutsu", "Nekutai"]
-          heard: ["セーター", "サイズ", "しちゃく"]
+          options: ["サイズ", "しちゃく", "いくら", "くつ", "ネクタイ", "かばん"]
+          options_rom: ["Saizu", "Shichaku", "Ikura", "Kutsu", "Nekutai", "Kaban"]
+          heard: ["サイズ", "しちゃく", "いくら"]
         lines:
           - {who: A, name: "てんいん", l2: "いらっしゃいませ。 なに か おさがし です か。", l2_k: "いらっしゃいませ。 何 か おさがし です か。", rom: "Irasshaimase. Nani ka osagashi desu ka.", say: "いらっしゃいませ。何かお探しですか。", l1: "Welcome. Are you looking for something?"}
           - {who: B, name: "スミス", l2: "セーター を さがして います。", rom: "Seetaa o sagashite imasu.", say: "セーターを探しています。", l1: "I'm looking for a sweater."}
@@ -486,13 +486,13 @@ units:
           - {who: B, name: "スミス", l2: "じゃ、 これ に します。", rom: "Ja, kore ni shimasu.", say: "じゃ、これにします。", l1: "Then I'll take this one."}
         questions:
           - {stage: gist, kind: choose, q: "What is Smith shopping for?", options: ["A shirt", "A coat", "A hat", "A sweater"], answer: "A sweater", lines: [1], why: "セーター を さがして います."}
-          - {stage: gist, kind: choose, q: "What happens in the end?", options: ["Smith leaves without buying", "Smith buys the red one", "Smith buys a black one in a bigger size", "Smith orders one for later"], answer: "Smith buys a black one in a bigger size", lines: [3, 8, 11], why: "Black instead of red, then the L size, then これ に します."}
+          - {stage: gist, kind: choose, q: "What happens in the end?", options: ["Smith leaves without buying", "Smith says he will come back", "Smith decides to buy one", "Smith orders one for later"], answer: "Smith decides to buy one", lines: [11], why: "じゃ、 これ に します."}
           - {stage: detail, kind: choose, q: "Which colour does the assistant show first?", options: ["Black", "Red", "Blue"], answer: "Red", lines: [2], why: "あかい セーター は いかが です か."}
           - {stage: detail, kind: tfn, q: "Smith wants the red one.", answer: "false", lines: [3], why: "あかい の は ちょっと… is a polite no, and Smith asks for black."}
-          - {stage: detail, kind: choose, q: "What is wrong with the first black sweater?", options: ["Too big", "Too dear", "A little small"], answer: "A little small", lines: [7], why: "すこし ちいさい です."}
-          - {stage: detail, kind: choose, q: "What does the assistant bring next?", options: ["A different colour", "The L size", "A cheaper one"], answer: "The L size", lines: [8], why: "エルサイズ は こちら です."}
+          - {stage: detail, kind: choose, q: "What is wrong with the sweater Smith tries on?", options: ["A little big", "A little dear", "A little small"], answer: "A little small", lines: [7], why: "すこし ちいさい です."}
+          - {stage: detail, kind: choose, q: "What does the assistant bring next?", options: ["The M size", "The L size", "The XL size"], answer: "The L size", lines: [8], why: "エルサイズ は こちら です."}
           - {stage: detail, kind: choose, q: "How much is it?", options: ["3,000 yen", "500 yen", "5,000 yen"], answer: "5,000 yen", lines: [10], why: "ごせん えん."}
-          - {stage: detail, kind: tfn, q: "The sweater is a present for someone.", answer: "not said", lines: [1], why: "Smith says what he is looking for, not who it is for."}
+          - {stage: detail, kind: tfn, q: "The store has a black sweater.", answer: "true", lines: [3, 4], why: "Asked くろい の は あります か, the assistant answers はい、 あります."}
       - id: ja-ls-07-b
         type: listening
         title: "Out shopping"
@@ -511,10 +511,10 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "What is Yuki choosing?", options: ["Shoes", "A sweater", "A bag", "A hat"], answer: "A hat", lines: [0], why: "この あかい ぼうし、 どう？"}
           - {stage: gist, kind: choose, q: "Who buys something today?", options: ["Both of them", "Only Yuki", "Only Ken", "Neither"], answer: "Only Yuki", lines: [6, 7], why: "Yuki: しろい の を かう. Ken: きょう は かわない."}
-          - {stage: detail, kind: choose, q: "What is wrong with the blue hat?", options: ["It is dear", "It does not suit her", "It is a bit big"], answer: "It is a bit big", lines: [2], why: "あおい の は ちょっと おおきい."}
-          - {stage: detail, kind: choose, q: "Which hat does she buy, and for how much?", options: ["The red one, 3,000 yen", "The white one, 3,000 yen", "The blue one, 2,000 yen", "The white one, 2,000 yen"], answer: "The white one, 2,000 yen", lines: [5, 6], why: "しろい の は にせん えん, and しろい の を かう."}
+          - {stage: detail, kind: choose, q: "What is wrong with the blue hat?", options: ["It is rather dear", "It does not suit her", "It is a bit big"], answer: "It is a bit big", lines: [2], why: "あおい の は ちょっと おおきい."}
+          - {stage: detail, kind: choose, q: "Which hat does she buy, and for how much?", options: ["The red one, 3,000 yen", "The white one, 3,000 yen", "The red one, 2,000 yen", "The white one, 2,000 yen"], answer: "The white one, 2,000 yen", lines: [5, 6], why: "しろい の は にせん えん, and しろい の を かう."}
           - {stage: detail, kind: choose, q: "What does Ken want?", options: ["A black hat", "White shoes", "Black shoes"], answer: "Black shoes", lines: [7], why: "くろい くつ が ほしい."}
-          - {stage: detail, kind: choose, q: "Why does Ken not buy them today?", options: ["They are too small", "They are expensive", "The shop has none"], answer: "They are expensive", lines: [7], why: "たかい から、 きょう は かわない: because they are expensive."}
+          - {stage: detail, kind: choose, q: "Why does Ken buy nothing today?", options: ["The size is wrong", "The price is too high", "The shop has none left"], answer: "The price is too high", lines: [7], why: "たかい から、 きょう は かわない: because they are expensive."}
           - {stage: detail, kind: tfn, q: "Ken waits while Yuki pays.", answer: "true", lines: [8, 9], why: "ここ で まって いる."}
           - {stage: detail, kind: tfn, q: "Yuki has a blue hat at home.", answer: "not said", lines: [2], why: "She only says the blue one in the shop is a bit big."}
       - id: ja-ls-07-c
@@ -533,14 +533,14 @@ units:
           - {who: B, name: "リー", l2: "いい です ね。 よく にあって います。", rom: "Ii desu ne. Yoku niatte imasu.", say: "いいですね。よく似合っています。", l1: "That's good. It suits you well."}
           - {who: A, name: "たなか", l2: "じゃ、 これ に します。", rom: "Ja, kore ni shimasu.", say: "じゃ、これにします。", l1: "Then I'll take this one."}
         questions:
-          - {stage: gist, kind: choose, q: "Why has Tanaka come back to the shop?", options: ["To buy a second shirt", "The shirt is the wrong colour", "To get his money back", "The shirt he bought is too small"], answer: "The shirt he bought is too small", lines: [0, 2], why: "きのう … かいました。 でも、 サイズ が ちいさい です."}
-          - {stage: gist, kind: choose, q: "How is it settled?", options: ["He keeps the white shirt", "He gets a white one in L", "He takes a blue shirt in a bigger size", "He leaves with nothing"], answer: "He takes a blue shirt in a bigger size", lines: [3, 9], why: "No white in L, so the assistant offers blue; in the end これ に します."}
+          - {stage: gist, kind: choose, q: "Why has Tanaka come back to the shop?", options: ["To buy a second shirt", "The shirt he bought is the wrong colour", "To get his money back", "The shirt he bought is too small"], answer: "The shirt he bought is too small", lines: [0, 2], why: "きのう … かいました。 でも、 サイズ が ちいさい です."}
+          - {stage: gist, kind: choose, q: "How is it settled?", options: ["He keeps the first shirt after all", "He gets his money back", "He takes another shirt instead", "He leaves with nothing"], answer: "He takes another shirt instead", lines: [3, 9], why: "The assistant offers another one (… は いかが です か), and in the end he says これ に します."}
           - {stage: detail, kind: choose, q: "When did he buy the shirt?", options: ["Today", "Yesterday", "Last week"], answer: "Yesterday", lines: [0], why: "きのう."}
           - {stage: detail, kind: tfn, q: "The shop has a white one in size L.", answer: "false", lines: [3], why: "しろい の は ありません."}
-          - {stage: detail, kind: choose, q: "What does the assistant offer instead?", options: ["A red one", "A black one", "A blue one"], answer: "A blue one", lines: [3], why: "あおい の は いかが です か."}
-          - {stage: detail, kind: choose, q: "What does Lee think?", options: ["Blue is not his colour", "He should wait", "Blue suits him too"], answer: "Blue suits him too", lines: [5], why: "あおい の も … にあう と おもいます."}
-          - {stage: detail, kind: tfn, q: "Tanaka tries the blue shirt on.", answer: "true", lines: [6, 7, 8], why: "He asks しちゃく して も いい です か and is shown the way; then Lee says it suits him."}
-          - {stage: detail, kind: tfn, q: "The blue shirt costs more than the white one.", answer: "not said", lines: [3], why: "No price is mentioned."}
+          - {stage: detail, kind: choose, q: "Which colour does the assistant suggest?", options: ["Red", "Black", "Blue"], answer: "Blue", lines: [3], why: "あおい の は いかが です か."}
+          - {stage: detail, kind: choose, q: "What does Lee think?", options: ["Blue is not his colour", "He should wait a little", "Blue suits him too"], answer: "Blue suits him too", lines: [5], why: "あおい の も … にあう と おもいます."}
+          - {stage: detail, kind: tfn, q: "Tanaka tries the new shirt on in the shop.", answer: "true", lines: [6, 7, 8], why: "He asks しちゃく して も いい です か and is shown the way; then Lee says it suits him."}
+          - {stage: detail, kind: tfn, q: "The new shirt costs more than the first one.", answer: "not said", lines: [3], why: "No price is mentioned."}
 
   # ──────────────────────────────────────────────────────────── A2
   - id: ja-ls-08
@@ -556,8 +556,8 @@ units:
         scene: "Lee stops a passer-by in the street."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["まっすぐ", "かど", "はし", "こうさてん", "きっぷ", "ちかてつ"]
-          options_rom: ["Massugu", "Kado", "Hashi", "Kousaten", "Kippu", "Chikatetsu"]
+          options: ["まっすぐ", "かど", "はし", "こうさてん", "ホテル", "みせ"]
+          options_rom: ["Massugu", "Kado", "Hashi", "Kousaten", "Hoteru", "Mise"]
           heard: ["まっすぐ", "かど", "はし"]
         lines:
           - {who: A, name: "リー", l2: "すみません。 はくぶつかん は どこ です か。", rom: "Sumimasen. Hakubutsukan wa doko desu ka.", say: "すみません。博物館はどこですか。", l1: "Excuse me. Where is the museum?"}
@@ -573,9 +573,9 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "Where does Lee want to go?", options: ["To a station", "To a bridge", "To a museum", "To a bus stop"], answer: "To a museum", lines: [0], why: "はくぶつかん は どこ です か."}
           - {stage: gist, kind: choose, q: "How will Lee get there?", options: ["By bus", "By taxi", "By underground", "On foot"], answer: "On foot", lines: [8], why: "あるいて いきます."}
-          - {stage: detail, kind: order, q: "Put the directions in order.", items: ["Go straight along this road", "Turn right at the second corner", "Cross the bridge", "Find it on the left"], lines: [1, 3, 5], why: "まっすぐ いって, then ふたつめ の かど を みぎ, then はし を わたる と、 ひだり に あります."}
-          - {stage: detail, kind: choose, q: "Where does Lee turn?", options: ["Left at the second corner", "Right at the first corner", "Right after the bridge", "Right at the second corner"], answer: "Right at the second corner", lines: [3, 4], why: "ふたつめ の かど を みぎ に まがって ください."}
-          - {stage: detail, kind: choose, q: "On which side is the museum after the bridge?", options: ["The left", "The right", "Straight ahead"], answer: "The left", lines: [5], why: "ひだり に あります."}
+          - {stage: detail, kind: order, q: "Put the directions in order.", items: ["Go straight along this road", "Turn at a corner", "Cross the bridge"], lines: [1, 3, 5], why: "まっすぐ いって, then ふたつめ の かど を みぎ, then はし を わたる と、 ひだり に あります."}
+          - {stage: detail, kind: choose, q: "Where does Lee turn?", options: ["Left at the second corner", "Right at the first corner", "Left at the first corner", "Right at the second corner"], answer: "Right at the second corner", lines: [3, 4], why: "ふたつめ の かど を みぎ に まがって ください."}
+          - {stage: detail, kind: choose, q: "On which side will Lee find the museum?", options: ["The left", "The right", "Straight ahead"], answer: "The left", lines: [5], why: "ひだり に あります."}
           - {stage: detail, kind: choose, q: "How long does the walk take?", options: ["About five minutes", "About fifty minutes", "About fifteen minutes"], answer: "About fifteen minutes", lines: [7], why: "じゅうごふん ぐらい."}
           - {stage: detail, kind: tfn, q: "There is a bus that goes there.", answer: "true", lines: [7], why: "バス も あります よ."}
           - {stage: detail, kind: tfn, q: "The museum is open today.", answer: "not said", lines: [1], why: "Suzuki explains the way, not the opening days."}
@@ -595,14 +595,14 @@ units:
           - {who: C, name: "えきいん", l2: "ちかてつ は よじ にじゅっぷん に でます。", l2_k: "ちかてつ は 四時 二十分 に 出ます。", rom: "Chikatetsu wa yoji nijuppun ni demasu.", say: "地下鉄は四時二十分に出ます。", l1: "The underground leaves at four twenty."}
           - {who: A, name: "スミス", l2: "わかりました。 ありがとう ございました。", rom: "Wakarimashita. Arigatou gozaimashita.", say: "分かりました。ありがとうございました。", l1: "I see. Thank you very much."}
         questions:
-          - {stage: gist, kind: choose, q: "What do Smith and Tanaka need?", options: ["A place to eat", "Tickets for a film", "The way to Shibuya by train", "A taxi"], answer: "The way to Shibuya by train", lines: [0], why: "しぶや へ いきたい です。 どの でんしゃ に のれば いい です か."}
+          - {stage: gist, kind: choose, q: "What does Smith ask the station employee first?", options: ["Where to buy tickets", "Which train to take", "When the last train leaves", "Where the way out is"], answer: "Which train to take", lines: [0], why: "どの でんしゃ に のれば いい です か."}
           - {stage: gist, kind: choose, q: "Will they be in time for the film?", options: ["No, it has already started", "Only if they take a taxi", "They decide not to go", "Yes, with a little time to spare"], answer: "Yes, with a little time to spare", lines: [5, 6, 7], why: "It is 4:15, the ride takes about thirty minutes and the film starts at five; Smith says だいじょうぶ です ね."}
-          - {stage: detail, kind: choose, q: "Where do they change trains?", options: ["At Shibuya", "At Tokyo Station", "They do not change"], answer: "At Tokyo Station", lines: [1, 2], why: "とうきょうえき で のりかえて ください."}
+          - {stage: detail, kind: choose, q: "Where do they change trains?", options: ["At Shinjuku Station", "At Tokyo Station", "At Ueno Station"], answer: "At Tokyo Station", lines: [1, 2], why: "とうきょうえき で のりかえて ください."}
           - {stage: detail, kind: choose, q: "How much is the ticket?", options: ["200 yen", "400 yen", "300 yen"], answer: "300 yen", lines: [3], why: "さんびゃく えん."}
           - {stage: detail, kind: choose, q: "How long does it take to Shibuya?", options: ["About thirteen minutes", "About thirty minutes", "About an hour"], answer: "About thirty minutes", lines: [5], why: "さんじゅっぷん ぐらい."}
           - {stage: detail, kind: choose, q: "What time does the film start?", options: ["4:15", "4:20", "5:00"], answer: "5:00", lines: [6], why: "えいが は ごじ に はじまります."}
           - {stage: detail, kind: choose, q: "When does the underground leave?", options: ["4:15", "4:20", "4:30"], answer: "4:20", lines: [8], why: "よじ にじゅっぷん に でます."}
-          - {stage: detail, kind: tfn, q: "They already have their tickets for the film.", answer: "not said", lines: [6], why: "Only the starting time of the film is mentioned."}
+          - {stage: detail, kind: tfn, q: "They agree there is no need to hurry.", answer: "false", lines: [7], why: "じゃ、 だいじょうぶ です ね。 でも、 いそぎましょう: all right, but let's hurry."}
       - id: ja-ls-08-c
         type: listening
         title: "Where are you now?"
@@ -621,13 +621,13 @@ units:
           - {who: A, name: "ゆき", l2: "あめ の なか を あるく と ぬれる よ。 えき で まって いて。 かさ を もって いく。", l2_k: "あめ の 中 を あるく と ぬれる よ。 駅 で 待って いて。 かさ を 持って いく。", rom: "Ame no naka o aruku to nureru yo. Eki de matte ite. Kasa o motte iku.", say: "雨の中を歩くと濡れるよ。駅で待っていて。傘を持って行く。", l1: "If you walk in the rain you'll get wet. Wait at the station. I'll bring an umbrella."}
           - {who: B, name: "けん", l2: "ありがとう。", rom: "Arigatou.", say: "ありがとう。", l1: "Thanks."}
         questions:
-          - {stage: gist, kind: choose, q: "What does Ken ask Yuki for?", options: ["More time to get there", "A lift from the station", "The weather forecast", "The way to her home"], answer: "The way to her home", lines: [1], why: "ゆき の うち まで どう いけば いい？"}
-          - {stage: gist, kind: choose, q: "What changes at the end?", options: ["Ken goes home", "Ken takes a taxi", "Yuki will come to the station to fetch him", "They will meet tomorrow instead"], answer: "Yuki will come to the station to fetch him", lines: [10], why: "えき で まって いて。 かさ を もって いく."}
-          - {stage: detail, kind: choose, q: "Where is Ken now?", options: ["At the crossroads", "In front of the station", "At Yuki's home"], answer: "In front of the station", lines: [1], why: "えき の まえ."}
-          - {stage: detail, kind: order, q: "Put Yuki's directions in order.", items: ["Walk straight from the station", "Turn left at the crossroads", "Go to the end of the road", "Turn right"], lines: [2, 4], why: "まっすぐ あるいて, こうさてん を ひだり, つきあたり まで いったら、 みぎ."}
+          - {stage: gist, kind: choose, q: "What does Ken ask Yuki for?", options: ["More time to get there", "A place to stay tonight", "The weather forecast", "The way to her home"], answer: "The way to her home", lines: [1], why: "ゆき の うち まで どう いけば いい？"}
+          - {stage: gist, kind: choose, q: "What changes at the end?", options: ["Ken goes home", "Ken takes a taxi", "Yuki will come and meet him", "They will meet tomorrow instead"], answer: "Yuki will come and meet him", lines: [10], why: "えき で まって いて。 かさ を もって いく."}
+          - {stage: detail, kind: choose, q: "Where is Ken now?", options: ["At a crossroads nearby", "In front of the station", "Outside Yuki's house"], answer: "In front of the station", lines: [1], why: "えき の まえ."}
+          - {stage: detail, kind: order, q: "Put Yuki's directions in order.", items: ["Walk straight", "Turn at the crossroads", "Go to the end of the road", "Turn again"], lines: [2, 4], why: "まっすぐ あるいて, こうさてん を ひだり, つきあたり まで いったら、 みぎ."}
           - {stage: detail, kind: choose, q: "How far is it?", options: ["About five minutes on foot", "About fifteen minutes on foot", "Too far to walk"], answer: "About five minutes on foot", lines: [6], why: "あるいて ごふん ぐらい."}
           - {stage: detail, kind: choose, q: "What do you think ぬれる means?", options: ["To get lost", "To be late", "To get wet", "To get hungry"], answer: "To get wet", lines: [10], why: "It is what happens when you walk in the rain (あめ の なか を あるく と) with no umbrella, and Yuki's answer is to bring one."}
-          - {stage: detail, kind: choose, q: "Why does Yuki tell Ken to wait?", options: ["She is not at home", "He would get lost", "It is raining and he has no umbrella"], answer: "It is raining and he has no umbrella", lines: [7, 9, 10], why: "あめ が ふって いる, かさ は … もって いない, so えき で まって いて."}
+          - {stage: detail, kind: tfn, q: "Yuki tells Ken to turn right at the crossroads.", answer: "false", lines: [2, 3], why: "こうさてん を ひだり に まがって: left. Ken says it back: こうさてん を ひだり だ ね."}
           - {stage: detail, kind: tfn, q: "Yuki has a car.", answer: "not said", lines: [10], why: "She says she will bring an umbrella; how she comes is not said."}
 
   # ──────────────────────────────────────────────────────────── A2
@@ -640,13 +640,13 @@ units:
     items:
       - id: ja-ls-09-a
         type: listening
-        title: "Did you know?"
+        title: "At the office"
         scene: "Suzuki and Lee, two colleagues, talk at the office."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["プレゼント", "はな", "ケーキ", "てがみ", "えほん", "セーター"]
-          options_rom: ["Purezento", "Hana", "Keeki", "Tegami", "Ehon", "Seetaa"]
-          heard: ["プレゼント", "はな", "ケーキ"]
+          options: ["はな", "ケーキ", "みせ", "てがみ", "セーター", "ネクタイ"]
+          options_rom: ["Hana", "Keeki", "Mise", "Tegami", "Seetaa", "Nekutai"]
+          heard: ["はな", "ケーキ", "みせ"]
         lines:
           - {who: A, name: "すずき", l2: "リーさん、 あした は やまださん の たんじょうび です よ。", l2_k: "リーさん、 あした は 山田さん の たんじょうび です よ。", rom: "Rii-san, ashita wa Yamada-san no tanjoubi desu yo.", say: "リーさん、明日は山田さんの誕生日ですよ。", l1: "Ms. Lee, tomorrow is Mr. Yamada's birthday, you know."}
           - {who: B, name: "リー", l2: "そう です か。 しりませんでした。 プレゼント を あげましょう か。", l2_k: "そう です か。 知りませんでした。 プレゼント を あげましょう か。", rom: "Sou desu ka. Shirimasendeshita. Purezento o agemashou ka.", say: "そうですか。知りませんでした。プレゼントをあげましょうか。", l1: "Is it? I didn't know. Shall we give him a present?"}
@@ -659,13 +659,13 @@ units:
           - {who: A, name: "すずき", l2: "おねがいします。", rom: "Onegaishimasu.", say: "お願いします。", l1: "Yes, please."}
           - {who: B, name: "リー", l2: "やまださん、 うれしい でしょう ね。", l2_k: "山田さん、 うれしい でしょう ね。", rom: "Yamada-san, ureshii deshou ne.", say: "山田さん、嬉しいでしょうね。", l1: "Mr. Yamada will be pleased, won't he?"}
         questions:
-          - {stage: gist, kind: choose, q: "What are Suzuki and Lee planning?", options: ["A trip", "A party for Lee", "Lunch tomorrow", "A birthday present for a colleague"], answer: "A birthday present for a colleague", lines: [0, 1], why: "やまださん の たんじょうび, then プレゼント を あげましょう か."}
-          - {stage: gist, kind: choose, q: "What do they settle on?", options: ["Flowers", "A cake and a card", "Sweets and flowers", "Nothing yet"], answer: "A cake and a card", lines: [5, 6, 7], why: "ケーキ は どう です か. いい です ね; and Lee will write the card."}
-          - {stage: detail, kind: choose, q: "Whose birthday is it, and when?", options: ["Lee's, today", "Suzuki's, tomorrow", "Yamada's, next week", "Yamada's, tomorrow"], answer: "Yamada's, tomorrow", lines: [0], why: "あした は やまださん の たんじょうび です."}
+          - {stage: gist, kind: choose, q: "What are Suzuki and Lee planning?", options: ["A birthday party at the office", "A leaving party for a colleague", "A present for someone's birthday", "A lunch for a new colleague"], answer: "A present for someone's birthday", lines: [0, 1], why: "やまださん の たんじょうび, then プレゼント を あげましょう か."}
+          - {stage: gist, kind: choose, q: "What do they settle on?", options: ["Flowers", "A cake", "A picture", "Nothing yet"], answer: "A cake", lines: [5, 6], why: "ケーキ は どう です か. いい です ね."}
+          - {stage: detail, kind: choose, q: "When is Yamada's birthday?", options: ["Today", "Tomorrow", "Next week"], answer: "Tomorrow", lines: [0], why: "あした は やまださん の たんじょうび です."}
           - {stage: detail, kind: tfn, q: "Lee knew about the birthday.", answer: "false", lines: [1], why: "しりませんでした."}
           - {stage: detail, kind: choose, q: "Why not flowers?", options: ["Yamada does not like them", "They are too dear", "They gave flowers last year"], answer: "They gave flowers last year", lines: [4], why: "はな は きょねん あげました."}
           - {stage: detail, kind: choose, q: "Who buys the cake?", options: ["Lee", "Suzuki", "Both together"], answer: "Suzuki", lines: [6], why: "わたし が … かいます, said by Suzuki."}
-          - {stage: detail, kind: choose, q: "What will Lee do?", options: ["Buy flowers", "Carry the cake", "Write the card"], answer: "Write the card", lines: [7], why: "わたし は カード を かきます."}
+          - {stage: detail, kind: choose, q: "What will Lee do?", options: ["Wrap the present", "Pay for half of it", "Write the card"], answer: "Write the card", lines: [7], why: "わたし は カード を かきます."}
           - {stage: detail, kind: tfn, q: "Yamada knows about the present.", answer: "not said", lines: [9], why: "They only say he will be pleased."}
       - id: ja-ls-09-b
         type: listening
@@ -685,14 +685,14 @@ units:
           - {who: A, name: "たなか", l2: "らいげつ です。", l2_k: "来月 です。", rom: "Raigetsu desu.", say: "来月です。", l1: "Next month."}
           - {who: B, name: "スミス", l2: "じゃ、 らいげつ は わたし が プレゼント を あげます ね。", l2_k: "じゃ、 来月 は 私 が プレゼント を あげます ね。", rom: "Ja, raigetsu wa watashi ga purezento o agemasu ne.", say: "じゃ、来月は私がプレゼントをあげますね。", l1: "Then next month I'll give you a present."}
         questions:
-          - {stage: gist, kind: choose, q: "What is happening?", options: ["Smith is buying a sweater", "Smith gives Tanaka a present", "They are choosing a present for someone", "Tanaka gives Smith a birthday present"], answer: "Tanaka gives Smith a birthday present", lines: [0], why: "おたんじょうび おめでとう ございます。 これ、 プレゼント です."}
-          - {stage: gist, kind: choose, q: "How does Smith feel about it?", options: ["Disappointed", "Pleased", "Embarrassed", "He does not say"], answer: "Pleased", lines: [5], why: "とても うれしい です."}
+          - {stage: gist, kind: choose, q: "What is happening?", options: ["Smith is showing Tanaka what he bought", "Smith gives Tanaka a present", "They are choosing a present for someone", "Tanaka gives Smith a birthday present"], answer: "Tanaka gives Smith a birthday present", lines: [0], why: "おたんじょうび おめでとう ございます。 これ、 プレゼント です."}
+          - {stage: gist, kind: choose, q: "How does Smith feel about it?", options: ["Let down", "Pleased", "Embarrassed", "He does not say"], answer: "Pleased", lines: [5], why: "とても うれしい です."}
           - {stage: detail, kind: choose, q: "What is the present?", options: ["A shirt", "A card", "A sweater"], answer: "A sweater", lines: [3], why: "セーター です ね."}
-          - {stage: detail, kind: choose, q: "Why did Tanaka choose it?", options: ["Smith asked for one", "It was cheap", "The days are cold"], answer: "The days are cold", lines: [4], why: "まいにち さむい です から."}
+          - {stage: detail, kind: choose, q: "Why did Tanaka choose it?", options: ["Smith asked for one", "It was going cheap", "The days are cold"], answer: "The days are cold", lines: [4], why: "まいにち さむい です から."}
           - {stage: detail, kind: choose, q: "What colour is it?", options: ["Red", "Blue", "Black"], answer: "Blue", lines: [5, 8], why: "あおい いろ."}
           - {stage: detail, kind: tfn, q: "The size is wrong.", answer: "false", lines: [6, 7], why: "はい、 だいじょうぶ です."}
           - {stage: detail, kind: choose, q: "When is Tanaka's birthday?", options: ["Tomorrow", "Next week", "Next month"], answer: "Next month", lines: [10], why: "らいげつ です."}
-          - {stage: detail, kind: tfn, q: "Tanaka bought it at a department store.", answer: "not said", lines: [0], why: "Where it was bought is never mentioned."}
+          - {stage: detail, kind: tfn, q: "Smith opens the present in front of Tanaka.", answer: "true", lines: [1, 2, 3], why: "あけて も いい です か. ええ、 どうぞ; and then Smith says what is inside."}
       - id: ja-ls-09-c
         type: listening
         title: "In the shop"
@@ -711,10 +711,10 @@ units:
           - {who: B, name: "すずき", l2: "ええ。 かさ を もって いません。 いそいで かえりましょう。", l2_k: "ええ。 かさ を 持って いません。 いそいで 帰りましょう。", rom: "Ee. Kasa o motte imasen. Isoide kaerimashou.", say: "ええ。傘を持っていません。急いで帰りましょう。", l1: "Yes. I haven't got an umbrella. Let's hurry back."}
         questions:
           - {stage: gist, kind: choose, q: "What are Lee and Suzuki buying?", options: ["Sweets for the office", "Bread", "A present for the assistant", "A birthday cake"], answer: "A birthday cake", lines: [1], why: "たんじょうび の ケーキ を さがして います."}
-          - {stage: gist, kind: choose, q: "Why do they hurry at the end?", options: ["The shop is closing", "They are late for the party", "It looks like rain and they have no umbrella", "The cake is heavy"], answer: "It looks like rain and they have no umbrella", lines: [9, 10], why: "あめ が ふりそう です; かさ を もって いません。 いそいで かえりましょう."}
-          - {stage: detail, kind: tfn, q: "The first cake is very sweet.", answer: "false", lines: [2], why: "あまり あまくない: not very sweet."}
-          - {stage: detail, kind: choose, q: "What is wrong with the first cake?", options: ["Too sweet", "Too dear", "Too small"], answer: "Too small", lines: [4], why: "ちょっと ちいさい です."}
-          - {stage: detail, kind: choose, q: "Why do they need a bigger cake?", options: ["It is a present", "Many friends are coming to the party", "The big one is cheaper"], answer: "Many friends are coming to the party", lines: [4], why: "パーティー に ともだち が たくさん きます."}
+          - {stage: gist, kind: choose, q: "Why do they hurry at the end?", options: ["The shop is closing", "They are late for the party", "It looks like rain", "The cake is heavy"], answer: "It looks like rain", lines: [9, 10], why: "あめ が ふりそう です; かさ を もって いません。 いそいで かえりましょう."}
+          - {stage: detail, kind: tfn, q: "The assistant says the first cake is not very sweet.", answer: "true", lines: [2], why: "あまり あまくない です よ."}
+          - {stage: detail, kind: choose, q: "What is wrong with the first cake?", options: ["Too plain", "Too dear", "Too small"], answer: "Too small", lines: [4], why: "ちょっと ちいさい です."}
+          - {stage: detail, kind: choose, q: "What does Suzuki say about the party?", options: ["Many friends are coming", "It starts very soon", "It is at Suzuki's home"], answer: "Many friends are coming", lines: [4], why: "パーティー に ともだち が たくさん きます."}
           - {stage: detail, kind: choose, q: "How much is the cake they buy?", options: ["2,000 yen", "5,000 yen", "3,000 yen"], answer: "3,000 yen", lines: [5, 6], why: "さんぜん えん, and それ を ください."}
           - {stage: detail, kind: tfn, q: "They have a name written on the cake.", answer: "false", lines: [7, 8], why: "いいえ、 けっこう です turns the offer down."}
           - {stage: detail, kind: tfn, q: "The birthday is today.", answer: "not said", lines: [1], why: "They say it is a birthday cake, not when the birthday is."}
@@ -733,9 +733,9 @@ units:
         scene: "Sato stops at his colleague Kobayashi's desk late in the afternoon."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["かいぎ", "しりょう", "ざんぎょう", "しゅっちょう", "きゅうりょう", "びょういん"]
-          options_rom: ["Kaigi", "Shiryou", "Zangyou", "Shutchou", "Kyuuryou", "Byouin"]
-          heard: ["かいぎ", "しりょう", "ざんぎょう"]
+          options: ["かいぎ", "しりょう", "かちょう", "しゅっちょう", "きゅうりょう", "びょういん"]
+          options_rom: ["Kaigi", "Shiryou", "Kachou", "Shutchou", "Kyuuryou", "Byouin"]
+          heard: ["かいぎ", "しりょう", "かちょう"]
         lines:
           - {who: A, name: "さとう", l2: "こばやしさん、 かちょう が さがして いました よ。 あした の かいぎ の しりょう は もう できました か。", l2_k: "こばやしさん、 課長 が さがして いました よ。 明日 の 会議 の しりょう は もう できました か。", rom: "Kobayashi-san, kachou ga sagashite imashita yo. Ashita no kaigi no shiryou wa mou dekimashita ka.", say: "こばやしさん、課長が探していましたよ。明日の会議の資料はもうできましたか。", l1: "Ms. Kobayashi, the section head was looking for you. Are the documents for tomorrow's meeting ready yet?"}
           - {who: B, name: "こばやし", l2: "えっ、 かいぎ は あした です か。 らいしゅう だ と おもって いました。", l2_k: "えっ、 会議 は 明日 です か。 来週 だ と 思って いました。", rom: "E, kaigi wa ashita desu ka. Raishuu da to omotte imashita.", say: "えっ、会議は明日ですか。来週だと思っていました。", l1: "What? The meeting's tomorrow? I thought it was next week."}
@@ -751,10 +751,10 @@ units:
           - {who: B, name: "こばやし", l2: "そう です ね。 ともだち に は わるい です が、 きょう は ざんぎょう します。 すぐ でんわ して おきます。", l2_k: "そう です ね。 友だち に は 悪い です が、 今日 は 残業 します。 すぐ 電話 して おきます。", rom: "Sou desu ne. Tomodachi ni wa warui desu ga, kyou wa zangyou shimasu. Sugu denwa shite okimasu.", say: "そうですね。友達には悪いですが、今日は残業します。すぐ電話しておきます。", l1: "You're right. It's a shame for my friend, but I'll work late today. I'll ring my friend right away."}
           - {who: A, name: "さとう", l2: "じゃあ、 わたし は コーヒー を かって きます ね。", l2_k: "じゃあ、 私 は コーヒー を 買って きます ね。", rom: "Jaa, watashi wa koohii o katte kimasu ne.", say: "じゃあ、私はコーヒーを買ってきますね。", l1: "Then I'll go and get us some coffee."}
         questions:
-          - {stage: gist, kind: choose, q: "What is Kobayashi's problem?", options: ["The meeting has been put off until next week", "Her documents are needed tomorrow, not next week", "The documents for the meeting have been lost", "The section head is angry with her about a mistake"], answer: "Her documents are needed tomorrow, not next week", lines: [1, 2, 3], why: "'かいぎ は あした です か。 らいしゅう だ と おもって いました', and 'しりょう は まだ あまり できて いません'."}
+          - {stage: gist, kind: choose, q: "What is Kobayashi's problem?", options: ["The meeting has been called off", "Her documents for the meeting are far from ready", "The documents for the meeting have been lost", "The section head is angry about a mistake of hers"], answer: "Her documents for the meeting are far from ready", lines: [1, 2, 3], why: "'かいぎ は あした です か。 らいしゅう だ と おもって いました', and 'しりょう は まだ あまり できて いません'."}
           - {stage: gist, kind: choose, q: "What do they decide in the end?", options: ["Kobayashi will ask the section head to move the meeting", "Kobayashi will go to dinner and finish in the morning", "They will stay late and do the documents together"], answer: "They will stay late and do the documents together", lines: [6, 11], why: "Sato says 'わたし が てつだいます よ', and Kobayashi 'きょう は ざんぎょう します'."}
-          - {stage: detail, kind: choose, q: "When is the meeting?", options: ["Next week", "Tomorrow at nine", "This evening"], answer: "Tomorrow at nine", lines: [2], why: "'あした の あさ くじ から です よ.' Next week is only what Kobayashi thought."}
-          - {stage: detail, kind: choose, q: "Why did Kobayashi not know about it?", options: ["She was on the phone to a customer all morning", "She was out at the bank when it was said", "She had been away on holiday"], answer: "She was out at the bank when it was said", lines: [2, 3], why: "The section head said it 'けさ の かいぎ で', and 'その とき、 わたし は ぎんこう へ いって いました'."}
+          - {stage: detail, kind: choose, q: "When is the meeting?", options: ["Next week at nine", "Tomorrow at nine", "Tomorrow at one"], answer: "Tomorrow at nine", lines: [2], why: "'あした の あさ くじ から です よ.' Next week is only what Kobayashi thought."}
+          - {stage: detail, kind: choose, q: "Why did Kobayashi not know about it?", options: ["She was on the phone to a customer all morning", "She was out at the bank when it was said", "She had only just come back from her holiday"], answer: "She was out at the bank when it was said", lines: [2, 3], why: "The section head said it 'けさ の かいぎ で', and 'その とき、 わたし は ぎんこう へ いって いました'."}
           - {stage: detail, kind: choose, q: "Why does Kobayashi not want to go to the section head?", options: ["The section head is strict about deadlines", "The section head has gone to the bank", "The section head has already gone home"], answer: "The section head is strict about deadlines", lines: [5], why: "'かちょう は しめきり に きびしい です から、 おこられて しまいます.'"}
           - {stage: detail, kind: tfn, q: "Sato has finished his own work for today.", answer: "true", lines: [8], why: "'きょう の しごと は もう おわりました から、 だいじょうぶ です.'"}
           - {stage: detail, kind: choose, q: "What happens to Kobayashi's plans for this evening?", options: ["She will go to dinner after the documents", "Her friend will come to the office", "Her dinner with a friend is off"], answer: "Her dinner with a friend is off", lines: [9, 11], why: "Nobody says the dinner is off, but she was to have dinner with a friend ('しょくじ を する よてい だった'), and now she will work late tonight ('きょう は ざんぎょう します') and ring the friend."}
@@ -777,14 +777,14 @@ units:
           - {who: A, name: "いけだ", l2: "いいえ。 こども の たんじょうび は いちねん に いちど です から ね。 たのしんで ください。", l2_k: "いいえ。 子ども の たんじょうび は 一年 に 一度 です から ね。 楽しんで ください。", rom: "Iie. Kodomo no tanjoubi wa ichinen ni ichido desu kara ne. Tanoshinde kudasai.", say: "いいえ。子どもの誕生日は一年にいちどですからね。楽しんでください。", l1: "Not at all. A child's birthday only comes once a year, after all. Enjoy yourselves."}
           - {who: B, name: "まつもと", l2: "ありがとう ございます。 では、 あした は しちじ に きます。", l2_k: "ありがとう ございます。 では、 明日 は 七時 に 来ます。", rom: "Arigatou gozaimasu. Dewa, ashita wa shichiji ni kimasu.", say: "ありがとうございます。では、明日は七時に来ます。", l1: "Thank you. Then I'll be in at seven tomorrow."}
         questions:
-          - {stage: gist, kind: choose, q: "What does the section head want Matsumoto to do?", options: ["Go to the Osaka branch tomorrow", "Get some documents ready tonight", "Come to a party at seven", "Meet the visitors from Osaka at the station"], answer: "Get some documents ready tonight", lines: [2], why: "'かいぎ の しりょう を こんばん まで に つくって もらえません か.'"}
-          - {stage: gist, kind: choose, q: "How do they solve the problem?", options: ["The section head will make the documents", "Matsumoto will leave his child's party early", "The meeting will start later", "Matsumoto will finish them early tomorrow"], answer: "Matsumoto will finish them early tomorrow", lines: [5, 8], why: "'あした の あさ はやく きて、 つくって も いい です か', and the section head says 'わかりました'."}
-          - {stage: detail, kind: choose, q: "Who is coming tomorrow?", options: ["Matsumoto's family", "People from the Osaka branch", "The section head's boss"], answer: "People from the Osaka branch", lines: [0], why: "'おおさか ししゃ の ひと が きます.'"}
-          - {stage: detail, kind: choose, q: "Why can Matsumoto not stay late this evening?", options: ["He has three meetings this afternoon", "He has to go to Osaka", "It is his child's birthday"], answer: "It is his child's birthday", lines: [3], why: "'きょう は こども の たんじょうび な ん です.'"}
-          - {stage: detail, kind: choose, q: "Why does the section head not make the documents?", options: ["Three meetings this afternoon", "A trip to the Osaka branch", "A party at home with the family this evening"], answer: "Three meetings this afternoon", lines: [4], why: "'ごご は かいぎ が みっつ ある ん です.'"}
+          - {stage: gist, kind: choose, q: "What does the section head want Matsumoto to do?", options: ["Go on a business trip tomorrow", "Get some documents ready tonight", "Take his place at a meeting", "Work on Saturday this week"], answer: "Get some documents ready tonight", lines: [2], why: "'かいぎ の しりょう を こんばん まで に つくって もらえません か.'"}
+          - {stage: gist, kind: choose, q: "How do they solve the problem?", options: ["The section head will make the documents", "Matsumoto will stay late after all", "The meeting will start later", "Matsumoto will finish them early tomorrow"], answer: "Matsumoto will finish them early tomorrow", lines: [5, 8], why: "'あした の あさ はやく きて、 つくって も いい です か', and the section head says 'わかりました'."}
+          - {stage: detail, kind: choose, q: "Who is coming tomorrow?", options: ["A new member of the team", "People from the Osaka branch", "The head of the whole company"], answer: "People from the Osaka branch", lines: [0], why: "'おおさか ししゃ の ひと が きます.'"}
+          - {stage: detail, kind: choose, q: "Why can Matsumoto not stay late this evening?", options: ["He has a class this evening", "He has to go to Osaka tonight", "It is his child's birthday"], answer: "It is his child's birthday", lines: [3], why: "'きょう は こども の たんじょうび な ん です.'"}
+          - {stage: detail, kind: choose, q: "Why does the section head not make the documents?", options: ["Three meetings this afternoon", "A trip to the Osaka branch", "A dinner with a customer tonight"], answer: "Three meetings this afternoon", lines: [4], why: "'ごご は かいぎ が みっつ ある ん です.'"}
           - {stage: detail, kind: tfn, q: "Matsumoto will do nothing on the documents today.", answer: "false", lines: [7], why: "'きょう も かえる まえ に、 すこし つくって おきます.'"}
           - {stage: detail, kind: choose, q: "About how long will Matsumoto have tomorrow morning to finish?", options: ["About one hour", "About two hours", "About three hours"], answer: "About two hours", lines: [1, 5, 6], why: "Nobody says it, but he can be in at 'しちじ', and the documents must be ready 'くじ まで に', when the visitors come."}
-          - {stage: detail, kind: tfn, q: "The section head has children too.", answer: "not said", lines: [10], why: "The section head says a child's birthday comes once a year; whether the section head has children is never said."}
+          - {stage: detail, kind: tfn, q: "The section head will chair the meeting tomorrow.", answer: "not said", lines: [2], why: "The section head asks for the 'かいぎ の しりょう'; who will lead the meeting is never said."}
       - id: ja-ls-10-c
         type: listening
         title: "Kenta's week"
@@ -812,7 +812,7 @@ units:
           - {stage: detail, kind: choose, q: "Why does Kenta pick the department head and not the section head?", options: ["The department head has already asked to see him about the overtime", "The department head is kind, and the section head frightens him", "The section head will be away for the rest of the week"], answer: "The department head is kind, and the section head frightens him", lines: [7, 9], why: "He never says why, but 'かちょう は こわい ん だ。 なに も いえない' and 'ぶちょう は しんせつ だ よ' put the two side by side."}
           - {stage: detail, kind: tfn, q: "Kenta's girlfriend was angry with him.", answer: "true", lines: [11], why: "'たんじょうび も わすれて しまって、 すごく おこられた ん だ.'"}
           - {stage: detail, kind: choose, q: "What does Yuki tell Kenta to do this weekend?", options: ["Go in on Saturday and get all his work finished early", "Take a break from work and go out with his girlfriend", "Stay at home and catch up on his sleep"], answer: "Take a break from work and go out with his girlfriend", lines: [12], why: "'しごと を やすんで、 かのじょ と でかけた ほう が いい よ.'"}
-          - {stage: detail, kind: tfn, q: "Yuki works at the same company as Kenta.", answer: "not said", lines: [1, 5], why: "Kenta talks about his own company; where Yuki works is never said."}
+          - {stage: detail, kind: tfn, q: "Kenta had Saturday off.", answer: "false", lines: [3], why: "'どようび も しごと を させられた よ': he was made to work on the Saturday too."}
 
   # ──────────────────────────────────────────────────────────── B1
   - id: ja-ls-11
@@ -828,9 +828,9 @@ units:
         scene: "Inoue phones a hotel one evening."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["よやく", "キャンセル", "むりょう", "くうこう", "パスポート", "でんしゃ"]
-          options_rom: ["Yoyaku", "Kyanseru", "Muryou", "Kuukou", "Pasupooto", "Densha"]
-          heard: ["よやく", "キャンセル", "むりょう"]
+          options: ["よやく", "うけつけ", "もしもし", "くうこう", "パスポート", "でんしゃ"]
+          options_rom: ["Yoyaku", "Uketsuke", "Moshimoshi", "Kuukou", "Pasupooto", "Densha"]
+          heard: ["よやく", "うけつけ", "もしもし"]
         lines:
           - {who: A, name: "なかむら", l2: "おでんわ ありがとう ございます。 ホテル さくら の なかむら で ございます。", l2_k: "お電話 ありがとう ございます。 ホテル さくら の なかむら で ございます。", rom: "Odenwa arigatou gozaimasu. Hoteru Sakura no Nakamura de gozaimasu.", say: "お電話ありがとうございます。ホテルさくらのなかむらでございます。", l1: "Thank you for calling. Hotel Sakura, Nakamura speaking."}
           - {who: B, name: "いのうえ", l2: "もしもし、 いのうえ と もうします。 らいしゅう の きんようび と どようび に よやく して いる ん です が。", l2_k: "もしもし、 いのうえ と 申します。 来週 の 金よう日 と 土よう日 に 予約 して いる ん です が。", rom: "Moshimoshi, Inoue to moushimasu. Raishuu no kin'youbi to doyoubi ni yoyaku shite iru n desu ga.", say: "もしもし、いのうえと申します。来週の金曜日と土曜日に予約しているんですが。", l1: "Hello, my name is Inoue. I have a booking for next Friday and Saturday."}
@@ -845,12 +845,12 @@ units:
           - {who: A, name: "なかむら", l2: "かしこまりました。 うけつけ は よる の じゅうにじ まで あいて おります ので、 だいじょうぶ で ございます。", l2_k: "かしこまりました。 受付 は 夜 の 十二時 まで 開いて おります ので、 だいじょうぶ で ございます。", rom: "Kashikomarimashita. Uketsuke wa yoru no juuniji made aite orimasu node, daijoubu de gozaimasu.", say: "かしこまりました。受付は夜の十二時まであいておりますので、大丈夫でございます。", l1: "Certainly. Reception is open until midnight, so that will be no problem."}
           - {who: B, name: "いのうえ", l2: "ありがとう ございます。 よろしく おねがいします。", l2_k: "ありがとう ございます。 よろしく お願いします。", rom: "Arigatou gozaimasu. Yoroshiku onegaishimasu.", say: "ありがとうございます。よろしくお願いします。", l1: "Thank you. I'm grateful."}
         questions:
-          - {stage: gist, kind: choose, q: "Why is Inoue calling?", options: ["To book a room for the first time", "To change a booking", "To complain about a room", "To ask the way to the hotel"], answer: "To change a booking", lines: [1, 3], why: "'よやく して いる ん です が', then 'ひ を かえる こと は できます か'."}
-          - {stage: gist, kind: choose, q: "Can the hotel give Inoue the new days he asks for?", options: ["Yes, both days are free", "No: one of the two days is full", "No: the hotel is closed that weekend"], answer: "No: one of the two days is full", lines: [5, 6], why: "'どようび は あいて おります が、 にちようび は もう いっぱい で ございます'."}
-          - {stage: detail, kind: choose, q: "Why can Inoue not come on the Friday?", options: ["Because of the weather", "Because the hotel is full", "Because of work"], answer: "Because of work", lines: [3], why: "'しごと で、 きんようび に いけなく なって しまった'."}
+          - {stage: gist, kind: choose, q: "Why is Inoue calling?", options: ["To book a room for the first time", "To change a booking he has made", "To complain about a room", "To ask the way to the hotel"], answer: "To change a booking he has made", lines: [1, 3], why: "'よやく して いる ん です が', then 'ひ を かえる こと は できます か'."}
+          - {stage: gist, kind: choose, q: "Does Inoue get the change he first asks for?", options: ["Yes, exactly as he asks", "No, so he settles for something else", "No, so he gives up the whole booking"], answer: "No, so he settles for something else", lines: [5, 6, 7], why: "'どようび は あいて おります が、 にちようび は もう いっぱい で ございます', and then he asks 'きんようび の よやく を キャンセル できます か'."}
+          - {stage: detail, kind: choose, q: "Why does Inoue need to change his booking?", options: ["Because of bad weather", "Because of a family matter", "Because of his work"], answer: "Because of his work", lines: [3], why: "'しごと で、 きんようび に いけなく なって しまった'."}
           - {stage: detail, kind: choose, q: "Which days does Inoue ask for instead?", options: ["Saturday and Sunday of the weekend after", "Friday and Saturday of the weekend after", "Sunday and Monday of next week"], answer: "Saturday and Sunday of the weekend after", lines: [5], why: "'その つぎ の しゅうまつ の どようび と にちようび'."}
-          - {stage: detail, kind: tfn, q: "Inoue has to pay to cancel.", answer: "false", lines: [8], why: "'キャンセル は むりょう で ございます'."}
-          - {stage: detail, kind: choose, q: "When does Inoue think he will arrive on the Saturday?", options: ["In the afternoon, straight from work", "Around midnight", "Around ten at night"], answer: "Around ten at night", lines: [9], why: "'つく の は よる の じゅうじ ごろ'. Midnight is when reception closes."}
+          - {stage: detail, kind: tfn, q: "The change Inoue settles on will cost him money.", answer: "false", lines: [7, 8], why: "He settles on cancelling the Friday, and 'キャンセル は むりょう で ございます'."}
+          - {stage: detail, kind: choose, q: "When does Inoue think he will arrive?", options: ["In the afternoon, straight from work", "Around midnight", "Around ten at night"], answer: "Around ten at night", lines: [9], why: "'つく の は よる の じゅうじ ごろ'. Midnight is when reception closes."}
           - {stage: detail, kind: choose, q: "How many nights will Inoue now stay at the hotel?", options: ["Two", "One", "Three"], answer: "One", lines: [1, 7], why: "Nobody says it, but the booking was for 'きんようび と どようび' and the Friday is cancelled: only the Saturday is left."}
           - {stage: detail, kind: tfn, q: "Inoue is coming with his wife.", answer: "not said", lines: [2], why: "The booking is for two ('おふたり'), but who the second person is is never said."}
       - id: ja-ls-11-b
@@ -873,13 +873,13 @@ units:
           - {who: A, name: "あや", l2: "わかった。 えいがかん の となり の ラーメン の みせ で まって いる よ。", l2_k: "わかった。 映画館 の となり の ラーメン の 店 で 待って いる よ。", rom: "Wakatta. Eigakan no tonari no raamen no mise de matte iru yo.", say: "わかった。映画館の隣のラーメンの店で待っているよ。", l1: "OK. I'll wait in the ramen place next to the cinema."}
         questions:
           - {stage: gist, kind: choose, q: "Why is Shota late?", options: ["He missed his train", "His train has stopped", "He went to the wrong cinema", "He forgot the time"], answer: "His train has stopped", lines: [1, 3], why: "'ふたつ まえ の えき で とまって しまって', and 'じこ が あった らしい'."}
-          - {stage: gist, kind: choose, q: "What do they decide to do?", options: ["Meet at the station and still try for half past six", "See the film another day", "Eat first and see a later showing"], answer: "Eat first and see a later showing", lines: [9, 10, 11], why: "'つぎ の は なんじ から？', then 'その まえ に、 いっしょ に ばんごはん を たべない？' — 'いい ね'."}
-          - {stage: detail, kind: choose, q: "What has stopped the train, as far as Shota knows?", options: ["A signal broken two stations back", "An accident near the next station", "A typhoon coming in from the south"], answer: "An accident near the next station", lines: [3], why: "'つぎ の えき の ちかく で じこ が あった らしい'."}
+          - {stage: gist, kind: choose, q: "What do they decide to do?", options: ["Meet at the station and still try for half past six", "See the film on another day instead", "Eat first and see a later showing"], answer: "Eat first and see a later showing", lines: [9, 10, 11], why: "'つぎ の は なんじ から？', then 'その まえ に、 いっしょ に ばんごはん を たべない？' — 'いい ね'."}
+          - {stage: detail, kind: choose, q: "What does Shota give as the reason the train has stopped?", options: ["A signal broken two stations back", "An accident near the next station", "A typhoon coming in from the south"], answer: "An accident near the next station", lines: [3], why: "'つぎ の えき の ちかく で じこ が あった らしい'."}
           - {stage: detail, kind: choose, q: "How long did the station staff say it would be?", options: ["About ten minutes", "About an hour", "About twenty minutes"], answer: "About twenty minutes", lines: [5], why: "'にじゅっぷん ぐらい で うごく'."}
-          - {stage: detail, kind: tfn, q: "Aya has already bought the tickets.", answer: "false", lines: [8], why: "'ううん、 まだ'."}
+          - {stage: detail, kind: tfn, q: "Shota is sure of the reason the train stopped.", answer: "false", lines: [3], why: "'よく わからない けど', and 'じこ が あった らしい': he is passing on what he has heard."}
           - {stage: detail, kind: choose, q: "When does the next showing start?", options: ["At half past six", "At eight", "At nine"], answer: "At eight", lines: [10], why: "'はちじ から だ よ'."}
-          - {stage: detail, kind: choose, q: "Why is Shota glad the tickets have not been bought?", options: ["They are cheaper if bought at the cinema", "They would have been for a showing he will miss", "He wants to pay for both tickets himself this time"], answer: "They would have been for a showing he will miss", lines: [6, 7, 8], why: "Nobody says so, but he will not make the 'ろくじ はん' film ('まにあわない'), so tickets bought for it would have been wasted: hence 'よかった'."}
-          - {stage: detail, kind: choose, q: "Where will Aya wait?", options: ["At the station where Shota gets off", "Inside the cinema, by the ticket desk", "In a ramen place next to the cinema"], answer: "In a ramen place next to the cinema", lines: [12], why: "'えいがかん の となり の ラーメン の みせ で まって いる よ'."}
+          - {stage: detail, kind: choose, q: "Why is Shota glad the tickets have not been bought?", options: ["They are cheaper if bought at the cinema", "They would have been for a showing he will miss", "He wants to pay for both tickets himself this time"], answer: "They would have been for a showing he will miss", lines: [6, 7, 8, 9], why: "Nobody says so, but he will not make the 'ろくじ はん' film ('まにあわない'), so tickets bought for it would have been wasted: hence 'よかった'."}
+          - {stage: detail, kind: choose, q: "Where will Aya wait?", options: ["In a ramen place by the station", "In a café next to the cinema", "In a ramen place next to the cinema"], answer: "In a ramen place next to the cinema", lines: [12], why: "'えいがかん の となり の ラーメン の みせ で まって いる よ'."}
       - id: ja-ls-11-c
         type: listening
         title: "First thing"
@@ -900,12 +900,12 @@ units:
           - {who: A, name: "よしだ", l2: "すみません。 よろしく おねがいします。 しつれい します。", l2_k: "すみません。 よろしく お願いします。 失礼 します。", rom: "Sumimasen. Yoroshiku onegaishimasu. Shitsurei shimasu.", say: "すみません。よろしくお願いします。失礼します。", l1: "Thank you so much. I'm grateful. Goodbye."}
         questions:
           - {stage: gist, kind: choose, q: "Why is Yoshida ringing?", options: ["She has missed her train this morning", "She is ill and will come in late", "She wants the meeting moved", "She has lost the documents"], answer: "She is ill and will come in late", lines: [2, 4], why: "'けさ から ねつ が あって', and 'くすり を もらったら、 かいしゃ に いきます'."}
-          - {stage: gist, kind: choose, q: "What does Yoshida ask Ono to do?", options: ["Lead the meeting in her place until she comes", "Bring her medicine from the office", "Hand out the documents at the meeting", "Phone the doctor for her"], answer: "Hand out the documents at the meeting", lines: [10], why: "'みなさん に くばって いただけません か'."}
+          - {stage: gist, kind: choose, q: "What does Yoshida ask Ono to do?", options: ["Lead the meeting in her place until she comes", "Tell everyone the meeting is off", "Hand out the documents at the meeting", "Phone a customer for her"], answer: "Hand out the documents at the meeting", lines: [10], why: "'みなさん に くばって いただけません か'."}
           - {stage: detail, kind: choose, q: "Where is Yoshida?", options: ["At home", "At the doctor's", "On the train"], answer: "At the doctor's", lines: [2], why: "'いま びょういん に いる ん です'."}
-          - {stage: detail, kind: choose, q: "What did the doctor say?", options: ["It is a cold", "She must rest for a week", "She must stay in hospital"], answer: "It is a cold", lines: [4], why: "'いしゃ に は かぜ だ と いわれました'."}
+          - {stage: detail, kind: choose, q: "What is wrong with Yoshida?", options: ["It is a cold", "It is the flu", "It is her stomach"], answer: "It is a cold", lines: [4], why: "'いしゃ に は かぜ だ と いわれました'."}
           - {stage: detail, kind: tfn, q: "Ono thinks Yoshida should take the day off.", answer: "true", lines: [5], why: "'きょう は やすんだら どう です か'."}
-          - {stage: detail, kind: choose, q: "Why does Yoshida still want to come in?", options: ["The section head told her to", "She has to explain something at the meeting", "Nobody else can find the documents on her desk"], answer: "She has to explain something at the meeting", lines: [6], why: "'わたし が せつめい しなければ なりません から'."}
-          - {stage: detail, kind: choose, q: "Will Yoshida be there when the meeting starts?", options: ["Yes, she will get there a little before it starts", "No, she will get there about an hour after it starts", "Yes, because the section head has put the meeting back"], answer: "No, she will get there about an hour after it starts", lines: [7, 8], why: "Nobody says it, but the meeting is 'じゅうじ から' and she expects to reach the office 'じゅういちじ ごろ'."}
+          - {stage: detail, kind: choose, q: "Why does Yoshida want to come in today?", options: ["The section head told her to", "She has to explain something at the meeting", "Nobody else knows where the documents are"], answer: "She has to explain something at the meeting", lines: [6], why: "'わたし が せつめい しなければ なりません から'."}
+          - {stage: detail, kind: choose, q: "How late will Yoshida be for the meeting?", options: ["About half an hour", "About an hour", "About two hours"], answer: "About an hour", lines: [7, 8], why: "Nobody says it, but the meeting is 'じゅうじ から' and she expects to reach the office 'じゅういちじ ごろ'."}
           - {stage: detail, kind: tfn, q: "Yoshida will go home after the meeting.", answer: "not said", lines: [8, 12], why: "She says when she will get to the office; what she does after the meeting is never said."}
 
   # ──────────────────────────────────────────────────────────── B1
@@ -922,9 +922,9 @@ units:
         scene: "Two friends, Yuko and Miho, chat over lunch."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["おんせん", "とっきゅう", "よやく", "ひこうき", "うみ", "パスポート"]
-          options_rom: ["Onsen", "Tokkyuu", "Yoyaku", "Hikouki", "Umi", "Pasupooto"]
-          heard: ["おんせん", "とっきゅう", "よやく"]
+          options: ["チケット", "とっきゅう", "よやく", "しごと", "うみ", "えいが"]
+          options_rom: ["Chiketto", "Tokkyuu", "Yoyaku", "Shigoto", "Umi", "Eiga"]
+          heard: ["チケット", "とっきゅう", "よやく"]
         lines:
           - {who: A, name: "ゆうこ", l2: "ねえ、 みほ、 らいしゅう の しゅうまつ、 どこ か へ いかない？", l2_k: "ねえ、 みほ、 来週 の しゅうまつ、 どこ か へ 行かない？", rom: "Nee, Miho, raishuu no shuumatsu, doko ka e ikanai?", say: "ねえ、みほ、来週の週末、どこかへ行かない？", l1: "Hey, Miho, shall we go somewhere next weekend?"}
           - {who: B, name: "みほ", l2: "いい ね！ わたし は おんせん に いきたい。", l2_k: "いい ね！ 私 は おんせん に 行きたい。", rom: "Ii ne! Watashi wa onsen ni ikitai.", say: "いいね！私は温泉に行きたい。", l1: "Great idea! I'd like to go to a hot spring."}
@@ -942,11 +942,11 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "What are Yuko and Miho planning?", options: ["A day out in Tokyo", "A weekend away together", "A trip abroad", "A visit to Miho's family"], answer: "A weekend away together", lines: [0, 1], why: "'らいしゅう の しゅうまつ、 どこ か へ いかない？' — 'いい ね！'"}
           - {stage: gist, kind: choose, q: "Where do they decide to go?", options: ["Kyoto", "Hakone", "Tokyo"], answer: "Hakone", lines: [4, 5], why: "'はこね は どう？' — 'いい ね！'"}
-          - {stage: detail, kind: choose, q: "Why does Miho not want to go to Kyoto?", options: ["It is too far", "It is crowded in autumn", "She has been there before"], answer: "It is crowded in autumn", lines: [3], why: "'あき の きょうと は ひと が おおくて、 どこ も こんで いる よ'."}
+          - {stage: detail, kind: choose, q: "Why does Miho not want to go to Kyoto?", options: ["It is too far for a weekend", "It is crowded in autumn", "She has been there before"], answer: "It is crowded in autumn", lines: [3], why: "'あき の きょうと は ひと が おおくて、 どこ も こんで いる よ'."}
           - {stage: detail, kind: choose, q: "How long does the limited express take?", options: ["About half an hour", "About two and a half hours", "About an hour and a half"], answer: "About an hour and a half", lines: [5], why: "'とっきゅう に のれば いちじかん はん ぐらい で つく よ'."}
           - {stage: detail, kind: tfn, q: "The bus is cheaper than the limited express.", answer: "true", lines: [6, 7], why: "'バス の ほう が やすい よ', and Miho agrees: 'バス は やすい けど'."}
-          - {stage: detail, kind: choose, q: "What is wrong with the bus, according to Miho?", options: ["Busy roads can make it three hours", "It does not go as far as Hakone", "It leaves too early in the morning"], answer: "Busy roads can make it three hours", lines: [7], why: "'どうろ が こんだら、 さんじかん かかる こと も ある よ'."}
-          - {stage: detail, kind: choose, q: "Why do they keep the walk for Sunday?", options: ["The hot spring is closed on Sunday", "Sunday should be fine", "They arrive late on Saturday"], answer: "Sunday should be fine", lines: [9, 10], why: "Nobody says why, but Saturday will be 'あめ' and Sunday 'はれる そう だ': the walk goes on the fine day."}
+          - {stage: detail, kind: choose, q: "What is wrong with the bus, according to Miho?", options: ["Busy roads can make it three hours", "It does not go as far as Hakone", "It leaves too early in the day"], answer: "Busy roads can make it three hours", lines: [7], why: "'どうろ が こんだら、 さんじかん かかる こと も ある よ'."}
+          - {stage: detail, kind: choose, q: "Why do they keep the walk for Sunday?", options: ["The hot spring is shut on Sunday", "The weather should be better then", "They only arrive late on Saturday"], answer: "The weather should be better then", lines: [9, 10], why: "Nobody says why, but Saturday will be 'あめ' and Sunday 'はれる そう だ': the walk goes on the fine day."}
           - {stage: detail, kind: choose, q: "Who will book the hotel?", options: ["Yuko", "Miho", "Nobody yet"], answer: "Miho", lines: [11], why: "'ホテル は わたし が よやく して おく よ', said by Miho; Yuko buys the train tickets."}
       - id: ja-ls-12-b
         type: listening
@@ -971,7 +971,7 @@ units:
           - {stage: gist, kind: choose, q: "When does Ogawa say is the best time to go?", options: ["Winter", "Summer", "Autumn"], answer: "Summer", lines: [3], why: "'なつ が いちばん です よ'."}
           - {stage: detail, kind: choose, q: "Why is summer good, according to Ogawa?", options: ["It is not as hot as Tokyo", "There are fewer people about", "The flights are cheap"], answer: "It is not as hot as Tokyo", lines: [3], why: "'とうきょう ほど あつくない です から'."}
           - {stage: detail, kind: choose, q: "What is Ogawa telling Lopez about clothes?", options: ["Summer clothes will be quite enough", "He should take something warm as well", "He can buy whatever he needs when he gets there"], answer: "He should take something warm as well", lines: [4, 5], why: "Asked whether summer clothes will do, Ogawa says 'いいえ': mornings and evenings get as cool as autumn in Tokyo. Nobody says what to pack."}
-          - {stage: detail, kind: choose, q: "What does Ogawa think is the best way to see Hokkaido?", options: ["By train", "By car", "On a bus tour"], answer: "By car", lines: [7], why: "'くるま を うんてん して、 いろいろ な ところ に いく の が いちばん です よ'."}
+          - {stage: detail, kind: choose, q: "What does Ogawa say about the trains in Hokkaido?", options: ["They are less handy than in Tokyo", "They are faster than a car", "They stop running in winter"], answer: "They are less handy than in Tokyo", lines: [9], why: "'でんしゃ は とうきょう ほど べんり では ありません よ'."}
           - {stage: detail, kind: tfn, q: "Lopez has a Japanese driving licence.", answer: "false", lines: [8], why: "'にほん の めんきょ が ない ん です'."}
           - {stage: detail, kind: choose, q: "Why should Lopez book his flight early?", options: ["There are only a few flights to Hokkaido", "The airport closes in winter", "Flights get dear in the summer holidays"], answer: "Flights get dear in the summer holidays", lines: [11], why: "'なつやすみ は たかく なります から'."}
           - {stage: detail, kind: tfn, q: "Ogawa's family still lives in Hokkaido.", answer: "not said", lines: [0, 1], why: "Ogawa was born there; whether her family still lives there is never said."}
@@ -997,8 +997,8 @@ units:
           - {stage: gist, kind: choose, q: "What has happened?", options: ["Ms. Park's flight is full", "Ms. Park's trip has been called off", "Ms. Park has lost her ticket", "The hotel in Okinawa has closed for the season"], answer: "Ms. Park's trip has been called off", lines: [1, 2], why: "'たいふう の ため、 ごりょこう は ちゅうし に なりました'."}
           - {stage: gist, kind: choose, q: "What does Ms. Park decide?", options: ["To go to Okinawa next month instead", "To wait until the typhoon has gone", "To take a refund and go to Kyoto"], answer: "To take a refund and go to Kyoto", lines: [8, 9, 11], why: "'へんきん で よろしい です か' — 'はい', and then 'きょうと、 いい です ね'."}
           - {stage: detail, kind: choose, q: "What would Ms. Park get if she moved to next month's trip?", options: ["Ten thousand yen off", "Half her money back", "A free night in a hotel"], answer: "Ten thousand yen off", lines: [6], why: "'いちまん えん の わりびき が ございます'."}
-          - {stage: detail, kind: tfn, q: "Ms. Park will get all her money back.", answer: "true", lines: [6, 8, 9], why: "'ぜんぶ へんきん いたします', and she takes the refund ('はい')."}
-          - {stage: detail, kind: choose, q: "Why can Ms. Park not go next month?", options: ["The trip is full", "She is busy at work", "She has no holiday left"], answer: "She is busy at work", lines: [7], why: "'らいげつ は しごと が いそがしくて、 やすめない ん です'."}
+          - {stage: detail, kind: tfn, q: "Ms. Park had already heard that a typhoon was coming.", answer: "true", lines: [1], why: "'たいふう が くる そう です ね': she says it before Fujita has told her anything."}
+          - {stage: detail, kind: choose, q: "Why can Ms. Park not go next month?", options: ["The trip is already full", "She is busy at work", "She has no holiday left"], answer: "She is busy at work", lines: [7], why: "'らいげつ は しごと が いそがしくて、 やすめない ん です'."}
           - {stage: detail, kind: choose, q: "Why does Fujita say Kyoto will be all right?", options: ["The bullet trains are running", "The typhoon is not going anywhere near Kyoto", "The hotels there are cheap"], answer: "The bullet trains are running", lines: [10], why: "'しんかんせん は うごいて おります から、 だいじょうぶ です'."}
           - {stage: detail, kind: choose, q: "On which day are they speaking?", options: ["Wednesday", "Thursday", "Friday", "Saturday"], answer: "Thursday", lines: [3, 4], why: "Nobody names the day, but the trip was to start 'あさって' (the day after tomorrow), and it ran 'どようび から': today is Thursday."}
           - {stage: detail, kind: tfn, q: "Ms. Park is travelling alone.", answer: "not said", lines: [9], why: "She speaks only of her own days off; whether anyone goes with her is never said."}
@@ -1017,9 +1017,9 @@ units:
         scene: "Ota knocks at the door of a neighbour, Nguyen, one evening."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["おと", "へや", "かぞく", "ごみ", "くるま", "たばこ"]
-          options_rom: ["Oto", "Heya", "Kazoku", "Gomi", "Kuruma", "Tabako"]
-          heard: ["おと", "へや", "かぞく"]
+          options: ["へや", "かぞく", "ちょっと", "いぬ", "くるま", "たばこ"]
+          options_rom: ["Heya", "Kazoku", "Chotto", "Inu", "Kuruma", "Tabako"]
+          heard: ["へや", "かぞく", "ちょっと"]
         lines:
           - {who: A, name: "おおた", l2: "すみません、 した の へや の おおた です。 いま、 ちょっと よろしい です か。", l2_k: "すみません、 下 の 部屋 の おおた です。 今、 ちょっと よろしい です か。", rom: "Sumimasen, shita no heya no Oota desu. Ima, chotto yoroshii desu ka.", say: "すみません、下の部屋のおおたです。今、ちょっとよろしいですか。", l1: "Excuse me, I'm Ota, from the flat below. Do you have a moment?"}
           - {who: B, name: "グエン", l2: "あ、 こんばんは。 どう しました か。", rom: "A, konbanwa. Dou shimashita ka.", say: "あ、こんばんは。どうしましたか。", l1: "Oh, good evening. What's the matter?"}
@@ -1037,11 +1037,11 @@ units:
           - {stage: gist, kind: choose, q: "Why has Ota come to see Nguyen?", options: ["To ask for help with moving house", "To complain about noise at night", "To borrow something", "To complain about rubbish"], answer: "To complain about noise at night", lines: [0, 2], why: "'うえ から おおきい おと が して、 ねられなかった ん です'."}
           - {stage: gist, kind: choose, q: "How does the talk end?", options: ["Ota apologises for the mistake", "They agree to complain together", "Nguyen promises to be quieter"], answer: "Ota apologises for the mistake", lines: [10], why: "'まちがえて しまって、 すみませんでした'."}
           - {stage: detail, kind: choose, q: "Until what time was there noise?", options: ["About midnight", "About one in the morning", "About two in the morning"], answer: "About one in the morning", lines: [2], why: "'よる の いちじ ごろ まで'."}
-          - {stage: detail, kind: choose, q: "Where was Nguyen's family last night?", options: ["At home, asleep", "At Nguyen's elder brother's", "Away on a trip to Osaka with friends"], answer: "At Nguyen's elder brother's", lines: [3], why: "'かぞく で あに の うち に とまって いて'."}
+          - {stage: detail, kind: choose, q: "Where was Nguyen's family last night?", options: ["At a hotel down by the seaside", "At Nguyen's elder brother's", "Away on a trip to Osaka with friends"], answer: "At Nguyen's elder brother's", lines: [3], why: "'かぞく で あに の うち に とまって いて'."}
           - {stage: detail, kind: tfn, q: "Nguyen's family got back this afternoon.", answer: "true", lines: [5], why: "'きょう の ごご に かえって きた ばかり'."}
-          - {stage: detail, kind: choose, q: "What did Ota hear?", options: ["Someone walking about", "Loud music", "People shouting"], answer: "Someone walking about", lines: [4], why: "'だれ か が あるいて いる おと'."}
-          - {stage: detail, kind: choose, q: "Who does Ota now think made the noise?", options: ["Nguyen's elder brother, who came to stay", "The young newcomer next door to Nguyen", "Someone out in the street below the windows"], answer: "The young newcomer next door to Nguyen", lines: [7, 8], why: "Nguyen suggests 'となり の へや', where 'わかい ひと が ひっこして きました', and Ota answers 'その ひと に ちがい ありません'."}
-          - {stage: detail, kind: tfn, q: "Ota will ask Nguyen to speak to the new neighbour.", answer: "false", lines: [9, 10], why: "Nguyen offers, but Ota says 'じぶん で はなして みます'."}
+          - {stage: detail, kind: choose, q: "What did Ota hear?", options: ["Someone walking about", "Loud music playing", "People shouting"], answer: "Someone walking about", lines: [4], why: "'だれ か が あるいて いる おと'."}
+          - {stage: detail, kind: choose, q: "Who does Ota now think made the noise?", options: ["A family on the floor above Nguyen", "The young newcomer next door to Nguyen", "Someone out in the street below the windows"], answer: "The young newcomer next door to Nguyen", lines: [7, 8], why: "Nguyen suggests 'となり の へや', where 'わかい ひと が ひっこして きました', and Ota answers 'その ひと に ちがい ありません'."}
+          - {stage: detail, kind: tfn, q: "Ota takes up Nguyen's offer to pass the complaint on.", answer: "false", lines: [9, 10], why: "Nguyen offers, but Ota says 'じぶん で はなして みます'."}
       - id: ja-ls-13-b
         type: listening
         title: "On the stairs"
@@ -1060,13 +1060,13 @@ units:
           - {who: A, name: "はやし", l2: "ありがとう ございます。 あんしん しました。", l2_k: "ありがとう ございます。 安心 しました。", rom: "Arigatou gozaimasu. Anshin shimashita.", say: "ありがとうございます。安心しました。", l1: "Thank you. That's a relief."}
           - {who: B, name: "まえだ", l2: "こちらこそ、 いま まで すみませんでした。", l2_k: "こちらこそ、 今 まで すみませんでした。", rom: "Kochirakoso, ima made sumimasendeshita.", say: "こちらこそ、今まですみませんでした。", l1: "No, thank you. I'm sorry about all this time."}
         questions:
-          - {stage: gist, kind: choose, q: "What does Hayashi ask Maeda to do?", options: ["Make less noise at night", "Stop smoking outside", "Keep his windows shut", "Give up smoking altogether"], answer: "Stop smoking outside", lines: [2], why: "'そと で たばこ を すう の は、 やめて いただけません か'."}
-          - {stage: gist, kind: choose, q: "How does Maeda take it?", options: ["He says the smoke is not his", "He gets angry", "He apologises and agrees"], answer: "He apologises and agrees", lines: [3, 9], why: "'もうしわけ ありません', and 'もう そと で は すわない よう に します'."}
+          - {stage: gist, kind: choose, q: "What does Hayashi ask Maeda to do?", options: ["Make less noise at night", "Stop smoking outside", "Keep the stairs clear", "Give up smoking altogether"], answer: "Stop smoking outside", lines: [2], why: "'そと で たばこ を すう の は、 やめて いただけません か'."}
+          - {stage: gist, kind: choose, q: "How does Maeda take it?", options: ["He says the smoke is not his", "He gets angry with Hayashi", "He apologises and agrees"], answer: "He apologises and agrees", lines: [3, 9], why: "'もうしわけ ありません', and 'もう そと で は すわない よう に します'."}
           - {stage: detail, kind: choose, q: "Why is Hayashi worried?", options: ["There is a small child in Hayashi's home", "Hayashi has been ill for some weeks", "The smoke gets into Hayashi's washing on the line"], answer: "There is a small child in Hayashi's home", lines: [4], why: "'うち に は ちいさい こども が いる ので'."}
-          - {stage: detail, kind: choose, q: "Why does Maeda smoke outside?", options: ["His flat is too small to smoke in", "His wife gets angry if he smokes indoors", "His child does not like the smell of smoke"], answer: "His wife gets angry if he smokes indoors", lines: [5], why: "'へや の なか で すう と、 つま に おこられる'."}
+          - {stage: detail, kind: choose, q: "How does the smell get into Hayashi's home?", options: ["Through the windows", "Up the stairs", "Under the front door"], answer: "Through the windows", lines: [2], why: "'たばこ の におい が うち の まど から はいって くる ん です'."}
           - {stage: detail, kind: tfn, q: "Maeda was told the rule when he moved in.", answer: "false", lines: [7], why: "'そんな せつめい は ありませんでした'."}
-          - {stage: detail, kind: choose, q: "Where is the rule written?", options: ["On Maeda's door", "At the entrance", "In a letter to every flat"], answer: "At the entrance", lines: [8], why: "'いりぐち に ルール が かいて あります'."}
-          - {stage: detail, kind: choose, q: "What problem does Maeda now have?", options: ["Nowhere at home to smoke", "No way to open his windows", "A fine to pay"], answer: "Nowhere at home to smoke", lines: [5, 9], why: "Nobody says it, but indoors his wife gets angry ('つま に おこられる') and outside he has promised not to ('もう そと で は すわない'): at home there is nowhere left."}
+          - {stage: detail, kind: choose, q: "Where is the rule written?", options: ["On Maeda's own door", "At the entrance", "In a letter to every flat"], answer: "At the entrance", lines: [8], why: "'いりぐち に ルール が かいて あります'."}
+          - {stage: detail, kind: choose, q: "What problem does Maeda now have?", options: ["Nowhere left at home to smoke", "A fine to pay for breaking the rule", "Only the roof to smoke on"], answer: "Nowhere left at home to smoke", lines: [5, 9], why: "Nobody says it, but indoors his wife gets angry ('つま に おこられる') and outside he has promised not to ('もう そと で は すわない'): at home there is nowhere left."}
           - {stage: detail, kind: tfn, q: "Maeda has lived in the building for over a year.", answer: "not said", lines: [7], why: "He mentions moving in ('ひっこして きた とき'), but not when."}
       - id: ja-ls-13-c
         type: listening
@@ -1086,14 +1086,14 @@ units:
           - {who: A, name: "ひろし", l2: "わかった。 きょう は どこ に も でかけない から、 いそがなくて も いい よ。", l2_k: "わかった。 今日 は どこ に も 出かけない から、 急がなくて も いい よ。", rom: "Wakatta. Kyou wa doko ni mo dekakenai kara, isoganakute mo ii yo.", say: "わかった。今日はどこにも出かけないから、急がなくてもいいよ。", l1: "All right. We're not going anywhere today, so there's no hurry."}
           - {who: B, name: "なおこ", l2: "やさしい ね。 じゃあ、 いって くる ね。", l2_k: "やさしい ね。 じゃあ、 行って くる ね。", rom: "Yasashii ne. Jaa, itte kuru ne.", say: "優しいね。じゃあ、行ってくるね。", l1: "That's kind of you. Right, I'll be back in a minute."}
         questions:
-          - {stage: gist, kind: choose, q: "What is Hiroshi unhappy about?", options: ["The neighbours' children are noisy", "A car is parked in their space", "Someone has hit their car", "Visitors are coming for New Year"], answer: "A car is parked in their space", lines: [0], why: "'しらない くるま が、 うち の ちゅうしゃじょう に とめて ある'."}
+          - {stage: gist, kind: choose, q: "What is Hiroshi unhappy about?", options: ["The neighbours' music is too loud", "A car is parked in their space", "Someone has hit their car", "Someone has blocked their front door"], answer: "A car is parked in their space", lines: [0], why: "'しらない くるま が、 うち の ちゅうしゃじょう に とめて ある'."}
           - {stage: gist, kind: choose, q: "What do they agree to do?", options: ["Hiroshi will go and complain", "They will wait until tomorrow", "Naoko will go and ask the Suzukis"], answer: "Naoko will go and ask the Suzukis", lines: [9, 10], why: "'わたし が すずきさん に きいて くる よ' — 'わかった'."}
-          - {stage: detail, kind: choose, q: "What colour is the Suzukis' own car?", options: ["White", "Black", "Red"], answer: "Black", lines: [2], why: "'すずきさん の くるま は くろい よ'."}
+          - {stage: detail, kind: choose, q: "What colour is the Suzukis' car?", options: ["White", "Black", "Red"], answer: "Black", lines: [2], why: "'すずきさん の くるま は くろい よ'."}
           - {stage: detail, kind: tfn, q: "The car was in their space yesterday too.", answer: "true", lines: [2], why: "'きのう も ここ に とまって いた ん だ'."}
           - {stage: detail, kind: choose, q: "Why is Hiroshi sure it is no mistake?", options: ["Their name is written on the space", "There is a 'no parking' sign by the road", "The space is behind a gate"], answer: "Their name is written on the space", lines: [4], why: "'うち の なまえ が かいて ある ん だ から'."}
-          - {stage: detail, kind: choose, q: "Why does Naoko think the Suzukis have visitors?", options: ["She saw them arrive", "She heard lots of children's voices", "Mrs. Suzuki told her about them yesterday"], answer: "She heard lots of children's voices", lines: [5], why: "'さっき、 こども の こえ が たくさん きこえた もの'."}
+          - {stage: detail, kind: choose, q: "What did Naoko hear a little while ago?", options: ["A car door being shut", "Lots of children's voices", "The Suzukis' doorbell"], answer: "Lots of children's voices", lines: [5], why: "'さっき、 こども の こえ が たくさん きこえた もの'."}
           - {stage: detail, kind: choose, q: "Whose car is in their space, most likely?", options: ["The Suzukis' own second car", "A visitor's at the Suzukis'", "A new neighbour's car"], answer: "A visitor's at the Suzukis'", lines: [2, 5, 7], why: "Nobody says whose it is, but the Suzukis' own car is 'くろい', and Naoko is sure they have visitors ('きて いる に ちがいない')."}
-          - {stage: detail, kind: tfn, q: "Hiroshi needs the car today.", answer: "false", lines: [10], why: "'きょう は どこ に も でかけない から'."}
+          - {stage: detail, kind: tfn, q: "Hiroshi and Naoko plan to go out somewhere today.", answer: "false", lines: [10], why: "'きょう は どこ に も でかけない から'."}
 
   # ──────────────────────────────────────────────────────────── B2
   - id: ja-ls-14
@@ -1109,9 +1109,9 @@ units:
         scene: "Yamaguchi, a department head at a hotel company, sees Ishikawa, who has applied for a job there."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["けいれき", "しかく", "ちゅうごくご", "きゅうりょう", "せいふく", "びょういん"]
-          options_rom: ["Keireki", "Shikaku", "Chuugokugo", "Kyuuryou", "Seifuku", "Byouin"]
-          heard: ["けいれき", "しかく", "ちゅうごくご"]
+          options: ["けいれき", "しかく", "さいよう", "ざんぎょう", "せいふく", "びょういん"]
+          options_rom: ["Keireki", "Shikaku", "Saiyou", "Zangyou", "Seifuku", "Byouin"]
+          heard: ["けいれき", "しかく", "さいよう"]
         lines:
           - {who: A, name: "やまぐち", l2: "いしかわさん、 きょう は きて くださって、 ありがとう ございます。 ぶちょう の やまぐち と もうします。", l2_k: "いしかわさん、 今日 は 来て くださって、 ありがとう ございます。 部長 の やまぐち と 申します。", rom: "Ishikawa-san, kyou wa kite kudasatte, arigatou gozaimasu. Buchou no Yamaguchi to moushimasu.", say: "石川さん、今日は来てくださって、ありがとうございます。部長の山口と申します。", l1: "Ms. Ishikawa, thank you for coming today. My name is Yamaguchi; I'm the department head."}
           - {who: B, name: "いしかわ", l2: "いしかわ と もうします。 どうぞ よろしく おねがい いたします。", l2_k: "いしかわ と 申します。 どうぞ よろしく お願い いたします。", rom: "Ishikawa to moushimasu. Douzo yoroshiku onegai itashimasu.", say: "石川と申します。どうぞよろしくお願いいたします。", l1: "My name is Ishikawa. I'm very pleased to meet you."}
@@ -1129,10 +1129,10 @@ units:
           - {who: B, name: "いしかわ", l2: "ありがとう ございました。 よろしく おねがい いたします。", l2_k: "ありがとう ございました。 よろしく お願い いたします。", rom: "Arigatou gozaimashita. Yoroshiku onegai itashimasu.", say: "ありがとうございました。よろしくお願いいたします。", l1: "Thank you very much. I look forward to hearing from you."}
         questions:
           - {stage: gist, kind: choose, q: "Why does Ishikawa want to leave her present job?", options: ["She never gets to use her Chinese", "She dislikes her colleagues", "She has to work at weekends", "She wants to live in Osaka"], answer: "She never gets to use her Chinese", lines: [5], why: "'ちゅうごくご を つかう こと が ない ん です' … 'しごと で つかいたい ん です'."}
-          - {stage: gist, kind: choose, q: "What does Ishikawa learn during the interview that she did not expect?", options: ["The job is in Osaka", "The job needs a qualification in Chinese", "The company is recruiting for next spring only", "The pay is lower than at her present job"], answer: "The job is in Osaka", lines: [8, 9], why: "'おおさか に あたらしい ホテル が できる' — 'おおさか です か。 ちょっと おどろきました'."}
+          - {stage: gist, kind: choose, q: "What does Ishikawa learn during the interview that she did not expect?", options: ["The job is in Osaka", "The job needs a qualification in Chinese", "The company is recruiting for next spring only", "The pay is lower"], answer: "The job is in Osaka", lines: [8, 9], why: "'おおさか に あたらしい ホテル が できる' — 'おおさか です か。 ちょっと おどろきました'."}
           - {stage: detail, kind: choose, q: "What is Ishikawa's present job?", options: ["Booking hotels at a travel company", "Working on the front desk of a hotel in Osaka", "Guiding visitors from China round Tokyo"], answer: "Booking hotels at a travel company", lines: [3], why: "'りょこう の かいしゃ で、 ホテル の よやく の しごと を して います'."}
           - {stage: detail, kind: choose, q: "Ishikawa says 'いま の しょくば が いや な わけ では ありません'. Why does she add this?", options: ["So that he does not think she is unhappy at work", "Because he asked if she likes her colleagues", "To say that she would rather stay where she is"], answer: "So that he does not think she is unhappy at work", lines: [5], why: "She has just said she never uses Chinese at work, and adds at once ('あ、 いいえ'): it is not that she dislikes the workplace; she wants to use her Chinese."}
-          - {stage: detail, kind: tfn, q: "Ishikawa has told her present company that she wants to leave.", answer: "not said", lines: [4, 5], why: "She tells Yamaguchi why she wants to leave; whether her present company knows is never said."}
+          - {stage: detail, kind: tfn, q: "Ishikawa got her Chinese qualification while she was at university.", answer: "true", lines: [6, 7], why: "'ちゅうごくご の しかく は もって います か' — 'はい、 だいがく の とき に とりました'."}
           - {stage: detail, kind: choose, q: "What does Yamaguchi say about Ishikawa's worry over her spoken Chinese?", options: ["It will soon come back once she uses it at work", "She should take the qualification again before she starts", "The new hotel will hardly need any Chinese at all"], answer: "It will soon come back once she uses it at work", lines: [7, 8], why: "'しごと で つかえば、 すぐ また はなせる よう に なります'."}
           - {stage: detail, kind: choose, q: "What does Ishikawa's answer about Osaka show?", options: ["She wants the job enough to move for it", "She must ask her family first", "She will move only for more pay"], answer: "She wants the job enough to move for it", lines: [8, 9], why: "Osaka takes her by surprise ('ちょっと おどろきました'), but she agrees at once and asks for nothing in return: 'はい、 さいよう して いただけたら、 ひっこします'."}
           - {stage: detail, kind: choose, q: "Why does Ishikawa say that weekend work is no problem?", options: ["She works weekends in her present job too", "She will be living right next to the new hotel", "She would rather have her days off in the week"], answer: "She works weekends in her present job too", lines: [10, 11], why: "'いま の しごと も そう です から、 だいじょうぶ です'."}
@@ -1162,7 +1162,7 @@ units:
           - {stage: detail, kind: choose, q: "Why is Takuya against a care home?", options: ["Their mother loves her house", "It costs too much", "There is no care home near by"], answer: "Their mother loves her house", lines: [3, 5], why: "'おかあさん は この いえ が すき な ん だ から', and he says it is 'おかね の もんだい と いう より、 おかあさん の きもち の もんだい'."}
           - {stage: detail, kind: choose, q: "'おねえちゃん は とうきょう に いる から、 そんな こと が いえる'. What does Takuya mean?", options: ["It is easy for Miki to say, living far away", "Miki should move back near their mother", "Life in Tokyo is more expensive"], answer: "It is easy for Miki to say, living far away", lines: [5, 7], why: "He is the one who goes every evening; he then takes it back ('そう いう いみ じゃ なくて… ちょっと つかれて いる ん だ'), so it was said in a tired moment."}
           - {stage: detail, kind: tfn, q: "Someone from the care service can come to the house three times a week.", answer: "true", lines: [9], why: "'しゅう に さんかい きて もらえる そう だ よ'."}
-          - {stage: detail, kind: choose, q: "Why is Takuya glad of Miki's offer at the end?", options: ["He will no longer be doing it all on his own", "She has offered to pay for a care home after all", "She will take their mother to live with her in Tokyo"], answer: "He will no longer be doing it all on his own", lines: [10, 11], why: "Nobody says it in those words, but with the care service three times a week and his sister 'しゅうまつ に は かえる', he says 'それ なら ずっと らく に なる よ'."}
+          - {stage: detail, kind: choose, q: "Why is Takuya glad of Miki's offer at the end?", options: ["He will no longer be doing it all on his own", "She has offered to pay for a care home after all", "Their mother will move to Tokyo"], answer: "He will no longer be doing it all on his own", lines: [10, 11], why: "Nobody says it in those words, but with the care service three times a week and his sister 'しゅうまつ に は かえる', he says 'それ なら ずっと らく に なる よ'."}
       - id: ja-ls-14-c
         type: listening
         title: "One morning"
@@ -1185,12 +1185,12 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "What has happened?", options: ["A shop near the station was robbed last night", "Nishimura's daughter has been hurt at work", "A man has been arrested down by the river", "Okada's dog has gone missing"], answer: "A shop near the station was robbed last night", lines: [1], why: "'ゆうべ、 えき の まえ の コンビニ に ごうとう が はいった ん です よ'."}
           - {stage: gist, kind: choose, q: "Why does the police officer speak to them?", options: ["To ask whether they saw anything last night", "To tell them that the shop will be shut for a while", "To ask Nishimura about his daughter's hours at the shop"], answer: "To ask whether they saw anything last night", lines: [6, 8], why: "'すこし はなし を きかせて いただけます か' … 'なに か みたり きいたり しません でした か'."}
-          - {stage: detail, kind: choose, q: "About what time was the robbery?", options: ["Around eleven at night", "Around ten at night", "Around one in the morning"], answer: "Around eleven at night", lines: [5], why: "'じゅういちじ ごろ だ そう です よ'."}
+          - {stage: detail, kind: choose, q: "About what time was the robbery?", options: ["Around eleven at night", "Around midnight", "Around one in the morning"], answer: "Around eleven at night", lines: [5], why: "'じゅういちじ ごろ だ そう です よ'."}
           - {stage: detail, kind: tfn, q: "The shop assistant on duty was hurt in the robbery.", answer: "not said", lines: [1, 8], why: "We hear when it happened and what the culprit looks like; whether anyone in the shop was hurt is never said."}
           - {stage: detail, kind: choose, q: "Why does Nishimura think his daughter is probably all right?", options: ["She had finished work before the robbery", "She was not working at the shop yesterday at all", "The robbery was over before she began work"], answer: "She had finished work before the robbery", lines: [4, 5], why: "Nobody puts the two together, but she worked 'じゅうじ まで', and the robbery was 'じゅういちじ ごろ'."}
           - {stage: detail, kind: choose, q: "What did Okada see?", options: ["A young man running towards the river with a black bag", "A tall man going into the shop with a black bag", "A young man walking a dog by the river"], answer: "A young man running towards the river with a black bag", lines: [9], why: "'かわ の ほう へ はしって いく わかい おとこ の ひと' … 'くろい かばん を もって いました'."}
           - {stage: detail, kind: tfn, q: "Okada could describe the man's face.", answer: "false", lines: [10, 11], why: "'くらくて みえません でした'; she only saw that he was 'せ が とても たかかった'."}
-          - {stage: detail, kind: choose, q: "What does the officer's warning tell us about the culprit?", options: ["He has not been caught yet", "He lives in the neighbourhood", "He has been seen again this morning"], answer: "He has not been caught yet", lines: [12], why: "He does not say so outright, but 'はんにん は まだ この ちかく に いる おそれ が あります' means the culprit is still free."}
+          - {stage: detail, kind: choose, q: "What does the officer's warning tell us about the culprit?", options: ["He has not been caught yet", "He lives near here", "He has been seen again this morning"], answer: "He has not been caught yet", lines: [12], why: "He does not say so outright, but 'はんにん は まだ この ちかく に いる おそれ が あります' means the culprit is still free."}
 
   # ──────────────────────────────────────────────────────────── B2
   - id: ja-ls-15
@@ -1227,9 +1227,9 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "Why has Ono come to see the doctor?", options: ["Pains in his stomach after meals", "A pain in his back after a long day at work", "Trouble with his blood pressure", "A check-up before an operation"], answer: "Pains in his stomach after meals", lines: [1], why: "'しょくじ の あと で よく おなか が いたく なる ん です'."}
           - {stage: gist, kind: choose, q: "What is decided in the end?", options: ["Ono will have tests on Saturday morning", "Ono will just take medicine for now", "Ono will have an operation", "Ono will take next week off work"], answer: "Ono will have tests on Saturday morning", lines: [8, 9], why: "'けんさ は どようび の あさ でも できます よ' — 'どようび なら、 だいじょうぶ です'."}
-          - {stage: detail, kind: choose, q: "Since when has Ono not been sleeping well?", options: ["Since he became a section head in the spring", "Since his stomach pains began after meals", "Since he joined his present company"], answer: "Since he became a section head in the spring", lines: [3], why: "'はる に かちょう に なって いらい、 ずっと そう なん です'."}
-          - {stage: detail, kind: tfn, q: "Ono takes medicine for his blood pressure.", answer: "not said", lines: [4], why: "The doctor says his blood pressure is 'すこし たかい'; whether he takes anything for it is never said."}
-          - {stage: detail, kind: choose, q: "Why does Ono want only medicine at first?", options: ["He has an important meeting next week", "He is afraid of an operation", "His wife is against the tests"], answer: "He has an important meeting next week", lines: [5], why: "'らいしゅう は だいじ な かいぎ が ある ので、 ちょっと…'."}
+          - {stage: detail, kind: choose, q: "Since when has Ono not been sleeping well?", options: ["Since he became a section head in the spring", "Since his stomach pains began after meals", "Since he moved to the company he works for now"], answer: "Since he became a section head in the spring", lines: [3], why: "'はる に かちょう に なって いらい、 ずっと そう なん です'."}
+          - {stage: detail, kind: tfn, q: "The doctor finds Ono's blood pressure a little high.", answer: "true", lines: [4], why: "'けつあつ も すこし たかい です ね'."}
+          - {stage: detail, kind: choose, q: "Why does Ono want only medicine at first?", options: ["He has an important meeting next week", "He is afraid of an operation", "His wife has told him not to have the tests"], answer: "He has an important meeting next week", lines: [5], why: "'らいしゅう は だいじ な かいぎ が ある ので、 ちょっと…'."}
           - {stage: detail, kind: choose, q: "Why does the doctor say 'いい ごかぞく です ね'?", options: ["His wife is on the doctor's side", "His family will come with him on Saturday", "His wife cooks him healthy meals"], answer: "His wife is on the doctor's side", lines: [7, 8], why: "She says it just after he tells her that his wife says the same as she does: 'つま に も おなじ こと を いわれました… びょういん に いかない なら、 かいぎ に も いかせない'."}
           - {stage: detail, kind: choose, q: "How will Ono hear his results?", options: ["The doctor will ring him, probably on Wednesday", "He will come back to the clinic on Wednesday to hear them", "The doctor will tell him on Saturday after the tests"], answer: "The doctor will ring him, probably on Wednesday", lines: [10], why: "'けっか が わかり しだい、 おでんわ します。 たぶん すいようび に なります'."}
           - {stage: detail, kind: choose, q: "What does the doctor seem to think may be behind Ono's pains?", options: ["The stress of his new post at work", "Eating too late at night", "A problem that needs an operation"], answer: "The stress of his new post at work", lines: [3, 12], why: "She does not say it of him outright, but his trouble began when he became 'かちょう', and she says 'しごと の ストレス の せい で おなか が いたく なる ひと も、 おおい'."}
@@ -1257,7 +1257,7 @@ units:
           - {stage: gist, kind: choose, q: "How does the conversation end?", options: ["Yano will go and see the older flat", "Yano will sign for the new flat tomorrow", "Matsuda will look for a third flat", "Yano will think it over at home"], answer: "Yano will go and see the older flat", lines: [11, 12, 13], why: "'ふるい ほう に する しか ありません ね' — 'いちど へや を みて みません か' — 'あした の ごご は どう です か'."}
           - {stage: detail, kind: choose, q: "What does Yano have to pay each month for the new flat, all told?", options: ["Eighty-five thousand yen", "Eighty thousand yen", "One hundred and sixty thousand yen"], answer: "Eighty-five thousand yen", lines: [2], why: "Nobody adds it up, but the rent is 'はちまんえん' and the service charge 'ごせんえん'."}
           - {stage: detail, kind: choose, q: "Why does Yano find the new flat expensive?", options: ["She also has to pay for the move", "The rent has just gone up", "The service charge is high"], answer: "She also has to pay for the move", lines: [4, 5], why: "The deposit and key money are each 'はちまんえん', and 'ひっこし に も おかね が かかる ので、 ちょっと たかい です ね'."}
-          - {stage: detail, kind: tfn, q: "Yano is moving because she has a new job.", answer: "not said", lines: [5, 7], why: "She talks about the flats and what moving will cost; why she is moving is never said."}
+          - {stage: detail, kind: tfn, q: "The older flat is five minutes' walk from the station.", answer: "false", lines: [2, 6], why: "'えき から は バス で じゅうごふん です'; the five minutes' walk ('あるいて ごふん') is the new block."}
           - {stage: detail, kind: tfn, q: "The older flat needs no key money.", answer: "true", lines: [6], why: "'れいきん は いりません'."}
           - {stage: detail, kind: choose, q: "Which flat does Yano prefer before Matsuda mentions her cat?", options: ["The new one near the station", "The old one, which has more room", "Neither of them, at that point"], answer: "The new one near the station", lines: [7], why: "The bus would make mornings hard: 'えき に ちかい ほう が いい かな…'."}
           - {stage: detail, kind: choose, q: "Why does the cat matter?", options: ["Cats are not allowed in the new block", "Cats are not allowed on the buses here", "The old flat is too small to keep a cat in"], answer: "Cats are not allowed in the new block", lines: [10], why: "'ねこ も いぬ も だめ だ と、 けいやくしょ に かいて ある'."}
@@ -1286,7 +1286,7 @@ units:
           - {stage: detail, kind: tfn, q: "Yui has read the novel too.", answer: "not said", lines: [4, 12], why: "She asks whether Shota has read it; whether she has is never said."}
           - {stage: detail, kind: tfn, q: "The tickets cost twenty thousand yen each.", answer: "false", lines: [10], why: "'ふたり で にまんえん だった': twenty thousand for the two of them."}
           - {stage: detail, kind: choose, q: "'えいが を みた だけ の くせ に'. What is Yui telling him?", options: ["He has no right to judge the original", "He should see the film again", "He talks well about films"], answer: "He has no right to judge the original", lines: [6], why: "〜くせ に is a reproach: he has 'only' seen the film, and yet he says the original is better."}
-          - {stage: detail, kind: choose, q: "What most likely happened to Shota during the play?", options: ["He dozed off in the middle", "He left before the end", "He cried at the end"], answer: "He dozed off in the middle", lines: [7, 9, 10], why: "He denies it ('ねて いない よ'), but he was 'ねむくて しょうがなかった' and had his eyes closed; Yui: 'それ を ねて いた って いう の'."}
+          - {stage: detail, kind: choose, q: "What most likely happened to Shota during the play?", options: ["He dozed off in the middle", "He left the theatre before the end", "He cried at the end"], answer: "He dozed off in the middle", lines: [7, 9, 10], why: "He denies it ('ねて いない よ'), but he was 'ねむくて しょうがなかった' and had his eyes closed; Yui: 'それ を ねて いた って いう の'."}
           - {stage: detail, kind: choose, q: "Why does Yui tell Shota to read a translation?", options: ["His English is not up to the original", "A translation is shorter and easier to read", "The play follows the translation, not the original"], answer: "His English is not up to the original", lines: [11, 12], why: "He says 'えいご の ほん だ けど', and she answers 'しょうた の えいご で？ それ は むり と いう もの だ よ'."}
 
   # ──────────────────────────────────────────────────────────── B2
@@ -1303,9 +1303,9 @@ units:
         scene: "Late in the evening, Morita, a guest, comes down to speak to Inoue at the front desk."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["まんしつ", "かかりいん", "しゅうり", "ちゅうしゃじょう", "あさごはん", "タクシー"]
-          options_rom: ["Manshitsu", "Kakariin", "Shuuri", "Chuushajou", "Asagohan", "Takushii"]
-          heard: ["まんしつ", "かかりいん", "しゅうり"]
+          options: ["かかりいん", "へや", "ホテル", "ちゅうしゃじょう", "あさごはん", "タクシー"]
+          options_rom: ["Kakariin", "Heya", "Hoteru", "Chuushajou", "Asagohan", "Takushii"]
+          heard: ["かかりいん", "へや", "ホテル"]
         lines:
           - {who: A, name: "いのうえ", l2: "こんばんは。 うけつけ の いのうえ が うけたまわります。 どう なさいました か。", l2_k: "こんばんは。 受付 の いのうえ が 承ります。 どう なさいました か。", rom: "Konbanwa. Uketsuke no Inoue ga uketamawarimasu. Dou nasaimashita ka.", say: "こんばんは。受付のいのうえが承ります。どうなさいましたか。", l1: "Good evening. I'm Inoue, at reception. How may I help?"}
           - {who: B, name: "もりた", l2: "ごかい の もりた です。 へや の エアコン が うごかない ん です。 それ に、 となり の へや が うるさくて、 ぜんぜん ねむれません。", l2_k: "ごかい の もりた です。 部屋 の エアコン が 動かない ん です。 それ に、 隣 の 部屋 が うるさくて、 全然 ねむれません。", rom: "Gokai no Morita desu. Heya no eakon ga ugokanai n desu. Sore ni, tonari no heya ga urusakute, zenzen nemuremasen.", say: "五階の森田です。部屋のエアコンが動かないんです。それに、隣の部屋がうるさくて、全然眠れません。", l1: "I'm Morita, on the fifth floor. The air conditioner in my room doesn't work. And the room next door is so noisy I can't sleep at all."}
@@ -1323,7 +1323,7 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "What has Morita come down about?", options: ["A broken air conditioner and noise from the next room", "A mistake in his bill", "Noise from the street outside his window", "A room that had not been cleaned before he arrived"], answer: "A broken air conditioner and noise from the next room", lines: [1], why: "'へや の エアコン が うごかない ん です。 それ に、 となり の へや が うるさくて'."}
           - {stage: gist, kind: choose, q: "What does Morita decide to do in the end?", options: ["Wait in his room for the repair", "Move to another hotel straight away", "Change to another room on the same floor", "Sleep in the lobby"], answer: "Wait in his room for the repair", lines: [11], why: "'それ なら、 まず へや で まちます'."}
-          - {stage: detail, kind: tfn, q: "Morita has stayed at this hotel before.", answer: "not said", lines: [1], why: "He gives his floor and his name; whether he has stayed there before is never said."}
+          - {stage: detail, kind: tfn, q: "Inoue expects the repair to take about an hour.", answer: "false", lines: [8], why: "'じゅっぷん ほど で なおる と おもいます': about ten minutes."}
           - {stage: detail, kind: choose, q: "Why can Morita not have another room?", options: ["The hotel is fully booked tonight", "The other rooms have the same problem", "It is too late at night to move"], answer: "The hotel is fully booked tonight", lines: [4], why: "'こんや は まんしつ で、 ほか に へや が ひとつ も ございません'."}
           - {stage: detail, kind: choose, q: "Why does Morita calm down towards the end?", options: ["He has been offered a way out if the repair fails", "The noise from the room next door has stopped", "The air conditioner has been mended"], answer: "He has been offered a way out if the repair fails", lines: [10, 11], why: "Nobody says so, but as soon as Inoue offers to find him another hotel and not to charge him ('ちかく の ホテル を おさがし いたします… いただきません'), he answers 'それ なら、 まず へや で まちます' and apologises."}
           - {stage: detail, kind: choose, q: "What will Inoue do about the noise?", options: ["Ask the guests next door herself to be quiet", "Send the repair man up to have a word with them", "Move the guests next door to another floor"], answer: "Ask the guests next door herself to be quiet", lines: [6], why: "'わたくし から、 しずか に して いただく よう に おねがい いたします'."}
@@ -1450,7 +1450,7 @@ units:
           - {stage: gist, kind: choose, q: "What are they discussing?", options: ["How to read the end of a novel", "Whether to read the author's essays in class", "Why the novel takes place in winter", "Who the hero of the novel really is"], answer: "How to read the end of a novel", lines: [0, 2], why: "'さいご の ところ に ついて、 あなた の かいしゃく を きかせて ください' … 'その ゆき を、 どう よみます か'."}
           - {stage: gist, kind: choose, q: "What is Professor Ogawa's position?", options: ["A reader's interpretation can stand beside the author's", "The author's own explanation is the only right one", "The student's reading is simply wrong and should be changed", "Novels should not be interpreted at all"], answer: "A reader's interpretation can stand beside the author's", lines: [8], why: "'この しょうせつ の けつまつ は、 どくしゃ の かいしゃく に まかされて いる ん です'."}
           - {stage: detail, kind: choose, q: "For Hayashi, what does the snow stand for?", options: ["The loneliness in the hero's heart", "The hero's fear of what lies ahead", "The cold of the hero's village in winter"], answer: "The loneliness in the hero's heart", lines: [3], why: "'ゆき は しゅじんこう の こころ の さびしさ の ひゆ だ と おもいます'."}
-          - {stage: detail, kind: choose, q: "According to the author, what does the snow stand for?", options: ["The past, and its stopping means forgetting it", "Loneliness, and its stopping means a heart opening", "Winter, and its stopping means spring"], answer: "The past, and its stopping means forgetting it", lines: [6], why: "'ゆき は むかし の こと の ひゆ で、 ゆき が やむ の は、 むかし の こと を わすれる と いう いみ だ そう です'."}
+          - {stage: detail, kind: choose, q: "According to the author, what does the snow stand for?", options: ["The past, and its stopping means forgetting it", "Hope, and its stopping means a new start", "Winter, and its stopping means spring"], answer: "The past, and its stopping means forgetting it", lines: [6], why: "'ゆき は むかし の こと の ひゆ で、 ゆき が やむ の は、 むかし の こと を わすれる と いう いみ だ そう です'."}
           - {stage: detail, kind: choose, q: "Why does Hayashi say 'わたし の かいしゃく は まちがって いる ん です ね'?", options: ["He takes it that the author's word settles the question", "He has found a mistake in his reading", "The professor has just told him that it is wrong"], answer: "He takes it that the author's word settles the question", lines: [7, 9], why: "He says it as soon as he hears the author's reading, and then 'ちょしゃ が そう いって いる の だ から、 それ が ただしい と おもいます が'."}
           - {stage: detail, kind: choose, q: "'ちょしゃ と いえども…'. What is the professor's point?", options: ["Even an author does not fully know her own work", "Authors cannot explain their own novels", "Only an author can know what she really meant"], answer: "Even an author does not fully know her own work", lines: [10], why: "'ちょしゃ と いえども、 じぶん の さくひん を ぜんぶ わかって いる と は かぎりません'."}
           - {stage: detail, kind: choose, q: "What does the professor ask of Hayashi's reading?", options: ["That he write where in the novel it comes from", "That he change it to the author's", "That he compare it with others' readings"], answer: "That he write where in the novel it comes from", lines: [12], why: "'しょうせつ の どこ から そう いえる の か、 それ は かならず かいて ください'."}
@@ -1499,9 +1499,9 @@ units:
         scene: "Kato rings the company that manages the block of flats where he lives."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["いやくきん", "しょめん", "けいやくしょ", "しききん", "かんりひ", "しゅうり"]
-          options_rom: ["Iyakukin", "Shomen", "Keiyakusho", "Shikikin", "Kanrihi", "Shuuri"]
-          heard: ["いやくきん", "しょめん", "けいやくしょ"]
+          options: ["けいやくしょ", "やちん", "しょるい", "かんりひ", "ちゅうしゃじょう", "にわ"]
+          options_rom: ["Keiyakusho", "Yachin", "Shorui", "Kanrihi", "Chuushajou", "Niwa"]
+          heard: ["けいやくしょ", "やちん", "しょるい"]
         lines:
           - {who: A, name: "まえかわ", l2: "はい、 さくら かんり の まえかわ で ございます。", l2_k: "はい、 さくら 管理 の まえかわ で ございます。", rom: "Hai, Sakura kanri no Maekawa de gozaimasu.", say: "はい、さくら管理の前川でございます。", l1: "Sakura Property Management, Maekawa speaking."}
           - {who: B, name: "かとう", l2: "もしもし、 みなみ マンション の かとう と もうします。 いつも おせわ に なって おります。", l2_k: "もしもし、 南 マンション の かとう と 申します。 いつも お世話 に なって おります。", rom: "Moshimoshi, Minami manshon no Katou to moushimasu. Itsumo osewa ni natte orimasu.", say: "もしもし、みなみマンションのかとうと申します。いつもお世話になっております。", l1: "Hello, my name is Kato, from Minami Mansions. Thank you for all your help."}
@@ -1554,7 +1554,7 @@ units:
           - {stage: gist, kind: choose, q: "What has gone wrong for Mizuno?", options: ["Her results go against her hypothesis", "Her experiment could not be finished", "She has lost some of her data", "Her deadline has been moved up"], answer: "Her results go against her hypothesis", lines: [2], why: "'かせつ と むじゅん する けっか が でて しまいました'."}
           - {stage: gist, kind: choose, q: "What does the professor want her to do?", options: ["Keep the results and run the experiment again", "Leave out the results that do not fit the hypothesis", "Change her hypothesis so that it fits the results", "Ask for a later deadline"], answer: "Keep the results and run the experiment again", lines: [9, 13], why: "'かわって も いい ん です よ' … 'もう いちど じっけん を して みて は どう です か'."}
           - {stage: detail, kind: choose, q: "What was Mizuno's hypothesis?", options: ["Less sleep leads to more mistakes", "Drinking coffee leads to fewer mistakes", "Less sleep makes no difference to mistakes"], answer: "Less sleep leads to more mistakes", lines: [4], why: "'ねる じかん が みじかい ひと ほど、 ミス が おおく なる、 と いう かせつ でした'."}
-          - {stage: detail, kind: choose, q: "What did the experiment show?", options: ["Those who had slept less made fewer mistakes", "Those who had slept less made more mistakes", "Sleep made no difference at all to the number of mistakes"], answer: "Those who had slept less made fewer mistakes", lines: [4], why: "'ねる じかん が みじかい ひと の ほう が、 ミス が すくなかった ん です'."}
+          - {stage: detail, kind: choose, q: "What did the experiment show?", options: ["Those who had slept less made fewer mistakes", "Those who had drunk coffee made fewer mistakes", "Sleep made no difference at all to the number of mistakes"], answer: "Those who had slept less made fewer mistakes", lines: [4], why: "'ねる じかん が みじかい ひと の ほう が、 ミス が すくなかった ん です'."}
           - {stage: detail, kind: choose, q: "The professor answers 'それ は いけません'. What kind of answer is it?", options: ["A firm no, though politely put", "A suggestion she is free to ignore", "A joke about how worried she is"], answer: "A firm no, though politely put", lines: [6, 7], why: "'いけません' is a plain 'you must not', and the rule follows at once: 'ろんぶん は、 じじつ に そくして かかなければ なりません'."}
           - {stage: detail, kind: choose, q: "How does the professor see the contradiction?", options: ["As perhaps the most interesting part of her paper", "As a sign the experiment was badly run", "As a small point to put in a footnote"], answer: "As perhaps the most interesting part of her paper", lines: [9], why: "'むしろ、 その むじゅん が、 あなた の ろんぶん の いちばん おもしろい ところ かも しれません'."}
           - {stage: detail, kind: choose, q: "What does Mizuno say about her coffee idea?", options: ["It is only a guess", "She has already checked it", "The professor suggested it"], answer: "It is only a guess", lines: [12], why: "'それ は すいそく に すぎません'."}
@@ -1604,9 +1604,9 @@ units:
         scene: "Takeda, a salesman, calls on Ishii, the head of a client company, at his office."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["かたがた", "こうえい", "ししゃ", "いやくきん", "しめきり", "ろんぶん"]
-          options_rom: ["Katagata", "Kouei", "Shisha", "Iyakukin", "Shimekiri", "Ronbun"]
-          heard: ["かたがた", "こうえい", "ししゃ"]
+          options: ["かたがた", "こうえい", "けいやくしょ", "いやくきん", "しめきり", "ろんぶん"]
+          options_rom: ["Katagata", "Kouei", "Keiyakusho", "Iyakukin", "Shimekiri", "Ronbun"]
+          heard: ["かたがた", "こうえい", "けいやくしょ"]
         lines:
           - {who: A, name: "たけだ", l2: "いしい しゃちょう、 ほんじつ は おいそがしい ところ、 ありがとう ございます。", l2_k: "いしい 社長、 本日 は おいそがしい ところ、 ありがとう ございます。", rom: "Ishii shachou, honjitsu wa oisogashii tokoro, arigatou gozaimasu.", say: "石井社長、本日はお忙しいところ、ありがとうございます。", l1: "Mr. Ishii, thank you for seeing me today when you're so busy."}
           - {who: B, name: "いしい", l2: "いいえ、 たけださん。 どうぞ、 すわって ください。", rom: "Iie, Takeda-san. Douzo, suwatte kudasai.", say: "いいえ、たけださん。どうぞ、座ってください。", l1: "Not at all, Mr. Takeda. Please, have a seat."}
@@ -1625,10 +1625,10 @@ units:
           - {who: A, name: "たけだ", l2: "ありがとう ございます。 おんしゃ の ますます の ごはんえい を、 こころ より ねがって やみません。", l2_k: "ありがとう ございます。 御社 の ますます の ごはんえい を、 心 より 願って やみません。", rom: "Arigatou gozaimasu. Onsha no masumasu no gohan'ei o, kokoro yori negatte yamimasen.", say: "ありがとうございます。御社のますますのご繁栄を、心より願ってやみません。", l1: "Thank you. I wish your company every continued success, with all my heart."}
         questions:
           - {stage: gist, kind: choose, q: "Why has Takeda come?", options: ["To say goodbye before he moves to another post", "To apologise once more for a mistake in a contract", "To sign a new contract with Ishii", "To ask Ishii for a job in Hokkaido"], answer: "To say goodbye before he moves to another post", lines: [2], why: "'しがつ から ほっかいどう の ししゃ に まいる こと に なりました… ごあいさつ かたがた、 おれい に まいりました'."}
-          - {stage: gist, kind: choose, q: "What does Ishii seem most concerned about?", options: ["Working with someone new after Takeda", "The prices in the contract he signed with Takeda", "How Takeda's own company is doing", "Whether Takeda will ever come back"], answer: "Working with someone new after Takeda", lines: [9, 11], why: "He asks 'それ で、 これから は どなた が？', and then talks of 'あたらしい かた'."}
-          - {stage: detail, kind: tfn, q: "Takeda's family will go with him to Hokkaido.", answer: "not said", lines: [2, 13], why: "We hear only that he is to go there from April ('まいる こと に なりました'); his family is never mentioned."}
+          - {stage: gist, kind: choose, q: "What does Ishii seem most concerned about?", options: ["Working with someone new after Takeda", "The prices in the old contract", "How Takeda's own company is doing", "Whether Takeda will ever come back"], answer: "Working with someone new after Takeda", lines: [9, 11], why: "He asks 'それ で、 これから は どなた が？', and then talks of 'あたらしい かた'."}
+          - {stage: detail, kind: tfn, q: "Takeda has looked after Ishii's company for about ten years.", answer: "false", lines: [3], why: "'ごねん に わたって、 ほんとう に おせわ に なりました': five years."}
           - {stage: detail, kind: choose, q: "What happened the first time Takeda called on Ishii?", options: ["Takeda got a price wrong in the contract", "Ishii turned down Takeda's first offer", "Takeda forgot to bring the contract"], answer: "Takeda got a price wrong in the contract", lines: [4], why: "'わたし が けいやくしょ の ねだん を まちがえて しまった'."}
-          - {stage: detail, kind: choose, q: "How did Ishii react, at the time of that first visit?", options: ["He laughed it off", "He asked for another salesman", "He made Takeda pay for it"], answer: "He laughed it off", lines: [5, 6], why: "'しゃちょう が わらって くださった こと は、 いま でも わすれられません'."}
+          - {stage: detail, kind: choose, q: "How did Ishii react, at the time of that first visit?", options: ["He laughed it off", "He asked for another salesman", "He got angry"], answer: "He laughed it off", lines: [5, 6], why: "'しゃちょう が わらって くださった こと は、 いま でも わすれられません'."}
           - {stage: detail, kind: choose, q: "'たけださん と は、 いしんでんしん でした'. What does Ishii mean?", options: ["They understood each other without words", "They had worked together since they were young", "They often argued but always settled things"], answer: "They understood each other without words", lines: [11], why: "いしんでんしん is understanding without words; he adds that with someone new 'そう なる まで じかん が かかる'."}
           - {stage: detail, kind: choose, q: "What does Takeda say about Tanaka?", options: ["He is young but can handle whatever comes up", "He has dealt with Ishii's company before", "He is older than Takeda, and has much more experience"], answer: "He is young but can handle whatever comes up", lines: [10], why: "'まだ わかい です が、 りんきおうへん に たいおう できる ひと です'."}
           - {stage: detail, kind: choose, q: "Ishii says 'どうぞ ごじあい ください'. What kind of thing is this to say?", options: ["A formal wish that he look after himself", "A request that he keep in touch from Hokkaido", "A joke about the cold up north"], answer: "A formal wish that he look after himself", lines: [13], why: "ごじあい ください is the formal 'please take care of yourself', as at the end of a letter: 'ほっかいどう は さむい です から'."}
@@ -1687,7 +1687,7 @@ units:
           - {stage: gist, kind: choose, q: "What does Matsui ask Kobayashi to do at the end?", options: ["Stay and take his time today", "Come back on a day when he is less busy", "Send him his next book when it is out", "Give a talk at his old school"], answer: "Stay and take his time today", lines: [13, 14], why: "'きょう は ゆっくり して いきなさい' — 'はい。 では、 よろこんで'."}
           - {stage: detail, kind: choose, q: "Why does Matsui call Kobayashi 'たいきばんせい'?", options: ["He has become a writer only at forty-five", "He was the slowest pupil in the class at school", "His novel took many years to write"], answer: "He has become a writer only at forty-five", lines: [4, 5], why: "'よんじゅうご で、 やっと さっか に なれました' — 'たいきばんせい と いう もの だ ね': great talents ripen late."}
           - {stage: detail, kind: tfn, q: "Kobayashi's novel is about his school days.", answer: "not said", lines: [4, 8], why: "We hear that it is his first novel; what it is about is never said."}
-          - {stage: detail, kind: choose, q: "What had Matsui said about Kobayashi's writing at school?", options: ["It had a story only Kobayashi could tell", "It was far too long for a school essay", "It was written very much like his teacher's own"], answer: "It had a story only Kobayashi could tell", lines: [8], why: "'こばやし の ぶんしょう に は、 こばやし に しか かけない ものがたり が ある'."}
+          - {stage: detail, kind: choose, q: "What had Matsui said about Kobayashi's writing at school?", options: ["It had a story only Kobayashi could tell", "It was far too long for a school essay", "It read like his teacher's own"], answer: "It had a story only Kobayashi could tell", lines: [8], why: "'こばやし の ぶんしょう に は、 こばやし に しか かけない ものがたり が ある'."}
           - {stage: detail, kind: choose, q: "Matsui answers 'どう だった かな。 むかし の こと だ から ね'. What do his later words show about this?", options: ["He remembered more than he let on", "He had truly forgotten it", "He was thinking of another pupil"], answer: "He remembered more than he let on", lines: [7, 9], why: "He answers as if he cannot remember, and then: 'じつ は、 あの とき の ぶんしょう、 まだ もって いる ん だ よ'."}
           - {stage: detail, kind: choose, q: "Why does Matsui say 'そんな むずかしい ことば は いらない よ'?", options: ["Kobayashi is speaking too formally to him", "Kobayashi is about to leave too early", "Kobayashi has brought too expensive a present"], answer: "Kobayashi is speaking too formally to him", lines: [12, 13], why: "Kobayashi has just said 'こうえい の いたり です', a phrase for a ceremony; his old teacher answers in plain words and asks him to relax."}
           - {stage: detail, kind: choose, q: "Why does Matsui say 'いちごいちえ'?", options: ["They may not have many more chances to meet", "It is the title of Kobayashi's novel", "It was the subject of the piece Kobayashi wrote"], answer: "They may not have many more chances to meet", lines: [13], why: "'つぎ に いつ あえる か、 わからない から ね': each meeting should be treasured."}
