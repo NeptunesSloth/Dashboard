@@ -264,7 +264,7 @@ def test_finished_tests_saved_as_trials_load_as_tests():
     packs.load_all(force=True)
     assert state.import_({"cards": {}, "settings": {"courses": ["security-plus"]}, "trials": [OLD_TEST]})
     info = engine.test_info("security-plus")
-    assert info["history"] == [OLD_TEST] and info["best"] == 91
+    assert info["history"] == [{**OLD_TEST, "detail": False}] and info["best"] == 91     # (a history line says whether it opens as a review: mock.brief)
     assert next(c for c in info["readiness"]["checks"] if "full-length" in c["label"])["ok"]
     blob = client.get("/api/export").json()
     assert blob["tests"] == [OLD_TEST] and "trials" not in blob
