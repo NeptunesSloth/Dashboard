@@ -230,6 +230,96 @@ def hands_smoke(pg, errors) -> None:
     assert not [e for e in errors if "hands" in e], errors
 
 
+def prompts_smoke(pg) -> None:
+    """The three optional prompts (prompts.js / prompts.py), on the certificate chosen at setup: its first unit's own
+    questions first (taken by keyboard, graded, nothing scheduled), then the notes; a question answered with "Not sure"
+    (sent with the answer), its reasons behind "Show the reason" (Enter shows them, then Continue has the focus); the
+    offer skipped with one press. The prompts' last two are then switched off for the steps after this one."""
+    export = "fetch('/api/export').then((r) => r.json())"
+    post = "([p, b]) => fetch(p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then((r) => r.status)"
+    cert, unit, mcq = pg.evaluate("""async () => {
+      const ov = await (await fetch('/api/overview')).json();
+      const c = ov.courses.find((x) => x.enrolled && x.kind === 'cert');
+      for (const u of c.units.slice(1)) {
+        const d = await (await fetch(`/api/unit?course=${c.id}&unit=${u.id}`)).json();
+        const q = d.items.find((it) => it.type === 'mcq');
+        if (q) return [c.id, c.units[0].id, q.id];
+      }
+      return [c.id, c.units[0].id, ''];
+    }""")
+    assert mcq, "no question to answer with Not sure"
+    cards_before = len(pg.evaluate(export)["cards"])
+    pg.goto(f"{BASE}/study?course={cert}", wait_until="load", timeout=25000)
+    pg.wait_for_selector("#pre-go", timeout=10000)
+    assert "Trying first, even wrongly, helps these stick. Nothing here is marked." in pg.inner_text(".pre-offer")
+    assert pg.evaluate("document.activeElement.id") == "pre-go"
+    pg.keyboard.press("Enter")
+    asked = 0
+    for _ in range(6):
+        pg.wait_for_selector("#pre-check, #s-next", timeout=10000)
+        if pg.query_selector("#s-next"):
+            break
+        if pg.query_selector(".opt[data-i]"):
+            pg.keyboard.press("1")                          # a number picks, and the focus goes to Check
+            assert pg.evaluate("document.activeElement.id") == "pre-check"
+        else:                                               # choose N (the first N are taken), or an order: every option in turn
+            for k in range(pg.locator(".opt").count()):
+                pg.click(f".opt >> nth={k}")
+        pg.keyboard.press("Enter") if pg.evaluate("document.activeElement.id") == "pre-check" else pg.click("#pre-check")
+        pg.wait_for_selector("#pre-next", timeout=10000)
+        assert "Not marked" in pg.inner_text(".verdict") and pg.query_selector(".opt.right")
+        asked += 1
+        pg.keyboard.press("Enter")                          # Next question / On to the notes
+    assert 3 <= asked <= 5, asked
+    assert "Start learning" in pg.inner_text("#s-next") and pg.query_selector(".introcard h2")      # then the unit's notes
+    saved = pg.evaluate(export)
+    assert len(saved["cards"]) == cards_before and saved["prompts"]["pre"].get(f"{cert}/{unit}") == "taken"
+    # a question due, answered with "Not sure"
+    saved["cards"][mcq] = {"s": 20, "d": 5, "due": time.time() - 3600, "last": time.time() - 21 * 86400, "reps": 3, "lapses": 0,
+                           "seen": time.time() - 30 * 86400, "ok": 3}
+    assert pg.evaluate(f"([p, b]) => ({post})([p, b])", ["/api/import", saved]) == 200
+    sent: list[dict] = []
+    grab = lambda req: sent.append(json.loads(req.post_data or "{}")) if req.method == "POST" and urlparse(req.url).path == "/api/answer" else None  # noqa: E731
+    pg.on("request", grab)
+    pg.goto(f"{BASE}/study?course={cert}", wait_until="load", timeout=25000)
+    for _ in range(30):
+        pg.wait_for_selector("#s-next, .opt[data-i]:not(:disabled)", timeout=10000)
+        if pg.query_selector("#s-foot .sure"):
+            break
+        if pg.query_selector("#s-next"):
+            _go_on(pg)
+        else:
+            pg.click(".opt[data-i]:not(:disabled)")
+            pg.wait_for_selector("#s-next", timeout=10000)
+    else:
+        raise AssertionError("no certificate question offered Sure / Not sure")
+    pg.keyboard.press("n")
+    assert pg.get_attribute("[data-sure='0']", "aria-pressed") == "true"
+    pg.keyboard.press("1")
+    pg.wait_for_selector("#s-why", timeout=10000)          # a guess: the reasons wait
+    assert sent and sent[-1].get("sure") is False, sent[-1:]
+    assert pg.evaluate("document.activeElement.id") == "s-why" and not pg.query_selector(".whyopt")
+    assert "say to yourself why this answer is right" in pg.inner_text(".verdict")
+    if pg.query_selector(".verdict.ok"):
+        assert "counts as a guess" in pg.inner_text(".verdict")
+    pg.keyboard.press("Enter")
+    pg.wait_for_selector(".why-shown", timeout=5000)
+    assert pg.evaluate("document.activeElement.id") == "s-next" and pg.query_selector(".foot .aside-open")
+    pg.remove_listener("request", grab)
+    # the offer skipped with one press (the unit offered again by hand, here)
+    saved = pg.evaluate(export)
+    saved["prompts"]["pre"] = {}
+    assert pg.evaluate(f"([p, b]) => ({post})([p, b])", ["/api/import", saved]) == 200
+    pg.goto(f"{BASE}/study?course={cert}", wait_until="load", timeout=25000)
+    pg.wait_for_selector("#pre-skip", timeout=10000)
+    pg.click("#pre-skip")
+    pg.wait_for_selector(".introcard h2", timeout=10000)
+    assert pg.evaluate(export)["prompts"]["pre"].get(f"{cert}/{unit}") == "skipped"
+    # (the steps after this one were written before the prompts: their sessions get the reasons at once)
+    pg.evaluate("""() => fetch('/api/prompts', { method: 'PUT', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ why: 'never', pre: false }) })""")
+
+
 def main() -> int:
     errors: list[str] = []
     spoken: list[tuple[str, bool]] = []
@@ -312,6 +402,8 @@ def main() -> int:
         shown = pg.inner_text("body").lower()
         for word in ("sect", "disciple", "cultivat", " qi", "realm", "elder"):
             assert word not in shown, f"the old theme is still on the home page: {word!r}"
+
+        prompts_smoke(pg)
 
         # 3) a study session answers and gives feedback
         pg.goto(BASE + "/study", wait_until="load", timeout=25000)

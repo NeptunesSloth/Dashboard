@@ -1212,3 +1212,15 @@ table.items tr.is-hit td:first-child { box-shadow: inset 5px 0 0 var(--accent); 
 .rows.hits .rw-stat { white-space: normal; max-width: 15rem; }
 .standing table.items td.num { white-space: nowrap; }
 .standing .st-days th, .standing .st-days td { padding-right: 6px; font-size: .86rem; }
+
+/* ---------- three optional prompts in a session (prompts.js): sure / not sure, "Why?" before the reason, pre-questions ---------- */
+/* The pair sits quietly under a certificate question's options (beside Check for choose-N and order), on the
+   shared segmented control; the fold is a line and a button in the verdict, where the reasons will be. */
+.sure { display: flex; align-items: center; justify-content: center; gap: 8px 14px; flex-wrap: wrap; }
+.sure > .dim .kbd { margin-left: 2px; }
+.why-fold { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin-top: 8px; }
+.why-fold p { margin: 0; flex: 1 1 22rem; }
+.why-fold .btn { background: var(--raise); }
+.foot:has(.why-fold) > .btn.primary::after { content: none; }
+@media (hover: hover) and (pointer: fine) { .why-fold .btn::after { content: "Enter"; font: 700 .72rem/1 var(--sans); border-radius: 7px; padding: 5px 8px; margin-left: 6px; background: var(--well); } }
+.pre-offer h2 { margin-top: 6px; }

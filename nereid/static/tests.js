@@ -100,6 +100,7 @@ export async function renderReview(id, ctx) {
   view.innerHTML = `${head}
     <div class="rv-bar"><div class="tabs seg" role="group" aria-label="Show">${[['all', 'All'], ['wrong', 'Wrong'], ['right', 'Right'], ...(n.flag ? [['flag', 'Flagged']] : [])].map(([k, v]) => `<button type="button" data-show="${k}" aria-pressed="${show === k}">${v} <span class="num">${num(n[k])}</span></button>`).join('')}</div>
       ${doms.length > 1 ? `<label class="rv-dom"><span class="small dim">Domain</span> <select class="in" id="rv-dom"><option value="">All domains</option>${doms.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join('')}</select></label>` : ''}</div>
+    ${n.flag || d.forward ? '' : '<p class="dim small rv-hint">To find your guesses here, flag them as you take a test: a flag is how a guess is marked, and the flagged ones get a filter of their own.</p>'}
     <p class="dim small rv-count" role="status" id="rv-count"></p>
     <div class="rv-list">${qs.map(card).join('')}</div>
     ${timesHtml(times, qs, ctx)}
