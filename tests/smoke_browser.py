@@ -155,6 +155,42 @@ def _go_on(pg) -> None:
         pg.wait_for_function("b => !b.isConnected", arg=nxt, timeout=10000)
 
 
+def undo_smoke(pg, before: dict, answer) -> None:
+    """Undo the answer just given (undo.js, undo.py): the quiet control sits in the verdict sheet's corner above "Set
+    this card aside", clear of Continue; it is the next stop after Continue; pressed, the server's state is what it
+    was before the answer (but the day's count of undos) and the same exercise is there again, unanswered. Answered
+    again, it is not offered a second time for that card."""
+    export = "fetch('/api/export').then((r) => r.json())"
+    pg.wait_for_selector(".foot > .verdict .grow, .foot > .verdict", timeout=5000)
+    pg.wait_for_timeout(500)                                                  # (the sheet has come to rest)
+    assert pg.query_selector(".foot > .aside > .undo-open"), "the verdict does not offer to undo the answer"
+    box = pg.evaluate("""() => ['.undo-open', '.aside-open', '#s-next'].map((q) => {
+      const r = document.querySelector(q).getBoundingClientRect(); return [r.top, r.bottom]; })""")
+    assert box[0][1] <= box[1][0] + 0.5 and box[1][1] <= box[2][0] + 0.5, f"the undo control overlaps its neighbours: {box}"
+    assert pg.evaluate("document.activeElement.id") == "s-next"
+    pg.keyboard.press("Tab")
+    assert pg.evaluate("document.activeElement.classList.contains('undo-open')"), "Undo is not the next stop after Continue"
+    pg.keyboard.press("Enter")
+    pg.wait_for_function("() => !document.querySelector('.foot > .verdict')", timeout=10000)
+    now = pg.evaluate(export)
+    for k in ("cards", "mistakes", "sessions", "streak", "clock"):
+        assert now.get(k) == before.get(k), f"undo did not put back {k}"
+    for k, d in now["days"].items():
+        was = dict(before["days"].get(k) or {})
+        if d.get("undos"):
+            assert d["undos"] == was.get("undos", 0) + 1 and {**d, "undos": 0} == {**_blank_day(), **was, "undos": 0}, (d, was)
+        else:
+            assert d == was
+    answer()                                                                  # the same exercise, answered again
+    pg.wait_for_selector(".foot > .verdict", timeout=5000)
+    assert not pg.query_selector(".undo-open"), "an answer given again after an undo is offered undo again"
+
+
+def _blank_day() -> dict:
+    return {"answers": 0, "correct": 0, "reviews": 0, "new": 0, "sessions": 0, "secs": 0, "new_by_course": {},
+            "half_by_course": {}, "courses": [], "typed": 0}
+
+
 def hands_smoke(pg, errors) -> None:
     hands, met, truth = _keys()
     status = pg.evaluate("""async (met) => {
@@ -323,13 +359,19 @@ def main() -> int:
             if pg.query_selector("#s-next"):
                 _go_on(pg)                        # (and wait for that button to go: the next card, or the summary)
             elif pg.query_selector(".opt[data-i]:not(:disabled)"):
+                kept = pg.evaluate("fetch('/api/export').then((r) => r.json())") if not answered else None
                 pg.click(".opt[data-i]:not(:disabled)")
                 pg.wait_for_selector(".verdict", timeout=5000)
+                if kept is not None:              # the first answer is taken back, then given again
+                    undo_smoke(pg, kept, lambda: pg.click(".opt[data-i]:not(:disabled)"))
                 answered += 1
             elif pg.query_selector("#s-in:not(:disabled)"):
+                kept = pg.evaluate("fetch('/api/export').then((r) => r.json())") if not answered else None
                 pg.fill("#s-in", "test")
                 pg.click("#s-check")
                 pg.wait_for_selector(".verdict", timeout=5000)
+                if kept is not None:
+                    undo_smoke(pg, kept, lambda: (pg.fill("#s-in", "test"), pg.click("#s-check")))
                 answered += 1
             pg.wait_for_timeout(60)
         assert answered >= 1, "the study session produced no answerable exercise"
@@ -397,6 +439,8 @@ def main() -> int:
                     where = pg.evaluate("document.querySelector('#s-next').getBoundingClientRect().bottom")
                     assert pg.evaluate("document.activeElement.id") == "s-next"
                     pg.keyboard.press("Tab")                                      # the control is the next stop after Continue
+                    if pg.evaluate("document.activeElement.classList.contains('undo-open')"):
+                        pg.keyboard.press("Tab")                                  # (after "Undo this answer", above it: undo.js)
                     assert pg.evaluate("document.activeElement.classList.contains('aside-open')"), "the control is not reached by Tab"
                     pg.keyboard.press("Enter")
                     pg.wait_for_selector("#aside-note:focus", timeout=5000)
@@ -933,7 +977,7 @@ def main() -> int:
     assert not remote, f"the app spoke with a voice that is not on the device: {remote[:5]}"
     assert len({name for name, _ in spoken}) >= 2, f"expected speech in the course and in the reader: {spoken[:5]}"
     assert not errors, f"JS errors: {errors[:5]}"
-    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, tests, drills, progress, settings and holiday mode, search (the / key, a result opened in its unit) and the numbers on Progress, a card set aside in a session and brought back (the list, the Library count, its unit's page), a listening conversation with its say-it step, its gaps to fill and its whole line, the voice picker, hands-on questions (a table, a log, a match and a terminal in a study session by day, a mock opening with one by night, every part marked), phone, a picture lesson's callouts, both palettes and the Look setting, a painted Home picture)")
+    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, tests, drills, progress, settings and holiday mode, search (the / key, a result opened in its unit) and the numbers on Progress, an answer undone and given again, a card set aside in a session and brought back (the list, the Library count, its unit's page), a listening conversation with its say-it step, its gaps to fill and its whole line, the voice picker, hands-on questions (a table, a log, a match and a terminal in a study session by day, a mock opening with one by night, every part marked), phone, a picture lesson's callouts, both palettes and the Look setting, a painted Home picture)")
     return 0
 
 
