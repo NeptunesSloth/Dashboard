@@ -1715,3 +1715,32 @@ units:
           - "Moves more air and may help a little, but adds noise and does little for a bare drive trapped under the card."
           - "Worth keeping current, but no firmware removes the heat that causes the slowdown."
           - "Best: it draws heat away from the drive's controller, ending the thermal throttling at no extra cost."
+
+  # ─────────────── background · not tested on 220-1201 ───────────────
+  - id: ap1-bg
+    title: "Background: the laser imaging process and the troubleshooting method"
+    domain: "x"
+    goal: "I can put the stages of the laser imaging process and the steps of CompTIA's troubleshooting method in order."
+    notes: |
+      Two topics that 220-1201 does not test, kept because the tested ones lean on them. Tests and mock exams never ask these (domain x has no weight).
+
+      **The laser imaging process** was listed on the previous exam (220-1101) and is no longer: after the page is processed, the drum is charged, the laser exposes the image, toner develops onto it, the toner is transferred to the paper, fused by heat and pressure, and the drum is cleaned. Knowing the order lets you trace most print defects to one part.
+
+      **The troubleshooting method** is printed in the 220-1201 objectives as a competency standard that is not tested: identify the problem; establish a theory of probable cause (question the obvious); test the theory; plan and carry out the fix; verify the whole system and prevent a repeat; document what you found and did. Every troubleshooting scenario assumes it.
+    items:
+      - id: ap1-3c-o01
+        type: order
+        q: "After the page image has been processed, a laser printer carries out six further stages. Put them in order, as CompTIA lists the imaging process. (No longer a listed 220-1201 topic; kept because it explains print defects.)"
+        steps: ["Charging", "Exposing", "Developing", "Transferring", "Fusing", "Cleaning"]
+        why: "The drum is given a uniform charge, the laser writes the image onto it, toner sticks to the written areas, the toner is pulled onto the paper, heat and pressure fix it, and finally the drum is wiped ready for the next page."
+      - id: ap1-5a-o01
+        type: order
+        q: "Put the steps of CompTIA's troubleshooting methodology in order. (Printed in the 220-1201 objectives as a competency standard that is NOT tested; kept because every troubleshooting scenario assumes it.)"
+        steps:
+          - "Identify the problem"
+          - "Establish a theory of probable cause (question the obvious)"
+          - "Test the theory to determine the cause"
+          - "Establish a plan of action to resolve the problem and implement the solution"
+          - "Verify full system functionality and, if applicable, implement preventive measures"
+          - "Document findings, lessons learned, actions and outcomes"
+        why: "You cannot theorise about a problem you have not identified, you test a theory before acting on it, you verify after fixing, and documentation always comes last."

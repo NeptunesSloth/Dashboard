@@ -16,6 +16,7 @@ exam:
     - {id: "3", title: "Hardware", weight: 25}
     - {id: "4", title: "Virtualization and Cloud Computing", weight: 11}
     - {id: "5", title: "Hardware and Network Troubleshooting", weight: 28}
+    - {id: "x", title: "Background beyond the 220-1201 objectives", weight: 0}
 
 units:
   # ─────────────────── 1a · Mobile hardware and accessories ───────────────────
@@ -897,11 +898,6 @@ units:
         term: "Secured print"
         def: "A feature that holds a job at the device until its owner releases it there with a PIN or badge, so pages are not left lying in the tray."
 
-      - id: ap1-3c-o01
-        type: order
-        q: "After the page image has been processed, a laser printer carries out six further stages. Put them in order, as CompTIA lists the imaging process. (No longer a listed 220-1201 topic; kept because it explains print defects.)"
-        steps: ["Charging", "Exposing", "Developing", "Transferring", "Fusing", "Cleaning"]
-        why: "The drum is given a uniform charge, the laser writes the image onto it, toner sticks to the written areas, the toner is pulled onto the paper, heat and pressure fix it, and finally the drum is wiped ready for the next page."
       - id: ap1-3c-q01
         type: mcq
         q: "A freight office must print on three-part carbonless forms so that every copy is marked in one pass. Which printer type is required?"
@@ -1227,17 +1223,6 @@ units:
         term: "Degraded array"
         def: "The state of a redundant set of disks after one member has failed: data is still available, but protection is reduced or gone until the member is replaced and rebuilt."
 
-      - id: ap1-5a-o01
-        type: order
-        q: "Put the steps of CompTIA's troubleshooting methodology in order. (Printed in the 220-1201 objectives as a competency standard that is NOT tested; kept because every troubleshooting scenario assumes it.)"
-        steps:
-          - "Identify the problem"
-          - "Establish a theory of probable cause (question the obvious)"
-          - "Test the theory to determine the cause"
-          - "Establish a plan of action to resolve the problem and implement the solution"
-          - "Verify full system functionality and, if applicable, implement preventive measures"
-          - "Document findings, lessons learned, actions and outcomes"
-        why: "You cannot theorise about a problem you have not identified, you test a theory before acting on it, you verify after fixing, and documentation always comes last."
       - id: ap1-5a-q01
         type: mcq
         q: "Each morning a desktop PC shows the wrong date and time and reports that its firmware settings were reset to defaults. Once started, it runs normally all day. What should be replaced?"

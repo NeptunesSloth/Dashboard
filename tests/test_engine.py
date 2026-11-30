@@ -125,6 +125,44 @@ def test_shipped_packs_all_validate(monkeypatch, capsys):
     assert rc == 0, capsys.readouterr().out
 
 
+def test_no_test_or_mock_draws_a_background_item(monkeypatch):
+    """What an exam dropped sits in a unit under a weight-0 domain x (CCNA cn-bg-*; A+ Core 1 ap1-bg: the laser imaging
+    process, the troubleshooting method): no quick test and no full-length mock ever draws it."""
+    import random
+    monkeypatch.setattr(packs, "PACK_DIR", packs.Path(packs.__file__).parent / "packs")
+    packs.load_all(force=True)
+    index = packs.item_index()
+    assert index["ap1-3c-o01"]["unit"] == index["ap1-5a-o01"]["unit"] == "ap1-bg"       # moved, ids unchanged
+    for pid in ("a-plus-core1", "ccna"):
+        p = packs.get(pid)
+        zero = {str(d["id"]) for d in p["exam"]["domains"] if d["weight"] == 0}
+        background = {it["id"] for u in p["units"] if u["domain"] in zero for it in u["items"]}
+        assert zero == {"x"} and background, pid
+        for seed in range(100):
+            for n, full in ((p["exam"]["questions"], False), (p["exam"]["full"]["questions"], True)):
+                drawn = {it["id"] for it, _ in engine._draw_cert(p, n, full, random.Random(seed))}
+                assert len(drawn) == n and not drawn & background, (pid, seed, drawn & background)
+
+
+def test_only_a_background_unit_may_hold_fewer_than_four_items():
+    """A unit under a weight-0 domain is never tested: it may hold two items (A+ Core 1 has exactly two on dropped
+    topics). Anywhere else a unit still needs four."""
+    def unit(uid, dom, n):
+        return {"id": uid, "title": "U", "goal": "g", "notes": "n", "domain": dom,
+                "items": [{"id": f"{uid}-q{i}", "type": "mcq", "q": f"Q{i}?", "choices": ["a", "b", "c", "d"], "answer": 0,
+                           "why": "Because."}
+                          for i in range(n)]}
+    pack = {"id": "tinycert", "title": "T", "kind": "cert", "hall": "h", "blurb": "b",
+            "exam": {"name": "T", "code": "T-1", "questions": 4, "minutes": 5, "pass_pct": 80,
+                     "domains": [{"id": "1", "title": "One", "weight": 100}, {"id": "x", "title": "Background", "weight": 0}]},
+            "units": [unit("u1", "1", 4), unit("bg", "x", 2)]}
+    assert packs.validate_pack(pack) == []
+    pack["units"][1]["domain"] = "1"                                      # the same two items in a tested domain
+    assert any("needs at least 4 items" in e for e in packs.validate_pack(pack))
+    pack["units"][1].update(domain="x", items=pack["units"][1]["items"][:1])
+    assert any("needs at least 2 items" in e for e in packs.validate_pack(pack))
+
+
 # ---------------------------------------------------------------- fsrs
 def test_fsrs_first_intervals_and_growth():
     days = [round((fsrs.review(fsrs.new_card(), g, 0)["due"]) / DAY) for g in (1, 2, 3, 4)]
