@@ -123,6 +123,10 @@ units:
         type: concept
         term: "LC connector"
         def: "A small-form-factor fiber connector with a 1.25 mm ferrule and a push-in clip like a miniature RJ45 latch; normally used as a duplex pair in pluggable optics."
+      - id: np-1c-sc
+        type: concept
+        term: "SC connector"
+        def: "A square fiber connector with a 2.5 mm ferrule that snaps in and out with a push-pull latch and no twist; common on older patch panels and on provider fiber terminations."
       - id: np-1c-mpo
         type: concept
         term: "MPO connector"
@@ -279,10 +283,10 @@ units:
         why: "RJ11 is the small telephone-line connector. RJ45 looks alike but is wider, with eight positions and all eight wires used for Ethernet."
       - id: np-1c-q14
         type: mcq
-        q: "A research station is 200 km from the nearest cable or mobile tower and needs an internet link. Which medium can serve it, at the price of high latency?"
+        q: "A research station is 200 km from the nearest cable or mobile tower and needs an internet link within weeks. Which medium can serve it?"
         choices: ["Cellular", "802.11 wireless", "Multimode fiber", "Satellite"]
         answer: 3
-        why: "Satellite reaches almost anywhere with a view of the sky, but the long radio path adds delay. Cellular needs a tower within range, which the scenario rules out."
+        why: "Satellite reaches almost anywhere with a clear view of the sky. A geostationary service adds about half a second of round-trip delay; a low Earth orbit service adds far less. Cellular needs a tower within range, which the scenario rules out."
       - id: np-1c-q15
         type: mcq
         q: "Twelve branch offices each have one tunnel to headquarters and none to each other; branch-to-branch traffic passes through headquarters. Which topology is this?"
@@ -311,6 +315,18 @@ units:
         choices: ["Branching", "Configuration drift", "Dynamic inventory", "Conflict identification"]
         answer: 1
         why: "Drift is a device moving away from its defined, intended configuration through unmanaged change. Conflict identification is a source-control feature that flags two edits to the same lines of a file, not a device differing from its template."
+      - id: np-1c-q19
+        type: mcq
+        q: "A provider hands off a fiber circuit on a wall panel whose connectors are square, with a 2.5 mm ferrule and a push-pull latch that needs no twist. The firewall's SFP port takes a half-size connector with a 1.25 mm ferrule and a latching clip. Which patch cord joins them?"
+        choices: ["SC to LC", "ST to LC", "LC to LC", "SC to MPO"]
+        answer: 0
+        why: "Square, push-pull and a 2.5 mm ferrule is SC; the half-size 1.25 mm connector with a clip is LC, the usual connector on SFP optics. ST has the same 2.5 mm ferrule as SC, but it is round and locks with a bayonet twist."
+      - id: np-1c-q20
+        type: mcq
+        q: "A school must cache frequently visited web pages, block categories of sites and log which student account requested each page, for all browsing that leaves its LAN. Which appliance provides all three?"
+        choices: ["A forward proxy server", "A load balancer", "A content delivery network", "A network-attached storage appliance"]
+        answer: 0
+        why: "A forward proxy makes web requests on behalf of internal clients, so it can cache replies, filter by category and log each user's requests. A CDN also caches web content, but on edge servers run for the content's owner, close to its visitors; it does not filter or log a school's own outbound browsing."
 
   # ─────────────────────── 1d · Exam-hard practice: architecture ───────────────────────
   - id: np-1d
@@ -569,7 +585,7 @@ units:
         q: "A pop-up kiosk will trade for three weeks in a car park with strong 4G/5G coverage. No wired service can be installed in time and there is no company building within sight. Which WAN medium is BEST for its card terminal?"
         choices: ["Satellite", "Cellular", "An 802.11 point-to-point bridge", "Coaxial cable broadband"]
         answer: 1
-        why: "Cellular needs only a SIM and coverage, and has far lower latency and cost than satellite. An 802.11 bridge needs a second, wired site in line of sight to bridge to, which the stem rules out."
+        why: "Cellular needs only a SIM and the coverage the site already has, so it is the cheapest and quickest option for three weeks. Satellite would also work, but it needs a dish with a clear view of the sky and costs more, and a geostationary service adds about half a second of delay. An 802.11 bridge needs a second, wired site in line of sight to bridge to, which the stem rules out."
       - id: np-1d-q28
         type: mcq
         q: "A copper run of 90 m between two switches must carry 10 Gbps. Which Ethernet standard and cable category should be specified?"
@@ -580,6 +596,52 @@ units:
           - "10GBASE-T over Cat 6A"
         answer: 3
         why: "10GBASE-T is 10 Gbps over twisted pair, and Cat 6A supports it for the full 100 m. Cat 6 carries 10GBASE-T only to about 55 m, so it fails at 90 m; 10GBASE-SR is a multimode fiber standard."
+      - id: np-1d-q29
+        type: mcq
+        q: "A video publisher serves every viewer from one origin cluster in Frankfurt. On release nights the origin is overwhelmed, and viewers in Asia and South America wait several seconds for playback to start even on quiet days. Which change BEST fixes both problems without building new data centres?"
+        choices:
+          - "Serve the videos through a content delivery network"
+          - "Add more servers behind a load balancer in Frankfurt"
+          - "Upgrade the Frankfurt internet circuit"
+          - "Mark the video traffic for priority with QoS"
+        answer: 0
+        why: "A CDN serves cached copies from edge locations near each viewer, which takes most of the load off the origin and shortens the distance every request travels. More servers in Frankfurt would cope with release nights, but a viewer in Asia would still cross the world for every request, and QoS markings are not honoured across the public internet."
+      - id: np-1d-q30
+        type: mcq
+        q: "A regional ISP can no longer obtain new public IPv4 blocks. It already shares addresses through carrier-grade NAT, which breaks some customers' VPNs and games. Which long-term measure removes the cause of the shortage?"
+        choices:
+          - "Deploy IPv6 so that every customer receives globally unique addresses"
+          - "Add a second layer of NAT behind the carrier-grade NAT"
+          - "Renumber customers into RFC 1918 private ranges"
+          - "Assign customers addresses from the reserved Class E range"
+        answer: 0
+        why: "IPv6 was designed to end IPv4 address exhaustion: its 128-bit space gives every customer public prefixes with no translation in the path. More NAT and private ranges only stretch the same small pool and add the breakage the ISP already sees, and Class E (240.0.0.0/4) is reserved, not usable public address space."
+      - id: np-1d-q31
+        type: mcq
+        q: "Firmware on 300 access switches must be upgraded. The team wants every switch checked for free flash space and a saved configuration, upgraded, rebooted and confirmed on the new version, in batches of 20, with the run stopping if any switch in a batch fails. Which approach fits infrastructure-as-code practice?"
+        choices:
+          - "An automation playbook that runs the checks, upgrade and verification batch by batch"
+          - "Engineers upgrading each switch at its console from a written checklist"
+          - "Pushing the golden configuration to all 300 switches at once"
+          - "A separate change request approved for each of the 300 switches"
+        answer: 0
+        why: "Automating upgrades is one of the IaC tasks: a playbook repeats exactly the same pre-checks, upgrade and post-checks on every switch, works in batches and halts on a failure. A golden configuration defines settings, not an upgrade procedure, and sending anything to all 300 at once throws away the safety of batches; upgrading by hand from a checklist is how mistakes and drift creep in."
+      - id: np-1d-q32
+        type: mcq
+        q: "Five automation playbooks each contain their own copy of the steps that set NTP, syslog and SNMP on a switch. A fix to those steps was made in only two of them, and the other three keep pushing the old settings. What BEST prevents this from happening again?"
+        choices:
+          - "Move the steps into one reusable task or template that every playbook calls"
+          - "Add a comment to each playbook listing the other four"
+          - "Run the five playbooks in a fixed order every night"
+          - "Store the five playbooks on a shared drive instead of on laptops"
+        answer: 0
+        why: "A reusable task or template is written once and called by every playbook, so a fix is made in one place and reaches every run. A shared drive keeps the files in one location, but there are still five separate copies of the same steps to keep in line."
+      - id: np-1d-q33
+        type: mcq
+        q: "An engineer leaves the company, and the only current copies of three automation playbooks turn out to be on her laptop. The team wants one shared, backed-up, authoritative copy of every playbook from which all engineers work and to which all changes are returned. Which source-control element provides this?"
+        choices: ["A central repository", "Branching", "Conflict identification", "A dynamic inventory"]
+        answer: 0
+        why: "A central repository is the shared home of the code: engineers clone from it and push their changes back, so no work lives only on one machine. Branching lets engineers work in parallel inside that repository, but it does not by itself give the team a shared copy."
 
       - id: np-1d-m01
         type: multi
@@ -957,14 +1019,20 @@ units:
         why: "224.0.0.5 is in the Class D range (224 to 239), so it is multicast: delivered only to hosts that joined the group. 255.255.255.255 is the limited broadcast address, delivered to every host on the segment."
       - id: np-1e-q28
         type: mcq
-        q: "Which is the shortest valid way to write the IPv6 address 2001:0db8:0000:0000:0000:ff00:0042:8329?"
+        q: "A router's configuration lists the IPv6 address 2001:0db8:0000:0042:0000:0000:0000:0001. Which is the shortest valid way to write it?"
         choices:
-          - "2001:db8:0:0:0:ff:42:8329"
-          - "2001:db8::ff00:42:8329"
-          - "2001:db8::ff00::42:8329"
-          - "2001:0db8::ff00:0042:8329"
+          - "2001:db8::42:0:0:0:1"
+          - "2001:db8:0:42::1"
+          - "2001:db8::42::1"
+          - "2001:db8:0:42:0::1"
         answer: 1
-        why: "Drop leading zeros in each group (0db8 becomes db8, 0042 becomes 42) and replace the one run of all-zero groups with '::'. Trailing zeros are never dropped, so ff00 cannot become ff, and '::' may appear only once in an address."
+        why: "Drop the leading zeros, then use '::' once, on the longest run of all-zero groups: here the three groups after 42, giving 2001:db8:0:42::1. Spending '::' on the single zero group after db8 gives a valid but longer address, and using it twice is invalid, because nobody could tell how many groups each '::' stands for."
+      - id: np-1e-q29
+        type: mcq
+        q: "A SIP trunk provider will accept call signalling from the company's phone system only if it is encrypted with TLS. The firewall already permits the phone system to reach the provider on TCP and UDP 5060. Which additional port must be permitted?"
+        choices: ["TCP 5061", "TCP 443", "UDP 5004", "TCP 3389"]
+        answer: 0
+        why: "SIP uses 5060 for unencrypted signalling and TCP 5061 for SIP over TLS. 443 is also a TLS port, but it belongs to HTTPS, and the provider wants SIP itself protected; UDP 5004 is commonly used for the RTP media stream, not for signalling."
 
       - id: np-1e-m01
         type: multi

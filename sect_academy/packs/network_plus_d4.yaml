@@ -22,6 +22,7 @@ units:
       ## Attacks and defences
       | Attack | Defence |
       | DNS poisoning | DNSSEC validation |
+      | DNS spoofing | DoH or DoT to the resolver, DNSSEC validation |
       | Rogue access point | 802.1X, NAC |
       | Phishing | Training, MFA |
       | Tailgating | Access control vestibule |
@@ -118,6 +119,10 @@ units:
         type: concept
         term: "DNS poisoning"
         def: "Inserting a false record into a resolver's cache so that a legitimate name resolves to an address the attacker controls."
+      - id: np-4c-dns-spoofing
+        type: concept
+        term: "DNS spoofing"
+        def: "Sending a forged name-resolution reply straight to a client so that it arrives before the genuine server's answer and the client accepts a false address, without any server's cache being changed."
       - id: np-4c-rogue-ap
         type: concept
         term: "Rogue access point"
@@ -145,7 +150,7 @@ units:
       - id: np-4c-content-filtering
         type: concept
         term: "URL / content filtering"
-        def: "Blocking web requests according to the address, category or reputation of the site being asked for, typically at a proxy or next-generation firewall."
+        def: "Blocking web traffic by the address, category or reputation of the site being asked for, or by what the traffic itself carries, such as file types or keywords; typically done at a proxy or next-generation firewall."
       - id: np-4c-zone
         type: concept
         term: "Security zone"
@@ -822,6 +827,22 @@ units:
           - "DDoS; enable dynamic ARP inspection on the server VLAN"
         answer: 0
         why: "A flood from one source is a denial of service, not a distributed one, and one source can be dropped with a single ACL entry. Port security limits MAC addresses on a switch port and cannot see where routed TCP traffic came from."
+      - id: np-4e-q24
+        type: mcq
+        q: "On an open café Wi-Fi network, an attacker captures each DNS query sent by a victim's laptop and fires back a forged reply that arrives before the genuine resolver's answer. The resolver's own cache is never altered, and other customers who use the same resolver are unaffected. Which attack is this?"
+        choices: ["DNS poisoning", "DNS spoofing", "ARP poisoning", "An evil twin"]
+        answer: 1
+        why: "Forging answers to a client's own queries, racing the real server, is DNS spoofing. DNS poisoning plants the false record in the resolver's cache, so every customer of that resolver would be misled; here the resolver is untouched and only the watched laptop is fooled."
+      - id: np-4e-q25
+        type: mcq
+        q: "Staff may use any of three approved file-sharing sites, but executable files, and archives that contain them, must never be downloaded, whichever site they come from. Which control enforces this?"
+        choices:
+          - "URL filtering by site category"
+          - "An ACL denying the file-sharing sites' IP addresses"
+          - "DNS filtering that blocks the sites' names"
+          - "Content filtering that inspects the files inside web traffic"
+        answer: 3
+        why: "Content filtering looks inside the traffic, at file types and data, so it can stop an executable from any site (for HTTPS, the proxy or firewall must decrypt the traffic to see it). URL, address and DNS filtering decide by where a request is going, and these sites are allowed."
 
       - id: np-4e-m01
         type: multi

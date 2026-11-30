@@ -567,14 +567,14 @@ units:
         why: "The sticky entry still names the old desktop's MAC, so the laptop is a violation. The old address has to be removed and the err-disabled port brought back up by hand. Changing the violation mode does not re-enable a port that is already shut down."
       - id: np-2d-q24
         type: mcq
-        q: "On a Layer 3 switch, 'interface vlan 10' (10.0.10.1/24) is up/up but 'interface vlan 20' (10.0.20.1/24) is down/down. VLAN 20 exists in the VLAN database, but no access port is assigned to it and no trunk carries it. Why is the VLAN 20 interface down?"
+        q: "On a Layer 3 switch, 'interface vlan 10' (10.0.10.1/24) is up/up, but 'interface vlan 20' (10.0.20.1/24), which is not shut down, shows up with line protocol down. VLAN 20 exists in the VLAN database, but no access port is assigned to it and no trunk carries it. Why is the VLAN 20 interface's line protocol down?"
         choices:
           - "IP routing has not been enabled on the switch"
           - "No port in VLAN 20 is up, so its SVI has nothing to attach to"
           - "The native VLAN does not match on the trunk"
           - "The SVI needs an 802.1Q tag like a router subinterface"
         answer: 1
-        why: "An SVI comes up only when its VLAN exists and at least one port in that VLAN is forwarding. If routing were disabled, the VLAN 10 interface would still be up/up, so that cannot explain a down interface."
+        why: "An SVI's line protocol comes up only when its VLAN exists and at least one port in that VLAN is up and forwarding; until then the interface shows up/down. IP routing is a switch-wide setting that does not bring an SVI's line protocol down, and the VLAN 10 interface on the same switch is up/up, so it cannot explain VLAN 20."
 
       - id: np-2d-m01
         type: multi
@@ -684,7 +684,7 @@ units:
 
       **Wireless checklist**
 
-      - **Band and standard.** 802.11ac is 5 GHz only. 6 GHz needs Wi-Fi 6E and WPA3.
+      - **Band and standard.** 802.11ac is 5 GHz only. 6 GHz needs Wi-Fi 6E (or Wi-Fi 7) and WPA3.
       - **Channels.** 2.4 GHz has three clean 20 MHz channels: 1, 6, 11. Wider channels mean fewer of them. Much of 5 GHz is subject to radar rules (DFS, 802.11h).
       - **Identity.** One ESSID, many BSSIDs. Personal = shared key; Enterprise = 802.1X and RADIUS.
       - **Antennas.** Omnidirectional for a room; directional for an aisle or a link.

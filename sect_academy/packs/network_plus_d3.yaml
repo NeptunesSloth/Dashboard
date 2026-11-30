@@ -945,6 +945,66 @@ units:
           - "A cold site"
         answer: 0
         why: "In active-passive one unit forwards while the other stands by and takes over automatically, which satisfies the licence. Active-active has both units passing traffic at once, which the licence forbids."
+      - id: np-3e-q25
+        type: mcq
+        q: "An emergency change made at night on a core switch was never recorded, and it came to light only weeks later when a failover misbehaved. Management wants an alert within minutes whenever a device's running configuration differs from its last approved version. Which monitoring solution provides this?"
+        choices:
+          - "Availability monitoring"
+          - "Configuration monitoring"
+          - "Performance monitoring"
+          - "Traffic analysis"
+        answer: 1
+        why: "Configuration monitoring collects each device's configuration on a schedule or on change, compares it with the approved version and alerts on any difference. Availability monitoring only reports whether the switch is up, which it was the whole time."
+      - id: np-3e-q26
+        type: mcq
+        q: "A contractor has just finished work in a wiring closet. The engineer wants to sweep that floor's subnets right now for any device that was not there yesterday; the nightly sweep is not due for nine hours. Which monitoring function is she using?"
+        choices:
+          - "Scheduled network discovery"
+          - "Availability monitoring"
+          - "Ad hoc network discovery"
+          - "Port mirroring"
+        answer: 2
+        why: "A discovery run started on demand, outside the timetable, is ad hoc discovery; the nightly sweep is scheduled discovery. Availability monitoring checks only devices it already knows about, so it cannot find a new one."
+      - id: np-3e-q27
+        type: mcq
+        q: "Every WAN router shows green on the monitoring dashboard because each one answers a ping every 60 seconds. Users at one branch still say applications crawl every afternoon. What should be added to find the cause?"
+        choices:
+          - "Ping checks every 10 seconds instead of every 60"
+          - "Scheduled network discovery of the branch subnets"
+          - "A second syslog collector for the branch router"
+          - "Performance monitoring of the branch link's utilisation, latency and loss over time"
+        answer: 3
+        why: "Availability monitoring answers only 'is it up?', and it is; performance monitoring measures how well the link works and shows the afternoon pattern. Pinging more often would still prove only that the router is reachable."
+      - id: np-3e-q28
+        type: mcq
+        q: "A baseline shows that a file server normally sends about 2 GB a day to the internet, spread across office hours. Which setting would MOST quickly reveal a compromise in which the server sends 40 GB overnight at a steady, moderate rate?"
+        choices:
+          - "An alert when outbound volume departs sharply from the baseline for that time of day"
+          - "A fixed alert when the internet link passes 95% utilisation"
+          - "An SNMP trap when the server's switch port goes down"
+          - "A weekly report of the top ten talkers"
+        answer: 0
+        why: "Anomaly alerting compares current readings with the baseline and notifies on a departure from normal, even when no fixed limit is crossed. A steady overnight transfer may never reach 95% of the link, and a weekly report arrives days too late."
+      - id: np-3e-q29
+        type: mcq
+        q: "Before re-addressing the network, an engineer needs a drawing that shows every subnet, the IP address on each router interface and which routing protocol runs between the routers. Which diagram should she use?"
+        choices:
+          - "Layer 1 diagram"
+          - "Layer 2 diagram"
+          - "Layer 3 diagram"
+          - "Rack diagram"
+        answer: 2
+        why: "Subnets, interface addresses and routing relationships are network-layer facts, which is what a Layer 3 diagram shows. A Layer 2 diagram shows VLANs, trunks and spanning tree, and a Layer 1 diagram shows cables, media and ports."
+      - id: np-3e-q30
+        type: mcq
+        q: "During a vendor audit, the company must show how many threat-prevention licences each of its firewalls uses and which firewalls are still under warranty. Which record should answer both questions?"
+        choices:
+          - "The service-level agreement"
+          - "The IPAM database"
+          - "The logical network diagram"
+          - "The asset inventory"
+        answer: 3
+        why: "An asset inventory lists hardware and software with their licences and warranty or support status. An SLA is a provider's commitment to service levels, and IPAM tracks address space; neither records what the company owns."
 
       - id: np-3e-m01
         type: multi
