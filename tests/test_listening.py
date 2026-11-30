@@ -89,8 +89,9 @@ def _play(s, ex, wrong=0, now=T0, reveal_after=None):
 # the packs: validator, coverage, the content checker
 # ---------------------------------------------------------------------------
 # the languages whose conversations go on to B1 (units 10-13), with the B1 course units those follow
-B1_PACKS = {"french": ("03", "06", "09", "12"), "spanish": ("03", "06", "09", "12"), "mandarin": ("04", "12", "19", "23")}
-B1_CODES = {"french": "fr", "spanish": "es", "mandarin": "zh"}
+B1_PACKS = {"french": ("03", "06", "09", "12"), "spanish": ("03", "06", "09", "12"), "mandarin": ("04", "12", "19", "23"),
+            "korean": ("06", "12", "18", "24")}
+B1_CODES = {"french": "fr", "spanish": "es", "mandarin": "zh", "korean": "ko"}
 C1_PACKS = ("french",)                    # ... and on to B2 and C1 (units 14-16 and 17-19)
 
 
