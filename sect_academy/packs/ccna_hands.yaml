@@ -129,7 +129,7 @@ units:
         q: "On R1, first turn on IPv6 routing. Then give G0/0 the global address 2001:db8:acad:1::1/64 and the link-local address fe80::1, in either order. Then give G0/1 an address in 2001:db8:acad:2::/64 whose interface ID R1 builds from G0/1's MAC address (in the exhibit). Both interfaces are already up; write each address in its shortest form."
         exhibit:
           - "R1# show interfaces GigabitEthernet0/1 | include Hardware"
-          - "  Hardware is ISR4331-3x1GE, address is 0000.5e00.5301 (bia 0000.5e00.5301)"
+          - "  Hardware is CN Gigabit Ethernet, address is 0000.5e00.5301 (bia 0000.5e00.5301)"
         prompt: "R1(config)#"
         steps:
           - ["ipv6 unicast-routing"]
@@ -248,21 +248,21 @@ units:
       - id: cn-h-12
         type: cli
         domain: "2"
-        q: "SW1 supports 802.1Q only. With one interface range command over the run G0/1 - 2, bundle the two ports into port channel 1 with LACP; SW2's ports are set to LACP passive. Then make Port-channel 1 a trunk whose native VLAN is 99 (SW2 already matches)."
+        q: "SW1 supports 802.1Q only. With one interface range command for G0/1 and G0/2, bundle the two ports into port channel 1 with LACP, letting the channel-group mode choose the protocol; SW2's ports are set to LACP passive. Then make Port-channel 1 a trunk whose native VLAN is 99 (SW2 already matches)."
         prompt: "SW1(config)#"
         steps:
-          - ["interface range GigabitEthernet0/1 - 2"]
+          - ["interface range GigabitEthernet0/1 - 2", "interface range GigabitEthernet0/1, GigabitEthernet0/2"]
           - ["channel-group 1 mode active"]
           - ["interface Port-channel1"]
           - ["switchport mode trunk"]
           - ["switchport trunk native vlan 99"]
         any_order: [[3, 4]]
-        why: "channel-group 1 mode active creates Port-channel1 and makes SW1 send LACP; passive only answers, so with SW2 passive SW1 must be active (passive at both ends never bundles, and mode on would not run LACP at all). Settings made on the port channel apply to every member port, so the trunk is configured once, on Port-channel1. The native VLAN carries untagged frames and must match at both ends: a mismatch leaks frames between VLAN 99 and the other side's native VLAN, and CDP reports it."
+        why: "interface range takes a run (G0/1 - 2) or a list (G0/1, G0/2). channel-group 1 mode active creates Port-channel1 and makes SW1 send LACP (the mode alone picks LACP, so channel-protocol lacp is not needed); passive only answers, so with SW2 passive SW1 must be active (passive at both ends never bundles, and mode on would not run LACP at all). Settings made on the port channel apply to every member port, so the trunk is configured once, on Port-channel1. The native VLAN carries untagged frames and must match at both ends: a mismatch leaks frames between VLAN 99 and the other side's native VLAN, and CDP reports it."
 
       - id: cn-h-13
         type: cli
         domain: "2"
-        q: "On SW1, run Rapid PVST+ and make SW1 the root bridge of VLAN 10 by setting its priority to 4096 (these two in either order). Then set up Gi0/5, where an IP phone with a PC behind it connects: a static access port with the PC in VLAN 10 and the phone in voice VLAN 110, an edge port that forwards at once, and shut down if a BPDU ever arrives (set on the port itself, not as a global default). The port settings in any order."
+        q: "SW1 is the core switch of a small office, and the reception desk plugs straight into it. On SW1, run Rapid PVST+ and make SW1 the root bridge of VLAN 10 by setting its priority to 4096 (these two in either order). Then set up Gi0/5, where an IP phone with a PC behind it connects: a static access port with the PC in VLAN 10 and the phone in voice VLAN 110, an edge port that forwards at once, and shut down if a BPDU ever arrives (both set on the port itself, not as global defaults). The port settings in any order."
         prompt: "SW1(config)#"
         steps:
           - ["spanning-tree mode rapid-pvst"]
@@ -271,10 +271,10 @@ units:
           - ["switchport mode access"]
           - ["switchport access vlan 10"]
           - ["switchport voice vlan 110"]
-          - ["spanning-tree portfast"]
+          - ["spanning-tree portfast", "spanning-tree portfast edge"]
           - ["spanning-tree bpduguard enable"]
         any_order: [[0, 1], [3, 4, 5, 6, 7]]
-        why: "Rapid PVST+ runs one RSTP tree per VLAN. The lowest bridge ID wins the root election; the priority is set in steps of 4096, and the switch adds the VLAN number to it (show spanning-tree reports 4106 for VLAN 10). On the phone port the PC's frames stay untagged in the access VLAN 10, while the phone learns VLAN 110 by CDP and tags its voice frames. PortFast lets the port forward at once instead of waiting through the listening and learning states; BPDU guard err-disables the port if a switch is plugged in, so it cannot change the tree."
+        why: "Rapid PVST+ runs one RSTP tree per VLAN. The lowest bridge ID wins the root election; the priority is set in steps of 4096, and the switch adds the VLAN number to it (show spanning-tree reports 4106 for VLAN 10). On the phone port the PC's frames stay untagged in the access VLAN 10, while the phone learns VLAN 110 by CDP and tags its voice frames. PortFast makes the port an edge port that forwards at once instead of waiting through the discarding and learning states; some releases (Catalyst 2960 switches from IOS 15.2(4)E, for one) write it as spanning-tree portfast edge and take either form. BPDU guard err-disables the port if a switch is plugged in, so it cannot change the tree."
 
       - id: cn-h-14
         type: cli
@@ -297,7 +297,7 @@ units:
       - id: cn-h-15
         type: cli
         domain: "2"
-        q: "R1's G0/0 connects to SW1's 802.1Q trunk, whose native VLAN is 99. First bring up G0/0, which has no address of its own. Then route VLAN 10 on subinterface G0/0.10 as 192.168.10.1/24, then VLAN 20 on G0/0.20 as 192.168.20.1/24, then the untagged native VLAN 99 on G0/0.99 as 192.168.99.1/24. On each subinterface the encapsulation comes first (IOS refuses an address before it)."
+        q: "R1's G0/0 connects to SW1's 802.1Q trunk, whose native VLAN is 99. First bring up G0/0, which has no address of its own. Then route VLAN 10 on subinterface G0/0.10 as 192.168.10.1/24, then VLAN 20 on G0/0.20 as 192.168.20.1/24, then the untagged native VLAN 99 on G0/0.99 as 192.168.99.1/24. On each subinterface the encapsulation comes first (IOS refuses an address before it), and nothing else is needed there."
         prompt: "R1(config)#"
         steps:
           - ["interface GigabitEthernet0/0"]
@@ -358,11 +358,12 @@ units:
           - "SW1# show etherchannel summary"
           - "Flags:  D - down        P - bundled in port-channel"
           - "        I - stand-alone s - suspended"
-          - "        S - Layer2      U - in use"
+          - "        R - Layer3      S - Layer2"
+          - "        U - in use"
           - "Group  Port-channel  Protocol    Ports"
           - "------+-------------+-----------+-----------------------------------------------"
           - "1      Po1(SU)         LACP      Gi1/0/1(P)  Gi1/0/2(P)  Gi1/0/3(s)  Gi1/0/4(D)"
-          - "2      Po2(SD)         LACP      Gi1/0/5(I)  Gi1/0/6(I)"
+          - "2      Po2(RD)         LACP      Gi1/0/5(I)  Gi1/0/6(I)"
           - ""
           - "SW1# show interfaces trunk"
           - "Port        Mode             Encapsulation  Status        Native vlan"
@@ -376,14 +377,14 @@ units:
           - "10   USERS                            active    Gi1/0/7, Gi1/0/12"
         cols: [Port, What the output shows]
         rows:
-          - ["Gi1/0/1", {ans: "Bundled and forwarding in its port channel", from: ["Bundled and forwarding in its port channel", "Suspended: its settings do not match the bundle's", "Stand-alone: no LACP partner answers", "Physically down", "Access port in VLAN 1", "Access port in VLAN 10", "Trunk", "Err-disabled"]}]
-          - ["Gi1/0/3", {ans: "Suspended: its settings do not match the bundle's", from: ["Bundled and forwarding in its port channel", "Suspended: its settings do not match the bundle's", "Stand-alone: no LACP partner answers", "Physically down", "Access port in VLAN 1", "Access port in VLAN 10", "Trunk", "Err-disabled"]}]
-          - ["Gi1/0/4", {ans: "Physically down", from: ["Bundled and forwarding in its port channel", "Suspended: its settings do not match the bundle's", "Stand-alone: no LACP partner answers", "Physically down", "Access port in VLAN 1", "Access port in VLAN 10", "Trunk", "Err-disabled"]}]
-          - ["Gi1/0/5", {ans: "Stand-alone: no LACP partner answers", from: ["Bundled and forwarding in its port channel", "Suspended: its settings do not match the bundle's", "Stand-alone: no LACP partner answers", "Physically down", "Access port in VLAN 1", "Access port in VLAN 10", "Trunk", "Err-disabled"]}]
-          - ["Gi1/0/7", {ans: "Access port in VLAN 10", from: ["Bundled and forwarding in its port channel", "Suspended: its settings do not match the bundle's", "Stand-alone: no LACP partner answers", "Physically down", "Access port in VLAN 1", "Access port in VLAN 10", "Trunk", "Err-disabled"]}]
-          - ["Gi1/0/8", {ans: "Trunk", from: ["Bundled and forwarding in its port channel", "Suspended: its settings do not match the bundle's", "Stand-alone: no LACP partner answers", "Physically down", "Access port in VLAN 1", "Access port in VLAN 10", "Trunk", "Err-disabled"]}]
-          - ["Gi1/0/9", {ans: "Access port in VLAN 1", from: ["Bundled and forwarding in its port channel", "Suspended: its settings do not match the bundle's", "Stand-alone: no LACP partner answers", "Physically down", "Access port in VLAN 1", "Access port in VLAN 10", "Trunk", "Err-disabled"]}]
-        why: "In show etherchannel summary, Po1(SU) is a Layer 2 bundle in use; P marks the members bundled in it (Gi1/0/1, Gi1/0/2), s a member suspended because its speed, duplex or VLAN settings differ from the bundle's (Gi1/0/3), and D a member whose link is down (Gi1/0/4). Po2(SD) is down because its members are stand-alone (I): no LACP frames come back, so the far end is not running LACP, or both ends are passive. show interfaces trunk lists the ports that are trunking, Po1 and Gi1/0/8. show vlan brief lists access ports by VLAN: Gi1/0/7 in VLAN 10 and Gi1/0/9 in the default VLAN 1. Nothing here shows a port err-disabled."
+          - ["Gi1/0/1", {ans: "Bundled and forwarding in its port channel", from: ["Bundled and forwarding in its port channel", "Suspended: kept out of the bundle", "Stand-alone: no LACP partner answers", "Physically down", "Access port in VLAN 1", "Access port in VLAN 10", "Trunk", "Err-disabled"]}]
+          - ["Gi1/0/3", {ans: "Suspended: kept out of the bundle", from: ["Bundled and forwarding in its port channel", "Suspended: kept out of the bundle", "Stand-alone: no LACP partner answers", "Physically down", "Access port in VLAN 1", "Access port in VLAN 10", "Trunk", "Err-disabled"]}]
+          - ["Gi1/0/4", {ans: "Physically down", from: ["Bundled and forwarding in its port channel", "Suspended: kept out of the bundle", "Stand-alone: no LACP partner answers", "Physically down", "Access port in VLAN 1", "Access port in VLAN 10", "Trunk", "Err-disabled"]}]
+          - ["Gi1/0/5", {ans: "Stand-alone: no LACP partner answers", from: ["Bundled and forwarding in its port channel", "Suspended: kept out of the bundle", "Stand-alone: no LACP partner answers", "Physically down", "Access port in VLAN 1", "Access port in VLAN 10", "Trunk", "Err-disabled"]}]
+          - ["Gi1/0/7", {ans: "Access port in VLAN 10", from: ["Bundled and forwarding in its port channel", "Suspended: kept out of the bundle", "Stand-alone: no LACP partner answers", "Physically down", "Access port in VLAN 1", "Access port in VLAN 10", "Trunk", "Err-disabled"]}]
+          - ["Gi1/0/8", {ans: "Trunk", from: ["Bundled and forwarding in its port channel", "Suspended: kept out of the bundle", "Stand-alone: no LACP partner answers", "Physically down", "Access port in VLAN 1", "Access port in VLAN 10", "Trunk", "Err-disabled"]}]
+          - ["Gi1/0/9", {ans: "Access port in VLAN 1", from: ["Bundled and forwarding in its port channel", "Suspended: kept out of the bundle", "Stand-alone: no LACP partner answers", "Physically down", "Access port in VLAN 1", "Access port in VLAN 10", "Trunk", "Err-disabled"]}]
+        why: "In show etherchannel summary, Po1(SU) is a Layer 2 bundle in use; P marks the members bundled in it (Gi1/0/1, Gi1/0/2), s a member the switch has suspended, kept out of the bundle (Gi1/0/3; most often its speed, duplex or VLAN settings differ from the bundle's, and the log says which), and D a member whose link is down (Gi1/0/4). Po2(RD) is a Layer 3 bundle, so its ports are in neither the VLAN list nor the trunk list; it is down because its members are stand-alone (I): no LACP frames come back, so the far end is not running LACP, or both ends are passive. show interfaces trunk lists the ports that are trunking, Po1 and Gi1/0/8. show vlan brief lists access ports by VLAN: Gi1/0/7 in VLAN 10 and Gi1/0/9 in the default VLAN 1. Nothing here shows a port err-disabled."
 
       # ---------------------------------------------------------------- 3 · IP Routing
       - id: cn-h-18
@@ -445,7 +446,7 @@ units:
       - id: cn-h-21
         type: cli
         domain: "4"
-        q: "Prepare this new router for SSH. First, in either order, name it R1 and set the domain name example.com. Then generate a 2048-bit RSA key. Then, in either order, allow SSH version 2 only and add the local user netops with the secret Ops2Secure. Then on vty lines 0 to 4, check logins against the local users and accept SSH only (these two in either order)."
+        q: "Prepare this new router for SSH. First, in either order, name it R1 and set the domain name example.com. Then, in any order: generate a 2048-bit RSA key with one command, allow SSH version 2 only, and add the local user netops with the secret Ops2Secure. Then on vty lines 0 to 4, check logins against the local users and accept SSH only (these two in either order)."
         prompt: "Router(config)#"
         steps:
           - ["hostname R1"]
@@ -456,8 +457,8 @@ units:
           - ["line vty 0 4"]
           - ["login local"]
           - ["transport input ssh"]
-        any_order: [[0, 1], [3, 4], [6, 7]]
-        why: "The RSA key is named after the hostname and the domain name, so IOS refuses to generate it while the router is still called Router or has no domain; 2048 bits is a sound size (SSH version 2 needs at least 768). ip ssh version 2 is accepted only once a key exists, and it turns version 1 off. username with secret stores the password as a hash, and secrets keep their case. login local makes the vty lines ask for a local username and password, and transport input ssh refuses Telnet."
+        any_order: [[0, 1], [2, 3, 4], [6, 7]]
+        why: "The RSA key is named after the hostname and the domain name, so IOS refuses to generate it while the router is still called Router or has no domain; 2048 bits is a sound size (SSH version 2 needs at least 768). Generating the key turns the SSH server on; ip ssh version 2 turns version 1 off, and it may be typed before or after the key. username with secret stores the password as a hash, and secrets keep their case. login local makes the vty lines ask for a local username and password, and transport input ssh refuses Telnet."
 
       - id: cn-h-22
         type: cli
@@ -551,11 +552,11 @@ units:
         q: "SW1's log is in the exhibit. For each message, give its severity, and say whether a syslog server receives it when SW1 is set with logging trap warnings."
         exhibit:
           - "SW1# show logging | begin Log Buffer"
-          - "000231: Nov 30 09:14:07.311: %SPANTREE-2-BLOCK_BPDUGUARD: Received BPDU on port Gi1/0/5 with BPDU Guard enabled. Disabling port."
+          - "000231: Nov 30 09:14:07.311: %SPANTREE-2-BLOCK_BPDUGUARD: Received BPDU on port GigabitEthernet1/0/5 with BPDU Guard enabled. Disabling port."
           - "000232: Nov 30 09:14:07.315: %PM-4-ERR_DISABLE: bpduguard error detected on Gi1/0/5, putting Gi1/0/5 in err-disable state"
           - "000233: Nov 30 09:14:08.318: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/5, changed state to down"
           - "000234: Nov 30 09:14:09.311: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/5, changed state to down"
-          - "000235: Nov 30 09:17:45.902: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.10.30.7] [localport: 22] [Reason: Login Authentication Failed]"
+          - "000235: Nov 30 09:17:45.902: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.10.30.7] [localport: 22] [Reason: Login Authentication Failed] at 09:17:45 UTC Mon Nov 30 2026"
           - "000236: Nov 30 09:18:12.004: %SYS-5-CONFIG_I: Configured from console by netops on vty0 (10.10.99.5)"
           - "000237: Nov 30 09:18:40.551: %SYS-6-LOGGINGHOST_STARTSTOP: Logging to host 10.10.99.20 port 514 started - CLI initiated"
         cols: [Message, Severity, Sent with logging trap warnings]
