@@ -16,7 +16,9 @@ units:
 
       **Diamond Model.** Besides the four core features, each event carries **meta-features**: timestamp, phase, result, direction, methodology and resources. The line joining adversary and victim is the **social-political axis** (why this target); the line joining capability and infrastructure is the **technology axis**. **Pivoting** means using one known feature to find another.
 
-      **ATT&CK** has three levels: **tactic** (why), **technique** (how) and **procedure** (exactly how one group did it). The fourteen Enterprise tactics run from Reconnaissance and Resource Development to Exfiltration and Impact.
+      **ATT&CK** has three levels: **tactic** (why), **technique** (how) and **procedure** (exactly how one group did it). The fifteen Enterprise tactics run from Reconnaissance and Resource Development to Exfiltration and Impact. Version 19 (April 2026) split the old **Defense Evasion** into **Stealth** (blending in: masquerading, timestomping, signed-binary proxy execution) and **Defense Impairment** (blinding the defenders: clearing logs, disabling security tools); questions written before then still say Defense Evasion.
+
+      **NIST SP 800-61 Rev. 3** (April 2025) drops its old four-phase life cycle for the CSF 2.0 Functions: Govern, Identify and Protect prepare; Detect, Respond and Recover are the response; lessons feed Identify's Improvement category. The exam's seven phases are CompTIA's own list.
 
       **Roles.** An **incident commander** decides and assigns; a **scribe** records; others do the technical work and the communicating.
 
@@ -40,6 +42,12 @@ units:
          def: "The specific method an adversary uses to reach a goal, identified in the matrix by a T-number; the 'how' of an action."}
       - {id: cy-3x-procedure, type: concept, term: "Procedure (ATT&CK)",
          def: "The exact way one particular group or malware family has carried out a catalogued method in a real intrusion, down to the tools and commands used."}
+      - {id: cy-3x-stealth, type: concept, term: "Stealth (ATT&CK)",
+         def: "The Enterprise tactic, carved out of the old Defense Evasion tactic in 2026, for making malicious activity look like normal behaviour, for example masquerading as a system file, timestomping or running code through a signed system binary."}
+      - {id: cy-3x-defense-impairment, type: concept, term: "Defense Impairment (ATT&CK)",
+         def: "The Enterprise tactic, carved out of the old Defense Evasion tactic in 2026, for disabling or degrading security tools and logging so that defenders lose visibility, for example clearing event logs or turning off antivirus."}
+      - {id: cy-3x-sp800-61r3, type: concept, term: "NIST SP 800-61 Revision 3",
+         def: "The April 2025 US government incident response guide that replaced its earlier four-phase life cycle with the six CSF 2.0 Functions, treating incident response as part of cybersecurity risk management."}
       - {id: cy-3x-meta-features, type: concept, term: "Meta-features (Diamond Model)",
          def: "The supplementary attributes recorded for an intrusion event alongside its four core features: timestamp, phase, result, direction, methodology and resources."}
       - {id: cy-3x-pivoting, type: concept, term: "Analytic pivoting",
@@ -105,20 +113,30 @@ units:
          answer: 1,
          why: "Moving from one system to another inside the network is Lateral Movement. Privilege Escalation is gaining higher rights; here the intruder already holds administrator rights and is using them to reach new hosts."}
       - {id: cy-3x-q09, type: mcq,
-         q: "Minutes after a phishing compromise, EDR records these commands on the victim's workstation: whoami /groups, net group 'Domain Admins' /domain, nltest /dclist:corp. Which ATT&CK tactic do they serve?",
+         q: "Minutes after a phishing compromise, EDR records these commands on the victim's workstation: whoami /groups, net group \"Domain Admins\" /domain, nltest /dclist:corp. Which ATT&CK tactic do they serve?",
          choices: ["Reconnaissance", "Collection", "Discovery", "Credential Access"],
          answer: 2,
          why: "Learning about accounts, groups and domain controllers from inside the environment is Discovery. In ATT&CK, Reconnaissance is information gathering before the attacker has access, and no secrets are being stolen, so it is not Credential Access."}
       - {id: cy-3x-q10, type: mcq,
-         q: "Just before logging off a compromised server, an intruder runs: wevtutil cl Security. Which ATT&CK tactic does this serve?",
-         choices: ["Defense Evasion", "Impact", "Persistence", "Exfiltration"],
+         q: "Just before logging off a compromised server, an intruder runs: wevtutil cl Security. In ATT&CK v19 and later, which tactic does this serve?",
+         choices: ["Defense Impairment", "Impact", "Persistence", "Stealth"],
          answer: 0,
-         why: "Clearing the Security event log removes traces of the intrusion, which ATT&CK lists as Indicator Removal under Defense Evasion. Impact is about harming the victim's data or availability, not hiding."}
+         why: "Clearing the Security event log takes away the defenders' record, which ATT&CK v19 and later list as Clear Windows Event Logs under Defense Impairment (until v19 it was Indicator Removal under Defense Evasion). Stealth is the near miss: it covers blending in, not destroying the defenders' visibility. Impact harms the victim's data or availability."}
       - {id: cy-3x-q11, type: mcq,
          q: "Weeks before a campaign, an adversary registers several look-alike domains, rents virtual servers and buys a code-signing certificate. Which ATT&CK tactic covers this activity?",
          choices: ["Reconnaissance", "Initial Access", "Command and Control", "Resource Development"],
          answer: 3,
          why: "Acquiring infrastructure and capabilities to support an operation is Resource Development. Reconnaissance is gathering information about the target, and the servers have not yet been used for control."}
+      - {id: cy-3x-q23, type: mcq,
+         q: "EDR on a compromised workstation records: Set-MpPreference -DisableRealtimeMonitoring $true, then Add-MpPreference -ExclusionPath C:\\ProgramData\\svc. In ATT&CK v19 and later, which tactic do these commands serve?",
+         choices: ["Defense Impairment", "Stealth", "Persistence", "Privilege Escalation"],
+         answer: 0,
+         why: "Turning off real-time protection and excluding a folder degrade the defender's own tool, which ATT&CK v19 and later place under Defense Impairment (Disable or Modify Tools). Stealth is the near miss: it covers blending in, such as masquerading, rather than switching defences off. Before v19 both sat under one tactic, Defense Evasion."}
+      - {id: cy-3x-q24, type: mcq,
+         q: "An intruder copies a tool to C:\\ProgramData\\Microsoft\\svchost.exe and sets its creation and modification times to match those of C:\\Windows\\System32\\kernel32.dll. The tool still runs, and no security control has been changed. In ATT&CK v19 and later, which tactic do these two steps serve?",
+         choices: ["Stealth", "Defense Impairment", "Persistence", "Discovery"],
+         answer: 0,
+         why: "A system-process name in the wrong folder (masquerading) and copied timestamps (timestomping) make the file blend in with legitimate ones, which is Stealth. Defense Impairment would mean disabling or degrading the security tools or logs themselves, and nothing here makes the tool start again after a reboot."}
       - {id: cy-3x-q12, type: mcq,
          q: "During a major incident three engineers each propose a different containment action and begin to argue. Under the role definitions in the response plan, who makes the decision and assigns the tasks?",
          choices: ["The technical lead", "The incident commander", "The scribe", "The communications lead"],
@@ -141,7 +159,7 @@ units:
          why: "The rule links events from separate sources by account and time: correlation. Enrichment would add context to a single event, such as the country name looked up from the address."}
       - {id: cy-3x-q16, type: mcq,
          q: "A critical alert for a domain controller fired at 01:00 on Saturday and sat unread on a dashboard until Monday morning. Which change BEST addresses the failure?",
-         choices: ["Add more log sources to the SIEM", "Page the on-call analyst for critical alerts and require acknowledgement", "Extend log retention to one year", "Raise the rule's severity threshold"],
+         choices: ["Add the domain controller's other logs to the SIEM", "Page the on-call analyst and require acknowledgement", "Extend log retention on the SIEM to one year", "Raise the rule's severity so it sorts to the top"],
          answer: 1,
          why: "Detection worked; the notification never reached a person. Routing critical alerts to an on-call contact with an acknowledgement timer closes that gap, while more sources or longer retention change nothing about who is told."}
       - {id: cy-3x-q17, type: mcq,
@@ -154,6 +172,11 @@ units:
          choices: ["Analysis", "Containment", "Detection", "Preparation"],
          answer: 2,
          why: "Detection is the point at which a tool or a person first signals that something may be wrong. Analysis starts when someone examines the signal to confirm it and work out its scope."}
+      - {id: cy-3x-q25, type: mcq,
+         q: "A team's playbooks still follow the four-phase life cycle of NIST SP 800-61 Revision 2. Revision 3 (April 2025) replaced it with the CSF 2.0 Functions. In Revision 3's model, which Functions make up the incident response itself?",
+         choices: ["Detect, Respond and Recover", "Govern, Identify and Protect", "Identify, Protect and Detect", "Respond, Recover and Govern"],
+         answer: 0,
+         why: "Revision 3 shows Govern, Identify and Protect as the preparation layer, broader risk management that supports the response, and Detect, Respond and Recover as the response itself; lessons learned feed the Improvement category of Identify. The CySA+ objectives keep their own seven phases, from preparation to post-incident."}
       - {id: cy-3x-q19, type: mcq,
          q: "A responder reaches a running, compromised workstation and can collect each of the following. Which should be captured FIRST?",
          choices: ["A full image of the internal disk", "The host's logs held in the SIEM", "Last month's backup of the user profile", "Running processes and network connections"],
@@ -161,7 +184,7 @@ units:
          why: "Process and connection state lives in memory and changes from second to second, so it is the most volatile. The disk, the SIEM copy and the backup will all still be there an hour later."}
       - {id: cy-3x-q20, type: mcq,
          q: "A compromised application server has been patched and the intruder's account removed. It is still in the quarantine VLAN and its owner asks for it to be reconnected. What must happen before it is released from isolation?",
-         choices: ["The lessons-learned meeting is held", "A rescan and indicator sweep confirm the fix worked", "The after-action report is signed off", "Customers are told about the outage"],
+         choices: ["The lessons-learned meeting is held with the team", "A rescan and indicator sweep confirm the fix worked", "The after-action report is written and signed off", "Customers are told about the outage and its cause"],
          answer: 1,
          why: "Remediation has to be verified before the system is trusted on the network again; an unverified fix risks reconnecting a host that is still compromised. Reports and reviews come after recovery."}
       - {id: cy-3x-q21, type: mcq,
@@ -176,9 +199,9 @@ units:
          why: "Responding hands-on to a staged attack is a simulation. A tabletop exercise only talks through what people would do and never touches the tools."}
       - {id: cy-3x-m01, type: multi,
          q: "Which THREE of these are ATT&CK tactics, rather than Kill Chain stages or Diamond Model features? (Choose THREE.)",
-         choices: ["Lateral Movement", "Weaponization", "Defense Evasion", "Infrastructure", "Collection", "Delivery"],
+         choices: ["Lateral Movement", "Weaponization", "Defense Impairment", "Infrastructure", "Collection", "Delivery"],
          answers: [0, 2, 4],
-         why: "Lateral Movement, Defense Evasion and Collection are columns of the ATT&CK matrix. Weaponization and Delivery are Kill Chain stages, and infrastructure is one of the four Diamond features."}
+         why: "Lateral Movement, Defense Impairment and Collection are columns of the ATT&CK Enterprise matrix. Weaponization and Delivery are Kill Chain stages, and infrastructure is one of the four Diamond features."}
       - {id: cy-3x-m02, type: multi,
          q: "Which TWO of these are meta-features of a Diamond Model event? (Choose TWO.)",
          choices: ["Timestamp", "Capability", "Result", "Victim", "Infrastructure"],
@@ -226,7 +249,7 @@ units:
       | Malware, exploit, tool | Diamond: capability |
       | Domain, address, server, sender account | Diamond: infrastructure |
 
-      For ATT&CK, ask what the action is *for*: hiding is Defense Evasion, gathering before sending is Collection, sending out is Exfiltration.
+      For ATT&CK, ask what the action is *for*: blending in is Stealth, blinding the defenders is Defense Impairment (before v19 both were Defense Evasion), gathering before sending is Collection, sending out is Exfiltration.
     items:
       - {id: cy-3y-q01, type: mcq,
          q: "EDR has isolated one workstation that was beaconing to a control domain. While reviewing DNS logs, an analyst finds six more hosts that resolved the same domain this week. The team lead wants to begin reimaging the isolated workstation now. What should the team do NEXT?",
@@ -235,7 +258,7 @@ units:
          why: "New evidence has reopened analysis: the incident is larger than the one contained host. Eradicating one machine while six others remain connected leaves the intruder in place and warns them that they have been seen."}
       - {id: cy-3y-q02, type: mcq, best: true,
          q: "A team has found three backdoors planted by a group that is known to install fresh ones on other hosts as soon as it sees one removed. The group is collecting data slowly and has done nothing destructive. How many more backdoors exist is unknown. Which approach is BEST?",
-         choices: ["Block each backdoor's control address at the firewall as it is found", "Finish scoping quietly, then contain and eradicate everything in one coordinated action", "Reimage the three known hosts tonight and continue hunting", "Disconnect the company from the internet until the hunt is complete"],
+         choices: ["Block each backdoor's control address at the firewall as it is found", "Finish scoping quietly, then remove every foothold at once", "Reimage the three known hosts tonight and continue hunting", "Disconnect the company from the internet until the hunt is complete"],
          answer: 1,
          why: "Against an adversary that reacts to partial clean-up, eradication only works if every foothold is removed together, and the slow, non-destructive activity gives the team time to finish scoping.",
          whys: ["Stops those three channels but shows the group it has been found while unknown backdoors remain.", "Best: nothing alerts the group until every known foothold can be removed at the same time.", "Removes three of an unknown number and triggers exactly the re-infection the group is known for.", "Would contain everything, but the business cost is out of proportion to slow, non-destructive activity."]}
@@ -262,16 +285,16 @@ units:
          why: "The servers, netblock and registration email are all infrastructure. The malware differs, so capability is not shared; the victims are different organizations in different sectors; and the adversary is only inferred from the shared infrastructure, not observed."}
       - {id: cy-3y-q07, type: mcq,
          q: "An analyst has one infected host and the malicious DLL recovered from it. The goal is to find other victims inside the company. Which step is the BEST next pivot?",
-         choices: ["Block the DLL's hash on every endpoint", "Compare the code style with known groups to name the adversary", "Extract the control-server addresses from the DLL and search network logs for them", "Search endpoint telemetry for the first victim's host name"],
+         choices: ["Block the DLL's hash on every endpoint", "Compare the code style with known groups to name the adversary", "Search network logs for the DLL's control-server addresses", "Search endpoint telemetry for the first victim's host name"],
          answer: 2,
          why: "Pivoting from capability to infrastructure and then to victims finds every host that contacted the same servers, even if the DLL was repacked with a new hash. Blocking a hash is protection, not discovery, and attribution does not locate victims."}
       - {id: cy-3y-q08, type: mcq,
-         q: "An intruder already has a command prompt on a workstation. Instead of running a malicious DLL directly, the intruder loads it through rundll32.exe, a signed Windows binary, so that the application allowlisting policy lets it run. Which ATT&CK tactic does the choice of rundll32.exe serve?",
-         choices: ["Persistence", "Privilege Escalation", "Lateral Movement", "Defense Evasion"],
+         q: "An intruder already has a command prompt on a workstation. Instead of running a malicious DLL directly, the intruder loads it through rundll32.exe, a signed Windows binary, so that the application allowlisting policy lets it run. In ATT&CK v19 and later, which tactic does the choice of rundll32.exe serve?",
+         choices: ["Persistence", "Privilege Escalation", "Lateral Movement", "Stealth"],
          answer: 3,
-         why: "Proxying execution through a trusted, signed binary exists to get past a security control, which ATT&CK lists as System Binary Proxy Execution under Defense Evasion. Nothing here survives a reboot, raises rights or reaches another host."}
+         why: "Proxying execution through a trusted, signed binary makes the activity look legitimate so that it slips past the control, which ATT&CK v19 and later list as System Binary Proxy Execution under Stealth (before v19, Defense Evasion). Nothing here survives a reboot, raises rights or reaches another host."}
       - {id: cy-3y-q09, type: mcq,
-         q: "EDR on a compromised server records: 7z a -pS3cret C:/ProgramData/a.7z //fs01/finance/*. Firewall logs show no outbound transfer from the server yet. Which ATT&CK tactic does this command serve?",
+         q: "EDR on a compromised server records: 7z a -pS3cret C:\\ProgramData\\a.7z \\\\fs01\\finance\\*. Firewall logs show no outbound transfer from the server yet. Which ATT&CK tactic does this command serve?",
          choices: ["Exfiltration", "Collection", "Impact", "Discovery"],
          answer: 1,
          why: "Gathering and archiving data ready to be stolen is Collection (Archive Collected Data). Exfiltration is the transfer out of the network, which the firewall shows has not happened yet."}
@@ -297,13 +320,13 @@ units:
          why: "A legal hold overrides normal retention for every relevant record, whatever system holds it. A hash proves integrity of something you still have; it does not replace data that has been deleted."}
       - {id: cy-3y-q14, type: mcq, best: true,
          q: "A database server behind the web shop is sending small batches of customer records to one external address every hour. The shop must keep taking orders, and investigators need the server's memory and disk intact. Which containment action is BEST?",
-         choices: ["Restrict the server's traffic to the web application tier only", "Power the server off", "Rebuild the server from the standard image", "Leave it unchanged and add a packet capture"],
+         choices: ["Allow the server to talk only to the web tier", "Power the server off at once", "Rebuild the server now from the standard image", "Leave it running unchanged and add a packet capture"],
          answer: 0,
          why: "Segmenting the server cuts the route the data is leaving by while orders keep flowing and the evidence stays untouched; it is the only choice that meets all three constraints.",
          whys: ["Best: stops the theft, keeps the shop trading and preserves memory and disk.", "Stops the theft but halts orders and discards memory.", "Stops the theft but halts orders and destroys both memory and disk evidence.", "Keeps the shop running and the evidence intact, but customer records keep leaving."]}
       - {id: cy-3y-q15, type: mcq,
          q: "Ransomware was detected on 20 May. The timeline shows the intruder's first access was on 11 May. After eradication, the team restores the file server from the backup taken on 17 May. What is the problem with this recovery?",
-         choices: ["The backup may hold the intruder's backdoor, because it was taken after the first access", "The backup is too old to be useful", "Restoring any backup always destroys the chain of custody", "The backup should have been restored before eradication"],
+         choices: ["It was taken after the first access, so it may hold the backdoor", "The backup is too old, so recent orders will be lost", "Restoring any backup always destroys the chain of custody", "The backup should have been restored before eradication"],
          answer: 0,
          why: "A backup is only known to be clean if it predates the earliest compromise, which was 11 May, not the detection date. Restoring the 17 May copy can bring the intruder's foothold back with the data."}
       - {id: cy-3y-q16, type: mcq,
@@ -318,7 +341,7 @@ units:
          why: "Forged tickets are signed with the krbtgt key, and the domain accepts both the current and the previous key, so the password must be changed twice. Resetting user passwords does not touch the key that signs tickets."}
       - {id: cy-3y-q18, type: mcq,
          q: "A compromised cloud virtual machine belongs to an auto-scaling group that terminates and replaces any instance failing its health check. What should the responder do FIRST to preserve evidence?",
-         choices: ["Terminate the instance so that a clean one replaces it", "Take it out of the scaling group, snapshot its disk and move it to a quarantine security group", "Log in to the instance and run investigation commands", "Change the health check so that it always fails"],
+         choices: ["Terminate the instance so that a clean one replaces it", "Detach it from the scaling group, snapshot it and quarantine it", "Log in to the instance and run investigation commands", "Change the health check so that it always fails"],
          answer: 1,
          why: "If the instance is terminated its disk and memory are gone, so it must first be protected from the scaling group, captured and isolated. Logging in to investigate changes the evidence before a copy exists."}
       - {id: cy-3y-q19, type: mcq,
@@ -333,7 +356,7 @@ units:
          why: "15:02 at UTC+2 is 13:02 UTC, three minutes before the 13:05 transfer. Comparing the raw values without converting makes the transfer look earlier by 1 hour 57 minutes."}
       - {id: cy-3y-q21, type: mcq,
          q: "While examining an employee's laptop for malware, an analyst opens a folder containing images that appear to be child abuse material. What should the analyst do NEXT?",
-         choices: ["Stop the examination, secure the laptop and escalate to management and legal counsel", "Copy the images to the case folder as evidence", "Delete the images and continue the malware analysis", "Send screenshots to the employee's manager"],
+         choices: ["Stop, secure the laptop and escalate to legal counsel", "Copy the images to the case folder as evidence", "Delete the images and continue the malware analysis", "Send screenshots to the employee's manager and HR"],
          answer: 0,
          why: "This is now a possible crime beyond the analyst's authority: the device is secured and the matter escalated so that counsel can involve law enforcement. Copying, viewing further or deleting the material could itself be unlawful and damages the evidence."}
       - {id: cy-3y-q22, type: mcq,
@@ -353,7 +376,7 @@ units:
          why: "Eradication means removing the intruder's presence and closing the weakness that let them in. The team removed the artifact but left the upload flaw, so the same route worked again."}
       - {id: cy-3y-q25, type: mcq,
          q: "A responder has limited time with a compromised host. Which of these sources is LEAST urgent to collect?",
-         choices: ["The host's logs already archived on the SIEM", "The contents of RAM", "The pagefile", "An image of the system disk"],
+         choices: ["The host's logs already archived on the SIEM", "The contents of RAM, including running processes", "The pagefile on the system drive", "A full image of the system disk"],
          answer: 0,
          why: "Logs already stored on a separate system are the least volatile item listed and will still be there tomorrow. RAM is lost at power-off, the pagefile is overwritten in use, and the disk keeps changing while the host runs."}
       - {id: cy-3y-q26, type: mcq, best: true,
@@ -370,7 +393,7 @@ units:
          whys: ["Meets the deadline but destroys the disk evidence the insurer and counsel require.", "Preserves evidence, but analysis can take weeks and the objective would be missed.", "Loses the evidence on every server restored first.", "Best: evidence is preserved first and restoration still meets the objective."]}
       - {id: cy-3y-q28, type: mcq, best: true,
          q: "A commodity worm is found on an operator workstation (HMI) that controls a running chemical process. Losing the workstation abruptly would force an unsafe manual shutdown. The IT playbook says to isolate infected hosts from the EDR console at once. Which action is BEST?",
-         choices: ["Isolate the workstation from the EDR console immediately", "Power the workstation off", "Block the worm at the IT/OT boundary firewall and plan the clean-up with plant operations", "Leave everything unchanged until the next annual shutdown"],
+         choices: ["Isolate the workstation from the EDR console immediately", "Power the workstation off and clean it offline", "Block the worm at the IT/OT firewall; plan the clean-up with operations", "Leave everything unchanged until the next annual shutdown"],
          answer: 2,
          why: "In operational technology, safety and availability come first: containing at the network boundary stops the spread without taking away the operators' view of the process.",
          whys: ["Right for an office PC, but here it removes control of a live process and creates a safety risk.", "Contains the worm at the cost of the same unsafe shutdown.", "Best: stops the spread now and removes the worm at a time operations agree is safe.", "Avoids disruption but lets the worm spread for months."]}
@@ -398,7 +421,7 @@ units:
          q: "Which THREE of these observations show an intruder establishing persistence? (Choose THREE.)",
          choices: ["A new service that starts the payload at boot", "A dump of the LSASS process memory", "A new value under a registry Run key", "A port scan of the server subnet", "A scheduled task that runs the payload at every logon", "The Security event log being cleared"],
          answers: [0, 2, 4],
-         why: "A boot-time service, a Run key and a logon task all make the payload start again after a restart. Dumping LSASS is Credential Access, scanning is Discovery and clearing logs is Defense Evasion."}
+         why: "A boot-time service, a Run key and a logon task all make the payload start again after a restart. Dumping LSASS is Credential Access, scanning is Discovery and clearing logs is Defense Impairment (Defense Evasion before ATT&CK v19)."}
       - {id: cy-3y-m06, type: multi,
          q: "Which TWO entries must a chain-of-custody form contain for each transfer of an evidence item? (Choose TWO.)",
          choices: ["The date and time of the transfer", "The suspected root cause of the incident", "The names and signatures of the person releasing and the person receiving", "The CVSS score of the exploited flaw", "The analyst's opinion of the suspect's guilt"],
@@ -491,7 +514,7 @@ units:
          q: "A review finds that a payment server keeps its audit logs for 30 days, while PCI DSS, which the company must meet, requires at least one year of audit log history. No software flaw is involved. How should this be reported?",
          choices: ["As a false positive, because no CVE applies", "As an accepted risk, because logs are not a vulnerability", "As a compliance finding citing the requirement it fails", "As an incident, because evidence may be lost"],
          answer: 2,
-         why: "A system failing a requirement of a standard the company must meet is a compliance finding, and citing the requirement (PCI DSS v4.0 requirement 10.5.1: at least 12 months of audit log history, the latest three months immediately available) tells the owner and the auditor exactly what has to change. The gap is real, so it is not a false positive, and nobody with authority has accepted it."}
+         why: "A system failing a requirement of a standard the company must meet is a compliance finding, and citing the requirement (PCI DSS v4.0.1 requirement 10.5.1: at least 12 months of audit log history, the latest three months immediately available) tells the owner and the auditor exactly what has to change. The gap is real, so it is not a false positive, and nobody with authority has accepted it."}
       - {id: cy-4x-q06, type: mcq,
          q: "Last month the SOC closed 1,200 alerts. Investigation confirmed 180 of them as genuine malicious activity; the rest were benign. What was the true-positive rate?",
          choices: ["15%", "85%", "18%", "1.5%"],
@@ -542,6 +565,11 @@ units:
          choices: ["A service-level agreement", "A service-level objective", "A key performance indicator", "A memorandum of understanding"],
          answer: 0,
          why: "A documented commitment between two parties, with a consequence when it is missed, is an SLA. An SLO is a measurable target, often one figure inside an SLA, that carries no consequence by itself; a KPI is an internal performance measure; and an MOU is usually not binding."}
+      - {id: cy-4x-q16, type: mcq,
+         q: "A company listed on a US stock exchange confirms a ransomware intrusion on Monday. After assessing its effects, leadership determines on Wednesday that the incident is material. Under the SEC's cybersecurity disclosure rule, by when must the Form 8-K (Item 1.05) be filed at the latest, assuming no public holidays?",
+         choices: ["The following Tuesday", "Friday of the same week", "Saturday of the same week", "Thursday of the same week"],
+         answer: 0,
+         why: "Item 1.05 is due within four business days of determining that the incident is material, not of discovering it: Thursday, Friday, Monday, Tuesday. Counting four business days from Monday's discovery gives Friday, and a 72-hour clock from Wednesday gives Saturday; each regime starts and counts its clock differently, which is why counsel reads the rule that applies."}
       - {id: cy-4x-m01, type: multi,
          q: "Which THREE items belong in the notification sent to customers whose personal data was taken? (Choose THREE.)",
          choices: ["The types of personal data involved", "The internal IP addresses of the compromised servers", "Steps customers can take to protect themselves", "The name of the employee who opened the phishing email", "A contact point for questions", "The unpatched flaw and how it was exploited"],
