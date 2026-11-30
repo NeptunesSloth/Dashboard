@@ -6,9 +6,12 @@ question's stem, a conversation's title and scene, and the item id. Never agains
 met (its choices, its key, its explanation), and never against a listening conversation's text (shown once heard).
 
 * **Blind to case and accents** in Latin script (é = e, ü = u, ß = ss, pinyin tone marks off: "nihao" finds
-  nǐ hǎo); kana keep their voicing marks (か is not が). Spaces and punctuation are ignored, so Chinese,
+  nǐ hǎo, and so does "ni3 hao3": a word of pinyin syllables with tone numbers is also looked for without them);
+  kana keep their voicing marks (か is not が). Spaces and punctuation are ignored, so Chinese,
   Japanese and Korean are found by substring and "ni hao" finds 你好 by its pinyin.
 * **Words in any order**: every word of the query must be in the card (a stem is found by any of its words).
+* **A conversation's lines** (a ``dialogue``: its unit's page shows its title and scene) are searched only once the
+  conversation has been met, so a query cannot confirm a line that is still to be learned.
 * **Index**: built once, on the first search, from the course files (and the "My words" courses): a list of
   (item id, course, a folded text). Built again only when the courses are reloaded (``packs.item_index`` is a new
   object then). 22,000 items: built in about a second, about 14 MB, a query in a few milliseconds
@@ -34,7 +37,11 @@ _NOT_WORD = re.compile(r"[\W_]+")
 # Latin letters with accents (U+00C0 to U+024F) to their bare letters, and the two ligatures French writes
 _LATIN = str.maketrans({**{chr(c): "".join(x for x in unicodedata.normalize("NFD", chr(c)) if not unicodedata.combining(x))
                            for c in range(0xC0, 0x250)}, "œ": "oe", "æ": "ae"})
+_NAME_WORD = re.compile(r"[\s'’\-/]+")   # between the words of a card's name (l'œuvre: l, œuvre)
 _SEP = "\x00"                    # between fields of the folded text, so no match runs across two of them
+# a word typed as pinyin syllables with tone numbers ("ni3", "ni3hao3", "lv4"): each syllable ends in a vowel, n, ng or
+# r before its number, so "cat5" or "rj45" is never read as pinyin
+_PINYIN_NUM = re.compile(r"(?:[bcdfghjklmnpqrstwxyz]{0,2}(?:[aeiouv]|ü|u:)+(?:ng|n|r)?[1-5])+")
 
 
 def fold(s) -> str:
@@ -59,10 +66,15 @@ def _fields(it: dict) -> list[str]:
     out += [str(a) for a in it.get("alt") or [] if isinstance(a, str)]
     if t == "cloze":
         out.append(engine.fill_cloze(it))
-    if t == "dialogue":
-        for ln in it.get("lines") or []:
-            out += [str(ln.get(k, "")) for k in ("l2", "l2_k", "rom", "l1") if ln.get(k)]
     return out
+
+
+def _lines(it: dict) -> list[str]:
+    """A conversation's lines: its unit's page does not show them, so they are searched once it has been met."""
+    if it["type"] != "dialogue":
+        return []
+    return [str(ln.get(k, "")) for ln in it.get("lines") or [] if isinstance(ln, dict)
+            for k in ("l2", "l2_k", "rom", "l1") if ln.get(k)]
 
 
 def _head(it: dict) -> list[str]:
@@ -76,15 +88,24 @@ _built: dict = {"key": None, "rows": []}
 
 
 def _index() -> list[tuple]:
-    """[(item id, pack id, folded text, folded names)], in course order. Rebuilt when the courses are reloaded."""
+    """[(item id, pack id, folded text, folded names, folded text shown once met)], in course order. Rebuilt when
+    the courses are reloaded."""
     idx = packs.item_index()
     with _lock:
         if _built["key"] is not idx:
             rows = []
             for iid, it in idx.items():
                 hay = _SEP.join(f for f in (fold(x) for x in _fields(it)) if f)
-                heads = tuple(dict.fromkeys(f for f in (fold(x) for x in _head(it)) if f))
-                rows.append((iid, it["pack"], hay, heads))
+                names = _head(it)
+                whole = tuple(dict.fromkeys(f for f in (fold(x) for x in names) if f))
+                # each word of a short name (up to three words) alone too ("la casa": casa, "Port security": port), so a
+                # word is ranked by its own name before a longer word that only starts with it ("casarse") and before a
+                # sentence it appears in
+                split = [[w for w in _NAME_WORD.split(str(x)) if w] for x in names]
+                parts = tuple(dict.fromkeys(f for ws in split if len(ws) <= 3 for f in map(fold, ws) if f and f not in whole))
+                heads = (whole, parts)
+                once = _SEP.join(f for f in (fold(x) for x in _lines(it)) if f)
+                rows.append((iid, it["pack"], hay, heads, once))
             _built["key"], _built["rows"] = idx, rows
         return _built["rows"]
 
@@ -96,24 +117,43 @@ def too_short(q: str) -> bool:
 
 
 def _rank(q: str, hay: str, heads: tuple) -> int:
-    if q in heads:
+    whole, parts = heads
+    if q in whole:
         return 0                                                  # the card's own name
-    if any(h.startswith(q) for h in heads):
-        return 1
-    return 2 if q in hay else 3                                   # the whole query in one field, else its words apart
+    if q in parts:
+        return 1                                                  # a word of its name ("casa" in "la casa")
+    if any(h.startswith(q) for h in whole) or any(h.startswith(q) for h in parts):
+        return 2
+    return 3 if q in hay else 4                                   # the whole query in one field, else its words apart
 
 
-def find(q: str, courses: list[str]) -> tuple[list[str], int]:
-    """(item ids, best first, at most LIMIT; how many matched) among the courses ``courses`` (pack ids)."""
-    words = [w for w in (fold(x) for x in str(q)[:QUERY_MAX].split()) if w]
-    whole = fold(str(q)[:QUERY_MAX])
+def _forms(word: str) -> tuple[str, ...]:
+    """A query word folded, and when it is pinyin with tone numbers ("ni3", "lv4") also without them."""
+    f = fold(word)
+    low = str(word).casefold()
+    if f and _PINYIN_NUM.fullmatch(low):
+        bare = fold(engine._tone_marks(low))
+        if bare and bare != f:
+            return (f, bare)
+    return (f,) if f else ()
+
+
+def find(q: str, courses: list[str], met=frozenset()) -> tuple[list[str], int]:
+    """(item ids, best first, at most LIMIT; how many matched) among the courses ``courses`` (pack ids). ``met``: the
+    items met, whose conversation lines are searched too."""
+    q = str(q)[:QUERY_MAX]
+    words = [w for w in (_forms(x) for x in q.split()) if w]
+    wholes = {"".join(w[0] for w in words), "".join(w[-1] for w in words)}      # as typed, and with tone numbers off
     if not words:
         return [], 0
     order = {c: i for i, c in enumerate(courses)}
     hits = []
-    for n, (iid, pack, hay, heads) in enumerate(_index()):
-        if pack in order and all(w in hay for w in words):
-            hits.append((_rank(whole, hay, heads), order[pack], n, iid))
+    for n, (iid, pack, hay, heads, once) in enumerate(_index()):
+        if pack not in order:
+            continue
+        text = f"{hay}{_SEP}{once}" if once and iid in met else hay
+        if all(any(f in text for f in w) for w in words):
+            hits.append((min(_rank(x, text, heads) for x in wholes), order[pack], n, iid))
     hits.sort()
     return [h[3] for h in hits[:LIMIT]], len(hits)
 
@@ -166,7 +206,8 @@ def search(q: str, now: float | None = None) -> dict:
     with state.LOCK:
         st = state.get()
         courses = engine._enrolled(st)
-    ids, total = find(q, courses)
+        met = frozenset(k for k, c in st["cards"].items() if isinstance(c, dict) and c.get("reps"))
+    ids, total = find(q, courses, met)
     index = packs.item_index()
     rows = []
     with state.LOCK:

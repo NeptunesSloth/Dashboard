@@ -60,7 +60,7 @@ def _per_course(raw) -> dict:
 
 def _is_day(k) -> bool:
     try:
-        return isinstance(k, str) and len(k) == 10 and bool(date.fromisoformat(k))
+        return isinstance(k, str) and date.fromisoformat(k).isoformat() == k        # (YYYY-MM-DD only, not 2026-W01-1)
     except ValueError:
         return False
 
@@ -78,9 +78,14 @@ def sanitize(raw) -> dict:
     return out
 
 
+def _sound(t) -> bool:
+    return isinstance(t, dict) and isinstance(t.get("days"), dict) and isinstance(t.get("all"), dict)
+
+
 def _record(st: dict) -> dict:
+    """The record to write to (made when the state has none)."""
     t = st.get("tally")
-    if not isinstance(t, dict) or not isinstance(t.get("days"), dict) or not isinstance(t.get("all"), dict):
+    if not _sound(t):
         t = st["tally"] = blank()
     return t
 
@@ -99,6 +104,27 @@ def note(st: dict, pack_id: str, day: str, right: bool) -> None:
     if len(t["days"]) > KEEP_DAYS:
         for old in sorted(t["days"])[:len(t["days"]) - KEEP_DAYS]:
             t["days"].pop(old, None)
+
+
+def unnote(st: dict, pack_id: str, day: str, right: bool) -> None:
+    """Take one review back (an answer undone): the exact reverse of ``note`` with the same arguments. A course or a
+    day left at nothing is dropped, so the record is as it was before that answer; ``since`` stays."""
+    t = st.get("tally")
+    if not _sound(t):
+        return
+    per = t["days"].get(day)
+    for box in (per, t["all"]):
+        p = box.get(pack_id) if isinstance(box, dict) else None
+        if not isinstance(p, list) or len(p) != 2 or p[0] < 1:
+            continue
+        p[0] -= 1
+        if right and p[1] > 0:
+            p[1] -= 1
+        p[1] = min(p[0], p[1])
+        if p == [0, 0]:
+            box.pop(pack_id, None)
+    if isinstance(per, dict) and not per:
+        t["days"].pop(day, None)
 
 
 # ---------------------------------------------------------------------------
@@ -200,7 +226,7 @@ def view(now: float | None = None) -> dict:
     now = now or time.time()
     with state.LOCK:
         st = state.get()
-        t = _record(st)
+        t = st.get("tally") if _sound(st.get("tally")) else blank()     # (read only: opening Progress writes nothing)
         aside = engine._aside(st)
         index = packs.item_index()
         today = date.fromisoformat(engine.day_of(st, now))
@@ -226,9 +252,11 @@ def view(now: float | None = None) -> dict:
                  "d30": d30, "all": every, **_learned_counts(st, items, aside),
                  "units": [u for u in units if u["total"]],
                  "aside": sum(1 for it in items if it["id"] in aside),
-                 # practice of the weakest cards (engine.build_practice) needs a card met; it is the session there is
+                 # practice of the weakest cards (engine.build_practice) needs a card met in what it draws on (a
+                 # language: its levels, not its add-ons); it is the session there is
                  "practice": any((st["cards"].get(it["id"]) or {}).get("reps") and it["id"] not in aside and it["type"] != "listening"
-                                 for it in items)}
+                                 for pid in engine._course_ids(st, g["id"]) for u in packs.get(pid)["units"]
+                                 for it in u["items"])}
             if g["kind"] == "cert":
                 c["domains"] = _domains(st, packs.get(g["packs"][0]), aside)
             courses.append(c)

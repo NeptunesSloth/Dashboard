@@ -168,7 +168,7 @@ def blank() -> dict:
         "listen": {"last": {}, "slow": {}, "hard": {}},   # listening.py: last draw of questions, "slower" steps, reasons
         "aside": {},                  # item_id -> {ts, note}: cards the learner has set aside (aside.py); their own data stays in "cards"
         "clock": clock.blank(),       # the instants the date is checked against (clock.py)
-        "tally": {},                  # reviews answered / right per course and day (standing.py): the pass rate on Progress
+        "tally": {"since": "", "days": {}, "all": {}},   # reviews answered / right per course and day (standing.py): the pass rate on Progress
     }
 
 

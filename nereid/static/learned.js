@@ -124,7 +124,7 @@ export async function drawStanding(el, ctx) {
   const vsTarget = (p) => { const v = pct(p[1], p[0]); return v == null ? '' : ` <span class="dim">(target ${target}%)</span>`; };
   // a course: its pass rate, its cards right in three or more sessions; Details: per unit, and a certificate's domains
   const domains = (c) => (c.domains && c.domains.length ? `<h3 class="st-h">Exam domains, weakest first</h3>
-      <p class="dim small">Every answer: in study (each card’s first answer of a session) and in tests.</p>
+      <p class="dim small">Every answer: in study (each card’s first answer of a session, a new card’s first answer too; a placement test’s mark counts as one) and in tests.</p>
       <div class="scroll-x"><table class="items st-dom"><thead><tr><th scope="col">Domain</th><th scope="col">Weight</th><th scope="col">Items met</th><th scope="col">Answered right</th><th scope="col"><span class="sr">Open</span></th></tr></thead><tbody>
       ${c.domains.map((d) => { const n = num(d.n) + num(d.test_n), r = num(d.right) + num(d.test_right);
         return `<tr><td>${esc(d.title)}</td><td class="num">${num(d.weight)}%</td><td class="num">${num(d.met)} of ${num(d.items)}</td>
@@ -146,7 +146,7 @@ export async function drawStanding(el, ctx) {
       ${ctx.rowBody(key, `<h3 class="st-h">By unit</h3>${units(c)}`)}</div>`;
   };
   el.innerHTML = `<h2 id="st-h">Reviews and time</h2>
-    <p class="dim small">A review is a card answered again after it was met; right means right the first time it was asked in that session. Your recall target is ${target}% (Settings). ${s.since ? `Reviews per course are counted from ${esc(longDay(s.since))}.` : 'Reviews per course are counted from the next one you answer.'} Under 20 answers a share is given as a count.</p>
+    <p class="dim small">A review is a card answered again after it was met; right means right the first time it was asked in that session. A card a placement test marked known counts that test as one of its sessions once it has been asked in study. Your recall target is ${target}% (Settings). ${s.since ? `Reviews per course are counted from ${esc(longDay(s.since))}.` : 'Reviews per course are counted from the next one you answer.'} Under 20 answers a share is given as a count.</p>
     <div class="st-time">
       <p><b class="num">${esc(mins(today.min, num))}</b> <span class="dim">today</span> · <b class="num">${esc(mins(week.min, num))}</b> <span class="dim">this week</span></p>
       <div class="scroll-x"><table class="items st-weeks"><caption class="dim small">Minutes in finished sessions, by week (Monday to Sunday)</caption><tbody>

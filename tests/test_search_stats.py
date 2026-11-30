@@ -344,5 +344,144 @@ def test_progress_routes_and_the_page_hooks(small):
 
 
 def test_a_share_is_a_count_under_twenty_answers():
-    src = (STATIC / "learned.js").read_text(encoding="utf-8")
-    assert "t < 20 ? `${r} of ${t}`" in src
+    """Run in Node against learned.js itself: "4 of 5" under 20 answers, a percentage with its count from 20."""
+    import shutil
+    import subprocess
+    if not shutil.which("node"):
+        pytest.skip("node is not installed")
+    script = ("const src = require('fs').readFileSync(process.argv[1], 'utf8');"
+              "import('data:text/javascript,' + encodeURIComponent(src)).then((m) => { const num = (v) => Number(v) || 0;"
+              "console.log(JSON.stringify([m.share(4, 5, num), m.share(19, 19, num), m.share(15, 20, num), m.share(1, 3000, num),"
+              " m.share(0, 0, num)])); });")
+    out = subprocess.run(["node", "-e", script, str(STATIC / "learned.js")], capture_output=True, text=True, timeout=60)
+    assert json.loads(out.stdout) == ["4 of 5", "19 of 19", "75% of 20", "0% of 3,000", ""], out.stderr
+
+
+# ---------------------------------------------------------------------------- review fixes
+def test_a_conversations_lines_are_searched_only_once_it_has_been_met(real):
+    """A dialogue's unit page shows its title and scene: a line still to be learned cannot be confirmed by a query."""
+    st = state.get()
+    st["settings"]["courses"] = ["spanish-a1", "spanish-talk"]
+    dlg = next(it for it in packs.item_index().values() if it["type"] == "dialogue" and it["pack"] == "spanish-talk")
+    line = max(dlg["lines"], key=lambda ln: len(ln["l2"]))["l2"]
+    assert dlg["id"] not in search.find(line, st["settings"]["courses"])[0]
+    assert dlg["id"] not in _ids(line)
+    st["cards"][dlg["id"]] = _card(3.0, due=T0 + DAY, reps=1)
+    assert dlg["id"] in _ids(line)
+    assert "lines" not in next(r for r in search.search(line)["items"] if r["item"] == dlg["id"])["show"]
+
+
+def test_pinyin_with_tone_numbers_finds_what_its_marks_do_and_a_word_comes_before_longer_ones(real):
+    st = state.get()
+    st["settings"]["courses"] = ["mandarin-a1", "spanish-a1", "spanish-a2", "a-plus-core1"]
+    assert _ids("ni3 hao3")[0] == _ids("nǐ hǎo")[0] == _ids("nihao")[0] == "zh1-01-nihao"
+    assert search._forms("cat5") == ("cat5",) and search._forms("rj45") == ("rj45",)     # never read as pinyin
+    assert search._forms("lv4") == ("lv4", "lu")
+    first = _ids("casa")[0]
+    assert packs.item_index()[first]["l2"] == "la casa"                                   # before casarse, before a sentence
+    assert packs.item_index()[_ids("port")[0]].get("term", "").startswith("Port")
+
+
+def test_taking_one_review_back_leaves_the_tally_as_it_was():
+    """For the undo of the last answer: ``standing.unnote`` with the arguments ``note`` was given reverses it exactly."""
+    st = {"tally": {"since": "2026-01-01", "days": {"2026-01-01": {"a": [3, 2]}}, "all": {"a": [3, 2]}}}
+    for pack, day, right in (("a", "2026-01-01", True), ("a", "2026-01-01", False), ("b", "2026-01-01", True),
+                             ("a", "2026-01-02", True), ("c", "2026-01-03", False)):
+        before = copy.deepcopy(st)
+        standing.note(st, pack, day, right)
+        assert st != before
+        standing.unnote(st, pack, day, right)
+        assert st == before, (pack, day, right)
+    fresh = {"tally": standing.blank()}
+    standing.note(fresh, "a", "2026-01-05", True)
+    standing.unnote(fresh, "a", "2026-01-05", True)
+    assert fresh["tally"] == {"since": "2026-01-05", "days": {}, "all": {}}     # (from when it counts stays)
+    standing.unnote(fresh, "a", "2026-01-05", True)                             # nothing to take back: nothing changes
+    standing.unnote({}, "a", "2026-01-05", True)
+    assert fresh["tally"] == {"since": "2026-01-05", "days": {}, "all": {}}
+
+
+def test_an_answer_held_by_the_clock_or_for_a_card_set_aside_is_not_a_review(small, monkeypatch):
+    from nereid import aside, clock
+    engine.enroll("testish-a1")
+    _play(engine.build_session("testish-a1", now=T0), T0)
+    later = max(c["due"] for c in state.get()["cards"].values()) + 60
+    s = engine.build_session("testish-a1", now=later)
+    reviews = [ex for ex in s["exercises"] if not ex.get("new") and ex["mode"] != "intro"]
+    assert len(reviews) >= 2
+    aside.put(reviews[0]["item"], "")
+    engine.answer(reviews[0]["item"], reviews[0]["mode"], _truth(reviews[0]), session=s["session"], now=later)
+    assert state.get()["tally"] == standing.blank()
+    monkeypatch.setattr(clock, "ENABLED", True)
+    state.get()["clock"]["newest"] = later + 5 * DAY                    # the date reads behind the answers on record
+    r = engine.answer(reviews[1]["item"], reviews[1]["mode"], _truth(reviews[1]), session=s["session"], now=later)
+    assert r.get("held") and state.get()["tally"] == standing.blank()
+
+
+def test_opening_progress_or_searching_changes_nothing_in_a_fresh_state(small):
+    st = state.get()
+    before = copy.deepcopy(st)
+    client.get("/api/standing")
+    client.get("/api/search", params={"q": "bonjour"})
+    assert st == before
+    assert state.blank()["tally"] == standing.blank()
+
+
+def test_a_language_offers_practice_only_when_its_levels_have_a_card_met(real):
+    engine.enroll("spanish")
+    engine.enroll("spanish-talk")
+    it = packs.get("spanish-talk")["units"][0]["items"][0]
+    state.get()["cards"][it["id"]] = _card(3.0, due=T0 + DAY, reps=1)        # a card of an add-on only
+    es = next(c for c in standing.view(now=T0)["courses"] if c["id"] == "spanish")
+    assert not es["practice"]
+    state.get()["cards"]["es-01-hola"] = _card(3.0, due=T0 + DAY, reps=1)
+    assert next(c for c in standing.view(now=T0)["courses"] if c["id"] == "spanish")["practice"]
+
+
+def test_a_tally_day_is_a_calendar_date_only():
+    raw = {"since": "2026-W01-1", "days": {"2026-W01-1": {"a": [1, 1]}, "2026-01-01": {"a": [1, 1]}}, "all": {}}
+    got = standing.sanitize(raw)
+    assert got["since"] == "" and list(got["days"]) == ["2026-01-01"]
+
+
+def test_a_word_saved_to_my_words_is_found_at_once(real):
+    """My words studied as a course: a word saved after the index was built is found by the next search."""
+    from nereid import reader
+    engine.enroll("spanish")
+    reader.save_word("es", "zarzamora", "blackberry", now=T0)
+    assert engine.enroll("my-es")["ok"]
+    assert _ids("zarzamora")[0] == "my-es-zarzamora"                 # the index is built
+    r = reader.save_word("es", "zarzamorita", "a little blackberry", ctx="Una zarzamorita en el camino.", now=T0)
+    assert r.get("ok") is not False
+    got = search.search("zarzamorita")["items"]
+    assert got and got[0]["item"].startswith("my-es-") and got[0]["show"]["l2"] == "zarzamorita"
+
+
+def test_no_question_or_conversation_on_any_course_is_found_or_shown_by_what_it_hides(real):
+    """On the courses that ship: a query made of a question's key (or a listening conversation's line) never finds that
+    item unless its shown text holds the words too, and a question not yet met sends no key, choice or explanation."""
+    import random
+    st = state.get()
+    st["settings"]["courses"] = list(packs.load_all())
+    index = packs.item_index()
+    by_type: dict[str, list] = {}
+    for it in index.values():
+        if it["type"] in search.QUESTION_TYPES or it["type"] == "listening":
+            by_type.setdefault(it["type"], []).append(it)
+    rng = random.Random(7)
+    rows = {r[0]: r for r in search._index()}
+    checked = 0
+    for t, items in sorted(by_type.items()):
+        for it in rng.sample(items, min(12, len(items))):
+            hidden = engine._public_item(it).get("correct") if t != "listening" else max(it["lines"], key=lambda ln: len(ln["l2"]))["l2"]
+            shown = search.fold(" ".join([it["id"], it.get("q", ""), it.get("term", ""), it.get("title", ""), it.get("scene", "")]))
+            words = [w for w in str(hidden).split() if search.fold(w) and search.fold(w) not in shown]
+            if not words:
+                continue
+            checked += 1
+            hay = rows[it["id"]][2]                     # what the item is matched against while it is not met
+            assert not all(any(f in hay for f in search._forms(w)) for w in words), (it["id"], words)
+            for row in search.search(it["id"])["items"]:
+                if row["item"] == it["id"]:
+                    assert not row["met"] and set(row["show"]) <= {"q", "title", "scene"}, row
+    assert checked > 60
