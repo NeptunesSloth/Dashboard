@@ -324,6 +324,7 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   folder in `dict/<lang>/` with its README + a module in `lexicon/` registered
   in `MODULES`; the reader asks the server to segment each page
   (`POST /api/dict/segment`) so CJK can segment by dictionary.
+  Starter shelf (`shelf/`, README): A2 to C1 per language, easiest first, each with evidence and a shown `level`.
 - **Dictionary licence**: `dict/es/`, `dict/fr/` and `dict/ko/` are CC BY-SA 4.0
   (English Wiktionary via kaikki.org). Keep the credit lines (`CREDIT` in each
   module) shown with results, and keep each `dict/<lang>/README.md`. Rebuild
