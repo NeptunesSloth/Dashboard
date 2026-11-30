@@ -1,10 +1,10 @@
 # Nereid
 
-A self-hosted app for studying every day: languages (French and Spanish A1 to
-C1; Korean, Mandarin and Japanese A1 to C1; conversations, listening, picture lessons, a
-reader with offline dictionaries) and IT certificates (Security+, Network+,
-ISC2 CC, A+, CySA+, CCNA), in short daily sessions scheduled by spaced
-repetition.
+A self-hosted app for studying every day: languages (French, Spanish, Korean, Mandarin and Japanese,
+each A1 to C1, with conversations, listening, picture lessons and an opt-in swearing & slang course; drills
+of verb forms and numbers; a writing pad for characters; a reader with offline dictionaries) and IT
+certificates (Security+, Network+, ISC2 CC, A+, CySA+, CCNA), in short daily sessions scheduled by spaced
+repetition, with a few games (Play) on what you have already learned.
 
 The name, Nereid (one of Neptune's moons), is written in one place (`APP_NAME`
 in `nereid/engine.py`).
@@ -137,6 +137,7 @@ After this, nothing in Nereid needs the internet.
 | Korean Conversations | 12 units, 78 dialogues | You speak one side, A1 to C1: everyday situations, then interviews, complaints, meetings, condolences and toasts |
 | Listening (all five languages) | 19 units, 57 conversations each | Heard before they are read, A1 to C1: questions on the gist and the detail, then the transcript; needs a voice for the language on the device |
 | Picture lessons (all five languages) | 10 pictures, ~103 words each | Drag the words onto the body, skeleton, house, town… |
+| Swearing & slang (all five languages) | 5 units, 43 to 50 items each | Opt-in, off unless you choose it: the rude words and slang of real speech, to understand them |
 | CompTIA Security+ (SY0-801) | 31 units, 1,066 items | Every exam domain, plus exam-hard practice and hands-on questions |
 | CompTIA Network+ (N10-009) | 28 units, 917 items | Every exam domain, heavy on subnetting and troubleshooting, with hands-on questions |
 | ISC2 Certified in Cybersecurity | 20 units, 636 items | 1 September 2026 outline, with its AI topics |
@@ -145,26 +146,36 @@ After this, nothing in Nereid needs the internet.
 | CompTIA CySA+ (CS0-004) | 28 units, 722 items | Analyst practice built on real-looking logs and tool output, with hands-on log questions |
 | Cisco CCNA (200-301 v2.0, from 3 Feb 2027) | 44 units, 986 items | v2.0 domains; command-line labs; configuration and verification; subnetting and routing worked; topics v2.0 dropped kept as background units outside the mocks |
 
-Each language is **one long course**: its levels (A1, A2, B1, B2) follow on from
+Each language is **one long course**: its levels (A1, A2, B1, B2, C1) follow on from
 each other, so taking up French takes up all of it. Only the level you are on
 introduces new items, under one daily allowance for the language; when a level has
-introduced everything, the next one begins. Conversations and Picture lessons are
-optional add-ons of a language, switched on in the library.
+introduced everything, the next one begins. Conversations, Listening, Picture lessons
+and Swearing & slang are optional add-ons of a language, switched on in the Library
+(Swearing & slang is never switched on for you).
 
 **Studying**
 
 - A **placement test** when you start a course finds your level and skips what
   you already know (skipped items come back as reviews, so a lucky pass is caught).
   For a language there is one test: if you know every unit of A1 it carries on
-  into A2, and so on, so it can place you anywhere in the course.
+  into A2, and so on, so it can place you anywhere in the course; it stops at the
+  first two units in a row you do not know. A certificate's test samples every
+  unit (60 questions at most), but stops after three units in a row with nothing
+  right while no unit has been known. "I don't know" is always an answer.
 - A **daily session** is scheduled for you by spaced repetition (FSRS-6): what
-  is due for review first, then a ration of new items.
+  is due for review first, then a ration of new items. After a long break, while
+  more than ten sessions' worth of reviews are due, no new items are added (Home
+  says how many sessions the reviews are); "Learn 5 more today" in the Library still
+  adds them. When a course has been learned to the end, it says so, and its reviews go on.
 - **Chinese, Japanese and Korean** start with the writing system itself. You can
   answer in the script or its romanisation; pinyin takes tone marks or numbers
   (`ni3 hao3`), and a wrong tone is wrong.
 - Exercises get harder as you remember more: recognise, recall, type from
-  memory, build a sentence from word tiles, type from audio. Certification
+  memory, build a sentence from word tiles, type from audio. A typed exercise has
+  "I don't know": it counts as a wrong answer and shows the answer. Certification
   items include single-answer, choose-two and put-in-order questions.
+- **Writing pad** (Chinese, Japanese, Korean): a character you know well is sometimes
+  asked written, stroke by stroke, and checked stroke by stroke (Settings, Handwriting).
 - **Conversations**: the app speaks the other person's lines; you answer from
   an English cue, first by arranging the words and later from memory, and are
   told to say every line aloud. Several natural answers are accepted.
@@ -175,12 +186,18 @@ optional add-ons of a language, switched on in the library.
   list until you answer it right, and one tap starts a session of just those.
 - **Listening practice** (languages): hear a word or phrase you already know,
   and type it.
-- **Drills** (certifications): ten freshly generated subnetting or port
-  questions at a time, with the working shown.
+- **Drills** (Tests page): for the certifications, ten freshly generated subnetting
+  or port questions at a time, with the working shown; for a language, verb forms
+  (all but Mandarin) and numbers, times, dates, prices and counters, with the rule shown.
+- **Play**: five short games on what you have already learned (today's misses, the
+  answers you confuse, quick recall, a sentence flashed and typed, subnet and port runs).
+  A game never changes your schedule and pays nothing.
 - **Tests** are timed mock exams drawn across the official domains by their
   exam weights. They are deliberately harder than the real thing: the questions
   are scenario-based and the pass mark is 85%. Each cert course has a
-  full-length mock and a four-point "ready for the real exam" checklist.
+  full-length mock and a four-point "ready for the real exam" checklist: every
+  item met; memory at 85% or better averaged over the whole course (an item not
+  met yet counts as 0); the last three mocks at the pass mark; a full mock passed.
   You can flag questions for review before submitting, and the Tests page
   shows which exam domains have cost you the most marks lately.
 
