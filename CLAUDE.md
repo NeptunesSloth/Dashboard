@@ -344,16 +344,18 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   tense/person, given as `gram` ("ser / ir, preterite, 3rd person singular").
   `dict/<lang>/function_*.tsv` (ours) gives function words a learner's gloss
   shown first (src "core"); `dict/ko/core_ko_en.tsv` (ours) glosses the
-  course words the Korean data has no entry for, and the common modern words of the shelf's Korean stories (under 200;
-  never a word it has, each as the course teaches it; the
+  course words the Korean data has no entry for, and the common modern words of the shelf's Korean stories (under 250;
+  never a word it has, each as the course teaches it, except `S` lines: a word the data has only in another sense,
+  ours shown first: 기생, 너, 애, 밤새; the
   kaikki-built files are not edited by hand). `python scripts/lexicon_hit_rate.py es fr ko`
   measures lookup on every course sentence, and by level (99.7% / 99.9% / 99.7% when built,
-  Korean 98.9% with C1 in, C1 itself 99.7% through its endings in `lexicon/ko.py` and its words in
+  Korean 98.9% with C1 in, C1 itself 99.6% through its endings in `lexicon/ko.py` and its words in
   `core_ko_en.tsv`, the misses mostly people's names; `tests/test_lexicon_fr_ko.py` holds a floor
-  overall, for Korean C1 and for the Korean shelf: 90.8%, from 84.7%, through the endings, particles, copula forms and
+  overall, for Korean C1 and for the Korean shelf: 90.3% sure (90.7% with guesses), from 84.7%, through the endings, particles, copula forms and
   compound verbs of its 1920s-30s style, lookup-time respellings of older spellings (기쁘겠읍니까 is read as
   기쁘겠습니까 and says so, `modern`) and glosses of its common words; the rest mostly names, hanja, dialect and sound
-  words), and `tests/lexicon_common.py`
+  words; a reading a rule only guesses (a compound noun, the copula with its 이 left out, a prefix 금- / 은-) is
+  `weak` and its `gram` starts "a guess: " (`ko.GUESS`): the card says it is unsure, and the floor counts it as missed), and `tests/lexicon_common.py`
   checks the first meaning of ~200 common words per language (all five; held
   at 100% by `tests/test_lexicon_common.py`). Korean results carry `rom`,
   `lemma_rom` and `gram` (the particle or ending taken off); My words (Korean)

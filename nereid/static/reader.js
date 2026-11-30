@@ -344,7 +344,7 @@ async function showCard(word, lang, ctx = '', around = null, tapped = null) {
   const more = hiddenSenses || also ? `<details class="lk-more"><summary>More meanings ▾</summary>${hiddenSenses ? `<ol class="lk-senses" start="3">${hiddenSenses}</ol>` : ''}${also ? `<p class="small dim lk-also">It may also be</p><ul class="lk-alsos">${also}</ul>` : ''}</details>` : '';
   const target = r.found ? r.lemma : r.word;
   el.innerHTML = `${head(r.word || word, ROM.has(lang) && !r.reading ? r.rom : '')}${reading}${path}
-    ${r.found ? `<ol class="lk-senses">${shown}</ol>${r.weak ? '<p class="dim small">The dictionary only knows this spelling as a name; its everyday meaning may be missing. Add your own below.</p>' : ''}`
+    ${r.found ? `<ol class="lk-senses">${shown}</ol>${r.weak ? `<p class="dim small">${/^a guess:/.test(String(r.gram || '')) ? 'This reading is a guess: the word is not in the dictionary as written, and it may be another word. Check it against the sentence, or add your own meaning below.' : 'The dictionary only knows this spelling as a name; its everyday meaning may be missing. Add your own below.'}</p>` : ''}`
     : '<p class="lk-only">Not in the dictionary yet.</p>'}
     ${more}
     ${r.saved ? `<p class="small"><span class="tag good">Saved</span> in My words. <button class="btn quiet small" data-unsave="${esc(target)}">Remove</button></p>`
