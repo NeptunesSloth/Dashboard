@@ -75,7 +75,8 @@ you still have it.
    Python in this folder", soon after it "Nereid is running at http://127.0.0.1:8200", and Nereid opening in
    your browser. Study one session in each of your courses. Then close the black window, start it again, and
    check that your progress is still there.
-   - Windows says it protected your PC: More info, then Run anyway.
+   - Windows asks whether to run it, or says it protected your PC: Run, or More info then Run anyway. To stop
+     it asking at every start: right-click "Start Nereid", Properties, tick Unblock, OK.
    - The first line says it "falls back on a Python installed on this PC": the python folder is missing or
      damaged. Unzip the download again (right-click it, Extract All) into a new folder and start it from
      there.

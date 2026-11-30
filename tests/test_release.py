@@ -212,6 +212,28 @@ def test_a_path_too_long_for_windows_stops_the_build(bundle, tmp_path):
         build.plan(bundle.wheels, PYTHONS, python=python)
 
 
+def test_a_name_windows_cannot_make_stops_the_build(bundle, tmp_path):
+    # File Explorer stops unzipping at the first such file, so the PC would get half a folder
+    for bad in ("Nereid/nereid/shelf/es/con.txt", "Nereid/nereid/packs/aux.yaml", "Nereid/nereid/shelf/fr/NUL.tar.gz",
+                "Nereid/a:b.txt", "Nereid/what?.txt", "Nereid/dots./x.py", "Nereid/space /x.py"):
+        assert build.windows_trouble(["Nereid/nereid/app.py", bad]), bad
+    assert "the same file on Windows as Nereid/nereid/Packs/x.yaml" in build.windows_trouble(
+        ["Nereid/nereid/Packs/x.yaml", "Nereid/nereid/packs/X.yaml"])[0]
+    for good in ("Nereid/nereid/shelf/es/con-amor.txt", "Nereid/nereid/console.py", "Nereid/python/site-packages/fastapi/.agents/x.md",
+                 "Nereid/python/python314._pth", "Nereid/Start Nereid.bat", "Nereid/BEFORE YOU GO OFFLINE.txt"):
+        assert build.windows_trouble([good]) == [], good
+    python = tmp_path / "python"
+    shutil.copytree(bundle.python, python)
+    (python / build.SITE / "fastapi" / "Aux.py").write_text("", encoding="utf-8")
+    with pytest.raises(SystemExit, match="could not unzip these on Windows"):
+        build.plan(bundle.wheels, PYTHONS, python=python)
+    (python / build.SITE / "fastapi" / "Aux.py").unlink()
+    (python / build.SITE / "FastAPI").mkdir()
+    (python / build.SITE / "FastAPI" / "__init__.py").write_text("", encoding="utf-8")
+    with pytest.raises(SystemExit, match="the same file on Windows as"):
+        build.plan(bundle.wheels, PYTHONS, python=python)
+
+
 # ---------------------------------------------------------------------------
 # the Python in the zip: the download
 # ---------------------------------------------------------------------------
@@ -745,7 +767,7 @@ def test_a_built_windows_zip_carries_a_python_fit_to_start_the_app(tmp_path):
         names = z.namelist()
         assert z.testzip() is None and all(n.startswith("Nereid/") for n in names)
         assert "Nereid/python/python.exe" in names, f"{path} has no Python of its own: build it again"
-        assert max(len(n) for n in names) <= build.MAX_NAME
+        assert max(len(n) for n in names) <= build.MAX_NAME and build.windows_trouble(names) == []
         for info in z.infolist():                              # python/ alone is unpacked, into the test's own folder
             if info.filename.startswith("Nereid/python/") and not info.is_dir():
                 assert ".." not in info.filename.split("/")

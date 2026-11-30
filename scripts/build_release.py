@@ -83,7 +83,15 @@ PYTHON_URL = "https://www.python.org/ftp/python/{v}/python-{v}-embed-amd64.zip"
 PYTHON_MAX = 64 * 1024 * 1024                      # the download is about 12 MB: more than this is not it
 PYTHON_MAX_UNPACKED = 256 * 1024 * 1024
 SITE = "site-packages"                             # in python/: the packages, installed when the zip is built
-MAX_NAME = 150                                     # a path in the zip: Windows stops at 260 with the folder it is unzipped in
+# A path in the zip, "Nereid/..." included. File Explorer cannot unzip past 260 characters with the folder it is
+# unzipped into, so this leaves 109 for that folder: C:\Users\<name>\Downloads\Nereid-<date>-windows (1)\ is
+# about 70. (A .py file's __pycache__ copy is 25 longer; one Python cannot write is only a slower start.)
+MAX_NAME = 150
+# Names Windows will not make, so File Explorer stops unzipping at them: a device name before the first dot
+# (con.txt, aux.yaml), a character Windows forbids, a part ending in a dot or a space.
+WINDOWS_RESERVED = frozenset(["con", "prn", "aux", "nul", "conin$", "conout$",
+                              *(f"com{i}" for i in range(10)), *(f"lpt{i}" for i in range(10))])
+WINDOWS_FORBIDDEN = set('<>:"\\|?*') | {chr(i) for i in range(32)}
 
 
 @dataclass(frozen=True)
@@ -732,7 +740,27 @@ def plan(wheels: Path, pythons: tuple[str, ...], root: Path = ROOT, python: Path
     long = [e.name for e in entries if len(e.name) > MAX_NAME]
     if long:
         raise SystemExit(f"too long a path for Windows once unzipped (over {MAX_NAME} characters): {long[0]}")
+    bad = windows_trouble([e.name for e in entries])
+    if bad:
+        raise SystemExit("File Explorer could not unzip these on Windows, so nothing was built:\n  " + "\n  ".join(bad))
     return entries
+
+
+def windows_trouble(names: list[str]) -> list[str]:
+    """The paths in ``names`` Windows cannot make: a name it reserves or forbids, or two paths that differ only
+    in case (one file on Windows, so the second would overwrite the first)."""
+    out, seen = [], {}
+    for name in names:
+        for part in name.split("/"):
+            if (part.split(".")[0].rstrip(" ").lower() in WINDOWS_RESERVED or set(part) & WINDOWS_FORBIDDEN
+                    or part.endswith((".", " "))):
+                out.append(f"{name}: Windows does not allow the name {part!r}")
+                break
+        key = name.casefold()
+        if key in seen:
+            out.append(f"{name}: the same file on Windows as {seen[key]}")
+        seen.setdefault(key, name)
+    return out
 
 
 def write_zip(entries: list[Entry], out: Path) -> None:
