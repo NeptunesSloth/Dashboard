@@ -174,6 +174,11 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   what "Learn more today" asked for (`_asked_halves`; the one place in `build_session` is its `deep` / `fit`), and
   Home says so in one sentence (`today.backlog`) without a word about the break. Once today is done Home says when
   the next review is (`today.next_days`), and a course learned to the end says so and offers nothing that is not there.
+- **Undo the last answer** (`undo.py`, `static/undo.js`, `tests/test_undo.py`): the three session answer routes go
+  through `undo.answered`, which copies (in memory only) the parts an answer can change: the cards answered, the day,
+  the session's record, `mistakes`, `games`, `clock`; `POST /api/undo` puts them back when nothing has changed since.
+  The last answer of the newest open session only, once per item per session (the re-answer is graded and scheduled
+  normally), counted in the day as `undos` (shown only in the statistics); never tests, placement, games or listening.
 - **Don't hand-tune FSRS constants.**
 - **Escape every string** with `esc()` before `innerHTML`; `main.js` passes
   every number it prints through `num()`.

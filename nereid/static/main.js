@@ -10,6 +10,7 @@ import { HANDS, handsHtml, bindHands, ready as handsReady, markedHtml, verdictHt
 import { hasSpeech, voiceFor, speak as say, noVoiceOnce, voiceNote, onVoices, voicesKnown, spokenLangs, hush, WINDOWS_HINT, voiceChoices, chooseVoice, sample as hearVoice } from '/voices.js';
 import { listenExercise, noVoiceHtml } from '/listening.js';
 import { renderPlay, PLAY_ICON } from '/games.js';
+import { offerUndo } from '/undo.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -852,8 +853,20 @@ function runSession(s) {
     if (ex.mode === 'listening') return listening(ex);      // it says itself when the language has no voice here
     tellNoVoice(ex.lang);
     if (ex.mode === 'listen' && !canSpeak(ex.lang)) { ex.mode = 'type_l2'; ex.prompt = ex.hint; ex.ask = 'Type the translation'; }
+    keep(ex);
     exercise(ex);
   }
+
+  // Undo the answer just given (undo.js; undo.py puts the server's state back): what this page held when the exercise
+  // was shown is kept (``keep``), and after an undo it is put back and the same exercise is drawn again, unanswered.
+  let back = null;
+  const keep = (ex) => { back = { ex: structuredClone(ex), queue: structuredClone(queue), total, first: st.first, correct: st.correct, done: st.done }; };
+  const undoAt = (res) => offerUndo(view.querySelector('.aside'), res, { api, toast, session: s.session, again: () => {
+    if (!back) return;
+    queue.splice(0, queue.length, ...back.queue); total = back.total;
+    Object.assign(st, { first: back.first, correct: back.correct, done: back.done });
+    const ex = back.ex; keep(ex); keyHandler = null; cur = ex; exercise(ex);
+  } });
 
   function intro(ex) {
     const c = ex.card; const lang = ex.lang;
@@ -953,7 +966,7 @@ function runSession(s) {
       $('#s-foot').innerHTML = `<div class="verdict ${res.correct ? 'ok' : 'no'}" role="status"><div class="grow">${verdictHtml(ex, res)}${when ? `<p class="dim small">${when}</p>` : ''}</div></div>
         <button class="btn primary big" id="s-next">Continue</button>${asideHtml()}`;
       const b = $('#s-next'); b.onclick = next; b.focus();
-      setAside([{ item: ex.item }]);
+      setAside([{ item: ex.item }]); undoAt(res);
     };
   }
 
@@ -1041,7 +1054,7 @@ function runSession(s) {
         <p class="dim small">${right} of ${mine.length} of your lines were right${!ex.retry && res.next_days != null ? (num(res.next_days) <= 0 ? '. It returns later in this session.' : `. Next rehearsal in ${num(res.next_days)} day${num(res.next_days) === 1 ? '' : 's'}.`) : '.'}</p>
         <div class="foot"><button class="btn primary big" id="s-next">Continue</button>${asideHtml()}</div>`);
       const b = $('#s-next'); b.onclick = next; b.focus();
-      setAside([{ item: ex.item }]);
+      setAside([{ item: ex.item }]); undoAt(res);
     };
     step();
   }
@@ -1077,7 +1090,7 @@ function runSession(s) {
             ${!ex.retry && !s.practice && nd.length ? `<p class="dim small">${Math.min(...nd.map(num)) <= 0 ? 'Some return later in this session.' : `Next review in ${Math.min(...nd.map(num))} day${Math.min(...nd.map(num)) === 1 ? '' : 's'}.`}</p>` : ''}</div></div>
             <button class="btn primary big" id="s-next">Continue</button>${asideHtml()}`;
           const b = $('#s-next'); b.onclick = next; b.focus(); keyHandler = null;
-          setAside((res.pins || []).map((r) => ({ item: r.item, label: (r.explain && r.explain.l2) || r.expected })));
+          setAside((res.pins || []).map((r) => ({ item: r.item, label: (r.explain && r.explain.l2) || r.expected }))); undoAt(res);
         } });
     }
     return tapExercise(ex, { ...ctx,
@@ -1214,7 +1227,7 @@ function runSession(s) {
     if (TYPED.has(ex.mode) || ex.mode === 'choose_l2') speak(x.l2 || res.expected, ex.lang);
     const b = $('#s-next'); b.onclick = next; b.focus();
     keyHandler = null;
-    setAside([{ item: ex.item }]);
+    setAside([{ item: ex.item }]); undoAt(res);
   }
 
   next();
@@ -1825,7 +1838,7 @@ async function renderProgress(params) {
       <div class="stat"><b class="num">${s.accuracy == null ? '–' : `${s.accuracy}%`}</b><span>first-try accuracy</span></div>
       <div class="stat"><b class="num">${s.minutes}</b><span>minutes studied over ${s.active_days} day${s.active_days === 1 ? '' : 's'}</span></div>
     </div>
-    <section class="panel"><h2>The last 17 weeks</h2><p class="dim small">Each square is a day. Stronger means more answers. Best streak: ${num(g.best)} day${num(g.best) === 1 ? '' : 's'}.</p><div class="heat">${heat}</div></section>
+    <section class="panel"><h2>The last 17 weeks</h2><p class="dim small">Each square is a day. Stronger means more answers. Best streak: ${num(g.best)} day${num(g.best) === 1 ? '' : 's'}.${num(s.undos) > 0 ? ` Answers you took back with Undo: ${num(s.undos)}.` : ''}</p><div class="heat">${heat}</div></section>
     <section class="panel"><h2>Reviews coming due</h2><p class="dim small">How many items your memory will need you to revisit over the next two weeks.</p>
       <div class="cols">${s.forecast.map((n, i) => `<div class="${i ? '' : 'today'}" style="height:${Math.round(100 * n / max)}%" title="${i ? `In ${i} day${i > 1 ? 's' : ''}` : 'Today'}: ${n}"><span>${n || ''}</span></div>`).join('')}</div>
       <div class="row small dim between"><span>Today</span><span>In 2 weeks</span></div></section>

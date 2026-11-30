@@ -827,6 +827,17 @@ button.hx-left { cursor: pointer; }
   .foot:has(> .verdict) > .aside.open { grid-column: 1 / -1; grid-row: 1; justify-self: stretch; width: auto; margin: 0; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
   .foot:has(> .verdict):has(> .aside.open) > .verdict, .foot:has(> .verdict):has(> .aside.open) > .btn { grid-row: 2; }
 }
+/* ---------- undo the answer just given (undo.js): a second quiet line in the same corner, above "Set this card aside".
+   It is put there as the sheet is drawn, and a short verdict is given the height of the three, so nothing moves;
+   while the set-aside form is open it is not shown. ---------- */
+.aside:has(> .undo-open) { display: grid; justify-items: center; }
+.undo-open { min-height: 32px; padding: 4px 2px; border-radius: 6px; color: var(--dim); font-size: .9rem; font-weight: 600; text-underline-offset: 4px; }
+.undo-open:hover { color: var(--ink); }
+.aside.open > .undo-open { display: none; }
+@media (min-width: 700px) {
+  .foot:has(> .verdict) > .aside:has(> .undo-open) { justify-items: end; }
+  .foot:has(> .verdict):has(> .aside > .undo-open:not([hidden])) > .verdict { min-height: 136px; }
+}
 /* a unit's items (Library): each line ends with the control; its form opens as a line of the table under the item */
 table.items td.it-act { width: 1%; padding-right: 8px; text-align: right; white-space: nowrap; font-weight: 400; }      /* (room for the focus ring) */
 table.items tr.aside-tr td { border-top: 0; padding: 0 0 18px; font-weight: 400; }

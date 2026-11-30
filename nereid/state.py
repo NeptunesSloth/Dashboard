@@ -245,6 +245,8 @@ def _clean_days(raw) -> dict:
                   "half_by_course": {_str(c, "", 64): _int(n, 0, 0) for c, n in hb.items() if isinstance(c, str)},
                   "courses": [_str(c, "", 64) for c in d.get("courses", []) if isinstance(c, str)]
                   if isinstance(d.get("courses"), list) else []}
+        if _int(d.get("undos"), 0, 0):            # answers taken back (undo.py): kept only where there were any
+            out[k]["undos"] = _int(d.get("undos"), 0, 0)
     # One record a day is the one part of a save that grows for ever. Progress shows a year at most, so the
     # newest three years are kept (about a quarter of a megabyte); older days are let go at a start.
     return {k: out[k] for k in sorted(out)[-MAX_DAYS:]} if len(out) > MAX_DAYS else out
