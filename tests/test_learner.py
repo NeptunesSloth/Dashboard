@@ -481,6 +481,13 @@ def test_a_conversation_unit_waits_for_its_course_unit_or_for_start_anyway():
 def test_build_tiles_carry_their_romanisation():
     assert engine.tile_roms("你好吗？", "nǐ hǎo ma?", "zh-CN") == ["nǐ", "hǎo", "ma"]
     assert engine.tile_roms("晚安", "wǎn'ān", "zh-CN") == ["wǎn", "ān"]
+    assert engine.tile_roms("这是我第一次来北京。", "Zhè shì wǒ dì-yī cì lái Běijīng.", "zh-CN")[3:6] == ["dì", "yī", "cì"]
+    # pinyin as it is spelled: no syllable mid-word starts with a vowel (rè-nao, never rèn-ao), r ends an erhua word
+    assert engine.tile_roms("热闹", "rènao", "zh-CN") == ["rè", "nao"]
+    assert engine.tile_roms("可能", "kěnéng", "zh-CN") == ["kě", "néng"]
+    assert engine.tile_roms("难过", "nánguò", "zh-CN") == ["nán", "guò"]
+    assert engine.tile_roms("我在这儿等着。", "Wǒ zài zhèr děng zhe.", "zh-CN") == ["wǒ", "zài", "zhè", "r", "děng", "zhe"]
+    assert engine.tile_roms("西安", "Xī'ān", "zh-CN") == ["xī", "ān"]
     assert engine.tile_roms("没关系", "méi guānxi", "zh-CN") == ["méi", "guān", "xi"]
     assert engine.tile_roms("对不起", "duìbuqǐ", "zh-CN") == ["duì", "bu", "qǐ"]
     assert engine.tile_roms("これ は ほん です。", "Kore wa hon desu.", "ja-JP") == ["kore", "wa", "hon", "desu"]

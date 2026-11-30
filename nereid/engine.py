@@ -953,20 +953,34 @@ _PINYIN = re.compile(r"(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(?:iang|iong|uang|uen
 
 
 def _pinyin_cuts(word: str) -> list[list[str]]:
-    """Every way a run of pinyin letters splits into syllables ("xian" is xian or xi-an)."""
+    """Every way a run of pinyin letters splits into syllables ("xian" is xian or xi-an), as pinyin is
+    spelled: a syllable with no initial starts with a, o or e (i and u are written y, w) and only at the
+    start of the run (else an apostrophe parts it: Xī'ān), so rènao is rè-nao, never rèn-ao; ng and m
+    stand alone; r alone is the erhua ending of a run (zhèr: zhè + r, for 这儿)."""
     plain = "".join(_strip_accents(ch)[:1] or ch for ch in word).lower()
     if len(plain) != len(word):
         return []
     out: list[list[str]] = []
+    n = len(word)
+
+    def spelled(i: int, j: int) -> bool:
+        p = plain[i:j]
+        if p in ("ng", "m"):
+            return i == 0 and j == n
+        if p == "r":
+            return i > 0 and j == n
+        if p[0] in "iu":
+            return False
+        return i == 0 or p[0] not in "aoe"
 
     def walk(i: int, got: list[str]) -> None:
         if len(out) >= 24:
             return
-        if i == len(word):
+        if i == n:
             out.append(got)
             return
-        for j in range(min(len(word), i + 6), i, -1):
-            if _PINYIN.fullmatch(plain, i, j):
+        for j in range(min(n, i + 6), i, -1):
+            if _PINYIN.fullmatch(plain, i, j) and spelled(i, j):
                 walk(j, got + [word[i:j]])
 
     walk(0, [])
@@ -985,9 +999,10 @@ def tile_roms(l2: str, rom: str, lang: str) -> list[str]:
     if len(words) == len(tiles):
         return words
     if lang == "zh" and words:
-        # one syllable per character: the apostrophe (wǎn'ān) and the spaces are sure cuts, the rest is worked out
+        # one syllable per character: the apostrophe (wǎn'ān), the hyphen (dì-yī) and the spaces are sure cuts,
+        # the rest is worked out
         ways: list[list[str]] = [[]]
-        for chunk in (c for w in words for c in w.split("'") if c):
+        for chunk in (c for w in words for c in re.split(r"['-]", w) if c):
             cuts = _pinyin_cuts(chunk)
             ways = [a + b for a in ways for b in cuts][:200]
         fit = [w for w in ways if len(w) == len(tiles)]
