@@ -148,7 +148,7 @@ units:
       - {id: zh2-02-c1, type: cloze, text: "我去___长城，长城很漂亮。", answer: "过", alt: ["guo", "guò"], l1: "I've been to the Great Wall; it's beautiful.", note: "Verb + 过 = have had the experience."}
       - {id: zh2-02-c2, type: cloze, text: "我___去过上海。", answer: "没", alt: ["méi", "没有", "méiyǒu", "从来没", "cónglái méi", "从来没有", "cónglái méiyǒu"], l1: "I have never been to Shanghai.", note: "没 + verb + 过: here 过 stays."}
       - {id: zh2-02-c3, type: cloze, text: "他来过我家三___。", answer: "次", alt: ["cì", "趟", "tàng", "回", "huí"], l1: "He has been to my home three times.", note: "Number + 次 comes after the verb (and here after the place)."}
-      - {id: zh2-02-c4, type: cloze, text: "我___没看过中国电影。", answer: "从来", alt: ["cónglái", "一直", "yìzhí"], l1: "I have never seen a Chinese film.", note: "从来没 … 过 = never (ever). 一直没 … 过 is said too."}
+      - {id: zh2-02-c4, type: cloze, text: "我___没看过中国电影。", answer: "从来", alt: ["cónglái", "一直", "yìzhí", "根本", "gēnběn"], l1: "I have never seen a Chinese film.", note: "从来没 … 过 = never (ever). 一直没 … 过 is said too."}
       - {id: zh2-02-c5, type: cloze, text: "这是我___一次坐飞机。", answer: "第", alt: ["dì"], l1: "This is my first time on a plane.", note: "第 + number gives an order: first, second, third."}
       - {id: zh2-02-c6, type: cloze, text: "他是___国人，他是美国人。", answer: "外", alt: ["wài"], l1: "He's a foreigner; he's American."}
       - {id: zh2-02-c7, type: cloze, text: "我们住在机场旁边的___。", answer: "酒店", alt: ["jiǔdiàn", "宾馆", "bīnguǎn", "饭店", "fàndiàn"], l1: "We're staying at a hotel next to the airport."}
@@ -274,7 +274,7 @@ units:
       | 红 hóng red | 白 bái white | 黑 hēi black | 蓝 lán blue |
       | 绿 lǜ green | 黄 huáng yellow | | |
     items:
-      - {id: zh2-04-g-zhe, type: glyph, l2: "着", rom: "zhe", l1: "particle: a lasting state (verb + zhe)", note: "Neutral tone. In zháojí (worried) the same character is read zháo."}
+      - {id: zh2-04-g-zhe, type: glyph, l2: "着", rom: "zhe", l1: "particle: a lasting state (verb + zhe)", alt: ["zháo"], note: "Neutral tone. In zháojí (worried) the same character is read zháo."}
       - {id: zh2-04-g-chuan, type: glyph, l2: "穿", rom: "chuān", l1: "to wear (clothes, shoes); to put on", note: "The hole part 穴 on top: putting your arm through a hole."}
       - {id: zh2-04-g-se, type: glyph, l2: "色", rom: "sè", l1: "colour (second half of yánsè)"}
       - {id: zh2-04-g-hong, type: glyph, l2: "红", rom: "hóng", l1: "red", note: "The silk part 纟: dyed thread."}
@@ -350,12 +350,12 @@ units:
     items:
       - {id: zh2-05-g-bi, type: glyph, l2: "比", rom: "bǐ", l1: "compared with; than", note: "Two people side by side."}
       - {id: zh2-05-g-da, type: glyph, l2: "大", rom: "dà", l1: "big; older (in age)", note: "A person with arms stretched wide."}
-      - {id: zh2-05-g-chang, type: glyph, l2: "长", rom: "cháng", l1: "long", note: "Read zhǎng it means 'to grow'."}
+      - {id: zh2-05-g-chang, type: glyph, l2: "长", rom: "cháng", l1: "long", alt: ["zhǎng"], note: "Read zhǎng it means 'to grow'."}
       - {id: zh2-05-g-xin, type: glyph, l2: "新", rom: "xīn", l1: "new"}
       - {id: zh2-05-g-geng, type: glyph, l2: "更", rom: "gèng", l1: "even more", note: "Fourth tone."}
       - {id: zh2-05-g-zui, type: glyph, l2: "最", rom: "zuì", l1: "most, -est"}
       - {id: zh2-05-g-yang, type: glyph, l2: "样", rom: "yàng", l1: "kind, appearance (as in yíyàng, zěnmeyàng)", note: "The wood part 木 on the left."}
-      - {id: zh2-05-yiyang, type: vocab, l2: "一样", rom: "yíyàng", l1: "the same", ex: "我们的衣服一样。", ex_rom: "Wǒmen de yīfu yíyàng.", ex_l1: "Our clothes are the same.", note: "Different is 不一样 (bù yíyàng)."}
+      - {id: zh2-05-yiyang, type: vocab, l2: "一样", rom: "yíyàng", l1: "the same", alt: ["一模一样", "yìmú-yíyàng"], ex: "我们的衣服一样。", ex_rom: "Wǒmen de yīfu yíyàng.", ex_l1: "Our clothes are the same.", note: "Different is 不一样 (bù yíyàng)."}
       - {id: zh2-05-duan, type: vocab, l2: "短", rom: "duǎn", l1: "short (in length)", ex: "我的头发比她的短。", ex_rom: "Wǒ de tóufa bǐ tā de duǎn.", ex_l1: "My hair is shorter than hers.", note: "头发 (tóufa) = hair."}
       - {id: zh2-05-ai, type: vocab, l2: "矮", rom: "ǎi", l1: "short (in height)", ex: "我弟弟比我矮。", ex_rom: "Wǒ dìdi bǐ wǒ ǎi.", ex_l1: "My younger brother is shorter than me.", note: "For people and buildings: 矮, not 短."}
       - {id: zh2-05-pang, type: vocab, l2: "胖", rom: "pàng", l1: "fat, plump (of people)", ex: "我最近胖了。", ex_rom: "Wǒ zuìjìn pàng le.", ex_l1: "I've put on weight lately.", note: "胖了 = has become fatter. Say it of yourself, not of others."}
@@ -606,7 +606,7 @@ units:
       - {id: zh2-08-nuanhuo, type: vocab, l2: "暖和", rom: "nuǎnhuo", l1: "warm (pleasantly)", alt: ["nuǎnhe"], ex: "春天很暖和。", ex_rom: "Chūntiān hěn nuǎnhuo.", ex_l1: "Spring is warm.", note: "The second syllable is neutral, said huo."}
       - {id: zh2-08-liangkuai, type: vocab, l2: "凉快", rom: "liángkuai", l1: "cool (pleasantly)", ex: "晚上很凉快。", ex_rom: "Wǎnshang hěn liángkuai.", ex_l1: "It's nice and cool in the evening."}
       - {id: zh2-08-yubao, type: vocab, l2: "天气预报", rom: "tiānqì yùbào", l1: "weather forecast", ex: "天气预报说明天是晴天。", ex_rom: "Tiānqì yùbào shuō míngtiān shì qíngtiān.", ex_l1: "The forecast says tomorrow will be sunny."}
-      - {id: zh2-08-yuelaiyue, type: vocab, l2: "越来越", rom: "yuè lái yuè", l1: "more and more", ex: "天气越来越热了。", ex_rom: "Tiānqì yuè lái yuè rè le.", ex_l1: "It's getting hotter and hotter."}
+      - {id: zh2-08-yuelaiyue, type: vocab, l2: "越来越", rom: "yuè lái yuè", l1: "more and more", alt: ["越发", "yuèfā"], ex: "天气越来越热了。", ex_rom: "Tiānqì yuè lái yuè rè le.", ex_l1: "It's getting hotter and hotter."}
       - {id: zh2-08-san, type: vocab, l2: "伞", rom: "sǎn", l1: "umbrella", alt: ["雨伞", "yǔsǎn"], ex: "我没带伞。", ex_rom: "Wǒ méi dài sǎn.", ex_l1: "I didn't bring an umbrella.", note: "A picture of an open umbrella."}
       - {id: zh2-08-dai, type: vocab, l2: "带", rom: "dài", l1: "to bring, to take along", ex: "你带护照了吗？", ex_rom: "Nǐ dài hùzhào le ma?", ex_l1: "Have you brought your passport?", note: "戴 (dài) is to wear glasses or a hat."}
       - {id: zh2-08-waimian, type: vocab, l2: "外面", rom: "wàimiàn", l1: "outside", alt: ["wàimian", "外边", "wàibian"], ex: "外面很冷。", ex_rom: "Wàimiàn hěn lěng.", ex_l1: "It's cold outside.", note: "Inside is 里面 (lǐmiàn)."}
@@ -1055,7 +1055,7 @@ units:
 
       They sound the same; only the writing differs.
     items:
-      - {id: zh2-14-g-de, type: glyph, l2: "得", rom: "de", l1: "particle after a verb, before how well it is done", note: "Neutral tone here. Also dé (to get) and děi (must)."}
+      - {id: zh2-14-g-de, type: glyph, l2: "得", rom: "de", l1: "particle after a verb, before how well it is done", alt: ["dé", "děi"], note: "Neutral tone here. Also dé (to get) and děi (must)."}
       - {id: zh2-14-g-qiu, type: glyph, l2: "球", rom: "qiú", l1: "ball", note: "The jade part 王 on the left."}
       - {id: zh2-14-g-pao, type: glyph, l2: "跑", rom: "pǎo", l1: "to run", note: "The foot part 足 on the left, 包 for the sound."}
       - {id: zh2-14-g-chang, type: glyph, l2: "唱", rom: "chàng", l1: "to sing (first character of chànggē)", note: "The mouth part 口 on the left."}
@@ -1089,7 +1089,7 @@ units:
       - {id: zh2-14-c4, type: cloze, text: "昨天的比赛我们___了，三比一！", answer: "赢", alt: ["yíng"], l1: "We won yesterday's match, three-one!", note: "Scores are said with 比: 三比一."}
       - {id: zh2-14-c5, type: cloze, text: "这个电影很有___，我看了两次。", answer: "意思", alt: ["yìsi"], l1: "This film is very interesting; I've seen it twice."}
       - {id: zh2-14-c6, type: cloze, text: "你应该多___身体。", answer: "锻炼", alt: ["duànliàn"], l1: "You should get more exercise."}
-      - {id: zh2-14-c7, type: cloze, text: "她唱歌唱得___好听。", answer: "很", alt: ["hěn", "非常", "fēicháng", "真", "zhēn", "特别", "tèbié", "挺", "tǐng"], l1: "She sings very nicely.", note: "得 + (很) + adjective."}
+      - {id: zh2-14-c7, type: cloze, text: "她唱歌唱得___好听。", answer: "很", alt: ["hěn", "非常", "fēicháng", "真", "zhēn", "特别", "tèbié", "挺", "tǐng", "相当", "xiāngdāng"], l1: "She sings very nicely.", note: "得 + (很) + adjective."}
       - id: zh2-14-d1
         type: dialogue
         title: "What do you do at the weekend?"
@@ -1290,12 +1290,12 @@ units:
       对 + something + 感兴趣 = to be interested in it: 我对中国电影很感兴趣. 对 … 满意 = satisfied with. 开心 is cheerful, 紧张 nervous, 失望 disappointed, 累 tired.
     items:
       - {id: zh2-17-g-yin, type: glyph, l2: "因", rom: "yīn", l1: "cause, reason (first half of yīnwèi)", note: "A person (大) inside a box."}
-      - {id: zh2-17-g-wei, type: glyph, l2: "为", rom: "wèi", l1: "for (second half of yīnwèi and first half of wèi shénme)", note: "Also read wéi, 'to be, to act as'."}
+      - {id: zh2-17-g-wei, type: glyph, l2: "为", rom: "wèi", l1: "for (second half of yīnwèi and first half of wèi shénme)", alt: ["wéi"], note: "Also read wéi, 'to be, to act as'."}
       - {id: zh2-17-g-suo, type: glyph, l2: "所", rom: "suǒ", l1: "place; first half of suǒyǐ (so)"}
       - {id: zh2-17-g-sui, type: glyph, l2: "虽", rom: "suī", l1: "although (first half of suīrán)", note: "The mouth part 口 over 虫 (insect)."}
       - {id: zh2-17-g-dan, type: glyph, l2: "但", rom: "dàn", l1: "but (first half of dànshì)", note: "The person part 亻 and 旦 (dawn)."}
       - {id: zh2-17-g-zhen, type: glyph, l2: "真", rom: "zhēn", l1: "real, true; really"}
-      - {id: zh2-17-g-jue, type: glyph, l2: "觉", rom: "jué", l1: "to feel (as in juéde)", note: "In shuìjiào (sleep) it is read jiào."}
+      - {id: zh2-17-g-jue, type: glyph, l2: "觉", rom: "jué", l1: "to feel (as in juéde)", alt: ["jiào"], note: "In shuìjiào (sleep) it is read jiào."}
       - {id: zh2-17-suoyi, type: vocab, l2: "所以", rom: "suǒyǐ", l1: "so, therefore", ex: "我很累，所以想回家。", ex_rom: "Wǒ hěn lèi, suǒyǐ xiǎng huí jiā.", ex_l1: "I'm tired, so I want to go home."}
       - {id: zh2-17-suiran, type: vocab, l2: "虽然", rom: "suīrán", l1: "although", ex: "虽然很贵，但是很好吃。", ex_rom: "Suīrán hěn guì, dànshì hěn hǎochī.", ex_l1: "It's expensive, but it's delicious."}
       - {id: zh2-17-danshi, type: vocab, l2: "但是", rom: "dànshì", l1: "but", ex: "我想去，但是没有时间。", ex_rom: "Wǒ xiǎng qù, dànshì méiyǒu shíjiān.", ex_l1: "I'd like to go, but I don't have time."}
@@ -1316,7 +1316,7 @@ units:
       - {id: zh2-17-suiranhennan, type: phrase, l2: "虽然汉语很难，但是很有意思。", rom: "Suīrán Hànyǔ hěn nán, dànshì hěn yǒu yìsi.", l1: "Although Chinese is hard, it's very interesting.", alt: ["汉语虽然很难，但是很有意思。", "Hànyǔ suīrán hěn nán, dànshì hěn yǒu yìsi.", "虽然汉语很难，可是很有意思。", "Suīrán Hànyǔ hěn nán, kěshì hěn yǒu yìsi.", "虽然汉语很难，不过很有意思。", "Suīrán Hànyǔ hěn nán, búguò hěn yǒu yìsi."]}
       - {id: zh2-17-ganxingqudianying, type: phrase, l2: "我对中国电影很感兴趣。", rom: "Wǒ duì Zhōngguó diànyǐng hěn gǎn xìngqù.", l1: "I'm very interested in Chinese films."}
       - {id: zh2-17-zhendema, type: phrase, l2: "真的吗？", rom: "Zhēn de ma?", l1: "Really?", alt: ["真的？", "Zhēn de?", "是吗？", "Shì ma?"]}
-      - {id: zh2-17-c1, type: cloze, text: "因为我很累，___我想早点儿睡觉。", answer: "所以", alt: ["suǒyǐ"], l1: "Because I'm tired, I want to go to bed early."}
+      - {id: zh2-17-c1, type: cloze, text: "因为我很累，___我想早点儿睡觉。", answer: "所以", alt: ["suǒyǐ", "因而", "yīn'ér", "因此", "yīncǐ"], l1: "Because I'm tired, I want to go to bed early."}
       - {id: zh2-17-c2, type: cloze, text: "___这件衣服很贵，但是很好看。", answer: "虽然", alt: ["suīrán"], l1: "Although this piece of clothing is expensive, it looks good."}
       - {id: zh2-17-c3, type: cloze, text: "虽然我学了两年汉语，___我说得不好。", answer: "但是", alt: ["dànshì", "可是", "kěshì", "不过", "búguò"], l1: "Although I've studied Chinese for two years, I don't speak it well.", note: "虽然 needs its partner 但是 (or 可是, 不过)."}
       - {id: zh2-17-c4, type: cloze, text: "他很聪明，___很热情。", answer: "而且", alt: ["érqiě", "也", "yě", "还", "hái", "又", "yòu", "并且", "bìngqiě"], l1: "He's clever, and warm and friendly too."}
@@ -1369,7 +1369,7 @@ units:
       - {id: zh2-18-g-ru, type: glyph, l2: "如", rom: "rú", l1: "if; like (first half of rúguǒ)", note: "Woman (女) and mouth (口)."}
       - {id: zh2-18-g-guo, type: glyph, l2: "果", rom: "guǒ", l1: "fruit; result (second half of rúguǒ)", note: "Fruit on a tree (木). You met it in shuǐguǒ."}
       - {id: zh2-18-g-jiu, type: glyph, l2: "就", rom: "jiù", l1: "then; just, right (away)", note: "Fourth tone. 旧 (old, of things) sounds the same."}
-      - {id: zh2-18-g-kong, type: glyph, l2: "空", rom: "kòng", l1: "free time (as in yǒu kòng)", note: "Read kōng it means 'empty' or 'sky', as in kōngtiáo."}
+      - {id: zh2-18-g-kong, type: glyph, l2: "空", rom: "kòng", l1: "free time (as in yǒu kòng)", alt: ["kōng"], note: "Read kōng it means 'empty' or 'sky', as in kōngtiáo."}
       - {id: zh2-18-g-song, type: glyph, l2: "送", rom: "sòng", l1: "to give (as a present); to see someone off", note: "The walking part 辶."}
       - {id: zh2-18-g-li, type: glyph, l2: "礼", rom: "lǐ", l1: "gift; ceremony (first half of lǐwù)", note: "The altar part 礻 on the left."}
       - {id: zh2-18-g-ding, type: glyph, l2: "定", rom: "dìng", l1: "to fix, to settle (as in yídìng)", note: "Under a roof (宀)."}

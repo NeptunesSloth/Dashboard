@@ -438,7 +438,7 @@ units:
       - {id: zh3-06-g-yan, type: glyph, l2: "演", rom: "yǎn", l1: "to perform, to act", note: "The water part 氵. Third tone; 验 (to test) is fourth."}
       - {id: zh3-06-g-shi, type: glyph, l2: "始", rom: "shǐ", l1: "to begin (second half of kāishǐ)", note: "The woman part 女 on the left."}
       - {id: zh3-06-g-shu, type: glyph, l2: "束", rom: "shù", l1: "to tie up; a bunch (second half of jiéshù)", note: "A tree (木) with a band round it."}
-      - {id: zh3-06-g-dang, type: glyph, l2: "当", rom: "dāng", l1: "to be, to work as; just at (a time or place)", note: "当老师 = to work as a teacher. 当然 (dāngrán) = of course."}
+      - {id: zh3-06-g-dang, type: glyph, l2: "当", rom: "dāng", l1: "to be, to work as; just at (a time or place)", alt: ["dàng"], note: "当老师 = to work as a teacher. 当然 (dāngrán) = of course."}
       - {id: zh3-06-g-tu, type: glyph, l2: "突", rom: "tū", l1: "sudden; to dash (first half of tūrán)", note: "A dog (犬) dashing out of a hole (穴)."}
       - {id: zh3-06-g-qing, type: glyph, l2: "庆", rom: "qìng", l1: "to celebrate (first half of qìngzhù)", note: "Fourth tone; 请 is third and 清 first."}
       - {id: zh3-06-g-qiang, type: glyph, l2: "墙", rom: "qiáng", l1: "wall", note: "The earth part 土 on the left."}
@@ -452,8 +452,8 @@ units:
       - {id: zh3-06-hunli, type: vocab, l2: "婚礼", rom: "hūnlǐ", l1: "wedding", ex: "我下个月要参加朋友的婚礼。", ex_rom: "Wǒ xià ge yuè yào cānjiā péngyou de hūnlǐ.", ex_l1: "I'm going to a friend's wedding next month."}
       - {id: zh3-06-dangshi, type: vocab, l2: "当时", rom: "dāngshí", l1: "at that time, back then", alt: ["那时候", "nà shíhou", "那时", "nà shí"], ex: "当时我在上海工作。", ex_rom: "Dāngshí wǒ zài Shànghǎi gōngzuò.", ex_l1: "At that time I was working in Shanghai."}
       - {id: zh3-06-houlai, type: vocab, l2: "后来", rom: "hòulái", l1: "later on, some time afterwards (only in a story about the past)", ex: "我们以前是同事，后来他去了上海。", ex_rom: "Wǒmen yǐqián shì tóngshì, hòulái tā qù le Shànghǎi.", ex_l1: "We used to be colleagues; later he went to Shanghai."}
-      - {id: zh3-06-turan, type: vocab, l2: "突然", rom: "tūrán", l1: "suddenly; sudden", alt: ["忽然", "hūrán"], ex: "他突然站了起来。", ex_rom: "Tā tūrán zhàn le qǐlai.", ex_l1: "He suddenly stood up."}
-      - {id: zh3-06-zuihou, type: vocab, l2: "最后", rom: "zuìhòu", l1: "in the end, finally; the last", ex: "我们等了很久，最后他来了。", ex_rom: "Wǒmen děng le hěn jiǔ, zuìhòu tā lái le.", ex_l1: "We waited a long time, and in the end he came."}
+      - {id: zh3-06-turan, type: vocab, l2: "突然", rom: "tūrán", l1: "suddenly; sudden", alt: ["忽然", "hūrán", "一下子", "yíxiàzi"], ex: "他突然站了起来。", ex_rom: "Tā tūrán zhàn le qǐlai.", ex_l1: "He suddenly stood up."}
+      - {id: zh3-06-zuihou, type: vocab, l2: "最后", rom: "zuìhòu", l1: "in the end, finally; the last", alt: ["终于", "zhōngyú", "总算", "zǒngsuàn"], ex: "我们等了很久，最后他来了。", ex_rom: "Wǒmen děng le hěn jiǔ, zuìhòu tā lái le.", ex_l1: "We waited a long time, and in the end he came."}
       - {id: zh3-06-qiangshangguazhe, type: phrase, l2: "墙上挂着一张画。", rom: "Qiáng shang guà zhe yì zhāng huà.", l1: "There is a picture hanging on the wall.", alt: ["墙上挂着一幅画。", "Qiáng shang guà zhe yì fú huà."], note: "Place + verb + 着 + thing: where something is. 画 (huà) = a picture."}
       - {id: zh3-06-zouzhequ, type: phrase, l2: "我们走着去吧。", rom: "Wǒmen zǒu zhe qù ba.", l1: "Let's go on foot.", alt: ["我们走路去吧。", "Wǒmen zǒulù qù ba.", "走着去吧。", "Zǒu zhe qù ba."], note: "Verb + 着 + main verb: how you do it."}
       - {id: zh3-06-chiguowanfanle, type: phrase, l2: "我吃过晚饭了。", rom: "Wǒ chī guo wǎnfàn le.", l1: "I've already had dinner.", alt: ["我已经吃过晚饭了。", "Wǒ yǐjīng chī guo wǎnfàn le.", "我吃了晚饭了。", "Wǒ chī le wǎnfàn le.", "我已经吃晚饭了。", "Wǒ yǐjīng chī wǎnfàn le.", "晚饭我吃过了。", "Wǎnfàn wǒ chī guo le."], note: "过 + 了 with a meal: it is done, so don't offer me one."}
@@ -462,7 +462,7 @@ units:
       - {id: zh3-06-c3, type: cloze, text: "门口站___很多客人。", answer: "着", alt: ["zhe", "了", "le"], l1: "There are a lot of guests standing at the door.", note: "Place + verb + 着 + who is there. 站了 is also said here; 着 paints the scene."}
       - {id: zh3-06-c4, type: cloze, text: "她笑___对我说：“欢迎你！”", answer: "着", alt: ["zhe"], l1: "She said to me with a smile, 'Welcome!'"}
       - {id: zh3-06-c5, type: cloze, text: "你们是什么时候结婚___？", answer: "的", alt: ["de"], l1: "When did you two get married?", note: "是 … 的 asks for the when, where or how of something that has happened."}
-      - {id: zh3-06-c6, type: cloze, text: "我们正在看表演，外面___下起了大雨。", answer: "突然", alt: ["tūrán", "忽然", "hūrán"], l1: "We were watching the show when it suddenly started to pour outside."}
+      - {id: zh3-06-c6, type: cloze, text: "我们正在看表演，外面___下起了大雨。", answer: "突然", alt: ["tūrán", "忽然", "hūrán", "一下子", "yíxiàzi"], l1: "We were watching the show when it suddenly started to pour outside."}
       - id: zh3-06-d1
         type: dialogue
         title: "How was the wedding?"
@@ -523,7 +523,7 @@ units:
       - {id: zh3-07-g-you, type: glyph, l2: "优", rom: "yōu", l1: "excellent, superior (first half of yōudiǎn)", note: "The person part 亻. First tone; 有 is third."}
       - {id: zh3-07-g-que, type: glyph, l2: "缺", rom: "quē", l1: "to lack, to be short of (first half of quēdiǎn)", note: "缺钱 = to be short of money."}
       - {id: zh3-07-g-te, type: glyph, l2: "特", rom: "tè", l1: "special (first half of tèbié)", note: "An ox (牛) on the left, squeezed thin."}
-      - {id: zh3-07-bijiao, type: vocab, l2: "比较", rom: "bǐjiào", l1: "fairly, rather, quite; to compare", ex: "今天比较冷。", ex_rom: "Jīntiān bǐjiào lěng.", ex_l1: "It's fairly cold today."}
+      - {id: zh3-07-bijiao, type: vocab, l2: "比较", rom: "bǐjiào", l1: "fairly, rather, quite; to compare", alt: ["相当", "xiāngdāng"], ex: "今天比较冷。", ex_rom: "Jīntiān bǐjiào lěng.", ex_l1: "It's fairly cold today."}
       - {id: zh3-07-zhangde, type: vocab, l2: "长得", rom: "zhǎng de", l1: "to look (of a person's looks: 长得 + description)", ex: "她长得很漂亮。", ex_rom: "Tā zhǎng de hěn piàoliang.", ex_l1: "She is very pretty.", note: "长 is zhǎng here (to grow); as 'long' it is cháng."}
       - {id: zh3-07-xingge, type: vocab, l2: "性格", rom: "xìnggé", l1: "personality, character", ex: "她的性格很好。", ex_rom: "Tā de xìnggé hěn hǎo.", ex_l1: "She has a lovely personality."}
       - {id: zh3-07-piqi, type: vocab, l2: "脾气", rom: "píqi", l1: "temper, temperament", alt: ["píqì"], ex: "我爸爸的脾气不太好。", ex_rom: "Wǒ bàba de píqi bú tài hǎo.", ex_l1: "My dad has rather a temper.", note: "发脾气 = to lose your temper."}
@@ -677,7 +677,7 @@ units:
       - {id: zh3-09-xiwang, type: vocab, l2: "希望", rom: "xīwàng", l1: "to hope; a hope", ex: "我希望你能来。", ex_rom: "Wǒ xīwàng nǐ néng lái.", ex_l1: "I hope you can come."}
       - {id: zh3-09-yuanyi, type: vocab, l2: "愿意", rom: "yuànyì", l1: "to be willing (to), to be happy to", ex: "你愿意帮我吗？", ex_rom: "Nǐ yuànyì bāng wǒ ma?", ex_l1: "Are you willing to help me?"}
       - {id: zh3-09-mengxiang, type: vocab, l2: "梦想", rom: "mèngxiǎng", l1: "a dream (something you long to do or to be)", ex: "我的梦想是当医生。", ex_rom: "Wǒ de mèngxiǎng shì dāng yīshēng.", ex_l1: "My dream is to be a doctor."}
-      - {id: zh3-09-jianglai, type: vocab, l2: "将来", rom: "jiānglái", l1: "the future (the time to come)", ex: "你将来想做什么？", ex_rom: "Nǐ jiānglái xiǎng zuò shénme?", ex_l1: "What do you want to do in the future?"}
+      - {id: zh3-09-jianglai, type: vocab, l2: "将来", rom: "jiānglái", l1: "the future (the time to come)", alt: ["未来", "wèilái"], ex: "你将来想做什么？", ex_rom: "Nǐ jiānglái xiǎng zuò shénme?", ex_l1: "What do you want to do in the future?"}
       - {id: zh3-09-biye, type: vocab, l2: "毕业", rom: "bìyè", l1: "to graduate, to finish school or university", ex: "我去年大学毕业。", ex_rom: "Wǒ qùnián dàxué bìyè.", ex_l1: "I graduated from university last year.", note: "大学 (dàxué) = university. The school comes first: never 毕业大学."}
       - {id: zh3-09-liuxue, type: vocab, l2: "留学", rom: "liúxué", l1: "to study abroad", ex: "她在英国留学。", ex_rom: "Tā zài Yīngguó liúxué.", ex_l1: "She is studying in Britain."}
       - {id: zh3-09-xuanze, type: vocab, l2: "选择", rom: "xuǎnzé", l1: "to choose; a choice", alt: ["选", "xuǎn"], ex: "这是你自己的选择。", ex_rom: "Zhè shì nǐ zìjǐ de xuǎnzé.", ex_l1: "This is your own choice."}
@@ -691,8 +691,8 @@ units:
       - {id: zh3-09-chahaishikafei, type: phrase, l2: "你想喝茶还是喝咖啡？", rom: "Nǐ xiǎng hē chá háishi hē kāfēi?", l1: "Would you like tea or coffee?", alt: ["你想喝茶还是咖啡？", "Nǐ xiǎng hē chá háishi kāfēi?", "你要喝茶还是喝咖啡？", "Nǐ yào hē chá háishi hē kāfēi?", "你喝茶还是喝咖啡？", "Nǐ hē chá háishi hē kāfēi?", "您想喝茶还是喝咖啡？", "Nín xiǎng hē chá háishi hē kāfēi?"]}
       - {id: zh3-09-c1, type: cloze, text: "___明天不下雨，我们就去爬山。", answer: "要是", alt: ["yàoshi", "如果", "rúguǒ"], l1: "If it doesn't rain tomorrow, we'll go hiking."}
       - {id: zh3-09-c2, type: cloze, text: "只要你愿意学，___一定能学会。", answer: "就", alt: ["jiù"], l1: "As long as you're willing to learn, you're sure to master it."}
-      - {id: zh3-09-c3, type: cloze, text: "不管天气怎么样，我每天___会去跑步。", answer: "都", alt: ["dōu", "也", "yě", "还是", "háishi", "háishì", "还", "hái", "一样", "yíyàng"], l1: "Whatever the weather, I go running every day.", note: "不管 … 都 (or 也): the second half needs its small word, after the subject and the time."}
-      - {id: zh3-09-c4, type: cloze, text: "就算你不同意，我___要去留学。", answer: "也", alt: ["yě", "还是", "háishi", "háishì", "还", "hái", "一样", "yíyàng"], l1: "Even if you don't agree, I'm still going to study abroad."}
+      - {id: zh3-09-c3, type: cloze, text: "不管天气怎么样，我每天___会去跑步。", answer: "都", alt: ["dōu", "也", "yě", "还是", "háishi", "háishì", "还", "hái", "一样", "yíyàng", "依然", "yīrán", "仍然", "réngrán"], l1: "Whatever the weather, I go running every day.", note: "不管 … 都 (or 也): the second half needs its small word, after the subject and the time."}
+      - {id: zh3-09-c4, type: cloze, text: "就算你不同意，我___要去留学。", answer: "也", alt: ["yě", "还是", "háishi", "háishì", "还", "hái", "一样", "yíyàng", "依然", "yīrán", "仍然", "réngrán"], l1: "Even if you don't agree, I'm still going to study abroad."}
       - {id: zh3-09-c5, type: cloze, text: "毕业以后，你想工作___想留学？", answer: "还是", alt: ["háishi", "háishì"], l1: "After you graduate, do you want to work or to study abroad?"}
       - {id: zh3-09-c6, type: cloze, text: "我们已经___了，明年结婚。", answer: "决定", alt: ["juédìng"], l1: "We have decided: we're getting married next year."}
       - {id: zh3-09-c7, type: cloze, text: "___多忙，他每天都给妈妈打电话。", answer: "不管", alt: ["bùguǎn", "无论", "wúlùn", "不论", "búlùn"], l1: "However busy he is, he phones his mum every day.", note: "不管 + a question word (多, 谁, 什么 …), then 都."}
@@ -776,9 +776,9 @@ units:
       - {id: zh3-10-c2, type: cloze, text: "除了唱歌以外，她___喜欢跳舞。", answer: "还", alt: ["hái", "也", "yě"], l1: "Besides singing, she also likes dancing.", note: "除了 … 还 = besides."}
       - {id: zh3-10-c3, type: cloze, text: "汉字太难了，我___自己的名字都不会写。", answer: "连", alt: ["lián"], l1: "Characters are so hard: I can't even write my own name."}
       - {id: zh3-10-c4, type: cloze, text: "她一边听音乐，___做作业。", answer: "一边", alt: ["yìbiān"], l1: "She does her homework while listening to music.", note: "一边 is said twice, once before each verb."}
-      - {id: zh3-10-c5, type: cloze, text: "来中国半年了，我已经___这儿的生活了。", answer: "习惯", alt: ["xíguàn", "适应", "shìyìng"], l1: "I've been in China for half a year, and I've got used to life here."}
+      - {id: zh3-10-c5, type: cloze, text: "来中国半年了，我已经___这儿的生活了。", answer: "习惯", alt: ["xíguàn", "适应", "shìyìng", "熟悉", "shúxī"], l1: "I've been in China for half a year, and I've got used to life here."}
       - {id: zh3-10-c6, type: cloze, text: "周末我喜欢在家看书___看电影。", answer: "或者", alt: ["huòzhě", "或", "huò"], l1: "At weekends I like to stay at home and read or watch films."}
-      - {id: zh3-10-c7, type: cloze, text: "我每天都说汉语，我的汉语___好了。", answer: "越来越", alt: ["yuè lái yuè"], l1: "I speak Chinese every day, and my Chinese is getting better and better."}
+      - {id: zh3-10-c7, type: cloze, text: "我每天都说汉语，我的汉语___好了。", answer: "越来越", alt: ["yuè lái yuè", "越发", "yuèfā"], l1: "I speak Chinese every day, and my Chinese is getting better and better."}
       - id: zh3-10-d1
         type: dialogue
         title: "What do you do after work?"

@@ -27,22 +27,22 @@ python -m sect_academy
 |---|---|---|
 | French A1, A2, B1, B2, C1 | 20 + 12 + 12 + 16 + 36 units | From zero to advanced; C1: register, nuance, literary forms, law, regional French, the essay, institutions, the hard cases of agreement |
 | French Conversations | 8 units, 56 dialogues | Rehearsed exchanges, A1 to B1: you speak one side |
-| Spanish A1, A2, B1, B2, C1 | 20 + 12 + 12 + 16 + 24 units | Spain Spanish, Latin American variants accepted; C1 (two of three parts): register, nuance, se and the subjunctive in full, older legal prose, colloquial Spain, the news |
+| Spanish A1, A2, B1, B2, C1 | 20 + 12 + 12 + 16 + 36 units | Spain Spanish, Latin American variants accepted; C1: register, nuance, se and the subjunctive in full, older legal prose, colloquial Spain, the news, idioms, spelling traps, the varieties of Spanish |
 | Spanish Conversations | 8 units, 56 dialogues | Rehearsed exchanges, A1 to B1: you speak one side |
-| Mandarin Chinese A1, A2, B1, B2 | 18 + 18 + 24 + 12 units, 2,216 items | Pinyin and tones first; ~630 characters; simplified script; complements, 把 and 被, comparisons, the rest of HSK 4, then the written twins of spoken words (即使, 无论, 不仅) |
+| Mandarin Chinese A1, A2, B1, B2 | 18 + 18 + 24 + 24 units, 2,616 items | Pinyin and tones first; ~760 characters; simplified script; complements, 把 and 被, comparisons, the rest of HSK 4, then the written twins of spoken words (即使, 无论, 不仅) |
 | Mandarin Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
 | Japanese A1, A2, B1, B2 | 18 + 18 + 24 + 24 units, 2,817 items | All kana, ~650 kanji; polite and plain style, conditionals, passive and causative, keigo, the rest of N3, business Japanese and written style, then N2 topics from feelings to careers |
 | Japanese Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
 | Korean A1, A2, B1, B2 | 18 + 17 + 24 + 24 units, 2,601 items | Hangul first, then polite and formal speech, honorifics, reported speech, passives and causatives, written style, proverbs, dialects and the news; Revised Romanization |
 | Korean Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
 | Picture lessons (all five languages) | 10 pictures, ~103 words each | Drag the words onto the body, skeleton, house, town… |
-| CompTIA Security+ (SY0-801) | 30 units, 1,046 items | Every exam domain, plus exam-hard practice |
-| CompTIA Network+ (N10-009) | 27 units, 897 items | Every exam domain, heavy on subnetting and troubleshooting |
+| CompTIA Security+ (SY0-801) | 31 units, 1,052 items | Every exam domain, plus exam-hard practice and hands-on questions |
+| CompTIA Network+ (N10-009) | 28 units, 901 items | Every exam domain, heavy on subnetting and troubleshooting, with hands-on questions |
 | ISC2 Certified in Cybersecurity | 20 units, 636 items | 1 September 2026 outline, with its AI topics |
-| CompTIA A+ Core 1 (220-1201) | 26 units, 654 items | Hardware, networking, mobile, cloud, troubleshooting |
-| CompTIA A+ Core 2 (220-1202) | 26 units, 712 items | Operating systems, security, software troubleshooting, procedures |
-| CompTIA CySA+ (CS0-004) | 27 units, 704 items | Analyst practice built on real-looking logs and tool output |
-| Cisco CCNA (200-301 v2.0, from 3 Feb 2027) | 43 units, 920 items | v2.0 domains; configuration and verification; subnetting and routing worked; topics v2.0 dropped kept as background units outside the mocks |
+| CompTIA A+ Core 1 (220-1201) | 26 units, 703 items | Hardware, networking, mobile, cloud, troubleshooting |
+| CompTIA A+ Core 2 (220-1202) | 27 units, 767 items | Operating systems, security, software troubleshooting, procedures |
+| CompTIA CySA+ (CS0-004) | 28 units, 708 items | Analyst practice built on real-looking logs and tool output, with hands-on log questions |
+| Cisco CCNA (200-301 v2.0, from 3 Feb 2027) | 44 units, 963 items | v2.0 domains; command-line labs; configuration and verification; subnetting and routing worked; topics v2.0 dropped kept as background units outside the mocks |
 
 Each language is **one long course**: its levels (A1, A2, B1, B2) follow on from
 each other, so taking up French takes up all of it. Only the level you are on
