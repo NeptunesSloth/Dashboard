@@ -1,4 +1,4 @@
-# The starter shelf: public-domain stories, essays and famous poems shipped with Sect Academy, so the
+# The starter shelf: public-domain stories, essays and famous poems shipped with the app, so the
 # Read tab has something to open on day one, at every level from A2 to C1. Read-only; never copied into the user's books folder.
 # See README.md for the rules every entry must meet (checked by tests/test_shelf.py).
 #
@@ -12,7 +12,7 @@
 
 licence: >
   Every text and poem here is in the public domain. Our additions (the English lines of the poems,
-  the readings, this manifest) are released under the same terms as the rest of Sect Academy.
+  the readings, this manifest) are released under the same terms as the rest of the app.
   The texts were taken from Wikisource and Aozora Bunko transcriptions; we credit the work, its
   author and the source page, and claim nothing in the texts themselves.
 
@@ -46,6 +46,7 @@ texts:
     published: 1918
     first_published_in: "Cuentos de la selva para los niños (Buenos Aires, 1918)"
     level: A2–B1
+    note: "One slip of the transcription (tięnen) is put right (tienen)."
     source: https://es.wikisource.org/wiki/Las_medias_de_los_flamencos
     public_domain: "Author died 1937, more than 80 years ago: public domain in every country with a term of life + 80 or less. First published 1918, before 1931, so public domain in the US."
   - slug: quiroga-el-loro-pelado
@@ -56,7 +57,7 @@ texts:
     published: 1918
     first_published_in: "Cuentos de la selva para los niños (Buenos Aires, 1918)"
     level: A2–B1
-    note: "The first letter, a picture in the scan, is written out (Había). The monosyllables the 1918 edition still accents (fué, vió, dió, dí) are written as today."
+    note: "The first letter, a picture in the scan, is written out (Había). The monosyllables the 1918 edition still accents (fué, vió, dió) are written as today; the parrot's syllables Bu-en dí-a keep their accent."
     source: https://es.wikisource.org/wiki/El_loro_pelado
     public_domain: "Author died 1937, more than 80 years ago: public domain in Uruguay, Argentina, Spain, the EU and every country with a term of life + 80 or less. First published 1918, before 1931, so public domain in the US."
   - slug: samaniego-fabulas
@@ -96,9 +97,9 @@ texts:
     author: Horacio Quiroga
     died: 1937
     published: 1907
-    first_published_in: "Caras y Caretas (Buenos Aires, 1907); Cuentos de amor de locura y de muerte (Buenos Aires, 1917); text of the 1918 edition"
+    first_published_in: "Caras y Caretas no. 458 (Buenos Aires, 13 July 1907), as El almohadón de plumas; Cuentos de amor de locura y de muerte (Buenos Aires, 1917); text of the 1918 edition"
     level: B2
-    note: "The monosyllables the 1918 edition still accents (fué, dió) are written as today."
+    note: "The monosyllables the 1918 edition still accents (fué, dió) are written as today, and one slip of the transcription (şu) is put right (su)."
     source: https://es.wikisource.org/wiki/El_almohad%C3%B3n_de_pluma
     public_domain: "Author died 1937, more than 80 years ago: public domain in Uruguay, Argentina, Spain, the EU and every country with a term of life + 80 or less. First published 1907, before 1931, so public domain in the US."
   - slug: becquer-el-rayo-de-luna
@@ -107,7 +108,7 @@ texts:
     author: Gustavo Adolfo Bécquer
     died: 1870
     published: 1862
-    first_published_in: "El Contemporáneo (Madrid, 13 February 1862)"
+    first_published_in: "El Contemporáneo (Madrid), in two parts, 12 and 13 February 1862"
     level: B2
     source: https://es.wikisource.org/wiki/El_rayo_de_luna
     public_domain: "Author died 1870; first published 1862. Public domain everywhere."
@@ -116,23 +117,23 @@ texts:
     title: ¡Adiós, Cordera!
     author: Leopoldo Alas «Clarín»
     died: 1901
-    published: 1893
-    first_published_in: "El Señor y lo demás, son cuentos (Madrid, 1893); text of the 1919 edition"
+    published: 1892
+    first_published_in: "El Liberal (Madrid, 27 July 1892); El Señor y lo demás, son cuentos (Madrid, 1893); text of the 1919 edition"
     level: B2
     note: "The monosyllables the 1919 edition still accents (fué, vió, dió) are written as today. Antón and the children speak some Asturian (prao, neños, xatu)."
     source: https://es.wikisource.org/wiki/%C2%A1Adi%C3%B3s,_Cordera!
-    public_domain: "Author died 1901; first published 1893. Public domain everywhere."
+    public_domain: "Author died 1901; first published 1892. Public domain everywhere."
   - slug: dario-el-rey-burgues
     lang: es
     title: El rey burgués
     author: Rubén Darío
     died: 1916
-    published: 1888
-    first_published_in: "Azul... (Valparaíso, 1888); text of the 1917 edition"
+    published: 1887
+    first_published_in: "La Época (Santiago de Chile, 4 November 1887); Azul... (Valparaíso, 1888); text of the 1917 edition"
     level: B2–C1
     note: "The opening ¡A, a picture in that edition, is written out (¡Amigo!); the verse caption printed under an illustration is left out."
     source: https://es.wikisource.org/wiki/El_rey_burgu%C3%A9s
-    public_domain: "Author died 1916; first published 1888. Public domain everywhere."
+    public_domain: "Author died 1916; first published 1887. Public domain everywhere."
   - slug: larra-vuelva-usted-manana
     lang: es
     title: Vuelva usted mañana
@@ -163,7 +164,7 @@ texts:
     published: 1858
     first_published_in: "Les Malheurs de Sophie (Paris, Hachette, Bibliothèque rose, 1858); text of the 1929 Hachette edition"
     level: A2–B1
-    note: "The first four chapters: La poupée de cire, L’enterrement, La chaux, Les petits poissons."
+    note: "The first four chapters (source pages /1 to /4): La poupée de cire, L’enterrement, La chaux, Les petits poissons. The speakers’ names, printed in small capitals, are written with a capital letter (Sophie., La bonne.); the captions of the edition’s four pictures are left out, and the eight sentences its pictures cut in two are joined."
     source: https://fr.wikisource.org/wiki/Les_Malheurs_de_Sophie/1
     public_domain: "Author died 1874; first published 1858. Public domain everywhere."
   - slug: daudet-la-chevre-de-monsieur-seguin
@@ -181,11 +182,11 @@ texts:
     title: La Dernière Classe
     author: Alphonse Daudet
     died: 1897
-    published: 1873
-    first_published_in: "Contes du lundi (Paris, Lemerre, 1873); text of the 1880 Lemerre edition"
+    published: 1872
+    first_published_in: "L’Événement (Paris, 13 May 1872); Contes du lundi (Paris, Lemerre, 1873); text of the 1880 Lemerre edition"
     level: B1
     source: https://fr.wikisource.org/wiki/Les_Contes_du_lundi/La_Derni%C3%A8re_classe
-    public_domain: "Author died 1897; first published 1873. Public domain everywhere."
+    public_domain: "Author died 1897; first published 1872. Public domain everywhere."
   - slug: maupassant-aux-champs
     lang: fr
     title: Aux champs
@@ -268,6 +269,7 @@ texts:
     published: 1919
     first_published_in: "《晨报·周年纪念增刊》 (1 December 1919); 《呐喊》 (1923)"
     level: B1
+    note: "著 as the particle (带著, 吹著) is written 着, as mainland simplified editions print it."
     source: https://zh.wikisource.org/wiki/一件小事
     public_domain: "Author died 1936: public domain in China and Taiwan (life + 50) since 1987 and in every life + 70 or life + 80 country. First published 1919, before 1931, so public domain in the US."
   - slug: zhu-ziqing-bei-ying
@@ -333,6 +335,7 @@ texts:
     published: 1919
     first_published_in: "《新青年》 vol. 6 no. 4 (April 1919); 《呐喊》 (1923)"
     level: B2
+    note: "偸 is written 偷 and 儍 傻, as mainland simplified editions print them."
     source: https://zh.wikisource.org/wiki/孔乙己
     public_domain: "Author died 1936: public domain in China and Taiwan since 1987 and in every life + 70 or life + 80 country. First published 1919, before 1931, so public domain in the US."
   - slug: luxun-gu-xiang
@@ -343,7 +346,7 @@ texts:
     published: 1921
     first_published_in: "《新青年》 vol. 9 no. 1 (May 1921); 《呐喊》 (1923)"
     level: B2
-    note: "馀 is written 余, as mainland simplified editions print it."
+    note: "馀 is written 余 and 偸 偷, as mainland simplified editions print them."
     source: https://zh.wikisource.org/wiki/故鄉
     public_domain: "Author died 1936: public domain in China and Taiwan since 1987 and in every life + 70 or life + 80 country. First published 1921, before 1931, so public domain in the US."
   - slug: luxun-she-xi
@@ -354,7 +357,7 @@ texts:
     published: 1922
     first_published_in: "《小说月报》 vol. 13 no. 12 (December 1922); 《呐喊》 (1923)"
     level: B2
-    note: "偸 is written 偷 and 賸 剩, as mainland simplified editions print them."
+    note: "偸 is written 偷, 賸 剩 and 馀 余, as mainland simplified editions print them."
     source: https://zh.wikisource.org/wiki/社戲
     public_domain: "Author died 1936: public domain in China and Taiwan since 1987 and in every life + 70 or life + 80 country. First published 1922, before 1931, so public domain in the US."
   - slug: zhu-ziqing-he-tang-yue-se
@@ -365,7 +368,7 @@ texts:
     published: 1927
     first_published_in: "《小说月报》 vol. 18 no. 7 (10 July 1927); 《背影》 (1928)"
     level: B2
-    note: "Text of 《背影》 (开明书店, 1928). The lines it quotes from 梁元帝《采莲赋》 and 《西洲曲》 are classical Chinese."
+    note: "Text of 《背影》 (开明书店, 1928). The lines it quotes from 梁元帝《采莲赋》 and 《西洲曲》 are classical Chinese. 馀 is written 余, as mainland simplified editions print it."
     source: https://zh.wikisource.org/wiki/荷塘月色
     public_domain: "Author died 1948: public domain in China (life + 50) since 1999 and in every life + 70 country since 2019. First published 1927, before 1931, so public domain in the US."
   - slug: luxun-teng-ye-xian-sheng
@@ -376,7 +379,7 @@ texts:
     published: 1926
     first_published_in: "《莽原》 vol. 1 no. 23 (10 December 1926); 《朝花夕拾》 (1928)"
     level: B2
-    note: "著 as the particle (戴著, 接著) is written 着 (著作 stays), and 仿彿 (a half-converted 彷彿) 仿佛, as mainland simplified editions print them."
+    note: "著 as the particle (戴著, 接著) is written 着 (著作 stays), 仿彿 (a half-converted 彷彿) 仿佛 and 馀 余, as mainland simplified editions print them."
     source: https://zh.wikisource.org/wiki/藤野先生
     public_domain: "Author died 1936: public domain in China and Taiwan since 1987 and in every life + 70 or life + 80 country. First published 1926, before 1931, so public domain in the US."
   - slug: luxun-zhu-fu
@@ -398,7 +401,7 @@ texts:
     published: 1921
     first_published_in: "《晨报副刊》, in parts, 4 December 1921 – 12 February 1922; 《呐喊》 (1923)"
     level: C1
-    note: "Text of 《鲁迅全集》 (1948). 偸 is written 偷, 矇眬 蒙眬 and 宣德𬬻 宣德炉, as mainland simplified editions print them."
+    note: "Text of 《鲁迅全集》 (1948). 偸 is written 偷, 馀 余, 矇眬 蒙眬 and 宣德𬬻 宣德炉, as mainland simplified editions print them."
     source: https://zh.wikisource.org/wiki/阿Q正傳
     public_domain: "Author died 1936: public domain in China and Taiwan since 1987 and in every life + 70 or life + 80 country. First published 1921–1922, before 1931, so public domain in the US."
   # --- Japanese (Aozora Bunko, 新字新仮名 editions; ruby readings removed)
@@ -411,7 +414,7 @@ texts:
     first_published_in: "「イーハトヴ童話　注文の多い料理店」 (杜陵出版部・東京光原社, 1 December 1924)"
     level: A2–B1
     source: https://www.aozora.gr.jp/cards/000081/card43754.html
-    public_domain: "Author died 1933; first published 1924. Public domain everywhere (Aozora Bunko lists it as out of copyright)."
+    public_domain: "Author died 1933; first published 1924. Public domain in Japan (Aozora Bunko lists it as out of copyright), in the US and in every country with a term of life + 80 or less; not yet in Mexico (life + 100)."
   - slug: miyazawa-donguri-to-yamaneko
     lang: ja
     title: どんぐりと山猫
@@ -421,7 +424,7 @@ texts:
     first_published_in: "「イーハトヴ童話　注文の多い料理店」 (杜陵出版部・東京光原社, 1 December 1924)"
     level: A2–B1
     source: https://www.aozora.gr.jp/cards/000081/card43752.html
-    public_domain: "Author died 1933; first published 1924. Public domain everywhere (Aozora Bunko lists it as out of copyright)."
+    public_domain: "Author died 1933; first published 1924. Public domain in Japan (Aozora Bunko lists it as out of copyright), in the US and in every country with a term of life + 80 or less; not yet in Mexico (life + 100)."
   - slug: arishima-hitofusa-no-budo
     lang: ja
     title: 一房の葡萄
@@ -475,7 +478,7 @@ texts:
     first_published_in: "「岩手毎日新聞」 8 April 1923"
     level: B1
     source: https://www.aozora.gr.jp/cards/000081/card46605.html
-    public_domain: "Author died 1933; first published 1923. Public domain everywhere (Aozora Bunko lists it as out of copyright)."
+    public_domain: "Author died 1933; first published 1923. Public domain in Japan (Aozora Bunko lists it as out of copyright), in the US and in every country with a term of life + 80 or less; not yet in Mexico (life + 100)."
   - slug: akutagawa-toshishun
     lang: ja
     title: 杜子春
@@ -525,16 +528,16 @@ texts:
     published: 1925
     first_published_in: "「青空」 創刊号 (青空社, January 1925)"
     level: B2–C1
-    note: "Aozora's one 外字 (「さんずい＋闊」, in 濶歩) is written as the Unicode character 濶."
+    note: "Aozora's one 外字 (「さんずい＋闊」, JIS 2-79-45, U+24103 𤄃, in 濶歩) is written 濶, its common form."
     source: https://www.aozora.gr.jp/cards/000074/card424.html
-    public_domain: "Author died 1932; first published 1925. Public domain everywhere (Aozora Bunko lists it as out of copyright)."
+    public_domain: "Author died 1932; first published 1925. Public domain in Japan (Aozora Bunko lists it as out of copyright), in the US and in every country with a term of life + 80 or less; not yet in Mexico (life + 100)."
   - slug: natsume-watakushi-no-kojin-shugi
     lang: ja
     title: 私の個人主義
     author: 夏目漱石 (Natsume Sōseki)
     died: 1916
     published: 1915
-    first_published_in: "A lecture at the 学習院輔仁会, 25 November 1914; printed in 「輔仁会雑誌」 (March 1915)"
+    first_published_in: "A lecture at the 学習院輔仁会, 25 November 1914; first printed in 『現代文集』 (実業之世界社, 12 March 1915), then in 「輔仁会雑誌」 no. 95 (22 March 1915) as 「輔仁会に於ける講演」"
     level: C1
     source: https://www.aozora.gr.jp/cards/000148/card772.html
     public_domain: "Author died 1916; first published 1915. Public domain everywhere (Aozora Bunko lists it as out of copyright)."
@@ -548,7 +551,7 @@ texts:
     first_published_in: "「어린이」 February 1924"
     level: A2
     source: https://ko.wikisource.org/wiki/금도끼
-    public_domain: "Author died 1931; first published 1924. Public domain everywhere."
+    public_domain: "Author died 1931; first published 1924. Public domain in Korea, in the US and in every country with a term of life + 80 or less; not yet in Mexico (life + 100)."
   - slug: bang-jeonghwan-horangi-hyeongnim
     lang: ko
     title: 호랑이 형님
@@ -558,7 +561,7 @@ texts:
     first_published_in: "「어린이」 January 1926"
     level: A2–B1
     source: https://ko.wikisource.org/wiki/호랑이_형님
-    public_domain: "Author died 1931; first published 1926. Public domain everywhere."
+    public_domain: "Author died 1931; first published 1926. Public domain in Korea, in the US and in every country with a term of life + 80 or less; not yet in Mexico (life + 100)."
   - slug: bang-jeonghwan-sigoljwi-seoul-gugyeong
     lang: ko
     title: 시골쥐 서울 구경
@@ -568,7 +571,7 @@ texts:
     first_published_in: "「어린이」 October 1926"
     level: A2–B1
     source: https://ko.wikisource.org/wiki/시골쥐_서울_구경
-    public_domain: "Author died 1931; first published 1926. Public domain everywhere."
+    public_domain: "Author died 1931; first published 1926. Public domain in Korea, in the US and in every country with a term of life + 80 or less; not yet in Mexico (life + 100)."
   - slug: bang-jeonghwan-sawol-geumeumnal-bam
     lang: ko
     title: 4월 그믐날 밤
@@ -578,7 +581,7 @@ texts:
     first_published_in: "「어린이」 vol. 2 no. 5 (May 1924)"
     level: A2–B1
     source: https://ko.wikisource.org/wiki/4월_그믐날_밤
-    public_domain: "Author died 1931; first published 1924. Public domain everywhere."
+    public_domain: "Author died 1931; first published 1924. Public domain in Korea, in the US and in every country with a term of life + 80 or less; not yet in Mexico (life + 100)."
   - slug: bang-jeonghwan-mannyeon-syeocheu
     lang: ko
     title: 만년 셔츠
@@ -588,14 +591,14 @@ texts:
     first_published_in: "「어린이」 March 1927"
     level: B1
     source: https://ko.wikisource.org/wiki/만년_셔츠
-    public_domain: "Author died 1931; first published 1927. Public domain everywhere."
+    public_domain: "Author died 1931; first published 1927. Public domain in Korea, in the US and in every country with a term of life + 80 or less; not yet in Mexico (life + 100)."
   - slug: hyeon-jingeon-b-sagam-gwa-reobeureteo
     lang: ko
     title: B사감과 러브레터
     author: 현진건 (Hyeon Jin-geon)
     died: 1943
     published: 1925
-    first_published_in: "「조선문단」 (1925)"
+    first_published_in: "「조선문단」 no. 5 (February 1925)"
     level: B1–B2
     note: "The source's section ornaments are written * * *."
     source: https://ko.wikisource.org/wiki/B사감과_러브레터
@@ -616,7 +619,7 @@ texts:
     author: 현진건 (Hyeon Jin-geon)
     died: 1943
     published: 1926
-    first_published_in: "『조선의 얼굴』 (글벗집, March 1926)"
+    first_published_in: "「조선일보」 (January 1926) as 「그의 얼굴」; 『조선의 얼굴』 (글벗집, March 1926) as 「고향」"
     level: B2
     note: "The man on the train speaks his Gyeongsang dialect (있는기오, 같더마)."
     source: https://ko.wikisource.org/wiki/고향_(현진건)
@@ -653,7 +656,7 @@ texts:
     level: B2–C1
     note: "A dash the transcription writes ―--- is printed ――."
     source: https://ko.wikisource.org/wiki/탈출기
-    public_domain: "Author died 1932; first published 1925. Public domain everywhere."
+    public_domain: "Author died 1932; first published 1925. Public domain in Korea, in the US and in every country with a term of life + 80 or less; not yet in Mexico (life + 100)."
   - slug: kim-dongin-baettaragi
     lang: ko
     title: 배따라기
@@ -671,7 +674,7 @@ texts:
     author: 이효석 (Lee Hyo-seok)
     died: 1942
     published: 1936
-    first_published_in: "「조광」 (1936), as 「모밀꽃 필 무렵」"
+    first_published_in: "「조광」 October 1936, as 「모밀꽃 필 무렵」"
     level: C1
     note: "The title is spelled as today (모밀 in 1936); the text is the modern-spelling transcription."
     source: https://ko.wikisource.org/wiki/메밀꽃_필_무렵
@@ -680,7 +683,7 @@ texts:
 
 # Poems: one file per language, each poem with the same fields as a text plus its lines
 # ([original, English] or, for zh/ja/ko, [original, reading, English]). The English lines and the
-# readings are ours (Sect Academy), written for this shelf; no published translation was used.
+# readings are ours, written for this shelf; no published translation was used.
 poems:
   es: es/poems.yaml
   fr: fr/poems.yaml

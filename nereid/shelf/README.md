@@ -1,7 +1,7 @@
 # Starter shelf
 
 Public-domain stories, essays and famous poems in Spanish, French, Mandarin Chinese, Japanese and
-Korean, from short fables (A2) to essays and novellas (C1), shipped with Sect Academy so the Read
+Korean, from short fables (A2) to essays and novellas (C1), shipped with the app so the Read
 tab has something to open on day one at every level. They appear on
 the Books tab under "Starter shelf", open in the same reader (tap a word to look it up), and keep a
 reading position under the id `shelf:<lang>:<slug>`. They are read-only, are never copied into the
@@ -18,8 +18,9 @@ user's `<state file>.books/` folder and do not count against the user's shelf ca
 ## The rules (checked by `tests/test_shelf.py`)
 
 - **Public domain everywhere we can tell**: the author died before 1955 and the work was first
-  published before 1931 (so it is public domain in the US, and in every country with a term of
-  life + 70 or life + 80). A work outside that rule needs a `pd_exception` that argues its case;
+  published before 1931 (so it is public domain in the US and in every country with a term of
+  life + 70; in a life + 80 country only where the author died before 1946, which leaves out
+  朱自清 (1948) and 김동인 (1951), whose entries say life + 70). A work outside that rule needs a `pd_exception` that argues its case;
   two poems and two stories have one (宮沢賢治「雨ニモマケズ」, printed 1934, 윤동주「서시」, printed
   1948, 新美南吉「ごん狐」, 1932, and 이효석「메밀꽃 필 무렵」, 1936: all were already out of
   copyright at home on 1 January 1996, so the URAA restored no US copyright). Countries with longer terms (Mexico, life + 100) may differ for authors who died
