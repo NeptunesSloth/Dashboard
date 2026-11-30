@@ -26,14 +26,14 @@ history. Do not bring back game mechanics, rewards for study, or themed wording.
 ## Run / test
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt -r requirements-dev.txt   # run + tests; requirements.txt alone runs the app (Python 3.11 to 3.14)
 python -m nereid                    # http://127.0.0.1:8200
 
 python -m nereid.packs              # validate every course file (CI gate)
 python -m pytest -q                 # tests (CI gate)
 ruff check .                        # lint (CI gate)
 python -m nereid & python tests/smoke_browser.py   # browser smoke (CI gate)
-python scripts/build_release.py     # the Windows download: dist/Nereid-<date>-windows.zip (start files: release/; tests/test_release.py)
+python scripts/build_release.py     # the Windows download: dist/Nereid-<date>-windows.zip, with its own Python (python.org's embeddable package: BUNDLED + its SHA-256 in the script, fetched at build time, never run; built from requirements.txt alone, which pins every run-time package, the transitive ones too, and the build stops on one that is not pinned; test packages live in requirements-dev.txt; packages installed into python/site-packages; an installed Python + wheels/ is the fallback; start files and the offline checklist: release/; tests/test_release.py, which also holds CI's Python matrix to PYTHONS)
 ```
 
 `node --check nereid/static/<file>.js` catches JS syntax errors. The

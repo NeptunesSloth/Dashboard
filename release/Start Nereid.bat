@@ -1,7 +1,11 @@
 @echo off
 rem Start Nereid: double-click this file.
-rem The first start makes a Python environment (.venv) in this folder and installs the packages from the
-rem wheels folder, with no internet. Progress is kept in %LOCALAPPDATA%\Nereid, outside this folder, so a
+rem Nereid runs on the Python in this folder (python\python.exe, with the packages it needs already in
+rem python\site-packages): nothing is installed, no Python on the PC is used, and no internet is needed.
+rem Only when that Python is missing or does not start is a Python installed on the PC used instead: the
+rem first start then makes a Python environment (.venv) in this folder and installs the packages from the
+rem wheels folder, also with no internet. The first line printed says which of the two is in use.
+rem Progress is kept in %LOCALAPPDATA%\Nereid, outside this folder, so a
 rem newer copy unzipped over this one or beside it goes on with the same progress.
 rem (Kept in the repository as release\Start Nereid.bat; scripts\build_release.py fills in the Python
 rem versions and writes it with Windows line endings. No parenthesised blocks below: a path with brackets
@@ -12,6 +16,7 @@ set "HERE=%~dp0"
 title Nereid
 cd /d "%HERE%"
 
+set "OWN_PY=%HERE%python\python.exe"
 set "VENV=%HERE%.venv"
 set "VENV_PY=%HERE%.venv\Scripts\python.exe"
 set "STAMP=%HERE%.venv\nereid-requirements.txt"
@@ -35,6 +40,31 @@ set "NEREID_FILE=%DATA%\Nereid\nereid_state.json"
 set "CARRY=--carry-over"
 :save_chosen
 
+rem The Python in this folder first: used when it starts and finds the packages the app imports (a check
+rem of about a second). The check's exit code is tested both ways: a program that Windows could not load
+rem ends with a negative one, and "if errorlevel 1" alone does not see those.
+if not exist "%OWN_PY%" goto own_missing
+"%OWN_PY%" -c "import fastapi, pydantic, uvicorn, yaml" <nul >nul 2>nul
+if errorlevel 1 goto own_failed
+if not errorlevel 0 goto own_failed
+echo Nereid is using the Python in this folder (python\python.exe, Python @PYTHON_BUNDLED@). Nothing installed on this PC is needed.
+"%OWN_PY%" "%HERE%launch.py" %CARRY%
+if errorlevel 1 goto stopped
+endlocal
+exit /b 0
+
+:own_missing
+echo Nereid's own Python (the python folder) is not in this folder, so it falls back on a Python installed on this PC.
+goto fallback
+
+:own_failed
+echo Nereid's own Python (python\python.exe) did not start, so it falls back on a Python installed on this PC. What its own said:
+"%OWN_PY%" -c "import fastapi, pydantic, uvicorn, yaml" <nul
+echo.
+goto fallback
+
+:fallback
+rem From here on, as before there was a Python in this folder: one installed on the PC, .venv, the wheels.
 rem Set up already? Then start, after a reinstall if requirements.txt changed (a newer copy unzipped over this one).
 if not exist "%VENV_PY%" goto setup
 "%VENV_PY%" -c "import sys" <nul >nul 2>nul
@@ -100,7 +130,10 @@ pause
 exit /b 1
 
 :no_python
-echo Nereid needs Python, and this PC does not have it yet. To install it (once):
+echo But this PC has no Python installed, so Nereid cannot start. The quickest way to put it right:
+echo unzip the Nereid download again into a new folder and start it from there. That brings its own Python back.
+echo.
+echo Or install Python (once):
 echo   1. Go to https://www.python.org/downloads/windows/
 echo   2. Download the "Windows installer (64-bit)" of Python @PYTHON_BEST@ (versions %COVERED_TEXT% all work).
 echo   3. Run it, tick "Add python.exe to PATH" at the bottom of its first screen, then click "Install Now".
