@@ -358,7 +358,7 @@ units:
          q: "A technician plans to degauss 200 retired solid-state drives and then donate them to a school. Why is the plan inadequate, and what is the BEST alternative?",
          choices: ["Degaussing works on SSDs only when repeated; degauss each drive twice and then donate", "Degaussing does not erase flash; use the drives' secure or cryptographic erase and verify", "Degaussing is excessive for a donation; a quick format of each drive is enough", "Degaussing leaves SSDs readable; shred every drive and donate the remains instead"],
          answer: 1,
-         why: "Degaussing disrupts magnetic media and has no effect on flash cells, so the data would survive. Cryptographic or secure erase sanitizes the SSD while leaving it usable; shredding is secure but defeats the purpose of donating."}
+         why: "Degaussing disrupts magnetic media and has no effect on flash cells, so the data would survive. Cryptographic or secure erase sanitizes the SSD while leaving it usable; shredding would leave nothing to donate."}
       - {id: sp-4d-q15, type: mcq,
          q: "Monthly unauthenticated network scans of the workstation fleet report almost nothing, yet an attacker has just exploited a two-year-old flaw in a locally installed PDF reader. Which change would BEST close this visibility gap?",
          choices: ["Scanning the workstations weekly instead of monthly", "Scanning all 65,535 TCP ports on every workstation", "Running credentialed scans or scanner agents on the workstations", "Adding the workstations to the IPAM system"],

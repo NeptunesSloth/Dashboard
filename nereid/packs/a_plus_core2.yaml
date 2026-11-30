@@ -925,8 +925,8 @@ units:
 
       | Method | Result |
       | Standard (quick) format | Data is still recoverable |
-      | Erasing/wiping (overwriting) | Data gone, drive reusable |
-      | Degaussing | Magnetic media erased and unusable; no effect on SSDs |
+      | Erasing/wiping (overwriting; an SSD's own secure erase) | Data gone, drive reusable |
+      | Degaussing | Magnetic media erased (if the degausser is strong enough for it) and unusable; no effect on SSDs |
       | Shredding, drilling, incineration | Drive physically destroyed |
 
       If a contractor does the work, obtain a **certificate of destruction**.
@@ -952,7 +952,7 @@ units:
       - id: ap2-2d-degauss
         type: concept
         term: "Degaussing"
-        def: "Exposing a hard disk or tape to a powerful magnetic field so that the stored data is scrambled and the media can no longer be used."
+        def: "Exposing a hard disk or tape to a magnetic field strong enough for that medium so that the stored data is scrambled and the media can no longer be used."
       - id: ap2-2d-stdformat
         type: concept
         term: "Standard formatting"
@@ -991,7 +991,7 @@ units:
           - "Deleting the files and emptying the Recycle Bin"
           - "Physically shredding each SSD"
         answer: 3
-        why: "Shredding destroys the flash chips themselves. Degaussing is the tempting choice, but SSDs store data as electrical charge, not magnetism, so a magnetic field does not erase them; formatting and deleting leave the data recoverable."
+        why: "Shredding destroys the flash chips themselves; for the most sensitive data NIST now prefers disintegrating, incinerating or melting. Degaussing is the tempting choice, but SSDs store data as electrical charge, not magnetism, so a magnetic field does not erase them; formatting and deleting leave the data recoverable."
       - id: ap2-2d-q02
         type: mcq
         q: "A technician unboxes a new wireless router for a small office. Which task should be done FIRST during setup?"

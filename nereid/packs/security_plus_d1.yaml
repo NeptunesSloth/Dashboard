@@ -566,7 +566,7 @@ units:
         q: "A laptop with full-disk encryption is switched on and logged in when malware running as the user uploads a folder of contracts. Why did the encryption not help, and what would BEST add protection for those contracts?"
         choices: ["The disk key was too short; use a longer key", "The disk is transparently decrypted while the system is unlocked; add file-level encryption with separately held keys", "Only the system partition was encrypted; add partition encryption for the data partition", "The algorithm was symmetric; switch the disk to asymmetric encryption"]
         answer: 1
-        why: "Full-disk encryption protects a powered-off or locked drive; once unlocked, every process sees plaintext. File-level encryption keeps selected files encrypted until a separate key is supplied. Partition encryption has the same weakness as full-disk once mounted."
+        why: "Full-disk encryption protects a drive while the machine is powered off; once unlocked at start-up, every process sees plaintext. File-level encryption keeps selected files encrypted until a separate key is supplied. Partition encryption has the same weakness as full-disk once mounted."
       - id: sp-1e-q11
         type: mcq
         q: "Backup tapes of a customer database must be unreadable if stolen in transit to the vault. The ten applications that query the database cannot be modified. Which solution BEST meets both constraints?"
