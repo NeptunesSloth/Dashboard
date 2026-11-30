@@ -3,7 +3,7 @@
 A self-hosted app for studying every day: languages (French, Spanish, Korean, Mandarin and Japanese,
 each A1 to C1, with conversations, listening, picture lessons and an opt-in swearing & slang course; drills
 of verb forms and numbers; a writing pad for characters; a reader with offline dictionaries) and IT
-certificates (Security+, Network+, ISC2 CC, A+, CySA+, CCNA), in short daily sessions scheduled by spaced
+certificates (Security+, Network+, ISC2 CC, A+, CySA+, CCNA, CISSP), in short daily sessions scheduled by spaced
 repetition, with a few games (Play) on what you have already learned.
 
 The name, Nereid (one of Neptune's moons), is written in one place (`APP_NAME`
@@ -145,6 +145,7 @@ After this, nothing in Nereid needs the internet.
 | CompTIA A+ Core 2 (220-1202) | 28 units, 782 items | Operating systems, security, software troubleshooting, procedures, with hands-on questions (Windows and Linux command lines) |
 | CompTIA CySA+ (CS0-004) | 28 units, 722 items | Analyst practice built on real-looking logs and tool output, with hands-on log questions |
 | Cisco CCNA (200-301 v2.0, from 3 Feb 2027) | 44 units, 986 items | v2.0 domains; command-line labs; configuration and verification; subnetting and routing worked; topics v2.0 dropped kept as background units outside the mocks |
+| ISC2 CISSP (outline in force from 15 April 2027) | 49 units, 1,552 items | all eight domains at the 2027 weights; a unit on reading best-answer questions and a best-answer practice unit per domain, every option with its reason; a 150-question mock |
 
 Each language is **one long course**: its levels (A1, A2, B1, B2, C1) follow on from
 each other, so taking up French takes up all of it. Only the level you are on

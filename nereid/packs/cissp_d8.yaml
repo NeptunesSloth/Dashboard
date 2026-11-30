@@ -1,0 +1,1572 @@
+# ISC2 CISSP, exam outline effective 15 April 2027 - Domain 8, Software Development Security.
+# Original content written against the public outline. No real exam items.
+# Syllabus: docs/research/notes/blueprint_cissp.md (section 10, and the plan in section 13).
+#   cs-8a  8.1  the SDLC, its methods and maturity
+#   cs-8b  8.2  controls in the development ecosystem
+#   cs-8c  8.3, 8.4  how effective software security is; acquired software
+#   cs-8d  8.5  secure coding and APIs
+#   cs-8z  all  best-answer practice
+part_of: cissp
+units:
+  - id: cs-8a
+    title: "The SDLC, its methods and maturity"
+    domain: "8"
+    goal: "I can choose a development method for a stated need, place security in every phase, and judge a development organisation's maturity."
+    notes: |
+      No other course here teaches how software is built. CISSP asks the manager's questions: which method fits, where security enters, and how mature the process is.
+
+      **Methods**
+
+      | Method | How it runs | Security fits in |
+      |---|---|---|
+      | **Waterfall** | Phases one after another (requirements, design, code, test, deploy, maintain), each signed off before the next | Requirements and design reviews; a late change is costly |
+      | **Spiral** | Repeated loops; each sets objectives, finds and resolves the biggest risks (often with a prototype), builds, then plans the next loop | Risk analysis is built into every loop |
+      | **Agile** | Short iterations that deliver working software, close work with the customer, change welcomed | Security requirements as backlog items with acceptance criteria and in the definition of done |
+      | **DevOps** | Development and operations as one team, automated build, test and deploy, small frequent releases | Automation |
+      | **DevSecOps** | DevOps with security checks automated in the pipeline and owned by everyone | Every commit |
+      | **SAFe** (Scaled Agile Framework) | Agile across many teams, grouped in trains that plan together on a fixed cadence | Shared security work planned at train level |
+
+      **Shift left** means moving security work earlier: requirements, threat modelling and code checks rather than a test just before release. A flaw found at design costs far less to fix than one found in production.
+
+      **Maturity.** The **CMM** has five levels: 1 Initial (ad hoc, success by individual effort), 2 Repeatable (basic project management; success can be repeated), 3 Defined (one documented standard process across the organisation), 4 Managed (the process is measured quantitatively), 5 Optimizing (continuous improvement from those measures). CMMI renames level 2 "Managed" and level 4 "Quantitatively Managed". Levels build on each other: you cannot measure a process you have not defined. **OWASP SAMM** scores software security in five business functions (Governance, Design, Implementation, Verification, Operations), each with three practices (Design holds threat assessment, security requirements and secure architecture), and each practice is scored at three maturity levels.
+
+      **NIST SSDF** (SP 800-218) lists outcome-based practices in four groups: Prepare the Organization, Protect the Software (keep code and releases from tampering; let users verify releases), Produce Well-Secured Software, Respond to Vulnerabilities. It fits any method, Agile included. An **SBOM** lists every component of a release: supplier, name, version and how components relate (what includes what), in a machine-readable format (SPDX, CycloneDX). Customers and regulators increasingly require one with each release; generate it in the build so it is never stale.
+
+      **Change management** in development runs request control (the request is made and weighed for cost and benefit), change control (the change is made and tested), release control (it is approved for release after acceptance testing). Emergency changes follow a faster path, still recorded and reviewed afterwards. **Operation and maintenance** is the longest phase: patches, monitoring and changes until retirement, and someone must own security through it. An **integrated product team** brings every needed discipline (developers, testers, security, operations, users, purchasing) into one team that owns the product's decisions.
+    items:
+      - {id: cs-8a-waterfall, type: concept, term: "Waterfall model",
+         def: "A development model in which requirements, design, coding, testing and deployment happen once each, in sequence, each phase finished and signed off before the next starts."}
+      - {id: cs-8a-spiral, type: concept, term: "Spiral model",
+         def: "A development model of repeated loops, each of which sets objectives, identifies and resolves the largest risks, often with a prototype, builds and evaluates, then plans the next loop."}
+      - {id: cs-8a-agile, type: concept, term: "Agile development",
+         def: "An approach that delivers working software in short iterations, works closely with the customer throughout and treats changing requirements as normal rather than as a failure of planning."}
+      - {id: cs-8a-devops, type: concept, term: "DevOps",
+         def: "A way of working in which the people who build software and the people who run it form one team, automate building, testing and deployment, and release small changes often."}
+      - {id: cs-8a-devsecops, type: concept, term: "DevSecOps",
+         def: "The practice of building automated security checks into a team's build and deployment pipeline and making security a shared responsibility of everyone who builds and runs the software."}
+      - {id: cs-8a-safe, type: concept, term: "Scaled Agile Framework (SAFe)",
+         def: "A published framework for running agile development across many teams at once, grouping teams into larger trains that plan together on a fixed cadence and align with portfolio goals."}
+      - {id: cs-8a-shift-left, type: concept, term: "Shift left",
+         def: "Moving security activities such as requirements, threat modelling and code checks to earlier points in the lifecycle, where flaws are cheaper to fix than after release."}
+      - {id: cs-8a-cmm, type: concept, term: "Capability Maturity Model (CMM)",
+         def: "A five-level scale that rates how disciplined an organisation's software process is, from ad hoc work that depends on individuals up to measured, continuously improved processes."}
+      - {id: cs-8a-cmm-repeatable, type: concept, term: "Repeatable (CMM level 2)",
+         def: "The maturity level at which basic project management is in place, so a project like an earlier successful one can repeat its success, though no organisation-wide standard process exists yet."}
+      - {id: cs-8a-cmm-optimizing, type: concept, term: "Optimizing (CMM level 5)",
+         def: "The highest maturity level, at which an organisation uses the measurements of its processes to improve them continuously."}
+      - {id: cs-8a-samm, type: concept, term: "OWASP Software Assurance Maturity Model (SAMM)",
+         def: "An open model that scores an organisation's software security practices in five business functions, Governance, Design, Implementation, Verification and Operations, each split into practices scored at three maturity levels."}
+      - {id: cs-8a-ssdf, type: concept, term: "NIST Secure Software Development Framework (SSDF)",
+         def: "A set of outcome-based secure development practices in four groups (prepare the organisation, protect the software, produce well-secured software, respond to vulnerabilities), meant to be added to any lifecycle."}
+      - {id: cs-8a-sbom, type: concept, term: "Software bill of materials (SBOM)",
+         def: "A machine-readable inventory of the components in a software release, giving each one's supplier, name and version and how the components depend on one another."}
+      - {id: cs-8a-ipt, type: concept, term: "Integrated product team",
+         def: "A cross-functional team that draws people from every discipline a product needs, such as engineering, testing, security, operations, purchasing and the users, and shares responsibility for the product's decisions."}
+      - {id: cs-8a-om, type: concept, term: "Operation and maintenance phase",
+         def: "The usually longest part of a system's life, after deployment and before retirement, in which it is run, monitored, patched and changed under control."}
+      - {id: cs-8a-release-control, type: concept, term: "Release control",
+         def: "The last stage of software change management, in which a change that has been made and tested is approved for deployment, typically after acceptance testing by the users."}
+
+      - {id: cs-8a-q01, type: mcq,
+         q: "A manufacturer is building firmware for an infusion pump. The requirements are fixed and fully understood before work starts, and the customer's contract requires each stage to be completed, documented and signed off before the next begins. Which development model fits these conditions?",
+         choices: ["Agile, with two-week sprints", "Waterfall", "DevOps, with continuous deployment", "Scaled Agile Framework"],
+         answer: 1,
+         why: "Fixed, known requirements and a formal sign-off between stages are exactly the conditions Waterfall assumes. The agile methods expect requirements to change and deliver in increments, which this contract's stage gates do not ask for."}
+      - {id: cs-8a-q02, type: mcq,
+         q: "A team is building a system unlike anything the company has made, with high technical uncertainty. Management wants each round of work to start by naming the biggest risks and resolving them, often with a prototype, before more is built. Which model is this?",
+         choices: ["Waterfall", "DevOps", "Spiral", "Scaled Agile Framework"],
+         answer: 2,
+         why: "Risk analysis at the start of every loop, resolved with prototypes, is what defines the spiral model. Agile methods also iterate, but they are driven by delivering customer value, not by an explicit risk-resolution step in each round."}
+      - {id: cs-8a-q03, type: mcq,
+         q: "A bank has fifteen agile teams working on one online banking platform. Their releases clash, security work falls between teams, and nobody plans across them. Leadership wants a published way of planning and delivering agile work across many teams on a shared cadence. What are they looking for?",
+         choices: ["The Scaled Agile Framework", "The Capability Maturity Model", "The Secure Software Development Framework", "The spiral model"],
+         answer: 0,
+         why: "SAFe exists to run agile across many teams that plan together on a fixed cadence. CMM rates process maturity and SSDF lists secure development practices; neither is a way of coordinating teams' delivery."}
+      - {id: cs-8a-q04, type: mcq,
+         q: "An assessor finds that every project in a software company follows one documented, organisation-wide development process, tailored by written rules. The process is not yet measured with numbers, and improvements are made only when someone complains. At which CMM level is the company?",
+         choices: ["Repeatable (level 2)", "Managed (level 4)", "Optimizing (level 5)", "Defined (level 3)"],
+         answer: 3,
+         why: "A single documented standard process used across the organisation is level 3, Defined. Level 4 adds quantitative measurement of that process, which is missing here; level 2 has project-level discipline but no organisation-wide standard."}
+      - {id: cs-8a-q05, type: mcq,
+         q: "A start-up ships software on time only when its two senior developers work through the night. Nothing about how projects are run is written down, and estimates are rarely met. At which CMM level is it?",
+         choices: ["Initial (level 1)", "Repeatable (level 2)", "Defined (level 3)", "Managed (level 4)"],
+         answer: 0,
+         why: "Success that depends on individual heroics, with no stable process, is level 1, Initial. Level 2 needs at least basic project management that lets a success be repeated."}
+      - {id: cs-8a-q06, type: mcq,
+         q: "An OWASP SAMM assessment scores a company high on secure build and security testing but very low on threat assessment and security requirements. In which SAMM business function are its weakest practices?",
+         choices: ["Governance", "Verification", "Design", "Operations"],
+         answer: 2,
+         why: "SAMM puts threat assessment, security requirements and security architecture under Design. Verification holds the testing practices, where this company is already strong."}
+      - {id: cs-8a-q07, type: mcq,
+         q: "A software company restricts who can change its source repositories, keeps every release in a protected archive, and publishes signatures so customers can check that a download has not been altered. Which SSDF practice group do these measures mainly serve?",
+         choices: ["Prepare the Organization", "Respond to Vulnerabilities", "Produce Well-Secured Software", "Protect the Software"],
+         answer: 3,
+         why: "Protect the Software covers keeping code and releases from tampering and unauthorised access and giving users a way to verify releases. Produce Well-Secured Software is about designing, coding and testing the software well, not guarding it."}
+      - {id: cs-8a-q08, type: mcq,
+         q: "After a run of security bugs, a vendor sets up a published way to receive vulnerability reports, fixes each report by risk, and studies the root cause of each one to remove the whole class from its code. Which SSDF practice group is this?",
+         choices: ["Respond to Vulnerabilities", "Prepare the Organization", "Protect the Software", "Produce Well-Secured Software"],
+         answer: 0,
+         why: "Receiving reports, fixing by risk and analysing root causes to prevent recurrence are the practices of Respond to Vulnerabilities. Prepare the Organization sets roles, policy and tooling before development, not the handling of reported flaws."}
+      - {id: cs-8a-q09, type: mcq,
+         q: "A company finds nearly all its security flaws in a penetration test two weeks before each release; the fixes then delay the release by a month. The CISO asks for a shift-left change. Which proposal is one?",
+         choices: ["Lengthen the penetration test window to four weeks before release", "Add a web application firewall in front of each released application", "Threat-model each design and run code scans in the developers' own builds", "Pay outside testers to retest every application after it goes live"],
+         answer: 2,
+         why: "Shift left moves security work earlier in the lifecycle, to requirements, design and coding, where flaws are cheaper to fix. A longer test window and post-release testing keep the work at the end or move it later; a firewall protects in production and fixes nothing."}
+      - {id: cs-8a-q10, type: mcq,
+         q: "A serious flaw is announced in a widely used open-source compression library. One software company tells its customers within two hours which of its products and versions contain the library; its competitor needs three weeks. What did the first company MOST likely have?",
+         choices: ["Code-signing certificates for all its products", "A software bill of materials for every release", "A web application firewall in front of its download site", "A dynamic scan of each product before release"],
+         answer: 1,
+         why: "An SBOM per release lists every component and version, so a search answers which releases contain the library. Code signing proves who released a file, and a dynamic scan tests behaviour; neither lists components."}
+      - {id: cs-8a-q11, type: mcq,
+         q: "A defence programme forms one standing team of software engineers, testers, a security engineer, operations staff, a user representative and a contracts specialist. Together they own the product's requirements, design and delivery decisions from start to retirement. What is this?",
+         choices: ["A change advisory board", "A security champions programme", "A project steering committee", "An integrated product team"],
+         answer: 3,
+         why: "A cross-functional team that owns the product's decisions across its life is an integrated product team. A change advisory board only approves changes, and a steering committee oversees from outside rather than doing the work."}
+      - {id: cs-8a-q12, type: mcq,
+         q: "A company switched to two-week sprints. Its 80-page security requirements document is never read, and security problems surface only in a hardening sprint before each release. Which practice puts security into the agile process itself?",
+         choices: ["Attach the security document to every team's charter and ask for confirmation that it was read", "Put security items in the backlog and the definition of done", "Hold a hardening sprint after every three feature sprints", "Commission an independent security review once a year"],
+         answer: 1,
+         why: "In agile, work that is not in the backlog or the definition of done does not get done; putting security there makes it part of every sprint. Hardening sprints and yearly reviews keep security at the end, which is the problem described."}
+
+      - id: cs-8a-b01
+        type: mcq
+        best: true
+        q: "You are the security architect for a new customer portal that has just begun gathering requirements. The board's stated goal for the programme is to cut the cost of fixing security flaws, which last year went mostly on rework after release. Which action BEST serves that goal?"
+        choices:
+          - "Book an independent penetration test for the week before go-live"
+          - "Set security requirements and threat-model the design now"
+          - "Put a web application firewall in front of the portal at launch"
+          - "Launch a bug bounty programme once the portal is live"
+        answer: 1
+        why: "The board's goal is cost of fixing, and a flaw is cheapest to remove before it is designed or coded; requirements and threat modelling at the start do that."
+        whys:
+          - "Useful assurance, but it finds flaws when they are already built and expensive to change."
+          - "Best: it prevents flaws at the stage where fixing them costs least, which is the board's stated goal."
+          - "Shields some attacks in production but fixes nothing, so the rework cost remains."
+          - "Finds flaws after release, the most expensive point to fix them."
+      - id: cs-8a-b02
+        type: mcq
+        best: true
+        q: "An assessor places your development organisation at CMM level 2, Repeatable: projects are managed, but each team uses its own process. The CIO wants to reach the next level within a year. Which initiative should come FIRST?"
+        choices:
+          - "Collect quantitative metrics on defect rates for every project"
+          - "Start a continuous-improvement board that reviews process data monthly"
+          - "Buy one application lifecycle tool for all teams"
+          - "Document one organisation-wide standard development process"
+        answer: 3
+        why: "Level 3, Defined, is one documented organisation-wide process; it is the next level, and the measuring and improving of later levels need it in place first."
+        whys:
+          - "Belongs to level 4; measuring is of little use while every team still runs a different process."
+          - "Belongs to level 5; improvement from data presumes a defined, measured process."
+          - "A tool can support a process but does not define one; buying it first automates inconsistency."
+          - "Best: a defined standard process is what level 3 requires, and the levels above build on it."
+      - id: cs-8a-b03
+        type: mcq
+        best: true
+        q: "Your security team has two engineers and the company has thirty agile teams, each releasing every two weeks. Security reviews now delay sprints and teams have started to skip them. Which approach BEST keeps security in the sprints at this scale?"
+        choices:
+          - "Train a security champion in each team to handle routine questions"
+          - "Require a security engineer's sign-off at the end of every sprint"
+          - "Have the whole portfolio penetration-tested once a year"
+          - "Publish a detailed secure development policy and require every team to follow it in each sprint"
+        answer: 0
+        why: "With two engineers for thirty teams, security has to live inside the teams; champions give each team someone who can handle the routine work and escalate the rest."
+        whys:
+          - "Best: it scales security knowledge into every team without making two people a bottleneck."
+          - "This is the bottleneck already making teams skip reviews; two people cannot sign off thirty teams' sprints."
+          - "Finds problems long after they were built and leaves the sprints themselves untouched."
+          - "A policy states what is expected but gives teams no help applying it inside each sprint."
+      - id: cs-8a-b04
+        type: mcq
+        best: true
+        q: "Your largest customer's new contract requires a software bill of materials with every release of your product. The product ships about twenty releases a month and pulls in several hundred open-source components. As product security manager, which approach BEST meets the requirement?"
+        choices:
+          - "Have an engineer compile a component spreadsheet each quarter and send it to the customer"
+          - "Give the customer read access to the product's source repository"
+          - "Generate a standard, machine-readable SBOM automatically in every release's build"
+          - "Run a component scan once a year and share its report"
+        answer: 2
+        why: "Twenty releases a month make any manual or periodic list stale at once; generating the SBOM in the build ties each list to the exact release, as the contract asks."
+        whys:
+          - "Quarterly and manual: most releases would ship with a list that no longer matches them."
+          - "Exposes the company's source and still gives no list of components per release."
+          - "Best: every release gets an accurate, standard SBOM with no manual step to forget."
+          - "A yearly report cannot describe twenty releases a month."
+      - id: cs-8a-b05
+        type: mcq
+        best: true
+        q: "At 2 a.m. a defect stops all online orders, costing the business heavily each hour. The fix is ready and tested, but the change advisory board meets on Thursday. You are the on-call service manager. What is the BEST action?"
+        choices:
+          - "Open a normal change request and schedule the fix for Thursday's board"
+          - "Deploy now under the emergency change procedure, with a review afterwards"
+          - "Take orders by phone behind a maintenance page until Thursday's board approves the fix"
+          - "Phone the business owner to ask whether the loss can be tolerated until Thursday"
+        answer: 1
+        why: "The business loss calls for speed, and the emergency procedure gives speed without losing authorisation, the record or the later review."
+        whys:
+          - "Keeps full control, but leaves orders stopped for days, which the business cannot absorb."
+          - "Best: the fix goes in now and change management still records, authorises and reviews it."
+          - "A workaround that keeps some revenue, but a phone line cannot replace online orders for days when a tested fix is ready."
+          - "Brings in the right person, but the emergency procedure exists for exactly this case and the heavy hourly loss is not in doubt."
+      - id: cs-8a-b06
+        type: mcq
+        best: true
+        q: "Marketing will change its priorities every month as customer feedback arrives, and the business wants working features in customers' hands as early as possible. You are asked to recommend a development method. Which is BEST?"
+        choices:
+          - "Waterfall, with a formal change control board for new requirements"
+          - "The spiral model, with a risk review at the start of each loop"
+          - "Agile, with security requirements kept as backlog items with acceptance criteria"
+          - "Waterfall in two large phases, each with its own sign-off"
+        answer: 2
+        why: "Requirements that change monthly and the need for early working features are the conditions agile is built for; keeping security in the backlog keeps it inside that rhythm."
+        whys:
+          - "Change control lets Waterfall absorb changes, but every one is costly and nothing ships until the end."
+          - "Handles risk well, but its loops are built around risk resolution, not frequent delivery to customers."
+          - "Best: it delivers working features early and treats monthly change as normal."
+          - "Still holds features back until a phase ends, and treats changing priorities as an exception."
+      - id: cs-8a-b07
+        type: mcq
+        best: true
+        q: "Several government customers ask your company to show that its development follows a recognised set of secure software practices. Engineering leadership will not give up its agile method. Which response BEST meets both conditions?"
+        choices:
+          - "Move development to Waterfall so that each phase leaves auditable sign-offs"
+          - "Map the company's practices to the SSDF and show the mapping"
+          - "Have every release independently evaluated under the Common Criteria"
+          - "Commission an assessment to reach CMM level 5"
+        answer: 1
+        why: "The SSDF is a recognised set of secure development practices written to fit any method, so the company can show conformance without giving up agile."
+        whys:
+          - "Breaks the stated condition of keeping the agile method, and a method change is not itself a secure-practice framework."
+          - "Best: it answers the customers' question directly and works with the existing method."
+          - "Evaluates a product, not the development practices, and doing it for every release is slow and costly."
+          - "Rates general process maturity, not secure development practices, and level 5 is a multi-year effort."
+      - id: cs-8a-b08
+        type: mcq
+        best: true
+        q: "A claims application went live three years ago and the project team that built it was disbanded. Since then its framework has gone unpatched, nobody reviews its logs, and changes are made by whoever has time. Which action BEST addresses the root cause?"
+        choices:
+          - "Name an accountable owner for its security in operation"
+          - "Put a web application firewall in front of it"
+          - "Rewrite the application on a current framework with security built in from the start"
+          - "Schedule an independent penetration test of the application every year"
+        answer: 0
+        why: "Every symptom comes from nobody owning the application after go-live; naming an accountable owner for the operation and maintenance phase fixes the cause."
+        whys:
+          - "Best: ownership is what is missing, and the patching, monitoring and change control follow from it."
+          - "Shields some attacks while the unowned, unpatched system decays behind it."
+          - "Costly, and the new system would decay the same way with no owner."
+          - "Detects flaws once a year but leaves nobody to fix them or patch in between."
+
+      - {id: cs-8a-m01, type: multi,
+         q: "A project manager describes a planned project: all requirements written and approved before design, then design, coding and testing in turn, with a client sign-off at the end of each. Which TWO statements about this model are true? (Choose TWO.)",
+         choices: ["Each loop begins with an explicit risk analysis and a prototype", "The team reprioritises its backlog at the start of every iteration", "Each phase is finished before the next one starts", "Working software reaches the customer every few weeks", "A requirement changed late in the project is expensive to absorb"],
+         answers: [2, 4],
+         why: "This is Waterfall: sequential, signed-off phases, and late changes ripple back through finished work. Frequent delivery and backlog reprioritisation describe agile; risk-driven loops describe the spiral model."}
+      - {id: cs-8a-m02, type: multi,
+         q: "A software supplier is mapping its practices to the NIST SSDF and must group them under the framework's practice groups. Which THREE of these are SSDF practice groups? (Choose THREE.)",
+         choices: ["Recover Services", "Prepare the Organization", "Protect the Software", "Respond to Vulnerabilities", "Identify Assets", "Govern the Portfolio"],
+         answers: [1, 2, 3],
+         why: "The SSDF's four groups are Prepare the Organization, Protect the Software, Produce Well-Secured Software and Respond to Vulnerabilities. The other three choices echo names from other frameworks, not the SSDF."}
+      - {id: cs-8a-m03, type: multi,
+         q: "A customer asks for a software bill of materials with each release of a monitoring product. The supplier's engineers want to know what it must contain. Which THREE does an SBOM record for each component? (Choose THREE.)",
+         choices: ["The full source code of the component", "The results of a dynamic scan of the running product", "The list of customers who run the product", "The component's name and its supplier", "The component's version", "How it relates to other components, such as what includes it"],
+         answers: [3, 4, 5],
+         why: "An SBOM is an inventory: who supplied each component, what it is, which version, and how components depend on each other. It is not the code itself, nor test results, nor customer data."}
+      - {id: cs-8a-o01, type: order,
+         q: "An assessor explains the Capability Maturity Model to a development director. Put its levels in order, lowest first.",
+         steps: ["Initial", "Repeatable", "Defined", "Managed", "Optimizing"],
+         why: "Ad hoc work (Initial) gains project discipline (Repeatable), then one organisation-wide process (Defined), then measurement of it (Managed), then continuous improvement from the measurements (Optimizing)."}
+      - {id: cs-8a-o02, type: order,
+         q: "A team runs a classic Waterfall project for a payroll system. Put its phases in order.",
+         steps: ["Gather and document the requirements", "Design the system", "Write the code", "Test the system against the requirements", "Deploy it and maintain it in operation"],
+         why: "Waterfall runs each phase once, in this sequence: you cannot design before you know the requirements or test before there is code to test."}
+      - {id: cs-8a-o03, type: order,
+         q: "A user asks for a new report in an in-house application, and the change goes through the three stages of software change management. Put the stages in order.",
+         steps: ["Request control: the request is logged and weighed for cost and benefit", "Change control: developers make the change and test it", "Release control: the tested change is approved for release after acceptance testing"],
+         why: "A change is first requested and approved in principle, then built and tested, and only then released; release control is the last gate before production."}
+
+  - id: cs-8b
+    title: "Controls in the development ecosystem"
+    domain: "8"
+    goal: "I can secure the languages, libraries, tools, pipelines and repositories that software is built with, and choose between static and dynamic testing."
+    notes: |
+      Security+ taught you code signing, version control and the names SAST and DAST; CySA+ ran the scanners. CISSP asks which control belongs where in the whole ecosystem, and which one a manager should choose.
+
+      **Languages.** A **memory-safe** language (Rust, Java, C#, Python, Go, Swift) checks bounds and manages memory itself, so buffer overflows, use-after-free and double free cannot be written in ordinary code. C and C++ leave that to the programmer. Memory safety removes a class; it does nothing for injection or logic flaws. Where a rewrite is impossible, compiler and operating-system exploit mitigations, analysis and fuzzing reduce, but do not remove, the class. A **managed runtime** (a virtual machine for bytecode) checks code as it loads, enforces types and collects garbage.
+
+      **Object-oriented** terms: **encapsulation** (an object's data is reached only through its methods, which can validate), **inheritance** (a class takes on another's attributes and methods, flaws included), **polymorphism** (one call behaves differently by object type). Good design has **high cohesion** (a module does one thing) and **low coupling** (modules depend little on each other's insides), which makes code easier to review and change safely.
+
+      **Libraries, IDE and tool sets.** Every library is code you ship; track it. IDE extensions and build tools run with the developer's rights and can read keys and source: allow an approved set, with a way to ask for more.
+
+      **CI/CD** (commit, build, test, deploy, automated): protect the pipeline like production. Short-lived, least-privilege credentials per job; isolated, freshly built runners; signed artifacts checked before deployment. A signature proves which build system produced a file, not that the build was clean.
+
+      **Software configuration management** has four functions: identification (baselines: which versions of code, libraries and settings make up a release), control (changes to a baseline go through change management), status accounting (records of every version and change), and audit (checking the release matches its records). **Repositories**: protected branches with a second person's approval before merge, individual accounts, and history that keeps everything: a secret committed once stays in the history and must be revoked.
+
+      | | SAST | DAST |
+      |---|---|---|
+      | Looks at | Source or binary, not running | The running application, from outside |
+      | Needs | The code | A deployed build |
+      | When | From the IDE and every commit | Test environment, later |
+      | Finds | Flaws with file and line | Runtime and configuration flaws |
+      | Weakness | False positives; blind to deployment | Cannot point to the line |
+    items:
+      - {id: cs-8b-memory-safe, type: concept, term: "Memory-safe language",
+         def: "A programming language that checks bounds and manages memory itself, so that ordinary code cannot read or write outside an object or use memory after it has been released."}
+      - {id: cs-8b-encapsulation, type: concept, term: "Encapsulation",
+         def: "The object-oriented principle that an object's data is hidden and reached only through its own methods, which can check every change."}
+      - {id: cs-8b-inheritance, type: concept, term: "Inheritance",
+         def: "The object-oriented mechanism by which a new class takes on the attributes and methods of an existing class, along with any flaws in them."}
+      - {id: cs-8b-polymorphism, type: concept, term: "Polymorphism",
+         def: "The object-oriented property that one call or message produces different behaviour depending on the type of object that receives it."}
+      - {id: cs-8b-cohesion-coupling, type: concept, term: "High cohesion and low coupling",
+         def: "The design aim that each module does one well-defined job and depends as little as possible on the internals of other modules, so it can be reviewed and changed safely."}
+      - {id: cs-8b-library, type: concept, term: "Software library",
+         def: "A collection of ready-made code that a program calls instead of writing the function itself, and which ships inside the program together with its flaws."}
+      - {id: cs-8b-ide, type: concept, term: "Integrated development environment (IDE)",
+         def: "The application in which developers write, build and debug code, whose extensions run with the developer's own rights over source code and keys."}
+      - {id: cs-8b-managed-runtime, type: concept, term: "Managed runtime",
+         def: "A virtual machine that runs compiled bytecode, checking it as it loads, enforcing types and freeing unused memory automatically."}
+      - {id: cs-8b-cicd, type: concept, term: "Continuous integration and continuous delivery (CI/CD)",
+         def: "An automated pipeline that builds and tests every committed change and carries the result towards production, so small changes are released often and repeatably."}
+      - {id: cs-8b-scm, type: concept, term: "Software configuration management (SCM)",
+         def: "The discipline of identifying which versions of code, components and settings make up each release, controlling changes to them, recording their status and auditing that releases match the records."}
+      - {id: cs-8b-sast, type: concept, term: "Static application security testing (SAST)",
+         def: "Analysing source code or binaries without running them to find security flaws, reported with the file and line where they occur."}
+      - {id: cs-8b-dast, type: concept, term: "Dynamic application security testing (DAST)",
+         def: "Testing a running application from the outside by sending it crafted requests and observing its responses, without access to its code."}
+
+      - {id: cs-8b-q01, type: mcq,
+         q: "Most of a router maker's serious vulnerabilities over five years were buffer overflows and use-after-free bugs in its C packet parser. Leadership asks which language property, chosen for the replacement parser, would remove these classes of bug by design. Which property?",
+         choices: ["Object orientation", "Interpretation instead of compilation", "Memory safety", "Dynamic typing"],
+         answer: 2,
+         why: "Bounds checking and automatic memory management are what prevent overflows and use-after-free; that is memory safety. Object orientation and dynamic typing say nothing about memory, and C++ is object-oriented yet allows both bugs."}
+      - {id: cs-8b-q02, type: mcq,
+         q: "In a banking application, the Account class exposes its balance field publicly. A reporting module sets the balance directly, bypassing the deposit method that checks limits and writes an audit record. Which object-oriented principle is broken?",
+         choices: ["Encapsulation", "Inheritance", "Polymorphism", "High cohesion"],
+         answer: 0,
+         why: "Encapsulation keeps an object's data behind its methods so that every change is checked; a public field lets other code skip the checks. Inheritance and polymorphism are about how classes relate and behave, not about who may touch the data."}
+      - {id: cs-8b-q03, type: mcq,
+         q: "A one-line change to the order module of an inventory system breaks twelve other modules, because each of them reads and writes the order module's internal data structures directly. Reviewers cannot predict what any change will affect. What design problem is this?",
+         choices: ["High cohesion", "Low coupling", "Excessive polymorphism", "High coupling"],
+         answer: 3,
+         why: "Modules that depend on each other's insides are tightly coupled, so a change spreads unpredictably. High cohesion is a desirable trait, not the problem, and low coupling is the cure."}
+      - {id: cs-8b-q04, type: mcq,
+         q: "A document system has PDF, spreadsheet and image classes. The archiving code calls the same export() method on each without knowing its type, and each class carries out the export in its own way. Which object-oriented property is this?",
+         choices: ["Encapsulation", "Polymorphism", "Inheritance", "Low coupling"],
+         answer: 1,
+         why: "One call that behaves differently by the receiving object's type is polymorphism. The classes may also inherit from a common parent, but inheritance is the sharing of code, not this varied behaviour."}
+      - {id: cs-8b-q05, type: mcq,
+         q: "A developer installs a popular-looking extension in the IDE. It reads the workspace, including a local file holding cloud access keys, and sends the contents to an unknown server. Which control would have prevented this?",
+         choices: ["Static analysis of the developer's code on every commit", "Signing the company's released software", "A centrally managed list of approved IDE extensions", "Dynamic testing of the company's web applications"],
+         answer: 2,
+         why: "IDE extensions run with the developer's rights, so the preventive control is allowing only vetted ones. Static analysis looks at the company's own code, not at a tool the developer installed."}
+      - {id: cs-8b-q06, type: mcq,
+         q: "In a payments team, any developer can push straight to the main branch, and the pipeline deploys main to production automatically. An unreviewed change by one developer went live last week. Which control is missing?",
+         choices: ["Required approval by a second person before merging", "Dynamic testing of the production site every night after deployment", "Signing of the deployed artifacts", "A memory-safe language for the payments service"],
+         answer: 0,
+         why: "Requiring a second person's approval before code reaches the branch that deploys enforces review and separation of duties. Signing would faithfully sign the unreviewed change, and nightly testing finds problems only after they are live."}
+      - {id: cs-8b-q07, type: mcq,
+         q: "A tool reads an application's source code without running it, flags a possible injection in a named file at a given line, and reports many findings that turn out to be false. It cannot see how the server is configured once deployed. What kind of testing is it?",
+         choices: ["Dynamic application security testing", "Software composition analysis", "Penetration testing", "Static application security testing"],
+         answer: 3,
+         why: "Reading code without running it, pointing at the line, many false positives and blindness to deployment are the marks of SAST. Software composition analysis looks for known vulnerable components, not flaws in the team's own code."}
+      - {id: cs-8b-q08, type: mcq,
+         q: "A tool is pointed at a web application running in a test environment. It sends thousands of crafted requests, finds a reflected cross-site scripting flaw and missing security headers, but cannot say which line of code is at fault. What kind of testing is it?",
+         choices: ["Static application security testing", "Dynamic application security testing", "Software composition analysis", "Manual code review"],
+         answer: 1,
+         why: "Testing the running application from outside, finding runtime and configuration issues without seeing the code, is DAST. Static testing would name the line but would not see the deployed headers."}
+      - {id: cs-8b-q09, type: mcq,
+         q: "A team building a new service wants dynamic application security testing in its pipeline. The pipeline stages are commit, build, deploy to test, and deploy to production. At which point can dynamic testing FIRST run?",
+         choices: ["As the developer types code in the IDE, before saving", "At commit, before anything is built", "After deployment to the test environment", "Only once the release is in production"],
+         answer: 2,
+         why: "Dynamic testing needs a running application, so the earliest point is a deployed test build. Before that there is nothing running; waiting for production is possible but later than needed."}
+      - {id: cs-8b-q10, type: mcq,
+         q: "Two builds of release 5.3 of a medical records product behave differently, and nobody can say which library versions and settings were in the copy shipped to one hospital. Which discipline has failed?",
+         choices: ["Software configuration management", "Static application security testing", "Code signing", "Integrated product teams"],
+         answer: 0,
+         why: "Knowing exactly which versions of code, components and settings make up a release is configuration identification and status accounting, part of SCM. Code signing would show who produced each build, not what was in it."}
+      - {id: cs-8b-q11, type: mcq,
+         q: "A developer committed a cloud access key to a private company repository, noticed a minute later, and pushed a second commit that deletes it. The developer says the problem is now solved. What is the correct assessment?",
+         choices: ["Solved, because the key no longer appears in the current files", "Solved, because the repository is private", "Still exposed: it stays in the history and must be revoked", "Solved once the developer squashes the two commits on their own machine"],
+         answer: 2,
+         why: "Version control keeps every past commit, and clones made in that minute keep it too, so the key must be treated as disclosed and revoked. A private repository still has many readers, and a local squash changes nothing already pushed."}
+      - {id: cs-8b-q12, type: mcq,
+         q: "A team's service passes static and dynamic testing. A critical flaw is then announced in the version of the managed runtime (the bytecode virtual machine) the service runs on. The team lead says no action is needed because the team's own code is unchanged and clean. What is the correct assessment?",
+         choices: ["Correct, because the runtime belongs to the operating system team", "Correct, because the clean test results cover the runtime too", "Wrong: the runtime executes the code with its rights, so it must be inventoried and patched like the code", "Wrong: the service must be rewritten in a language that needs no runtime"],
+         answer: 2,
+         why: "The runtime is part of what the service ships and runs on; a flaw in it is a flaw in the service, whoever wrote it, so it is tracked and patched like any component. Earlier test results describe the old runtime, and a rewrite is out of all proportion to a patchable flaw."}
+
+      - id: cs-8b-b01
+        type: mcq
+        best: true
+        q: "You lead security for a firmware company starting a new product. Memory-corruption bugs caused most of its past critical vulnerabilities, and the board's stated goal is to eliminate that class in the new code, not merely reduce it. Which choice BEST meets the goal?"
+        choices:
+          - "Write the new product in a memory-safe language"
+          - "Write it in C with static analysis tuned for memory errors on every commit"
+          - "Fuzz every input parser continuously before each release"
+          - "Turn on every compiler and operating-system exploit mitigation"
+        answer: 0
+        why: "Only a memory-safe language removes the bug class by construction; the other measures find or blunt the bugs, which reduces the class but does not eliminate it."
+        whys:
+          - "Best: the language prevents the bugs from being written, which is what eliminating the class means."
+          - "Catches many memory errors, but static analysis misses some, so the class remains."
+          - "Finds many bugs, but only those its inputs reach; the class remains."
+          - "Makes exploitation harder, but the bugs are still there to be found."
+      - id: cs-8b-b02
+        type: mcq
+        best: true
+        q: "Your company's main product is two million lines of C that cannot be rewritten for several years. The CISO wants exploitation of memory bugs made harder within the next six months. Which action BEST fits that time frame?"
+        choices:
+          - "Rewrite the whole product in a memory-safe language"
+          - "Enable exploit mitigations in the build and add memory checks to analysis"
+          - "Send all developers on a secure C programming course"
+          - "Commission an independent penetration test of the whole product once a year"
+        answer: 1
+        why: "Mitigations and analysis can be added to the existing build within months and make every memory bug harder to exploit or catch new ones, which fits the six-month aim."
+        whys:
+          - "Removes the class, but the stem rules out a rewrite for several years."
+          - "Best: it changes the build now, hardens all existing code and catches new memory errors as they are written."
+          - "Helps new code over time, but changes nothing in two million existing lines within six months."
+          - "Finds some bugs once a year; it makes exploitation no harder in between."
+      - id: cs-8b-b03
+        type: mcq
+        best: true
+        q: "Your deployment pipeline stores a long-lived cloud administrator key in plain pipeline variables that every job can read. You are asked which change MOST reduces the damage if one pipeline job is compromised."
+        choices:
+          - "Rotate the administrator key every quarter"
+          - "Mask the key so it never appears in job logs"
+          - "Limit which engineers can view or edit the pipeline variables"
+          - "Give each job short-lived, least-privilege credentials"
+        answer: 3
+        why: "A compromised job can use whatever credentials it holds; short-lived, least-privilege credentials per job shrink both what it can do and for how long."
+        whys:
+          - "Shortens the key's life to months, but a compromised job still holds full administrator rights."
+          - "Prevents one kind of leak, but the compromised job can still read and use the key."
+          - "Protects the key from people, not from the compromised job that reads it at run time."
+          - "Best: the compromised job gets only its own narrow, soon-expiring rights."
+      - id: cs-8b-b04
+        type: mcq
+        best: true
+        q: "Developers have stopped reading the static analysis results because each scan reports about four hundred findings, most of them false. As application security manager, you need the tool to influence code again. Which action is BEST?"
+        choices:
+          - "Tune the rules, triage once, and block only new high-confidence findings"
+          - "Require all four hundred findings to be fixed before the next release"
+          - "Switch off static analysis and rely on dynamic testing instead"
+          - "Send developers the full report every week with a reminder that reading it is mandatory"
+        answer: 0
+        why: "Trust returns when findings are mostly real and new; tuning, a one-off baseline triage and blocking only on new high-confidence results make each alert worth reading."
+        whys:
+          - "Best: it cuts the noise so that every remaining finding is worth a developer's time."
+          - "Spends most of the effort on false findings and stalls the release."
+          - "Gives up early, line-level detection and leaves code flaws to a later, slower test."
+          - "Repeats the noise that made developers stop reading."
+      - id: cs-8b-b05
+        type: mcq
+        best: true
+        q: "A team is starting a new API. Its stated priority is to catch flaws while the developer is still writing the code, and no test environment will exist for the first two months. Which testing approach BEST serves that priority?"
+        choices:
+          - "Dynamic testing against a test deployment"
+          - "Static analysis in the IDE and on every commit"
+          - "A penetration test before release"
+          - "Runtime monitoring of the API in production"
+        answer: 1
+        why: "Static analysis works on code that has not been deployed, so it can report flaws as they are written, with no test environment needed."
+        whys:
+          - "Needs a running deployment, which will not exist for two months."
+          - "Best: it gives feedback during coding and needs nothing but the code."
+          - "Valuable, but it comes at the end, the opposite of the stated priority."
+          - "Watches the live system, long after the code was written."
+      - id: cs-8b-b06
+        type: mcq
+        best: true
+        q: "A supplier delivers a web application without its source code, under a contract that lets you test it before acceptance. You need your own independent evidence of its security flaws before go-live. Which approach is BEST?"
+        choices:
+          - "Ask the supplier for the results of its own static analysis"
+          - "Ask the supplier to attest that it follows a secure development framework"
+          - "Rely on the warranty clause that obliges the supplier to fix reported flaws after launch"
+          - "Dynamic testing of the application deployed in a test environment"
+        answer: 3
+        why: "With no source code, testing the running application from outside is the one way to get your own, independent findings before go-live."
+        whys:
+          - "Useful, but it is the supplier's report on its own code, not independent evidence."
+          - "Speaks to the supplier's process, and finds no flaw in this application."
+          - "Gets flaws fixed only after customers have been exposed to them."
+          - "Best: it needs only a running copy, which the contract lets you test."
+      - id: cs-8b-b07
+        type: mcq
+        best: true
+        q: "After an insider case at a peer company, your board asks for a control that prevents any single developer from putting unreviewed code into a release. Which control BEST meets this?"
+        choices:
+          - "Log every push to the repository and have security review the log every month"
+          - "Run static analysis on every merge into the release branch"
+          - "Require a second developer to approve release merges"
+          - "Background-check every developer before hiring and every few years after"
+        answer: 2
+        why: "The board wants prevention of one person acting alone; a required second approval on the release branch enforces that technically."
+        whys:
+          - "Detective: it shows the change after it is in."
+          - "Finds known flaw patterns but would not recognise a deliberate logic back door."
+          - "Best: no single person can get code into a release without another person's approval."
+          - "Reduces the chance of hiring a bad actor but does nothing about what a developer can push."
+      - id: cs-8b-b08
+        type: mcq
+        best: true
+        q: "An IDE extension stole developer tokens last month. Developers depend on extensions for their daily work, and leadership has said it will not accept a ban. As security manager, what is the BEST lasting control?"
+        choices:
+          - "Block all IDE extensions on company machines"
+          - "Scan developer laptops for malware every week"
+          - "Send all developers an awareness message about malicious extensions"
+          - "Allow a vetted set of extensions, with a quick way to request others"
+        answer: 3
+        why: "A vetted allowlist with a fast request path keeps the extensions developers need while stopping unknown ones, which meets leadership's condition."
+        whys:
+          - "Stops the threat but breaks the stated condition that extensions stay."
+          - "Detective and periodic, and a data-stealing extension may not look like malware."
+          - "Helps, but relies on every developer judging every extension correctly."
+          - "Best: it prevents unvetted extensions while keeping developers productive."
+
+      - {id: cs-8b-m01, type: multi,
+         q: "A manager must choose between static and dynamic testing for a new product and asks what static testing offers. Which TWO are true of static application security testing compared with dynamic testing? (Choose TWO.)",
+         choices: ["It can point to the file and line of a flaw", "It needs a running, deployed application", "It finds server configuration problems in the deployed system", "It can only begin once the release is in production", "It examines code without running it"],
+         answers: [0, 4],
+         why: "Static testing reads code without running it and so can name the line. A running application, deployment configuration and production all belong to dynamic testing, and even that need not wait for production."}
+      - {id: cs-8b-m02, type: multi,
+         q: "A company's new rule says that network-facing services must be written in a memory-safe language. A team lists the languages it knows. Which THREE of these meet the rule? (Choose THREE.)",
+         choices: ["C++", "Assembly", "Rust", "Java", "C#", "C"],
+         answers: [2, 3, 4],
+         why: "Rust, Java and C# check bounds and manage memory for ordinary code. C, C++ and assembly leave memory management to the programmer, which is how overflows and use-after-free bugs arise."}
+      - {id: cs-8b-m03, type: multi,
+         q: "After a peer's build system was used to insert malware into signed releases, a CISO wants the CI/CD pipeline hardened. Which TWO measures protect the integrity of what the pipeline produces? (Choose TWO.)",
+         choices: ["Give the pipeline's service account organisation-wide administrator rights so that builds never fail", "Keep deployment secrets in the build script in the repository", "Allow every branch to deploy straight to production", "Run each build on a freshly created, isolated runner", "Sign build artifacts and verify the signature before deployment"],
+         answers: [3, 4],
+         why: "Fresh, isolated runners leave no foothold from one build to the next, and verifying signatures stops a file that the build system did not produce from being deployed. Broad rights, secrets in scripts and deployment from any branch all weaken the pipeline."}
+      - {id: cs-8b-o01, type: order,
+         q: "A team sets up a basic CI/CD pipeline for a web service. Put its stages in the order a change passes through them.",
+         steps: ["Source: the change is committed to the repository", "Build: the code is compiled and packaged", "Test: automated tests and scans run against the build", "Deploy: the tested build is released to production"],
+         why: "There is nothing to build until code is committed, nothing to test until it is built, and only a tested build should be deployed."}
+      - {id: cs-8b-o02, type: order,
+         q: "A firm introduces software configuration management for its products. Put the four SCM functions in the order they build on one another.",
+         steps: ["Configuration identification: define the baseline of code, components and settings", "Configuration control: change the baseline only through change management", "Configuration status accounting: record every version and change", "Configuration audit: check that the release matches its records"],
+         why: "You must first define what the baseline is, then control changes to it; the records of those changes come next, and an audit checks the release against those records."}
+
+  - id: cs-8c
+    title: "Assessing software and acquired software"
+    domain: "8"
+    goal: "I can judge whether software security is working, decide what to do about the risks found, and assess software the organisation buys, borrows or rents."
+    notes: |
+      **Is software security working?** Two things the outline names. **Auditing and logging of changes**: every change to code, configuration and production is tied to a named person, an approved request and a time, and someone checks that what was deployed matches what was approved (shared accounts and console changes break this). **Risk analysis and mitigation**: rank findings by risk to this system (how likely, how damaging, how exposed), fix the worst first, use a compensating control (a firewall rule that blocks the attack, tighter access) when the fix will take time, and let the **business owner**, not the developer or the tester, accept what remains, in writing and with an expiry date. Measure outcomes, such as serious flaws reaching production per release and the time to fix them, not activity such as scans run or courses held.
+
+      **Acquired software.** You cannot test what you cannot see, so the evidence changes with how the software arrives.
+
+      | Kind | What you control | How you assess it |
+      |---|---|---|
+      | **COTS** (bought, unmodified, no source) | Configuration and use | Requirements before purchase, independent product evaluation (Common Criteria), your own dynamic testing, contract terms, **escrow** of source code against vendor failure, verifying the vendor's signature on updates |
+      | **Open source** | Everything, including the duty to maintain it | **Software composition analysis** (SCA) of the whole dependency tree, **transitive** dependencies included; is it maintained; licence terms; pin versions and pull through a curated internal repository |
+      | **Third-party** (custom-built for you) | The contract | Secure development and testing duties in the contract, right to audit, security tests as an acceptance condition |
+      | **Managed services** (an enterprise application run for you) | The contract and your own users | SLA terms for patching, breach notice and cooperation; independent audit reports (such as SOC 2 Type II, ISO/IEC 27001 certification) |
+      | **Cloud services** | Depends on the model | Shared responsibility, below |
+
+      **Cloud responsibility.** **IaaS**: you run the operating system up, including patches and network rules. **PaaS**: the provider runs the operating system and runtime; you own your code, its configuration and data. **SaaS**: the provider runs the application; you own your data, your users and the settings. **FaaS**: you upload functions that run on events; the provider runs and scales everything beneath, and you own the function's code, the libraries packed with it and the permissions it is given. In every model access to your data is yours to manage.
+    items:
+      - {id: cs-8c-change-audit, type: concept, term: "Software change audit trail",
+         def: "Records that tie every change to code, configuration or a production system to a named person, an approved request and a time, so that what was deployed can be checked against what was approved."}
+      - {id: cs-8c-cots, type: concept, term: "Commercial off-the-shelf (COTS) software",
+         def: "A product bought or licensed ready-made from a vendor and used as supplied, usually without access to its source code."}
+      - {id: cs-8c-open-source, type: concept, term: "Open-source software",
+         def: "Software whose source code is published under a licence that lets anyone use, study, change and share it, usually with no contractual support or guaranteed fixes."}
+      - {id: cs-8c-third-party-dev, type: concept, term: "Third-party developed software",
+         def: "Software written to the organisation's order by an outside developer, whose security depends on what the contract requires and how it is checked before acceptance."}
+      - {id: cs-8c-managed-service, type: concept, term: "Managed service (enterprise application)",
+         def: "A business application such as payroll or resource planning that an outside provider runs and maintains for the organisation under a service agreement."}
+      - {id: cs-8c-sca, type: concept, term: "Software composition analysis (SCA)",
+         def: "Inventorying the open-source and third-party components inside an application, including those pulled in indirectly, and checking them for known vulnerabilities and licence terms."}
+      - {id: cs-8c-transitive, type: concept, term: "Transitive dependency",
+         def: "A component that an application does not ask for directly but that arrives because a component it does use depends on it."}
+      - {id: cs-8c-escrow, type: concept, term: "Software escrow",
+         def: "An arrangement in which a vendor deposits a product's source code with an independent party, to be released to the customer if the vendor fails or stops supporting the product."}
+      - {id: cs-8c-faas, type: concept, term: "Function as a service (FaaS)",
+         def: "A cloud model in which the customer uploads small pieces of code that run when an event triggers them, while the provider runs, patches and scales everything beneath them."}
+
+      - {id: cs-8c-q01, type: mcq,
+         q: "After an outage, investigators find that a configuration flag in a production application was changed, but every deployment is made through one shared administrator account and no change ticket mentions the flag. Which control for judging software security has failed?",
+         choices: ["Static analysis of the application's code", "Change logging tied to individuals and approvals", "Software composition analysis of its components", "Escrow of the application's source code with an independent agent"],
+         answer: 1,
+         why: "Without individual accounts and change records linked to approvals, nobody can say who changed what or whether it was authorised. The other controls look at code and components, not at who changed production."}
+      - {id: cs-8c-q02, type: mcq,
+         q: "A CISO must tell the board whether two years of investment in secure development is working. The team offers several numbers. Which one shows an outcome rather than an activity?",
+         choices: ["Number of secure coding courses held", "Hours of static analysis run each month", "Number of security tools bought and deployed in the pipeline", "Serious flaws found in production per release, over time"],
+         answer: 3,
+         why: "Fewer serious flaws escaping into production is the result the investment was meant to achieve. Courses held, scan hours and tools bought show effort, which can rise while outcomes stay the same."}
+      - {id: cs-8c-q03, type: mcq,
+         q: "A penetration test finds an injection flaw in an internal reporting tool. Fixing it will take three months; meanwhile the tester suggests restricting the tool to one network segment. Who should formally accept the risk that remains until the fix ships?",
+         choices: ["The developer who will write the fix", "The tester who found the flaw", "The business owner of the application", "The external auditor"],
+         answer: 2,
+         why: "Accepting risk is a business decision for the owner who answers for the system and has the authority to weigh it. The developer and tester inform the decision; an auditor checks it afterwards but does not make it."}
+      - {id: cs-8c-q04, type: mcq,
+         q: "A firm buys an accounting package that thousands of companies use. It is licensed from a vendor, configured but not modified, and supplied without source code. How should this software be classified when assessing it?",
+         choices: ["Commercial off-the-shelf software", "Open-source software", "Third-party custom-developed software", "A managed service"],
+         answer: 0,
+         why: "A ready-made product licensed and used as supplied, without source, is COTS. It would be a managed service only if the vendor also ran it for the firm, and custom software would be written to the firm's own order."}
+      - {id: cs-8c-q05, type: mcq,
+         q: "A hospital depends on a specialised scheduling product from a small vendor. The hospital fears that if the vendor goes out of business it will be left unable to fix or maintain the product. Which arrangement addresses this fear directly?",
+         choices: ["A service level agreement with financial penalties", "A right-to-audit clause in the contract", "A cyber insurance policy", "Software escrow of the product's source code"],
+         answer: 3,
+         why: "Escrow releases the source code to the customer if the vendor fails, so the product can still be maintained. Penalties and audit rights are worthless against a vendor that no longer exists."}
+      - {id: cs-8c-q06, type: mcq,
+         q: "A critical flaw is announced in an open-source XML library. The company runs three hundred applications, many of which may include the library indirectly through other components. Which technique answers which applications contain it?",
+         choices: ["Dynamic application security testing", "Software composition analysis", "Static analysis of the company's own code", "A penetration test of each application"],
+         answer: 1,
+         why: "SCA inventories every component, indirect ones included, and matches them against known vulnerabilities. Static analysis looks at the team's own code, and dynamic testing or penetration tests would take months to cover three hundred applications without telling you which ones hold the library."}
+      - {id: cs-8c-q07, type: mcq,
+         q: "An application declares a dependency on a web framework and nothing else. A scan reports a vulnerable logging component inside it, though no developer ever chose that component. Why did the team's review of its declared dependencies miss it?",
+         choices: ["It is a transitive dependency, brought in by the framework itself", "It is used only by the development tools, not in the product", "It is a false positive, because the team never added it", "It is a licence problem rather than a security one"],
+         answer: 0,
+         why: "The framework depends on the logging component, so it ships with the application even though nobody chose it; only a review of the full dependency tree finds it. Not having chosen a component does not make it absent."}
+      - {id: cs-8c-q08, type: mcq,
+         q: "A retailer moves its order processing to functions that run on a cloud provider's FaaS platform when orders arrive. Which of these remains the retailer's responsibility?",
+         choices: ["Patching the operating system and runtime the functions run on", "Adding servers when order volume rises", "Each function's permissions and the libraries packed with its code", "Physical security of the data centre"],
+         answer: 2,
+         why: "In FaaS the provider runs and scales everything beneath the function, but the code, what it bundles and the rights it is given are the customer's. Operating-system patches, capacity and the building are the provider's."}
+      - {id: cs-8c-q09, type: mcq,
+         q: "A company uses a SaaS customer-relations service. Customer records leaked because one of the company's sales staff had a weak password, no second factor, and a sharing setting that made reports public. Whose control failed?",
+         choices: ["The provider's, because it hosts the application", "The company's, since users and settings are the customer's to manage", "Neither alone, because SaaS responsibility is always shared equally", "The provider's, because it wrote the application's code"],
+         answer: 1,
+         why: "In SaaS the provider runs the application, but the customer manages its own users, their authentication and its sharing settings. Shared responsibility divides duties; it does not split each one equally."}
+      - {id: cs-8c-q10, type: mcq,
+         q: "A team has a web application that must run around the clock. It wants to upload its code to a platform that supplies and patches the operating system, runtime and middleware, while it keeps control of the application and its settings. Which cloud model is this?",
+         choices: ["Infrastructure as a service", "Software as a service", "Function as a service", "Platform as a service"],
+         answer: 3,
+         why: "A platform that runs the team's own continuously available application on a provider-managed operating system and runtime is PaaS. FaaS runs short functions on events, IaaS would leave the operating system to the team, and SaaS would mean using someone else's application."}
+
+      - id: cs-8c-b01
+        type: mcq
+        best: true
+        q: "The HR department wants to buy a packaged system that will hold every employee's personal and salary data. As security manager you are brought in before any vendor has been contacted. What should you do FIRST?"
+        choices:
+          - "Ask shortlisted vendors for their independent audit reports"
+          - "Arrange a penetration test of the chosen product"
+          - "Write the security requirements the product must meet"
+          - "Draft the contract's security and breach-notification clauses"
+        answer: 2
+        why: "Vendors, tests and contract terms can only be judged against requirements, so the requirements come first."
+        whys:
+          - "Useful evidence, but there is nothing yet to measure it against."
+          - "Happens after selection; without requirements there are no criteria for what the test must show."
+          - "Best: the requirements drive vendor selection, testing and the contract."
+          - "Needed later; the clauses should carry requirements that have not been written yet."
+      - id: cs-8c-b02
+        type: mcq
+        best: true
+        q: "An outside firm will build a customer portal for your company. The contract has not been signed, and you want enforceable assurance that the firm develops securely. Which approach is BEST?"
+        choices:
+          - "Choose the firm with the strongest reputation and longest client list in the market"
+          - "Write secure development, audit rights and acceptance tests into the contract"
+          - "Have the portal penetration-tested after it goes live"
+          - "Require every member of the firm's staff to sign confidentiality agreements"
+        answer: 1
+        why: "Before signing is the moment of most leverage; contract terms make secure development, audit and acceptance testing obligations the firm must meet."
+        whys:
+          - "Reputation is not enforceable and says nothing about this project."
+          - "Best: it turns your requirements into duties you can check and enforce before you accept and pay."
+          - "Finds flaws when customers are already exposed and gives no leverage over the firm."
+          - "Protects confidentiality, not the security of the code."
+      - id: cs-8c-b03
+        type: mcq
+        best: true
+        q: "Developers want to use a small open-source parsing library in an internet-facing service. It has one maintainer and has not been updated in four years; an actively maintained library with the same function exists. Which decision is BEST?"
+        choices:
+          - "Use the old library, since a scan today shows no known vulnerabilities"
+          - "Fork the old library and maintain it in-house"
+          - "Write a new parser from scratch"
+          - "Use the actively maintained library"
+        answer: 3
+        why: "An internet-facing parser needs fixes when flaws are found; a maintained library with the same function gives that without the cost of owning the code."
+        whys:
+          - "No known flaws today means little when nobody will fix tomorrow's."
+          - "Workable, but it makes the company the maintainer of a parser it did not write, when a maintained one exists."
+          - "Costly, and new parsing code brings new flaws of its own."
+          - "Best: it meets the need and keeps someone fixing the code."
+      - id: cs-8c-b04
+        type: mcq
+        best: true
+        q: "A first run of software composition analysis reports two thousand vulnerable components across the company's applications. The application security team has three people. Which findings should it tackle FIRST?"
+        choices:
+          - "Reachable, actively exploited flaws in internet-facing applications"
+          - "The oldest findings, by the date each component was added"
+          - "Every finding with the highest severity rating, wherever it is"
+          - "Those in the applications whose teams respond fastest"
+        answer: 0
+        why: "With three people, effort must go where risk is greatest: exposed systems, code that is actually reachable and flaws already being exploited."
+        whys:
+          - "Best: it ranks by real risk to this organisation, which is what a small team must do."
+          - "Age says nothing about exposure or exploitability."
+          - "Better than age, but a high rating on an internal, unreachable component can outrank a real, exposed risk."
+          - "Easy wins, chosen by convenience rather than risk."
+      - id: cs-8c-b05
+        type: mcq
+        best: true
+        q: "You must assess a SaaS payroll provider. Its contract forbids customers from testing its systems, and its staff will not answer detailed questions. Which evidence BEST shows that its controls work?"
+        choices:
+          - "The provider's short answers to your standard security questionnaire"
+          - "The security and compliance pages of the provider's public website"
+          - "An independent auditor's report on its controls over a period"
+          - "The provider's ISO/IEC 27001 certificate"
+        answer: 2
+        why: "When you cannot test, an independent audit of how controls operated over time is the strongest evidence available."
+        whys:
+          - "Self-reported, and the provider will not go into the detail that would make it useful."
+          - "Marketing, not evidence."
+          - "Best: an independent party tested the controls over time, which you are not allowed to do."
+          - "Independent, but it certifies that a management system conforms; it does not report how each control operated over a period."
+      - id: cs-8c-b06
+        type: mcq
+        best: true
+        q: "A provider runs your company's resource-planning system as a managed service. Your policy requires critical patches within fourteen days, but the provider patches on its own schedule and tells you nothing. The contract is up for renewal. Which action is BEST?"
+        choices:
+          - "Ask the provider each month whether critical patches have been applied"
+          - "Put patch deadlines and reporting into the renewed agreement"
+          - "Watch the provider's status page for patch news"
+          - "Accept the provider's schedule as part of using a managed service"
+        answer: 1
+        why: "In a managed service you control the provider through the agreement; renewal is the moment to make your patch requirement a contractual duty with reporting."
+        whys:
+          - "Gives some visibility, but an informal answer creates no obligation and no deadline."
+          - "Best: it turns the policy into a duty the provider must meet and show."
+          - "Passive, and gives no assurance the fourteen days are met."
+          - "Gives up a policy requirement just when there is leverage to enforce it."
+      - id: cs-8c-b07
+        type: mcq
+        best: true
+        q: "Each of a company's forty cloud functions runs with a database administrator role, set that way for convenience. You are asked which change MOST reduces the damage if one function is compromised."
+        choices:
+          - "Give each function a least-privilege role"
+          - "Put a web application firewall in front of the functions"
+          - "Log every database query the functions make"
+          - "Move the functions to virtual machines the company manages"
+        answer: 0
+        why: "A compromised function can do whatever its role allows; least privilege per function limits that directly."
+        whys:
+          - "Best: a breached function can then reach only its own small part of the data."
+          - "Blocks some attacks on the way in, but a function compromised another way keeps full rights."
+          - "Detective: it records the damage after it is done."
+          - "Adds operating systems to patch and leaves the excessive rights in place."
+      - id: cs-8c-b08
+        type: mcq
+        best: true
+        q: "Your company installs a vendor's software updates from a public mirror. The concern is that an update could be altered on the mirror or on the way. Which buyer-side check BEST addresses this concern?"
+        choices:
+          - "Compare each update's hash with the value published on the same mirror"
+          - "Download updates only over an encrypted connection"
+          - "Scan each update with antivirus before installing it"
+          - "Verify the vendor's signature on each update before installing"
+        answer: 3
+        why: "A valid vendor signature shows the update is exactly what the vendor signed, whatever happened on the mirror or in transit."
+        whys:
+          - "Whoever can alter the file on the mirror can alter the hash beside it."
+          - "Protects transit only; a file altered on the mirror arrives intact and still altered."
+          - "Catches known malware, not a carefully altered update."
+          - "Best: it covers both the mirror and the transit, the two places named."
+      - id: cs-8c-b09
+        type: mcq
+        best: true
+        q: "Testing finds an injection flaw in the customer portal. The fix will take six weeks, and the business states the portal must stay online. What should you do FIRST?"
+        choices:
+          - "Take the portal offline until the fix ships"
+          - "Have the business owner accept the risk formally and wait for the fix"
+          - "Block the attack with a firewall rule, monitor it, and schedule the fix"
+          - "Move the fix ahead of all other development work so it ships sooner"
+        answer: 2
+        why: "A compensating control lowers the risk now without taking the portal down, while the real fix is scheduled."
+        whys:
+          - "Removes the risk, but the business has said the portal must stay online."
+          - "Leaves a known, exploitable flaw open for six weeks with nothing done."
+          - "Best: it cuts the risk at once and keeps the portal running until the fix arrives."
+          - "Speeds the fix up somewhat, but the portal stays exposed in the meantime."
+      - id: cs-8c-b10
+        type: mcq
+        best: true
+        q: "The audit committee wants assurance that every change reaching production was approved. Deployments and change approvals are recorded in two separate systems. Which control BEST provides that assurance?"
+        choices:
+          - "An annual audit of a sample of changes"
+          - "Ask developers to confirm each quarter that their changes were approved"
+          - "Run static analysis on every deployment"
+          - "Automatically match each deployment to an approval"
+        answer: 3
+        why: "Matching every deployment against approvals, continuously, is what lets the committee be assured about every change."
+        whys:
+          - "Covers a sample once a year, not every change."
+          - "Self-attestation by the people being checked."
+          - "Checks code quality, not whether the change was approved."
+          - "Best: every change is checked against an approval, and exceptions surface at once."
+      - id: cs-8c-b11
+        type: mcq
+        best: true
+        q: "A business unit needs a standard customer-relations system. Its stated aim is to keep the security operations work it must do itself as small as possible. Which way of acquiring the system BEST fits that aim?"
+        choices:
+          - "Install a COTS package on company servers"
+          - "Run the package on cloud virtual machines the company manages"
+          - "Subscribe to a SaaS offering"
+          - "Build it on a cloud platform service"
+        answer: 2
+        why: "SaaS leaves the provider to run, patch and monitor the whole application stack; the company manages only its data, users and settings."
+        whys:
+          - "The company runs everything: hardware, operating system and application."
+          - "The provider runs the hardware, but the operating system and application are still the company's."
+          - "Best: it leaves the company the smallest share of security operations."
+          - "Less work than infrastructure, but the company still owns and secures the code it builds."
+
+      - {id: cs-8c-m01, type: multi,
+         q: "A company moves an application to virtual machines from an infrastructure-as-a-service provider. Which TWO tasks are now the company's responsibility? (Choose TWO.)",
+         choices: ["Replacing failed disks in the provider's storage", "Patching the virtual machines' operating systems", "Setting the network rules that control traffic to the virtual machines", "Patching the provider's hypervisor", "Controlling physical access to the data centre"],
+         answers: [1, 2],
+         why: "In IaaS the customer runs everything from the operating system up, network rules for its machines included. The hypervisor, the building and the physical hardware are the provider's."}
+      - {id: cs-8c-m02, type: multi,
+         q: "A buyer must assess a COTS product that comes without source code. Which THREE kinds of evidence are available to it? (Choose THREE.)",
+         choices: ["The buyer's own dynamic testing of the installed product", "An independent audit report on the vendor's controls", "Static analysis of the product's source code", "A manual review of the source code", "The product's independent security evaluation, such as a Common Criteria certificate"],
+         answers: [0, 1, 4],
+         why: "Without the source, the buyer can rely on independent evaluation of the product, its own testing of the running product and independent audits of the vendor. Both source-code methods need the code the buyer does not have."}
+      - {id: cs-8c-m03, type: multi,
+         q: "A procurement manager asks how open-source components differ in risk from a commercial product the company already buys. Which TWO risks are typical of open-source components? (Choose TWO.)",
+         choices: ["It cannot be checked with software composition analysis", "It always requires paying a licence fee per user", "The licence may impose obligations, such as sharing the source of works built on it", "There is usually no contract that guarantees support or a time to fix flaws", "The source code cannot be inspected"],
+         answers: [2, 3],
+         why: "Open-source licences can carry obligations, and without a support contract nobody owes you a fix. The source is open, composition analysis is built for it, and per-user fees are not typical."}
+      - {id: cs-8c-o01, type: order,
+         q: "A company is buying a new commercial product that will handle customer data. Put the security steps of the acquisition in order.",
+         steps: ["Write the security requirements", "Assess candidate products and vendors against them", "Put the requirements into the contract", "Test the delivered product before accepting it", "Monitor the supplier for the rest of the product's life"],
+         why: "Requirements are the yardstick for choosing, the contract makes them binding, acceptance testing checks the delivery against them, and monitoring continues for as long as the product is used."}
+
+  - id: cs-8d
+    title: "Secure coding and APIs"
+    domain: "8"
+    goal: "I can recognise weaknesses in source code, choose the fix that removes their cause, and set secure coding standards and API controls for an organisation."
+    notes: |
+      Security+ taught you injection, cross-site scripting, request forgery and overflows as attacks. CISSP looks at them as weaknesses in source code (the **CWE** list names and numbers them) and asks for the fix that removes the cause, applied across the organisation.
+
+      | Weakness | In the code | Fix at the source |
+      |---|---|---|
+      | Injection (SQL, OS command) | Input pasted into a query or command | Parameterised queries; no shell |
+      | Cross-site scripting | Input written into a page unencoded | Encoding for the output context; templates that encode by default |
+      | Cross-site request forgery | Server trusts any request carrying the session cookie | Anti-forgery token; same-site cookies |
+      | Server-side request forgery | Server fetches any address the user supplies | Allowlist of destinations |
+      | Path traversal | File name from input, ../ not handled | Canonicalise, then check it is inside the allowed folder |
+      | Insecure deserialisation | Native objects rebuilt from untrusted bytes | Data-only formats checked against a schema |
+      | Buffer overflow, use-after-free, double free | Memory handled by hand | Memory-safe language; bounds checks |
+      | Integer overflow | Arithmetic wraps past the type's limit | Range checks; wider or checked types |
+      | Race condition (TOCTOU) | Checked, then used later by name | Check and use as one operation on the same handle |
+      | Hard-coded credentials | Secret in the code | Secrets fetched at run time |
+      | Maintenance hook | Hidden way in that skips controls | Code review; remove before release |
+
+      **Secure coding practices.** Validate input on the server against an allowlist, after **canonicalising** it (decoding to its one standard form), then use it through parameterised interfaces and encode it for wherever it is output. Fail closed: on an error, deny. Show users a generic message and keep details in protected logs, never passwords or tokens. Adopt a recognised, language-specific **secure coding standard** (such as the SEI CERT standards) and enforce it with automated checks; the OWASP Top 10 is an awareness list, not a coding standard.
+
+      **API security.** Know every API and version you expose (an inventory). Authenticate callers and authorise **every object** on the server (broken object-level authorisation is among the commonest API flaws; random identifiers only hide it). Bind only allowed fields (**mass assignment** lets a caller set fields such as role). Delegate user access with scoped, short-lived tokens (OAuth 2.0); an API key identifies a calling application, not a user. Rate-limit and set quotas per client. Validate requests against a schema; send only the fields needed.
+    items:
+      - {id: cs-8d-cwe, type: concept, term: "Common Weakness Enumeration (CWE)",
+         def: "A community-maintained catalogue that names and numbers the kinds of software and hardware weakness, such as improper neutralisation of input, so tools and people can refer to them consistently."}
+      - {id: cs-8d-deserialization, type: concept, term: "Insecure deserialisation",
+         def: "A weakness in which a program rebuilds objects from bytes supplied by an untrusted party, letting the attacker choose object types and values that change its logic or run code."}
+      - {id: cs-8d-toctou, type: concept, term: "Time-of-check to time-of-use (TOCTOU) race",
+         def: "A weakness in which a program checks a resource and later uses it in a separate step, so an attacker can change the resource between the check and the use."}
+      - {id: cs-8d-integer-overflow, type: concept, term: "Integer overflow",
+         def: "A weakness in which arithmetic produces a value too large for its type, so it wraps around to a small or negative number that later code trusts."}
+      - {id: cs-8d-use-after-free, type: concept, term: "Use after free",
+         def: "A memory weakness in which a program keeps using a pointer to memory it has already released, which an attacker may have refilled with data of their choosing."}
+      - {id: cs-8d-path-traversal, type: concept, term: "Path traversal",
+         def: "A weakness in which a file name taken from input is not confined, so sequences that climb the directory tree let the caller read or write files outside the intended folder."}
+      - {id: cs-8d-maintenance-hook, type: concept, term: "Maintenance hook",
+         def: "A hidden entry point left in code by its developers, such as an undocumented parameter or account, that bypasses the normal security controls."}
+      - {id: cs-8d-parameterised, type: concept, term: "Parameterised query",
+         def: "A database call in which the statement's structure is fixed in advance and user input is passed separately as values, so input can never change what the statement does."}
+      - {id: cs-8d-output-encoding, type: concept, term: "Output encoding",
+         def: "Converting data into a safe representation for the place it is written, such as an HTML page or a script, so the receiving interpreter treats it as text and not as code."}
+      - {id: cs-8d-canonicalisation, type: concept, term: "Canonicalisation",
+         def: "Reducing input that can be written in several encodings or forms to its one standard form, so that validation sees what the program will actually use."}
+      - {id: cs-8d-bola, type: concept, term: "Broken object-level authorisation",
+         def: "An API weakness in which the server confirms who the caller is but not whether the caller may access the particular record named in the request."}
+      - {id: cs-8d-mass-assignment, type: concept, term: "Mass assignment",
+         def: "A weakness in which an API binds every field in a request to an internal object, letting the caller set fields it should never control, such as a role or a price."}
+
+      - {id: cs-8d-q01, type: mcq,
+         q: "A code review finds: query = \"SELECT * FROM users WHERE name = '\" + input + \"'\". The team lead asks for the change that removes the weakness at its source. Which change?",
+         choices: ["Escape single quotes in the input with a blocklist function", "Put a web application firewall in front of the application", "Limit the input to fifty characters", "Use a parameterised query that passes the input as a value"],
+         answer: 3,
+         why: "A parameterised query fixes the statement's structure, so input can never change it; that removes the cause. Escaping by blocklist misses encodings and other contexts, and a firewall only filters known patterns in front of a flaw that remains."}
+      - {id: cs-8d-q02, type: mcq,
+         q: "A document portal serves files with a request such as /download?file=report.pdf. A tester requests /download?file=../../config/app.ini and receives the application's configuration file. Which weakness is this?",
+         choices: ["Path traversal", "OS command injection", "Server-side request forgery", "Open redirect"],
+         answer: 0,
+         why: "Climbing out of the intended folder with ../ sequences to read another file is path traversal. Command injection would run a command, and server-side request forgery would make the server fetch a network address."}
+      - {id: cs-8d-q03, type: mcq,
+         q: "A collaboration tool fetches any web address a user pastes, to show a preview. A tester pastes the address of the cloud provider's internal instance metadata service, and the preview shows the server's temporary credentials. Which weakness is this?",
+         choices: ["Cross-site request forgery", "Cross-site scripting", "Server-side request forgery", "XML external entity injection"],
+         answer: 2,
+         why: "The server was made to send a request to an internal address the attacker chose, which is server-side request forgery. Cross-site request forgery abuses a victim's browser, not the server's own requests."}
+      - {id: cs-8d-q04, type: mcq,
+         q: "A bank customer, logged in to online banking, opens an attacker's web page in another tab. Without any click, a hidden form on that page submits a transfer to the bank, and the bank accepts it because the browser sent the session cookie. Which weakness in the bank's application allowed this?",
+         choices: ["Stored cross-site scripting", "Cross-site request forgery", "Session fixation", "Clickjacking"],
+         answer: 1,
+         why: "The bank trusted any request that carried the session cookie, so another site could forge one; that is cross-site request forgery, fixed with anti-forgery tokens or same-site cookies. Clickjacking needs the user's click, and no script ran on the bank's own pages."}
+      - {id: cs-8d-q05, type: mcq,
+         q: "A forum stores comments as typed and shows them to every visitor. One comment contains a script that sends each reader's session cookie to an outside server. Which control, applied where the page is built, removes the cause?",
+         choices: ["Parameterised queries when storing comments", "HTML-encoding each comment as the page is built", "Encrypting the connection with TLS", "Rate-limiting how often users can post"],
+         answer: 1,
+         why: "Encoding output for its context makes the browser treat the comment as text, not as script, which removes stored cross-site scripting at its cause. Parameterised queries protect the database, not the page, and TLS protects the connection, not the content."}
+      - {id: cs-8d-q06, type: mcq,
+         q: "A service running with high privileges checks that a user may write to a file path, then a few milliseconds later opens that path by name and writes to it. An attacker replaces the file with a link to a system file between the two steps. Which weakness is this?",
+         choices: ["Integer overflow", "Insecure deserialisation", "Buffer over-read", "Time-of-check to time-of-use race"],
+         answer: 3,
+         why: "The gap between checking the path and using it lets the attacker change what the path points to; that is a TOCTOU race. Nothing here overflows a number or rebuilds objects from bytes."}
+      - {id: cs-8d-q07, type: mcq,
+         q: "An online shop computes total = quantity * unit_price in a 32-bit signed integer. A tester orders a huge quantity, the total wraps to a negative number, and the shop credits the tester's card. Which weakness is this?",
+         choices: ["Integer overflow", "Race condition", "Injection", "Use after free"],
+         answer: 0,
+         why: "The product exceeded the largest value the type can hold and wrapped to a negative number that later code trusted: an integer overflow. A range check before the multiplication, or a wider type, would stop it."}
+      - {id: cs-8d-q08, type: mcq,
+         q: "A web application stores the user's preferences in a cookie as a serialised native object and rebuilds the object on every request. A tester crafts a cookie that makes the server run a system command while the object is rebuilt. Which weakness is this?",
+         choices: ["Cross-site request forgery", "XML external entity injection", "Insecure deserialisation", "Server-side request forgery"],
+         answer: 2,
+         why: "Rebuilding native objects from bytes the client controls lets the attacker choose types whose loading runs code: insecure deserialisation. The fix is a data-only format checked against a schema, not native objects."}
+      - {id: cs-8d-q09, type: mcq,
+         q: "A researcher extracts the firmware of a model of network camera and finds that every unit accepts the same administrator password, written into the code, that the owner cannot change. Which weakness is this?",
+         choices: ["Missing encryption of data at rest", "Hard-coded credentials", "Session fixation", "Broken object-level authorisation"],
+         answer: 1,
+         why: "A fixed secret written into the code is hard-coded credentials: one extraction opens every unit. Encryption at rest would not help, because the code itself must use the password."}
+      - {id: cs-8d-q10, type: mcq,
+         q: "During testing, a developer added a hidden request parameter that skips the login check so test scripts could run faster. The parameter was never documented or removed, and it is in the production release. What is it?",
+         choices: ["A logic bomb", "A covert channel", "A race condition", "A maintenance hook"],
+         answer: 3,
+         why: "A hidden entry point left by developers that bypasses normal controls is a maintenance hook. A logic bomb is malicious code that waits for a trigger to do harm, and a covert channel is a hidden way to pass information."}
+      - {id: cs-8d-q11, type: mcq,
+         q: "When a customer enters an unusual character, an insurance portal shows a full error page with the SQL statement, the database server's name and internal file paths. Which practice should the developers apply?",
+         choices: ["Show a generic message and log the details on the server", "Hide the error from the user and carry on processing the request", "Encrypt the error details inside the page so only staff can read them", "Show only the SQL statement to the user and hide the file paths"],
+         answer: 0,
+         why: "Users get a generic message, and the details go to logs that only staff can read, so nothing useful reaches an attacker. Carrying on after an error risks failing open, and any detail left in the page still helps an attacker."}
+      - {id: cs-8d-q12, type: mcq,
+         q: "An API answers GET /api/orders/{id} with any customer's order to any logged-in caller who changes the number. A developer proposes switching to random 128-bit order identifiers. What fixes the weakness at its source?",
+         choices: ["Random identifiers, so order numbers can no longer be guessed", "Rate-limiting each caller's requests", "A server-side check that the caller may access that order", "Requiring TLS for every request"],
+         answer: 2,
+         why: "The flaw is a missing authorisation check on each object; only that check removes it. Random identifiers make records harder to guess but still return any order whose identifier leaks, for example in a shared link."}
+      - {id: cs-8d-q13, type: mcq,
+         q: "A profile API updates the caller's own record from the JSON it receives. A tester adds \"role\": \"admin\" to an ordinary profile update, and the account becomes an administrator. Which weakness is this?",
+         choices: ["Broken object-level authorisation", "Mass assignment", "Server-side request forgery", "SQL injection"],
+         answer: 1,
+         why: "The API bound every field in the request to the user object, including one the caller should never set: mass assignment. The caller changed only their own record, so this is not access to another object."}
+      - {id: cs-8d-q14, type: mcq,
+         q: "A mobile app contains an API key that the back end accepts as proof of access to every customer's data. Anyone who unpacks the app can read the key. What is the underlying flaw?",
+         choices: ["The key is too short to resist guessing", "The key should be sent in a URL parameter rather than in a header", "The key should be rotated every year", "It proves which app is calling, not which user"],
+         answer: 3,
+         why: "An API key in a client identifies the calling application and is readable by anyone who has the app; access to a customer's data needs that customer's own authentication and an authorisation check. Length and rotation do not fix that."}
+      - {id: cs-8d-q15, type: mcq,
+         q: "A login API receives fifty thousand attempts an hour from many addresses, each trying a leaked username and password pair. Nothing slows the attempts down. Which API control is missing?",
+         choices: ["Rate limiting per client and per account", "Output encoding of the responses", "Canonicalisation of the usernames", "A cross-origin resource sharing policy on the API"],
+         answer: 0,
+         why: "Without limits per client and per account, credential stuffing can try pairs as fast as the API answers. A cross-origin policy restricts browsers, not scripts calling the API directly."}
+      - {id: cs-8d-q16, type: mcq,
+         q: "In a C program, an event handler frees a session object when the user logs out, but a timer callback still holds a pointer to it and calls a method through that pointer a moment later. Which weakness is this?",
+         choices: ["Double free", "Null pointer dereference", "Use after free", "Integer overflow"],
+         answer: 2,
+         why: "Using memory through a pointer after it has been freed is use after free; an attacker who refills that memory controls what the call does. A double free would call free twice on the same memory."}
+
+      - id: cs-8d-b01
+        type: mcq
+        best: true
+        q: "SQL injection keeps appearing across your company's forty applications, a few new cases each quarter. As head of application security, you want to remove the class across all of them, not fix one bug at a time. Which action is BEST?"
+        choices:
+          - "Put a web application firewall with SQL injection rules in front of every application"
+          - "Penetration-test each of the forty applications every quarter and track the fixes"
+          - "Provide a parameterised-only data library and fail builds with string-built SQL"
+          - "Train all developers on SQL injection once a year"
+        answer: 2
+        why: "Making the safe way the only way, and blocking the unsafe way in every build, removes the class across all forty applications."
+        whys:
+          - "Filters known attack patterns while the flaws stay in the code."
+          - "Finds cases after they are written, one at a time."
+          - "Best: it prevents the cause everywhere and enforces it automatically."
+          - "Helps, but relies on every developer remembering, every time."
+      - id: cs-8d-b02
+        type: mcq
+        best: true
+        q: "Your company's API is called by its own mobile app and directly by partners' servers. Developers propose an input-validation approach. Which approach is BEST given who calls the API?"
+        choices:
+          - "Allowlist validation of every field on the server"
+          - "Validation in the mobile app before it sends a request"
+          - "Blocklist filtering of dangerous characters on the server"
+          - "Rely on a web application firewall to filter requests"
+        answer: 0
+        why: "Partners call the API directly, so only checks on the server apply to every caller, and an allowlist of what is valid is stronger than a list of what is not."
+        whys:
+          - "Best: it applies to every caller and accepts only what is known to be valid."
+          - "Partners never run the mobile app, and an attacker can bypass it too."
+          - "Server-side, but blocklists miss encodings and attacks nobody listed."
+          - "A useful extra layer, but generic filtering does not know each field's valid values."
+      - id: cs-8d-b03
+        type: mcq
+        best: true
+        q: "After a data leak through an old API version nobody remembered, you are asked to secure the company's APIs. Nobody can say how many APIs or versions are deployed. What should you do FIRST?"
+        choices:
+          - "Put every known API behind a gateway with rate limits"
+          - "Commission a penetration test of the main API"
+          - "Require OAuth 2.0 tokens for every API"
+          - "Inventory every API and version in use"
+        answer: 3
+        why: "The leak came through an API nobody knew about; controls applied only to known APIs would miss the same kind of gap, so the inventory comes first."
+        whys:
+          - "Protects the known APIs, which is exactly what failed to cover the forgotten one."
+          - "Tests one API and leaves the unknown ones untouched."
+          - "Strengthens authentication only where someone knows to apply it."
+          - "Best: every later control depends on knowing what is exposed."
+      - id: cs-8d-b04
+        type: mcq
+        best: true
+        q: "Your developers write in C and Java, and the company has no secure coding standard. The CISO wants a standard that is specific to each language and can be enforced. Which action is BEST?"
+        choices:
+          - "Write the company's own secure coding standard from scratch for both languages"
+          - "Adopt recognised per-language standards, checked by tools"
+          - "Make the OWASP Top 10 the company's secure coding standard for both languages"
+          - "Rely on peer code review to catch insecure code"
+        answer: 1
+        why: "Recognised language-specific standards, such as the SEI CERT ones, already exist in enforceable rule form, and tools can check them on every build."
+        whys:
+          - "Possible, but slow and likely to miss what the existing standards already cover."
+          - "Best: language-specific, recognised and checked automatically."
+          - "An awareness list of risk categories, not a language-specific set of enforceable rules."
+          - "Valuable, but without a standard reviewers have nothing consistent to enforce."
+      - id: cs-8d-b05
+        type: mcq
+        best: true
+        q: "A review finds database passwords and API keys in the configuration files of a dozen repositories. Which change MOST reduces the exposure of these secrets?"
+        choices:
+          - "Encrypt the configuration files, keeping the key in the same repository"
+          - "Make the repositories private"
+          - "Revoke them, move secrets to a secrets manager, and scan commits"
+          - "Rotate the secrets every ninety days"
+        answer: 2
+        why: "Secrets that are no longer in the code cannot leak with it; revoking the exposed ones and scanning for new ones closes the past and the future."
+        whys:
+          - "Anyone who can read the repository can read the key beside the files."
+          - "Reduces readers, but every developer and every clone still holds the secrets."
+          - "Best: it removes secrets from code altogether and catches any that slip back in."
+          - "Limits how long a leaked secret works, but the secrets stay in the code and every new one lands there too."
+      - id: cs-8d-b06
+        type: mcq
+        best: true
+        q: "An application must accept structured data created by its clients, and today it deserialises native objects from them. The data is built on the client, so the server cannot sign it. Which change is BEST?"
+        choices:
+          - "Accept only a data-only format checked against a strict schema"
+          - "Block the object types known to be dangerous during deserialisation"
+          - "Run the deserialisation in a sandboxed process"
+          - "Add web application firewall signatures for known deserialisation exploits"
+        answer: 0
+        why: "With untrusted clients creating the data, the cause is rebuilding native objects at all; a data-only format with a schema removes it."
+        whys:
+          - "Best: no objects are rebuilt from untrusted bytes, so the class of attack goes away."
+          - "Blocklists miss new dangerous types, which keep being found."
+          - "Limits the damage of an exploit but does not stop it."
+          - "Catches only known exploits, in front of a flaw that remains."
+      - id: cs-8d-b07
+        type: mcq
+        best: true
+        q: "Your company has two experienced code reviewers for a 500,000-line product, and static analysis already runs on every commit. Which use of their manual review time is BEST?"
+        choices:
+          - "Review a random tenth of all changes"
+          - "Review only the changes made by developers hired in the last year"
+          - "Review the largest files first"
+          - "Focus on authentication, authorisation, input and crypto code"
+        answer: 3
+        why: "Manual review is scarce, and logic flaws in these security-critical areas are what static analysis is weakest at finding."
+        whys:
+          - "Spreads scarce time evenly over code of very different risk."
+          - "New staff are a factor, but risk sits in what the code does, not only who wrote it."
+          - "Size is not risk; large files are often generated or simple."
+          - "Best: it puts human judgement on the code where a flaw does most harm and tools help least."
+
+      - {id: cs-8d-m01, type: multi,
+         q: "A database team is told to prevent SQL injection in a reporting system at the source code level. Which TWO measures do that? (Choose TWO.)",
+         choices: ["Encoding output for the HTML page", "Encrypting the connection to the database", "Hiding database error messages from users", "Parameterised queries for every statement that takes input", "Stored procedures that never build SQL from input strings"],
+         answers: [3, 4],
+         why: "Both keep input as values that cannot change the statement's structure. HTML encoding protects pages, encryption protects the connection, and hiding errors only makes injection harder to find."}
+      - {id: cs-8d-m02, type: multi,
+         q: "A company is designing access control for an API that partners use to read their customers' orders. Which TWO practices are sound? (Choose TWO.)",
+         choices: ["Trusting a user identifier header sent by the client", "Short-lived tokens limited to the scopes each partner needs", "A check on the server that the caller may access each order requested", "An API key passed in the URL query string", "Hiding administrative endpoints by leaving them out of the documentation"],
+         answers: [1, 2],
+         why: "Scoped, short-lived tokens limit what a stolen token can do, and per-object checks on the server stop callers reaching others' data. Keys in URLs leak into logs, hidden endpoints are still reachable, and a client-sent identity header can say anything."}
+      - {id: cs-8d-m03, type: multi,
+         q: "A team rewrites a C service in a memory-safe language. Which THREE weaknesses does the language prevent by design in ordinary code? (Choose THREE.)",
+         choices: ["Cross-site request forgery", "Hard-coded credentials", "Buffer overflow", "Use after free", "Double free", "SQL injection"],
+         answers: [2, 3, 4],
+         why: "Bounds checks and automatic memory management remove the memory weaknesses. Injection, request forgery and hard-coded secrets are logic and design flaws that any language allows."}
+      - {id: cs-8d-m04, type: multi,
+         q: "A payments service sometimes throws an exception while checking a user's permissions. The developers are writing its error-handling rules. Which TWO are secure practices? (Choose TWO.)",
+         choices: ["Catch every exception and continue as if the check had passed", "Return the full stack trace to the calling client", "Retry the check with a default administrator account", "Deny the request when the permission check cannot complete", "Show users a generic message and keep the details in protected logs"],
+         answers: [3, 4],
+         why: "Failing closed keeps an error from granting access, and generic messages keep internal details from attackers. Continuing, revealing stack traces and falling back to an administrator account all turn an error into a weakness."}
+      - {id: cs-8d-o01, type: order,
+         q: "A developer writes the code that handles a search term sent by a user: the term is used in a database query and shown back on the results page. Put the handling steps in the order secure coding practice requires.",
+         steps: ["Decode the input to its canonical form", "Validate it against an allowlist", "Pass it to the database query as a parameter", "Encode it for HTML when it is shown on the results page"],
+         why: "Validation must see the input in the form the program will use, so canonicalisation comes first; only validated input is used, and encoding happens at the point of output."}
+
+  - id: cs-8z
+    title: "Best-answer practice: software development security"
+    domain: "8"
+    goal: "I can pick the best decision about how software is built, bought, tested and coded when every option on offer is reasonable."
+    notes: |
+      Every choice in these questions is something a competent person might do. One fact in the stem decides between them: find it before reading the choices.
+
+      **Constraints to look for in Domain 8**
+
+      - **The stated goal.** "Eliminate" a class beats "reduce" it: a memory-safe language, a library that makes the unsafe call impossible. "Within six months" or "cannot be rewritten" turns that around.
+      - **Where you are in the lifecycle.** Requirements come before vendor choice, threat modelling before code, the inventory before controls. Earlier is cheaper (shift left), but a test can only run on what exists.
+      - **What you control.** Source code or not; your systems or a provider's; contract signed or not. Without source, test it running; with a provider, use the contract and independent reports; before signing, write the duty into the contract.
+      - **Cause or symptom.** Fix the class (a shared safe library, framework encoding) rather than one bug; remove the secret rather than hide it; own the system rather than test it yearly.
+      - **When the policy already exists**, the gap is enforcement, and a technical control wins.
+      - **Who decides.** The business owner accepts risk; security advises.
+
+      **Usual traps:** a firewall offered as the fix for a code flaw (it is a stop-gap); signing taken as proof a build is clean; client-side checks; "make it private" or "encode it" for secrets.
+    items:
+      - id: cs-8z-b01
+        type: mcq
+        best: true
+        q: "You join a project as security manager when coding is already half done. No security requirements were ever written, and release is in three months. What should you do FIRST?"
+        choices:
+          - "Book a penetration test for the release candidate"
+          - "Threat-model the design and derive requirements for the rest"
+          - "Put a web application firewall in front of the test environment"
+          - "Ask the sponsor to stop the project until requirements are written"
+        answer: 1
+        why: "The missing piece is requirements, and threat modelling the existing design produces them quickly enough to shape the half of the code not yet written."
+        whys:
+          - "Useful later, but there is no release candidate yet and no requirements to test against."
+          - "Best: it supplies the missing requirements while there is still code they can shape."
+          - "Protects a test system and fixes nothing in the design or code."
+          - "Disproportionate; requirements can be added without halting three months of planned work."
+      - id: cs-8z-b02
+        type: mcq
+        best: true
+        q: "Your company is moving from quarterly releases to DevOps with several releases a day. The two-week manual security review would block every release. As CISO, which approach is BEST?"
+        choices:
+          - "Keep the two-week review for every release"
+          - "Drop security review to keep up the release pace"
+          - "Review the software in depth once a quarter, whatever has been released since"
+          - "Automate pipeline checks; review high-risk changes by hand"
+        answer: 3
+        why: "Automation keeps pace with daily releases, and reserving manual review for the riskiest changes keeps human judgement where it matters."
+        whys:
+          - "Thorough, but it would stop the daily releases the business has chosen."
+          - "Keeps the pace by giving up assurance entirely."
+          - "Leaves weeks of releases unchecked between reviews."
+          - "Best: it fits the release pace without losing review where risk is highest."
+      - id: cs-8z-b03
+        type: mcq
+        best: true
+        q: "The board wants a measure of how mature the company's software security practices are, comparable over time, with a roadmap of what to improve next. Which approach BEST meets the request?"
+        choices:
+          - "Assess against OWASP SAMM and set a target level for each practice"
+          - "Count the vulnerabilities found each quarter and chart the trend"
+          - "Commission a penetration test of the flagship product"
+          - "Seek ISO/IEC 27001 certification for the company"
+        answer: 0
+        why: "SAMM scores software security practices on maturity levels, so it gives both a comparable measure and the next steps for each practice."
+        whys:
+          - "Best: it measures maturity of the practices themselves and shows what the next level requires."
+          - "A count rises and falls with how hard you look; it does not measure practice maturity."
+          - "Tests one product at one time, not the organisation's practices."
+          - "Certifies an information security management system, not software development practices."
+      - id: cs-8z-b04
+        type: mcq
+        best: true
+        q: "Security requirements keep being missed because the security team sees each product only at its final review. The company already organises each product around a cross-functional team. Which change BEST fixes the cause?"
+        choices:
+          - "Lengthen the final security review"
+          - "Fine product teams whose products fail the final security review"
+          - "Put a security engineer in each product team from the start"
+          - "Outsource the final review to a specialist firm with more reviewers"
+        answer: 2
+        why: "The cause is security arriving at the end; putting it in the team that makes the product's decisions brings it in from the start."
+        whys:
+          - "Finds more at the end, when the misses are already built."
+          - "Punishes the symptom without giving teams the knowledge they lacked."
+          - "Best: security takes part in the decisions as they are made."
+          - "A better review is still at the end."
+      - id: cs-8z-b05
+        type: mcq
+        best: true
+        q: "A developer with production access fixed a customer's problem by changing code directly on the live server, bypassing change control. The fix worked. As security manager, what is the BEST way to prevent this happening again?"
+        choices:
+          - "Retrain all developers on the change procedure and its purpose"
+          - "Remove developers' direct access to production"
+          - "Discipline the developer"
+          - "Review production server logs each month for direct changes"
+        answer: 1
+        why: "Recurrence is prevented by removing the ability to bypass control, which also restores separation of duties between development and production."
+        whys:
+          - "The developer knew the rule; training leaves open the access that made the bypass possible."
+          - "Best: it makes the controlled path the only path."
+          - "Deters one person while the access that allowed it stays open to all."
+          - "Detective: it finds the next bypass after the fact."
+      - id: cs-8z-b06
+        type: mcq
+        best: true
+        q: "The framework under a key business application reaches end of support in twelve months. The business needs the application for at least five more years. Which action is BEST?"
+        choices:
+          - "Fund migration to a supported framework now"
+          - "Buy extended support from a third party for as long as it is offered"
+          - "Put a web application firewall in front of it once support ends"
+          - "Keep running it and decide when support ends"
+        answer: 0
+        why: "Five more years of need far outlasts any stop-gap; planning migration now, while there is time, is the lasting answer."
+        whys:
+          - "Best: it solves the problem within the warning period, while there is still time to do it well."
+          - "A reasonable bridge, but paying indefinitely for a dead framework leaves the real problem unsolved."
+          - "Shields some attacks but leaves an unpatchable framework underneath."
+          - "Wastes the twelve months of warning."
+      - id: cs-8z-b29
+        type: mcq
+        best: true
+        q: "A document viewer written in C++ parses files from untrusted senders, and a rewrite is years away. Sanitisers and fuzzing already run in its pipeline, yet a few memory bugs still reach each release. The CISO's goal now is to limit what an attacker gains when one of those bugs is exploited. Which action BEST meets that goal?"
+        choices:
+          - "Rewrite the parser in a memory-safe language"
+          - "Add a second fuzzing tool to the pipeline"
+          - "Run the parser in a separate, low-privilege sandboxed process"
+          - "Have two senior developers review every change to the parser"
+        answer: 2
+        why: "The goal is containment, not finding more bugs: a sandboxed, low-privilege parser leaves an attacker who exploits it with almost nothing to reach."
+        whys:
+          - "Removes the class, but the stem puts a rewrite years away."
+          - "Finds more bugs, but some will still ship, and an exploited one keeps the viewer's full rights."
+          - "Best: an exploited parser is confined to a process that can reach almost nothing."
+          - "Catches some bugs before release, but does nothing to limit an exploit of the ones that slip through."
+      - id: cs-8z-b08
+        type: mcq
+        best: true
+        q: "Policy has required peer review of every merge for two years, yet repository logs show that 30% of merges are approved by their own authors. Which action BEST closes the gap?"
+        choices:
+          - "Rewrite the policy in stronger terms"
+          - "Retrain every developer on the review policy and its purpose"
+          - "Make the repository refuse self-approved merges"
+          - "Have internal audit test compliance with the policy every year"
+        answer: 2
+        why: "The policy already exists; the gap is enforcement, so a technical control that makes self-approval impossible is the fix."
+        whys:
+          - "The policy is not the problem; people are already ignoring it."
+          - "People know the rule; training does not stop the bypass."
+          - "Best: it enforces the existing policy automatically."
+          - "Measures the gap once a year without closing it."
+      - id: cs-8z-b09
+        type: mcq
+        best: true
+        q: "At a peer company, attackers inserted code during the build itself: the source repository was clean, and the shipped releases carried valid signatures. Your board asks how to prevent the same attack. Which measure BEST addresses it?"
+        choices:
+          - "Protect the release-signing key in a hardware security module"
+          - "Harden and isolate the build, and compare independent builds of it"
+          - "Scan finished releases with antivirus"
+          - "Require two reviewers for every source change"
+        answer: 1
+        why: "The attack happened in the build, after review and before signing, so the defence is a hardened build system and a check that independent builds match."
+        whys:
+          - "Good practice, but the peer's key was not stolen; the build system signed the tampered output itself."
+          - "Best: it protects the build and detects output that does not match the source."
+          - "Targeted implants are made to pass antivirus."
+          - "The source was clean, so source review would not have seen the insertion."
+      - id: cs-8z-b10
+        type: mcq
+        best: true
+        q: "A full dynamic scan of your web application takes six hours, and developers deploy to the test environment every hour. Which testing schedule is BEST?"
+        choices:
+          - "Run the full dynamic scan on every deployment"
+          - "Run the full dynamic scan once a quarter before major releases"
+          - "Rely on static analysis alone"
+          - "Run fast static checks per commit and the full scan nightly"
+        answer: 3
+        why: "Fast checks give feedback on each change, and the nightly dynamic scan still covers the running application every day without blocking hourly deployments."
+        whys:
+          - "A six-hour scan cannot keep up with hourly deployments."
+          - "Leaves months of changes untested while running."
+          - "Misses runtime and configuration flaws that only a running application shows."
+          - "Best: every change gets quick feedback and the running application is scanned daily."
+      - id: cs-8z-b11
+        type: mcq
+        best: true
+        q: "A regulator asks you to show exactly what made up release 4.2 of a system shipped eighteen months ago: the code, the component versions and the build settings. Which capability BEST answers the request?"
+        choices:
+          - "The SBOM produced for release 4.2"
+          - "Tagged SCM baselines for each release"
+          - "Backup tapes of the build server from that month"
+          - "The release notes sent to customers"
+        answer: 1
+        why: "An SCM baseline records the exact versions of code, components and settings that made up each release, which is all three parts of the request."
+        whys:
+          - "Lists the components, but not the company's own code or the build settings."
+          - "Best: the baseline identifies every element of the release and can be retrieved exactly."
+          - "May hold something from that month, but cannot show which state was release 4.2."
+          - "Describe changes for users, not what the build was made of."
+      - id: cs-8z-b12
+        type: mcq
+        best: true
+        q: "Engineers change production cloud settings by hand in the provider's console. Those changes leave no review and no record tied to a change request. Which action BEST brings them under audit?"
+        choices:
+          - "Turn on the console's audit log and have it reviewed every week"
+          - "Forbid console changes in policy"
+          - "Review production settings against the approved baseline once a quarter"
+          - "Apply settings only as code through the pipeline"
+        answer: 3
+        why: "When settings are code applied through the pipeline, every change has a commit, a reviewer and a record, which is what auditing changes requires."
+        whys:
+          - "Records changes after they happen, still with no review before."
+          - "A rule with no mechanism; the console remains the easy way."
+          - "Finds drift long after it happened and cannot say who did it."
+          - "Best: each change is reviewed, recorded and traceable before it is applied."
+      - id: cs-8z-b13
+        type: mcq
+        best: true
+        q: "A penetration test reports thirty findings in an internet-facing application. The developers have time to fix about ten this quarter. Which approach is BEST?"
+        choices:
+          - "Rank by risk, fix the top ten, record the rest"
+          - "Fix the ten easiest findings first to show progress"
+          - "Fix the findings in the order the report lists them"
+          - "Delay the release until all thirty are fixed"
+        answer: 0
+        why: "With capacity for a third of the work, risk ranking makes sure the ten fixes remove the most risk, and recorded decisions keep the rest owned."
+        whys:
+          - "Best: the limited effort goes where it reduces most risk, and nothing is silently dropped."
+          - "Shows activity, not risk reduction."
+          - "Report order is not risk order."
+          - "Not possible within the capacity, and the stem gives no reason to hold the release."
+      - id: cs-8z-b14
+        type: mcq
+        best: true
+        q: "A breach came through a known flaw that a development lead had marked 'accepted' three years earlier, with no one else involved and no review since. Which governance change BEST prevents a repeat?"
+        choices:
+          - "Require owner sign-off and an expiry on every acceptance"
+          - "Retrain development leads on vulnerability management and risk acceptance"
+          - "Scan every application for known flaws more often than today"
+          - "Ban risk acceptance for any flaw in software the company builds"
+        answer: 0
+        why: "The failure was that the wrong person accepted the risk and nobody looked again; owner sign-off with expiry fixes both."
+        whys:
+          - "Best: the person accountable decides, and the decision is revisited."
+          - "The lead knew the flaw; the problem was the authority to accept it."
+          - "The flaw was already known; more scans would not change the decision."
+          - "Unworkable: some flaws must be lived with for a time."
+      - id: cs-8z-b15
+        type: mcq
+        best: true
+        q: "Business units have been signing up for SaaS services with company cards, with no security review. The business insists that teams must still be able to adopt new tools quickly. Which action BEST balances risk and that need?"
+        choices:
+          - "Block all SaaS services not already approved"
+          - "Add a security review to SaaS buying, with a fast path for low risk"
+          - "Discover SaaS use from network logs and report it monthly"
+          - "Have internal audit review SaaS use once a year"
+        answer: 1
+        why: "A review built into acquisition catches risk before data goes in, and a fast path keeps adoption quick, which meets both stated needs."
+        whys:
+          - "Controls risk but defeats the stated need for quick adoption."
+          - "Best: risk is reviewed before purchase without slowing low-risk tools."
+          - "Shows what already happened; data is already in the services."
+          - "Too late and too rare to shape decisions."
+      - id: cs-8z-b16
+        type: mcq
+        best: true
+        q: "A contractor's application is due for acceptance tomorrow. Your security tests found two high-risk flaws. The contract makes passing the security tests a condition of acceptance, and fixes after acceptance are billable. What is the BEST action?"
+        choices:
+          - "Accept it and have your own developers fix the flaws later"
+          - "Accept it and put a firewall in front until the flaws are fixed"
+          - "Withhold acceptance until the contractor fixes the flaws"
+          - "Cancel the contract"
+        answer: 2
+        why: "The contract makes the security tests a condition, so withholding acceptance gets the flaws fixed at the contractor's cost before go-live."
+        whys:
+          - "Pays for fixes the contract says the contractor owes."
+          - "Gives up the contract's leverage and lives with known flaws behind a stop-gap."
+          - "Best: it uses the acceptance condition exactly as the contract intends."
+          - "Excessive: two fixable flaws are what acceptance testing exists to catch."
+      - id: cs-8z-b17
+        type: mcq
+        best: true
+        q: "A provider runs your payroll application as a managed service. It reports a breach inside its own environment that may involve your employees' data. Your company leads its own incident response. What should you do FIRST?"
+        choices:
+          - "Invoke the contract's incident terms and work with the provider"
+          - "Reset the passwords of all your company's users of the payroll service"
+          - "Wait for the provider's public statement before taking any action"
+          - "Terminate the provider's contract at once for breach of its terms"
+        answer: 0
+        why: "The systems are the provider's, so your rights to information and cooperation come through the contract; using them starts your response properly."
+        whys:
+          - "Best: it gets you the information and cooperation your response needs, by right."
+          - "A sensible precaution, but the breach is inside the provider's environment and you do not yet know what was taken."
+          - "Passive; your own legal and notification duties may already be running."
+          - "Ends the relationship without finding out what happened to your data."
+      - id: cs-8z-b18
+        type: mcq
+        best: true
+        q: "A small team must process bursts of events that arrive a few times a day. Its stated goal is to spend as little time as possible patching and running servers. Which way of hosting the processing BEST fits the goal?"
+        choices:
+          - "Virtual machines from an infrastructure-as-a-service provider"
+          - "Servers in the company's own data centre"
+          - "Functions on a function-as-a-service platform"
+          - "Containers on virtual machines the team manages"
+        answer: 2
+        why: "Functions run only when events arrive and the provider runs and patches everything beneath them, which is the least server work."
+        whys:
+          - "The team would still patch and run the operating systems."
+          - "The team would run everything, hardware included."
+          - "Best: the team owns only its code and its permissions."
+          - "Adds a container layer on top of the same server duties."
+      - id: cs-8z-b19
+        type: mcq
+        best: true
+        q: "A release due on a contractual date fails the build because composition analysis flags a component with a known flaw and no fix yet. Analysis shows the vulnerable function is never called by your code. Which action is BEST?"
+        choices:
+          - "Turn off composition analysis for this release only, then turn it back on"
+          - "Record a time-limited exception the owner approves, plus a mitigation"
+          - "Fork the component and fix it in-house before releasing"
+          - "Delay the release until the component's maintainers publish a fix"
+        answer: 1
+        why: "The flaw is not reachable and the date is binding; a documented, owner-approved, time-limited exception manages the risk openly."
+        whys:
+          - "Hides every finding in the release, not just this one, and records no decision."
+          - "Best: the risk is small, decided by the right person, recorded and revisited."
+          - "Possible, but costly and risky for an unreachable flaw, and it threatens the date."
+          - "Removes the exposure but misses a binding date for a flaw your code never reaches, and the fix has no date."
+      - id: cs-8z-b20
+        type: mcq
+        best: true
+        q: "Builds fetch open-source packages straight from a public registry by name, and a rival company was hit when an attacker published a look-alike package. Which control BEST protects your builds?"
+        choices:
+          - "Choose only the most downloaded packages"
+          - "Scan deployed applications for malware"
+          - "Pull packages through a curated, pinned, hash-checked internal repository"
+          - "Have a developer read the code of each new package before every build runs"
+        answer: 2
+        why: "A curated internal source with pinned versions and hashes means the build can only receive packages that were vetted, exactly as vetted."
+        whys:
+          - "Popularity is easily faked and says nothing about a look-alike."
+          - "Detects after deployment, by which point the malicious code has run."
+          - "Best: the build cannot fetch an unvetted or altered package."
+          - "Thorough but unworkable at every build, and humans miss subtle changes."
+      - id: cs-8z-b21
+        type: mcq
+        best: true
+        q: "A partner calls your public API at volumes far above its contract, slowing it for everyone. The business wants to keep the partner. Which action is BEST?"
+        choices:
+          - "Revoke the partner's credentials"
+          - "Ask the partner's account manager to remind it of the contract limits"
+          - "Block the partner's IP addresses at the network firewall until it complies"
+          - "Set per-client quotas at the gateway to match the contract"
+        answer: 3
+        why: "Quotas per client enforce the contract while keeping the partner's service running within it."
+        whys:
+          - "Stops the problem by losing the partner the business wants to keep."
+          - "Worth doing, but a reminder enforces nothing while everyone else's service stays slow."
+          - "Blocks all of the partner's traffic, and addresses change."
+          - "Best: it enforces the agreed volume without ending the relationship."
+      - id: cs-8z-b22
+        type: mcq
+        best: true
+        q: "The company has two hundred developers and four application security staff. The CISO's goal is to stop flaws being written in the first place, at that scale. Which programme BEST meets the goal?"
+        choices:
+          - "A secure coding standard, taught to all and checked in the pipeline"
+          - "A penetration test of every application before each release"
+          - "A public bug bounty programme"
+          - "A web application firewall with managed rules in front of every public application"
+        answer: 0
+        why: "The goal is prevention at scale; a standard taught to developers and checked automatically works on every change without needing the four staff each time."
+        whys:
+          - "Best: it prevents flaws as code is written and scales by automation."
+          - "Finds flaws after they are written and needs far more than four staff."
+          - "Finds flaws in released software, after users are exposed."
+          - "Blocks some attacks but prevents no flaw from being written."
+      - id: cs-8z-b23
+        type: mcq
+        best: true
+        q: "Code review finds cross-site scripting in one page template, and a search finds the same pattern of writing raw input into the page in about three hundred templates. Which action BEST removes the risk?"
+        choices:
+          - "Fix the reported page now and the others as they are found"
+          - "Add a content security policy header to every page the site serves"
+          - "Put a web application firewall rule in front of the site"
+          - "Move every template to an engine that encodes by default"
+        answer: 3
+        why: "The class is in three hundred templates; making encoding the default in every template removes it at its cause."
+        whys:
+          - "Leaves about three hundred known flaws in place."
+          - "Valuable defence in depth that limits what an injected script can do, but the flaws remain."
+          - "Filters known attack strings in front of flaws that remain."
+          - "Best: it removes the cause in every template at once."
+      - id: cs-8z-b24
+        type: mcq
+        best: true
+        q: "In a clinical records system, the code that asks the authorisation service whether to show a record currently grants access when the service times out. The hospital states that confidentiality of records outranks their availability. Which change is BEST?"
+        choices:
+          - "Keep allowing access on timeout, but log each case"
+          - "Deny access when the check cannot complete, and alert operations"
+          - "Cache each user's last decision indefinitely and use it on timeout"
+          - "Retry the check until the service answers"
+        answer: 1
+        why: "With confidentiality ranked first, an unanswered check must fail closed; the alert lets operations restore the service quickly."
+        whys:
+          - "Fails open, the opposite of the stated priority; the log records disclosures it did not prevent."
+          - "Best: it fails closed, as the stated priority requires, and gets the service fixed."
+          - "Keeps availability, but old decisions outlive revoked rights."
+          - "Leaves users waiting without limit and does not decide what happens meanwhile."
+      - id: cs-8z-b25
+        type: mcq
+        best: true
+        q: "A privileged service checks a file's permissions by path and then opens it by path, and a race between the two steps has been found. The files must stay in a shared directory that other services also write to. Which fix is BEST?"
+        choices:
+          - "Run the service with fewer privileges"
+          - "Monitor the directory for symbolic links being created"
+          - "Check and use the same open file handle"
+          - "Add a short pause and check the path a second time"
+        answer: 2
+        why: "Checking and using the same open handle leaves no gap between check and use, and it works in the shared directory the stem requires."
+        whys:
+          - "Sound, and reduces what a successful race gains, but the race remains."
+          - "Detective: it may notice an attack but does not prevent it."
+          - "Best: it removes the gap between check and use."
+          - "A second check by path has its own gap; a pause only moves the race."
+      - id: cs-8z-b26
+        type: mcq
+        best: true
+        q: "Third-party apps need to read your customers' account data, each only with the customer's consent and only the parts the customer approves. Which approach to API access is BEST?"
+        choices:
+          - "OAuth 2.0 tokens scoped to each customer's consent"
+          - "One API key per third-party app, giving access to all customers' data"
+          - "Mutual TLS between your API and each third party's servers"
+          - "An allowlist of each third party's server addresses"
+        answer: 0
+        why: "The requirement is per-customer consent and limited scope; delegated, scoped, revocable tokens provide exactly that."
+        whys:
+          - "Best: each customer grants, limits and can withdraw access to their own data."
+          - "Identifies the app but gives it every customer's data with no consent."
+          - "Strongly authenticates the third party's server, but says nothing about which customer consented to what."
+          - "Restricts where calls come from, not whose data they may read."
+      - id: cs-8z-b27
+        type: mcq
+        best: true
+        q: "Analysis shows that 80% of your production vulnerabilities trace to design decisions, such as services that trust each other's requests without checking authorisation. With budget for one new activity, which is BEST?"
+        choices:
+          - "Add a second static analysis tool"
+          - "Increase the frequency of dynamic scanning"
+          - "Commission more penetration tests"
+          - "Threat-model each design before coding starts"
+        answer: 3
+        why: "Design flaws are prevented at design time; threat modelling looks at how services trust each other before any code exists."
+        whys:
+          - "Finds code-level patterns, not missing trust checks between services."
+          - "Finds symptoms in the running system, after the design is built."
+          - "Finds design flaws late, when they are costly to change."
+          - "Best: it targets the stated cause at the stage where it is cheapest to fix."
+      - id: cs-8z-b28
+        type: mcq
+        best: true
+        q: "A vendor's patch for a critical flaw in your payroll product stops payroll from running, and payroll must run in three days. The system can be reached only from the internal network. Which action is BEST?"
+        choices:
+          - "Install the patch now and run payroll by hand this month"
+          - "Hold the patch, restrict and monitor access, with owner sign-off"
+          - "Install the patch now and accept that payroll will be late"
+          - "Start a project to replace the payroll product with another vendor's"
+        answer: 1
+        why: "Payroll is critical and due; holding the patch with tighter access, monitoring and an owner's decision lowers the risk until a working patch arrives."
+        whys:
+          - "Removes the flaw, but running payroll by hand for every employee is costly and error-prone when a safer interim exists."
+          - "Best: the risk is reduced and owned, and payroll runs on time."
+          - "Fixes the flaw at the cost of paying staff late, a serious business harm."
+          - "Far too slow to help in three days, and the next product will need patches too."

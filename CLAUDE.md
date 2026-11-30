@@ -8,7 +8,7 @@ update it when the shape of the project changes.
 **Nereid** (one of Neptune's moons) — an offline, self-hosted study app: French and Spanish
 A1 to C1 (C1 in three parts) plus conversation courses, Korean, Mandarin and Japanese A1 to C1
 (B2 in two parts), each plus a conversation course, listen-first conversations, picture lessons, a reader with dictionaries, Security+,
-Network+, ISC2 CC, A+ Core 1 and 2, CySA+, CCNA. One FastAPI process, one JSON
+Network+, ISC2 CC, A+ Core 1 and 2, CySA+, CCNA, CISSP. One FastAPI process, one JSON
 state file, a vanilla-JS front end. No network, no database, no LLM.
 
 History: the repo was first "MayBot Control Center" (a fleet dashboard), then
@@ -342,7 +342,9 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   on every item of a unit's page, the list on Progress ("Cards set aside": Bring back, Copy the list), and the
   count on the course's Library line. Say set aside and bring back; never suspend, bury or report. Tests, placement
   and the games do not offer the control (their items can be set aside from the unit's page).
-- **Exam versions**: CySA+ is CS0-004 (June 2026). CCNA follows v2.0 (first
+- **Exam versions**: CySA+ is CS0-004 (June 2026). CISSP follows the outline in force from 15 April 2027
+  (`cissp.yaml` + `cissp_d1.yaml` … `cissp_d8.yaml`, one file a domain, ids `cs-`; syllabus and the open questions an
+  author must not guess at: docs/research/notes/blueprint_cissp.md). CCNA follows v2.0 (first
   test 3 February 2027; v1.1 is live until then). Topics v2.0 dropped sit in
   `cn-bg-*` units under domain `x` (weight 0), so tests never draw them; A+ Core 1 (220-1201) does the same
   with `ap1-bg` (the laser imaging process and the troubleshooting method, ids unchanged). A unit under a
