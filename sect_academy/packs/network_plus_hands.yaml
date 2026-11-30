@@ -330,7 +330,7 @@ units:
         q: "A Windows PC cannot reach the app server 198.51.100.40 but reaches other sites. At the command prompt, in this order: trace the route to 198.51.100.40 with tracert, list every connection and listening port with numeric addresses and the process ID that owns each, then show the ARP cache."
         prompt: 'C:\Users\tech>'
         steps:
-          - ["tracert 198.51.100.40", "tracert -d 198.51.100.40"]
+          - ["tracert 198.51.100.40", "tracert -d 198.51.100.40", "tracert /d 198.51.100.40"]
           - ["netstat -ano", "netstat -aon", "netstat -nao", "netstat -noa", "netstat -oan", "netstat -ona", "netstat -a -n -o", "netstat -a -o -n", "netstat -n -a -o", "netstat -n -o -a", "netstat -o -a -n", "netstat -o -n -a"]
           - ["arp -a", "arp -g"]
         why: "tracert lists each router on the path with three round-trip times; where the replies stop (asterisks, 'Request timed out') is where to look next, and -d skips the name lookups. netstat -a shows all connections and listening ports, -n leaves addresses and ports as numbers instead of names, and -o adds the process ID, to find the program in Task Manager. arp -a (-g is the same) shows the IPv4-to-MAC cache: the gateway's entry should carry the router's own MAC."

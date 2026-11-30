@@ -28,10 +28,10 @@ units:
         q: "A domain user's mapped drive for the finance share did not appear after a Group Policy change. At her command prompt, in this order: force a refresh of every Group Policy setting, user and computer; show the summary of the policy that applied (the RSoP summary); then map \\\\fs01.corp.example.com\\finance to drive F: yourself, so that it comes back at every sign-in."
         prompt: 'C:\Users\mlopez>'
         steps:
-          - ["gpupdate /force", "gpupdate/force"]
-          - ["gpresult /r", "gpresult/r"]
-          - ['net use F: \\fs01.corp.example.com\finance /persistent:yes']
-        why: "gpupdate /force reapplies every policy setting, not only the ones that changed (plain gpupdate applies changes only); a few settings, such as software installation and folder redirection, still wait for a restart or sign-out, and it says so. gpresult /r prints the Resultant Set of Policy summary: which GPOs applied (to the computer too when run as administrator) and which were filtered out, the quickest way to see that a drive-map GPO is linked to the wrong OU or filtered away. net use F: \\\\server\\share maps the share, and /persistent:yes brings it back at every sign-in."
+          - ["gpupdate /force"]
+          - ["gpresult /r", "gpresult/r", "gpresult /r /scope user", "gpresult /scope user /r"]
+          - ['net use F: \\fs01.corp.example.com\finance /persistent:yes', 'net use F: \\fs01.corp.example.com\finance /p:yes']
+        why: "gpupdate /force reapplies every policy setting, not only the ones that changed (plain gpupdate applies changes only); a few settings, such as software installation and folder redirection, still wait for a restart or sign-out, and it says so. gpresult /r prints the Resultant Set of Policy summary: which GPOs applied (to the computer too when run as administrator; /scope user limits it to the user's) and which were filtered out, the quickest way to see that a drive-map GPO is linked to the wrong OU or filtered away. net use F: \\\\server\\share maps the share, and /persistent:yes (/p:yes for short) brings it back at every sign-in."
 
       - id: ap2-h-02
         type: cli
@@ -41,12 +41,12 @@ units:
         prompt: "DISKPART>"
         steps:
           - ["list disk"]
-          - ["select disk 1"]
+          - ["select disk 1", "select disk=1"]
           - ["convert gpt"]
           - ["create partition primary"]
           - ["format fs=ntfs label=Data quick", "format fs=ntfs quick label=Data", "format label=Data fs=ntfs quick", "format label=Data quick fs=ntfs", "format quick fs=ntfs label=Data", "format quick label=Data fs=ntfs", 'format fs=ntfs label="Data" quick', 'format fs=ntfs quick label="Data"', 'format label="Data" fs=ntfs quick', 'format label="Data" quick fs=ntfs', 'format quick fs=ntfs label="Data"', 'format quick label="Data" fs=ntfs']
-          - ["assign letter=E"]
-        why: "list disk shows each disk's number, size and whether it is GPT (an asterisk in the Gpt column). select disk 1 makes it the target of everything after it, so check the number twice: clean or format on the wrong disk cannot be undone. convert gpt initializes the empty disk as GPT (needed above 2 TB and for UEFI boot disks; it works only on a disk with no partitions). create partition primary with no size takes all the free space. format fs=ntfs label=Data quick writes the file system without scanning every sector, and assign letter=E mounts it as E:."
+          - ["assign letter=E", 'assign letter="E"']
+        why: "list disk shows each disk's number, size and whether it is GPT (an asterisk in the Gpt column). select disk 1 (or select disk=1) makes it the target of everything after it, so check the number twice: clean or format on the wrong disk cannot be undone. convert gpt initializes the empty disk as GPT (needed above 2 TB and for UEFI boot disks; it works only on a disk with no partitions). create partition primary with no size takes all the free space. format fs=ntfs label=Data quick writes the file system without scanning every sector, and assign letter=E mounts it as E:."
 
       - id: ap2-h-03
         type: cli
@@ -59,7 +59,7 @@ units:
           - ["sudo apt install nginx", "sudo apt install -y nginx", "sudo apt -y install nginx", "sudo apt install nginx -y"]
           - ["sudo chown www-data:www-data /srv/site/deploy.sh", "sudo chown www-data: /srv/site/deploy.sh"]
           - ["sudo chmod 750 /srv/site/deploy.sh", "sudo chmod 0750 /srv/site/deploy.sh"]
-          - ["grep www-data /etc/passwd", "grep 'www-data' /etc/passwd", 'grep "www-data" /etc/passwd', "grep ^www-data /etc/passwd", "grep '^www-data' /etc/passwd", 'grep "^www-data" /etc/passwd', "grep www-data: /etc/passwd", "grep ^www-data: /etc/passwd", "grep '^www-data:' /etc/passwd", 'grep "^www-data:" /etc/passwd']
+          - ["grep www-data /etc/passwd", "grep 'www-data' /etc/passwd", 'grep "www-data" /etc/passwd', "grep ^www-data /etc/passwd", "grep '^www-data' /etc/passwd", 'grep "^www-data" /etc/passwd', "grep www-data: /etc/passwd", "grep ^www-data: /etc/passwd", "grep '^www-data:' /etc/passwd", 'grep "^www-data:" /etc/passwd', "cat /etc/passwd | grep www-data"]
         why: "Installing software changes the system, so each apt command runs through sudo: update refreshes the lists of what can be installed, and install fetches nginx and what it depends on (-y answers its question for you). chown user:group sets both at once (user: on its own takes that user's login group). Once www-data owns the file, alex is no longer its owner, so chmod needs sudo too. In octal, r = 4, w = 2 and x = 1: rwx is 7, r-x is 5 and --- is 0, so 750. /etc/passwd is readable by everyone (the password hashes are in /etc/shadow, which only root can read), so grep needs no sudo; ^www-data anchors the match to the start of the line."
 
       - id: ap2-h-04
@@ -76,7 +76,7 @@ units:
           - ["Red Hat Enterprise Linux server's data disk", "The distribution's default, built for very large files", "GPT", {ans: "XFS", from: ["NTFS", "ReFS", "FAT32", "exFAT", "ext4", "XFS", "APFS"]}]
           - ["MacBook's internal SSD", "macOS's own file system, with snapshots", "GPT", {ans: "APFS", from: ["NTFS", "ReFS", "FAT32", "exFAT", "ext4", "XFS", "APFS"]}]
           - ["Windows Server volume for VM files on Storage Spaces", "Checksums that find and repair corruption on large volumes", "GPT", {ans: "ReFS", from: ["NTFS", "ReFS", "FAT32", "exFAT", "ext4", "XFS", "APFS"]}]
-        why: "MBR addresses at most 2 TB and cannot boot a UEFI system with Secure Boot, so both Windows disks are GPT. NTFS is Windows' own file system, with permissions, EFS encryption and compression (ReFS has no EFS). exFAT has no 4 GB file limit and both macOS and Windows read and write it; FAT32 stops at 4 GB a file, macOS only reads NTFS, and Windows cannot read APFS. A device that knows only FAT32 gets FAT32. Ubuntu installs to ext4 and Red Hat Enterprise Linux to XFS by default; macOS uses APFS. ReFS keeps checksums (integrity streams) and, on mirrored Storage Spaces, repairs damaged data from the good copy."
+        why: "MBR addresses at most 2 TB and cannot boot a UEFI system with Secure Boot, so both Windows disks are GPT. NTFS is Windows' own file system, with permissions, EFS encryption and compression (ReFS gives no EFS on Windows 11: file encryption on ReFS came only with Windows Server 2025). exFAT has no 4 GB file limit and both macOS and Windows read and write it; FAT32 stops at 4 GB a file, macOS only reads NTFS, and Windows cannot read APFS. A device that knows only FAT32 gets FAT32. Ubuntu installs to ext4 and Red Hat Enterprise Linux to XFS by default; macOS uses APFS. ReFS keeps checksums (integrity streams) and, on mirrored Storage Spaces, repairs damaged data from the good copy."
 
       - id: ap2-h-05
         type: match
@@ -115,7 +115,7 @@ units:
       - id: ap2-h-07
         type: match
         domain: "2"
-        q: "Match each event to the social engineering attack it is."
+        q: "Match each event to the social engineering attack it is, by its most specific name."
         pairs:
           - ["A text message with a parcel-tracking link asks for a redelivery fee", "Smishing"]
           - ["A caller says he is from the bank's fraud team and asks for the code just texted to you", "Vishing"]
@@ -170,13 +170,13 @@ units:
         domain: "3"
         q: "A PC keeps offering the same cumulative update. Below are entries from its System log in Event Viewer, oldest first. Which THREE lines show the update failing and why?"
         lines:
-          - "Information  11/28/2026 03:02:10  WindowsUpdateClient  43  Installation Started: Windows has started installing the following update: 2026-11 Cumulative Update for Windows 11 Version 25H2 (KB5071234)"
-          - "Error  11/28/2026 03:09:44  WindowsUpdateClient  20  Installation Failure: Windows failed to install the following update with error 0x80070070: 2026-11 Cumulative Update for Windows 11 Version 25H2 (KB5071234)."
+          - "Information  11/28/2026 03:02:10  WindowsUpdateClient  43  Installation Started: Windows has started installing the following update: 2026-11 Cumulative Update for Windows 11 Version 25H2 for x64-based Systems (KB5999999)"
+          - "Error  11/28/2026 03:09:44  WindowsUpdateClient  20  Installation Failure: Windows failed to install the following update with error 0x80070070: 2026-11 Cumulative Update for Windows 11 Version 25H2 for x64-based Systems (KB5999999)."
           - "Information  11/28/2026 03:10:02  WindowsUpdateClient  19  Installation Successful: Windows successfully installed the following update: Security Intelligence Update for Microsoft Defender Antivirus - KB2267602"
           - "Warning  11/28/2026 08:15:31  srv  2013  The C: disk is at or near capacity. You may need to delete some files."
           - "Warning  11/28/2026 09:01:17  DistributedCOM  10016  The application-specific permission settings do not grant Local Activation permission for the COM Server application."
-          - "Information  11/29/2026 03:01:55  WindowsUpdateClient  43  Installation Started: Windows has started installing the following update: 2026-11 Cumulative Update for Windows 11 Version 25H2 (KB5071234)"
-          - "Error  11/29/2026 03:08:20  WindowsUpdateClient  20  Installation Failure: Windows failed to install the following update with error 0x80070070: 2026-11 Cumulative Update for Windows 11 Version 25H2 (KB5071234)."
+          - "Information  11/29/2026 03:01:55  WindowsUpdateClient  43  Installation Started: Windows has started installing the following update: 2026-11 Cumulative Update for Windows 11 Version 25H2 for x64-based Systems (KB5999999)"
+          - "Error  11/29/2026 03:08:20  WindowsUpdateClient  20  Installation Failure: Windows failed to install the following update with error 0x80070070: 2026-11 Cumulative Update for Windows 11 Version 25H2 for x64-based Systems (KB5999999)."
           - "Information  11/29/2026 07:58:03  Kernel-General  12  The operating system started at system time 2026-11-29T07:58:02.500000000Z."
           - "Warning  11/29/2026 10:12:40  DNS Client Events  1014  Name resolution for the name wpad timed out after none of the configured DNS servers responded."
         answers: [1, 3, 6]
@@ -187,13 +187,13 @@ units:
         type: cli
         domain: "3"
         shell: windows
-        q: "A Windows 11 PC has apps crashing at random, and some files on its data drive D: will not open. In an elevated command prompt, in this order: scan the protected system files and repair them; check D: (nothing is using it) for file-system errors and bad sectors, fixing what it finds and recovering what it can read; then show the Windows version and build, to check it is current."
+        q: "A Windows 11 PC has apps crashing at random, and some files on its data drive D: will not open. In an elevated command prompt, in this order: scan the protected system files and repair them; check D: (nothing is using it) for file-system errors and bad sectors, fixing what it finds and recovering what it can read; then show the Windows version by its name (such as 25H2) with the build, to check it is current."
         prompt: 'C:\Windows\system32>'
         steps:
-          - ["sfc /scannow", "sfc/scannow"]
+          - ["sfc /scannow"]
           - ["chkdsk d: /r", "chkdsk d: /f /r", "chkdsk d: /r /f", "chkdsk /r d:", "chkdsk /f /r d:", "chkdsk /r /f d:"]
           - ["winver"]
-        why: "sfc /scannow checks every protected system file against its stored copy and replaces any that are damaged; it needs an elevated prompt. chkdsk /r finds bad sectors and recovers what can be read from them, and it includes everything /f does (fixing file-system errors); /f alone does not look for bad sectors. chkdsk must lock the volume, which is why it runs at once only on a drive nothing is using; on C: it offers to run at the next restart. winver shows the version and build, to compare with the latest release."
+        why: "sfc /scannow checks every protected system file against its stored copy and replaces any that are damaged; it needs an elevated prompt, and the space before /scannow (Microsoft's instructions point it out). chkdsk /r finds bad sectors and recovers what can be read from them, and it includes everything /f does (fixing file-system errors); /f alone does not look for bad sectors. chkdsk must lock the volume, which is why it runs at once only on a drive nothing is using; on C: it offers to run at the next restart. winver opens About Windows with the version name and the build (Version 25H2, OS Build 26200.…), to compare with the latest release; ver and systeminfo give only the numbers (10.0.26200…), not the version name."
 
       - id: ap2-h-12
         type: match
