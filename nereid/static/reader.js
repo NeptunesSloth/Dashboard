@@ -443,11 +443,11 @@ function starterHtml(list) {
   const part = (l) => {
     const texts = starter.filter((e) => e.lang === l && e.kind !== 'poem'), poems = starter.filter((e) => e.lang === l && e.kind === 'poem');
     return `<div data-stl="${esc(l)}" ${l === on ? '' : 'hidden'}>
-      ${texts.length ? `<h3 class="st-h">Stories</h3><ul class="list">${texts.map(row).join('')}</ul>` : ''}
+      ${texts.length ? `<h3 class="st-h">Stories and essays</h3><ul class="list">${texts.map(row).join('')}</ul>` : ''}
       ${poems.length ? `<h3 class="st-h">Poems <span class="dim small">with an English line to show or hide</span></h3><ul class="list">${poems.map(row).join('')}</ul>` : ''}</div>`;
   };
   return `<section class="panel shelf starter"><h2>Starter shelf</h2>
-    <p class="dim small" style="margin:0">Short public-domain stories and famous poems, ready to read with lookup. They come with the app and don't count against your shelf.</p>
+    <p class="dim small" style="margin:0">Public-domain stories, essays and famous poems, easiest first, ready to read with lookup. They come with the app and don't count against your shelf.</p>
     <div class="chips st-langs" role="group" aria-label="Language">${langs.map((l) => `<button class="chip" data-stlang="${esc(l)}" aria-pressed="${l === on}">${esc(LANG_NAME[l] || l)}</button>`).join('')}</div>
     ${langs.map(part).join('')}</section>`;
 }
