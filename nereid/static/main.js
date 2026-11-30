@@ -234,7 +234,7 @@ async function go(path, push = true) {
       : `<div class="panel stopped"><h2>${esc(name)} is not running</h2>
       <p>${esc(name)} is a program on this computer, and this page only shows it. The program has stopped: its black window was closed, or the computer was restarted.</p>
       <p>To start it again, ${esc(howToStart())} and wait for its black window to open. Then press Try again.</p>
-      <p class="dim">Your answers up to then are saved.</p>
+      <p class="dim">${unsaved ? 'Saving had stopped working before it stopped (the notice above said so): what was done after that was not saved. Your answers before then are.' : 'Your answers up to then are saved.'}</p>
       <button class="btn primary" id="retry">Try again</button></div>`;
     $('#retry').onclick = () => go(path, false); return;
   }
@@ -759,7 +759,7 @@ function runSession(s) {
   const st = { done: 0, first: 0, correct: 0, start: Date.now(), events: [], finished: false };
   leaveGuard = async () => {
     if (st.finished || !st.first) return true;
-    if (!confirm('Leave this session? Your answers so far are saved.')) return false;
+    if (!confirm(unsaved ? 'Leave this session? Your progress is not being saved right now (the notice at the top says why): keep the app open until a save works.' : 'Leave this session? Your answers so far are saved.')) return false;
     await finish(true); return true;
   };
   let cur = null;               // the exercise on the page: the top line says which course and unit it is from
@@ -768,10 +768,13 @@ function runSession(s) {
     const u = (c.units || []).find((x) => x.id === cur.unit);
     return `<span class="where">${esc(courseLabel(c))}${u ? ` <span>${esc(u.title)}</span>` : ''}</span>`;
   };
+  // The date reads wrong (OV.clock, clock.py): answers here are only checked. Said on every exercise, not only on Home.
+  const held = !s.practice && OV && OV.clock && OV.clock.state
+    ? '<p class="notice held-note" role="status">This device\'s date looks wrong, so these answers are only checked: nothing is rescheduled and the day is not counted. Home says what to check.</p>' : '';
   const shell = (inner) => {
     view.innerHTML = `<div class="session"><div class="top"><button aria-label="Leave session" id="s-exit">Leave</button>${where()}
       <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${st.done}"><i style="width:${Math.round(100 * st.done / Math.max(total, 1))}%"></i></div>
-      <span class="tally num"><b>${st.done}</b> of ${total}</span></div><div class="ex">${inner}</div></div>`;
+      <span class="tally num"><b>${st.done}</b> of ${total}</span></div>${held}<div class="ex">${inner}</div></div>`;
     $('#s-exit').onclick = () => go('/');
   };
   const sayBtn = (text, lang, cls = '') => (canSpeak(lang) ? `<button class="say ${cls}" data-say="${esc(text)}" data-lang="${esc(lang)}" aria-label="Play audio">${ICON.sound}</button>` : '');
@@ -785,7 +788,7 @@ function runSession(s) {
     if (silent) return res;
     if (res.ok === false) {
       leaveGuard = null;
-      view.innerHTML = `<div class="session summary"><h1>Your answers are saved</h1>
+      view.innerHTML = `<div class="session summary"><h1>${unsaved ? 'Your answers are not saved yet' : 'Your answers are saved'}</h1>
         <p class="dim">The session could not be closed, so it has not been counted for today yet: ${esc(res.error)}</p>
         <div class="foot"><button class="btn primary big" id="s-again">Try again</button></div></div>`;
       $('#s-again').onclick = () => { st.finished = false; finish(false); };

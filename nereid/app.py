@@ -651,11 +651,16 @@ async def import_(request: Request, empty: int = Query(default=0)):
     again in plain words and sends ``empty=1``."""
     if int(request.headers.get("content-length") or 0) > state.MAX_IMPORT_BYTES:
         raise HTTPException(413, "backup file is too large")
-    raw = await request.body()
-    if len(raw) > state.MAX_IMPORT_BYTES:
-        raise HTTPException(413, "backup file is too large")
     if "application/json" not in request.headers.get("content-type", ""):
         raise HTTPException(400, "not a backup of this app")     # a plain form post from another page lands here
+    parts, size = [], 0
+    async for chunk in request.stream():          # (a body sent without its length is stopped at the limit too)
+        size += len(chunk)
+        if size > state.MAX_IMPORT_BYTES:
+            raise HTTPException(413, "backup file is too large")
+        parts.append(chunk)
+    raw = b"".join(parts)
+    del parts
     try:
         body = json.loads(raw)
     except Exception:
@@ -667,6 +672,8 @@ async def import_(request: Request, empty: int = Query(default=0)):
                                       "message": f"That backup holds no progress at all, and you have {have} items learned here."})
     # The blob is coerced to safe shapes and test-driven before it replaces anything.
     if not state.import_(body, probe=engine.overview):
+        if state.restore_error:                   # no copy of what is here could be made first: nothing was replaced
+            raise HTTPException(507, state.restore_error)
         raise HTTPException(400, "not a backup of this app")
     return {"ok": True, "kept": state.backups()["dir"]}       # (where the save as it was before now lies)
 

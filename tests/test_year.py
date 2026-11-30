@@ -157,6 +157,26 @@ def test_a_dated_copy_is_made_at_the_first_save_of_each_day_without_a_restart(tm
     assert not list(f.parent.rglob("*.tmp"))
 
 
+def test_copies_named_by_a_clock_that_ran_ahead_push_out_no_day_and_are_replaced_when_their_day_comes(tmp_path, monkeypatch):
+    f = _on_disk(tmp_path, monkeypatch)
+    backups = Path(f"{f}.backups")
+    engine.enroll("yearish-a1")
+    _study()
+    for d in range(1, 15):                      # two weeks with the year typed wrong: copies named a year ahead
+        Clock.now = T0 + (365 + d) * DAY
+        engine.overview(now=Clock.now)
+    for d in range(1, 12):                      # then right again: eleven ordinary days
+        Clock.now = T0 + d * DAY
+        engine.set_settings({"session_size": 10 + d})
+    recent = sorted(p.name for p in backups.iterdir() if p.name.startswith("2027-03"))
+    assert recent[-7:] == [f"2027-03-{d:02d}.json" for d in range(6, 13)], recent        # the last seven days are all there
+    # a year on, the day one of those odd copies names comes round: its copy is that day's, not a year old
+    Clock.now = T0 + 367 * DAY
+    engine.set_settings({"session_size": 30})
+    day = backups / f"{streak.today(state.get(), Clock.now)}.json"
+    assert json.loads(day.read_text(encoding="utf-8"))["settings"]["session_size"] == 21
+
+
 def test_the_copies_kept_are_seven_days_eight_weeks_and_twelve_months():
     start = dt.date(2026, 12, 1)
     have: set[str] = set()
@@ -323,6 +343,81 @@ def test_a_restore_keeps_what_it_replaces_and_will_not_replace_progress_with_not
     assert client.post("/api/import", json=export).json() == {"ok": True, "kept": ""}
 
 
+def test_the_copy_made_before_a_restore_is_kept_whatever_the_clock_said(tmp_path, monkeypatch):
+    """Three restores while the clock was a year ahead, then one with the date right: the copy that last restore
+    made is the one that must stay (by name it is the oldest, and the last three by name were kept)."""
+    f = _on_disk(tmp_path, monkeypatch)
+    client = TestClient(app)
+    _days_of_study(2)
+    export = client.get("/api/export").json()
+    Clock.now += 365 * DAY
+    for _ in range(3):
+        Clock.now += 5
+        assert client.post("/api/import", json=export).json()["ok"]
+    Clock.now -= 365 * DAY
+    engine.set_settings({"session_size": 13})
+    assert client.post("/api/import", json={**export, "settings": {**export["settings"], "session_size": 40}}).json()["ok"]
+    kept = [json.loads(p.read_text(encoding="utf-8")) for p in Path(f"{f}.backups").glob("before-restore-*.json")]
+    assert len(kept) == state.KEEP_BEFORE_RESTORE and any(k["settings"]["session_size"] == 13 for k in kept)
+
+
+def test_a_restore_that_cannot_keep_a_copy_first_replaces_nothing(tmp_path, monkeypatch):
+    f = _on_disk(tmp_path, monkeypatch)
+    client = TestClient(app)
+    _days_of_study(2)
+    export = client.get("/api/export").json()
+    export["settings"]["session_size"] = 41
+    engine.set_settings({"session_size": 17})
+    backups = Path(f"{f}.backups")
+    for p in backups.iterdir():
+        p.unlink()
+    backups.rmdir()
+    backups.write_text("a file where the folder should be", encoding="utf-8")
+    # the folder cannot take it: the copy goes beside the save file, and the restore goes ahead
+    assert client.post("/api/import", json=export).json()["ok"]
+    beside = Path(f"{f}.before-restore.json")
+    assert json.loads(beside.read_text(encoding="utf-8"))["settings"]["session_size"] == 17
+    assert "beside the save file" in state.backups()["error"]
+    # nowhere can take it: nothing is replaced, and the page is told why
+    engine.set_settings({"session_size": 19})
+    real = state._atomic_write
+
+    def full(target, data):
+        if "before-restore" in str(target):
+            raise OSError(28, "No space left on device")
+        return real(target, data)
+    monkeypatch.setattr(state, "_atomic_write", full)
+    was = f.read_bytes()
+    r = client.post("/api/import", json=export)
+    assert r.status_code == 507 and "nothing was replaced" in r.json()["detail"] and "No space left" in r.json()["detail"]
+    assert f.read_bytes() == was and state.get()["settings"]["session_size"] == 19
+
+
+def test_a_save_damaged_after_a_restore_goes_back_to_the_restore_not_to_what_it_replaced(tmp_path, monkeypatch):
+    f = _on_disk(tmp_path, monkeypatch)
+    client = TestClient(app)
+    _days_of_study(3)
+    old = json.loads((Path(f"{f}.backups") / "2027-03-02.json").read_text(encoding="utf-8"))     # undo a day: an older copy
+    assert len(state._clean_cards(old["cards"])) < len(state.get()["cards"])
+    assert client.post("/api/import", json=old).json()["ok"]
+    f.write_text("{damaged", encoding="utf-8")
+    st = _restart()
+    assert st["cards"] == state._clean_cards(old["cards"]) and ".bak" in state.take_error()
+
+
+def test_a_restore_body_sent_without_its_length_is_stopped_at_the_limit(monkeypatch):
+    monkeypatch.setattr(state, "MAX_IMPORT_BYTES", 1000)
+    client = TestClient(app)
+
+    def body():
+        yield b'{"cards": {}, "x": "'
+        for _ in range(100):
+            yield b"a" * 100
+        yield b'"}'
+    r = client.post("/api/import?empty=1", content=body(), headers={"content-type": "application/json"})
+    assert r.status_code == 413
+
+
 def test_the_restore_limit_holds_a_full_save():
     """A card for every item of every course, 3000 saved words and 3000 entries of your own in each of the five
     languages with a dictionary, every text at its longest and in a script of three bytes a character: the
@@ -416,6 +511,12 @@ def test_the_page_keeps_these_in_view():
         assert rule in css, rule
     block = css[css.index(".notice {"):css.index("@keyframes rise")]
     assert "#" not in block.replace("#toasts", ""), "the notice is drawn with the palettes' tokens only"
+    # a session says it too while the date reads wrong, and nothing claims a save that has not been made
+    run = js[js.index("function runSession(s)"):js.index("function showNotes()")]
+    assert "OV.clock" in run and "held-note" in run and "${held}" in run
+    assert "unsaved ? 'Leave this session? Your progress is not being saved" in run
+    assert "unsaved ? 'Your answers are not saved yet'" in run
+    assert "unsaved ? 'Saving had stopped working" in js
 
 
 # ---------------------------------------------------------------------------
@@ -621,6 +722,22 @@ def test_no_date_a_laptop_can_show_crashes_the_app(when, zone):
 # ---------------------------------------------------------------------------
 # speed and growth
 # ---------------------------------------------------------------------------
+def test_a_rest_day_credited_on_a_page_reaches_the_save_file(tmp_path, monkeypatch):
+    """A rest day credited when no day was missed says nothing (no event), and still changes the streak: it is saved."""
+    f = _on_disk(tmp_path, monkeypatch)
+    engine.enroll("yearish-a1")
+    _study()
+    engine.set_settings({"new_per_day": 0})
+    for c in state.get()["cards"].values():
+        c["due"] = T0 + 50 * DAY
+    state.save()
+    Clock.now = T0 + DAY
+    engine.build_session("yearish-a1", now=Clock.now)           # the day's record made before Home is opened
+    engine.overview(now=Clock.now)
+    assert state.get()["streak"]["last_day"] == "2027-03-02"
+    assert json.loads(f.read_text(encoding="utf-8"))["streak"] == state.get()["streak"]
+
+
 def test_opening_a_page_does_not_rewrite_the_save_file(tmp_path, monkeypatch):
     """Before: every page view wrote the whole file (megabytes, fsynced)."""
     f = _on_disk(tmp_path, monkeypatch)

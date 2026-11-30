@@ -320,12 +320,21 @@ def _looks_like_state(data) -> bool:
 def _load(p: Path):
     """-> (state | None, problem, rev). problem is '' when missing, else why it failed; rev: the saves the
     file has seen (-1 for a file written before they were counted)."""
-    try:
-        raw = p.read_text(encoding="utf-8")
-    except FileNotFoundError:
-        return None, "", -1
-    except Exception as e:  # noqa: BLE001
-        return None, f"unreadable: {e}", -1
+    raw = None
+    for wait in (0.0, *_RETRY):               # (Windows: a scanner holding the file for a moment is waited for)
+        if wait:
+            time.sleep(wait)
+        try:
+            raw = p.read_text(encoding="utf-8")
+            break
+        except FileNotFoundError:
+            return None, "", -1
+        except PermissionError as e:
+            refused = e
+        except Exception as e:  # noqa: BLE001
+            return None, f"unreadable: {e}", -1
+    if raw is None:
+        return None, f"unreadable: {refused}", -1
     try:
         data = json.loads(raw)
     except Exception as e:  # noqa: BLE001
@@ -372,12 +381,14 @@ def _today(st: dict, now: float) -> str:
         return ""
 
 
-def _keep(days) -> set[str]:
+def _keep(days, revs: dict | None = None) -> set[str]:
     """Which dated copies stay: the newest ``KEEP_DAILY``; the newest copy of each of the newest ``KEEP_WEEKLY``
     weeks that have one; the newest of each of the newest ``KEEP_MONTHLY`` months. Counted over the copies that
-    are there, never against today's date: a clock a year out can add one odd copy, it cannot empty the folder."""
+    are there, never against today's date: a clock a year out can add one odd copy, it cannot empty the folder.
+    ``revs`` ({day: the saves that copy had seen}): the daily ones are then the ones MADE last, not the ones
+    named latest, so a week of copies named by a clock a year ahead cannot push out the days after it."""
     days = sorted(set(days), reverse=True)
-    keep = set(days[:KEEP_DAILY])
+    keep = set(sorted(days, key=lambda d: (revs.get(d, -1), d), reverse=True)[:KEEP_DAILY] if revs else days[:KEEP_DAILY])
     for bucket, n in ((lambda d: _dt.date.fromisoformat(d).isocalendar()[:2], KEEP_WEEKLY), (lambda d: d[:7], KEEP_MONTHLY)):
         seen: list = []
         for d in days:                         # newest first: the first met of a week or a month is its newest
@@ -408,13 +419,16 @@ def _dated(d: Path) -> dict[str, Path]:
     return out
 
 
-def _prune(d: Path) -> None:
+def _prune(d: Path, made: str = "") -> None:
+    """``made``: the copy just written, which is never the one let go (its name comes from the clock, which
+    may have gone back since the others were made)."""
     dated = _dated(d)
-    keep = _keep(dated)
-    gone = [f for day, f in dated.items() if day not in keep]
+    keep = _keep(dated, {day: _file_rev(f) for day, f in dated.items()})
+    gone = [f for day, f in dated.items() if day not in keep and f.name != made]
     try:
-        before = sorted(f for f in d.iterdir() if _BEFORE.match(f.name))
-        gone += before[:-KEEP_BEFORE_RESTORE]
+        before = sorted((f for f in d.iterdir() if _BEFORE.match(f.name) and f.name != made),
+                        key=lambda f: (_file_rev(f), f.name))
+        gone += before[:max(0, len(before) - (KEEP_BEFORE_RESTORE - (1 if made and _BEFORE.match(made) else 0)))]
     except OSError:
         pass
     for f in gone:
@@ -434,7 +448,7 @@ def _copy_to_backups(target: Path, name: str, raw: bytes | None = None) -> bool:
     d = Path(f"{target}{BACKUPS_SUFFIX}")
     d.mkdir(parents=True, exist_ok=True)
     _atomic_write(d / name, raw)
-    _prune(d)
+    _prune(d, name)
     return True
 
 
@@ -454,6 +468,8 @@ def _dated_copy(target: Path, day: str, read_ok: bool = False) -> None:
         bak, dated = Path(f"{target}.bak"), Path(f"{target}{BACKUPS_SUFFIX}") / f"{day}.json"
         # (abs: a .bak dated after today, left by a clock that ran ahead, is refreshed too, not kept for good)
         stale = not bak.exists() or abs(time.time() - bak.stat().st_mtime) > 86400
+        if dated.exists() and _out_of_turn(dated):
+            dated.unlink()                      # made under a clock that ran ahead: older than copies named before it
         if not stale and dated.exists():
             return
         raw = target.read_bytes()
@@ -467,6 +483,13 @@ def _dated_copy(target: Path, day: str, read_ok: bool = False) -> None:
     except Exception as e:  # noqa: BLE001 — a copy that cannot be made must never stop a start or a save
         backup_error = f"The automatic copy of {day} could not be made ({e})."
         log.warning("nereid: %s", backup_error)
+
+
+def _out_of_turn(f: Path) -> bool:
+    """A dated copy that has seen fewer saves than a copy named before it: it was named by a clock that ran
+    ahead (the day it names came round later), so it does not hold that day, and the day's own copy replaces it."""
+    mine = _file_rev(f)
+    return mine >= 0 and any(day < f.name[:10] and _file_rev(g) > mine for day, g in _dated(f.parent).items())
 
 
 def _file_rev(f: Path) -> int:
@@ -552,7 +575,10 @@ def get() -> dict:
                     try:
                         os.replace(target, aside)
                     except Exception:  # noqa: BLE001
-                        aside = target
+                        try:                              # (held open elsewhere: a copy of it is kept instead)
+                            shutil.copy2(target, aside)
+                        except Exception:  # noqa: BLE001
+                            aside = target
                 used, why = None, []
                 for f in copies:
                     st, bad, rev = _load(f)
@@ -628,13 +654,18 @@ def export() -> dict:
         return out
 
 
+restore_error = ""       # why the last restore was refused before anything was replaced ("" when it was not)
+
+
 def import_(data, probe=None) -> bool:
     """Replace state from an exported blob.
 
-    The blob is coerced to the expected shapes, then ``probe`` (the engine's
-    overview) is run against it; if anything raises, the previous state stays.
+    The save file as it stands is copied first (``_before_restore``); when no copy of it can be made, nothing is
+    replaced (``restore_error`` says why). The blob is coerced to the expected shapes, then ``probe`` (the
+    engine's overview) is run against it; if anything raises, the previous state stays.
     """
-    global _state, _path_loaded
+    global _state, _path_loaded, restore_error
+    restore_error = ""
     if not _looks_like_state(data):
         return False
     with LOCK:
@@ -642,8 +673,13 @@ def import_(data, probe=None) -> bool:
         p = path()
         try:                                  # the save file as it stands, read before the probe can write over it
             was = Path(p).read_bytes() if p != ":memory:" else None
-        except OSError:
+        except FileNotFoundError:
             was = None
+        except OSError as e:
+            restore_error = f"Your progress as it stands could not be read to keep a copy of it first ({e}). Nothing was replaced."
+            return False
+        if not _before_restore(was):
+            return False
         try:
             candidate = sanitize(data)
             _state, _path_loaded = candidate, p
@@ -654,18 +690,27 @@ def import_(data, probe=None) -> bool:
             _state = previous
             save()                            # (the probe may have saved what it was given: the file is put back)
             return False
-        _before_restore(was)
         save()
+        if not save_error:
+            # The restored save is now the newest: the .bak becomes a copy of it, so a save damaged before the
+            # next day's copies is put back to what was restored, not to the progress the restore replaced
+            # (that is in the before-restore copy, and the day's dated copy holds the day's start).
+            try:
+                _atomic_write(Path(f"{p}.bak"), Path(p).read_bytes())
+            except Exception as e:  # noqa: BLE001
+                log.warning("nereid: the .bak could not be brought up to the restored save (%s)", e)
         return True
 
 
-def _before_restore(was: bytes | None) -> None:
+def _before_restore(was: bytes | None) -> bool:
     """A restore replaces everything: the save file as it stood (``was``) is first kept in the backups folder
-    (``before-restore-<date>-<time>.json``, the last few), so a restore from the wrong file can be undone."""
-    global backup_error
+    (``before-restore-<date>-<time>.json``, the last few), so a restore from the wrong file can be undone. When
+    that folder cannot be written, the copy goes beside the save file (``<file>.before-restore.json``, the last
+    one only); when neither can be made -> False and ``restore_error``: the restore must not go ahead."""
+    global backup_error, restore_error
     p = path()
     if p == ":memory:" or not was:
-        return
+        return True
     try:
         stamp = time.strftime("%Y-%m-%d-%H%M%S", time.gmtime(max(0.0, time.time())))
         d = Path(p + BACKUPS_SUFFIX)
@@ -674,6 +719,16 @@ def _before_restore(was: bytes | None) -> None:
             n += 1
             name = f"before-restore-{stamp}-{n}.json"
         _copy_to_backups(Path(p), name, was)
-    except Exception as e:  # noqa: BLE001 — as for a dated copy: never in the way
-        backup_error = f"The copy made before a restore could not be made ({e})."
+        return True
+    except Exception as e:  # noqa: BLE001
+        first = e
+    try:
+        _atomic_write(Path(f"{p}.before-restore.json"), was)
+        backup_error = f"The copy made before a restore could not go in the backups folder ({first}); it is beside the save file."
         log.warning("nereid: %s", backup_error)
+        return True
+    except Exception as e:  # noqa: BLE001
+        restore_error = (f"A copy of your progress as it stands could not be made first ({first}; {e}), so nothing was "
+                         "replaced. Free some disk space, or check that the folder your progress is kept in can be written to.")
+        log.warning("nereid: %s", restore_error)
+        return False

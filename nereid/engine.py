@@ -16,6 +16,7 @@ Design (see docs/superpowers/specs/2026-11-24-study-app-design.md):
 from __future__ import annotations
 
 import datetime as _dt
+import json
 import random
 import re
 import time
@@ -2570,7 +2571,9 @@ def overview(now: float | None = None, voices: list[str] | None = None) -> dict:
         d = _day(st, now)
         off = clock.view(st, now)                          # the date reads wrong (clock.py): Home says so
         if mine and d["answers"] == 0 and not off and not any(c["due"] or c["new_left"] for c in mine):
+            was = json.dumps(streak.get(st), sort_keys=True)
             events += streak.credit_rest_day(st, now)      # nothing scheduled: the day counts
+            changed = changed or json.dumps(streak.get(st), sort_keys=True) != was    # (a credit says nothing when no day was missed)
         index, enrolled = packs.item_index(), set(_enrolled(st))
         held = big_backlog(st, now, sum(c["due"] for c in mine))
         if held:                 # new items wait for the reviews: only what the learner asked for today is on offer

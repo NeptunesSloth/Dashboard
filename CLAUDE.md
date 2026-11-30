@@ -332,14 +332,20 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   `NEREID_FILE=:memory:` (set in the root `conftest.py`). **Dated copies** live in `<save file>.backups/`
   (`<YYYY-MM-DD>.json`, the save as it stood when that day began): made at the first save of each day and at a
   start (`_dated_copy`, which refreshes the `.bak` too, so an app left running has both), kept 7 days / 8 weeks /
-  12 months counted over the copies that are there, never against today's date (`_keep`); a copy that fails never
+  12 months counted over the copies that are there, never against today's date (`_keep`: the 7 daily ones are the
+  7 made last, by `rev`; a day's copy named by a clock that ran ahead is replaced when that day comes, `_out_of_turn`);
+  a copy that fails never
   stops a start or a save (`backup_error`). The file ends with `"rev"`, the saves it has seen (not part of the
   state dict): a damaged **or missing** save is restored from the copy with the highest `rev`, so a clock that was
-  wrong cannot pick an old one. A restore keeps the save it replaces (`before-restore-*.json`, the last 3) and
-  `/api/import` refuses a backup with no progress while there is progress (409, then `?empty=1`). A save that
+  wrong cannot pick an old one. A restore first keeps the save it replaces (`before-restore-*.json`, the last 3 by
+  `rev`, never the one just made; else `<save>.before-restore.json`; when neither can be written nothing is replaced:
+  507, `restore_error`), then makes the `.bak` a copy of what was restored (a damage after it goes back to the
+  restore, not to what it replaced); `/api/import` refuses a backup with no progress while there is progress (409,
+  then `?empty=1`) and reads at most `MAX_IMPORT_BYTES`, with or without a length. A save that
   fails is `save_error` until one works: every `/api/` answer then carries `x-nereid-unsaved`, the page keeps a
   notice up (`#notice`, also for what went wrong at the start until it is read) and the session summary says it.
-  **Opening a page writes nothing** unless it changed something (`overview`: the day's first look, a new zone).
+  **Opening a page writes nothing** unless it changed something (`overview`: the day's first look, a new zone, a
+  rest day credited: the streak is compared, since a credit with no day missed says nothing).
   One day record a day is the only part of a save that grows without end: `MAX_DAYS` (three years) at load.
 - **The clock** (`clock.py`): cards are scheduled by the date, so a date that reads wrong is never scheduled
   against. `wrong()` is "behind" when now is more than 26 h before the newest scheduled answer (26 h: a clock
