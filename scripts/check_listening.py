@@ -48,7 +48,7 @@ from nereid import engine, listening, packs  # noqa: E402
 from nereid.listening import FLOOR, TFN, _bare, _item_texts, stages, taught_by  # noqa: E402
 
 PACKS = ROOT / "nereid" / "packs"
-LINES = {"A1": (4, 6), "A2": (8, 12), "B1": (10, 14), "B2": (10, 14)}
+LINES = {"A1": (4, 6), "A2": (8, 12), "B1": (10, 14), "B2": (10, 14), "C1": (12, 14)}   # the validator caps a conversation at 14 lines
 _HAN = re.compile(r"[一-鿿々]")
 _EDGE = "、。？！…「」『』・〜 ?!.,"
 
