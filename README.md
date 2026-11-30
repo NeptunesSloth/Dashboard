@@ -1,7 +1,7 @@
 # Nereid
 
 A self-hosted app for studying every day: languages (French and Spanish A1 to
-C1; Korean and Mandarin A1 to C1; Japanese A1 to B2; conversations, listening, picture lessons, a
+C1; Korean, Mandarin and Japanese A1 to C1; conversations, listening, picture lessons, a
 reader with offline dictionaries) and IT certificates (Security+, Network+,
 ISC2 CC, A+, CySA+, CCNA), in short daily sessions scheduled by spaced
 repetition.
@@ -31,7 +31,7 @@ python -m sect_academy
 | Spanish Conversations | 8 units, 56 dialogues | Rehearsed exchanges, A1 to B1: you speak one side |
 | Mandarin Chinese A1, A2, B1, B2, C1 | 18 + 18 + 24 + 24 + 10 units, 2,956 items | Pinyin and tones first; ~870 characters; simplified script; complements, 把 and 被, comparisons, the rest of HSK 4, then the written twins of spoken words (即使, 无论, 不仅) |
 | Mandarin Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
-| Japanese A1, A2, B1, B2 | 18 + 18 + 24 + 24 units, 2,817 items | All kana, ~650 kanji; polite and plain style, conditionals, passive and causative, keigo, the rest of N3, business Japanese and written style, then N2 topics from feelings to careers |
+| Japanese A1, A2, B1, B2, C1 | 18 + 18 + 24 + 24 + 6 units, 3,018 items | All kana, ~710 kanji; polite and plain style, conditionals, passive and causative, keigo, the rest of N3, business Japanese and written style, then N2 topics from feelings to careers, and C1: editorials, contracts, academic writing, formal letters |
 | Japanese Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
 | Korean A1, A2, B1, B2, C1 | 18 + 17 + 24 + 24 + 12 units, 2,985 items | Hangul first, then polite and formal speech, honorifics, reported speech, passives and causatives, written style, proverbs, dialects and the news, then C1: negotiation, lectures, literature, the economy, formal speeches; Revised Romanization |
 | Korean Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
