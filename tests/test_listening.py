@@ -88,7 +88,8 @@ def _play(s, ex, wrong=0, now=T0, reveal_after=None):
 # ---------------------------------------------------------------------------
 # the packs: validator, coverage, the content checker
 # ---------------------------------------------------------------------------
-B1_PACKS = ("french", "spanish")          # the languages whose conversations go on to B1 (units 10-13)
+# the languages whose conversations go on to B1 (units 10-13), with the B1 course units those units follow
+B1_PACKS = {"french": ("03", "06", "09", "12"), "spanish": ("03", "06", "09", "12"), "korean": ("06", "12", "18", "24")}
 
 
 def test_the_five_listening_packs_load_as_addons_with_their_drafted_ids():
@@ -103,7 +104,7 @@ def test_the_five_listening_packs_load_as_addons_with_their_drafted_ids():
         levels = [u.get("level") for u in p["units"]]
         if lang in B1_PACKS:
             assert len(ids) == 39 and ids[-1] == f"{code}-ls-13-c" and levels == ["A1"] * 5 + ["A2"] * 4 + ["B1"] * 4
-            assert [u["after"] for u in p["units"][9:]] == [f"{code}3-{n}" for n in ("03", "06", "09", "12")]
+            assert [u["after"] for u in p["units"][9:]] == [f"{code}3-{n}" for n in B1_PACKS[lang]]
         else:
             assert len(ids) == 27 and levels == ["A1"] * 5 + ["A2"] * 4
         assert all(u.get("after") for u in p["units"])
@@ -191,7 +192,7 @@ def test_b1_conversations_keep_the_floor_and_are_longer():
     speakers and 7-8 questions (at least 4 on detail), and each unit asks one "not said"."""
     chk = _checker()
     assert chk.LINES["B1"] == (10, 14) and set(chk.LINES) == set(listening.FLOOR)
-    for lang, code in (("french", "fr"), ("spanish", "es")):
+    for lang, code in (("french", "fr"), ("spanish", "es"), ("korean", "ko")):
         course = {u["id"] for u in packs.get(f"{lang}-b1")["units"]}
         taught = listening.taught_by(lang, code)
         for u in packs.get(f"{lang}-listen")["units"][9:]:

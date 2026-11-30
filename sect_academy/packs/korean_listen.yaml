@@ -1,4 +1,4 @@
-# Listen-first conversations, Korean A1-A2: heard before they are read (docs/ACADEMY_CONTENT.md, "Listening").
+# Listen-first conversations, Korean A1-B1: heard before they are read (docs/ACADEMY_CONTENT.md, "Listening").
 # Checked by: python scripts/check_listening.py korean   (schema, giveaways, known-word coverage, romanisation)
 id: korean-listen
 title: "Korean — Listening"
@@ -8,7 +8,7 @@ lang: ko-KR
 track: korean
 addon: listen
 hall: tongues_west
-blurb: "Conversations you hear before you read them: 27 short exchanges at A1 and A2, each with questions on the gist and the detail, then the transcript. They use the words the course has taught by then."
+blurb: "Conversations you hear before you read them: 39 exchanges from A1 to B1, each with questions on the gist and the detail, then the transcript. They use the words the course has taught by then."
 units:
   # ──────────────────────────────────────────────────────────── A1
   - id: ko-ls-01
@@ -715,3 +715,383 @@ units:
           - {stage: detail, kind: choose, q: "How far is the market?", options: ["About five minutes on foot", "About ten minutes on foot", "About thirty minutes on foot"], answer: "About ten minutes on foot", lines: [6], why: "걸어서 십 분쯤 가면."}
           - {stage: detail, kind: choose, q: "Why does Yuna want to go to the room first?", options: ["She is hungry", "It is raining", "They have a lot of luggage"], answer: "They have a lot of luggage", lines: [9], why: "짐이 많으니까."}
           - {stage: detail, kind: tfn, q: "They are staying for three nights.", answer: "not said", lines: [1, 2], why: "The booking and the room are mentioned, not how long they stay."}
+
+  # ──────────────────────────────────────────────────────────── B1
+  - id: ko-ls-10
+    title: "Health"
+    goal: "I can follow longer conversations by ear: health."
+    after: ko3-06
+    level: B1
+    notes: "-거든요 gives a reason the listener did not know (회의가 있거든요), -(으)려면 says what is needed (잘 자려면 …), and -(으)면서 is two things at once. Listen for what is wrong and since when, for the advice that is given, and for what changes because of it."
+    items:
+      - id: ko-ls-10-a
+        type: listening
+        title: "Calling the doctor's"
+        scene: "Kim Hyeonu phones the doctor's."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["허리", "회의", "토요일", "치과", "주사", "어깨"]
+          options_rom: ["heori", "hoeui", "toyoil", "chigwa", "jusa", "eokkae"]
+          heard: ["허리", "회의", "토요일"]
+        lines:
+          - {who: A, name: "직원", l2: "네, 서울 병원입니다.", rom: "ne, seoul byeongwonimnida.", l1: "Hello, Seoul Clinic."}
+          - {who: B, name: "김현우", l2: "여보세요? 허리가 많이 아파서 전화했어요. 오늘 갈 수 있어요?", rom: "yeoboseyo? heoriga mani apaseo jeonhwahaesseoyo. oneul gal su isseoyo?", l1: "Hello? I'm calling because my back hurts a lot. Can I come in today?"}
+          - {who: A, name: "직원", l2: "오늘은 토요일이에요. 그래서 한 시까지만 해요. 지금 열한 시 반이에요. 어디에 계세요?", rom: "oneureun toyoirieyo. geuraeseo han sikkajiman haeyo. jigeum yeolhan si banieyo. eodie gyeseyo?", l1: "Today is Saturday, so we're only open until one. It's half past eleven now. Where are you?"}
+          - {who: B, name: "김현우", l2: "지금 부모님 댁에 있어요. 여기에서 병원까지 버스로 두 시간쯤 걸려요.", rom: "jigeum bumonim daege isseoyo. yeogieseo byeongwonkkaji beoseuro du siganjjeum geollyeoyo.", l1: "I'm at my parents' at the moment. It takes about two hours by bus from here to the clinic."}
+          - {who: A, name: "직원", l2: "그럼 오늘은 힘들 것 같아요. 월요일 오전 열 시는 어떠세요?", rom: "geureom oneureun himdeul geot gatayo. woryoil ojeon yeol sineun eotteoseyo?", l1: "Then I'm afraid today won't work. How about ten o'clock on Monday morning?"}
+          - {who: B, name: "김현우", l2: "월요일 오전에는 회사에서 중요한 회의가 있거든요. 오후는 안 돼요?", rom: "woryoil ojeoneneun hoesaeseo jungyohan hoeuiga itgeodeunyo. ohuneun an dwaeyo?", l1: "On Monday morning I have an important meeting at work, you see. Is the afternoon not possible?"}
+          - {who: A, name: "직원", l2: "오후는 네 시 반에 예약할 수 있어요. 언제부터 아프셨어요?", rom: "ohuneun ne si bane yeyakal su isseoyo. eonjebuteo apeusyeosseoyo?", l1: "In the afternoon you can book for half past four. Since when has it hurt?"}
+          - {who: B, name: "김현우", l2: "일주일쯤 됐어요. 회사에서 하루 종일 앉아서 일하거든요.", rom: "iljuiljjeum dwaesseoyo. hoesaeseo haru jongil anjaseo ilhageodeunyo.", l1: "About a week. I sit and work all day at the office, you see."}
+          - {who: A, name: "직원", l2: "많이 아프시면 오래 앉아 있지 마세요. 그리고 주말에는 푹 쉬세요.", rom: "mani apeusimyeon orae anja itji maseyo. geurigo jumareneun puk swiseyo.", l1: "If it hurts a lot, don't sit for long. And get a good rest at the weekend."}
+          - {who: B, name: "김현우", l2: "네, 그럴게요. 그럼 월요일 네 시 반에 예약해 주세요.", rom: "ne, geureolgeyo. geureom woryoil ne si bane yeyakae juseyo.", l1: "Yes, I will. Then please book me in for half past four on Monday."}
+          - {who: A, name: "직원", l2: "성함이 어떻게 되세요?", rom: "seonghami eotteoke doeseyo?", l1: "May I have your name?"}
+          - {who: B, name: "김현우", l2: "김현우예요.", rom: "gimhyeonuyeyo.", l1: "Kim Hyeonu."}
+          - {who: A, name: "직원", l2: "네, 월요일 오후 네 시 반에 예약했어요. 십 분 전에 오세요.", rom: "ne, woryoil ohu ne si bane yeyakaesseoyo. sip bun jeone oseyo.", l1: "Right, you're booked for half past four on Monday afternoon. Please come ten minutes early."}
+          - {who: B, name: "김현우", l2: "네, 감사합니다.", rom: "ne, gamsahamnida.", l1: "Yes, thank you."}
+        questions:
+          - {stage: gist, kind: choose, q: "Why does Hyeonu phone?", options: ["To book a visit for his back", "To move a visit he has already booked", "To ask when they open on Monday", "To say he will be late today"], answer: "To book a visit for his back", lines: [1], why: "허리가 많이 아파서 전화했어요. 오늘 갈 수 있어요?"}
+          - {stage: gist, kind: choose, q: "When will he see the doctor?", options: ["Today, before one", "Monday at ten in the morning", "Monday at half past four", "Saturday at half past four"], answer: "Monday at half past four", lines: [9, 12], why: "월요일 네 시 반에 예약해 주세요."}
+          - {stage: detail, kind: choose, q: "Why does Hyeonu not want Monday morning?", options: ["He has a meeting at work", "He cannot sit for long at a time", "He starts work early on Mondays"], answer: "He has a meeting at work", lines: [5], why: "월요일 오전에는 회사에서 중요한 회의가 있거든요."}
+          - {stage: detail, kind: choose, q: "How long has his back been hurting?", options: ["Since yesterday", "About a week", "About a month"], answer: "About a week", lines: [7], why: "일주일쯤 됐어요."}
+          - {stage: detail, kind: choose, q: "What is he told to do until then?", options: ["Not to sit for long, and to rest", "To take some medicine at the weekend", "To come in today if it gets worse"], answer: "Not to sit for long, and to rest", lines: [8], why: "오래 앉아 있지 마세요. 그리고 주말에는 푹 쉬세요."}
+          - {stage: detail, kind: tfn, q: "Hyeonu is asked to arrive ten minutes early.", answer: "true", lines: [12], why: "십 분 전에 오세요."}
+          - {stage: detail, kind: choose, q: "Why can he not be seen today?", options: ["He would arrive after they close", "The doctor does not work on Saturdays", "There are no free times left today"], answer: "He would arrive after they close", lines: [2, 3], why: "Nobody says why, but they work 한 시까지만, it is already 열한 시 반, and he is 버스로 두 시간쯤 away."}
+          - {stage: detail, kind: tfn, q: "Hyeonu has been to this clinic before.", answer: "not said", lines: [1], why: "He asks to come in; whether he has been there before is never mentioned."}
+      - id: ko-ls-10-b
+        type: listening
+        title: "A tired colleague"
+        scene: "Jaemin and Soyeong work in the same office."
+        lines:
+          - {who: A, name: "재민", l2: "소영 씨, 요즘 많이 피곤해 보여요. 무슨 일 있어요?", rom: "soyeong ssi, yojeum mani pigonhae boyeoyo. museun il isseoyo?", l1: "Soyeong, you've been looking very tired lately. Is something wrong?"}
+          - {who: B, name: "소영", l2: "요즘 잠을 잘 못 자요. 일이 많아서 스트레스를 많이 받거든요.", rom: "yojeum jameul jal mot jayo. iri manaseo seuteureseureul mani batgeodeunyo.", l1: "I haven't been sleeping well lately. There's so much work that I'm under a lot of stress, you see."}
+          - {who: A, name: "재민", l2: "커피는 하루에 몇 잔 마셔요?", rom: "keopineun harue myeot jan masyeoyo?", l1: "How many cups of coffee do you drink a day?"}
+          - {who: B, name: "소영", l2: "네 잔쯤 마셔요. 오후에도 일하면서 계속 마셔요.", rom: "ne janjjeum masyeoyo. ohuedo ilhamyeonseo gyesok masyeoyo.", l1: "About four. In the afternoon too I keep drinking it while I work."}
+          - {who: A, name: "재민", l2: "잠을 잘 자려면 오후에는 커피를 마시지 마세요. 저도 작년에 그랬거든요.", rom: "jameul jal jaryeomyeon ohueneun keopireul masiji maseyo. jeodo jangnyeone geuraetgeodeunyo.", l1: "If you want to sleep well, don't drink coffee in the afternoon. I was the same last year, you see."}
+          - {who: B, name: "소영", l2: "정말요? 그래서 재민 씨는 어떻게 했어요?", rom: "jeongmaryo? geuraeseo jaemin ssineun eotteoke haesseoyo?", l1: "Really? So what did you do, Jaemin?"}
+          - {who: A, name: "재민", l2: "커피를 줄이고 운동을 시작했어요. 요즘은 매일 아침에 수영을 해요.", rom: "keopireul jurigo undongeul sijakaesseoyo. yojeumeun maeil achime suyeongeul haeyo.", l1: "I cut down on coffee and started exercising. These days I swim every morning."}
+          - {who: B, name: "소영", l2: "저는 운동할 시간이 없어요. 퇴근하면 벌써 아홉 시예요.", rom: "jeoneun undonghal sigani eopseoyo. toegeunhamyeon beolsseo ahop siyeyo.", l1: "I've no time to exercise. By the time I leave work it's already nine."}
+          - {who: A, name: "재민", l2: "그럼 점심을 먹고 같이 산책할까요? 회사 뒤에 작은 공원이 있어요. 걸으면서 이야기하면 스트레스도 풀 수 있어요.", rom: "geureom jeomsimeul meokgo gachi sanchaekalkkayo? hoesa dwie jageun gongwoni isseoyo. georeumyeonseo iyagihamyeon seuteureseudo pul su isseoyo.", l1: "Then shall we go for a walk together after lunch? There's a small park behind the office. If we talk while we walk, you can get rid of some stress too."}
+          - {who: B, name: "소영", l2: "좋아요. 그런데 오늘은 안 돼요. 점심에 병원에 가야 하거든요. 요즘 가끔 어지러워서 검사를 받기로 했어요.", rom: "joayo. geureonde oneureun an dwaeyo. jeomsime byeongwone gaya hageodeunyo. yojeum gakkeum eojireowoseo geomsareul batgiro haesseoyo.", l1: "Good idea. But not today. I have to go to the hospital at lunchtime, you see. I've been dizzy now and then lately, so I've decided to have some tests."}
+          - {who: A, name: "재민", l2: "그래요? 그럼 내일부터 같이 산책해요. 그리고 오늘은 일찍 퇴근하세요.", rom: "geuraeyo? geureom naeilbuteo gachi sanchaekaeyo. geurigo oneureun iljjik toegeunhaseyo.", l1: "Really? Then let's walk together from tomorrow. And leave work early today."}
+          - {who: B, name: "소영", l2: "고마워요, 재민 씨. 그리고 오늘부터 커피는 오전에만 마실게요.", rom: "gomawoyo, jaemin ssi. geurigo oneulbuteo keopineun ojeoneman masilgeyo.", l1: "Thank you, Jaemin. And from today I'll only drink coffee in the morning."}
+        questions:
+          - {stage: gist, kind: choose, q: "What is Soyeong's problem?", options: ["She sleeps badly because of stress", "She has hurt her back sitting at work", "She has put on weight this year", "She never has time for lunch"], answer: "She sleeps badly because of stress", lines: [1], why: "잠을 잘 못 자요 … 스트레스를 많이 받거든요."}
+          - {stage: gist, kind: choose, q: "What do they agree to do?", options: ["Go swimming together in the morning", "Go for a walk together after lunch", "Go to the hospital together today", "Leave work early together"], answer: "Go for a walk together after lunch", lines: [8, 10], why: "점심을 먹고 같이 산책할까요? … 내일부터 같이 산책해요."}
+          - {stage: detail, kind: choose, q: "How many cups of coffee does Soyeong drink a day?", options: ["About two", "About four", "About nine"], answer: "About four", lines: [3], why: "네 잔쯤 마셔요."}
+          - {stage: detail, kind: choose, q: "What did Jaemin do last year?", options: ["He drank less coffee and began to exercise", "He went to bed an hour earlier every night", "He saw a doctor and had his sleep checked"], answer: "He drank less coffee and began to exercise", lines: [4, 6], why: "커피를 줄이고 운동을 시작했어요."}
+          - {stage: detail, kind: choose, q: "Why does Soyeong say she cannot exercise?", options: ["She leaves work too late", "She has to go to the hospital", "She does not like swimming"], answer: "She leaves work too late", lines: [7], why: "퇴근하면 벌써 아홉 시예요."}
+          - {stage: detail, kind: choose, q: "Why can Soyeong not go for a walk today?", options: ["She has tests at the hospital", "She has a meeting at lunchtime", "She feels too tired to walk today"], answer: "She has tests at the hospital", lines: [9], why: "점심에 병원에 가야 하거든요 … 검사를 받기로 했어요."}
+          - {stage: detail, kind: choose, q: "Why will Soyeong drink coffee only in the morning from now on?", options: ["So that she can sleep better", "Because the coffee at work is bad", "Because the doctor told her to"], answer: "So that she can sleep better", lines: [4, 11], why: "She gives no reason, but it is Jaemin's advice: 잠을 잘 자려면 오후에는 커피를 마시지 마세요."}
+          - {stage: detail, kind: tfn, q: "Jaemin swims with people from the office.", answer: "not said", lines: [6], why: "요즘은 매일 아침에 수영을 해요: who with is never said."}
+      - id: ko-ls-10-c
+        type: listening
+        title: "At the pharmacy"
+        scene: "Dongmin goes into a pharmacy on his way home."
+        lines:
+          - {who: A, name: "약사", l2: "어서 오세요. 어디가 불편하세요?", rom: "eoseo oseyo. eodiga bulpyeonhaseyo?", l1: "Hello. What seems to be the trouble?"}
+          - {who: B, name: "동민", l2: "어머니께서 감기에 걸리셨어요. 그래서 감기약을 사러 왔어요.", rom: "eomeonikkeseo gamgie geollisyeosseoyo. geuraeseo gamgiyageul sareo wasseoyo.", l1: "My mother has caught a cold. So I've come to buy some cold medicine."}
+          - {who: A, name: "약사", l2: "어떤 증상이 있으세요?", rom: "eotteon jeungsangi isseuseyo?", l1: "What symptoms does she have?"}
+          - {who: B, name: "동민", l2: "어제부터 열이 나고 기침을 많이 하세요. 기침 때문에 잘 못 주무셨어요.", rom: "eojebuteo yeori nago gichimeul mani haseyo. gichim ttaemune jal mot jumusyeosseoyo.", l1: "Since yesterday she's had a temperature and she's been coughing a lot. Because of the cough she couldn't sleep well."}
+          - {who: A, name: "약사", l2: "다른 약도 드세요?", rom: "dareun yakdo deuseyo?", l1: "Does she take any other medicine?"}
+          - {who: B, name: "동민", l2: "네, 매일 아침에 드시는 약이 있어요.", rom: "ne, maeil achime deusineun yagi isseoyo.", l1: "Yes, there's a medicine she takes every morning."}
+          - {who: A, name: "약사", l2: "그럼 이 감기약이 괜찮아요. 하루에 세 번, 밥을 드시고 삼십 분 후에 드세요.", rom: "geureom i gamgiyagi gwaenchanayo. harue se beon, babeul deusigo samsip bun hue deuseyo.", l1: "Then this cold medicine is fine. Three times a day, thirty minutes after a meal."}
+          - {who: B, name: "동민", l2: "더 좋은 약은 없어요? 토요일이 어머니 생신이에요. 그래서 빨리 나으셔야 해요.", rom: "deo joeun yageun eopseoyo? toyoiri eomeoni saengsinieyo. geuraeseo ppalli naeusyeoya haeyo.", l1: "Isn't there a better medicine? Saturday is my mother's birthday. So she has to get better quickly."}
+          - {who: A, name: "약사", l2: "그런 약은 병원에서 처방전을 받으셔야 해요. 그리고 빨리 나으시려면 약보다 푹 쉬시는 게 더 중요해요.", rom: "geureon yageun byeongwoneseo cheobangjeoneul badeusyeoya haeyo. geurigo ppalli naeusiryeomyeon yakboda puk swisineun ge deo jungyohaeyo.", l1: "For that kind of medicine she needs a prescription from a doctor. And if she wants to get better quickly, a good rest matters more than medicine."}
+          - {who: B, name: "동민", l2: "그런데 어머니께서 쉬지 않으세요. 아프신데 하루 종일 청소하고 요리하세요.", rom: "geureonde eomeonikkeseo swiji aneuseyo. apeusinde haru jongil cheongsohago yorihaseyo.", l1: "But my mother won't rest. She's ill, but she cleans and cooks all day."}
+          - {who: A, name: "약사", l2: "그럼 이번 주에는 손님이 청소하고 요리하세요. 물도 충분히 드셔야 해요.", rom: "geureom ibeon jueneun sonnimi cheongsohago yorihaseyo. muldo chungbunhi deusyeoya haeyo.", l1: "Then this week you do the cleaning and the cooking. And she needs to drink enough water."}
+          - {who: B, name: "동민", l2: "네, 그럴게요. 열이 더 나면 어떻게 해요?", rom: "ne, geureolgeyo. yeori deo namyeon eotteoke haeyo?", l1: "Yes, I will. What do I do if her temperature goes up?"}
+          - {who: A, name: "약사", l2: "열이 심해지거든 어머니하고 꼭 병원에 가세요.", rom: "yeori simhaejigeodeun eomeonihago kkok byeongwone gaseyo.", l1: "If her temperature gets worse, be sure to take your mother to the doctor."}
+          - {who: B, name: "동민", l2: "네, 알겠습니다. 감사합니다.", rom: "ne, algesseumnida. gamsahamnida.", l1: "Yes, I understand. Thank you."}
+        questions:
+          - {stage: gist, kind: choose, q: "Who is the medicine for?", options: ["Dongmin himself", "Dongmin's mother", "Dongmin's grandmother", "Dongmin's child"], answer: "Dongmin's mother", lines: [1], why: "어머니께서 감기에 걸리셨어요. 그래서 감기약을 사러 왔어요."}
+          - {stage: gist, kind: choose, q: "What does the pharmacist say matters most for getting better quickly?", options: ["A stronger medicine", "A good rest", "Seeing a doctor today", "Eating at regular times"], answer: "A good rest", lines: [8], why: "빨리 나으시려면 약보다 푹 쉬시는 게 더 중요해요."}
+          - {stage: detail, kind: choose, q: "What are her symptoms?", options: ["A temperature and a cough", "A cough and dizziness", "A temperature and a sore back"], answer: "A temperature and a cough", lines: [3], why: "열이 나고 기침을 많이 하세요."}
+          - {stage: detail, kind: choose, q: "When should she take the cold medicine?", options: ["Thirty minutes after each meal", "Every morning with her other medicine", "Only at night, before she sleeps"], answer: "Thirty minutes after each meal", lines: [6], why: "하루에 세 번, 밥을 드시고 삼십 분 후에 드세요."}
+          - {stage: detail, kind: choose, q: "Why does Dongmin want her to get better quickly?", options: ["Her birthday is on Saturday", "She is going away on Saturday", "He is very busy this week"], answer: "Her birthday is on Saturday", lines: [7], why: "토요일이 어머니 생신이에요."}
+          - {stage: detail, kind: choose, q: "What would she need to get a better medicine?", options: ["A prescription from a doctor", "The name of her other medicine", "To come to the pharmacy herself"], answer: "A prescription from a doctor", lines: [8], why: "그런 약은 병원에서 처방전을 받으셔야 해요."}
+          - {stage: detail, kind: choose, q: "Why, from what the two of them say, is she not getting better?", options: ["She does housework instead of resting", "Her cold medicine is not strong enough", "She takes another medicine every morning"], answer: "She does housework instead of resting", lines: [8, 9], why: "Nobody puts it that way, but rest matters most (푹 쉬시는 게 더 중요해요) and she 쉬지 않으세요 … 하루 종일 청소하고 요리하세요."}
+          - {stage: detail, kind: tfn, q: "Dongmin's mother has already seen a doctor about her cold.", answer: "not said", lines: [1, 3], why: "Only her symptoms are given; a visit to a doctor is never mentioned."}
+
+  # ──────────────────────────────────────────────────────────── B1
+  - id: ko-ls-11
+    title: "At work"
+    goal: "I can follow longer conversations by ear: at work."
+    after: ko3-12
+    level: B1
+    notes: "Listen for who said what: -다고 하셨어요 is \"he said that …\", -(으)라고 is \"told me to …\". To a client on the phone the 합니다 style is used, with 부장님께서 for the boss; two colleagues of the same age may agree to drop to 반말 (말 놓을까요?)."
+    items:
+      - id: ko-ls-11-a
+        type: listening
+        title: "Taeho and Eunji"
+        scene: "Taeho stops at Eunji's desk in the afternoon."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["회의", "이메일", "출장", "면접", "이력서", "월급"]
+          options_rom: ["hoeui", "imeil", "chuljang", "myeonjeop", "iryeokseo", "wolgeup"]
+          heard: ["회의", "이메일", "출장"]
+        lines:
+          - {who: A, name: "태호", l2: "은지 씨, 내일 회의 자료는 다 준비했어요?", rom: "eunji ssi, naeil hoeui jaryoneun da junbihaesseoyo?", l1: "Eunji, have you got the materials for tomorrow's meeting ready?"}
+          - {who: B, name: "은지", l2: "내일이요? 회의는 목요일 아니에요? 저는 목요일이라고 들었어요.", rom: "naeiriyo? hoeuineun mogyoil anieyo? jeoneun mogyoirirago deureosseoyo.", l1: "Tomorrow? Isn't the meeting on Thursday? I was told it was Thursday."}
+          - {who: A, name: "태호", l2: "부장님이 수요일로 바꿨다고 하셨어요. 어제 이메일도 보내셨어요.", rom: "bujangnimi suyoillo bakkwotdago hasyeosseoyo. eoje imeildo bonaesyeosseoyo.", l1: "The department head said he had moved it to Wednesday. He sent an email yesterday too."}
+          - {who: B, name: "은지", l2: "어제는 부산에 출장을 가서 이메일을 못 봤어요. 다른 동료가 목요일이라고 했거든요.", rom: "eojeneun busane chuljangeul gaseo imeireul mot bwasseoyo. dareun dongnyoga mogyoirirago haetgeodeunyo.", l1: "Yesterday I was on a business trip to Busan, so I didn't see the email. Another colleague told me it was Thursday, you see."}
+          - {who: A, name: "태호", l2: "처음에는 목요일이었어요. 그런데 부장님이 목요일에 다른 회의에 참석하시게 됐어요.", rom: "cheoeumeneun mogyoirieosseoyo. geureonde bujangnimi mogyoire dareun hoeuie chamseokasige dwaesseoyo.", l1: "At first it was Thursday. But the department head has to attend another meeting on Thursday now."}
+          - {who: B, name: "은지", l2: "큰일이에요. 아직 자료를 반도 못 만들었어요. 회의는 몇 시예요?", rom: "keunirieyo. ajik jaryoreul bando mot mandeureosseoyo. hoeuineun myeot siyeyo?", l1: "This is bad. I haven't done even half of the materials yet. What time is the meeting?"}
+          - {who: A, name: "태호", l2: "오후 두 시예요. 걱정하지 마세요. 제가 도와줄게요.", rom: "ohu du siyeyo. geokjeonghaji maseyo. jega dowajulgeyo.", l1: "Two in the afternoon. Don't worry. I'll help you."}
+          - {who: B, name: "은지", l2: "정말요? 그런데 태호 씨도 보고서를 써야 하지 않아요?", rom: "jeongmaryo? geureonde taeho ssido bogoseoreul sseoya haji anayo?", l1: "Really? But don't you have a report to write too, Taeho?"}
+          - {who: A, name: "태호", l2: "보고서는 지난주에 다 써 놓았어요. 제가 자료에 들어갈 사진을 찾을게요.", rom: "bogoseoneun jinanjue da sseo noasseoyo. jega jaryoe deureogal sajineul chajeulgeyo.", l1: "I wrote my report last week; it's done. I'll find the photos that go into the materials."}
+          - {who: B, name: "은지", l2: "고마워요. 그럼 저는 내용을 쓸게요.", rom: "gomawoyo. geureom jeoneun naeyongeul sseulgeyo.", l1: "Thank you. Then I'll write what it says."}
+          - {who: A, name: "태호", l2: "그리고 부장님께 한번 말씀드리세요. 회의가 바뀐 것을 모르는 사람이 또 있을 거예요.", rom: "geurigo bujangnimkke hanbeon malsseumdeuriseyo. hoeuiga bakkwin geoseul moreuneun sarami tto isseul geoyeyo.", l1: "And mention it to the department head. There'll be other people who don't know the meeting has changed."}
+          - {who: B, name: "은지", l2: "맞아요. 지금 부장님께 말씀드릴게요.", rom: "majayo. jigeum bujangnimkke malsseumdeurilgeyo.", l1: "You're right. I'll tell him now."}
+        questions:
+          - {stage: gist, kind: choose, q: "What has Eunji got wrong?", options: ["The day of the meeting", "The time of the meeting", "Where the meeting is", "Who is going to the meeting"], answer: "The day of the meeting", lines: [1, 2], why: "저는 목요일이라고 들었어요, but 부장님이 수요일로 바꿨다고 하셨어요."}
+          - {stage: gist, kind: choose, q: "How does Taeho help?", options: ["He finds photos for her materials", "He writes what the materials say", "He tells the department head for her", "He moves the meeting back to Thursday"], answer: "He finds photos for her materials", lines: [8, 9], why: "제가 자료에 들어갈 사진을 찾을게요."}
+          - {stage: detail, kind: choose, q: "When is the meeting now?", options: ["Wednesday at two", "Thursday at two", "Thursday morning"], answer: "Wednesday at two", lines: [2, 6], why: "수요일로 바꿨다고 … 오후 두 시예요."}
+          - {stage: detail, kind: choose, q: "Why did Eunji not see the email?", options: ["She was on a business trip to Busan", "It was sent to another colleague by mistake", "She was ill yesterday"], answer: "She was on a business trip to Busan", lines: [3], why: "어제는 부산에 출장을 가서 이메일을 못 봤어요."}
+          - {stage: detail, kind: choose, q: "Why was the meeting moved?", options: ["The department head is busy on Thursday", "Eunji was on a business trip that day", "Taeho's report would not be ready by then"], answer: "The department head is busy on Thursday", lines: [4], why: "부장님이 목요일에 다른 회의에 참석하시게 됐어요."}
+          - {stage: detail, kind: tfn, q: "Taeho has already finished his report.", answer: "true", lines: [8], why: "보고서는 지난주에 다 써 놓았어요."}
+          - {stage: detail, kind: choose, q: "What day is it today?", options: ["Monday", "Tuesday", "Wednesday", "Thursday"], answer: "Tuesday", lines: [0, 2], why: "Nobody says it, but Taeho speaks of 내일 회의, tomorrow's meeting, and the meeting is now on 수요일."}
+          - {stage: detail, kind: tfn, q: "Eunji is angry with the colleague who told her Thursday.", answer: "not said", lines: [3], why: "She says who told her (다른 동료가 목요일이라고 했거든요), not how she feels about it."}
+      - id: ko-ls-11-b
+        type: listening
+        title: "A call for the department head"
+        scene: "Lee Hajun answers the phone at his desk."
+        lines:
+          - {who: A, name: "이하준", l2: "네, 전화 받았습니다. 이하준입니다.", rom: "ne, jeonhwa badasseumnida. ihajunimnida.", l1: "Hello, Lee Hajun speaking."}
+          - {who: B, name: "박성호", l2: "안녕하십니까? 박성호입니다. 부장님 계십니까?", rom: "annyeonghasimnikka? bakseonghoimnida. bujangnim gyesimnikka?", l1: "Good afternoon. This is Park Seongho. Is the department head there?"}
+          - {who: A, name: "이하준", l2: "죄송합니다. 부장님께서는 지금 회의 중이십니다. 메시지를 남기시겠습니까?", rom: "joesonghamnida. bujangnimkkeseoneun jigeum hoeui jungisimnida. mesijireul namgisigesseumnikka?", l1: "I'm sorry. The department head is in a meeting at the moment. Would you like to leave a message?"}
+          - {who: B, name: "박성호", l2: "네. 내일 오전 열 시에 부장님을 뵙기로 했는데, 그 시간에 못 갈 것 같습니다.", rom: "ne. naeil ojeon yeol sie bujangnimeul boepgiro haenneunde, geu sigane mot gal geot gatseumnida.", l1: "Yes. I was going to see him at ten tomorrow morning, but I'm afraid I can't come then."}
+          - {who: A, name: "이하준", l2: "무슨 일이 있으십니까?", rom: "museun iri isseusimnikka?", l1: "Has something come up?"}
+          - {who: B, name: "박성호", l2: "갑자기 부산에 출장을 가게 됐습니다. 금요일 오후는 어떻습니까?", rom: "gapjagi busane chuljangeul gage dwaesseumnida. geumyoil ohuneun eotteosseumnikka?", l1: "I've suddenly had to go to Busan on business. How would Friday afternoon be?"}
+          - {who: A, name: "이하준", l2: "잠시만 기다려 주십시오. 금요일에는 부장님께서 하루 종일 회사에 안 계십니다.", rom: "jamsiman gidaryeo jusipsio. geumyoireneun bujangnimkkeseo haru jongil hoesae an gyesimnida.", l1: "One moment, please. On Friday the department head is out of the office all day."}
+          - {who: B, name: "박성호", l2: "그럼 목요일은 어떻습니까? 목요일 오후 다섯 시쯤 서울에 도착할 것 같습니다.", rom: "geureom mogyoireun eotteosseumnikka? mogyoil ohu daseot sijjeum seoure dochakal geot gatseumnida.", l1: "Then how about Thursday? I think I'll get to Seoul at about five on Thursday afternoon."}
+          - {who: A, name: "이하준", l2: "목요일은 저녁 여섯 시에 시간이 있으십니다. 여섯 시는 괜찮으십니까?", rom: "mogyoireun jeonyeok yeoseot sie sigani isseusimnida. yeoseot sineun gwaenchaneusimnikka?", l1: "On Thursday he's free at six in the evening. Would six suit you?"}
+          - {who: B, name: "박성호", l2: "좋습니다. 그런데 부장님께 먼저 여쭤봐 주십시오.", rom: "josseumnida. geureonde bujangnimkke meonjeo yeojjwobwa jusipsio.", l1: "Fine. But please ask him first."}
+          - {who: A, name: "이하준", l2: "네, 회의가 끝나면 부장님께 말씀드리고 다시 전화드리겠습니다.", rom: "ne, hoeuiga kkeunnamyeon bujangnimkke malsseumdeurigo dasi jeonhwadeurigesseumnida.", l1: "Yes. When the meeting is over I'll tell him and call you back."}
+          - {who: B, name: "박성호", l2: "감사합니다. 제 전화번호는 부장님께서 알고 계십니다.", rom: "gamsahamnida. je jeonhwabeonhoneun bujangnimkkeseo algo gyesimnida.", l1: "Thank you. The department head has my number."}
+          - {who: A, name: "이하준", l2: "네, 알겠습니다. 감사합니다.", rom: "ne, algesseumnida. gamsahamnida.", l1: "Right, understood. Thank you."}
+        questions:
+          - {stage: gist, kind: choose, q: "Why does Mr Park call?", options: ["To change the time of a meeting", "To cancel a business trip", "To ask for some papers", "To invite the department head to Busan"], answer: "To change the time of a meeting", lines: [3, 5], why: "내일 오전 열 시에 부장님을 뵙기로 했는데, 그 시간에 못 갈 것 같습니다."}
+          - {stage: gist, kind: choose, q: "Which new time is put forward?", options: ["Thursday at five", "Thursday at six", "Friday afternoon", "Tomorrow at ten"], answer: "Thursday at six", lines: [8, 9], why: "목요일은 저녁 여섯 시에 … 여섯 시는 괜찮으십니까? — 좋습니다."}
+          - {stage: detail, kind: choose, q: "Why can Mr Park not come tomorrow?", options: ["He has to go to Busan on business", "He has another meeting at ten", "He has to stay at home with a cold"], answer: "He has to go to Busan on business", lines: [5], why: "갑자기 부산에 출장을 가게 됐습니다."}
+          - {stage: detail, kind: choose, q: "Why is Friday no good?", options: ["The department head is out all day", "Mr Park is still in Busan on Friday", "The office is closed on Fridays"], answer: "The department head is out all day", lines: [6], why: "금요일에는 부장님께서 하루 종일 회사에 안 계십니다."}
+          - {stage: detail, kind: choose, q: "Where is the department head during the call?", options: ["In a meeting", "On a business trip", "Out at lunch"], answer: "In a meeting", lines: [2], why: "지금 회의 중이십니다."}
+          - {stage: detail, kind: choose, q: "What will Hajun do after the meeting?", options: ["Pass on the message and call back", "Send Mr Park an email with a new time", "Ask Mr Park for his phone number"], answer: "Pass on the message and call back", lines: [10, 11], why: "부장님께 말씀드리고 다시 전화드리겠습니다."}
+          - {stage: detail, kind: choose, q: "Why is the new time in the evening?", options: ["Mr Park only reaches Seoul at about five", "Mr Park would rather meet after work hours", "The office is closed on Thursday afternoon"], answer: "Mr Park only reaches Seoul at about five", lines: [7, 8], why: "Nobody gives the reason, but he says he will reach Seoul 오후 다섯 시쯤, and Hajun offers 여섯 시."}
+          - {stage: detail, kind: tfn, q: "Mr Park is going to Busan by train.", answer: "not said", lines: [5], why: "출장을 가게 됐습니다: how he travels is never said."}
+      - id: ko-ls-11-c
+        type: listening
+        title: "Jiho and Subin"
+        scene: "Two new colleagues have lunch together."
+        lines:
+          - {who: A, name: "지호", l2: "수빈 씨는 몇 년생이에요?", rom: "subin ssineun myeot nyeonsaengieyo?", l1: "What year were you born, Subin?"}
+          - {who: B, name: "수빈", l2: "저는 구십구 년생이에요. 지호 씨는요?", rom: "jeoneun gusipgu nyeonsaengieyo. jiho ssineunyo?", l1: "I was born in ninety-nine. And you, Jiho?"}
+          - {who: A, name: "지호", l2: "저도 구십구 년생이에요! 우리 동갑이네요. 그럼 우리 말 놓을까요?", rom: "jeodo gusipgu nyeonsaengieyo! uri donggabineyo. geureom uri mal noeulkkayo?", l1: "Ninety-nine too! We're the same age. Shall we drop the polite speech, then?"}
+          - {who: B, name: "수빈", l2: "좋아. 그런데 지호야, 나 오늘 너무 속상해.", rom: "joa. geureonde jihoya, na oneul neomu soksanghae.", l1: "OK. Actually, Jiho, I'm really upset today."}
+          - {who: A, name: "지호", l2: "왜? 무슨 일 있어?", rom: "wae? museun il isseo?", l1: "Why? What's up?"}
+          - {who: B, name: "수빈", l2: "부장님이 내 보고서가 너무 길다고 하셨어. 금요일까지 다시 써야 해.", rom: "bujangnimi nae bogoseoga neomu gildago hasyeosseo. geumyoilkkaji dasi sseoya hae.", l1: "The department head said my report is too long. I have to write it again by Friday."}
+          - {who: A, name: "지호", l2: "나도 처음에 그랬어. 부장님은 짧은 보고서를 좋아하셔.", rom: "nado cheoeume geuraesseo. bujangnimeun jjalbeun bogoseoreul joahasyeo.", l1: "The same thing happened to me at first. The department head likes short reports."}
+          - {who: B, name: "수빈", l2: "정말? 그럼 너는 어떻게 했어?", rom: "jeongmal? geureom neoneun eotteoke haesseo?", l1: "Really? So what did you do?"}
+          - {who: A, name: "지호", l2: "선배한테 작년 보고서를 빌려서 봤어. 한 장에 중요한 내용만 있었어.", rom: "seonbaehante jangnyeon bogoseoreul billyeoseo bwasseo. han jange jungyohan naeyongman isseosseo.", l1: "I borrowed last year's report from a senior colleague and read it. It had only the important things, on one page."}
+          - {who: B, name: "수빈", l2: "좋은 생각이야. 나도 선배한테 부탁해 볼게.", rom: "joeun saenggagiya. nado seonbaehante butakae bolge.", l1: "Good idea. I'll ask a senior too."}
+          - {who: A, name: "지호", l2: "그리고 금요일에 보고서를 제출하고 같이 저녁 먹자. 내가 살게.", rom: "geurigo geumyoire bogoseoreul jechulhago gachi jeonyeok meokja. naega salge.", l1: "And on Friday, once you've handed in the report, let's have dinner together. My treat."}
+          - {who: B, name: "수빈", l2: "고마워, 지호야. 그럼 지금 선배한테 물어볼게.", rom: "gomawo, jihoya. geureom jigeum seonbaehante mureobolge.", l1: "Thanks, Jiho. Then I'll go and ask a senior now."}
+        questions:
+          - {stage: gist, kind: choose, q: "What do Jiho and Subin agree on at the start?", options: ["To speak casually to each other", "To have lunch together every day", "To write the report together", "To ask a senior for help"], answer: "To speak casually to each other", lines: [2, 3], why: "우리 말 놓을까요? — 좋아: from then on both speak 반말."}
+          - {stage: gist, kind: choose, q: "Why is Subin upset?", options: ["She was told her report is too long", "She has to come in to work at the weekend", "Her senior will not help her", "She is younger than Jiho"], answer: "She was told her report is too long", lines: [5], why: "부장님이 내 보고서가 너무 길다고 하셨어."}
+          - {stage: detail, kind: choose, q: "When must the report be handed in?", options: ["By Friday", "By tomorrow", "By the end of the month"], answer: "By Friday", lines: [5], why: "금요일까지 다시 써야 해."}
+          - {stage: detail, kind: choose, q: "What did Jiho do when it happened to him?", options: ["He read a senior's report from last year", "He asked the department head what to write", "He wrote it again at home"], answer: "He read a senior's report from last year", lines: [8], why: "선배한테 작년 보고서를 빌려서 봤어."}
+          - {stage: detail, kind: tfn, q: "Jiho and Subin were born in the same year.", answer: "true", lines: [1, 2], why: "구십구 년생이에요 — 저도 구십구 년생이에요! 우리 동갑이네요."}
+          - {stage: detail, kind: choose, q: "What does Jiho offer?", options: ["To buy her dinner on Friday", "To write the report for her", "To talk to the department head"], answer: "To buy her dinner on Friday", lines: [10], why: "같이 저녁 먹자. 내가 살게."}
+          - {stage: detail, kind: choose, q: "What will Subin's new report probably be like?", options: ["Short, with just the main points", "Longer, with more detail and photos", "Much the same as her first report"], answer: "Short, with just the main points", lines: [6, 8], why: "Nobody says what she will write, but the department head likes 짧은 보고서, and the old report had 한 장에 중요한 내용만."}
+          - {stage: detail, kind: tfn, q: "The department head was angry with Subin.", answer: "not said", lines: [5], why: "He said the report was 너무 길다; how he said it is not said."}
+
+  # ──────────────────────────────────────────────────────────── B1
+  - id: ko-ls-12
+    title: "Planning a trip"
+    goal: "I can follow longer conversations by ear: planning a trip."
+    after: ko3-18
+    level: B1
+    notes: "Plans rest on guesses: -(으)ㄹ 텐데 is \"it will probably …\" and -아/어도 is \"even if\". Friends speak 반말; a grandchild speaks to a grandparent with -(으)시-. Listen for what each person is worried about, and for what the plan becomes."
+    items:
+      - id: ko-ls-12-a
+        type: listening
+        title: "Minjae and Haeun"
+        scene: "Two university friends meet in the library."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["바다", "태풍", "기차표", "등산", "비행기", "단풍"]
+          options_rom: ["bada", "taepung", "gichapyo", "deungsan", "bihaenggi", "danpung"]
+          heard: ["바다", "태풍", "기차표"]
+        lines:
+          - {who: A, name: "민재", l2: "하은아, 시험 끝나면 뭐 할 거야?", rom: "haeuna, siheom kkeunnamyeon mwo hal geoya?", l1: "Haeun, what are you going to do when the exams are over?"}
+          - {who: B, name: "하은", l2: "아직 계획 없어. 왜?", rom: "ajik gyehoek eopseo. wae?", l1: "No plans yet. Why?"}
+          - {who: A, name: "민재", l2: "우리 같이 여행 가자. 나는 바다가 보고 싶어. 부산 어때?", rom: "uri gachi yeohaeng gaja. naneun badaga bogo sipeo. busan eottae?", l1: "Let's go on a trip together. I want to see the sea. How about Busan?"}
+          - {who: B, name: "하은", l2: "부산 좋아! 그런데 뉴스에서 다음 주에 태풍이 온대.", rom: "busan joa! geureonde nyuseueseo daeum jue taepungi ondae.", l1: "Busan, great! But the news says a typhoon is coming next week."}
+          - {who: A, name: "민재", l2: "정말? 그럼 바다는 위험할 텐데.", rom: "jeongmal? geureom badaneun wiheomhal tende.", l1: "Really? Then the sea will probably be dangerous."}
+          - {who: B, name: "하은", l2: "그럼 다음 주 말고 그다음 주에 가자.", rom: "geureom daeum ju malgo geudaeum jue gaja.", l1: "Then let's not go next week; let's go the week after."}
+          - {who: A, name: "민재", l2: "그다음 주에는 내가 아르바이트를 해야 해. 주말에만 갈 수 있어.", rom: "geudaeum jueneun naega areubaiteureul haeya hae. jumareman gal su isseo.", l1: "The week after, I have to work at my part-time job. I can only go at the weekend."}
+          - {who: B, name: "하은", l2: "괜찮아, 민재야. 금요일 저녁에 출발해서 일요일에 오자. 기차표는 내가 살게.", rom: "gwaenchana, minjaeya. geumyoil jeonyeoge chulbalhaeseo iryoire oja. gichapyoneun naega salge.", l1: "That's fine, Minjae. Let's leave on Friday evening and come back on Sunday. I'll buy the train tickets."}
+          - {who: A, name: "민재", l2: "고마워. 그럼 숙소는 내가 예약할게. 바다가 보이는 방으로.", rom: "gomawo. geureom suksoneun naega yeyakalge. badaga boineun bangeuro.", l1: "Thanks. Then I'll book somewhere to stay. A room with a view of the sea."}
+          - {who: B, name: "하은", l2: "바다가 보이는 방은 비쌀 텐데.", rom: "badaga boineun bangeun bissal tende.", l1: "A room with a sea view will probably be expensive."}
+          - {who: A, name: "민재", l2: "조금 비싸도 괜찮아. 열심히 공부한 우리한테 주는 선물이야.", rom: "jogeum bissado gwaenchana. yeolsimhi gongbuhan urihante juneun seonmuriya.", l1: "It's fine even if it's a bit expensive. It's a present to us for studying so hard."}
+          - {who: B, name: "하은", l2: "좋아. 그럼 이번 달에는 돈을 아껴야 해. 커피부터 줄여야지.", rom: "joa. geureom ibeon dareneun doneul akkyeoya hae. keopibuteo juryeoyaji.", l1: "OK. Then I have to save money this month. I'll start by cutting down on coffee."}
+          - {who: A, name: "민재", l2: "나도. 그런데 시험공부를 먼저 하자. 시험이 아직 일주일 남았어.", rom: "nado. geureonde siheomgongbureul meonjeo haja. siheomi ajik iljuil namasseo.", l1: "Me too. But let's study for the exams first. There's still a week to go."}
+        questions:
+          - {stage: gist, kind: choose, q: "What are they planning?", options: ["A trip after the exams", "Some study days before the exams", "A part-time job together", "A visit to a friend in Busan"], answer: "A trip after the exams", lines: [0, 2], why: "시험 끝나면 … 우리 같이 여행 가자."}
+          - {stage: gist, kind: choose, q: "Why do they not go next week?", options: ["A typhoon is coming", "Minjae has to work", "The exams are not over", "The trains are full"], answer: "A typhoon is coming", lines: [3, 4, 5], why: "다음 주에 태풍이 온대 … 바다는 위험할 텐데."}
+          - {stage: detail, kind: choose, q: "When will they go?", options: ["In two weeks, Friday evening to Sunday", "Next week, Friday evening to Sunday", "In two weeks, from Saturday to Monday morning"], answer: "In two weeks, Friday evening to Sunday", lines: [5, 7], why: "그다음 주에 가자 … 금요일 저녁에 출발해서 일요일에 오자."}
+          - {stage: detail, kind: choose, q: "Why can Minjae only go at the weekend?", options: ["He has his part-time job that week", "He has an exam that week", "The trains are cheaper at the weekend"], answer: "He has his part-time job that week", lines: [6], why: "그다음 주에는 내가 아르바이트를 해야 해."}
+          - {stage: detail, kind: choose, q: "What will Haeun see to?", options: ["The train tickets", "The room by the sea", "Both of them"], answer: "The train tickets", lines: [7, 8], why: "기차표는 내가 살게. The room is Minjae's: 숙소는 내가 예약할게."}
+          - {stage: detail, kind: choose, q: "What kind of room does Minjae want?", options: ["One with a view of the sea", "The cheapest one they can find", "One near the station"], answer: "One with a view of the sea", lines: [8], why: "바다가 보이는 방으로."}
+          - {stage: detail, kind: choose, q: "Why does Haeun decide to save money?", options: ["The room Minjae wants will cost more", "She wants to buy Minjae a present", "She has spent too much on coffee this month"], answer: "The room Minjae wants will cost more", lines: [9, 10, 11], why: "She gives no reason, but it follows the talk of the price: 비쌀 텐데 — 조금 비싸도 괜찮아 — 그럼 … 돈을 아껴야 해."}
+          - {stage: detail, kind: tfn, q: "Haeun has been to Busan before.", answer: "not said", lines: [3], why: "부산 좋아!: whether she has been there is never said."}
+      - id: ko-ls-12-b
+        type: listening
+        title: "A call to Grandma"
+        scene: "Yerin phones her grandmother one evening."
+        lines:
+          - {who: A, name: "예린", l2: "할머니, 저 예린이에요. 잘 지내셨어요?", rom: "halmeoni, jeo yerinieyo. jal jinaesyeosseoyo?", l1: "Grandma, it's me, Yerin. Have you been well?"}
+          - {who: B, name: "할머니", l2: "예린아! 나는 잘 지내. 무슨 일이야?", rom: "yerina! naneun jal jinae. museun iriya?", l1: "Yerin! I'm fine. What is it?"}
+          - {who: A, name: "예린", l2: "다음 달에 가족들하고 단풍 보러 산에 가기로 했어요. 할머니도 같이 가세요.", rom: "daeum dare gajokdeulhago danpung boreo sane gagiro haesseoyo. halmeonido gachi gaseyo.", l1: "We've decided to go to the mountains with the family next month to see the autumn leaves. Come with us, Grandma."}
+          - {who: B, name: "할머니", l2: "나는 다리가 아파서 산에 못 가. 나는 집에 있을게.", rom: "naneun dariga apaseo sane mot ga. naneun jibe isseulge.", l1: "My legs hurt, so I can't go to the mountains. I'll stay at home."}
+          - {who: A, name: "예린", l2: "걱정하지 마세요. 아빠가 차로 모시고 갈 거예요. 호텔 방에서도 단풍이 보인대요.", rom: "geokjeonghaji maseyo. appaga charo mosigo gal geoyeyo. hotel bangeseodo danpungi boindaeyo.", l1: "Don't worry. Dad will take you there by car. They say you can see the leaves even from the hotel room."}
+          - {who: B, name: "할머니", l2: "그래? 그래도 다음 달에는 날씨가 추울 텐데.", rom: "geurae? geuraedo daeum dareneun nalssiga chuul tende.", l1: "Really? Still, the weather will probably be cold next month."}
+          - {who: A, name: "예린", l2: "그래서 다음 달 첫 주에 가요. 첫 주에는 아직 많이 춥지 않을 거예요.", rom: "geuraeseo daeum dal cheot jue gayo. cheot jueneun ajik mani chupji aneul geoyeyo.", l1: "That's why we're going in the first week of next month. It won't be very cold yet in the first week."}
+          - {who: B, name: "할머니", l2: "호텔은 비쌀 텐데.", rom: "hotereun bissal tende.", l1: "The hotel will probably be expensive."}
+          - {who: A, name: "예린", l2: "할머니 생신 선물이에요. 부모님이 벌써 예약해 놓으셨어요.", rom: "halmeoni saengsin seonmurieyo. bumonimi beolsseo yeyakae noeusyeosseoyo.", l1: "It's your birthday present, Grandma. Mum and Dad have already booked it."}
+          - {who: B, name: "할머니", l2: "아이고, 고마워. 그럼 나도 가야지.", rom: "aigo, gomawo. geureom nado gayaji.", l1: "Oh my, thank you. Then I'll have to come."}
+          - {who: A, name: "예린", l2: "정말요? 할머니, 산은 저녁에 추우니까 따뜻한 옷을 챙기세요.", rom: "jeongmaryo? halmeoni, saneun jeonyeoge chuunikka ttatteutan oseul chaenggiseyo.", l1: "Really? Grandma, it's cold in the mountains in the evening, so pack some warm clothes."}
+          - {who: B, name: "할머니", l2: "알았어. 그리고 내가 김밥을 만들어 갈게. 차에서 먹으면서 가자.", rom: "arasseo. geurigo naega gimbabeul mandeureo galge. chaeseo meogeumyeonseo gaja.", l1: "All right. And I'll make some gimbap to bring. Let's eat it in the car on the way."}
+          - {who: A, name: "예린", l2: "할머니는 쉬세요. 음식은 제가 준비할게요.", rom: "halmeonineun swiseyo. eumsigeun jega junbihalgeyo.", l1: "You rest, Grandma. I'll get the food ready."}
+          - {who: B, name: "할머니", l2: "아니야. 내 김밥이 제일 맛있어.", rom: "aniya. nae gimbabi jeil masisseo.", l1: "No, no. My gimbap is the best."}
+        questions:
+          - {stage: gist, kind: choose, q: "Why does Yerin call?", options: ["To ask her grandmother to come on a trip", "To say happy birthday to her grandmother", "To ask her grandmother to make some food", "To ask how her legs are"], answer: "To ask her grandmother to come on a trip", lines: [2], why: "단풍 보러 산에 가기로 했어요. 할머니도 같이 가세요."}
+          - {stage: gist, kind: choose, q: "What does her grandmother decide?", options: ["To go with them", "To stay at home", "To go only if it is warm", "To go by train"], answer: "To go with them", lines: [9], why: "그럼 나도 가야지."}
+          - {stage: detail, kind: choose, q: "What is the grandmother's first worry?", options: ["Her legs hurt", "It will be cold", "The hotel will be expensive"], answer: "Her legs hurt", lines: [3], why: "나는 다리가 아파서 산에 못 가."}
+          - {stage: detail, kind: choose, q: "How will she get there?", options: ["Yerin's father will drive her", "By train with Yerin and her mother", "By bus with Yerin's mother"], answer: "Yerin's father will drive her", lines: [4], why: "아빠가 차로 모시고 갈 거예요."}
+          - {stage: detail, kind: choose, q: "When are they going?", options: ["The first week of next month", "The last week of next month", "The first week of this month"], answer: "The first week of next month", lines: [6], why: "다음 달 첫 주에 가요."}
+          - {stage: detail, kind: tfn, q: "The trip is a birthday present for the grandmother.", answer: "true", lines: [8], why: "할머니 생신 선물이에요."}
+          - {stage: detail, kind: choose, q: "Who is paying for the hotel?", options: ["Yerin's parents", "Yerin", "The grandmother"], answer: "Yerin's parents", lines: [7, 8], why: "Nobody says who pays, but to 호텔은 비쌀 텐데 Yerin answers that it is a present and 부모님이 벌써 예약해 놓으셨어요."}
+          - {stage: detail, kind: tfn, q: "Yerin's grandfather is coming on the trip too.", answer: "not said", lines: [2], why: "Only 가족들 is said; a grandfather is never mentioned."}
+      - id: ko-ls-12-c
+        type: listening
+        title: "A room by the sea"
+        scene: "Kim Doyun phones a small hotel."
+        lines:
+          - {who: A, name: "사장님", l2: "네, 바다 호텔입니다.", rom: "ne, bada hoterimnida.", l1: "Hello, Sea Hotel."}
+          - {who: B, name: "김도윤", l2: "안녕하세요? 이번 주 토요일에 방을 예약한 김도윤인데요.", rom: "annyeonghaseyo? ibeon ju toyoire bangeul yeyakan gimdoyunindeyo.", l1: "Hello. This is Kim Doyun; I booked a room for this Saturday."}
+          - {who: A, name: "사장님", l2: "네, 안녕하세요? 무엇을 도와드릴까요?", rom: "ne, annyeonghaseyo? mueoseul dowadeurilkkayo?", l1: "Yes, hello. How can I help?"}
+          - {who: B, name: "김도윤", l2: "일기예보를 봤는데 토요일에 비가 많이 올 거래요. 예약을 취소할 수 있어요?", rom: "ilgiyeboreul bwanneunde toyoire biga mani ol georaeyo. yeyageul chwisohal su isseoyo?", l1: "I saw the forecast, and it says it'll rain a lot on Saturday. Can I cancel the booking?"}
+          - {who: A, name: "사장님", l2: "네, 취소할 수 있어요. 그런데 삼 일 전부터는 수수료가 있어요. 방 가격의 반이에요.", rom: "ne, chwisohal su isseoyo. geureonde sam il jeonbuteoneun susuryoga isseoyo. bang gagyeogui banieyo.", l1: "Yes, you can cancel. But from three days before, there's a fee. It's half the price of the room."}
+          - {who: B, name: "김도윤", l2: "반이요? 그럼 다른 날로 바꿀 수 있어요?", rom: "baniyo? geureom dareun nallo bakkul su isseoyo?", l1: "Half? Then can I change it to another day?"}
+          - {who: A, name: "사장님", l2: "네, 바꿔 드릴 수 있어요. 언제로 바꿔 드릴까요?", rom: "ne, bakkwo deuril su isseoyo. eonjero bakkwo deurilkkayo?", l1: "Yes, I can change it for you. When would you like?"}
+          - {who: B, name: "김도윤", l2: "다음 주 토요일은 어때요?", rom: "daeum ju toyoireun eottaeyo?", l1: "How about next Saturday?"}
+          - {who: A, name: "사장님", l2: "다음 주 토요일에는 방이 없어요. 금요일은 괜찮아요.", rom: "daeum ju toyoireneun bangi eopseoyo. geumyoireun gwaenchanayo.", l1: "There are no rooms next Saturday. Friday is fine."}
+          - {who: B, name: "김도윤", l2: "금요일이요? 퇴근하고 출발하면 밤 열 시쯤 도착할 텐데 괜찮을까요?", rom: "geumyoiriyo? toegeunhago chulbalhamyeon bam yeol sijjeum dochakal tende gwaenchaneulkkayo?", l1: "Friday? If I set off after work, I'll probably get there around ten at night. Would that be all right?"}
+          - {who: A, name: "사장님", l2: "늦게 오셔도 괜찮아요. 제가 기다릴게요.", rom: "neutge osyeodo gwaenchanayo. jega gidarilgeyo.", l1: "It's fine even if you arrive late. I'll wait for you."}
+          - {who: B, name: "김도윤", l2: "감사합니다. 그럼 다음 주 금요일로 바꿔 주세요.", rom: "gamsahamnida. geureom daeum ju geumyoillo bakkwo juseyo.", l1: "Thank you. Then please change it to next Friday."}
+          - {who: A, name: "사장님", l2: "네, 바꿔 놓을게요. 밤에는 길이 위험하니까 운전 조심하세요.", rom: "ne, bakkwo noeulgeyo. bameneun giri wiheomhanikka unjeon josimhaseyo.", l1: "Right, I'll change it. The roads are dangerous at night, so drive carefully."}
+        questions:
+          - {stage: gist, kind: choose, q: "Why does Doyun phone?", options: ["To cancel because of the forecast", "To book a second room for Saturday", "To say he will arrive late on Saturday", "To ask for a cheaper room"], answer: "To cancel because of the forecast", lines: [3], why: "토요일에 비가 많이 올 거래요. 예약을 취소할 수 있어요?"}
+          - {stage: gist, kind: choose, q: "What does he do in the end?", options: ["Moves his booking to next Friday", "Cancels and pays half", "Keeps this Saturday", "Moves his booking to next Saturday"], answer: "Moves his booking to next Friday", lines: [8, 11], why: "다음 주 금요일로 바꿔 주세요."}
+          - {stage: detail, kind: choose, q: "How much would it cost him to cancel now?", options: ["Half the price of the room", "Nothing at all", "The whole price of the room"], answer: "Half the price of the room", lines: [4], why: "삼 일 전부터는 수수료가 있어요. 방 가격의 반이에요."}
+          - {stage: detail, kind: choose, q: "Why can he not have next Saturday?", options: ["There are no rooms that day", "The hotel is closed that day", "He has to work that day"], answer: "There are no rooms that day", lines: [8], why: "다음 주 토요일에는 방이 없어요."}
+          - {stage: detail, kind: choose, q: "About when will he arrive on Friday?", options: ["About ten at night", "About six in the evening", "After midnight"], answer: "About ten at night", lines: [9], why: "밤 열 시쯤 도착할 텐데."}
+          - {stage: detail, kind: tfn, q: "Someone at the hotel will wait up for him.", answer: "true", lines: [10], why: "늦게 오셔도 괜찮아요. 제가 기다릴게요."}
+          - {stage: detail, kind: choose, q: "Why does Doyun not cancel?", options: ["He does not want to pay the fee", "The hotel will not let him cancel", "The forecast has changed"], answer: "He does not want to pay the fee", lines: [4, 5], why: "He never says why, but on hearing 방 가격의 반이에요 he asks 반이요? 그럼 다른 날로 바꿀 수 있어요?"}
+          - {stage: detail, kind: tfn, q: "Doyun is travelling alone.", answer: "not said", lines: [1], why: "He booked 방, a room; who is coming with him is never said."}
+
+  # ──────────────────────────────────────────────────────────── B1
+  - id: ko-ls-13
+    title: "Neighbours"
+    goal: "I can follow longer conversations by ear: neighbours."
+    after: ko3-24
+    level: B1
+    notes: "Neighbours ask carefully: 죄송하지만 …, -아/어 주세요, -(으)면 안 돼요, and a reason that ends -아/어서요 or -거든요. To an older neighbour, -(으)시-. Listen for what the problem is, what each side says about it, and what is agreed."
+    items:
+      - id: ko-ls-13-a
+        type: listening
+        title: "A visitor"
+        scene: "Junseo, who lives in the same building, comes to see Miyeong one evening."
+        predict:
+          q: "Which of these words do you expect to hear?"
+          options: ["소리", "아이들", "운동", "택배", "주차", "냄새"]
+          options_rom: ["sori", "aideul", "undong", "taekbae", "jucha", "naemsae"]
+          heard: ["소리", "아이들", "운동"]
+        lines:
+          - {who: A, name: "준서", l2: "안녕하세요? 저는 사 층에 사는 사람인데요.", rom: "annyeonghaseyo? jeoneun sa cheunge saneun saramindeyo.", l1: "Hello. I live on the fourth floor."}
+          - {who: B, name: "미영", l2: "아, 안녕하세요? 무슨 일이세요?", rom: "a, annyeonghaseyo? museun iriseyo?", l1: "Oh, hello. What can I do for you?"}
+          - {who: A, name: "준서", l2: "죄송하지만, 요즘 밤마다 위에서 소리가 많이 들려서요.", rom: "joesonghajiman, yojeum bammada wieseo soriga mani deullyeoseoyo.", l1: "I'm sorry, but lately we've been hearing a lot of noise from up here every night."}
+          - {who: B, name: "미영", l2: "소리요? 어떤 소리요?", rom: "soriyo? eotteon soriyo?", l1: "Noise? What kind of noise?"}
+          - {who: A, name: "준서", l2: "아이들이 노는 소리하고 의자를 옮기는 소리요. 어젯밤에는 열두 시까지 들렸어요.", rom: "aideuri noneun sorihago uijareul omgineun soriyo. eojetbameneun yeoldu sikkaji deullyeosseoyo.", l1: "Children playing, and chairs being moved. Last night we could hear it until twelve."}
+          - {who: B, name: "미영", l2: "정말 죄송해요. 우리 아이들 소리 같아요. 그런데 어젯밤에는 아이들이 아홉 시에 잤어요.", rom: "jeongmal joesonghaeyo. uri aideul sori gatayo. geureonde eojetbameneun aideuri ahop sie jasseoyo.", l1: "I'm really sorry. That sounds like our children. But last night the children went to bed at nine."}
+          - {who: A, name: "준서", l2: "그래요? 그럼 열두 시까지 들린 소리는 뭐예요?", rom: "geuraeyo? geureom yeoldu sikkaji deullin sorineun mwoyeyo?", l1: "Really? Then what was the noise until twelve?"}
+          - {who: B, name: "미영", l2: "아, 남편이에요. 남편이 늦게 퇴근해서 밤에 집에서 운동을 하거든요.", rom: "a, nampyeonieyo. nampyeoni neutge toegeunhaeseo bame jibeseo undongeul hageodeunyo.", l1: "Oh, that's my husband. He gets home late from work, so he exercises at home at night, you see."}
+          - {who: A, name: "준서", l2: "밤에 운동을 하시면 사 층은 정말 시끄러워요. 우리 아기가 자다가 일어나서 울어요.", rom: "bame undongeul hasimyeon sa cheungeun jeongmal sikkeureowoyo. uri agiga jadaga ireonaseo ureoyo.", l1: "When you exercise at night, it's really loud on the fourth floor. Our baby wakes up and cries."}
+          - {who: B, name: "미영", l2: "아기가 있어요? 몰랐어요. 정말 죄송합니다.", rom: "agiga isseoyo? mollasseoyo. jeongmal joesonghamnida.", l1: "You have a baby? I didn't know. I'm so sorry."}
+          - {who: A, name: "준서", l2: "오후에는 아이들 소리도 괜찮아요. 그런데 밤 열 시 후에는 조심해 주세요.", rom: "ohueneun aideul sorido gwaenchanayo. geureonde bam yeol si hueneun josimhae juseyo.", l1: "In the afternoon even the children's noise is fine. But after ten at night, please be careful."}
+          - {who: B, name: "미영", l2: "네, 남편한테 앞으로는 밖에서 운동하라고 할게요.", rom: "ne, nampyeonhante apeuroneun bakkeseo undongharago halgeyo.", l1: "Yes, I'll tell my husband to exercise outside from now on."}
+          - {who: A, name: "준서", l2: "이해해 주셔서 감사합니다.", rom: "ihaehae jusyeoseo gamsahamnida.", l1: "Thank you for understanding."}
+        questions:
+          - {stage: gist, kind: choose, q: "Why has Junseo come?", options: ["To ask them to be quieter at night", "To invite them round to see his baby", "To ask for help moving some chairs", "To say that he is moving out"], answer: "To ask them to be quieter at night", lines: [2], why: "요즘 밤마다 위에서 소리가 많이 들려서요."}
+          - {stage: gist, kind: choose, q: "What is agreed in the end?", options: ["The husband will exercise outside", "The children will not play at home", "Junseo's baby will sleep in another room", "Miyeong's family will go to bed at ten"], answer: "The husband will exercise outside", lines: [10, 11], why: "남편한테 앞으로는 밖에서 운동하라고 할게요."}
+          - {stage: detail, kind: choose, q: "What noises does Junseo hear?", options: ["Children playing, chairs moving", "Music and the television late at night", "A baby crying"], answer: "Children playing, chairs moving", lines: [4], why: "아이들이 노는 소리하고 의자를 옮기는 소리요."}
+          - {stage: detail, kind: choose, q: "Until what time did he hear it last night?", options: ["Nine", "Ten", "Twelve"], answer: "Twelve", lines: [4], why: "어젯밤에는 열두 시까지 들렸어요."}
+          - {stage: detail, kind: choose, q: "Why does Miyeong's husband exercise at night?", options: ["He gets home late from work", "He cannot sleep", "The children are in bed by then"], answer: "He gets home late from work", lines: [7], why: "남편이 늦게 퇴근해서."}
+          - {stage: detail, kind: tfn, q: "Junseo does not mind the children's noise in the afternoon.", answer: "true", lines: [10], why: "오후에는 아이들 소리도 괜찮아요."}
+          - {stage: detail, kind: choose, q: "What was the noise that went on until twelve?", options: ["Miyeong's husband exercising", "The children playing in their room", "Junseo's own baby"], answer: "Miyeong's husband exercising", lines: [5, 7], why: "Nobody says it in one go, but the children were asleep 아홉 시에, and her husband 밤에 집에서 운동을 하거든요."}
+          - {stage: detail, kind: tfn, q: "Junseo has complained about the noise before.", answer: "not said", lines: [2], why: "He says there has been noise 요즘 밤마다; an earlier complaint is never mentioned."}
+      - id: ko-ls-13-b
+        type: listening
+        title: "In front of the building"
+        scene: "Seojin is carrying a bag out of his building when an older neighbour stops him."
+        lines:
+          - {who: A, name: "할머니", l2: "저기요, 잠깐만요. 그 봉투에 뭐가 들어 있어요?", rom: "jeogiyo, jamkkanmanyo. geu bongtue mwoga deureo isseoyo?", l1: "Excuse me, just a moment. What's in that bag?"}
+          - {who: B, name: "서진", l2: "안녕하세요, 할머니. 플라스틱하고 종이예요.", rom: "annyeonghaseyo, halmeoni. peullaseutikago jongiyeyo.", l1: "Hello. Plastic and paper."}
+          - {who: A, name: "할머니", l2: "플라스틱은 오늘 버리면 안 돼요. 오늘은 목요일이에요. 플라스틱은 화요일하고 금요일이에요.", rom: "peullaseutigeun oneul beorimyeon an dwaeyo. oneureun mogyoirieyo. peullaseutigeun hwayoilhago geumyoirieyo.", l1: "You can't put plastic out today. Today is Thursday. Plastic is Tuesdays and Fridays."}
+          - {who: B, name: "서진", l2: "아, 그래요? 지난주에 이사해서 몰랐어요.", rom: "a, geuraeyo? jinanjue isahaeseo mollasseoyo.", l1: "Oh, really? I moved here last week, so I didn't know."}
+          - {who: A, name: "할머니", l2: "그렇군요. 몇 층에 살아요?", rom: "geureokunyo. myeot cheunge sarayo?", l1: "I see. Which floor do you live on?"}
+          - {who: B, name: "서진", l2: "오 층에 살아요. 할머니는 몇 층에 사세요?", rom: "o cheunge sarayo. halmeonineun myeot cheunge saseyo?", l1: "I live on the fifth floor. Which floor are you on?"}
+          - {who: A, name: "할머니", l2: "나는 삼 층에 살아요. 종이는 오늘 버려도 돼요. 저쪽에 버리세요.", rom: "naneun sam cheunge sarayo. jongineun oneul beoryeodo dwaeyo. jeojjoge beoriseyo.", l1: "I'm on the third floor. Paper you can put out today. Put it over there."}
+          - {who: B, name: "서진", l2: "감사합니다. 그런데 음식 쓰레기는 언제 버려요?", rom: "gamsahamnida. geureonde eumsik sseuregineun eonje beoryeoyo?", l1: "Thank you. And when do I put out food waste?"}
+          - {who: A, name: "할머니", l2: "음식 쓰레기는 매일 버릴 수 있어요. 그런데 꼭 음식 쓰레기 봉투에 넣어야 해요. 봉투는 편의점에서 살 수 있어요.", rom: "eumsik sseuregineun maeil beoril su isseoyo. geureonde kkok eumsik sseuregi bongtue neoeoya haeyo. bongtuneun pyeonuijeomeseo sal su isseoyo.", l1: "Food waste you can put out every day. But it has to go in a food waste bag. You can buy the bags at the convenience store."}
+          - {who: B, name: "서진", l2: "알겠습니다. 아, 할머니, 그 상자 무거워 보여요. 제가 들어 드릴게요.", rom: "algesseumnida. a, halmeoni, geu sangja mugeowo boyeoyo. jega deureo deurilgeyo.", l1: "I see. Oh, that box looks heavy. Let me carry it for you."}
+          - {who: A, name: "할머니", l2: "아이고, 고마워요. 이거 아들이 보낸 사과예요. 몇 개 가져가요.", rom: "aigo, gomawoyo. igeo adeuri bonaen sagwayeyo. myeot gae gajyeogayo.", l1: "Oh, thank you. These are apples my son sent. Take a few."}
+          - {who: B, name: "서진", l2: "아니에요, 괜찮아요.", rom: "anieyo, gwaenchanayo.", l1: "Oh no, that's all right."}
+          - {who: A, name: "할머니", l2: "선물이에요. 그리고 플라스틱은 꼭 화요일하고 금요일에 버려요.", rom: "seonmurieyo. geurigo peullaseutigeun kkok hwayoilhago geumyoire beoryeoyo.", l1: "They're a present. And be sure to put the plastic out on Tuesdays and Fridays."}
+        questions:
+          - {stage: gist, kind: choose, q: "Why does the older woman stop Seojin?", options: ["It is the wrong day for plastic", "His bag is about to break open", "He has left the building door open", "She needs some help with her box"], answer: "It is the wrong day for plastic", lines: [2], why: "플라스틱은 오늘 버리면 안 돼요. 오늘은 목요일이에요."}
+          - {stage: gist, kind: choose, q: "How does it end?", options: ["He carries her box and she gives him apples", "He takes all his rubbish back up to his flat", "She walks him to the convenience store", "She asks him in for tea"], answer: "He carries her box and she gives him apples", lines: [9, 10], why: "제가 들어 드릴게요 … 이거 아들이 보낸 사과예요. 몇 개 가져가요."}
+          - {stage: detail, kind: choose, q: "Why did Seojin not know the rule?", options: ["He moved in last week", "Nobody in the building told him", "The rule changed this week"], answer: "He moved in last week", lines: [3], why: "지난주에 이사해서 몰랐어요."}
+          - {stage: detail, kind: choose, q: "What can Seojin put out today?", options: ["The paper", "The plastic", "Nothing"], answer: "The paper", lines: [6], why: "종이는 오늘 버려도 돼요."}
+          - {stage: detail, kind: choose, q: "Where can he buy bags for food waste?", options: ["At the convenience store", "From the older woman", "At the market near the building"], answer: "At the convenience store", lines: [8], why: "봉투는 편의점에서 살 수 있어요."}
+          - {stage: detail, kind: choose, q: "Which floor does the older woman live on?", options: ["The third", "The fifth", "The first"], answer: "The third", lines: [6], why: "나는 삼 층에 살아요."}
+          - {stage: detail, kind: choose, q: "When is the first day Seojin can put his plastic out?", options: ["Tomorrow", "Next Tuesday", "Today"], answer: "Tomorrow", lines: [2, 12], why: "Nobody says it, but today is 목요일 and plastic goes out 화요일하고 금요일: the next of those is tomorrow."}
+          - {stage: detail, kind: tfn, q: "The older woman lives alone.", answer: "not said", lines: [10], why: "She mentions a son who sent the apples; who she lives with is never said."}
+      - id: ko-ls-13-c
+        type: listening
+        title: "A call to 119"
+        scene: "Gyeongmin is in the corridor of his block of flats. He phones 119."
+        lines:
+          - {who: A, name: "직원", l2: "네, 일일구입니다. 무슨 일이십니까?", rom: "ne, irilguimnida. museun irisimnikka?", l1: "Yes, this is 119. What's happening?"}
+          - {who: B, name: "경민", l2: "옆집에서 연기가 나와요! 뭐가 타는 냄새도 나요.", rom: "yeopjibeseo yeongiga nawayo! mwoga taneun naemsaedo nayo.", l1: "There's smoke coming out of the flat next door! And it smells like something burning."}
+          - {who: A, name: "직원", l2: "주소가 어떻게 되십니까?", rom: "jusoga eotteoke doesimnikka?", l1: "What's the address?"}
+          - {who: B, name: "경민", l2: "시청 옆에 있는 아파트 칠 층이에요.", rom: "sicheong yeope inneun apateu chil cheungieyo.", l1: "The seventh floor of the flats next to the city hall."}
+          - {who: A, name: "직원", l2: "옆집 안에 사람이 있습니까?", rom: "yeopjip ane sarami isseumnikka?", l1: "Is there anyone inside the flat next door?"}
+          - {who: B, name: "경민", l2: "제가 불렀는데 대답하지 않으세요. 아침에 옆집 할머니께서 병원에 가신다고 하셨어요.", rom: "jega bulleonneunde daedapaji aneuseyo. achime yeopjip halmeonikkeseo byeongwone gasindago hasyeosseoyo.", l1: "I called out, but she doesn't answer. This morning the old lady next door said she was going to the hospital."}
+          - {who: A, name: "직원", l2: "소방차가 지금 출발했습니다. 불이 보입니까?", rom: "sobangchaga jigeum chulbalhaesseumnida. buri boimnikka?", l1: "A fire engine has just set off. Can you see any flames?"}
+          - {who: B, name: "경민", l2: "불은 안 보이고 연기만 보여요. 문을 열어 볼까요?", rom: "bureun an boigo yeongiman boyeoyo. muneul yeoreo bolkkayo?", l1: "I can't see flames, only smoke. Shall I try the door?"}
+          - {who: A, name: "직원", l2: "아니요, 문을 열지 마십시오. 위험합니다. 바로 계단으로 대피하십시오. 엘리베이터는 타지 마십시오.", rom: "aniyo, muneul yeolji masipsio. wiheomhamnida. baro gyedaneuro daepihasipsio. ellibeiteoneun taji masipsio.", l1: "No, don't open the door. It's dangerous. Get out by the stairs straight away. Don't take the lift."}
+          - {who: B, name: "경민", l2: "다른 집 사람들은요? 아이가 있는 집도 많아요.", rom: "dareun jip saramdeureunyo? aiga inneun jipdo manayo.", l1: "What about the people in the other flats? A lot of them have children."}
+          - {who: A, name: "직원", l2: "대피하시면서 다른 분들한테도 알려 주십시오.", rom: "daepihasimyeonseo dareun bundeulhantedo allyeo jusipsio.", l1: "Tell the others too as you get out."}
+          - {who: B, name: "경민", l2: "네. 아, 육 층 할아버지는 다리가 불편하세요. 제가 모시고 나갈게요.", rom: "ne. a, yuk cheung harabeojineun dariga bulpyeonhaseyo. jega mosigo nagalgeyo.", l1: "OK. Oh, the old man on the sixth floor has trouble with his legs. I'll take him out with me."}
+          - {who: A, name: "직원", l2: "네, 그런데 연기가 많으면 먼저 대피하십시오. 소방차가 금방 도착합니다.", rom: "ne, geureonde yeongiga maneumyeon meonjeo daepihasipsio. sobangchaga geumbang dochakamnida.", l1: "All right, but if there is a lot of smoke, get out first. The fire engine will be there soon."}
+        questions:
+          - {stage: gist, kind: choose, q: "Why does Gyeongmin call?", options: ["There is smoke coming from next door", "An old man has fallen on the stairs", "The lift has stopped between floors", "His neighbour is ill in hospital"], answer: "There is smoke coming from next door", lines: [1], why: "옆집에서 연기가 나와요!"}
+          - {stage: gist, kind: choose, q: "What is he told to do?", options: ["Leave by the stairs without opening the door", "Wait by the door until the fire engine comes", "Take the lift down at once", "Open the door and look for the neighbour"], answer: "Leave by the stairs without opening the door", lines: [8], why: "문을 열지 마십시오 … 바로 계단으로 대피하십시오."}
+          - {stage: detail, kind: choose, q: "Which floor is the smoke on?", options: ["The seventh", "The sixth", "The first"], answer: "The seventh", lines: [3], why: "아파트 칠 층이에요."}
+          - {stage: detail, kind: choose, q: "Can Gyeongmin see flames?", options: ["No, only smoke", "Yes, behind the door", "He has not looked"], answer: "No, only smoke", lines: [7], why: "불은 안 보이고 연기만 보여요."}
+          - {stage: detail, kind: choose, q: "What has already been done?", options: ["A fire engine has been sent", "The neighbour has been phoned", "The lift has been stopped"], answer: "A fire engine has been sent", lines: [6], why: "소방차가 지금 출발했습니다."}
+          - {stage: detail, kind: choose, q: "Why will Gyeongmin help the man on the sixth floor?", options: ["His legs are bad", "He is asleep at home", "He has no phone"], answer: "His legs are bad", lines: [11], why: "육 층 할아버지는 다리가 불편하세요."}
+          - {stage: detail, kind: choose, q: "Why does nobody answer next door?", options: ["She is probably at the hospital", "She is asleep and does not hear him", "She has moved out of the flat"], answer: "She is probably at the hospital", lines: [4, 5], why: "Nobody says she is out, but 대답하지 않으세요, and this morning she 병원에 가신다고 하셨어요."}
+          - {stage: detail, kind: tfn, q: "The fire started in the kitchen.", answer: "not said", lines: [1, 7], why: "He only sees the smoke; where it started is never said."}
