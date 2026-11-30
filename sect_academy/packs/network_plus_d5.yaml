@@ -282,7 +282,7 @@ units:
           - "LLDP"
           - "LACP"
         answer: 2
-        why: "LLDP is the vendor-neutral IEEE 802.1AB discovery protocol, so every vendor's switch can exchange neighbor details with it. CDP provides the same kind of information but is Cisco-proprietary and would not work across all three vendors."
+        why: "LLDP is the vendor-neutral IEEE 802.1AB discovery protocol, so every vendor's switch can exchange neighbour details with it. CDP provides the same kind of information but is Cisco-proprietary and would not work across all three vendors."
       - id: np-5c-q12
         type: mcq
         q: "From a laptop on another subnet, an engineer wants to learn which TCP ports on a server are reachable through the firewall between them. Which tool is the BEST choice?"
@@ -612,7 +612,27 @@ units:
           - "TDR"
           - "Toner probe"
         answer: 1
-        why: "An optical time-domain reflectometer times reflected light to give the distance to a break on fiber. A visual fault locator is useful only over short lengths where the escaping red light can actually be seen, not along kilometres of buried cable."
+        why: "An optical time-domain reflectometer times reflected light to give the distance to a break on fiber; it is not named in the N10-009 tool list, but it is the standard tool for this job. A visual fault locator is useful only over short lengths where the escaping red light can actually be seen, not along kilometres of buried cable."
+      - id: np-5d-q27
+        type: mcq
+        q: "A storage server 20 m from its top-of-rack switch must link at 40 Gb/s over twisted-pair copper (40GBASE-T). Which cable category is the minimum that supports this?"
+        choices:
+          - "Cat 6A"
+          - "Cat 7"
+          - "Cat 8"
+          - "Cat 5e"
+        answer: 2
+        why: "Cat 8 is rated to 2,000 MHz and carries 25GBASE-T and 40GBASE-T for up to 30 m, which suits links inside a row of racks. Cat 7 (600 MHz) and Cat 6A (500 MHz) are 10 Gb/s cables to 100 m, and Cat 5e is a 1 Gb/s cable."
+      - id: np-5d-q28
+        type: mcq
+        q: "A full-duplex port to a single desktop shows 'runts 18422, CRC 17950, collisions 0, late collisions 0', rising steadily all day. Replacing the patch cable changed nothing, and when the desktop is moved to another desk, with its own wall jack, cable run and switch port, the same counters start rising on the new port instead. What is the MOST likely cause?"
+        choices:
+          - "An MTU mismatch between the desktop and the switch"
+          - "A duplex mismatch"
+          - "A native VLAN mismatch"
+          - "A failing network card in the desktop"
+        answer: 3
+        why: "Runts are frames shorter than the 64-byte minimum; on a full-duplex link with no collisions they come from the sender, and the fault followed the desktop to a new run and port after the patch cable had been ruled out. An MTU mismatch produces giants, not runts, and a duplex mismatch would show late collisions on the half-duplex end."
 
       # ── multiple response ──
       - id: np-5d-m01
@@ -1036,6 +1056,36 @@ units:
           - "A duplicate IP address at the far site"
         answer: 2
         why: "A 1472-byte payload plus 28 bytes of ICMP and IP headers makes a 1500-byte packet, which no longer fits once the tunnel adds its own headers; the smaller packet does. Random loss from interference would not depend so exactly on packet size."
+      - id: np-5e-q28
+        type: mcq
+        q: "Users in every VLAN can reach all internal subnets except a partner network, 10.60.0.0/16, which should be reached through the core router. On the core router, which command shows whether it holds a route for that network and which next hop it would use?"
+        choices:
+          - "show arp"
+          - "show route"
+          - "show interface"
+          - "show mac-address-table"
+        answer: 1
+        why: "The routing table lists each known prefix with its next hop and the source that supplied it, so 'show route' (show ip route on many platforms) reveals a missing or wrong entry for 10.60.0.0/16. show arp maps IP addresses to MAC addresses only on directly connected subnets."
+      - id: np-5e-q29
+        type: mcq
+        q: "A branch's remote desktop sessions feel sluggish. Pings to headquarters return 'time=612ms, time=608ms, time=615ms, time=610ms; 0% packet loss'. The branch link is lightly used and runs over a geostationary satellite service. Which condition are the users experiencing?"
+        choices:
+          - "Jitter caused by congestion"
+          - "Packet loss caused by interference"
+          - "High latency from the long path to the satellite and back"
+          - "A bottleneck at the branch firewall"
+        answer: 2
+        why: "Every reply takes about 610 ms with almost no variation and no loss: a steady, high delay, which a geostationary link adds by distance alone. Jitter would show the times swinging from one packet to the next, and a lightly used link is not congested."
+      - id: np-5e-q30
+        type: mcq
+        q: "A Windows user reports 'no internet'. With one command on the PC, the technician wants to see the adapter's IP address, mask, default gateway, DNS servers, and whether the address was leased by DHCP. Which command shows all of this?"
+        choices:
+          - "route print"
+          - "nslookup"
+          - "ipconfig /all"
+          - "arp -a"
+        answer: 2
+        why: "ipconfig /all shows each adapter's address, mask, gateway, DNS servers, DHCP status and lease times; on Linux the same facts take several commands, such as ip addr, ip route and resolvectl. route print shows the default gateway inside the routing table, but not the DNS servers or whether DHCP is in use."
 
       # ── multiple response ──
       - id: np-5e-m01

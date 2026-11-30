@@ -376,7 +376,7 @@ units:
           - "A geostationary (GEO) satellite service"
           - "A chain of licensed microwave relay towers to the town"
           - "A low Earth orbit (LEO) satellite service"
-          - "A new fibre run to the town"
+          - "A new fiber run to the town"
         answer: 2
         why: "LEO satellite is the only option that is both available this month and within the delay limit."
         whys:
@@ -1441,7 +1441,7 @@ units:
       | 4 | Establish a plan of action and identify potential effects |
       | 5 | Implement the solution or escalate |
       | 6 | Verify full system functionality and implement preventive measures |
-      | 7 | Document findings, actions, outcomes and lessons learned |
+      | 7 | Document findings, actions, outcomes and lessons learned, throughout the process |
 
       **For FIRST and NEXT:** work out which step the stem has reached, then choose the next one. A fix chosen before a theory is tested is wrong, however likely it is to work.
 
@@ -1450,7 +1450,7 @@ units:
       **Usual traps**
 
       - Testing the slow, disruptive theory before the quick, obvious one.
-      - Documenting before verifying.
+      - Closing the ticket before verifying (notes are kept throughout, but the record is completed last).
       - Fixing one device when the question asks about the class of problem.
     items:
       - id: np-5z-b01
@@ -1501,7 +1501,7 @@ units:
         whys:
           - "Fixes it soonest, but imposes an unannounced outage by skipping the planning step."
           - "Best: with the theory confirmed, step 4 is a plan of action that accounts for the effect on 200 users."
-          - "Documentation is the last step, and nothing has been fixed yet."
+          - "Closing the ticket ends the process, and nothing has been fixed yet."
           - "Thorough, but the theory is already confirmed, so this only delays the fix."
 
       - id: np-5z-b04
@@ -1514,9 +1514,9 @@ units:
           - "Explain to the user what went wrong"
           - "Confirm that other users and other names resolve as well"
         answer: 3
-        why: "Step 6 is to verify full system functionality before anything is closed or written up."
+        why: "Step 6 is to verify full system functionality before the record is completed and the ticket closed."
         whys:
-          - "Required, but it is the last step and comes after verification."
+          - "Required, but the record is completed and the ticket closed only after verification."
           - "A good preventive measure, but it follows confirming that the fix worked."
           - "Courteous, but it does not establish whether the problem is fully solved."
           - "Best: one user and one site working does not show that the whole fault is cleared."

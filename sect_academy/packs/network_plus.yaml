@@ -351,8 +351,9 @@ units:
       | 802.11n | Wi-Fi 4 | 2.4 and 5 GHz |
       | 802.11ac | Wi-Fi 5 | 5 GHz |
       | 802.11ax | Wi-Fi 6 / 6E | 2.4, 5 (and 6) GHz |
+      | 802.11be | Wi-Fi 7 | 2.4, 5 and 6 GHz |
 
-      2.4 GHz reaches further but is crowded; 5 GHz and 6 GHz offer more channels and speed over a shorter range.
+      2.4 GHz reaches further but is crowded; 5 GHz and 6 GHz offer more channels and speed over a shorter range. Wi-Fi 6E opened the 6 GHz band; Wi-Fi 7, which arrived after the N10-009 objectives were written, uses the same three bands with channels up to 320 MHz wide.
 
       **Cabling.** Twisted-pair copper runs up to 100 m. Fiber goes further and ignores electrical interference: multimode for short runs, single-mode for long ones.
     items:
@@ -849,9 +850,9 @@ units:
       - **4.** Establish a plan of action and identify potential effects.
       - **5.** Implement the solution, or escalate as necessary.
       - **6.** Verify full system functionality and, if applicable, implement preventive measures.
-      - **7.** Document findings, actions, outcomes and lessons learned.
+      - **7.** Document findings, actions, outcomes and lessons learned throughout the process.
 
-      Two traps: *planning* (4) comes before *doing* (5), and you are not finished at the fix — you still verify (6) and document (7).
+      Two traps: *planning* (4) comes before *doing* (5), and you are not finished at the fix — you still verify (6) and complete the record (7). N10-009 asks for notes to be kept *throughout* the process, so step 7 is where the record is finished and the ticket closed, not the first time anything is written down.
 
       When forming a theory, pick an approach: **bottom-to-top** through the OSI model (start at the cable), **top-to-bottom** (start at the application), or **divide and conquer** (start in the middle, often with a ping).
 
@@ -884,7 +885,7 @@ units:
       - id: np-5a-step7
         type: concept
         term: "Step 7: Document findings"
-        def: "The seventh and final stage of the methodology: record what was found, what was done, the outcome and the lessons learned."
+        def: "The seventh and final stage of the methodology: record what was found, what was done, the outcome and the lessons learned, a record kept throughout the process and completed before the ticket is closed."
       - id: np-5a-ping
         type: concept
         term: "ping"
@@ -943,7 +944,7 @@ units:
           - "Identify the problem"
           - "Document findings, actions, outcomes and lessons learned"
         answer: 3
-        why: "Documentation is the seventh and final step, done after functionality has been verified. It is the step most often skipped under time pressure, which is why the same fault takes just as long to solve next time."
+        why: "Documenting findings, actions, outcomes and lessons learned is the seventh and final step. N10-009 says to keep that record throughout the process, but it is completed, and the ticket closed, only after functionality has been verified. It is the step most often skipped under time pressure, which is why the same fault takes just as long to solve next time."
       - id: np-5a-q04
         type: mcq
         q: "A help-desk technician confirms that an outage is caused by a rule on the core firewall, which only the security team is permitted to change. What should the technician do?"
@@ -1017,6 +1018,8 @@ units:
       **Wireless.** The 2.4 GHz band is crowded and shared with microwave ovens and Bluetooth. Too many access points on one channel slow everyone down; walls and distance weaken the signal.
 
       **Performance.** Separate *latency* (delay), *jitter* (variation in delay) and *packet loss*. Voice and video suffer from jitter and loss long before file transfers do.
+
+      **Tools.** The N10-009 hardware list names the toner, cable tester, tap, Wi-Fi analyzer and visual fault locator. The TDR (and the OTDR for fiber) is no longer on that list, which is not exhaustive; it appears here because it is still the tool that measures how far along a cable a fault lies.
     items:
       - id: np-5b-attenuation
         type: concept
