@@ -3,7 +3,7 @@ part_of: isc2-cc
 units:
   # ───────────────── Domain 4 — coverage ─────────────────
   - id: cc-4b
-    title: "Networks and Cloud — Filling Every Gap"
+    title: "Networking and Cloud Security — Filling Every Gap"
     domain: "4"
     goal: "I can name the protocols, ports, devices, firewall types, wireless risks and cloud models the CC outline lists, and say what each one does."
     notes: |
@@ -20,7 +20,7 @@ units:
       | 67 / 68 | DHCP |
       | 3389 | RDP |
 
-      **Devices.** A *switch* forwards frames by MAC address (layer 2); a *router* forwards packets by IP address (layer 3). Firewalls grow from simple packet filters to *stateful* and *next-generation* (application-aware). An **IDS** alerts; an **IPS** blocks.
+      **Devices.** A *switch* forwards frames by MAC address (layer 2); a *router* forwards packets by IP address (layer 3). Firewalls grow from simple packet filters to *stateful* and *next-generation* (application-aware); a *web application firewall* inspects the requests sent to a website. An **IDS** alerts; an **IPS** blocks. Detection is *signature-based* (known patterns) or *anomaly-based* (departures from a learned normal, often by machine learning).
 
       **Cloud.** Learn the wording of all five characteristics and the four deployment models exactly: ISC2 follows the NIST definitions, and questions turn on one phrase such as *exclusive use by a single organization*.
     items:
@@ -189,10 +189,36 @@ units:
         choices: ["Rapid elasticity", "On-demand self-service", "Measured service", "Broad network access"]
         answer: 1
         why: "Provisioning unilaterally, without human interaction at the provider, is on-demand self-service. Rapid elasticity is about capacity growing and shrinking with demand, which the stem does not describe."
+      - id: cc-4b-waf
+        type: concept
+        term: "Web application firewall (WAF)"
+        def: "A filter placed in front of a website that examines the content of each HTTP request and blocks attacks such as SQL injection and cross-site scripting."
+      - id: cc-4b-anomaly
+        type: concept
+        term: "Anomaly-based detection"
+        def: "Spotting attacks by learning what normal activity looks like, often with machine learning, and alerting on departures from it, so that new attacks with no known signature can still be caught."
+      - id: cc-4b-q11
+        type: mcq
+        q: "A field engineer opens the same cloud work-order application from a phone on site, a tablet in the van and a laptop at home, each time through an ordinary web browser over the internet. Which cloud characteristic does this show?"
+        choices: ["Resource pooling", "Broad network access", "Measured service", "Rapid elasticity"]
+        answer: 1
+        why: "Broad network access means the service is reached over the network through standard mechanisms from many kinds of device. Resource pooling is about the provider sharing its capacity among many customers, which the engineer never sees."
+      - id: cc-4b-q12
+        type: mcq
+        q: "A start-up signs up online with a large cloud provider and pays by card. Its virtual machines run in the provider's data centres alongside those of thousands of unrelated companies, and it owns no infrastructure of its own. Which deployment model is this?"
+        choices: ["Private cloud", "Community cloud", "Hybrid cloud", "Public cloud"]
+        answer: 3
+        why: "Infrastructure open to any paying customer and shared by unrelated tenants is a public cloud. A community cloud is the near neighbour, but it is limited to organizations with a shared concern, not open to all comers."
+      - id: cc-4b-q13
+        type: mcq
+        q: "A web shop's network firewall allows only TCP 443 to its web server, yet attackers extract customer data by typing database commands into the site's search box. Which control is designed to inspect and block this kind of request?"
+        choices: ["A web application firewall", "A stateless packet filter", "A separate VLAN for the web server", "Network address translation"]
+        answer: 0
+        why: "A web application firewall reads the content of HTTP requests and blocks attacks such as SQL injection. The packet filter, VLAN and NAT all work on addresses and ports, and this attack arrives on the permitted port 443."
 
   # ───────────────── Domain 4 — exam-hard practice ─────────────────
   - id: cc-4c
-    title: "Networks and Cloud — Exam-Hard Practice"
+    title: "Networking and Cloud Security — Exam-Hard Practice"
     domain: "4"
     goal: "I can read a rule list, a log line or a cloud scenario and pick the BEST answer between two near-neighbour concepts."
     notes: |
@@ -276,7 +302,7 @@ units:
       - id: cc-4c-q11
         type: mcq
         q: "An office of 300 uses Wi-Fi in personal mode with one shared passphrase. It should be changed on every device whenever someone leaves, so in practice it never is. Which change BEST fixes the underlying problem?"
-        choices: ["Hide the network name (SSID)", "Add MAC address filtering", "Move to enterprise mode, where each user authenticates with individual credentials through 802.1X", "Lower the access points' transmit power"]
+        choices: ["Hide the network name (SSID) so that outsiders cannot see the network", "Add MAC address filtering so that only registered devices can join", "Move to enterprise mode, with individual credentials for each user through 802.1X", "Lower the access points' transmit power so the signal stays inside the office"]
         answer: 2
         why: "With enterprise mode each person has their own credentials, which can be revoked on departure without touching anyone else. MAC filtering is tempting, but hardware addresses are easily copied and the leaver still knows the shared passphrase."
       - id: cc-4c-q12
@@ -294,7 +320,7 @@ units:
       - id: cc-4c-q14
         type: mcq
         q: "A public website must accept visitors from the internet and query an internal database. Which design follows sound firewall-zone practice?"
-        choices: ["Web server on the internal network; permit the internet to it on TCP 443", "Web server in a DMZ; permit the internet to it on TCP 443, and permit only that server to the database on the database port", "Web server in a DMZ; permit the whole DMZ to the whole internal network", "Web server and database together in a DMZ; permit the internet to both"]
+        choices: ["Web server on the internal network beside the database; permit the internet to it on TCP 443", "Web server in a DMZ; permit the internet to it on TCP 443, and only that server to the database port", "Web server in a DMZ; permit the internet to it on TCP 443, and the whole DMZ to the whole internal network", "Web server and database together in a DMZ; permit the internet to both on the ports they use"]
         answer: 1
         why: "Public-facing servers belong in a DMZ, with the narrowest possible rule from that one server to the database. Allowing the whole DMZ into the internal network keeps the zone in name only: any compromised DMZ host could then reach everything inside."
       - id: cc-4c-q15
@@ -381,6 +407,18 @@ units:
         choices: ["On-demand self-service", "Rapid elasticity", "Resource pooling", "Measured service"]
         answer: 3
         why: "Metering and reporting of resource use is measured service. Rapid elasticity explains why the usage could rise and fall, but not how it is counted and billed."
+      - id: cc-4c-q29
+        type: mcq
+        q: "A new strain of malware matches no known signature, yet a network sensor flags a workstation because it suddenly sends 6 GB at 03:00 to an address it has never contacted. Which kind of detection caught it?"
+        choices: ["Signature-based detection", "Stateful inspection", "Anomaly-based detection", "Network address translation"]
+        answer: 2
+        why: "Anomaly-based detection, often driven by machine learning, compares activity with a learned normal and so can catch attacks that have no signature; the price is more false positives, because unusual is not always malicious. Signature-based detection needs a known pattern, which this malware did not have."
+      - id: cc-4c-q30
+        type: mcq
+        q: "Staff use a provider's hosted AI assistant, bought as software as a service, and paste customer details into their prompts. Under the shared security model, which responsibility stays with the company?"
+        choices: ["Patching the servers and operating systems that run the model", "Physically securing the provider's data centre and its hardware", "Maintaining the operating system and runtime beneath the model", "Deciding which data staff may enter and which staff may use the assistant"]
+        answer: 3
+        why: "In every service model the customer keeps responsibility for its own data and for who has access to it; in SaaS the provider runs everything beneath. Patching the servers is the tempting choice, but in SaaS that is the provider's job."
 
       - id: cc-4c-m01
         type: multi
@@ -437,7 +475,7 @@ units:
 
   # ───────────────── Domain 5 — coverage ─────────────────
   - id: cc-5b
-    title: "Security Operations — Filling Every Gap"
+    title: "Security Operations and Incident Response — Filling Every Gap"
     domain: "5"
     goal: "I can define every remaining Domain 5 term, from data labeling and digital signatures to threat actors, incident handling, baselines and security testing."
     notes: |
@@ -445,9 +483,9 @@ units:
 
       This unit completes outline sections 5.1 to 5.5.
 
-      **Data security.** *Classification* decides the level; **labeling** marks it; **retention** says how long to keep it. A **digital signature** is a hash encrypted with the signer's *private* key: it proves origin and integrity, not secrecy.
+      **Data security.** Data moves through a lifecycle: create, store, use and share, archive, destroy. *Classification* decides the level; **labeling** marks it; **retention** says how long to keep it. Media is sanitized by *clearing* (for reuse inside), *purging* (before it leaves your control) or *destroying*. A **digital signature** is a hash encrypted with the signer's *private* key: it proves origin and integrity, not secrecy.
 
-      **Operations.** An **event** is anything observable; an **incident** threatens confidentiality, integrity or availability. *Triage* sorts alerts; a **false positive** is an alert about something harmless. Know the threat actors by motive:
+      **Operations.** An **event** is anything observable; an **incident** threatens confidentiality, integrity or availability. *Triage* sorts alerts, written *use cases* define what to catch, and *correlation* joins events from many sources (a SIEM, often helped by machine learning). A **false positive** is an alert about something harmless. **MITRE ATT&CK** catalogues techniques; the *Cyber Kill Chain* gives seven stages. Know the threat actors by motive:
 
       | Actor | Motive |
       | Nation-state | espionage, sabotage |
@@ -456,9 +494,9 @@ units:
       | Insider | grievance, gain or mistake |
       | Unskilled attacker | curiosity, attention |
 
-      **Incident response** follows four phases: preparation; detection and analysis; containment, eradication and recovery; post-incident activity (*lessons learned*).
+      **Incident response** follows four phases: preparation; detection and analysis; containment, eradication and recovery; post-incident activity (*lessons learned*). The plan leans on the *data handling policy*: the class of the data involved sets escalation and notification.
 
-      **Assets.** You cannot protect what is not in the **asset inventory**. *Configuration management* keeps systems on an approved **baseline**; change management controls how that baseline is altered.
+      **Assets.** You cannot protect what is not in the **asset inventory**, and that includes AI tools. *Configuration management* keeps systems on an approved **baseline**; change management controls how that baseline is altered.
 
       **Testing.** Blue defends, red attacks, purple collaborates. A *vulnerability scan* finds weaknesses; a penetration test exploits them.
     items:
@@ -611,10 +649,52 @@ units:
         choices: ["Tailgating", "Phishing", "Shoulder surfing", "Impersonation"]
         answer: 3
         why: "Pretending to be someone with a legitimate reason to enter is impersonation. Tailgating would be slipping through a door behind an authorized person; here staff knowingly let him in because of the false identity."
+      - id: cc-5b-correlation
+        type: concept
+        term: "Event correlation"
+        def: "Linking related records from different sources, such as a VPN, a file server and a web proxy, so that together they reveal an attack that none of them shows on its own."
+      - id: cc-5b-use-case
+        type: concept
+        term: "Detection use case"
+        def: "A written definition of one scenario the monitoring team wants to catch, giving the data it needs, the logic that detects it and the response that should follow."
+      - id: cc-5b-purge
+        type: concept
+        term: "Purging (media sanitization)"
+        def: "Removing data from media by methods such as a cryptographic erase or the drive's built-in sanitize command, so that even laboratory techniques cannot recover it, while the device can still be reused."
+      - id: cc-5b-q11
+        type: mcq
+        q: "Three alerts each look minor on their own: a VPN sign-in from a new country, a large read from the HR share and an upload to an unfamiliar cloud site. All involve the same account within 15 minutes. Which security operations technique links them into one high-priority incident?"
+        choices: ["Data masking", "Baselining", "Correlation", "Sanitization"]
+        answer: 2
+        why: "Correlation joins related events from different sources, here the VPN, the file server and the proxy, into a pattern that none of them shows alone; a SIEM does this automatically. A baseline describes normal settings or behaviour; it does not join separate events together."
+      - id: cc-5b-q12
+        type: mcq
+        q: "A monitoring team writes: 'Goal: catch password guessing. Data: sign-in logs from every server. Logic: 20 or more failures for one account, then a success, within 10 minutes. Response: lock the account and open a ticket.' What has the team written?"
+        choices: ["A business impact analysis", "A detection use case", "A configuration baseline", "A risk register entry"]
+        answer: 1
+        why: "A use case defines a scenario to catch, the data it needs, the logic that detects it and the response it triggers; triage then works from the alerts it raises. A risk register records risks and how they are treated, not detection logic."
+      - id: cc-5b-q13
+        type: mcq
+        q: "After an intrusion, the team lists each attacker behaviour it saw, such as a malicious attachment, a PowerShell script and credential dumping, and looks each one up in a public matrix of techniques grouped by tactic, to check which ones its monitoring can detect. Which threat framework is it using?"
+        choices: ["The Cyber Kill Chain", "The NIST Cybersecurity Framework", "CIS Benchmarks", "MITRE ATT&CK"]
+        answer: 3
+        why: "MITRE ATT&CK is a knowledge base of real adversary techniques arranged under tactics, widely used to map detections. The Cyber Kill Chain is also a threat framework, but it describes seven sequential stages of an intrusion, not a matrix of individual techniques."
+      - id: cc-5b-q14
+        type: mcq
+        q: "As part of an authorized social engineering assessment, testers send staff a fake 'parcel delivery' email whose link leads to a page that records who clicks and who types a password. Which technique are the testers using?"
+        choices: ["Phishing", "Tailgating", "Impersonation at the reception desk", "Dumpster diving"]
+        answer: 0
+        why: "A deceptive email that lures people into clicking and entering credentials is phishing, used here under authorization to measure how staff respond. Impersonation at reception is the near neighbour, but it is done in person, posing as someone with a reason to be let in."
+      - id: cc-5b-q15
+        type: mcq
+        q: "Responders find that a compromised server held files labelled Restricted (customer financial records) as well as Public marketing material. Why does the incident response plan tell them to check the labels?"
+        choices: ["The labels decide which antivirus product should be used to remove the malware", "The data handling policy sets how each class of data is treated, including escalation and notification", "The labels show which administrator caused the incident and should be disciplined", "Labels matter only when backups are restored, not while an incident is being handled"]
+        answer: 1
+        why: "The IR plan relies on the data handling policy: exposed Restricted customer data calls for stricter handling, escalation and possibly legal notification, while Public material does not. Labels say how data must be treated; they say nothing about who caused the incident."
 
   # ───────────────── Domain 5 — exam-hard practice ─────────────────
   - id: cc-5c
-    title: "Security Operations — Exam-Hard Practice"
+    title: "Security Operations and Incident Response — Exam-Hard Practice"
     domain: "5"
     goal: "I can work out what is happening from a log or scenario and choose the BEST or FIRST response in data security, operations, incident response and testing."
     notes: |
@@ -659,7 +739,7 @@ units:
       - id: cc-5c-q04
         type: mcq
         q: "Two offices that share no secret must encrypt a continuous, high-volume data stream. Asymmetric encryption alone is too slow for the stream. What is the usual solution?"
-        choices: ["Hash the stream and send only the digests", "Use symmetric encryption with a key sent ahead by email", "Use asymmetric encryption for the whole stream with shorter keys", "Use asymmetric encryption to agree a symmetric session key, then encrypt the stream symmetrically"]
+        choices: ["Hash the whole stream and send only the digests to the other office", "Use symmetric encryption, with the key sent ahead to the other office by email", "Use asymmetric encryption for the whole stream, with shorter keys for speed", "Agree a symmetric session key with asymmetric encryption, then encrypt the stream with it"]
         answer: 3
         why: "Asymmetric cryptography solves the key-distribution problem and fast symmetric encryption then protects the bulk data. Emailing a symmetric key exposes the key itself, and hashing is one-way so the data could never be recovered."
       - id: cc-5c-q05
@@ -731,7 +811,7 @@ units:
       - id: cc-5c-q16
         type: mcq
         q: "An analyst believes a running workstation holds malware that exists only in memory. Which FIRST action contains it while preserving the most evidence?"
-        choices: ["Power it off immediately", "Run a full antivirus clean-up", "Reinstall the operating system", "Disconnect it from the network and leave it powered on"]
+        choices: ["Power it off immediately to stop the malware", "Run a full antivirus scan and clean-up on it", "Reinstall the operating system from clean media", "Disconnect it from the network and leave it powered on"]
         answer: 3
         why: "Network isolation stops the spread while keeping the contents of memory available for analysis. Powering off also stops the spread but wipes volatile memory, which here is the only place the evidence exists."
       - id: cc-5c-q17
@@ -743,7 +823,7 @@ units:
       - id: cc-5c-q18
         type: mcq
         q: "On Saturday, a flaw in the company's internet-facing VPN gateway is being actively exploited and a vendor fix is available. The change board next meets on Thursday. What is the BEST course?"
-        choices: ["Wait for Thursday's meeting so that the normal process is followed", "Use the emergency change procedure: expedited approval now, apply the fix, complete the documentation afterwards", "Apply the fix quietly and make no record, because it is urgent", "Leave the gateway running unpatched and add extra monitoring until Thursday"]
+        choices: ["Wait for Thursday's change board meeting so that the normal process is followed", "Use the emergency change procedure: expedited approval now, apply the fix, document it afterwards", "Apply the fix quietly now and make no record of it, because the matter is urgent", "Leave the gateway running unpatched, with extra monitoring added until Thursday"]
         answer: 1
         why: "Change management includes an emergency path so that urgent fixes are still authorized and recorded. Waiting leaves an exploited flaw open for days, and an unrecorded change abandons the control altogether."
       - id: cc-5c-q19
@@ -779,9 +859,15 @@ units:
       - id: cc-5c-q24
         type: mcq
         q: "An investigation stalls because the suspect administrator was able to edit the logs on the servers they managed. Which control BEST prevents this in future?"
-        choices: ["Larger local log files", "More verbose local logging", "Full-disk encryption on each server", "Forwarding logs in real time to a separate log server that those administrators cannot alter"]
+        choices: ["Larger local log files, kept on each server for a full year", "More verbose local logging of every administrator command", "Full-disk encryption on each of the servers they manage", "Real-time forwarding of logs to a separate server those administrators cannot alter"]
         answer: 3
         why: "Copying logs immediately to a system outside the administrator's control protects their integrity. More or larger local logs are still under the same administrator's control and can be edited in the same way."
+      - id: cc-5c-q25
+        type: mcq
+        q: "Working hard drives that held Confidential customer data are to be sold to a refurbisher outside the company. Using the clear, purge and destroy levels of media sanitization, which is the MINIMUM appropriate level?"
+        choices: ["Clear", "Purge", "Destroy", "A quick format"]
+        answer: 1
+        why: "Media leaving the organization's control needs purging, which defeats even laboratory recovery while leaving the drive usable for resale. Clearing suits reuse inside the organization, and destroying would also protect the data but leave nothing to sell; a quick format is not sanitization at all."
 
       - id: cc-5c-m01
         type: multi
@@ -829,3 +915,13 @@ units:
         q: "Put the steps of a vulnerability management cycle in order."
         steps: ["Identify the assets that are in scope", "Scan them for known vulnerabilities", "Prioritize the findings by risk", "Remediate the highest-risk findings", "Rescan to verify that the fixes worked"]
         why: "You can only scan what you know you have; findings are ranked before effort is spent; and a fix is not finished until a rescan confirms it."
+      - id: cc-5c-o04
+        type: order
+        q: "Put the stages of the data lifecycle in order, from the moment the data comes into being."
+        steps: ["Create: the data is generated or captured", "Store: it is saved to a system or medium", "Use and share: people work with it and pass it to those who need it", "Archive: it moves to long-term storage once active use ends", "Destroy: it is disposed of so that it cannot be recovered"]
+        why: "Data must exist before it can be stored, be stored before people work with it, and leave active use before it is archived; destruction ends the cycle once retention has run out. Classification and labeling decide how it is handled at every stage."
+      - id: cc-5c-o05
+        type: order
+        q: "Put the stages in the life of a company laptop in order."
+        steps: ["Plan and approve the purchase", "Acquire it and record it in the asset inventory", "Deploy it with the approved baseline configuration", "Operate and maintain it, with patches and changes going through change management", "Retire it at end of life, sanitize its storage and update the inventory"]
+        why: "An asset is approved before it is bought, recorded as soon as it arrives so that it is never unknown, built to the baseline before use, kept current while in service, and only then retired, with its data removed and the inventory closed."

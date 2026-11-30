@@ -3,7 +3,7 @@ units:
   - id: cc-1b
     title: "Security Principles — Full Coverage"
     domain: "1"
-    goal: "I can run a risk through its whole lifecycle, name the laws, frameworks and standards that govern security, and apply due care and all four ISC2 canons."
+    goal: "I can run a risk through its whole lifecycle, name the laws, frameworks and standards that govern security, apply the security goals to AI systems, and act on due care, the four ISC2 canons and ISC2's Code of Professional Conduct."
     notes: |
       ## Filling in Domain 1
 
@@ -20,13 +20,17 @@ units:
 
       **Governance.** *Laws and regulations* (GDPR, HIPAA) are mandatory. *Frameworks and standards* (ISO/IEC 27001, NIST CSF, CIS Controls and Benchmarks) are adopted by choice or by contract.
 
-      **Conduct.** *Due care* is acting as a prudent person would; *due diligence* is the checking that supports it. The four ISC2 canons apply **in order**:
+      **AI systems** follow the same goals: *data poisoning* (corrupting what a model learns from) attacks integrity, training on personal data raises privacy, and an AI's actions must be logged like anyone else's.
+
+      **Conduct.** *Due care* is acting as a prudent person would; *due diligence* is the checking that supports it. Strict adherence to the **Code of Ethics** is a condition of certification, and ISC2's guidance has long been that conflicts between its four canons are resolved **in order**:
 
       | Canon | Duty to |
       | 1 | society and the infrastructure |
       | 2 | honor, honesty, the law |
       | 3 | principals (employer, client) |
       | 4 | the profession |
+
+      ISC2's **Code of Professional Conduct** builds on the canons, to enhance them, not replace them: disclose conflicts of interest, use privileged access only for its purpose, report concerns through the proper channels, and put governance in place before adopting technologies such as AI.
     items:
       - {id: cc-1b-asset, type: concept, term: "Asset",
          def: "Anything of value to an organization that needs protecting, such as data, systems, people, facilities or reputation."}
@@ -73,7 +77,7 @@ units:
       - {id: cc-1b-gdpr, type: concept, term: "GDPR",
          def: "The European Union law that governs how the personal data of people in the EU is processed, wherever the processing organization is based."}
       - {id: cc-1b-pii, type: concept, term: "Personally identifiable information (PII)",
-         def: "Any data that can be used, alone or combined with other data, to single out one specific living person."}
+         def: "Any data that can be used, alone or combined with other data, to single out or trace one specific person."}
       - {id: cc-1b-due-care, type: concept, term: "Due care",
          def: "Taking the reasonable protective actions that a prudent person would take in the same circumstances; doing the right thing once you know what it is."}
       - {id: cc-1b-code-of-conduct, type: concept, term: "Professional code of conduct",
@@ -125,7 +129,7 @@ units:
          q: "Which of the following data sets is MOST clearly personally identifiable information?",
          choices: ["The number of logins per sales region last month", "The public IP address of the company's web server", "The SHA-256 hash of a software installer", "An employee's full name stored with her passport number"],
          answer: 3,
-         why: "A name with a passport number singles out one living person. The regional login count is aggregated and the other two describe company systems and files, not individuals."}
+         why: "A name with a passport number singles out one specific person. The regional login count is aggregated and the other two describe company systems and files, not individuals."}
       - {id: cc-1b-q09, type: mcq,
          q: "A vendor announces a patch for a flaw that is being actively exploited. The IT manager tests it that day and deploys it promptly, as any prudent manager in her position would. Which concept is she demonstrating?",
          choices: ["Due care", "Risk transference", "Non-repudiation", "Risk acceptance"],
@@ -156,6 +160,35 @@ units:
          choices: ["The criminal group", "The customer database", "The unpatched VPN gateway", "The regulatory fines"],
          answer: 1,
          why: "The asset is the thing of value being protected: the customer database. The unpatched gateway is the vulnerability, the criminal group is the threat, and the fines are part of the impact."}
+      - {id: cc-1b-isc2-conduct, type: concept, term: "ISC2 Code of Professional Conduct",
+         def: "ISC2's published guidance on everyday professional behaviour, grounded in the four ethics canons to enhance them rather than replace them, covering matters such as conflicts of interest, use of privileged access and reporting concerns."}
+      - {id: cc-1b-data-poisoning, type: concept, term: "Data poisoning (model poisoning)",
+         def: "Corrupting the data an AI system learns from, for example by slipping falsely labelled records into its training set, so that it later gives wrong or attacker-chosen results."}
+      - {id: cc-1b-q15, type: mcq,
+         q: "A newly certified ISC2 member tells a colleague that the Code of Ethics is only advice, which members may follow if they wish. What does the Code's own preamble say?",
+         choices: ["Strict adherence to the Code is a condition of certification", "The Code applies only to members who work in government", "The Code is a voluntary guideline, like an industry framework", "The Code applies only while the member is working on a client engagement"],
+         answer: 0,
+         why: "The preamble ends: 'Therefore, strict adherence to this Code is a condition of certification.' Treating it as a voluntary guideline is exactly the misunderstanding in the stem; a member who breaks it can lose the certification."}
+      - {id: cc-1b-q16, type: mcq,
+         q: "ISC2 publishes both a Code of Ethics and a newer Code of Professional Conduct. How does ISC2 describe the relationship between them?",
+         choices: ["The Code of Professional Conduct replaces the four canons, which no longer apply", "The Code of Professional Conduct builds on the four canons, to enhance them, not to replace them", "The Code of Professional Conduct ranks service to employers above protecting society", "The two are unrelated: the Code of Professional Conduct covers only ISC2's own staff"],
+         answer: 1,
+         why: "ISC2 says the Code of Professional Conduct is grounded in the long-standing canons and was developed to enhance, not replace, that foundation. The canons remain the Code of Ethics that every certified member must follow, in their usual order."}
+      - {id: cc-1b-q17, type: mcq,
+         q: "A junior analyst sees her team lead mark high-severity findings as 'fixed' without fixing them, so that the team meets its monthly target. Following ISC2's Code of Professional Conduct, what should she do?",
+         choices: ["Say nothing, because the team lead is senior and accountable for the figures", "Quietly fix the findings herself and leave the records exactly as they are", "Raise it through the organization's designated reporting channel, such as the ethics line", "Describe the problem on social media so that management is forced to act"],
+         answer: 2,
+         why: "The Code asks professionals to report insecure practices and unethical behaviour through their organization's designated channels. Fixing the findings herself is tempting, but the false records would still mislead everyone who relies on them, and the behaviour would continue."}
+      - {id: cc-1b-q18, type: mcq,
+         q: "A bank's fraud-detection model is retrained every week on recent transactions. An attacker with access to the data feed slips in thousands of fraudulent transactions labelled 'legitimate', and the retrained model stops flagging that fraud pattern. Which security goal has the attack violated?",
+         choices: ["Confidentiality", "Availability", "Non-repudiation", "Integrity"],
+         answer: 3,
+         why: "This is data poisoning: the data the model learns from was corrupted, so its decisions can no longer be trusted, which is an integrity failure. Nothing was disclosed and the model is still running, so confidentiality and availability are not the goals that were hit."}
+      - {id: cc-1b-q19, type: mcq,
+         q: "An AI assistant can update customer records by itself. After a wrong refund is recorded, nobody can tell whether the assistant or a member of staff made the change, or when, because nothing records the assistant's actions. Which AAA function is missing?",
+         choices: ["Accounting", "Authentication", "Authorization", "Identification"],
+         answer: 0,
+         why: "Accounting records who did what and when, and an automated identity needs it as much as a person does, so that its actions stay traceable. Identification is tempting because nobody can say who acted, but the gap is the missing record of actions; authorization decides what the assistant may do, not what it did."}
 
   - id: cc-1c
     title: "Security Principles — Exam-Hard Practice"
@@ -182,7 +215,7 @@ units:
          q: "A faulty maintenance script silently changed dosage values in a pharmacy database. The system stayed online and nobody without permission viewed any record. Which control would BEST address the security goal that was violated?",
          choices: ["Checksum validation of records with alerts on unexpected change", "Encryption of the database at rest", "A second database server in a standby site", "Multifactor authentication for pharmacists"],
          answer: 0,
-         why: "Data was altered wrongly, so integrity failed, and checksums detect unexpected modification. Encryption at rest protects confidentiality and would not have noticed an authorized script writing wrong values."}
+         why: "Data was altered wrongly, so integrity failed, and checksum validation is the only integrity control offered: it detects records that change unexpectedly. Encryption at rest is tempting, but it protects confidentiality, and nobody without permission saw the data; the standby server serves availability and MFA authentication."}
       - {id: cc-1c-q02, type: mcq,
          q: "A log shows: '09:14 user=jlee login=success mfa=ok' then '09:15 user=jlee action=read path=/finance/payroll result=DENIED reason=role:helpdesk'. Which function produced the DENIED result?",
          choices: ["Authentication", "Authorization", "Accounting", "Identification"],
@@ -295,7 +328,7 @@ units:
          why: "The conflict is between serving her client (third canon) and shielding the profession's image (fourth canon), and the earlier canon prevails, so she reports in full; honesty, the second canon, points the same way. The canons are ranked, not equal."}
       - {id: cc-1c-q24, type: mcq,
          q: "A client asks an ISC2 member, a network specialist, to lead a cloud forensics investigation. He has never done forensic work. What is his BEST course of action?",
-         choices: ["Accept, and learn the techniques as the investigation proceeds", "Accept, and quietly subcontract the work to a specialist", "Accept at a reduced fee to reflect his inexperience", "Tell the client it is outside his competence and take it on only with qualified help, or decline"],
+         choices: ["Accept, and learn the techniques as the investigation proceeds", "Accept, and quietly subcontract the work to a forensics specialist", "Accept, but at a reduced fee to reflect his inexperience in forensics", "Disclose that it is outside his competence; proceed only with qualified help, or decline"],
          answer: 3,
          why: "The third canon requires diligent and competent service, and the second requires honesty, so he must disclose the limit of his competence. Secretly subcontracting may get the work done but deceives the client about who is doing it."}
       - {id: cc-1c-q25, type: mcq,
@@ -315,7 +348,7 @@ units:
          why: "Authorized users cannot reach data when they need it, which is a loss of availability. The lockout was meant to serve confidentiality, showing that controls for one goal must be balanced against the others."}
       - {id: cc-1c-q28, type: mcq,
          q: "An employee pastes unreleased source code and a customer list into a public AI chatbot whose terms allow prompts to be retained and used for training. Which pairing BEST states the primary concern and an appropriate first control?",
-         choices: ["Integrity; store a hash of the source code", "Availability; back up the customer list", "Non-repudiation; digitally sign each prompt", "Confidentiality; an acceptable-use rule limiting what data may be entered into AI tools"],
+         choices: ["Integrity; store a hash of the source code to detect later changes", "Availability; back up the customer list to a second location", "Non-repudiation; digitally sign each prompt sent to the chatbot", "Confidentiality; an acceptable-use rule on what may be entered into AI tools"],
          answer: 3,
          why: "The data has been disclosed to an outside party that may retain it, a confidentiality loss, and an acceptable-use rule (with training) is the administrative control that governs the behaviour. Nothing in the scenario altered the data or made it unreachable."}
       - {id: cc-1c-q29, type: mcq,
@@ -375,3 +408,7 @@ units:
          q: "A user opens a restricted file on a company system. Put the access steps in the order they occur.",
          steps: ["Identification: the user claims an identity by entering a username", "Authentication: the user proves the claim with a password and a one-time code", "Authorization: the system checks whether that user may open the file", "Accounting: the system records that the user opened the file"],
          why: "A claim must exist before it can be proven, permissions can only be checked for a proven identity, and the record is written about an action that was actually decided."}
+      - {id: cc-1c-o04, type: order,
+         q: "ISC2 describes four governance elements as a chain in which each one guides the next. Put them in order, starting with the one that guides all the others.",
+         steps: ["Laws and regulations issued by governments", "Standards published by bodies such as ISO, NIST, IETF and the Center for Internet Security", "The organization's own policies", "Procedures: the detailed steps that carry out the policies"],
+         why: "In ISC2's description, laws and regulations guide the development of standards, standards shape an organization's policies, and policies result in procedures. Each link is more specific to the organization than the one before it."}

@@ -1,7 +1,7 @@
 id: isc2-cc
 title: "ISC2 CC — Certified in Cybersecurity"
 kind: cert
-blurb: "The gentlest first cert: concept-only foundations of security, risk, access, networks, cloud and operations."
+blurb: "The gentlest first cert: concept-only foundations of security principles, governance, identity and access, networks and cloud, and operations and incident response."
 hall: ward_hall
 exam:
   name: "ISC2 Certified in Cybersecurity"
@@ -42,7 +42,7 @@ units:
       | Administrative | policy, training |
       | Physical | lock, fence, guard |
 
-      Rules flow downward: laws and regulations, then **policies** (intent), **standards** (mandatory specifics), **procedures** (steps); guidelines are optional advice.
+      **Governance elements.** ISC2 describes a chain: *laws and regulations* guide the development of **standards** (published by bodies such as ISO, NIST, IETF and the Center for Internet Security), standards shape the organization's **policies** (management's intent), and policies result in **procedures** (detailed steps). Inside an organization, *standard* is also the name for a mandatory, specific requirement written under a policy, such as a minimum password length. **Guidelines** are optional advice.
 
       Finally, learn the four canons of the **ISC2 Code of Ethics** in order — the order settles conflicts.
     items:
@@ -110,6 +110,14 @@ units:
         type: concept
         term: "Due diligence"
         def: "The ongoing research and verification that confirms protective measures are really in place and working, such as vetting a supplier before signing a contract."
+      - id: cc-2-standard
+        type: concept
+        term: "Standard"
+        def: "A mandatory internal document that sets specific, measurable requirements, such as a minimum password length, in support of a broader statement of management intent."
+      - id: cc-2-guideline
+        type: concept
+        term: "Guideline"
+        def: "Recommended but optional advice on a good way to meet a requirement."
 
       - id: cc-1-q01
         type: mcq
@@ -233,14 +241,6 @@ units:
         type: concept
         term: "Risk appetite"
         def: "The amount of potential loss that leadership is willing to take on in pursuit of the organization's objectives."
-      - id: cc-2-standard
-        type: concept
-        term: "Standard"
-        def: "A mandatory document that sets specific, measurable requirements, such as a minimum password length, in support of a broader statement of management intent."
-      - id: cc-2-guideline
-        type: concept
-        term: "Guideline"
-        def: "Recommended but optional advice on a good way to meet a requirement."
       - id: cc-2-kri
         type: concept
         term: "Key risk indicator (KRI)"
@@ -629,7 +629,7 @@ units:
         def: "A cloud model in which the customer simply uses a finished application run entirely by the provider, usually through a web browser."
       - id: cc-4-shared-responsibility
         type: concept
-        term: "Shared responsibility model"
+        term: "Shared security model (shared responsibility model)"
         def: "The principle that security duties in the cloud are split between provider and customer, with the dividing line moving according to the kind of service bought."
       - id: cc-4-hybrid-cloud
         type: concept
@@ -679,7 +679,7 @@ units:
       - id: cc-4-q07
         type: mcq
         q: "Internet-connected security cameras with weak built-in security sit on the same flat network as the finance servers. What is the best way to reduce the risk?"
-        choices: ["Move the cameras to their own VLAN with firewall rules limiting what they can reach", "Rename the cameras so they are harder to identify", "Give the cameras fixed IP addresses on the finance network", "Disable logging on the cameras to save bandwidth"]
+        choices: ["Move the cameras to their own VLAN with firewall rules limiting what they can reach", "Rename the cameras so that attackers find them harder to identify", "Give the cameras fixed IP addresses on the finance network segment", "Disable logging on the cameras to save bandwidth and storage"]
         answer: 0
         why: "Segmentation contains a compromised camera so it cannot reach sensitive systems. Renaming the devices is security through obscurity — a compromised camera would still share a network with the finance servers."
       - id: cc-4-q08
@@ -703,7 +703,7 @@ units:
       - id: cc-4-q11
         type: mcq
         q: "A company uses a SaaS customer-relationship application. Under the shared security model, which task remains the customer's responsibility?"
-        choices: ["Controlling which of its users can access its data in the application", "Physically securing the provider's data centres", "Patching the servers that run the application", "Maintaining the hypervisors beneath the service"]
+        choices: ["Controlling which of its users can access its data in the application", "Physically securing the provider's data centres and hardware", "Patching the servers and operating systems that run the application", "Maintaining the hypervisors and storage beneath the service"]
         answer: 0
         why: "Whatever the service model, the customer stays responsible for its own data and for who is given access to it. Patching the application's servers is tempting, but in SaaS that belongs to the provider."
       - id: cc-4-q12
@@ -866,7 +866,7 @@ units:
       - id: cc-5-q09
         type: mcq
         q: "What is the main reason to write and approve an incident response plan before any incident happens?"
-        choices: ["So that roles, contacts and steps are already agreed and people can act quickly under pressure", "So that the organization is guaranteed never to suffer an incident", "So that logging and monitoring are no longer needed", "So that incidents can be handled without telling management"]
+        choices: ["So that roles, contacts and steps are already agreed and people can act quickly under pressure", "So that the organization is guaranteed never to suffer a serious incident", "So that logging and monitoring of systems are no longer needed", "So that incidents can be handled quietly without telling management"]
         answer: 0
         why: "A plan prepared in advance removes guesswork about who does what when time is short. It cannot prevent incidents — it prepares the organization to respond to them well."
       - id: cc-5-q10

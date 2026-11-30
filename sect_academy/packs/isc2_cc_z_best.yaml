@@ -375,6 +375,38 @@ units:
           - "Best: prevents access by everyone who has no need to know."
           - "Labelling tells people how to handle a document, but does not restrict who can open it."
           - "Detective: it may reveal a leak, after the information has spread."
+      - id: cc-1z-b23
+        type: mcq
+        best: true
+        q: "The marketing team wants to start using a public generative AI tool next week to draft campaigns from its customer research. Following ISC2's Code of Professional Conduct on emerging technologies, what should the security professional advocate FIRST?"
+        choices:
+          - "A short review of what the tool is needed for, its scope and its terms, with controls agreed before use begins"
+          - "Blocking every AI website at the proxy until further notice"
+          - "Letting the team start now, and auditing its use after three months"
+          - "Buying the tool's enterprise licence straight away, since paid versions are safer"
+        answer: 0
+        why: "The Code asks professionals to advocate governance before an emerging technology is implemented: a needs analysis, a defined scope, due diligence and security controls. That supports the business while the risk is managed."
+        whys:
+          - "Best: due diligence and agreed controls come before use, and the business still gets its tool."
+          - "Removes the risk, but blocks a legitimate business need without assessing it."
+          - "Supports the team, but customer research may flow to an outside service for three months unchecked."
+          - "May turn out to be right, but it is a purchase made before anyone has assessed the need or the terms."
+      - id: cc-1z-b24
+        type: mcq
+        best: true
+        q: "A company plans to train an internal support chatbot on five years of support tickets. The tickets contain customers' names, home addresses and account numbers, collected only to resolve their complaints. Which measure BEST protects the customers' privacy while still letting the project go ahead?"
+        choices:
+          - "Encrypt the training data set at rest, with keys held by IT"
+          - "Make the chatbot available to staff only, never to customers"
+          - "Remove or mask the personal details before the tickets are used for training"
+          - "Log every question that staff ask the chatbot, for later review"
+        answer: 2
+        why: "The personal details are not needed to teach the chatbot how to answer support questions, and using them for a purpose customers never agreed to is the privacy problem. Removing or masking them first means the model never learns them."
+        whys:
+          - "Protects the files from theft, but the personal data still goes into the model."
+          - "Narrows who can ask, but the model has still learned customers' details and can repeat them."
+          - "Best: the model never holds the personal data, so it cannot reveal or misuse it."
+          - "Accounting helps to investigate misuse afterwards; it does not keep the data out of the model."
 
   # ───────────────────── Domain 2 — best-answer practice ─────────────────────
   - id: cc-2z
@@ -576,10 +608,10 @@ units:
         best: true
         q: "A new regulation will apply to a company in six months. What should the compliance lead do FIRST?"
         choices:
-          - "Buy a governance, risk and compliance platform"
-          - "Train all staff on the regulation"
+          - "Buy a governance, risk and compliance platform to track the work"
+          - "Train all staff on what the new regulation requires"
           - "Carry out a gap analysis of current controls against the regulation's requirements"
-          - "Book an external auditor to certify compliance"
+          - "Book an external auditor to certify compliance before the deadline"
         answer: 2
         why: "Nobody can plan, train, buy or audit sensibly until they know where the company already complies and where it falls short."
         whys:
@@ -624,10 +656,10 @@ units:
         best: true
         q: "The board asks whether vulnerability management is getting better. Which measure is MOST useful in answering?"
         choices:
-          - "The number of scans run each month"
+          - "The number of vulnerability scans run each month across the estate"
           - "The average number of days taken to fix critical vulnerabilities, against the target"
-          - "The number of vulnerabilities found each month"
-          - "The total number of patches installed"
+          - "The number of new vulnerabilities found each month by the scans"
+          - "The total number of patches installed across all systems this year"
         answer: 1
         why: "The board needs an outcome set against a target. Time to remediate shows how long the organization stays exposed and whether that is improving."
         whys:
@@ -903,9 +935,9 @@ units:
         q: "All staff have local administrator rights on their laptops so that they can add printers. As a result, malware that a user runs installs itself with full rights. Which action is BEST?"
         choices:
           - "Deploy endpoint detection and response software to every laptop"
-          - "Train staff not to open unexpected attachments"
-          - "Remove local administrator rights, and provide a self-service way to add approved printers and software"
-          - "Block a list of known malicious programs"
+          - "Train staff not to open unexpected attachments or run unknown files"
+          - "Remove local administrator rights, with self-service for adding approved printers and software"
+          - "Block a list of known malicious programs on every laptop"
         answer: 2
         why: "The malware gets full rights because the user has them. Removing the unneeded privilege, while still meeting the original need, deals with the cause."
         whys:
@@ -961,6 +993,38 @@ units:
           - "Stops that route, but the attacker still holds valid credentials and can come in another way."
           - "Necessary, but investigating before containing lets the loss continue."
           - "Best: stops the loss immediately and can be undone if it was a false alarm."
+      - id: cc-3z-b19
+        type: mcq
+        best: true
+        q: "An AI coding assistant needs to read one repository to suggest code to its team. The vendor's setup page requests read and write access to every repository in the organization by default. Which grant is BEST?"
+        choices:
+          - "Read and write access to every repository, as the vendor recommends"
+          - "Read-only access to every repository"
+          - "Read-only access to the one repository it needs"
+          - "Read and write access to the one repository, so it can commit its own suggestions"
+        answer: 2
+        why: "Least privilege applies to automated systems as much as to people. The assistant's task is reading one repository, so that is all it should be granted."
+        whys:
+          - "The vendor's default, but a compromised or misbehaving tool could then alter every codebase."
+          - "Removes write access, but exposes every other team's code for no reason."
+          - "Best: the narrowest right on the narrowest resource that still does the job."
+          - "The right repository, but writing code was never part of the task."
+      - id: cc-3z-b20
+        type: mcq
+        best: true
+        q: "Staff almost always sign in from the same devices and places. The security team wants an extra check only when a sign-in looks unusual, because users already complain about being asked for a second factor many times a day. Which approach is BEST?"
+        choices:
+          - "Require a second factor at every sign-in, for every user and device"
+          - "Require longer passwords for everyone, changed every 60 days"
+          - "Block every sign-in that comes from outside the home country"
+          - "Risk-based sign-in, using behaviour analytics to ask for a second factor only when unusual"
+        answer: 3
+        why: "Analytics that learn each user's normal pattern can step up authentication only when something looks wrong, which meets both the security need and the constraint the stem sets."
+        whys:
+          - "Strongest on every sign-in, but it is exactly the burden users are complaining about."
+          - "Adds friction for everyone and does nothing to spot a stolen password being used."
+          - "Stops some attacks, but blocks travelling staff and misses attackers who appear to be in the country."
+          - "Best: the extra check falls where the risk is, and normal sign-ins stay quick."
 
   # ───────────────────── Domain 4 — best-answer practice ─────────────────────
   - id: cc-4z
@@ -1301,6 +1365,22 @@ units:
           - "Best: preventive, inexpensive, and aimed at the actual weakness."
           - "Sensible hardening, but an intruder can unplug or use a port that is live."
           - "Shows afterwards that equipment was touched."
+      - id: cc-4z-b21
+        type: mcq
+        best: true
+        q: "A data science team builds AI models in a lab network where staff install experimental tools freely. It asks for the production customer database so that it can train a model. Which arrangement BEST protects the production data?"
+        choices:
+          - "Join the lab to the production network so that the model can read the live database directly"
+          - "Give the lab a read-only account on the production database for its training runs"
+          - "Keep the lab in its own segment and feed it only masked extracts through a controlled, logged transfer"
+          - "Copy the full customer database into the lab, and rely on the lab's own sign-in to protect it"
+        answer: 2
+        why: "ISC2 stresses keeping AI development environments segmented from sensitive production data. A separate segment fed only masked extracts gives the team what it needs, and a compromise of the loosely run lab reaches no real customer records."
+        whys:
+          - "Fastest for the team, but any compromised lab tool could then reach production."
+          - "Limits what the lab can change, but still opens a path from an uncontrolled network to live customer data."
+          - "Best: segmentation keeps the lab apart, and masking means no real records leave production."
+          - "Keeps production untouched, but puts every real record in the least protected network."
 
   # ───────────────────── Domain 5 — best-answer practice ─────────────────────
   - id: cc-5z
@@ -1411,10 +1491,10 @@ units:
         best: true
         q: "A monitoring system raises 5,000 alerts a day, almost all of them false, and two real intrusions were missed in the noise. There is no budget for more staff. Which action is MOST effective?"
         choices:
-          - "Ask analysts to work through alerts faster"
+          - "Ask analysts to work through each alert faster to clear the queue"
           - "Tune the detection rules, and rank alerts by how critical the affected asset is"
-          - "Stop collecting logs from the noisiest systems"
-          - "Review only the alerts marked high severity"
+          - "Stop collecting logs from the systems that raise the most alerts"
+          - "Review only the alerts that the system marks as high severity"
         answer: 1
         why: "The cause is poor-quality alerts. Tuning removes the noise at source, and ranking by asset puts what remains in a useful order."
         whys:
@@ -1582,3 +1662,35 @@ units:
           - "Best: quick validation tells the analyst which response is warranted."
           - "Notification duties begin when a breach is confirmed, not at a single unverified alert."
           - "Right for a confirmed incident; premature for an unverified alert."
+      - id: cc-5z-b17
+        type: mcq
+        best: true
+        q: "Analysts receive 8,000 alerts a day and are missing real attacks in the noise. The SIEM vendor offers a machine-learning feature that groups related alerts into incidents and scores each one. Which way of using it is BEST?"
+        choices:
+          - "Let it close every alert it scores as low risk, with no analyst ever reviewing them"
+          - "Turn off the alert sources that it labels as noisy, so that the queue stays short"
+          - "Leave it switched off, and keep working through alerts in the order they arrive"
+          - "Let it group and rank alerts, with analysts confirming top incidents and sampling what it marks low"
+        answer: 3
+        why: "AI-assisted correlation is meant to cut alert fatigue, but practitioners must still tell a routine automated event from one that needs human intervention. Grouping and ranking reduce the noise; people still confirm what matters and check what the model dismisses."
+        whys:
+          - "Cuts the workload most, but a mis-scored real attack would be closed unseen."
+          - "Quietens the console, but blinds the team to those systems altogether."
+          - "Treats every alert alike, which is how the real attacks are being missed now."
+          - "Best: less noise, with human judgement kept on the incidents that matter."
+      - id: cc-5z-b18
+        type: mcq
+        best: true
+        q: "A discovery scan shows that staff in four departments use AI browser extensions and chat tools that IT never approved. Some are used for legitimate work, and nobody yet knows what data each one sends or where. Which response is BEST?"
+        choices:
+          - "Add the tools to the asset inventory and review each with its users, approving or blocking it"
+          - "Block every AI service at the web proxy, permanently and without exception"
+          - "Send all staff an email warning them about the dangers of AI tools"
+          - "Note the finding and pick it up at the next annual audit of IT"
+        answer: 0
+        why: "Asset protection starts with knowing what is in use. Bringing the tools into the inventory and reviewing each one lets the organization keep what the business needs, block what is risky, and manage the rest through its lifecycle."
+        whys:
+          - "Best: every tool becomes visible, gets an owner and gets a decision."
+          - "Stops the unknown flows, but also blocks legitimate work, and staff will look for workarounds."
+          - "Raises awareness, but every tool keeps running and nothing is decided about any of them."
+          - "Leaves data flowing to unknown services for months."
