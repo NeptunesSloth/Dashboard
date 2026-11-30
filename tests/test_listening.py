@@ -466,7 +466,9 @@ def test_the_exercise_carries_what_to_say_and_ask_but_no_answers():
     assert stages == sorted(stages, key=lambda x: x != "gist") and 1 <= stages.count("gist") <= 2 and 2 <= stages.count("detail") <= 3
     for q in ex["questions"]:
         assert set(q) <= {"n", "stage", "kind", "q", "options", "steps"}       # never answer, why or lines
-    assert ex["scene"] == it["scene"] and ex["predict"]["options"] == it["predict"]["options"] and "heard" not in ex["predict"]
+    # the prediction's words, shuffled (the files list the heard ones first), and never which were heard
+    assert ex["scene"] == it["scene"] and sorted(ex["predict"]["options"]) == sorted(it["predict"]["options"])
+    assert "heard" not in ex["predict"]
     text = str(ex)
     assert all(q["why"] not in text for q in it["questions"]) and all(ln["l1"] not in text for ln in it["lines"])
 
@@ -479,7 +481,8 @@ def test_japanese_speaks_the_say_text_at_the_level_rate():
     it = packs.item_index()[ex["item"]]
     assert [ln["say"] for ln in ex["lines"]] == [ln["say"] for ln in it["lines"]]      # the kanji spelling, for the voice
     assert ex["lines"][0]["say"] != it["lines"][0]["l2"] and ex["rate"] == 0.8
-    assert ex["predict"]["options_rom"] == it["predict"]["options_rom"]
+    rom = dict(zip(it["predict"]["options"], it["predict"]["options_rom"]))      # each word keeps its rōmaji
+    assert ex["predict"]["options_rom"] == [rom[o] for o in ex["predict"]["options"]]
     # an A2 conversation is played at 0.9
     a2 = next(i for u in packs.get("japanese-listen")["units"] if u["level"] == "A2" for i in u["items"])
     ex2 = engine.build_exercise(a2, "listening", packs.get("japanese-listen"))
