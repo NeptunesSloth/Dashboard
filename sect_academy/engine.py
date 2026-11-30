@@ -25,8 +25,8 @@ import uuid
 from . import fsrs, hand, listening, packs, state, streak
 
 # The app's name, in one place: the page title, the nav and every screen read it from the overview ("app").
-# A placeholder until the owner picks the real name; the package and its env vars keep their old names for now.
-APP_NAME = "Study"
+# The package and its env vars keep their old names until they are renamed in one pass.
+APP_NAME = "Nereid"
 
 MATURE_DAYS = 21.0        # stability at which an item counts as "mastered"
 MIN_SESSION_ANSWERS = 8   # answers needed for a session to count for the streak

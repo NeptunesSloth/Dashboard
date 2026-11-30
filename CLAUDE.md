@@ -5,7 +5,7 @@ update it when the shape of the project changes.
 
 ## What this is
 
-**Study** (a placeholder name) — an offline, self-hosted study app: French and Spanish
+**Nereid** (one of Neptune's moons) — an offline, self-hosted study app: French and Spanish
 A1 to C1 (C1 being written in three parts) plus conversation courses, Japanese and Korean A1 to B2
 (B2 in two parts), Mandarin A1 to B2 (B2 in two parts), each plus a conversation course, listen-first conversations, picture lessons, a reader with dictionaries, Security+,
 Network+, ISC2 CC, A+ Core 1 and 2, CySA+, CCNA. One FastAPI process, one JSON
@@ -16,8 +16,8 @@ History: the repo was first "MayBot Control Center" (a fleet dashboard), then
 owner scrapped the sim **and its theme** completely; both live on only in git
 history. Do not bring back game mechanics, rewards for study, or themed wording.
 
-**Known leftovers of the old name, pending the app's real name** (allowed; do not
-rename piecemeal): the package directory `sect_academy`, the command
+**Known leftovers of the old name, pending one rename pass to Nereid** (allowed; do not
+rename piecemeal; the pass must keep reading old saves, settings and browser keys): the package directory `sect_academy`, the command
 `python -m sect_academy`, the env vars `SECT_ACADEMY_*`, the state file name
 `academy_state.json`, the header `x-academy-token`, the file names `academy.js` /
 `academy.css` / `art.js`, the `localStorage` keys (`sect.token`, `sect.drill.*`,

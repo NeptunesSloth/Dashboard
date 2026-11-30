@@ -1,4 +1,4 @@
-# Study
+# Nereid
 
 A self-hosted app for studying every day: languages (French and Spanish A1 to
 C1; Mandarin, Japanese and Korean A1 to B2; conversations, listening, picture lessons, a
@@ -6,9 +6,9 @@ reader with offline dictionaries) and IT certificates (Security+, Network+,
 ISC2 CC, A+, CySA+, CCNA), in short daily sessions scheduled by spaced
 repetition.
 
-"Study" is a placeholder name until the app gets its real one. It is written in
-one place (`APP_NAME` in `sect_academy/engine.py`); the Python package, the
-start command and the `SECT_ACADEMY_*` settings keep their older names for now.
+The name, Nereid (one of Neptune's moons), is written in one place (`APP_NAME`
+in `sect_academy/engine.py`); the Python package, the start command and the
+`SECT_ACADEMY_*` settings keep their older names until they are renamed in one pass.
 
 It runs **completely offline**: no account, no internet, no AI service, no
 database. One Python process and one JSON file.
