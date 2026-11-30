@@ -152,7 +152,7 @@ class Ja(listening.Ja):
                 r = "(?:e|he)"
             elif w == "を":
                 r = "o"
-            elif w in ("こんにちは", "こんばんは", "では"):
+            elif w.endswith("は"):              # こんにちは, では, ならでは: は said wa
                 r = r[:-2] + "(?:wa|ha)"
             out.append(r)
         if re.fullmatch("".join(out), _tight(ln.get("rom", ""))):

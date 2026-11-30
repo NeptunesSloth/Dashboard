@@ -254,6 +254,15 @@ def test_the_checker_holds_a_b1_conversation_to_its_length(tmp_path):
     assert any("fr-ls-10-a: from B1, 7-8 questions with at least 4 on detail" in b for b in bad)
 
 
+def test_the_checker_reads_the_ha_at_the_end_of_a_word_as_wa():
+    """As the content checks: は ending a word (こんにちは, では, ならでは) may be written wa or ha."""
+    ja = _checker().LANGS["ja"]
+    line = {"l2": "これ は この みせ ならでは の あじ です。"}
+    for rom in ("Kore wa kono mise naradewa no aji desu.", "Kore wa kono mise naradeha no aji desu."):
+        assert ja.rom_problems({**line, "rom": rom}) == [], rom
+    assert ja.rom_problems({**line, "rom": "Kore wa kono mise naradeba no aji desu."})
+
+
 def test_the_checker_catches_giveaways_names_and_the_unknown_word_question():
     chk = _checker()
     it = copy.deepcopy(packs.item_index()["es-ls-08-b"])
