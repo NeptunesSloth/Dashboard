@@ -414,8 +414,8 @@ function bindCard(word, lang, r) {
     };
   }
   const q = `lang=${encodeURIComponent(lang)}&w=`;
-  el.querySelectorAll('[data-unsave]').forEach((b) => { b.onclick = async () => { await C.api(`/api/words?${q}${encodeURIComponent(b.dataset.unsave)}`, undefined, 'DELETE'); cache.clear(); again(); }; });
-  el.querySelectorAll('[data-unmine]').forEach((b) => { b.onclick = async () => { await C.api(`/api/dict/entry?${q}${encodeURIComponent(b.dataset.unmine)}`, undefined, 'DELETE'); cache.clear(); again(); }; });
+  el.querySelectorAll('[data-unsave]').forEach((b) => { b.onclick = async () => { const res = await C.api(`/api/words?${q}${encodeURIComponent(b.dataset.unsave)}`, undefined, 'DELETE'); if (res.ok === false) C.toast(res.error); cache.clear(); again(); }; });
+  el.querySelectorAll('[data-unmine]').forEach((b) => { b.onclick = async () => { const res = await C.api(`/api/dict/entry?${q}${encodeURIComponent(b.dataset.unmine)}`, undefined, 'DELETE'); if (res.ok === false) C.toast(res.error); cache.clear(); again(); }; });
 }
 
 

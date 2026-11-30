@@ -17,7 +17,9 @@ const headers = () => { const t = localStorage.getItem(TOKEN_KEY) || ''; return 
 
 async function api(path, body, method) {
   try {
+    // The method is sent with or without a body: a DELETE has none, and dropping it sent a GET.
     const opts = { headers: headers() };
+    if (method) opts.method = method;
     if (body !== undefined) { opts.method = method || 'POST'; opts.headers = { 'Content-Type': 'application/json', ...headers() }; opts.body = JSON.stringify(body); }
     const r = await fetch(path, opts);
     if (r.status === 401) {
