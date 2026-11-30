@@ -88,7 +88,9 @@ def _play(s, ex, wrong=0, now=T0, reveal_after=None):
 # ---------------------------------------------------------------------------
 # the packs: validator, coverage, the content checker
 # ---------------------------------------------------------------------------
-B1_PACKS = ("french", "spanish")          # the languages whose conversations go on to B1 (units 10-13)
+# the languages whose conversations go on to B1 (units 10-13), with the B1 course units those follow
+B1_PACKS = {"french": ("03", "06", "09", "12"), "spanish": ("03", "06", "09", "12"), "mandarin": ("04", "12", "19", "23")}
+B1_CODES = {"french": "fr", "spanish": "es", "mandarin": "zh"}
 
 
 def test_the_five_listening_packs_load_as_addons_with_their_drafted_ids():
@@ -103,7 +105,7 @@ def test_the_five_listening_packs_load_as_addons_with_their_drafted_ids():
         levels = [u.get("level") for u in p["units"]]
         if lang in B1_PACKS:
             assert len(ids) == 39 and ids[-1] == f"{code}-ls-13-c" and levels == ["A1"] * 5 + ["A2"] * 4 + ["B1"] * 4
-            assert [u["after"] for u in p["units"][9:]] == [f"{code}3-{n}" for n in ("03", "06", "09", "12")]
+            assert [u["after"] for u in p["units"][9:]] == [f"{code}3-{n}" for n in B1_PACKS[lang]]
         else:
             assert len(ids) == 27 and levels == ["A1"] * 5 + ["A2"] * 4
         assert all(u.get("after") for u in p["units"])
@@ -191,7 +193,7 @@ def test_b1_conversations_keep_the_floor_and_are_longer():
     speakers and 7-8 questions (at least 4 on detail), and each unit asks one "not said"."""
     chk = _checker()
     assert chk.LINES["B1"] == (10, 14) and set(chk.LINES) == set(listening.FLOOR)
-    for lang, code in (("french", "fr"), ("spanish", "es")):
+    for lang, code in B1_CODES.items():
         course = {u["id"] for u in packs.get(f"{lang}-b1")["units"]}
         taught = listening.taught_by(lang, code)
         for u in packs.get(f"{lang}-listen")["units"][9:]:
@@ -909,7 +911,8 @@ def test_the_routes_play_a_conversation_end_to_end():
 
 
 def test_a_b1_unit_waits_for_its_b1_course_unit_then_plays_through_the_routes():
-    for lang, code in (("french", "fr"), ("spanish", "es")):
+    for lang, code in B1_CODES.items():
+        first = B1_PACKS[lang][0]
         state.reset_for_tests()
         engine.enroll(lang)
         engine.enroll(f"{lang}-listen")
@@ -918,10 +921,10 @@ def test_a_b1_unit_waits_for_its_b1_course_unit_then_plays_through_the_routes():
         _meet(f"{lang}-listen", 9)                                    # every A1 and A2 conversation has been heard
         c = next(c for c in engine.courses(T0) if c["id"] == f"{lang}-listen")
         assert c["hold"]["held"] and c["hold"]["unit"] == f"{code}-ls-10" and c["new_left"] == 0
-        assert c["hold"]["after"]["unit"] == f"{code}3-03" and c["hold"]["after"]["level"] == "B1"
+        assert c["hold"]["after"]["unit"] == f"{code}3-{first}" and c["hold"]["after"]["level"] == "B1"
         s = client.post("/api/session", json={"course": f"{lang}-listen", "voices": [code]}).json()
         assert not any(e["mode"] == "listening" for e in s.get("exercises", []))
-        _meet(f"{lang}-b1", 3)                                        # the learner reaches the unit's ``after``
+        _meet(f"{lang}-b1", int(first))                               # the learner reaches the unit's ``after``
         s = client.post("/api/session", json={"course": f"{lang}-listen", "voices": [code]}).json()
         ex = next(e for e in s["exercises"] if e["mode"] == "listening")
         assert ex["item"] == f"{code}-ls-10-a" and ex["level"] == "B1" and ex["rate"] == 1.0 and ex["first"]
