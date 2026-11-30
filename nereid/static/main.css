@@ -390,6 +390,8 @@ body.in-session .session .top { padding: 20px clamp(16px, 3vw, 40px) 0; margin-b
 .session .top button:hover { color: var(--ink); }
 .session .top .where { font-weight: 700; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .session .top .where.grow { max-width: none; } .session .top .where span { font-weight: 500; color: var(--dim); }
 .session .top .tally { font-weight: 600; color: var(--dim); white-space: nowrap; } .session .top .tally b { font: var(--display-w) 1.35rem/1 var(--display); color: var(--ink); }
+/* a test: its bar, with the clock, stays in view however long the question is (a table, a log, a terminal) */
+body.in-session .session .top.timed { position: sticky; top: 0; z-index: 5; background: var(--bg); padding-top: 14px; padding-bottom: 10px; }
 .ex { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 /* --air: how far a short question is set down from the bar, so that it sits composed on the page (tidy in main.js
    measures it once, when the question is drawn: nothing moves when the verdict sheet comes up) */
