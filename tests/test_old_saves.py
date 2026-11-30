@@ -9,8 +9,8 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from sect_academy import engine, packs, state, streak
-from sect_academy.app import app
+from nereid import engine, packs, state, streak
+from nereid.app import app
 
 OLD = Path(__file__).parent / "data" / "old_save_with_colony.json"
 SIM_KEYS = {"colony", "sect", "pawns", "rooms"}
@@ -37,7 +37,7 @@ def test_the_fixture_really_is_a_full_game_save(old):
 def test_an_old_save_file_loads_studies_and_saves_without_the_game(old, tmp_path, monkeypatch):
     f = tmp_path / "academy_state.json"
     f.write_text(json.dumps(old), encoding="utf-8")
-    monkeypatch.setenv("SECT_ACADEMY_FILE", str(f))
+    monkeypatch.setenv("NEREID_FILE", str(f))
     state._state = None                                    # as a fresh start of the app would
     try:
         st = state.get()
@@ -74,13 +74,13 @@ def test_an_old_save_file_loads_studies_and_saves_without_the_game(old, tmp_path
         assert json.loads((tmp_path / "academy_state.json.bak").read_text(encoding="utf-8"))["colony"]   # the untouched original
     finally:
         state._state = None
-        monkeypatch.setenv("SECT_ACADEMY_FILE", ":memory:")
+        monkeypatch.setenv("NEREID_FILE", ":memory:")
         state.reset_for_tests()
 
 
 def test_an_old_backup_restores_through_the_api(old, monkeypatch):
-    monkeypatch.setenv("SECT_ACADEMY_FILE", ":memory:")
-    monkeypatch.delenv("SECT_ACADEMY_TOKEN", raising=False)
+    monkeypatch.setenv("NEREID_FILE", ":memory:")
+    monkeypatch.delenv("NEREID_TOKEN", raising=False)
     state.reset_for_tests()
     client = TestClient(app)
     assert client.post("/api/import", json=old).json()["ok"]

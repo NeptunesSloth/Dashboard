@@ -2,7 +2,7 @@
 uses voices with ``localService === true``. (tests/smoke_browser.py checks the same in a real browser, with a
 remote and a local voice offered for each language.)
 
-The voice picker (Settings, Voices): the choice is kept under ``sect.voices`` and looked for among the local
+The voice picker (Settings, Voices): the choice is kept under ``nereid.voices`` and looked for among the local
 voices of the language only. Its rules are run here in Node against voices.js itself, with a made-up device."""
 import json
 import shutil
@@ -12,10 +12,10 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from sect_academy.app import app
+from nereid.app import app
 
 client = TestClient(app)
-STATIC = Path(__file__).resolve().parent.parent / "sect_academy" / "static"
+STATIC = Path(__file__).resolve().parent.parent / "nereid" / "static"
 
 
 def test_voices_page_is_served_and_cached_for_offline():
@@ -32,7 +32,7 @@ def test_only_voices_js_touches_speech_synthesis():
         text = path.read_text(encoding="utf-8")
         for word in ("speechSynthesis", "SpeechSynthesisUtterance", "getVoices", "localService"):
             assert word not in text, f"{path.name} uses {word}: speech goes through voices.js"
-    for name in ("academy.js", "reader.js"):
+    for name in ("main.js", "reader.js"):
         assert "from '/voices.js'" in (STATIC / name).read_text(encoding="utf-8")
 
 
@@ -67,7 +67,7 @@ const m = await import('data:text/javascript;charset=utf-8,' + encodeURIComponen
 const out = {};
 const names = (lang) => m.voicesFor(lang).map((v) => v.name);
 const parts = (lang) => { const c = m.cast(lang, ['A', 'B', 'C']); return ['A', 'B', 'C'].map((w) => [c[w].voice && c[w].voice.name, c[w].pitch]); };
-const save = (v) => store.set('sect.voices', typeof v === 'string' ? v : JSON.stringify(v));
+const save = (v) => store.set('nereid.voices', typeof v === 'string' ? v : JSON.stringify(v));
 """
 RULES = r"""
 // nothing chosen: the exact region first, never a remote voice, never Cantonese for Mandarin
@@ -75,7 +75,7 @@ out.default = { es: names('es'), zh: names('zh'), ja: names('ja'), ko: names('ko
 out.listed = { es: m.voiceChoices('es'), zh: m.voiceChoices('zh').all.map((v) => v.name), ko: m.voiceChoices('ko'), ja: m.voiceChoices('ja') };
 // a choice: used first, by everything that speaks; the second speaker is then the first of the others
 out.chose = m.chooseVoice('es', 'a', 'Local es-US');
-out.stored = JSON.parse(store.get('sect.voices'));
+out.stored = JSON.parse(store.get('nereid.voices'));
 out.after = { first: m.voiceFor('es').name, all: names('es'), cast: parts('es'), choices: m.voiceChoices('es') };
 m.speak('hola', 'es'); m.sample('es'); m.sample('es', true);
 out.spoke = spoken.splice(0);
@@ -88,7 +88,7 @@ out.same = { all: names('es'), cast: parts('es') };
 // what cannot be chosen: a remote voice, a voice of another language, a Cantonese voice for Mandarin, a bad slot
 out.refused = [m.chooseVoice('es', 'a', 'Remote es-ES'), m.chooseVoice('es', 'a', 'Local ja-JP'), m.chooseVoice('zh', 'a', 'Sin-ji'),
   m.chooseVoice('zh', 'a', 'Cantonese voice'), m.chooseVoice('es', 'c', 'Local es-ES'), m.chooseVoice('ko', 'a', 'Remote ko-KR'), m.chooseVoice('', 'a', 'x')];
-out.kept = JSON.parse(store.get('sect.voices'));
+out.kept = JSON.parse(store.get('nereid.voices'));
 // what a save file might hold instead: each falls back to the default order, silently
 const fallback = {};
 for (const [k, v] of Object.entries({ gone: { es: { a: 'A voice since removed', b: 'Another one' } }, remote: { es: { a: 'Remote es-ES', b: 'Remote es-ES' } },
@@ -172,13 +172,13 @@ def test_a_saved_voice_that_is_gone_or_not_allowed_falls_back_to_the_default(pic
 
 def test_the_picker_is_in_settings_and_the_choice_lives_in_voices_js():
     js = (STATIC / "voices.js").read_text(encoding="utf-8")
-    assert "const PREF_KEY = 'sect.voices'" in js and js.count("localStorage") <= 4
+    assert "const PREF_KEY = 'nereid.voices'" in js and js.count("localStorage") <= 4
     for name in ("export function voicesFor", "export function voiceChoices", "export function chooseVoice", "export function sample"):
         assert name in js, name
     assert "function localVoices" in js and "export function localVoices" not in js      # the unfiltered order stays inside
     assert "voices.filter((v) => speaks(v, b))" in js and js.count("localVoices(lang)") >= 3
-    academy = (STATIC / "academy.js").read_text(encoding="utf-8")
-    assert "voiceChoices(" in academy and "chooseVoice(" in academy and "data-hear" in academy and "Hear it" in academy
-    assert "none installed" in academy and "WINDOWS_HINT" in academy                      # no local voice: the message and the steps stay
-    for name in ("academy.js", "reader.js", "listening.js"):                              # nobody else keeps or reads the choice
-        assert "sect.voices" not in (STATIC / name).read_text(encoding="utf-8")
+    shell = (STATIC / "main.js").read_text(encoding="utf-8")
+    assert "voiceChoices(" in shell and "chooseVoice(" in shell and "data-hear" in shell and "Hear it" in shell
+    assert "none installed" in shell and "WINDOWS_HINT" in shell                      # no local voice: the message and the steps stay
+    for name in ("main.js", "reader.js", "listening.js"):                              # nobody else keeps or reads the choice
+        assert "nereid.voices" not in (STATIC / name).read_text(encoding="utf-8")

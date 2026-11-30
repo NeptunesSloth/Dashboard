@@ -4,7 +4,7 @@ import textwrap
 
 import pytest
 
-from sect_academy import engine, packs, state
+from nereid import engine, packs, state
 
 T0 = 1_800_000_000.0
 DAY = 86400.0
@@ -15,7 +15,6 @@ ZH = textwrap.dedent("""
     kind: language
     language: Mandarin
     lang: zh-CN
-    hall: tongues_west
     blurb: A tiny script course.
     units:
       - id: lz-01
@@ -49,7 +48,6 @@ FR = textwrap.dedent("""
     kind: language
     language: French
     lang: fr-FR
-    hall: tongues_west
     blurb: A tiny course.
     units:
       - id: lf-01
@@ -71,7 +69,7 @@ KANA = [("あ", "a"), ("い", "i"), ("う", "u"), ("え", "e"), ("お", "o"), ("
         ("こ", "ko"), ("さ", "sa"), ("し", "shi"), ("す", "su"), ("せ", "se"), ("そ", "so"), ("た", "ta"), ("ち", "chi"), ("つ", "tsu")]
 JA = "\n".join([
     "id: learner-ja", "title: Learner Japanese — A1", "kind: language", "language: Japanese", "lang: ja-JP",
-    "track: learnerja", "level: A1", "hall: tongues_west", "blurb: A tiny script course.", "units:",
+    "track: learnerja", "level: A1", "blurb: A tiny script course.", "units:",
     "  - id: lj-01", "    title: Kana", "    goal: I can read kana.", "    notes: Kana.", "    items:",
     *[f'      - {{id: lj-01-{r}, type: glyph, l2: "{k}", rom: {r}}}' for k, r in KANA],
     '      - {id: lj-01-w1, type: vocab, l2: "あい", rom: ai, l1: love}',
@@ -103,7 +101,7 @@ def _talk_unit(uid: str, title: str, lines: list[tuple[str, str, str, str]]) -> 
 
 JA_TALK = "\n".join([
     "id: learner-ja-talk", "title: Learner Japanese — Conversations", "kind: language", "language: Japanese", "lang: ja-JP",
-    "track: learnerja", "addon: talk", "hall: tongues_west", "blurb: Tiny conversations.", "units:",
+    "track: learnerja", "addon: talk", "blurb: Tiny conversations.", "units:",
     *_talk_unit("ljt-01", "Things", [("A", "これ は ほん です か。", "Kore wa hon desu ka.", "Is this a book?"),
                                      ("B", "これ は ほん です。", "Kore wa hon desu.", "This is a book.")]),
     *_talk_unit("ljt-02", "Places", [("A", "えき は どこ です か。", "Eki wa doko desu ka.", "Where is the station?"),
@@ -115,7 +113,6 @@ KO = textwrap.dedent("""
     kind: language
     language: Korean
     lang: ko-KR
-    hall: tongues_west
     blurb: A tiny Hangul course.
     units:
       - id: lk-01
@@ -137,13 +134,13 @@ KO = textwrap.dedent("""
 
 
 @pytest.fixture(autouse=True)
-def academy(tmp_path, monkeypatch):
+def fresh(tmp_path, monkeypatch):
     (tmp_path / "zh.yaml").write_text(ZH, encoding="utf-8")
     (tmp_path / "fr.yaml").write_text(FR, encoding="utf-8")
     (tmp_path / "ja.yaml").write_text(JA, encoding="utf-8")
     (tmp_path / "ja_talk.yaml").write_text(JA_TALK, encoding="utf-8")
     (tmp_path / "ko.yaml").write_text(KO, encoding="utf-8")
-    monkeypatch.setenv("SECT_ACADEMY_FILE", ":memory:")
+    monkeypatch.setenv("NEREID_FILE", ":memory:")
     monkeypatch.setattr(packs, "PACK_DIR", tmp_path)
     packs.load_all(force=True)
     state.reset_for_tests()
@@ -525,7 +522,7 @@ def test_items_skipped_by_placement_come_back_typed_first():
 def test_number_drills_take_a_range_and_default_to_what_the_course_has_reached():
     import random
 
-    from sect_academy import drills, drills_num
+    from nereid import drills, drills_num
     assert [r["id"] for r in drills.options("fr")["num"]["ranges"]] == ["100", "1000", "any"]
     assert drills.options("fr")["num"]["range"] == "100"                   # nothing met: small numbers
     for top, limit in (("100", 100), ("1000", 1000)):

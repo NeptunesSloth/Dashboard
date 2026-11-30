@@ -6,7 +6,7 @@ import random
 
 import pytest
 
-from sect_academy import drills, drills_lang as L, drills_num as N
+from nereid import drills, drills_lang as L, drills_num as N
 
 # ---------------------------------------------------------------------------
 # Spanish: verb · tense · person · form
@@ -442,7 +442,7 @@ def test_hostile_input_is_refused_or_harmless():
 def test_language_drills_through_the_api_are_graded_and_remembered():
     from fastapi.testclient import TestClient
 
-    from sect_academy.app import app
+    from nereid.app import app
     client = TestClient(app)
     o = client.get("/api/drill/options?lang=fr").json()
     assert o["ok"] and {t["id"] for t in o["conj"]["tenses"]} >= {"pres", "pc", "imp"}

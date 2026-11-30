@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from sect_academy import engine, fsrs, hand, hangul, packs, state
-from sect_academy.app import app
+from nereid import engine, fsrs, hand, hangul, packs, state
+from nereid.app import app
 
 client = TestClient(app)
 ROOT = Path(__file__).resolve().parent.parent
@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 @pytest.fixture(autouse=True)
 def fresh(monkeypatch):
-    monkeypatch.setenv("SECT_ACADEMY_FILE", ":memory:")
-    monkeypatch.delenv("SECT_ACADEMY_TOKEN", raising=False)
+    monkeypatch.setenv("NEREID_FILE", ":memory:")
+    monkeypatch.delenv("NEREID_TOKEN", raising=False)
     packs.load_all(force=True)
     state.reset_for_tests()
     yield
@@ -78,13 +78,13 @@ def test_hangul_composes_every_syllable_and_jamo():
 
 
 def test_licences_and_sources_are_recorded():
-    ja = json.loads((ROOT / "sect_academy/strokes/ja/kanjivg.json").read_text(encoding="utf-8"))
-    zh = json.loads((ROOT / "sect_academy/strokes/zh/makemeahanzi.json").read_text(encoding="utf-8"))
+    ja = json.loads((ROOT / "nereid/strokes/ja/kanjivg.json").read_text(encoding="utf-8"))
+    zh = json.loads((ROOT / "nereid/strokes/zh/makemeahanzi.json").read_text(encoding="utf-8"))
     assert "CC BY-SA 3.0" in ja["licence"] and "KanjiVG" in ja["source"]
     assert "Arphic Public License" in zh["licence"] and "MODIFIED FILE" in zh["notice"]
-    assert (ROOT / "sect_academy/strokes/zh/ARPHICPL.TXT").read_text(encoding="utf-8").startswith("ARPHIC PUBLIC LICENSE")
+    assert (ROOT / "nereid/strokes/zh/ARPHICPL.TXT").read_text(encoding="utf-8").startswith("ARPHIC PUBLIC LICENSE")
     for lg in ("ja", "zh"):
-        readme = (ROOT / f"sect_academy/strokes/{lg}/README.md").read_text(encoding="utf-8")
+        readme = (ROOT / f"nereid/strokes/{lg}/README.md").read_text(encoding="utf-8")
         assert "Licence" in readme
     assert "KanjiVG" in hand.credit("ja-JP") and "Arphic" in hand.credit("zh-CN")
 
@@ -281,7 +281,7 @@ def test_handwriting_page_is_served_and_offline():
 
 
 def test_js_matcher_constants_match_python():
-    js = (ROOT / "sect_academy/static/handwriting.js").read_text(encoding="utf-8")
+    js = (ROOT / "nereid/static/handwriting.js").read_text(encoding="utf-8")
     for name, val in (("samples", hand.SAMPLES), ("end", hand.END_TOL), ("mean", hand.MEAN_TOL), ("lenLo", hand.LEN_LO),
                       ("lenHi", hand.LEN_HI), ("minLen", hand.MIN_LEN), ("short", hand.SHORT), ("dirCos", hand.DIR_COS), ("dirLong", hand.DIR_LONG),
                       ("dirShort", hand.DIR_SHORT), ("better", hand.BETTER), ("margin", hand.MARGIN), ("orderFloor", hand.ORDER_FLOOR)):

@@ -5,8 +5,8 @@ import textwrap
 import pytest
 from fastapi.testclient import TestClient
 
-from sect_academy import engine, fsrs, packs, state
-from sect_academy.app import app
+from nereid import engine, fsrs, packs, state
+from nereid.app import app
 
 T0 = 1_800_000_000.0
 
@@ -36,7 +36,6 @@ LANG = textwrap.dedent("""
     kind: language
     language: Spanish
     lang: es-ES
-    hall: tongues_south
     blurb: Pictures.
     units:
       - id: pc-01
@@ -74,7 +73,6 @@ CJK = textwrap.dedent("""
     kind: language
     language: Mandarin
     lang: zh-CN
-    hall: tongues_west
     blurb: Pictures.
     units:
       - id: cj-01
@@ -102,7 +100,7 @@ CJK = textwrap.dedent("""
 
 
 @pytest.fixture(autouse=True)
-def academy(tmp_path, monkeypatch):
+def art_dir(tmp_path, monkeypatch):
     (tmp_path / "pictures").mkdir()
     (tmp_path / "pictures" / "tbody.yaml").write_text(PIC, encoding="utf-8")
     (tmp_path / "pictures" / "tsky.yaml").write_text(PIC2, encoding="utf-8")
@@ -112,7 +110,7 @@ def academy(tmp_path, monkeypatch):
     art.mkdir()
     (art / "pic_tbody.webp").write_bytes(b"RIFF....WEBP")          # the body is painted; the sky is not
     (art / "pic_tsky.webp").write_bytes(b"RIFF....WEBP")
-    monkeypatch.setenv("SECT_ACADEMY_FILE", ":memory:")
+    monkeypatch.setenv("NEREID_FILE", ":memory:")
     monkeypatch.setattr(packs, "PACK_DIR", tmp_path)
     monkeypatch.setattr(packs, "ART_DIR", art)
     packs.load_all(force=True)
@@ -174,7 +172,7 @@ def test_bad_pictures_and_picture_items_are_refused():
         assert bit in errs, bit
 
     def pack(items, kind="language"):
-        p = {"id": "bad-pics", "title": "t", "blurb": "b", "hall": "h", "kind": kind, "language": "L", "lang": "fr-FR",
+        p = {"id": "bad-pics", "title": "t", "blurb": "b", "kind": kind, "language": "L", "lang": "fr-FR",
              "units": [{"id": "u1", "title": "t", "goal": "g", "notes": "n", "items": items}]}
         if kind == "cert":
             p["exam"] = {"name": "n", "code": "c", "questions": 1, "minutes": 1, "pass_pct": 80,
@@ -198,8 +196,8 @@ def test_bad_pictures_and_picture_items_are_refused():
 
 
 # ---------------------------------------------------------------- painting missing
-def test_a_lesson_waits_for_its_painting(academy):
-    (academy / "pic_tsky.webp").unlink()
+def test_a_lesson_waits_for_its_painting(art_dir):
+    (art_dir / "pic_tsky.webp").unlink()
     _reload()
     p = packs.get("picish")
     assert [u["id"] for u in p["units"]] == ["pc-01"]
@@ -209,7 +207,7 @@ def test_a_lesson_waits_for_its_painting(academy):
     me = next(c for c in stats if c["id"] == "picish")
     assert me["total"] == 6 and me["soon"][0]["title"] == "Picture: the sky"
     # a course with nothing painted has no units, cannot be placement-tested, and nothing asks for an image
-    (academy / "pic_tbody.webp").unlink()
+    (art_dir / "pic_tbody.webp").unlink()
     _reload()
     assert packs.get("picish")["units"] == [] and len(packs.get("picish")["soon"]) == 2
     engine.enroll("picish")
@@ -377,7 +375,7 @@ def test_typed_pins_light_one_pin_and_grade_like_any_typed_answer():
     assert engine.check(ja, "type_l2", "taiyo")["flag"] == "tone"        # a missing macron is a slip, as in the courses
     ko = packs.item_index()["ja-body-snow"]
     assert engine.check(ko, "type_l2", "눈")["correct"] and engine.check(ko, "type_l2", "nun")["correct"]
-    # trials, placement and the mistakes session ask a pin typed, with its picture
+    # tests, placement and the mistakes session ask a pin typed, with its picture
     assert engine._typed_mode(it, __import__("random").Random(1)) == "type_l2"
     engine.enroll("picish")
     pl = engine.placement_start("picish")

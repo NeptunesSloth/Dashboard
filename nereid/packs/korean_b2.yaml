@@ -1,0 +1,825 @@
+id: korean-b2
+title: "Korean — B2 Upper Intermediate"
+kind: language
+language: Korean
+lang: ko-KR
+track: korean
+level: B2
+blurb: "Hold your own on the issues: weigh choices, careers, films and books, science, an ageing society, the economy, the mind, Korean social life, the news, the law, elections and history, in speech and in the written style of the news."
+
+# rom is Revised Romanization as in the earlier stages: it follows the pronunciation inside a word
+# (liaison, nasal sounds, ㄹ + ㄹ, aspiration with ㅎ, the listed n-insertions) and is written word by word.
+units:
+  # ───────────────────────────────────────────────────────────────── 1
+  - id: ko4-01
+    title: "Choices and indecision: -거나, -든지, 아무 N(이)나 and -(으)ㄹ까 하다"
+    goal: "I can give alternatives, say that the choice does not matter, say 'any … at all', and say what I am thinking of doing or cannot decide on."
+    notes: |
+      ## -거나: or
+      Stem + **거나** gives alternatives: 주말에는 책을 읽**거나** 영화를 봐요. It follows the past as well: 길이 막혔**거나** 늦게 출발했을 거예요. Between two nouns you already have (이)나; to begin a sentence with "or", say **아니면**: 커피 마실래요? 아니면 차?
+
+      ## -든지 / -든가: whichever, it doesn't matter
+      Stem + **든지** offers choices and says that any of them will do: 버스를 타**든지** 택시를 타**든지** 늦지 마세요. With 말다 it is "or not": 가**든지 말든지** 마음대로 하세요. In speech **-든가** is used in the same way.
+
+      Question words take 든지 too: **언제든지** (any time), **어디든지** (anywhere), **뭐든지** (anything), **누구든지** (anyone). **누구나** is "everyone, anyone at all": 누구나 할 수 있어요.
+
+      ## 아무 N(이)나: any … at all
+      | with a positive verb | with a negative |
+      |---|---|
+      | **아무거나** 괜찮아요 (anything will do) | **아무것도** 안 먹었어요 (nothing) |
+      | **아무나** 들어갈 수 있어요 (anyone) | **아무도** 없어요 (nobody) |
+      | **아무 데나** 앉으세요 (anywhere) | **아무 데도** 안 가요 (nowhere) |
+      | **아무 때나** 오세요 (any time) | |
+
+      아무거나 is short for 아무것이나.
+
+      ## -(으)ㄹ까 하다: I'm thinking of
+      Stem + **(으)ㄹ까 해요** is a plan you are still turning over, softer than -(으)려고 해요: 주말에 부산에 **갈까 해요**. A plan you have more or less made is **-(으)ㄹ 생각이에요**: 내년에 이사할 생각이에요. Between two choices: 짜장면을 먹을까 짬뽕을 먹을까 고민이에요. Between doing and not doing, **-(으)ㄹ까 말까 해요**: 머리를 **자를까 말까** 고민 중이에요.
+
+      **이렇다** is "to be like this", as 그렇다 (A2) is "to be like that": 이런 기회 (a chance like this), 이렇게 막히면 (if the traffic is like this).
+
+      짜장면 (noodles in black-bean sauce) or 짬뽕 (spicy seafood noodle soup) is the classic hard choice at a Korean-Chinese restaurant, a 중국집.
+    items:
+      - {id: ko4-01-animyeon, type: vocab, l2: "아니면", rom: "animyeon", l1: "or (else) (at the start of a sentence or clause)", ex: "오늘 만날까요? 아니면 내일 만날까요?", ex_rom: "oneul mannalkkayo? animyeon naeil mannalkkayo?", ex_l1: "Shall we meet today? Or tomorrow?"}
+      - {id: ko4-01-gomin, type: vocab, l2: "고민", rom: "gomin", l1: "worry / dilemma (something on one's mind)", ex: "요즘 무슨 고민이 있어요?", ex_rom: "yojeum museun gomini isseoyo?", ex_l1: "Is something on your mind these days?", note: "고민하다 = to agonise (over), to think hard (about)."}
+      - {id: ko4-01-seontaek, type: vocab, l2: "선택", rom: "seontaek", l1: "choice (the act of choosing, or what is chosen)", ex: "이건 정말 어려운 선택이에요.", ex_rom: "igeon jeongmal eoryeoun seontaegieyo.", ex_l1: "This is a really hard choice.", note: "선택하다 = to choose (between options); in everyday speech, 고르다."}
+      - {id: ko4-01-mangseorida, type: vocab, l2: "망설이다", rom: "mangseorida", l1: "to hesitate / to waver", ex: "망설이지 말고 언제든지 연락하세요.", ex_rom: "mangseoriji malgo eonjedeunji yeollakaseyo.", ex_l1: "Don't hesitate to get in touch, any time."}
+      - {id: ko4-01-miruda, type: vocab, l2: "미루다", rom: "miruda", l1: "to put off / to postpone", ex: "숙제를 내일로 미뤘어요.", ex_rom: "sukjereul naeillo mirwosseoyo.", ex_l1: "I've put my homework off till tomorrow.", note: "미루 + 어요 → 미뤄요."}
+      - {id: ko4-01-gyeolguk, type: vocab, l2: "결국", rom: "gyeolguk", l1: "in the end / eventually", ex: "한 시간 동안 고민하다가 결국 아무것도 안 샀어요.", ex_rom: "han sigan dongan gominhadaga gyeolguk amugeotdo an sasseoyo.", ex_l1: "I dithered for an hour and in the end bought nothing."}
+      - {id: ko4-01-ildan, type: vocab, l2: "일단", rom: "ildan", l1: "first (for now, before anything else)", ex: "일단 먹어 보고 결정할게요.", ex_rom: "ildan meogeo bogo gyeoljeonghalgeyo.", ex_l1: "I'll try it first and then decide."}
+      - {id: ko4-01-eochapi, type: vocab, l2: "어차피", rom: "eochapi", l1: "anyway / in any case (it makes no difference)", ex: "어차피 늦었으니까 천천히 가요.", ex_rom: "eochapi neujeosseunikka cheoncheonhi gayo.", ex_l1: "We're late anyway, so let's take our time."}
+      - {id: ko4-01-charari, type: vocab, l2: "차라리", rom: "charari", l1: "rather / (one) might as well (the lesser evil)", ex: "이렇게 막히면 차라리 걸어가는 게 나아요.", ex_rom: "ireoke makimyeon charari georeoganeun ge naayo.", ex_l1: "If the traffic's this bad, we might as well walk.", note: "낫다 is also 'to be better': 나아요, as when you get better (A2)."}
+      - {id: ko4-01-sanggwaneopda, type: vocab, l2: "상관없다", rom: "sanggwaneopda", l1: "not to matter / to make no difference (to someone)", ex: "저는 아무 때나 상관없어요.", ex_rom: "jeoneun amu ttaena sanggwaneopseoyo.", ex_l1: "Any time is fine with me.", note: "상관 = a connection, a concern."}
+      - {id: ko4-01-maeumdaero, type: vocab, l2: "마음대로", rom: "maeumdaero", l1: "as one pleases / at will", ex: "여기 있는 책은 마음대로 읽으세요.", ex_rom: "yeogi inneun chaegeun maeumdaero ilgeuseyo.", ex_l1: "Read any of the books here as you like."}
+      - {id: ko4-01-chwihyang, type: vocab, l2: "취향", rom: "chwihyang", l1: "(personal) taste / preference", ex: "이 음악은 제 취향이 아니에요.", ex_rom: "i eumageun je chwihyangi anieyo.", ex_l1: "This music isn't my taste."}
+      - {id: ko4-01-dulda, type: vocab, l2: "둘 다", rom: "dul da", l1: "both (of the two)", ex: "둘 다 마음에 들어서 못 고르겠어요.", ex_rom: "dul da maeume deureoseo mot goreugesseoyo.", ex_l1: "I like them both, so I can't choose."}
+      - {id: ko4-01-gihoe, type: vocab, l2: "기회", rom: "gihoe", l1: "opportunity / a chance (to do something)", ex: "이런 기회는 다시 안 올 거예요.", ex_rom: "ireon gihoeneun dasi an ol geoyeyo.", ex_l1: "A chance like this won't come again."}
+      - {id: ko4-01-jangdanjeom, type: vocab, l2: "장단점", rom: "jangdanjeom", l1: "pros and cons / strengths and weaknesses", ex: "두 집의 장단점을 비교해 봤어요.", ex_rom: "du jibui jangdanjeomeul bigyohae bwasseoyo.", ex_l1: "I compared the pros and cons of the two flats.", note: "장점 + 단점 (B1)."}
+      - {id: ko4-01-mujogeon, type: vocab, l2: "무조건", rom: "mujogeon", l1: "no matter what / unconditionally", ex: "이번 시험은 무조건 합격해야 돼요.", ex_rom: "ibeon siheomeun mujogeon hapgyeokaeya dwaeyo.", ex_l1: "I have to pass this exam whatever happens."}
+      - {id: ko4-01-eonjedeunji, type: vocab, l2: "언제든지", rom: "eonjedeunji", l1: "any time (at all) / whenever", ex: "궁금한 게 있으면 언제든지 물어보세요.", ex_rom: "gunggeumhan ge isseumyeon eonjedeunji mureoboseyo.", ex_l1: "If you have any questions, ask any time."}
+      - {id: ko4-01-amudo, type: vocab, l2: "아무도", rom: "amudo", l1: "nobody / no one (with a negative)", ex: "방에 들어갔는데 아무도 없었어요.", ex_rom: "bange deureoganneunde amudo eopseosseoyo.", ex_l1: "I went into the room, but nobody was there."}
+      - {id: ko4-01-amugeotdo, type: vocab, l2: "아무것도", rom: "amugeotdo", l1: "nothing / not anything (with a negative)", ex: "아침부터 아무것도 못 먹었어요.", ex_rom: "achimbuteo amugeotdo mot meogeosseoyo.", ex_l1: "I haven't been able to eat a thing since this morning."}
+      - {id: ko4-01-jeongdap, type: vocab, l2: "정답", rom: "jeongdap", l1: "the right answer", ex: "이 문제에는 정답이 없어요.", ex_rom: "i munjeeneun jeongdabi eopseoyo.", ex_l1: "There's no right answer to this question."}
+      - {id: ko4-01-amugeona, type: phrase, l2: "아무거나 괜찮아요.", rom: "amugeona gwaenchanayo", l1: "Anything is fine. / I don't mind which.", alt: ["아무거나 좋아요.", "amugeona joayo", "저는 아무거나 괜찮아요.", "jeoneun amugeona gwaenchanayo"]}
+      - {id: ko4-01-maeumibakkwi, type: phrase, l2: "마음이 바뀌었어요.", rom: "maeumi bakkwieosseoyo", l1: "I've changed my mind.", alt: ["생각이 바뀌었어요.", "saenggagi bakkwieosseoyo"]}
+      - {id: ko4-01-eotteokehalji, type: phrase, l2: "어떻게 할지 모르겠어요.", rom: "eotteoke halji moreugesseoyo", l1: "I don't know what to do. (I can't decide)", alt: ["어떻게 해야 할지 모르겠어요.", "eotteoke haeya halji moreugesseoyo", "어떻게 할지 잘 모르겠어요.", "eotteoke halji jal moreugesseoyo"]}
+      - {id: ko4-01-duljung, type: phrase, l2: "둘 중에 하나만 고르세요.", rom: "dul junge hanaman goreuseyo", l1: "Choose just one of the two.", alt: ["둘 중 하나만 고르세요.", "dul jung hanaman goreuseyo", "둘 중에서 하나만 고르세요.", "dul jungeseo hanaman goreuseyo"], note: "중에(서) = among, (out) of."}
+      - {id: ko4-01-c1, type: cloze, text: "주말에는 보통 집에서 책을 ___ 영화를 봐요.", answer: "읽거나", alt: ["ilgeona"], l1: "At the weekend I usually read or watch a film at home.", note: "-거나 = or. 읽다 + 거나."}
+      - {id: ko4-01-c2, type: cloze, text: "버스를 ___ 택시를 타든지 늦지 마세요.", answer: "타든지", alt: ["tadeunji", "타든가", "tadeunga"], l1: "Take the bus or a taxi, whichever you like, but don't be late.", note: "-든지 … -든지: either will do."}
+      - {id: ko4-01-c3, type: cloze, text: "배가 너무 고파서 ___ 먹고 싶어요.", answer: "아무거나", alt: ["amugeona", "뭐든지", "mwodeunji", "뭐든", "mwodeun", "아무것이나", "amugeosina"], l1: "I'm so hungry I could eat anything.", note: "아무거나 = anything at all (with a positive verb)."}
+      - {id: ko4-01-c4, type: cloze, text: "냉장고에 ___ 없어서 라면을 먹었어요.", answer: "아무것도", alt: ["amugeotdo"], l1: "There was nothing in the fridge, so I had instant noodles.", note: "아무것도 + a negative = nothing."}
+      - {id: ko4-01-c5, type: cloze, text: "날씨가 좋아서 주말에 바다에 ___ 해요.", answer: "갈까", alt: ["galkka", "가 볼까", "ga bolkka"], l1: "The weather's nice, so I'm thinking of going to the seaside at the weekend.", note: "-(으)ㄹ까 하다 = to be thinking of doing."}
+      - {id: ko4-01-c6, type: cloze, text: "머리를 자를까 ___ 고민 중이에요.", answer: "말까", alt: ["malkka"], l1: "I can't decide whether or not to have my hair cut.", note: "-(으)ㄹ까 말까 = whether to or not."}
+      - {id: ko4-01-c7, type: cloze, text: "한 시간이나 기다려야 하면 ___ 다른 식당에 가요.", answer: "차라리", alt: ["charari"], l1: "If we have to wait a whole hour, we might as well go to another restaurant.", note: "차라리 = rather, it would be better to."}
+      - id: ko4-01-d1
+        type: dialogue
+        title: "What shall we have for lunch?"
+        scene: "It is nearly lunchtime. A colleague stops by your desk."
+        you: B
+        lines:
+          - {who: A, l2: "점심에 뭐 먹을래요?", rom: "jeomsime mwo meogeullaeyo?", l1: "What do you feel like for lunch?"}
+          - {who: B, l2: "저는 아무거나 괜찮아요.", rom: "jeoneun amugeona gwaenchanayo.", l1: "Anything's fine with me.", alt: ["아무거나 괜찮아요.", "amugeona gwaenchanayo.", "저는 아무거나 좋아요.", "jeoneun amugeona joayo.", "저는 뭐든지 괜찮아요.", "jeoneun mwodeunji gwaenchanayo."]}
+          - {who: A, l2: "그럼 중국집 어때요? 저는 짬뽕을 먹을까 해요.", rom: "geureom junggukjip eottaeyo? jeoneun jjamppongeul meogeulkka haeyo.", l1: "Then how about the Chinese place? I'm thinking of having jjamppong."}
+          - {who: B, l2: "좋아요. 저는 짜장면을 먹을까 짬뽕을 먹을까 고민이에요.", rom: "joayo. jeoneun jjajangmyeoneul meogeulkka jjamppongeul meogeulkka gominieyo.", l1: "Fine. I can't decide between jajangmyeon and jjamppong.", alt: ["좋아요. 짜장면을 먹을까 짬뽕을 먹을까 고민이에요.", "joayo. jjajangmyeoneul meogeulkka jjamppongeul meogeulkka gominieyo.", "좋아요. 저는 짜장면을 먹을까 짬뽕을 먹을까 고민 중이에요.", "joayo. jeoneun jjajangmyeoneul meogeulkka jjamppongeul meogeulkka gomin jungieyo."]}
+          - {who: A, l2: "그럼 둘 다 시켜서 반씩 먹어요.", rom: "geureom dul da sikyeoseo banssik meogeoyo.", l1: "Then let's order both and have half each."}
+          - {who: B, l2: "좋은 생각이에요. 그런데 그 식당은 점심에 항상 사람이 많아요.", rom: "joeun saenggagieyo. geureonde geu sikdangeun jeomsime hangsang sarami manayo.", l1: "Good idea. But that place is always busy at lunchtime.", alt: ["좋아요. 그런데 그 식당은 점심에 항상 사람이 많아요.", "joayo. geureonde geu sikdangeun jeomsime hangsang sarami manayo.", "좋은 생각이에요. 그런데 그 식당은 점심에 사람이 항상 많아요.", "joeun saenggagieyo. geureonde geu sikdangeun jeomsime sarami hangsang manayo."]}
+          - {who: A, l2: "그럼 차라리 지금 바로 나가요.", rom: "geureom charari jigeum baro nagayo.", l1: "Then we might as well head off right now."}
+          - {who: B, l2: "네, 어차피 지금은 할 일도 없어요.", rom: "ne, eochapi jigeumeun hal ildo eopseoyo.", l1: "Yes, I've nothing to do right now anyway.", alt: ["어차피 지금은 할 일도 없어요.", "eochapi jigeumeun hal ildo eopseoyo.", "네, 어차피 지금 할 일도 없어요.", "ne, eochapi jigeum hal ildo eopseoyo.", "좋아요. 어차피 지금은 할 일도 없어요.", "joayo. eochapi jigeumeun hal ildo eopseoyo."]}
+
+  # ───────────────────────────────────────────────────────────────── 2
+  - id: ko4-02
+    title: "Careers and changing jobs: -다 보면, -다 보니(까) and -아/어 가다 / 오다"
+    goal: "I can talk about my career and changing jobs, say what will come if you keep at something and what came of doing so, and describe a change over time."
+    notes: |
+      ## -다 보면: if you keep on …
+      Stem + **다 보면**: if you go on doing something, a result will come: 매일 조금씩 하**다 보면** 잘하게 될 거예요. The second half says what will happen, or what tends to happen.
+
+      ## -다 보니(까): having kept on …, I found
+      Stem + **다 보니(까)**: what came about, or what you found, because you kept doing something: 일하**다 보니** 벌써 저녁이 됐어요. 한국 노래를 듣**다 보니까** 한국어가 늘었어요. The second half is usually in the past, or a state that is so now.
+
+      ## -아/어 오다 and -아/어 가다: over time
+      The 해요 form without 요 + **오다** or **가다**:
+
+      | | | |
+      |---|---|---|
+      | **-아/어 오다** | from the past up to now | 오 년 동안 한국어를 배**워 왔어요** |
+      | **-아/어 가다** | from now on, or a change still under way | 앞으로도 열심히 노력**해 갈** 거예요 |
+
+      일이 거의 다 **돼 가요** is "the work is nearly done".
+
+      ## Work words
+      **이직** is moving to another company, **승진** a promotion, **연봉** the yearly salary (월급, from A2, is the monthly pay). **경력** is the experience you have built up at work. **워라밸**, from English "work-life balance", is said *worabael*. **사표** is a letter of resignation: 사표를 내다, to hand in your notice.
+
+      Sound: 경력 is *gyeongnyeok*: after ㅇ the ㄹ is said n, as in 동료.
+    items:
+      - {id: ko4-02-gyeongnyeok, type: vocab, l2: "경력", rom: "gyeongnyeok", l1: "work history / career record (one's years in a job)", ex: "저는 은행에서 일한 경력이 삼 년 있어요.", ex_rom: "jeoneun eunhaengeseo ilhan gyeongnyeogi sam nyeon isseoyo.", ex_l1: "I have three years' experience of working in a bank.", note: "경력을 쌓다 = to build up experience."}
+      - {id: ko4-02-ijikada, type: vocab, l2: "이직하다", rom: "ijikada", l1: "to change jobs (move to another company)", ex: "작년에 지금 회사로 이직했어요.", ex_rom: "jangnyeone jigeum hoesaro ijikaesseoyo.", ex_l1: "I moved to my present company last year.", note: "이직 = a change of job."}
+      - {id: ko4-02-seungjinhada, type: vocab, l2: "승진하다", rom: "seungjinhada", l1: "to be promoted", ex: "열심히 일해서 올해 승진했어요.", ex_rom: "yeolsimhi ilhaeseo olhae seungjinhaesseoyo.", ex_l1: "I worked hard and was promoted this year.", note: "승진 = a promotion."}
+      - {id: ko4-02-yeonbong, type: vocab, l2: "연봉", rom: "yeonbong", l1: "annual salary", ex: "연봉이 올라서 기분이 좋아요.", ex_rom: "yeonbongi ollaseo gibuni joayo.", ex_l1: "My salary has gone up, so I'm in a good mood."}
+      - {id: ko4-02-worabael, type: vocab, l2: "워라밸", rom: "worabael", l1: "work-life balance", ex: "요즘 젊은 사람들은 워라밸을 중요하게 생각해요.", ex_rom: "yojeum jeolmeun saramdeureun worabaereul jungyohage saenggakaeyo.", ex_l1: "Young people these days think work-life balance is important."}
+      - {id: ko4-02-jigeop, type: vocab, l2: "직업", rom: "jigeop", l1: "occupation / profession (one's line of work)", ex: "아버지의 직업은 의사예요.", ex_rom: "abeojiui jigeobeun uisayeyo.", ex_l1: "My father is a doctor by profession."}
+      - {id: ko4-02-jeokseong, type: vocab, l2: "적성", rom: "jeokseong", l1: "aptitude / what one is cut out for", ex: "적성에 맞는 일을 찾고 있어요.", ex_rom: "jeokseonge manneun ireul chatgo isseoyo.", ex_l1: "I'm looking for work that suits me."}
+      - {id: ko4-02-boram, type: vocab, l2: "보람", rom: "boram", l1: "sense of reward (that something was worth doing)", ex: "아이들을 가르칠 때 보람을 느껴요.", ex_rom: "aideureul gareuchil ttae borameul neukkyeoyo.", ex_l1: "I find teaching children rewarding.", note: "보람이 있다 = to be rewarding."}
+      - {id: ko4-02-ssata, type: vocab, l2: "쌓다", rom: "ssata", l1: "to build up / to stack (something: experience, bricks)", ex: "외국에서 경력을 쌓고 싶어요.", ex_rom: "oegugeseo gyeongnyeogeul ssako sipeoyo.", ex_l1: "I want to build up experience abroad."}
+      - {id: ko4-02-sapyo, type: vocab, l2: "사표", rom: "sapyo", l1: "letter of resignation", ex: "어제 회사에 사표를 냈어요.", ex_rom: "eoje hoesae sapyoreul naesseoyo.", ex_l1: "I handed in my notice yesterday.", note: "사표를 내다 = to hand in one's notice."}
+      - {id: ko4-02-chaeyonghada, type: vocab, l2: "채용하다", rom: "chaeyonghada", l1: "to hire / to recruit (staff)", ex: "우리 회사는 올해 직원을 열 명 채용해요.", ex_rom: "uri hoesaneun olhae jigwoneul yeol myeong chaeyonghaeyo.", ex_l1: "My company is taking on ten new staff this year."}
+      - {id: ko4-02-jagyeokjeung, type: vocab, l2: "자격증", rom: "jagyeokjeung", l1: "certificate (of a qualification: a trade, a skill)", ex: "이 일을 하려면 자격증이 필요해요.", ex_rom: "i ireul haryeomyeon jagyeokjeungi piryohaeyo.", ex_l1: "You need a qualification to do this job."}
+      - {id: ko4-02-jogeon, type: vocab, l2: "조건", rom: "jogeon", l1: "conditions / terms (of a job, an offer)", ex: "그 회사는 조건이 좋아서 지원했어요.", ex_rom: "geu hoesaneun jogeoni joaseo jiwonhaesseoyo.", ex_l1: "That company offers good terms, so I applied."}
+      - {id: ko4-02-chultoegeun, type: vocab, l2: "출퇴근", rom: "chultoegeun", l1: "commuting (to and from work)", ex: "출퇴근 시간이 한 시간이나 걸려요.", ex_rom: "chultoegeun sigani han siganina geollyeoyo.", ex_l1: "My commute takes a whole hour."}
+      - {id: ko4-02-jaetaekgeunmu, type: vocab, l2: "재택근무", rom: "jaetaekgeunmu", l1: "working from home", ex: "일주일에 두 번 재택근무를 해요.", ex_rom: "iljuire du beon jaetaekgeunmureul haeyo.", ex_l1: "I work from home twice a week."}
+      - {id: ko4-02-donggi, type: vocab, l2: "동기", rom: "donggi", l1: "someone who joined (a company, a school) in the same year", ex: "회사 동기들하고 저녁을 먹었어요.", ex_rom: "hoesa donggideulhago jeonyeogeul meogeosseoyo.", ex_l1: "I had dinner with the people who joined the company when I did."}
+      - {id: ko4-02-seonggonghada, type: vocab, l2: "성공하다", rom: "seonggonghada", l1: "to succeed", ex: "그 사람은 작은 가게로 시작해서 크게 성공했어요.", ex_rom: "geu sarameun jageun gagero sijakaeseo keuge seonggonghaesseoyo.", ex_l1: "They started with a small shop and became a great success.", note: "성공 = success."}
+      - {id: ko4-02-eommu, type: vocab, l2: "업무", rom: "eommu", l1: "duties / tasks (one's work at the office)", ex: "새 업무에 아직 익숙하지 않아요.", ex_rom: "sae eommue ajik iksukaji anayo.", ex_l1: "I'm not used to my new duties yet."}
+      - {id: ko4-02-jungyohada, type: vocab, l2: "중요하다", rom: "jungyohada", l1: "to be important", ex: "건강이 제일 중요해요.", ex_rom: "geongangi jeil jungyohaeyo.", ex_l1: "Health matters most."}
+      - {id: ko4-02-kkujunhi, type: vocab, l2: "꾸준히", rom: "kkujunhi", l1: "steadily / consistently (little by little)", ex: "꾸준히 운동해서 건강해졌어요.", ex_rom: "kkujunhi undonghaeseo geonganghaejyeosseoyo.", ex_l1: "I exercised steadily and got healthier."}
+      - {id: ko4-02-jeokseongan, type: phrase, l2: "적성에 안 맞아요.", rom: "jeokseonge an majayo", l1: "It doesn't suit me. (the work)", alt: ["적성에 맞지 않아요.", "jeokseonge matji anayo", "제 적성에 안 맞아요.", "je jeokseonge an majayo"]}
+      - {id: ko4-02-seungjin, type: phrase, l2: "승진 축하드려요!", rom: "seungjin chukadeuryeoyo", l1: "Congratulations on your promotion!", alt: ["승진 축하해요!", "seungjin chukahaeyo", "승진 축하합니다!", "seungjin chukahamnida"]}
+      - {id: ko4-02-geouidadwae, type: phrase, l2: "일이 거의 다 돼 가요.", rom: "iri geoui da dwae gayo", l1: "The work is nearly done.", alt: ["거의 다 돼 가요.", "geoui da dwae gayo", "일이 거의 끝나 가요.", "iri geoui kkeunna gayo"]}
+      - {id: ko4-02-ijik, type: phrase, l2: "요즘 이직을 고민하고 있어요.", rom: "yojeum ijigeul gominhago isseoyo", l1: "I've been thinking about changing jobs lately.", alt: ["요즘 이직을 생각하고 있어요.", "yojeum ijigeul saenggakago isseoyo", "요즘 이직할까 고민하고 있어요.", "yojeum ijikalkka gominhago isseoyo"]}
+      - {id: ko4-02-c1, type: cloze, text: "처음에는 힘들어도 계속 연습하다 ___ 익숙해질 거예요.", answer: "보면", alt: ["bomyeon"], l1: "It's hard at first, but if you keep practising you'll get used to it.", note: "-다 보면: if you keep on doing it."}
+      - {id: ko4-02-c2, type: cloze, text: "매일 같이 점심을 먹다 ___ 친해졌어요.", answer: "보니까", alt: ["bonikka", "보니", "boni"], l1: "We had lunch together every day, and so we became friends.", note: "-다 보니까: what came of doing it again and again."}
+      - {id: ko4-02-c3, type: cloze, text: "저는 십 년 동안 이 회사에서 일해 ___.", answer: "왔어요", alt: ["wasseoyo", "왔습니다", "wasseumnida"], l1: "I've been working at this company for ten years.", note: "-아/어 오다: from the past up to now."}
+      - {id: ko4-02-c4, type: cloze, text: "이 일을 하면서 경력을 ___ 가고 싶어요.", answer: "쌓아", alt: ["ssaa"], l1: "I want to keep building up my experience in this job.", note: "쌓다 + 아 가다: carrying on from now."}
+      - {id: ko4-02-c5, type: cloze, text: "워라밸이 안 좋아서 다른 회사로 ___ 했어요.", answer: "이직하기로", alt: ["ijikagiro", "옮기기로", "omgigiro", "가기로", "gagiro"], l1: "The work-life balance was poor, so I decided to move to another company.", note: "-기로 하다 (B1) = to decide to. 회사를 옮기다 is also to change jobs."}
+      - {id: ko4-02-c6, type: cloze, text: "월급은 많지 않지만 ___이 있는 일이에요.", answer: "보람", alt: ["boram"], l1: "The pay isn't high, but it's rewarding work.", note: "보람이 있다 = to be rewarding."}
+      - {id: ko4-02-c7, type: cloze, text: "이 일은 제 ___에 잘 맞아요.", answer: "적성", alt: ["jeokseong"], l1: "I'm well suited to this work.", note: "적성에 맞다 = to suit one's aptitudes."}
+      - id: ko4-02-d1
+        type: dialogue
+        title: "Thinking of moving on"
+        scene: "You meet a former colleague, who changed jobs last year, for coffee."
+        you: B
+        lines:
+          - {who: A, l2: "요즘 회사 생활은 어때요?", rom: "yojeum hoesa saenghwareun eottaeyo?", l1: "How's life at work these days?"}
+          - {who: B, l2: "일은 재미있는데 야근이 너무 많아요.", rom: "ireun jaemiinneunde yageuni neomu manayo.", l1: "The work is interesting, but there's far too much overtime.", alt: ["일은 재미있지만 야근이 너무 많아요.", "ireun jaemiitjiman yageuni neomu manayo.", "일은 재미있는데 야근이 많아요.", "ireun jaemiinneunde yageuni manayo."]}
+          - {who: A, l2: "그럼 이직은 생각해 봤어요?", rom: "geureom ijigeun saenggakae bwasseoyo?", l1: "So have you thought about changing jobs?"}
+          - {who: B, l2: "네, 요즘 이직을 고민하고 있어요.", rom: "ne, yojeum ijigeul gominhago isseoyo.", l1: "Yes, I've been thinking about changing jobs lately.", alt: ["요즘 이직을 고민하고 있어요.", "yojeum ijigeul gominhago isseoyo.", "네, 요즘 이직을 생각하고 있어요.", "ne, yojeum ijigeul saenggakago isseoyo."]}
+          - {who: A, l2: "저도 작년에 회사를 옮겼는데, 처음에는 힘들었지만 다니다 보니까 익숙해졌어요.", rom: "jeodo jangnyeone hoesareul omgyeonneunde, cheoeumeneun himdeureotjiman danida bonikka iksukaejyeosseoyo.", l1: "I moved company last year too. It was hard at first, but I got used to it as I went on."}
+          - {who: B, l2: "연봉은 어때요? 워라밸은 좋아요?", rom: "yeonbongeun eottaeyo? worabaereun joayo?", l1: "How's the salary? And the work-life balance?", alt: ["연봉은 어때요? 워라밸도 좋아요?", "yeonbongeun eottaeyo? worabaeldo joayo?", "연봉은 어때요? 워라밸은 괜찮아요?", "yeonbongeun eottaeyo? worabaereun gwaenchanayo?"]}
+          - {who: A, l2: "연봉은 조금 낮아졌지만 재택근무도 할 수 있어서 만족해요.", rom: "yeonbongeun jogeum najajyeotjiman jaetaekgeunmudo hal su isseoseo manjokaeyo.", l1: "The salary's a bit lower, but I can work from home, so I'm happy."}
+          - {who: B, l2: "부러워요. 저도 경력을 더 쌓아서 이직할 거예요.", rom: "bureowoyo. jeodo gyeongnyeogeul deo ssaaseo ijikal geoyeyo.", l1: "I envy you. I'm going to build up more experience and then move too.", alt: ["부럽네요. 저도 경력을 더 쌓아서 이직할 거예요.", "bureomneyo. jeodo gyeongnyeogeul deo ssaaseo ijikal geoyeyo.", "부러워요. 저도 경력을 더 쌓아서 이직하려고 해요.", "bureowoyo. jeodo gyeongnyeogeul deo ssaaseo ijikaryeogo haeyo."]}
+
+  # ───────────────────────────────────────────────────────────────── 3
+  - id: ko4-03
+    title: "Films, books and reviews: -는 듯하다, -(으)ㄴ/는 듯이, -다시피 and -기에는"
+    goal: "I can talk about films and books, follow and write a short review, say what something seems like or is done as if, and say 'as you know' and 'too … for'."
+    notes: |
+      ## -는 듯하다: it seems (written)
+      **듯하다** is a written, more formal 것 같다, with the same modifiers before it: 비가 오**는 듯하다**, 배우가 피곤**한 듯했다**, 곧 비가 **올 듯하다**. Reviews and stories use it a great deal.
+
+      ## -(으)ㄴ/는 듯이: as if
+      Before another verb, **듯이** says how something is done: 그는 모든 걸 다 아**는 듯이** 말했다 (he talked as if he knew everything). 너무 피곤해서 죽**은 듯이** 잤어요 (I slept like the dead).
+
+      ## -다시피: as you know, as you see
+      Stem + **다시피**, mostly with verbs of knowing, seeing, hearing and saying: **아시다시피** (as you know), **보시다시피** (as you can see), 말씀드렸**다시피** (as I told you). The honorific 시 goes in when it is the listener who knows or sees.
+
+      ## -기에는: for (doing), it is too …
+      Stem + **기에는** + a judgement: 이 영화는 아이들이 보**기에는** 너무 무서워요 (too frightening for children to watch). 혼자 먹**기에는** 양이 너무 많아요. In speech, -기엔.
+
+      ## Films and books
+      배우 is an actor (배우다, to learn, only looks like it); 감독, a director; 주인공, the main character. 드라마 is a TV drama series; 스포 (스포일러) is a spoiler, and 스포하다, to give one away. Reviews are written in the plain style of B1.
+    items:
+      - {id: ko4-03-gamdok, type: vocab, l2: "감독", rom: "gamdok", l1: "director (of a film) / manager (of a team)", ex: "이 감독의 영화는 다 봤어요.", ex_rom: "i gamdogui yeonghwaneun da bwasseoyo.", ex_l1: "I've seen all of this director's films."}
+      - {id: ko4-03-baeu, type: vocab, l2: "배우", rom: "baeu", l1: "actor / actress", ex: "그 배우는 요즘 인기가 정말 많아요.", ex_rom: "geu baeuneun yojeum ingiga jeongmal manayo.", ex_l1: "That actor is really popular at the moment."}
+      - {id: ko4-03-yeongihada, type: vocab, l2: "연기하다", rom: "yeongihada", l1: "to act / to play (a role)", ex: "주인공을 연기한 배우가 정말 잘했어요.", ex_rom: "juingongeul yeongihan baeuga jeongmal jalhaesseoyo.", ex_l1: "The actor who played the lead was really good.", note: "연기 = acting, the same spelling as 연기, smoke. 연기하다 is also 'to postpone', a different word."}
+      - {id: ko4-03-julgeori, type: vocab, l2: "줄거리", rom: "julgeori", l1: "plot / storyline", ex: "줄거리를 짧게 말해 주세요.", ex_rom: "julgeorireul jjalge malhae juseyo.", ex_l1: "Tell me the plot in a few words."}
+      - {id: ko4-03-gyeolmal, type: vocab, l2: "결말", rom: "gyeolmal", l1: "ending (of a story)", ex: "결말이 너무 슬퍼서 울었어요.", ex_rom: "gyeolmari neomu seulpeoseo ureosseoyo.", ex_l1: "The ending was so sad that I cried."}
+      - {id: ko4-03-pyeongjeom, type: vocab, l2: "평점", rom: "pyeongjeom", l1: "rating (the marks given by viewers or readers)", ex: "이 영화는 평점이 아주 높아요.", ex_rom: "i yeonghwaneun pyeongjeomi aju nopayo.", ex_l1: "This film has a very high rating."}
+      - {id: ko4-03-juingong, type: vocab, l2: "주인공", rom: "juingong", l1: "main character / lead", ex: "이 소설의 주인공은 열 살 아이예요.", ex_rom: "i soseorui juingongeun yeol sal aiyeyo.", ex_l1: "The main character of this novel is a ten-year-old child."}
+      - {id: ko4-03-jangmyeon, type: vocab, l2: "장면", rom: "jangmyeon", l1: "scene (in a film or play)", ex: "이 장면을 보고 많이 웃었어요.", ex_rom: "i jangmyeoneul bogo mani useosseoyo.", ex_l1: "This scene made me laugh a lot."}
+      - {id: ko4-03-jakga, type: vocab, l2: "작가", rom: "jakga", l1: "writer / author", ex: "제가 제일 좋아하는 작가는 한강이에요.", ex_rom: "jega jeil joahaneun jakganeun hangangieyo.", ex_l1: "My favourite writer is Han Kang.", note: "Han Kang won the Nobel Prize in Literature in 2024."}
+      - {id: ko4-03-soseol, type: vocab, l2: "소설", rom: "soseol", l1: "novel / fiction", ex: "요즘 한국 소설을 읽고 있어요.", ex_rom: "yojeum hanguk soseoreul ilgo isseoyo.", ex_l1: "I'm reading a Korean novel at the moment."}
+      - {id: ko4-03-gamdongjeogida, type: vocab, l2: "감동적이다", rom: "gamdongjeogida", l1: "to be moving / touching", ex: "그 영화는 정말 감동적이었어요.", ex_rom: "geu yeonghwaneun jeongmal gamdongjeogieosseoyo.", ex_l1: "That film was really moving.", note: "감동하다 (B1) = to be moved. -적 makes a describing word of a noun: 감동적, 인상적."}
+      - {id: ko4-03-majimak, type: vocab, l2: "마지막", rom: "majimak", l1: "last / final (the last one)", ex: "마지막에 주인공이 웃어요.", ex_rom: "majimage juingongi useoyo.", ex_l1: "At the end the main character smiles."}
+      - {id: ko4-03-gaebonghada, type: vocab, l2: "개봉하다", rom: "gaebonghada", l1: "to be released in cinemas (a film)", ex: "그 감독의 새 영화가 오늘 개봉했어요.", ex_rom: "geu gamdogui sae yeonghwaga oneul gaebonghaesseoyo.", ex_l1: "That director's new film opened today."}
+      - {id: ko4-03-jamak, type: vocab, l2: "자막", rom: "jamak", l1: "subtitles", ex: "자막 없이 한국 드라마를 보고 싶어요.", ex_rom: "jamak eopsi hanguk deuramareul bogo sipeoyo.", ex_l1: "I'd like to watch Korean dramas without subtitles.", note: "없이 = without."}
+      - {id: ko4-03-hugi, type: vocab, l2: "후기", rom: "hugi", l1: "review (by customers or viewers, online)", ex: "영화를 보기 전에 후기를 읽어 봐요.", ex_rom: "yeonghwareul bogi jeone hugireul ilgeo bwayo.", ex_l1: "I read the reviews before I see a film."}
+      - {id: ko4-03-insangjeogida, type: vocab, l2: "인상적이다", rom: "insangjeogida", l1: "to be striking / memorable (to make an impression)", ex: "주인공의 연기가 인상적이었어요.", ex_rom: "juingongui yeongiga insangjeogieosseoyo.", ex_l1: "The lead's acting was impressive."}
+      - {id: ko4-03-silhwa, type: vocab, l2: "실화", rom: "silhwa", l1: "true story", ex: "이 영화는 실화예요.", ex_rom: "i yeonghwaneun silhwayeyo.", ex_l1: "This film is a true story."}
+      - {id: ko4-03-gongpoyeonghwa, type: vocab, l2: "공포 영화", rom: "gongpo yeonghwa", l1: "horror film", ex: "저는 무서워서 공포 영화를 못 봐요.", ex_rom: "jeoneun museowoseo gongpo yeonghwareul mot bwayo.", ex_l1: "I can't watch horror films: they scare me."}
+      - {id: ko4-03-banjeon, type: vocab, l2: "반전", rom: "banjeon", l1: "twist (in a story)", ex: "마지막에 큰 반전이 있어요.", ex_rom: "majimage keun banjeoni isseoyo.", ex_l1: "There's a big twist at the end."}
+      - {id: ko4-03-gidae, type: vocab, l2: "기대", rom: "gidae", l1: "expectation(s) / anticipation", ex: "기대가 너무 컸나 봐요.", ex_rom: "gidaega neomu keonna bwayo.", ex_l1: "My expectations must have been too high.", note: "기대하다 = to look forward to; 기대돼요 = I can't wait."}
+      - {id: ko4-03-bosidasipi, type: phrase, l2: "보시다시피 자리가 없습니다.", rom: "bosidasipi jariga eopseumnida", l1: "As you can see, there are no seats left.", alt: ["보시다시피 자리가 없어요.", "bosidasipi jariga eopseoyo"]}
+      - {id: ko4-03-seupohaji, type: phrase, l2: "스포하지 마세요!", rom: "seupohaji maseyo", l1: "No spoilers, please!", alt: ["스포는 하지 마세요!", "seuponeun haji maseyo"]}
+      - {id: ko4-03-gidaeboda, type: phrase, l2: "기대보다 별로였어요.", rom: "gidaeboda byeolloyeosseoyo", l1: "It wasn't as good as I'd expected.", alt: ["생각보다 별로였어요.", "saenggakboda byeolloyeosseoyo", "기대보다는 별로였어요.", "gidaebodaneun byeolloyeosseoyo"]}
+      - {id: ko4-03-gyeolmari, type: phrase, l2: "결말이 궁금해요.", rom: "gyeolmari gunggeumhaeyo", l1: "I want to know how it ends.", alt: ["결말이 너무 궁금해요.", "gyeolmari neomu gunggeumhaeyo"]}
+      - {id: ko4-03-c1, type: cloze, text: "주인공은 웃고 있었지만 마음은 슬픈 ___.", answer: "듯했다", alt: ["deutaetda", "듯하였다", "deutayeotda", "듯했어요", "deutaesseoyo", "것 같았다", "geot gatatda", "것 같았어요", "geot gatasseoyo"], l1: "The main character was smiling but seemed sad at heart.", note: "-(으)ㄴ 듯하다: it seems (written); 것 같았다 says the same."}
+      - {id: ko4-03-c2, type: cloze, text: "너무 피곤해서 죽은 ___ 잤어요.", answer: "듯이", alt: ["deusi", "듯", "deut", "것처럼", "geotcheoreom"], l1: "I was so tired that I slept like the dead.", note: "-(으)ㄴ 듯이 = as if; 듯 alone says the same. 죽다 = to die."}
+      - {id: ko4-03-c3, type: cloze, text: "___ 저는 매운 음식을 잘 못 먹어요.", answer: "아시다시피", alt: ["asidasipi", "알다시피", "aldasipi"], l1: "As you know, I'm not very good with spicy food.", note: "알다 + 시 + 다시피 = as you know."}
+      - {id: ko4-03-c4, type: cloze, text: "어제 ___ 이번 회의는 취소되었습니다.", answer: "말씀드렸다시피", alt: ["malsseumdeuryeotdasipi", "말했다시피", "malhaetdasipi", "말씀드린 것처럼", "malsseumdeurin geotcheoreom", "말한 것처럼", "malhan geotcheoreom", "말씀드린 대로", "malsseumdeurin daero", "말한 대로", "malhan daero"], l1: "As I told you yesterday, this meeting has been cancelled.", note: "말씀드리다 (humble) + 었 + 다시피."}
+      - {id: ko4-03-c5, type: cloze, text: "이 가방은 여행 갈 때 ___ 너무 작아요.", answer: "가져가기에는", alt: ["gajyeogagieneun", "가져가기엔", "gajyeogagien"], l1: "This bag is too small to take on a trip.", note: "-기에는 = (too …) for doing."}
+      - {id: ko4-03-c6, type: cloze, text: "그 영화는 다음 달 십오 일에 ___.", answer: "개봉해요", alt: ["gaebonghaeyo", "개봉합니다", "gaebonghamnida", "개봉돼요", "gaebongdwaeyo", "개봉됩니다", "gaebongdoemnida", "개봉할 거예요", "gaebonghal geoyeyo"], l1: "That film comes out on the fifteenth of next month.", note: "개봉하다 = to be released (in cinemas); 개봉되다 is also said."}
+      - {id: ko4-03-c7, type: cloze, text: "___가 너무 복잡해서 이해가 잘 안 됐어요.", answer: "줄거리", alt: ["julgeori"], l1: "The plot was so complicated that I couldn't really follow it.", note: "줄거리 = the plot."}
+      - id: ko4-03-d1
+        type: dialogue
+        title: "Have you seen it?"
+        scene: "A friend asks you about a film you saw at the weekend."
+        you: B
+        lines:
+          - {who: A, l2: "주말에 그 영화 봤어요? 평점이 높던데요.", rom: "jumare geu yeonghwa bwasseoyo? pyeongjeomi nopdeondeyo.", l1: "Did you see that film at the weekend? It's got a high rating, I noticed."}
+          - {who: B, l2: "네, 봤어요. 기대보다 훨씬 재미있었어요.", rom: "ne, bwasseoyo. gidaeboda hwolssin jaemiisseosseoyo.", l1: "Yes, I did. It was much better than I'd expected.", alt: ["봤어요. 기대보다 훨씬 재미있었어요.", "bwasseoyo. gidaeboda hwolssin jaemiisseosseoyo.", "네, 봤어요. 생각보다 훨씬 재미있었어요.", "ne, bwasseoyo. saenggakboda hwolssin jaemiisseosseoyo."]}
+          - {who: A, l2: "무슨 내용이에요? 아, 결말은 말하지 마세요.", rom: "museun naeyongieyo? a, gyeolmareun malhaji maseyo.", l1: "What's it about? Oh, don't tell me the ending."}
+          - {who: B, l2: "실화인데 마지막에 큰 반전이 있어요.", rom: "silhwainde majimage keun banjeoni isseoyo.", l1: "It's a true story, and there's a big twist at the end.", alt: ["실화예요. 마지막에 큰 반전이 있어요.", "silhwayeyo. majimage keun banjeoni isseoyo.", "실화인데 마지막에 반전이 있어요.", "silhwainde majimage banjeoni isseoyo."]}
+          - {who: A, l2: "무서운 영화는 아니죠? 저는 공포 영화를 못 보거든요.", rom: "museoun yeonghwaneun anijyo? jeoneun gongpo yeonghwareul mot bogeodeunyo.", l1: "It isn't a scary film, is it? I can't watch horror films, you see."}
+          - {who: B, l2: "아이들이 보기에는 좀 무섭지만 괜찮을 거예요.", rom: "aideuri bogieneun jom museopjiman gwaenchaneul geoyeyo.", l1: "It's a bit scary for children, but you'll be fine.", alt: ["아이들이 보기엔 좀 무섭지만 괜찮을 거예요.", "aideuri bogien jom museopjiman gwaenchaneul geoyeyo."]}
+          - {who: A, l2: "주인공 연기는 어땠어요?", rom: "juingong yeongineun eottaesseoyo?", l1: "How was the lead's acting?"}
+          - {who: B, l2: "정말 인상적이었어요. 꼭 보세요.", rom: "jeongmal insangjeogieosseoyo. kkok boseyo.", l1: "Really impressive. You must see it.", alt: ["연기가 정말 인상적이었어요. 꼭 보세요.", "yeongiga jeongmal insangjeogieosseoyo. kkok boseyo.", "정말 좋았어요. 꼭 보세요.", "jeongmal joasseoyo. kkok boseyo."]}
+
+  # ───────────────────────────────────────────────────────────────── 4
+  - id: ko4-04
+    title: "Science and technology: (으)로 인해, 에 따르면 / 에 의하면 and -(으)ㅁ으로써"
+    goal: "I can talk about science and technology, give a cause and a source the way the news does, and say by what means something is done."
+    notes: |
+      ## N(으)로 인해(서): because of
+      A cause, in the news and in writing: 태풍**으로 인해** 비행기가 취소되었다. Before a noun it is **(으)로 인한**: 인공지능**으로 인한** 변화. In speech, say 때문에.
+
+      ## N에 따르면 / N에 의하면: according to
+      The source of what follows, which is usually reported speech (B1): 뉴스**에 따르면** 내일 비가 온대요. 연구 결과**에 의하면** 커피를 너무 많이 마시면 잠을 잘 못 잔다고 한다. 의하면 is a little more formal. (에 따라 alone, from B1, is "depending on".)
+
+      ## -(으)ㅁ으로써: by (doing)
+      The -(으)ㅁ of B1 + **으로써**: the means by which something is achieved, in writing: 매일 운동함**으로써** 건강을 지킬 수 있다. In speech: 운동해서, or 운동하면. Do not confuse it with (으)로서, "as" (학생으로서, as a student).
+
+      ## Words
+      인공지능 is artificial intelligence (also AI, 에이아이); 앱 is an app. 연구 is research, 실험 an experiment, and a scientist a 과학자. 병 is an illness.
+
+      Sound: 밝히다 is *balkida*: the ㄹ of ㄺ stays, and ㄱ + ㅎ merge into k, as in 축하.
+    items:
+      - {id: ko4-04-gwahak, type: vocab, l2: "과학", rom: "gwahak", l1: "science", ex: "저는 학교 다닐 때 과학을 좋아했어요.", ex_rom: "jeoneun hakgyo danil ttae gwahageul joahaesseoyo.", ex_l1: "I liked science when I was at school."}
+      - {id: ko4-04-gisul, type: vocab, l2: "기술", rom: "gisul", l1: "technology / technique (a skill)", ex: "기술이 정말 빨리 변하고 있어요.", ex_rom: "gisuri jeongmal ppalli byeonhago isseoyo.", ex_l1: "Technology is changing really fast."}
+      - {id: ko4-04-baljeonhada, type: vocab, l2: "발전하다", rom: "baljeonhada", l1: "to advance / to make progress (to develop)", ex: "과학 기술이 많이 발전했어요.", ex_rom: "gwahak gisuri mani baljeonhaesseoyo.", ex_l1: "Science and technology have come a long way.", note: "발전 = development, progress."}
+      - {id: ko4-04-yeongu, type: vocab, l2: "연구", rom: "yeongu", l1: "research (scientific)", ex: "이 대학교는 인공지능 연구로 유명해요.", ex_rom: "i daehakgyoneun ingongjineung yeonguro yumyeonghaeyo.", ex_l1: "This university is famous for its AI research.", note: "연구하다 = to research; 연구원 = a researcher."}
+      - {id: ko4-04-gyeolgwa, type: vocab, l2: "결과", rom: "gyeolgwa", l1: "result / outcome", ex: "시험 결과가 내일 나와요.", ex_rom: "siheom gyeolgwaga naeil nawayo.", ex_l1: "The exam results come out tomorrow."}
+      - {id: ko4-04-ingongjineung, type: vocab, l2: "인공지능", rom: "ingongjineung", l1: "artificial intelligence (AI)", ex: "요즘은 인공지능이 그림도 그려요.", ex_rom: "yojeumeun ingongjineungi geurimdo geuryeoyo.", ex_l1: "These days AI even paints pictures."}
+      - {id: ko4-04-gaebalhada, type: vocab, l2: "개발하다", rom: "gaebalhada", l1: "to develop (a product, a drug, software: to create it)", ex: "제 동생은 게임을 개발해요.", ex_rom: "je dongsaengeun geimeul gaebalhaeyo.", ex_l1: "My younger sibling develops games.", note: "개발 = development (of a product)."}
+      - {id: ko4-04-saenggida, type: vocab, l2: "생기다", rom: "saenggida", l1: "to come into being / to spring up (something new: a shop, a problem)", ex: "집 근처에 새 카페가 생겼어요.", ex_rom: "jip geuncheoe sae kapega saenggyeosseoyo.", ex_l1: "A new café has opened near my house.", note: "Also of problems and chances: 문제가 생기다, 기회가 생기다."}
+      - {id: ko4-04-sayonghada, type: vocab, l2: "사용하다", rom: "sayonghada", l1: "to use (formal; 쓰다 in speech)", alt: ["쓰다", "sseuda"], ex: "요즘은 인터넷을 사용하는 할머니, 할아버지가 많아요.", ex_rom: "yojeumeun inteoneseul sayonghaneun halmeoni, harabeojiga manayo.", ex_l1: "Lots of grandmothers and grandfathers use the internet these days."}
+      - {id: ko4-04-silheom, type: vocab, l2: "실험", rom: "silheom", l1: "experiment", ex: "과학 시간에 재미있는 실험을 했어요.", ex_rom: "gwahak sigane jaemiinneun silheomeul haesseoyo.", ex_l1: "We did a fun experiment in science class."}
+      - {id: ko4-04-iljari, type: vocab, l2: "일자리", rom: "iljari", l1: "jobs going / work available (posts to be filled)", ex: "이 도시에는 일자리가 많아요.", ex_rom: "i dosieneun iljariga manayo.", ex_l1: "There are a lot of jobs in this city."}
+      - {id: ko4-04-robot, type: vocab, l2: "로봇", rom: "robot", l1: "robot", ex: "요즘은 로봇이 청소도 해요.", ex_rom: "yojeumeun robosi cheongsodo haeyo.", ex_l1: "These days robots even do the cleaning."}
+      - {id: ko4-04-jeunggahada, type: vocab, l2: "증가하다", rom: "jeunggahada", l1: "to increase (formal, in writing and the news)", alt: ["늘다", "neulda"], ex: "외국인 관광객이 증가하고 있다.", ex_rom: "oegugin gwangwanggaegi jeunggahago itda.", ex_l1: "The number of foreign tourists is rising.", note: "In speech: 늘다."}
+      - {id: ko4-04-hyogwa, type: vocab, l2: "효과", rom: "hyogwa", l1: "effectiveness / how well something works (a medicine, a method)", ex: "이 약은 효과가 좋아요.", ex_rom: "i yageun hyogwaga joayo.", ex_l1: "This medicine works well."}
+      - {id: ko4-04-bujagyong, type: vocab, l2: "부작용", rom: "bujagyong", l1: "side effect", ex: "이 약은 부작용이 거의 없어요.", ex_rom: "i yageun bujagyongi geoui eopseoyo.", ex_l1: "This medicine has almost no side effects."}
+      - {id: ko4-04-wonin, type: vocab, l2: "원인", rom: "wonin", l1: "cause (of something)", ex: "불이 난 원인은 아직 몰라요.", ex_rom: "buri nan wonineun ajik mollayo.", ex_l1: "They still don't know what caused the fire."}
+      - {id: ko4-04-jeonmunga, type: vocab, l2: "전문가", rom: "jeonmunga", l1: "expert / specialist", ex: "전문가의 의견을 들어 봐요.", ex_rom: "jeonmungaui uigyeoneul deureo bwayo.", ex_l1: "Let's hear what an expert thinks."}
+      - {id: ko4-04-josa, type: vocab, l2: "조사", rom: "josa", l1: "survey / investigation", ex: "경찰이 사고를 조사하고 있어요.", ex_rom: "gyeongchari sagoreul josahago isseoyo.", ex_l1: "The police are investigating the accident.", note: "조사하다 = to investigate, to survey."}
+      - {id: ko4-04-balkida, type: vocab, l2: "밝히다", rom: "balkida", l1: "to reveal / to make clear (a fact)", ex: "그 배우는 결혼 소식을 직접 밝혔어요.", ex_rom: "geu baeuneun gyeolhon sosigeul jikjeop balkyeosseoyo.", ex_l1: "The actor personally announced the news of the wedding."}
+      - {id: ko4-04-ganeunghada, type: vocab, l2: "가능하다", rom: "ganeunghada", l1: "to be possible", ex: "인터넷으로도 신청이 가능해요.", ex_rom: "inteoneseurodo sincheongi ganeunghaeyo.", ex_l1: "You can apply online as well.", note: "불가능하다 = to be impossible."}
+      - {id: ko4-04-nyuseuettareumyeon, type: phrase, l2: "뉴스에 따르면 내일 비가 온대요.", rom: "nyuseue ttareumyeon naeil biga ondaeyo", l1: "According to the news, it's going to rain tomorrow.", alt: ["뉴스에 의하면 내일 비가 온대요.", "nyuseue uihamyeon naeil biga ondaeyo"]}
+      - {id: ko4-04-gisuri, type: phrase, l2: "기술이 정말 많이 발전했네요.", rom: "gisuri jeongmal mani baljeonhaenneyo", l1: "Technology really has come a long way.", alt: ["기술이 많이 발전했네요.", "gisuri mani baljeonhaenneyo", "기술이 정말 많이 발전했어요.", "gisuri jeongmal mani baljeonhaesseoyo"]}
+      - {id: ko4-04-iaep, type: phrase, l2: "이 앱 어떻게 사용해요?", rom: "i aep eotteoke sayonghaeyo", l1: "How do you use this app?", alt: ["이 앱 어떻게 써요?", "i aep eotteoke sseoyo", "이 앱은 어떻게 사용해요?", "i aebeun eotteoke sayonghaeyo"]}
+      - {id: ko4-04-geugeganeung, type: phrase, l2: "그게 가능해요?", rom: "geuge ganeunghaeyo", l1: "Is that possible?", alt: ["그거 가능해요?", "geugeo ganeunghaeyo", "그게 정말 가능해요?", "geuge jeongmal ganeunghaeyo"]}
+      - {id: ko4-04-c1, type: cloze, text: "태풍으로 ___ 많은 비행기가 취소되었다.", answer: "인해", alt: ["inhae", "인해서", "inhaeseo"], l1: "Many flights were cancelled because of the typhoon.", note: "(으)로 인해 = because of (written)."}
+      - {id: ko4-04-c2, type: cloze, text: "전문가에 ___ 아침을 먹는 것이 건강에 좋다고 한다.", answer: "따르면", alt: ["ttareumyeon", "의하면", "uihamyeon"], l1: "According to experts, eating breakfast is good for your health.", note: "에 따르면 = according to; 에 의하면 says the same."}
+      - {id: ko4-04-c3, type: cloze, text: "쓰레기를 ___ 환경을 보호할 수 있다.", answer: "줄임으로써", alt: ["jurimeurosseo", "줄여서", "juryeoseo", "줄이면", "jurimyeon"], l1: "By producing less rubbish, we can protect the environment.", note: "줄이다 + ㅁ + 으로써: by doing (written). In speech: 줄여서 or 줄이면."}
+      - {id: ko4-04-c4, type: cloze, text: "의사 선생님이 두통의 ___을 찾으려고 검사를 했어요.", answer: "원인", alt: ["wonin"], l1: "The doctor ran tests to find the cause of the headaches.", note: "원인 = a cause."}
+      - {id: ko4-04-c5, type: cloze, text: "이 회사는 요즘 새 인공지능 로봇을 ___ 있다.", answer: "개발하고", alt: ["gaebalhago"], l1: "This company is developing a new AI robot.", note: "개발하다 + 고 있다."}
+      - {id: ko4-04-c6, type: cloze, text: "이 약은 효과는 좋지만 ___이 있어요.", answer: "부작용", alt: ["bujagyong"], l1: "This medicine works well, but it has side effects.", note: "부작용 = a side effect."}
+      - {id: ko4-04-c7, type: cloze, text: "연구 팀은 이 병의 원인을 처음으로 ___.", answer: "밝혔다", alt: ["balkyeotda", "밝혀냈다", "balkyeonaetda", "밝혔어요", "balkyeosseoyo", "밝혔습니다", "balkyeosseumnida"], l1: "The research team has revealed the cause of this illness for the first time.", note: "밝히다 = to bring to light."}
+      - id: ko4-04-d1
+        type: dialogue
+        title: "Will AI take our jobs?"
+        scene: "Over lunch, a colleague brings up artificial intelligence."
+        you: B
+        lines:
+          - {who: A, l2: "요즘 인공지능 사용해 봤어요?", rom: "yojeum ingongjineung sayonghae bwasseoyo?", l1: "Have you tried using AI lately?"}
+          - {who: B, l2: "네, 보고서를 쓸 때 가끔 사용해요.", rom: "ne, bogoseoreul sseul ttae gakkeum sayonghaeyo.", l1: "Yes, I sometimes use it when I write reports.", alt: ["네, 보고서를 쓸 때 가끔 써요.", "ne, bogoseoreul sseul ttae gakkeum sseoyo.", "보고서를 쓸 때 가끔 사용해요.", "bogoseoreul sseul ttae gakkeum sayonghaeyo."]}
+          - {who: A, l2: "편리하죠? 그런데 우리 일이 없어질까 봐 좀 걱정이에요.", rom: "pyeollihajyo? geureonde uri iri eopseojilkka bwa jom geokjeongieyo.", l1: "Handy, isn't it? But I'm a bit worried our jobs might disappear."}
+          - {who: B, l2: "기사에 따르면 새 일자리도 많이 생긴대요.", rom: "gisae ttareumyeon sae iljarido mani saenggindaeyo.", l1: "According to an article, lots of new jobs will appear as well.", alt: ["기사에 의하면 새 일자리도 많이 생긴대요.", "gisae uihamyeon sae iljarido mani saenggindaeyo.", "뉴스에 따르면 새 일자리도 많이 생긴대요.", "nyuseue ttareumyeon sae iljarido mani saenggindaeyo."]}
+          - {who: A, l2: "그래요? 어떤 일자리요?", rom: "geuraeyo? eotteon iljariyo?", l1: "Really? What kind of jobs?"}
+          - {who: B, l2: "인공지능을 개발하는 일 같은 거요.", rom: "ingongjineungeul gaebalhaneun il gateun geoyo.", l1: "Things like developing AI.", alt: ["인공지능을 개발하는 일이요.", "ingongjineungeul gaebalhaneun iriyo.", "인공지능을 개발하는 일 같은 거예요.", "ingongjineungeul gaebalhaneun il gateun geoyeyo."]}
+          - {who: A, l2: "그럼 우리도 새 기술을 배워야겠네요.", rom: "geureom urido sae gisureul baewoyagenneyo.", l1: "Then we'd better learn some new skills too."}
+          - {who: B, l2: "맞아요. 기술이 발전하니까 우리도 계속 공부해야죠.", rom: "majayo. gisuri baljeonhanikka urido gyesok gongbuhaeyajyo.", l1: "That's right. Technology keeps moving on, so we have to keep studying too.", alt: ["맞아요. 기술이 발전하니까 우리도 계속 공부해야 돼요.", "majayo. gisuri baljeonhanikka urido gyesok gongbuhaeya dwaeyo."]}
+
+  # ───────────────────────────────────────────────────────────────── 5
+  - id: ko4-05
+    title: "An ageing society: -(으)ㄹ 수밖에 없다, -기 마련이다 and -는 법이다"
+    goal: "I can talk about the low birth rate and an ageing population, say that there is no other choice, and say what is bound to happen."
+    notes: |
+      ## -(으)ㄹ 수밖에 없다: to have no choice but to
+      The 수 of -(으)ㄹ 수 있다 + 밖에 (B1) + 없다, "there is no way but": 돈이 없어서 집에 **있을 수밖에 없었어요**. It also says that a result cannot be avoided: 아이가 적으면 인구가 **줄어들 수밖에 없어요**.
+
+      ## -기 마련이다: it is bound to, naturally
+      Stem + **기 마련이다**: what always happens, in the nature of things: 사람은 누구나 나이가 들**기 마련이에요**. 물건은 오래 쓰면 고장 나**기 마련이에요**. -게 마련이다 means the same.
+
+      ## -는 법이다: that is how things are
+      Verb + **는 법이다**, adjective + **(으)ㄴ 법이다**: a truth about life, often said as advice or comfort; it sounds like a saying: 시간이 지나면 다 괜찮아지**는 법이에요**. (법 is "law, the way of things"; 방법, from B1, is a way of doing something.)
+
+      ## Society words
+      **저출산** is the low birth rate and **고령화** the ageing of the population. Korea's birth rate (출생률) is the lowest in the world, and since 2024 people aged 65 and over have made up a fifth of its population. **맞벌이** is a couple who both work; **육아** is bringing up children. 부담스럽다 is "to be a burden, to feel like too much (to take on or afford)", and 수 after a noun is "the number of": 학생 수. 세계 is the world.
+    items:
+      - {id: ko4-05-sahoe, type: vocab, l2: "사회", rom: "sahoe", l1: "society (people living together)", ex: "한국 사회는 빨리 변하고 있어요.", ex_rom: "hanguk sahoeneun ppalli byeonhago isseoyo.", ex_l1: "Korean society is changing fast."}
+      - {id: ko4-05-ingu, type: vocab, l2: "인구", rom: "ingu", l1: "population", ex: "이 도시는 인구가 백만 명쯤 돼요.", ex_rom: "i dosineun inguga baengman myeongjjeum dwaeyo.", ex_l1: "This city has a population of about a million."}
+      - {id: ko4-05-jeochulsan, type: vocab, l2: "저출산", rom: "jeochulsan", l1: "low birth rate", ex: "저출산은 한국의 큰 사회 문제예요.", ex_rom: "jeochulsaneun hangugui keun sahoe munjeyeyo.", ex_l1: "The low birth rate is a big social problem in Korea."}
+      - {id: ko4-05-goryeonghwa, type: vocab, l2: "고령화", rom: "goryeonghwa", l1: "ageing (of a population)", ex: "고령화로 인해 노인 인구가 늘고 있다.", ex_rom: "goryeonghwaro inhae noin inguga neulgo itda.", ex_l1: "As the population ages, the number of elderly people is growing."}
+      - {id: ko4-05-jureodeulda, type: vocab, l2: "줄어들다", rom: "jureodeulda", l1: "to go down / to shrink (in number or size, by itself)", ex: "시골에는 젊은 사람이 점점 줄어들고 있어요.", ex_rom: "sigoreneun jeolmeun sarami jeomjeom jureodeulgo isseoyo.", ex_l1: "There are fewer and fewer young people in the countryside.", note: "ㄹ drops before ㄴ, ㅂ, ㅅ: 줄어드는."}
+      - {id: ko4-05-noin, type: vocab, l2: "노인", rom: "noin", l1: "elderly person / senior citizen", alt: ["어르신", "eoreusin"], ex: "이 동네에는 혼자 사는 노인이 많아요.", ex_rom: "i dongneeneun honja saneun noini manayo.", ex_l1: "A lot of elderly people in this area live alone."}
+      - {id: ko4-05-chulsan, type: vocab, l2: "출산", rom: "chulsan", l1: "childbirth / giving birth", ex: "언니는 출산 후에 다시 회사에 다니고 있어요.", ex_rom: "eonnineun chulsan hue dasi hoesae danigo isseoyo.", ex_l1: "My sister has gone back to work since giving birth.", note: "아이를 낳다 (B1) = to have a baby."}
+      - {id: ko4-05-yuga, type: vocab, l2: "육아", rom: "yuga", l1: "childcare / bringing up children", ex: "요즘은 아빠들도 육아를 많이 해요.", ex_rom: "yojeumeun appadeuldo yugareul mani haeyo.", ex_l1: "These days fathers do a lot of the childcare too."}
+      - {id: ko4-05-kiuda, type: vocab, l2: "키우다", rom: "kiuda", l1: "to bring up (a child) / to keep (a pet) / to raise", ex: "저는 고양이를 두 마리 키워요.", ex_rom: "jeoneun goyangireul du mari kiwoyo.", ex_l1: "I have two cats."}
+      - {id: ko4-05-gyoyuk, type: vocab, l2: "교육", rom: "gyoyuk", l1: "education", ex: "부모들은 아이 교육에 돈을 많이 써요.", ex_rom: "bumodeureun ai gyoyuge doneul mani sseoyo.", ex_l1: "Parents spend a lot of money on their children's education.", note: "교육비 = the cost of education."}
+      - {id: ko4-05-budam, type: vocab, l2: "부담", rom: "budam", l1: "burden / pressure (of cost or responsibility)", ex: "부모님께 부담을 드리고 싶지 않아요.", ex_rom: "bumonimkke budameul deurigo sipji anayo.", ex_l1: "I don't want to be a burden on my parents.", note: "부담스럽다 = to be a burden, to feel like too much (to take on or afford)."}
+      - {id: ko4-05-matbeori, type: vocab, l2: "맞벌이", rom: "matbeori", l1: "both partners working / dual income", ex: "요즘은 맞벌이 부부가 많아요.", ex_rom: "yojeumeun matbeori bubuga manayo.", ex_l1: "These days many couples both work."}
+      - {id: ko4-05-euntoehada, type: vocab, l2: "은퇴하다", rom: "euntoehada", l1: "to retire", ex: "할아버지는 오래전에 은퇴하셨어요.", ex_rom: "harabeojineun oraejeone euntoehasyeosseoyo.", ex_l1: "My grandfather retired a long time ago."}
+      - {id: ko4-05-yeongeum, type: vocab, l2: "연금", rom: "yeongeum", l1: "pension", ex: "은퇴한 후에 연금을 받아요.", ex_rom: "euntoehan hue yeongeumeul badayo.", ex_l1: "After you retire, you get a pension."}
+      - {id: ko4-05-nohu, type: vocab, l2: "노후", rom: "nohu", l1: "old age / one's later years (after retiring)", ex: "노후를 위해 저축하고 있어요.", ex_rom: "nohureul wihae jeochukago isseoyo.", ex_l1: "I'm saving for my old age."}
+      - {id: ko4-05-jeokda, type: vocab, l2: "적다", rom: "jeokda", l1: "to be few / to be little (in number or amount)", ex: "이 일은 월급이 적어요.", ex_rom: "i ireun wolgeubi jeogeoyo.", ex_l1: "This job pays very little.", note: "작다 is small in size. 적다 is also 'to write down', a different word."}
+      - {id: ko4-05-sedae, type: vocab, l2: "세대", rom: "sedae", l1: "generation", ex: "젊은 세대와 노인 세대는 생각이 많이 달라요.", ex_rom: "jeolmeun sedaewa noin sedaeneun saenggagi mani dallayo.", ex_l1: "The young and the old generations think very differently."}
+      - {id: ko4-05-jeongbu, type: vocab, l2: "정부", rom: "jeongbu", l1: "the government", ex: "정부는 저출산 문제를 해결하려고 노력하고 있어요.", ex_rom: "jeongbuneun jeochulsan munjereul haegyeolharyeogo noryeokago isseoyo.", ex_l1: "The government is trying to solve the birth-rate problem."}
+      - {id: ko4-05-dolboda, type: vocab, l2: "돌보다", rom: "dolboda", l1: "to take care of / to mind (a child, a sick person)", ex: "언니가 아플 때 제가 돌봐 줬어요.", ex_rom: "eonniga apeul ttae jega dolbwa jwosseoyo.", ex_l1: "I looked after my sister when she was ill."}
+      - {id: ko4-05-wonhada, type: vocab, l2: "원하다", rom: "wonhada", l1: "to want (formal) / to desire", ex: "아이를 원하지 않는 부부도 많아요.", ex_rom: "aireul wonhaji anneun bubudo manayo.", ex_l1: "There are also many couples who don't want children."}
+      - {id: ko4-05-eojjeolsu, type: phrase, l2: "어쩔 수 없죠.", rom: "eojjeol su eopjyo", l1: "It can't be helped.", alt: ["어쩔 수 없어요.", "eojjeol su eopseoyo", "할 수 없죠.", "hal su eopjyo"]}
+      - {id: ko4-05-naigadeul, type: phrase, l2: "나이가 들면 다 그래요.", rom: "naiga deulmyeon da geuraeyo", l1: "That's what happens to everyone as they get older.", alt: ["나이 들면 다 그래요.", "nai deulmyeon da geuraeyo"]}
+      - {id: ko4-05-dageureon, type: phrase, l2: "다 그런 법이에요.", rom: "da geureon beobieyo", l1: "That's just how things are.", alt: ["다 그런 거예요.", "da geureon geoyeyo"]}
+      - {id: ko4-05-aireulkiuneun, type: phrase, l2: "아이를 키우는 게 쉽지 않아요.", rom: "aireul kiuneun ge swipji anayo", l1: "Bringing up children isn't easy.", alt: ["아이 키우는 게 쉽지 않아요.", "ai kiuneun ge swipji anayo", "육아가 쉽지 않아요.", "yugaga swipji anayo"]}
+      - {id: ko4-05-c1, type: cloze, text: "막차를 놓쳐서 택시를 탈 ___ 없었어요.", answer: "수밖에", alt: ["subakke"], l1: "I missed the last train, so I had no choice but to take a taxi.", note: "-(으)ㄹ 수밖에 없다 = to have no choice but to."}
+      - {id: ko4-05-c2, type: cloze, text: "누구나 처음에는 실수하기 ___.", answer: "마련이에요", alt: ["maryeonieyo", "마련입니다", "maryeonimnida", "마련이죠", "maryeonijyo", "마련이다", "maryeonida", "십상이에요", "sipsangieyo"], l1: "Everyone makes mistakes at first; it's only natural.", note: "-기 마련이다: it is bound to happen."}
+      - {id: ko4-05-c3, type: cloze, text: "열심히 노력하면 좋은 결과가 있는 ___.", answer: "법이에요", alt: ["beobieyo", "법입니다", "beobimnida", "법이죠", "beobijyo", "법이다", "beobida", "거예요", "geoyeyo"], l1: "If you really make an effort, good results follow: that's how it is.", note: "-는 법이다: a truth about life. -는 거예요 can say it too, as in 다 그런 거예요."}
+      - {id: ko4-05-c4, type: cloze, text: "저출산으로 인해 학생 수가 계속 ___ 있다.", answer: "줄어들고", alt: ["jureodeulgo", "줄고", "julgo"], l1: "Because of the low birth rate, the number of pupils keeps falling.", note: "줄어들다 + 고 있다."}
+      - {id: ko4-05-c5, type: cloze, text: "아버지는 작년에 ___ 지금은 시골에서 사세요.", answer: "은퇴하시고", alt: ["euntoehasigo", "은퇴하셔서", "euntoehasyeoseo", "은퇴하고", "euntoehago", "은퇴해서", "euntoehaeseo"], l1: "My father retired last year and now lives in the country.", note: "은퇴하다 + 시 (honorific) + 고. The 시 of the last verb (사세요) is enough, so 은퇴하고 is also right."}
+      - {id: ko4-05-c6, type: cloze, text: "아이 교육비가 많이 들어서 ___이 커요.", answer: "부담", alt: ["budam"], l1: "Children's education costs a lot, so it's a heavy burden.", note: "부담이 크다 = to be a heavy burden."}
+      - {id: ko4-05-c7, type: cloze, text: "부부가 둘 다 일해서 할머니가 아이를 ___ 주세요.", answer: "돌봐", alt: ["dolbwa", "돌보아", "dolboa", "봐", "bwa"], l1: "Both parents work, so the grandmother looks after the child.", note: "돌보다 + 아 주다; 주세요 here is 주시다 + 어요. In speech 아이를 봐 주다 is also to look after a child."}
+      - id: ko4-05-d1
+        type: dialogue
+        title: "Why so few babies?"
+        scene: "A Korean friend shows you a newspaper article about the birth rate."
+        you: B
+        lines:
+          - {who: A, l2: "이 기사 봤어요? 한국은 세계에서 출생률이 제일 낮대요.", rom: "i gisa bwasseoyo? hangugeun segyeeseo chulsaengnyuri jeil natdaeyo.", l1: "Have you seen this article? Korea has the lowest birth rate in the world, it says."}
+          - {who: B, l2: "저도 봤어요. 아이를 키우는 게 쉽지 않잖아요.", rom: "jeodo bwasseoyo. aireul kiuneun ge swipji anchanayo.", l1: "I saw it too. Bringing up children isn't easy, after all.", alt: ["봤어요. 아이를 키우는 게 쉽지 않잖아요.", "bwasseoyo. aireul kiuneun ge swipji anchanayo.", "저도 봤어요. 아이 키우는 게 쉽지 않잖아요.", "jeodo bwasseoyo. ai kiuneun ge swipji anchanayo."]}
+          - {who: A, l2: "맞아요. 집값도 비싸고 교육비도 많이 들고요.", rom: "majayo. jipgapdo bissago gyoyukbido mani deulgoyo.", l1: "True. Housing is expensive, and education costs a lot too."}
+          - {who: B, l2: "그래서 아이를 늦게 낳거나 안 낳는 부부가 많아요.", rom: "geuraeseo aireul neutge nakeona an nanneun bubuga manayo.", l1: "So a lot of couples have children late, or not at all.", alt: ["그래서 아이를 늦게 낳거나 안 낳는 부부가 많대요.", "geuraeseo aireul neutge nakeona an nanneun bubuga mantaeyo."]}
+          - {who: A, l2: "노인 인구는 계속 늘고 있어서 걱정이에요.", rom: "noin inguneun gyesok neulgo isseoseo geokjeongieyo.", l1: "And the elderly population keeps growing; it's worrying."}
+          - {who: B, l2: "고령화 사회가 되면 젊은 세대의 부담이 커질 수밖에 없어요.", rom: "goryeonghwa sahoega doemyeon jeolmeun sedaeui budami keojil subakke eopseoyo.", l1: "In an ageing society, the burden on the young is bound to grow.", alt: ["고령화 사회가 되면 젊은 세대의 부담이 커질 거예요.", "goryeonghwa sahoega doemyeon jeolmeun sedaeui budami keojil geoyeyo.", "고령화 사회에서는 젊은 세대의 부담이 커질 수밖에 없어요.", "goryeonghwa sahoeeseoneun jeolmeun sedaeui budami keojil subakke eopseoyo."]}
+          - {who: A, l2: "정부에서도 해결 방법을 찾고 있대요.", rom: "jeongbueseodo haegyeol bangbeobeul chatgo itdaeyo.", l1: "The government is looking for solutions too, apparently."}
+          - {who: B, l2: "좋은 방법이 꼭 나왔으면 좋겠어요.", rom: "joeun bangbeobi kkok nawasseumyeon jokesseoyo.", l1: "I really hope they come up with a good one.", alt: ["좋은 방법이 꼭 나오면 좋겠어요.", "joeun bangbeobi kkok naomyeon jokesseoyo.", "좋은 방법을 꼭 찾았으면 좋겠어요.", "joeun bangbeobeul kkok chajasseumyeon jokesseoyo."]}
+
+  # ───────────────────────────────────────────────────────────────── 6
+  - id: ko4-06
+    title: "The economy and business: -(으)ㄴ/는 반면(에), N에 불과하다 and -(으)ㄴ/는 셈이다"
+    goal: "I can talk about the economy, prices and running a business, set two facts against each other, say that an amount is no more than that, and say what something amounts to."
+    notes: |
+      ## -(으)ㄴ/는 반면(에): whereas, while on the other hand
+      A modifier + **반면(에)** sets two facts side by side; it is more formal than -지만 and stresses the contrast. Verbs take -는 for now and -(으)ㄴ for the past, adjectives -(으)ㄴ: 수출은 증가**한 반면에** 수입은 줄어들었다. 이 일은 월급이 많**은 반면** 쉬는 날이 적어요.
+
+      ## N에 불과하다: no more than, a mere
+      **불과하다** after 에, "does not go beyond", for a number or a thing you call small: 참석한 사람은 열 명**에 불과했어요**. 그건 소문**에 불과해요** (It's only a rumour).
+
+      ## -(으)ㄴ/는 셈이다: it amounts to, practically
+      A modifier + **셈이다**: what something comes to when you work it out: 시험이 내일인데 다 외웠으니까 준비가 거의 끝**난 셈이에요**. 거의 다 팔았으니까 성공**한 셈이에요**. A noun takes **인 셈이다**: 무료**인 셈이에요** (it's as good as free).
+
+      ## The economy
+      경제 is the economy, and **경기** the state of business (경기가 좋다 / 나쁘다); it is spelled like 경기, a match (B1). 장사 is trade, running a shop, and 잘되다 is to go well. A percentage is said with 퍼센트: 삼 퍼센트. 자동차 is a car (차 for short).
+
+      Sound: in some compounds an n is added before a second part that begins with 이, 야, 여, 요 or 유, and after ㄹ that n is said l: 휘발유 (petrol) is *hwiballyu*, 식용유 (cooking oil) *sigyongnyu*. Which compounds do this cannot be read off the spelling.
+    items:
+      - {id: ko4-06-yu, type: glyph, l2: "유", rom: "yu", l1: "as in 휘발유 (petrol): an n is added before 유, and after ㄹ it is said l, hwi-bal-lyu; in 식용유 (cooking oil) it is si-gyong-nyu"}
+      - {id: ko4-06-gyeongje, type: vocab, l2: "경제", rom: "gyeongje", l1: "the economy", ex: "요즘 경제가 어려워서 모두 걱정이에요.", ex_rom: "yojeum gyeongjega eoryeowoseo modu geokjeongieyo.", ex_l1: "The economy is struggling at the moment, and everyone is worried.", note: "경제적 = economic, economical."}
+      - {id: ko4-06-suchul, type: vocab, l2: "수출", rom: "suchul", l1: "export(s)", ex: "올해는 수출이 많이 늘었어요.", ex_rom: "olhaeneun suchuri mani neureosseoyo.", ex_l1: "Exports have risen a lot this year.", note: "수출하다 = to export."}
+      - {id: ko4-06-suip, type: vocab, l2: "수입", rom: "suip", l1: "import(s) (also, a different word: income)", ex: "한국은 석유를 대부분 수입해요.", ex_rom: "hangugeun seogyureul daebubun suipaeyo.", ex_l1: "Korea imports most of its oil.", note: "석유 = (crude) oil. 수입하다 = to import."}
+      - {id: ko4-06-daegieop, type: vocab, l2: "대기업", rom: "daegieop", l1: "large corporation / conglomerate", ex: "많은 대학생들이 대기업에 취직하고 싶어 해요.", ex_rom: "maneun daehaksaengdeuri daegieobe chwijikago sipeo haeyo.", ex_l1: "Many students want to get a job at a big corporation.", note: "중소기업 = a small or medium-sized firm."}
+      - {id: ko4-06-maechul, type: vocab, l2: "매출", rom: "maechul", l1: "sales / turnover (the money taken)", ex: "올해 매출이 작년보다 두 배 늘었어요.", ex_rom: "olhae maechuri jangnyeonboda du bae neureosseoyo.", ex_l1: "Sales have doubled on last year.", note: "두 배 = twice as much."}
+      - {id: ko4-06-iik, type: vocab, l2: "이익", rom: "iik", l1: "profit / gain", ex: "이 가게는 이익이 별로 없어요.", ex_rom: "i gageneun iigi byeollo eopseoyo.", ex_l1: "This shop doesn't make much profit.", note: "이익을 내다 = to make a profit."}
+      - {id: ko4-06-sonhae, type: vocab, l2: "손해", rom: "sonhae", l1: "(financial) loss", ex: "주식 때문에 손해를 많이 봤어요.", ex_rom: "jusik ttaemune sonhaereul mani bwasseoyo.", ex_l1: "I lost a lot of money on shares.", note: "손해를 보다 = to make a loss."}
+      - {id: ko4-06-tujahada, type: vocab, l2: "투자하다", rom: "tujahada", l1: "to invest", ex: "그 회사는 새 공장에 많은 돈을 투자했어요.", ex_rom: "geu hoesaneun sae gongjange maneun doneul tujahaesseoyo.", ex_l1: "The company has invested a lot of money in a new factory.", note: "투자 = investment."}
+      - {id: ko4-06-jusik, type: vocab, l2: "주식", rom: "jusik", l1: "shares / stocks", ex: "요즘 주식을 하는 젊은 사람이 많아요.", ex_rom: "yojeum jusigeul haneun jeolmeun sarami manayo.", ex_l1: "A lot of young people trade shares these days.", note: "주식을 하다 = to trade shares."}
+      - {id: ko4-06-peosenteu, type: vocab, l2: "퍼센트", rom: "peosenteu", l1: "per cent", ex: "물가가 삼 퍼센트 올랐어요.", ex_rom: "mulgaga sam peosenteu ollasseoyo.", ex_l1: "Prices have gone up three per cent."}
+      - {id: ko4-06-sobi, type: vocab, l2: "소비", rom: "sobi", l1: "consumption / consumer spending", ex: "경기가 나빠서 소비가 줄어들었어요.", ex_rom: "gyeonggiga nappaseo sobiga jureodeureosseoyo.", ex_l1: "Business is bad, so spending has fallen.", note: "소비자 = a consumer."}
+      - {id: ko4-06-saengsanhada, type: vocab, l2: "생산하다", rom: "saengsanhada", l1: "to produce / to manufacture", ex: "이 공장은 하루에 자동차를 천 대 생산해요.", ex_rom: "i gongjangeun harue jadongchareul cheon dae saengsanhaeyo.", ex_l1: "This factory makes a thousand cars a day.", note: "생산 = production."}
+      - {id: ko4-06-seongjanghada, type: vocab, l2: "성장하다", rom: "seongjanghada", l1: "to grow (an economy, a company, a child: to get bigger)", ex: "이 회사는 십 년 동안 크게 성장했어요.", ex_rom: "i hoesaneun sip nyeon dongan keuge seongjanghaesseoyo.", ex_l1: "This company grew a great deal over ten years.", note: "성장 = growth."}
+      - {id: ko4-06-sireop, type: vocab, l2: "실업", rom: "sireop", l1: "unemployment", ex: "요즘 청년 실업이 심각해요.", ex_rom: "yojeum cheongnyeon sireobi simgakaeyo.", ex_l1: "Youth unemployment is a serious problem at the moment.", note: "청년 = young adults. 실업자 = an unemployed person."}
+      - {id: ko4-06-changeopada, type: vocab, l2: "창업하다", rom: "changeopada", l1: "to start (up) a business", ex: "회사를 그만두고 카페를 창업했어요.", ex_rom: "hoesareul geumandugo kapereul changeopaesseoyo.", ex_l1: "I left my company and started a café."}
+      - {id: ko4-06-ija, type: vocab, l2: "이자", rom: "ija", l1: "interest (on money)", ex: "이 통장은 이자가 높은 편이에요.", ex_rom: "i tongjangeun ijaga nopeun pyeonieyo.", ex_l1: "This account pays fairly high interest."}
+      - {id: ko4-06-hwanyul, type: vocab, l2: "환율", rom: "hwanyul", l1: "exchange rate", ex: "오늘 환율이 얼마예요?", ex_rom: "oneul hwanyuri eolmayeyo?", ex_l1: "What's the exchange rate today?"}
+      - {id: ko4-06-hwiballyu, type: vocab, l2: "휘발유", rom: "hwiballyu", l1: "petrol", alt: ["기름", "gireum"], ex: "휘발유 값이 또 올랐어요.", ex_rom: "hwiballyu gapsi tto ollasseoyo.", ex_l1: "Petrol has gone up again."}
+      - {id: ko4-06-namda, type: vocab, l2: "남다", rom: "namda", l1: "to remain / to be left (over)", ex: "월세를 내면 돈이 별로 안 남아요.", ex_rom: "wolsereul naemyeon doni byeollo an namayo.", ex_l1: "Once I've paid the rent, there's hardly any money left."}
+      - {id: ko4-06-daebubun, type: vocab, l2: "대부분", rom: "daebubun", l1: "most (of) / the majority", ex: "제 친구들은 대부분 결혼했어요.", ex_rom: "je chingudeureun daebubun gyeolhonhaesseoyo.", ex_l1: "Most of my friends are married."}
+      - {id: ko4-06-gyeonggiga, type: phrase, l2: "경기가 안 좋아요.", rom: "gyeonggiga an joayo", l1: "Business is slow. / The economy isn't doing well.", alt: ["요즘 경기가 안 좋아요.", "yojeum gyeonggiga an joayo", "경기가 나빠요.", "gyeonggiga nappayo"]}
+      - {id: ko4-06-somune, type: phrase, l2: "그건 소문에 불과해요.", rom: "geugeon somune bulgwahaeyo", l1: "That's no more than a rumour.", alt: ["그건 그냥 소문이에요.", "geugeon geunyang somunieyo", "그건 소문일 뿐이에요.", "geugeon somunil ppunieyo"]}
+      - {id: ko4-06-geouidahan, type: phrase, l2: "거의 다 한 셈이에요.", rom: "geoui da han semieyo", l1: "I've as good as finished.", alt: ["거의 다 했어요.", "geoui da haesseoyo", "다 한 셈이에요.", "da han semieyo"]}
+      - {id: ko4-06-doneulbeoneun, type: phrase, l2: "돈을 버는 게 쉽지 않아요.", rom: "doneul beoneun ge swipji anayo", l1: "Making money isn't easy.", alt: ["돈 버는 게 쉽지 않아요.", "don beoneun ge swipji anayo"]}
+      - {id: ko4-06-c1, type: cloze, text: "서울은 집값이 오른 ___ 다른 도시는 집값이 떨어졌다.", answer: "반면에", alt: ["banmyeone", "반면", "banmyeon", "데 비해", "de bihae", "데 비해서", "de bihaeseo", "한편", "hanpyeon", "가운데", "gaunde"], l1: "House prices rose in Seoul, whereas in other cities they fell.", note: "-(으)ㄴ 반면에 = whereas."}
+      - {id: ko4-06-c2, type: cloze, text: "그 회사의 이익은 매출의 일 퍼센트에 ___.", answer: "불과해요", alt: ["bulgwahaeyo", "불과합니다", "bulgwahamnida", "불과하다", "bulgwahada"], l1: "That company's profit is a mere one per cent of its sales.", note: "N에 불과하다 = to be no more than N."}
+      - {id: ko4-06-c3, type: cloze, text: "일주일에 육 일 출근하니까 거의 매일 일하는 ___.", answer: "셈이에요", alt: ["semieyo", "셈입니다", "semimnida", "셈이죠", "semijyo", "거예요", "geoyeyo"], l1: "I go in six days a week, so I practically work every day.", note: "-는 셈이다: that is what it amounts to."}
+      - {id: ko4-06-c4, type: cloze, text: "한국은 자동차를 외국에 많이 ___.", answer: "수출해요", alt: ["suchulhaeyo", "수출합니다", "suchulhamnida"], l1: "Korea exports a lot of cars.", note: "수출하다 = to export."}
+      - {id: ko4-06-c5, type: cloze, text: "번 돈을 모두 주식에 ___ 손해를 봤어요.", answer: "투자해서", alt: ["tujahaeseo", "투자했다가", "tujahaetdaga"], l1: "I put all the money I'd earned into shares and made a loss.", note: "투자하다 + 아서 (and then, and so)."}
+      - {id: ko4-06-c6, type: cloze, text: "___이 올라서 외국 여행이 부담스러워요.", answer: "환율", alt: ["hwanyul"], l1: "The exchange rate has gone up, so travelling abroad has become a strain.", note: "환율 = the exchange rate."}
+      - {id: ko4-06-c7, type: cloze, text: "직원들은 ___ 회사 근처에 살아요.", answer: "대부분", alt: ["daebubun"], l1: "Most of the staff live near the office.", note: "대부분 = most of them."}
+      - id: ko4-06-d1
+        type: dialogue
+        title: "A year in business"
+        scene: "A friend asks how your café, which you opened last year, is doing."
+        you: B
+        lines:
+          - {who: A, l2: "카페를 창업한 지 얼마나 됐어요?", rom: "kapereul changeopan ji eolmana dwaesseoyo?", l1: "How long is it since you opened the café?"}
+          - {who: B, l2: "벌써 일 년이 다 돼 가요.", rom: "beolsseo il nyeoni da dwae gayo.", l1: "It's almost a year already.", alt: ["일 년이 다 돼 가요.", "il nyeoni da dwae gayo.", "벌써 일 년쯤 됐어요.", "beolsseo il nyeonjjeum dwaesseoyo."]}
+          - {who: A, l2: "장사는 잘돼요? 요즘 경기가 안 좋잖아요.", rom: "jangsaneun jaldwaeyo? yojeum gyeonggiga an jochanayo.", l1: "Is business going well? The economy isn't great at the moment."}
+          - {who: B, l2: "손님은 많은 반면에 이익은 별로 없어요.", rom: "sonnimeun maneun banmyeone iigeun byeollo eopseoyo.", l1: "There are lots of customers, but on the other hand not much profit.", alt: ["손님은 많은 반면 이익은 별로 없어요.", "sonnimeun maneun banmyeon iigeun byeollo eopseoyo.", "손님은 많은데 이익은 별로 없어요.", "sonnimeun maneunde iigeun byeollo eopseoyo.", "손님은 많지만 이익은 별로 없어요.", "sonnimeun manchiman iigeun byeollo eopseoyo."]}
+          - {who: A, l2: "왜요? 커피값을 올리는 게 어때요?", rom: "waeyo? keopigapseul ollineun ge eottaeyo?", l1: "Why? How about putting up the price of coffee?"}
+          - {who: B, l2: "재료 값이 많이 올라서 남는 게 거의 없는 셈이에요.", rom: "jaeryo gapsi mani ollaseo namneun ge geoui eomneun semieyo.", l1: "Ingredients have gone up so much that there's practically nothing left over.", alt: ["재료 값이 많이 올라서 남는 게 거의 없어요.", "jaeryo gapsi mani ollaseo namneun ge geoui eopseoyo.", "재료 값이 올라서 남는 게 거의 없는 셈이에요.", "jaeryo gapsi ollaseo namneun ge geoui eomneun semieyo."]}
+          - {who: A, l2: "그래도 손님이 그렇게 많으면 성공한 거예요.", rom: "geuraedo sonnimi geureoke maneumyeon seonggonghan geoyeyo.", l1: "Still, if you've got that many customers, you've made it."}
+          - {who: B, l2: "고마워요. 내년에는 꼭 이익을 낼 거예요.", rom: "gomawoyo. naenyeoneneun kkok iigeul nael geoyeyo.", l1: "Thanks. Next year I'm definitely going to make a profit.", alt: ["고마워요. 내년에는 꼭 이익을 내고 싶어요.", "gomawoyo. naenyeoneneun kkok iigeul naego sipeoyo.", "고마워요. 내년에는 꼭 돈을 벌 거예요.", "gomawoyo. naenyeoneneun kkok doneul beol geoyeyo."]}
+
+  # ───────────────────────────────────────────────────────────────── 7
+  - id: ko4-07
+    title: "Mind and wellbeing: -고 말다, -고 나니(까) and -아/어 봤자"
+    goal: "I can talk about stress, feelings and looking after my mind, say what I ended up doing, what I found once something was over, and that something is no use."
+    notes: |
+      ## -고 말다: to end up (in spite of oneself)
+      Stem + **고 말았어요**: something happened in the end that you did not want, or had tried to avoid: 참으려고 했는데 울**고 말았어요**. 조심했는데 또 지각하**고 말았어요**. Like -아/어 버리다 (B1) it carries regret, but it stresses that it happened despite you. With -겠다 it is a resolve: 이번에는 꼭 이기**고 말겠어요**.
+
+      ## -고 나니(까): now that it's done
+      Stem + **고 나니(까)**: once something was over, you noticed how things were: 실컷 울**고 나니까** 마음이 편해졌어요. 청소를 다 하**고 나니** 저녁이었어요. -고 나서 (A2) is only "after"; -고 나니까 adds what you then found or felt.
+
+      ## -아/어 봤자: it's no use …-ing
+      The 해요 form without 요 + **봤자**, then something that will not help: 지금 달려 **봤자** 버스를 못 탈 거예요. **-아/어 봐야** is used in the same way, and 아무리 (B1) often comes first: 아무리 걱정해 봤자 소용없어요.
+
+      ## Mind words
+      정신 is the mind or spirit (정신 건강, mental health), 상담 counselling, and 우울증 depression as an illness (우울하다, B1, is to feel down). **속** is the inside, and also one's feelings: 속이 시원하다, to feel relieved. 무리하다 is to overdo things; 웃음 is laughter; 엄마 is Mum, as 아빠 is Dad.
+
+      Sound: 정신력 (strength of mind) is *jeongsinnyeok*. In some words where a syllable such as 력 is added to a word that stands by itself, ㄴ + ㄹ is said nn, not ll as in 연락: 판단력 (judgement) is *pandannyeok*. The spelling does not show which words do this.
+    items:
+      - {id: ko4-07-ryeok, type: glyph, l2: "력", rom: "ryeok", l1: "as in 정신력 (strength of mind): here ㄴ + ㄹ is said nn, jeong-sin-nyeok, not ll as in 연락; which words do this has to be learned word by word"}
+      - {id: ko4-07-jeongsin, type: vocab, l2: "정신", rom: "jeongsin", l1: "mind / spirit (the mental side)", ex: "정신 건강도 몸 건강만큼 중요해요.", ex_rom: "jeongsin geongangdo mom geongangmankeum jungyohaeyo.", ex_l1: "Mental health matters as much as physical health.", note: "정신이 없다 = to be frantically busy, or in a daze."}
+      - {id: ko4-07-sangdam, type: vocab, l2: "상담", rom: "sangdam", l1: "counselling / consultation", ex: "학교에서 상담 선생님을 만났어요.", ex_rom: "hakgyoeseo sangdam seonsaengnimeul mannasseoyo.", ex_l1: "I saw the school counsellor.", note: "상담을 받다 = to get counselling, advice."}
+      - {id: ko4-07-uuljeung, type: vocab, l2: "우울증", rom: "uuljeung", l1: "depression (the illness)", ex: "우울증은 치료를 받으면 좋아질 수 있어요.", ex_rom: "uuljeungeun chiryoreul badeumyeon joajil su isseoyo.", ex_l1: "Depression can get better with treatment."}
+      - {id: ko4-07-buranhada, type: vocab, l2: "불안하다", rom: "buranhada", l1: "to feel anxious / uneasy (about what may happen)", ex: "결과가 나오기 전에는 항상 불안해요.", ex_rom: "gyeolgwaga naogi jeoneneun hangsang buranhaeyo.", ex_l1: "I always feel anxious before the results come out."}
+      - {id: ko4-07-chamda, type: vocab, l2: "참다", rom: "chamda", l1: "to hold back / to put up with (pain, tears, anger)", ex: "아파도 조금만 참으세요.", ex_rom: "apado jogeumman chameuseyo.", ex_l1: "It may hurt, but bear with it a little."}
+      - {id: ko4-07-soyongeopda, type: vocab, l2: "소용없다", rom: "soyongeopda", l1: "to be no use / to be pointless", ex: "아무리 말해도 소용없어요.", ex_rom: "amuri malhaedo soyongeopseoyo.", ex_l1: "However much you say, it's no use."}
+      - {id: ko4-07-wirohada, type: vocab, l2: "위로하다", rom: "wirohada", l1: "to comfort / to console", ex: "친구가 힘들 때 위로해 줬어요.", ex_rom: "chinguga himdeul ttae wirohae jwosseoyo.", ex_l1: "I comforted my friend when they were going through a hard time."}
+      - {id: ko4-07-hyusik, type: vocab, l2: "휴식", rom: "hyusik", l1: "rest (the noun) / a break to recover", ex: "몸과 마음에 휴식이 필요해요.", ex_rom: "momgwa maeume hyusigi piryohaeyo.", ex_l1: "Your body and mind need a rest."}
+      - {id: ko4-07-myeongsang, type: vocab, l2: "명상", rom: "myeongsang", l1: "meditation", ex: "아침마다 십 분씩 명상을 해요.", ex_rom: "achimmada sip bunssik myeongsangeul haeyo.", ex_l1: "I meditate for ten minutes every morning."}
+      - {id: ko4-07-gamjeong, type: vocab, l2: "감정", rom: "gamjeong", l1: "emotion / feelings", ex: "자기 감정을 솔직하게 말하는 게 좋아요.", ex_rom: "jagi gamjeongeul soljikage malhaneun ge joayo.", ex_l1: "It's good to say honestly what you feel.", note: "자기 = oneself, one's own."}
+      - {id: ko4-07-geukbokada, type: vocab, l2: "극복하다", rom: "geukbokada", l1: "to overcome / to get through", ex: "힘든 일도 같이 극복할 수 있어요.", ex_rom: "himdeun ildo gachi geukbokal su isseoyo.", ex_l1: "We can get through hard times together."}
+      - {id: ko4-07-geungjeongjeok, type: vocab, l2: "긍정적", rom: "geungjeongjeok", l1: "positive (in attitude)", ex: "긍정적으로 생각하려고 노력해요.", ex_rom: "geungjeongjeogeuro saenggakaryeogo noryeokaeyo.", ex_l1: "I try to think positively.", note: "부정적 = negative."}
+      - {id: ko4-07-jajongam, type: vocab, l2: "자존감", rom: "jajongam", l1: "self-esteem", ex: "칭찬을 받으면 자존감이 높아져요.", ex_rom: "chingchaneul badeumyeon jajongami nopajyeoyo.", ex_l1: "Praise raises your self-esteem."}
+      - {id: ko4-07-hwareulnaeda, type: vocab, l2: "화를 내다", rom: "hwareul naeda", l1: "to lose one's temper / to show anger (at someone)", ex: "작은 일에 화를 내지 마세요.", ex_rom: "jageun ire hwareul naeji maseyo.", ex_l1: "Don't lose your temper over little things.", note: "화가 나다 (A2) is to feel angry; 화를 내다 is to show it."}
+      - {id: ko4-07-jansori, type: vocab, l2: "잔소리", rom: "jansori", l1: "nagging", ex: "엄마는 잔소리가 너무 많아요.", ex_rom: "eommaneun jansoriga neomu manayo.", ex_l1: "Mum nags far too much."}
+      - {id: ko4-07-nunmul, type: vocab, l2: "눈물", rom: "nunmul", l1: "tears", ex: "영화를 보다가 눈물이 났어요.", ex_rom: "yeonghwareul bodaga nunmuri nasseoyo.", ex_l1: "I cried while I was watching the film.", note: "눈물이 나다 = tears come."}
+      - {id: ko4-07-silkeot, type: vocab, l2: "실컷", rom: "silkeot", l1: "to one's heart's content / as much as one likes", ex: "주말에 실컷 잤어요.", ex_rom: "jumare silkeot jasseoyo.", ex_l1: "I slept as much as I liked at the weekend."}
+      - {id: ko4-07-daieoteu, type: vocab, l2: "다이어트", rom: "daieoteu", l1: "a diet (eating less to slim)", ex: "다이어트를 해서 살을 오 킬로 뺐어요.", ex_rom: "daieoteureul haeseo sareul o killo ppaesseoyo.", ex_l1: "I went on a diet and lost five kilos."}
+      - {id: ko4-07-chiryo, type: vocab, l2: "치료", rom: "chiryo", l1: "(medical) treatment", ex: "병원에서 치료를 받고 있어요.", ex_rom: "byeongwoneseo chiryoreul batgo isseoyo.", ex_l1: "I'm having treatment at the hospital.", note: "치료하다 = to treat."}
+      - {id: ko4-07-yonggi, type: vocab, l2: "용기", rom: "yonggi", l1: "courage", ex: "용기가 없어서 말을 못 했어요.", ex_rom: "yonggiga eopseoseo mareul mot haesseoyo.", ex_l1: "I didn't have the courage to say it.", note: "용기를 내다 = to pluck up courage."}
+      - {id: ko4-07-sogisiwon, type: phrase, l2: "속이 시원해요.", rom: "sogi siwonhaeyo", l1: "That's a weight off my mind. (now it's said or over)", alt: ["속이 다 시원해요.", "sogi da siwonhaeyo", "속이 시원하네요.", "sogi siwonhaneyo"]}
+      - {id: ko4-07-geokjeonghaebwatja, type: phrase, l2: "걱정해 봤자 소용없어요.", rom: "geokjeonghae bwatja soyongeopseoyo", l1: "There's no point worrying.", alt: ["걱정해도 소용없어요.", "geokjeonghaedo soyongeopseoyo", "걱정해 봐야 소용없어요.", "geokjeonghae bwaya soyongeopseoyo"]}
+      - {id: ko4-07-murihaji, type: phrase, l2: "너무 무리하지 마세요.", rom: "neomu murihaji maseyo", l1: "Don't overdo it.", alt: ["무리하지 마세요.", "murihaji maseyo"]}
+      - {id: ko4-07-maeumipyeonhae, type: phrase, l2: "마음이 많이 편해졌어요.", rom: "maeumi mani pyeonhaejyeosseoyo", l1: "I feel much more at ease now.", alt: ["마음이 훨씬 편해졌어요.", "maeumi hwolssin pyeonhaejyeosseoyo"]}
+      - {id: ko4-07-c1, type: cloze, text: "다이어트 중인데 어젯밤에 라면을 먹고 ___.", answer: "말았어요", alt: ["marasseoyo", "말았습니다", "marasseumnida"], l1: "I'm on a diet, but last night I ended up eating instant noodles.", note: "-고 말다: it happened despite you."}
+      - {id: ko4-07-c2, type: cloze, text: "숙제를 다 ___ 벌써 밤 열두 시였어요.", answer: "하고 나니까", alt: ["hago nanikka", "하고 나니", "hago nani", "하고 보니까", "hago bonikka", "하고 보니", "hago boni", "했더니", "haetdeoni", "하니까", "hanikka"], l1: "By the time I'd finished my homework, it was already midnight.", note: "-고 나니까: what you found once it was done. -고 보니까 and 했더니 (B1) say the same."}
+      - {id: ko4-07-c3, type: cloze, text: "지금 ___ 아무도 없을 거예요. 내일 가세요.", answer: "가 봤자", alt: ["ga bwatja", "가 봐야", "ga bwaya", "가도", "gado"], l1: "There's no point going now: there won't be anyone there. Go tomorrow.", note: "-아/어 봤자: it's no use."}
+      - {id: ko4-07-c4, type: cloze, text: "너무 웃겨서 웃음을 ___ 수가 없었어요.", answer: "참을", alt: ["chameul"], l1: "It was so funny that I couldn't stop myself laughing.", note: "참다 = to hold back. -(으)ㄹ 수가 없다 = simply cannot."}
+      - {id: ko4-07-c5, type: cloze, text: "엄마는 제가 늦게 들어오면 항상 ___를 해요.", answer: "잔소리", alt: ["jansori"], l1: "Mum always nags me when I come home late.", note: "잔소리를 하다 = to nag."}
+      - {id: ko4-07-c6, type: cloze, text: "벌써 끝난 일은 후회해도 ___.", answer: "소용없어요", alt: ["soyongeopseoyo", "소용없습니다", "soyongeopseumnida"], l1: "It's no use regretting something that's already over.", note: "소용없다 = to be no use."}
+      - {id: ko4-07-c7, type: cloze, text: "___를 내서 좋아하는 사람에게 고백했어요.", answer: "용기", alt: ["yonggi"], l1: "I plucked up my courage and told the person I liked how I felt.", note: "용기를 내다 = to pluck up courage."}
+      - id: ko4-07-d1
+        type: dialogue
+        title: "A weight off my mind"
+        scene: "A friend notices that you look tired and asks what is wrong."
+        you: B
+        lines:
+          - {who: A, l2: "요즘 얼굴이 안 좋아 보여요. 무슨 일 있어요?", rom: "yojeum eolguri an joa boyeoyo. museun il isseoyo?", l1: "You don't look well these days. Is something the matter?"}
+          - {who: B, l2: "회사 일 때문에 스트레스를 많이 받아서 잠을 잘 못 자요.", rom: "hoesa il ttaemune seuteureseureul mani badaseo jameul jal mot jayo.", l1: "Work is stressing me out so much that I can't sleep properly.", alt: ["회사 일 때문에 스트레스를 받아서 잠을 잘 못 자요.", "hoesa il ttaemune seuteureseureul badaseo jameul jal mot jayo.", "일 때문에 스트레스를 많이 받아서 잠을 잘 못 자요.", "il ttaemune seuteureseureul mani badaseo jameul jal mot jayo."]}
+          - {who: A, l2: "혼자 참지 말고 상담을 한번 받아 보세요.", rom: "honja chamji malgo sangdameul hanbeon bada boseyo.", l1: "Don't keep it to yourself: try some counselling."}
+          - {who: B, l2: "상담을 받아 봤자 소용없을 것 같아요.", rom: "sangdameul bada bwatja soyongeopseul geot gatayo.", l1: "I don't think counselling would do any good.", alt: ["받아 봤자 소용없을 것 같아요.", "bada bwatja soyongeopseul geot gatayo.", "상담을 받아 봐야 소용없을 것 같아요.", "sangdameul bada bwaya soyongeopseul geot gatayo."]}
+          - {who: A, l2: "저도 그렇게 생각했는데, 받고 나니까 마음이 많이 편해졌어요.", rom: "jeodo geureoke saenggakaenneunde, batgo nanikka maeumi mani pyeonhaejyeosseoyo.", l1: "I thought the same, but once I'd had some, I felt much more at ease."}
+          - {who: B, l2: "정말요? 그럼 저도 용기를 내 볼게요.", rom: "jeongmaryo? geureom jeodo yonggireul nae bolgeyo.", l1: "Really? Then I'll pluck up the courage and give it a try.", alt: ["정말요? 저도 용기를 내 볼게요.", "jeongmaryo? jeodo yonggireul nae bolgeyo.", "그래요? 그럼 저도 용기를 내 볼게요.", "geuraeyo? geureom jeodo yonggireul nae bolgeyo."]}
+          - {who: A, l2: "잘 생각했어요. 그리고 너무 무리하지 마세요.", rom: "jal saenggakaesseoyo. geurigo neomu murihaji maseyo.", l1: "Good decision. And don't overdo things."}
+          - {who: B, l2: "고마워요. 얘기하고 나니까 속이 시원해요.", rom: "gomawoyo. yaegihago nanikka sogi siwonhaeyo.", l1: "Thanks. Now that I've talked about it, it's a weight off my mind.", alt: ["고마워요. 말하고 나니까 속이 시원해요.", "gomawoyo. malhago nanikka sogi siwonhaeyo.", "고마워요. 얘기하고 나니 속이 시원해요.", "gomawoyo. yaegihago nani sogi siwonhaeyo."]}
+
+  # ───────────────────────────────────────────────────────────────── 8
+  - id: ko4-08
+    title: "Korean social life: -(으)ㄹ 리가 없다, -(으)ㄹ걸요 and -기는요"
+    goal: "I can talk about 눈치, 정, 체면 and the staff dinner, say that something cannot be so, make a guess that corrects someone, and brush off a compliment."
+    notes: |
+      ## -(으)ㄹ 리가 없다: it can't be that
+      The -(으)ㄹ modifier + **리가 없다**: you are sure that something is not so: 민수 씨가 지각**할 리가 없어요**. For the past, -았/었을 리가 없다: 벌써 끝났**을 리가 없어요**. **그럴 리가요!** is "No way!"
+
+      ## -(으)ㄹ걸요: I bet, I think you'll find
+      Stem + **(으)ㄹ걸요**, with the voice rising at the end: a guess, often one that gently corrects what the other person thinks: 그 식당은 지금 사람이 많**을걸요**. 민수 씨는 벌써 퇴근했**을걸요**. It belongs to friendly speech. (-(으)ㄹ 걸 그랬다, from B1, said with the voice falling, is regret.)
+
+      ## -기는요: not at all
+      Stem + **기는요** (in speech often **-긴요**) turns aside a compliment, thanks or an apology: 정말 예쁘시네요. — 예쁘**기는요**. 고마워요. — 고맙**기는요**, 당연히 도와야죠. 아직 멀었어요 is "I've a long way to go".
+
+      ## Four words for Korean social life
+      - **눈치**: sensing what others think or want without being told. 눈치가 빠르다, to be quick on the uptake; 눈치를 보다, to watch how others will react.
+      - **정**: the warm attachment that grows between people, or to a place, over time. 정이 들다, to grow attached.
+      - **체면**: face, one's standing in the eyes of others.
+      - **회식**: a meal out with colleagues, often paid for by the company. The second round, **이차**, is often at a 노래방.
+
+      With an older person or a senior, you take a drink with both hands and turn your head away to drink it.
+    items:
+      - {id: ko4-08-nunchi, type: vocab, l2: "눈치", rom: "nunchi", l1: "tact / a sense for what others think (reading the room)", ex: "회사에서 상사 눈치를 보느라고 퇴근을 못 했어요.", ex_rom: "hoesaeseo sangsa nunchireul boneurago toegeuneul mot haesseoyo.", ex_l1: "I couldn't leave work because I was worried what my boss would think."}
+      - {id: ko4-08-jeong, type: vocab, l2: "정", rom: "jeong", l1: "affection / emotional bond (that grows over time)", ex: "한국 사람들은 정이 많아요.", ex_rom: "hanguk saramdeureun jeongi manayo.", ex_l1: "Koreans are very warm-hearted."}
+      - {id: ko4-08-chemyeon, type: vocab, l2: "체면", rom: "chemyeon", l1: "face (as in 'lose face') / dignity (one's standing in others' eyes)", ex: "체면 때문에 모른다고 말하지 못했어요.", ex_rom: "chemyeon ttaemune moreundago malhaji motaesseoyo.", ex_l1: "I couldn't admit I didn't know, for fear of losing face."}
+      - {id: ko4-08-hoesik, type: vocab, l2: "회식", rom: "hoesik", l1: "staff dinner / a meal out with colleagues", ex: "회식 때 부장님이 노래를 부르셨어요.", ex_rom: "hoesik ttae bujangnimi noraereul bureusyeosseoyo.", ex_l1: "The department head sang at the staff dinner."}
+      - {id: ko4-08-yeui, type: vocab, l2: "예의", rom: "yeui", l1: "manners / courtesy", ex: "어른 앞에서는 예의를 지켜야 해요.", ex_rom: "eoreun apeseoneun yeuireul jikyeoya haeyo.", ex_l1: "You have to mind your manners in front of your elders.", note: "예의가 바르다 = to be well-mannered."}
+      - {id: ko4-08-sillye, type: vocab, l2: "실례", rom: "sillye", l1: "discourtesy / something rude (to do)", ex: "밤늦게 전화하는 건 실례예요.", ex_rom: "bamneutge jeonhwahaneun geon sillyeyeyo.", ex_l1: "It's rude to phone late at night.", note: "실례합니다 = Excuse me."}
+      - {id: ko4-08-suljan, type: vocab, l2: "술잔", rom: "suljan", l1: "glass (for an alcoholic drink)", ex: "어른이 술을 따라 주시면 두 손으로 술잔을 받으세요.", ex_rom: "eoreuni sureul ttara jusimyeon du soneuro suljaneul badeuseyo.", ex_l1: "When an elder pours you a drink, hold out your glass with both hands."}
+      - {id: ko4-08-ttareuda, type: vocab, l2: "따르다", rom: "ttareuda", l1: "to pour (a drink)", ex: "물 좀 따라 주세요.", ex_rom: "mul jom ttara juseyo.", ex_l1: "Could you pour me some water?", note: "Spelled like 따르다, to follow, as in 에 따르면. 따르 + 아요 → 따라요."}
+      - {id: ko4-08-gogaereuldollida, type: vocab, l2: "고개를 돌리다", rom: "gogaereul dollida", l1: "to turn one's head away", ex: "어른 앞에서 술을 마실 때는 고개를 돌려요.", ex_rom: "eoreun apeseo sureul masil ttaeneun gogaereul dollyeoyo.", ex_l1: "When you drink in front of an elder, you turn your head away.", note: "고개 = the head (as it turns or nods)."}
+      - {id: ko4-08-dangyeonhada, type: vocab, l2: "당연하다", rom: "dangyeonhada", l1: "to be natural / to go without saying", ex: "친구를 돕는 건 당연해요.", ex_rom: "chingureul domneun geon dangyeonhaeyo.", ex_l1: "Of course you help your friends.", note: "당연히 = of course, naturally."}
+      - {id: ko4-08-eosaekada, type: vocab, l2: "어색하다", rom: "eosaekada", l1: "to be awkward (ill at ease with someone)", ex: "처음 만난 사람하고 둘이 있으면 어색해요.", ex_rom: "cheoeum mannan saramhago duri isseumyeon eosaekaeyo.", ex_l1: "It's awkward to be alone with someone you've only just met."}
+      - {id: ko4-08-baeryeohada, type: vocab, l2: "배려하다", rom: "baeryeohada", l1: "to be considerate (of others)", ex: "다른 사람을 배려하는 마음이 중요해요.", ex_rom: "dareun sarameul baeryeohaneun maeumi jungyohaeyo.", ex_l1: "Being considerate of others matters."}
+      - {id: ko4-08-gyeomsonhada, type: vocab, l2: "겸손하다", rom: "gyeomsonhada", l1: "to be modest / humble", ex: "그분은 실력이 좋지만 항상 겸손해요.", ex_rom: "geubuneun sillyeogi jochiman hangsang gyeomsonhaeyo.", ex_l1: "That person is very able, but always modest."}
+      - {id: ko4-08-jonjunghada, type: vocab, l2: "존중하다", rom: "jonjunghada", l1: "to respect (someone's views, wishes, rights)", ex: "서로의 의견을 존중해야 해요.", ex_rom: "seoroui uigyeoneul jonjunghaeya haeyo.", ex_l1: "We should respect each other's opinions."}
+      - {id: ko4-08-eokjiro, type: vocab, l2: "억지로", rom: "eokjiro", l1: "against one's will / by force", ex: "배가 부르면 억지로 먹지 마세요.", ex_rom: "baega bureumyeon eokjiro meokji maseyo.", ex_l1: "If you're full, don't force yourself to eat."}
+      - {id: ko4-08-icha, type: vocab, l2: "이차", rom: "icha", l1: "second round (of a night out)", ex: "회식이 끝나고 이차로 노래방에 갔어요.", ex_rom: "hoesigi kkeunnago icharo noraebange gasseoyo.", ex_l1: "After the staff dinner we went on to karaoke."}
+      - {id: ko4-08-ohae, type: vocab, l2: "오해", rom: "ohae", l1: "misunderstanding", ex: "제 말을 오해하지 마세요.", ex_rom: "je mareul ohaehaji maseyo.", ex_l1: "Don't take what I said the wrong way.", note: "오해하다 = to misunderstand."}
+      - {id: ko4-08-bunmyeonghi, type: vocab, l2: "분명히", rom: "bunmyeonghi", l1: "clearly / for sure (I'm certain of the fact)", ex: "분명히 여기에 뒀는데 없어요.", ex_rom: "bunmyeonghi yeogie dwonneunde eopseoyo.", ex_l1: "I'm sure I put it here, but it's not there."}
+      - {id: ko4-08-seolma, type: vocab, l2: "설마", rom: "seolma", l1: "surely not / you don't mean", ex: "설마 벌써 다 먹었어요?", ex_rom: "seolma beolsseo da meogeosseoyo?", ex_l1: "Surely you haven't eaten it all already?"}
+      - {id: ko4-08-hoksi, type: vocab, l2: "혹시", rom: "hoksi", l1: "by any chance / if by chance", ex: "혹시 이 근처에 약국이 있어요?", ex_rom: "hoksi i geuncheoe yakgugi isseoyo?", ex_l1: "Is there a pharmacy near here, by any chance?"}
+      - {id: ko4-08-geureolliga, type: phrase, l2: "그럴 리가 없어요.", rom: "geureol riga eopseoyo", l1: "That can't be (true).", alt: ["그럴 리가요.", "geureol rigayo", "그럴 리가 없죠.", "geureol riga eopjyo"]}
+      - {id: ko4-08-jalhagineunyo, type: phrase, l2: "잘하기는요.", rom: "jalhagineunyo", l1: "Oh, I'm not that good. (to a compliment)", alt: ["잘하긴요.", "jalhaginyo"]}
+      - {id: ko4-08-geonbae, type: phrase, l2: "건배!", rom: "geonbae", l1: "Cheers! (a toast)", alt: ["짠!", "jjan", "위하여!", "wihayeo"]}
+      - {id: ko4-08-hanjanttara, type: phrase, l2: "제가 한 잔 따라 드릴게요.", rom: "jega han jan ttara deurilgeyo", l1: "Let me pour you a drink.", alt: ["한 잔 따라 드릴게요.", "han jan ttara deurilgeyo", "제가 한 잔 따라 드리겠습니다.", "jega han jan ttara deurigesseumnida"]}
+      - {id: ko4-08-c1, type: cloze, text: "솔직한 사람이니까 거짓말을 했을 ___.", answer: "리가 없어요", alt: ["riga eopseoyo", "리가 없습니다", "riga eopseumnida", "리 없어요", "ri eopseoyo"], l1: "They're an honest person, so there's no way they lied.", note: "-았/었을 리가 없다: it can't be that it happened."}
+      - {id: ko4-08-c2, type: cloze, text: "지금 가도 은행은 벌써 문을 ___.", answer: "닫았을걸요", alt: ["dadasseulgeoryo", "닫았을 거예요", "dadasseul geoyeyo"], l1: "Even if you go now, I think you'll find the bank has already closed.", note: "-았/었을걸요: a guess about what has happened."}
+      - {id: ko4-08-c3, type: cloze, text: "한국어를 정말 잘하시네요. — 잘하___. 아직 멀었어요.", answer: "기는요", alt: ["gineunyo", "긴요", "ginyo", "다니요", "daniyo"], l1: "You speak Korean really well. — Oh, not at all. I've still got a long way to go.", note: "-기는요 turns aside a compliment."}
+      - {id: ko4-08-c4, type: cloze, text: "민수 씨는 ___가 빨라서 말하지 않아도 다 알아요.", answer: "눈치", alt: ["nunchi"], l1: "Minsu is quick on the uptake: he understands everything without being told.", note: "눈치가 빠르다 = to be quick to sense things."}
+      - {id: ko4-08-c5, type: cloze, text: "이 동네에서 십 년을 살다 보니 ___이 많이 들었어요.", answer: "정", alt: ["jeong"], l1: "After ten years in this neighbourhood, I've grown very attached to it.", note: "정이 들다 = to grow attached."}
+      - {id: ko4-08-c6, type: cloze, text: "오늘 저녁에 팀 ___이 있어서 늦게 들어갈 거예요.", answer: "회식", alt: ["hoesik"], l1: "We've got a team dinner this evening, so I'll be home late.", note: "회식 = a staff dinner."}
+      - {id: ko4-08-c7, type: cloze, text: "회식에서 ___ 술을 마시게 하면 안 돼요.", answer: "억지로", alt: ["eokjiro"], l1: "At a staff dinner you mustn't make people drink against their will.", note: "억지로 = by force, against one's will."}
+      - id: ko4-08-d1
+        type: dialogue
+        title: "My first staff dinner"
+        scene: "You have just started at a Korean company. A colleague who has been there longer talks to you before the team dinner."
+        you: B
+        lines:
+          - {who: A, l2: "오늘 회식 처음이죠? 너무 긴장하지 마세요.", rom: "oneul hoesik cheoeumijyo? neomu ginjanghaji maseyo.", l1: "It's your first staff dinner today, isn't it? Don't be too nervous."}
+          - {who: B, l2: "네, 그런데 실수할까 봐 걱정이에요.", rom: "ne, geureonde silsuhalkka bwa geokjeongieyo.", l1: "Yes, but I'm worried I'll make a mistake.", alt: ["네, 실수할까 봐 걱정이에요.", "ne, silsuhalkka bwa geokjeongieyo.", "네, 그런데 실수할까 봐 좀 걱정이에요.", "ne, geureonde silsuhalkka bwa jom geokjeongieyo."]}
+          - {who: A, l2: "부장님이 술을 따라 주시면 두 손으로 받고 고개를 돌려서 마셔요.", rom: "bujangnimi sureul ttara jusimyeon du soneuro batgo gogaereul dollyeoseo masyeoyo.", l1: "When the department head pours you a drink, take it with both hands and turn your head away to drink."}
+          - {who: B, l2: "저는 술을 잘 못 마시는데 어떻게 해요?", rom: "jeoneun sureul jal mot masineunde eotteoke haeyo?", l1: "But I'm not much of a drinker. What do I do?", alt: ["술을 잘 못 마시는데 어떻게 해요?", "sureul jal mot masineunde eotteoke haeyo?", "저는 술을 못 마시는데 어떻게 해요?", "jeoneun sureul mot masineunde eotteoke haeyo?"]}
+          - {who: A, l2: "억지로 마실 필요는 없어요. 요즘은 모두 이해해요.", rom: "eokjiro masil piryoneun eopseoyo. yojeumeun modu ihaehaeyo.", l1: "There's no need to force yourself. Everyone understands these days."}
+          - {who: B, l2: "다행이네요. 그런데 이차도 꼭 가야 돼요?", rom: "dahaengineyo. geureonde ichado kkok gaya dwaeyo?", l1: "That's a relief. But do I have to go on to the second round as well?", alt: ["다행이에요. 그런데 이차도 꼭 가야 돼요?", "dahaengieyo. geureonde ichado kkok gaya dwaeyo?", "다행이네요. 이차도 꼭 가야 돼요?", "dahaengineyo. ichado kkok gaya dwaeyo?"]}
+          - {who: A, l2: "꼭 그렇지는 않지만 부장님이 노래방에 가자고 하실걸요.", rom: "kkok geureochineun anchiman bujangnimi noraebange gajago hasilgeoryo.", l1: "Not necessarily, but I bet the department head will suggest karaoke."}
+          - {who: B, l2: "그래요? 그럼 노래 연습을 좀 해 둬야겠네요.", rom: "geuraeyo? geureom norae yeonseubeul jom hae dwoyagenneyo.", l1: "Really? Then I'd better practise a song.", alt: ["그럼 노래 연습을 좀 해 둬야겠네요.", "geureom norae yeonseubeul jom hae dwoyagenneyo.", "그래요? 그럼 노래 연습을 해 둬야겠네요.", "geuraeyo? geureom norae yeonseubeul hae dwoyagenneyo."]}
+
+  # ───────────────────────────────────────────────────────────────── 9
+  - id: ko4-09
+    title: "Media, news and advertising: -(으)며, -(으)나, -(으)ㄴ 바 있다 and headlines"
+    goal: "I can follow news reports and adverts, read headlines, and join sentences in the written style of the news."
+    notes: |
+      ## The written style of the news
+      News reports and formal writing join clauses with endings that speech seldom uses:
+
+      | speech | writing | |
+      |---|---|---|
+      | -고 | **-(으)며** | and; also "while" |
+      | -지만 | **-(으)나** | but |
+
+      이 식당은 음식이 맛있**으며** 분위기도 좋다. 이 방은 작**으나** 깨끗하다. After a vowel: 크며, 크나.
+
+      ## -(으)ㄴ 바 있다: has (already) done
+      The finished modifier + **바 있다**: something that has happened before, mentioned as background, in the news and in formal speech: 두 배우는 이 감독의 영화에 출연**한 바 있다**. 바 is a formal word for "what, the thing".
+
+      ## Headlines
+      Headlines leave out endings and particles:
+      - a past event ends in the verb's 아/어 form: 지난달 수출 크게 늘어 (= 늘었다);
+      - a coming one ends in a noun + **예정**, "planned": 대통령, 다음 주 미국 방문 예정;
+      - many end in a noun alone: 내일부터 장마 시작.
+
+      ## Media words
+      언론 is the press, 방송 broadcasting, 시청자 a viewer and 독자 a reader. 프로그램 is a programme, 채널 a channel, 노트북 a laptop, and 조회 수 the number of views (수 as in 학생 수). 진짜 is "real", the opposite of 가짜. 모든 is "all, every": 모든 사람.
+    items:
+      - {id: ko4-09-eollon, type: vocab, l2: "언론", rom: "eollon", l1: "the press / the (news) media", ex: "언론은 사실을 정확하게 전해야 해요.", ex_rom: "eolloneun sasireul jeonghwakage jeonhaeya haeyo.", ex_l1: "The press must report the facts accurately."}
+      - {id: ko4-09-bangsong, type: vocab, l2: "방송", rom: "bangsong", l1: "broadcast / broadcasting", ex: "그 드라마는 매주 금요일 밤에 방송해요.", ex_rom: "geu deuramaneun maeju geumyoil bame bangsonghaeyo.", ex_l1: "That drama is on every Friday night.", note: "방송국 = a broadcasting station."}
+      - {id: ko4-09-gwanggo, type: vocab, l2: "광고", rom: "gwanggo", l1: "advertisement / advert", ex: "이 광고는 정말 재미있어요.", ex_rom: "i gwanggoneun jeongmal jaemiisseoyo.", ex_l1: "This advert is really funny."}
+      - {id: ko4-09-gija, type: vocab, l2: "기자", rom: "gija", l1: "journalist / reporter", ex: "언니는 신문사 기자예요.", ex_rom: "eonnineun sinmunsa gijayeyo.", ex_l1: "My sister is a journalist at a newspaper.", note: "신문사 = a newspaper company."}
+      - {id: ko4-09-bodohada, type: vocab, l2: "보도하다", rom: "bodohada", l1: "to report (in the news)", ex: "기자들이 사고 소식을 빠르게 보도했어요.", ex_rom: "gijadeuri sago sosigeul ppareuge bodohaesseoyo.", ex_l1: "Journalists were quick to report the accident.", note: "보도 = a news report."}
+      - {id: ko4-09-sicheongja, type: vocab, l2: "시청자", rom: "sicheongja", l1: "viewer (of television)", ex: "이 프로그램은 시청자가 많아요.", ex_rom: "i peurogeuraemeun sicheongjaga manayo.", ex_l1: "This programme has a lot of viewers."}
+      - {id: ko4-09-gudokada, type: vocab, l2: "구독하다", rom: "gudokada", l1: "to subscribe (to a channel, a paper)", ex: "이 채널을 구독하면 새 영상을 바로 볼 수 있어요.", ex_rom: "i chaeneoreul gudokamyeon sae yeongsangeul baro bol su isseoyo.", ex_l1: "If you subscribe to this channel, you can watch new videos straight away."}
+      - {id: ko4-09-jeonghwakada, type: vocab, l2: "정확하다", rom: "jeonghwakada", l1: "to be accurate / exact", ex: "정확한 시간을 알려 주세요.", ex_rom: "jeonghwakan siganeul allyeo juseyo.", ex_l1: "Please tell me the exact time."}
+      - {id: ko4-09-sasil, type: vocab, l2: "사실", rom: "sasil", l1: "fact / truth (as an adverb: in fact)", ex: "그 기사는 사실이 아니에요.", ex_rom: "geu gisaneun sasiri anieyo.", ex_l1: "That article isn't true.", note: "사실은 = in fact, to tell the truth."}
+      - {id: ko4-09-gajja, type: vocab, l2: "가짜", rom: "gajja", l1: "fake / counterfeit", ex: "인터넷에는 가짜 뉴스가 많아요.", ex_rom: "inteoneseneun gajja nyuseuga manayo.", ex_l1: "There's a lot of fake news online.", note: "진짜 = real, genuine."}
+      - {id: ko4-09-sang, type: vocab, l2: "상", rom: "sang", l1: "prize / award", ex: "영화 기생충은 아카데미상을 받았어요.", ex_rom: "yeonghwa gisaengchungeun akademisangeul badasseoyo.", ex_l1: "The film Parasite won Academy Awards.", note: "상을 받다 = to win a prize."}
+      - {id: ko4-09-hwaje, type: vocab, l2: "화제", rom: "hwaje", l1: "topic of conversation / talk of the town", ex: "그 광고가 요즘 인터넷에서 화제예요.", ex_rom: "geu gwanggoga yojeum inteoneseseo hwajeyeyo.", ex_l1: "That advert is all over the internet at the moment."}
+      - {id: ko4-09-churyeonhada, type: vocab, l2: "출연하다", rom: "churyeonhada", l1: "to appear in / to star in (a programme, a film, an advert)", ex: "제 친구가 텔레비전에 출연했어요.", ex_rom: "je chinguga tellebijeone churyeonhaesseoyo.", ex_l1: "My friend was on television."}
+      - {id: ko4-09-yeonyein, type: vocab, l2: "연예인", rom: "yeonyein", l1: "celebrity / entertainer", ex: "그 연예인은 광고를 많이 찍어요.", ex_rom: "geu yeonyeineun gwanggoreul mani jjigeoyo.", ex_l1: "That celebrity makes a lot of adverts."}
+      - {id: ko4-09-hongbohada, type: vocab, l2: "홍보하다", rom: "hongbohada", l1: "to promote / to publicise", ex: "새 제품을 인터넷으로 홍보하고 있어요.", ex_rom: "sae jepumeul inteoneseuro hongbohago isseoyo.", ex_l1: "We're promoting the new product online."}
+      - {id: ko4-09-sobija, type: vocab, l2: "소비자", rom: "sobija", l1: "consumer", ex: "광고는 소비자의 마음을 움직여야 해요.", ex_rom: "gwanggoneun sobijaui maeumeul umjigyeoya haeyo.", ex_l1: "An advert has to win the consumer over."}
+      - {id: ko4-09-dokja, type: vocab, l2: "독자", rom: "dokja", l1: "reader (of a paper, a book)", ex: "이 신문은 독자가 많이 줄어들었어요.", ex_rom: "i sinmuneun dokjaga mani jureodeureosseoyo.", ex_l1: "This newspaper has lost a lot of readers."}
+      - {id: ko4-09-sokbo, type: vocab, l2: "속보", rom: "sokbo", l1: "breaking news", ex: "방금 지진 속보가 나왔어요.", ex_rom: "banggeum jijin sokboga nawasseoyo.", ex_l1: "Breaking news of an earthquake has just come in."}
+      - {id: ko4-09-neomda, type: vocab, l2: "넘다", rom: "neomda", l1: "to exceed / to pass (a number, a line)", ex: "기온이 삼십 도를 넘었어요.", ex_rom: "gioni samsip doreul neomeosseoyo.", ex_l1: "The temperature went over thirty degrees."}
+      - {id: ko4-09-balpyohada, type: vocab, l2: "발표하다", rom: "balpyohada", l1: "to announce (officially) / to make public", ex: "회사가 새 제품을 발표했어요.", ex_rom: "hoesaga sae jepumeul balpyohaesseoyo.", ex_l1: "The company announced a new product."}
+      - {id: ko4-09-bangeumdeureoon, type: phrase, l2: "방금 들어온 소식입니다.", rom: "banggeum deureoon sosigimnida", l1: "This just in. (on the news)", alt: ["방금 들어온 소식이에요.", "banggeum deureoon sosigieyo"]}
+      - {id: ko4-09-gwanggohue, type: phrase, l2: "광고 후에 계속됩니다.", rom: "gwanggo hue gyesokdoemnida", l1: "Back after the break. (on TV)", alt: ["광고 후에 계속돼요.", "gwanggo hue gyesokdwaeyo"]}
+      - {id: ko4-09-gudokgwa, type: phrase, l2: "구독과 좋아요 부탁드립니다.", rom: "gudokgwa joayo butakdeurimnida", l1: "Please like and subscribe.", alt: ["구독과 좋아요 부탁드려요.", "gudokgwa joayo butakdeuryeoyo", "구독, 좋아요 부탁드립니다.", "gudok, joayo butakdeurimnida"]}
+      - {id: ko4-09-gajjanyuseu, type: phrase, l2: "그건 가짜 뉴스예요.", rom: "geugeon gajja nyuseuyeyo", l1: "That's fake news.", alt: ["그거 가짜 뉴스예요.", "geugeo gajja nyuseuyeyo", "그건 가짜 뉴스입니다.", "geugeon gajja nyuseuimnida"]}
+      - {id: ko4-09-c1, type: cloze, text: "이 노트북은 ___ 값도 싸다.", answer: "가벼우며", alt: ["gabyeoumyeo", "가볍고", "gabyeopgo"], l1: "This laptop is light, and cheap too.", note: "-(으)며 = and (written). 가볍다: ㅂ → 우, 가벼우며."}
+      - {id: ko4-09-c2, type: cloze, text: "가격은 조금 ___ 품질이 아주 좋다.", answer: "비싸나", alt: ["bissana", "비싸지만", "bissajiman"], l1: "The price is a little high, but the quality is very good.", note: "-(으)나 = but (written)."}
+      - {id: ko4-09-c3, type: cloze, text: "이 배우는 작년에도 같은 상을 받은 ___.", answer: "바 있다", alt: ["ba itda", "바 있습니다", "ba isseumnida", "적이 있다", "jeogi itda"], l1: "This actor also won the same award last year.", note: "-(으)ㄴ 바 있다: it has happened before (formal)."}
+      - {id: ko4-09-c4, type: cloze, text: "서울 아파트 값 또 ___", answer: "올라", alt: ["olla", "올랐다", "ollatda"], l1: "Seoul flat prices up again (a headline)", note: "A headline ends a past event in the 아/어 form: 올라 = 올랐다."}
+      - {id: ko4-09-c5, type: cloze, text: "텔레비전을 볼 때 ___가 너무 많이 나와서 짜증이 나요.", answer: "광고", alt: ["gwanggo"], l1: "So many adverts come on when I'm watching TV that it drives me mad.", note: "광고 = an advert."}
+      - {id: ko4-09-c6, type: cloze, text: "모든 신문이 그 사건을 크게 ___.", answer: "보도했다", alt: ["bodohaetda", "보도했어요", "bodohaesseoyo", "보도했습니다", "bodohaesseumnida"], l1: "Every newspaper gave the incident big coverage.", note: "보도하다 = to report (in the news)."}
+      - {id: ko4-09-c7, type: cloze, text: "이 영상은 조회 수가 벌써 백만을 ___.", answer: "넘었어요", alt: ["neomeosseoyo", "넘었습니다", "neomeosseumnida", "넘었다", "neomeotda"], l1: "This video has already had over a million views.", note: "넘다 = to go over."}
+      - id: ko4-09-d1
+        type: dialogue
+        title: "Is it true?"
+        scene: "A friend shows you a story on their phone."
+        you: B
+        lines:
+          - {who: A, l2: "이 기사 봤어요? 유명한 연예인이 결혼한대요.", rom: "i gisa bwasseoyo? yumyeonghan yeonyeini gyeolhonhandaeyo.", l1: "Have you seen this article? A famous celebrity is getting married, it says."}
+          - {who: B, l2: "그거 가짜 뉴스예요. 아까 다른 기사에서 봤어요.", rom: "geugeo gajja nyuseuyeyo. akka dareun gisaeseo bwasseoyo.", l1: "That's fake news. I saw it in another article earlier.", alt: ["그건 가짜 뉴스예요. 아까 다른 기사에서 봤어요.", "geugeon gajja nyuseuyeyo. akka dareun gisaeseo bwasseoyo.", "가짜 뉴스예요. 아까 다른 기사에서 봤어요.", "gajja nyuseuyeyo. akka dareun gisaeseo bwasseoyo."]}
+          - {who: A, l2: "정말요? 조회 수가 벌써 십만이 넘었는데요.", rom: "jeongmaryo? johoe suga beolsseo simmani neomeonneundeyo.", l1: "Really? It's already had over a hundred thousand views."}
+          - {who: B, l2: "요즘은 사실을 확인하지 않고 쓰는 기사가 많아요.", rom: "yojeumeun sasireul hwaginhaji anko sseuneun gisaga manayo.", l1: "A lot of articles these days are written without checking the facts.", alt: ["요즘은 사실을 확인하지 않는 기사가 많아요.", "yojeumeun sasireul hwaginhaji anneun gisaga manayo.", "요즘은 확인하지 않고 쓰는 기사가 많아요.", "yojeumeun hwaginhaji anko sseuneun gisaga manayo."]}
+          - {who: A, l2: "맞아요. 조회 수를 올리려고 제목만 재미있게 쓰잖아요.", rom: "majayo. johoe sureul olliryeogo jemongman jaemiitge sseujanayo.", l1: "That's right. They just make the headline exciting to get more views."}
+          - {who: B, l2: "그래서 저는 중요한 뉴스는 방송에서도 확인해요.", rom: "geuraeseo jeoneun jungyohan nyuseuneun bangsongeseodo hwaginhaeyo.", l1: "That's why I check important news on the broadcast news as well.", alt: ["그래서 중요한 뉴스는 방송에서도 확인해요.", "geuraeseo jungyohan nyuseuneun bangsongeseodo hwaginhaeyo.", "그래서 저는 중요한 뉴스는 텔레비전에서도 확인해요.", "geuraeseo jeoneun jungyohan nyuseuneun tellebijeoneseodo hwaginhaeyo."]}
+          - {who: A, l2: "좋은 습관이네요. 저도 그렇게 해야겠어요.", rom: "joeun seupgwanineyo. jeodo geureoke haeyagesseoyo.", l1: "That's a good habit. I'd better do the same."}
+          - {who: B, l2: "그리고 확인하지 않은 기사는 다른 사람한테 보내지 마세요.", rom: "geurigo hwaginhaji aneun gisaneun dareun saramhante bonaeji maseyo.", l1: "And don't send articles you haven't checked on to other people.", alt: ["그리고 확인 안 한 기사는 다른 사람한테 보내지 마세요.", "geurigo hwagin an han gisaneun dareun saramhante bonaeji maseyo.", "그리고 확인하지 않은 기사는 친구들한테 보내지 마세요.", "geurigo hwaginhaji aneun gisaneun chingudeulhante bonaeji maseyo."]}
+
+  # ───────────────────────────────────────────────────────────────── 10
+  - id: ko4-10
+    title: "Law and rights: -는 한, -는 이상 and -아/어서는 안 되다"
+    goal: "I can talk about the law, rights and duties, say 'as long as' and 'now that', and say firmly what must not be done."
+    notes: |
+      ## -는 한: as long as
+      Verb + **는 한**, adjective + **(으)ㄴ 한**: while this condition holds, the rest follows: 제가 이 회사에 있**는 한** 그런 일은 없을 거예요. With a negative it is "unless": 비가 많이 오지 않**는 한** 경기는 취소되지 않아요. **가능한 한** is "as … as possible".
+
+      ## -는 이상: now that, since (it is a fact)
+      A modifier + **이상(은)**: since this is so, what follows has to follow: 계약서에 사인**한 이상** 계약을 지켜야 해요. 시작**한 이상** 끝까지 해야죠. A noun takes **인 이상**: 학생**인 이상** 공부를 해야 한다. -지 않는 이상, like -지 않는 한, is "unless".
+
+      ## -아/어서는 안 되다: must on no account
+      The -아/어서 form + **는 안 되다**: a firm rule, stronger than -(으)면 안 되다 (B1): 남의 개인 정보를 함부로 사용**해서는 안 됩니다**. Laws write **-아/어서는 아니 된다**.
+
+      ## The law
+      법 is the law (the 법 of -는 법이다 in unit 5), 법원 a court, 판사 a judge, 변호사 a lawyer, 재판 a trial. 불법 is "against the law". 계약서 is a written contract, 돌려주다 to give back, and 면허 a (driving) licence. In Korea men have a duty to do military service in the 군대, the armed forces.
+    items:
+      - {id: ko4-10-beop, type: vocab, l2: "법", rom: "beop", l1: "law (a law, the law)", ex: "법을 지키는 것은 모든 사람의 의무예요.", ex_rom: "beobeul jikineun geoseun modeun saramui uimuyeyo.", ex_l1: "Obeying the law is everyone's duty."}
+      - {id: ko4-10-beobwon, type: vocab, l2: "법원", rom: "beobwon", l1: "court (of law)", ex: "내일 법원에 가야 해요.", ex_rom: "naeil beobwone gaya haeyo.", ex_l1: "I have to go to court tomorrow."}
+      - {id: ko4-10-pansa, type: vocab, l2: "판사", rom: "pansa", l1: "judge (in a court)", ex: "판사는 그 사람에게 벌금을 내라고 했어요.", ex_rom: "pansaneun geu saramege beolgeumeul naerago haesseoyo.", ex_l1: "The judge ordered them to pay a fine."}
+      - {id: ko4-10-byeonhosa, type: vocab, l2: "변호사", rom: "byeonhosa", l1: "lawyer (solicitor or barrister)", ex: "문제가 생기면 변호사와 상담하세요.", ex_rom: "munjega saenggimyeon byeonhosawa sangdamhaseyo.", ex_l1: "If a problem comes up, talk to a lawyer."}
+      - {id: ko4-10-jaepan, type: vocab, l2: "재판", rom: "jaepan", l1: "trial (in court)", ex: "그 사건의 재판이 다음 달에 열려요.", ex_rom: "geu sageonui jaepani daeum dare yeollyeoyo.", ex_l1: "The trial in that case opens next month."}
+      - {id: ko4-10-cheobeol, type: vocab, l2: "처벌", rom: "cheobeol", l1: "punishment (by law)", ex: "법을 위반하면 처벌을 받아요.", ex_rom: "beobeul wibanhamyeon cheobeoreul badayo.", ex_l1: "If you break the law, you are punished.", note: "처벌하다 = to punish."}
+      - {id: ko4-10-gwolli, type: vocab, l2: "권리", rom: "gwolli", l1: "right (an entitlement)", ex: "소비자도 자기 권리를 알아야 해요.", ex_rom: "sobijado jagi gwollireul araya haeyo.", ex_l1: "Consumers, too, should know their rights."}
+      - {id: ko4-10-uimu, type: vocab, l2: "의무", rom: "uimu", l1: "duty / obligation", ex: "한국 남자들은 군대에 갈 의무가 있어요.", ex_rom: "hanguk namjadeureun gundaee gal uimuga isseoyo.", ex_l1: "Korean men have a duty to do military service."}
+      - {id: ko4-10-wibanhada, type: vocab, l2: "위반하다", rom: "wibanhada", l1: "to break / to violate (a law, a rule)", ex: "신호를 위반하면 벌금을 내야 해요.", ex_rom: "sinhoreul wibanhamyeon beolgeumeul naeya haeyo.", ex_l1: "If you go through a red light, you have to pay a fine.", note: "신호 = a (traffic) signal."}
+      - {id: ko4-10-eumjuunjeon, type: vocab, l2: "음주 운전", rom: "eumju unjeon", l1: "drink-driving", ex: "음주 운전은 절대 하면 안 돼요.", ex_rom: "eumju unjeoneun jeoldae hamyeon an dwaeyo.", ex_l1: "You must never drink and drive."}
+      - {id: ko4-10-jeoldae, type: vocab, l2: "절대", rom: "jeoldae", l1: "on no account / under any circumstances (with a ban or a refusal)", ex: "이 비밀은 절대 말하지 마세요.", ex_rom: "i bimireun jeoldae malhaji maseyo.", ex_l1: "Don't tell anyone this secret, whatever you do."}
+      - {id: ko4-10-pyeongdeunghada, type: vocab, l2: "평등하다", rom: "pyeongdeunghada", l1: "to be equal (in rights)", ex: "모든 사람은 법 앞에서 평등해요.", ex_rom: "modeun sarameun beop apeseo pyeongdeunghaeyo.", ex_l1: "Everyone is equal before the law."}
+      - {id: ko4-10-chabyeol, type: vocab, l2: "차별", rom: "chabyeol", l1: "discrimination", ex: "나이 때문에 차별을 받았어요.", ex_rom: "nai ttaemune chabyeoreul badasseoyo.", ex_l1: "I was discriminated against because of my age.", note: "차별하다 = to discriminate (against)."}
+      - {id: ko4-10-gaeinjeongbo, type: vocab, l2: "개인 정보", rom: "gaein jeongbo", l1: "personal data / personal information", ex: "개인 정보를 다른 사람에게 알려 주지 마세요.", ex_rom: "gaein jeongboreul dareun saramege allyeo juji maseyo.", ex_l1: "Don't give your personal details to other people."}
+      - {id: ko4-10-heorak, type: vocab, l2: "허락", rom: "heorak", l1: "permission", ex: "선생님께 허락을 받고 일찍 집에 갔어요.", ex_rom: "seonsaengnimkke heorageul batgo iljjik jibe gasseoyo.", ex_l1: "I got the teacher's permission and went home early.", note: "허락하다 = to allow."}
+      - {id: ko4-10-jeunggeo, type: vocab, l2: "증거", rom: "jeunggeo", l1: "evidence (proof of what happened)", ex: "증거가 있으면 경찰에 보여 주세요.", ex_rom: "jeunggeoga isseumyeon gyeongchare boyeo juseyo.", ex_l1: "If you have any evidence, show it to the police."}
+      - {id: ko4-10-beomjoe, type: vocab, l2: "범죄", rom: "beomjoe", l1: "crime", ex: "이 동네는 범죄가 거의 없어요.", ex_rom: "i dongneneun beomjoega geoui eopseoyo.", ex_l1: "There's hardly any crime in this area."}
+      - {id: ko4-10-pihae, type: vocab, l2: "피해", rom: "pihae", l1: "damage / harm (suffered from a disaster or a crime)", ex: "태풍으로 인해 피해가 컸다.", ex_rom: "taepungeuro inhae pihaega keotda.", ex_l1: "The typhoon caused great damage.", note: "피해자 = a victim."}
+      - {id: ko4-10-nam, type: vocab, l2: "남", rom: "nam", l1: "others / other people (not oneself)", ex: "남의 말을 잘 들어야 해요.", ex_rom: "namui mareul jal deureoya haeyo.", ex_l1: "You should listen carefully to what others say."}
+      - {id: ko4-10-hamburo, type: vocab, l2: "함부로", rom: "hamburo", l1: "carelessly / recklessly (without thinking or asking)", ex: "길에 쓰레기를 함부로 버리지 마세요.", ex_rom: "gire sseuregireul hamburo beoriji maseyo.", ex_l1: "Don't throw rubbish carelessly in the street."}
+      - {id: ko4-10-bulbeop, type: phrase, l2: "그건 불법이에요.", rom: "geugeon bulbeobieyo", l1: "That's against the law.", alt: ["그건 불법입니다.", "geugeon bulbeobimnida", "그거 불법이에요.", "geugeo bulbeobieyo"], note: "불법 = illegality; 합법 = legality."}
+      - {id: ko4-10-byeonhosareul, type: phrase, l2: "변호사를 불러 주세요.", rom: "byeonhosareul bulleo juseyo", l1: "Please call a lawyer for me.", alt: ["변호사를 불러 주시겠어요?", "byeonhosareul bulleo jusigesseoyo"]}
+      - {id: ko4-10-gwollireul, type: phrase, l2: "제 권리를 지키고 싶어요.", rom: "je gwollireul jikigo sipeoyo", l1: "I want to stand up for my rights.", alt: ["제 권리를 지키고 싶습니다.", "je gwollireul jikigo sipseumnida"]}
+      - {id: ko4-10-heorakeopsi, type: phrase, l2: "허락 없이 사진을 찍으면 안 돼요.", rom: "heorak eopsi sajineul jjigeumyeon an dwaeyo", l1: "You can't take photos without permission.", alt: ["허락 없이 사진을 찍어서는 안 돼요.", "heorak eopsi sajineul jjigeoseoneun an dwaeyo", "허락 없이 사진 찍으면 안 돼요.", "heorak eopsi sajin jjigeumyeon an dwaeyo"]}
+      - {id: ko4-10-c1, type: cloze, text: "가능한 ___ 빨리 연락해 주세요.", answer: "한", alt: ["han", "대로", "daero"], l1: "Please get in touch as soon as possible.", note: "가능한 한 = as … as possible; 가능한 대로 is also said."}
+      - {id: ko4-10-c2, type: cloze, text: "일이 이렇게 된 ___ 어쩔 수 없어요.", answer: "이상", alt: ["isang", "이상은", "isangeun", "이상에는", "isangeneun", "마당에", "madange"], l1: "Now that things have turned out like this, it can't be helped.", note: "-(으)ㄴ 이상: since it is so."}
+      - {id: ko4-10-c3, type: cloze, text: "어떤 이유로도 사람을 차별___ 안 됩니다.", answer: "해서는", alt: ["haeseoneun", "해선", "haeseon", "하면", "hamyeon"], l1: "You must not discriminate against anyone, for any reason.", note: "-아/어서는 안 되다: must on no account (in speech often -아/어선). -(으)면 안 되다 (B1) says it less firmly."}
+      - {id: ko4-10-c4, type: cloze, text: "모든 사람은 교육을 받을 ___가 있다.", answer: "권리", alt: ["gwolli"], l1: "Everyone has the right to an education.", note: "권리 = a right."}
+      - {id: ko4-10-c5, type: cloze, text: "___을 하면 면허가 취소될 수 있어요.", answer: "음주 운전", alt: ["eumju unjeon"], l1: "If you drink and drive, you can lose your licence.", note: "음주 운전 = drink-driving."}
+      - {id: ko4-10-c6, type: cloze, text: "부모님의 ___ 없이 혼자 여행을 갈 수 없어요.", answer: "허락", alt: ["heorak", "동의", "dongui"], l1: "I can't go travelling on my own without my parents' permission.", note: "허락 = permission."}
+      - {id: ko4-10-c7, type: cloze, text: "___가 없어서 경찰은 그 사람을 잡지 못했다.", answer: "증거", alt: ["jeunggeo"], l1: "There was no evidence, so the police couldn't arrest them.", note: "증거 = evidence."}
+      - id: ko4-10-d1
+        type: dialogue
+        title: "Getting the deposit back"
+        scene: "You moved out of your flat a month ago, but the landlord has not returned your deposit. You see a lawyer."
+        you: B
+        lines:
+          - {who: A, l2: "어떤 일로 오셨어요?", rom: "eotteon illo osyeosseoyo?", l1: "What brings you here?"}
+          - {who: B, l2: "이사를 나왔는데 집주인이 보증금을 안 줘요.", rom: "isareul nawanneunde jipjuini bojeunggeumeul an jwoyo.", l1: "I've moved out, but the landlord won't give me my deposit.", alt: ["이사를 나왔는데 집주인이 보증금을 안 돌려줘요.", "isareul nawanneunde jipjuini bojeunggeumeul an dollyeojwoyo.", "이사했는데 집주인이 보증금을 안 줘요.", "isahaenneunde jipjuini bojeunggeumeul an jwoyo."]}
+          - {who: A, l2: "계약서는 가지고 오셨어요?", rom: "gyeyakseoneun gajigo osyeosseoyo?", l1: "Did you bring the contract?"}
+          - {who: B, l2: "네, 여기 있어요. 계약 기간은 지난달에 끝났어요.", rom: "ne, yeogi isseoyo. gyeyak giganeun jinandare kkeunnasseoyo.", l1: "Yes, here it is. The contract ended last month.", alt: ["여기 있어요. 계약 기간은 지난달에 끝났어요.", "yeogi isseoyo. gyeyak giganeun jinandare kkeunnasseoyo.", "네, 여기 있습니다. 계약 기간은 지난달에 끝났어요.", "ne, yeogi isseumnida. gyeyak giganeun jinandare kkeunnasseoyo."]}
+          - {who: A, l2: "계약이 끝난 이상 집주인은 보증금을 돌려줘야 합니다.", rom: "gyeyagi kkeunnan isang jipjuineun bojeunggeumeul dollyeojwoya hamnida.", l1: "Now that the contract has ended, the landlord must return the deposit."}
+          - {who: B, l2: "그런데 집주인이 전화도 안 받는데 어떻게 해야 돼요?", rom: "geureonde jipjuini jeonhwado an banneunde eotteoke haeya dwaeyo?", l1: "But the landlord won't even answer the phone. What should I do?", alt: ["집주인이 전화도 안 받는데 어떻게 해야 돼요?", "jipjuini jeonhwado an banneunde eotteoke haeya dwaeyo?", "그런데 집주인이 전화를 안 받는데 어떻게 해야 돼요?", "geureonde jipjuini jeonhwareul an banneunde eotteoke haeya dwaeyo?"]}
+          - {who: A, l2: "문자나 이메일 같은 증거를 모아 두세요. 법원에 신청할 수도 있습니다.", rom: "munjana imeil gateun jeunggeoreul moa duseyo. beobwone sincheonghal sudo isseumnida.", l1: "Keep any evidence, such as texts and emails. You can also apply to the court."}
+          - {who: B, l2: "알겠습니다. 제 권리는 꼭 지키고 싶어요.", rom: "algesseumnida. je gwollineun kkok jikigo sipeoyo.", l1: "I see. I really want to stand up for my rights.", alt: ["알겠습니다. 제 권리를 꼭 지키고 싶어요.", "algesseumnida. je gwollireul kkok jikigo sipeoyo.", "네, 알겠습니다. 제 권리는 꼭 지키고 싶어요.", "ne, algesseumnida. je gwollineun kkok jikigo sipeoyo."]}
+
+  # ───────────────────────────────────────────────────────────────── 11
+  - id: ko4-11
+    title: "Politics and elections: -(으)ㄴ/는 대로, -자 and -기에 / -길래"
+    goal: "I can talk about elections and politics, say 'as' and 'as soon as', follow a report of what happened the moment something else did, and give a reason I saw for myself."
+    notes: |
+      ## -(으)ㄴ/는 대로: as, just as; as soon as
+      - "In the way that": a modifier + **대로**: 들은 **대로** 말했어요 (I told it as I heard it), 약속한 **대로** (as promised). After a noun, 대로 is joined on: 계획**대로**, 순서**대로** (in order), 마음대로 (unit 1).
+      - "As soon as": the present modifier + **는 대로**, before a promise, a request or a plan: 도착하**는 대로** 연락할게요. 결과가 나오**는 대로** 알려 드리겠습니다.
+
+      ## -자: as soon as (written)
+      Stem + **자**: the moment one thing happened, the next followed; mostly in writing and the news: 버스에서 내리**자** 비가 오기 시작했다. It can also give the cause: 날씨가 추워지**자** 감기 환자가 늘었다. Unlike -자마자 (B1), it is never followed by a request or a suggestion. (The 자 of 반말, "let's", is another ending.)
+
+      ## -기에 / -길래: since, seeing that
+      Stem + **길래** (speech) or **기에** (writing): the reason is something you saw or heard, and the second half is what you did about it: 사람들이 줄을 서 있**길래** 저도 섰어요. 날씨가 좋**길래** 산책했어요. The second half is never a request or a suggestion: "it's raining, so take an umbrella" is 비가 오니까 우산을 가져가세요.
+
+      ## Elections
+      Korea elects its president (대통령) for a single five-year term, and the members of the National Assembly (국회) every four years. You may vote from the age of 18. 뽑다 is to pick, to vote for; 투표소 is a polling station; 시민 a citizen.
+    items:
+      - {id: ko4-11-jeongchi, type: vocab, l2: "정치", rom: "jeongchi", l1: "politics", ex: "저는 정치에 별로 관심이 없어요.", ex_rom: "jeoneun jeongchie byeollo gwansimi eopseoyo.", ex_l1: "I'm not very interested in politics.", note: "정치인 = a politician."}
+      - {id: ko4-11-seongeo, type: vocab, l2: "선거", rom: "seongeo", l1: "election", ex: "다음 달에 선거가 있어요.", ex_rom: "daeum dare seongeoga isseoyo.", ex_l1: "There's an election next month."}
+      - {id: ko4-11-tupyohada, type: vocab, l2: "투표하다", rom: "tupyohada", l1: "to vote", ex: "선거 날에 아침 일찍 투표했어요.", ex_rom: "seongeo nare achim iljjik tupyohaesseoyo.", ex_l1: "On election day I voted early in the morning.", note: "투표 = a vote, voting."}
+      - {id: ko4-11-hubo, type: vocab, l2: "후보", rom: "hubo", l1: "candidate", ex: "이번 선거에는 후보가 다섯 명이에요.", ex_rom: "ibeon seongeoeneun huboga daseot myeongieyo.", ex_l1: "There are five candidates in this election."}
+      - {id: ko4-11-daetongnyeong, type: vocab, l2: "대통령", rom: "daetongnyeong", l1: "president (of a country)", ex: "한국 대통령은 오 년 동안 일해요.", ex_rom: "hanguk daetongnyeongeun o nyeon dongan ilhaeyo.", ex_l1: "A Korean president serves for five years."}
+      - {id: ko4-11-gukoeuiwon, type: vocab, l2: "국회의원", rom: "gukoeuiwon", l1: "member of the National Assembly / MP", ex: "국회의원 선거는 사 년마다 있어요.", ex_rom: "gukoeuiwon seongeoneun sa nyeonmada isseoyo.", ex_l1: "National Assembly elections are held every four years.", note: "국회 = the National Assembly."}
+      - {id: ko4-11-jeongdang, type: vocab, l2: "정당", rom: "jeongdang", l1: "political party", ex: "한국에는 큰 정당이 두 개 있어요.", ex_rom: "hangugeneun keun jeongdangi du gae isseoyo.", ex_l1: "Korea has two big political parties."}
+      - {id: ko4-11-gongyak, type: vocab, l2: "공약", rom: "gongyak", l1: "election pledge (what a candidate says they will do)", ex: "후보들의 공약을 비교해 보세요.", ex_rom: "hubodeurui gongyageul bigyohae boseyo.", ex_l1: "Compare the candidates' pledges."}
+      - {id: ko4-11-yeoronjosa, type: vocab, l2: "여론 조사", rom: "yeoron josa", l1: "opinion poll", ex: "여론 조사에서 그 후보가 일 등을 했어요.", ex_rom: "yeoron josaeseo geu huboga il deungeul haesseoyo.", ex_l1: "That candidate came first in the opinion poll.", note: "일 등 = first place."}
+      - {id: ko4-11-jijihada, type: vocab, l2: "지지하다", rom: "jijihada", l1: "to support (a candidate, a party or a policy, politically)", ex: "어느 정당을 지지해요?", ex_rom: "eoneu jeongdangeul jijihaeyo?", ex_l1: "Which party do you support?"}
+      - {id: ko4-11-dangseondoeda, type: vocab, l2: "당선되다", rom: "dangseondoeda", l1: "to be elected", ex: "우리 동네 후보가 당선됐어요.", ex_rom: "uri dongne huboga dangseondwaesseoyo.", ex_l1: "The candidate from our area won."}
+      - {id: ko4-11-minjujuui, type: vocab, l2: "민주주의", rom: "minjujuui", l1: "democracy", ex: "한국은 민주주의 국가예요.", ex_rom: "hangugeun minjujuui gukgayeyo.", ex_l1: "Korea is a democracy.", note: "국가 = a state, a nation."}
+      - {id: ko4-11-jeongchaek, type: vocab, l2: "정책", rom: "jeongchaek", l1: "policy", ex: "정부가 새 교육 정책을 발표했어요.", ex_rom: "jeongbuga sae gyoyuk jeongchaegeul balpyohaesseoyo.", ex_l1: "The government has announced a new education policy."}
+      - {id: ko4-11-gungmin, type: vocab, l2: "국민", rom: "gungmin", l1: "citizens / the nation (the people of a modern state)", ex: "대통령은 국민을 위해 일해야 해요.", ex_rom: "daetongnyeongeun gungmineul wihae ilhaeya haeyo.", ex_l1: "The president must work for the people."}
+      - {id: ko4-11-gaepyo, type: vocab, l2: "개표", rom: "gaepyo", l1: "counting of the votes", ex: "개표 결과는 밤늦게 나와요.", ex_rom: "gaepyo gyeolgwaneun bamneutge nawayo.", ex_l1: "The results of the count come out late at night."}
+      - {id: ko4-11-tupyoyul, type: vocab, l2: "투표율", rom: "tupyoyul", l1: "turnout (at an election)", ex: "이번 선거는 투표율이 높았어요.", ex_rom: "ibeon seongeoneun tupyoyuri nopasseoyo.", ex_l1: "Turnout was high at this election."}
+      - {id: ko4-11-yeonseol, type: vocab, l2: "연설", rom: "yeonseol", l1: "speech (to an audience)", ex: "대통령의 연설을 텔레비전으로 봤어요.", ex_rom: "daetongnyeongui yeonseoreul tellebijeoneuro bwasseoyo.", ex_l1: "I watched the president's speech on television.", note: "연설하다 = to make a speech."}
+      - {id: ko4-11-baksureulchida, type: vocab, l2: "박수를 치다", rom: "baksureul chida", l1: "to clap / to applaud", ex: "노래가 끝나고 모두 박수를 쳤어요.", ex_rom: "noraega kkeunnago modu baksureul chyeosseoyo.", ex_l1: "When the song ended, everyone clapped."}
+      - {id: ko4-11-jureulseoda, type: vocab, l2: "줄을 서다", rom: "jureul seoda", l1: "to queue / to stand in line", ex: "식당 앞에 사람들이 줄을 서 있어요.", ex_rom: "sikdang ape saramdeuri jureul seo isseoyo.", ex_l1: "People are queuing outside the restaurant."}
+      - {id: ko4-11-segeum, type: vocab, l2: "세금", rom: "segeum", l1: "tax", ex: "세금을 내는 것은 국민의 의무예요.", ex_rom: "segeumeul naeneun geoseun gungminui uimuyeyo.", ex_l1: "Paying tax is a citizen's duty."}
+      - {id: ko4-11-tupyohaesseoyo, type: phrase, l2: "투표했어요?", rom: "tupyohaesseoyo", l1: "Have you voted?", alt: ["투표하셨어요?", "tupyohasyeosseoyo"]}
+      - {id: ko4-11-dochakaneundaero, type: phrase, l2: "도착하는 대로 연락할게요.", rom: "dochakaneun daero yeollakalgeyo", l1: "I'll get in touch as soon as I arrive.", alt: ["도착하자마자 연락할게요.", "dochakajamaja yeollakalgeyo", "도착하면 바로 연락할게요.", "dochakamyeon baro yeollakalgeyo"]}
+      - {id: ko4-11-malsseumhasindaero, type: phrase, l2: "말씀하신 대로 했어요.", rom: "malsseumhasin daero haesseoyo", l1: "I did as you said.", alt: ["말씀하신 대로 했습니다.", "malsseumhasin daero haesseumnida", "말한 대로 했어요.", "malhan daero haesseoyo"]}
+      - {id: ko4-11-nugureulppobeulji, type: phrase, l2: "누구를 뽑을지 아직 결정 못 했어요.", rom: "nugureul ppobeulji ajik gyeoljeong mot haesseoyo", l1: "I haven't decided who to vote for yet.", alt: ["누구를 뽑을지 아직 결정하지 못했어요.", "nugureul ppobeulji ajik gyeoljeonghaji motaesseoyo", "누구를 뽑을지 아직 모르겠어요.", "nugureul ppobeulji ajik moreugesseoyo"], note: "뽑다 = to pick, to vote for."}
+      - {id: ko4-11-c1, type: cloze, text: "순서___ 한 명씩 들어오세요.", answer: "대로", alt: ["daero"], l1: "Come in one at a time, in turn.", note: "N대로 = following N, as N says. 순서 = order, turn."}
+      - {id: ko4-11-c2, type: cloze, text: "회의가 ___ 전화드릴게요.", answer: "끝나는 대로", alt: ["kkeunnaneun daero", "끝나자마자", "kkeunnajamaja", "끝나면 바로", "kkeunnamyeon baro"], l1: "I'll call you as soon as the meeting finishes.", note: "-는 대로 = as soon as."}
+      - {id: ko4-11-c3, type: cloze, text: "투표가 ___ 개표가 시작되었다.", answer: "끝나자", alt: ["kkeunnaja", "끝나자마자", "kkeunnajamaja"], l1: "The moment voting closed, the count began.", note: "-자 = as soon as (written)."}
+      - {id: ko4-11-c4, type: cloze, text: "값이 너무 ___ 두 개 샀어요.", answer: "싸길래", alt: ["ssagillae", "싸기에", "ssagie", "싸서", "ssaseo"], l1: "It was so cheap that I bought two.", note: "-길래: a reason you saw for yourself. 싸서 says it plainly."}
+      - {id: ko4-11-c5, type: cloze, text: "이번 선거에서 저는 김 후보를 ___.", answer: "지지해요", alt: ["jijihaeyo", "지지합니다", "jijihamnida"], l1: "In this election I'm supporting candidate Kim.", note: "지지하다 = to support."}
+      - {id: ko4-11-c6, type: cloze, text: "그 후보가 결국 대통령에 ___.", answer: "당선되었다", alt: ["dangseondoeeotda", "당선됐다", "dangseondwaetda", "당선됐어요", "dangseondwaesseoyo", "당선되었어요", "dangseondoeeosseoyo", "당선되었습니다", "dangseondoeeosseumnida"], l1: "In the end that candidate was elected president.", note: "N에 당선되다 = to be elected N."}
+      - {id: ko4-11-c7, type: cloze, text: "월급에서 ___을 내면 남는 돈이 별로 없어요.", answer: "세금", alt: ["segeum"], l1: "Once I've paid tax out of my salary, there's not much money left.", note: "세금을 내다 = to pay tax."}
+      - id: ko4-11-d1
+        type: dialogue
+        title: "Election day"
+        scene: "It is election day, a public holiday in Korea. A friend calls you in the late morning."
+        you: B
+        lines:
+          - {who: A, l2: "오늘 투표했어요?", rom: "oneul tupyohaesseoyo?", l1: "Have you voted today?"}
+          - {who: B, l2: "아직요. 점심을 먹는 대로 가려고 해요.", rom: "ajigyo. jeomsimeul meongneun daero garyeogo haeyo.", l1: "Not yet. I'm going as soon as I've had lunch.", alt: ["아직 안 했어요. 점심을 먹는 대로 가려고 해요.", "ajik an haesseoyo. jeomsimeul meongneun daero garyeogo haeyo.", "아직요. 점심을 먹고 바로 가려고 해요.", "ajigyo. jeomsimeul meokgo baro garyeogo haeyo."]}
+          - {who: A, l2: "아침에 가 보니까 사람들이 줄을 많이 서 있더라고요.", rom: "achime ga bonikka saramdeuri jureul mani seo itdeoragoyo.", l1: "I went this morning, and there was a long queue."}
+          - {who: B, l2: "그래요? 누구를 뽑을지는 결정했어요?", rom: "geuraeyo? nugureul ppobeuljineun gyeoljeonghaesseoyo?", l1: "Really? Have you decided who to vote for?", alt: ["누구를 뽑을지 결정했어요?", "nugureul ppobeulji gyeoljeonghaesseoyo?", "그래요? 누구를 뽑을지 결정했어요?", "geuraeyo? nugureul ppobeulji gyeoljeonghaesseoyo?"]}
+          - {who: A, l2: "네, 공약을 다 읽어 봤는데 교육 정책이 좋길래 김 후보를 뽑았어요.", rom: "ne, gongyageul da ilgeo bwanneunde gyoyuk jeongchaegi jokillae gim huboreul ppobasseoyo.", l1: "Yes. I read all the pledges, and the education policy looked good, so I voted for Kim."}
+          - {who: B, l2: "저는 아직도 고민 중이에요. 다 비슷해 보이거든요.", rom: "jeoneun ajikdo gomin jungieyo. da biseutae boigeodeunyo.", l1: "I still can't make up my mind. They all look the same to me.", alt: ["저는 아직 고민 중이에요. 다 비슷해 보이거든요.", "jeoneun ajik gomin jungieyo. da biseutae boigeodeunyo.", "아직도 고민 중이에요. 후보들이 다 비슷해 보여요.", "ajikdo gomin jungieyo. hubodeuri da biseutae boyeoyo."]}
+          - {who: A, l2: "여론 조사를 보면 이번에는 투표율이 높을 거래요.", rom: "yeoron josareul bomyeon ibeoneneun tupyoyuri nopeul georaeyo.", l1: "Going by the polls, turnout is going to be high this time."}
+          - {who: B, l2: "그럼 저도 늦지 않게 꼭 투표할게요.", rom: "geureom jeodo neutji anke kkok tupyohalgeyo.", l1: "Then I'll make sure I vote, and not too late.", alt: ["그럼 저도 꼭 투표할게요.", "geureom jeodo kkok tupyohalgeyo.", "그럼 저도 늦지 않게 투표하러 갈게요.", "geureom jeodo neutji anke tupyohareo galgeyo."]}
+
+  # ───────────────────────────────────────────────────────────────── 12
+  - id: ko4-12
+    title: "Korean history: -(으)ㄴ 끝에, -(으)ㄹ 무렵 and -에 걸쳐(서)"
+    goal: "I can talk about the main periods of Korean history and visit a palace or a museum, and say what came after a long effort, around what time something happened, and over what span."
+    notes: |
+      ## -(으)ㄴ 끝에 / N 끝에: after a long …, in the end
+      The finished modifier (or -던) + **끝에**, or a noun + **끝에**: the result that came at the end of a long effort or struggle: 여러 번 (several times) 실패**한 끝에** 성공했다. 오랜 노력 **끝에** 시험에 합격했다. 끝 is "the end", as in 끝나다; 오랜 is "long (of time)".
+
+      ## -(으)ㄹ 무렵: around the time when
+      The -(으)ㄹ modifier + **무렵**, or a noun + 무렵: a time given roughly: 해가 질 **무렵** (towards sunset; 해 = the sun, 지다 = to set), 대학을 졸업할 **무렵**, 그 **무렵** (at around that time). It is a little more literary than -(으)ㄹ 때.
+
+      ## N에 걸쳐(서): over, spanning
+      A stretch of time or space + **에 걸쳐(서)**: 회의는 세 시간**에 걸쳐** 계속되었다 (the meeting went on for three hours), 전국**에 걸쳐** 비가 오겠습니다 (rain across the country). Before a noun: 오랜 기간에 걸친 연구.
+
+      ## A short history
+      - **고조선**, the first kingdom, founded in legend by 단군.
+      - **삼국 시대**, the Three Kingdoms: 고구려, 백제 and 신라. 신라 united most of the peninsula in the 7th century.
+      - **고려** (918–1392), the name behind "Korea".
+      - **조선** (1392–1910), founded by 이성계. Its fourth king, **세종대왕**, created 한글 in 1443. 임진왜란 (1592–1598) was the Japanese invasions, when Admiral 이순신 (장군 is any commander) saved the country at sea.
+      - **일제 강점기** (1910–1945), rule by Japan (일본), ended with **광복**, liberation, on 15 August 1945. The peninsula, 한반도, was divided, and the **한국 전쟁** (1950–1953) ended in a ceasefire, not a peace treaty.
+
+      짓다 is to build (ㅅ drops before a vowel: 지어요), and 지어지다 to be built; 불에 타다 is to burn down.
+
+      Sound: 독립 is *dongnip*. Before ㄹ, a final ㄱ becomes ng and the ㄹ becomes n; ㅂ does the same, becoming m: 협력 (cooperation), *hyeomnyeok*.
+    items:
+      - {id: ko4-12-dok, type: glyph, l2: "독", rom: "dok", l1: "as in 독립 (independence): before ㄹ the final ㄱ is said ng and the ㄹ is said n, dong-nip; ㅂ before ㄹ does the same, 협력 = hyeom-nyeok"}
+      - {id: ko4-12-wang, type: vocab, l2: "왕", rom: "wang", l1: "king", ex: "세종대왕은 조선의 네 번째 왕이었어요.", ex_rom: "sejongdaewangeun joseonui ne beonjjae wangieosseoyo.", ex_l1: "King Sejong the Great was the fourth king of Joseon.", note: "대왕 = 'the Great'."}
+      - {id: ko4-12-sidae, type: vocab, l2: "시대", rom: "sidae", l1: "era / age (a period of history)", ex: "삼국 시대에는 나라가 세 개 있었어요.", ex_rom: "samguk sidaeeneun naraga se gae isseosseoyo.", ex_l1: "In the Three Kingdoms period there were three kingdoms."}
+      - {id: ko4-12-dongnip, type: vocab, l2: "독립", rom: "dongnip", l1: "independence", ex: "독립운동을 한 사람들을 기억해야 해요.", ex_rom: "dongnibundongeul han saramdeureul gieokaeya haeyo.", ex_l1: "We must remember the people who fought for independence.", note: "독립운동 = the independence movement."}
+      - {id: ko4-12-jeonjaeng, type: vocab, l2: "전쟁", rom: "jeonjaeng", l1: "war", ex: "한국 전쟁은 천구백오십 년에 시작됐어요.", ex_rom: "hanguk jeonjaengeun cheongubaegosip nyeone sijakdwaesseoyo.", ex_l1: "The Korean War began in 1950."}
+      - {id: ko4-12-seuda, type: vocab, l2: "세우다", rom: "seuda", l1: "to found / to set up / to erect (a country, a building, a plan)", ex: "공원에 새 동상을 세웠어요.", ex_rom: "gongwone sae dongsangeul sewosseoyo.", ex_l1: "They've put up a new statue in the park."}
+      - {id: ko4-12-chimnyak, type: vocab, l2: "침략", rom: "chimnyak", l1: "invasion", ex: "임진왜란은 일본이 조선을 침략한 전쟁이에요.", ex_rom: "imjinwaeraneun ilboni joseoneul chimnyakan jeonjaengieyo.", ex_l1: "The Imjin War was Japan's invasion of Joseon.", note: "침략하다 = to invade."}
+      - {id: ko4-12-yumul, type: vocab, l2: "유물", rom: "yumul", l1: "relic / artefact", ex: "박물관에서 신라 시대 유물을 봤어요.", ex_rom: "bangmulgwaneseo silla sidae yumureul bwasseoyo.", ex_l1: "I saw artefacts from the Silla period at the museum."}
+      - {id: ko4-12-munhwajae, type: vocab, l2: "문화재", rom: "munhwajae", l1: "cultural heritage (a protected site or object)", alt: ["국가유산", "gukgayusan"], ex: "경복궁은 한국의 중요한 문화재예요.", ex_rom: "gyeongbokgungeun hangugui jungyohan munhwajaeyeyo.", ex_l1: "Gyeongbokgung is an important part of Korea's cultural heritage.", note: "경복궁 = the main royal palace of Joseon, in Seoul."}
+      - {id: ko4-12-gung, type: vocab, l2: "궁", rom: "gung", l1: "royal palace", ex: "한복을 입으면 궁에 무료로 들어갈 수 있어요.", ex_rom: "hanbogeul ibeumyeon gunge muryoro deureogal su isseoyo.", ex_l1: "If you wear hanbok, you can get into the palaces for free."}
+      - {id: ko4-12-baekseong, type: vocab, l2: "백성", rom: "baekseong", l1: "the common people (subjects of a king, in history)", ex: "세종대왕은 백성을 위해 한글을 만들었어요.", ex_rom: "sejongdaewangeun baekseongeul wihae hangeureul mandeureosseoyo.", ex_l1: "King Sejong created Hangul for the common people."}
+      - {id: ko4-12-girok, type: vocab, l2: "기록", rom: "girok", l1: "record (written)", ex: "그 시대의 기록이 많이 남아 있어요.", ex_rom: "geu sidaeui girogi mani nama isseoyo.", ex_l1: "Many records of that period survive.", note: "기록하다 = to record, to write down."}
+      - {id: ko4-12-jibaehada, type: vocab, l2: "지배하다", rom: "jibaehada", l1: "to rule (over) / to dominate", ex: "옛날에는 왕이 나라를 지배했어요.", ex_rom: "yennareneun wangi narareul jibaehaesseoyo.", ex_l1: "In the old days kings ruled the country."}
+      - {id: ko4-12-gwangbok, type: vocab, l2: "광복", rom: "gwangbok", l1: "liberation (of Korea, in 1945)", ex: "팔월 십오 일은 광복절이에요.", ex_rom: "parwol sibo ireun gwangbokjeorieyo.", ex_l1: "The fifteenth of August is Liberation Day.", note: "광복절 = Liberation Day."}
+      - {id: ko4-12-bundan, type: vocab, l2: "분단", rom: "bundan", l1: "division (of a country)", ex: "분단 후에 많은 가족이 헤어졌어요.", ex_rom: "bundan hue maneun gajogi heeojyeosseoyo.", ex_l1: "After the division, many families were separated."}
+      - {id: ko4-12-tongil, type: vocab, l2: "통일", rom: "tongil", l1: "(re)unification", ex: "많은 사람들이 통일을 원하고 있어요.", ex_rom: "maneun saramdeuri tongireul wonhago isseoyo.", ex_l1: "Many people want reunification."}
+      - {id: ko4-12-silpaehada, type: vocab, l2: "실패하다", rom: "silpaehada", l1: "to fail (in an attempt)", ex: "처음에는 실패했지만 포기하지 않았어요.", ex_rom: "cheoeumeneun silpaehaetjiman pogihaji anasseoyo.", ex_l1: "I failed at first, but I didn't give up.", note: "실패 = failure."}
+      - {id: ko4-12-jongyeonghada, type: vocab, l2: "존경하다", rom: "jongyeonghada", l1: "to look up to / to admire (a person)", ex: "제가 제일 존경하는 사람은 할머니예요.", ex_rom: "jega jeil jongyeonghaneun sarameun halmeoniyeyo.", ex_l1: "The person I most look up to is my grandmother."}
+      - {id: ko4-12-janggun, type: vocab, l2: "장군", rom: "janggun", l1: "general / commander (military)", ex: "이순신 장군은 임진왜란 때 나라를 지켰어요.", ex_rom: "isunsin jangguneun imjinwaeran ttae narareul jikyeosseoyo.", ex_l1: "Admiral Yi Sun-sin defended the country during the Imjin War."}
+      - {id: ko4-12-dongsang, type: vocab, l2: "동상", rom: "dongsang", l1: "statue", ex: "광화문 광장에 세종대왕 동상이 있어요.", ex_rom: "gwanghwamun gwangjange sejongdaewang dongsangi isseoyo.", ex_l1: "There's a statue of King Sejong in Gwanghwamun Square.", note: "광장 = a square (in a city); 광화문 is the main gate of 경복궁."}
+      - {id: ko4-12-inmul, type: vocab, l2: "인물", rom: "inmul", l1: "(historical) figure / notable person", ex: "세종대왕은 한국 사람들이 제일 존경하는 인물 중 한 명이에요.", ex_rom: "sejongdaewangeun hanguk saramdeuri jeil jongyeonghaneun inmul jung han myeongieyo.", ex_l1: "King Sejong is one of the figures Koreans admire most."}
+      - {id: ko4-12-yennalyetjeoge, type: phrase, l2: "옛날 옛적에", rom: "yennal yetjeoge", l1: "Once upon a time", alt: ["옛날 옛날에", "yennal yennare"]}
+      - {id: ko4-12-eonjejieojin, type: phrase, l2: "언제 지어진 건물이에요?", rom: "eonje jieojin geonmurieyo", l1: "When was this building built?", alt: ["이 건물은 언제 지어졌어요?", "i geonmureun eonje jieojyeosseoyo", "언제 지은 건물이에요?", "eonje jieun geonmurieyo"]}
+      - {id: ko4-12-gwangbokjeoreun, type: phrase, l2: "광복절은 공휴일이에요.", rom: "gwangbokjeoreun gonghyuirieyo", l1: "Liberation Day is a public holiday.", alt: ["광복절은 쉬는 날이에요.", "gwangbokjeoreun swineun narieyo"]}
+      - {id: ko4-12-geusijeori, type: phrase, l2: "그때 그 시절이 그리워요.", rom: "geuttae geu sijeori geuriwoyo", l1: "I miss those days.", alt: ["그 시절이 그리워요.", "geu sijeori geuriwoyo", "그때가 그리워요.", "geuttaega geuriwoyo"], note: "시절 = days, a time of one's life."}
+      - {id: ko4-12-c1, type: cloze, text: "며칠 동안 고민하던 ___ 회사를 그만두기로 했어요.", answer: "끝에", alt: ["kkeute"], l1: "After agonising over it for days, I decided to leave my job.", note: "-던 끝에 = after a long spell of …"}
+      - {id: ko4-12-c2, type: cloze, text: "조선 ___ 많은 외국인이 한국에 왔다.", answer: "말 무렵", alt: ["mal muryeop", "말쯤", "maljjeum", "말경", "malgyeong", "말에", "mare", "말기에", "malgie"], l1: "Around the end of the Joseon period, many foreigners came to Korea.", note: "N 무렵 = around (a time). 말 = the end (of a period); 말쯤 says the same."}
+      - {id: ko4-12-c3, type: cloze, text: "그 궁은 십 년에 ___ 지어졌어요.", answer: "걸쳐", alt: ["geolchyeo", "걸쳐서", "geolchyeoseo"], l1: "That palace was built over ten years.", note: "N에 걸쳐 = over (a span)."}
+      - {id: ko4-12-c4, type: cloze, text: "많은 사람들이 나라의 ___을 위해 싸웠어요.", answer: "독립", alt: ["dongnip"], l1: "Many people fought for their country's independence.", note: "독립 = independence, said dongnip."}
+      - {id: ko4-12-c5, type: cloze, text: "이성계는 천삼백구십이 년에 조선을 ___.", answer: "세웠어요", alt: ["sewosseoyo", "세웠습니다", "sewosseumnida", "세웠다", "sewotda"], l1: "Yi Seong-gye founded Joseon in 1392.", note: "세우다 = to found."}
+      - {id: ko4-12-c6, type: cloze, text: "일본은 삼십오 년 동안 한국을 ___.", answer: "지배했어요", alt: ["jibaehaesseoyo", "지배했습니다", "jibaehaesseumnida", "지배했다", "jibaehaetda"], l1: "Japan ruled Korea for thirty-five years.", note: "지배하다 = to rule."}
+      - {id: ko4-12-c7, type: cloze, text: "한반도는 광복 후에 남과 북으로 ___되었다.", answer: "분단", alt: ["bundan"], l1: "After liberation the Korean Peninsula was divided into North and South.", note: "분단되다 = to be divided. 남 = the south, 북 = the north."}
+      - id: ko4-12-d1
+        type: dialogue
+        title: "At Gyeongbokgung"
+        scene: "You are visiting Gyeongbokgung in Seoul. A guide is showing your group round."
+        you: B
+        lines:
+          - {who: A, l2: "여기가 경복궁이에요. 조선 시대에 왕이 살던 궁이에요.", rom: "yeogiga gyeongbokgungieyo. joseon sidaee wangi saldeon gungieyo.", l1: "This is Gyeongbokgung, the palace where the kings lived in the Joseon period."}
+          - {who: B, l2: "언제 지어진 건물이에요?", rom: "eonje jieojin geonmurieyo?", l1: "When was it built?", alt: ["이 궁은 언제 지어졌어요?", "i gungeun eonje jieojyeosseoyo?", "언제 지어졌어요?", "eonje jieojyeosseoyo?"]}
+          - {who: A, l2: "조선이 시작될 무렵에 지어졌어요. 천삼백구십오 년이에요.", rom: "joseoni sijakdoel muryeobe jieojyeosseoyo. cheonsambaekgusibo nyeonieyo.", l1: "It was built around the time Joseon began: in 1395."}
+          - {who: B, l2: "그런데 건물이 아주 새것처럼 보여요.", rom: "geureonde geonmuri aju saegeotcheoreom boyeoyo.", l1: "But the buildings look like new.", alt: ["그런데 건물이 새것처럼 보여요.", "geureonde geonmuri saegeotcheoreom boyeoyo.", "그런데 건물이 아주 새것 같아요.", "geureonde geonmuri aju saegeot gatayo."]}
+          - {who: A, l2: "임진왜란 때 불에 타서 나중에 다시 지었거든요.", rom: "imjinwaeran ttae bure taseo najunge dasi jieotgeodeunyo.", l1: "That's because it burned down in the Imjin War and was rebuilt later."}
+          - {who: B, l2: "그럼 몇 년에 걸쳐 다시 지었어요?", rom: "geureom myeot nyeone geolchyeo dasi jieosseoyo?", l1: "So how many years did it take to rebuild?", alt: ["몇 년에 걸쳐 다시 지었어요?", "myeot nyeone geolchyeo dasi jieosseoyo?", "그럼 몇 년 동안 다시 지었어요?", "geureom myeot nyeon dongan dasi jieosseoyo?"]}
+          - {who: A, l2: "삼 년쯤 걸렸어요. 하지만 일제 강점기에 또 많이 없어졌어요.", rom: "sam nyeonjjeum geollyeosseoyo. hajiman ilje gangjeomgie tto mani eopseojyeosseoyo.", l1: "About three years. But a lot of it was lost again under Japanese rule."}
+          - {who: B, l2: "역사가 정말 슬프네요. 그래도 지금 볼 수 있어서 다행이에요.", rom: "yeoksaga jeongmal seulpeuneyo. geuraedo jigeum bol su isseoseo dahaengieyo.", l1: "What a sad history. Still, I'm glad we can see it now.", alt: ["정말 슬픈 역사네요. 그래도 지금 볼 수 있어서 다행이에요.", "jeongmal seulpeun yeoksaneyo. geuraedo jigeum bol su isseoseo dahaengieyo.", "역사가 슬프네요. 그래도 지금 볼 수 있어서 다행이에요.", "yeoksaga seulpeuneyo. geuraedo jigeum bol su isseoseo dahaengieyo."]}

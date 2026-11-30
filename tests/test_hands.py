@@ -10,8 +10,8 @@ import textwrap
 import pytest
 from fastapi.testclient import TestClient
 
-from sect_academy import engine, games, hands, packs, state
-from sect_academy.app import app
+from nereid import engine, games, hands, packs, state
+from nereid.app import app
 
 T0 = 1_800_000_000.0
 DAY = 86400.0
@@ -63,17 +63,17 @@ def _cert() -> str:
         items += [f"      - {{id: {uid}-q{i}, type: mcq, q: 'Question {uid}{i}?', choices: [right{i}, wrongA{i}, wrongB{i}, wrongC{i}], "
                   f"answer: 0, why: Because {i}.}}" for i in range(16)]
         units.append(f"  - id: {uid}\n    title: Unit {dom}\n    goal: I can.\n    notes: Notes.\n    domain: '{dom}'\n    items:\n" + "\n".join(items))
-    return ("id: testcert\ntitle: Test Cert\nkind: cert\nhall: ward_hall\nblurb: A tiny cert.\n"
+    return ("id: testcert\ntitle: Test Cert\nkind: cert\nblurb: A tiny cert.\n"
             "exam: {name: Test Cert, code: TC-1, questions: 10, minutes: 10, pass_pct: 80, full: {questions: 20, minutes: 20},\n"
             "       domains: [{id: '1', title: One, weight: 70}, {id: '2', title: Two, weight: 30}]}\n"
             "units:\n" + "\n".join(units) + "\n")
 
 
 @pytest.fixture(autouse=True)
-def academy(tmp_path, monkeypatch):
+def fresh(tmp_path, monkeypatch):
     (tmp_path / "cert.yaml").write_text(_cert(), encoding="utf-8")
     (tmp_path / "cert_hands.yaml").write_text("part_of: testcert\nunits:" + HANDS_UNIT, encoding="utf-8")
-    monkeypatch.setenv("SECT_ACADEMY_FILE", ":memory:")
+    monkeypatch.setenv("NEREID_FILE", ":memory:")
     monkeypatch.setattr(packs, "PACK_DIR", tmp_path)
     packs.load_all(force=True)
     state.reset_for_tests()
@@ -130,7 +130,7 @@ def test_the_fixture_is_sound_and_each_bad_shape_is_refused():
     assert "shell is one of" in problems(lambda it: it.update(shell="dos"), c)
     assert problems(lambda it: it.update(shell="linux", prompt="admin@web01:~$", steps=[["ip a"], "ping -c 4 10.0.0.1"], any_order=[]), c) == ""
     assert "belong in cert packs" in " ".join(packs.validate_pack({
-        "id": "langy", "title": "L", "kind": "language", "blurb": "b", "hall": "h", "language": "French", "lang": "fr-FR",
+        "id": "langy", "title": "L", "kind": "language", "blurb": "b", "language": "French", "lang": "fr-FR",
         "units": [{"id": "l-1", "title": "t", "goal": "g", "notes": "n", "items": [copy.deepcopy(item("c-h-match"))] * 4}]}))
 
 
@@ -250,24 +250,24 @@ def test_never_in_placement():
 
 def test_a_full_mock_opens_with_three_to_five_and_a_quick_test_with_one():
     engine.enroll("testcert")
-    info = engine.trial_info("testcert", now=T0)
+    info = engine.test_info("testcert", now=T0)
     assert info["hands"] == 4 and info["full"] == {"questions": 20, "minutes": 20}
     for _ in range(12):
-        t = engine.start_trial("testcert", full=True, now=T0)
+        t = engine.start_test("testcert", full=True, now=T0)
         modes = [q["mode"] for q in t["questions"]]
         k = next(i for i, m in enumerate(modes) if m not in engine.HANDS_TYPES)
         assert 3 <= k <= 4 and not set(modes[k:]) & set(engine.HANDS_TYPES) and len(modes) == 20
         unit = {u["id"]: u for u in packs.get("testcert")["units"]}
         doms = [engine.item_domain(item(q["item"]), unit[item(q["item"])["unit"]]) for q in t["questions"]]
         assert doms.count("1") == 14 and doms.count("2") == 6                              # 70 / 30, hands-on included
-        engine.abandon_trial(t["trial"])
-    t = engine.start_trial("testcert", now=T0)
+        engine.abandon_test(t["test"])
+    t = engine.start_test("testcert", now=T0)
     assert [q["mode"] in engine.HANDS_TYPES for q in t["questions"]] == [True] + [False] * 9
 
 
 def test_a_test_counts_a_hands_on_question_as_one_and_its_review_marks_the_parts():
     engine.enroll("testcert")
-    t = engine.start_trial("testcert", full=True, now=T0)
+    t = engine.start_test("testcert", full=True, now=T0)
     answers = []
     for q in t["questions"]:
         key = engine.truth_list(item(q["item"])) if q["mode"] in engine.LIST_MODES else engine._truth(item(q["item"]), q["mode"])
@@ -276,7 +276,7 @@ def test_a_test_counts_a_hands_on_question_as_one_and_its_review_marks_the_parts
     wrong = list(answers[0])
     wrong[-1] = "zzz"
     answers[0] = wrong
-    res = engine.submit_trial(t["trial"], answers, now=T0 + 60)
+    res = engine.submit_test(t["test"], answers, now=T0 + 60)
     assert res["right"] == 19 and res["total"] == 20
     miss = res["review"][0]
     assert not miss["correct"] and miss["parts"] and not miss["parts"][-1]["ok"] and miss["given"] and miss["expected"]
@@ -327,8 +327,8 @@ def test_the_page_module_is_served_offline():
     assert r.status_code == 200 and "javascript" in r.headers["content-type"]
     assert "http://" not in r.text and "https://" not in r.text and "innerHTML" not in r.text.replace("hist.innerHTML", "")
     assert "'/hands.js'" in client.get("/sw.js").text
-    academy = client.get("/academy.js").text
-    assert "from '/hands.js'" in academy and "HANDS.has(q.mode)" in academy and "markedHtml(qs[m.n], m)" in academy
+    shell = client.get("/main.js").text
+    assert "from '/hands.js'" in shell and "HANDS.has(q.mode)" in shell and "markedHtml(qs[m.n], m)" in shell
 
 
 # ---------------------------------------------------------------- the items that ship
@@ -355,6 +355,6 @@ def test_the_hands_on_items_that_ship_are_sound(monkeypatch):
             # the right lines are not given away by their place (all at the end, or all at the start)
             assert sorted(it["answers"]) != list(range(len(it["lines"]) - it["pick"], len(it["lines"]))), it["id"]
     for pid in ("security-plus", "network-plus", "cysa-plus", "ccna", "a-plus-core1", "a-plus-core2"):
-        t = engine.start_trial(pid, full=True)
+        t = engine.start_test(pid, full=True)
         assert t["ok"] and t["questions"][0]["mode"] in engine.HANDS_TYPES
-        engine.abandon_trial(t["trial"])
+        engine.abandon_test(t["test"])

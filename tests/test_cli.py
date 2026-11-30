@@ -3,7 +3,7 @@ task is graded (abbreviations, interface names, order, the lines that are not ma
 plus the Linux and Windows shells and every cli item that ships."""
 import pytest
 
-from sect_academy import cli, engine, packs
+from nereid import cli, engine, packs
 
 
 def read(line: str, mode: str = "config") -> str:

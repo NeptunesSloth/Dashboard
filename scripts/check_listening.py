@@ -1,10 +1,10 @@
-"""Check the listen-first conversations in sect_academy/packs/*_listen.yaml (the Listening add-ons).
+"""Check the listen-first conversations in nereid/packs/*_listen.yaml (the Listening add-ons).
 
     python scripts/check_listening.py                 # every listening pack; exit 1 on any problem
     python scripts/check_listening.py mandarin -v     # one language (the file name without _listen.yaml), with detail
     python scripts/check_listening.py --vocab ja ja1-12   # what the course has taught by that unit
 
-``python -m sect_academy.packs`` checks the shape of a ``listening`` item and the known-word rule; this is the
+``python -m nereid.packs`` checks the shape of a ``listening`` item and the known-word rule; this is the
 whole content check (tests/test_listening.py runs it on every pack). Per conversation
 (docs/research/notes/polyglot_methods_and_learner_differences.md, "The listen-first conversation, specified to build"):
 
@@ -25,7 +25,7 @@ whole content check (tests/test_listening.py runs it on every pack). Per convers
 Spanish and French (``Romance``) also refuse a verb form in a tense the course has not reached and anything
 a voice may misread (digits, symbols, abbreviations).
 
-What a word counts as lives in ``sect_academy/listening.py`` (``LANGS``: the run-time gate uses the same
+What a word counts as lives in ``nereid/listening.py`` (``LANGS``: the run-time gate uses the same
 code); the classes here add the content-only checks (``extra``, ``rom_problems``). To add a language: a
 ``Lang`` subclass there giving ``words`` and ``keys``, registered in its ``LANGS``, and its extras here.
 """
@@ -44,10 +44,10 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from sect_academy import engine, listening, packs  # noqa: E402
-from sect_academy.listening import FLOOR, TFN, _bare, _item_texts, stages, taught_by  # noqa: E402
+from nereid import engine, listening, packs  # noqa: E402
+from nereid.listening import FLOOR, TFN, _bare, _item_texts, stages, taught_by  # noqa: E402
 
-PACKS = ROOT / "sect_academy" / "packs"
+PACKS = ROOT / "nereid" / "packs"
 LINES = {"A1": (4, 6), "A2": (8, 12), "B1": (10, 14), "B2": (10, 14)}
 _HAN = re.compile(r"[一-鿿々]")
 _EDGE = "、。？！…「」『』・〜 ?!.,"
@@ -77,7 +77,7 @@ class Zh(listening.Zh):
     def rom_problems(self, ln):
         """``rom`` is the pinyin of ``l2``: each word read one of the ways the dictionary gives, 一 and 不
         with their tone changes, a last syllable allowed neutral."""
-        from sect_academy.lexicon import zh
+        from nereid.lexicon import zh
         d = zh.dictionary()
         pat = []
         for t in zh.segment(str(ln["l2"])):
@@ -100,7 +100,7 @@ def _untone(s: str) -> str:
 
 @lru_cache(maxsize=None)
 def _zh_char_readings(ch: str) -> frozenset:
-    from sect_academy.lexicon import zh
+    from nereid.lexicon import zh
     d = zh.dictionary()
     out = {zh._marked_key(zh.pinyin_marks(d.pin[i])) for i in d.head.get(ch, ())}
     out |= set(_SANDHI.get(ch, ()))
@@ -108,7 +108,7 @@ def _zh_char_readings(ch: str) -> frozenset:
 
 
 def _zh_readings(d, word: str) -> set[str]:
-    from sect_academy.lexicon import zh
+    from nereid.lexicon import zh
     out = {zh._marked_key(zh.pinyin_marks(d.pin[i])) for i in d.head.get(word, ())}
     combos = {""}
     for ch in word:
@@ -142,7 +142,7 @@ class Ja(listening.Ja):
 
     def rom_problems(self, ln):
         """As tests/test_content_checks.py ``_ja_romaji``: the kana letter for letter, は へ を as said."""
-        from sect_academy.lexicon import ja_rules
+        from nereid.lexicon import ja_rules
         out = []
         for w in _bare(str(ln["l2"])).split():
             r = re.escape(ja_rules.romaji(w, macrons=False).replace("'", ""))
@@ -202,7 +202,7 @@ JA_SAY_ALSO = {"何時": "なんじ", "何時まで": "なんじまで", "今日
 def _say_readings(w: str) -> set[str]:
     """Every way the dictionary reads a word of ``say``: each entry's readings, a conjugated word with its
     kanji stem read as in the dictionary form and its own kana kept."""
-    from sect_academy.lexicon import ja
+    from nereid.lexicon import ja
     out = {JA_SAY_ALSO[w]} if w in JA_SAY_ALSO else set()
     if w[:1] == "来" and len(w) > 1:                              # 来る is irregular: 来ます ki-, 来ない ko-, 来る ku-
         out |= {x + w[1:] for x in "きこく"}
@@ -229,7 +229,7 @@ def _say_reads(say: str, kana: str) -> str:
     """``say`` (ordinary spelling, for the voice) must be readable as the kana line: word by word, one of
     the dictionary's readings; a number with its counter is taken on trust. This catches a ``say`` that is
     a different sentence; whether a voice picks the right reading still has to be heard."""
-    from sect_academy.lexicon import ja, ja_rules
+    from nereid.lexicon import ja, ja_rules
     want = ja_rules.to_hiragana(_KANA_ONLY.sub("", kana))
     for k, v in JA_SAY_NAMES.items():
         say = say.replace(k, v)
@@ -258,7 +258,7 @@ class Ko(listening.Ko):
                 if re.search(r"[0-9０-９A-Za-z]", str(ln["l2"]))]
 
     def rom_problems(self, ln):
-        from sect_academy.lexicon import ko
+        from nereid.lexicon import ko
         want = ko.romanise(str(ln["l2"]))
         if _tight(ln.get("rom", "")) == _tight(want):
             return []
@@ -444,13 +444,13 @@ def _speaker_forms(item: dict, lang: str) -> set[str]:
     out: set[str] = set()
     for n in _names(item):
         if lang == "zh":
-            from sect_academy.lexicon import zh
+            from nereid.lexicon import zh
             n = " ".join(zh.romanise(t["t"]) or t["t"] for t in zh.segment(n) if t["k"])
         elif lang == "ja":
-            from sect_academy.lexicon import ja_rules
+            from nereid.lexicon import ja_rules
             n = ja_rules.romaji(n, macrons=False)
         elif lang == "ko":
-            from sect_academy.lexicon import ko
+            from nereid.lexicon import ko
             n = ko.romanise(n)
         out |= {_fold(w) for w in re.findall(r"[^\W\d_]+", n) if _fold(w) not in _TITLES and len(w) > 1}
     return out - {"laoshi", "yisheng", "xiansheng", "jingli", "daifu", "san", "ssi"}

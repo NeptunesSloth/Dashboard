@@ -2,7 +2,7 @@
 import pathlib
 import pytest
 
-from sect_academy import engine, packs, state
+from nereid import engine, packs, state
 
 T0 = 1_800_000_000.0
 DAY = 86400.0
@@ -13,7 +13,7 @@ WORDS = ["chat", "chien", "maison", "pomme", "livre", "table", "porte", "arbre",
 def _pack(pid: str, units: list[tuple[str, int]], extra: str = "", lang: str = "fr-FR", language: str = "Testish") -> str:
     """A language pack: units [(unit id, n items)], each item a distinct vocab word."""
     out = [f"id: {pid}", f"title: Testish {pid}", "kind: language", f"language: {language}", f"lang: {lang}",
-           "hall: tongues_west", "blurb: A tiny language.", *([extra] if extra else []), "units:"]
+           "blurb: A tiny language.", *([extra] if extra else []), "units:"]
     for uid, n in units:
         out += [f"  - id: {uid}", f"    title: Unit {uid}", "    goal: I can.", "    notes: Notes.", "    items:"]
         out += [f"      - {{id: {uid}-{i}, type: vocab, l2: {WORDS[i]} {uid}, l1: meaning {uid} {i}}}" for i in range(n)]
@@ -32,10 +32,10 @@ STAGES = ["tl-zero", "tl-one", "tl-two"]
 
 
 @pytest.fixture(autouse=True)
-def academy(tmp_path, monkeypatch):
+def fresh(tmp_path, monkeypatch):
     for name, text in FILES.items():
         (tmp_path / name).write_text(text, encoding="utf-8")
-    monkeypatch.setenv("SECT_ACADEMY_FILE", ":memory:")
+    monkeypatch.setenv("NEREID_FILE", ":memory:")
     monkeypatch.setattr(packs, "PACK_DIR", tmp_path)
     packs.load_all(force=True)
     state.reset_for_tests()
@@ -364,7 +364,7 @@ def test_bad_track_fields_are_rejected(extra, problem):
 
 
 def test_cert_packs_cannot_join_a_track_and_clashes_are_left_out():
-    cert = {"id": "c1", "title": "t", "blurb": "b", "hall": "h", "kind": "cert", "track": "x", "level": "A1"}
+    cert = {"id": "c1", "title": "t", "blurb": "b", "kind": "cert", "track": "x", "level": "A1"}
     assert any("belong to language packs" in e for e in packs.validate_pack(cert))
     base = {"kind": "language", "language": "L", "lang": "fr-FR", "track": "tt"}
     tracks, errs = packs.build_tracks({

@@ -1,4 +1,4 @@
-"""Build the handwriting stroke data (``sect_academy/strokes/ja/`` and ``strokes/zh/``).
+"""Build the handwriting stroke data (``nereid/strokes/ja/`` and ``strokes/zh/``).
 
     python scripts/build_strokes.py                     # download both sources, build both files
     python scripts/build_strokes.py --kanjivg kanjivg-20260714-main.zip --mmah graphics.txt
@@ -9,7 +9,7 @@ Sources (see each folder's README for the licence statement):
   https://github.com/KanjiVG/kanjivg/releases/download/r20260714/kanjivg-20260714-main.zip
 * Chinese hanzi: Make Me a Hanzi graphics.txt (Arphic Public License),
   https://raw.githubusercontent.com/skishore/makemeahanzi/master/graphics.txt
-* Korean needs no file: ``sect_academy/hangul.py`` composes each syllable from its jamo.
+* Korean needs no file: ``nereid/hangul.py`` composes each syllable from its jamo.
 
 Only the characters the courses use are kept: every hiragana and katakana, and every
 CJK ideograph that appears anywhere in the Japanese or Mandarin course files (so a new
@@ -39,7 +39,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "sect_academy" / "strokes"
+OUT = ROOT / "nereid" / "strokes"
 KVG_URL = "https://github.com/KanjiVG/kanjivg/releases/download/r20260714/kanjivg-20260714-main.zip"
 MMAH_URL = "https://raw.githubusercontent.com/skishore/makemeahanzi/master/graphics.txt"
 
@@ -47,7 +47,7 @@ KANA = [chr(c) for c in range(0x3041, 0x3097)] + [chr(c) for c in range(0x30A1, 
 
 
 def course_chars(prefix: str) -> set[str]:
-    text = "".join(p.read_text(encoding="utf-8") for p in (ROOT / "sect_academy" / "packs").glob(f"{prefix}*.yaml"))
+    text = "".join(p.read_text(encoding="utf-8") for p in (ROOT / "nereid" / "packs").glob(f"{prefix}*.yaml"))
     return {c for c in text if 0x4E00 <= ord(c) <= 0x9FFF or 0x3400 <= ord(c) <= 0x4DBF}
 
 

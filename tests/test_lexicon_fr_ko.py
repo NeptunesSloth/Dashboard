@@ -7,9 +7,9 @@ import pytest
 import yaml
 from fastapi.testclient import TestClient
 
-from sect_academy import lexicon, packs, reader, state
-from sect_academy.app import app
-from sect_academy.lexicon import fr, ko
+from nereid import lexicon, packs, reader, state
+from nereid.app import app
+from nereid.lexicon import fr, ko
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import lexicon_hit_rate  # noqa: E402
@@ -19,8 +19,8 @@ client = TestClient(app)
 
 @pytest.fixture(autouse=True)
 def fresh(monkeypatch):
-    monkeypatch.setenv("SECT_ACADEMY_FILE", ":memory:")
-    monkeypatch.delenv("SECT_ACADEMY_TOKEN", raising=False)
+    monkeypatch.setenv("NEREID_FILE", ":memory:")
+    monkeypatch.delenv("NEREID_TOKEN", raising=False)
     state.reset_for_tests()
     reader.reset_for_tests()
     yield

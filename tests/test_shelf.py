@@ -1,4 +1,4 @@
-"""The starter shelf (sect_academy/shelf/): public-domain texts and poems shipped with the app.
+"""The starter shelf (nereid/shelf/): public-domain texts and poems shipped with the app.
 
 Every entry must be valid, public domain by the shelf's rule (with its evidence), present, clean UTF-8
 with no archive licence text left in it, and reachable through the books API under a safe id — and no
@@ -11,8 +11,8 @@ import pytest
 import yaml
 from fastapi.testclient import TestClient
 
-from sect_academy import reader, state
-from sect_academy.app import app
+from nereid import reader, state
+from nereid.app import app
 
 client = TestClient(app)
 SHELF = reader.SHELF_DIR
@@ -23,8 +23,8 @@ POEM_FILES = {lang: yaml.safe_load((SHELF / rel).read_text(encoding="utf-8")) fo
 
 @pytest.fixture(autouse=True)
 def fresh(monkeypatch):
-    monkeypatch.setenv("SECT_ACADEMY_FILE", ":memory:")
-    monkeypatch.delenv("SECT_ACADEMY_TOKEN", raising=False)
+    monkeypatch.setenv("NEREID_FILE", ":memory:")
+    monkeypatch.delenv("NEREID_TOKEN", raising=False)
     state.reset_for_tests()
     reader.reset_for_tests()
     yield

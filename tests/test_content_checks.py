@@ -10,7 +10,7 @@ import re
 
 import pytest
 
-from sect_academy import engine, packs
+from nereid import engine, packs
 
 # language code (the first part of a pack's ``lang``) -> the extra rules checked for it
 LANGS = {
@@ -244,7 +244,7 @@ def test_everything_in_the_script_is_shown_with_its_romanisation(lang):
 def _ja_romaji(kana: str) -> "re.Pattern":
     """The course's rōmaji for spaced kana, as a pattern: kana as written (gakkou, koohii), the particles
     は へ を as they are said (wa, e, o), and は at the end of こんにちは / では said wa."""
-    from sect_academy.lexicon import ja_rules
+    from nereid.lexicon import ja_rules
     out = []
     for w in engine._PUNCT.sub(" ", kana).split():
         r = re.escape(ja_rules.romaji(w, macrons=False).replace("'", ""))
@@ -285,14 +285,14 @@ def test_korean_romanisation_follows_the_sound_rules(lang):
     """Revised Romanization as the word is said (합니다 hamnida, 같이 gachi, 좋다 jota), word by word: the
     same rules the dictionary uses (``lexicon.ko.romanise``)."""
     _needs(lang, "revised_romanization")
-    from sect_academy.lexicon import ko
+    from nereid.lexicon import ko
     bad = [(where, l2, rom) for _p, it in _items(lang) for where, l2, rom in _shown(it)
            if _tight(rom) != _tight(_RR_AS_SAID.get(l2, ko.romanise(l2)))]
     assert not bad, bad[:20]
 
 
 def _romanised(lang: str, text: str) -> list[str]:
-    from sect_academy.lexicon import ja_rules, ko
+    from nereid.lexicon import ja_rules, ko
     if lang == "ko":
         return [ko.romanise(text)]
     words = engine._PUNCT.sub(" ", text).split()
@@ -440,7 +440,7 @@ def _kanji_spellings(it: dict):
 def _reads_as(kanji: str, kana: str) -> bool:
     """Is the word written ``kanji`` read ``kana``? A number with its counter by value (三時 = さんじ), any
     other word by the dictionary: one JMdict entry must give both, conjugated the same way."""
-    from sect_academy.lexicon import ja
+    from nereid.lexicon import ja
     if kanji == kana or (kanji, kana) in _BY_HAND:
         return True
     if any(kanji.startswith(a) and kana.startswith(b) and kanji[len(a):] == kana[len(b):] for a, b in _BY_HAND_STEMS):
@@ -464,7 +464,7 @@ def _reads_as(kanji: str, kana: str) -> bool:
 def test_only_a_japanese_item_may_carry_a_kanji_spelling():
     """The validator: l2_k / ex_k on Japanese vocab and phrase items (l2_k on dialogue lines too), with the
     same words as the kana line."""
-    head = {"id": "kk-test", "title": "t", "blurb": "b", "hall": "h", "kind": "language"}
+    head = {"id": "kk-test", "title": "t", "blurb": "b", "kind": "language"}
     rest = [{"id": f"kk-{i}", "type": "vocab", "l2": f"a{i}", "l1": f"b{i}"} for i in range(4)]
 
     def problems(item: dict, lang: str = "ja-JP") -> list[str]:
@@ -575,6 +575,6 @@ def test_a_conversation_unit_names_a_course_unit_of_its_own_track_to_wait_for():
     assert packs.check_after(other)
     unit = {"id": "kk-u", "title": "t", "goal": "g", "notes": "n", "after": "kk-u0",
             "items": [{"id": f"kk-{i}", "type": "vocab", "l2": f"a{i}", "l1": f"b{i}"} for i in range(4)]}
-    head = {"id": "kk-test", "title": "t", "blurb": "b", "hall": "h", "kind": "language", "language": "x", "lang": "fr-FR"}
+    head = {"id": "kk-test", "title": "t", "blurb": "b", "kind": "language", "language": "x", "lang": "fr-FR"}
     assert packs.validate_pack({**head, "units": [unit]})                                   # not an add-on
     assert packs.validate_pack({**head, "track": "kk", "addon": "talk", "units": [unit]}) == []

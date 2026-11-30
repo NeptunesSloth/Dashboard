@@ -3,7 +3,7 @@
     python tests/lexicon_quality.py            # both languages, with sample misses
     python tests/lexicon_quality.py zh 40      # one language, 40 samples
 
-Text: every Chinese / Japanese sentence in sect_academy/packs/*.yaml (l2, ex, alt
+Text: every Chinese / Japanese sentence in nereid/packs/*.yaml (l2, ex, alt
 and dialogue lines). Two measures:
 
 * **hit rate**: the share of word tokens (punctuation and numbers left out) that
@@ -26,7 +26,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from sect_academy.lexicon import cjk, ja, zh  # noqa: E402
+from nereid.lexicon import cjk, ja, zh  # noqa: E402
 
 PACKS = {"zh": ["mandarin_a1.yaml"], "ja": ["japanese_a1.yaml"]}
 
@@ -53,7 +53,7 @@ def _texts(node, out):
 def sentences(lang: str) -> list[tuple[str, str | None]]:
     out: list[tuple[str, str | None]] = []
     for name in PACKS[lang]:
-        _texts(yaml.safe_load((ROOT / "sect_academy" / "packs" / name).read_text(encoding="utf-8")), out)
+        _texts(yaml.safe_load((ROOT / "nereid" / "packs" / name).read_text(encoding="utf-8")), out)
     keep, seen = [], set()
     for t, rom in out:
         if any(cjk.is_han(ch) or cjk.is_hira(ch) or cjk.is_kata(ch) for ch in t) and t not in seen:
