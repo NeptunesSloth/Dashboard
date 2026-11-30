@@ -36,13 +36,13 @@ python -m sect_academy
 | Korean A1, A2, B1, B2 | 18 + 17 + 24 + 24 units, 2,601 items | Hangul first, then polite and formal speech, honorifics, reported speech, passives and causatives, written style, proverbs, dialects and the news; Revised Romanization |
 | Korean Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
 | Picture lessons (all five languages) | 10 pictures, ~103 words each | Drag the words onto the body, skeleton, house, town… |
-| CompTIA Security+ (SY0-801) | 31 units, 1,052 items | Every exam domain, plus exam-hard practice and hands-on questions |
-| CompTIA Network+ (N10-009) | 28 units, 901 items | Every exam domain, heavy on subnetting and troubleshooting, with hands-on questions |
+| CompTIA Security+ (SY0-801) | 31 units, 1,066 items | Every exam domain, plus exam-hard practice and hands-on questions |
+| CompTIA Network+ (N10-009) | 28 units, 917 items | Every exam domain, heavy on subnetting and troubleshooting, with hands-on questions |
 | ISC2 Certified in Cybersecurity | 20 units, 636 items | 1 September 2026 outline, with its AI topics |
-| CompTIA A+ Core 1 (220-1201) | 26 units, 703 items | Hardware, networking, mobile, cloud, troubleshooting |
-| CompTIA A+ Core 2 (220-1202) | 27 units, 767 items | Operating systems, security, software troubleshooting, procedures |
-| CompTIA CySA+ (CS0-004) | 28 units, 708 items | Analyst practice built on real-looking logs and tool output, with hands-on log questions |
-| Cisco CCNA (200-301 v2.0, from 3 Feb 2027) | 44 units, 963 items | v2.0 domains; command-line labs; configuration and verification; subnetting and routing worked; topics v2.0 dropped kept as background units outside the mocks |
+| CompTIA A+ Core 1 (220-1201) | 27 units, 718 items | Hardware, networking, mobile, cloud, troubleshooting, with hands-on questions |
+| CompTIA A+ Core 2 (220-1202) | 28 units, 782 items | Operating systems, security, software troubleshooting, procedures, with hands-on questions (Windows and Linux command lines) |
+| CompTIA CySA+ (CS0-004) | 28 units, 722 items | Analyst practice built on real-looking logs and tool output, with hands-on log questions |
+| Cisco CCNA (200-301 v2.0, from 3 Feb 2027) | 44 units, 986 items | v2.0 domains; command-line labs; configuration and verification; subnetting and routing worked; topics v2.0 dropped kept as background units outside the mocks |
 
 Each language is **one long course**: its levels (A1, A2, B1, B2) follow on from
 each other, so taking up French takes up all of it. Only the level you are on

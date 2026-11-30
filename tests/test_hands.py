@@ -340,10 +340,10 @@ def test_the_hands_on_items_that_ship_are_sound(monkeypatch):
     by_type = {t: [it for it in found if it["type"] == t] for t in engine.HANDS_TYPES}
     assert all(len(v) >= 3 for v in by_type.values()), {t: len(v) for t, v in by_type.items()}
     courses = {it["pack"] for it in found}
-    assert {"security-plus", "network-plus", "cysa-plus", "ccna"} <= courses
+    assert {"security-plus", "network-plus", "cysa-plus", "ccna", "a-plus-core1", "a-plus-core2"} <= courses
     for it in found:
         p = packs.get(it["pack"])
-        assert it["id"].split("-h-")[0] in ("sp", "np", "cy", "cn") and it["unit"].endswith("-h"), it["id"]
+        assert it["id"].split("-h-")[0] in ("sp", "np", "cy", "cn", "ap1", "ap2") and it["unit"].endswith("-h"), it["id"]
         unit = next(u for u in p["units"] if u["id"] == it["unit"])
         assert unit["title"] == "Hands-on practice"
         assert engine.item_domain(it, unit) in {str(d["id"]) for d in p["exam"]["domains"] if d["weight"] > 0}, it["id"]
@@ -354,7 +354,7 @@ def test_the_hands_on_items_that_ship_are_sound(monkeypatch):
         if it["type"] == "lines":
             # the right lines are not given away by their place (all at the end, or all at the start)
             assert sorted(it["answers"]) != list(range(len(it["lines"]) - it["pick"], len(it["lines"]))), it["id"]
-    for pid in ("security-plus", "network-plus", "cysa-plus", "ccna"):
+    for pid in ("security-plus", "network-plus", "cysa-plus", "ccna", "a-plus-core1", "a-plus-core2"):
         t = engine.start_trial(pid, full=True)
         assert t["ok"] and t["questions"][0]["mode"] in engine.HANDS_TYPES
         engine.abandon_trial(t["trial"])
