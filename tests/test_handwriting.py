@@ -94,9 +94,9 @@ def test_licences_and_sources_are_recorded():
 # ---------------------------------------------------------------------------
 @pytest.mark.parametrize("scale,jitter", [(1.0, 0.0), (0.9, 0.01), (1.08, 0.01), (0.95, 0.015)])
 def test_matcher_accepts_the_reference_and_near_copies(scale, jitter):
-    rng = random.Random(7)
     bad = []
     for c, lg in all_chars():
+        rng = random.Random(f"{lg}:{c}")       # one stream per character: adding characters elsewhere changes no draw
         s = hand.char_strokes(c, lg)
         r = hand.grade_char(s, flat(s, scale, jitter, rng=rng))
         if not r["done"] or r["mistakes"]:

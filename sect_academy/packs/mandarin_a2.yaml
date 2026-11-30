@@ -74,7 +74,7 @@ units:
       - {id: zh2-01-c2, type: cloze, text: "___十二点了，我们吃午饭吧。", answer: "快", alt: ["kuài", "快要", "kuàiyào"], l1: "It's almost twelve; let's have lunch.", note: "快 … 了 = nearly, about to."}
       - {id: zh2-01-c3, type: cloze, text: "我___喝一杯咖啡，然后上班。", answer: "先", alt: ["xiān"], l1: "First I have a cup of coffee, then I go to work.", note: "先 goes before the first verb."}
       - {id: zh2-01-c4, type: cloze, text: "我们先去商店，___回家。", answer: "然后", alt: ["ránhòu", "再", "zài"], l1: "We'll go to the shop first, and then go home.", note: "先 … 然后 … or 先 … 再 …."}
-      - {id: zh2-01-c5, type: cloze, text: "我___不喜欢喝茶，现在很喜欢。", answer: "以前", alt: ["yǐqián", "原来", "yuánlái", "过去", "guòqù"], l1: "I didn't use to like tea; now I like it a lot."}
+      - {id: zh2-01-c5, type: cloze, text: "我___不喜欢喝茶，现在很喜欢。", answer: "以前", alt: ["yǐqián", "原来", "yuánlái", "过去", "guòqù", "曾经", "céngjīng"], l1: "I didn't use to like tea; now I like it a lot."}
       - {id: zh2-01-c6, type: cloze, text: "下班___，我去你家。", answer: "以后", alt: ["yǐhòu", "后", "hòu", "之后", "zhīhòu"], l1: "After work I'll come over to your place.", note: "以后 follows the event it is 'after'."}
       - {id: zh2-01-c7, type: cloze, text: "他___喝了三杯咖啡，现在不想喝了。", answer: "刚才", alt: ["gāngcái", "刚", "gāng", "刚刚", "gānggāng"], l1: "He's just had three cups of coffee, so he doesn't want any more now."}
       - id: zh2-01-d1
@@ -1301,7 +1301,7 @@ units:
       - {id: zh2-17-danshi, type: vocab, l2: "但是", rom: "dànshì", l1: "but", ex: "我想去，但是没有时间。", ex_rom: "Wǒ xiǎng qù, dànshì méiyǒu shíjiān.", ex_l1: "I'd like to go, but I don't have time."}
       - {id: zh2-17-keshi, type: vocab, l2: "可是", rom: "kěshì", l1: "but (spoken)", ex: "我很饿，可是不想做饭。", ex_rom: "Wǒ hěn è, kěshì bù xiǎng zuò fàn.", ex_l1: "I'm hungry, but I don't feel like cooking."}
       - {id: zh2-17-buguo, type: vocab, l2: "不过", rom: "búguò", l1: "however, though", ex: "这件衣服很好看，不过有点儿贵。", ex_rom: "Zhè jiàn yīfu hěn hǎokàn, búguò yǒudiǎnr guì.", ex_l1: "This looks nice, though it's a bit expensive."}
-      - {id: zh2-17-erqie, type: vocab, l2: "而且", rom: "érqiě", l1: "and also, what's more", ex: "这个餐厅很便宜，而且很好吃。", ex_rom: "Zhège cāntīng hěn piányi, érqiě hěn hǎochī.", ex_l1: "This restaurant is cheap, and the food is good too."}
+      - {id: zh2-17-erqie, type: vocab, l2: "而且", rom: "érqiě", l1: "and also, what's more", alt: ["并且", "bìngqiě"], ex: "这个餐厅很便宜，而且很好吃。", ex_rom: "Zhège cāntīng hěn piányi, érqiě hěn hǎochī.", ex_l1: "This restaurant is cheap, and the food is good too."}
       - {id: zh2-17-kaixin, type: vocab, l2: "开心", rom: "kāixīn", l1: "happy, cheerful", ex: "今天我很开心。", ex_rom: "Jīntiān wǒ hěn kāixīn.", ex_l1: "I'm really happy today.", note: "'Open heart'."}
       - {id: zh2-17-manyi, type: vocab, l2: "满意", rom: "mǎnyì", l1: "satisfied, pleased", ex: "经理对我的工作很满意。", ex_rom: "Jīnglǐ duì wǒ de gōngzuò hěn mǎnyì.", ex_l1: "The manager is pleased with my work."}
       - {id: zh2-17-shiwang, type: vocab, l2: "失望", rom: "shīwàng", l1: "disappointed", ex: "我对这个电影很失望。", ex_rom: "Wǒ duì zhège diànyǐng hěn shīwàng.", ex_l1: "I was very disappointed with this film."}
@@ -1319,7 +1319,7 @@ units:
       - {id: zh2-17-c1, type: cloze, text: "因为我很累，___我想早点儿睡觉。", answer: "所以", alt: ["suǒyǐ"], l1: "Because I'm tired, I want to go to bed early."}
       - {id: zh2-17-c2, type: cloze, text: "___这件衣服很贵，但是很好看。", answer: "虽然", alt: ["suīrán"], l1: "Although this piece of clothing is expensive, it looks good."}
       - {id: zh2-17-c3, type: cloze, text: "虽然我学了两年汉语，___我说得不好。", answer: "但是", alt: ["dànshì", "可是", "kěshì", "不过", "búguò"], l1: "Although I've studied Chinese for two years, I don't speak it well.", note: "虽然 needs its partner 但是 (or 可是, 不过)."}
-      - {id: zh2-17-c4, type: cloze, text: "他很聪明，___很热情。", answer: "而且", alt: ["érqiě", "也", "yě", "还", "hái", "又", "yòu"], l1: "He's clever, and warm and friendly too."}
+      - {id: zh2-17-c4, type: cloze, text: "他很聪明，___很热情。", answer: "而且", alt: ["érqiě", "也", "yě", "还", "hái", "又", "yòu", "并且", "bìngqiě"], l1: "He's clever, and warm and friendly too."}
       - {id: zh2-17-c5, type: cloze, text: "明天要考试，我有点儿___。", answer: "紧张", alt: ["jǐnzhāng"], l1: "There's an exam tomorrow; I'm a bit nervous."}
       - {id: zh2-17-c6, type: cloze, text: "我___这个工作很满意。", answer: "对", alt: ["duì"], l1: "I'm very happy with this job.", note: "对 + thing + 满意 / 感兴趣."}
       - {id: zh2-17-c7, type: cloze, text: "他们去年___了，现在有一个孩子。", answer: "结婚", alt: ["jiéhūn"], l1: "They got married last year and now have a child."}
