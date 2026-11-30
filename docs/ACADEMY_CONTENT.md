@@ -25,13 +25,13 @@ level: A1                     # with track: a stage (A1-C2; stages run in level 
 # addon: talk                 # … or instead an add-on of the track (talk, pictures, swear, listen)
 exam:                         # cert packs only
   name: CompTIA Security+
-  code: SY0-701
+  code: SY0-801
   questions: 30               # length of the quick in-app test (mock exam)
   minutes: 30
   pass_pct: 85                # in-app pass mark: deliberately above the real exam's
   full: {questions: 90, minutes: 90}   # optional full-length mock
   domains:                    # official blueprint; weights must sum to 100
-    - {id: "1", title: General Security Concepts, weight: 12}
+    - {id: "1", title: General Security Concepts, weight: 16}
 units: [...]
 ```
 
