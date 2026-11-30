@@ -179,8 +179,9 @@ def test_spelled_out_forms_are_graded_forgivingly():
     assert ok("SSO", "single signon")["correct"] and ok("SSO", "Single Sign On")["correct"]
     assert ok("SOC", "security operations centre")["correct"]                      # British spelling
     assert ok("BYOD", "Bring your own devices")["correct"]                          # a plural s
-    r = ok("CAPTCHA", "completely automated public turing test to tell computers and humans apar")
+    r = ok("CAPTCHA", "completly automated public turing test to tell computers and humans apart")
     assert r["correct"] and r["flag"] == "typo"
+    assert not ok("CAPTCHA", "completely automated public turing test to tell computers and humans apar")["correct"]   # a short word
     assert not ok("DoS", "distributed denial of service")["correct"]
     assert not ok("AI", "artifical")["correct"] and not ok("AI", "")["correct"]
     lst1 = tables.lists()["a-plus-core1"]
@@ -188,8 +189,9 @@ def test_spelled_out_forms_are_graded_forgivingly():
     assert one("ARM", "Advanced RISC Machine")["correct"] and one("ARM", "Advanced RISC Reduced Instruction Set Computer Machine")["correct"]
     assert one("AMD", "Advanced Micro Devices")["correct"]
     nat = one("NAT", "network address translation")
-    assert nat["correct"] and nat["expected"] == "Network Access Translation" and nat["also"] == ["Network Address Translation"] and nat["note"]
-    assert one("NAT", "Network Access Translation")["correct"]
+    assert nat["correct"] and nat["expected"] == nat["full"] == "Network Address Translation" and nat["also"] == ["Network Access Translation"]
+    assert nat["note"] == "CompTIA's list prints: Network Access Translation"
+    assert one("NAT", "Network Access Translation")["correct"]                    # the print is accepted too
     assert one("OTP", "one-time passcode")["correct"] and one("OTP", "one time password")["correct"]
 
 
@@ -198,6 +200,7 @@ def test_acronyms_are_exact_but_for_case():
     to = lambda a, s: tables.grade_acronym(lst, _ix("a-plus-core1", a), "e2a", s)["correct"]   # noqa: E731
     assert to("DoS", "DOS") and to("DoS", "dos") and not to("DDoS", "DoS")
     assert to("S.M.A.R.T", "SMART") and to("USB-C", "usb-c") and to("XXS", "XXS") and to("XXS", "XSS")
+    assert tables.grade_acronym(lst, _ix("a-plus-core1", "XXS"), "e2a", "x")["expected"] == "XSS"
     assert not to("SATA", "eSATA") and not to("TACACS", "TACACS+")
     np = tables.lists()["network-plus"]
     assert tables.grade_acronym(np, _ix("network-plus", "PCI DSS"), "e2a", "pci dss")["correct"]
@@ -285,3 +288,116 @@ def test_the_page_is_served_and_cached():
     assert client.get("/tables.js").status_code == 200
     sw = (Path(__file__).parent.parent / "nereid" / "static" / "sw.js").read_text(encoding="utf-8")
     assert "'/tables.js'" in sw
+
+
+# ---------------------------------------------------------------- what is taught where the list has a misprint
+def test_misprints_are_taught_in_their_established_form_and_the_print_is_named():
+    ls = tables.lists()
+    taught = {lid: dict(lst["taught"]) for lid, lst in ls.items()}
+    want = {("security-plus", "PDF"): "Portable Document Format", ("security-plus", "SAML"): "Security Assertion Markup Language",
+            ("network-plus", "WAP"): "Wireless Access Point", ("network-plus", "IGP"): "Interior Gateway Protocol",
+            ("network-plus", "VTP"): "VLAN Trunking Protocol", ("network-plus", "PCI DSS"): "Payment Card Industry Data Security Standard",
+            ("a-plus-core1", "HDMI"): "High-Definition Multimedia Interface", ("a-plus-core1", "IMAP"): "Internet Message Access Protocol",
+            ("a-plus-core2", "RADIUS"): "Remote Authentication Dial-in User Service", ("a-plus-core2", "CAC"): "Common Access Card",
+            ("a-plus-core2", "WISP"): "Wireless Internet Service Provider", ("a-plus-core1", "VNC"): "Virtual Network Computing",
+            ("cysa-plus", "ASN"): "Autonomous System Number", ("cysa-plus", "EPSS"): "Exploit Prediction Scoring System",
+            ("cysa-plus", "DKIM"): "DomainKeys Identified Mail"}
+    for (lid, acr), full in want.items():
+        assert taught[lid][acr] == full, (lid, acr)
+    assert "TACACS+" in taught["network-plus"] and "TACAS+" not in taught["network-plus"] and "XSS" in taught["a-plus-core1"]
+    # CompTIA's own choices stay as printed, the other form accepted
+    assert taught["cysa-plus"]["DNS"] == "Domain Name Service" and taught["network-plus"]["LC"] == "Local Connector"
+    assert taught["a-plus-core1"]["SPICE"] != taught["a-plus-core2"]["SPICE"]
+    for lid, lst in ls.items():
+        acrs = [a for a, _ in lst["rows"]]
+        assert len(lst["taught"]) == len(lst["rows"]), lid
+        for a, f in lst["fixed"].items():
+            assert a in acrs and f["source"], (lid, a)                      # every correction names its source
+            i = acrs.index(a)
+            assert f["acronym"] != a or f["full"] != lst["rows"][i][1], (lid, a)    # a correction changes something
+            res = tables.grade_acronym(lst, i, "a2e", lst["rows"][i][1])
+            assert res["correct"] and res["note"].startswith("CompTIA's list prints: "), (lid, a)     # the print: right, and named
+            assert tables.grade_acronym(lst, i, "e2a", a)["correct"], (lid, a)
+        assert not set(lst["fixed"]) & (set(lst["notes"]) - {"EPSS"}), lid  # a correction is not also a kept-as-printed note
+    # an acronym corrected in one list is taught the same way in every list that has it
+    fixed = {f["acronym"]: f["full"] for lst in ls.values() for f in lst["fixed"].values()}
+    for lid, lst in ls.items():
+        for a, d in lst["taught"]:
+            if a in fixed:
+                assert tables.fold(d) == tables.fold(fixed[a]), (lid, a, d, fixed[a])
+
+
+def test_a_round_asks_the_corrected_acronym():
+    _enrol("network-plus")
+    st = state.get()
+    st["tables"]["acr"]["network-plus"] = {"pos": _ix("network-plus", "TACAS+"), "missed": []}
+    d = client.post("/api/acronyms/start", json={"list": "network-plus", "way": "a2e", "mode": "next"}).json()
+    assert d["questions"][0]["q"] == "TACACS+"
+    res = client.post("/api/acronyms/answer", json={"id": d["round"], "n": 0, "answer": "Terminal Access Controller Access-Control System Plus"}).json()
+    assert res["correct"] and res["acronym"] == "TACACS+" and res["note"] == "CompTIA's list prints: TACAS+"
+
+
+def test_one_slip_never_turns_one_term_into_another():
+    ls = tables.lists()
+
+    def g(lid, acr, s):
+        lst = ls[lid]
+        return tables.grade_acronym(lst, [a for a, _ in lst["rows"]].index(acr), "a2e", s)
+    wrong = [("security-plus", "IP", "Intranet Protocol"), ("network-plus", "CIDR", "Classless Intra-domain Routing"),
+             ("network-plus", "NAC", "Network Address Control"), ("security-plus", "MFA", "Multifactor Authorization"),
+             ("network-plus", "FTP", "File Transport Protocol"), ("network-plus", "SMTP", "Single Mail Transfer Protocol"),
+             ("network-plus", "SSH", "Security Shell"), ("security-plus", "TLS", "Transfer Layer Security"),
+             ("security-plus", "LDAP", "Lightweight Director Access Protocol"), ("network-plus", "IAM", "Identify and Access Management"),
+             ("security-plus", "XDR", "Extender Detection and Response"), ("cysa-plus", "CERT", "Computer Emergence Response Team"),
+             ("security-plus", "DDoS", "Distribute Denial of Service"), ("cysa-plus", "ASN", "Autonomous System Numbers Anonymous")]
+    for lid, acr, s in wrong:
+        assert not g(lid, acr, s)["correct"], (lid, acr, s)
+    slips = [("security-plus", "LDAP", "Lightweight Directroy Access Protocol"), ("security-plus", "MFA", "Multi-factor Authentikation"),
+             ("security-plus", "CVE", "Common Vulnerabilites and Exposures"), ("network-plus", "DHCP", "Dynamic Host Configuraton Protocol")]
+    for lid, acr, s in slips:
+        r = g(lid, acr, s)
+        assert r["correct"] and r["flag"] == "typo", (lid, acr, s)
+    assert not g("security-plus", "SSO", "Single Sing-on")["correct"]          # a slip in a short word is not forgiven
+
+
+def test_the_lists_load_with_windows_line_endings_and_a_byte_order_mark(tmp_path, monkeypatch):
+    for f in tables.ACR_DIR.iterdir():
+        if f.suffix in (".tsv", ".yaml"):
+            (tmp_path / f.name).write_bytes(b"\xef\xbb\xbf" + f.read_bytes().replace(b"\n", b"\r\n"))
+    want = tables.lists()
+    monkeypatch.setattr(tables, "ACR_DIR", tmp_path)
+    monkeypatch.setattr(tables, "_lists", None)
+    got = tables.lists()
+    assert got == want
+    monkeypatch.setattr(tables, "_lists", None)
+
+
+def test_a_transport_that_is_true_both_ways_is_never_marked_wrong():
+    assert drills.BOTH_TOO == {389, 443, 3389}
+    for course in ("network-plus", "a-plus-core1"):
+        spec = tables._ports_table(course, "service", next(i for i, b in enumerate(tables.port_blocks(course)) if any(p == 3389 for _, p, _ in b)))
+        rdp = next(row[2] for row in spec["rows"] if row[1]["want"] == "3389")
+        assert tables.grade_cell(rdp, "TCP") and tables.grade_cell(rdp, "Both") and tables.grade_cell(rdp, "tcp/udp")
+        assert not tables.grade_cell(rdp, "UDP") and rdp["show"] == "TCP (or Both)"
+    dns = {"kind": "transport", "want": "Both"}
+    assert not tables.grade_cell(dns, "UDP")
+    telnet = {"kind": "transport", "want": "TCP"}
+    assert not tables.grade_cell(telnet, "Both")
+    # the port run asks the same: "both" for RDP is right there too
+    from nereid import games
+    r = tables.random.Random(0)
+    for _ in range(4000):
+        q = games._port_q(r, {})
+        if q["q"].startswith("Does RDP"):
+            assert "tcp" in q["a"] and "both" in q["a"]
+            break
+    else:
+        raise AssertionError("no RDP transport question drawn")
+
+
+def test_cells_take_full_width_and_spaced_input():
+    g = tables.grade_cell
+    assert g({"kind": "mask", "want": "255.255.255.192"}, "２５５．２５５．２５５．１９２")
+    assert g({"kind": "prefix", "want": "26"}, "／２６") and g({"kind": "prefix", "want": "26"}, "/ 26")
+    assert g({"kind": "number", "want": "1024"}, "１,０２４") and g({"kind": "number", "want": "64"}, "064")
+    assert g({"kind": "mask", "want": "255.255.255.0"}, "255.255.255.000") and not g({"kind": "mask", "want": "255.255.255.0"}, "255.255.255.0.")

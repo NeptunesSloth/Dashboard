@@ -1236,6 +1236,7 @@ input.tb-in { min-height: 42px; padding: 6px 10px; font-variant-numeric: tabular
 .tb-table td.hx-blank.ok, .tb-table td.hx-blank.no { padding: 10px 12px; }
 .tb-table td.hx-blank > * { margin-right: 6px; }
 .tb-verdict { margin-top: 22px; }
+.tb-empty { margin: 14px 0 0; font-weight: 600; } .tb-empty:empty { display: none; }
 .tb-timer { display: inline-flex; gap: 10px; align-items: center; margin: 14px 0 4px; font-weight: 600; cursor: pointer; }
 
 /* ---------------- reader comforts (reader.js): text size, search in a book, the known-word share ---------------- */

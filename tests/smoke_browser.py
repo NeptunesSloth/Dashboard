@@ -278,6 +278,12 @@ def tables_smoke(pg, errors) -> None:
     assert not pg.is_checked("#tb-clock"), "the clock is on before it was asked for"
     pg.click("#tb-go")
 
+    # checking with empty cells asks once, in the page (no dialog): the note says how many would be marked wrong
+    pg.wait_for_selector(".tb-in", timeout=5000)
+    pg.click("#tb-check")
+    assert "28 cells are still empty" in pg.inner_text("#tb-empty") and pg.inner_text("#tb-check") == "Check it as it is"
+    assert not pg.query_selector(".tb-verdict")
+
     def fill(wrong: bool) -> None:
         pg.wait_for_selector(".tb-in", timeout=5000)
         assert pg.locator(".tb-in").count() == 28 and not pg.query_selector("#tb-time")

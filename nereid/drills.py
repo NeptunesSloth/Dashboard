@@ -33,6 +33,10 @@ PORTS = [
     ("Microsoft SQL Server", 1433, "TCP"), ("RADIUS authentication", 1812, "UDP"), ("RADIUS accounting", 1813, "UDP"),
     ("MySQL", 3306, "TCP"), ("RDP", 3389, "TCP"), ("SIP", 5060, "TCP and UDP"), ("SIP over TLS", 5061, "TCP"),
 ]
+# TCP is what the courses teach for these, but UDP on the same port is true too, so "both" is never marked wrong:
+# LDAP 389 (connectionless LDAP, RFC 1798; Active Directory's DC locator), HTTPS 443 (HTTP/3 over QUIC, RFC 9114),
+# RDP 3389 (RDP 8.0's UDP transport, MS-RDPEUDP)
+BOTH_TOO = {389, 443, 3389}
 KINDS = {"subnet": "Subnetting", "ports": "Ports and protocols"}
 LANGS = {"es": "Spanish", "fr": "French", "zh": "Chinese", "ja": "Japanese", "ko": "Korean"}
 CONJ_LANGS = ("es", "fr", "ja", "ko")

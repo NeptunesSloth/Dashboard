@@ -100,12 +100,12 @@ TAUGHT: dict[str, dict[int, str]] = {
                      445: "np-1e-q22", 514: "np-3c-q05", 587: "np-1b-smtp", 636: "np-1e-m03", 1433: "np-1e-q22", 1812: "np-4-radius",
                      1813: "np-4-radius", 3306: "np-h-14", 3389: "np-1b-rdp", 5060: "np-1e-q29", 5061: "np-1e-q29"},
     "security-plus": {21: "sp-3d-q17", 22: "sp-h-12", 23: "sp-h-01", 80: "sp-h-01", 161: "sp-h-12", 389: "sp-4c-ldap", 443: "sp-h-01",
-                      636: "sp-4e-q03", 993: "sp-h-12", 1433: "sp-h-15", 3389: "sp-h-01"},
+                      587: "sp-h-15", 636: "sp-4e-q03", 993: "sp-h-12", 1433: "sp-h-15", 3389: "sp-h-01"},
     "a-plus-core1": {20: "ap1-2a-ftp", 21: "ap1-2a-ftp", 22: "ap1-2a-ssh", 23: "ap1-h-04", 25: "ap1-2a-smtp", 53: "ap1-2x-dns",
                      67: "ap1-2x-dhcp", 68: "ap1-2x-dhcp", 80: "ap1-2x-q01", 110: "ap1-2a-pop3", 143: "ap1-2a-imap", 389: "ap1-2a-ldap",
                      443: "ap1-2x-q01", 445: "ap1-2a-smb", 3389: "ap1-2a-rdp"},
     "ccna": {20: "cn-4x-m03", 21: "cn-v2d-m01", 22: "cn-v2d-m01", 23: "cn-5x-q14", 25: "cn-v2d-o02", 49: "cn-v2d-q32", 67: "cn-5x-q17",
-             69: "cn-v2d-m01", 80: "cn-v2d-m01", 162: "cn-4x-q15", 443: "cn-h-23", 1812: "cn-v2d-q04"},
+             69: "cn-v2d-m01", 80: "cn-v2d-m01", 162: "cn-4x-q15", 443: "cn-h-23", 1812: "cn-v2d-q04", 1813: "cn-v2d-q04"},
     "cysa-plus": {22: "cy-h-09", 23: "cy-2b-q02", 53: "cy-1z2-q05", 80: "cy-2x-q27", 123: "cy-2y-q02", 161: "cy-2b-q02",
                   445: "cy-1x-q20", 3306: "cy-h-09", 3389: "cy-1x-q16"},
     "isc2-cc": {21: "cc-4c-q24", 22: "cc-4-q02", 23: "cc-4c-q04", 25: "cc-4b-q03", 53: "cc-4b-q01", 67: "cc-4b-q01", 80: "cc-4-q01",
@@ -132,7 +132,7 @@ def teaches(item: dict, name: str, port: int) -> bool:
     service: "TCP 445 is SMB", "SSH: ... on TCP port 22", "23/tcp open telnet". Wrong options are not read."""
     key = re.compile(_KEYS.get(name, re.escape(re.sub(r"\s*\(.*?\)", "", name))), re.I)
     n = str(port)
-    rx = re.compile(rf"(?i)(\bports?\s+(?:\d+\s*(?:,|and|or|/)\s*)*{n}\b|\b(?:tcp|udp)(?:\s+and\s+udp|\s+or\s+udp|/udp)?(?:\s+port)?\s+{n}\b"
+    rx = re.compile(rf"(?i)(\bports?\s+(?:\d+\s*(?:,|and|or|/)\s*)*{n}\b|\b(?:tcp|udp)(?:\s+and\s+udp|\s+or\s+udp|/udp)?(?:\s+ports?)?\s+(?:\d+\s*(?:,|and|or|/)\s*)*{n}\b"
                     rf"|\b{n}/(?:tcp|udp)\b|\beq\s+{n}\b|\b{n}\s+(?:is|for|and\s+\d+\s+(?:are|for))\b|\(\s*{n}\s*\)|\b(?:on|uses?|to)\s+{n}\b)")
     pre = (str(item.get("term", "")) + ": ") if item.get("type") == "concept" else ""
     for k, v in item.items():
@@ -176,6 +176,8 @@ def _ports_table(course: str, way: str, block: int) -> dict | None:
         svc = {"kind": "service", "want": name, "show": name, "blank": way == "port"}
         prt = {"kind": "port", "want": str(port), "show": str(port), "blank": way == "service"}
         tr = {"kind": "transport", "want": _transport(proto), "show": _transport(proto), "blank": True}
+        if port in drills.BOTH_TOO:                  # TCP as taught, and UDP on the port is true too: Both is right as well
+            tr.update(both_ok=True, show=f"{tr['show']} (or Both)")
         rows.append([svc, prt, tr] if way == "service" else [prt, svc, tr])
     return {"cols": ["Service", "Port", "Transport"] if way == "service" else ["Port", "Service", "Transport"], "rows": rows}
 
@@ -200,7 +202,7 @@ def grade_cell(cell: dict, given) -> bool:
     mask cell asks for the mask, so /26 is not it). A prefix: 26 or /26. A transport: TCP, UDP, or Both (also
     "TCP and UDP", "TCP/UDP"). A service: any of its spellings (``games._port_forms``: "SSH" or "SFTP" for 22),
     case and spacing aside."""
-    given = given.strip() if isinstance(given, str) else ""
+    given = unicodedata.normalize("NFKC", given).strip() if isinstance(given, str) else ""     # full-width digits, dots, slash
     if not given or len(given) > 60:
         return False
     kind, want = cell["kind"], cell["want"]
@@ -214,8 +216,11 @@ def grade_cell(cell: dict, given) -> bool:
         return len(parts) == 4 and all(p.isdigit() and len(p) <= 3 for p in parts) and ".".join(str(int(p)) for p in parts) == want
     if kind == "transport":
         g = re.sub(r"[^a-z]", "", given.lower())
+        if want == "Both" or cell.get("both_ok"):
+            if g in ("both", "tcpandudp", "udpandtcp", "tcpudp", "udptcp"):
+                return True
         if want == "Both":
-            return g in ("both", "tcpandudp", "udpandtcp", "tcpudp", "udptcp")
+            return False
         return g == want.lower()
     if kind == "service":
         exact, _loose = games._port_forms(want)
@@ -229,19 +234,31 @@ def grade_cell(cell: dict, given) -> bool:
 _lists: dict[str, dict] | None = None
 
 
+def _read_text(path: Path) -> str:
+    """A data file as text: UTF-8 with or without a byte-order mark, any line endings (a copy saved on Windows)."""
+    return path.read_text(encoding="utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
+
+
 def lists() -> dict[str, dict]:
-    """list id (the course id) -> {title, exam, code, doc, rows: [(acronym, printed form)], notes}."""
+    """list id (the course id) -> {title, exam, code, doc, rows: [(acronym, printed form)], taught: [(acronym, form)],
+    fixed: {printed acronym: {acronym, full, source}}, notes}. ``rows`` is the record of the source, as printed;
+    ``taught`` is what the drill asks and shows: the print, or its correction from corrections.yaml."""
     global _lists
     if _lists is None:
-        meta = yaml.safe_load((ACR_DIR / "index.yaml").read_text(encoding="utf-8")) or {}
+        meta = yaml.safe_load(_read_text(ACR_DIR / "index.yaml")) or {}
+        fixes = yaml.safe_load(_read_text(ACR_DIR / "corrections.yaml")) or {}
         out = {}
         for lid, m in meta.items():
             rows = []
-            for ln in (ACR_DIR / f"{lid}.tsv").read_text(encoding="utf-8").splitlines():
+            for ln in _read_text(ACR_DIR / f"{lid}.tsv").split("\n"):
                 if ln.strip():
                     a, _, d = ln.partition("\t")
                     rows.append((a.strip(), d.strip()))
-            out[lid] = {**{k: str(m.get(k, "")) for k in ("title", "exam", "code", "doc")}, "rows": rows, "notes": m.get("notes") or {}}
+            fixed = {str(a): {"acronym": str(f.get("acronym") or a), "full": str(f.get("full") or dict(rows).get(a, "")),
+                              "source": str(f.get("source", ""))} for a, f in (fixes.get(lid) or {}).items()}
+            taught = [(fixed[a]["acronym"], fixed[a]["full"]) if a in fixed else (a, d) for a, d in rows]
+            out[lid] = {**{k: str(m.get(k, "")) for k in ("title", "exam", "code", "doc")}, "rows": rows, "taught": taught,
+                        "fixed": fixed, "notes": m.get("notes") or {}}
         _lists = out
     return _lists
 
@@ -260,12 +277,70 @@ def _word(w: str) -> str:
     return w
 
 
+def _fwords(s: str) -> list[str]:
+    s = unicodedata.normalize("NFKC", str(s or "")).lower().replace("&", " and ")
+    s = re.sub(r"[^a-z0-9+]+", " ", s)
+    return [_word(w) for w in s.split() if w != "and"]
+
+
 def fold(s: str) -> str:
     """A spelled-out form as it is compared: case, hyphens, spaces, punctuation, "and" / "&", a plural s and British
     or American spelling (-ise/-ize, -our/-or, -tre/-ter, -ence/-ense, -yse/-yze) all set aside."""
-    s = unicodedata.normalize("NFKC", str(s or "")).lower().replace("&", " and ")
-    s = re.sub(r"[^a-z0-9+]+", " ", s)
-    return "".join(_word(w) for w in s.split() if w != "and")
+    return "".join(_fwords(s))
+
+
+SLIP_MIN = 8                    # a slip is forgiven only inside a word of at least this many letters
+# Words one slip from a word of the lists that name something else: never taken for a slip (with every word of the
+# lists and of the certificate courses, ``_vocab``). Most pairs that matter are two or more edits apart and fail anyway.
+CONFUSABLE = ("internet intranet inter intra interior internal transfer transport transmit transmission simple single "
+              "secure security access address authentication authorization identity identify directory director "
+              "extended extender emergency emergence distributed distribute prediction predication anonymous autonomous "
+              "service server computing computer media medium").split()
+_vocab_cache: set[str] | None = None
+
+
+def _vocab() -> set[str]:
+    """Every word (folded) of the acronym lists, their accepted forms and the certificate courses' items: a slip
+    that lands on one of these is a different word, not a slip."""
+    global _vocab_cache
+    if _vocab_cache is None:
+        v = {_word(w) for w in CONFUSABLE}
+        for lst in lists().values():
+            for _, d in [*lst["rows"], *lst["taught"]]:
+                v.update(_fwords(d))
+            for note in lst["notes"].values():
+                for x in note.get("also", []):
+                    v.update(_fwords(x))
+        for pid in packs.load_all():
+            p = packs.get(pid) or {}
+            if not p.get("exam"):
+                continue
+            for u in p.get("units", []):
+                for it in u.get("items", []):
+                    for t in _strings(it):
+                        v.update(_fwords(t))
+        _vocab_cache = v
+    return _vocab_cache
+
+
+def _slip(given: list[str], form: list[str]) -> bool:
+    """One slip in one long word, the rest as it should be (spaces and hyphens aside), and the slipped word not itself
+    a word of the lists or the courses ("Intranet" for "Internet", "Director" for "Directory" are other words, never
+    slips)."""
+    g, f = "".join(given), "".join(form)
+    if len(f) < 10 or not engine._edit1(g, f):
+        return False
+    p = next((k for k in range(min(len(g), len(f))) if g[k] != f[k]), min(len(g), len(f)))
+    start, w = 0, form[-1]
+    for k, x in enumerate(form):                 # the word of the form the slip is in
+        if p < start + len(x) or k == len(form) - 1:
+            w = x
+            break
+        start += len(x)
+    if len(w) < SLIP_MIN:
+        return False
+    mine = g[start:start + len(w) + len(g) - len(f)]
+    return mine not in _vocab() and _word(mine) not in _vocab()
 
 
 def _variants(printed: str) -> list[str]:
@@ -286,26 +361,39 @@ def _acr(s: str) -> str:
 
 
 def grade_acronym(lst: dict, i: int, way: str, given) -> dict:
-    """{correct, flag, expected, also, note}. way "a2e": the spelled-out form, forgiving as above, one slip forgiven
-    in a long one (flag "typo"). way "e2a": the acronym, exact but for case, spaces and dots ("PCI DSS", "S.M.A.R.T")."""
-    acr, printed = lst["rows"][i]
-    note = lst["notes"].get(acr) or {}
+    """{correct, flag, expected, also, note, acronym, full}. The entry is asked and shown as taught (the print, or
+    its correction); the printed form is always accepted too, and a corrected entry says what the list prints.
+    way "a2e": the spelled-out form, forgiving as ``fold`` says, one slip forgiven inside one long word (flag
+    "typo"; ``_slip``). way "e2a": the acronym, exact but for case, spaces and dots ("PCI DSS", "S.M.A.R.T")."""
+    acr_p, printed = lst["rows"][i]
+    acr, full = lst["taught"][i]
+    note = lst["notes"].get(acr_p) or {}
+    fix = lst["fixed"].get(acr_p)
     also = [str(x) for x in note.get("also", [])]
+    also_acr = [str(x) for x in note.get("also_acr", [])]
+    said = str(note.get("note", ""))
+    if fix:
+        if full != printed:
+            also = [printed, *also]
+        if acr != acr_p:
+            also_acr = [acr_p, *also_acr]
+        shown = (f"{acr_p}, {printed}" if full != printed else acr_p) if acr != acr_p else printed
+        said = f"CompTIA's list prints: {shown}" + (f". {said}" if said else "")
     given = given if isinstance(given, str) else ""
-    res = {"correct": False, "flag": None, "expected": printed if way == "a2e" else acr, "also": also if way == "a2e" else [str(x) for x in note.get("also_acr", [])],
-           "note": str(note.get("note", "")), "acronym": acr, "full": printed}
+    res = {"correct": False, "flag": None, "expected": full if way == "a2e" else acr, "also": also if way == "a2e" else also_acr,
+           "note": said, "acronym": acr, "full": full}
     if way == "e2a":
         got = _acr(given)
-        same = {_acr(a) for a, d in lst["rows"] if fold(d) == fold(printed)} | {_acr(x) for x in note.get("also_acr", [])}
+        same = {_acr(a) for a, d in lst["taught"] if fold(d) == fold(full)} | {_acr(x) for x in [acr_p, *also_acr]}
         res["correct"] = bool(got) and got in same
         return res
-    got = fold(given)
+    got = _fwords(given)
     if not got:
         return res
-    forms = {fold(v) for p in [printed, *also] for v in _variants(p)}
-    if got in forms:
+    forms = [_fwords(v) for p in [full, *also] for v in _variants(p)]
+    if "".join(got) in {"".join(f) for f in forms}:
         res["correct"] = True
-    elif len(got) >= 10 and any(engine._edit1(got, f) for f in forms):
+    elif any(_slip(got, f) for f in forms):
         res["correct"], res["flag"] = True, "typo"
     return res
 
@@ -488,8 +576,8 @@ def start_acronyms(lid: str, way: str = "a2e", mode: str = "next", seed: int | N
 
 
 def _ask(lst: dict, i: int, way: str) -> dict:
-    acr, printed = lst["rows"][i]
-    return {"i": i, "q": acr if way == "a2e" else printed}
+    acr, full = lst["taught"][i]
+    return {"i": i, "q": acr if way == "a2e" else full}
 
 
 def answer_acronym(oid: str, n: int, given) -> dict:

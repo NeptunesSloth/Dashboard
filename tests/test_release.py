@@ -173,8 +173,8 @@ def test_the_zip_holds_the_app_its_credits_and_the_start_files(entries):
                  "sect_academy.py", "requirements.txt", "README.md", "wheels/fastapi-1.0-py3-none-any.whl",
                  "Start Nereid.bat", "start.sh", "launch.py", "HOW TO START.txt", "BEFORE YOU GO OFFLINE.txt"):
         assert f"Nereid/{must}" in names, must
-    # every course file, dictionary, stroke file and shelf text the app reads
-    for folder in ("packs", "dict", "strokes", "shelf"):
+    # every course file, dictionary, stroke file, shelf text and acronym list the app reads
+    for folder in ("packs", "dict", "strokes", "shelf", "acronyms"):
         on_disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "nereid" / folder).rglob("*")
                    if p.is_file() and "__pycache__" not in p.parts}
         assert on_disk and {f"Nereid/{p}" for p in on_disk} <= names, folder

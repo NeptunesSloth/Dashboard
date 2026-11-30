@@ -35,7 +35,7 @@ export async function tablesPanel(slot, ctx) {
     <p class="dim small">The charts to write on the scratch sheet as the exam starts, filled in from a blank grid.</p>
     <div class="row"><button class="btn" id="tb-subnet">Write the subnet chart</button>${subnetLast ? `<span class="dim small">${esc(lastLine(subnetLast, num))}</span>` : ''}
       ${o.ports.length ? '<button class="btn" id="tb-ports">Write the port table</button>' : ''}</div>
-    ${o.acronyms.length ? `<h3 class="tb-h">Acronyms</h3><p class="dim small">CompTIA's own acronym list for each exam, as printed in its exam objectives.</p>
+    ${o.acronyms.length ? `<h3 class="tb-h">Acronyms</h3><p class="dim small">CompTIA's own acronym list for each exam, from its exam objectives.</p>
       <div class="row">${o.acronyms.map((a) => `<button class="btn" data-acr="${esc(a.list)}">${esc(a.title)}</button>`).join('')}</div>` : ''}`;
   slot.querySelector('#tb-subnet').onclick = () => chooseSubnet(o, ctx);
   const p = slot.querySelector('#tb-ports'); if (p) p.onclick = () => choosePorts(o, ctx);
@@ -95,26 +95,45 @@ async function runTable(spec, ctx) {
   };
   const head = () => `<h1>${esc(t.name)}</h1><div class="row tb-top"><p class="dim grow" id="tb-say">${t.last ? esc(lastLine(t.last, num)) : 'Type every empty cell, then check.'}</p>${timerOn() ? '<span class="timer" id="tb-time" role="timer" aria-label="Time so far">0:00</span>' : ''}</div>`;
   const grid = (body) => `<div class="hx hx-table tb-table"><div class="scroll-x"><table class="hx-grid"><thead><tr>${t.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div></div>`;
-  const rowName = (row, r) => (row[0] && row[0].t != null ? String(row[0].t) : `row ${r + 1}`);
+  const rowName = (row, r) => { const g = row.find((c) => c.t != null); return g ? String(g.t) : `row ${r + 1}`; };   // the row's first given cell
   const blank = () => {
+    asked = false;
     view.innerHTML = `${head()}${grid(t.rows.map((row, r) => `<tr>${row.map((cell, c) => (cell.blank
       ? `<td class="hx-blank"><input type="text" class="tb-in" data-r="${r}" data-c="${c}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${esc(t.cols[c])}, ${esc(rowName(row, r))}"></td>`
       : `<td>${esc(cell.t)}</td>`)).join('')}</tr>`).join(''))}
+      <p class="small tb-empty" id="tb-empty" role="status"></p>
       <div class="row acts"><a class="btn" href="/tests" data-link id="tb-stop">Stop</a><button class="btn primary grow" id="tb-check">Check the table</button></div>`;
     const ins = [...view.querySelectorAll('.tb-in')];
-    ins.forEach((inp, k) => { inp.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); if (ins[k + 1]) ins[k + 1].focus(); else check(); } }; });
+    const at = (r, c) => view.querySelector(`.tb-in[data-r="${r}"][data-c="${c}"]`);
+    // Enter: the next cell in reading order (the last one checks); up and down arrows: the same column a row away
+    ins.forEach((inp, k) => {
+      inp.onkeydown = (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); if (ins[k + 1]) ins[k + 1].focus(); else check(); return; }
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          const to = at(Number(inp.dataset.r) + (e.key === 'ArrowDown' ? 1 : -1), inp.dataset.c);
+          if (to) { e.preventDefault(); to.focus(); }
+        }
+      };
+      inp.oninput = () => { asked = false; const n = view.querySelector('#tb-empty'); if (n) n.textContent = ''; view.querySelector('#tb-check').textContent = 'Check the table'; };
+    });
     if (ins[0]) ins[0].focus();
     view.querySelector('#tb-stop').addEventListener('click', stopClock);
     view.querySelector('#tb-check').onclick = check;
     stopClock();
     if (timerOn()) { began = Date.now(); clock = setInterval(tick, 1000); }
   };
-  let sending = false;
+  let sending = false; let asked = false;
   async function check() {
     if (sending) return;
     const cells = t.rows.map((row, r) => row.map((_, c) => { const i = view.querySelector(`.tb-in[data-r="${r}"][data-c="${c}"]`); return i ? i.value : ''; }));
-    const empty = cells.flat().filter((v, k) => t.rows.flat()[k].blank && !String(v).trim()).length;
-    if (empty && !confirm(`${empty} cell${empty === 1 ? ' is' : 's are'} still empty. Check the table anyway?`)) return;
+    const empty = [...view.querySelectorAll('.tb-in')].filter((i) => !i.value.trim());
+    if (empty.length && !asked) {           // asked once, in the page: an empty cell is marked wrong
+      asked = true;
+      view.querySelector('#tb-empty').textContent = `${num(empty.length)} ${empty.length === 1 ? 'cell is' : 'cells are'} still empty and would be marked wrong. Fill ${empty.length === 1 ? 'it' : 'them'} in, or check the table as it is.`;
+      view.querySelector('#tb-check').textContent = 'Check it as it is';
+      empty[0].focus();
+      return;
+    }
     sending = true;
     const res = await api('/api/tables/check', { id: t.table, cells });
     sending = false;
@@ -144,8 +163,8 @@ function chooseAcronyms(a, ctx) {
   const n = num(a.count); const pos = num(a.pos) >= n ? 0 : num(a.pos);
   const to = Math.min(n, pos + 20);
   view.innerHTML = `<h1>${esc(a.title)}</h1>
-    <p class="dim lede">The ${num(n)} acronyms on the official list for ${esc(a.exam)} ${esc(a.code)}, spelled out as the exam objectives print them. Twenty a round; the ones you miss come back at the end of the round. Practice only: nothing is scheduled.</p>
-    <section class="panel"><h2>Which way</h2><div class="optset" id="tb-way"><label><input type="radio" name="tb-w" value="a2e" checked><span>Acronym to its spelled-out form</span><span class="dim small">Case, hyphens, "and" or "&amp;", a plural s and British or American spelling do not matter; one slip in a long answer is forgiven and pointed out.</span></label>
+    <p class="dim lede">The ${num(n)} acronyms on the official list for ${esc(a.exam)} ${esc(a.code)}, spelled out as the exam objectives print them; where the list has a plain misprint, the established form is asked and the print is named beside it. Twenty a round; the ones you miss come back at the end of the round. Practice only: nothing is scheduled.</p>
+    <section class="panel"><h2>Which way</h2><div class="optset" id="tb-way"><label><input type="radio" name="tb-w" value="a2e" checked><span>Acronym to its spelled-out form</span><span class="dim small">Case, hyphens, "and" or "&amp;", a plural s and British or American spelling do not matter; one slip in a long word is forgiven and pointed out, unless it makes another word.</span></label>
       <label><input type="radio" name="tb-w" value="e2a"><span>Spelled-out form to its acronym</span><span class="dim small">Exact, but capitals do not matter.</span></label></div>
     <h3>Which entries</h3><div class="optset" id="tb-mode"><label><input type="radio" name="tb-m" value="next" checked><span>${pos === 0 && num(a.pos) >= n ? 'From the start again' : 'The next twenty'}</span><span class="dim small">Entries ${num(pos + 1)} to ${num(to)} of ${num(n)}, in the list's order</span></label>
       <label><input type="radio" name="tb-m" value="missed" ${num(a.missed) ? '' : 'disabled'}><span>Only the ones missed</span><span class="dim small">${num(a.missed) ? `${num(a.missed)} missed and not yet put right` : 'None missed so far'}</span></label></div>
@@ -173,7 +192,7 @@ async function runAcronyms(spec, ctx) {
   };
   const draw = () => {
     const q = qs[cur]; const again = cur >= base;
-    view.innerHTML = `<div class="session"><div class="top"><button aria-label="Stop the round" id="ac-exit">Stop</button><div class="bar"><i style="width:${Math.round(100 * Math.min(cur, qs.length) / qs.length)}%"></i></div><span class="tally num"><b>${cur + 1}</b> of ${qs.length}</span></div>
+    view.innerHTML = `<div class="session"><div class="top"><button aria-label="Stop the round" id="ac-exit">Stop</button><div class="bar"><i style="width:${num(Math.round(100 * Math.min(cur, qs.length) / qs.length))}%"></i></div><span class="tally num"><b>${num(cur + 1)}</b> of ${num(qs.length)}</span></div>
       <div class="ex"><p class="ask">${esc(d.title)} · ${d.way === 'a2e' ? 'Spell it out' : 'The acronym'}${again ? ' · once more' : ''}</p><h2 class="prompt${d.way === 'e2a' ? ' long' : ''}">${esc(q.q)}</h2>
       <div class="typed"><input type="text" id="ac-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" enterkeyhint="done"></div>
       <div class="foot" id="ac-foot"><button class="btn primary big" id="ac-check">Check</button></div></div></div>`;
