@@ -13,7 +13,7 @@ units:
       This unit fills in everything Domain 3 lists that the first two units left out.
 
       ## Models and infrastructure
-      Cloud comes as **public**, **private**, **community** and **multicloud**. Each is weighed on *technical* considerations (availability, resilience, usability, responsibility, compute, power, ease of recovery) and *business* ones (sovereignty, classification, cost, ownership, scalability, risk). Networks are split **physically** (separate hardware) or **logically** (VLANs, subnets) into **security zones**.
+      Cloud comes as **public**, **private**, **community** and **multicloud**. Each is weighed on *technical* considerations (availability, resilience, usability, responsibility, compute, power, ease of recovery, proprietary versus open source) and *business* ones (sovereignty, classification, cost, ownership, environmental requirements, scalability, risk). Networks are split **physically** (separate hardware) or **logically** (VLANs, subnets) into **security zones**.
 
       ## Data
       Data is **structured** or **unstructured**, and classified. Names vary, but two ladders are common:
@@ -23,7 +23,7 @@ units:
       | Commercial | public, sensitive, confidential, restricted |
       | Government | confidential, secret, top secret |
 
-      *Critical* rates how badly the business needs the data, not how secret it is. Handling follows the label: **labeling**, **geofencing**, storage location, and a **life cycle** that ends in disposal.
+      *Critical* rates how badly the business needs the data, not how secret it is. Handling follows the label: **labeling**, **geofencing**, storage location, and a **life cycle** that ends in disposal. Some data carries its own rules: health, personal, financial, **child/minor** and **legal** data. **Data transposition** shuffles values between records so test data keeps its shape but no row is real.
 
       ## Resilience
       - **Redundancy**: load balancing, clustering, autoscaling, dual power supplies, generators.
@@ -103,6 +103,8 @@ units:
       - {id: sp-3c-capacity-planning, type: concept, term: "Capacity planning",
          def: "Forecasting the people, technology and infrastructure that will be needed to meet future demand, including the extra load carried when a component is lost."}
       # --- coverage questions ---
+      - {id: sp-3c-data-transposition, type: concept, term: "Data transposition",
+         def: "Rearranging values so that they no longer sit in their original positions, for example by shuffling a column's entries between records, so that a data set keeps its realistic format and overall statistics while no row shows its true values."}
       - {id: sp-3c-q01, type: mcq,
          q: "A web application runs on one server that regularly reaches 100% CPU. The team adds three identical servers and needs requests spread across all four, with any server that stops answering health checks removed from rotation. Which component provides this?",
          choices: ["A load balancer", "An active/passive cluster", "A redundant power supply", "A warm site"],
@@ -170,7 +172,7 @@ units:
          why: "Small embedded and OT devices have little processing capacity and energy, so heavyweight controls will not fit, and protection has to come from the surrounding network. The other choices are business concerns unrelated to the device's hardware."}
       - {id: sp-3c-q14, type: mcq,
          q: "A contractor must administer one Linux server for two weeks. Which remote access design best applies least privilege?",
-         choices: ["A VPN account that places the contractor's laptop on the server VLAN", "Brokered access to that one server through a gateway, using an account that expires after two weeks", "The server's SSH port published to the internet with a strong password", "A shared administrator login already used by the internal team"],
+         choices: ["A VPN account that places the contractor's laptop on the server VLAN", "Gateway access to that one server, on an account that expires in two weeks", "The server's SSH port published to the internet with a strong password", "A shared administrator login already used by the internal team"],
          answer: 1,
          why: "Access limited to one host, for a limited time, through a controlled gateway grants only what the task needs. A VPN onto the server VLAN exposes every other server in that segment to the contractor's laptop."}
       - {id: sp-3c-q15, type: mcq,
@@ -178,6 +180,31 @@ units:
          choices: ["Public cloud", "Community cloud", "On-premises", "Multicloud"],
          answer: 2,
          why: "On-premises gives full ownership and control, along with full responsibility for securing everything. A community cloud is shared with other organizations and run on infrastructure the supplier would not own outright."}
+      - {id: sp-3c-q16, type: mcq,
+         q: "A payroll analytics team needs a test data set in which the salary column has the same range and average as production, but no employee's row shows that employee's real salary. A script moves each salary value to a randomly chosen other row. Which data protection method is this?",
+         choices: ["Tokenization", "Masking", "Data transposition", "Hashing"],
+         answer: 2,
+         why: "Shuffling real values between records keeps the column's overall statistics while breaking the link between each person and their figure, which is transposition. Masking would hide part of each value, tokenization would replace each value with a stand-in, and hashing would destroy the range and average altogether."}
+      - {id: sp-3c-q17, type: mcq,
+         q: "An education app for primary-school pupils collects names, voice recordings and class progress. A review finds that its consent and retention rules are the same as those of the company's adult product. Which data compliance category calls for stricter handling here?",
+         choices: ["Child/minor data", "Financial data", "Intellectual property", "Legal data"],
+         answer: 0,
+         why: "Data about children usually carries extra legal protection, such as verified parental consent and tighter limits on collection and retention (COPPA in the United States, for example), so adult rules are not enough. Nothing here is payment, proprietary or litigation material."}
+      - {id: sp-3c-q18, type: mcq,
+         q: "Emails between a company's general counsel and its outside law firm about a pending lawsuit sit in a shared mailbox that the whole operations team can open. Which data compliance category are these emails, and what is the main handling concern?",
+         choices: ["Health data; wide access breaches patient confidentiality", "Legal data; wide access could waive privilege and harm the case", "Financial data; wide access breaches card-industry rules", "Public data; they need no special handling at all"],
+         answer: 1,
+         why: "Communications with lawyers about litigation are legal data, often protected by legal privilege, which careless sharing can weaken, so access must be limited to those who need it. The emails contain no health or card data, and they are plainly not public."}
+      - {id: sp-3c-q19, type: mcq,
+         q: "A team compares two VPN products. With the first, anyone can read and audit the code, but fixes come from volunteers and the team must track and apply them itself. The second comes with a vendor support contract and patch commitments, but its code cannot be inspected. Which technical consideration is the team weighing?",
+         choices: ["Usability", "Ease of recovery", "Compute", "Proprietary versus open source"],
+         answer: 3,
+         why: "Inspectable code with community support against closed code with vendor support is the open source versus proprietary trade-off. Usability concerns how easily people work with a product, and neither recovery nor processing capacity is being compared."}
+      - {id: sp-3c-q20, type: mcq,
+         q: "A company plans a small server room in a converted warehouse in a hot, humid region. The hardware warranty requires 18-27 °C and controlled humidity, and the building has no cooling. Which business consideration must the architecture address?",
+         choices: ["Data sovereignty", "Scalability", "Environmental requirements", "Ownership"],
+         answer: 2,
+         why: "The temperature, humidity and similar conditions that equipment needs are environmental requirements, and ignoring them risks failures and a void warranty. Where the data is governed, how far the system can grow and who owns it are not the issue here."}
 
   # ───────────────────────── Exam-hard practice 1 ─────────────────────────
   - id: sp-3d
@@ -208,7 +235,7 @@ units:
          why: "In PaaS the provider maintains the operating system and runtime while the customer remains responsible for its own code and data. The customer has no access to the platform hosts, so it cannot patch them."}
       - {id: sp-3d-q02, type: mcq,
          q: "A storage bucket holding invoices is found with this policy: Principal '*', Action 'GetObject', Effect 'Allow'. The company has 40 cloud accounts and wants the BEST way to stop this misconfiguration from ever being deployed again. What should it implement?",
-         choices: ["Provider-managed encryption at rest on every bucket", "A quarterly manual review of bucket policies in each account", "Infrastructure templates deployed through a pipeline that rejects public-access policies", "A longer retention period for bucket access logs"],
+         choices: ["Provider-managed encryption at rest turned on for every bucket", "A quarterly manual review of bucket policies in each account", "Templates deployed by a pipeline that rejects public-access policies", "A longer retention period for the bucket access logs in every account"],
          answer: 2,
          why: "An automated policy check in the deployment pipeline prevents the bad setting before it exists, in every account. Provider-managed encryption at rest does not help, because the service decrypts objects for anyone the policy allows to read them."}
       - {id: sp-3d-q03, type: mcq,
@@ -223,7 +250,7 @@ units:
          why: "Infrastructure shared by several organizations with common compliance needs, and closed to outsiders, is a community cloud. A private cloud serves one organization only."}
       - {id: sp-3d-q05, type: mcq,
          q: "A company rewrites its order-processing service as serverless functions triggered by messages on a queue. Which security task remains MOST important for the company's own team?",
-         choices: ["Patching the operating system of the function hosts", "Giving each function a narrowly scoped role and validating the event data it receives", "Hardening the hypervisor that separates tenants", "Installing endpoint agents on the function hosts"],
+         choices: ["Patching the operating system of the hosts that run the functions", "Scoping each function's role narrowly and validating the events it receives", "Hardening the hypervisor that separates the provider's tenants", "Installing endpoint detection agents on the function hosts"],
          answer: 1,
          why: "With serverless the provider runs the hosts, so what is left to the customer is the code, its input handling and the permissions each function holds. Host patching, hypervisors and host agents are outside the customer's reach."}
       - {id: sp-3d-q06, type: mcq,
@@ -288,17 +315,17 @@ units:
          why: "SFTP runs entirely inside one SSH session on TCP 22 and supports key-based authentication for automated jobs. FTPS also encrypts, but it keeps FTP's separate control and data channels, so more ports must be opened."}
       - {id: sp-3d-q18, type: mcq,
          q: "Switch management interfaces answer SSH from the user VLAN. After a phished workstation is used to guess a switch password, which change BEST protects the switches?",
-         choices: ["Moving SSH on the switches to a non-standard port", "Requiring longer passwords on the switch accounts", "Moving management interfaces to a dedicated network reachable only through a hardened jump server", "Replacing SSH with web-based management on the user VLAN"],
+         choices: ["Moving SSH on every switch to a non-standard, unadvertised port", "Requiring longer, unique passwords on every switch account", "A dedicated management network reached only through a hardened jump server", "Replacing SSH with HTTPS web management reachable from the user VLAN"],
          answer: 2,
          why: "Taking the management plane off the production network means a compromised workstation has no path to it at all. Longer passwords and a different port leave the interface exposed to the same attacker."}
       - {id: sp-3d-q19, type: mcq,
          q: "An administrator uses one account for email, web browsing and domain administration. She opens a malicious attachment, and the attacker immediately holds domain administrator rights. Which change would MOST directly have limited the damage?",
-         choices: ["Converting her account to a group managed service account", "Giving her a standard account for daily work and a separate administrative account used only for administration", "Sharing one emergency administrator account among the whole team", "Adding her account to additional administrative groups with narrower names"],
+         choices: ["Converting her one account into a group managed service account", "A standard account for daily work and a separate account used only to administer", "Sharing one emergency administrator account among the whole team", "Adding her account to additional administrative groups with narrower names"],
          answer: 1,
          why: "With separate accounts, malware that runs in the daily session inherits only standard user rights. A group managed service account is for services, not for people to log in with."}
       - {id: sp-3d-q20, type: mcq,
          q: "An access review shows: user=mrossi; 2022 transferred from accounts payable to procurement; current roles: AP-ApprovePayments, PROC-CreateVendor. He can now create a vendor and approve payments to it. Which control would MOST directly have prevented this?",
-         choices: ["Multifactor authentication on the finance system", "Annual password rotation", "Just-in-time elevation for administrative tasks", "Role-based provisioning that removes the old role's entitlements at transfer"],
+         choices: ["Multifactor authentication on every finance-system login", "Annual rotation of every finance user's password", "Just-in-time elevation for the system's administrative tasks", "Role-based provisioning that removes the old role's entitlements at transfer"],
          answer: 3,
          why: "The problem is privilege creep, and tying entitlements to the current role removes the old ones at the moment of transfer. MFA and password rotation verify who he is; they do nothing about what he is allowed to do."}
       - {id: sp-3d-q21, type: mcq,
@@ -361,7 +388,7 @@ units:
          why: "In tunnel mode the gateways do the work: the hosts see only normal packets, and the original packet travels hidden inside a new one between the two gateways."}
       - {id: sp-3d-o03, type: order,
          q: "A team manages its cloud network as infrastructure as code. Put the steps of making a secure change in order.",
-         steps: ["An engineer commits the template change to a branch in the repository", "Automated policy checks and a peer review examine the change", "The approved change is merged into the main branch", "The pipeline applies the change to a test environment and verifies it", "The pipeline applies the same change to production"],
+         steps: ["An engineer commits the template change to a branch in the repository", "Automated policy checks and a peer review examine the change", "The approved change is merged into the main branch", "The pipeline deploys the merged main branch to a test environment and verifies it", "The pipeline promotes the same tested change to production"],
          why: "Review and automated checks come before the merge so that a bad template is caught before it can be applied anywhere, and testing comes before production so the same definition is proven first."}
 
   # ───────────────────────── Exam-hard practice 2 ─────────────────────────
@@ -440,7 +467,7 @@ units:
          why: "A document takes the highest classification of anything it contains, and Secret ranks above Confidential in the government scheme. Marking it Top secret would over-classify it, since nothing in it is at that level."}
       - {id: sp-3e-q11, type: mcq,
          q: "Card numbers exist in a billing database column and also in support-chat transcripts and scanned PDF forms. A discovery tool that matches the database column finds the first set but none of the second. Why, and what is needed?",
-         choices: ["The second set is encrypted; the tool needs the decryption keys", "The second set is tokenized; the tool needs access to the vault", "The second set is structured; the tool needs the table schema", "The second set is unstructured; the tool needs content inspection with pattern matching and text recognition"],
+         choices: ["The second set is encrypted; the tool needs the keys to decrypt each file", "The second set is tokenized; the tool needs access to the token vault", "The second set is structured; the tool needs the schema of each table", "The second set is unstructured; the tool needs content matching and text recognition"],
          answer: 3,
          why: "Free text and scanned images have no fields to point a tool at, so finding card numbers in them takes pattern matching on content, and text recognition for images. Nothing in the scenario says the transcripts are encrypted or tokenized."}
       - {id: sp-3e-q12, type: mcq,
@@ -508,6 +535,21 @@ units:
          choices: ["Clustering", "Load balancing", "A second hot site built from the same image", "Platform diversity"],
          answer: 3,
          why: "Running part of the estate on a different operating system or software stack means one bad update cannot take out everything at once. Clusters, load balancers and further identical sites all share the same faulty build."}
+      - {id: sp-3e-q25, type: mcq,
+         q: "A firm's recovery site is 3 km from its head office, on the same river flood plain and fed by the same electricity substation. Which site consideration does this design neglect?",
+         choices: ["Environmental separation from the primary site", "The choice of a hot, warm or cold site", "The retention period of its backups", "Platform diversity among its servers"],
+         answer: 0,
+         why: "A recovery site exposed to the same flood and the same power failure as the primary can be lost in the same event, so environmental and geographic separation is what is missing. The type of site, retention and diversity all matter, but none of them helps if both sites are under water."}
+      - {id: sp-3e-q26, type: mcq,
+         q: "A file server keeps its data on a RAID 1 mirror, and the manager says that makes separate backups unnecessary. A user then deletes a project folder, and ransomware later encrypts the share. What does the mirror provide in each case?",
+         choices: ["The folder can be taken from the second disk; the encryption cannot", "No recovery: both changes are written to the two disks at once", "Both can be undone, because the second disk is kept offline", "Both can be undone, because RAID 1 keeps earlier file versions"],
+         answer: 1,
+         why: "A mirror protects against a failed disk by writing every change to both disks, deletions and encryption included, so it is storage redundancy, not a backup. Neither disk is offline and RAID keeps no history; only separate, versioned or immutable backups bring the data back."}
+      - {id: sp-3e-q27, type: mcq,
+         q: "All 400 of a company's virtual servers, including those at its recovery site, run on one hypervisor product. A flaw in that hypervisor lets one crafted packet crash every host. Which change BEST limits the effect of such a flaw?",
+         choices: ["Adding more hosts that run the same hypervisor", "Moving the recovery site to another region", "Clustering the hosts within each data centre", "Running part of the estate on a different virtualization platform"],
+         answer: 3,
+         why: "When every host shares one hypervisor, one flaw is a single point of failure across every site; a second virtualization platform keeps part of the estate running. More hosts, another region and clustering all repeat the same hypervisor and fail in the same way."}
       - {id: sp-3e-m01, type: multi,
          q: "Which TWO controls protect data while it is in transit? (Choose TWO.)",
          choices: ["TLS on the connection", "An IPsec VPN between the two sites", "Full-disk encryption", "Transparent encryption of database files", "Immutable backups"],

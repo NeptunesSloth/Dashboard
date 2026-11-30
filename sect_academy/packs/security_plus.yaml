@@ -40,7 +40,7 @@ units:
 
       Types:
 
-      - **Preventive** stops it; **deterrent** (SY0-801 words it *deterring*) discourages it
+      - **Preventive** stops it; **deterring** (older material says *deterrent*) discourages it
       - **Detective** finds it; **corrective** fixes it
       - **Compensating** stands in for a control you cannot use
       - **Directive** tells people what to do
@@ -99,7 +99,7 @@ units:
          why: "Reviewing recordings identifies what happened after the fact, which is detective. It is not preventive because recording alone does not stop anyone from entering."}
       - {id: sp-1a-q05, type: mcq,
          q: "A lab instrument runs an operating system that can no longer be patched, and the patching standard cannot be met. The team isolates it on its own network segment behind strict firewall rules. In relation to the patching requirement, which control type is the isolation?",
-         choices: ["Compensating", "Directive", "Deterrent", "Corrective"],
+         choices: ["Compensating", "Directive", "Deterring", "Corrective"],
          answer: 0,
          why: "A compensating control substitutes for a required control that cannot be applied, here patching. It is not corrective, because nothing is being repaired after an incident."}
       - {id: sp-1a-q06, type: mcq,
@@ -109,12 +109,12 @@ units:
          why: "Managerial controls work through oversight and planning, such as risk assessments. The nightly tape swap is tempting but is an operational control, because it is a day-to-day task carried out by staff."}
       - {id: sp-1a-q07, type: mcq,
          q: "A warehouse mounts dummy camera domes and 'Premises under surveillance' signs. Nothing is recorded or monitored. Which control type best describes these measures?",
-         choices: ["Detective", "Deterrent", "Corrective", "Compensating"],
+         choices: ["Detective", "Deterring", "Corrective", "Compensating"],
          answer: 1,
-         why: "They only discourage an intruder from trying, which is deterrent. They cannot be detective because no recording or monitoring takes place."}
+         why: "They only discourage an intruder from trying, which is a deterring control. They cannot be detective because no recording or monitoring takes place."}
       - {id: sp-1a-q08, type: mcq,
          q: "Ransomware encrypts a file server and the team restores the data from last night's backup. Which control type is the restoration?",
-         choices: ["Preventive", "Detective", "Corrective", "Deterrent"],
+         choices: ["Preventive", "Detective", "Corrective", "Deterring"],
          answer: 2,
          why: "Restoring from backup repairs the damage after an incident, which is corrective. A backup does not prevent the attack from happening."}
       - {id: sp-1a-q09, type: mcq,
@@ -214,7 +214,7 @@ units:
          answer: 0,
          why: "Symmetric ciphers such as AES are designed for fast bulk encryption. Asymmetric algorithms are much slower and are normally used only to exchange or protect the symmetric key."}
       - {id: sp-1b-q06, type: mcq,
-         q: "A browser needs to learn immediately whether one website certificate has been revoked, without downloading a complete list of revocations. Which mechanism does it use?",
+         q: "A client application must check, at the moment it connects, whether one particular server certificate has been revoked, without downloading the CA's complete list of revocations. Which mechanism is designed for this?",
          choices: ["CRL", "CSR", "Key escrow", "OCSP"],
          answer: 3,
          why: "OCSP answers a real-time query about a single certificate. A CRL also conveys revocation, but it is the full published list the question rules out."}
@@ -323,7 +323,7 @@ units:
          why: "Prioritization combines severity with likelihood and impact: the exposed, high-value server carries far more risk. Treating equal CVSS scores as equal priority ignores that context."}
       - {id: sp-2a-q05, type: mcq,
          q: "A security bulletin lists 'CVE-2026-12345' with a base score of 7.5. What does the CVE entry itself represent?",
-         choices: ["A unique identifier for one publicly disclosed vulnerability", "A severity rating between 0 and 10", "The vendor's patch release number", "A code name for the threat actor involved"],
+         choices: ["A unique identifier for one publicly disclosed vulnerability", "A severity rating for the flaw on a scale from 0 to 10", "The release number of the vendor's patch for the flaw", "A code name for the threat actor exploiting the flaw"],
          answer: 0,
          why: "A CVE is a catalogue identifier for a specific flaw. The 7.5 severity rating comes from CVSS, which is a separate scoring system."}
       - {id: sp-2a-q06, type: mcq,
@@ -464,7 +464,7 @@ units:
          why: "Corrupting the training data to change a model's behaviour is poisoning. Prompt injection and jailbreaking manipulate a model through its inputs at run time without altering what it learned."}
       - {id: sp-2b-q12, type: mcq,
          q: "An AI assistant drafts a compliance memo that confidently cites a regulation which does not exist. What is this failure called, and what is the best safeguard?",
-         choices: ["Prompt injection; block all external web content", "Data poisoning; retrain the model from scratch", "Hallucination; have a person verify output against authoritative sources", "Evasion; add more antivirus signatures"],
+         choices: ["Prompt injection; block the assistant from reading any web content", "Data poisoning; retrain the model from scratch on vetted data", "Hallucination; have a person check it against authoritative sources", "Evasion; add signatures for the malformed inputs to the filter"],
          answer: 2,
          why: "Plausible but fabricated output is a hallucination, and human review against trusted sources is the practical control. Nothing suggests an attacker supplied instructions, so it is not prompt injection."}
 
@@ -534,7 +534,7 @@ units:
          why: "An air gap is physical isolation with no network path at all. A VLAN is only logical segmentation on shared equipment and can be bypassed by misconfiguration."}
       - {id: sp-3a-q03, type: mcq,
          q: "A company must make a web server reachable from the internet without exposing its internal database network. Where should the web server be placed?",
-         choices: ["On the internal LAN next to the database", "On the out-of-band management network", "Directly on the internet, outside all firewalls", "In a screened subnet between the internet and the internal network"],
+         choices: ["On the internal LAN, next to the database it queries", "On the out-of-band management network for the servers", "Directly on the internet, outside all of the firewalls", "In a screened subnet between the internet and the internal network"],
          answer: 3,
          why: "A screened subnet lets the public reach the web server while a firewall still separates it from internal systems. Placing it on the internal LAN would give a compromised web server direct access to the database network."}
       - {id: sp-3a-q04, type: mcq,
@@ -568,7 +568,7 @@ units:
          answer: 0,
          why: "A group managed service account has its password generated and rotated automatically by the directory, so no person needs to know it. A shared local administrator account spreads a privileged password even further."}
       - {id: sp-3a-q10, type: mcq,
-         q: "A company wants remote staff to reach only the specific applications they need, and only after their identity and device health are verified. Which approach matches a Zero Trust architecture?",
+         q: "A company wants remote staff to stop landing on the internal network when they connect, and wants a stolen or unpatched laptop refused even when the right password is typed. Which approach matches a Zero Trust architecture?",
          choices: ["A full-tunnel VPN that places users on the internal LAN", "A flat internal network behind a strong perimeter firewall", "Per-application access granted after identity and device checks", "A shared remote-desktop account for each department"],
          answer: 2,
          why: "Zero Trust grants narrowly scoped access per request after verifying user and device. A full-tunnel VPN gives broad network access once connected, which is the implicit trust the model avoids."}
@@ -824,13 +824,13 @@ units:
       | Activity | Key idea |
       |---|---|
       | Preparation | training, playbooks, tabletop exercises |
-      | Identification | detection, threat hunting |
+      | Identification | detection, internal and external advisories, threat hunting |
       | Investigation | forensics, chain of custody |
       | Containment | quarantine, isolation |
       | Negotiation | dealing with an extortionist |
       | Eradication and recovery | remove the cause, restore service |
       | Notification | stakeholders, customers, law enforcement, mandatory reports |
-      | Post-incident | lessons learned, root cause analysis |
+      | Post-incident | lessons learned, root cause analysis, post-incident reporting (PIR) |
 
       For evidence, work on a verified bit-level copy, never the original.
     items:
@@ -853,7 +853,7 @@ units:
       - {id: sp-4b-jit, type: concept, term: "Just-in-time access",
          def: "Granting elevated permissions only at the moment they are required and removing them automatically after a short period."}
       - {id: sp-4b-passkey, type: concept, term: "Passkey",
-         def: "A phishing-resistant login credential based on public-key cryptography, stored on the user's device and unlocked locally with a biometric or PIN instead of a typed secret."}
+         def: "A phishing-resistant login credential based on public-key cryptography, held on the user's device or synced through their password manager, and unlocked locally with a biometric or PIN instead of a typed secret."}
       - {id: sp-4b-chain-of-custody, type: concept, term: "Chain of custody",
          def: "A documented, unbroken record of who collected, held and transferred each piece of evidence, and when."}
       - {id: sp-4b-playbook, type: concept, term: "Playbook",

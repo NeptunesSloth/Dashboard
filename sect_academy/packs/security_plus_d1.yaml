@@ -162,7 +162,7 @@ units:
       - id: sp-1c-tpm
         type: concept
         term: "Trusted Platform Module (TPM)"
-        def: "A chip bound to one computer's motherboard that generates and seals keys for that machine and releases them only if start-up measurements are unchanged."
+        def: "A hardware root of trust built into one computer, as a chip on its board or as firmware in its processor, that generates and seals keys for that machine and releases them only if start-up measurements are unchanged."
       - id: sp-1c-hsm
         type: concept
         term: "Hardware security module (HSM)"
@@ -233,7 +233,7 @@ units:
         q: "A laptop's disk-encryption key must be bound to that one machine and released automatically only when the firmware and boot loader measurements match their known-good values. Which component provides this?"
         choices: ["Hardware security module", "Key management system", "Trusted Platform Module", "Certificate authority"]
         answer: 2
-        why: "A TPM is soldered to one device, seals keys to boot measurements and releases them only if nothing has changed. An HSM also protects keys in hardware but is a shared appliance serving many systems, not tied to one laptop's boot state."
+        why: "A TPM belongs to one device (a chip on its board or firmware in its processor), seals keys to boot measurements and releases them only if nothing has changed. An HSM also protects keys in hardware but is a shared appliance serving many systems, not tied to one laptop's boot state."
       - id: sp-1c-q12
         type: mcq
         q: "An internal certificate authority needs its signing key generated and held in a tamper-resistant, rack-mounted device that several servers reach over the network and that performs the signing itself. Which tool is this?"
@@ -245,13 +245,25 @@ units:
         q: "A cloud team has hundreds of encryption keys spread across storage, databases and applications. It wants one place to create, rotate and retire them, set who may use each key, and audit every use. Which tool BEST fits?"
         choices: ["Key management system", "Trusted Platform Module", "Certificate revocation list", "Key escrow"]
         answer: 0
-        why: "A key management system centralises the whole key life cycle with policy and audit. Key escrow only lodges copies with a third party for recovery; it does not rotate keys or control their use."
+        why: "A key management system centralizes the whole key life cycle with policy and audit. Key escrow only lodges copies with a third party for recovery; it does not rotate keys or control their use."
       - id: sp-1c-q14
         type: mcq
         q: "Holiday photos emailed by an employee are found to carry customer records hidden in the least significant bits of the pixel data. The images look normal. Which technique was used?"
         choices: ["Data masking", "Steganography", "Tokenization", "Code obfuscation"]
         answer: 1
         why: "Hiding data inside an innocent carrier file so that its existence goes unnoticed is steganography. Code obfuscation makes program logic hard to follow; it does not conceal a payload inside media."
+      - id: sp-1c-q15
+        type: mcq
+        q: "A security patch replaces a shared library on a production server, and the package manager reports success. A scan of the running order-processing application still finds the vulnerable library version loaded in its memory. Which technical implication of the change has not been dealt with?"
+        choices: ["Allow list update", "Application restart", "Version control commit", "Updating the network diagram"]
+        answer: 1
+        why: "A running process keeps the copy of the library it loaded at start-up, so the fix takes effect only after the application is restarted, which the change must plan for. An allow list, a commit or a diagram changes nothing about code already in memory."
+      - id: sp-1c-q16
+        type: mcq
+        q: "A company moves its staff from hardware tokens to an authenticator app, and the change goes well. A month later the help desk is still following its documented token-replacement steps and posting new hardware tokens to users who report a lost phone. Which change management step was missed?"
+        choices: ["Updating the network diagrams", "Rehearsing the backout plan", "Agreeing the maintenance window", "Updating the help-desk procedures"]
+        answer: 3
+        why: "When a change alters how a task is done, the written procedures must be updated with it, or staff keep working to the old process. Diagrams record how systems connect, not the steps people follow, and the backout plan and window concern the change itself, which succeeded."
 
   # ───────────────── Domain 1 — exam-hard: controls and change ─────────────────
   - id: sp-1d
@@ -436,9 +448,9 @@ units:
       - id: sp-1d-m03
         type: multi
         q: "Which TWO of these are corrective controls? (Choose TWO.)"
-        choices: ["Restoring a file server from backup after ransomware", "A camera recording the server-room door", "Re-imaging a workstation after malware is found on it", "A 'Trespassers will be prosecuted' sign", "A mantrap at the data-centre entrance", "An acceptable use policy"]
+        choices: ["Restoring a file server from backup after ransomware", "A camera recording the server-room door", "Re-imaging a workstation after malware is found on it", "A 'Trespassers will be prosecuted' sign", "An access control vestibule at the data-centre entrance", "An acceptable use policy"]
         answers: [0, 2]
-        why: "Restoring and re-imaging both return a system to a good state after an event, which is corrective. The camera is detective, the sign deterring, the mantrap preventive and the policy directive."
+        why: "Restoring and re-imaging both return a system to a good state after an event, which is corrective. The camera is detective, the sign deterring, the vestibule preventive and the policy directive."
       - id: sp-1d-m04
         type: multi
         q: "Which TWO behaviours are consistent with Zero Trust principles? (Choose TWO.)"
@@ -461,8 +473,8 @@ units:
       - id: sp-1d-o01
         type: order
         q: "Put the stages of a normal (non-emergency) change in order, from first to last."
-        steps: ["The owner submits a documented change request", "Impact is analysed and the change is tested in a non-production environment", "The CAB reviews the analysis and test results and approves the change", "The change is implemented in the agreed maintenance window", "The result is verified, documentation is updated and the change is closed"]
-        why: "A request must exist before it can be analysed and tested, the CAB needs that evidence to approve, implementation waits for approval and the window, and closing with updated documentation comes last."
+        steps: ["The owner submits a documented change request", "Impact is analyzed and the change is tested in a non-production environment", "The CAB reviews the analysis and test results and approves the change", "The change is implemented in the agreed maintenance window", "The result is verified, documentation is updated and the change is closed"]
+        why: "A request must exist before it can be analyzed and tested, the CAB needs that evidence to approve, implementation waits for approval and the window, and closing with updated documentation comes last."
       - id: sp-1d-o02
         type: order
         q: "A user requests an application in a Zero Trust architecture. Put the events in order."
@@ -515,8 +527,8 @@ units:
         why: "A signature can only be produced with the vendor's private key, which the attacker on the web server does not have, so a replaced installer fails verification. Any unkeyed digest, however long, can simply be recomputed and replaced by the same attacker."
       - id: sp-1e-q04
         type: mcq
-        q: "Forensics confirms that an attacker copied a web server's private key. Its certificate is valid for nine more months. What should be done FIRST about the certificate?"
-        choices: ["Renew the certificate early using the same key pair", "Generate a new CSR from the existing private key", "Shorten the validity of the next certificate to 90 days", "Have the CA revoke it and issue a new certificate for a newly generated key pair"]
+        q: "Forensics confirms that an attacker copied a web server's private key. Its certificate is valid for four more months. What should be done FIRST about the certificate?"
+        choices: ["Renew the certificate early, keeping the same key pair", "Submit a new CSR generated from the existing private key", "Shorten the validity of the next certificate to 90 days", "Have the CA revoke it and issue one for a newly generated key pair"]
         answer: 3
         why: "A compromised key must be retired: revoke the certificate so clients stop trusting it and re-key with a fresh pair. Renewing or re-requesting with the same key leaves the attacker holding a key that matches a valid certificate."
       - id: sp-1e-q05
