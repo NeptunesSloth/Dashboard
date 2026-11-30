@@ -164,7 +164,7 @@ and Swearing & slang are optional add-ons of a language, switched on in the Libr
   right while no unit has been known. "I don't know" is always an answer.
 - A **daily session** is scheduled for you by spaced repetition (FSRS-6): what
   is due for review first, then a ration of new items. After a long break, while
-  more than ten sessions' worth of reviews are due, no new items are added (Home
+  more than ten sessions' worth of reviews are due for each course you study, no new items are added (Home
   says how many sessions the reviews are); "Learn 5 more today" in the Library still
   adds them. When a course has been learned to the end, it says so, and its reviews go on.
 - **Chinese, Japanese and Korean** start with the writing system itself. You can

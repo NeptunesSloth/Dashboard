@@ -161,7 +161,7 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   session issued; only an issued item's first answer is scheduled (an answer that was scheduled
   carries `next_days`; one that was not does not).
 - **A large backlog** (`engine.big_backlog`: more reviews due over everything studied than `BACKLOG_SESSIONS`
-  sessions at the learner's size, as after a long break): every session and the overview hold new items back but
+  sessions at the learner's size for each course studied, a language with its add-ons counting once, as after a long break): every session and the overview hold new items back but
   what "Learn more today" asked for (`_asked_halves`; the one place in `build_session` is its `deep` / `fit`), and
   Home says so in one sentence (`today.backlog`) without a word about the break. Once today is done Home says when
   the next review is (`today.next_days`), and a course learned to the end says so and offers nothing that is not there.

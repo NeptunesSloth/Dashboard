@@ -193,15 +193,19 @@ def test_a_large_backlog_holds_new_items_and_learn_more_still_overrides(small, m
     engine.enroll("la-a1")
     engine.enroll("lb-a1")
     engine.set_settings({"session_size": 5, "new_per_day": 3})
-    assert engine.big_backlog(state.get(), T0, 50) is None and engine.big_backlog(state.get(), T0, 51)["limit"] == 50
-    monkeypatch.setattr(engine, "BACKLOG_SESSIONS", 1)                # (the fixture courses are small: 5 is large)
-    for it in _items("la-a1")[:5]:
+    # the limit is for each course studied: two courses here, so 2 x 10 sessions of 5 (five languages at eight new
+    # a day bring hundreds of reviews every morning, and that is an ordinary day)
+    assert engine.big_backlog(state.get(), T0, 100) is None and engine.big_backlog(state.get(), T0, 101)["limit"] == 100
+    monkeypatch.setattr(engine, "BACKLOG_SESSIONS", 1)                # (the fixture courses are small: 10 is large)
+    n = len(_items("la-a1"))
+    assert n >= 11
+    for it in _items("la-a1")[:10]:
         _known(it["id"], T0 - DAY)
     ov = engine.overview(now=T0)
-    assert ov["today"]["backlog"] is None and ov["today"]["new_left"] == 6        # 5 due is not large: 3 new in each
-    _known(_items("la-a1")[5]["id"], T0 - DAY)
+    assert ov["today"]["backlog"] is None and ov["courses"] and ov["today"]["new_left"] > 0    # 10 due is not large
+    _known(_items("la-a1")[10]["id"], T0 - DAY)
     ov = engine.overview(now=T0)
-    assert ov["today"]["backlog"] == {"due": 6, "size": 5, "sessions": 2, "limit": 5}
+    assert ov["today"]["backlog"] == {"due": 11, "size": 5, "sessions": 3, "limit": 10}
     assert ov["today"]["new_left"] == 0 and all(c["new_left"] == 0 for c in ov["courses"] if c["enrolled"])
     # a session of a course with nothing due holds no new items either (the backlog is over everything studied)
     assert engine.build_session("lb-a1", now=T0)["new"] == 0

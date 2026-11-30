@@ -1462,17 +1462,23 @@ BACKLOG_SESSIONS = 10     # more reviews due than this many sessions hold, at th
 
 def big_backlog(st: dict, now: float, due: int | None = None) -> dict | None:
     """A large backlog, as after a long absence: more reviews are due, over everything studied, than
-    ``BACKLOG_SESSIONS`` sessions hold at the learner's session size (200 at the default 20). While there is one
+    ``BACKLOG_SESSIONS`` sessions hold at the learner's session size, for each course studied (200 a course at the
+    default 20). While there is one
     a session holds no new items (``build_session``), the overview offers none, and Home says so with how many
     sessions the backlog is; only what the learner asks for with "Learn more today" is still offered.
     ``due``: the reviews due over everything studied, when the caller has counted them.
     -> {due, size, sessions, limit} or None."""
     size = int(min(max(int(st["settings"]["session_size"]), 5), 60))
+    enrolled = _enrolled(st)
     if due is None:
-        due = len(_due_cards(st, _enrolled(st), now))
-    if due <= BACKLOG_SESSIONS * size:
+        due = len(_due_cards(st, enrolled, now))
+    # per course studied (a language's levels and add-ons are one): five languages at eight new a day bring
+    # some hundreds of reviews every morning, which is an ordinary day and not a backlog
+    studied = len({(packs.track_of(c)[0] or {}).get("id") or c for c in enrolled}) or 1
+    limit = BACKLOG_SESSIONS * size * studied
+    if due <= limit:
         return None
-    return {"due": due, "size": size, "sessions": -(-due // size), "limit": BACKLOG_SESSIONS * size}
+    return {"due": due, "size": size, "sessions": -(-due // size), "limit": limit}
 
 
 def _asked_halves(st: dict, now: float, course: str) -> int:
