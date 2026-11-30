@@ -2085,8 +2085,18 @@ def submit_trial(trial_id: str, answers: list, now: float | None = None) -> dict
 # placement: find the learner's level when they start a course, then skip ahead
 # ---------------------------------------------------------------------------
 PLACEMENT_PER_UNIT = {"language": 3, "cert": 2}
-PLACEMENT_MAX_QUESTIONS = 60          # per course, and per stage of a track
+PLACEMENT_MAX_QUESTIONS = 60          # per course, and per stage of a track (a longer stage of a track gets enough to finish it)
 PLACEMENT_TRACK_MAX = 150             # over a whole track (it walks on into the next stage)
+
+
+def _stage_cap(pack: dict) -> int:
+    """The questions one stage may take. A stage of a track may need more than the cap to be tested out of
+    from first unit to last (B1 of Japanese has 24 units, 72 questions), and a stage cut short can never lead
+    on into the next one; so a track's stage gets at least enough for every unit. A language test still stops
+    after two units failed in a row, and the whole walk still stops at PLACEMENT_TRACK_MAX."""
+    if not track_for(pack["id"]):
+        return PLACEMENT_MAX_QUESTIONS
+    return max(PLACEMENT_MAX_QUESTIONS, PLACEMENT_PER_UNIT[pack["kind"]] * len(pack["units"]))
 
 
 def _placement_block(st: dict, pl: dict) -> list[dict]:
@@ -2146,9 +2156,15 @@ def placement_start(course: str, now: float | None = None) -> dict:
         opens = st.setdefault("open_placements", {})
         for old in sorted(opens, key=lambda k: opens[k]["started"])[:-2]:
             opens.pop(old, None)
+        # In a track, start at the first unit of the current stage not yet done: a test that stopped at the
+        # track's question cap (or a learner who has studied part of the stage) carries on where it left off.
+        first = 0
+        if t:
+            done = [u["done"] for u in course_stats(st, packs.get(stages[0]), now)["units"]]
+            first = next((i for i, d in enumerate(done) if not d), 0)
         pid = uuid.uuid4().hex[:12]
-        pl = {"course": key, "stages": stages, "si": 0, "su": 0, "started": now, "seed": random.randrange(1 << 30),
-              "unit": 0, "fails": 0, "passed": [], "asked": 0, "right": 0, "stage_asked": 0, "stage_passed": 0}
+        pl = {"course": key, "stages": stages, "si": 0, "su": first, "started": now, "seed": random.randrange(1 << 30),
+              "unit": first, "fails": 0, "passed": [], "asked": 0, "right": 0, "stage_asked": 0, "stage_passed": first}
         opens[pid] = pl
         block = _placement_block(st, pl)
         state.save()
@@ -2235,7 +2251,7 @@ def placement_answer(placement_id: str, answers: list, now: float | None = None,
             if not stop:
                 pl.update(si=pl["si"] + 1, su=0, stage_asked=0, stage_passed=0, fails=0)
         else:
-            stop = pl["stage_asked"] >= PLACEMENT_MAX_QUESTIONS or (lang and pl["fails"] >= 2)
+            stop = pl["stage_asked"] >= _stage_cap(pack) or (lang and pl["fails"] >= 2)
         stop = stop or pl["asked"] >= PLACEMENT_TRACK_MAX
         if not stop:
             block = _placement_block(st, pl)

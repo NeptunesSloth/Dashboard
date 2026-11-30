@@ -294,8 +294,29 @@ def test_placement_caps_questions_per_stage_and_over_the_track(monkeypatch):
     monkeypatch.setattr(engine, "PLACEMENT_MAX_QUESTIONS", 3)
     state.get()["cards"].clear()
     p = engine.placement_start("testish", now=T0)
-    p = _answer_block(p, True)                                          # the stage cap stops it mid-stage
-    assert p["done"] and p["asked"] == 3
+    for _ in range(2):                                                  # the A1 stage: two units, six questions
+        p = _answer_block(p, True)
+    # a stage of a track is never cut short by the per-stage cap: it gets 3 a unit, so a learner who knows it all
+    # walks on into the next stage (B1 of Japanese, Korean and Mandarin has 24 units: 72 questions)
+    assert not p["done"] and p["level"] == "A2", p
+
+
+def test_placement_carries_on_from_the_first_unit_of_the_stage_not_yet_done():
+    engine.enroll("testish")
+    _seen("u-a1a")                                                      # studied, or placed by an earlier test cut off by the cap
+    p = engine.placement_start("testish", now=T0)
+    assert p["level"] == "A1" and p["unit"] == 1 and p["unit_title"] == "Unit u-a1b", p
+    p = _answer_block(p, True)                                          # the stage's last unit: on into A2
+    assert not p["done"] and p["level"] == "A2"
+
+
+def test_the_stage_cap_lets_every_real_track_stage_be_finished():
+    packs.load_all(force=True)
+    for t in packs.tracks().values():
+        for sid in t["stages"]:
+            pk = packs.get(sid)
+            need = engine.PLACEMENT_PER_UNIT[pk["kind"]] * len(pk["units"])
+            assert engine._stage_cap(pk) >= need, (sid, engine._stage_cap(pk), need)
 
 
 def test_addon_and_plain_course_placement_are_their_own():
