@@ -6,7 +6,7 @@ lang: fr-FR
 track: french
 addon: talk
 hall: tongues_west
-blurb: "Spoken-conversation practice to take alongside the A1-B1 courses: 56 everyday exchanges you rehearse line by line, from a first hello to handling real life."
+blurb: "Spoken-conversation practice to take alongside the A1-C1 courses: 84 exchanges you rehearse line by line, from a first hello to handling real life, then at B2 and C1 asking for a raise, complaining, negotiating, chairing a meeting, offering condolences and speaking in public."
 
 units:
   # ───────────────────────────────────────────────────────────────── 1
@@ -1347,3 +1347,743 @@ units:
           - {who: B, l2: "On compte sur toi ! Allez, rentre bien, et fais attention sur la route.", l1: "We're counting on you! Right, get home safe, and take care on the road."}
           - {who: A, l2: "Merci ! Bonne nuit, et à bientôt !", l1: "Thanks! Good night, and see you soon!",
              alt: ["Merci ! Bonne nuit et à très bientôt !", "Merci ! Bonne nuit, à bientôt !", "Merci ! Bonne nuit à vous, et à bientôt !", "Merci ! Bonne nuit à vous deux, et à bientôt !", "Merci ! Bonne nuit, et à la prochaine !", "Merci ! Bonne nuit à tous les deux, et à bientôt !", "Merci ! Bonne nuit, et à très vite !"]}
+
+  # ───────────────────────────────────────────────────────────────── 9
+  - id: frt-09
+    title: "Asking for what you need"
+    goal: "I can ask for a pay rise, negotiate a change to my contract, describe a problem to a specialist, discuss my child's marks with a teacher, report a burglary, sort out a gap in my file at the préfecture and help two friends make up."
+    after: fr4-08
+    notes: |
+      At B2 something is at stake in every conversation: your pay, your health, your child's year, your papers. The grammar you have just learned does the work.
+
+      ## Asking for something
+      - Set out the facts first: *Cela fait trois ans que…*, *Mes responsabilités ont beaucoup augmenté.*
+      - Then ask with the conditional: *Je souhaiterais…*, *Vous pourriez me le confirmer par écrit ?*
+      - Accept on a condition: **à condition que** + subjunctive: *D'accord, à condition qu'on en reparle en janvier.*
+
+      ## Relaying and making peace
+      Report what the other person said: *Il m'a dit qu'il **regrettait** ce qu'il **avait dit**.* Suggest with a bare subjunctive: *Que vous **preniez** un café tous les deux.*
+
+      ## Words you will hear
+      *un avenant* (an amendment to a contract), *une IRM* (an MRI scan), *un récépissé* (an official receipt: for a complaint, for a residence-permit file), *un justificatif de domicile* (proof of address). In France your GP sends you to a specialist: *C'est votre généraliste qui vous envoie ?*
+    items:
+      - id: frt-09-pay-rise
+        type: dialogue
+        title: "Asking for a pay rise"
+        scene: "You have asked your manager, Madame Lefèvre, for a meeting. You have not had a pay rise for three years, and your job has grown."
+        you: A
+        lines:
+          - {who: A, l2: "Merci de me recevoir. Je voudrais vous parler de mon salaire.", l1: "Thank you for seeing me. I'd like to talk to you about my salary.",
+             alt: ["Merci de me recevoir. J'aimerais vous parler de mon salaire.", "Merci de me recevoir. Je souhaiterais vous parler de mon salaire.", "Merci de me recevoir. Je voulais vous parler de mon salaire.", "Merci de me recevoir. Je voudrais vous parler de ma rémunération.", "Merci de m'avoir reçu. Je voudrais vous parler de mon salaire.", "Merci de m'avoir reçue. Je voudrais vous parler de mon salaire.", "Je vous remercie de me recevoir. Je voudrais vous parler de mon salaire."]}
+          - {who: B, l2: "Je vous en prie. Je vous écoute.", l1: "Not at all. I'm listening."}
+          - {who: A, l2: "Ça fait trois ans que je n'ai pas eu d'augmentation.", l1: "I haven't had a pay rise for three years. (ça fait… que)",
+             alt: ["Cela fait trois ans que je n'ai pas eu d'augmentation.", "Cela fait 3 ans que je n'ai pas eu d'augmentation.", "Ça fait 3 ans que je n'ai pas eu d'augmentation.", "Ça fait trois ans que j'ai pas eu d'augmentation.", "Voilà trois ans que je n'ai pas eu d'augmentation.", "Je n'ai pas eu d'augmentation depuis trois ans.", "Je n'ai pas eu d'augmentation depuis 3 ans.", "Cela fait trois ans que je n'ai eu aucune augmentation."]}
+          - {who: B, l2: "C'est vrai, mais vous savez que l'année a été difficile pour l'entreprise.", l1: "That's true, but you know the year has been difficult for the company."}
+          - {who: A, l2: "Je comprends, mais mes responsabilités ont beaucoup augmenté.", l1: "I understand, but my responsibilities have increased a lot. (les responsabilités)",
+             alt: ["Je comprends bien, mais mes responsabilités ont beaucoup augmenté.", "Je comprends, mais mes responsabilités ont énormément augmenté.", "Je comprends, mais j'ai beaucoup plus de responsabilités.", "Je comprends, mais j'ai beaucoup plus de responsabilités qu'avant.", "Je le comprends, mais mes responsabilités ont beaucoup augmenté.", "Je comprends, mais mes responsabilités ont nettement augmenté."]}
+          - {who: B, l2: "Je le reconnais. Vous gérez maintenant tous les clients de l'export.", l1: "I acknowledge that. You now manage all the export clients."}
+          - {who: A, l2: "Il me semble donc normal que mon salaire augmente aussi.", l1: "So it seems only fair to me that my salary should go up too.",
+             alt: ["Il me semble donc normal que mon salaire augmente également.", "Il me semble normal que mon salaire augmente aussi.", "Il me paraît donc normal que mon salaire augmente aussi.", "Il me semble donc juste que mon salaire augmente aussi.", "Il me semble donc logique que mon salaire augmente aussi.", "Il me semble donc normal que mon salaire augmente, lui aussi.", "Je trouve donc normal que mon salaire augmente aussi.", "Il me paraît donc juste que mon salaire augmente aussi."]}
+          - {who: B, l2: "Et vous pensez à quel montant ?", l1: "And what amount do you have in mind?"}
+          - {who: A, l2: "Je souhaiterais une augmentation de cinq pour cent.", l1: "I'd like a five per cent rise.",
+             alt: ["Je souhaiterais une augmentation de 5 pour cent.", "J'aimerais une augmentation de cinq pour cent.", "Je voudrais une augmentation de cinq pour cent.", "Je pense à une augmentation de cinq pour cent.", "Je demande une augmentation de cinq pour cent.", "J'aimerais une augmentation de 5 pour cent.", "Je voudrais une augmentation de 5 pour cent.", "Je souhaiterais une hausse de cinq pour cent."]}
+          - {who: B, l2: "Cinq pour cent, ce n'est pas possible cette année. En revanche, je peux vous proposer une prime.", l1: "Five per cent isn't possible this year. On the other hand, I can offer you a bonus."}
+          - {who: A, l2: "Une prime, d'accord, à condition qu'on en reparle en janvier.", l1: "A bonus, all right, provided we talk about it again in January.",
+             alt: ["Une prime, d'accord, à condition que nous en reparlions en janvier.", "D'accord pour une prime, à condition qu'on en reparle en janvier.", "D'accord pour une prime, à condition que nous en reparlions en janvier.", "Une prime, d'accord, mais à condition qu'on en reparle en janvier.", "Une prime, pourquoi pas, à condition qu'on en reparle en janvier.", "Une prime, d'accord, à condition d'en reparler en janvier.", "Une prime, très bien, à condition qu'on en reparle en janvier."]}
+          - {who: B, l2: "C'est entendu. Je le note dans votre dossier.", l1: "Agreed. I'll note it in your file."}
+
+      - id: frt-09-four-days
+        type: dialogue
+        title: "Four days a week"
+        scene: "You want to go down to four days a week so that you can take a training course on Fridays. You put the request to your manager, Monsieur Garnier."
+        you: A
+        lines:
+          - {who: A, l2: "Je voudrais passer à quatre jours par semaine.", l1: "I'd like to go down to four days a week.",
+             alt: ["J'aimerais passer à quatre jours par semaine.", "Je souhaiterais passer à quatre jours par semaine.", "Je voudrais passer à 4 jours par semaine.", "J'aimerais passer à 4 jours par semaine.", "Je voudrais travailler quatre jours par semaine.", "J'aimerais travailler quatre jours par semaine.", "Je souhaiterais travailler quatre jours par semaine."]}
+          - {who: B, l2: "Ah… Et qu'est-ce qui motive cette demande ?", l1: "Oh… And what's behind this request?"}
+          - {who: A, l2: "Je commence une formation le vendredi.", l1: "I'm starting a training course on Fridays.",
+             alt: ["Je commence une formation tous les vendredis.", "Je vais suivre une formation le vendredi.", "Je vais commencer une formation le vendredi.", "Je commence une formation le vendredi, à partir du mois prochain.", "Je vais suivre une formation tous les vendredis.", "Je suis une formation le vendredi."]}
+          - {who: B, l2: "Je vois. Vous savez que votre salaire baisserait aussi ?", l1: "I see. You know that your salary would go down as well?"}
+          - {who: A, l2: "Oui, je le sais, et je l'accepte.", l1: "Yes, I know, and I accept that.",
+             alt: ["Oui, je sais, et je l'accepte.", "Oui, je suis au courant, et je l'accepte.", "Oui, je le sais, et ça me va.", "Oui, je sais, et ça me convient.", "Oui, je le sais, et cela me convient.", "Oui, j'en suis conscient, et je l'accepte.", "Oui, j'en suis consciente, et je l'accepte."]}
+          - {who: B, l2: "Le problème, c'est que vos dossiers ne peuvent pas attendre le lundi.", l1: "The problem is that your files can't wait until Monday."}
+          - {who: A, l2: "Je m'organiserai pour que tout soit prêt le jeudi soir.", l1: "I'll organise things so that everything is ready on Thursday evening. (s'organiser)",
+             alt: ["Je m'organiserai pour que tout soit prêt jeudi soir.", "Je vais m'organiser pour que tout soit prêt le jeudi soir.", "Je vais m'organiser pour que tout soit prêt jeudi soir.", "Je m'arrangerai pour que tout soit prêt le jeudi soir.", "Je m'organiserai pour que tout soit fini le jeudi soir.", "Je m'organiserai pour que tout soit terminé le jeudi soir.", "Je ferai en sorte que tout soit prêt le jeudi soir."]}
+          - {who: B, l2: "Bon. On peut essayer pendant six mois, et on fera le point ensuite.", l1: "Right. We can try it for six months, and then we'll see where we are."}
+          - {who: A, l2: "Très bien. Vous pourriez me le confirmer par écrit ?", l1: "Very good. Could you confirm it to me in writing?",
+             alt: ["Très bien. Pourriez-vous me le confirmer par écrit ?", "Très bien. Est-ce que vous pourriez me le confirmer par écrit ?", "Très bien. Vous pouvez me le confirmer par écrit ?", "Parfait. Vous pourriez me le confirmer par écrit ?", "D'accord. Vous pourriez me le confirmer par écrit ?", "Très bien. Vous pourriez me confirmer ça par écrit ?", "Très bien. Vous pourriez me le confirmer par mail ?"]}
+          - {who: B, l2: "Bien sûr. Les ressources humaines vous enverront un avenant à votre contrat.", l1: "Of course. Human resources will send you an amendment to your contract."}
+
+      - id: frt-09-specialist
+        type: dialogue
+        title: "At the specialist's"
+        scene: "Your back has hurt for two months and your GP has sent you to a specialist, Docteur Martin. She asks you what is wrong."
+        you: B
+        lines:
+          - {who: A, l2: "Bonjour. C'est votre généraliste qui vous envoie, c'est bien ça ?", l1: "Hello. It's your GP who sent you, isn't that right?"}
+          - {who: B, l2: "Oui, j'ai mal au dos depuis deux mois.", l1: "Yes, my back has been hurting for two months.",
+             alt: ["Oui, j'ai mal au dos depuis 2 mois.", "Oui, ça fait deux mois que j'ai mal au dos.", "Oui, ça fait 2 mois que j'ai mal au dos.", "Oui, cela fait deux mois que j'ai mal au dos.", "Oui, j'ai une douleur au dos depuis deux mois.", "Oui, j'ai mal au dos depuis deux mois maintenant.", "Oui, c'est ça. J'ai mal au dos depuis deux mois."]}
+          - {who: A, l2: "La douleur est apparue comment ? Après une chute ?", l1: "How did the pain start? After a fall?"}
+          - {who: B, l2: "Non, petit à petit, surtout quand je cours.", l1: "No, little by little, especially when I run.",
+             alt: ["Non, peu à peu, surtout quand je cours.", "Non, petit à petit, surtout en courant.", "Non, peu à peu, surtout en courant.", "Non, progressivement, surtout quand je cours.", "Non, petit à petit, surtout quand je vais courir.", "Non, petit à petit, et surtout quand je cours."]}
+          - {who: A, l2: "Vous prenez quelque chose contre la douleur ?", l1: "Are you taking anything for the pain?"}
+          - {who: B, l2: "Mon généraliste m'a prescrit des comprimés, mais ça ne marche pas.", l1: "My GP prescribed some tablets, but they aren't working.",
+             alt: ["Mon généraliste m'a prescrit des comprimés, mais ça ne marche pas vraiment.", "Mon généraliste m'a prescrit des comprimés, mais ils ne marchent pas.", "Mon généraliste m'a prescrit des comprimés, mais ça ne fait rien.", "Mon généraliste m'a prescrit des comprimés, mais ça ne fonctionne pas.", "Mon médecin m'a prescrit des comprimés, mais ça ne marche pas.", "Mon généraliste m'a donné des comprimés, mais ça ne marche pas.", "Mon généraliste m'a prescrit des comprimés, mais ça marche pas."]}
+          - {who: A, l2: "Je vois. Je vais vous examiner, puis on fera une IRM pour en avoir le cœur net.", l1: "I see. I'm going to examine you, then we'll do an MRI scan to be sure."}
+          - {who: B, l2: "Est-ce que c'est grave, docteur ?", l1: "Is it serious, doctor?",
+             alt: ["C'est grave, docteur ?", "Est-ce grave, docteur ?", "C'est quelque chose de grave, docteur ?", "Est-ce que c'est quelque chose de grave, docteur ?", "Est-ce que c'est grave ?", "C'est grave ?"]}
+          - {who: A, l2: "Probablement pas. Il se peut que ce soit simplement musculaire, mais je préfère vérifier.", l1: "Probably not. It may simply be muscular, but I'd rather check."}
+          - {who: B, l2: "Et en attendant, je peux continuer à courir ?", l1: "And in the meantime, can I keep running?",
+             alt: ["Et en attendant, est-ce que je peux continuer à courir ?", "En attendant, je peux continuer à courir ?", "Et en attendant, je peux continuer de courir ?", "Et en attendant, puis-je continuer à courir ?", "Et en attendant, je peux encore courir ?", "Et en attendant, est-ce que je peux continuer de courir ?"]}
+          - {who: A, l2: "Je vous le déconseille. Reposez-vous jusqu'à ce qu'on ait les résultats.", l1: "I'd advise against it. Rest until we have the results."}
+
+      - id: frt-09-teacher
+        type: dialogue
+        title: "Meeting the teacher"
+        scene: "Your daughter Léa is in her second year at collège, and her marks are falling. Her maths teacher, Madame Roche, has asked to see you."
+        you: B
+        lines:
+          - {who: A, l2: "Merci d'être là. Je voulais vous voir au sujet des notes de Léa.", l1: "Thank you for coming. I wanted to see you about Léa's marks."}
+          - {who: B, l2: "Oui, j'ai vu qu'elles avaient beaucoup baissé.", l1: "Yes, I saw that they had dropped a lot.",
+             alt: ["Oui, j'ai vu qu'elles ont beaucoup baissé.", "Oui, j'ai remarqué qu'elles avaient beaucoup baissé.", "Oui, j'ai vu que ses notes avaient beaucoup baissé.", "Oui, j'ai vu qu'elles avaient pas mal baissé.", "Oui, je sais qu'elles ont beaucoup baissé.", "Oui, j'ai bien vu qu'elles avaient beaucoup baissé."]}
+          - {who: A, l2: "Surtout en maths. Elle est passée de quatorze à huit de moyenne.", l1: "Above all in maths. Her average has gone from fourteen to eight."}
+          - {who: B, l2: "Vous savez ce qui se passe ?", l1: "Do you know what's going on?",
+             alt: ["Savez-vous ce qui se passe ?", "Est-ce que vous savez ce qui se passe ?", "Vous avez une idée de ce qui se passe ?", "Avez-vous une idée de ce qui se passe ?", "Vous savez ce qui lui arrive ?", "Vous savez ce qui ne va pas ?"]}
+          - {who: A, l2: "Elle semble ailleurs. Elle m'a avoué qu'elle ne révisait plus le soir.", l1: "She seems miles away. She admitted to me that she had stopped revising in the evenings."}
+          - {who: B, l2: "Elle ne nous en a jamais parlé.", l1: "She never told us about it.",
+             alt: ["Elle ne nous en a pas parlé.", "Elle ne nous en a jamais rien dit.", "Elle ne nous a jamais rien dit.", "Elle nous en a jamais parlé.", "Elle ne nous a jamais parlé de ça.", "Elle ne nous en a jamais dit un mot."]}
+          - {who: A, l2: "Il y a peut-être autre chose. Il faudrait que vous en discutiez avec elle.", l1: "Perhaps there's something else. You ought to talk it over with her."}
+          - {who: B, l2: "Bien sûr. Est-ce qu'elle va devoir redoubler ?", l1: "Of course. Will she have to repeat the year?",
+             alt: ["Bien sûr. Elle va devoir redoubler ?", "Bien sûr. Va-t-elle devoir redoubler ?", "Bien sûr. Est-ce qu'elle devra redoubler ?", "Bien sûr. Devra-t-elle redoubler ?", "D'accord. Est-ce qu'elle va devoir redoubler ?", "Bien sûr. Est-ce qu'elle va être obligée de redoubler ?"]}
+          - {who: A, l2: "Pas forcément. Si elle se remet au travail maintenant, elle peut tout à fait rattraper son retard.", l1: "Not necessarily. If she gets back to work now, she can perfectly well catch up."}
+          - {who: B, l2: "Merci de nous avoir prévenus. On va l'aider.", l1: "Thank you for letting us know. We're going to help her.",
+             alt: ["Merci de nous avoir prévenus. Nous allons l'aider.", "Merci de nous avoir avertis. On va l'aider.", "Merci de nous avoir prévenus. On va s'en occuper.", "Merci de nous avoir prévenus. On va l'aider, c'est promis.", "Merci de m'avoir prévenu. On va l'aider.", "Merci de m'avoir prévenue. On va l'aider."]}
+
+      - id: frt-09-burglary
+        type: dialogue
+        title: "Burgled"
+        scene: "Your flat was burgled while you were away for the weekend. You go to the police station to report it."
+        you: B
+        lines:
+          - {who: A, l2: "Bonjour. C'est pour quoi ?", l1: "Hello. What can I do for you?"}
+          - {who: B, l2: "Bonjour. Je voudrais porter plainte pour un cambriolage.", l1: "Hello. I'd like to report a burglary. (porter plainte)",
+             alt: ["Bonjour. Je viens porter plainte pour un cambriolage.", "Bonjour. J'aimerais porter plainte pour un cambriolage.", "Bonjour. Je souhaiterais porter plainte pour un cambriolage.", "Bonjour. Je souhaite porter plainte pour un cambriolage.", "Bonjour. Je voudrais déposer plainte pour un cambriolage.", "Bonjour. Je voudrais porter plainte, j'ai été cambriolé.", "Bonjour. Je voudrais porter plainte, j'ai été cambriolée."]}
+          - {who: A, l2: "Très bien. Ça s'est passé quand ?", l1: "Very well. When did it happen?"}
+          - {who: B, l2: "Ce week-end, pendant que j'étais chez mes parents.", l1: "This weekend, while I was at my parents'.",
+             alt: ["Ce week-end, alors que j'étais chez mes parents.", "Ce week-end, quand j'étais chez mes parents.", "Pendant le week-end, quand j'étais chez mes parents.", "Pendant le week-end, pendant que j'étais chez mes parents.", "Ce week-end, pendant que j'étais chez mes parents, à la campagne.", "Le week-end dernier, pendant que j'étais chez mes parents."]}
+          - {who: A, l2: "Comment sont-ils entrés ?", l1: "How did they get in?"}
+          - {who: B, l2: "Par la fenêtre de la cuisine. Ils l'ont cassée.", l1: "Through the kitchen window. They broke it.",
+             alt: ["Par la fenêtre de la cuisine. Elle a été cassée.", "Par la fenêtre de la cuisine. On l'a cassée.", "Par la fenêtre de la cuisine, qu'ils ont cassée.", "Ils sont passés par la fenêtre de la cuisine. Ils l'ont cassée.", "Ils sont entrés par la fenêtre de la cuisine. Ils l'ont cassée.", "Par la fenêtre de la cuisine. Ils l'ont brisée."]}
+          - {who: A, l2: "Et qu'est-ce qui a disparu ?", l1: "And what's missing?"}
+          - {who: B, l2: "Je me suis fait voler mon ordinateur et des bijoux.", l1: "I've had my computer and some jewellery stolen. (se faire voler, des bijoux)",
+             alt: ["Je me suis fait voler mon ordinateur portable et des bijoux.", "Je me suis fait voler mon ordi et des bijoux.", "Je me suis fait voler des bijoux et mon ordinateur.", "On m'a volé mon ordinateur et des bijoux.", "On m'a volé mon ordinateur portable et des bijoux.", "Je me suis fait voler mon ordinateur et quelques bijoux."]}
+          - {who: A, l2: "Vous avez des factures ou des photos ? Et pensez à prévenir votre assurance sous deux jours ouvrés.", l1: "Do you have receipts or photos? And remember to tell your insurer within two working days."}
+          - {who: B, l2: "Oui, j'ai des photos. Je peux vous les envoyer par mail.", l1: "Yes, I have photos. I can email them to you.",
+             alt: ["J'ai des photos. Je peux vous les envoyer par mail.", "Oui, j'ai des photos. Je peux vous les envoyer par e-mail.", "Oui, j'ai des photos. Je peux vous les envoyer par courriel.", "Oui, j'ai des photos. Je vous les envoie par mail.", "Oui, j'ai des photos. Je pourrai vous les envoyer par mail.", "Oui, j'ai des photos. Je peux vous les transmettre par mail."]}
+          - {who: A, l2: "Parfait. Voici votre récépissé de dépôt de plainte. Votre assureur vous le demandera.", l1: "Perfect. Here is your receipt for the complaint. Your insurer will ask you for it."}
+          - {who: B, l2: "Merci. Est-ce qu'il y a des chances de les retrouver ?", l1: "Thank you. Is there any chance of finding them?",
+             alt: ["Merci. Il y a des chances de les retrouver ?", "Merci. Y a-t-il des chances de les retrouver ?", "Merci. Est-ce qu'on a une chance de les retrouver ?", "Merci. Vous pensez qu'on pourra les retrouver ?", "Merci. Est-ce qu'il y a une chance de les retrouver ?", "Merci. Est-ce qu'on a des chances de les retrouver ?"]}
+
+      - id: frt-09-prefecture
+        type: dialogue
+        title: "At the préfecture"
+        scene: "You have an appointment at the préfecture to hand in the file renewing your residence permit. The official goes through your papers."
+        you: B
+        lines:
+          - {who: A, l2: "Bonjour. Vous avez votre convocation ?", l1: "Hello. Do you have your appointment letter?"}
+          - {who: B, l2: "Oui, la voici. Je viens renouveler mon titre de séjour.", l1: "Yes, here it is. I've come to renew my residence permit. (renouveler)",
+             alt: ["Oui, la voilà. Je viens renouveler mon titre de séjour.", "Oui, voilà. Je viens renouveler mon titre de séjour.", "Oui, la voici. Je viens pour renouveler mon titre de séjour.", "Oui, la voici. Je viens pour le renouvellement de mon titre de séjour.", "Oui, la voici. Je dois renouveler mon titre de séjour.", "Oui, la voilà. Je viens pour renouveler mon titre de séjour."]}
+          - {who: A, l2: "Merci. Alors… votre facture d'électricité date de huit mois. Il me faut un justificatif de domicile de moins de six mois.", l1: "Thank you. Now… your electricity bill is eight months old. I need proof of address less than six months old."}
+          - {who: B, l2: "Ah bon ? Je n'étais pas au courant.", l1: "Really? I didn't know that. (être au courant)",
+             alt: ["Ah bon ? Je ne le savais pas.", "Ah bon ? Je ne savais pas.", "Ah bon ? J'étais pas au courant.", "Ah bon ? Je n'étais pas au courant de ça.", "Ah bon ? Je l'ignorais.", "Vraiment ? Je n'étais pas au courant."]}
+          - {who: A, l2: "C'est pourtant indiqué sur la liste des pièces à fournir, en bas de la page.", l1: "And yet it's on the list of documents to provide, at the bottom of the page."}
+          - {who: B, l2: "Vous avez raison, je ne l'avais pas vu.", l1: "You're right, I hadn't seen it.",
+             alt: ["Ah, vous avez raison, je ne l'avais pas vu.", "Vous avez raison, je l'avais pas vu.", "Vous avez raison, je ne l'avais pas remarqué.", "En effet, je ne l'avais pas vu.", "Effectivement, je ne l'avais pas vu.", "C'est vrai, je ne l'avais pas vu."]}
+          - {who: A, l2: "Ce n'est pas grave. Vous pouvez en imprimer un et revenir aujourd'hui ?", l1: "Never mind. Can you print one out and come back today?"}
+          - {who: B, l2: "Oui, je peux revenir cet après-midi.", l1: "Yes, I can come back this afternoon.",
+             alt: ["Oui, je peux repasser cet après-midi.", "Oui, je reviens cet après-midi.", "Oui, je reviendrai cet après-midi.", "Oui, je pourrai revenir cet après-midi.", "Oui, je peux revenir dans l'après-midi.", "Oui, je peux revenir cet après-midi, sans problème."]}
+          - {who: A, l2: "Parfait. Une fois le dossier complet, je vous remettrai un récépissé : vous resterez en règle pendant l'examen de votre demande.", l1: "Perfect. Once the file is complete, I'll give you a receipt: you'll remain legal while your application is being examined."}
+          - {who: B, l2: "Merci beaucoup, ça me rassure.", l1: "Thank you very much, that's a relief. (rassurer)",
+             alt: ["Merci, ça me rassure.", "Merci beaucoup, cela me rassure.", "Merci beaucoup, ça me rassure vraiment.", "Merci beaucoup, je suis rassuré.", "Merci beaucoup, je suis rassurée.", "Merci beaucoup, vous me rassurez."]}
+
+      - id: frt-09-make-up
+        type: dialogue
+        title: "Patching things up"
+        scene: "Your friends Julie and Marc fell out at your birthday dinner. Marc has called you, full of regret. Now you phone Julie."
+        you: A
+        lines:
+          - {who: A, l2: "Salut Julie, je t'appelle pour parler de samedi soir.", l1: "Hi Julie, I'm calling to talk about Saturday night.",
+             alt: ["Salut Julie, je t'appelle pour te parler de samedi soir.", "Salut Julie, je t'appelle pour qu'on parle de samedi soir.", "Salut Julie, je t'appelle à propos de samedi soir.", "Salut Julie, je t'appelle au sujet de samedi soir.", "Salut, je t'appelle pour parler de samedi soir.", "Coucou Julie, je t'appelle pour parler de samedi soir."]}
+          - {who: B, l2: "Si c'est pour me parler de Marc, je n'ai pas envie.", l1: "If it's to talk to me about Marc, I don't feel like it."}
+          - {who: A, l2: "Écoute, il m'a dit qu'il regrettait ce qu'il avait dit.", l1: "Listen, he told me he regretted what he'd said.",
+             alt: ["Écoute, il m'a dit qu'il regrettait ce qu'il t'avait dit.", "Écoute, il m'a dit qu'il regrettait d'avoir dit ça.", "Écoute, il m'a avoué qu'il regrettait ce qu'il avait dit.", "Écoute, il m'a dit qu'il était désolé de ce qu'il avait dit.", "Écoute, il m'a dit qu'il regrettait ses paroles.", "Écoute, il m'a dit qu'il regrettait vraiment ce qu'il avait dit."]}
+          - {who: B, l2: "Il aurait pu me le dire lui-même !", l1: "He could have told me himself!"}
+          - {who: A, l2: "Il avait peur que tu ne veuilles pas lui parler.", l1: "He was afraid you wouldn't want to talk to him.",
+             alt: ["Il avait peur que tu refuses de lui parler.", "Il craignait que tu ne veuilles pas lui parler.", "Il avait peur que tu ne veuilles plus lui parler.", "Il avait peur que tu veuilles pas lui parler.", "Il avait peur que tu ne veuilles pas l'écouter.", "Il voulait, mais il avait peur que tu ne veuilles pas lui parler."]}
+          - {who: B, l2: "Bon… Ce qu'il a dit sur mon travail m'a vraiment blessée.", l1: "Well… What he said about my work really hurt me."}
+          - {who: A, l2: "Je sais. Je ne dis pas qu'il avait raison.", l1: "I know. I'm not saying he was right.",
+             alt: ["Je sais. Je ne dis pas qu'il a eu raison.", "Je sais. Je ne dis pas qu'il a raison.", "Je sais bien. Je ne dis pas qu'il avait raison.", "Je comprends. Je ne dis pas qu'il avait raison.", "Je sais. Je dis pas qu'il avait raison.", "Je sais. Je ne dis pas du tout qu'il avait raison."]}
+          - {who: B, l2: "Alors, qu'est-ce que tu proposes ?", l1: "So what do you suggest?"}
+          - {who: A, l2: "Que vous preniez un café tous les deux pour en parler.", l1: "That the two of you have a coffee together to talk about it.",
+             alt: ["Je propose que vous preniez un café tous les deux pour en parler.", "Que vous preniez un café ensemble pour en parler.", "Je propose que vous preniez un café ensemble pour en parler.", "Que vous alliez boire un café tous les deux pour en parler.", "Que vous alliez prendre un café tous les deux pour en parler.", "Que vous vous voyiez autour d'un café pour en parler."]}
+          - {who: B, l2: "D'accord, mais c'est lui qui paie !", l1: "All right, but he's paying!"}
+          - {who: A, l2: "Je le lui dirai !", l1: "I'll tell him that! (le + lui)",
+             alt: ["Je vais le lui dire !", "Je le lui dis !", "Je lui dirai !", "Je vais lui dire !", "Je le lui dirai, promis !", "Je le lui ferai savoir !"]}
+
+  # ───────────────────────────────────────────────────────────────── 10
+  - id: frt-10
+    title: "Standing your ground"
+    goal: "I can take a complaint to a manager, dispute a card payment with my bank, report water damage to my insurer, negotiate the price of a used car, answer awkward interview questions, give a reference for a former colleague and hand in my notice."
+    after: fr4-16
+    notes: |
+      Firm, polite and precise: this is the French of the counter, the phone line and the interview room.
+
+      ## Going higher
+      When the first person cannot help, ask for someone who can: *Je voudrais parler à un responsable.* Keep to facts and dates, say what you want (*J'exige le remboursement…*) and by when (*une réponse écrite avant la fin du mois*). A registered letter comes with *un accusé de réception*, your proof that it arrived.
+
+      ## Banks and insurers
+      - A card payment you never made: the bank **fait opposition** (blocks the card) and you **contestez l'opération** in writing.
+      - Water through the ceiling from upstairs is *un dégât des eaux*. You and your neighbour fill in **un constat amiable** together, and you declare it within five working days.
+
+      ## Haggling
+      Point out the faults, make an offer (*Je vous en propose…*) and meet halfway: ***Coupons la poire en deux.*** A used car changes hands with *la carte grise* and *un certificat de cession* signed by the seller.
+
+      ## Hard questions
+      At an interview, answer the question behind the question: *Chaque fois, c'était pour évoluer.* And leave a job well: *J'ai beaucoup appris ici.*
+    items:
+      - id: frt-10-manager
+        type: dialogue
+        title: "I'd like to see the manager"
+        scene: "You cancelled your gym membership in June by registered letter, but the direct debits keep coming. The receptionist could not help, so the manager, Monsieur Faure, comes out to see you."
+        you: A
+        lines:
+          - {who: B, l2: "Bonjour. On m'a dit que vous souhaitiez me voir ?", l1: "Hello. I'm told you wanted to see me?"}
+          - {who: A, l2: "Oui. J'ai annulé mon abonnement en juin, mais les prélèvements continuent.", l1: "Yes. I cancelled my membership in June, but the direct debits are still going out.",
+             alt: ["Oui. J'ai annulé mon abonnement en juin et les prélèvements continuent.", "Oui. J'ai annulé mon abonnement au mois de juin, mais les prélèvements continuent.", "Oui. J'ai résilié mon abonnement en juin, mais les prélèvements continuent.", "Oui. J'ai annulé mon abonnement en juin, mais vous continuez les prélèvements.", "Oui. J'ai annulé mon abonnement en juin, mais les prélèvements n'ont pas arrêté.", "Oui. J'ai annulé mon abonnement en juin, pourtant les prélèvements continuent."]}
+          - {who: B, l2: "Vous avez bien envoyé une lettre recommandée ?", l1: "You did send a registered letter?"}
+          - {who: A, l2: "Oui, et j'ai gardé l'accusé de réception.", l1: "Yes, and I kept the proof of delivery. (l'accusé de réception)",
+             alt: ["Oui, et j'ai l'accusé de réception.", "Oui, et j'ai conservé l'accusé de réception.", "Oui, et j'ai gardé l'accusé de réception, le voici.", "Oui, et j'ai gardé l'accusé de réception, le voilà.", "Oui, et j'ai même gardé l'accusé de réception.", "Oui, j'ai gardé l'accusé de réception."]}
+          - {who: B, l2: "Je suis désolé. Nous avons eu un problème avec notre nouveau logiciel.", l1: "I'm sorry. We've had a problem with our new software."}
+          - {who: A, l2: "Je comprends, mais ça fait cinq mois que ça dure.", l1: "I understand, but it's been going on for five months.",
+             alt: ["Je comprends, mais cela fait cinq mois que ça dure.", "Je comprends, mais ça dure depuis cinq mois.", "Je comprends, mais ça fait 5 mois que ça dure.", "Je comprends bien, mais ça fait cinq mois que ça dure.", "D'accord, mais ça fait cinq mois que ça dure.", "Je comprends, mais cela dure depuis cinq mois."]}
+          - {who: B, l2: "Je vais faire arrêter les prélèvements dès aujourd'hui.", l1: "I'll have the direct debits stopped today."}
+          - {who: A, l2: "Et j'exige le remboursement des cinq mois.", l1: "And I demand a refund for the five months. (exiger)",
+             alt: ["Et j'exige le remboursement de ces cinq mois.", "Et j'exige que vous me remboursiez les cinq mois.", "Et j'exige d'être remboursé des cinq mois.", "Et j'exige d'être remboursée des cinq mois.", "Et j'exige le remboursement des 5 mois.", "J'exige aussi le remboursement des cinq mois."]}
+          - {who: B, l2: "Ça, je ne peux pas le décider seul. Il faut que j'en parle au siège.", l1: "That I can't decide on my own. I have to talk to head office about it."}
+          - {who: A, l2: "Dans ce cas, je veux une réponse écrite avant la fin du mois.", l1: "In that case, I want a written answer before the end of the month.",
+             alt: ["Dans ce cas, je voudrais une réponse écrite avant la fin du mois.", "Dans ce cas, j'aimerais une réponse écrite avant la fin du mois.", "Dans ce cas, j'attends une réponse écrite avant la fin du mois.", "Dans ce cas, je veux une réponse par écrit avant la fin du mois.", "Alors je veux une réponse écrite avant la fin du mois.", "Dans ce cas, j'exige une réponse écrite avant la fin du mois."]}
+          - {who: B, l2: "C'est entendu. Je m'y engage.", l1: "Agreed. You have my word."}
+          - {who: A, l2: "Merci. Sinon, je m'adresserai à une association de consommateurs.", l1: "Thank you. Otherwise, I'll go to a consumer association. (une association de consommateurs)",
+             alt: ["Merci. Sinon, je contacterai une association de consommateurs.", "Merci. Autrement, je m'adresserai à une association de consommateurs.", "Merci. Sinon, je m'adresserai à une association de défense des consommateurs.", "Merci. Sinon, je ferai appel à une association de consommateurs.", "Merci. Sinon, je vais m'adresser à une association de consommateurs.", "Merci. Sans quoi je m'adresserai à une association de consommateurs."]}
+
+      - id: frt-10-bank
+        type: dialogue
+        title: "A payment I never made"
+        scene: "Checking your account, you find a payment of 800 euros that you never made. You phone your bank adviser at once."
+        you: A
+        lines:
+          - {who: A, l2: "Bonjour, il y a sur mon compte un paiement que je n'ai jamais fait.", l1: "Hello, there's a payment on my account that I never made.",
+             alt: ["Bonjour, il y a un paiement sur mon compte que je n'ai jamais fait.", "Bonjour, il y a sur mon compte un paiement que je n'ai pas fait.", "Bonjour, il y a sur mon compte un paiement que je n'ai jamais effectué.", "Bonjour, j'ai sur mon compte un paiement que je n'ai jamais fait.", "Bonjour, il y a un paiement que je n'ai jamais fait sur mon compte.", "Bonjour, je vois sur mon compte un paiement que je n'ai jamais fait."]}
+          - {who: B, l2: "Je regarde… Huit cents euros sur un site de vente en ligne, mardi dernier ?", l1: "Let me look… Eight hundred euros on a shopping website, last Tuesday?"}
+          - {who: A, l2: "Oui, c'est ça. Je n'ai jamais rien acheté sur ce site.", l1: "Yes, that's it. I've never bought anything on that site.",
+             alt: ["Oui, c'est ça. Je n'ai jamais acheté sur ce site.", "Oui, c'est bien ça. Je n'ai jamais rien acheté sur ce site.", "Oui, c'est ça. Je n'ai jamais fait d'achat sur ce site.", "Oui, c'est ça. Je n'ai jamais rien acheté sur ce site-là.", "Oui, c'est ça. Je n'ai jamais rien commandé sur ce site.", "Oui, voilà. Je n'ai jamais rien acheté sur ce site."]}
+          - {who: B, l2: "Vous avez toujours votre carte sur vous ?", l1: "Do you still have your card on you?"}
+          - {who: A, l2: "Oui, elle est dans mon portefeuille.", l1: "Yes, it's in my wallet.",
+             alt: ["Oui, je l'ai dans mon portefeuille.", "Oui, elle est là, dans mon portefeuille.", "Oui, elle est bien dans mon portefeuille.", "Oui, je l'ai sur moi.", "Oui, elle est dans mon porte-monnaie.", "Oui, je l'ai là, dans mon portefeuille."]}
+          - {who: B, l2: "Alors vos données ont sans doute été piratées. Je fais opposition sur la carte tout de suite.", l1: "Then your details have probably been hacked. I'm blocking the card right away."}
+          - {who: A, l2: "Est-ce que la banque va me rembourser ?", l1: "Is the bank going to refund me?",
+             alt: ["La banque va me rembourser ?", "La banque va-t-elle me rembourser ?", "Est-ce que vous allez me rembourser ?", "Vous allez me rembourser ?", "Est-ce que je vais être remboursé ?", "Est-ce que je vais être remboursée ?", "Est-ce que la banque va me rembourser la somme ?"]}
+          - {who: B, l2: "Oui, à condition que vous contestiez l'opération par écrit. Je vous envoie le formulaire.", l1: "Yes, provided you dispute the transaction in writing. I'll send you the form."}
+          - {who: A, l2: "Je vous le renvoie rempli ce soir.", l1: "I'll send it back to you filled in this evening.",
+             alt: ["Je vous le renvoie rempli dès ce soir.", "Je vous le renverrai rempli ce soir.", "Je vous le renvoie ce soir, rempli.", "Je le remplis et je vous le renvoie ce soir.", "Je vous le renvoie complété ce soir.", "Je vous le renvoie rempli ce soir même."]}
+          - {who: B, l2: "Parfait. Je vous conseille aussi de porter plainte : ça peut aider le dossier.", l1: "Perfect. I'd also advise you to report it to the police: it can help the case."}
+          - {who: A, l2: "D'accord, j'irai au commissariat demain.", l1: "All right, I'll go to the police station tomorrow.",
+             alt: ["D'accord, je vais au commissariat demain.", "D'accord, je passe au commissariat demain.", "Entendu, j'irai au commissariat demain.", "D'accord, je passerai au commissariat demain.", "D'accord, j'irai porter plainte demain.", "D'accord, j'irai au commissariat dès demain."]}
+
+      - id: frt-10-water
+        type: dialogue
+        title: "Water through the ceiling"
+        scene: "Water has come through your bathroom ceiling from the flat upstairs. You phone your home insurer to report it."
+        you: B
+        lines:
+          - {who: A, l2: "Assurance habitation, bonjour. Que puis-je faire pour vous ?", l1: "Home insurance, hello. What can I do for you?"}
+          - {who: B, l2: "Bonjour, je voudrais déclarer un dégât des eaux.", l1: "Hello, I'd like to report water damage. (un dégât des eaux)",
+             alt: ["Bonjour, j'aimerais déclarer un dégât des eaux.", "Bonjour, je souhaiterais déclarer un dégât des eaux.", "Bonjour, je souhaite déclarer un dégât des eaux.", "Bonjour, je vous appelle pour déclarer un dégât des eaux.", "Bonjour, je dois déclarer un dégât des eaux.", "Bonjour, je voudrais faire une déclaration de dégât des eaux."]}
+          - {who: A, l2: "Très bien. Que s'est-il passé exactement ?", l1: "Very well. What happened exactly?"}
+          - {who: B, l2: "De l'eau a coulé du plafond de ma salle de bains.", l1: "Water came through my bathroom ceiling. (couler, le plafond)",
+             alt: ["De l'eau a coulé du plafond de la salle de bains.", "L'eau a coulé du plafond de ma salle de bains.", "De l'eau coule du plafond de ma salle de bains.", "Il y a de l'eau qui a coulé du plafond de ma salle de bains.", "Il y a de l'eau qui coule du plafond de ma salle de bains.", "De l'eau a coulé par le plafond de ma salle de bains."]}
+          - {who: A, l2: "Vous savez d'où vient la fuite ?", l1: "Do you know where the leak is coming from?"}
+          - {who: B, l2: "Oui, de la machine à laver de ma voisine du dessus.", l1: "Yes, from my upstairs neighbour's washing machine. (ma voisine du dessus, la machine à laver)",
+             alt: ["Oui, ça vient de la machine à laver de ma voisine du dessus.", "Oui, c'est la machine à laver de ma voisine du dessus.", "Oui, du lave-linge de ma voisine du dessus.", "Oui, ça vient du lave-linge de ma voisine du dessus.", "Oui, de la machine à laver de la voisine du dessus.", "Oui, elle vient de la machine à laver de ma voisine du dessus."]}
+          - {who: A, l2: "D'accord. Avez-vous rempli un constat amiable avec elle ?", l1: "All right. Have you filled in a joint report with her? (un constat amiable)"}
+          - {who: B, l2: "Oui, nous l'avons rempli hier soir.", l1: "Yes, we filled it in last night.",
+             alt: ["Oui, on l'a rempli hier soir.", "Oui, nous l'avons rempli ensemble hier soir.", "Oui, on l'a rempli ensemble hier soir.", "Oui, nous l'avons fait hier soir.", "Oui, on l'a fait hier soir.", "Oui, nous l'avons rempli toutes les deux hier soir.", "Oui, nous l'avons rempli tous les deux hier soir."]}
+          - {who: A, l2: "Parfait. Envoyez-le-nous avec des photos des dégâts, dans les cinq jours ouvrés.", l1: "Perfect. Send it to us with photos of the damage, within five working days."}
+          - {who: B, l2: "Est-ce qu'un expert va passer ?", l1: "Will an assessor come round? (un expert)",
+             alt: ["Un expert va passer ?", "Est-ce qu'un expert va venir ?", "Un expert va venir ?", "Est-ce qu'un expert passera ?", "Est-ce qu'un expert va passer chez moi ?", "Un expert va-t-il passer ?"]}
+          - {who: A, l2: "Pas forcément. En dessous d'un certain montant, nous vous indemnisons sur devis.", l1: "Not necessarily. Below a certain amount, we pay you on the basis of a quote."}
+          - {who: B, l2: "Très bien. Je vous envoie le constat et les photos aujourd'hui.", l1: "Very good. I'll send you the report and the photos today.",
+             alt: ["Très bien. Je vous envoie le constat et les photos dès aujourd'hui.", "Très bien. Je vous enverrai le constat et les photos aujourd'hui.", "D'accord. Je vous envoie le constat et les photos aujourd'hui.", "Parfait. Je vous envoie le constat et les photos aujourd'hui.", "Très bien. Je vous envoie le constat et les photos aujourd'hui même.", "Très bien. Je vous envoie le constat avec les photos aujourd'hui."]}
+
+      - id: frt-10-used-car
+        type: dialogue
+        title: "A second-hand car"
+        scene: "You have come to see a used car that a private seller, Monsieur Dupuis, is selling for 6,500 euros. You have looked it over, and you want to bring the price down."
+        you: B
+        lines:
+          - {who: A, l2: "Alors, qu'est-ce que vous en pensez ? Elle est en très bon état, non ?", l1: "So, what do you think? It's in very good condition, isn't it?"}
+          - {who: B, l2: "Elle est bien, mais les pneus sont à changer.", l1: "It's nice, but the tyres need changing. (les pneus)",
+             alt: ["Elle est bien, mais il faut changer les pneus.", "Elle est bien, mais il faudra changer les pneus.", "Elle est pas mal, mais les pneus sont à changer.", "Elle n'est pas mal, mais il faut changer les pneus.", "Elle est bien, mais les pneus sont usés.", "Elle est bien, mais les pneus sont à remplacer."]}
+          - {who: A, l2: "C'est vrai, mais le contrôle technique est tout récent.", l1: "That's true, but the roadworthiness test is very recent."}
+          - {who: B, l2: "Et elle a quand même cent quarante mille kilomètres.", l1: "And it has done a hundred and forty thousand kilometres, all the same.",
+             alt: ["Et elle a quand même 140 000 kilomètres.", "Et elle a quand même 140000 kilomètres.", "Et elle a tout de même cent quarante mille kilomètres.", "Et elle a quand même cent quarante mille kilomètres au compteur.", "Et elle a quand même 140 000 kilomètres au compteur.", "Mais elle a quand même cent quarante mille kilomètres."]}
+          - {who: A, l2: "Pour une voiture de cet âge, c'est normal.", l1: "For a car of that age, it's normal."}
+          - {who: B, l2: "Je vous en propose cinq mille huit cents euros.", l1: "I'll offer you five thousand eight hundred euros for it.",
+             alt: ["Je vous en propose 5 800 euros.", "Je vous en propose 5800 euros.", "Je vous propose cinq mille huit cents euros.", "Je vous propose 5 800 euros.", "Je vous en offre cinq mille huit cents euros.", "Je vous en donne cinq mille huit cents euros.", "Je vous en propose cinq mille huit cents."]}
+          - {who: A, l2: "Cinq mille huit cents ? Vous plaisantez ! Je ne descends pas en dessous de six mille deux cents.", l1: "Five thousand eight hundred? You're joking! I won't go below six thousand two hundred."}
+          - {who: B, l2: "Coupons la poire en deux : six mille euros.", l1: "Let's meet halfway: six thousand euros. (idiom with a pear)",
+             alt: ["Coupons la poire en deux : 6 000 euros.", "Coupons la poire en deux : 6000 euros.", "On coupe la poire en deux : six mille euros.", "On coupe la poire en deux : 6 000 euros.", "Coupons la poire en deux et disons six mille euros.", "Coupons la poire en deux : six mille."]}
+          - {who: A, l2: "Hmm… Six mille, à condition que vous me fassiez un virement aujourd'hui.", l1: "Hmm… Six thousand, provided you make me a bank transfer today."}
+          - {who: B, l2: "Marché conclu ! Vous avez la carte grise ?", l1: "It's a deal! Do you have the registration document? (la carte grise)",
+             alt: ["Marché conclu ! Vous avez bien la carte grise ?", "Marché conclu ! Avez-vous la carte grise ?", "D'accord, marché conclu ! Vous avez la carte grise ?", "Ça marche ! Vous avez la carte grise ?", "Entendu ! Vous avez la carte grise ?", "Marché conclu ! Est-ce que vous avez la carte grise ?"]}
+          - {who: A, l2: "Bien sûr. Et je vous prépare le certificat de cession.", l1: "Of course. And I'll get the certificate of sale ready for you."}
+
+      - id: frt-10-hard-questions
+        type: dialogue
+        title: "The awkward questions"
+        scene: "You are at a job interview. The recruiter, Madame Simon, has read your CV closely and does not make it easy for you."
+        you: B
+        lines:
+          - {who: A, l2: "Je vois que vous avez changé trois fois de poste en quatre ans. Pourquoi ?", l1: "I see you've changed jobs three times in four years. Why?"}
+          - {who: B, l2: "Chaque fois, c'était pour évoluer.", l1: "Each time, it was to move up. (évoluer)",
+             alt: ["À chaque fois, c'était pour évoluer.", "C'était chaque fois pour évoluer.", "Chaque fois, c'était pour progresser.", "À chaque fois, c'était pour progresser.", "Chaque fois, c'était pour pouvoir évoluer.", "À chaque fois, je voulais évoluer."]}
+          - {who: A, l2: "Qu'est-ce qui me dit que vous ne partirez pas dans un an ?", l1: "What tells me you won't leave in a year?"}
+          - {who: B, l2: "Ce poste correspond exactement à ce que je cherche.", l1: "This job is exactly what I'm looking for. (correspondre à)",
+             alt: ["Ce poste correspond exactement à ce que je recherche.", "Ce poste correspond tout à fait à ce que je cherche.", "Ce poste correspond vraiment à ce que je cherche.", "Ce poste correspond parfaitement à ce que je cherche.", "Ce poste est exactement ce que je cherche.", "C'est exactement le poste que je cherche."]}
+          - {who: A, l2: "Admettons. Et que dirait de vous votre ancien responsable ?", l1: "Let's say so. And what would your former manager say about you?"}
+          - {who: B, l2: "Il dirait que je suis quelqu'un de fiable.", l1: "He'd say I'm a reliable person. (quelqu'un de…)",
+             alt: ["Il dirait que je suis quelqu'un de très fiable.", "Il dirait sûrement que je suis quelqu'un de fiable.", "Je pense qu'il dirait que je suis quelqu'un de fiable.", "Il dirait que je suis une personne fiable.", "Il vous dirait que je suis quelqu'un de fiable.", "Il dirait que je suis fiable."]}
+          - {who: A, l2: "Et pourquoi devrais-je vous choisir plutôt qu'un autre candidat ?", l1: "And why should I choose you rather than another candidate?"}
+          - {who: B, l2: "Parce que j'ai déjà géré des projets similaires.", l1: "Because I've already managed similar projects.",
+             alt: ["Parce que j'ai déjà géré des projets semblables.", "Parce que j'ai déjà géré des projets comparables.", "Parce que j'ai déjà géré ce genre de projets.", "Parce que j'ai déjà mené des projets similaires.", "Parce que j'ai déjà dirigé des projets similaires.", "Parce que j'ai déjà géré des projets similaires avec succès."]}
+          - {who: A, l2: "Dernière question : quel a été votre plus grand échec ?", l1: "Last question: what has been your biggest failure?"}
+          - {who: B, l2: "Le lancement d'un produit que j'avais mal préparé.", l1: "The launch of a product that I had prepared badly. (le lancement)",
+             alt: ["Le lancement d'un produit que je n'avais pas assez préparé.", "Le lancement d'un produit que je n'avais pas bien préparé.", "Un lancement de produit que j'avais mal préparé.", "Sans doute le lancement d'un produit que j'avais mal préparé.", "C'était le lancement d'un produit que j'avais mal préparé."]}
+          - {who: A, l2: "Et qu'en avez-vous retiré ?", l1: "And what did you learn from it?"}
+          - {who: B, l2: "J'ai appris à toujours tout vérifier avant.", l1: "I learned always to check everything beforehand.",
+             alt: ["J'ai appris qu'il faut toujours tout vérifier avant.", "J'ai appris qu'il fallait toujours tout vérifier avant.", "J'ai appris à toujours tout vérifier à l'avance.", "J'ai appris à tout vérifier avant.", "J'ai appris à toujours tout vérifier avant de lancer un produit.", "J'en ai retiré qu'il faut toujours tout vérifier avant."]}
+
+      - id: frt-10-reference
+        type: dialogue
+        title: "A reference for a colleague"
+        scene: "A recruiter phones you about Lucas, who worked in your team for three years and has given your name as a reference."
+        you: B
+        lines:
+          - {who: A, l2: "Bonjour, ici Claire Bonnet, d'un cabinet de recrutement. Lucas Morel vous a cité comme référence.", l1: "Hello, this is Claire Bonnet, from a recruitment agency. Lucas Morel gave your name as a reference."}
+          - {who: B, l2: "Oui, nous avons travaillé ensemble pendant trois ans.", l1: "Yes, we worked together for three years.",
+             alt: ["Oui, nous avons travaillé ensemble trois ans.", "Oui, nous avons travaillé ensemble pendant 3 ans.", "Oui, on a travaillé ensemble pendant trois ans.", "Oui, on a travaillé trois ans ensemble.", "Oui, nous avons travaillé trois ans ensemble.", "Oui, nous avons été collègues pendant trois ans."]}
+          - {who: A, l2: "Comment le décririez-vous ?", l1: "How would you describe him?"}
+          - {who: B, l2: "C'est quelqu'un de rigoureux et de très agréable.", l1: "He's a meticulous and very pleasant person. (quelqu'un de…)",
+             alt: ["C'est quelqu'un de rigoureux et très agréable.", "C'est quelqu'un de très rigoureux et de très agréable.", "C'est quelqu'un de rigoureux et de très sympathique.", "C'est une personne rigoureuse et très agréable.", "Il est rigoureux et très agréable.", "C'est quelqu'un de très rigoureux et très agréable."]}
+          - {who: A, l2: "Et pour le travail en équipe ?", l1: "And for teamwork?"}
+          - {who: B, l2: "Tout le monde voulait travailler avec lui.", l1: "Everyone wanted to work with him.",
+             alt: ["Tout le monde aimait travailler avec lui.", "Tout le monde avait envie de travailler avec lui.", "Tout le monde voulait bosser avec lui.", "Tout le monde voulait être dans son équipe.", "Tout le monde voulait travailler avec lui, vraiment.", "Tout le monde adorait travailler avec lui."]}
+          - {who: A, l2: "A-t-il des points faibles, selon vous ?", l1: "Does he have any weak points, in your view?"}
+          - {who: B, l2: "Il a parfois du mal à dire non.", l1: "He sometimes finds it hard to say no. (avoir du mal à)",
+             alt: ["Parfois, il a du mal à dire non.", "Il a du mal à dire non, parfois.", "Il a du mal à dire non.", "Il a parfois du mal à refuser.", "Il a parfois des difficultés à dire non.", "Il a parfois un peu de mal à dire non."]}
+          - {who: A, l2: "Et pourquoi a-t-il quitté votre entreprise ?", l1: "And why did he leave your company?"}
+          - {who: B, l2: "Il voulait se rapprocher de sa famille, à Nantes.", l1: "He wanted to be closer to his family, in Nantes. (se rapprocher de)",
+             alt: ["Il souhaitait se rapprocher de sa famille, à Nantes.", "Il voulait vivre plus près de sa famille, à Nantes.", "Il voulait être plus près de sa famille, à Nantes.", "Il voulait se rapprocher de sa famille, qui vit à Nantes.", "Il voulait se rapprocher de sa famille, qui habite à Nantes."]}
+          - {who: A, l2: "Merci beaucoup pour votre temps.", l1: "Thank you very much for your time."}
+          - {who: B, l2: "Je vous en prie. Je le recommande sans hésiter.", l1: "You're welcome. I recommend him without hesitation.",
+             alt: ["Je vous en prie. Je le recommande sans hésitation.", "Je vous en prie. Je vous le recommande sans hésiter.", "Je vous en prie. Je vous le recommande vivement.", "Avec plaisir. Je le recommande sans hésiter.", "De rien. Je le recommande sans hésiter.", "Je vous en prie. Je le recommande vraiment sans hésiter."]}
+
+      - id: frt-10-notice
+        type: dialogue
+        title: "Handing in your notice"
+        scene: "You have accepted a job abroad. Now you have to tell your manager, Madame Perret, that you are leaving."
+        you: A
+        lines:
+          - {who: A, l2: "Vous avez une minute ? J'ai quelque chose d'important à vous dire.", l1: "Do you have a minute? I have something important to tell you.",
+             alt: ["Avez-vous une minute ? J'ai quelque chose d'important à vous dire.", "Vous auriez une minute ? J'ai quelque chose d'important à vous dire.", "Vous avez un moment ? J'ai quelque chose d'important à vous dire.", "Vous avez cinq minutes ? J'ai quelque chose d'important à vous dire.", "Vous avez une minute ? J'ai une chose importante à vous dire.", "Est-ce que vous avez une minute ? J'ai quelque chose d'important à vous dire."]}
+          - {who: B, l2: "Bien sûr, asseyez-vous. Je vous écoute.", l1: "Of course, sit down. I'm listening."}
+          - {who: A, l2: "J'ai décidé de démissionner.", l1: "I've decided to resign.",
+             alt: ["J'ai pris la décision de démissionner.", "J'ai décidé de donner ma démission.", "J'ai décidé de quitter l'entreprise.", "Voilà, j'ai décidé de démissionner.", "J'ai décidé de partir.", "J'ai décidé de quitter mon poste."]}
+          - {who: B, l2: "Ah… Je ne m'y attendais pas du tout. On peut savoir pourquoi ?", l1: "Oh… I wasn't expecting that at all. May I ask why?"}
+          - {who: A, l2: "On m'a proposé un poste à Montréal.", l1: "I've been offered a job in Montreal.",
+             alt: ["On m'a offert un poste à Montréal.", "On m'a proposé un travail à Montréal.", "On me propose un poste à Montréal.", "J'ai reçu une offre pour un poste à Montréal.", "On m'a proposé un poste au Canada, à Montréal.", "J'ai eu une proposition de poste à Montréal."]}
+          - {who: B, l2: "Je vois. Et si on vous faisait une contre-proposition, vous resteriez ?", l1: "I see. And if we made you a counter-offer, would you stay?"}
+          - {who: A, l2: "C'est gentil, mais ma décision est prise.", l1: "That's kind, but my mind is made up.",
+             alt: ["C'est très gentil, mais ma décision est prise.", "C'est gentil, mais ma décision est déjà prise.", "C'est gentil, mais j'ai pris ma décision.", "C'est aimable, mais ma décision est prise.", "Merci, mais ma décision est prise.", "C'est gentil de votre part, mais ma décision est prise."]}
+          - {who: B, l2: "Dommage. Votre préavis est de trois mois, c'est bien ça ?", l1: "Pity. Your notice period is three months, isn't it?"}
+          - {who: A, l2: "Oui, et je formerai la personne qui me remplacera.", l1: "Yes, and I'll train the person who will replace me.",
+             alt: ["Oui, et je vais former la personne qui me remplacera.", "Oui, et je formerai la personne qui va me remplacer.", "Oui. Je formerai la personne qui me remplacera.", "Oui, et je formerai mon remplaçant.", "Oui, et je formerai ma remplaçante.", "Oui, et je formerai la personne qui me remplacera avant de partir."]}
+          - {who: B, l2: "Merci, c'est apprécié. Vous allez nous manquer, vous savez.", l1: "Thank you, that's appreciated. We'll miss you, you know."}
+          - {who: A, l2: "Merci. J'ai beaucoup appris ici.", l1: "Thank you. I've learned a lot here.",
+             alt: ["Merci. J'ai énormément appris ici.", "Merci. J'ai vraiment beaucoup appris ici.", "Merci beaucoup. J'ai beaucoup appris ici.", "Merci. J'ai beaucoup appris avec vous.", "Merci. J'ai appris beaucoup de choses ici.", "Merci à vous. J'ai beaucoup appris ici."]}
+
+  # ───────────────────────────────────────────────────────────────── 11
+  - id: frt-11
+    title: "Tact and authority"
+    goal: "I can chair a formal meeting and put a motion to the vote, voice a disagreement with my superior, talk a team member through a problem, negotiate a deposit and a builder's quote, offer condolences and raise a delicate subject with a parent."
+    after: fr5-15
+    notes: |
+      At C1, how you say a thing matters as much as what you say: authority without harshness, firmness without a quarrel.
+
+      ## Chairing
+      *Nous passons au point suivant*, *Vous avez la parole*, *Je mets la résolution aux voix* (I put it to the vote), *La résolution est adoptée à la majorité.* The co-owners' yearly meeting is *l'assemblée générale*; work on a building's front is *le ravalement*.
+
+      ## Disagreeing upwards
+      Hedge the facts, not your position: *Il se pourrait que…*, then hold it: *Avec tout le respect que je vous dois…*, and put it in writing: *Je vous écrirai, pour que mon désaccord soit noté.*
+
+      ## Money at stake
+      Leaving a rented flat, you go round it with the landlord (*l'état des lieux de sortie*); normal wear and tear, *l'usure normale*, is not yours to pay. With a builder, make sure any discount (*un geste*) appears on the quote: *je voudrais qu'il figure sur le devis* (figurer = to appear, in a document).
+
+      ## Grief and care
+      *Je vous présente mes sincères condoléances* is the set phrase, and *C'était la moindre des choses* (it was the least I could do) answers thanks. With family, suggest rather than tell: *Et si tu arrêtais seulement de conduire la nuit ?*
+    items:
+      - id: frt-11-co-owners
+        type: dialogue
+        title: "The co-owners' meeting"
+        scene: "You chair the yearly meeting of the co-owners of your building. The next item is the work on the front of the building, and Monsieur Vidal, on the third floor, is against it."
+        you: A
+        lines:
+          - {who: A, l2: "Nous passons au point suivant : le ravalement de la façade.", l1: "We now move on to the next item: the work on the façade. (le ravalement)",
+             alt: ["Passons au point suivant : le ravalement de la façade.", "Nous passons maintenant au point suivant : le ravalement de la façade.", "Passons maintenant au point suivant : le ravalement de la façade.", "Je vous propose de passer au point suivant : le ravalement de la façade.", "On passe au point suivant : le ravalement de la façade.", "Nous abordons le point suivant : le ravalement de la façade."]}
+          - {who: B, l2: "Je demande la parole.", l1: "I ask for the floor."}
+          - {who: A, l2: "Je vous en prie, Monsieur Vidal, vous avez la parole.", l1: "Please go ahead, Monsieur Vidal, you have the floor.",
+             alt: ["Je vous en prie, vous avez la parole.", "Allez-y, Monsieur Vidal, vous avez la parole.", "Je vous en prie, Monsieur Vidal, la parole est à vous.", "Je vous en prie, Monsieur Vidal, je vous donne la parole.", "Je vous écoute, Monsieur Vidal, vous avez la parole.", "Allez-y, Monsieur Vidal, la parole est à vous."]}
+          - {who: B, l2: "Ces travaux coûtent une fortune et ne sont pas urgents. Nous avons déjà refait la toiture l'an dernier !", l1: "This work costs a fortune and isn't urgent. We already redid the roof last year!"}
+          - {who: A, l2: "Je vous rappelle que le ravalement nous est imposé par la mairie.", l1: "May I remind you that the town hall is making us do the façade work. (imposer)",
+             alt: ["Je rappelle que le ravalement nous est imposé par la mairie.", "Je vous rappelle que le ravalement nous a été imposé par la mairie.", "Je rappelle que le ravalement nous a été imposé par la mairie.", "Je vous rappelle que c'est la mairie qui nous impose le ravalement.", "Je vous rappelle que la mairie nous impose le ravalement.", "Je vous rappelle que la mairie nous a imposé le ravalement."]}
+          - {who: B, l2: "Raison de plus pour demander un délai !", l1: "All the more reason to ask for more time!"}
+          - {who: A, l2: "Elle nous en a déjà accordé un l'an dernier.", l1: "It already granted us one last year.",
+             alt: ["Elle en a déjà accordé un l'an dernier.", "Elle nous en a déjà accordé un l'année dernière.", "Elle en a déjà accordé un l'année dernière.", "La mairie nous en a déjà accordé un l'an dernier.", "La mairie en a déjà accordé un l'an dernier.", "Elle nous en a déjà donné un l'an dernier."]}
+          - {who: B, l2: "Bon. Mais je vote contre, et je tiens à ce que ce soit noté.", l1: "Fine. But I'm voting against, and I want it noted."}
+          - {who: A, l2: "Ce sera noté. Je mets la résolution aux voix.", l1: "It will be noted. I'm putting the motion to the vote. (mettre aux voix)",
+             alt: ["C'est noté. Je mets la résolution aux voix.", "Ce sera noté. Je mets donc la résolution aux voix.", "Ce sera noté. Je mets la résolution au vote.", "Ce sera noté. Je soumets la résolution au vote.", "Ce sera noté. Nous passons au vote.", "Ce sera noté. Passons au vote."]}
+          - {who: B, l2: "Faites. Mais dans un an, tout le monde se plaindra des charges.", l1: "Go ahead. But in a year's time, everyone will be complaining about the service charges."}
+          - {who: A, l2: "La résolution est adoptée à la majorité. La séance est levée.", l1: "The motion is carried by a majority. The meeting is closed.",
+             alt: ["La résolution est adoptée à la majorité des voix. La séance est levée.", "La résolution est donc adoptée à la majorité. La séance est levée.", "La résolution est adoptée à la majorité. Je lève la séance.", "La résolution est adoptée à la majorité, et la séance est levée.", "La résolution est adoptée à la majorité. Merci à tous, la séance est levée."]}
+
+      - id: frt-11-disagree
+        type: dialogue
+        title: "With all due respect"
+        scene: "Your director, Monsieur Delmas, wants to launch the new app next week, before the testing is finished. You have asked to see him."
+        you: A
+        lines:
+          - {who: A, l2: "Je tenais à vous faire part de mes doutes sur le lancement.", l1: "I wanted to tell you about my doubts on the launch. (faire part de)",
+             alt: ["Je voulais vous faire part de mes doutes sur le lancement.", "Je tenais à vous faire part de mes doutes concernant le lancement.", "Je tiens à vous faire part de mes doutes sur le lancement.", "Je souhaitais vous faire part de mes doutes sur le lancement.", "Je tenais à vous faire part de mes réserves sur le lancement.", "Je voulais vous faire part de mes réserves sur le lancement."]}
+          - {who: B, l2: "Je vous écoute, mais la décision est prise.", l1: "I'm listening, but the decision has been made."}
+          - {who: A, l2: "Il se pourrait que l'application ne soit pas prête.", l1: "There's a chance the app won't be ready. (il se pourrait que)",
+             alt: ["Il se pourrait que l'appli ne soit pas prête.", "Il se pourrait bien que l'application ne soit pas prête.", "Il se pourrait que l'application ne soit pas encore prête.", "Il se pourrait que l'application ne soit pas prête à temps.", "Il se peut que l'application ne soit pas prête.", "Il semblerait que l'application ne soit pas prête."]}
+          - {who: B, l2: "Les tests sont presque terminés. Nous corrigerons les derniers bugs après le lancement.", l1: "Testing is almost over. We'll fix the last bugs after the launch."}
+          - {who: A, l2: "Avec tout le respect que je vous dois, c'est un risque pour notre image.", l1: "With all due respect, it's a risk to our image.",
+             alt: ["Avec tout le respect que je vous dois, c'est un risque pour notre réputation.", "Avec tout le respect que je vous dois, c'est risqué pour notre image.", "Avec tout le respect que je vous dois, cela représente un risque pour notre image.", "Avec tout le respect que je vous dois, c'est un vrai risque pour notre image.", "Sauf votre respect, c'est un risque pour notre image.", "Avec tout mon respect, c'est un risque pour notre image."]}
+          - {who: B, l2: "Vous remettez en question mon jugement ?", l1: "Are you calling my judgement into question?"}
+          - {who: A, l2: "Pas du tout. Je dis simplement que nous manquons de recul.", l1: "Not at all. I'm simply saying that we lack perspective. (manquer de recul)",
+             alt: ["Pas du tout. Je dis seulement que nous manquons de recul.", "Pas du tout. Je dis simplement qu'on manque de recul.", "Absolument pas. Je dis simplement que nous manquons de recul.", "Pas le moins du monde. Je dis simplement que nous manquons de recul.", "Aucunement. Je dis simplement que nous manquons de recul.", "Nullement. Je dis simplement que nous manquons de recul."]}
+          - {who: B, l2: "Le client attend. Si nous reculons maintenant, nous le perdons.", l1: "The client is waiting. If we back down now, we lose him."}
+          - {who: A, l2: "Dans ce cas, je vous écrirai, pour que mon désaccord soit noté.", l1: "In that case, I'll write to you, so that my disagreement is on record. (le désaccord)",
+             alt: ["Alors je vous écrirai, pour que mon désaccord soit noté.", "Dans ce cas, je vous écrirai, afin que mon désaccord soit noté.", "Dans ce cas, je vous enverrai un mail, pour que mon désaccord soit noté.", "Dans ce cas, je vous le mettrai par écrit, pour que mon désaccord soit noté.", "Dans ce cas, je vous écrirai, pour que mon désaccord soit consigné.", "Dans ce cas, je vous écrirai, pour qu'il reste une trace de mon désaccord."]}
+          - {who: B, l2: "Si vous y tenez. Mais j'attends de vous que vous souteniez ce projet devant l'équipe.", l1: "If you insist. But I expect you to back this project in front of the team."}
+          - {who: A, l2: "Bien entendu. Je défendrai la décision, même si je ne la partage pas.", l1: "Of course. I'll defend the decision, even if I don't share it.",
+             alt: ["Bien sûr. Je défendrai la décision, même si je ne la partage pas.", "Bien entendu. Je défendrai cette décision, même si je ne la partage pas.", "Bien entendu. Je soutiendrai la décision, même si je ne la partage pas.", "Évidemment. Je défendrai la décision, même si je ne la partage pas.", "Bien entendu. Je défendrai la décision, bien que je ne la partage pas."]}
+
+      - id: frt-11-late-reports
+        type: dialogue
+        title: "Three deadlines missed"
+        scene: "You lead a small team in which everyone says tu. Yanis, usually excellent, has missed three deadlines this month, and you have asked him to come and see you."
+        you: A
+        lines:
+          - {who: A, l2: "Merci d'être venu. Je voulais faire le point avec toi sur ce mois-ci.", l1: "Thanks for coming. I wanted to take stock of this month with you. (faire le point)",
+             alt: ["Merci d'être venu. J'aimerais faire le point avec toi sur ce mois-ci.", "Merci d'être venu. Je voulais faire le point sur ce mois-ci avec toi.", "Merci d'être venu. Je voulais qu'on fasse le point sur ce mois-ci.", "Merci d'être passé. Je voulais faire le point avec toi sur ce mois-ci.", "Merci d'être là. Je voulais faire le point avec toi sur ce mois-ci.", "Merci d'être venu. Je voulais faire un point avec toi sur ce mois-ci."]}
+          - {who: B, l2: "Je me doute de ce que tu vas me dire. Les rapports en retard, c'est ça ?", l1: "I've a fair idea what you're going to say. The late reports, is that it?"}
+          - {who: A, l2: "Oui. C'est la troisième fois ce mois-ci, et ça ne te ressemble pas.", l1: "Yes. It's the third time this month, and it's not like you. (ressembler à)",
+             alt: ["Oui. C'est la troisième fois ce mois-ci, et cela ne te ressemble pas.", "Oui. C'est déjà la troisième fois ce mois-ci, et ça ne te ressemble pas.", "Oui. C'est la troisième fois ce mois-ci, et ça ne te ressemble pas du tout.", "Oui. C'est la troisième fois ce mois-ci, et ce n'est pas ton genre.", "Oui. C'est la troisième fois ce mois-ci, et ça te ressemble pas.", "Oui, c'est ça. C'est la troisième fois ce mois-ci, et ça ne te ressemble pas."]}
+          - {who: B, l2: "Je sais. Depuis le départ de Clara, je fais aussi une partie de son travail.", l1: "I know. Since Clara left, I've been doing part of her work as well."}
+          - {who: A, l2: "Tu aurais dû m'en parler plus tôt.", l1: "You should have told me sooner.",
+             alt: ["Tu aurais dû m'en parler avant.", "Tu aurais dû m'en parler bien plus tôt.", "Tu aurais dû m'en parler plus tôt, tu sais.", "Tu aurais pu m'en parler plus tôt.", "Tu aurais dû me le dire plus tôt.", "Il fallait m'en parler plus tôt."]}
+          - {who: B, l2: "Je ne voulais pas avoir l'air de me plaindre.", l1: "I didn't want to look as if I was complaining."}
+          - {who: A, l2: "Ta charge de travail a doublé : ce n'est pas se plaindre, c'est un fait.", l1: "Your workload has doubled: saying so isn't complaining, it's a fact.",
+             alt: ["Ta charge de travail a doublé : ce n'est pas te plaindre, c'est un fait.", "Ta charge de travail a doublé : ça, ce n'est pas se plaindre, c'est un fait.", "Ta charge de travail a doublé : le dire, ce n'est pas se plaindre, c'est un fait.", "Ta charge de travail a doublé : ce n'est pas te plaindre, c'est juste un fait.", "Ta charge de travail a doublé : ce n'est pas se plaindre, c'est un constat."]}
+          - {who: B, l2: "Alors, qu'est-ce qu'on fait ?", l1: "So what do we do?"}
+          - {who: A, l2: "Je vais demander du renfort et revoir les délais avec le client.", l1: "I'll ask for extra help and go over the deadlines again with the client. (du renfort)",
+             alt: ["Je vais demander du renfort et rediscuter les délais avec le client.", "Je vais demander du renfort et renégocier les délais avec le client.", "Je vais demander un renfort et revoir les délais avec le client.", "Je demanderai du renfort et je reverrai les délais avec le client.", "Je vais demander du renfort et revoir les délais avec notre client."]}
+          - {who: B, l2: "Merci. Et de mon côté, je te préviens dès que ça coince.", l1: "Thanks. And for my part, I'll let you know as soon as things get stuck."}
+          - {who: A, l2: "Parfait. On refait le point dans quinze jours.", l1: "Perfect. We'll take stock again in a fortnight.",
+             alt: ["Parfait. On refait le point dans deux semaines.", "Parfait. On refait le point dans 15 jours.", "Très bien. On refait le point dans quinze jours.", "Parfait. On fera de nouveau le point dans quinze jours.", "Parfait. Refaisons le point dans quinze jours.", "Parfait. On se refait un point dans quinze jours."]}
+
+      - id: frt-11-check-out
+        type: dialogue
+        title: "The check-out inspection"
+        scene: "After six years, you are leaving your rented flat. You go round it with your landlady, Madame Roux, who wants to keep part of your deposit."
+        you: B
+        lines:
+          - {who: A, l2: "Bon, le parquet est rayé et les murs sont à repeindre. Je vais devoir garder quatre cents euros sur la caution.", l1: "Right, the parquet is scratched and the walls need repainting. I'm going to have to keep four hundred euros of the deposit."}
+          - {who: B, l2: "Quatre cents euros ? Ça me paraît abusif.", l1: "Four hundred euros? That seems excessive to me. (abusif)",
+             alt: ["Quatre cents euros ? Cela me paraît abusif.", "Quatre cents euros ? Ça me semble abusif.", "400 euros ? Ça me paraît abusif.", "Quatre cents euros ? Je trouve ça abusif.", "Quatre cents euros ? Ça me paraît un peu abusif.", "Quatre cents euros ? Ça me paraît excessif."]}
+          - {who: A, l2: "Ce n'est pas abusif, c'est le prix d'un peintre.", l1: "It isn't excessive, it's what a painter costs."}
+          - {who: B, l2: "J'ai vécu ici six ans : c'est de l'usure normale.", l1: "I lived here six years: that's normal wear and tear. (l'usure normale)",
+             alt: ["J'ai vécu ici pendant six ans : c'est de l'usure normale.", "J'ai vécu six ans ici : c'est de l'usure normale.", "J'ai habité ici six ans : c'est de l'usure normale.", "J'ai vécu ici 6 ans : c'est de l'usure normale.", "J'ai vécu ici six ans : c'est l'usure normale.", "Ça fait six ans que je vis ici : c'est de l'usure normale."]}
+          - {who: A, l2: "Les murs, peut-être. Mais cette rayure sur le parquet, ce n'est pas de l'usure !", l1: "The walls, perhaps. But this scratch on the parquet isn't wear and tear!"}
+          - {who: B, l2: "Je vous l'accorde. Je veux bien payer la réparation du parquet.", l1: "I grant you that. I'm willing to pay for the repair to the parquet.",
+             alt: ["Je vous l'accorde. Je veux bien payer pour la réparation du parquet.", "Je vous l'accorde. Je suis prêt à payer la réparation du parquet.", "Je vous l'accorde. Je suis prête à payer la réparation du parquet.", "Je vous l'accorde. Je veux bien prendre en charge la réparation du parquet.", "C'est vrai. Je veux bien payer la réparation du parquet."]}
+          - {who: A, l2: "Ça, c'est cent cinquante euros, d'après le devis de l'artisan.", l1: "That's a hundred and fifty euros, according to the workman's quote."}
+          - {who: B, l2: "Alors gardez cent cinquante euros, sur présentation de la facture.", l1: "Then keep a hundred and fifty euros, on presentation of the invoice.",
+             alt: ["Alors gardez 150 euros, sur présentation de la facture.", "Gardez donc cent cinquante euros, sur présentation de la facture.", "Dans ce cas, gardez cent cinquante euros, sur présentation de la facture.", "Alors retenez cent cinquante euros, sur présentation de la facture.", "Alors gardez cent cinquante euros, sur présentation du devis.", "Alors gardez cent cinquante euros, à condition de me montrer la facture."]}
+          - {who: A, l2: "Bon, va pour cent cinquante. Je vous rends le reste dans les deux mois.", l1: "All right, a hundred and fifty it is. I'll give you back the rest within two months."}
+          - {who: B, l2: "Très bien. Mettons-le par écrit sur l'état des lieux.", l1: "Very good. Let's put it in writing on the inspection report. (l'état des lieux)",
+             alt: ["Très bien. Mettons-le par écrit dans l'état des lieux.", "Très bien. Notons-le par écrit sur l'état des lieux.", "Très bien. Écrivons-le sur l'état des lieux.", "Très bien. Indiquons-le par écrit sur l'état des lieux.", "D'accord. Mettons-le par écrit sur l'état des lieux.", "Parfait. Mettons-le par écrit sur l'état des lieux."]}
+          - {who: A, l2: "Si vous voulez. Les paroles s'envolent, les écrits restent !", l1: "If you like. Spoken words fly away, written words remain!"}
+
+      - id: frt-11-quote
+        type: dialogue
+        title: "The builder's quote"
+        scene: "You want your kitchen redone. The builder, Monsieur Leclerc, has quoted twelve thousand euros, two thousand more than your budget. You meet him to talk it over."
+        you: A
+        lines:
+          - {who: A, l2: "Votre devis dépasse mon budget de deux mille euros.", l1: "Your quote is two thousand euros over my budget.",
+             alt: ["Votre devis dépasse mon budget de 2 000 euros.", "Votre devis dépasse mon budget de 2000 euros.", "Votre devis dépasse de deux mille euros mon budget.", "Votre devis est au-dessus de mon budget de deux mille euros.", "Votre devis est supérieur de deux mille euros à mon budget.", "Votre devis dépasse mon budget de deux mille euros, malheureusement."]}
+          - {who: B, l2: "J'ai beau refaire mes calculs, je ne peux pas faire beaucoup mieux.", l1: "However many times I redo my sums, I can't do much better."}
+          - {who: A, l2: "Et si je m'occupais moi-même de la peinture ?", l1: "And what if I took care of the painting myself?",
+             alt: ["Et si je m'occupais de la peinture moi-même ?", "Et si je faisais la peinture moi-même ?", "Et si je faisais moi-même la peinture ?", "Et si je me chargeais moi-même de la peinture ?", "Et si je me chargeais de la peinture moi-même ?", "Et si je m'occupe moi-même de la peinture ?"]}
+          - {who: B, l2: "Ça ferait huit cents euros de moins. Mais c'est tout ce que je peux enlever.", l1: "That would take off eight hundred euros. But that's all I can take off."}
+          - {who: A, l2: "Je pourrais aussi attendre janvier, si cela vous arrange.", l1: "I could also wait until January, if that suits you. (arranger)",
+             alt: ["Je pourrais aussi attendre janvier, si ça vous arrange.", "Je peux aussi attendre janvier, si cela vous arrange.", "Je peux aussi attendre janvier, si ça vous arrange.", "Je pourrais aussi attendre jusqu'en janvier, si cela vous arrange.", "Je pourrais aussi attendre le mois de janvier, si cela vous arrange.", "Je pourrais également attendre janvier, si cela vous arrange."]}
+          - {who: B, l2: "Janvier ? C'est une période creuse pour nous… Là, je peux faire un geste.", l1: "January? That's a quiet time for us… Then I can knock something off."}
+          - {who: A, l2: "Quel que soit le geste, je voudrais qu'il figure sur le devis.", l1: "Whatever the discount, I'd like it to appear on the quote. (quel que soit)",
+             alt: ["Quel que soit le geste, j'aimerais qu'il figure sur le devis.", "Quel que soit le geste, je souhaiterais qu'il figure sur le devis.", "Quel que soit le geste, je voudrais qu'il figure dans le devis.", "Quel que soit le geste, je voudrais qu'il apparaisse sur le devis.", "Quel que soit le geste, je voudrais qu'il soit écrit sur le devis.", "Quel que soit le geste, je tiens à ce qu'il figure sur le devis."]}
+          - {who: B, l2: "Bien sûr. Je vous refais un devis à dix mille cinq cents, peinture non comprise.", l1: "Of course. I'll do you a new quote at ten thousand five hundred, painting not included."}
+          - {who: A, l2: "C'est encore un peu au-dessus, mais je peux faire un effort.", l1: "It's still a little over, but I can make an effort.",
+             alt: ["C'est encore un peu au-dessus de mon budget, mais je peux faire un effort.", "C'est toujours un peu au-dessus, mais je peux faire un effort.", "C'est encore un peu au-dessus, mais je peux faire un petit effort.", "C'est encore un peu trop, mais je peux faire un effort.", "C'est encore légèrement au-dessus, mais je peux faire un effort.", "C'est encore un peu au-dessus, mais je veux bien faire un effort."]}
+          - {who: B, l2: "Voilà un compromis raisonnable. On signe ?", l1: "That's a reasonable compromise. Shall we sign?"}
+          - {who: A, l2: "Pas si vite : je voudrais d'abord relire le devis tranquillement.", l1: "Not so fast: first I'd like to read the quote through calmly.",
+             alt: ["Pas si vite : j'aimerais d'abord relire le devis tranquillement.", "Pas si vite : je préfère d'abord relire le devis tranquillement.", "Pas si vite : je voudrais d'abord relire le nouveau devis tranquillement.", "Pas si vite : je voudrais d'abord relire le devis au calme.", "Pas si vite : je voudrais d'abord relire le devis à tête reposée.", "Pas si vite : je voudrais d'abord relire tranquillement le devis."]}
+
+      - id: frt-11-condolences
+        type: dialogue
+        title: "Condolences"
+        scene: "Your colleague Madame Ferrand lost her father last week. Today is her first day back at work. You say vous to each other."
+        you: A
+        lines:
+          - {who: A, l2: "Je tenais à vous présenter mes sincères condoléances.", l1: "I wanted to offer you my sincere condolences.",
+             alt: ["Je voulais vous présenter mes sincères condoléances.", "Je tiens à vous présenter mes sincères condoléances.", "Je tenais à vous présenter toutes mes condoléances.", "Je voulais vous présenter toutes mes condoléances.", "Je tenais à vous présenter mes plus sincères condoléances.", "Je vous présente mes sincères condoléances."]}
+          - {who: B, l2: "Merci, c'est gentil. J'ai été très sensible à votre message.", l1: "Thank you, that's kind. I was very touched by your message."}
+          - {who: A, l2: "C'était la moindre des choses. Comment allez-vous ?", l1: "It was the least I could do. How are you?",
+             alt: ["C'est la moindre des choses. Comment allez-vous ?", "C'était la moindre des choses. Comment vous sentez-vous ?", "C'était bien normal. Comment allez-vous ?", "C'était tout naturel. Comment allez-vous ?", "C'était la moindre des choses. Comment ça va ?", "C'était vraiment la moindre des choses. Comment allez-vous ?"]}
+          - {who: B, l2: "On tient le coup. Tout a été si rapide, on ne s'y attendait pas.", l1: "We're holding up. It all happened so fast, we weren't expecting it."}
+          - {who: A, l2: "Je n'imagine pas ce que vous devez ressentir.", l1: "I can't imagine what you must be feeling. (ressentir)",
+             alt: ["Je n'imagine même pas ce que vous devez ressentir.", "Je n'ose pas imaginer ce que vous devez ressentir.", "Je ne peux pas imaginer ce que vous devez ressentir.", "Je n'imagine pas ce que vous ressentez.", "Je ne peux pas imaginer ce que vous ressentez.", "J'imagine à peine ce que vous devez ressentir."]}
+          - {who: B, l2: "Le plus dur, ce sont les démarches. Il y a tant de papiers à remplir…", l1: "The hardest part is the paperwork. There are so many forms to fill in…"}
+          - {who: A, l2: "Si je peux vous aider en quoi que ce soit, n'hésitez pas.", l1: "If I can help you in any way at all, don't hesitate. (quoi que ce soit)",
+             alt: ["Si je peux vous aider en quoi que ce soit, n'hésitez surtout pas.", "Si je peux vous aider en quoi que ce soit, n'hésitez pas à me le dire.", "Si je peux vous aider en quoi que ce soit, n'hésitez pas à me demander.", "Si je peux faire quoi que ce soit pour vous, n'hésitez pas.", "Si je peux vous être utile en quoi que ce soit, n'hésitez pas.", "Si je peux vous aider de quelque façon que ce soit, n'hésitez pas."]}
+          - {who: B, l2: "Merci. Il y a peut-être le dossier Lemoine, que je n'ai pas pu terminer…", l1: "Thank you. There's perhaps the Lemoine file, which I couldn't finish…"}
+          - {who: A, l2: "Je m'en occupe. Prenez tout le temps qu'il vous faudra.", l1: "I'll see to it. Take all the time you need.",
+             alt: ["Je m'en charge. Prenez tout le temps qu'il vous faudra.", "Je m'en occupe. Prenez tout le temps qu'il vous faut.", "Je m'en occupe. Prenez tout le temps nécessaire.", "Je m'en charge. Prenez tout le temps nécessaire.", "Je m'en occupe. Prenez le temps qu'il vous faudra.", "Je m'en occupe. Prenez tout le temps dont vous avez besoin."]}
+          - {who: B, l2: "Merci infiniment. Ça me touche beaucoup.", l1: "Thank you so much. That means a great deal to me."}
+
+      - id: frt-11-father
+        type: dialogue
+        title: "Dad and the car"
+        scene: "Your father, who is eighty-four, scraped a parked car last week, the second time this year. Over coffee at his place, you bring up his driving."
+        you: A
+        lines:
+          - {who: A, l2: "Papa, il faut qu'on parle de ce qui s'est passé jeudi.", l1: "Dad, we need to talk about what happened on Thursday.",
+             alt: ["Papa, il faudrait qu'on parle de ce qui s'est passé jeudi.", "Papa, il faut que nous parlions de ce qui s'est passé jeudi.", "Papa, il faudrait que nous parlions de ce qui s'est passé jeudi.", "Papa, il faut qu'on parle de ce qui est arrivé jeudi.", "Papa, on doit parler de ce qui s'est passé jeudi.", "Papa, il faut qu'on parle de ce qui s'est passé jeudi dernier."]}
+          - {who: B, l2: "Ce n'était qu'une éraflure ! Tout le monde peut se tromper en se garant.", l1: "It was only a scratch! Anyone can make a mistake parking."}
+          - {who: A, l2: "Bien sûr, mais c'est la deuxième fois cette année.", l1: "Of course, but it's the second time this year.",
+             alt: ["Bien sûr, mais c'est déjà la deuxième fois cette année.", "Bien sûr, mais c'est la seconde fois cette année.", "Je sais, mais c'est la deuxième fois cette année.", "Certes, mais c'est la deuxième fois cette année.", "D'accord, mais c'est la deuxième fois cette année.", "Bien sûr, mais c'est quand même la deuxième fois cette année."]}
+          - {who: B, l2: "Tu ne vas quand même pas me demander de rendre mon permis ?", l1: "You're surely not going to ask me to give up my licence?"}
+          - {who: A, l2: "Je ne te demande rien. J'ai simplement peur qu'il t'arrive quelque chose.", l1: "I'm not asking you for anything. I'm just afraid something might happen to you.",
+             alt: ["Je ne te demande rien. J'ai simplement peur qu'il ne t'arrive quelque chose.", "Je ne te demande rien. J'ai juste peur qu'il t'arrive quelque chose.", "Je ne te demande rien. J'ai seulement peur qu'il t'arrive quelque chose.", "Je ne te demande rien. J'ai simplement peur qu'il t'arrive un accident.", "Je ne te demande rien. Je crains simplement qu'il ne t'arrive quelque chose.", "Je ne te demande rien. J'ai simplement peur qu'il t'arrive malheur."]}
+          - {who: B, l2: "Et comment je ferais mes courses, moi, sans voiture ? Le bus passe deux fois par jour !", l1: "And how would I do my shopping without a car? The bus comes twice a day!"}
+          - {who: A, l2: "On pourrait te les faire livrer, et je t'emmènerais le samedi.", l1: "We could have your shopping delivered, and I'd take you on Saturdays. (te les faire livrer)",
+             alt: ["On pourrait te les faire livrer, et je t'emmènerai le samedi.", "On pourrait te faire livrer tes courses, et je t'emmènerais le samedi.", "On pourrait te les faire livrer, et moi, je t'emmènerais le samedi.", "Nous pourrions te les faire livrer, et je t'emmènerais le samedi.", "On pourrait les faire livrer, et je t'emmènerais le samedi.", "On pourrait te les faire livrer, et je t'emmènerais faire un tour le samedi."]}
+          - {who: B, l2: "Je n'ai pas envie de dépendre de mes enfants. Tu comprends ça ?", l1: "I don't want to depend on my children. Do you understand that?"}
+          - {who: A, l2: "Je comprends. Et si tu arrêtais seulement de conduire la nuit, pour commencer ?", l1: "I understand. And what if you just stopped driving at night, to begin with?",
+             alt: ["Je comprends. Et si tu arrêtais juste de conduire la nuit, pour commencer ?", "Je comprends. Et si tu ne conduisais plus la nuit, pour commencer ?", "Je comprends. Et si, pour commencer, tu arrêtais seulement de conduire la nuit ?", "Je te comprends. Et si tu arrêtais seulement de conduire la nuit, pour commencer ?", "Je comprends. Et si tu arrêtais simplement de conduire la nuit, pour commencer ?", "Je comprends. Si tu arrêtais seulement de conduire la nuit, pour commencer ?"]}
+          - {who: B, l2: "Hmm… Ça, je veux bien y réfléchir.", l1: "Hmm… That I'm willing to think about."}
+          - {who: A, l2: "C'est tout ce que je te demande.", l1: "That's all I'm asking of you.",
+             alt: ["C'est tout ce que je te demande, papa.", "C'est tout ce que je demande.", "C'est tout ce que je te demande, tu sais.", "Je ne t'en demande pas plus.", "Je ne te demande rien de plus.", "Je ne t'en demande pas davantage."]}
+
+  # ───────────────────────────────────────────────────────────────── 12
+  - id: frt-12
+    title: "The floor is yours"
+    goal: "I can put a searching question to a speaker, chair a round table, raise a toast at a leaving party, defend my thesis before a panel, turn down a job offer gracefully, take a dispute to a mediator and help a teenager who is being bullied online."
+    after: fr5-36
+    notes: |
+      Speaking in public, and the conversations nobody wants to have.
+
+      ## From the floor, and from the chair
+      - Asking: thank the speaker, check you have understood (*Si j'ai bien compris…*), then challenge with an inversion: *Ne craignez-vous pas un biais ?*, *Peut-être faudrait-il…*
+      - Chairing: interrupt with a courtesy (*Pardonnez-moi de vous interrompre*), share the time (*Je voudrais que chacun puisse s'exprimer*) and close (*Je crains que nous ne devions nous arrêter là*).
+
+      ## A toast
+      Thank the room, tell one story, and end with ***Je lève mon verre à…*** The reply is *À la vôtre !* (*À la tienne !* to one friend).
+
+      ## Saying no, and going further
+      *Si intéressante que soit votre offre, je dois la décliner*: grant, refuse, leave the door open. A dispute with an energy supplier can go to a mediator (*le médiateur*) once your written complaint has had no satisfactory answer for two months; the mediator recommends a solution but cannot impose it.
+
+      ## At home
+      With a teenager: listen first (*Je suis là*), lift the blame (*Ce n'est pas ta faute*) and act together, never behind their back. A screenshot is *une capture d'écran*, and **3018** is France's free national helpline against online bullying.
+    items:
+      - id: frt-12-question
+        type: dialogue
+        title: "A question for the speaker"
+        scene: "At a conference, Professeur Morin has just presented a study showing that people who work from home are happier. At question time you raise your hand."
+        you: A
+        lines:
+          - {who: B, l2: "Je vois une main au fond de la salle. Allez-y, je vous en prie.", l1: "I see a hand at the back of the room. Go ahead, please."}
+          - {who: A, l2: "Merci pour cette intervention passionnante. J'ai une question sur l'échantillon.", l1: "Thank you for a fascinating talk. I have a question about the sample. (passionnant)",
+             alt: ["Merci pour cette intervention passionnante. J'aurais une question sur l'échantillon.", "Merci de cette intervention passionnante. J'ai une question sur l'échantillon.", "Merci pour cette présentation passionnante. J'ai une question sur l'échantillon.", "Merci pour cette intervention passionnante. J'ai une question concernant l'échantillon.", "Merci pour cette intervention très intéressante. J'ai une question sur l'échantillon.", "Merci pour cette intervention passionnante. J'ai une question à propos de l'échantillon."]}
+          - {who: B, l2: "Je vous écoute.", l1: "Go ahead."}
+          - {who: A, l2: "Si j'ai bien compris, vous n'avez interrogé que des cadres.", l1: "If I understood correctly, you only surveyed executives. (des cadres)",
+             alt: ["Si j'ai bien compris, vous avez interrogé uniquement des cadres.", "Si j'ai bien compris, vous avez seulement interrogé des cadres.", "Si je comprends bien, vous n'avez interrogé que des cadres.", "Si j'ai bien compris, vous n'avez interrogé que des cadres, c'est bien ça ?", "Sauf erreur de ma part, vous n'avez interrogé que des cadres.", "Si j'ai bien compris, vous n'avez interrogé que des cadres, n'est-ce pas ?"]}
+          - {who: B, l2: "C'est exact : mille deux cents cadres, dans une quarantaine d'entreprises.", l1: "That's right: twelve hundred executives, in some forty firms."}
+          - {who: A, l2: "Ne craignez-vous pas un biais ?", l1: "Aren't you afraid of a bias? (formal, with inversion)",
+             alt: ["Vous ne craignez pas un biais ?", "Ne redoutez-vous pas un biais ?", "N'y a-t-il pas un risque de biais ?", "Ne pensez-vous pas qu'il y a un biais ?", "Ne pensez-vous pas qu'il y ait un biais ?", "Ne craignez-vous pas qu'il y ait un biais ?"]}
+          - {who: B, l2: "Vous soulevez là un point important. Nos résultats ne valent, je le reconnais, que pour les cadres.", l1: "You raise an important point there. Our results, I admit, only hold for executives."}
+          - {who: A, l2: "Peut-être faudrait-il élargir l'étude aux ouvriers et aux employés ?", l1: "Perhaps the study ought to be widened to manual and office workers? (peut-être + inversion)",
+             alt: ["Peut-être faudrait-il étendre l'étude aux ouvriers et aux employés ?", "Peut-être faudrait-il élargir l'étude aux employés et aux ouvriers ?", "Peut-être faudrait-il élargir votre étude aux ouvriers et aux employés ?", "Peut-être faudrait-il élargir l'étude aux ouvriers et employés ?", "Il faudrait peut-être élargir l'étude aux ouvriers et aux employés ?", "Peut-être faudrait-il étendre votre étude aux ouvriers et aux employés ?"]}
+          - {who: B, l2: "C'est précisément notre prochain projet, pour peu que les financements suivent.", l1: "That's exactly our next project, provided the funding comes through."}
+          - {who: A, l2: "J'ai hâte d'en lire les résultats. Merci.", l1: "I look forward to reading the results. Thank you.",
+             alt: ["J'ai hâte de lire les résultats. Merci.", "J'ai hâte d'en lire les résultats. Merci beaucoup.", "J'ai hâte d'en connaître les résultats. Merci.", "Je lirai les résultats avec intérêt. Merci.", "Je serai curieux d'en lire les résultats. Merci.", "Je serai curieuse d'en lire les résultats. Merci."]}
+
+      - id: frt-12-round-table
+        type: dialogue
+        title: "Chairing the round table"
+        scene: "You are chairing a public round table on the future of town centres. One of the guests, Monsieur Carrel, has been talking for ten minutes."
+        you: A
+        lines:
+          - {who: B, l2: "… et c'est pourquoi, je le répète, les loyers sont le vrai problème, et j'irais même plus loin…", l1: "… and that's why, I repeat, rents are the real problem, and I'd go even further…"}
+          - {who: A, l2: "Pardonnez-moi de vous interrompre, Monsieur Carrel.", l1: "Forgive me for interrupting you, Monsieur Carrel.",
+             alt: ["Permettez-moi de vous interrompre, Monsieur Carrel.", "Excusez-moi de vous interrompre, Monsieur Carrel.", "Pardon de vous interrompre, Monsieur Carrel.", "Pardonnez-moi de vous couper, Monsieur Carrel.", "Je me permets de vous interrompre, Monsieur Carrel.", "Pardonnez-moi de vous interrompre."]}
+          - {who: B, l2: "Je n'avais pas terminé !", l1: "I hadn't finished!"}
+          - {who: A, l2: "Vous y reviendrez, mais je voudrais que chacun puisse s'exprimer.", l1: "You'll come back to it, but I'd like everyone to be able to speak.",
+             alt: ["Vous pourrez y revenir, mais je voudrais que chacun puisse s'exprimer.", "Vous y reviendrez, mais j'aimerais que chacun puisse s'exprimer.", "Vous y reviendrez, mais je souhaite que chacun puisse s'exprimer.", "Vous y reviendrez, mais je voudrais que tout le monde puisse s'exprimer.", "Vous y reviendrez, mais il importe que chacun puisse s'exprimer.", "Vous y reviendrez, mais je tiens à ce que chacun puisse s'exprimer."]}
+          - {who: B, l2: "Soit. Mais qu'on ne vienne pas me dire que le commerce en ligne est seul responsable !", l1: "Very well. But let nobody tell me that online shopping is solely to blame!"}
+          - {who: A, l2: "C'est noté. Je me tourne maintenant vers la salle.", l1: "Noted. I'll now turn to the audience.",
+             alt: ["C'est noté. Je me tourne à présent vers la salle.", "C'est noté. Je me tourne maintenant vers le public.", "C'est bien noté. Je me tourne maintenant vers la salle.", "C'est noté. Tournons-nous maintenant vers la salle.", "C'est noté. Tournons-nous à présent vers la salle.", "C'est noté. Passons maintenant aux questions de la salle."]}
+          - {who: B, l2: "Il nous reste combien de temps, au juste ?", l1: "How much time do we have left, exactly?"}
+          - {who: A, l2: "Une dizaine de minutes : je propose deux questions, pas plus.", l1: "About ten minutes: I suggest two questions, no more. (une dizaine)",
+             alt: ["Une dizaine de minutes : je vous propose deux questions, pas plus.", "Une dizaine de minutes : je propose deux questions, pas davantage.", "Une dizaine de minutes : prenons deux questions, pas plus.", "Environ dix minutes : je propose deux questions, pas plus.", "Une dizaine de minutes : je propose de prendre deux questions, pas plus."]}
+          - {who: B, l2: "Un dernier mot, si vous le permettez, en réponse à la seconde question…", l1: "One last word, if I may, in reply to the second question…"}
+          - {who: A, l2: "Je crains que nous ne devions nous arrêter là. Merci à tous nos invités.", l1: "I'm afraid we have to stop there. Thank you to all our guests.",
+             alt: ["Je crains que nous devions nous arrêter là. Merci à tous nos invités.", "Je crains que nous ne devions en rester là. Merci à tous nos invités.", "J'ai bien peur que nous devions nous arrêter là. Merci à tous nos invités.", "J'ai peur que nous ne devions nous arrêter là. Merci à tous nos invités.", "Je crains que nous ne devions nous arrêter ici. Merci à tous nos invités.", "Je crains qu'il ne faille nous arrêter là. Merci à tous nos invités."]}
+
+      - id: frt-12-toast
+        type: dialogue
+        title: "A toast for Martine"
+        scene: "Your colleague Martine is retiring after thirty-two years with the company. At her leaving drinks you have been asked to say a few words. You say tu to her."
+        you: A
+        lines:
+          - {who: A, l2: "Merci à tous d'être venus si nombreux pour Martine.", l1: "Thank you all for coming in such numbers for Martine.",
+             alt: ["Merci d'être venus si nombreux pour Martine.", "Merci à tous d'être venus aussi nombreux pour Martine.", "Merci à vous tous d'être venus si nombreux pour Martine.", "Merci à toutes et à tous d'être venus si nombreux pour Martine.", "Je vous remercie d'être venus si nombreux pour Martine.", "Merci à tous d'être là si nombreux pour Martine."]}
+          - {who: B, l2: "Oh là là, je sens que je vais pleurer…", l1: "Oh dear, I can feel I'm going to cry…"}
+          - {who: A, l2: "Chère Martine, tu es entrée ici il y a trente-deux ans.", l1: "Dear Martine, you started here thirty-two years ago.",
+             alt: ["Chère Martine, tu es arrivée ici il y a trente-deux ans.", "Chère Martine, tu as commencé ici il y a trente-deux ans.", "Chère Martine, tu es entrée ici il y a 32 ans.", "Chère Martine, tu es arrivée ici il y a 32 ans.", "Chère Martine, tu es entrée dans l'entreprise il y a trente-deux ans.", "Chère Martine, tu es arrivée dans l'entreprise il y a trente-deux ans."]}
+          - {who: B, l2: "À l'époque, on tapait encore les lettres à la machine !", l1: "In those days we still typed letters on a typewriter!"}
+          - {who: A, l2: "Et en trente-deux ans, tu as formé la moitié d'entre nous.", l1: "And in thirty-two years, you've trained half of us.",
+             alt: ["En trente-deux ans, tu as formé la moitié d'entre nous.", "Et en 32 ans, tu as formé la moitié d'entre nous.", "Et en trente-deux ans, tu as formé la moitié de l'équipe.", "Et en trente-deux ans, tu as formé la moitié des gens ici.", "Et en trente-deux ans, tu as formé la moitié des personnes présentes.", "Et en trente-deux ans, tu as formé la moitié d'entre nous, au moins."]}
+          - {who: B, l2: "N'exagère pas ! Le tiers, peut-être.", l1: "Don't exaggerate! A third, perhaps."}
+          - {who: A, l2: "Tu vas nous manquer, et pas seulement pour tes gâteaux.", l1: "We're going to miss you, and not only for your cakes.",
+             alt: ["Tu vas beaucoup nous manquer, et pas seulement pour tes gâteaux.", "Tu vas nous manquer, et pas uniquement pour tes gâteaux.", "Tu nous manqueras, et pas seulement pour tes gâteaux.", "Tu vas nous manquer, et pas que pour tes gâteaux.", "Tu vas nous manquer, et pas seulement à cause de tes gâteaux.", "Tu vas vraiment nous manquer, et pas seulement pour tes gâteaux."]}
+          - {who: B, l2: "Arrête, tu vas me faire pleurer pour de bon !", l1: "Stop it, you'll make me cry for real!"}
+          - {who: A, l2: "Je lève mon verre à Martine et à sa nouvelle vie !", l1: "I raise my glass to Martine and her new life!",
+             alt: ["Levons nos verres à Martine et à sa nouvelle vie !", "Je propose de lever nos verres à Martine et à sa nouvelle vie !", "Je lève mon verre à Martine et à sa nouvelle vie de retraitée !", "Je porte un toast à Martine et à sa nouvelle vie !", "Portons un toast à Martine et à sa nouvelle vie !", "À Martine et à sa nouvelle vie !"]}
+          - {who: B, l2: "À la vôtre ! Et merci à tous, du fond du cœur.", l1: "Cheers! And thank you all, from the bottom of my heart."}
+
+      - id: frt-12-viva
+        type: dialogue
+        title: "The thesis defence"
+        scene: "You are defending your doctoral thesis on newcomers to country villages. A member of the panel, Madame Lemaire, is not convinced by your fieldwork."
+        you: B
+        lines:
+          - {who: A, l2: "Votre travail de terrain repose sur trente entretiens. N'est-ce pas un peu mince ?", l1: "Your fieldwork rests on thirty interviews. Isn't that rather thin?"}
+          - {who: B, l2: "Je vous l'accorde, trente, c'est peu pour des statistiques.", l1: "I grant you that thirty is few for statistics.",
+             alt: ["Je vous l'accorde, 30, c'est peu pour des statistiques.", "Je vous l'accorde, trente, c'est peu pour faire des statistiques.", "Je vous accorde que trente, c'est peu pour des statistiques.", "Je vous l'accorde, trente entretiens, c'est peu pour des statistiques.", "C'est vrai, trente, c'est peu pour des statistiques."]}
+          - {who: A, l2: "Alors pourquoi ne pas avoir fait passer un questionnaire ?", l1: "Then why not have given out a questionnaire?"}
+          - {who: B, l2: "Mon but n'était pas de mesurer, mais de comprendre.", l1: "My aim was not to measure, but to understand.",
+             alt: ["Mon objectif n'était pas de mesurer, mais de comprendre.", "Il ne s'agissait pas de mesurer, mais de comprendre.", "Je ne cherchais pas à mesurer, mais à comprendre.", "Mon but, ce n'était pas de mesurer, mais de comprendre.", "Mon propos n'était pas de mesurer, mais de comprendre."]}
+          - {who: A, l2: "Vous affirmez pourtant, page cent douze, que la plupart des nouveaux habitants repartent au bout de cinq ans.", l1: "And yet you state, on page one hundred and twelve, that most newcomers leave again after five years."}
+          - {who: B, l2: "Permettez-moi de préciser ma pensée.", l1: "Allow me to say more exactly what I mean.",
+             alt: ["Permettez-moi de préciser ma pensée, madame.", "Permettez-moi de préciser ce que je veux dire.", "Laissez-moi préciser ma pensée.", "Si vous le permettez, je vais préciser ma pensée.", "Permettez-moi d'être plus précis.", "Permettez-moi d'être plus précise."]}
+          - {who: A, l2: "Je vous en prie.", l1: "Please do."}
+          - {who: B, l2: "Dans les familles que j'ai suivies, c'est ce qui s'est produit.", l1: "In the families I followed, that is what happened.",
+             alt: ["Dans les familles que j'ai suivies, c'est ce qui s'est passé.", "Dans les familles que j'ai suivies, c'est ce qui est arrivé.", "Dans les familles que j'ai suivies, c'est bien ce qui s'est produit.", "Parmi les familles que j'ai suivies, c'est ce qui s'est produit.", "Chez les familles que j'ai suivies, c'est ce qui s'est produit.", "Dans les familles que j'ai suivies, voilà ce qui s'est produit."]}
+          - {who: A, l2: "Alors il faut l'écrire ainsi. Une telle généralisation ne passerait pas devant un comité de lecture.", l1: "Then you must write it that way. A generalisation like that would not get past peer reviewers."}
+          - {who: B, l2: "Sur ce point, je vous rejoins : je nuancerai la formulation.", l1: "On that point I agree with you: I'll qualify the wording.",
+             alt: ["Sur ce point, je vous rejoins : je vais nuancer la formulation.", "Sur ce point, je vous rejoins : je nuancerai ma formulation.", "Sur ce point, je suis d'accord avec vous : je nuancerai la formulation.", "Là-dessus, je vous rejoins : je nuancerai la formulation.", "Sur ce point, je vous rejoins tout à fait : je nuancerai la formulation."]}
+          - {who: A, l2: "Très bien. Je n'ai pas d'autre question.", l1: "Very good. I have no further questions."}
+
+      - id: frt-12-decline
+        type: dialogue
+        title: "Turning down an offer"
+        scene: "A company in Toulouse has offered you a post. After thinking it over, you are going to say no. You phone the HR director, Monsieur Aubert, who was very keen to have you."
+        you: A
+        lines:
+          - {who: A, l2: "Je vous appelle au sujet de votre proposition.", l1: "I'm calling you about your offer.",
+             alt: ["Je vous appelle à propos de votre proposition.", "Je vous appelle concernant votre proposition.", "Je vous appelle au sujet de votre offre.", "Je vous appelle à propos de votre offre.", "Je vous téléphone au sujet de votre proposition.", "Bonjour, je vous appelle au sujet de votre proposition."]}
+          - {who: B, l2: "Ah, parfait ! Vous avez pris votre décision ?", l1: "Ah, good! Have you made your decision?"}
+          - {who: A, l2: "Oui. Si intéressante que soit votre offre, je dois la décliner.", l1: "Yes. Interesting as your offer is, I must decline it. (si … que)",
+             alt: ["Oui. Si intéressante que soit votre offre, je dois la refuser.", "Oui. Aussi intéressante que soit votre offre, je dois la décliner.", "Oui. Si intéressante que soit votre offre, je suis obligé de la décliner.", "Oui. Si intéressante que soit votre offre, je suis obligée de la décliner.", "Oui. Bien que votre offre soit très intéressante, je dois la décliner.", "Oui. Si intéressante que soit votre proposition, je dois la décliner."]}
+          - {who: B, l2: "Je ne vous cache pas ma déception. C'est une question de salaire ?", l1: "I won't hide my disappointment. Is it a question of salary?"}
+          - {who: A, l2: "Pas du tout, votre offre était très correcte.", l1: "Not at all, your offer was very fair.",
+             alt: ["Pas du tout, votre offre était tout à fait correcte.", "Pas du tout, votre proposition était très correcte.", "Absolument pas, votre offre était très correcte.", "Nullement, votre offre était très correcte.", "Pas le moins du monde, votre offre était très correcte."]}
+          - {who: B, l2: "Alors qu'est-ce qui vous retient ?", l1: "Then what's holding you back?"}
+          - {who: A, l2: "Ma famille ne peut pas déménager avant deux ans.", l1: "My family can't move for another two years.",
+             alt: ["Ma famille ne pourra pas déménager avant deux ans.", "Ma famille ne peut pas déménager avant 2 ans.", "Ma famille ne peut pas déménager avant au moins deux ans.", "Ma famille ne pourra pas déménager avant au moins deux ans.", "Ma famille ne peut pas déménager d'ici deux ans.", "Ma famille ne peut pas déménager dans les deux ans qui viennent."]}
+          - {who: B, l2: "Et si nous vous proposions de travailler à distance la première année ?", l1: "And what if we offered to let you work remotely for the first year?"}
+          - {who: A, l2: "C'est généreux, mais ce ne serait juste ni pour vous ni pour l'équipe.", l1: "That's generous, but it wouldn't be fair either on you or on the team. (ni … ni)",
+             alt: ["C'est très généreux, mais ce ne serait juste ni pour vous ni pour l'équipe.", "C'est généreux de votre part, mais ce ne serait juste ni pour vous ni pour l'équipe.", "C'est généreux, mais ce ne serait équitable ni pour vous ni pour l'équipe.", "C'est généreux, mais ce ne serait pas juste, ni pour vous ni pour l'équipe.", "C'est généreux, mais ça ne serait juste ni pour vous ni pour l'équipe.", "C'est généreux, mais cela ne serait juste ni pour vous ni pour l'équipe."]}
+          - {who: B, l2: "Je le crains, en effet. Eh bien, sachez que notre porte reste ouverte.", l1: "I fear you're right. Well, do know that our door remains open."}
+          - {who: A, l2: "J'y suis très sensible. Restons en contact.", l1: "I'm very touched by that. Let's stay in touch. (sensible)",
+             alt: ["J'y suis très sensible. Gardons le contact.", "J'y suis très sensible. Restons en contact, si vous le voulez bien.", "J'y suis vraiment très sensible. Restons en contact.", "J'y suis très sensible. Restons en relation.", "Je suis très sensible à votre geste. Restons en contact."]}
+
+      - id: frt-12-mediator
+        type: dialogue
+        title: "Taking it to the mediator"
+        scene: "Your electricity supplier has billed you 900 euros on the strength of an obviously wrong meter reading, and refuses to correct it. You phone the energy mediator's advice line."
+        you: B
+        lines:
+          - {who: A, l2: "Service de médiation, bonjour. Je vous écoute.", l1: "Mediation service, hello. How can I help?"}
+          - {who: B, l2: "Bonjour. Je conteste une facture de mon fournisseur d'électricité.", l1: "Hello. I'm disputing a bill from my electricity supplier. (contester, le fournisseur)",
+             alt: ["Bonjour. Je voudrais contester une facture de mon fournisseur d'électricité.", "Bonjour. Je souhaite contester une facture de mon fournisseur d'électricité.", "Bonjour. Je souhaiterais contester une facture de mon fournisseur d'électricité.", "Bonjour. Je conteste une facture de mon fournisseur d'énergie.", "Bonjour. Je conteste une facture que m'a envoyée mon fournisseur d'électricité.", "Bonjour. Je conteste une facture de mon fournisseur d'électricité, et j'aimerais votre aide."]}
+          - {who: A, l2: "Avez-vous d'abord adressé une réclamation écrite à votre fournisseur ?", l1: "Did you first send your supplier a written complaint?"}
+          - {who: B, l2: "Oui, il y a trois mois, et j'ai essuyé une fin de non-recevoir.", l1: "Yes, three months ago, and I met with a flat refusal.",
+             alt: ["Oui, il y a 3 mois, et j'ai essuyé une fin de non-recevoir.", "Oui, il y a trois mois, et j'ai reçu une fin de non-recevoir.", "Oui, il y a trois mois, et on m'a opposé une fin de non-recevoir.", "Oui, il y a trois mois, et je me suis heurté à une fin de non-recevoir.", "Oui, il y a trois mois, et je me suis heurtée à une fin de non-recevoir.", "Oui, voilà trois mois, et j'ai essuyé une fin de non-recevoir."]}
+          - {who: A, l2: "Dans ce cas, votre demande est recevable. Quel est le montant en litige ?", l1: "In that case, your request is admissible. What is the amount in dispute?"}
+          - {who: B, l2: "Neuf cents euros, pour un relevé manifestement erroné.", l1: "Nine hundred euros, for a meter reading that is obviously wrong. (un relevé, manifestement erroné)",
+             alt: ["900 euros, pour un relevé manifestement erroné.", "Neuf cents euros, pour un relevé manifestement faux.", "Neuf cents euros, pour un relevé visiblement erroné.", "Neuf cents euros, pour un relevé de compteur manifestement erroné.", "Neuf cents euros, à cause d'un relevé manifestement erroné.", "Neuf cents euros, sur la base d'un relevé manifestement erroné."]}
+          - {who: A, l2: "Avez-vous de quoi le prouver ?", l1: "Do you have anything to prove it?"}
+          - {who: B, l2: "J'ai photographié mon compteur le jour même.", l1: "I photographed my meter that very day. (le compteur)",
+             alt: ["J'ai pris mon compteur en photo le jour même.", "J'ai photographié le compteur le jour même.", "J'ai pris une photo de mon compteur le jour même.", "J'ai fait une photo de mon compteur le jour même.", "J'ai photographié mon compteur le jour même du relevé.", "Oui, j'ai photographié mon compteur le jour même."]}
+          - {who: A, l2: "Parfait. Déposez votre dossier en ligne, avec la photo et la réponse du fournisseur.", l1: "Perfect. Submit your file online, with the photo and the supplier's reply."}
+          - {who: B, l2: "Le fournisseur sera-t-il tenu de suivre votre avis ?", l1: "Will the supplier be bound to follow your recommendation? (être tenu de)",
+             alt: ["Le fournisseur sera tenu de suivre votre avis ?", "Est-ce que le fournisseur sera tenu de suivre votre avis ?", "Le fournisseur est-il tenu de suivre votre avis ?", "Le fournisseur sera-t-il obligé de suivre votre avis ?", "Est-ce que le fournisseur sera obligé de suivre votre avis ?", "Le fournisseur devra-t-il suivre votre avis ?"]}
+          - {who: A, l2: "Non, ce n'est qu'une recommandation. Mais dans les faits, la plupart des fournisseurs la suivent.", l1: "No, it's only a recommendation. But in practice most suppliers follow it."}
+
+      - id: frt-12-teenager
+        type: dialogue
+        title: "Something's wrong, Tom"
+        scene: "Your son Tom, who is fourteen, has been withdrawn for days. This evening you find him in tears in front of his phone."
+        you: A
+        lines:
+          - {who: A, l2: "Tom, je vois bien que quelque chose ne va pas.", l1: "Tom, I can see that something's wrong.",
+             alt: ["Tom, je vois bien que ça ne va pas.", "Tom, je vois que quelque chose ne va pas.", "Tom, je sens bien que quelque chose ne va pas.", "Tom, je vois bien qu'il y a quelque chose qui ne va pas.", "Tom, je vois bien que quelque chose ne va pas, tu sais.", "Tom, je vois bien que quelque chose va pas."]}
+          - {who: B, l2: "C'est rien. Laisse tomber.", l1: "It's nothing. Forget it."}
+          - {who: A, l2: "Tu n'es pas obligé de tout me dire, mais je suis là.", l1: "You don't have to tell me everything, but I'm here.",
+             alt: ["Tu n'es pas obligé de tout me raconter, mais je suis là.", "Tu n'es pas obligé de tout me dire, mais je suis là pour toi.", "Tu n'es pas forcé de tout me dire, mais je suis là.", "T'es pas obligé de tout me dire, mais je suis là.", "Tu n'es pas obligé de tout me dire, mais moi, je suis là."]}
+          - {who: B, l2: "Y a un compte anonyme qui publie des photos de moi. Toute la classe se moque de moi.", l1: "There's an anonymous account posting photos of me. The whole class is laughing at me."}
+          - {who: A, l2: "Tu as bien fait de m'en parler. Ce n'est pas ta faute.", l1: "You were right to tell me. It's not your fault.",
+             alt: ["Tu as bien fait de m'en parler. Ce n'est pas de ta faute.", "Tu as eu raison de m'en parler. Ce n'est pas ta faute.", "Tu as bien fait de m'en parler. Tu n'y es pour rien.", "Tu as bien fait de m'en parler. C'est pas ta faute.", "Tu as bien fait de me le dire. Ce n'est pas ta faute.", "Tu as bien fait de m'en parler. Ce n'est absolument pas ta faute."]}
+          - {who: B, l2: "Si tu en parles au collège, ça va être encore pire !", l1: "If you tell the school, it'll be even worse!"}
+          - {who: A, l2: "Je ne ferai rien sans t'en parler d'abord, promis.", l1: "I won't do anything without talking to you first, I promise.",
+             alt: ["Je ne ferai rien sans t'en parler avant, promis.", "Je ne ferai rien sans t'en parler d'abord, c'est promis.", "Je ne ferai rien sans en parler avec toi d'abord, promis.", "Je ne ferai rien sans te consulter d'abord, promis.", "Je ne ferai rien sans t'en parler d'abord, je te le promets.", "Je te promets de ne rien faire sans t'en parler d'abord."]}
+          - {who: B, l2: "Alors on fait quoi ?", l1: "So what do we do?"}
+          - {who: A, l2: "D'abord, on fait des captures d'écran, puis on signale le compte.", l1: "First we take screenshots, then we report the account. (une capture d'écran, signaler)",
+             alt: ["D'abord, on fait des captures d'écran, et ensuite on signale le compte.", "D'abord, on fait des captures d'écran, ensuite on signale le compte.", "D'abord, on prend des captures d'écran, puis on signale le compte.", "D'abord, faisons des captures d'écran, puis signalons le compte.", "D'abord, on fait des captures d'écran, puis on signale le compte à la plateforme.", "D'abord, on fait des captures d'écran, et puis on signale le compte."]}
+          - {who: B, l2: "Et après ?", l1: "And then?"}
+          - {who: A, l2: "Ensuite, on appellera le 3018 ensemble : c'est fait pour ça.", l1: "Then we'll ring 3018 together: that's what it's there for.",
+             alt: ["Ensuite, on appelle le 3018 ensemble : c'est fait pour ça.", "Ensuite, on appellera ensemble le 3018 : c'est fait pour ça.", "Ensuite, nous appellerons le 3018 ensemble : c'est fait pour ça.", "Après, on appellera le 3018 ensemble : c'est fait pour ça.", "Ensuite, on téléphonera au 3018 ensemble : c'est fait pour ça."]}
