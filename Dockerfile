@@ -4,6 +4,8 @@ WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir fastapi==0.136.3 uvicorn==0.48.0 pyyaml==6.0.3
 COPY nereid ./nereid
+# the start command from before the rename (python -m sect_academy), for a compose file that still names it
+COPY sect_academy.py ./
 
 # Progress lives in /data (mount a volume there).
 # A volume from before the rename holds academy_state.json: it is copied to nereid_state.json on the
