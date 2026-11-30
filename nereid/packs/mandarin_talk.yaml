@@ -980,12 +980,12 @@ units:
       - **Ask when you will hear**: 您什么时候能告诉我结果？
 
       ## Complaining
-      Say what happened, how many times, and what you want: 换一个新的, 退款, 赔偿. If the assistant cannot help, ask for 你们经理. China's guarantee rules let you ask for an exchange or a refund when a fault comes back after two repairs, so 修了两次 is a strong card to play.
+      Say what happened, how many times, and what you want: 换一个新的, 退款, 赔偿. If the assistant cannot help, ask for 你们经理. China's 三包 rules (sānbāo: repair, exchange, refund) say that a product still faulty after two repairs within its guarantee period should be exchanged free of charge, so 修了两次 is a strong card to play.
 
       ## Between friends
       **毕竟** (after all) reminds someone what matters: 你们毕竟是十年的好朋友了. **反正** (anyway) shrugs: 反正我不会先打电话. To patch things up: 道歉, 原谅, 把话说清楚.
 
-      **New words**: 开玩笑 (kāi wánxiào, to joke), 网费 (wǎngfèi, the internet bill).
+      **New words**: 开玩笑 (kāi wánxiào, to joke), 网费 (wǎngfèi, the internet bill), 当着……的面 (dāngzhe … de miàn, in front of).
     items:
       - id: zh-talk-09-interview
         type: dialogue
@@ -1056,14 +1056,14 @@ units:
           - {who: B, l2: "可是按照我们店的规定，只能维修。", rom: "Kěshì ànzhào wǒmen diàn de guīdìng, zhǐnéng wéixiū.", l1: "But under our shop's rules, we can only repair it."}
           - {who: A, l2: "修了两次还有问题，按照规定应该给我换。", rom: "Xiū le liǎng cì hái yǒu wèntí, ànzhào guīdìng yīnggāi gěi wǒ huàn.", l1: "It's been repaired twice and still doesn't work: under the rules you should exchange it.", alt: ["修了两次还不行，按照规定应该换新的。", "Xiū le liǎng cì hái bù xíng, ànzhào guīdìng yīnggāi huàn xīn de.", "已经修了两次了，按照规定应该给我换。", "Yǐjīng xiū le liǎng cì le, ànzhào guīdìng yīnggāi gěi wǒ huàn."]}
           - {who: B, l2: "这个……我得先查一下。", rom: "Zhège…… wǒ děi xiān chá yíxià.", l1: "Well… I'll have to check first."}
-          - {who: A, l2: "另外，你们服务员的态度也让我很不满意。", rom: "Lìngwài, nǐmen fúwùyuán de tàidu yě ràng wǒ hěn bù mǎnyì.", l1: "And besides, I wasn't at all happy with your assistant's attitude.", alt: ["另外，你们服务员的态度太差了。", "Lìngwài, nǐmen fúwùyuán de tàidu tài chà le.", "还有，你们服务员的态度让我很不满意。", "Háiyǒu, nǐmen fúwùyuán de tàidu ràng wǒ hěn bù mǎnyì."]}
+          - {who: A, l2: "另外，你们的服务态度也让我很不满意。", rom: "Lìngwài, nǐmen de fúwù tàidu yě ràng wǒ hěn bù mǎnyì.", l1: "And besides, I wasn't at all happy with your staff's attitude.", alt: ["另外，你们的服务态度太差了。", "Lìngwài, nǐmen de fúwù tàidu tài chà le.", "还有，你们的服务态度让我很不满意。", "Háiyǒu, nǐmen de fúwù tàidu ràng wǒ hěn bù mǎnyì.", "另外，你们的态度也让我很不满意。", "Lìngwài, nǐmen de tàidu yě ràng wǒ hěn bù mǎnyì."]}
           - {who: B, l2: "真对不起。这样吧，我马上给您换一个新的。", rom: "Zhēn duìbuqǐ. Zhèyàng ba, wǒ mǎshàng gěi nín huàn yí ge xīn de.", l1: "I'm very sorry. Tell you what: I'll exchange it for a new one straight away."}
           - {who: A, l2: "好。请给我开一张新的发票。", rom: "Hǎo. Qǐng gěi wǒ kāi yì zhāng xīn de fāpiào.", l1: "Right. Please make me out a new receipt.", alt: ["好的，请给我开一张新的发票。", "Hǎo de, qǐng gěi wǒ kāi yì zhāng xīn de fāpiào.", "好，那请给我开张新发票。", "Hǎo, nà qǐng gěi wǒ kāi zhāng xīn fāpiào."]}
 
       - id: zh-talk-09-internet
         type: dialogue
         title: "A week without the internet"
-        scene: "Your internet at home has been down for a week, and twice nobody came to fix it. Customer service has put you through to the manager."
+        scene: "Your internet at home has been down since the start of the month, a week now, and twice nobody came to fix it. Customer service has put you through to the manager."
         you: B
         lines:
           - {who: A, l2: "您好，我是客服中心的张经理。您的情况我已经知道了。", rom: "Nín hǎo, wǒ shì kèfú zhōngxīn de Zhāng jīnglǐ. Nín de qíngkuàng wǒ yǐjīng zhīdào le.", l1: "Hello, I'm Mr Zhang, the customer service manager. I've been told about your problem."}
@@ -1075,7 +1075,7 @@ units:
           - {who: A, l2: "我们可以退您这个月一半的网费。", rom: "Wǒmen kěyǐ tuì nín zhège yuè yíbàn de wǎngfèi.", l1: "We can refund half of this month's bill."}
           - {who: B, l2: "一半不够，这个月我几乎都没上网。", rom: "Yíbàn bú gòu, zhège yuè wǒ jīhū dōu méi shàngwǎng.", l1: "Half isn't enough: I've hardly been online at all this month.", alt: ["一半太少了，这个月我几乎没上网。", "Yíbàn tài shǎo le, zhège yuè wǒ jīhū méi shàngwǎng.", "一半不够，这个月我几乎没上过网。", "Yíbàn bú gòu, zhège yuè wǒ jīhū méi shàng guo wǎng."]}
           - {who: A, l2: "那这个月的网费全部退给您，您看可以吗？", rom: "Nà zhège yuè de wǎngfèi quánbù tuì gěi nín, nín kàn kěyǐ ma?", l1: "Then we'll refund the whole of this month's bill. Would that be acceptable?"}
-          - {who: B, l2: "好吧。如果明天还修不好，我就要投诉了。", rom: "Hǎo ba. Rúguǒ míngtiān hái xiū bu hǎo, wǒ jiù yào tóusù le.", l1: "All right. If it isn't fixed tomorrow, I'll make a formal complaint.", alt: ["好。要是明天还修不好，我就投诉。", "Hǎo. Yàoshi míngtiān hái xiū bu hǎo, wǒ jiù tóusù.", "好吧，如果明天还没修好，我就要投诉了。", "Hǎo ba, rúguǒ míngtiān hái méi xiūhǎo, wǒ jiù yào tóusù le."]}
+          - {who: B, l2: "好吧。如果明天还修不好，我就要投诉了。", rom: "Hǎo ba. Rúguǒ míngtiān hái xiū bu hǎo, wǒ jiù yào tóusù le.", l1: "All right. If it isn't fixed tomorrow, I'll make a formal complaint.", alt: ["好。要是明天还修不好，我就投诉。", "Hǎo. Yàoshi míngtiān hái xiū bu hǎo, wǒ jiù tóusù.", "好吧，如果明天还没修好，我就要投诉了。", "Hǎo ba, rúguǒ míngtiān hái méi xiū hǎo, wǒ jiù yào tóusù le."]}
 
       - id: zh-talk-09-friends1
         type: dialogue
@@ -1092,7 +1092,7 @@ units:
           - {who: B, l2: "那又怎么样？他连一句对不起都没说。", rom: "Nà yòu zěnmeyàng? Tā lián yí jù duìbuqǐ dōu méi shuō.", l1: "So what? He didn't even say sorry."}
           - {who: A, l2: "我去跟他说说，让他向你道歉，好不好？", rom: "Wǒ qù gēn tā shuōshuo, ràng tā xiàng nǐ dàoqiàn, hǎo bu hǎo?", l1: "I'll have a word with him and get him to apologise to you. All right?", alt: ["我去跟他说，让他给你道歉，好吗？", "Wǒ qù gēn tā shuō, ràng tā gěi nǐ dàoqiàn, hǎo ma?", "我跟他说说，让他向你道歉，好吗？", "Wǒ gēn tā shuōshuo, ràng tā xiàng nǐ dàoqiàn, hǎo ma?"]}
           - {who: B, l2: "反正我不会先给他打电话。", rom: "Fǎnzhèng wǒ bú huì xiān gěi tā dǎ diànhuà.", l1: "Anyway, I'm not ringing him first."}
-          - {who: A, l2: "你不用打。周末我请你们两个吃饭。", rom: "Nǐ bú yòng dǎ. Zhōumò wǒ qǐng nǐmen liǎng ge chīfàn.", l1: "You don't have to. I'll take you both out for a meal at the weekend.", alt: ["不用你打。这个周末我请你们两个吃饭。", "Bú yòng nǐ dǎ. Zhège zhōumò wǒ qǐng nǐmen liǎng ge chīfàn.", "好，你不用打。周末我请你们吃饭。", "Hǎo, nǐ bú yòng dǎ. Zhōumò wǒ qǐng nǐmen chīfàn."]}
+          - {who: A, l2: "你不用打。周末我请你们两个吃饭。", rom: "Nǐ bú yòng dǎ. Zhōumò wǒ qǐng nǐmen liǎng ge chī fàn.", l1: "You don't have to. I'll take you both out for a meal at the weekend.", alt: ["不用你打。这个周末我请你们两个吃饭。", "Bú yòng nǐ dǎ. Zhège zhōumò wǒ qǐng nǐmen liǎng ge chī fàn.", "好，你不用打。周末我请你们吃饭。", "Hǎo, nǐ bú yòng dǎ. Zhōumò wǒ qǐng nǐmen chī fàn."]}
 
       - id: zh-talk-09-friends2
         type: dialogue
@@ -1109,7 +1109,7 @@ units:
           - {who: A, l2: "他会原谅我吗？", rom: "Tā huì yuánliàng wǒ ma?", l1: "Will he forgive me?"}
           - {who: B, l2: "会的。你们是十年的好朋友，这点儿事没什么。", rom: "Huì de. Nǐmen shì shí nián de hǎo péngyou, zhè diǎnr shì méi shénme.", l1: "Of course. You've been close friends for ten years; a little thing like this is nothing.", alt: ["会的。你们是十年的好朋友了，这点儿事没什么。", "Huì de. Nǐmen shì shí nián de hǎo péngyou le, zhè diǎnr shì méi shénme.", "当然会。你们是十年的好朋友，这点儿事没关系。", "Dāngrán huì. Nǐmen shì shí nián de hǎo péngyou, zhè diǎnr shì méi guānxi."]}
           - {who: A, l2: "你说得对。我今天晚上就给他打电话。", rom: "Nǐ shuō de duì. Wǒ jīntiān wǎnshang jiù gěi tā dǎ diànhuà.", l1: "You're right. I'll ring him this evening."}
-          - {who: B, l2: "好。周末我请你们吃饭，大家把话说清楚就好了。", rom: "Hǎo. Zhōumò wǒ qǐng nǐmen chīfàn, dàjiā bǎ huà shuō qīngchu jiù hǎo le.", l1: "Good. I'll take you both out at the weekend; once you've talked it through, it'll be fine.", alt: ["好。周末我请你们两个吃饭，把话说清楚就好了。", "Hǎo. Zhōumò wǒ qǐng nǐmen liǎng ge chīfàn, bǎ huà shuō qīngchu jiù hǎo le.", "好啊。周末我请你们吃饭，把话说清楚就好了。", "Hǎo a. Zhōumò wǒ qǐng nǐmen chīfàn, bǎ huà shuō qīngchu jiù hǎo le."]}
+          - {who: B, l2: "好。周末我请你们吃饭，大家把话说清楚就好了。", rom: "Hǎo. Zhōumò wǒ qǐng nǐmen chī fàn, dàjiā bǎ huà shuō qīngchu jiù hǎo le.", l1: "Good. I'll take you both out at the weekend; once you've talked it through, it'll be fine.", alt: ["好。周末我请你们两个吃饭，把话说清楚就好了。", "Hǎo. Zhōumò wǒ qǐng nǐmen liǎng ge chī fàn, bǎ huà shuō qīngchu jiù hǎo le.", "好啊。周末我请你们吃饭，把话说清楚就好了。", "Hǎo a. Zhōumò wǒ qǐng nǐmen chī fàn, bǎ huà shuō qīngchu jiù hǎo le."]}
 
   # ───────────────────────────────────────────────────────────────── 10
   - id: zh-talk-10
@@ -1123,13 +1123,13 @@ units:
       Big hospitals let you book a specialist (专家) for a higher fee. Say how long (一个多月了), when (饭后, 晚上), what makes it worse, and what you have tried (吃药也没用). Ask 严重吗？ · 需要住院吗？ · 要注意什么？
 
       ## At school
-      Each class has a head teacher, the 班主任, who runs the parents' meeting and a WeChat group for the families. Address them as 王老师, with 您. Name the problem, then ask 您觉得是什么原因？ and 您看需要……吗？
+      Each class has a head teacher, the 班主任, who runs the parents' meeting and, usually, a WeChat group for the families. Address them as 王老师, with 您. Name the problem, then ask 您觉得是什么原因？ and 您看需要……吗？
 
       ## Money
-      A bank asks for proof of income (收入证明), ID and, for a couple, the marriage certificate (结婚证); a foreigner uses a passport, and the paperwork takes longer. After a crash that was not your fault, the other driver's insurer pays: keep the police accident report (事故证明), photos and every receipt.
+      A bank asks for proof of income (收入证明), ID and, for a couple, the marriage certificate (结婚证); a foreigner shows a passport and residence permit, and the paperwork usually takes longer. After a crash that was not your fault, the other driver's insurer normally pays, once its assessor has seen the car: keep the police accident report (事故证明), photos and every receipt.
 
       ## Leaving a job
-      By law you give a month's notice in writing: 提前一个月通知公司.
+      By law you give thirty days' notice in writing (three days during a probation period): 提前一个月通知公司.
 
       **New words**: 保险 (bǎoxiǎn, insurance), 胃镜 (wèijìng, a gastroscopy), 身份证 (shēnfènzhèng, an ID card).
     items:
@@ -1143,7 +1143,7 @@ units:
           - {who: B, l2: "我胃疼了一个多月了，吃药也没用。", rom: "Wǒ wèi téng le yí ge duō yuè le, chī yào yě méi yòng.", l1: "My stomach has hurt for over a month, and medicine hasn't helped.", alt: ["我的胃疼了一个多月，吃药也没用。", "Wǒ de wèi téng le yí ge duō yuè, chī yào yě méi yòng.", "我胃疼一个多月了，吃了药也没用。", "Wǒ wèi téng yí ge duō yuè le, chī le yào yě méi yòng."]}
           - {who: A, l2: "什么时候疼得厉害？饭前还是饭后？", rom: "Shénme shíhou téng de lìhai? Fàn qián háishi fàn hòu?", l1: "When is it worst? Before meals or after?"}
           - {who: B, l2: "饭后，特别是吃了油腻的东西以后。", rom: "Fàn hòu, tèbié shì chī le yóunì de dōngxi yǐhòu.", l1: "After meals, especially after greasy food.", alt: ["饭后疼得厉害，特别是吃了油腻的东西。", "Fàn hòu téng de lìhai, tèbié shì chī le yóunì de dōngxi.", "饭后，特别是吃了油腻的东西。", "Fàn hòu, tèbié shì chī le yóunì de dōngxi."]}
-          - {who: A, l2: "您平时吃饭规律吗？", rom: "Nín píngshí chīfàn guīlǜ ma?", l1: "Do you eat at regular times?"}
+          - {who: A, l2: "您平时吃饭规律吗？", rom: "Nín píngshí chī fàn guīlǜ ma?", l1: "Do you eat at regular times?"}
           - {who: B, l2: "不太规律，工作一忙就不吃午饭。", rom: "Bú tài guīlǜ, gōngzuò yì máng jiù bù chī wǔfàn.", l1: "Not really. When work gets busy I skip lunch.", alt: ["不太规律。工作忙的时候，常常不吃午饭。", "Bú tài guīlǜ. Gōngzuò máng de shíhou, chángcháng bù chī wǔfàn.", "不规律，工作一忙就不吃午饭了。", "Bù guīlǜ, gōngzuò yì máng jiù bù chī wǔfàn le."]}
           - {who: A, l2: "睡得怎么样？压力大不大？", rom: "Shuì de zěnmeyàng? Yālì dà bu dà?", l1: "How are you sleeping? Are you under a lot of pressure?"}
           - {who: B, l2: "最近压力很大，经常失眠。", rom: "Zuìjìn yālì hěn dà, jīngcháng shīmián.", l1: "I've been under a lot of pressure lately, and I often can't sleep.", alt: ["最近压力特别大，常常失眠。", "Zuìjìn yālì tèbié dà, chángcháng shīmián.", "压力很大，最近经常失眠。", "Yālì hěn dà, zuìjìn jīngcháng shīmián."]}
@@ -1198,7 +1198,7 @@ units:
           - {who: A, l2: "我也注意到了。她刚来，可能还不太适应。", rom: "Wǒ yě zhùyì dào le. Tā gāng lái, kěnéng hái bú tài shìyìng.", l1: "I've noticed too. She's new; she may not have settled in yet."}
           - {who: B, l2: "她说有几个同学总是学她说话。", rom: "Tā shuō yǒu jǐ ge tóngxué zǒngshì xué tā shuōhuà.", l1: "She says some classmates keep mimicking the way she talks.", alt: ["她说有的同学总是学她说话。", "Tā shuō yǒu de tóngxué zǒngshì xué tā shuōhuà.", "她说有几个同学笑她，学她说话。", "Tā shuō yǒu jǐ ge tóngxué xiào tā, xué tā shuōhuà."]}
           - {who: A, l2: "有这样的事？我一点儿也不知道。我一定会处理好。", rom: "Yǒu zhèyàng de shì? Wǒ yìdiǎnr yě bù zhīdào. Wǒ yídìng huì chǔlǐ hǎo.", l1: "Is that so? I had no idea. I'll certainly deal with it."}
-          - {who: B, l2: "我不想让事情变复杂，只希望她能交到朋友。", rom: "Wǒ bù xiǎng ràng shìqing biàn fùzá, zhǐ xīwàng tā néng jiāo dào péngyou.", l1: "I don't want to make things complicated; I just hope she can make some friends.", alt: ["我不想让事情变复杂，只希望她能有几个朋友。", "Wǒ bù xiǎng ràng shìqing biàn fùzá, zhǐ xīwàng tā néng yǒu jǐ ge péngyou.", "我不想把事情弄复杂，只希望她能交到朋友。", "Wǒ bù xiǎng bǎ shìqing nòng fùzá, zhǐ xīwàng tā néng jiāo dào péngyou."]}
+          - {who: B, l2: "我不想让事情变复杂，只希望她能交到朋友。", rom: "Wǒ bù xiǎng ràng shìqing biàn fùzá, zhǐ xīwàng tā néng jiāo dào péngyou.", l1: "I don't want to make things complicated; I just hope she can make some friends.", alt: ["我不想让事情变复杂，只希望她能有几个朋友。", "Wǒ bù xiǎng ràng shìqing biàn fùzá, zhǐ xīwàng tā néng yǒu jǐ ge péngyou.", "我不想把事情弄复杂，只希望她能交到朋友。", "Wǒ bù xiǎng bǎ shìqing nòng fùzá, zhǐ xīwàng tā néng jiāo dào péngyou.", "我不想让事情变得复杂，只希望她能交到朋友。", "Wǒ bù xiǎng ràng shìqing biàn de fùzá, zhǐ xīwàng tā néng jiāo dào péngyou."]}
           - {who: A, l2: "我明白。我可以安排她跟几个热情的同学坐在一起。", rom: "Wǒ míngbai. Wǒ kěyǐ ānpái tā gēn jǐ ge rèqíng de tóngxué zuò zài yìqǐ.", l1: "I understand. I can sit her with some friendly classmates."}
           - {who: B, l2: "那太好了。在家我们也会多跟她聊聊。", rom: "Nà tài hǎo le. Zài jiā wǒmen yě huì duō gēn tā liáoliao.", l1: "That would be great. We'll talk to her more at home too.", alt: ["太好了。我们在家也会多跟她聊聊。", "Tài hǎo le. Wǒmen zài jiā yě huì duō gēn tā liáoliao.", "那太好了，在家我们也会多陪陪她。", "Nà tài hǎo le, zài jiā wǒmen yě huì duō péipei tā."]}
           - {who: A, l2: "下个月学校有运动会，我会让她也参加。", rom: "Xià ge yuè xuéxiào yǒu yùndònghuì, wǒ huì ràng tā yě cānjiā.", l1: "There's a sports day next month; I'll make sure she takes part."}
@@ -1235,11 +1235,11 @@ units:
           - {who: B, l2: "没有人受伤，可是车后面坏得很厉害。", rom: "Méiyǒu rén shòushāng, kěshì chē hòumiàn huài de hěn lìhai.", l1: "Nobody was hurt, but the back of the car is badly damaged.", alt: ["没人受伤，可是车后边坏得很厉害。", "Méi rén shòushāng, kěshì chē hòubian huài de hěn lìhai.", "人没事，可是车后面坏得很厉害。", "Rén méi shì, kěshì chē hòumiàn huài de hěn lìhai."]}
           - {who: A, l2: "警察来了吗？警察怎么说？", rom: "Jǐngchá lái le ma? Jǐngchá zěnme shuō?", l1: "Did the police come? What did they say?"}
           - {who: B, l2: "来了。警察说全是后面那辆车的错。", rom: "Lái le. Jǐngchá shuō quán shì hòumiàn nà liàng chē de cuò.", l1: "Yes. They said it was entirely the fault of the car behind.", alt: ["来了，警察说是后面那辆车的错。", "Lái le, jǐngchá shuō shì hòumiàn nà liàng chē de cuò.", "警察来了，说全是后面那辆车的错。", "Jǐngchá lái le, shuō quán shì hòumiàn nà liàng chē de cuò."]}
-          - {who: A, l2: "那修车的钱由我们来付。您拿到事故证明了吗？", rom: "Nà xiūchē de qián yóu wǒmen lái fù. Nín nádào shìgù zhèngmíng le ma?", l1: "Then we'll pay for the repairs. Have you got the accident report?"}
-          - {who: B, l2: "拿到了。我现在可以把车开去修吗？", rom: "Nádào le. Wǒ xiànzài kěyǐ bǎ chē kāi qù xiū ma?", l1: "Yes, I have. Can I take the car in to be repaired now?", alt: ["拿到了。现在可以去修车吗？", "Nádào le. Xiànzài kěyǐ qù xiūchē ma?", "已经拿到了。我可以把车开去修吗？", "Yǐjīng nádào le. Wǒ kěyǐ bǎ chē kāi qù xiū ma?"]}
-          - {who: A, l2: "可以。修好以后，把发票、照片和事故证明一起发给我们。", rom: "Kěyǐ. Xiūhǎo yǐhòu, bǎ fāpiào, zhàopiàn hé shìgù zhèngmíng yìqǐ fā gěi wǒmen.", l1: "Yes. Once it's repaired, send us the receipt, photos and the accident report together."}
+          - {who: A, l2: "那修车的钱由我们来付。您拿到事故证明了吗？", rom: "Nà xiū chē de qián yóu wǒmen lái fù. Nín nádào shìgù zhèngmíng le ma?", l1: "Then we'll pay for the repairs. Have you got the accident report?"}
+          - {who: B, l2: "拿到了。我现在可以把车开去修吗？", rom: "Nádào le. Wǒ xiànzài kěyǐ bǎ chē kāi qù xiū ma?", l1: "Yes, I have. Can I take the car in to be repaired now?", alt: ["拿到了。现在可以去修车吗？", "Nádào le. Xiànzài kěyǐ qù xiū chē ma?", "已经拿到了。我可以把车开去修吗？", "Yǐjīng nádào le. Wǒ kěyǐ bǎ chē kāi qù xiū ma?"]}
+          - {who: A, l2: "可以。不过先别修，我们会安排人去看一下车。修好以后，把发票和事故证明发给我们。", rom: "Kěyǐ. Búguò xiān bié xiū, wǒmen huì ānpái rén qù kàn yíxià chē. Xiū hǎo yǐhòu, bǎ fāpiào hé shìgù zhèngmíng fā gěi wǒmen.", l1: "Yes, but don't have it repaired yet: we'll send someone to look at the car. Once it's repaired, send us the receipt and the accident report."}
           - {who: B, l2: "大概多长时间能拿到钱？", rom: "Dàgài duō cháng shíjiān néng nádào qián?", l1: "Roughly how long until I get the money?", alt: ["大概多久能拿到钱？", "Dàgài duō jiǔ néng nádào qián?", "多长时间能拿到钱？", "Duō cháng shíjiān néng nádào qián?"]}
-          - {who: A, l2: "手续都办好的话，十个工作日以内。", rom: "Shǒuxù dōu bànhǎo dehuà, shí ge gōngzuòrì yǐnèi.", l1: "Within ten working days, once all the paperwork is done."}
+          - {who: A, l2: "手续都办好的话，十个工作日以内。", rom: "Shǒuxù dōu bàn hǎo dehuà, shí ge gōngzuòrì yǐnèi.", l1: "Within ten working days, once all the paperwork is done."}
 
       - id: zh-talk-10-notice
         type: dialogue
@@ -1256,7 +1256,7 @@ units:
           - {who: A, l2: "也许吧。可是不试一试，以后难免会后悔。", rom: "Yěxǔ ba. Kěshì bú shì yi shì, yǐhòu nánmiǎn huì hòuhuǐ.", l1: "Perhaps. But if I don't try, I'm bound to regret it later.", alt: ["也许。不过不试一试，以后难免会后悔。", "Yěxǔ. Búguò bú shì yi shì, yǐhòu nánmiǎn huì hòuhuǐ.", "可能吧。可是不试试的话，以后难免会后悔。", "Kěnéng ba. Kěshì bú shìshi dehuà, yǐhòu nánmiǎn huì hòuhuǐ."]}
           - {who: B, l2: "好吧，既然你已经决定了，我支持你。你打算什么时候走？", rom: "Hǎo ba, jìrán nǐ yǐjīng juédìng le, wǒ zhīchí nǐ. Nǐ dǎsuan shénme shíhou zǒu?", l1: "All right. Since you've made up your mind, I'll back you. When are you planning to leave?"}
           - {who: A, l2: "按照合同，我得提前一个月通知公司。", rom: "Ànzhào hétong, wǒ děi tíqián yí ge yuè tōngzhī gōngsī.", l1: "Under my contract I have to give the company a month's notice.", alt: ["按照合同，我要提前一个月通知公司。", "Ànzhào hétong, wǒ yào tíqián yí ge yuè tōngzhī gōngsī.", "根据合同，我得提前一个月告诉公司。", "Gēnjù hétong, wǒ děi tíqián yí ge yuè gàosu gōngsī."]}
-          - {who: B, l2: "好。这一个月请你把工作交给小李。", rom: "Hǎo. Zhè yí ge yuè qǐng nǐ bǎ gōngzuò jiāogěi Xiǎo Lǐ.", l1: "Fine. Please hand your work over to Xiao Li this month."}
+          - {who: B, l2: "好。这一个月请你把工作交给小李。", rom: "Hǎo. Zhè yí ge yuè qǐng nǐ bǎ gōngzuò jiāo gěi Xiǎo Lǐ.", l1: "Fine. Please hand your work over to Xiao Li this month."}
           - {who: A, l2: "没问题。这几年谢谢您的照顾。", rom: "Méi wèntí. Zhè jǐ nián xièxie nín de zhàogù.", l1: "Of course. Thank you for looking after me these past years.", alt: ["好的。这几年谢谢您的照顾。", "Hǎo de. Zhè jǐ nián xièxie nín de zhàogù.", "没问题，这几年真是谢谢您了。", "Méi wèntí, zhè jǐ nián zhēn shì xièxie nín le."]}
 
   # ───────────────────────────────────────────────────────────────── 11
@@ -1277,10 +1277,10 @@ units:
       Use the title and keep it impersonal: 王总，在我看来…… Back it with evidence (根据上个月的调查……) and end with a proposal, not a complaint: 我建议……
 
       ## Questions at a conference
-      Thank the asker first (谢谢您的问题), grant a fair point (您说得对，这确实是……), then say what comes next (下一步……). In the audience, academics are addressed as 张老师 whatever their rank.
+      Thank the asker first (谢谢您的问题), grant a fair point (您说得对，这确实是……), then say what comes next (下一步……). In the audience, academics are usually addressed as 张老师, whatever their rank.
 
       ## A lease
-      Rents in China are paid a few months at a time with a deposit up front; when you move out, normal wear is the landlord's to put right. Bargain by meeting halfway: 我们各让一步吧. Close with 一言为定.
+      Rent is usually paid a few months at a time, with a deposit (押金, yājīn) of a month or two up front. By law a tenant does not pay for the wear of ordinary use, so when you move out that is the landlord's to put right. Bargain by meeting halfway: 我们各让一步吧. Close with 一言为定.
 
       **New words**: 预算 (yùsuàn, a budget), 散会 (sànhuì, the meeting is over), 上市 (shàngshì, to come on the market), 报告 (bàogào, a talk, a report), 热水器 (rèshuǐqì, a water heater), 使用 (shǐyòng, to use: 正常使用, ordinary wear and tear).
     items:
@@ -1297,7 +1297,7 @@ units:
           - {who: A, l2: "很好。那明年的预算，你们打算怎么用？", rom: "Hěn hǎo. Nà míngnián de yùsuàn, nǐmen dǎsuan zěnme yòng?", l1: "Good. So how do you plan to spend next year's budget?", alt: ["很好。明年的预算你们打算怎么用？", "Hěn hǎo. Míngnián de yùsuàn nǐmen dǎsuan zěnme yòng?", "不错。那明年的预算你们想怎么用？", "Búcuò. Nà míngnián de yùsuàn nǐmen xiǎng zěnme yòng?"]}
           - {who: B, l2: "我们打算多在网上卖产品，所以网上的预算要多一些。", rom: "Wǒmen dǎsuan duō zài wǎngshang mài chǎnpǐn, suǒyǐ wǎngshang de yùsuàn yào duō yìxiē.", l1: "We plan to sell more online, so the online budget needs to go up."}
           - {who: A, l2: "网上的成本也越来越高了，这一点你们考虑过吗？", rom: "Wǎngshang de chéngběn yě yuè lái yuè gāo le, zhè yì diǎn nǐmen kǎolǜ guo ma?", l1: "Costs online keep rising too. Have you taken that into account?", alt: ["网上的成本也越来越高，你们考虑过这一点吗？", "Wǎngshang de chéngběn yě yuè lái yuè gāo, nǐmen kǎolǜ guo zhè yì diǎn ma?", "可是网上的成本越来越高了，你们考虑过吗？", "Kěshì wǎngshang de chéngběn yuè lái yuè gāo le, nǐmen kǎolǜ guo ma?"]}
-          - {who: B, l2: "考虑过了。会后我把数据发给大家。", rom: "Kǎolǜ guo le. Huìhòu wǒ bǎ shùjù fā gěi dàjiā.", l1: "We have. I'll send everyone the figures after the meeting."}
+          - {who: B, l2: "考虑过了。会后我把数据发给大家。", rom: "Kǎolǜ guo le. Huì hòu wǒ bǎ shùjù fā gěi dàjiā.", l1: "We have. I'll send everyone the figures after the meeting."}
           - {who: A, l2: "好。时间不多了，这个问题下次再讨论。", rom: "Hǎo. Shíjiān bù duō le, zhège wèntí xià cì zài tǎolùn.", l1: "Good. We're short of time, so we'll come back to this next time.", alt: ["好的。时间不多了，这个问题我们下次再讨论。", "Hǎo de. Shíjiān bù duō le, zhège wèntí wǒmen xià cì zài tǎolùn.", "好，时间不多了，我们下次再讨论这个问题。", "Hǎo, shíjiān bù duō le, wǒmen xià cì zài tǎolùn zhège wèntí."]}
           - {who: B, l2: "好的。会议的内容我会整理好发给大家。", rom: "Hǎo de. Huìyì de nèiróng wǒ huì zhěnglǐ hǎo fā gěi dàjiā.", l1: "Fine. I'll write up the meeting and send it round."}
           - {who: A, l2: "谢谢。现在我们讨论第二个问题。", rom: "Xièxie. Xiànzài wǒmen tǎolùn dì-èr ge wèntí.", l1: "Thank you. Now let's move on to the second item.", alt: ["好，谢谢。下面讨论第二个问题。", "Hǎo, xièxie. Xiàmiàn tǎolùn dì-èr ge wèntí.", "谢谢你。现在我们来讨论第二个问题。", "Xièxie nǐ. Xiànzài wǒmen lái tǎolùn dì-èr ge wèntí."]}
@@ -1330,7 +1330,7 @@ units:
           - {who: A, l2: "我想下个月就让新产品上市。你怎么看？", rom: "Wǒ xiǎng xià ge yuè jiù ràng xīn chǎnpǐn shàngshì. Nǐ zěnme kàn?", l1: "I want the new product on the market next month. What do you think?"}
           - {who: B, l2: "王总，在我看来，现在上市还太早。", rom: "Wáng zǒng, zài wǒ kànlái, xiànzài shàngshì hái tài zǎo.", l1: "Mr Wang, in my view it's still too early to launch.", alt: ["王总，在我看来，下个月上市太早了。", "Wáng zǒng, zài wǒ kànlái, xià ge yuè shàngshì tài zǎo le.", "王总，我认为现在上市还太早了。", "Wáng zǒng, wǒ rènwéi xiànzài shàngshì hái tài zǎo le."]}
           - {who: A, l2: "为什么？别的公司已经开始卖了。", rom: "Wèi shénme? Biéde gōngsī yǐjīng kāishǐ mài le.", l1: "Why? Other companies have already started selling."}
-          - {who: B, l2: "我们的产品还有一些问题没有解决。", rom: "Wǒmen de chǎnpǐn háiyǒu yìxiē wèntí méiyǒu jiějué.", l1: "There are still problems with our product that haven't been solved.", alt: ["我们的产品还有一些问题没解决。", "Wǒmen de chǎnpǐn háiyǒu yìxiē wèntí méi jiějué.", "我们的产品还有几个问题没有解决。", "Wǒmen de chǎnpǐn háiyǒu jǐ ge wèntí méiyǒu jiějué."]}
+          - {who: B, l2: "我们的产品还有一些问题没有解决。", rom: "Wǒmen de chǎnpǐn hái yǒu yìxiē wèntí méiyǒu jiějué.", l1: "There are still problems with our product that haven't been solved.", alt: ["我们的产品还有一些问题没解决。", "Wǒmen de chǎnpǐn hái yǒu yìxiē wèntí méi jiějué.", "我们的产品还有几个问题没有解决。", "Wǒmen de chǎnpǐn hái yǒu jǐ ge wèntí méiyǒu jiějué."]}
           - {who: A, l2: "小问题，以后可以慢慢改嘛。", rom: "Xiǎo wèntí, yǐhòu kěyǐ mànmàn gǎi ma.", l1: "They're small problems; we can fix them later."}
           - {who: B, l2: "这些问题其实并不小。", rom: "Zhèxiē wèntí qíshí bìng bù xiǎo.", l1: "These problems are not small at all, in fact.", alt: ["其实这些问题并不小。", "Qíshí zhèxiē wèntí bìng bù xiǎo.", "这些问题并不小。", "Zhèxiē wèntí bìng bù xiǎo."]}
           - {who: A, l2: "你有什么根据？", rom: "Nǐ yǒu shénme gēnjù?", l1: "What are you basing that on?"}
@@ -1357,7 +1357,7 @@ units:
           - {who: A, l2: "所以您的结论是，一个人住的老人越来越孤独？", rom: "Suǒyǐ nín de jiélùn shì, yí ge rén zhù de lǎorén yuè lái yuè gūdú?", l1: "So your conclusion is that older people living alone are getting lonelier?"}
           - {who: B, l2: "就上海而言，是这样的。别的城市还需要研究。", rom: "Jiù Shànghǎi éryán, shì zhèyàng de. Biéde chéngshì hái xūyào yánjiū.", l1: "As far as Shanghai goes, yes. Other cities still need studying.", alt: ["就上海而言，确实是这样。别的城市还要研究。", "Jiù Shànghǎi éryán, quèshí shì zhèyàng. Biéde chéngshì hái yào yánjiū.", "就上海来说，是这样的。别的城市还需要研究。", "Jiù Shànghǎi lái shuō, shì zhèyàng de. Biéde chéngshì hái xūyào yánjiū."]}
           - {who: A, l2: "明白了，谢谢。", rom: "Míngbai le, xièxie.", l1: "I see. Thank you."}
-          - {who: B, l2: "也谢谢您的建议。会后我们可以再聊。", rom: "Yě xièxie nín de jiànyì. Huìhòu wǒmen kěyǐ zài liáo.", l1: "And thank you for your suggestions. We can talk more after the session.", alt: ["谢谢您的建议，会后我们可以再聊聊。", "Xièxie nín de jiànyì, huìhòu wǒmen kěyǐ zài liáoliao.", "也谢谢您。会后可以再聊。", "Yě xièxie nín. Huìhòu kěyǐ zài liáo."]}
+          - {who: B, l2: "也谢谢您的建议。会后我们可以再聊。", rom: "Yě xièxie nín de jiànyì. Huì hòu wǒmen kěyǐ zài liáo.", l1: "And thank you for your suggestions. We can talk more after the session.", alt: ["谢谢您的建议，会后我们可以再聊聊。", "Xièxie nín de jiànyì, huì hòu wǒmen kěyǐ zài liáoliao.", "也谢谢您。会后可以再聊。", "Yě xièxie nín. Huì hòu kěyǐ zài liáo."]}
 
       - id: zh-talk-11-ask
         type: dialogue
@@ -1368,7 +1368,7 @@ units:
           - {who: B, l2: "现在是提问时间。哪位有问题？", rom: "Xiànzài shì tíwèn shíjiān. Nǎ wèi yǒu wèntí?", l1: "We now have time for questions. Who would like to ask one?"}
           - {who: A, l2: "谢谢张老师。我想问一个问题。", rom: "Xièxie Zhāng lǎoshī. Wǒ xiǎng wèn yí ge wèntí.", l1: "Thank you, Professor Zhang. I have a question.", alt: ["谢谢张老师，我有一个问题。", "Xièxie Zhāng lǎoshī, wǒ yǒu yí ge wèntí.", "张老师，谢谢您的报告。我想问一个问题。", "Zhāng lǎoshī, xièxie nín de bàogào. Wǒ xiǎng wèn yí ge wèntí."]}
           - {who: B, l2: "请讲。", rom: "Qǐng jiǎng.", l1: "Go ahead."}
-          - {who: A, l2: "您刚才说，明年经济发展会慢下来。", rom: "Nín gāngcái shuō, míngnián jīngjì fāzhǎn huì màn xiàlai.", l1: "You said just now that the economy will slow down next year.", alt: ["您刚才说明年经济发展会慢下来。", "Nín gāngcái shuō míngnián jīngjì fāzhǎn huì màn xiàlai.", "张老师，您刚才说明年经济发展会慢下来。", "Zhāng lǎoshī, nín gāngcái shuō míngnián jīngjì fāzhǎn huì màn xiàlai."]}
+          - {who: A, l2: "您刚才说，明年经济发展会慢下来。", rom: "Nín gāngcái shuō, míngnián jīngjì fāzhǎn huì màn xiàlai.", l1: "You said just now that the economy will slow down next year.", alt: ["您刚才说明年经济发展会慢下来。", "Nín gāngcái shuō míngnián jīngjì fāzhǎn huì màn xiàlai.", "张老师，您刚才说明年经济发展会慢下来。", "Zhāng lǎoshī, nín gāngcái shuō míngnián jīngjì fāzhǎn huì màn xiàlai.", "您刚才说，明年经济会慢下来。", "Nín gāngcái shuō, míngnián jīngjì huì màn xiàlai."]}
           - {who: B, l2: "对，可能会比今年慢不少。", rom: "Duì, kěnéng huì bǐ jīnnián màn bù shǎo.", l1: "Yes. Quite a lot slower than this year, probably."}
           - {who: A, l2: "可是根据政府公布的数据，出口一直在增加。", rom: "Kěshì gēnjù zhèngfǔ gōngbù de shùjù, chūkǒu yìzhí zài zēngjiā.", l1: "But according to the government's figures, exports have kept on rising.", alt: ["可是政府公布的数据说，出口一直在增加。", "Kěshì zhèngfǔ gōngbù de shùjù shuō, chūkǒu yìzhí zài zēngjiā.", "可是根据政府的数据，出口一直在增加。", "Kěshì gēnjù zhèngfǔ de shùjù, chūkǒu yìzhí zài zēngjiā."]}
           - {who: B, l2: "出口是在增加，可是老百姓不敢花钱，国内市场还是不好。", rom: "Chūkǒu shì zài zēngjiā, kěshì lǎobǎixìng bù gǎn huā qián, guónèi shìchǎng háishi bù hǎo.", l1: "Exports are rising, yes, but people are afraid to spend, so the home market is still weak."}
@@ -1388,7 +1388,7 @@ units:
           - {who: B, l2: "我还想租，可是房租的事想跟您商量一下。", rom: "Wǒ hái xiǎng zū, kěshì fángzū de shì xiǎng gēn nín shāngliang yíxià.", l1: "I'd like to stay, but I'd like to talk to you about the rent.", alt: ["还想租。不过房租的事，我想跟您商量一下。", "Hái xiǎng zū. Búguò fángzū de shì, wǒ xiǎng gēn nín shāngliang yíxià.", "我还想租，可是房租想跟您商量商量。", "Wǒ hái xiǎng zū, kěshì fángzū xiǎng gēn nín shāngliang shāngliang."]}
           - {who: A, l2: "附近的房租都涨了，我打算每个月加五百。", rom: "Fùjìn de fángzū dōu zhàng le, wǒ dǎsuan měi ge yuè jiā wǔbǎi.", l1: "Rents have gone up all round here. I'm thinking of five hundred more a month."}
           - {who: B, l2: "加五百太多了。况且热水器坏了三次，都是我修的。", rom: "Jiā wǔbǎi tài duō le. Kuàngqiě rèshuǐqì huài le sān cì, dōu shì wǒ xiū de.", l1: "Five hundred is too much. Besides, the water heater has broken three times, and I fixed it every time.", alt: ["五百太多了。况且热水器坏了三次，都是我自己修的。", "Wǔbǎi tài duō le. Kuàngqiě rèshuǐqì huài le sān cì, dōu shì wǒ zìjǐ xiū de.", "加五百太多了，况且热水器坏了三次，都是我修的。", "Jiā wǔbǎi tài duō le, kuàngqiě rèshuǐqì huài le sān cì, dōu shì wǒ xiū de."]}
-          - {who: A, l2: "那是小事嘛。", rom: "Nà shì xiǎoshì ma.", l1: "Oh, that's nothing."}
+          - {who: A, l2: "那是小事嘛。", rom: "Nà shì xiǎo shì ma.", l1: "Oh, that's nothing."}
           - {who: B, l2: "我在这儿住了两年，从来没晚交过房租。", rom: "Wǒ zài zhèr zhù le liǎng nián, cónglái méi wǎn jiāo guo fángzū.", l1: "I've lived here two years and never once paid the rent late.", alt: ["我在这儿住了两年，从来没有晚交过房租。", "Wǒ zài zhèr zhù le liǎng nián, cónglái méiyǒu wǎn jiāo guo fángzū.", "我住了两年，房租从来没晚交过。", "Wǒ zhù le liǎng nián, fángzū cónglái méi wǎn jiāo guo."]}
           - {who: A, l2: "这个我知道，你是个好房客。", rom: "Zhège wǒ zhīdào, nǐ shì ge hǎo fángkè.", l1: "I know that. You're a good tenant."}
           - {who: B, l2: "那我们各让一步吧：每个月加两百。", rom: "Nà wǒmen gè ràng yí bù ba: měi ge yuè jiā liǎngbǎi.", l1: "Then let's meet halfway: two hundred more a month.", alt: ["我们各让一步吧，每个月加两百。", "Wǒmen gè ràng yí bù ba, měi ge yuè jiā liǎngbǎi.", "那我们各让一步：一个月加两百，怎么样？", "Nà wǒmen gè ràng yí bù: yí ge yuè jiā liǎngbǎi, zěnmeyàng?"]}
@@ -1404,9 +1404,9 @@ units:
         you: B
         lines:
           - {who: A, l2: "房子我看过了。墙上好几个地方都脏了，我得扣你一千块。", rom: "Fángzi wǒ kàn guo le. Qiáng shang hǎo jǐ ge dìfang dōu zāng le, wǒ děi kòu nǐ yìqiān kuài.", l1: "I've been round the flat. The walls are marked in several places; I'll have to keep a thousand back."}
-          - {who: B, l2: "王先生，这些都是正常使用留下的，不应该扣钱。", rom: "Wáng xiānsheng, zhèxiē dōu shì zhèngcháng shǐyòng liúxià de, bù yīnggāi kòu qián.", l1: "Mr Wang, that's just ordinary wear; you shouldn't keep money back for it.", alt: ["王先生，这是正常使用留下的，不应该扣钱。", "Wáng xiānsheng, zhè shì zhèngcháng shǐyòng liúxià de, bù yīnggāi kòu qián.", "这些都是正常使用留下的，您不应该扣钱。", "Zhèxiē dōu shì zhèngcháng shǐyòng liúxià de, nín bù yīnggāi kòu qián."]}
+          - {who: B, l2: "王先生，这些都是正常使用留下的，不应该扣钱。", rom: "Wáng xiānsheng, zhèxiē dōu shì zhèngcháng shǐyòng liú xia de, bù yīnggāi kòu qián.", l1: "Mr Wang, that's just ordinary wear; you shouldn't keep money back for it.", alt: ["王先生，这是正常使用留下的，不应该扣钱。", "Wáng xiānsheng, zhè shì zhèngcháng shǐyòng liú xia de, bù yīnggāi kòu qián.", "这些都是正常使用留下的，您不应该扣钱。", "Zhèxiē dōu shì zhèngcháng shǐyòng liú xia de, nín bù yīnggāi kòu qián."]}
           - {who: A, l2: "可是你搬进来的时候，墙是新的。", rom: "Kěshì nǐ bān jìnlai de shíhou, qiáng shì xīn de.", l1: "But when you moved in, the walls were new."}
-          - {who: B, l2: "我住了三年，墙不可能跟新的一样。", rom: "Wǒ zhù le sān nián, qiáng bù kěnéng gēn xīn de yíyàng.", l1: "I've lived here three years; the walls can't look brand new.", alt: ["我住了三年，墙怎么可能跟新的一样？", "Wǒ zhù le sān nián, qiáng zěnme kěnéng gēn xīn de yíyàng?", "住了三年，墙不可能跟新的一模一样。", "Zhù le sān nián, qiáng bù kěnéng gēn xīn de yìmú-yíyàng."]}
+          - {who: B, l2: "我住了四年，墙不可能跟新的一样。", rom: "Wǒ zhù le sì nián, qiáng bù kěnéng gēn xīn de yíyàng.", l1: "I've lived here four years; the walls can't look brand new.", alt: ["我住了四年，墙怎么可能跟新的一样？", "Wǒ zhù le sì nián, qiáng zěnme kěnéng gēn xīn de yíyàng?", "住了四年，墙不可能跟新的一模一样。", "Zhù le sì nián, qiáng bù kěnéng gēn xīn de yìmú-yíyàng."]}
           - {who: A, l2: "那这张桌子呢？这儿坏了一块。", rom: "Nà zhè zhāng zhuōzi ne? Zhèr huài le yí kuài.", l1: "And what about this table? There's a piece broken off here."}
           - {who: B, l2: "这张桌子在我搬进来以前就坏了。我有照片。", rom: "Zhè zhāng zhuōzi zài wǒ bān jìnlai yǐqián jiù huài le. Wǒ yǒu zhàopiàn.", l1: "That table was damaged before I moved in. I have photos.", alt: ["这张桌子我搬进来以前就是坏的，我有照片。", "Zhè zhāng zhuōzi wǒ bān jìnlai yǐqián jiù shì huài de, wǒ yǒu zhàopiàn.", "我搬进来以前就坏了，我有照片。", "Wǒ bān jìnlai yǐqián jiù huài le, wǒ yǒu zhàopiàn."]}
           - {who: A, l2: "照片？拿给我看看。", rom: "Zhàopiàn? Ná gěi wǒ kànkan.", l1: "Photos? Let me see."}
@@ -1444,7 +1444,7 @@ units:
           - {who: A, l2: "小王，听说你父亲去世了，我很难过。", rom: "Xiǎo Wáng, tīngshuō nǐ fùqīn qùshì le, wǒ hěn nánguò.", l1: "Xiao Wang, I heard your father passed away. I'm so sorry.", alt: ["小王，听说你父亲走了，我很难过。", "Xiǎo Wáng, tīngshuō nǐ fùqīn zǒu le, wǒ hěn nánguò.", "小王，听说你爸爸去世了，我真难过。", "Xiǎo Wáng, tīngshuō nǐ bàba qùshì le, wǒ zhēn nánguò."]}
           - {who: B, l2: "谢谢你。太突然了，我到现在还不敢相信。", rom: "Xièxie nǐ. Tài tūrán le, wǒ dào xiànzài hái bù gǎn xiāngxìn.", l1: "Thank you. It was so sudden; I still can't believe it."}
           - {who: A, l2: "有什么需要我帮忙的，你就告诉我。", rom: "Yǒu shénme xūyào wǒ bāngmáng de, nǐ jiù gàosu wǒ.", l1: "If there's anything I can do, just tell me.", alt: ["有什么需要帮忙的，你就告诉我。", "Yǒu shénme xūyào bāngmáng de, nǐ jiù gàosu wǒ.", "需要帮忙的话，你就跟我说。", "Xūyào bāngmáng dehuà, nǐ jiù gēn wǒ shuō."]}
-          - {who: B, l2: "谢谢。家里事情太多，我想请一个星期的假。", rom: "Xièxie. Jiā li shìqing tài duō, wǒ xiǎng qǐng yí ge xīngqī de jiǎ.", l1: "Thanks. There's so much to do at home; I'd like to take a week off."}
+          - {who: B, l2: "谢谢。家里事情太多，我想请一个星期的假。", rom: "Xièxie. Jiā li shìqing tài duō, wǒ xiǎng qǐng yí ge xīngqī de jià.", l1: "Thanks. There's so much to do at home; I'd like to take a week off."}
           - {who: A, l2: "你放心，你的工作我先帮你做着。", rom: "Nǐ fàngxīn, nǐ de gōngzuò wǒ xiān bāng nǐ zuò zhe.", l1: "Don't worry; I'll cover your work for now.", alt: ["放心吧，你的工作我先帮你做。", "Fàngxīn ba, nǐ de gōngzuò wǒ xiān bāng nǐ zuò.", "你放心，工作的事我先帮你做着。", "Nǐ fàngxīn, gōngzuò de shì wǒ xiān bāng nǐ zuò zhe."]}
           - {who: B, l2: "真是太谢谢你了。", rom: "Zhēn shì tài xièxie nǐ le.", l1: "I really can't thank you enough."}
           - {who: A, l2: "别客气。你也要注意身体，多保重。", rom: "Bié kèqi. Nǐ yě yào zhùyì shēntǐ, duō bǎozhòng.", l1: "Not at all. Look after your health too. Take care.", alt: ["不客气。你也要注意身体，多保重。", "Bú kèqi. Nǐ yě yào zhùyì shēntǐ, duō bǎozhòng.", "别客气，你自己也要多保重。", "Bié kèqi, nǐ zìjǐ yě yào duō bǎozhòng."]}
@@ -1511,14 +1511,14 @@ units:
         scene: "Your mother rings to ask when you are coming home for Spring Festival. You have to tell her you can't."
         you: B
         lines:
-          - {who: A, l2: "车票买好了吗？今年几号回来过年？", rom: "Chēpiào mǎihǎo le ma? Jīnnián jǐ hào huílai guònián?", l1: "Have you got your ticket? What day are you coming home for New Year?"}
+          - {who: A, l2: "车票买好了吗？今年几号回来过年？", rom: "Chēpiào mǎi hǎo le ma? Jīnnián jǐ hào huílai guònián?", l1: "Have you got your ticket? What day are you coming home for New Year?"}
           - {who: B, l2: "妈，我正想跟您说。今年过年我恐怕回不去了。", rom: "Mā, wǒ zhèng xiǎng gēn nín shuō. Jīnnián guònián wǒ kǒngpà huí bu qù le.", l1: "Mum, I was just going to tell you. I'm afraid I can't come home for New Year this year.", alt: ["妈，我正要跟您说。今年我恐怕回不去了。", "Mā, wǒ zhèng yào gēn nín shuō. Jīnnián wǒ kǒngpà huí bu qù le.", "妈，我正想告诉您，今年过年我恐怕回不去了。", "Mā, wǒ zhèng xiǎng gàosu nín, jīnnián guònián wǒ kǒngpà huí bu qù le."]}
           - {who: A, l2: "回不去？出什么事了？", rom: "Huí bu qù? Chū shénme shì le?", l1: "Can't come? What's happened?"}
-          - {who: B, l2: "没出事。公司春节要有人上班，领导让我留下。", rom: "Méi chūshì. Gōngsī Chūnjié yào yǒu rén shàngbān, lǐngdǎo ràng wǒ liúxià.", l1: "Nothing's wrong. The company needs people at work over Spring Festival, and my boss has asked me to stay.", alt: ["没什么事。公司春节要有人上班，我得留下。", "Méi shénme shì. Gōngsī Chūnjié yào yǒu rén shàngbān, wǒ děi liúxià.", "没出事。春节公司要有人上班，领导让我留下。", "Méi chūshì. Chūnjié gōngsī yào yǒu rén shàngbān, lǐngdǎo ràng wǒ liúxià."]}
+          - {who: B, l2: "没出事。公司春节要有人上班，领导让我留下。", rom: "Méi chūshì. Gōngsī Chūnjié yào yǒu rén shàngbān, lǐngdǎo ràng wǒ liú xia.", l1: "Nothing's wrong. The company needs people at work over Spring Festival, and my boss has asked me to stay.", alt: ["没什么事。公司春节要有人上班，我得留下。", "Méi shénme shì. Gōngsī Chūnjié yào yǒu rén shàngbān, wǒ děi liú xia.", "没出事。春节公司要有人上班，领导让我留下。", "Méi chūshì. Chūnjié gōngsī yào yǒu rén shàngbān, lǐngdǎo ràng wǒ liú xia."]}
           - {who: A, l2: "过年都不让回家，这算什么工作！", rom: "Guònián dōu bú ràng huí jiā, zhè suàn shénme gōngzuò!", l1: "Not even letting you home for New Year! What kind of job is that?"}
           - {who: B, l2: "我知道您不高兴，我也很想回去。", rom: "Wǒ zhīdào nín bù gāoxìng, wǒ yě hěn xiǎng huíqu.", l1: "I know you're upset. I really want to come home too.", alt: ["我知道您不高兴，其实我也很想回家。", "Wǒ zhīdào nín bù gāoxìng, qíshí wǒ yě hěn xiǎng huí jiā.", "我知道您生气，我也很想回去。", "Wǒ zhīdào nín shēngqì, wǒ yě hěn xiǎng huíqu."]}
           - {who: A, l2: "你爸天天说想你。", rom: "Nǐ bà tiāntiān shuō xiǎng nǐ.", l1: "Your dad says every day how much he misses you."}
-          - {who: B, l2: "我已经跟领导说好了，五一回去住一个星期。", rom: "Wǒ yǐjīng gēn lǐngdǎo shuōhǎo le, wǔyī huíqu zhù yí ge xīngqī.", l1: "I've already agreed it with my boss: I'll come home for a week at May Day.", alt: ["我跟领导说好了，五一回家住一个星期。", "Wǒ gēn lǐngdǎo shuōhǎo le, wǔyī huí jiā zhù yí ge xīngqī.", "我已经跟领导说好了，五一放假回去住一个星期。", "Wǒ yǐjīng gēn lǐngdǎo shuōhǎo le, wǔyī fàngjià huíqu zhù yí ge xīngqī."]}
+          - {who: B, l2: "我已经跟领导说好了，五一回去住一个星期。", rom: "Wǒ yǐjīng gēn lǐngdǎo shuō hǎo le, Wǔ-Yī huíqu zhù yí ge xīngqī.", l1: "I've already agreed it with my boss: I'll come home for a week at May Day.", alt: ["我跟领导说好了，五一回家住一个星期。", "Wǒ gēn lǐngdǎo shuō hǎo le, Wǔ-Yī huí jiā zhù yí ge xīngqī.", "我已经跟领导说好了，五一放假回去住一个星期。", "Wǒ yǐjīng gēn lǐngdǎo shuō hǎo le, Wǔ-Yī fàngjià huíqu zhù yí ge xīngqī."]}
           - {who: A, l2: "那过年你一个人在那边，不免有点儿孤单吧？", rom: "Nà guònián nǐ yí ge rén zài nàbiān, bùmiǎn yǒudiǎnr gūdān ba?", l1: "But you'll be on your own over there at New Year. Won't you be lonely?"}
           - {who: B, l2: "不是一个人，我和几个同事一起包饺子。", rom: "Bú shì yí ge rén, wǒ hé jǐ ge tóngshì yìqǐ bāo jiǎozi.", l1: "I won't be alone: some colleagues and I are making dumplings together.", alt: ["不是一个人，我们几个同事一起包饺子。", "Bú shì yí ge rén, wǒmen jǐ ge tóngshì yìqǐ bāo jiǎozi.", "我不是一个人，我和几个同事一起过。", "Wǒ bú shì yí ge rén, wǒ hé jǐ ge tóngshì yìqǐ guò."]}
           - {who: A, l2: "好吧。那大年三十晚上，记得跟我们视频。", rom: "Hǎo ba. Nà dànián sānshí wǎnshang, jìde gēn wǒmen shìpín.", l1: "All right. Then on New Year's Eve, remember to video-call us."}
@@ -1533,10 +1533,10 @@ units:
           - {who: A, l2: "爸，我想跟您商量一件事。", rom: "Bà, wǒ xiǎng gēn nín shāngliang yí jiàn shì.", l1: "Dad, there's something I'd like to talk over with you.", alt: ["爸，有件事我想跟您商量一下。", "Bà, yǒu jiàn shì wǒ xiǎng gēn nín shāngliang yíxià.", "爸，我想跟您谈一件事。", "Bà, wǒ xiǎng gēn nín tán yí jiàn shì."]}
           - {who: B, l2: "什么事？看你这么认真。", rom: "Shénme shì? Kàn nǐ zhème rènzhēn.", l1: "What is it? You look very serious."}
           - {who: A, l2: "听说您上个星期开车差点儿撞到人？", rom: "Tīngshuō nín shàng ge xīngqī kāi chē chàdiǎnr zhuàng dào rén?", l1: "I heard you nearly hit someone when you were driving last week?", alt: ["听说上个星期您开车差点儿撞了人？", "Tīngshuō shàng ge xīngqī nín kāi chē chàdiǎnr zhuàng le rén?", "上个星期您开车差点儿撞到人，是吗？", "Shàng ge xīngqī nín kāi chē chàdiǎnr zhuàng dào rén, shì ma?"]}
-          - {who: B, l2: "谁告诉你的？就是一点儿小事。", rom: "Shéi gàosu nǐ de? Jiù shì yìdiǎnr xiǎoshì.", l1: "Who told you that? It was nothing."}
+          - {who: B, l2: "谁告诉你的？就是一点儿小事。", rom: "Shéi gàosu nǐ de? Jiù shì yìdiǎnr xiǎo shì.", l1: "Who told you that? It was nothing."}
           - {who: A, l2: "妈都跟我说了，她吓坏了。", rom: "Mā dōu gēn wǒ shuō le, tā xià huài le.", l1: "Mum told me everything. She was terrified.", alt: ["妈都告诉我了，她吓坏了。", "Mā dōu gàosu wǒ le, tā xià huài le.", "妈跟我说了，她吓得不得了。", "Mā gēn wǒ shuō le, tā xià de bùdéliǎo."]}
           - {who: B, l2: "我开了四十年车，从来没出过事故。", rom: "Wǒ kāi le sìshí nián chē, cónglái méi chū guo shìgù.", l1: "I've been driving for forty years and never had an accident."}
-          - {who: A, l2: "我知道您开得好，可是您看东西不如以前了。", rom: "Wǒ zhīdào nín kāi de hǎo, kěshì nín kàn dōngxi bùrú yǐqián le.", l1: "I know you're a good driver, but your eyesight isn't what it was.", alt: ["我知道您开得好，可是看东西不如以前了。", "Wǒ zhīdào nín kāi de hǎo, kěshì kàn dōngxi bùrú yǐqián le.", "您开得是好，可是您看东西不如以前了。", "Nín kāi de shì hǎo, kěshì nín kàn dōngxi bùrú yǐqián le."]}
+          - {who: A, l2: "我知道您开得好，可是您看东西不如以前了。", rom: "Wǒ zhīdào nín kāi de hǎo, kěshì nín kàn dōngxi bùrú yǐqián le.", l1: "I know you're a good driver, but your eyesight isn't what it was.", alt: ["我知道您开得好，可是看东西不如以前了。", "Wǒ zhīdào nín kāi de hǎo, kěshì kàn dōngxi bùrú yǐqián le.", "您开得是好，可是您看东西不如以前了。", "Nín kāi de shì hǎo, kěshì nín kàn dōngxi bùrú yǐqián le.", "我知道您开得好，可是您看东西没有以前清楚了。", "Wǒ zhīdào nín kāi de hǎo, kěshì nín kàn dōngxi méiyǒu yǐqián qīngchu le."]}
           - {who: B, l2: "你的意思是，我老了，不能开车了？", rom: "Nǐ de yìsi shì, wǒ lǎo le, bù néng kāi chē le?", l1: "So you're saying I'm too old to drive?"}
           - {who: A, l2: "我不是这个意思。说到底，我是担心您的安全。", rom: "Wǒ bú shì zhège yìsi. Shuō dàodǐ, wǒ shì dānxīn nín de ānquán.", l1: "That's not what I mean. When it comes down to it, I'm worried about your safety.", alt: ["不是这个意思。说到底，我是担心您的安全。", "Bú shì zhège yìsi. Shuō dàodǐ, wǒ shì dānxīn nín de ānquán.", "我不是这个意思，我只是担心您的安全。", "Wǒ bú shì zhège yìsi, wǒ zhǐshì dānxīn nín de ānquán."]}
           - {who: B, l2: "不开车，我买菜、去医院怎么办？", rom: "Bù kāi chē, wǒ mǎi cài, qù yīyuàn zěnme bàn?", l1: "If I don't drive, how do I do the shopping or get to the hospital?"}
