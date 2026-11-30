@@ -176,8 +176,10 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   the next review is (`today.next_days`), and a course learned to the end says so and offers nothing that is not there.
 - **Undo the last answer** (`undo.py`, `static/undo.js`, `tests/test_undo.py`): the three session answer routes go
   through `undo.answered`, which copies (in memory only) the parts an answer can change: the cards answered, the day,
-  the session's record, `mistakes`, `games`, `clock`; `POST /api/undo` puts them back when nothing has changed since.
-  The last answer of the newest open session only, once per item per session (the re-answer is graded and scheduled
+  the session's record and the top-level keys in `undo.WHOLE` (`mistakes`, `games`, `clock`; a new key `engine.answer`
+  writes is one line there, and `test_an_answer_changes_nothing_undo_does_not_keep` fails until it is); `POST /api/undo`
+  puts back what the answer changed when none of it has changed since.
+  The last answer of the newest open session only, once per item a day (the re-answer is graded and scheduled
   normally), counted in the day as `undos` (shown only in the statistics); never tests, placement, games or listening.
 - **Don't hand-tune FSRS constants.**
 - **Escape every string** with `esc()` before `innerHTML`; `main.js` passes

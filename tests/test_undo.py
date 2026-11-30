@@ -104,6 +104,7 @@ def _round(it_id: str, send, practice: bool = False) -> dict:
     assert code == 200 and out["ok"], out
     _same_as(before)
     assert state.get()["sessions"][sid]["items"][it_id] == 0
+    undo._used.clear()                                       # (these tests undo the same item again on purpose)
     return res
 
 
@@ -343,3 +344,217 @@ def test_the_page_offers_it_on_the_verdict_and_nowhere_else():
     # the tests, placement and the games draw their own pages: none of them carries the control
     for f in ("games.js", "listening.js", "hands.js", "pictures.js", "handwriting.js"):
         assert "undo" not in client.get(f"/{f}").text.lower()
+
+
+# ---------------------------------------------------------------- review: what an answer may change, and the seam
+def _changed(was: dict, now: dict) -> set:
+    """Where two states differ: a top-level key, or (cards, days, sessions) the entry of one."""
+    out = set()
+    for k in set(was) | set(now):
+        if was.get(k) == now.get(k):
+            continue
+        if k in ("cards", "days", "sessions"):
+            out |= {(k, i) for i in set(was[k]) | set(now[k]) if was[k].get(i) != now[k].get(i)}
+        else:
+            out.add((k,))
+    return out
+
+
+def _uncovered(was: dict, now: dict, sid: str, items: list[str]) -> set:
+    day = engine.day_of(now, time.time())
+    kept = {("cards", i) for i in items} | {("days", day), ("sessions", sid)} | {(k,) for k in undo.WHOLE}
+    return _changed(was, now) - kept
+
+
+def test_an_answer_changes_nothing_undo_does_not_keep(monkeypatch):
+    """The guard for the seam: for every exercise form, new and as a review, right and wrong, and while the date
+    reads wrong, an answer changes nothing outside what ``undo._parts`` keeps. A feature whose answer writes a new
+    top-level key fails here until the key is added to ``undo.WHOLE`` (one line); then undo puts it back too."""
+    seen = 0
+    for t, modes in engine._MODES.items():
+        if t == "listening":
+            continue
+        for mode in sorted(modes):
+            it = _first(t)
+            for review in (False, True):
+                for given in (_right(it, mode) if mode != "glyph_write" else {"chars": []}, _wrong(mode)):
+                    state.reset_for_tests()
+                    st = state.get()
+                    if review:
+                        st["cards"][it["id"]] = {"s": 3.0, "d": 5.0, "due": time.time() - 60, "last": time.time() - 3 * DAY,
+                                                 "reps": 2, "lapses": 0, "seen": time.time() - 9 * DAY, "ok": 2}
+                        st["mistakes"][it["id"]] = {"n": 1, "ts": time.time() - DAY, "given": "x"}
+                    sid = _issue([it["id"]])
+                    was = copy.deepcopy(state.get())
+                    engine.answer(it["id"], mode, given, session=sid)
+                    assert not _uncovered(was, state.get(), sid, [it["id"]]), (t, mode, review)
+                    seen += 1
+    assert seen >= 4 * (sum(len(m) for m in engine._MODES.values()) - len(engine._MODES["listening"]))
+    # the guard catches a key an answer writes and undo does not keep: say, a review tally per day and pack
+    it = _first("vocab")
+    real = engine.answer
+
+    def tallying(item_id, mode, given, **kw):
+        out = real(item_id, mode, given, **kw)
+        with state.LOCK:
+            t = state.get().setdefault("tally", {}).setdefault(engine.day_of(state.get(), time.time()), {})
+            t[it["pack"]] = [t.get(it["pack"], [0, 0])[0] + 1, 0]
+        return out
+    monkeypatch.setattr(engine, "answer", tallying)
+    state.reset_for_tests()
+    sid = _issue([it["id"]])
+    was = copy.deepcopy(state.get())
+    engine.answer(it["id"], "type_l2", "zzz", session=sid)
+    assert _uncovered(was, state.get(), sid, [it["id"]]) == {("tally",)}
+    # ... and with the one line added, undo puts it back with the rest
+    monkeypatch.setattr(undo, "WHOLE", (*undo.WHOLE, "tally"))
+    state.reset_for_tests()
+    sid = _issue([it["id"]])
+    before = _dump()
+    _answer(sid, it["id"], "type_l2", "zzz")
+    assert "tally" in state.get() and _undo(sid)[0] == 200
+    _same_as(before)
+
+
+def _studied(days: int = 4) -> float:
+    """A state with some history: three languages with their add-ons and a certificate, ``days`` days studied
+    (four in five answers right), and a full mistakes list (an answer then also lets the oldest one go)."""
+    import random
+    rnd = random.Random(5)
+    for c in ("spanish", "japanese", "korean", "spanish-talk", "japanese-pictures", "korean-pictures", "security-plus"):
+        engine.enroll(c)
+    base = time.time() - days * DAY
+    for k in range(days):
+        now = base + k * DAY
+        for c in ("spanish", "japanese", "korean", "spanish-talk", "japanese-pictures", "security-plus"):
+            s = engine.build_session(c, now=now)
+            for ex in s.get("exercises", []):
+                if ex["mode"] not in ("intro", "listening"):
+                    _send(s["session"], ex, rnd.random() < 0.8)[1](now)
+                now += 5
+            engine.finish_session(session=s.get("session"), now=now)
+            now += 5
+    st = state.get()
+    for n in range(2100 - len(st["mistakes"])):
+        st["mistakes"][f"old-{n}"] = {"n": 1, "ts": base - DAY + n, "given": "x"}
+    return base + days * DAY
+
+
+def _send(sid: str, ex: dict, ok: bool):
+    """(items, run) for one exercise of a session, answered right or wrong, as the route would call it."""
+    index = packs.item_index()
+    if ex["mode"] == "pic_drag":
+        pins = [{"item": p["item"], "answer": index[p["item"]]["l2"] if ok else "zzz"} for p in ex["pins"]]
+        return [p["item"] for p in pins], lambda now: engine.answer_picture(pins, session=sid, now=now)
+    it, mode = index[ex["item"]], ex["mode"]
+    given = {"chars": []} if mode == "glyph_write" else _right(it, mode) if ok else _wrong(mode)
+    return [ex["item"]], lambda now: engine.answer(ex["item"], mode, given, session=sid, now=now)
+
+
+def test_a_studied_state_is_put_back_byte_for_byte_and_scheduled_as_if_never_undone():
+    """On a state with history (sessions, reviews, a full mistakes list, the games' log), every exercise of the next
+    day's sessions: answered (wrong, then right) and undone, the whole state is what it was, byte for byte in
+    canonical JSON but for the day's count of undos; and the other answer given after the undo leaves the state, and
+    gets the result, that it would have had if the first had never been given (a twin state that never undid)."""
+    now = _studied()
+    forms = set()
+    for c in ("spanish", "japanese", "korean-pictures", "spanish-talk", "security-plus"):
+        s = engine.build_session(c, now=now)
+        sid = s["session"]
+        for ex in s["exercises"]:
+            if ex["mode"] in ("intro", "listening"):
+                continue
+            for ok in (False, True):
+                live = state.get()
+                before = json.dumps(live, sort_keys=True)
+                twin = copy.deepcopy(live)
+                items, run = _send(sid, ex, ok)
+                assert undo.answered(sid, items, run, now).get("undo") is True, ex
+                assert undo.undo(sid)["ok"]
+                for d in live["days"].values():
+                    d.pop("undos", None)
+                assert json.dumps(live, sort_keys=True) == before, ex
+                undo._used.clear()
+                again = undo.answered(sid, items, _send(sid, ex, not ok)[1], now + 1)
+                state._state = twin
+                want = _send(sid, ex, not ok)[1](now + 1)
+                state._state = live
+                assert {k: v for k, v in again.items() if k != "undo"} == want, ex
+                assert json.dumps(live, sort_keys=True) == json.dumps(twin, sort_keys=True), ex
+                live.clear()
+                live.update(json.loads(before))                     # (the same state again for the next round)
+                undo.forget()
+                forms.add(ex["mode"])
+            _send(sid, ex, True)[1](now)
+            now += 5
+        engine.finish_session(session=sid, now=now)
+        now += 5
+    assert {"choose_l1", "type_l2", "mcq", "pic_tap"} <= forms, forms
+
+
+def test_once_per_card_a_day_even_in_a_new_session():
+    """Undone, then the session left and a new one started: the same card is not offered undo again that day (else
+    leaving and starting again would give it without limit). Another card is; the next day the first is again."""
+    a, b = _first("vocab"), _first("vocab", lambda x: x["id"] != _first("vocab")["id"])
+    sid = _issue([a["id"]])
+    _answer(sid, a["id"], "type_l2", "zzz")
+    assert _undo(sid)[0] == 200
+    sid = _issue([a["id"], b["id"]])                          # left, and a new session issues it again
+    assert "undo" not in _answer(sid, a["id"], "type_l2", "zzz")
+    assert _answer(sid, b["id"], "type_l2", "zzz")["undo"] is True
+    sid = _issue([a["id"]], now=time.time() + DAY)            # the next day
+    res = undo.answered(sid, [a["id"]], lambda now: engine.answer(a["id"], "type_l2", "zzz", session=sid, now=now),
+                        time.time() + DAY)
+    assert res["undo"] is True
+
+
+def test_two_sessions_started_the_same_instant():
+    it = _first("vocab")
+    now = time.time()
+    _issue([it["id"]], now=now)
+    sid = _issue([it["id"]], now=now)                         # opened later, at the same instant
+    _answer(sid, it["id"], "type_l2", "zzz")
+    assert _undo(sid)[0] == 200
+
+
+def test_only_what_the_answer_changed_is_checked_and_put_back():
+    """A game played in another window after a right answer (which left the games' log alone) does not stop the undo,
+    and is kept; after a wrong answer (which wrote to that log) it does, and nothing is touched."""
+    a = _first("vocab")
+    sid = _issue([a["id"]])
+    _answer(sid, a["id"], "type_l2", a["l2"])
+    games._g(state.get())["plays"].append([time.time(), "quick", a["id"], "x", 1, 900])
+    assert _undo(sid)[0] == 200
+    assert len(state.get()["games"]["plays"]) == 1 and a["id"] not in state.get()["cards"]
+    b = _first("vocab", lambda x: x["id"] != a["id"])
+    sid = _issue([b["id"]])
+    _answer(sid, b["id"], "type_l2", "zzz")
+    games._g(state.get())["plays"].append([time.time(), "quick", b["id"], "x", 1, 900])
+    after = _dump()
+    code, res = _undo(sid)
+    assert code == 409 and "changed" in res["detail"]
+    assert _dump() == after
+
+
+def test_a_save_that_fails_during_the_undo(tmp_path, monkeypatch):
+    """The undo is made in memory and said; the save that failed is said as every failed save is (the header the page
+    keeps its notice up for), and the next save that works keeps it."""
+    monkeypatch.setenv("NEREID_FILE", str(tmp_path / "s.json"))
+    state.reset_for_tests()
+    it = _first("vocab")
+    sid = _issue([it["id"]])
+    before = _dump()
+    _answer(sid, it["id"], "type_l2", "zzz")
+
+    def refuse(*a, **k):
+        raise OSError("disk full")
+    monkeypatch.setattr(state, "_atomic_write", refuse)
+    r = client.post("/api/undo", json={"session": sid})
+    assert r.status_code == 200 and r.headers.get("x-nereid-unsaved") == "1"
+    _same_as(before)
+    monkeypatch.undo()
+    monkeypatch.setenv("NEREID_FILE", str(tmp_path / "s.json"))
+    state.save()
+    assert not state.unsaved()
+    saved = json.loads((tmp_path / "s.json").read_text())
+    assert it["id"] not in saved["cards"] and sum(d.get("undos", 0) for d in saved["days"].values()) == 1
