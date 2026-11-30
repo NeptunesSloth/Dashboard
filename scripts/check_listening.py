@@ -9,8 +9,8 @@ whole content check (tests/test_listening.py runs it on every pack). Per convers
 (docs/research/notes/polyglot_methods_and_learner_differences.md, "The listen-first conversation, specified to build"):
 
 * **schema**: ids unique, ``after`` names a course unit, every line has who / name / l2 / l1 (and ``rom`` in
-  Chinese, Japanese, Korean), 6-8 questions with at least 2 gist and 3 detail (from B1: 10-14 lines, 7-8
-  questions, at least 4 on detail), the answer among the options,
+  Chinese, Japanese, Korean), 6-8 questions with at least 2 gist and 3 detail (from B1: 7-8 questions, at
+  least 4 on detail; lines by level, ``LINES``: 10-14 at B1 and B2, 14-20 at C1), the answer among the options,
   ``lines`` indexes in range, one "not said" per unit, the prediction's words heard or not as it claims;
 * **giveaways**: the title and the scene are read before the first listen, so they must not hold the answer
   to a gist question or the meaning of a word the prediction asks about (``giveaways``);

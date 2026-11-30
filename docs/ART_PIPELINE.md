@@ -197,12 +197,12 @@ Pin ids never change (they are the keys of the learner's progress); only `x` and
 `y` move. A lesson whose `pic_<id>.webp` is missing is held back and shown as
 "Picture coming soon".
 
-## Home pictures (wanted)
+## Home pictures
 
-**Status: the owner asked for both to be painted (30 November 2026).** Paint 3 variants of each with the
-prompts below, show them pasted onto a screenshot of Home, and commit the chosen pair to
-`claude/brave-volta-6tsola` as described under "Delivering the Home pictures" (if the package folder has been
-renamed to `nereid/` by then, the files go in `nereid/static/art/`).
+**Status: both are painted and in place (30 November 2026):** `nereid/static/art/home_day.webp` (1680x1520,
+ground `#bd4b26`) and `nereid/static/art/home_night.webp` (2800x2360). The prompts and the delivery steps
+below are kept for a repaint: 3 variants of each, shown pasted onto a screenshot of Home, the chosen pair
+committed under those two names.
 
 Home shows one picture per palette. The app draws both itself as stand-ins
 (`nereid/static/draw.js`: a flat vector still life by day, Neptune by night),

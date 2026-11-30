@@ -539,7 +539,9 @@ def _block(st: dict) -> dict:
 
 def draw(it: dict, last: list[int], rng: random.Random) -> list[int]:
     """Which questions a visit asks: 4 of 6, 5 of 7-8; two on the gist, the rest on detail; the ones not
-    asked last time first, so a return visit is never the same set."""
+    asked last time first, so a return visit is never the same set. The detail questions are asked in the
+    order the conversation answers them (the first line each is about), as a listening paper does: asked
+    in the file's order, the "not said" one, written last, was nearly always the last true / false."""
     qs = it["questions"]
     gist = [i for i, q in enumerate(qs) if q["stage"] == "gist"]
     detail = [i for i, q in enumerate(qs) if q["stage"] == "detail"]
@@ -554,7 +556,11 @@ def draw(it: dict, last: list[int], rng: random.Random) -> list[int]:
         rng.shuffle(old)
         return sorted((fresh + old)[:n])
 
-    return pick(gist, n_gist) + pick(detail, n_detail)
+    def heard(i: int) -> tuple[int, int]:
+        lines = [n for n in qs[i].get("lines") or [] if isinstance(n, int)]
+        return (min(lines) if lines else len(it.get("lines") or []), i)
+
+    return pick(gist, n_gist) + sorted(pick(detail, n_detail), key=heard)
 
 
 def _unit(it: dict) -> dict:

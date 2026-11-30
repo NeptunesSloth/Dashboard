@@ -391,7 +391,7 @@ gist, hears it again with the detail questions in view, answers those, and only 
 transcript. One card per conversation (all right before the transcript was opened = Good, one wrong
 = Hard, more = Again). A pack holds `listening` items only; a unit holds three conversations on one
 situation, with different speakers, and carries `after` (the course unit whose vocabulary it uses)
-and `level` (A1, A2 or B1; B2 is accepted). From the transcript the learner can also say the conversation with the
+and `level` (A1 to C1). From the transcript the learner can also say the conversation with the
 voices, line by line with a silence after each (nothing listens, nothing is marked); nothing needs
 authoring for it, but it is one more reason every line must read well aloud.
 
@@ -412,7 +412,7 @@ authoring for it, but it is one more reason every line must read well aloud.
           options: ["estudiante", "madre", "hermano", "profesor", "gusto", "perro"]    # six
           heard: ["estudiante", "madre", "gusto"]                                      # the ones that are said
           # options_rom: [...]  one per option, in Chinese, Japanese and Korean
-        lines:                  # 4-6 at A1, 8-12 at A2, 10-14 at B1; two speakers (one conversation a unit may have a third at A2)
+        lines:                  # 4-6 at A1, 8-12 at A2, 10-14 at B1 and B2, 14-20 at C1; two speakers (one conversation a unit may have a third from A2)
           - {who: A, name: "Marta", l2: "Hola, me llamo Marta. ¿Y tú, cómo te llamas?", l1: "Hi, my name is Marta. And you, what's your name?"}
           # zh / ja / ko: rom on every line; Japanese: l2 in kana, l2_k (kanji taught by then), and
           # say: the line in ordinary spelling for the voice (初めまして。田中です。)
@@ -442,10 +442,15 @@ on all five packs, and `python -m nereid.packs` checks the shape and the known-w
 - **Wrong options are things that were said** (the other speaker's order, the time that was
   rejected), so catching one word is not enough. Anything about a speaker's attitude must be
   answerable from the words: an installed voice carries no tone of voice. Every unit has at least
-  one "not said". Questions are in English at A1, A2 and B1.
+  one "not said". Questions are in English at every level. A visit asks its detail questions in the
+  order the conversation answers them (by the first of each question's `lines`), whatever their order
+  in the file.
 - **The right answer must not stand out.** The key is not the longest option as a habit, and no detail
   question's wording or options may answer another's: all the detail questions are on the page together
   during the second listen. The scene must not rule options out.
+- **At B2 and C1**: 10-14 lines at B2 and 14-20 at C1; at least two inferences; at C1 also a question on
+  register, one on a speaker's stance, and one on a saying or figure of speech that the lines really carry.
+  Facts stated in a conversation (law, prices, procedures) must be true for the country in the year of writing.
 - **From B1**: a real problem, opinion or change of plan to follow; one inference question whose answer
   follows from two lines and is not said outright; only grammar and set phrases the course has taught by
   the unit's `after` (the checker counts single words: it cannot see a later-taught chunk made of known

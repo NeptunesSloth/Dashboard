@@ -413,6 +413,26 @@ def test_a_draw_asks_four_or_five_and_differs_on_return():
                 assert sum(it["questions"][i]["stage"] == "gist" for i in first) in (1, 2)
 
 
+def test_detail_questions_are_asked_in_the_order_the_conversation_answers_them():
+    """As a listening paper does. Asked in the file's order, the "not said" question (written last) was the
+    last true / false of a visit 96 times in 100, so its answer could be given without listening."""
+    rng = random.Random(3)
+    last_tfn: dict[str, int] = {}
+    for p in ("spanish-listen", "japanese-listen", "mandarin-listen", "korean-listen", "french-listen"):
+        for u in packs.get(p)["units"]:
+            for it in u["items"]:
+                qs = it["questions"]
+                asked = listening.draw(it, [], rng)
+                gist = [i for i in asked if qs[i]["stage"] == "gist"]
+                detail = [i for i in asked if qs[i]["stage"] == "detail"]
+                assert asked == gist + detail, it["id"]
+                first = [min(qs[i]["lines"]) for i in detail]
+                assert first == sorted(first), (it["id"], asked)
+                if qs[asked[-1]]["kind"] == "tfn":
+                    last_tfn[qs[asked[-1]]["answer"]] = last_tfn.get(qs[asked[-1]]["answer"], 0) + 1
+    assert sum(last_tfn.values()) > 60 and last_tfn["not said"] < 0.6 * sum(last_tfn.values()), last_tfn
+
+
 def test_all_right_is_good_one_wrong_is_hard_more_is_again():
     _spanish()
     for wrong, want, fs in ((0, "good", fsrs.GOOD), (1, "hard", fsrs.HARD), (2, "again", fsrs.AGAIN)):

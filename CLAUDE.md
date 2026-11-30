@@ -97,8 +97,8 @@ nereid/
                 listening.js (a conversation heard before it is read: player, questions, transcript, the say-it step, follow-ups),
                 draw.js (everything drawn inline: the icons, the sloth mark, a course's ring, the week's
                 pebbles / moons, the Home still life and the Neptune canvas), art/pic_*.webp (the picture
-                lessons' paintings; plus home_day.webp / home_night.webp if the owner has painted the Home
-                pictures), main.css (the whole look: the two palettes' tokens at the top), sw.js,
+                lessons' paintings; plus home_day.webp / home_night.webp, the two painted Home pictures: delete
+                one and its drawn stand-in is back), main.css (the whole look: the two palettes' tokens at the top), sw.js,
                 vendor/pdfjs/ (Mozilla pdf.js 3.11.174, Apache-2.0, LICENSE there)
 tests/          test_engine.py, test_learner.py, test_tracks.py, test_drills_lang.py, test_api.py, test_reader.py,
                 test_reader_words.py, test_lexicon_fr_ko.py, test_handwriting.py, test_pictures.py, test_content_checks.py,
@@ -257,8 +257,11 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   needs a … voice on this device" with the steps, and `/study?kind=read` (`engine._build_reading`) or
   `/api/listen/read` gives the reading version: text shown, same questions, a practice session that never
   makes or moves the card. The known-word rule (98% at A1, 95% from A2: `listening.FLOOR`) is enforced by
-  `python -m nereid.packs`; levels so far: A1 and A2 in all five languages, B1 in French and Spanish
-  (units 10-13: 10-14 lines, 8 questions with an inference, only grammar and set phrases taught by `after`);
+  `python -m nereid.packs`; every language runs A1 to C1, 19 units and 57 conversations each (units 10-13 at B1
+  and 14-16 at B2: 10-14 lines; 17-19 at C1: 14-20, `packs.LISTEN_MAX_LINES`; from B1, 8 questions with an
+  inference, and only grammar and set phrases taught by `after`; at C1 also register, stance and a saying). A visit
+  asks its detail questions in the order the conversation answers them (`listening.draw`: by the first of each
+  question's `lines`), so the "not said" one, written last in the file, is not always the last true / false;
   `scripts/check_listening.py` is the full content check (giveaways in title/scene, names, romanisation,
   tenses) and `tests/test_listening.py` runs it on all five packs. The transcript page: from 1100px wide the
   lookup card opens in a column beside the text (`.ls-side`: a hint until a word is tapped, your answers under

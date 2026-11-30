@@ -42,25 +42,26 @@ once and says so (`--target linux` builds a zip with Linux wheels).
 
 ## What is in it
 
-**Courses** (about 8,900 items, all original, each independently re-checked)
+**Courses** (about 22,000 items, all original, each independently re-checked)
 
 | Course | Size | Notes |
 |---|---|---|
 | French A1, A2, B1, B2, C1 | 20 + 12 + 12 + 16 + 36 units | From zero to advanced; C1: register, nuance, literary forms, law, regional French, the essay, institutions, the hard cases of agreement |
-| French Conversations | 8 units, 56 dialogues | Rehearsed exchanges, A1 to B1: you speak one side |
+| French Conversations | 12 units, 84 dialogues | Rehearsed exchanges, A1 to C1: you speak one side, from a first hello to asking for a raise, chairing a meeting and offering condolences |
 | Spanish A1, A2, B1, B2, C1 | 20 + 12 + 12 + 16 + 36 units | Spain Spanish, Latin American variants accepted; C1: register, nuance, se and the subjunctive in full, older legal prose, colloquial Spain, the news, idioms, spelling traps, the varieties of Spanish |
-| Spanish Conversations | 8 units, 56 dialogues | Rehearsed exchanges, A1 to B1: you speak one side |
+| Spanish Conversations | 12 units, 84 dialogues | Rehearsed exchanges, A1 to C1: you speak one side, from a first hello to negotiating pay, chairing a meeting and offering condolences |
 | Mandarin Chinese A1, A2, B1, B2, C1 | 18 + 18 + 24 + 24 + 10 units, 2,956 items | Pinyin and tones first; ~870 characters; simplified script; complements, 把 and 被, comparisons, the rest of HSK 4, then the written twins of spoken words (即使, 无论, 不仅) |
-| Mandarin Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
+| Mandarin Conversations | 12 units, 78 dialogues | You speak one side, A1 to C1: everyday situations, then interviews, complaints, meetings, condolences and toasts |
 | Japanese A1, A2, B1, B2, C1 | 18 + 18 + 24 + 24 + 6 units, 3,018 items | All kana, ~710 kanji; polite and plain style, conditionals, passive and causative, keigo, the rest of N3, business Japanese and written style, then N2 topics from feelings to careers, and C1: editorials, contracts, academic writing, formal letters |
-| Japanese Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
+| Japanese Conversations | 12 units, 78 dialogues | You speak one side, A1 to C1: everyday situations, then interviews, complaints, meetings, condolences and toasts |
 | Korean A1, A2, B1, B2, C1 | 18 + 17 + 24 + 24 + 12 units, 2,985 items | Hangul first, then polite and formal speech, honorifics, reported speech, passives and causatives, written style, proverbs, dialects and the news, then C1: negotiation, lectures, literature, the economy, formal speeches; Revised Romanization |
-| Korean Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
+| Korean Conversations | 12 units, 78 dialogues | You speak one side, A1 to C1: everyday situations, then interviews, complaints, meetings, condolences and toasts |
+| Listening (all five languages) | 19 units, 57 conversations each | Heard before they are read, A1 to C1: questions on the gist and the detail, then the transcript; needs a voice for the language on the device |
 | Picture lessons (all five languages) | 10 pictures, ~103 words each | Drag the words onto the body, skeleton, house, town… |
 | CompTIA Security+ (SY0-801) | 31 units, 1,066 items | Every exam domain, plus exam-hard practice and hands-on questions |
 | CompTIA Network+ (N10-009) | 28 units, 917 items | Every exam domain, heavy on subnetting and troubleshooting, with hands-on questions |
 | ISC2 Certified in Cybersecurity | 20 units, 636 items | 1 September 2026 outline, with its AI topics |
-| CompTIA A+ Core 1 (220-1201) | 27 units, 718 items | Hardware, networking, mobile, cloud, troubleshooting, with hands-on questions |
+| CompTIA A+ Core 1 (220-1201) | 28 units, 718 items | Hardware, networking, mobile, cloud, troubleshooting, with hands-on questions |
 | CompTIA A+ Core 2 (220-1202) | 28 units, 782 items | Operating systems, security, software troubleshooting, procedures, with hands-on questions (Windows and Linux command lines) |
 | CompTIA CySA+ (CS0-004) | 28 units, 722 items | Analyst practice built on real-looking logs and tool output, with hands-on log questions |
 | Cisco CCNA (200-301 v2.0, from 3 Feb 2027) | 44 units, 986 items | v2.0 domains; command-line labs; configuration and verification; subnetting and routing worked; topics v2.0 dropped kept as background units outside the mocks |
@@ -120,6 +121,11 @@ optional add-ons of a language, switched on in the library.
   vendored copy of Mozilla pdf.js, served by the app itself) and kept by the
   server beside the save file, so a phone and a PC share one shelf and each
   book opens where you left it. Pick the book's language on import.
+- **A starter shelf** comes with the app, so there is something to read on day one: 62 public-domain
+  stories and essays (10 to 14 in each language, from short fables at A2 to essays and novellas at C1,
+  listed easiest first) and 42 famous poems with an English line to show or hide. Each names its author,
+  first publication and source. They are classics: a few deal with adult themes (poverty, violence,
+  prostitution), none explicitly.
 - **Tap any word** of a Spanish book for its English meaning: an offline
   dictionary of about 85,000 Spanish words and 133,000 of their forms. It finds
   the dictionary form behind plurals, conjugations and pronouns attached to a
