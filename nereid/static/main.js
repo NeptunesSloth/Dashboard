@@ -365,7 +365,7 @@ function renderSetup() {
 /* ================= home ================= */
 // New items today, said honestly: characters of a script unit count half, so a day of 8 holds 16 of them.
 const newWord = (n, chars) => (num(chars) > 0 && num(chars) >= num(n) ? `new character${num(n) === 1 ? '' : 's'}` : 'new');
-const newNote = (n, chars) => (num(chars) > 0 ? `${num(chars) >= num(n) ? 'Characters count' : `${num(chars)} of them are characters, which count`} half toward your ${num(OV.settings.new_per_day)} new a day.` : '');
+const newNote = (n, chars) => (num(chars) > 0 ? `${num(chars) >= num(n) ? 'Characters count' : `${num(chars)} of them are characters, which count`} half toward the day's new items.` : '');
 // Japanese: an entry with a kanji spelling (l2_k, ex_k) shows it as the main line and the kana as its reading underneath.
 const yomi = (kanji, kana) => (kanji ? `<span class="yomi" lang="ja">${esc(kana)}</span>` : '');
 // Where a conversation unit is best taken: "A1 unit 10: Shopping".
@@ -720,7 +720,7 @@ async function renderStudy(params) {
   const practice = params && params.get('practice') === '1';
   const course = (params && params.get('course')) || '';
   view.innerHTML = '<p class="loading">Preparing your session…</p>';
-  const kind = params && ['mistakes', 'listen', 'read'].includes(params.get('kind')) ? params.get('kind') : '';
+  const kind = params && ['mistakes', 'listen', 'read', 'weak'].includes(params.get('kind')) ? params.get('kind') : '';
   const s = await api('/api/session', { course, practice, kind, voices: heardLangs() });
   if (!s.exercises || !s.exercises.length) {
     const t = OV.today;
@@ -1576,7 +1576,7 @@ async function renderTests(params) {
         ${rd ? `<div class="ready ${rd.ready ? 'yes' : ''}"><b>${rd.ready ? 'You are ready to book the real exam.' : 'Ready for the real exam when all four are ticked:'}</b>
           <ul class="list">${rd.checks.map((x) => `<li class="quest ${x.ok ? 'done' : ''}"><span class="mark">${x.ok ? ICON.check : ''}</span><span class="grow">${esc(x.label)}</span><span class="dim small">${esc(x.detail)}</span></li>`).join('')}</ul></div>` : ''}
         ${t.weak && t.weak.length ? `<p class="small note-line"><b>Where the marks are going</b> (last three tests): ${t.weak.map((w) => `${esc(w.title)} <span class="tag ${num(w.pct) >= num(t.pass_pct) ? 'good' : 'bad'}">${num(w.pct)}%</span>`).join(' · ')}</p>` : ''}
-        ${t.history.length ? `<ul class="list small history">${t.history.slice().reverse().slice(0, 5).map((h) => `<li><span class="tag ${h.passed ? 'good' : 'bad'}">${h.passed ? 'Passed' : 'Failed'}</span> ${num(h.pct)}% (${num(h.right)}/${num(h.total)})${h.full ? ' full mock' : ''} <span class="dim">${ago(num(h.ts))} ago</span> <a href="/tests?review=${encodeURIComponent(h.id)}" data-link class="rv-link">Review</a></li>`).join('')}</ul>` : ''}`;
+        ${t.history.length ? `<ul class="list small history">${t.history.slice().reverse().slice(0, 5).map((h) => `<li><span class="tag ${h.passed ? 'good' : 'bad'}">${h.passed ? 'Passed' : 'Failed'}</span> ${num(h.pct)}% (${num(h.right)}/${num(h.total)})${h.full ? ' full mock' : ''} <span class="dim">${ago(num(h.ts)) === 'now' ? 'just now' : `${ago(num(h.ts))} ago`}</span> <a href="/tests?review=${encodeURIComponent(h.id)}" data-link class="rv-link">Review</a></li>`).join('')}</ul>` : ''}`;
     const more = (r) => !!(r.c.exam || r.t.readiness || (r.t.weak && r.t.weak.length) || r.t.history.length);
     const has = more({ t, c });
     return `<div class="rw test">
@@ -1762,6 +1762,7 @@ async function startTest(course, full, forward = false) {
       if (!answers[cur] && !confirm(`Leave question ${cur + 1} unanswered? This test does not go back to it.`)) return;
       clockOff();
       const r = await api('/api/test/step', { test: t.test, n: cur, answer: answers[cur], secs: Math.round(spent[cur]) });
+      if (over || sending) return;          // (the time ran out meanwhile: the test is being handed in, or is marked)
       if (r.ok === false && r.next == null) { toast(`${r.error} Your answer is still here: try again.`, 8000); return; }
       if (last) { submit(); return; }
       cur = r.ok === false ? num(r.next) : cur + 1; draw(); window.scrollTo(0, 0);

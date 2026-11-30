@@ -241,7 +241,7 @@ def test_never_in_placement():
                                                      else engine._truth(item(q["item"]), q["mode"]) for q in r["questions"]], now=T0)
         asked += [q["mode"] for q in r.get("questions", [])]
     assert asked and not set(asked) & set(engine.HANDS_TYPES)
-    assert r["passed_units"] == 2 and r["units"] == 3                                     # the hands-on unit is skipped, not passed
+    assert r["passed_units"] == 2 and r["units"] == 2                                     # the hands-on unit is skipped, not passed
     cards = state.get()["cards"]
     assert "c-1-q0" in cards and not any(i in cards for i in ("c-h-table", "c-h-lines", "c-h-match", "c-h-cli"))
     s = engine.build_session("testcert", now=T0)

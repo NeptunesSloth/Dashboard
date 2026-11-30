@@ -132,7 +132,7 @@ export function examHtml(row, ctx, today, light) {
       <input type="date" id="exd-${esc(row.key)}" min="${esc(today)}" value="${esc(p ? p.exam : '')}">
       <button type="button" class="btn" data-exsave>${p ? 'Change' : 'Set the date'}</button>${p ? '<button type="button" class="btn quiet" data-exclear>Clear it</button>' : ''}</div>
     <p class="dim small">Optional. With a date, this course says how many new items a day meet everything two weeks before it, and whether your present pace does.</p>
-    ${p && p.final_offer ? `<div class="final-week"><p class="small"><b>The final week.</b> ${p.final ? 'On for this course: no new items, only your reviews and practice of your weakest domains.' : 'If you want it: no new items for this course, only your reviews and practice of your weakest domains.'} On the last day before the exam, a session asks at most ${num(light)} of its reviews, so the day stays light.</p>
+    ${p && p.final_offer ? `<div class="final-week"><p class="small"><b>The final week.</b> ${p.final ? 'On for this course: no new items, only your reviews and practice of your weakest domains.' : 'If you want it: no new items for this course, only your reviews and practice of your weakest domains.'} On the day before the exam and on the day itself, each session asks at most ${num(light)} of this course's reviews; the others keep their dates and come back after the exam. Stop whenever you like.</p>
       <div class="row">${p.final ? `<a class="btn primary" href="/study?kind=weak&course=${encodeURIComponent(row.key)}" data-link>Practise your weakest domains</a><button type="button" class="btn" data-final="0">End the final week</button>`
         : '<button type="button" class="btn" data-final="1">Start the final week</button>'}</div></div>` : ''}
   </div>`;
@@ -160,7 +160,7 @@ export async function drawPace(el, ctx) {
   const rows = v.courses || [];
   if (rows.length < 2 && !rows.some((r) => r.plan)) { el.innerHTML = ''; el.hidden = true; return; }
   el.hidden = false;
-  const need = (r) => { const p = r.plan; if (!p || p.past) return ''; if (!num(p.unmet)) return 'every item met'; return p.need == null ? 'too close to the exam to meet every item two weeks before' : `${num(p.need)} a day meets every item two weeks before your exam`; };
+  const need = (r) => { const p = r.plan; if (!p || p.past || p.held) return ''; if (!num(p.unmet)) return 'every item met'; return p.need == null ? 'too close to the exam to meet every item two weeks before' : num(p.need) > 40 ? `meeting every item two weeks before your exam would take ${num(p.need)} a day, more than can be set` : `${num(p.need)} a day meets every item two weeks before your exam`; };
   el.innerHTML = `<p class="small dim">Each course can have its own number. A course you have not set follows the number above (${num(v.global)}).</p>
     <ul class="list pace-list">${rows.map((r) => `<li class="pace-row"><span class="grow"><label for="pd-${esc(r.key)}"><b>${esc(r.title)}</b></label>
       <span class="dim small">${r.own ? 'its own number' : 'follows the number above'}${r.final ? ' · the final week: no new items until the exam' : ''}${need(r) ? ` · ${esc(need(r))}` : ''}</span></span>

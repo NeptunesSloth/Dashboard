@@ -75,10 +75,16 @@ def brief(t: dict) -> dict:
 # ---------------------------------------------------------------------------
 def given(test: dict, answers: list, secs, flags) -> tuple[list, list[int], set[int]]:
     """The answers a test is marked on, the seconds on each question and the flagged ones. A forward-only mock is
-    marked on what ``step`` took, one by one (what the page sends at the end is not read); it has no flags."""
+    marked on what ``step`` took, one by one, and on the answer to the question on screen when it was handed in
+    (the next in turn; nothing later the page sends is read); it has no flags."""
     n = len(test["items"])
     if test.get("forward"):
-        got = test.get("got") or []
+        got = list(test.get("got") or [])
+        k = len(got)
+        if k < n and isinstance(answers, list) and k < len(answers) and answers[k] is not None:
+            # the question on screen when the test was handed in (the time ran out, or its step was lost): its answer
+            # is the next in turn, so it is taken as a step would have taken it; nothing later is read
+            got.append([_given(answers[k]), _secs(secs[k] if isinstance(secs, list) and k < len(secs) else 0)])
         return [g[0] for g in got], [_secs(g[1]) for g in got] + [0] * (n - len(got)), set()
     s = [_secs(x) for x in (secs if isinstance(secs, list) else [])[:n]]
     f = {int(x) for x in (flags if isinstance(flags, list) else []) if isinstance(x, int) and not isinstance(x, bool) and 0 <= x < n}

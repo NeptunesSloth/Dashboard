@@ -24,7 +24,7 @@ import random
 import re
 import time
 
-from . import fsrs, packs, state
+from . import clock, fsrs, packs, state
 
 MARGIN_DAYS = 14          # everything met this many days before the exam: the last two weeks are for review
 FINAL_DAYS = 7            # the final week can be chosen from this many days before the exam
@@ -158,7 +158,7 @@ def plan(st: dict, c: dict, today: str) -> dict | None:
     left = (exam - now).days
     unmet = sum(engine._unseen(st, packs.get(p)) for p in c["packs"] if packs.get(p))
     by = exam - _dt.timedelta(days=MARGIN_DAYS)
-    room = (by - now).days          # days to meet the rest in, counting today
+    room = (by - now).days + 1      # days to meet the rest in, counting today and that day itself (as ``when`` does)
     need = math.ceil(unmet / room) if unmet and room > 0 else (0 if not unmet else None)
     rate = int(e["per_day"]) if isinstance(e.get("per_day"), int) else int(st["settings"]["new_per_day"])
     days = math.ceil(unmet / rate) if unmet and rate > 0 else (0 if not unmet else None)
@@ -173,6 +173,8 @@ def plan(st: dict, c: dict, today: str) -> dict | None:
 
 def _line(p: dict, name: str = "") -> str:
     """The one calm line: no countdown, no warning; numbers and a date."""
+    if p.get("held"):
+        return "The date on this device looks wrong, so the days to your exam are not counted. Home says what to check."
     if p["past"]:
         return f"Your exam date, {p['exam_long']}, has passed. Set the next one, or clear it."
     head = f"{name}exam on {p['exam_long']}: " if name else f"Exam on {p['exam_long']}: "
@@ -182,8 +184,11 @@ def _line(p: dict, name: str = "") -> str:
     items = f"{p['unmet']} item{'' if p['unmet'] == 1 else 's'} not met yet"
     if p["final"]:
         return f"{head}{days}. The final week is on: no new items, so the {items} wait until after the exam."
-    if p["need"] is None:
-        target = f"too close now to meet them all by {p['by_long']}, two weeks before"
+    if p["need"] is None:           # (two weeks before has passed: no pace can meet it, and none is promised)
+        return f"{head}{days}. {items}; it is too close now to meet them all two weeks before."
+    if p["need"] > PER_DAY_MAX:     # (more than a course can be set to: said as it is, never offered as a pace)
+        target = (f"meeting them all by {p['by_long']}, two weeks before, would take {p['need']} new a day, "
+                  f"more than the {PER_DAY_MAX} a day a course can be set to")
     else:
         target = f"{p['need']} new a day meets them all by {p['by_long']}, two weeks before"
     if p["rate"] <= 0:
@@ -203,10 +208,13 @@ def view(now: float | None = None) -> dict:
     with state.LOCK:
         st = state.get()
         today = engine.day_of(st, now)
+        off = bool(clock.wrong(st, now))
         rows = []
         for c in _courses(st):
             e = _rec(st).get(c["key"]) or {}
             p = plan(st, c, today) if c["kind"] == "cert" else None
+            if p and off:
+                p["held"] = True        # the date reads wrong (clock.py): no days are counted from it
             rows.append({"key": c["key"], "title": c["title"], "kind": c["kind"],
                          # the number set (its own, else the one in Settings); in the final week none are given
                          "per_day": int(e["per_day"]) if isinstance(e.get("per_day"), int) else int(st["settings"]["new_per_day"]),

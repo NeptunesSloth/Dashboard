@@ -505,7 +505,11 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   finished test keeps `qs` ([item, mode, answer, right, secs, flagged]) and `seed` for the newest `DETAIL_KEEP`; the
   review (`/tests?review=<id>`) shows the stored verdict, never a new one. A full mock may be forward only (chosen at
   its start). `engine._quota` reads `pace.per_day` (a track id or a pack id; add-ons keep the global number); the
-  final week (offered in the last 7 days, never forced) gives no new items and caps the last day's reviews per session.
+  final week (offered in the last 7 days, never forced) gives no new items and, on the day before the exam and the day
+  itself, caps each session at `LIGHT_REVIEWS` of that course's reviews (per session, as the page says; the rest keep
+  their dates). A forward-only mock is marked on its steps plus the answer to the question on screen at hand-in (the
+  next in turn: a lost step or the time running out loses nothing). The exam line counts today and the day two weeks
+  before; it names no pace above 40 a day as one to set, and counts no days while the clock reads wrong.
 - **Handwriting** (`glyph_write`): a glyph item that is known (FSRS stability >=
   `hand.WRITE_MIN_S`, every other review, setting `handwriting` on) is asked
   written from its sound. The page checks each stroke with a JS port of the

@@ -144,11 +144,15 @@ def test_forward_only_takes_each_answer_once_in_turn():
     assert mock.step(t["test"], h, _truth(qs[h]), 30)["ok"]
     assert mock.step(t["test"], h, "changed my mind")["ok"] is False          # not twice
     assert mock.step(t["test"], h + 1, "nope", 20)["next"] == h + 2
-    # what the page sends at the end is not read: the answers given one by one are
+    # what the page sends at the end is not read, but for the question on screen (the next in turn: the time ran out
+    # on it, or its step was lost): the answers given one by one are
     res = engine.submit_test(t["test"], [_truth(q) for q in qs], now=T0 + 600, secs=[999] * len(qs), flags=[0, 1])
-    assert res["forward"] and res["right"] == 1 and res["review"][h]["correct"] and not res["review"][h + 1]["correct"]
+    assert res["forward"] and res["right"] == 2 and res["review"][h]["correct"] and not res["review"][h + 1]["correct"]
+    assert res["review"][h + 2]["correct"] and res["review"][h + 2]["secs"] == 999
+    assert not any(r["correct"] for r in res["review"][h + 3:])
     assert res["review"][h]["secs"] == 30 and not any(r["flag"] for r in res["review"])
     assert state.get()["tests"][-1]["forward"] is True
+    assert mock.step(t["test"], h + 2, "late")["ok"] is False                  # not after it is handed in
     plain = engine.start_test(CERT, now=T0)
     assert mock.step(plain["test"], 0, "x")["ok"] is False                   # an ordinary mock goes back freely
 
@@ -202,14 +206,47 @@ def test_an_exam_date_gives_plain_numbers():
     c = next(x for x in v["courses"] if x["key"] == CERT)
     p = c["plan"]
     assert p["left"] == 120 and p["unmet"] == unmet and p["by"] == "2027-05-01"
-    assert p["need"] == -(-unmet // 106) and p["rate"] == 8
-    assert p["arrives"] == (-(-unmet // 8) <= 106) and not p["final_offer"]
+    assert p["need"] == -(-unmet // 107) and p["rate"] == 8          # today to 1 May, both counted: 107 days
+    assert p["arrives"] == (-(-unmet // 8) <= 107) and not p["final_offer"]
     assert "120 days left" in c["line"] and str(unmet) in c["line"] and "two weeks before" in c["line"]
     v = pace.set_pace(CERT, {"per_day": 0}, T0)
     assert "set to 0 a day" in next(x for x in v["courses"] if x["key"] == CERT)["line"]
     assert pace.set_pace(CERT, {"final": True}, T0)["ok"] is False           # only in the last seven days
     pace.set_pace(CERT, {"exam": ""}, T0)
     assert pace.view(T0)["courses"][0]["plan"] is None
+
+
+def test_the_line_never_contradicts_itself():
+    """The pace it names as needed is the one that arrives: at that pace the line says it meets them all by the date
+    two weeks before, and one a day fewer does not (counted the same way, today and that day both included)."""
+    engine.enroll(CERT)
+    unmet = engine._unseen(state.get(), packs.get(CERT))
+    for left in (15, 16, 20, 45, 90, 200, 400):
+        exam = engine.day_of(state.get(), T0 + left * DAY)
+        pace.set_pace(CERT, {"exam": exam, "per_day": None}, T0)
+        need = next(x for x in pace.view(T0)["courses"] if x["key"] == CERT)["plan"]["need"]
+        if need > 40:
+            continue
+        for rate, arrives in ((need, True), (need - 1, False)):
+            if rate <= 0:
+                continue
+            p = next(x for x in pace.set_pace(CERT, {"per_day": rate}, T0)["courses"] if x["key"] == CERT)
+            assert p["plan"]["arrives"] is arrives, (left, need, rate, unmet)
+            assert ("you meet them all by" in p["line"]) is arrives and ("would meet" in p["line"]) is not arrives
+
+
+def test_a_close_exam_promises_nothing_and_a_wrong_date_counts_nothing(monkeypatch):
+    engine.enroll(CERT)
+    pace.set_pace(CERT, {"exam": "2027-02-05"}, T0)                           # three weeks on: a pace no one can set
+    line = next(x for x in pace.view(T0)["courses"] if x["key"] == CERT)["line"]
+    assert "would take" in line and f"more than the {pace.PER_DAY_MAX} a day" in line and " new a day meets" not in line
+    pace.set_pace(CERT, {"exam": "2027-01-20"}, T0)                           # five days on: two weeks before has gone
+    line = next(x for x in pace.view(T0)["courses"] if x["key"] == CERT)["line"]
+    assert "5 days left" in line and "too close now" in line and "January 2027, two" not in line and "At your" not in line
+    from nereid import clock
+    monkeypatch.setattr(clock, "wrong", lambda st, now: "behind")
+    row = next(x for x in pace.view(T0)["courses"] if x["key"] == CERT)
+    assert "looks wrong" in row["line"] and "days left" not in row["line"]
 
 
 def test_the_final_week_is_offered_not_forced_and_lightens_the_last_day():
@@ -230,8 +267,13 @@ def test_the_final_week_is_offered_not_forced_and_lightens_the_last_day():
     s = engine.build_session(CERT, now=T0)
     assert s["new"] == 0 and s["reviews"] == st["settings"]["session_size"]
     # the last day before the exam: a light session
+    dates = {it["id"]: st["cards"][it["id"]]["due"] for it in items}
     s = engine.build_session(CERT, now=T0 + 4 * DAY)
     assert s["reviews"] == pace.LIGHT_REVIEWS and s["due_total"] == 40
+    # the ones held back keep their dates, and are asked again once the exam is past
+    assert {i: st["cards"][i]["due"] for i in dates} == dates
+    s = engine.build_session(CERT, now=T0 + 6 * DAY)
+    assert s["reviews"] == st["settings"]["session_size"]
     # after the exam the course is as it was
     assert engine._quota(st, T0 + 6 * DAY, CERT) == st["settings"]["new_per_day"]
     # a new date: the final week is chosen again when it comes
