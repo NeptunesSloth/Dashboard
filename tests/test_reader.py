@@ -334,3 +334,30 @@ def test_registry_contract():
     for name in ("LANG", "NAME", "SPEECH", "CREDIT", "norm_word", "lookup", "search", "segment"):
         assert hasattr(mod, name), name
     assert lexicon.get("de") is None and lexicon.get(None) is None
+
+
+def test_the_page_api_helper_sends_delete_without_a_body():
+    """The Read section deletes with ``api(url, undefined, 'DELETE')``. The helper once set the method only
+    when there was a body, so every Delete went out as a GET and nothing was deleted."""
+    import re
+    import shutil
+    import subprocess
+    from pathlib import Path
+
+    js = (Path(reader.__file__).parent / "static" / "academy.js").read_text(encoding="utf-8")
+    m = re.search(r"async function api\(path, body, method\) \{.*?\n\}\n", js, re.S)
+    assert m, "api() not found in academy.js"
+    fn = m.group(0)
+    before_body = fn.split("if (body !== undefined)", 1)[0]
+    assert re.search(r"if \(method\) opts\.method = method;", before_body), "api() must send its method without a body"
+    node = shutil.which("node")
+    if not node:
+        return
+    # Run the real helper with a stub fetch and see what it sends.
+    script = ("const localStorage = { getItem: () => '' }; const headers = () => ({}); const sent = [];\n"
+              "globalThis.fetch = async (p, o) => { sent.push([p, (o && o.method) || 'GET', !!(o && o.body)]); "
+              "return { status: 200, ok: true, json: async () => ({ ok: true }) }; };\n"
+              + fn + "\n(async () => { await api('/a', undefined, 'DELETE'); await api('/b'); await api('/c', {x: 1});"
+              " await api('/d', {x: 1}, 'PUT'); console.log(JSON.stringify(sent)); })();")
+    out = subprocess.run([node, "-e", script], capture_output=True, text=True, timeout=30, check=True).stdout
+    assert json.loads(out) == [["/a", "DELETE", False], ["/b", "GET", False], ["/c", "POST", True], ["/d", "PUT", True]]
