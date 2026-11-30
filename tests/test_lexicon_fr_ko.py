@@ -239,7 +239,7 @@ def test_korean_titles_noun_verbs_and_our_own_glosses(word, lemma, how, gram):
 
 def test_our_own_korean_glosses_only_fill_gaps():
     d = ko.dictionary()
-    assert 10 <= len(ko.CORE) <= 100 and not set(ko.CORE) & set(d.lem)          # never a second opinion
+    assert 10 <= len(ko.CORE) <= 200 and not set(ko.CORE) & set(d.lem)          # never a second opinion
     r = look("분실물", "ko")
     assert r["senses"][0]["src"] == "core" and "lost property" in r["senses"][0]["text"] and r["lemma_rom"] == "bunsilmul"
     assert client.get("/api/dict/search", params={"q": "분실물", "lang": "ko"}).json()["results"][0]["w"] == "분실물"
@@ -374,6 +374,142 @@ def test_korean_search_both_ways():
     assert client.get("/api/dict/search", params={"q": "먹었어요", "lang": "ko"}).json()["results"][0]["w"] == "먹다"
 
 
+# ---------------------------------------------------------------- Korean: the shelf's stories (1920s-30s)
+def ko_found(word, lemma, gram):
+    r = ko.lookup(word, {})
+    assert r["found"] and not r["weak"] and r["lemma"] == lemma and gram in r["gram"], (word, r["lemma"], r["gram"])
+    return r
+
+
+@pytest.mark.parametrize("word,lemma,gram", [
+    # -(으)나 "but", and the written 하였- of 하다 (the form table files 하였다 under the rare 하이다)
+    ("하였으나", "하다", "-으나"), ("있으나", "있다", "-으나"), ("했으나", "하다", "-으나"), ("나았으나", "낫다", "past"),
+    ("하였다", "하다", "past plain"), ("하였습니다", "하다", "past formal polite"),
+    # questions: -느냐, -(으)냐, -더냐, and reported -냐는
+    ("있느냐", "있다", "-느냐"), ("좋으냐", "좋다", "-으냐"), ("어떻더냐", "어떻다", "-더냐"), ("되었냐는", "되다", "-냐는"),
+    # reported -다는 / -단 and what one tells: -다네, -단다, -답니다, -다던, -다느니보다, -(으)란
+    ("쉽다는", "쉽다", "-다는"), ("모른다는", "모르다", "-ㄴ다는"), ("먹는다는", "먹다", "-는다는"),
+    ("모른단", "모르다", "-ㄴ단"), ("좋단", "좋다", "-단"), ("왔단", "오다", "past"), ("있다네", "있다", "-다네"),
+    ("간다네", "가다", "-ㄴ다네"), ("죽었다네", "죽다", "past"), ("있단다", "있다", "-단다"),
+    ("넘는답니다", "넘다", "-는답니다"), ("앓는다던", "앓다", "-는다던"), ("생겼다느니보다", "생기다", "-다느니보다"),
+    ("되란", "되다", "-란"), ("얻었다든가", "얻다", "-다든가"),
+    # exclamations: -구나, -군, -구려, -구먼 (after a verb's present: -는구나, -는군)
+    ("같구나", "같다", "-구나"), ("시작하는구나", "시작하다", "-는구나"), ("앉았구나", "앉다", "past"),
+    ("신었군", "신다", "-군"), ("먹는군", "먹다", "-는군"), ("올라오셨구려", "올라오다", "-구려"),
+    ("놓치겠구먼", "놓치다", "-구먼"),
+    # the written and poetic style: -노라, -느니라, -(으)리라, -(으)랴, -(으)련만, -건마는, -지마는, -(으)ㄹ는지, -ㄴ즉,
+    # -(으)매, -소, -거늘, -도다, -(으)리오
+    ("부르노라", "부르다", "-노라"), ("잊었노라", "잊다", "-노라"), ("있노라니까", "있다", "-노라니까"),
+    ("하느니라", "하다", "-느니라"), ("모르리라", "모르다", "-리라"), ("있으리라는", "있다", "-으리라는"),
+    ("있으랴", "있다", "-으랴"), ("좋으련만", "좋다", "-으련만"), ("나으련만", "낫다", "ㅅ irregular"),
+    ("않았건마는", "않다", "-건마는"), ("왔지마는", "오다", "-지마는"), ("될는지", "되다", "-ㄹ는지"),
+    ("본즉", "보다", "-ㄴ즉"), ("생각하매", "생각하다", "-매"), ("들으매", "듣다", "-으매"), ("있소", "있다", "-소"),
+    ("썼소", "쓰다", "-소"), ("덮였거늘", "덮이다", "-거늘"), ("기뻐하는도다", "기뻐하다", "-는도다"),
+    ("있으리요", "있다", "-으리요"),
+    # and the rest: -던지, -던가, -(으)ㄴ걸, -(으)려(는), -(으)려야, -렵니까, -듯이, -면서도, -나마, -리만큼, -ㄹ망정, -거라,
+    # -세, -(으)십시오, -시옵소서, -우리다, -는지라, -는대야, -음, -지를, -라오, -게도, -자면, -기로니, -려다가, -올시다
+    ("피곤하였던지", "피곤하다", "-던지"), ("있던가", "있다", "-던가"), ("큰걸요", "크다", "-ㄴ걸요"),
+    ("있는걸", "있다", "-는걸"), ("먹으려는", "먹다", "-으려는"), ("고치려", "고치다", "-려"),
+    ("모으려야", "모으다", "-려야"), ("구경하시렵니까", "구경하다", "-렵니까"), ("버리듯이", "버리다", "-듯이"),
+    ("알면서도", "알다", "-면서도"), ("못하나마", "못하다", "-나마"), ("하리만큼", "하다", "-리만큼"),
+    ("못할망정", "못하다", "-ㄹ망정"), ("일어나거라", "일어나다", "-거라"), ("떠나세", "떠나다", "-세"),
+    ("대피하십시오", "대피", "-십시오"), ("가시옵소서", "가다", "-시옵소서"), ("뿌리우리다", "뿌리다", "-우리다"),
+    ("쓰였는지라", "쓰이다", "-는지라"), ("얻는대야", "얻다", "-는대야"), ("먹음", "먹다", "-음"),
+    ("일어나지를", "일어나다", "-지를"), ("아니라오", "아니다", "-라오"), ("이상하게도", "이상하다", "-게도"),
+    ("말하자면", "말하다", "-자면"), ("구차하기로니", "구차하다", "-기로니"), ("들려다가", "들다", "-려다가"),
+    ("아니올시다", "아니다", "-올시다"), ("하든지", "하다", "-든지"), ("가든지", "가다", "-든지"),
+    # -겠-, the past and the past perfect before any ending; -아야겠-; -아다(가)
+    ("남았겠니", "남다", "-었겠-"), ("견디겠다는", "견디다", "-겠-"), ("하였었다", "하다", "past perfect"),
+    ("정해야겠는데", "정하다", "-아야겠-"), ("찾아다", "찾다", "-아다"), ("잡아다가", "잡다", "-아다가"),
+])
+def test_korean_endings_of_the_shelfs_older_style(word, lemma, gram):
+    ko_found(word, lemma, gram)
+
+
+@pytest.mark.parametrize("word,lemma,gram", [
+    # the copula in any of its forms, its 이 left out after a vowel or written on the noun, 말야 = 말이야
+    ("웬일이냐", "웬일", "-냐"), ("이것이냐", "이것", "-냐"), ("목소리다", "목소리", "목소리다 = 목소리이다"),
+    ("하룬들", "하루", "하룬들 = 하루인들"), ("말야", "말", "말야 = 말이야"), ("사람이었었다", "사람", "past perfect"),
+    ("처녀였었다", "처녀", "처녀였었다 = 처녀이었었다"), ("것이올시다", "것", "-올시다"), ("터인데", "터", "-ㄴ데"),
+    ("함이리라", "하다", "-ㅁ"), ("일어남이라", "일어나다", "-ㅁ"), ("신성이니", "신성", "이니"), ("길이라", "길", "이라"),
+    ("것이랍니다", "것", "이랍니다"), ("여관이라야", "여관", "이라야"), ("이마라든지", "이마", "라든지"),
+    ("말씀이오", "말씀", "이오"), ("겨울이로구나", "겨울", "로구나"),
+    # the particles of the shelf: 서 for 에서, the vocative, -(이)며, 께선, -든, -이서, -삼아, -선가, and the suffixes
+    ("어디서", "어디", "서:"), ("시골서", "시골", "서:"), ("이놈아", "이놈", "아:"), ("천사여", "천사", "여:"),
+    ("이름이어", "이름", "이어:"), ("이야기며", "이야기", "며:"), ("어머니께선", "어머니", "께선"), ("언제든", "언제", "든:"),
+    ("둘이서", "둘", "이서"), ("구경삼아", "구경", "삼아"), ("어디선가", "어디", "선가"), ("집에선가", "집", "에선가"),
+    ("원짜리", "원", "짜리"), ("숙명적", "숙명", "적:"), ("경련적으로", "경련", "적:"), ("인력거꾼의", "인력거", "꾼:"),
+    ("자기네", "자기", "네:"), ("아직껏", "아직", "껏"), ("원어치를", "원", "어치"), ("녀석들이라", "녀석", "이라"),
+    # a verb with another after its -아/어 form, as one word
+    ("소스라쳐버린다", "소스라치다", "-아/어 버리다"), ("지내온", "지내다", "-아/어 오다"), ("해본", "하다", "-아/어 보다"),
+    ("덮어줍니다", "덮다", "-아/어 주다"), ("붙어있어요", "붙다", "-아/어 있다"), ("남아있는", "남다", "-아/어 있다"),
+    ("넘쳐흐른다", "넘치다", "-아/어 흐르다"), ("지내와요", "지내다", "-아/어 오다"), ("틀어올리지를", "틀다", "-아/어 올리다"),
+    ("가까와올수록", "가깝다", "-아/어 오다"),                          # 가까와: the ㅂ irregular's older -와
+    ("뛰어나갔다", "뛰다", "-아/어 나가다"), ("자아낼", "잣다", "ㅅ irregular"),   # not 뛰어나다 + 가다, not 자다
+    # adverbs in -히 / -이, and the adjectives a noun makes with 없다, 있다, 같다, 답다, 만하다, 스럽다
+    ("부지런히", "부지런하다", "adverb (-히)"), ("넉넉히", "넉넉하다", "adverb (-히)"),
+    ("한결같이", "한결같다", "adverb (-이)"), ("외로이", "외롭다", "ㅂ irregular"), ("소리없이", "소리", "noun + 없다"),
+    ("흥미있게", "흥미", "noun + 있다"), ("무덤같은", "무덤", "noun + 같다"), ("처녀다운", "처녀", "noun + 답다"),
+    ("집채만한", "집채", "noun + 만하다"), ("시원스럽고", "시원하다", "on the root of 시원하다"),
+])
+def test_korean_copula_particles_and_compound_verbs_of_the_shelf(word, lemma, gram):
+    r = ko_found(word, lemma, gram)
+    assert r["path"][0] == word
+
+
+@pytest.mark.parametrize("word,modern,lemma,gram", [
+    ("기쁘겠읍니까", "기쁘겠습니까", "기쁘다", "before 1988 (-읍니다"), ("세째", "셋째", "셋째", "before 1988"),
+    ("곱배기", "곱빼기", "곱빼기", "before 1988"),
+    ("일찌기", "일찍이", "일찍이", "before 1988"), ("어떻드냐", "어떻더냐", "어떻다", "-드- for -더-"),
+    ("다녀옵시요", "다녀옵시오", "다녀오다", "-시요 for -시오"), ("남비에", "냄비에", "냄비", "older spelling"),
+    ("아니오", "아니요", "아니요", "older spelling"), ("서울꺼정", "서울까지", "서울", "dialect form of 까지"),
+    ("애들보담", "애들보다", "애", "older form of 보다"), ("고만두고", "그만두고", "그만두다", "고만-"),
+    ("형님두", "형님도", "형님", "spoken -두"), ("않구", "않고", "않다", "spoken -구"), ("어디루", "어디로", "어디", "spoken -루"),
+    ("능청스런", "능청스러운", "능청스럽다", "short form of 스러운"), ("똑똑치", "똑똑하지", "똑똑하다", "하 contracted"),
+    ("생각지", "생각하지", "생각하다", "하 contracted"), ("탈출케", "탈출하게", "탈출하다", "하 contracted"),
+    ("텐데", "터인데", "터", "텐 = 터인"), ("테니까", "터이니까", "터", "테 = 터이"), ("자꾸자꾸", "자꾸", "자꾸", "said twice"),
+    ("곱디고운", "고운", "곱다", "-디-"), ("갑시다그려", "갑시다", "가다", "그려"),
+])
+def test_korean_older_spellings_are_read_as_the_modern_one(word, modern, lemma, gram):
+    """Only a word nothing else reads is respelled; the result says what it was read as."""
+    r = ko_found(word, lemma, gram)
+    assert r["modern"] == modern and r["path"][:2] == [word, modern] and f"read as {modern}" in r["gram"]
+    assert r["rom"] == ko.romanise(word)
+
+
+def test_korean_compounds_initials_numbers_and_bare_particles():
+    for word, lemma, gram in [("진달래꽃이었습니다", "진달래", "진달래 + 꽃 (flower)"), ("연못가에서", "연못", "연못 + 가"),
+                              ("두붓물이", "두부", "두부 + 물"), ("시골쥐가", "시골", "시골 + 쥐"),
+                              ("나뭇짐을", "나무", "나무 + 짐"), ("금도끼를", "도끼", "금- (gold)"),
+                              ("맨가슴에", "가슴", "맨- (bare)"), ("b여사의", "여사", "B: an initial"),
+                              ("c여학교에서", "여학교", "C: an initial"), ("t는", "는", "는: topic"),
+                              ("라고", "라고", "quoting"), ("에게는", "에게는", "에게: to (a person) + 는: topic")]:
+        ko_found(word, lemma, gram)
+    assert ko.lookup("t의", {})["senses"][0]["text"] == "의: of / 's"          # the particle, not 의 "righteousness"
+    for word, text in [("칠팔십", "70 or 80"), ("삼사", "3 or 4"), ("십여", "10-odd"), ("삼십여", "30-odd")]:
+        r = ko.lookup(word, {})
+        assert r["how"] == "number" and r["senses"][0]["text"].startswith(text), word
+    assert not ko.lookup("k군", {})["found"]                # 군 here is "Mr.", which the data does not have
+    assert not ko.lookup("김군", {})["found"]               # a name
+
+
+def test_korean_shelf_rules_leave_other_readings_alone():
+    """The shelf's rules come after every older reading, and keep off words that only look like theirs."""
+    for word, lemma in [("위로서", "위"), ("그리며", "그리다"), ("못이", "못"), ("뜻이", "뜻"), ("길인데", "길"),
+                        ("전이다", "전"), ("일인가", "일"), ("아시다시피", "알다"), ("셈이니", "셈"), ("자기네", "자기"),
+                        ("나라를", "나라"), ("나라는", "나라"), ("친구", "친구"), ("학교에서", "학교"), ("가서", "가다"),
+                        ("보내요", "보내다"), ("오셨으니", "오다"), ("사인데", "사이"), ("썼네요", "쓰다")]:
+        assert ko.lookup(word, {})["lemma"] == lemma, word
+    assert "honorific" in ko.lookup("오셨으니", {})["gram"] and "modern" not in ko.lookup("친구", {})
+    assert not ko.lookup("박군", {})["found"]               # not 박다 + -군: a verb's present takes -는군
+    assert ko.lookup("라고", {})["lemma"] == "라고"          # not 라 "la" + (이)고
+    assert ko.lookup("하였다", {})["also"][0]["lemma"] == "하이다"
+    assert ko.lookup("어쨌든", {})["how"] == "exact" and ko.lookup("여보게", {})["lemma"] == "여보게"   # not 이다 + 보다
+    for word, wrong in [("양과자", "양과"), ("정적", "정"), ("동서", "동"), ("복네", "복"), ("자빠져서", "자다"),
+                        ("추적추적", "추적"), ("부들부들", "부들")]:     # (-이)자, -적, 서, -네, -아/어 빠지다, sound words
+        assert ko.lookup(word, {}).get("lemma") != wrong, word
+
+
 # ---------------------------------------------------------------- both
 def test_registry_and_speech():
     langs = client.get("/api/dict/langs").json()
@@ -430,3 +566,14 @@ def test_hit_rate_on_the_korean_c1_sentences():
     """C1 measured at 99.6% (91.5% before its endings and our own glosses): -는 마당에, -거니와, -(으)ㄹ지언정 …"""
     rate, n, misses = lexicon_hit_rate.hit_rate("ko", lexicon_hit_rate.sentences("ko", "C1"))
     assert n > 2000 and rate >= 0.98, (rate, misses.most_common(10))
+
+
+def test_hit_rate_on_the_korean_shelf():
+    """The Korean stories and poems of the starter shelf (1920s-30s, in modern spelling), cut as the reader cuts a
+    page: 84.7% before the rules of their older style, its respellings and our glosses of its common words, 90.8% after.
+    What is left is mostly names (김 첨지, 복녀, 허 생원), hanja in brackets, dialect, sound words and rare words."""
+    shelf = reader.load_shelf()
+    texts = [p for e in shelf["entries"] if e["lang"] == "ko"
+             for p in shelf["by_id"][e["id"]]["text"].split("\n") if p.strip()]
+    rate, n, misses = lexicon_hit_rate.hit_rate("ko", texts)
+    assert n > 20000 and rate >= 0.90, (rate, misses.most_common(10))
