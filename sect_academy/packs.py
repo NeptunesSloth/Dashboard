@@ -22,6 +22,7 @@ Item types:
     mcq             {id, type, q, choices[4], answer (index), why, best?, whys?}
     multi           {id, type, q, choices[5-6], answers [2-3 indices], why}   "choose TWO/THREE"
     order           {id, type, q, steps [3-6, in the correct order], why}
+    table / lines / match / cli   the hands-on questions (cert packs): see hands.py for their shapes
     picture         {id, type, picture (an id in packs/pictures/), pins {pin id: {l2, rom?, alt?, l1?, note?}}}
                     Each pin is expanded at load time into its own scheduled item, type ``pin``,
                     id ``<item id>-<pin id>``. A unit holding a picture whose painting
@@ -61,10 +62,13 @@ from pathlib import Path
 
 import yaml
 
+from . import hands
+
 PACK_DIR = Path(__file__).parent / "packs"
 KINDS = ("language", "cert")
-ITEM_TYPES = ("vocab", "phrase", "cloze", "dialogue", "glyph", "concept", "mcq", "multi", "order", "picture", "listening")
-CERT_TYPES = ("concept", "mcq", "multi", "order")
+ITEM_TYPES = ("vocab", "phrase", "cloze", "dialogue", "glyph", "concept", "mcq", "multi", "order", "picture", "listening",
+              *hands.TYPES)
+CERT_TYPES = ("concept", "mcq", "multi", "order", *hands.TYPES)
 _ID = re.compile(r"^[a-z0-9][a-z0-9_.\-]{1,63}$")
 _Loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)      # the C loader is ~10x faster when present
 _lock = threading.Lock()
@@ -432,6 +436,10 @@ def _validate_units(units, kind, domains: set[str], err, seen_units: set[str], s
                 err(f"item {iid}: {t} items belong in cert packs")
             if kind == "cert" and t not in CERT_TYPES:
                 err(f"item {iid}: {t} items belong in language packs")
+            if t in hands.TYPES:
+                if kind == "cert":
+                    hands.validate(it, iid, err, domains)
+                continue
             if "rom" in it and not _s(it.get("rom")):
                 err(f"item {iid}: rom must be a non-empty string (the romanisation of l2)")
             for key, base in (("l2_k", "l2"), ("ex_k", "ex")):
@@ -687,6 +695,8 @@ def _normalise(pack: dict) -> dict:
             it.setdefault("alt", [])
             if it["type"] in ("mcq", "multi"):
                 it["choices"] = [str(c) for c in it["choices"]]
+            if "domain" in it:
+                it["domain"] = str(it["domain"])         # a hands-on question may count toward another domain than its unit's
     return pack
 
 

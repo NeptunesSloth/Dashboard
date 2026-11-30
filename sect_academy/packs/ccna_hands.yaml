@@ -1,0 +1,118 @@
+# Cisco CCNA 200-301 v2.0 - hands-on questions (the exam's simulations and drag-and-drop items).
+# Original content written against the public exam topics: 1.3 IPv4 address configuration, 2.1/2.2 trunks and
+# access ports, 3.1 reading a routing table (administrative distance, longest match), 3.3 single-area OSPFv2,
+# 4.3 NAT and PAT. Cisco IOS commands, graded by sect_academy/cli.py (abbreviations, interface names, modes).
+# No real exam items. Addresses are private or from the documentation ranges (RFC 5737).
+part_of: ccna
+units:
+  - id: cn-h
+    title: "Hands-on practice"
+    domain: "3"
+    goal: "I can configure an interface, VLANs and a trunk, single-area OSPF and PAT at the IOS command line, and read a routing table the way the router does."
+    notes: |
+      The exam has **simulations**: a router or switch prompt, a task, and the configuration to type. Here they are **hands-on** questions, one card each, with a terminal.
+
+      - **Type it as on a real device**, one command a line. Abbreviations work wherever IOS would take them (conf t, int g0/1, no shut, sh ip int br), and g0/1, gi0/1 and GigabitEthernet0/1 are the same interface.
+      - **The prompt follows you.** After interface it shows (config-if)#; exit goes back one level, end back to privileged EXEC. A sub-mode command typed in the wrong mode is wrong, as on the router.
+      - **Checking is free.** show and do show commands, exit, end and saving the configuration are not marked. Anything else that is not part of the task makes the answer wrong.
+      - **Steps go in the order the task gives them.** Where order does not matter (the commands inside one interface), any order is right.
+
+      After you check, each step is marked, and what was expected is shown beside it.
+    items:
+      - id: cn-h-01
+        type: cli
+        domain: "1"
+        q: "On R1, set up GigabitEthernet0/1 for the user LAN: the address 192.168.10.1/24 and the description LAN-USERS, and make sure the interface is up."
+        prompt: "R1(config)#"
+        steps:
+          - ["interface GigabitEthernet0/1"]
+          - ["description LAN-USERS"]
+          - ["ip address 192.168.10.1 255.255.255.0"]
+          - ["no shutdown"]
+        any_order: [[1, 2, 3]]
+        why: "interface GigabitEthernet0/1 (int g0/1) enters interface configuration mode. IOS takes the mask in dotted decimal, so /24 is 255.255.255.0. A router's interfaces start administratively down, so no shutdown is needed; the three interface commands may come in any order."
+
+      - id: cn-h-02
+        type: cli
+        domain: "2"
+        q: "SW1 supports 802.1Q only. Create VLAN 20 named SALES. Then make Fa0/5 an access port in VLAN 20. Then make G0/1 a trunk that carries only VLANs 10 and 20."
+        prompt: "SW1(config)#"
+        steps:
+          - ["vlan 20"]
+          - ["name SALES"]
+          - ["interface FastEthernet0/5"]
+          - ["switchport mode access"]
+          - ["switchport access vlan 20"]
+          - ["interface GigabitEthernet0/1"]
+          - ["switchport mode trunk"]
+          - ["switchport trunk allowed vlan 10,20"]
+        any_order: [[3, 4], [6, 7]]
+        why: "vlan 20 creates the VLAN and enters VLAN configuration mode, where name SALES labels it. On Fa0/5, switchport mode access stops the port from negotiating a trunk and switchport access vlan 20 places it in VLAN 20. On G0/1, switchport mode trunk makes a permanent trunk and switchport trunk allowed vlan 10,20 removes every other VLAN from it. A switch that also supports ISL would first need switchport trunk encapsulation dot1q."
+
+      - id: cn-h-03
+        type: cli
+        domain: "3"
+        q: "On R2, start OSPF process 1 with router ID 2.2.2.2. Advertise 10.0.12.0/30 and 192.168.20.0/24 in area 0, each with one network statement that matches the whole subnet. G0/1 faces the users' LAN: stop OSPF from sending hellos out of it."
+        prompt: "R2(config)#"
+        steps:
+          - ["router ospf 1"]
+          - ["router-id 2.2.2.2"]
+          - ["network 10.0.12.0 0.0.0.3 area 0", "network 10.0.12.0 0.0.0.3 area 0.0.0.0"]
+          - ["network 192.168.20.0 0.0.0.255 area 0", "network 192.168.20.0 0.0.0.255 area 0.0.0.0"]
+          - ["passive-interface GigabitEthernet0/1"]
+        any_order: [[1, 2, 3, 4]]
+        why: "router ospf 1 starts process 1 (the number matters only on R2 itself). router-id sets the ID instead of letting OSPF take an interface address. A network statement takes a wildcard mask, the inverse of the subnet mask: 0.0.0.3 for a /30 and 0.0.0.255 for a /24. passive-interface keeps the LAN subnet advertised but sends no hellos there, so no device on the LAN can form an adjacency."
+
+      - id: cn-h-04
+        type: cli
+        domain: "4"
+        q: "R1's G0/1 faces the LAN 192.168.1.0/24 and G0/0 faces the internet. First create standard ACL 1 matching the LAN and the PAT rule that shares G0/0's address. Then mark G0/1 as the NAT inside interface and G0/0 as the outside one."
+        prompt: "R1(config)#"
+        steps:
+          - ["access-list 1 permit 192.168.1.0 0.0.0.255"]
+          - ["ip nat inside source list 1 interface GigabitEthernet0/0 overload"]
+          - ["interface GigabitEthernet0/1"]
+          - ["ip nat inside"]
+          - ["interface GigabitEthernet0/0"]
+          - ["ip nat outside"]
+        any_order: [[0, 1]]
+        why: "The ACL picks the inside addresses to translate, with a wildcard mask (0.0.0.255 for a /24). ip nat inside source list 1 interface G0/0 overload translates them all to G0/0's one public address and tells the sessions apart by port number: overload is what makes it PAT. Nothing is translated until one interface is marked inside and another outside."
+
+      - id: cn-h-05
+        type: table
+        domain: "3"
+        q: "R1 learns routes from several sources. Give the default administrative distance IOS uses for each."
+        cols: [Route source, Administrative distance]
+        rows:
+          - ["Directly connected", {ans: "0", from: ["0", "1", "5", "20", "90", "110", "120", "170"]}]
+          - ["Static route", {ans: "1", from: ["0", "1", "5", "20", "90", "110", "120", "170"]}]
+          - ["External BGP", {ans: "20", from: ["0", "1", "5", "20", "90", "110", "120", "170"]}]
+          - ["Internal EIGRP", {ans: "90", from: ["0", "1", "5", "20", "90", "110", "120", "170"]}]
+          - ["OSPF", {ans: "110", from: ["0", "1", "5", "20", "90", "110", "120", "170"]}]
+          - ["RIP", {ans: "120", from: ["0", "1", "5", "20", "90", "110", "120", "170"]}]
+        why: "Lower is more trusted: connected 0, static 1, external BGP 20, internal EIGRP 90, OSPF 110, RIP 120 (an EIGRP summary is 5, external EIGRP 170, internal BGP 200). When two sources offer the same prefix, the lower distance goes into the routing table. A floating static route is a static route given a distance above the protocol's, so it is used only while the learned route is gone."
+
+      - id: cn-h-06
+        type: table
+        domain: "3"
+        q: "R1's routing table is in the exhibit (local routes left out). For each destination, choose where R1 sends the packet."
+        exhibit:
+          - "R1# show ip route"
+          - "Gateway of last resort is 203.0.113.1 to network 0.0.0.0"
+          - ""
+          - "S*    0.0.0.0/0 [1/0] via 203.0.113.1"
+          - "O     10.0.0.0/8 [110/3] via 10.255.0.2, 00:12:44, GigabitEthernet0/0"
+          - "S     10.20.0.0/16 [1/0] via 10.255.0.6"
+          - "C     10.20.30.0/24 is directly connected, GigabitEthernet0/2"
+          - "C     10.255.0.0/30 is directly connected, GigabitEthernet0/0"
+          - "C     10.255.0.4/30 is directly connected, GigabitEthernet0/1"
+          - "O     172.16.0.0/16 [110/2] via 10.255.0.2, 00:12:44, GigabitEthernet0/0"
+          - "C     203.0.113.0/30 is directly connected, GigabitEthernet0/3"
+        cols: [Destination, Next hop]
+        rows:
+          - ["10.20.30.77", {ans: "Directly connected (G0/2)", from: ["10.255.0.2", "10.255.0.6", "203.0.113.1", "Directly connected (G0/2)"]}]
+          - ["10.20.99.1", {ans: "10.255.0.6", from: ["10.255.0.2", "10.255.0.6", "203.0.113.1", "Directly connected (G0/2)"]}]
+          - ["10.5.5.5", {ans: "10.255.0.2", from: ["10.255.0.2", "10.255.0.6", "203.0.113.1", "Directly connected (G0/2)"]}]
+          - ["172.16.4.4", {ans: "10.255.0.2", from: ["10.255.0.2", "10.255.0.6", "203.0.113.1", "Directly connected (G0/2)"]}]
+          - ["172.31.0.9", {ans: "203.0.113.1", from: ["10.255.0.2", "10.255.0.6", "203.0.113.1", "Directly connected (G0/2)"]}]
+        why: "A router forwards on the most specific route that matches, whatever its source. 10.20.30.77 matches the /8, the /16 and the connected /24: the /24 wins, so it goes straight out G0/2. 10.20.99.1 matches the /8 and the static /16: the /16 wins, via 10.255.0.6. 10.5.5.5 matches only the OSPF /8 and 172.16.4.4 only 172.16.0.0/16, both via 10.255.0.2. 172.31.0.9 is a private address no route covers, so it takes the default route to 203.0.113.1. Administrative distance only decides between routes to the same prefix."

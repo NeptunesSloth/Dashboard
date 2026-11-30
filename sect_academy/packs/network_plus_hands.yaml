@@ -1,0 +1,69 @@
+# CompTIA Network+ N10-009 - hands-on questions (the exam's performance-based questions).
+# Original content written against the public exam objectives. No real exam items.
+# Types: table, match, cli (docs/ACADEMY_CONTENT.md, "Hands-on questions"). 1.7 IPv4 addressing, 1.4 ports,
+# 5.5 the command-line tools of troubleshooting. Names are from example.com (reserved for documentation).
+part_of: network-plus
+units:
+  - id: np-h
+    title: "Hands-on practice"
+    domain: "5"
+    goal: "I can plan the subnets of a /24, match well-known ports to their protocols, and run the first checks of a connectivity problem at the Linux and Windows command line."
+    notes: |
+      The exam opens with a few **performance-based questions**: a subnet plan to fill in, ports to drag onto protocols, a command line to type at. Here they are **hands-on** questions, one card each.
+
+      - **Every part must be right.** One wrong cell, pair or command makes the answer wrong.
+      - **Subnetting**: the smallest subnet that fits *n* hosts is the first block size with 2^h − 2 ≥ *n*. Hand out the largest blocks first and each one starts on a multiple of its own size, leaving no gaps.
+      - **At a command line**, type one command a line, the way you would at the real prompt. Linux reads capitals as different letters (ls -R is not ls -r); Windows does not. Looking around with ls, pwd, dir or cls is fine: those lines are not marked.
+
+      After you check, every part is marked right or wrong, with what was expected.
+    items:
+      - id: np-h-01
+        type: table
+        domain: "1"
+        q: "Plan 192.168.40.0/24 for four segments. Give each the smallest subnet that fits its hosts (every subnet loses its network and broadcast addresses), and hand out the blocks from the bottom of the range, largest first."
+        cols: [Segment, Hosts, Network, Prefix, Broadcast]
+        rows:
+          - ["Sales", "100", "192.168.40.0", {ans: "/25", from: ["/24", "/25", "/26", "/27"]}, {ans: "192.168.40.127", from: ["192.168.40.63", "192.168.40.127", "192.168.40.128", "192.168.40.255"]}]
+          - ["Engineering", "50", {ans: "192.168.40.128", from: ["192.168.40.64", "192.168.40.100", "192.168.40.128", "192.168.40.192"]}, {ans: "/26", from: ["/25", "/26", "/27", "/28"]}, "192.168.40.191"]
+          - ["Office", "20", "192.168.40.192", {ans: "/27", from: ["/26", "/27", "/28", "/29"]}, {ans: "192.168.40.223", from: ["192.168.40.207", "192.168.40.223", "192.168.40.239", "192.168.40.255"]}]
+          - ["WAN link", "2", {ans: "192.168.40.224", from: ["192.168.40.224", "192.168.40.226", "192.168.40.228", "192.168.40.232"]}, {ans: "/30", from: ["/28", "/29", "/30", "/32"]}, "192.168.40.227"]
+        why: "Sales needs 100 hosts: a /26 holds only 62, so it takes a /25 (126 hosts), 192.168.40.0 to .127. Engineering's 50 fit a /26 (62) starting at .128 and ending at .191. The office's 20 fit a /27 (30), .192 to .223. The link needs 2 addresses: a /30 (2 hosts) at .224, broadcast .227."
+
+      - id: np-h-02
+        type: match
+        domain: "1"
+        q: "Match each well-known port to the protocol that uses it by default."
+        pairs:
+          - ["TCP 22", "SSH"]
+          - ["UDP 123", "NTP"]
+          - ["UDP 161", "SNMP"]
+          - ["TCP 389", "LDAP"]
+          - ["TCP 445", "SMB"]
+          - ["TCP 3389", "RDP"]
+        decoys: ["Syslog", "Telnet"]
+        why: "SSH 22, NTP 123, SNMP 161 (traps are sent to 162), LDAP 389 (LDAPS 636), SMB 445 and RDP 3389. Syslog listens on UDP 514 and Telnet on TCP 23, so neither belongs to a port here."
+
+      - id: np-h-03
+        type: cli
+        domain: "5"
+        shell: linux
+        q: "A Linux server cannot reach the internet. Run three checks, in any order: list its interfaces and their addresses with the ip command, send exactly four pings to its default gateway 10.20.0.1, and look up the A record of www.example.com with dig."
+        prompt: "admin@web01:~$"
+        steps:
+          - ["ip address show", "ip addr show", "ip a show", "ip address", "ip addr", "ip a", "ip address list", "ip addr list", "ip a list"]
+          - ["ping -c 4 10.20.0.1", "ping -c4 10.20.0.1", "ping 10.20.0.1 -c 4", "ping 10.20.0.1 -c4"]
+          - ["dig www.example.com", "dig www.example.com A", "dig A www.example.com", "dig -t A www.example.com", "dig www.example.com -t A", "dig www.example.com a", "dig -t a www.example.com"]
+        any_order: [[0, 1, 2]]
+        why: "ip address show (ip a for short) lists every interface with its addresses; ifconfig is the older tool it replaced. ping -c 4 stops after four echo requests: without -c, Linux ping runs until you stop it, unlike Windows ping, which sends four. dig asks the DNS server for a record, an A record unless you name another type."
+
+      - id: np-h-04
+        type: cli
+        domain: "5"
+        shell: windows
+        q: "A Windows PC reaches servers by IP address but not by name. At the command prompt, in this order: show the full IP configuration (with the DNS servers), clear the DNS resolver cache, then query DNS for www.example.com."
+        prompt: 'C:\Users\tech>'
+        steps:
+          - ["ipconfig /all"]
+          - ["ipconfig /flushdns"]
+          - ["nslookup www.example.com"]
+        why: "ipconfig /all adds the DNS servers, the MAC address and the DHCP lease to what plain ipconfig shows. ipconfig /flushdns empties the resolver cache, so a stale or poisoned entry is not used again. nslookup sends the query to the configured DNS server and shows which server answered and what it said."
