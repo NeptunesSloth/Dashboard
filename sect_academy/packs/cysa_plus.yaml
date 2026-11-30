@@ -359,7 +359,7 @@ units:
          why: "The task is a fixed workflow across several tools, which is what a SOAR playbook orchestrates. UEBA finds unusual behaviour; it does not drive the mail gateway and ticketing system."}
       - {id: cy-1d-q05, type: mcq, best: true,
          q: "A SIEM rule for 'large internal SMB transfer' fires about 900 times a night. Every alert reviewed so far is the backup server copying data to the backup store on schedule. Analysts have begun ignoring the rule. What is the BEST action?",
-         choices: ["Exclude the backup server's scheduled transfers to the backup store", "Disable the rule until a better detection is written", "Raise the transfer-size threshold until it stops firing", "Assign one analyst to close the alerts each morning"],
+         choices: ["Tune the rule with a narrow exception for that scheduled job", "Disable the rule until a better detection is written", "Raise the transfer-size threshold until it stops firing", "Assign one analyst to close the alerts each morning"],
          answer: 0,
          why: "A narrow exclusion removes the known-good noise while the rule still watches every other host.",
          whys: ["Best: removes the false positives and keeps detection everywhere else.", "Ends the noise but also ends detection of real staging or exfiltration over SMB.", "Hides smaller malicious transfers along with the backups; the threshold is not the problem.", "Spends analyst time for no security gain and leaves alert fatigue in place."]}

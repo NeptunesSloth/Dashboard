@@ -212,7 +212,7 @@ units:
          answer: 2,
          why: "Code that lies dormant inside a trusted process until a trigger condition, here the author's account disappearing, is a logic bomb. A trojan is a program the victim is tricked into running; this script was trusted, scheduled and harmless until the condition was met."}
       - {id: sp-2c-q19, type: mcq,
-         q: "A web application fetches a picture from any URL a user supplies. An attacker submits http://169.254.169.254/latest/meta-data/ and the page returns temporary cloud credentials belonging to the server. Which attack is this?",
+         q: "A web application fetches a picture from any URL a user supplies. An attacker submits http://169.254.169.254/latest/meta-data/iam/security-credentials/web-role and the page returns temporary cloud credentials belonging to the server. Which attack is this?",
          choices: ["Server-side request forgery", "Cross-site request forgery", "Directory traversal", "Cross-site scripting"],
          answer: 0,
          why: "The server itself was made to send a request the attacker chose, to an internal metadata address the attacker could not reach, which is server-side request forgery. Cross-site request forgery abuses a user's browser and its cookies, not the server's own position on the network."}
@@ -233,7 +233,7 @@ units:
          why: "The employee already holds legitimate access (internal) and spends nothing, while the gang works from outside (external) and pays for a botnet and a kit, so location and resources are what differ. The gang is not an insider, and it is the better-funded party."}
       - {id: sp-2c-q23, type: mcq,
          q: "Staff use 125 kHz proximity badges that transmit a fixed number. After a stranger is seen standing close to employees in the lift, the door log shows a manager's badge opening the server room while she was on leave. Which control BEST prevents this kind of entry?",
-         choices: ["Smart-card badges that answer a cryptographic challenge from the reader", "Longer badge numbers on the existing proximity cards", "A sign at each reader warning that badges are personal", "A review of the badge-reader log every morning"],
+         choices: ["Smart-card badges that use challenge-response", "Longer badge numbers on the existing proximity cards", "A sign at each reader warning that badges are personal", "A review of the badge-reader log every morning"],
          answer: 0,
          why: "A fixed-number proximity card can be read at a distance and copied onto a blank; a card that proves itself with a key it never reveals cannot be cloned that way. Longer numbers are still sent in the clear, a sign only deters, and a log review finds the entry after it has happened."}
 

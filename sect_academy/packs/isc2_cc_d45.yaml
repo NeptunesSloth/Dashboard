@@ -688,7 +688,7 @@ units:
       - id: cc-5b-q15
         type: mcq
         q: "Responders find that a compromised server held files labelled Restricted (customer financial records) as well as Public marketing material. Why does the incident response plan tell them to check the labels?"
-        choices: ["The labels decide which antivirus product should be used to remove the malware", "The data handling policy sets how each class of data is treated, including escalation and notification", "The labels show which administrator caused the incident and should be disciplined", "Labels matter only when backups are restored, not while an incident is being handled"]
+        choices: ["The labels decide which antivirus product should be used to remove the malware", "The data handling policy sets each class's handling, escalation and notification", "The labels show which administrator caused the incident and should be disciplined", "Labels matter only when backups are restored, not while an incident is being handled"]
         answer: 1
         why: "The IR plan relies on the data handling policy: exposed Restricted customer data calls for stricter handling, escalation and possibly legal notification, while Public material does not. Labels say how data must be treated; they say nothing about who caused the incident."
 
@@ -859,7 +859,7 @@ units:
       - id: cc-5c-q24
         type: mcq
         q: "An investigation stalls because the suspect administrator was able to edit the logs on the servers they managed. Which control BEST prevents this in future?"
-        choices: ["Larger local log files, kept on each server for a full year", "More verbose local logging of every administrator command", "Full-disk encryption on each of the servers they manage", "Real-time forwarding of logs to a separate server those administrators cannot alter"]
+        choices: ["Larger local log files, kept on each server for a full year", "More verbose local logging of every administrator command", "Full-disk encryption on each of the servers they manage", "Real-time forwarding to a log server those administrators cannot alter"]
         answer: 3
         why: "Copying logs immediately to a system outside the administrator's control protects their integrity. More or larger local logs are still under the same administrator's control and can be edited in the same way."
       - id: cc-5c-q25

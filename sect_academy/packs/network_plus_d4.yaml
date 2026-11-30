@@ -322,7 +322,7 @@ units:
         why: "Time-based codes are calculated from the current time, so a gateway with the wrong clock computes different codes from the users' apps. The seeds are fine: nothing about them changed, and reissuing them would not correct the clock."
       - id: np-4d-q06
         type: mcq
-        q: "Users browsing to https://portal.example.com get a name-mismatch warning. The certificate shows Subject CN=web01.corp.example.com, SAN=web01.corp.example.com, 200 days of validity left, issued by a public CA the browsers trust. What is the BEST fix?"
+        q: "Users browsing to https://portal.example.com get a name-mismatch warning. The certificate shows Subject CN=web01.corp.example.com, SAN=web01.corp.example.com, 40 days of validity left, issued by a public CA the browsers trust. What is the BEST fix?"
         choices:
           - "Install the CA's root certificate on every client"
           - "Renew the certificate with the same details"

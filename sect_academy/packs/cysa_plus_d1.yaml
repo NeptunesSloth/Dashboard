@@ -404,7 +404,7 @@ units:
          q: "An analyst has two versions of a PowerShell script, one from a clean build and one from a compromised server, each 900 lines long. Which AI use case fits this task, with the result checked by the analyst?",
          choices: ["Comparing artifacts", "Event correlation", "Automation and orchestration", "Document creation"],
          answer: 0,
-         why: "Explaining what changed between two versions of a file is comparing artefacts, a task AI does quickly and an analyst can then verify line by line. The other uses are real, but none answers 'what is different here?'."}
+         why: "Explaining what changed between two versions of a file is comparing artifacts, a task AI does quickly and an analyst can then verify line by line. The other uses are real, but none answers 'what is different here?'."}
       - {id: cy-1y-q17, type: mcq,
          q: "A SOC plans to send alert data, including EU customers' names and addresses, to an AI service hosted in another country. Which governance step must come first?",
          choices: ["Benchmark the model's speed and accuracy on a sample of last month's alerts", "Train analysts to write better prompts", "Turn on the service's dark-mode interface", "Have legal and privacy staff confirm the transfer is lawful"],
