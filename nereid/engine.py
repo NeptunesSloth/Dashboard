@@ -114,9 +114,17 @@ def track_for(course: str) -> dict | None:
     return t if role == "stage" else None
 
 
+def _aside(st: dict) -> dict:
+    """The cards the learner has set aside (item id -> {ts, note}; aside.py keeps the record). A card in here is
+    out until it is brought back: never issued, never asked, never counted but as "set aside". Its own data
+    (the card, its mistakes) is left as it is, so nothing here ever deletes or moves it."""
+    a = st.get("aside")
+    return a if isinstance(a, dict) else {}
+
+
 def _unseen(st: dict, pack: dict) -> int:
-    cards = st["cards"]
-    return sum(1 for u in pack["units"] for it in u["items"] if not (cards.get(it["id"]) or {}).get("reps"))
+    cards, aside = st["cards"], _aside(st)
+    return sum(1 for u in pack["units"] for it in u["items"] if it["id"] not in aside and not (cards.get(it["id"]) or {}).get("reps"))
 
 
 def _quota(st: dict, now: float, *keys: str) -> int:
@@ -150,9 +158,11 @@ def _fit(st: dict, pack: dict, halves: int, limit: int | None = None, one_unit: 
     ``ok``: a test an item must pass to be offered yet (the listening add-on's known-word gate)."""
     out: list[dict] = []
     chars = 0
-    cards = st["cards"]
+    cards, aside = st["cards"], _aside(st)
     for u in pack["units"]:
-        unseen = [it for it in u["items"] if not (cards.get(it["id"]) or {}).get("reps") and (ok is None or ok(it))]
+        # (a card set aside is never introduced, and does not keep its unit open)
+        unseen = [it for it in u["items"]
+                  if it["id"] not in aside and not (cards.get(it["id"]) or {}).get("reps") and (ok is None or ok(it))]
         for it in unseen:
             c = _cost(it, u)
             if c > halves or (limit is not None and len(out) >= limit):
@@ -256,20 +266,21 @@ def talk_hold(st: dict, pack: dict, track: dict | None, role: str) -> dict | Non
     introduced in the units that are open now (the day's new items never reach into a held unit)."""
     if role != "addon" or pack.get("addon") not in HELD_ADDONS:
         return None
-    cards = st["cards"]
+    cards, aside = st["cards"], _aside(st)
     seen = lambda it: bool((cards.get(it["id"]) or {}).get("reps"))      # noqa: E731
+    todo = lambda it: not seen(it) and it["id"] not in aside             # noqa: E731  (a card set aside is never introduced)
     after_all = talk_after(pack, track)
     takes_course = any(sid in set(st["settings"].get("courses", [])) for sid in track["stages"])
     first, can = None, 0
     for unit in pack["units"]:
-        unseen = sum(1 for it in unit["items"] if not seen(it))
+        unseen = sum(1 for it in unit["items"] if todo(it))
         if not unseen:
             continue
         after = after_all.get(unit["id"])
         held = False
-        if after and takes_course and unseen == len(unit["items"]) and unit["id"] not in st.get("talk_open", []):
+        if after and takes_course and not any(seen(it) for it in unit["items"]) and unit["id"] not in st.get("talk_open", []):
             cu = next(u for u in packs.get(after["course"])["units"] if u["id"] == after["unit"])
-            held = not all(seen(it) for it in cu["items"])
+            held = any(todo(it) for it in cu["items"])
         if first is None:
             first = {"held": held, "unit": unit["id"], "title": unit["title"], "after": after}
         if held:
@@ -376,16 +387,19 @@ def _listen_left(st: dict, pack: dict, now: float) -> int:
 
 
 def course_stats(st: dict, pack: dict, now: float, voices: set[str] | None = None) -> dict:
-    cards = st["cards"]
+    cards, aside = st["cards"], _aside(st)
     eod = end_of_day(st, now)
-    total = seen = mastered = due = 0
+    total = seen = mastered = due = set_aside = 0
     strength_sum = 0.0
     units = []
     unlocked = True
     current = None
     for u in pack["units"]:
-        u_seen = u_mast = 0
+        u_seen = u_mast = u_aside = 0
         for it in u["items"]:
+            if it["id"] in aside:      # set aside by the learner: counted on its own, and in nothing else (not the total either)
+                u_aside += 1
+                continue
             total += 1
             c = cards.get(it["id"])
             if c and c.get("reps"):
@@ -397,9 +411,10 @@ def course_stats(st: dict, pack: dict, now: float, voices: set[str] | None = Non
                     u_mast += 1
                 if c["due"] <= eod:
                     due += 1
-        n = len(u["items"])
+        n = len(u["items"]) - u_aside      # the cards of the unit that are left: once all of them are met the unit is done
+        set_aside += u_aside
         units.append({"id": u["id"], "title": u["title"], "goal": u.get("goal", ""), "items": n,
-                      "seen": u_seen, "mastered": u_mast, "unlocked": unlocked,
+                      "seen": u_seen, "mastered": u_mast, "unlocked": unlocked, "aside": u_aside,
                       "done": u_seen >= n, "domain": u.get("domain", "")})
         if unlocked and u_seen < n and current is None:
             current = u["id"]
@@ -442,6 +457,7 @@ def course_stats(st: dict, pack: dict, now: float, voices: set[str] | None = Non
         "exam": ({k: pack["exam"][k] for k in ("name", "code", "questions", "minutes", "pass_pct")}
                  if pack["kind"] == "cert" else None),
         "total": total, "seen": seen, "mastered": mastered, "due": due, "new_left": new_left,
+        "aside": set_aside,            # cards set aside: in none of the counts above
         "new_chars": new_chars, "hold": hold, "listen": listen, "silent": silent,
         "strength": round(100 * strength_sum / seen) if seen else 0,
         "units": units, "current_unit": current,
@@ -454,7 +470,7 @@ def course_stats(st: dict, pack: dict, now: float, voices: set[str] | None = Non
 def _listen_view(st: dict, pack: dict, hold: dict | None, gate) -> dict:
     """What the Library says about the listening add-on's gate: how many conversations of the open units
     can be heard now, and the next one that cannot yet (with the share of its words the learner knows)."""
-    cards = st["cards"]
+    cards, aside = st["cards"], _aside(st)
     opened = set(st.get("talk_open", []))
     ready, wait, held_ready = 0, None, False
     held_from = hold["unit"] if hold and hold["held"] else None
@@ -462,7 +478,7 @@ def _listen_view(st: dict, pack: dict, hold: dict | None, gate) -> dict:
     for u in pack["units"]:
         held = held or u["id"] == held_from
         for it in u["items"]:
-            if (cards.get(it["id"]) or {}).get("reps"):
+            if (cards.get(it["id"]) or {}).get("reps") or it["id"] in aside:
                 continue
             ok = gate(it)
             if held:
@@ -504,7 +520,7 @@ def track_views(st: dict, by_id: dict[str, dict]) -> list[dict]:
             "enrolled": any(c["enrolled"] for c in stages),
             "current": cur["id"] if cur else None, "level": cur["level"] if cur else stages[-1]["level"],
             "span": f"{stages[0]['level']} → {stages[-1]['level']}" if len(stages) > 1 else stages[0]["level"],
-            "total": sum(c["total"] for c in stages), "seen": seen,
+            "total": sum(c["total"] for c in stages), "seen": seen, "aside": sum(c["aside"] for c in stages),
             "mastered": sum(c["mastered"] for c in stages), "due": sum(c["due"] for c in stages),
             "new_left": sum(c["new_left"] for c in stages), "new_chars": sum(c["new_chars"] for c in stages),
             "strength": round(weight / seen) if seen else 0,
@@ -513,7 +529,7 @@ def track_views(st: dict, by_id: dict[str, dict]) -> list[dict]:
                         "mastered": c["mastered"], "due": c["due"], "units": len(c["units"]), "current": c["current_stage"],
                         "pct": round(100 * c["seen"] / c["total"]) if c["total"] else 0} for c in stages],
             "addons": [{"id": c["id"], "addon": c["addon"], "title": c["title"], "enrolled": c["enrolled"],
-                        "total": c["total"], "seen": c["seen"], "due": c["due"], "new_left": c["new_left"],
+                        "total": c["total"], "seen": c["seen"], "due": c["due"], "new_left": c["new_left"], "aside": c["aside"],
                         "units": len(c["units"]), "soon": len(c["soon"]), "hold": c["hold"], "listen": c["listen"],
                         "silent": c["silent"]} for c in addons],
             "placement": dict(pl) if pl else None,
@@ -530,8 +546,11 @@ def unit_detail(course: str, unit_id: str, now: float | None = None) -> dict:
     with state.LOCK:
         st = state.get()
         items = []
+        aside = _aside(st)
         for it in unit["items"]:
             v = _card_view(st["cards"].get(it["id"]), now)
+            if it["id"] in aside:
+                v["aside"] = True                    # set aside: still listed, with its state as it was left
             if it["type"] == "listening":            # a conversation's words stay unread until it has been heard
                 items.append({**listening.public(it, v["state"] != "new"), **v})
                 continue
@@ -839,6 +858,7 @@ def _distractors(it: dict, pack: dict, field: str, rng: random.Random, n: int = 
     its own unit, its own class first. Never another accepted answer of the item, nor another item
     with the same meaning."""
     met = _met() if met is None else met
+    aside = _aside(state.get())                      # a card set aside is not shown as a wrong option either
     glyph = it["type"] == "glyph"
     accepted = {_norm(a) for a in _accepted(it)} if it["type"] in ("vocab", "phrase", "glyph", "cloze", "pin") else set()
     truth = {_norm(it[field])} | (accepted if field in ("l2", "answer", "rom") else set())
@@ -850,7 +870,7 @@ def _distractors(it: dict, pack: dict, field: str, rng: random.Random, n: int = 
     for p in family:
         for u in p["units"]:
             for o in u["items"]:
-                if o["id"] == it["id"] or field not in o:
+                if o["id"] == it["id"] or field not in o or o["id"] in aside:
                     continue
                 if (o["type"] == "glyph") != glyph:
                     continue                               # characters are only ever confused with characters
@@ -894,7 +914,7 @@ def _distractors(it: dict, pack: dict, field: str, rng: random.Random, n: int = 
         # characters of the units before this one, which the course order has put first, then any)
         pools = [[r for r in allowed if not r[1]], [r for r in allowed if r[1]], earlier, others]
     if pack.get("personal") and field in ("l1", "l2") and len({v for v, _ in known + same_unit + others}) < 2 * n:
-        vocab, other_pos = _course_vocab(pack, it, field)       # a small deck borrows wrong options from the courses
+        vocab, other_pos = _course_vocab(pack, it, field, aside)      # a small deck borrows wrong options from the courses
         pools.append([(v, v in other_pos) for v in vocab])
     for pool in pools:
         unlike = {}
@@ -912,10 +932,11 @@ def _distractors(it: dict, pack: dict, field: str, rng: random.Random, n: int = 
     return out
 
 
-def _course_vocab(pack: dict, it: dict, field: str) -> tuple[list[str], set[str]]:
+def _course_vocab(pack: dict, it: dict, field: str, skip=()) -> tuple[list[str], set[str]]:
     """Wrong options for a small personal deck: vocab from the courses in its language, and the set of
     those of another part of speech, where the English shows it ("to eat" is a verb, "house" is not).
-    The opt-in swearing add-ons are never borrowed from: a learner who has not chosen them never sees them."""
+    The opt-in swearing add-ons are never borrowed from: a learner who has not chosen them never sees them.
+    ``skip``: the cards set aside, which are no one's wrong option."""
     is_verb = lambda o: str(o.get("l1", "")).lower().startswith("to ")      # noqa: E731
     want, lang = is_verb(it), str(pack.get("lang", "")).split("-")[0]
     pool, other = [], set()
@@ -927,7 +948,7 @@ def _course_vocab(pack: dict, it: dict, field: str) -> tuple[list[str], set[str]
             continue
         for u in p["units"]:
             for o in u["items"]:
-                if o["type"] == "vocab" and o.get(field) and o.get("l1"):
+                if o["type"] == "vocab" and o.get(field) and o.get("l1") and o["id"] not in skip:
                     pool.append(o[field])
                     if is_verb(o) != want:
                         other.add(o[field])
@@ -1318,9 +1339,12 @@ def _pic_view(it: dict) -> dict:
 
 
 def _pic_siblings(it: dict, pack: dict) -> list[dict]:
-    """Every pin of the same picture item, in picture order."""
+    """Every pin of the same picture item, in picture order (but for the pins set aside: neither their words
+    nor their places are shown with another pin)."""
     unit = next((u for u in pack["units"] if u["id"] == it["unit"]), None)
-    return [o for o in (unit or {}).get("items", []) if o["type"] == "pin" and o.get("group") == it["group"]]
+    aside = _aside(state.get())
+    return [o for o in (unit or {}).get("items", [])
+            if o["type"] == "pin" and o.get("group") == it["group"] and (o["id"] == it["id"] or o["id"] not in aside)]
 
 
 def _pic_chips(targets: list[dict], sibs: list[dict], rng: random.Random) -> list[dict]:
@@ -1445,13 +1469,14 @@ def answer_picture(placements, *, session: str | None = None, retry: bool = Fals
 # ---------------------------------------------------------------------------
 def _due_cards(st: dict, course_ids: list[str], now: float) -> list[tuple[dict, dict]]:
     eod = end_of_day(st, now)
+    aside = _aside(st)
     out = []
     for cid in course_ids:
         pack = packs.get(cid)
         for u in pack["units"]:
             for it in u["items"]:
                 c = st["cards"].get(it["id"])
-                if c and c.get("reps") and c["due"] <= eod:
+                if c and c.get("reps") and c["due"] <= eod and it["id"] not in aside:      # (set aside: not due, whatever its date)
                     out.append((it, c))
     out.sort(key=lambda p: p[1]["due"])
     return out
@@ -1504,9 +1529,10 @@ def mistakes(course: str | None = None, limit: int = 40) -> dict:
     with state.LOCK:
         st = state.get()
         rows = []
+        aside = _aside(st)
         for iid, m in st.get("mistakes", {}).items():
             it = index.get(iid)
-            if not it or (course and it["pack"] != course):
+            if not it or (course and it["pack"] != course) or iid in aside:      # (set aside: not owed until it is brought back)
                 continue
             pack = packs.get(it["pack"])
             rows.append({"item": iid, "course": pack["title"], "n": m["n"], "ts": m["ts"], "given": m["given"],
@@ -1538,11 +1564,12 @@ def build_special(kind: str, course: str | None = None, now: float | None = None
         seed = int(now // 60)
         rng = random.Random(seed)
         picked: list[tuple[dict, str]] = []
+        aside = _aside(st)
         if kind == "mistakes":
             ms = st.get("mistakes", {})
             for iid in sorted(ms, key=lambda k: (-ms[k]["n"], -ms[k]["ts"])):
                 it = index.get(iid)
-                if it and it["pack"] in ids:
+                if it and it["pack"] in ids and iid not in aside:
                     pack = packs.get(it["pack"])
                     card = st["cards"].get(iid)
                     hard = _typed_mode(it, rng) if pack["kind"] == "language" and it["type"] != "dialogue" else _mode_for(it, card, pack)
@@ -1551,6 +1578,7 @@ def build_special(kind: str, course: str | None = None, now: float | None = None
                     break
         elif kind == "listen":
             pool = [(c, index[iid]) for iid, c in st["cards"].items() if iid in index and c.get("reps") and index[iid]["pack"] in ids
+                    and iid not in aside
                     and index[iid]["type"] in ("vocab", "phrase") and packs.get(index[iid]["pack"])["kind"] == "language"]
             # hardest for the ear first: longer phrases you know least well
             pool.sort(key=lambda t: (fsrs.retrievability(max(0.0, (now - t[0]["last"]) / fsrs.DAY), t[0]["s"]), -len(t[1]["l2"])))
@@ -1743,10 +1771,11 @@ def build_practice(course: str | None = None, now: float | None = None) -> dict:
         st = state.get()
         ids = _course_ids(st, course)
         index = packs.item_index()
+        aside = _aside(st)
         known = []
         for iid, c in st["cards"].items():
             it = index.get(iid)
-            if it and c.get("reps") and it["pack"] in ids and it["type"] != "listening":
+            if it and c.get("reps") and it["pack"] in ids and it["type"] != "listening" and iid not in aside:
                 known.append((fsrs.retrievability(max(0.0, (now - c["last"]) / fsrs.DAY), c["s"]), it, c))
         known.sort(key=lambda t: t[0])
         seed = int(now // 60)
@@ -1780,17 +1809,19 @@ def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: boo
         return {"ok": False, "error": res["error"]}
     with state.LOCK:
         st = state.get()
+        out_of_it = item_id in _aside(st)       # set aside: the answer is marked, and nothing is scheduled, logged or counted
         if session is not None:
             rec = st.get("sessions", {}).get(session)
             if not rec:
                 return {"ok": False, "error": "This session has expired. Start a new one."}
             practice = bool(rec["practice"])
-            if rec["done"] or rec["items"].get(item_id, 1):
-                retry = True                    # not issued, already answered, or session closed
+            if rec["done"] or out_of_it or rec["items"].get(item_id, 1):
+                retry = True                    # not issued, already answered, set aside, or session closed
             else:
                 rec["items"][item_id] = 1
                 rec["n"] += 1
                 rec["c"] += 1 if res["correct"] else 0
+        retry = retry or out_of_it
         card = st["cards"].get(item_id)
         was_new = not (card or {}).get("reps")
         out = {"ok": True, "correct": res["correct"], "flag": res["flag"], "expected": res["expected"],
@@ -1925,18 +1956,19 @@ FULL_HANDS = (3, 5)       # a full-length mock opens with this many hands-on que
 QUICK_HANDS = 1           # and a quick test with one
 
 
-def _test_pool(pack: dict) -> dict[str, list[dict]]:
+def _test_pool(pack: dict, skip=()) -> dict[str, list[dict]]:
+    """A mock's questions by exam domain. ``skip``: the cards set aside, which no test asks."""
     by_dom: dict[str, list[dict]] = {}
     for u in pack["units"]:
         for it in u["items"]:
-            if it["type"] in TEST_TYPES:
+            if it["type"] in TEST_TYPES and it["id"] not in skip:
                 by_dom.setdefault(u["domain"], []).append(it)
     return by_dom
 
 
-def _hands_pool(pack: dict) -> list[dict]:
-    """The course's hands-on questions (tests and mocks ask them; placement never does)."""
-    return [it for u in pack["units"] for it in u["items"] if it["type"] in HANDS_TYPES]
+def _hands_pool(pack: dict, skip=()) -> list[dict]:
+    """The course's hands-on questions (tests and mocks ask them; placement never does), but for those set aside."""
+    return [it for u in pack["units"] for it in u["items"] if it["type"] in HANDS_TYPES and it["id"] not in skip]
 
 
 def item_domain(it: dict, unit: dict) -> str:
@@ -1944,12 +1976,12 @@ def item_domain(it: dict, unit: dict) -> str:
     return str(it.get("domain") or unit.get("domain") or "")
 
 
-def _draw_cert(pack: dict, n_q: int, full: bool, rng: random.Random) -> list[tuple[dict, str]]:
+def _draw_cert(pack: dict, n_q: int, full: bool, rng: random.Random, skip=()) -> list[tuple[dict, str]]:
     """A mock's questions: its hands-on questions first (FULL_HANDS of them in a full-length mock, QUICK_HANDS in a quick
     test, when the course has them), then the rest, shuffled. The split across domains follows the exam weights
-    over the whole test: a hands-on question takes a place of its own domain's share."""
-    by_dom = _test_pool(pack)
-    pool = _hands_pool(pack)
+    over the whole test: a hands-on question takes a place of its own domain's share. ``skip``: the cards set aside."""
+    by_dom = _test_pool(pack, skip)
+    pool = _hands_pool(pack, skip)
     k = min(len(pool), rng.randint(*FULL_HANDS) if full else QUICK_HANDS, n_q)
     picked = rng.sample(pool, k) if k else []
     unit_of = {u["id"]: u for u in pack["units"]}
@@ -2013,8 +2045,9 @@ def test_info(course: str, now: float | None = None) -> dict:
         full = None
         ready_for_exam = None
         hands_n = 0                      # the hands-on questions a mock can open with
+        aside = _aside(st)               # (a card set aside is in no test: not asked, not counted as there to ask)
         if pack["kind"] == "cert":
-            pool = sum(len(v) for v in _test_pool(pack).values())
+            pool = sum(len(v) for v in _test_pool(pack, aside).values())
             ex = pack["exam"]
             n = min(ex["questions"], pool)
             ready, need = pool >= 10, ""
@@ -2023,9 +2056,10 @@ def test_info(course: str, now: float | None = None) -> dict:
             if ex.get("full") and pool >= ex["full"]["questions"]:
                 full = {"questions": ex["full"]["questions"], "minutes": ex["full"]["minutes"]}
             ready_for_exam = readiness(st, pack, now)
-            hands_n = len(_hands_pool(pack))
+            hands_n = len(_hands_pool(pack, aside))
         else:
-            seen = sum(1 for u in pack["units"] for it in u["items"] if (st["cards"].get(it["id"]) or {}).get("reps"))
+            seen = sum(1 for u in pack["units"] for it in u["items"]
+                       if (st["cards"].get(it["id"]) or {}).get("reps") and it["id"] not in aside)
             n = 20
             ready = seen >= 20
             need = "" if ready else f"Learn {20 - seen} more items to unlock the checkpoint test."
@@ -2060,10 +2094,12 @@ def start_test(course: str, full: bool = False, now: float | None = None) -> dic
     with state.LOCK:
         st = state.get()
         chosen: list[tuple[dict, str]] = []
+        aside = _aside(st)
         if pack["kind"] == "cert":
-            chosen = _draw_cert(pack, n_q, bool(full), rng)      # (already in order: the hands-on questions first)
+            chosen = _draw_cert(pack, n_q, bool(full), rng, aside)      # (already in order: the hands-on questions first)
         else:
-            seen = [it for u in pack["units"] for it in u["items"] if (st["cards"].get(it["id"]) or {}).get("reps")]
+            seen = [it for u in pack["units"] for it in u["items"]
+                    if (st["cards"].get(it["id"]) or {}).get("reps") and it["id"] not in aside]
             for it in rng.sample(seen, n_q):
                 chosen.append((it, _typed_mode(it, rng)))
             rng.shuffle(chosen)
@@ -2132,10 +2168,12 @@ def submit_test(test_id: str, answers: list, now: float | None = None) -> dict:
             # A wrong answer on something you have studied sends it back to the review
             # queue. Unanswered questions and items you have not met yet change nothing:
             # a test must never mark material as learned or punish a timeout.
+            # (A card set aside while the test was open is marked like the rest, and its own data is left alone.)
             card = st["cards"].get(iid)
-            if not ok and given and card and card.get("reps"):
+            live = iid not in _aside(st)
+            if not ok and given and live and card and card.get("reps"):
                 st["cards"][iid] = _review(st, card, fsrs.AGAIN, now)
-            if not ok and given:
+            if not ok and given and live:
                 _miss(st, iid, given, now)              # the missed-questions bank
         total = len(test["items"]) or 1
         pct = round(100 * right / total)
@@ -2181,17 +2219,23 @@ def _stage_cap(pack: dict) -> int:
     return max(PLACEMENT_MAX_QUESTIONS, PLACEMENT_PER_UNIT[pack["kind"]] * len(pack["units"]))
 
 
-def _placement_pool(pack: dict, unit: dict) -> list[dict]:
-    """What placement may ask of a unit. Never a hands-on question: those are met in study, then in tests."""
+def _placement_pool(pack: dict, unit: dict, skip=()) -> list[dict]:
+    """What placement may ask of a unit. Never a hands-on question: those are met in study, then in tests.
+    Never a card set aside (``skip``)."""
+    items = [it for it in unit["items"] if it["id"] not in skip]
     if pack["kind"] == "language":
-        return list(unit["items"])
-    return [it for it in unit["items"] if it["type"] in TEST_TYPES] or [it for it in unit["items"] if it["type"] not in HANDS_TYPES]
+        return items
+    return [it for it in items if it["type"] in TEST_TYPES] or [it for it in items if it["type"] not in HANDS_TYPES]
 
 
-def _placement_skip(pl: dict) -> None:
-    """Move past the units placement has nothing to ask of (a unit of hands-on questions): they are studied as they come."""
+def _placement_skip(pl: dict, skip=()) -> None:
+    """Move past the units placement has nothing to ask of (a unit of hands-on questions): they are studied as they come.
+    A unit whose every card is set aside has nothing left to know: it is passed over as known, so it does not stop a
+    track's test from walking on into the next level."""
     pack = packs.get(pl["stages"][pl["si"]])
-    while pl["su"] < len(pack["units"]) and not _placement_pool(pack, pack["units"][pl["su"]]):
+    while pl["su"] < len(pack["units"]) and not _placement_pool(pack, pack["units"][pl["su"]], skip):
+        if all(it["id"] in skip for it in pack["units"][pl["su"]]["items"]):
+            pl["stage_passed"] += 1
         pl["su"] += 1
         pl["unit"] += 1
 
@@ -2204,7 +2248,7 @@ def _placement_block(st: dict, pl: dict) -> list[dict]:
     pack = packs.get(pl["stages"][pl["si"]])
     unit = pack["units"][pl["su"]]
     rng = random.Random(f"{pl['seed']}:{unit['id']}")
-    pool = _placement_pool(pack, unit)
+    pool = _placement_pool(pack, unit, _aside(st))
     picks = rng.sample(pool, min(PLACEMENT_PER_UNIT[pack["kind"]], len(pool)))
     block = []
     for it in picks:
@@ -2275,7 +2319,7 @@ def placement_start(course: str, now: float | None = None) -> dict:
         pid = uuid.uuid4().hex[:12]
         pl = {"course": key, "stages": stages, "si": 0, "su": first, "started": now, "seed": random.randrange(1 << 30),
               "unit": first, "fails": 0, "passed": [], "asked": 0, "right": 0, "stage_asked": 0, "stage_passed": first}
-        _placement_skip(pl)
+        _placement_skip(pl, _aside(st))
         if pl["su"] >= len(packs.get(stages[0])["units"]):
             return {"ok": False, "error": "This course has nothing a placement test can ask yet."}
         opens[pid] = pl
@@ -2289,9 +2333,12 @@ def _mark_known(st: dict, pack: dict, unit: dict, proven: set[str], now: float) 
     """A unit tested out of: its unseen items become cards that come back for a
     check over the next two weeks (so a lucky pass is caught by ordinary reviews)."""
     n = 0
+    aside = _aside(st)
     for i, it in enumerate(unit["items"]):
-        if (st["cards"].get(it["id"]) or {}).get("reps") or it["type"] in HANDS_TYPES:
-            continue                       # (a hands-on question is never marked known by placement: it is met in study)
+        if (st["cards"].get(it["id"]) or {}).get("reps") or it["type"] in HANDS_TYPES or it["id"] in aside:
+            # (a hands-on question is never marked known by placement: it is met in study; a card set aside is
+            # given no card at all, so it is never introduced)
+            continue
         card = fsrs.review(fsrs.new_card(), fsrs.EASY if it["id"] in proven else fsrs.GOOD, now,
                            float(st["settings"]["retention"]))
         card["due"] = now + fsrs.DAY * (2 + (i * 5 + len(unit["items"])) % 12)
@@ -2374,13 +2421,15 @@ def placement_answer(placement_id: str, answers: list, now: float | None = None,
         pl["placed"] = pl.get("placed", 0) + placed
         pl["unit"] += 1
         pl["su"] += 1
-        _placement_skip(pl)
+        _placement_skip(pl, _aside(st))
         if pl["su"] >= len(pack["units"]):
             # the end of a stage: on into the next one only if every unit of this one was known
             stop = not (pl["stage_passed"] == len(pack["units"]) and pl["si"] + 1 < len(pl["stages"]))
             if not stop:
                 pl.update(si=pl["si"] + 1, su=0, stage_asked=0, stage_passed=0, fails=0,
                           stages_done=pl.get("stages_done", 0) + 1)
+                _placement_skip(pl, _aside(st))          # (the next stage may open with a unit that has nothing to ask)
+                stop = pl["su"] >= len(packs.get(pl["stages"][pl["si"]])["units"])
         else:
             stop = pl["stage_asked"] >= _stage_cap(pack) or (lang and pl["fails"] >= 2)
         stop = stop or pl["asked"] >= _track_cap(pl)
@@ -2435,7 +2484,9 @@ def overview(now: float | None = None, voices: list[str] | None = None) -> dict:
                       "new": d["new"], "reviews": d["reviews"], "day": day_of(st, now)},
             "settings": dict(st["settings"]),
             "placements": {k: dict(v) for k, v in st.get("placements", {}).items()},
-            "mistakes": sum(1 for iid in st.get("mistakes", {}) if iid in packs.item_index() and packs.item_index()[iid]["pack"] in _enrolled(st)),
+            "mistakes": sum(1 for iid in st.get("mistakes", {}) if iid in packs.item_index() and packs.item_index()[iid]["pack"] in _enrolled(st)
+                            and iid not in _aside(st)),
+            "aside": sum(1 for iid in _aside(st) if iid in packs.item_index()),      # cards set aside, in every course
             "drills": {k: dict(v) for k, v in st.get("drills", {}).items()},
             "can_listen": any(c["kind"] == "language" and c["enrolled"] and c["seen"] > 0 for c in all_courses),
             "streak": streak.view(st, now),
@@ -2460,15 +2511,16 @@ def stats(days: int = 60, now: float | None = None) -> dict:
         # forecast: cards falling due on each of the next 14 days
         eod = end_of_day(st, now)
         forecast = [0] * 14
-        for c in st["cards"].values():
-            if c.get("reps"):
-                idx = max(0, int((c["due"] - eod) // 86400) + 1) if c["due"] > eod else 0
-                if idx < 14:
-                    forecast[idx] += 1
+        aside = _aside(st)
+        live = [c for iid, c in st["cards"].items() if c.get("reps") and iid not in aside]      # a card set aside is in no count
+        for c in live:
+            idx = max(0, int((c["due"] - eod) // 86400) + 1) if c["due"] > eod else 0
+            if idx < 14:
+                forecast[idx] += 1
         tot_a = sum(x["answers"] for x in out)
         tot_c = sum(x["correct"] for x in out)
         return {"days": out, "forecast": forecast, "accuracy": round(100 * tot_c / tot_a) if tot_a else None,
                 "answers": tot_a, "active_days": sum(1 for x in out if x["answers"]),
                 "minutes": round(sum(x["secs"] for x in out) / 60),
-                "cards": sum(1 for c in st["cards"].values() if c.get("reps")),
-                "mastered": sum(1 for c in st["cards"].values() if c.get("reps") and c["s"] >= MATURE_DAYS)}
+                "cards": len(live), "mastered": sum(1 for c in live if c["s"] >= MATURE_DAYS),
+                "aside": sum(1 for iid in aside if iid in packs.item_index())}

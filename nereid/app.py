@@ -21,7 +21,7 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel
 
-from . import cli, drills, engine, env, hand, listening, packs, reader, state, streak
+from . import aside, cli, drills, engine, env, hand, listening, packs, reader, state, streak
 
 STATIC = Path(__file__).parent / "static"
 app = FastAPI(title=engine.APP_NAME, docs_url=None, redoc_url=None, openapi_url=None)
@@ -575,6 +575,37 @@ def old_test_abandon(body: IdIn):
 @app.get("/api/mistakes", dependencies=API)
 def mistakes(course: str = ""):
     return engine.mistakes(course or None)
+
+
+# Cards set aside (aside.py): out of the schedule until brought back. Both changes are idempotent, and an id that
+# names no card is refused.
+class AsideIn(BaseModel):
+    item: str = ""
+    note: str = ""
+
+
+@app.get("/api/aside", dependencies=API)
+def aside_list():
+    """The cards set aside: course, what each asks (never its answer), the note, the day; and the list as plain text."""
+    return aside.listing()
+
+
+@app.post("/api/aside", dependencies=API)
+def aside_put(body: AsideIn):
+    """Set a card aside, with an optional note (one line, clipped). Again for the same card: nothing changes but a new note."""
+    res = aside.put(body.item[:96], body.note[:2000])
+    if not res["ok"]:
+        raise HTTPException(404 if res["error"] == "unknown item" else 400, res["error"])
+    return res
+
+
+@app.post("/api/aside/back", dependencies=API)
+def aside_back(body: AsideIn):
+    """Bring a card back: it is scheduled again exactly as it was. Again for the same card: nothing changes."""
+    res = aside.back(body.item[:96])
+    if not res["ok"]:
+        raise HTTPException(404, res["error"])
+    return res
 
 
 @app.post("/api/drill", dependencies=API)

@@ -29,7 +29,8 @@ export function noVoiceHtml(lang, language) {
 /**
  * Run one conversation. ctx: {view, shell(html), api, toast, next(), tally(ok), audioOn(), questionHtml, bindQuestion,
  * setKeys(fn), session, practice, words(text, lang) -> tokens, lookup(word, lang, sentence, el), closeLookup(),
- * accents(lang) -> the accent keys offered under a box to type in}.
+ * accents(lang) -> the accent keys offered under a box to type in, aside: {html(), bind(leave)} -> the control that
+ * sets the conversation aside, drawn under Continue on the transcript}.
  */
 export function listenExercise(ex, ctx) {
   const { view, api } = ctx;
@@ -298,7 +299,7 @@ export function listenExercise(ex, ctx) {
       <div class="ls-side">${cardSlot}
       <section class="ls-marks"><h3>Your answers</h3><ol>${marks.map((m) => `<li class="${m.correct ? 'ok' : 'no'}"><p><span class="tag ${m.correct ? 'good' : 'bad'}">${m.correct ? 'Right' : 'Wrong'}</span> ${esc(m.q)}</p>
         <p class="small"><b>${esc(Array.isArray(m.expected) ? m.expected.join(' → ') : m.expected)}</b>. ${esc(m.why)} <button type="button" class="linkish small" data-show="${(m.lines || []).map(num).join(',')}">Show the line${(m.lines || []).length === 1 ? '' : 's'}</button></p></li>`).join('')}</ol></section></div></div>
-      <div class="foot"><button class="btn primary big" id="ls-next">Continue</button></div>`);
+      <div class="foot"><button class="btn primary big" id="ls-next">Continue</button>${ctx.aside ? ctx.aside.html() : ''}</div>`);
     view.querySelectorAll('[data-en]').forEach((b) => { b.onclick = () => { const el = view.querySelector(`[data-l1="${num(b.dataset.en)}"]`); el.hidden = !el.hidden; b.setAttribute('aria-expanded', String(!el.hidden)); }; });
     const all = $('#ls-allen');
     all.onclick = () => { const on = all.getAttribute('aria-pressed') !== 'true'; all.setAttribute('aria-pressed', String(on)); all.classList.toggle('on', on); view.querySelectorAll('[data-l1]').forEach((el) => { el.hidden = !on; }); view.querySelectorAll('[data-en]').forEach((b) => b.setAttribute('aria-expanded', String(on))); };
@@ -311,6 +312,8 @@ export function listenExercise(ex, ctx) {
     if ($('#ls-along')) $('#ls-along').onclick = sayAlong;
     wordsIn(r.lines);
     $('#ls-next').onclick = () => { leave(); if (st.reading) ctx.next(); else whatWasHard(); };
+    // "Set this card aside" (main.js draws and runs it): the whole conversation is the card; the session then moves on
+    if (ctx.aside) ctx.aside.bind(leave);
   }
   // each word of the transcript opens the reader's lookup card (meanings, "Save word" to My words)
   // Where the card opens: on a wide screen in the column beside the text (a hint holds the place until a word is

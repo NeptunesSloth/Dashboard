@@ -61,6 +61,8 @@ nereid/
                 (ja/: KanjiVG, CC BY-SA 3.0; zh/: Make Me a Hanzi, Arphic Public
                 License, ARPHICPL.TXT kept unaltered beside it)
   engine.py     enrolment, sessions, server-side grading, placement, tests (mock exams); APP_NAME
+  aside.py      cards the learner has set aside (state["aside"]): setting aside, bringing back, the list and its
+                plain-text copy, the sanitiser; what a session may ask is decided in engine.py (engine._aside)
   hands.py      the hands-on questions of the cert courses (table, lines, match, cli): validation, what the page
                 is given, grading part by part, the short text of an answer; cli.py reads and grades commands
                 (IOS keyword table per mode, interface names, the mode tracker; Linux / Windows exact forms)
@@ -107,6 +109,7 @@ tests/          test_engine.py, test_learner.py, test_tracks.py, test_drills_lan
                 test_lexicon_zh_ja.py, lexicon_quality.py (zh/ja hit rate and word boundaries on the courses),
                 test_hands.py, test_cli.py (hands-on questions; the IOS reader), test_old_names.py (every name from before
                 the rename that is still read: settings, start command, save file, routes, header, browser keys),
+                test_aside.py (cards set aside: never issued or counted, brought back as they were, the record, the routes),
                 smoke_browser.py
 sect_academy.py the old start command (python -m sect_academy): says the new one on stderr, runs nereid
 docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture lessons, the two Home pictures), research
@@ -302,6 +305,26 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   with 3-5 (`FULL_HANDS`), a quick test with one, counted in their item's `domain` (`item_domain`); placement skips
   them (`_placement_pool`, `_placement_skip`) and never marks one known; the games never play them (`NOT_PLAYED`).
   Content: `<course>_hands.yaml`, unit "Hands-on practice", ids `<prefix>-h-NN`.
+- **Cards set aside** (`aside.py`, `engine._aside`; `tests/test_aside.py`): the courses cannot be corrected while the
+  app is in use, so a card the learner believes is wrong (or that is broken for them) can be taken out by the learner.
+  `state["aside"]` is `item id -> {ts, note}` (the note: one line, `aside.NOTE_MAX` characters; sanitised on load entry
+  by entry: an id must name a card, the rest is kept). A card in it is **out until it is brought back**: never issued
+  (due or new; a session, practice, the mistakes, a test, placement, a game), never a wrong option of another card,
+  and in no count: not to review, new, learned or mastered, not in the forecast or the streak's "nothing scheduled".
+  A course's `total` is the cards that are left and `aside` counts the others ("3 set aside"), so a unit is done, a
+  level is finished and "Met every item" is reached without them. **Its own data is never touched** (the card, its
+  mistakes, the games' log are only passed over), so "Bring back" resumes where it was, and an item never met gets no
+  card and is never introduced. `engine.answer` marks an answer for a card set aside and records nothing;
+  `aside.put` counts it as dealt with in a session still open. One card is one item id: one pin of a picture, a whole
+  hands-on question, a whole conversation. Routes (the same guard as the rest; idempotent; 404 for an id that is not a
+  card): `GET /api/aside` (what each card asks, never its answer; `text`: the list as plain text with ids, for whoever
+  looks after the courses), `POST /api/aside` {item, note}, `POST /api/aside/back` {item}. On the page: "Set this card
+  aside" under every marked answer of a session (`asideHtml` / `bindAside` / `asideForm` in `main.js`: text, never a
+  button beside Continue; its form opens as a row of the verdict sheet ABOVE the verdict, so the verdict and Continue
+  do not move; `dropCard` takes the card's "once more" and second look out of the session), "Set aside" / "Bring back"
+  on every item of a unit's page, the list on Progress ("Cards set aside": Bring back, Copy the list), and the
+  count on the course's Library line. Say set aside and bring back; never suspend, bury or report. Tests, placement
+  and the games do not offer the control (their items can be set aside from the unit's page).
 - **Exam versions**: CySA+ is CS0-004 (June 2026). CCNA follows v2.0 (first
   test 3 February 2027; v1.1 is live until then). Topics v2.0 dropped sit in
   `cn-bg-*` units under domain `x` (weight 0), so tests never draw them; A+ Core 1 (220-1201) does the same

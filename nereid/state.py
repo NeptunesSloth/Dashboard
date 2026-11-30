@@ -135,6 +135,7 @@ def blank() -> dict:
         "book_pos": {},               # book id -> reading position (character offset); the books sit beside this file
         "games": {},                  # the minigames' own log (games.py); never read by the scheduler
         "listen": {"last": {}, "slow": {}, "hard": {}},   # listening.py: last draw of questions, "slower" steps, reasons
+        "aside": {},                  # item_id -> {ts, note}: cards the learner has set aside (aside.py); their own data stays in "cards"
     }
 
 
@@ -275,6 +276,8 @@ def sanitize(data: dict) -> dict:
     st["games"] = games.sanitize(data.get("games"))
     from . import listening          # local import, as above
     st["listen"] = listening.sanitize(data.get("listen"))
+    from . import aside              # local import, as above
+    st["aside"] = aside.sanitize(data.get("aside"), st["words"])
     return st
 
 
