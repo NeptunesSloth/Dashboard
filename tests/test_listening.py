@@ -5,6 +5,7 @@ alone), the follow-ups (fill the gaps: what is blanked, how it is graded, that i
 line), the say-it step (nothing listens, nothing is posted) and the routes. Uses the real packs."""
 import copy
 import importlib.util
+import json
 import random
 import re
 from pathlib import Path
@@ -331,6 +332,108 @@ def test_a_conversation_is_offered_only_when_95_percent_of_its_words_are_met():
     # the words may come from anywhere in the language: here the gate is the same code as the validator's
     n, unknown = listening.cover(it, "es", listening.known_by(st, "es"))
     assert n > 20 and len(unknown) / n <= 0.05
+
+
+def _forget_memo():
+    """As a new start: nothing worked out in this process is left."""
+    listening._memo.clear()
+    listening._delta.cache_clear()
+    listening._known_cache.clear()
+    listening._met_marks.clear()
+
+
+def test_what_the_learner_has_met_is_kept_beside_the_save_for_the_next_start(tmp_path, monkeypatch):
+    """What an item teaches is a dictionary lookup per word: seconds, at every start, for a learner far into
+    a course. It is kept in ``<state file>.cache/`` and so is each conversation's share while nothing new was
+    studied: the next start works out nothing, and gives the same answers."""
+    monkeypatch.setattr(listening, "_memo_dir", lambda: tmp_path)
+    _forget_memo()
+    _spanish()
+    st = state.get()
+    it = packs.item_index()["es-ls-01-a"]
+    known, share = listening.known_by(st, "es"), listening.share(st, it)
+    assert share >= listening.GATE and len(known["keys"]) > 100
+    assert (tmp_path / "listen_es.json").is_file() and (tmp_path / "listen_es_gate.json").is_file()
+    assert not list(tmp_path.glob("*.tmp"))
+
+    def never(*a, **k):
+        raise AssertionError("worked out again")
+
+    # the next start: neither what the items teach nor the conversation's share is worked out again
+    _forget_memo()
+    with monkeypatch.context() as m:
+        m.setattr(listening.Romance, "learn", never)
+        m.setattr(listening, "cover", never)
+        assert listening.share(st, it) == share and listening.ready(st, it)
+        assert listening.known_by(st, "es") == known
+    # something new was studied: the share is worked out again (what the items taught is still kept)
+    _forget_memo()
+    _meet("spanish-a1", 5)
+    with monkeypatch.context() as m:
+        m.setattr(listening, "cover", never)
+        with pytest.raises(AssertionError, match="worked out again"):
+            listening.share(st, it)
+    assert listening.share(st, it) >= share
+    # an item that reads differently is looked up again, and only that one
+    _forget_memo()
+    one = packs.item_index()[next(iter(listening._met(st, "es")))]
+    looked = []
+    real = listening.Romance.learn
+    with monkeypatch.context() as m:
+        m.setitem(one, "note", "changed")
+        m.setattr(listening.Romance, "learn", lambda self, item, taught: (looked.append(item["id"]), real(self, item, taught))[1])
+        listening.known_by(st, "es")
+    assert looked == [one["id"]]
+    _forget_memo()
+
+
+def test_a_memo_that_is_stale_or_damaged_is_not_used(tmp_path, monkeypatch):
+    monkeypatch.setattr(listening, "_memo_dir", lambda: tmp_path)
+    _forget_memo()
+    _spanish()
+    st = state.get()
+    it = packs.item_index()["es-ls-01-a"]
+    known, share = listening.known_by(st, "es"), listening.share(st, it)
+    doc = json.loads((tmp_path / "listen_es.json").read_text(encoding="utf-8"))
+    gate = json.loads((tmp_path / "listen_es_gate.json").read_text(encoding="utf-8"))
+    assert doc["mark"] == gate["mark"] == listening._lookup_mark("es")
+    # the lookup changed (a dictionary file, a lexicon module, a course file): nothing kept is used
+    for name, d in (("listen_es.json", doc), ("listen_es_gate.json", gate)):
+        (tmp_path / name).write_text(json.dumps({**d, "mark": "another"}), encoding="utf-8")
+    _forget_memo()
+    assert listening._memo_of("es")["items"] == {} and listening._memo_of("es")["gate"]["by"] == {}
+    assert listening.known_by(st, "es") == known and listening.share(st, it) == share
+    # entries that say something else, or are not shaped like an entry, are worked out again
+    doc = json.loads((tmp_path / "listen_es.json").read_text(encoding="utf-8"))
+    some = sorted(doc["items"])[:4]
+    doc["items"][some[0]] = ["not this item's mark", {"keys": ["zzz"], "chars": [], "kanji": [], "spell": {}}]
+    doc["items"][some[1]] = [doc["items"][some[1]][0], {"keys": [1, 2], "chars": [], "kanji": [], "spell": {}}]
+    doc["items"][some[2]] = "nonsense"
+    doc["items"][some[3]] = [doc["items"][some[3]][0], {"keys": ["a"]}]
+    (tmp_path / "listen_es.json").write_text(json.dumps(doc), encoding="utf-8")
+    gate = json.loads((tmp_path / "listen_es_gate.json").read_text(encoding="utf-8"))
+    gate["by"][it["id"]] = [gate["by"][it["id"]][0], 7]
+    (tmp_path / "listen_es_gate.json").write_text(json.dumps(gate), encoding="utf-8")
+    _forget_memo()
+    assert listening.known_by(st, "es") == known and listening.share(st, it) == share
+    # not JSON at all
+    for name in ("listen_es.json", "listen_es_gate.json"):
+        (tmp_path / name).write_text("{not json", encoding="utf-8")
+    _forget_memo()
+    assert listening.known_by(st, "es") == known and listening.share(st, it) == share
+    _forget_memo()
+
+
+def test_with_no_save_file_nothing_is_written(tmp_path, monkeypatch):
+    """Tests and ``:memory:`` runs keep the memo in the process only."""
+    assert state.path() == ":memory:" and listening._memo_dir() is None
+    monkeypatch.chdir(tmp_path)
+    _forget_memo()
+    _spanish()
+    st = state.get()
+    assert listening.share(st, packs.item_index()["es-ls-01-a"]) >= listening.GATE
+    assert not list(tmp_path.rglob("*"))
+    _forget_memo()
 
 
 def test_a_session_holds_one_new_conversation_and_a_day_two():

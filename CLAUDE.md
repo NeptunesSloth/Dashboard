@@ -263,7 +263,12 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   asks its detail questions in the order the conversation answers them (`listening.draw`: by the first of each
   question's `lines`), so the "not said" one, written last in the file, is not always the last true / false;
   `scripts/check_listening.py` is the full content check (giveaways in title/scene, names, romanisation,
-  tenses) and `tests/test_listening.py` runs it on all five packs. The transcript page: from 1100px wide the
+  tenses) and `tests/test_listening.py` runs it on all five packs. **The gate is kept between starts**: what each
+  item teaches is a dictionary lookup per word (seconds for a learner far into a course), so `listening._delta`
+  keeps it in `<state file>.cache/listen_<lang>.json` and `share` keeps each conversation's share in
+  `listen_<lang>_gate.json` while what the learner has met is the same (`_met_mark`); both are dropped when the
+  lookup changes (`_lookup_mark`: listening.py, the lexicon modules, the language's dictionary files, the course
+  files, by size and time). They are memos only: deleting the folder costs one slower start; `:memory:` writes none. The transcript page: from 1100px wide the
   lookup card opens in a column beside the text (`.ls-side`: a hint until a word is tapped, your answers under
   it), so the text never moves and is never covered; narrower, the card is a sheet at the bottom.
   **Say it with them** (`sayAlong` in `listening.js`, offered on the transcript where the player is: a local

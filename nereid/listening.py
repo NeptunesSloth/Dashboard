@@ -20,11 +20,15 @@ wrong is Hard; more is Again. The card is scheduled through ``engine.answer`` li
 """
 from __future__ import annotations
 
+import hashlib
+import json
+import os
 import random
 import re
 import time
 from collections import Counter
 from functools import lru_cache
+from pathlib import Path
 
 from . import packs, state
 
@@ -480,42 +484,184 @@ def coverage_problems(all_packs: dict[str, dict] | None = None) -> list[str]:
 # ---------------------------------------------------------------------------
 # run time: what this learner has met
 # ---------------------------------------------------------------------------
+# What an item teaches (``Lang.learn``) is a dictionary lookup for every word of it: seconds for a learner far
+# into a course, at every start. It depends on the item's own text and on the lookup, never on the learner, so
+# it is kept beside the save file (``<state file>.cache/listen_<lang>.json``) and read back at the next start.
+# An entry is used only while the item reads the same (``_item_mark``) and the lookup is the same (``_lookup_mark``:
+# this file, the lexicon modules, the language's dictionary files and the course files, by size and time);
+# anything else is worked out afresh. Beside it, ``listen_<lang>_gate.json`` keeps the share of each conversation
+# the learner knows (``share``) for as long as what they have met is the same (``_met_mark``), so a start at which
+# nothing was studied since the last one loads no dictionary at all. The files are memos: losing one costs a
+# slower start, nothing else. ``:memory:`` keeps none.
+MEMO_VERSION = 1
+# lang -> {"mark": str, "items": {item id: [item mark, delta]}, "dirty": bool,
+#          "gate": {"met": str, "by": {conversation id: [item mark, share]}}, "gate_dirty": bool}
+_memo: dict[str, dict] = {}
+
+
+def _memo_dir() -> Path | None:
+    from . import state
+    p = state.path()
+    return None if p == ":memory:" else Path(p + ".cache")
+
+
+def _lookup_mark(lang: str) -> str:
+    here = Path(__file__).parent
+    files = [Path(__file__), *sorted((here / "lexicon").glob("*.py")), *sorted((here / "dict" / lang).glob("*")),
+             *sorted(packs.PACK_DIR.rglob("*.yaml"))]
+    h = hashlib.sha1(f"{MEMO_VERSION}:{lang}".encode())
+    for f in files:
+        try:
+            st = f.stat()
+            h.update(f"{f.name}:{st.st_size}:{st.st_mtime_ns};".encode())
+        except OSError:
+            h.update(f"{f.name}:gone;".encode())
+    return h.hexdigest()
+
+
+def _item_mark(it: dict) -> str:
+    return hashlib.sha1(json.dumps(it, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
+
+
+def _memo_of(lang: str) -> dict:
+    m = _memo.get(lang)
+    if m is None:
+        m = _memo[lang] = {"mark": _lookup_mark(lang), "items": {}, "dirty": False,
+                           "gate": {"met": "", "by": {}}, "gate_dirty": False}
+        d = _memo_dir()
+        if d is not None:
+            try:
+                raw = json.loads((d / f"listen_{lang}.json").read_text(encoding="utf-8"))
+                if isinstance(raw, dict) and raw.get("mark") == m["mark"] and isinstance(raw.get("items"), dict):
+                    m["items"] = raw["items"]
+            except (OSError, ValueError):
+                pass
+            try:
+                raw = json.loads((d / f"listen_{lang}_gate.json").read_text(encoding="utf-8"))
+                if (isinstance(raw, dict) and raw.get("mark") == m["mark"] and isinstance(raw.get("met"), str)
+                        and isinstance(raw.get("by"), dict)):
+                    m["gate"] = {"met": raw["met"], "by": raw["by"]}
+            except (OSError, ValueError):
+                pass
+    return m
+
+
+def _memo_read(entry, mark: str) -> dict | None:
+    """A kept entry as a ``taught`` block, or None when it is not this item's or is not shaped like one."""
+    try:
+        got, d = entry
+        if got != mark:
+            return None
+        out = {"keys": set(d["keys"]), "chars": set(d["chars"]), "kanji": set(d["kanji"]), "spell": dict(d["spell"])}
+        ok = all(isinstance(x, str) for k in ("keys", "chars", "kanji") for x in out[k])
+        return out if ok and all(isinstance(a, str) and isinstance(b, str) for a, b in out["spell"].items()) else None
+    except (TypeError, ValueError, KeyError):
+        return None
+
+
+def memo_save() -> None:
+    """Write what was worked out since the last write (best effort: a failure only costs a slower start)."""
+    d = _memo_dir()
+    for lang, m in _memo.items():
+        todo = []
+        if m["dirty"]:
+            todo.append((f"listen_{lang}.json", {"mark": m["mark"], "items": m["items"]}))
+        if m["gate_dirty"]:
+            todo.append((f"listen_{lang}_gate.json", {"mark": m["mark"], **m["gate"]}))
+        m["dirty"] = m["gate_dirty"] = False
+        if d is None:
+            continue
+        for name, doc in todo:
+            try:
+                d.mkdir(parents=True, exist_ok=True)
+                tmp = d / (name + ".tmp")
+                tmp.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+                os.replace(tmp, d / name)
+            except OSError:
+                pass
+
+
 @lru_cache(maxsize=None)
 def _delta(item_id: str, lang: str, _token: int) -> dict:
     d = _blank_taught()
     it = packs.item_index().get(item_id)
-    if it:
-        LANGS[lang].learn(it, d)
+    if not it:
+        return d
+    m, mark = _memo_of(lang), _item_mark(it)
+    kept = _memo_read(m["items"].get(item_id), mark)
+    if kept is not None:
+        return kept
+    LANGS[lang].learn(it, d)
+    m["items"][item_id] = [mark, {"keys": sorted(d["keys"]), "chars": sorted(d["chars"]), "kanji": sorted(d["kanji"]),
+                                  "spell": dict(d["spell"])}]
+    m["dirty"] = True
     return d
 
 
 _known_cache: dict[str, tuple[frozenset, dict]] = {}
 
 
+def _met(st: dict, lang: str) -> frozenset:
+    """The items of a language this learner has met (a card with a review), in any of its courses."""
+    index = packs.item_index()
+    all_packs = packs.load_all()
+    return frozenset(iid for iid, c in st["cards"].items() if c.get("reps") and iid in index
+                     and stem(all_packs.get(index[iid]["pack"]) or {}) == lang)
+
+
 def known_by(st: dict, lang: str) -> dict:
     """What the learner has been shown in a language: every item met (a card with a review), in any of
     that language's courses (levels, add-ons, My words)."""
     index = packs.item_index()
-    all_packs = packs.load_all()
-    met = frozenset(iid for iid, c in st["cards"].items() if c.get("reps") and iid in index
-                    and stem(all_packs.get(index[iid]["pack"]) or {}) == lang)
+    met = _met(st, lang)
     hit = _known_cache.get(lang)
     if hit and hit[0] == met:
         return hit[1]
     out = _blank_taught()
     for iid in met:
         _merge(out, _delta(iid, lang, id(index[iid])))
+    memo_save()
     _known_cache[lang] = (met, out)
     return out
 
 
+_met_marks: dict[str, tuple[frozenset, str]] = {}
+
+
+def _met_mark(met: frozenset, lang: str) -> str:
+    """One mark for what has been met: the ids, and for My words (whose text is the learner's own and can
+    change under the same id) what each says. The course files are in ``_lookup_mark``."""
+    hit = _met_marks.get(lang)
+    if hit and hit[0] == met:
+        return hit[1]
+    index = packs.item_index()
+    h = hashlib.sha1()
+    for iid in sorted(met):
+        h.update(iid.encode())
+        h.update(_item_mark(index[iid]).encode() if iid.startswith("my-") else b";")
+    _met_marks[lang] = (met, h.hexdigest())
+    return _met_marks[lang][1]
+
+
 def share(st: dict, it: dict) -> float:
-    """The share of a conversation's running words this learner has met (1.0 for a language with no rules)."""
+    """The share of a conversation's running words this learner has met (1.0 for a language with no rules).
+    Kept on disk for as long as what the learner has met is the same (see ``_memo``)."""
     lang = stem(packs.get(it["pack"]) or {})
     if lang not in LANGS:
         return 1.0
+    m, mark = _memo_of(lang), _met_mark(_met(st, lang), lang)
+    if m["gate"]["met"] != mark:
+        m["gate"] = {"met": mark, "by": {}}
+    own = _item_mark(it)
+    kept = m["gate"]["by"].get(it["id"])
+    if isinstance(kept, list) and len(kept) == 2 and kept[0] == own and isinstance(kept[1], (int, float)) and 0 <= kept[1] <= 1:
+        return float(kept[1])
     n, unknown = cover(it, lang, known_by(st, lang))
-    return 1 - len(unknown) / max(1, n)
+    out = 1 - len(unknown) / max(1, n)
+    m["gate"]["by"][it["id"]] = [own, out]
+    m["gate_dirty"] = True
+    memo_save()
+    return out
 
 
 def ready(st: dict, it: dict) -> bool:

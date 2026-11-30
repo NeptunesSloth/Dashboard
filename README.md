@@ -195,6 +195,8 @@ optional add-ons of a language, switched on in the library.
 - **Books** are kept in `<save file>.books/` (one `.txt` and one small `.json`
   per book; at most 200 books and 64 MB of text). They are not part of the
   backup download: keep that folder if you want your shelf.
+- **`<save file>.cache/`** holds only what the app has worked out about the listening courses, so that
+  it starts quickly. It can be deleted at any time: the next start is a few seconds slower, once.
 - **Backups:** Progress → Download backup. A damaged save file is never
   overwritten; it is moved aside and yesterday's automatic backup is restored.
 - **Phone:** open it in the phone's browser and "Add to Home Screen". (The
