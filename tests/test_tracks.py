@@ -287,11 +287,20 @@ def test_placement_starts_at_the_current_stage_and_reaches_the_end_of_the_track(
 def test_placement_caps_questions_per_stage_and_over_the_track(monkeypatch):
     engine.enroll("testish")
     monkeypatch.setattr(engine, "PLACEMENT_TRACK_MAX", 6)
+    monkeypatch.setattr(engine, "PLACEMENT_TRACK_MORE", 0)
     p = engine.placement_start("testish", now=T0)
     p = _answer_block(p, True)
     p = _answer_block(p, True)                                          # 6 asked: the track cap
     assert p["done"] and p["asked"] == 6 and p["passed_units"] == 2
+    monkeypatch.setattr(engine, "PLACEMENT_TRACK_MORE", 2)               # a stage tested out of raises the cap
+    state.get()["cards"].clear()
+    p = engine.placement_start("testish", now=T0)
+    p = _answer_block(_answer_block(p, True), True)
+    assert not p["done"] and p["level"] == "A2" and len(p["questions"]) == 2    # 6 right in a row: two first
+    p = _answer_block(p, True)                                          # 8 asked: 6 + 2 for the stage passed
+    assert p["done"] and p["asked"] == 8 and p["passed_units"] == 3
     monkeypatch.setattr(engine, "PLACEMENT_TRACK_MAX", 150)
+    monkeypatch.setattr(engine, "PLACEMENT_TRACK_MORE", 60)
     monkeypatch.setattr(engine, "PLACEMENT_MAX_QUESTIONS", 3)
     state.get()["cards"].clear()
     p = engine.placement_start("testish", now=T0)
@@ -318,6 +327,96 @@ def test_the_stage_cap_lets_every_real_track_stage_be_finished():
             pk = packs.get(sid)
             need = engine.PLACEMENT_PER_UNIT[pk["kind"]] * len(pk["units"])
             assert engine._stage_cap(pk) >= need, (sid, engine._stage_cap(pk), need)
+
+
+def _right(q):
+    """The right answer to a placement question in any of its typed forms."""
+    it = packs.item_index()[q["item"]]
+    if q["mode"].startswith("line:"):
+        return it["lines"][int(q["mode"].split(":", 1)[1])]["l2"]
+    return {"cloze_type": it.get("answer"), "glyph_type": it.get("rom")}.get(q["mode"]) or _truth(q)
+
+
+def _sit(course, know):
+    """One placement test from start to end; ``know(unit index, question index in the unit)`` says whether the
+    learner knows that answer. -> (the result, the levels the walk went through, the most questions in a block)."""
+    p = engine.placement_start(course, now=T0)
+    assert p["ok"], p
+    levels, widest, k = [p["level"]], len(p["questions"]), 0
+    while True:
+        unit = p["unit"]
+        ans = [_right(q) if know(unit, k + i) else "zzz" for i, q in enumerate(p["questions"])]
+        r = engine.placement_answer(p["placement"], ans, now=T0, unit=unit)
+        assert r["ok"], r
+        if r["done"]:
+            return r, levels, widest
+        k = k + len(ans) if r["unit"] == unit else 0
+        p = {**r, "placement": p["placement"]}
+        levels.append(p["level"])
+        widest = max(widest, len(p["questions"]))
+
+
+def test_a_learner_who_knows_it_all_reaches_c1_of_every_track_in_one_test(monkeypatch):
+    """Every real language track, A1 to C1: one sitting, two questions a unit once the run of right answers is
+    there, and the cap over the walk grows with every stage passed."""
+    monkeypatch.setattr(packs, "PACK_DIR", pathlib.Path(packs.__file__).parent / "packs")
+    packs.load_all(force=True)
+    state.reset_for_tests()
+    tracks = [t for t in packs.tracks().values() if [packs.get(s)["level"] for s in t["stages"]][-1] == "C1"]
+    assert len(tracks) >= 5
+    for t in tracks:
+        engine.enroll(t["id"])
+        r, levels, widest = _sit(t["id"], lambda u, i: True)
+        assert "C1" in levels and r["passed_units"] == r["units"] and r["start_at"] is None, (t["id"], r)
+        assert widest == 3 and r["asked"] <= 2 * r["units"] + 2 and r["asked"] > engine.PLACEMENT_TRACK_MAX, (t["id"], r)
+        assert r["right"] == r["asked"]
+
+
+@pytest.mark.parametrize("know,old,passed", [
+    (lambda u, i: False, 6, 0),                          # nothing known: two units of three, as before
+    (lambda u, i: u < 2, 12, 2),                         # A1 known (two units), A2 not: four units
+    (lambda u, i: u < 2 or (u == 2 and i == 0), 12, 2),  # A1 known, then one right of A2's first three
+    (lambda u, i: i != 1, 15, 5),                        # one slip in every unit: three questions each, no run
+])
+def test_a_beginners_test_is_no_longer_than_before(know, old, passed):
+    """``old``: the questions the same learner was asked when every unit took three. Never more now, and the units
+    passed are the same (passing a unit still takes two right answers of the same three questions)."""
+    engine.enroll("testish")
+    r, _, _ = _sit("testish", know)
+    assert r["asked"] <= old and r["passed_units"] == passed, r
+
+
+def test_a_unit_asked_two_first_is_decided_as_it_was_with_three():
+    """After six right answers the next unit is asked two first: both right pass it, none right fail it, and one
+    right brings the third question, which decides (2 of 3, as before). The first two cannot be sent again."""
+    engine.enroll("testish")
+    p = engine.placement_start("testish", now=T0)
+    p = _answer_block(_answer_block(p, True), True)                     # A1: six right in a row
+    assert p["level"] == "A2" and p["unit"] == 2 and len(p["questions"]) == 2
+    first = [_right(p["questions"][0]), "zzz"]
+    r = engine.placement_answer(p["placement"], first, now=T0, unit=2)
+    assert not r["done"] and r["unit"] == 2 and len(r["questions"]) == 1 and not r["passed_unit"]
+    assert r["questions"][0]["item"] not in {q["item"] for q in p["questions"]}
+    again = engine.placement_answer(p["placement"], first, now=T0, unit=2)
+    assert again["ok"] is False                                         # the unit's first two, sent twice
+    r = engine.placement_answer(p["placement"], [_right(r["questions"][0])], now=T0, unit=2)
+    assert r["passed_unit"] and r["unit"] == 3 and len(r["questions"]) == 3   # the run is broken: three again
+    pl = next(iter(state.get()["open_placements"].values()))
+    assert pl["asked"] == 9 and pl["right"] == 8 and pl["passed"][-1] == "u-a2a"
+    assert sum(1 for i in range(4) if (state.get()["cards"].get(f"u-a2a-{i}") or {}).get("reps")) == 4
+
+
+def test_a_test_cut_off_by_the_cap_carries_on_where_it_stopped(monkeypatch):
+    """The resume rule holds with the growing cap: a new test starts at the first unit of the stage not yet done."""
+    engine.enroll("testish")
+    monkeypatch.setattr(engine, "PLACEMENT_TRACK_MAX", 3)
+    p = _answer_block(engine.placement_start("testish", now=T0), True)
+    assert p["done"] and p["asked"] == 3 and p["passed_units"] == 1
+    monkeypatch.setattr(engine, "PLACEMENT_TRACK_MAX", 150)
+    p = engine.placement_start("testish", now=T0)
+    assert p["level"] == "A1" and p["unit"] == 1 and len(p["questions"]) == 3     # a new test, a new run
+    r, levels, _ = _sit("testish", lambda u, i: True)
+    assert levels[0] == "A1" and r["passed_units"] == 4 and r["start_at"] is None
 
 
 def test_addon_and_plain_course_placement_are_their_own():

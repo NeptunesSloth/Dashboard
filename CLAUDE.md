@@ -377,8 +377,12 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   the next stage only once the current one is fully introduced); add-ons keep their
   own. Placement for a track is one test that walks on into the next stage only
   when every unit of the stage was passed (`PLACEMENT_MAX_QUESTIONS` per stage, raised by `_stage_cap` to
-  3 a unit for a longer stage so it can be finished; `PLACEMENT_TRACK_MAX` overall; a new test starts at the
-  first unit of the current stage not yet done, so one cut off by the cap carries on), saved under the track id. The UI deals in
+  3 a unit for a longer stage so it can be finished; `PLACEMENT_TRACK_MAX` overall, plus `PLACEMENT_TRACK_MORE`
+  for each stage passed (`_track_cap`); after `PLACEMENT_RUN` right answers in a row a unit is asked two first, the
+  third only when one of the two was wrong (`spare`, `_placement_top_up`), so a unit is still passed by 2 right of
+  the same 3 and a learner who knows it all reaches C1 in one sitting while a beginner's test is no longer;
+  a new test starts at the first unit of the current stage not yet done, so one cut off by the cap carries on),
+  saved under the track id. The UI deals in
   `OV.tracks` (library card with a level strip, "French · A2" in today/progress).
 - **How a language is taught** (`tests/test_learner.py` pins each): a new item is met, chosen, then comes
   back once later in the same session one form up (`engine._echo_mode`: typed, built from tiles for a
