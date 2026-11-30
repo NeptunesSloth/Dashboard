@@ -938,7 +938,7 @@ units:
           - "Hashing the number and comparing a hash of what the caller says"
           - "Tokenizing the number and showing agents the token"
           - "Encrypting the number and letting the agent application decrypt it"
-          - "Masking the number so only the last four digits are displayed"
+          - "Masking the number on the agents' screens"
         answer: 3
         why: "Masking shows only the part the task needs and hides the rest, with no key or lookup for the agent to misuse."
         whys:
@@ -1884,7 +1884,7 @@ units:
           - "The annual security awareness course for all staff"
           - "Posters in the office about checking email senders"
           - "Simulated phishing emails sent to the whole company"
-          - "Finance-specific training plus a mandatory call-back for changed bank details"
+          - "Finance training plus a mandatory call-back on bank changes"
         answer: 3
         why: "The failure was specific to one role and one process, so the fix is too: targeted training for finance, anchored in a verification step they must follow."
         whys:
@@ -1929,7 +1929,7 @@ units:
         best: true
         q: "Several employees disciplined for breaching the acceptable use policy say they were never told about it. Which measure BEST makes the policy enforceable in future?"
         choices:
-          - "A signed acknowledgement from each employee at joining and annually"
+          - "A signed acknowledgement at joining and every year"
           - "Emailing the policy to all staff every year"
           - "Covering the policy in the annual awareness course"
           - "Publishing the policy on the intranet home page"

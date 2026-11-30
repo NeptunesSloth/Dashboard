@@ -137,7 +137,7 @@ units:
          answer: 1,
          why: "The application was made to fetch and run a file from the attacker's server: remote file inclusion. Local file inclusion would load a file already on the web server, and traversal only reads a file outside the intended folder."}
       - {id: cy-2x-q28, type: mcq,
-         q: "Angry IP Scanner, left on its default ICMP echo pinging, lists only 3 of the 40 servers in a DMZ range as alive; the rest are shown as dead and no ports were scanned on them. The servers are up and serving web traffic. What is the MOST likely cause, and the fix?",
+         q: "Angry IP Scanner, run from a Windows laptop with its default pinging method (Windows ICMP, an ICMP echo), lists only 3 of the 40 servers in a DMZ range as alive; the rest are shown as dead and no ports were scanned on them. The servers are up and serving web traffic. What is the MOST likely cause, and the fix?",
          choices: ["The firewall drops ICMP echo; ping by TCP or UDP probe, or scan dead hosts too", "The thread count is too high, so replies are lost; rescan with a single thread", "The servers refuse unauthenticated scans; add administrator credentials to the scan", "The web servers answer only HTTPS; add port 443 to the list of ports to scan"],
          answer: 0,
          why: "Angry IP Scanner decides whether a host is alive by pinging it and, by default, skips the port scan on hosts that do not answer, so a DMZ firewall that drops ICMP echo makes healthy servers look dead. A TCP or UDP pinging method, or the option to scan dead hosts, fixes it; adding port 443 changes nothing while those hosts are skipped."}
@@ -227,10 +227,10 @@ units:
          answer: 0,
          why: "v4.0 dropped Scope and scores the impact on the vulnerable system (VC/VI/VA) and on any subsequent system (SC/SI/SA) separately; here the preview service itself leaks little (VC:L) while the internal systems behind it lose a lot (SC:H). AT records conditions the attack depends on, and the supplemental metrics never change the score."}
       - {id: cy-2x-q31, type: mcq,
-         q: "A flaw in a PDF reader is triggered only when the victim deliberately opens a crafted file that was emailed to them. Which CVSS v4.0 User Interaction value fits?",
+         q: "A flaw in a PDF reader is triggered when the victim opens a crafted file that was emailed to them. The reader shows no warning: opening the file is all it takes. Which CVSS v4.0 User Interaction value fits?",
          choices: ["UI:A (Active)", "UI:P (Passive)", "UI:N (None)", "UI:R (Required)"],
-         answer: 0,
-         why: "In v4.0, Active means the user must take a specific, conscious action, such as opening a crafted file; Passive is limited, involuntary interaction, such as merely viewing a page that serves malicious content. UI:R is the v3.1 value and does not exist in v4.0."}
+         answer: 1,
+         why: "FIRST's v4.0 examples score a user opening a crafted document as Passive, an ordinary use of the application with no protection to get past (their Word example, CVE-2023-28311, is UI:P). Active is kept for specific, conscious steps beyond that, such as accepting a security warning before the file opens or placing a file in a particular directory. UI:N would need no victim at all, and UI:R is the v3.1 value, which v4.0 no longer has."}
       - {id: cy-2x-m03, type: multi,
          q: "Which TWO of these are CVSS v3.1 base metrics? (Choose TWO.)",
          choices: ["Attack complexity", "Exploit code maturity", "Scope", "Confidentiality requirement", "Remediation level"],
@@ -414,9 +414,9 @@ units:
       - id: cy-2y-q31
         type: mcq
         q: "A stored cross-site scripting flaw in a company forum is scored CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N. Which reading of the vector is correct?"
-        choices: ["A logged-in attacker plants script that runs when visitors simply view the page; the forum itself loses nothing", "Any anonymous attacker can take over the forum server once an administrator clicks a crafted link", "The attacker must be on the forum's local network, and the forum's own data is changed", "Only the forum's availability is hit, and each victim must first approve a security prompt"]
+        choices: ["A logged-in attacker's script runs when visitors view the page; the forum loses nothing", "Any anonymous attacker can take over the forum server once an administrator clicks a crafted link", "The attacker must be on the forum's local network, and the forum's own data is changed", "Only the forum's availability is hit, and each victim must first approve a security prompt"]
         answer: 0
-        why: "PR:L means the attacker needs an ordinary account to post, UI:P means victims only have to view the page, VC/VI/VA:N say the forum (the vulnerable system) is not harmed, and SC/SI:L put a limited impact on the subsequent system, the visitor's browser session. Clicking a link or approving a prompt is Active interaction, and AV:N means reachable over the network, not only locally."
+        why: "PR:L means the attacker needs an ordinary account to post, UI:P means victims only have to view the page, VC/VI/VA:N say the forum (the vulnerable system) is not harmed, and SC/SI:L put a limited impact on the subsequent system, the visitor's browser session. An anonymous attacker would be PR:N, a victim who must first approve a security prompt would be UI:A, and AV:N means reachable over the network, not only locally."
       - id: cy-2y-q32
         type: mcq
         q: "A scanner reports a flaw with a CVSS v4.0 base-only score (CVSS-B). Threat intelligence shows no public proof-of-concept and no reported attacks, so the analyst adds E:U to the vector. What happens to the score, and why?"

@@ -194,7 +194,7 @@ units:
       - id: cc-2b-q13
         type: mcq
         q: "Staff were taught to spot phishing by its poor spelling and odd phrasing. Attackers now use generative AI to write fluent, personalised emails in the company's own style. Which point should the updated awareness training stress MOST?"
-        choices: ["Delete, unread, any email that contains a spelling or grammar mistake", "Trust an email that gives your name, job title and manager correctly", "Report only the emails that arrive from addresses outside the country", "Verify any unexpected request for money, credentials or data through a separate, known channel"]
+        choices: ["Delete, unread, any email that contains a spelling or grammar mistake", "Trust an email that gives your name, job title and manager correctly", "Report only the emails that arrive from addresses outside the country", "Check unexpected requests for money or data by a separate, known channel"]
         answer: 3
         why: "AI removes the old clues, so the reliable test is the request itself, verified out of band. Names and job titles are easy for an attacker to research, so getting them right proves nothing."
 
@@ -334,7 +334,7 @@ units:
       - id: cc-2c-q19
         type: mcq
         q: "An audit finds that under a rule forcing complex 8-character passwords to change every 30 days, most staff choose patterns such as 'Autumn2026!' and simply increment them. Which policy change would MOST improve password protection?"
-        choices: ["Allow long passphrases, screen them against breach lists, and change only on suspected compromise", "Shorten the forced-change interval from 30 days to 14 days for all staff", "Require two more symbols and one more digit in every new password", "Replace the help desk reset process with personal security questions"]
+        choices: ["Allow long passphrases, screened against breach lists, changed only on compromise", "Shorten the forced-change interval from 30 days to 14 days for all staff", "Require two more symbols and one more digit in every new password", "Replace the help desk reset process with personal security questions"]
         answer: 0
         why: "Length and screening against known-compromised passwords add real strength, while frequent forced changes push people into predictable patterns. Shortening the interval intensifies the very behaviour the audit found."
       - id: cc-2c-q20

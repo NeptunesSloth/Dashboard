@@ -972,17 +972,17 @@ units:
           - "Ping checks every 10 seconds instead of every 60"
           - "Scheduled network discovery of the branch subnets"
           - "A second syslog collector for the branch router"
-          - "Performance monitoring of the branch link's utilisation, latency and loss over time"
+          - "Performance monitoring of the branch link"
         answer: 3
-        why: "Availability monitoring answers only 'is it up?', and it is; performance monitoring measures how well the link works and shows the afternoon pattern. Pinging more often would still prove only that the router is reachable."
+        why: "Availability monitoring answers only 'is it up?', and it is; performance monitoring records the link's utilisation, latency and loss over time, which shows the afternoon pattern. Pinging more often would still prove only that the router is reachable."
       - id: np-3e-q28
         type: mcq
         q: "A baseline shows that a file server normally sends about 2 GB a day to the internet, spread across office hours. Which setting would MOST quickly reveal a compromise in which the server sends 40 GB overnight at a steady, moderate rate?"
         choices:
-          - "An alert when outbound volume departs sharply from the baseline for that time of day"
+          - "An alert on departures from the time-of-day baseline"
           - "A fixed alert when the internet link passes 95% utilisation"
           - "An SNMP trap when the server's switch port goes down"
-          - "A weekly report of the top ten talkers"
+          - "A weekly report of the top ten talkers on the link"
         answer: 0
         why: "Anomaly alerting compares current readings with the baseline and notifies on a departure from normal, even when no fixed limit is crossed. A steady overnight transfer may never reach 95% of the link, and a weekly report arrives days too late."
       - id: np-3e-q29

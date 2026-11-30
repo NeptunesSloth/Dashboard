@@ -326,7 +326,7 @@ units:
          whys: ["Best: stops the theft, keeps the shop trading and preserves memory and disk.", "Stops the theft but halts orders and discards memory.", "Stops the theft but halts orders and destroys both memory and disk evidence.", "Keeps the shop running and the evidence intact, but customer records keep leaving."]}
       - {id: cy-3y-q15, type: mcq,
          q: "Ransomware was detected on 20 May. The timeline shows the intruder's first access was on 11 May. After eradication, the team restores the file server from the backup taken on 17 May. What is the problem with this recovery?",
-         choices: ["It was taken after the first access, so it may hold the backdoor", "The backup is too old, so recent orders will be lost", "Restoring any backup always destroys the chain of custody", "The backup should have been restored before eradication"],
+         choices: ["It postdates the intrusion, so it may still hold the backdoor", "The backup is too old, so recent orders will be lost", "Restoring any backup always destroys the chain of custody", "The backup should have been restored before eradication"],
          answer: 0,
          why: "A backup is only known to be clean if it predates the earliest compromise, which was 11 May, not the detection date. Restoring the 17 May copy can bring the intruder's foothold back with the data."}
       - {id: cy-3y-q16, type: mcq,

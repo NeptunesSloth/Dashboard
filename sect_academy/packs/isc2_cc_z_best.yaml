@@ -380,7 +380,7 @@ units:
         best: true
         q: "The marketing team wants to start using a public generative AI tool next week to draft campaigns from its customer research. Following ISC2's Code of Professional Conduct on emerging technologies, what should the security professional advocate FIRST?"
         choices:
-          - "A short review of what the tool is needed for, its scope and its terms, with controls agreed before use begins"
+          - "A review of the need, scope and terms, with controls agreed before use"
           - "Blocking every AI website at the proxy until further notice"
           - "Letting the team start now, and auditing its use after three months"
           - "Buying the tool's enterprise licence straight away, since paid versions are safer"
@@ -936,7 +936,7 @@ units:
         choices:
           - "Deploy endpoint detection and response software to every laptop"
           - "Train staff not to open unexpected attachments or run unknown files"
-          - "Remove local administrator rights, with self-service for adding approved printers and software"
+          - "Remove the admin rights and offer approved self-service installs"
           - "Block a list of known malicious programs on every laptop"
         answer: 2
         why: "The malware gets full rights because the user has them. Removing the unneeded privilege, while still meeting the original need, deals with the cause."
@@ -1017,7 +1017,7 @@ units:
           - "Require a second factor at every sign-in, for every user and device"
           - "Require longer passwords for everyone, changed every 60 days"
           - "Block every sign-in that comes from outside the home country"
-          - "Risk-based sign-in, using behaviour analytics to ask for a second factor only when unusual"
+          - "Behaviour analytics that trigger step-up authentication"
         answer: 3
         why: "Analytics that learn each user's normal pattern can step up authentication only when something looks wrong, which meets both the security need and the constraint the stem sets."
         whys:
@@ -1670,7 +1670,7 @@ units:
           - "Let it close every alert it scores as low risk, with no analyst ever reviewing them"
           - "Turn off the alert sources that it labels as noisy, so that the queue stays short"
           - "Leave it switched off, and keep working through alerts in the order they arrive"
-          - "Let it group and rank alerts, with analysts confirming top incidents and sampling what it marks low"
+          - "Let it group and rank; people confirm the top ones and sample the rest"
         answer: 3
         why: "AI-assisted correlation is meant to cut alert fatigue, but practitioners must still tell a routine automated event from one that needs human intervention. Grouping and ranking reduce the noise; people still confirm what matters and check what the model dismisses."
         whys:
@@ -1683,7 +1683,7 @@ units:
         best: true
         q: "A discovery scan shows that staff in four departments use AI browser extensions and chat tools that IT never approved. Some are used for legitimate work, and nobody yet knows what data each one sends or where. Which response is BEST?"
         choices:
-          - "Add the tools to the asset inventory and review each with its users, approving or blocking it"
+          - "Inventory the tools and review each with its users, then approve or block it"
           - "Block every AI service at the web proxy, permanently and without exception"
           - "Send all staff an email warning them about the dangers of AI tools"
           - "Note the finding and pick it up at the next annual audit of IT"

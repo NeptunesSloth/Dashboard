@@ -547,7 +547,7 @@ units:
          why: "A mirror protects against a failed disk by writing every change to both disks, deletions and encryption included, so it is storage redundancy, not a backup. Neither disk is offline and RAID keeps no history; only separate, versioned or immutable backups bring the data back."}
       - {id: sp-3e-q27, type: mcq,
          q: "All 400 of a company's virtual servers, including those at its recovery site, run on one hypervisor product. A flaw in that hypervisor lets one crafted packet crash every host. Which change BEST limits the effect of such a flaw?",
-         choices: ["Adding more hosts that run the same hypervisor", "Moving the recovery site to another region", "Clustering the hosts within each data centre", "Running part of the estate on a different virtualization platform"],
+         choices: ["Adding more hosts that run the same hypervisor", "Moving the recovery site to another region", "Clustering the hosts within each data centre", "Running some servers on a second hypervisor"],
          answer: 3,
          why: "When every host shares one hypervisor, one flaw is a single point of failure across every site; a second virtualization platform keeps part of the estate running. More hosts, another region and clustering all repeat the same hypervisor and fail in the same way."}
       - {id: sp-3e-m01, type: multi,
