@@ -38,27 +38,27 @@ units:
           - {stage: detail, kind: choose, q: "Where is Hugo from?", options: ["London", "Paris", "Lyon"], answer: "London", lines: [3], why: "'Je suis anglais, de Londres.' Lyon is Léa's city; Paris is only his guess about her."}
           - {stage: detail, kind: tfn, q: "Léa is from Paris.", answer: "false", lines: [3, 4], why: "Asked 'tu es de Paris ?', she answers 'non, je suis de Lyon'."}
           - {stage: detail, kind: tfn, q: "Hugo is pleased by what Léa tells him about her father.", answer: "true", lines: [5], why: "'Un père anglais ! C'est bien.'"}
-          - {stage: detail, kind: tfn, q: "Léa's mother is French.", answer: "not said", lines: [4], why: "Léa only speaks about her father."}
+          - {stage: detail, kind: tfn, q: "Léa's mother is French.", answer: "not said", lines: [4], why: "Léa only speaks about her father: 'mon père est anglais'."}
           - {stage: detail, kind: choose, q: "What do Hugo and Léa's father have in common?", options: ["They are both English", "They are both from London", "They are both students"], answer: "They are both English", lines: [3, 4], why: "Hugo says 'je suis anglais' and Léa says 'mon père est anglais'. London is Hugo's city: nobody says where her father lives."}
       - id: fr-ls-01-b
         type: listening
         title: "Before the lesson"
         scene: "A woman speaks to a man at a language school."
         lines:
-          - {who: A, name: "Madame Morel", l2: "Bonjour, monsieur. Je suis madame Morel, le professeur de français.", l1: "Good morning. I am Mrs Morel, the French teacher."}
+          - {who: A, name: "Madame Morel", l2: "Bonjour, monsieur. Je suis madame Morel, la professeure de français.", l1: "Good morning. I am Mrs Morel, the French teacher."}
           - {who: B, name: "Monsieur Baker", l2: "Bonjour, madame Morel. Je m'appelle Tom Baker. Enchanté.", l1: "Good morning, Mrs Morel. My name is Tom Baker. Pleased to meet you."}
           - {who: A, name: "Madame Morel", l2: "Enchantée, monsieur Baker. D'où êtes-vous ?", l1: "Pleased to meet you, Mr Baker. Where are you from?"}
           - {who: B, name: "Monsieur Baker", l2: "Je suis américain. Ma femme est française, elle est de Paris.", l1: "I'm American. My wife is French, she is from Paris."}
           - {who: A, name: "Madame Morel", l2: "Vous avez des enfants ?", l1: "Do you have children?"}
           - {who: B, name: "Monsieur Baker", l2: "Oui, madame, nous avons un fils. Il a dix ans.", l1: "Yes, we have a son. He is ten."}
         questions:
-          - {stage: gist, kind: choose, q: "Who is Mrs Morel?", options: ["The French teacher", "Mr Baker's wife", "A student in the class", "Mr Baker's mother"], answer: "The French teacher", lines: [0], why: "'Je suis madame Morel, le professeur de français.'"}
+          - {stage: gist, kind: choose, q: "Who is Mrs Morel?", options: ["The French teacher", "Mr Baker's wife", "A student in the class", "Mr Baker's mother"], answer: "The French teacher", lines: [0], why: "'Je suis madame Morel, la professeure de français.'"}
           - {stage: gist, kind: choose, q: "How well do the two know each other?", options: ["They have only just met", "They have been friends for years", "They met once, last year"], answer: "They have only just met", lines: [0, 1, 2], why: "They give their names and both say 'enchanté(e)'."}
           - {stage: detail, kind: choose, q: "Where is Mr Baker from?", options: ["He is American", "He is French", "He is English"], answer: "He is American", lines: [3], why: "'Je suis américain.' It is his wife who is French."}
           - {stage: detail, kind: choose, q: "Who is from Paris?", options: ["Mr Baker's wife", "Mrs Morel herself", "Mr Baker's son"], answer: "Mr Baker's wife", lines: [3], why: "'Ma femme est française, elle est de Paris.'"}
           - {stage: detail, kind: tfn, q: "Mr Baker has two children.", answer: "false", lines: [5], why: "'Nous avons un fils': one son."}
           - {stage: detail, kind: tfn, q: "His son is ten years old.", answer: "true", lines: [5], why: "'Il a dix ans.'"}
-          - {stage: detail, kind: tfn, q: "Mrs Morel has children.", answer: "not said", lines: [4], why: "She asks about his children and says nothing of her own."}
+          - {stage: detail, kind: tfn, q: "Mrs Morel has children.", answer: "not said", lines: [4], why: "She asks 'vous avez des enfants ?' and says nothing of her own."}
       - id: fr-ls-01-c
         type: listening
         title: "Chloé and Marc"
@@ -77,7 +77,7 @@ units:
           - {stage: detail, kind: choose, q: "What do Emma and Marc's brother have in common?", options: ["They are both in Paris", "They are both students", "They are both teachers"], answer: "They are both in Paris", lines: [2, 3], why: "She is a student 'à Paris'; he is a teacher 'à Paris'."}
           - {stage: detail, kind: tfn, q: "Marc's brother is a student.", answer: "false", lines: [3], why: "'Mon frère est professeur.'"}
           - {stage: detail, kind: tfn, q: "Marc's brother has two daughters.", answer: "true", lines: [5], why: "'Il a deux filles.'"}
-          - {stage: detail, kind: tfn, q: "Chloé has a brother too.", answer: "not said", lines: [0, 4], why: "We hear about her sister only."}
+          - {stage: detail, kind: tfn, q: "Chloé has a brother too.", answer: "not said", lines: [0, 4], why: "We hear about her sister only, 'voici ma sœur, Emma'; the brother is Marc's: 'tu as un frère, Marc ?'"}
 
   - id: fr-ls-02
     title: "Days and times"
@@ -92,7 +92,7 @@ units:
         scene: "Two students talk at school in the morning."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["cours", "jeudi", "samedi", "jour", "soir", "semaine"]
+          options: ["cours", "jeudi", "samedi", "jour", "soir", "lundi"]
           heard: ["cours", "jeudi", "jour"]
         lines:
           - {who: A, name: "Inès", l2: "Salut, Théo ! Le cours d'anglais, c'est quel jour ?", l1: "Hi, Théo! The English class, what day is it?"}
@@ -108,7 +108,7 @@ units:
           - {stage: detail, kind: choose, q: "What time is it now?", options: ["Quarter past nine", "Quarter to nine", "Nine o'clock"], answer: "Quarter past nine", lines: [3], why: "'Il est neuf heures et quart.'"}
           - {stage: detail, kind: tfn, q: "The class is at the school where they are.", answer: "true", lines: [5], why: "'Ici, à l'école.'"}
           - {stage: detail, kind: tfn, q: "It is an English class.", answer: "true", lines: [0], why: "'Le cours d'anglais.'"}
-          - {stage: detail, kind: tfn, q: "Théo likes Mrs Petit's classes.", answer: "not said", lines: [5], why: "He names the teacher but gives no opinion."}
+          - {stage: detail, kind: tfn, q: "Théo likes Mrs Petit's classes.", answer: "not said", lines: [5], why: "He names the teacher, 'avec madame Petit', but gives no opinion."}
       - id: fr-ls-02-b
         type: listening
         title: "Are you working?"
@@ -123,12 +123,12 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "Why does Julie call Karim?", options: ["To invite him to her birthday dinner", "To ask him about his work", "To ask where his school is", "To tell him that there is no class this week"], answer: "To invite him to her birthday dinner", lines: [0, 2], why: "'Samedi, c'est mon anniversaire. Nous mangeons au restaurant.'"}
           - {stage: gist, kind: choose, q: "What does Karim decide?", options: ["He will come to the dinner", "He cannot come because of work", "He will come another day"], answer: "He will come to the dinner", lines: [3, 5], why: "'Oui, merci !' and 'à samedi !'."}
-          - {stage: detail, kind: choose, q: "When does Karim work on Saturday?", options: ["In the morning", "In the evening", "At eight", "He does not work on Saturday"], answer: "In the morning", lines: [1], why: "'Samedi, je travaille le matin.'"}
+          - {stage: detail, kind: choose, q: "When does Karim work on Saturday?", options: ["In the morning", "In the evening", "At eight", "In the afternoon"], answer: "In the morning", lines: [1], why: "'Samedi, je travaille le matin.'"}
           - {stage: detail, kind: choose, q: "Whose restaurant is it?", options: ["Julie's brother's", "Karim's brother's", "Julie's father's"], answer: "Julie's brother's", lines: [4], why: "'Le restaurant de mon frère', and Julie is speaking."}
           - {stage: detail, kind: tfn, q: "The dinner is at eight.", answer: "true", lines: [2, 3], why: "'À huit heures', said by both."}
           - {stage: detail, kind: tfn, q: "The restaurant is in front of the school.", answer: "true", lines: [4], why: "'Il est devant l'école.'"}
           - {stage: detail, kind: tfn, q: "Julie's birthday is on Friday.", answer: "false", lines: [2], why: "'Samedi, c'est mon anniversaire.'"}
-          - {stage: detail, kind: tfn, q: "Karim's birthday is on Sunday.", answer: "not said", lines: [2], why: "Only Julie's birthday is mentioned."}
+          - {stage: detail, kind: tfn, q: "Karim's birthday is on Sunday.", answer: "not said", lines: [2], why: "Only Julie's birthday is mentioned: 'samedi, c'est mon anniversaire'."}
       - id: fr-ls-02-c
         type: listening
         title: "Nina's call"
@@ -141,13 +141,13 @@ units:
           - {who: A, name: "Nina", l2: "Il est six heures moins le quart.", l1: "It's quarter to six."}
           - {who: B, name: "Paul", l2: "J'arrive à six heures et quart, Nina.", l1: "I'll be there at quarter past six, Nina."}
         questions:
-          - {stage: gist, kind: choose, q: "What is the problem?", options: ["Paul is not where Nina is waiting", "Nina does not know the time of the film", "There is no film today", "Paul does not like the film"], answer: "Paul is not where Nina is waiting", lines: [0, 1], why: "She asks where he is; he is at home."}
-          - {stage: gist, kind: choose, q: "Who has the day wrong?", options: ["Paul", "Nina", "Both of them"], answer: "Paul", lines: [1, 2, 3], why: "He thinks the film is tomorrow; when Nina says it is today he says sorry."}
+          - {stage: gist, kind: choose, q: "What is the problem?", options: ["Paul is not where Nina is waiting", "Nina does not know the time of the film", "There is no film today", "Paul does not like the film"], answer: "Paul is not where Nina is waiting", lines: [0, 1], why: "'Paul, où es-tu ?' — 'Je suis à la maison.'"}
+          - {stage: gist, kind: choose, q: "Who has the day wrong?", options: ["Paul", "Nina", "Both of them"], answer: "Paul", lines: [1, 2, 3], why: "'Le film, c'est demain, non ?' — 'Non, Paul ! Le film, c'est aujourd'hui' — 'Excuse-moi !'"}
           - {stage: detail, kind: choose, q: "What time does the film start?", options: ["Six o'clock", "Quarter to six", "Quarter past six"], answer: "Six o'clock", lines: [0], why: "'Le film est à six heures.' Quarter to six is now; quarter past six is when Paul arrives."}
           - {stage: detail, kind: choose, q: "What day is it?", options: ["Friday", "Thursday", "Saturday"], answer: "Friday", lines: [2], why: "'Aujourd'hui, vendredi.'"}
-          - {stage: detail, kind: tfn, q: "Paul will be there before the film starts.", answer: "false", lines: [0, 5], why: "The film is at six and he arrives at quarter past six."}
-          - {stage: detail, kind: tfn, q: "When they speak, the film has already started.", answer: "false", lines: [0, 4], why: "It is quarter to six and the film is at six."}
-          - {stage: detail, kind: tfn, q: "Paul was working today.", answer: "not said", lines: [1], why: "He says he is at home, not what he has been doing."}
+          - {stage: detail, kind: tfn, q: "Paul will be there before the film starts.", answer: "false", lines: [0, 5], why: "'Le film est à six heures' and 'j'arrive à six heures et quart'."}
+          - {stage: detail, kind: tfn, q: "When they speak, the film has already started.", answer: "false", lines: [0, 4], why: "'Il est six heures moins le quart', and the film is 'à six heures'."}
+          - {stage: detail, kind: tfn, q: "Paul was working today.", answer: "not said", lines: [1], why: "He says 'je suis à la maison', not what he has been doing."}
 
   - id: fr-ls-03
     title: "Ordering food and drink"
@@ -172,13 +172,13 @@ units:
           - {who: A, name: "Madame Roux", l2: "Merci, Antoine. Combien ça coûte ?", l1: "Thank you, Antoine. How much is it?"}
           - {who: B, name: "Antoine", l2: "Six euros, madame Roux. Bon appétit !", l1: "Six euros, Mrs Roux. Enjoy your meal!"}
         questions:
-          - {stage: gist, kind: choose, q: "Where is Mrs Roux?", options: ["In a café", "In a supermarket", "At home with her family", "In a class"], answer: "In a café", lines: [0, 4, 5], why: "She orders a coffee and then asks how much it is."}
+          - {stage: gist, kind: choose, q: "Where is Mrs Roux?", options: ["In a café", "In a supermarket", "At home with her family", "In a class"], answer: "In a café", lines: [0, 4, 5], why: "She orders 'un café' and then asks 'combien ça coûte ?'."}
           - {stage: gist, kind: choose, q: "What does Mrs Roux want?", options: ["A drink and something to eat", "A drink, and nothing to eat", "Food, and nothing to drink"], answer: "A drink and something to eat", lines: [0, 2, 3], why: "'Un café', and then 'du pain avec du fromage'."}
           - {stage: detail, kind: choose, q: "How does she want her coffee?", options: ["Without milk", "With milk", "With cold milk"], answer: "Without milk", lines: [1, 2], why: "Antoine offers milk and she says 'non, merci, pas de lait'."}
           - {stage: detail, kind: choose, q: "What does she want with her bread?", options: ["Cheese", "Milk", "Nothing"], answer: "Cheese", lines: [2, 3], why: "'Du pain avec du fromage', and Antoine repeats it."}
-          - {stage: detail, kind: tfn, q: "Antoine says her order back to her correctly.", answer: "true", lines: [2, 3], why: "She asks for 'un café', then 'du pain avec du fromage'; he says 'un café, du pain et du fromage'."}
+          - {stage: detail, kind: tfn, q: "Antoine says her order back to her correctly.", answer: "true", lines: [0, 2, 3], why: "She asks for 'un café', then 'du pain avec du fromage'; he says 'un café, du pain et du fromage'."}
           - {stage: detail, kind: tfn, q: "It costs four euros.", answer: "false", lines: [5], why: "'Six euros.'"}
-          - {stage: detail, kind: tfn, q: "Mrs Roux comes to this café every day.", answer: "not said", lines: [0, 1], why: "They know each other's names, but nobody says how often she comes."}
+          - {stage: detail, kind: tfn, q: "Mrs Roux comes to this café every day.", answer: "not said", lines: [0, 1], why: "They know each other's names, 'bonjour, madame Roux', but nobody says how often she comes."}
       - id: fr-ls-03-b
         type: listening
         title: "A call in the evening"
@@ -193,11 +193,11 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "Who is Sophie?", options: ["She works at a restaurant", "She is Mr Blanc's wife", "She is Mr Blanc's friend"], answer: "She works at a restaurant", lines: [0], why: "She answers the phone: 'Restaurant Lyon, bonsoir ! Ici Sophie.'"}
           - {stage: gist, kind: choose, q: "What is Mr Blanc doing?", options: ["Ordering a meal", "Booking a table", "Asking when the restaurant opens"], answer: "Ordering a meal", lines: [1, 4], why: "He says what he would like, 'je voudrais du poisson avec des légumes', and Sophie asks 'qu'est-ce que vous voulez boire ?'."}
-          - {stage: detail, kind: choose, q: "What will Mr Blanc eat in the end?", options: ["A salad with cheese", "Fish with vegetables", "Meat with salad", "Fish with salad"], answer: "A salad with cheese", lines: [2, 3, 4], why: "No fish today, he never eats meat, so the salad with cheese."}
+          - {stage: detail, kind: choose, q: "What will Mr Blanc eat in the end?", options: ["A salad with cheese", "Fish with vegetables", "Meat with salad", "Fish with salad"], answer: "A salad with cheese", lines: [2, 3, 4], why: "'Il n'y a pas de poisson aujourd'hui', 'je ne mange jamais de viande', so 'une salade avec du fromage'."}
           - {stage: detail, kind: choose, q: "What does Sophie say about the fish?", options: ["There is none today", "It comes with vegetables", "It is very good"], answer: "There is none today", lines: [2], why: "'Il n'y a pas de poisson aujourd'hui.'"}
           - {stage: detail, kind: tfn, q: "Mr Blanc sometimes eats meat.", answer: "false", lines: [3], why: "'Je ne mange jamais de viande.'"}
           - {stage: detail, kind: tfn, q: "He will drink water.", answer: "true", lines: [5], why: "'De l'eau, s'il vous plaît.'"}
-          - {stage: detail, kind: tfn, q: "The meal costs ten euros.", answer: "not said", lines: [4], why: "No price is mentioned in the call."}
+          - {stage: detail, kind: tfn, q: "The meal costs ten euros.", answer: "not said", lines: [4], why: "'Une salade avec du fromage', and no price is mentioned in the call."}
       - id: fr-ls-03-c
         type: listening
         title: "Lucas's table"
@@ -212,7 +212,7 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "What has happened?", options: ["Lucas has been given the wrong drink", "Lucas has no money to pay the bill", "The café has no more tea today", "Lucas has been given a cold tea"], answer: "Lucas has been given the wrong drink", lines: [0, 2], why: "'Ce n'est pas un thé. C'est un café avec du lait.'"}
           - {stage: gist, kind: choose, q: "What does Manon do about it?", options: ["She says sorry and explains the mistake", "She says it is exactly what he ordered", "She tells him to drink it anyway"], answer: "She says sorry and explains the mistake", lines: [3], why: "'Excuse-moi ! C'est le café de madame Petit.'"}
-          - {stage: detail, kind: choose, q: "What did Lucas order?", options: ["A tea", "A coffee with milk", "A tea with milk"], answer: "A tea", lines: [0, 5], why: "He complains that it is not a tea, and a tea is what is on his bill."}
+          - {stage: detail, kind: choose, q: "What did Lucas order?", options: ["A tea", "A coffee with milk", "A tea with milk"], answer: "A tea", lines: [0, 5], why: "He complains 'ce n'est pas un thé', and his bill is 'un thé : trois euros'."}
           - {stage: detail, kind: choose, q: "Whose drink has Lucas been given?", options: ["Mrs Petit's", "Manon's own", "A man's at the next table"], answer: "Mrs Petit's", lines: [3], why: "'C'est le café de madame Petit.'"}
           - {stage: detail, kind: tfn, q: "Lucas drinks coffee now and then.", answer: "false", lines: [2], why: "'Je ne bois jamais de café.'"}
           - {stage: detail, kind: tfn, q: "Lucas has to pay three euros.", answer: "true", lines: [5], why: "'Un thé : trois euros.'"}
@@ -247,7 +247,7 @@ units:
           - {stage: detail, kind: choose, q: "Which way does she turn after going straight on?", options: ["Left", "Right", "She does not turn"], answer: "Left", lines: [3, 4], why: "'Tournez à gauche'; right is the side the chemist's is on afterwards."}
           - {stage: detail, kind: tfn, q: "The chemist's is near a bank.", answer: "true", lines: [3], why: "'Près de la banque.'"}
           - {stage: detail, kind: tfn, q: "The chemist's is far away.", answer: "false", lines: [2, 3], why: "'Non, ce n'est pas loin.'"}
-          - {stage: detail, kind: tfn, q: "The chemist's is open today.", answer: "not said", lines: [1, 3], why: "Mr Morin says where it is, not whether it is open."}
+          - {stage: detail, kind: tfn, q: "The chemist's is open today.", answer: "not said", lines: [1, 3], why: "Mr Morin says where it is, 'dans la rue de la Gare', not whether it is open."}
       - id: fr-ls-04-b
         type: listening
         title: "Zoé at the station"
@@ -266,7 +266,7 @@ units:
           - {stage: detail, kind: choose, q: "Which way does she go at the supermarket?", options: ["Left", "Right", "Straight on"], answer: "Left", lines: [4, 5], why: "She asks 'à droite ou à gauche ?' and he answers 'à gauche'."}
           - {stage: detail, kind: tfn, q: "Rémi lives near the station.", answer: "false", lines: [1], why: "'J'habite loin de la gare.'"}
           - {stage: detail, kind: tfn, q: "Rémi's house is near the supermarket.", answer: "true", lines: [3], why: "'Ma maison est près du supermarché.'"}
-          - {stage: detail, kind: tfn, q: "Rémi's house is big.", answer: "not said", lines: [3, 5], why: "He only says where it is."}
+          - {stage: detail, kind: tfn, q: "Rémi's house is big.", answer: "not said", lines: [3, 5], why: "He only says where it is: 'près du supermarché', 'dans la rue du Musée'."}
       - id: fr-ls-04-c
         type: listening
         title: "Monsieur Faure"
@@ -284,8 +284,8 @@ units:
           - {stage: detail, kind: choose, q: "Where is Mr Faure when he phones?", options: ["In Station Street", "In Lyon Street", "At the hotel"], answer: "In Station Street", lines: [2], why: "'Je suis dans la rue de la Gare.'"}
           - {stage: detail, kind: choose, q: "Where is the museum?", options: ["In Lyon Street, near the hotel", "In Station Street, near a school", "Near the station"], answer: "In Lyon Street, near the hotel", lines: [3], why: "'Dans la rue de Lyon, près de l'hôtel.'"}
           - {stage: detail, kind: tfn, q: "The museum is far from where he is.", answer: "false", lines: [4, 5], why: "He asks 'c'est loin ?' and she says 'non'."}
-          - {stage: detail, kind: tfn, q: "The museum is closed today.", answer: "not said", lines: [3, 5], why: "Camille says where it is, not whether it is open."}
-          - {stage: detail, kind: order, q: "Put the way to the museum in order.", items: ["He goes straight on", "He turns right", "He finds the museum on his left"], lines: [5], why: "'Allez tout droit et tournez à droite. Le musée est à gauche.'"}
+          - {stage: detail, kind: tfn, q: "The museum is closed today.", answer: "not said", lines: [3, 5], why: "Camille says where it is, 'dans la rue de Lyon, près de l'hôtel', not whether it is open."}
+          - {stage: detail, kind: choose, q: "Which way does Camille send him after he goes straight on?", options: ["Right, and the museum is on his left", "Left, and the museum is on his right", "Right, and the museum is on his right"], answer: "Right, and the museum is on his left", lines: [5], why: "'Allez tout droit et tournez à droite. Le musée est à gauche.'"}
 
   - id: fr-ls-05
     title: "Shops and prices"
@@ -316,7 +316,7 @@ units:
           - {stage: detail, kind: choose, q: "Apart from the price, what does Mr Henri say about the green dress?", options: ["It is very beautiful", "It is new", "It is the last one left"], answer: "It is very beautiful", lines: [3], why: "'Elle est très belle.'"}
           - {stage: detail, kind: choose, q: "How much does Alice pay?", options: ["Thirty-five euros", "Sixty euros", "Ninety-five euros"], answer: "Thirty-five euros", lines: [3, 5], why: "She buys only the green dress: 'ça fait trente-cinq euros'."}
           - {stage: detail, kind: tfn, q: "Alice can pay by card.", answer: "true", lines: [4, 5], why: "She asks 'je peux payer par carte ?' and Mr Henri says 'oui'."}
-          - {stage: detail, kind: tfn, q: "The dress is a present for Alice's sister.", answer: "not said", lines: [4], why: "She never says who the dress is for."}
+          - {stage: detail, kind: tfn, q: "The dress is a present for Alice's sister.", answer: "not said", lines: [4], why: "She says 'je prends la verte', never who the dress is for."}
       - id: fr-ls-05-b
         type: listening
         title: "Victor calls first"
@@ -335,7 +335,7 @@ units:
           - {stage: detail, kind: choose, q: "Which bag does Victor choose, and why?", options: ["The small one, because the big one costs too much", "The big one, because it is better", "The small one, because he does not like the big one's colour"], answer: "The small one, because the big one costs too much", lines: [4], why: "'Le grand est trop cher. Je voudrais le petit.'"}
           - {stage: detail, kind: tfn, q: "The shop is open today.", answer: "true", lines: [1], why: "'Oui, nous sommes ouverts.'"}
           - {stage: detail, kind: tfn, q: "The shop is open tomorrow.", answer: "false", lines: [1], why: "'Demain, dimanche, le magasin est fermé.'"}
-          - {stage: detail, kind: tfn, q: "Victor will come to the shop this afternoon.", answer: "not said", lines: [4, 5], why: "He says which bag he wants, not when he will come."}
+          - {stage: detail, kind: tfn, q: "Victor will come to the shop this afternoon.", answer: "not said", lines: [4, 5], why: "'Je voudrais le petit' — 'À bientôt !': he says which bag he wants, not when he will come."}
       - id: fr-ls-05-c
         type: listening
         title: "Élise pays"
@@ -348,7 +348,7 @@ units:
           - {who: A, name: "Élise", l2: "Merci. Je n'ai pas d'argent sur moi. Je peux payer par carte ?", l1: "Thank you. I have no money on me. Can I pay by card?"}
           - {who: B, name: "Monsieur Noël", l2: "Oui, Élise. Par carte, cinquante euros.", l1: "Yes, Élise. By card, fifty euros."}
         questions:
-          - {stage: gist, kind: choose, q: "What goes wrong?", options: ["Mr Noël asks for too much money", "Élise cannot find a book", "The shop does not have the books", "Élise wants to give the bag back"], answer: "Mr Noël asks for too much money", lines: [1, 2, 3], why: "He says seventy-five, Élise adds it up to fifty, and he says sorry."}
+          - {stage: gist, kind: choose, q: "What goes wrong?", options: ["They do not agree on the total", "Élise cannot find a book", "The shop does not have the books", "Élise wants to give the bag back"], answer: "They do not agree on the total", lines: [1, 2, 3], why: "He says 'ça fait soixante-quinze euros'; Élise answers 'soixante-quinze ? Non !' and adds it up: 'ça fait cinquante'."}
           - {stage: gist, kind: choose, q: "Who is right about the total?", options: ["Élise", "Mr Noël", "Neither"], answer: "Élise", lines: [2, 3], why: "Mr Noël answers 'excusez-moi' and repeats her sum."}
           - {stage: detail, kind: choose, q: "What is Élise buying?", options: ["A red bag and two books", "A red bag and three books", "A black bag and two books"], answer: "A red bag and two books", lines: [1], why: "'Un sac rouge et deux livres.'"}
           - {stage: detail, kind: choose, q: "How much does Élise pay in the end?", options: ["Fifty euros", "Seventy-five euros", "Thirty euros"], answer: "Fifty euros", lines: [3, 5], why: "'Trente et vingt, ça fait cinquante euros', and fifty again at the end."}
@@ -411,14 +411,14 @@ units:
           - {who: A, name: "Nadia", l2: "Et les bagages ?", l1: "And the luggage?"}
           - {who: B, name: "Éric", l2: "Ils sont arrivés à la montagne avec nous !", l1: "It arrived in the mountains with us!"}
         questions:
-          - {stage: gist, kind: choose, q: "What is Éric's story about?", options: ["A passport that went missing", "Luggage that the airline lost", "A flight that left late", "A car that broke down"], answer: "A passport that went missing", lines: [5, 7], why: "His wife did not have her passport: it was on the kitchen table."}
+          - {stage: gist, kind: choose, q: "What is Éric's story about?", options: ["A passport that went missing", "Luggage that the airline lost", "A flight that left late", "A car that broke down"], answer: "A passport that went missing", lines: [5, 7], why: "'Ma femme a vu qu'elle n'avait pas son passeport': it was 'sur la table de la cuisine'."}
           - {stage: gist, kind: choose, q: "How did it end?", options: ["They caught their flight", "They missed their flight", "They went by car instead"], answer: "They caught their flight", lines: [9], why: "'Nous avons pris notre vol.'"}
           - {stage: detail, kind: choose, q: "Whose passport was missing?", options: ["His wife's", "Éric's", "Their son's"], answer: "His wife's", lines: [5], why: "'Ma femme a vu qu'elle n'avait pas son passeport.'"}
           - {stage: detail, kind: choose, q: "Where was the passport?", options: ["On the kitchen table", "In the car", "In the luggage", "At the desk in the airport"], answer: "On the kitchen table", lines: [7], why: "'À la maison, sur la table de la cuisine.'"}
           - {stage: detail, kind: choose, q: "When did their son reach the airport?", options: ["At half past seven", "At six", "At eight", "At half past eight"], answer: "At half past seven", lines: [9], why: "'Il est arrivé à sept heures et demie': after their arrival at six, before the flight at eight."}
           - {stage: detail, kind: tfn, q: "The stay in the mountains was a disappointment.", answer: "false", lines: [1], why: "'Le séjour était super.' Only the journey was a story."}
           - {stage: detail, kind: tfn, q: "They went skiing in the mountains.", answer: "not said", lines: [0, 1], why: "Éric only says that 'le séjour était super'; what they did there is never mentioned."}
-          - {stage: detail, kind: order, q: "Put the morning in order.", items: ["They arrive at the airport", "They see that a passport is missing", "Their son arrives", "They take their flight"], lines: [3, 5, 9], why: "Six o'clock at the airport, then the passport, the son at half past seven, the flight at eight."}
+          - {stage: detail, kind: order, q: "Put the morning in order.", items: ["They arrive at the airport", "They see that a passport is missing", "Their son arrives", "They take their flight"], lines: [3, 5, 9], why: "'Nous sommes arrivés à l'aéroport à six heures', then the passport, the son 'à sept heures et demie', and the flight at eight."}
       - id: fr-ls-06-c
         type: listening
         title: "A room for the weekend"
@@ -444,7 +444,7 @@ units:
           - {stage: detail, kind: choose, q: "Why does Sarah accept the room although it is expensive?", options: ["It is late and she is tired", "She likes the hotel very much", "Thomas has already paid for it"], answer: "It is late and she is tired", lines: [9], why: "'Il est déjà dix heures du soir et je suis fatiguée.'"}
           - {stage: detail, kind: tfn, q: "The room they take costs ninety euros.", answer: "true", lines: [8], why: "'Elle coûte quatre-vingt-dix euros.'"}
           - {stage: detail, kind: tfn, q: "The room they take is a big one.", answer: "false", lines: [8], why: "'Il reste une petite chambre.'"}
-          - {stage: detail, kind: tfn, q: "Breakfast is included in the price of the room.", answer: "not said", lines: [8, 11], why: "We hear the price and the time of breakfast, not whether one includes the other."}
+          - {stage: detail, kind: tfn, q: "Breakfast is included in the price of the room.", answer: "not said", lines: [8, 11], why: "We hear the price, 'quatre-vingt-dix euros', and 'le petit déjeuner est à huit heures', not whether one includes the other."}
 
   - id: fr-ls-07
     title: "At the market"
@@ -480,7 +480,7 @@ units:
           - {stage: detail, kind: choose, q: "Which apples does she take, and why?", options: ["Red ones, because her children do not like green ones", "Green ones, because her children do not like red ones", "Red ones, because they cost less"], answer: "Red ones, because her children do not like green ones", lines: [2, 3], why: "'Des rouges. Mes enfants n'aiment pas les vertes.'"}
           - {stage: detail, kind: choose, q: "How much cheese does she buy?", options: ["Two pieces", "One piece", "A whole kilo"], answer: "Two pieces", lines: [7, 8], why: "She changes her mind: 'un morceau… non, deux morceaux'."}
           - {stage: detail, kind: tfn, q: "She buys some vegetables.", answer: "false", lines: [6, 7], why: "He offers 'de beaux légumes' and she says 'non, merci'."}
-          - {stage: detail, kind: tfn, q: "She should get one euro back.", answer: "true", lines: [10, 11], why: "It comes to nine euros and she gives ten."}
+          - {stage: detail, kind: tfn, q: "She should get one euro back.", answer: "true", lines: [10, 11], why: "'Ça fait neuf euros' — 'voici dix euros'."}
           - {stage: detail, kind: tfn, q: "Mrs Colin has three children.", answer: "not said", lines: [3], why: "She says 'mes enfants', never how many."}
           - {stage: detail, kind: order, q: "Put what she asks for in order.", items: ["Apples", "Lettuce", "Cheese", "The total"], lines: [1, 5, 7, 9], why: "'Un kilo de pommes', then 'de la salade ?', then the cheese, then 'ça fait combien ?'."}
       - id: fr-ls-07-b
@@ -503,15 +503,15 @@ units:
           - {stage: gist, kind: choose, q: "Why does Hélène phone Maxime?", options: ["To tell him what to buy", "To ask him to come home", "To tell him she will be late", "To ask where the market is"], answer: "To tell him what to buy", lines: [1, 2], why: "He asks 'qu'est-ce que j'achète ?' and she gives the list."}
           - {stage: gist, kind: choose, q: "Why is tonight's dinner special?", options: ["Maxime's parents are coming", "It is Hélène's birthday", "They are eating at a restaurant"], answer: "Maxime's parents are coming", lines: [6, 7, 8], why: "'Tes parents ne mangent pas de viande' … 'ils arrivent à quelle heure ?'"}
           - {stage: detail, kind: choose, q: "Which of these does Maxime NOT need to buy?", options: ["Coffee", "Apples", "Milk", "Bread"], answer: "Coffee", lines: [3, 4], why: "'Il en reste ?' — 'Oui, il y a un paquet dans la cuisine.'"}
-          - {stage: detail, kind: choose, q: "Why fish and not meat?", options: ["His parents do not eat meat", "Hélène herself does not eat meat", "Maxime does not eat meat"], answer: "His parents do not eat meat", lines: [5, 6], why: "'Du poisson. Tes parents ne mangent pas de viande.'"}
+          - {stage: detail, kind: choose, q: "Who chooses fish for tonight, and why?", options: ["Hélène, because Maxime's parents do not eat meat", "Maxime, because his own parents do not eat meat", "Hélène, because Maxime himself does not eat meat"], answer: "Hélène, because Maxime's parents do not eat meat", lines: [5, 6], why: "Maxime asks 'de la viande ou du poisson ?' and Hélène answers 'du poisson. Tes parents ne mangent pas de viande.'"}
           - {stage: detail, kind: tfn, q: "There is still some cheese at home.", answer: "false", lines: [4], why: "'Il n'y a plus de fromage.'"}
           - {stage: detail, kind: tfn, q: "Maxime's parents arrive at seven.", answer: "true", lines: [7, 8], why: "'Ils arrivent à quelle heure ?' — 'À sept heures.'"}
-          - {stage: detail, kind: tfn, q: "Maxime went to the market by car.", answer: "not said", lines: [0, 1], why: "He is at the market; how he got there is not mentioned."}
+          - {stage: detail, kind: tfn, q: "Maxime went to the market by car.", answer: "not said", lines: [0, 1], why: "'Oui, j'y suis': he is at the market; how he got there is not mentioned."}
           - {stage: detail, kind: choose, q: "Why must Maxime hurry?", options: ["The market closes at noon", "Hélène needs the bread by noon", "The fish will all be gone by noon"], answer: "The market closes at noon", lines: [10], why: "'Dépêche-toi : le marché ferme à midi !'"}
       - id: fr-ls-07-c
         type: listening
         title: "Antoine and Madame Aubry"
-        scene: "Antoine goes into a shop, as he does most mornings."
+        scene: "Antoine goes into a shop where they know him."
         lines:
           - {who: A, name: "Madame Aubry", l2: "Bonjour, Antoine ! Qu'est-ce que je vous donne ?", l1: "Good morning, Antoine! What can I get you?"}
           - {who: B, name: "Antoine", l2: "Bonjour, madame Aubry. Deux pains, s'il vous plaît, et une boîte de chocolats.", l1: "Good morning, Mrs Aubry. Two loaves, please, and a box of chocolates."}
@@ -532,7 +532,7 @@ units:
           - {stage: detail, kind: choose, q: "How much does everything cost?", options: ["Seventeen euros", "Fifteen euros", "Twenty euros", "Twenty-three euros"], answer: "Seventeen euros", lines: [6], why: "'Quinze et deux… dix-sept euros.'"}
           - {stage: detail, kind: tfn, q: "In the end Antoine gets three euros back in all.", answer: "true", lines: [8, 10], why: "Two euros first, then 'voici un euro'."}
           - {stage: detail, kind: tfn, q: "The two loaves cost eight euros.", answer: "false", lines: [4, 6], why: "'Quinze et deux': the bread is two euros. Eight is the price of the small box."}
-          - {stage: detail, kind: tfn, q: "Mrs Aubry makes the chocolates herself.", answer: "not said", lines: [1, 4], why: "She gives the sizes and the prices of the boxes; who makes the chocolates is never said."}
+          - {stage: detail, kind: tfn, q: "Mrs Aubry makes the chocolates herself.", answer: "not said", lines: [1, 4], why: "She gives the sizes and the prices, 'la grande boîte coûte quinze euros'; who makes the chocolates is never said."}
 
   - id: fr-ls-08
     title: "A place to live"
@@ -570,7 +570,7 @@ units:
           - {stage: detail, kind: choose, q: "How does the rent compare with what Nicolas pays now?", options: ["It is lower", "It is higher", "It is the same"], answer: "It is lower", lines: [9], why: "'C'est moins cher que mon appartement au centre-ville.'"}
           - {stage: detail, kind: tfn, q: "He must pay for the heating on top of the eight hundred euros.", answer: "false", lines: [8], why: "'Le chauffage est compris aussi.'"}
           - {stage: detail, kind: tfn, q: "The bus stop is in front of the building.", answer: "true", lines: [10], why: "'L'arrêt de bus est devant l'immeuble.'"}
-          - {stage: detail, kind: tfn, q: "Mrs Fabre lives in the same building.", answer: "not said", lines: [0, 6], why: "She shows the flat; where she lives herself is never mentioned."}
+          - {stage: detail, kind: tfn, q: "Mrs Fabre lives in the same building.", answer: "not said", lines: [0, 6], why: "She shows the flat, 'nous sommes au premier étage'; where she lives herself is never mentioned."}
       - id: fr-ls-08-b
         type: listening
         title: "Marion and Damien"
@@ -596,7 +596,7 @@ units:
           - {stage: detail, kind: choose, q: "Whose wish settles the choice?", options: ["Marion's: she prefers the quiet and the garden", "Damien's: he prefers the quiet and the garden", "Marion's: she wants the lower rent", "Damien's: he wants the lower rent"], answer: "Marion's: she prefers the quiet and the garden", lines: [10, 11], why: "'Moi, je préfère le calme et le jardin.' — 'Bon. Alors nous prenons l'appartement en banlieue.'"}
           - {stage: detail, kind: tfn, q: "The flat in the suburbs is smaller than the one in the centre.", answer: "false", lines: [3], why: "The centre flat 'est plus petit'."}
           - {stage: detail, kind: tfn, q: "From the suburbs, Damien's train journey takes forty minutes.", answer: "true", lines: [6, 7], why: "'Tu vas prendre le train tous les jours ?' — 'Oui, quarante minutes.'"}
-          - {stage: detail, kind: tfn, q: "The flat in the suburbs has two bedrooms.", answer: "not said", lines: [3, 5], why: "We hear its rent and that it has a garden, never how many rooms it has."}
+          - {stage: detail, kind: tfn, q: "The flat in the suburbs has two bedrooms.", answer: "not said", lines: [3, 5], why: "We hear its rent, 'sept cents', and that 'il y a un jardin', never how many rooms it has."}
       - id: fr-ls-08-c
         type: listening
         title: "A call to Monsieur Roche"
@@ -652,13 +652,13 @@ units:
           - {who: A, name: "Madame Lemoine", l2: "Non. Vous devez rester à la maison deux jours et vous reposer.", l1: "No. You must stay at home for two days and rest."}
           - {who: B, name: "Monsieur Carré", l2: "Merci. Au revoir.", l1: "Thank you. Goodbye."}
         questions:
-          - {stage: gist, kind: choose, q: "Who is Mrs Lemoine?", options: ["Mr Carré's doctor", "Mr Carré's boss", "A friend who is a nurse", "Mr Carré's wife"], answer: "Mr Carré's doctor", lines: [0, 6, 8], why: "She asks what is wrong, says what the illness is and gives a prescription."}
+          - {stage: gist, kind: choose, q: "Who is Mrs Lemoine?", options: ["Mr Carré's doctor", "Mr Carré's boss", "A friend who is a nurse", "Mr Carré's wife"], answer: "Mr Carré's doctor", lines: [0, 6, 8], why: "She asks 'qu'est-ce qui ne va pas ?', says 'c'est un rhume' and gives him 'l'ordonnance'."}
           - {stage: gist, kind: choose, q: "How ill is Mr Carré?", options: ["Not seriously ill", "Seriously ill", "She cannot tell yet"], answer: "Not seriously ill", lines: [6], why: "'Ce n'est pas grave. C'est un rhume, ce n'est pas la grippe.'"}
           - {stage: detail, kind: choose, q: "What is wrong with Mr Carré when he arrives?", options: ["A sore throat and a cough", "A sore throat and a headache", "A cough and a sore back"], answer: "A sore throat and a cough", lines: [1], why: "'J'ai mal à la gorge et je tousse beaucoup.'"}
           - {stage: detail, kind: choose, q: "How often must he take the medicine?", options: ["Three times a day", "Twice a day", "Once a day for three days"], answer: "Three times a day", lines: [8], why: "'Trois fois par jour.'"}
           - {stage: detail, kind: tfn, q: "He has a temperature this morning.", answer: "false", lines: [3], why: "'Ce matin, je n'en ai plus.'"}
           - {stage: detail, kind: tfn, q: "He has been ill for three days.", answer: "true", lines: [4, 5], why: "'Depuis trois jours.'"}
-          - {stage: detail, kind: tfn, q: "Mr Carré works in an office.", answer: "not said", lines: [9], why: "He asks about going to work but never says where he works."}
+          - {stage: detail, kind: tfn, q: "Mr Carré works in an office.", answer: "not said", lines: [9], why: "He asks 'je peux aller au travail demain ?' but never says where he works."}
           - {stage: detail, kind: choose, q: "What does she say about work?", options: ["He must stay at home for two days", "He can go to work tomorrow", "He must stay at home for three days"], answer: "He must stay at home for two days", lines: [9, 10], why: "'Vous devez rester à la maison deux jours.' Three is how many days he has been ill."}
       - id: fr-ls-09-b
         type: listening
@@ -685,7 +685,7 @@ units:
           - {stage: detail, kind: choose, q: "When is his appointment?", options: ["Tomorrow at quarter past six", "Tomorrow at quarter to six", "Tomorrow at half past six"], answer: "Tomorrow at quarter past six", lines: [6, 7, 10], why: "'À demain, six heures et quart.'"}
           - {stage: detail, kind: tfn, q: "He has had this problem for a week.", answer: "true", lines: [3], why: "'Depuis une semaine.'"}
           - {stage: detail, kind: choose, q: "What do you think 'cabinet' means in Sandrine's first line?", options: ["the place where a doctor sees patients", "the part of a hospital for emergencies", "a chemist's shop that is open at night", "the home of a doctor who visits patients"], answer: "the place where a doctor sees patients", lines: [0, 1, 4], why: "Mr Vidal phones it to make an appointment and Sandrine gives out the times: 'le cabinet' is a doctor's practice. An office where people work at desks is 'un bureau'."}
-          - {stage: detail, kind: tfn, q: "Mr Vidal has seen this doctor before.", answer: "not said", lines: [8, 9], why: "Sandrine asks his name, but nobody says whether he has been before."}
+          - {stage: detail, kind: tfn, q: "Mr Vidal has seen this doctor before.", answer: "not said", lines: [8, 9], why: "Sandrine asks 'vous vous appelez comment ?', but nobody says whether he has been before."}
       - id: fr-ls-09-c
         type: listening
         title: "Not tonight"
@@ -710,7 +710,7 @@ units:
           - {stage: detail, kind: choose, q: "What will Bruno bring her?", options: ["Two bottles of water", "Medicine from the chemist's", "Water and medicine", "Nothing"], answer: "Two bottles of water", lines: [8, 9, 10], why: "She has her medicine but no water: 'j'arrive avec deux bouteilles'."}
           - {stage: detail, kind: choose, q: "What do you think 'si' means in Bruno's last line?", options: ["if", "yes", "because", "when"], answer: "if", lines: [10], why: "Going to hospital depends on a condition: 'si demain ça ne va pas mieux' — if it is no better tomorrow."}
           - {stage: detail, kind: tfn, q: "The medicine she took this morning has made her feel better.", answer: "false", lines: [3], why: "'J'ai pris un médicament ce matin, mais je ne vais pas mieux.'"}
-          - {stage: detail, kind: tfn, q: "Bruno goes to the cinema without her tonight.", answer: "not said", lines: [0, 10], why: "He says he is coming over with water, but nothing about the film after that."}
+          - {stage: detail, kind: tfn, q: "Bruno goes to the cinema without her tonight.", answer: "not said", lines: [0, 10], why: "He says 'j'arrive avec deux bouteilles', but nothing about the film after that."}
 
   # ------------------------------------------------------------------ B1
   - id: fr-ls-10
@@ -777,7 +777,7 @@ units:
           - {stage: detail, kind: tfn, q: "Marc is sure they will finish in time.", answer: "false", lines: [7], why: "'Je doute qu'on puisse tout finir à temps.'"}
           - {stage: detail, kind: choose, q: "What do Claire and Marc not agree about?", options: ["When the boss should be warned about it", "Whether the deadline is too short", "Which of them should speak to the client"], answer: "When the boss should be warned about it", lines: [8, 9, 10], why: "Marc would speak to him today ('à ta place, je lui parlerais aujourd'hui'); Claire will only do it on Thursday evening, if they have not finished."}
           - {stage: detail, kind: choose, q: "On which day are they speaking?", options: ["Wednesday", "Thursday", "Monday", "Friday"], answer: "Wednesday", lines: [1, 8], why: "Nobody names the day, but Friday is 'dans deux jours' and Thursday evening is still to come: it is Wednesday."}
-          - {stage: detail, kind: tfn, q: "The client is from Lyon.", answer: "not said", lines: [2, 5], why: "Lyon is where the team Marc meets tomorrow comes from; nobody says where the client is from."}
+          - {stage: detail, kind: tfn, q: "The client is from Lyon.", answer: "not said", lines: [2, 5], why: "Lyon is where the team Marc meets comes from, 'l'équipe de Lyon'; nobody says where the client is from."}
       - id: fr-ls-10-c
         type: listening
         title: "Sophie and Antoine"
@@ -803,7 +803,7 @@ units:
           - {stage: detail, kind: tfn, q: "Antoine is afraid that Sophie would miss the city.", answer: "true", lines: [5], why: "'J'ai peur que tu regrettes la ville.'"}
           - {stage: detail, kind: tfn, q: "Sophie has always lived in a big city.", answer: "false", lines: [6], why: "'J'ai habité dans un village quand j'étais petite.'"}
           - {stage: detail, kind: choose, q: "How many children do they have?", options: ["Two", "One", "Three", "Four"], answer: "Two", lines: [2, 9], why: "Nobody gives the number, but they speak of 'les enfants' and then of 'tous les quatre': the two parents and two children."}
-          - {stage: detail, kind: tfn, q: "Sophie has a job in Paris too.", answer: "not said", lines: [3, 4], why: "Antoine speaks of his own office in Paris and of his own boss; Sophie's work is never mentioned."}
+          - {stage: detail, kind: tfn, q: "Sophie has a job in Paris too.", answer: "not said", lines: [3, 4], why: "'Mon bureau est ici, à Paris' is Antoine's office and 'ton patron' his boss; Sophie's own work is never mentioned."}
 
   - id: fr-ls-11
     title: "When things go wrong"
@@ -840,7 +840,7 @@ units:
           - {stage: detail, kind: choose, q: "Why was her first train late?", options: ["There was a breakdown", "There was a strike", "It waited for another train"], answer: "There was a breakdown", lines: [2, 3], why: "'Il y a eu une panne ce matin.'"}
           - {stage: detail, kind: choose, q: "How late was her train from Paris?", options: ["Forty minutes", "Thirty minutes", "A quarter of an hour"], answer: "Forty minutes", lines: [2], why: "'Quarante minutes de retard.' Thirty minutes is the delay from which money is paid back, and 'le quart' is how much of the price."}
           - {stage: detail, kind: choose, q: "Would the bus get her to Bordeaux in time for her appointment?", options: ["No: it arrives two hours too late", "Yes: it arrives two hours early", "No: it leaves after the appointment"], answer: "No: it arrives two hours too late", lines: [4, 7], why: "Nobody says so, but her appointment was at three ('quinze heures') and the bus only arrives at five ('dix-sept heures')."}
-          - {stage: detail, kind: tfn, q: "She has to buy a new ticket for the six o'clock train.", answer: "false", lines: [5], why: "'Vous n'avez pas besoin d'acheter un autre billet.'"}
+          - {stage: detail, kind: tfn, q: "She has to buy a new ticket for the next train.", answer: "false", lines: [5], why: "'Vous n'avez pas besoin d'acheter un autre billet.'"}
           - {stage: detail, kind: choose, q: "How much of the ticket price will she get back?", options: ["A quarter", "Half", "All of it"], answer: "A quarter", lines: [9], why: "'On vous rembourse le quart du prix.'"}
           - {stage: detail, kind: tfn, q: "She will have to wait six hours for the next train to Bordeaux.", answer: "true", lines: [3, 4], why: "The next one 'part à dix-huit heures', and she answers 'mais il est midi !'."}
       - id: fr-ls-11-b
@@ -868,7 +868,7 @@ units:
           - {stage: detail, kind: choose, q: "When did she notice that the bag was gone?", options: ["On Monday evening, at home", "On Monday at lunchtime", "Yesterday, at her office"], answer: "On Monday evening, at home", lines: [4], why: "'Lundi soir, chez moi, je me suis rendu compte que je ne l'avais plus.'"}
           - {stage: detail, kind: choose, q: "How did the man who had the bag get in touch with her?", options: ["He rang her office: the number was in the bag", "He rang her at home: the number was in the bag", "He rang her mobile: the number was in the bag"], answer: "He rang her office: the number was in the bag", lines: [2, 10], why: "'Il a téléphoné à mon bureau : il avait trouvé le numéro dans le sac.' Her mobile was in the bag itself."}
           - {stage: detail, kind: choose, q: "Why can she not use her bank card now?", options: ["She had it cancelled before the bag turned up", "The bank cancelled it by mistake that week", "It was damaged while the bag was lost"], answer: "She had it cancelled before the bag turned up", lines: [6, 12], why: "She rang the bank on Monday evening 'pour annuler ma carte'; the bag only came back yesterday, so the card in it is 'annulée'."}
-          - {stage: detail, kind: order, q: "Put what happened in order.", items: ["She has lunch", "She sees that the bag is gone", "She phones the bank", "She gets the bag back"], lines: [2, 4, 6, 8, 10], why: "She tells the end first. In fact: lunch on Monday ('j'y avais déjeuné lundi midi'), Monday evening at home ('je me suis rendu compte que je ne l'avais plus'), the bank 'le même soir', and the bag came back only 'hier'."}
+          - {stage: detail, kind: choose, q: "How did Manon feel when she found that the bag was gone?", options: ["Really angry", "Very worried", "Calm: it did not matter"], answer: "Really angry", lines: [4, 6], why: "'Je me suis rendu compte que je ne l'avais plus' … 'j'étais vraiment en colère'. 'Ce n'est pas grave' is about the new card, at the end."}
           - {stage: detail, kind: tfn, q: "She has to wait two days for a new bank card.", answer: "false", lines: [12], why: "'Il faut que j'attende dix jours pour avoir une nouvelle carte.'"}
       - id: fr-ls-11-c
         type: listening
@@ -929,7 +929,7 @@ units:
           - {who: A, name: "Julie", l2: "Le samedi matin, je dors ! Bon, d'accord. À quelle heure ?", l1: "On Saturday mornings I sleep! Oh, all right. What time?"}
           - {who: B, name: "Thomas", l2: "À neuf heures, devant le parc. Et prends de l'eau !", l1: "At nine, in front of the park. And bring some water!"}
         questions:
-          - {stage: gist, kind: choose, q: "What are Julie and Thomas mostly talking about?", options: ["How Thomas got fitter, and how Julie could too", "A diet that they have both just started", "A sports club they both go to", "Why Thomas has sold his car"], answer: "How Thomas got fitter, and how Julie could too", lines: [1, 3, 7], why: "He has lost eight kilos by cycling to work and avoiding sugar, and he tells her how she could begin."}
+          - {stage: gist, kind: choose, q: "What are Julie and Thomas mostly talking about?", options: ["How Thomas got fitter, and how Julie could too", "A diet that they have both just started", "A sports club they both go to", "Why Thomas has sold his car"], answer: "How Thomas got fitter, and how Julie could too", lines: [1, 3, 7], why: "'J'ai maigri de huit kilos': 'je vais au bureau à vélo' and 'j'évite le sucre'; then he tells her how she could begin: 'descends du bus deux arrêts plus tôt'."}
           - {stage: gist, kind: choose, q: "What does Julie agree to do?", options: ["Train in the park with Thomas tomorrow morning", "Start cycling to work with him on Monday morning", "Go on a diet with him", "Stop taking the bus"], answer: "Train in the park with Thomas tomorrow morning", lines: [11, 12, 13], why: "'Viens avec nous !' — 'Bon, d'accord. À quelle heure ?'"}
           - {stage: detail, kind: choose, q: "How did Thomas lose weight?", options: ["By cycling to work and avoiding sugar", "By cycling to work and doing sport in the evening", "By going on a diet", "By walking twenty minutes a day"], answer: "By cycling to work and avoiding sugar", lines: [2, 3], why: "Asked about a diet he says 'pas vraiment': 'je vais au bureau à vélo. Et j'évite le sucre.' Sport in the evening is what Julie has tried."}
           - {stage: detail, kind: choose, q: "Why can Julie not cycle to work?", options: ["She lives too far from her office", "She has no bicycle", "She is too tired in the morning"], answer: "She lives too far from her office", lines: [6], why: "'J'habite trop loin du bureau pour y aller à vélo.'"}
@@ -964,7 +964,7 @@ units:
           - {stage: detail, kind: choose, q: "What makes Maxime change his mind?", options: ["He learns that the charges could go up", "Lucie tells him what the glass is used for", "Lucie promises to stop complaining", "He sees that it only takes a minute"], answer: "He learns that the charges could go up", lines: [4, 5, 6, 7], why: "He does not say so, but the new bottles only get a 'peut-être'; it is at 'les charges augmenteraient' that he answers 'je ne savais pas. Bon, d'accord'."}
           - {stage: detail, kind: tfn, q: "This is the first time this week that Maxime has got it wrong.", answer: "false", lines: [2], why: "'C'est la troisième fois cette semaine !'"}
           - {stage: detail, kind: choose, q: "How long may Lucie stay in the shower from now on?", options: ["Ten minutes", "Twenty minutes", "Half an hour"], answer: "Ten minutes", lines: [9, 10, 11, 12], why: "He says half an hour, she says ten minutes, he says 'vingt, au moins'; what she accepts is 'dix minutes, pas plus'."}
-          - {stage: detail, kind: tfn, q: "Lucie has lived in the flat longer than Maxime.", answer: "not said", lines: [2], why: "She states the rule, 'ici, on trie les déchets'; who moved in first is never said."}
+          - {stage: detail, kind: tfn, q: "The owner of the flat lives in the same building.", answer: "not said", lines: [6], why: "Lucie passes on what 'le propriétaire a dit'; where he lives is never said."}
       - id: fr-ls-12-c
         type: listening
         title: "Théo and his mother"
@@ -988,11 +988,11 @@ units:
           - {stage: gist, kind: choose, q: "What is Théo's mother worried about?", options: ["He is at his computer so late that he sleeps too little", "He has stopped seeing his friends", "He talks online to people she does not know", "He has stopped going to school and stays in his room all day"], answer: "He is at his computer so late that he sleeps too little", lines: [0, 4, 6], why: "'Tu es encore devant ton écran ?' … 'tu manques de sommeil' … 'il faut que tu dormes au moins huit heures'."}
           - {stage: gist, kind: choose, q: "What do they agree?", options: ["A time to stop each evening, later on Fridays and Saturdays", "No computer at all for a month", "The computer only at the weekend", "That Théo will choose the time himself if his results are good"], answer: "A time to stop each evening, later on Fridays and Saturdays", lines: [10, 12, 13], why: "'D'accord pour dix heures et demie'; on Fridays and Saturdays later, 'mais pas après minuit'. — 'D'accord.'"}
           - {stage: detail, kind: choose, q: "How does his mother know that he fell asleep in class?", options: ["His teacher phoned her", "Théo told her himself", "One of his friends told her"], answer: "His teacher phoned her", lines: [2, 3, 4], why: "'Qui t'a dit ça ?' — 'Ton professeur m'a téléphoné.'"}
-          - {stage: detail, kind: choose, q: "What time does his mother ask for first?", options: ["Ten o'clock", "Eleven o'clock", "Half past ten", "Midnight"], answer: "Ten o'clock", lines: [7, 8], why: "Théo offers eleven; she answers 'à dix heures'. Half past ten is what they agree afterwards."}
+          - {stage: detail, kind: choose, q: "Where must Théo's phone stay at night?", options: ["In the living room", "In his own room", "In his mother's room"], answer: "In the living room", lines: [8], why: "'Ton portable reste dans le salon pendant la nuit.'"}
           - {stage: detail, kind: choose, q: "Why does Théo ask for a later time?", options: ["His friends only come online at half past nine", "He has homework to finish before he goes online", "He is not tired before eleven"], answer: "His friends only come online at half past nine", lines: [9], why: "'Mes copains se connectent à neuf heures et demie !'"}
           - {stage: detail, kind: choose, q: "On a Tuesday evening, when will Théo have to stop?", options: ["At half past ten", "At ten", "At eleven", "At midnight"], answer: "At half past ten", lines: [10, 12], why: "Tuesday is not named, but half past ten is the rule and only 'le vendredi et le samedi' may he stay later."}
           - {stage: detail, kind: tfn, q: "If his results are no better in a month, the rule will become stricter.", answer: "true", lines: [10], why: "'Si tes résultats ne sont pas meilleurs dans un mois, ce sera dix heures': half an hour earlier than they have just agreed."}
-          - {stage: detail, kind: tfn, q: "Théo's father agrees with the new rule.", answer: "not said", lines: [8, 10], why: "Only his mother speaks; a father is never mentioned."}
+          - {stage: detail, kind: tfn, q: "Théo's father agrees with the new rule.", answer: "not said", lines: [8, 10], why: "Only his mother speaks, 'd'accord pour dix heures et demie'; a father is never mentioned."}
 
   - id: fr-ls-13
     title: "Favours and mix-ups"
@@ -1007,8 +1007,8 @@ units:
         scene: "Romain goes to see his friend Camille."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["voiture", "anniversaire", "clés", "panne", "billet", "valise"]
-          heard: ["voiture", "anniversaire", "clés"]
+          options: ["voiture", "anniversaire", "chien", "panne", "billet", "valise"]
+          heard: ["voiture", "anniversaire", "chien"]
         lines:
           - {who: A, name: "Romain", l2: "Camille, tu peux me rendre service ? J'ai besoin de ta voiture ce week-end.", l1: "Camille, can you do me a favour? I need your car this weekend."}
           - {who: B, name: "Camille", l2: "Encore ? La dernière fois, tu me l'as rendue avec deux jours de retard.", l1: "Again? Last time you gave it back to me two days late."}
@@ -1026,7 +1026,7 @@ units:
           - {who: B, name: "Camille", l2: "De rien. Je te donne les clés samedi à midi.", l1: "You're welcome. I'll give you the keys on Saturday at noon."}
         questions:
           - {stage: gist, kind: choose, q: "What does Romain want from Camille?", options: ["To borrow her car for the weekend", "To go to the sea with her for the weekend", "To leave his dog with her", "To get a lift to the station"], answer: "To borrow her car for the weekend", lines: [0], why: "'J'ai besoin de ta voiture ce week-end.'"}
-          - {stage: gist, kind: choose, q: "What is Camille's answer in the end?", options: ["Yes, but with several conditions", "No, because of last time", "Yes, and for as long as he likes", "She will think about it"], answer: "Yes, but with several conditions", lines: [5, 7, 9, 11], why: "She lends it from Saturday noon, and wants it back on Sunday before eight, clean, and with no dog in it."}
+          - {stage: gist, kind: choose, q: "What is Camille's answer in the end?", options: ["Yes, but with several conditions", "No, because of last time", "Yes, and for as long as he likes", "She will think about it"], answer: "Yes, but with several conditions", lines: [5, 7, 9, 11], why: "She lends it 'à partir de midi', wants it back 'dimanche avant vingt heures', 'propre', and 'pas de chien dans ma voiture'."}
           - {stage: detail, kind: choose, q: "Why can Romain and Léa not go by train?", options: ["There is a strike on Saturday", "No train goes as far as the sea", "The journey takes too long by train"], answer: "There is a strike on Saturday", lines: [3, 4], why: "'Il y a une grève samedi.'"}
           - {stage: detail, kind: choose, q: "From when can he have the car?", options: ["Saturday at noon", "Saturday morning", "Friday evening", "Sunday morning"], answer: "Saturday at noon", lines: [5, 13], why: "She needs it 'samedi matin pour aller au marché', so 'à partir de midi'."}
           - {stage: detail, kind: choose, q: "Why must the car be back before eight on Sunday evening?", options: ["Camille leaves for work at seven on Monday", "Camille goes to the market early on Monday", "There is another strike on Monday morning"], answer: "Camille leaves for work at seven on Monday", lines: [7], why: "'Lundi, je pars au travail à sept heures.'"}
@@ -1345,7 +1345,7 @@ units:
           - {stage: gist, kind: choose, q: "What are most of Mrs Girard's questions about?", options: ["Why he is leaving, and his weak points", "His studies, and where he lives", "The pay and the hours he expects"], answer: "Why he is leaving, and his weak points", lines: [4, 6, 8], why: "'Pourquoi souhaitez-vous la quitter ?', 'qu'est-ce qui ne va pas, là-bas ?', 'quel est votre principal défaut ?'"}
           - {stage: detail, kind: choose, q: "What is Mr Mercier's job now?", options: ["Project manager in a clothing company", "Head of marketing in a clothing company", "Project manager in a marketing agency"], answer: "Project manager in a clothing company", lines: [3], why: "'Je suis chef de projet dans une entreprise lyonnaise de vêtements.'"}
           - {stage: detail, kind: choose, q: "What seems to be his real reason for leaving?", options: ["He does not get on well with his boss", "He wants more responsibility", "He wants to move nearer the station"], answer: "He does not get on well with his boss", lines: [5, 6, 7], why: "His first answer, 'évoluer … plus de responsabilités', is what 'tous les candidats' say; pushed, he admits 'mon chef et moi, nous ne sommes pas toujours d'accord'."}
-          - {stage: detail, kind: choose, q: "What does Mrs Girard think of 'I'm a bit of a perfectionist'?", options: ["It is what everybody says", "It is a real weakness", "It is a good quality for the job"], answer: "It is what everybody says", lines: [9, 10], why: "'C'est la réponse classique.'"}
+          - {stage: detail, kind: choose, q: "What do Mrs Girard's replies to his first reason for leaving and to 'perfectionniste' have in common?", options: ["She takes both as answers anyone would give", "She takes both as good signs for the job in hand", "She lets both pass without a word"], answer: "She takes both as answers anyone would give", lines: [6, 10], why: "She does not say it in one sentence, but to the first she answers 'c'est ce que disent tous les candidats', and to the second 'c'est la réponse classique'."}
           - {stage: detail, kind: choose, q: "What went wrong with last year's project?", options: ["It was a week late: he did it all himself", "His team made mistakes in it, and he had to do it again himself", "His boss gave it to someone else"], answer: "It was a week late: he did it all himself", lines: [11], why: "'J'ai voulu tout faire moi-même au lieu de déléguer, et j'ai rendu un projet avec une semaine de retard.'"}
           - {stage: detail, kind: choose, q: "How much travel does the job involve?", options: ["One week a month", "Two weeks a month", "One day a week"], answer: "One week a month", lines: [12], why: "'Des déplacements, une semaine par mois.'"}
           - {stage: detail, kind: tfn, q: "Mr Mercier would be free to start the job in a month.", answer: "true", lines: [13], why: "'Je peux commencer dans un mois : mon préavis n'est que de quatre semaines.'"}
@@ -1374,9 +1374,9 @@ units:
           - {stage: detail, kind: choose, q: "How has she tried to sort this out before today?", options: ["She sent photos, and has phoned once before", "She wrote to the manager, and has had no reply", "She took photos to the shop, and was sent away"], answer: "She sent photos, and has phoned once before", lines: [1, 3], why: "'C'est la deuxième fois que j'appelle cette semaine' and 'j'ai envoyé des photos lundi'."}
           - {stage: detail, kind: choose, q: "What is wrong with the sofa?", options: ["The fabric is torn and a foot is broken", "The fabric is torn, but nothing is broken", "A foot is broken, but the fabric is fine"], answer: "The fabric is torn and a foot is broken", lines: [3], why: "'Le tissu est déchiré sur le côté, et un pied est cassé.'"}
           - {stage: detail, kind: choose, q: "What does Thomas offer her first?", options: ["Twenty per cent off if she keeps it", "A free repair at her home", "Her delivery costs back, and nothing more"], answer: "Twenty per cent off if she keeps it", lines: [6], why: "'Une remise de vingt pour cent si vous le gardez.'"}
-          - {stage: detail, kind: choose, q: "Why does Mrs Petit stay on the line?", options: ["She does not trust them to call her back", "She wants to speak to the manager", "Thomas asks her to wait"], answer: "She does not trust them to call her back", lines: [8, 9], why: "'Demain, c'est ce qu'on m'a dit lundi': she was promised an answer before and got none."}
+          - {stage: detail, kind: choose, q: "Why does Mrs Petit stay on the line?", options: ["She does not trust them to call her back", "A new sofa was promised before, and never came", "Thomas asks her to wait"], answer: "She does not trust them to call her back", lines: [8, 9], why: "'Demain, c'est ce qu'on m'a dit lundi': she was promised an answer before and got none."}
           - {stage: detail, kind: choose, q: "On which day will the damaged sofa be taken away?", options: ["On Tuesday", "On Monday", "On Saturday"], answer: "On Tuesday", lines: [10], why: "'Un nouveau canapé vous sera livré mardi, et on reprend l'autre le même jour.'"}
-          - {stage: detail, kind: tfn, q: "Mrs Petit bought the sofa in the shop itself.", answer: "not said", lines: [1, 3], why: "She gives an order number and the sofa was delivered; whether she ordered it in the shop or online is never said."}
+          - {stage: detail, kind: tfn, q: "Mrs Petit bought the sofa in the shop itself.", answer: "not said", lines: [1, 3], why: "She gives 'commande numéro quatre cent douze' and the sofa 'a été livré samedi'; whether she ordered it in the shop or online is never said."}
 
   # ------------------------------------------------------------------ C1
   - id: fr-ls-17
@@ -1412,12 +1412,12 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "What is the first item of the meeting about?", options: ["A building that will not be ready on time", "A plan to build a swimming pool", "A road that must be closed for repairs", "The rising cost of heating the old town hall"], answer: "A building that will not be ready on time", lines: [0, 1], why: "'Faire le point sur le chantier de la nouvelle école' … 'nous avons trois semaines de retard'."}
           - {stage: gist, kind: choose, q: "Which way does the discussion lead?", options: ["Keeping the pupils in the old school for a month", "Paying the workers to work on Saturdays all summer", "Asking the mayor for the money that is missing"], answer: "Keeping the pupils in the old school for a month", lines: [10, 11, 12], why: "The pupils 'pourraient passer leur premier mois dans la vieille école': 'une idée qui vaut la peine', and for Karima 'c'est toujours moins cher que quarante mille euros'."}
-          - {stage: detail, kind: tfn, q: "Damien thinks the delay could get longer.", answer: "true", lines: [1], why: "'Je crains que ce ne soit qu'un début': ne … que is only; he fears it is only the beginning."}
+          - {stage: detail, kind: tfn, q: "It is Karima who fears that the delay is only the beginning.", answer: "false", lines: [1], why: "Damien says it, just after 'nous avons trois semaines de retard': 'je crains que ce ne soit qu'un début'. Karima's worry is the money."}
           - {stage: detail, kind: choose, q: "How does Isabelle Royer first take the news?", options: ["She reminds Damien of what he said last time", "She asks who is going to pay for it", "She suggests that the opening date be put back"], answer: "She reminds Damien of what he said last time", lines: [2], why: "'À la dernière réunion, vous nous aviez assuré que tout allait bien.'"}
           - {stage: detail, kind: choose, q: "What has caused the delay?", options: ["The firm supplying the windows closed down", "The workers refused to work on Saturdays", "The budget was cut just after the last meeting"], answer: "The firm supplying the windows closed down", lines: [3], why: "'L'entreprise qui devait livrer les fenêtres a fermé ses portes le mois dernier.'"}
           - {stage: detail, kind: choose, q: "'C'est la piscine qui saute.' What does Karima mean?", options: ["The swimming pool project would have to be dropped", "The swimming pool would cost forty thousand euros", "The swimming pool would open later than the new school"], answer: "The swimming pool project would have to be dropped", lines: [8], why: "'Si on le dépense ici, c'est la piscine qui saute': the money would no longer be there for the pool."}
           - {stage: detail, kind: choose, q: "What is Karima's view of using the old school?", options: ["She accepts it, without enthusiasm", "She accepts it gladly, as the ideal answer", "She accepts it, but only if the mayor agrees"], answer: "She accepts it, without enthusiasm", lines: [12], why: "'Ce n'est pas parfait, mais c'est toujours moins cher que quarante mille euros': a yes, said coolly."}
-          - {stage: detail, kind: tfn, q: "It is Damien who will inform the mayor.", answer: "false", lines: [13], why: "'J'en ferai part au maire dès cet après-midi', says Isabelle Royer; Damien is to write the minutes: 'vous rédigerez le compte rendu'."}
+          - {stage: detail, kind: tfn, q: "Damien is the one who will write the minutes.", answer: "true", lines: [13], why: "'Damien, vous rédigerez le compte rendu.' Isabelle Royer tells the mayor herself: 'j'en ferai part au maire dès cet après-midi'."}
       - id: fr-ls-17-b
         type: listening
         title: "The third week"
@@ -1440,7 +1440,7 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "What is the main point of disagreement?", options: ["How much pay should go up", "Working on Saturdays", "The cost of energy", "How long the strike has lasted"], answer: "How much pay should go up", lines: [1, 2], why: "'Tant que la direction refusera de parler des salaires…' — 'une augmentation de cinq pour cent pour tous'."}
           - {stage: gist, kind: choose, q: "Where do they end up?", options: ["With an offer that the staff still have to accept", "With an agreement that both of them have signed today", "With the strike called off", "Further apart than at the start"], answer: "With an offer that the staff still have to accept", lines: [10, 13], why: "'Trois et demi…' — 'je le proposerai aux salariés demain matin. Mais je ne suis pas sûre qu'ils l'acceptent.'"}
-          - {stage: detail, kind: choose, q: "Mr Lemaire begins 'Si juste que soit votre revendication…'. What is he doing?", options: ["Granting that it is fair, before refusing it", "Saying that it is unfair, and refusing it", "Granting that it is fair, and agreeing to it"], answer: "Granting that it is fair, before refusing it", lines: [2], why: "'Si juste que soit votre revendication … l'entreprise ne peut pas se la permettre': the concession first, the refusal after."}
+          - {stage: detail, kind: choose, q: "'Si juste que soit votre revendication…': what does Mr Lemaire go on to refuse?", options: ["A five per cent rise for everyone", "Any talk about pay before the strike ends", "New working hours on Saturdays"], answer: "A five per cent rise for everyone", lines: [2], why: "'Si juste que soit votre revendication, une augmentation de cinq pour cent pour tous, l'entreprise ne peut pas se la permettre': the concession first, then the no."}
           - {stage: detail, kind: choose, q: "Why does Mr Lemaire talk about energy?", options: ["To answer her point about turnover", "To justify the new Saturday hours", "To ask the staff to use less of it"], answer: "To answer her point about turnover", lines: [3, 4], why: "She says turnover 'a augmenté de douze pour cent'; he answers that costs have risen too: 'l'énergie nous coûte deux fois plus cher'."}
           - {stage: detail, kind: choose, q: "What does Mr Lemaire offer first?", options: ["Three per cent from January, and a bonus for night shifts", "Three and a half per cent, and a bonus for Saturday shifts", "Four per cent from January, and no bonus at all"], answer: "Three per cent from January, and a bonus for night shifts", lines: [6], why: "'Trois pour cent dès janvier, et une prime pour les équipes de nuit.'"}
           - {stage: detail, kind: choose, q: "'Coupons la poire en deux.' What does he mean?", options: ["That they meet halfway between their figures", "That the bonus goes to half the staff", "That the staff be split into two teams, one of them on Saturdays"], answer: "That they meet halfway between their figures", lines: [6, 7, 10], why: "He offered three, she will not go below four: 'trois et demi' is halfway."}
@@ -1511,8 +1511,8 @@ units:
           - {stage: detail, kind: choose, q: "Why does Laurent say no at first?", options: ["Jade's parents will be away", "The party ends too late", "He thinks Lina is too young for parties"], answer: "Jade's parents will be away", lines: [1, 2, 3], why: "'Ses parents seront là ?' — 'Ils partent en week-end.' — 'Pas de parents, donc… c'est non.'"}
           - {stage: detail, kind: choose, q: "When Odile says 'C'est malin', what does she mean?", options: ["That Lina's rude answer will not help her", "That Lina has found a clever argument to win her father over", "That Jade's plan is clever"], answer: "That Lina's rude answer will not help her", lines: [4, 5], why: "She says the opposite of what she means: just after 'T'es trop relou !', she asks Lina to speak 'sur un autre ton'."}
           - {stage: detail, kind: choose, q: "How does Lina's French change after her grandmother speaks?", options: ["She drops the slang and asks in a formal, polite way", "She drops the slang but still demands rather than asks", "She keeps the slang but adds an apology"], answer: "She drops the slang and asks in a formal, polite way", lines: [4, 6], why: "From 'T'es trop relou !' to 'est-ce que tu accepterais que j'aille à cette soirée, s'il te plaît ?'"}
-          - {stage: detail, kind: choose, q: "What is Odile hinting at when she mentions mobile phones?", options: ["That Laurent can check on Lina by phone", "That Lina spends too much time on her phone", "That young people were more sensible before phones"], answer: "That Laurent can check on Lina by phone", lines: [10, 11], why: "'Il n'y avait pas de portable pour appeler son fils à minuit': today Laurent can call his daughter, and Lina takes the hint at once."}
-          - {stage: detail, kind: choose, q: "What conditions does Laurent set?", options: ["He fetches her at midnight, and she answers every call", "He fetches her at eleven, and she answers every call", "He fetches her at midnight, and she phones him every hour"], answer: "He fetches her at midnight, and she answers every call", lines: [11, 12], why: "'Tu viens me chercher à minuit' — 'minuit, pas une minute de plus. Et si une seule fois tu ne réponds pas…'"}
+          - {stage: detail, kind: choose, q: "What is Odile hinting at when she mentions mobile phones?", options: ["That Laurent can call Lina whenever he wants", "That Laurent never phoned home when he went out", "That Jade's parents can be reached by phone"], answer: "That Laurent can call Lina whenever he wants", lines: [10, 11], why: "'Il n'y avait pas de portable pour appeler son fils à minuit': today Laurent can call his daughter, and Lina takes the hint at once: 'je réponds chaque fois que tu appelles'."}
+          - {stage: detail, kind: choose, q: "What conditions does Laurent set?", options: ["He fetches her at midnight, and she answers every call", "He fetches her at eleven, and she answers every call", "She comes home alone at midnight, and answers every call"], answer: "He fetches her at midnight, and she answers every call", lines: [11, 12], why: "'Tu viens me chercher à minuit' — 'minuit, pas une minute de plus. Et si une seule fois tu ne réponds pas…'"}
           - {stage: detail, kind: tfn, q: "At Lina's age, Laurent only went out with friends his mother knew.", answer: "false", lines: [8], why: "'À son âge, tu sortais tous les samedis, et je ne connaissais pas la moitié de tes amis.'"}
       - id: fr-ls-18-b
         type: listening
@@ -1535,13 +1535,13 @@ units:
           - {who: B, name: "Clément", l2: "Ah… désolé ! J'ai encore beaucoup à apprendre. Envoie-moi tout ça par mail, avec le français de France à côté !", l1: "Oh… sorry! I still have a lot to learn. Send me all that by email, with the French of France next to it!"}
         questions:
           - {stage: gist, kind: choose, q: "What are Geneviève and Clément mostly doing?", options: ["Making plans for his free time in Montreal", "Planning a meeting at the Montreal office for the weekend", "Planning a trip out of the city", "Booking his flight home"], answer: "Making plans for his free time in Montreal", lines: [2, 6], why: "A meal 'demain', shopping 'en fin de semaine': she plans his free time while he is in Montreal."}
-          - {stage: gist, kind: choose, q: "What keeps causing misunderstandings?", options: ["Words that mean something else in Quebec", "The noise in the place where they meet", "Geneviève speaking too fast for him", "Clément's tiredness after the flight"], answer: "Words that mean something else in Quebec", lines: [4, 12], why: "'Ici, on dîne à midi' and 'ma blonde, c'est ma copine': the same words, another meaning."}
-          - {stage: detail, kind: choose, q: "When will they meet tomorrow?", options: ["At noon, for lunch", "At eight, for dinner", "At six, for supper"], answer: "At noon, for lunch", lines: [3, 4, 5], why: "Clément suggests 'vingt heures'; she means midday: 'ici, on dîne à midi'."}
+          - {stage: gist, kind: choose, q: "How does Clément take his mistakes?", options: ["He apologises, and asks her to send him the words by email", "He gets annoyed, and asks her to speak the French of France", "He laughs, and says the words do not matter to him"], answer: "He apologises, and asks her to send him the words by email", lines: [12, 13], why: "'Ah… désolé ! J'ai encore beaucoup à apprendre. Envoie-moi tout ça par mail, avec le français de France à côté !'"}
+          - {stage: detail, kind: choose, q: "When will they meet for a meal?", options: ["Tomorrow at midday", "Tomorrow at eight in the evening", "On Saturday at midday"], answer: "Tomorrow at midday", lines: [2, 3, 4, 5], why: "'Demain, on pourrait dîner ensemble' — 'vingt heures ?' — 'mais non, à midi !' Saturday is the shopping."}
           - {stage: detail, kind: choose, q: "Why does Geneviève mention his 'petit manteau de Paris'?", options: ["His coat will not be warm enough", "She likes the way people dress in Paris", "She wants to buy a coat like it"], answer: "His coat will not be warm enough", lines: [6, 8], why: "'Il va te falloir une tuque, avec ton petit manteau de Paris', and 'on annonce moins vingt': the little coat will not do."}
           - {stage: detail, kind: choose, q: "How will they get to the shops?", options: ["In Geneviève's car", "By metro, from Clément's hotel", "In Sophie's car"], answer: "In Geneviève's car", lines: [9, 10], why: "'On y va en métro ?' — 'Non, avec mon char': in Quebec, le char is the car."}
-          - {stage: detail, kind: choose, q: "Who is Sophie?", options: ["Geneviève's girlfriend", "A blonde colleague", "Geneviève's sister"], answer: "Geneviève's girlfriend", lines: [10, 12], why: "'Ma blonde, Sophie' … 'ma blonde, c'est ma copine'. Her hair is black."}
+          - {stage: detail, kind: choose, q: "Who is Sophie?", options: ["Geneviève's girlfriend, who has black hair", "Geneviève's girlfriend, who is blonde", "A blonde colleague from her office", "Geneviève's sister, who has black hair"], answer: "Geneviève's girlfriend, who has black hair", lines: [10, 12], why: "'Avec ma blonde, Sophie' … 'pas du tout, elle a les cheveux noirs ! Ma blonde, c'est ma copine'."}
           - {stage: detail, kind: tfn, q: "Clément had heard about the Quebec names for meals before.", answer: "true", lines: [5], why: "'Ah oui, c'est vrai, on m'avait prévenu.'"}
-          - {stage: detail, kind: tfn, q: "Clément has been to Montreal before.", answer: "not said", lines: [0, 5], why: "Someone had warned him about the meals; whether he has been there before is never said."}
+          - {stage: detail, kind: tfn, q: "Clément has been to Montreal before.", answer: "not said", lines: [0, 5], why: "Someone had warned him about the meals, 'on m'avait prévenu'; whether he has been there before is never said."}
       - id: fr-ls-18-c
         type: listening
         title: "Six months on"
@@ -1569,7 +1569,7 @@ units:
           - {stage: detail, kind: choose, q: "What is Patrick Hamon's attitude to the results at first?", options: ["He questions how they were obtained", "He rejects them as invented", "He accepts them but dislikes the four-day week"], answer: "He questions how they were obtained", lines: [2, 4], why: "He cuts in to ask how it was measured, and 'je reste sceptique'."}
           - {stage: detail, kind: choose, q: "Why do Patrick Hamon's clients find nobody on Fridays?", options: ["Everyone in his department took Friday off", "His department holds its meetings on Fridays", "Half his team is off on Fridays"], answer: "Everyone in his department took Friday off", lines: [6, 7], why: "'Le vendredi, personne ne répond' — 'dans votre service, en effet, tout le monde avait choisi le vendredi.' Half the team on Friday is the new plan."}
           - {stage: detail, kind: choose, q: "What does 'C'est un début' tell you about Patrick Hamon?", options: ["He is not won over, but he values her frankness", "He now accepts the study and all its figures", "He feels she has again avoided his question"], answer: "He is not won over, but he values her frankness", lines: [12], why: "'Merci de le reconnaître. C'est un début': a small step, not a yes to the whole study."}
-          - {stage: detail, kind: tfn, q: "The trial will now be extended to other companies.", answer: "not said", lines: [5, 9], why: "Nine in ten want to carry on and the days off will be staggered; nothing is said about other companies."}
+          - {stage: detail, kind: tfn, q: "The trial will now be extended to other companies.", answer: "not said", lines: [5, 9], why: "'Neuf salariés sur dix veulent continuer' and the days off will be staggered; nothing is said about other companies."}
 
   - id: fr-ls-19
     title: "Seminars, quarrels and oral exams"
@@ -1608,7 +1608,7 @@ units:
           - {stage: detail, kind: choose, q: "How does Chloé answer Malik's point about her sample?", options: ["She says she is not trying to generalise", "She agrees that she must do more interviews", "She says that forty is plenty for a thesis"], answer: "She says she is not trying to generalise", lines: [4, 5], why: "'Je ne prétends pas généraliser. Je cherche à comprendre des parcours.'"}
           - {stage: detail, kind: choose, q: "'Le jury vous attendra là-dessus.' What does the professor mean?", options: ["She will be questioned on this", "The jury will give her more time", "The jury will wait for her new data before deciding"], answer: "She will be questioned on this", lines: [6], why: "'Il faudra la poser dès l'introduction. Le jury vous attendra là-dessus': this is where she will be tested."}
           - {stage: detail, kind: choose, q: "What is wrong with Dubois's work, according to Malik?", options: ["His figures are ten years old", "He is not a reference on the subject", "He studied only three villages"], answer: "His figures are ten years old", lines: [7, 8], why: "'Ses chiffres remontent à dix ans.' Chloé says he is still 'la référence'."}
-          - {stage: detail, kind: choose, q: "'Si riches qu'ils soient.' What does the professor think of her interviews?", options: ["They may be rich, but they prove no trend", "They are rich enough to support her conclusion", "They are too thin to be used"], answer: "They may be rich, but they prove no trend", lines: [11], why: "He grants they may be rich, but 'quarante entretiens ne font pas un grand retour'."}
+          - {stage: detail, kind: choose, q: "'Si riches qu'ils soient.' What does the professor think of her interviews?", options: ["They may be rich, but forty do not make a 'great return'", "They may be rich, but they come from too few villages", "They may be rich, but they were all done too long ago"], answer: "They may be rich, but forty do not make a 'great return'", lines: [11], why: "He grants it, 'si riches qu'ils soient', but 'quarante entretiens ne font pas un grand retour'. The old figures are Dubois's; the interviews were 'menés l'été dernier'."}
           - {stage: detail, kind: tfn, q: "For Professor Delattre, the weakest point of her work is her use of Dubois.", answer: "false", lines: [9], why: "'Ce n'est pas le plus grave. Ce qui me gêne davantage, c'est votre conclusion.'"}
       - id: fr-ls-19-b
         type: listening
@@ -1633,11 +1633,11 @@ units:
           - {stage: gist, kind: choose, q: "Why is Aurélie upset?", options: ["Vincent presented her work without naming her", "Vincent did not invite her to the meeting", "The director criticised her figures", "Vincent arrived late for the meeting"], answer: "Vincent presented her work without naming her", lines: [2], why: "'Les chiffres que tu as présentés au directeur, c'est moi qui les ai trouvés, et tu n'as pas cité mon nom une seule fois.'"}
           - {stage: gist, kind: choose, q: "How is the quarrel settled?", options: ["He will tell the director who did the work", "She will tell the director herself", "They will go and see the director together", "They agree to leave things as they are"], answer: "He will tell the director who did the work", lines: [10, 11], why: "'Que tu écrives au directeur pour lui dire qui a fait quoi' — 'D'accord. Je lui écris tout à l'heure.'"}
           - {stage: detail, kind: choose, q: "What is Vincent's first excuse?", options: ["He was stressed and wanted to go fast", "He thought she did not want to be named", "The director gave him no time"], answer: "He was stressed and wanted to go fast", lines: [3], why: "'J'étais stressé, j'ai voulu aller vite.'"}
-          - {stage: detail, kind: tfn, q: "Vincent admits that he should have mentioned her.", answer: "true", lines: [5], why: "'Je reconnais que j'aurais dû le dire.'"}
+          - {stage: detail, kind: tfn, q: "The director congratulated Vincent on the presentation.", answer: "true", lines: [4], why: "'Quand il t'a félicité, tu as dit merci, c'est tout.'"}
           - {stage: detail, kind: choose, q: "What happened in March?", options: ["The same thing, on another file", "Vincent helped her with the Martin file", "The director congratulated her"], answer: "The same thing, on another file", lines: [6], why: "'En mars, pour le dossier Martin, c'était pareil.'"}
           - {stage: detail, kind: choose, q: "'Je ne m'en souviens même pas…' — 'Moi si, justement.' What does Aurélie mean?", options: ["That his forgetting is part of the problem", "That she has a better memory than he has, as always", "That she is not sure about March either"], answer: "That his forgetting is part of the problem", lines: [7, 8], why: "'Moi si, justement': the very fact that he has forgotten is part of the problem."}
-          - {stage: detail, kind: choose, q: "'Que tu écrives au directeur … Aujourd'hui.' How does this sound?", options: ["Like a firm demand", "Like a hope she does not expect to come true", "Like a joke"], answer: "Like a firm demand", lines: [10], why: "A subjunctive standing alone, then 'aujourd'hui' on its own: a condition, not a wish."}
-          - {stage: detail, kind: tfn, q: "Aurélie and Vincent have worked together for years.", answer: "not said", lines: [6, 8], why: "We hear about March and about her helping him; how long they have worked together is never said."}
+          - {stage: detail, kind: choose, q: "'Que tu écrives au directeur … Aujourd'hui.' How does Vincent answer?", options: ["He agrees to write today, and to copy her in", "He agrees, but will only write next week", "He agrees, if she writes to the director too"], answer: "He agrees to write today, and to copy her in", lines: [10, 11], why: "'Aujourd'hui… D'accord. Je lui écris tout à l'heure, et je te mets en copie.' A bare subjunctive and 'aujourd'hui' on its own: a demand, and he takes it as one."}
+          - {stage: detail, kind: tfn, q: "Aurélie and Vincent have worked together for years.", answer: "not said", lines: [6, 8], why: "We hear of 'le dossier Martin' in March and 'je t'aide chaque fois'; how long they have worked together is never said."}
       - id: fr-ls-19-c
         type: listening
         title: "Fifteen minutes"
@@ -1660,7 +1660,7 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "What does Quentin Lebrun argue for?", options: ["Keeping private cars out of town centres", "Free parking in town centres", "More shuttles between the countryside and the towns", "Building new roads into the centre"], answer: "Keeping private cars out of town centres", lines: [0, 1], why: "'Interdire les voitures dans le centre des villes' … 'je parle des voitures privées'."}
           - {stage: gist, kind: choose, q: "By the end, what is his position?", options: ["The same, but starting with mid-sized towns", "He has given the idea up", "Cars should be kept out of Paris first, then other towns", "Only delivery vans should be kept out"], answer: "The same, but starting with mid-sized towns", lines: [11], why: "'Je la maintiens, mais je la nuance : il faudrait commencer par les villes moyennes, puis élargir.'"}
-          - {stage: detail, kind: choose, q: "Which vehicles could still come in, in his plan?", options: ["Ambulances, delivery vans and disabled drivers", "Ambulances, buses and the cars of residents", "Delivery vans, taxis and electric cars"], answer: "Ambulances, delivery vans and disabled drivers", lines: [1], why: "'Les ambulances, les livraisons et les personnes handicapées pourraient toujours entrer.'"}
+          - {stage: detail, kind: choose, q: "Which vehicles could still come in, in his plan?", options: ["Ambulances, deliveries and disabled people's cars", "Ambulances, buses and the cars of people who live there", "Delivery vans, taxis and electric cars"], answer: "Ambulances, deliveries and disabled people's cars", lines: [1], why: "'Les ambulances, les livraisons et les personnes handicapées pourraient toujours entrer.'"}
           - {stage: detail, kind: choose, q: "Which objection does he accept?", options: ["Country people could be cut off", "Shopkeepers would lose customers", "The shuttles would cost too much"], answer: "Country people could be cut off", lines: [2, 3], why: "'Ne craignez-vous pas d'isoler les gens qui habitent à la campagne ?' — 'Je vous rejoins sur ce point.' He disputes the one about shopkeepers."}
           - {stage: detail, kind: choose, q: "How would the shuttles be paid for?", options: ["With what towns now earn from parking", "By the shopkeepers in the centre", "By the people who use them"], answer: "With what towns now earn from parking", lines: [5], why: "'L'argent que les villes gagnent aujourd'hui avec le stationnement servirait à financer les navettes.'"}
           - {stage: detail, kind: choose, q: "What is the examiner doing throughout?", options: ["Testing how well he defends each answer", "Showing that she agrees with him", "Defending the interests of the shopkeepers"], answer: "Testing how well he defends each answer", lines: [4, 6, 8, 10], why: "'Qui paie ?', 'un peu facile ?', 'vous exagérez peut-être', 'vous revenez sur votre position ?': she pushes on every answer."}
