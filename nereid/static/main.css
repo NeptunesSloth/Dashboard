@@ -1145,8 +1145,8 @@ input.ls-gap.ok { outline: 3px solid var(--good); outline-offset: 0; } input.ls-
 .ls-text .yomi { font-size: calc(.9rem * var(--read-scale, 1)); } .ls-text .rom { font-size: calc(.95rem * var(--read-scale, 1)); }
 .rd-tools { max-width: 68ch; margin: 0 auto 12px; display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
 .rd-size { display: flex; align-items: center; gap: 2px; }
-.rd-size .btn { min-height: 40px; padding-left: 12px; padding-right: 12px; font-weight: 700; }
-.rd-size .sz-s { font: var(--display-w) .9rem var(--display); } .rd-size .sz-l { font: var(--display-w) 1.25rem var(--display); }
+.rd-size .btn { min-height: 40px; min-width: 44px; padding-left: 10px; padding-right: 10px; line-height: 1; }
+.rd-size .sz-s { font: var(--display-w) .95rem var(--display); } .rd-size .sz-l { font: var(--display-w) 1.4rem var(--display); }
 .rd-find { display: flex; align-items: center; gap: 6px; flex: 1 1 300px; min-width: 0; }
 .rd-find input[type=text] { flex: 1 1 auto; width: auto; min-width: 0; min-height: 42px; }
 .rd-find .btn { min-height: 42px; }

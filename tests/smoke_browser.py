@@ -830,6 +830,13 @@ def main() -> int:
         assert pg.inner_text("#rd-at") == page6 and pg.query_selector("#rd-hit")
         pg.fill("#rd-q", "zzzz")
         pg.wait_for_function("() => document.querySelector('#rd-count').textContent === 'Not in this book.'", timeout=10000)
+        pg.press("#rd-q", "Escape")                                     # Escape clears the search, the keys stay in the box
+        pg.wait_for_function("() => document.activeElement.id === 'rd-q' && !document.activeElement.value", timeout=10000)
+        pg.keyboard.type("corazon")
+        pg.wait_for_selector(".rd-hit", timeout=10000)
+        pg.focus(".rd-hit >> nth=2")
+        pg.keyboard.press("Enter")                                      # a place from the list: the keys go on in the text
+        pg.wait_for_function("() => document.activeElement.classList.contains('w') && document.activeElement.contains(document.getElementById('rd-hit'))", timeout=10000)
         pg.goto(BASE + "/read?book=shelf:ja:niimi-gongitsune", wait_until="load", timeout=25000)
         pg.wait_for_selector("#rd .w", timeout=20000)
         pg.fill("#rd-q", "ごん")
@@ -849,7 +856,7 @@ def main() -> int:
         raw = Path(dl.value.path()).read_bytes()
         assert raw.startswith(b"\xef\xbb\xbf"), "the file has no UTF-8 mark (a spreadsheet would misread accents)"
         got = raw.decode("utf-8-sig").split("\r\n")
-        assert got[0] == "word\tmeaning\tsentence\tromanisation\tsaved", got[0]
+        assert got[:3] == ["#separator:tab", "#html:false", "#columns:word\tmeaning\tsentence\tromanisation\tsaved"], got[:3]
         row = next(r.split("\t") for r in got[1:] if r.startswith("casa\t"))
         assert row[:4] == ["casa", "house", "Las casas del pueblo son blancas.", ""] and len(row[4]) == 10, row
         assert dl.value.suggested_filename.startswith("my-words-es-") and dl.value.suggested_filename.endswith(".txt")

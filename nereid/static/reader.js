@@ -252,9 +252,10 @@ async function tokens(text, lang) {
 function pageHtml(toks, base, hl = null) {
   const esc = C.esc; let off = base, html = '<p>', first = true;
   const para = (s) => esc(s).replace(/\n\s*\n/g, '</p><p>').replace(/\n/g, '<br>');
-  const cut = (t, at, fmt) => {               // (a match never holds a line break: the search box cannot type one)
+  const cut = (t, at, fmt) => {
     if (!hl || at >= hl[1] || at + t.length <= hl[0]) return fmt(t);
     const a = Math.max(0, hl[0] - at), b = Math.min(t.length, hl[1] - at);
+    if (/\n\s*\n/.test(t.slice(a, b))) return fmt(t);                 // (a paragraph break is never inside a mark)
     const m = `<mark class="hit"${first ? ' id="rd-hit"' : ''}>${fmt(t.slice(a, b))}</mark>`; first = false;
     return fmt(t.slice(0, a)) + m + fmt(t.slice(b));
   };
@@ -460,9 +461,9 @@ applySize(sizeStep());
 function sizeHtml() {
   const n = sizeStep();
   return `<div class="rd-size" role="group" aria-label="Text size">
-    <button type="button" class="btn quiet" data-size="-1" aria-label="Smaller text" ${n ? '' : 'disabled'}><span class="sz-s" aria-hidden="true">A</span>−</button>
+    <button type="button" class="btn quiet" data-size="-1" aria-label="Smaller text" title="Smaller text" ${n ? '' : 'disabled'}><span class="sz-s" aria-hidden="true">A</span></button>
     <span class="dim small num" id="rd-size-n" aria-live="polite">Text size ${C.num(n + 1)} of ${C.num(SIZES.length)}</span>
-    <button type="button" class="btn quiet" data-size="1" aria-label="Larger text" ${n < SIZES.length - 1 ? '' : 'disabled'}><span class="sz-l" aria-hidden="true">A</span>+</button></div>`;
+    <button type="button" class="btn quiet" data-size="1" aria-label="Larger text" title="Larger text" ${n < SIZES.length - 1 ? '' : 'disabled'}><span class="sz-l" aria-hidden="true">A</span></button></div>`;
 }
 /** A new size, with the word at the top of the view kept where it was (the page does not jump to another place). */
 function sizeTo(n) {
@@ -482,13 +483,17 @@ function bindSize() { C.view.querySelectorAll('[data-size]').forEach((b) => { b.
 
 /* ---------------- search in the open book: accent- and case-blind, Chinese / Japanese / Korean by substring ---------------- */
 // The book is folded once, on the first search, to a string of the SAME length (one UTF-16 unit in, one out), so an
-// offset in the fold is an offset in the book: Latin letters lose their accents and case (é -> e, Ñ -> n), everything
-// from U+2E80 on (CJK, kana, Hangul, full-width forms) is kept as written (a dakuten is part of its kana: が is not か).
+// offset in the fold is an offset in the book: Latin letters lose their accents and case (é -> e, Ñ -> n), a line
+// break or a tab is a space (a phrase is found across a line break), everything from U+2E80 on (CJK, kana, Hangul,
+// full-width forms) is kept as written (a dakuten is part of its kana: が is not か). A book whose accents are written
+// as separate marks (e + U+0301, as some PDFs give them) is folded without the marks, with a map back (foldBook).
 const MAX_HITS = 2000, LIST_HITS = 100;
+const MARKS = /[\u0300-\u036f\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff\ufe20-\ufe2f]/, MARKS_ALL = new RegExp(MARKS.source, 'g');
 const foldMemo = new Map();
 function foldChar(c) {
   const code = c.charCodeAt(0);
-  if (code < 128) return c.toLowerCase();
+  if (code < 128) return code < 32 ? ' ' : c.toLowerCase();
+  if (code === 0xa0) return ' ';
   let f = foldMemo.get(c);
   if (f === undefined) {
     f = c.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -498,17 +503,34 @@ function foldChar(c) {
   return f;
 }
 export function foldText(s) {
-  const t = String(s); const out = t.replace(/[A-Z\u0080-\u2e7f]/g, foldChar);
+  const t = String(s); const out = t.replace(/[A-Z\t\n\r\u0080-\u2e7f]/g, foldChar);
   return out.length === t.length ? out : t;
 }
-/** Every place ``q`` is found in ``folded`` (the book's fold): offsets, at most MAX_HITS ({at, more, len}). */
+/** The book as searched: {s, map}. ``map`` is null when the fold is the book's length (then an offset in ``s`` is an
+ *  offset in the book); with separate accent marks in the book, ``s`` leaves them out and ``map[k]`` is the book's
+ *  offset of ``s[k]`` (``map[s.length]`` is the book's length). */
+export function foldBook(text) {
+  const t = String(text), s = foldText(t);
+  if (!MARKS.test(t)) return { s, map: null };
+  const map = new Int32Array(t.length + 1), out = []; let n = 0;
+  for (let i = 0; i < t.length; i++) { if (!MARKS.test(t[i])) { out.push(s[i]); map[n++] = i; } }
+  map[n] = t.length;
+  return { s: out.join(''), map: map.subarray(0, n + 1) };
+}
+/** Every place ``q`` is found in a book's fold (foldBook, or a foldText string): its start and end offsets in the book,
+ *  at most MAX_HITS ({at, end, more, len}). The end takes in any accent mark written after the last letter. */
 export function findIn(folded, q) {
-  const fq = foldText(String(q).trim()); const at = []; let more = false;
+  const { s, map } = typeof folded === 'string' ? { s: folded, map: null } : folded;
+  const fq = foldText(String(q).trim()).replace(MARKS_ALL, ''); const at = [], end = []; let more = false;
   if (fq) {
-    let i = folded.indexOf(fq);
-    while (i >= 0) { if (at.length >= MAX_HITS) { more = true; break; } at.push(i); i = folded.indexOf(fq, i + fq.length); }
+    let i = s.indexOf(fq);
+    while (i >= 0) {
+      if (at.length >= MAX_HITS) { more = true; break; }
+      at.push(map ? map[i] : i); end.push(map ? map[i + fq.length] : i + fq.length);
+      i = s.indexOf(fq, i + fq.length);
+    }
   }
-  return { at, more, len: fq.length };
+  return { at, end, more, len: fq.length };
 }
 /** A few words either side of a match, cut at a space where the language has spaces. */
 function around(text, at, len) {
@@ -520,16 +542,23 @@ function around(text, at, len) {
 }
 
 /* ---------------- My words, as a copy in a text file (made here; the words stay in the app) ---------------- */
-/** Tab-separated, one word a line: word, meaning, the saved sentence, romanisation (where there is one), date saved. */
+/** Tab-separated, one word a line: word, meaning, the saved sentence, romanisation (where there is one), date saved.
+ *  Three lines first, each starting with #, name the separator and the columns: a person reading the file sees what
+ *  each column is, and a flashcard app that reads such lines (Anki does) takes them as settings, not as a card. A cell
+ *  never holds a tab or a line break; one with a double quote is quoted as a spreadsheet expects ("" inside). */
+export const WORDS_HEAD = ['#separator:tab', '#html:false', '#columns:word\tmeaning\tsentence\tromanisation\tsaved'];
 export function wordsFile(rows) {
-  const cell = (s) => String(s == null ? '' : s).replace(/[\t\r\n]+/g, ' ').trim();
+  const cell = (s) => {
+    const t = String(s == null ? '' : s).replace(/[\t\r\n\u2028\u2029]+/g, ' ').replace(/[\u0000-\u001f\u007f]/g, '').trim();
+    return t.includes('"') ? `"${t.replace(/"/g, '""')}"` : t;
+  };
   const day = (ts) => {
     const t = Number(ts); if (!(t > 0)) return '';
     const d = new Date(t * 1000); const p = (x) => String(x).padStart(2, '0');
     return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
   };
-  const lines = [['word', 'meaning', 'sentence', 'romanisation', 'saved'], ...rows.map((w) => [w.word, w.l1, w.ctx, w.rom, day(w.ts)])];
-  return `﻿${lines.map((r) => r.map(cell).join('\t')).join('\r\n')}\r\n`;
+  const lines = rows.map((w) => [w.word, w.l1, w.ctx, w.rom, day(w.ts)].map(cell).join('\t'));
+  return `﻿${[...WORDS_HEAD, ...lines].join('\r\n')}\r\n`;
 }
 
 const SHELF_LANGS = ['es', 'fr', 'zh', 'ja', 'ko'];
@@ -542,16 +571,17 @@ async function knownShares(lang) {
   const { num } = C; const run = ++knownRun;
   const live = () => run === knownRun && !!C.view.querySelector('[data-known]');
   const r = await C.api(`/api/shelf/known?lang=${encodeURIComponent(lang)}`);
-  if (!live() || r.ok === false || !r.studied) return;
+  if (!live() || r.ok === false || !r.studied || !r.met) return;          // (nothing met yet in the language: no share)
   const note = C.view.querySelector(`[data-knote="${lang}"]`);
   if (note) {
     const [lo, hi] = Array.isArray(r.comfort) ? r.comfort.map(num) : [95, 98];
-    note.textContent = `For a language you study, each text says about how many of its words you have met in your courses. Reading goes easily from about ${lo} to ${hi}% known; below that it is slower, with more to look up, and still worth reading. Names count as words not known.`;
+    const names = r.names === 'out' ? 'Names are left out of the count.' : 'A name you have not met counts as a word not known, so a story with many names reads a little lower.';
+    note.textContent = `Each text says what share of its running words you have met in your courses (a word in any of its forms). Reading is usually comfortable from about ${lo} to ${hi}% known; below that, expect to look more words up. ${names}`;
     note.hidden = false;
   }
   const put = (id, v) => {
     const el = [...C.view.querySelectorAll('[data-known]')].find((x) => x.dataset.known === id);
-    if (el && v) el.textContent = ` · you know about ${num(v.pct)}% of its words`;
+    if (el && v && typeof v.pct === 'number') el.textContent = ` · you know about ${num(v.pct)}% of its words`;
   };
   const got = r.shares && typeof r.shares === 'object' ? r.shares : {};
   Object.entries(got).forEach(([id, v]) => put(id, v));
@@ -787,13 +817,13 @@ async function renderBook(id) {
   let i = 0, drawn = 0, saved = num(b.pos);
   while (i < pages.length - 1 && pages[i][1] < saved) i++;
   // search in this book: what was asked, every place found, the one gone to (marked on its page), the list shown or not
-  const find = { q: '', at: [], more: false, len: 0, on: -1, list: false, folded: null };
+  const find = { q: '', at: [], end: [], more: false, len: 0, on: -1, list: false, folded: null };
   const pageOf = (off) => { let lo = 0, hi = pages.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (pages[m][0] <= off) lo = m; else hi = m - 1; } return lo; };
   const findHtml = () => {
     const n = find.at.length, all = find.more ? `${num(MAX_HITS)} or more` : num(n);
     const count = !find.q.trim() ? '' : !n ? 'Not in this book.' : find.on >= 0 ? `${num(find.on + 1)} of ${all}` : `${all} ${n === 1 ? 'place' : 'places'}`;
     const list = find.list && n ? `<ol class="rd-hits" aria-label="Places found">${find.at.slice(0, LIST_HITS).map((o, k) => {
-      const c = around(text, o, find.len);
+      const c = around(text, o, find.end[k] - o);
       return `<li><button type="button" class="rd-hit${k === find.on ? ' on' : ''}" data-hit="${k}"><span class="dim small num">Page ${num(pageOf(o) + 1)}</span>
         <span lang="${esc(lang)}">${esc(c.pre)}<mark>${esc(c.hit)}</mark>${esc(c.post)}</span></button></li>`;
     }).join('')}</ol>
@@ -813,8 +843,8 @@ async function renderBook(id) {
   };
   const search = (q) => {
     find.q = q; find.on = -1; find.list = true;
-    if (!find.folded && q.trim()) find.folded = foldText(text);
-    Object.assign(find, q.trim() ? findIn(find.folded, q) : { at: [], more: false, len: 0 });
+    if (!find.folded && q.trim()) find.folded = foldBook(text);
+    Object.assign(find, q.trim() ? findIn(find.folded, q) : { at: [], end: [], more: false, len: 0 });
     drawFind();
   };
   const goHit = async (k, keepFocus) => {
@@ -824,6 +854,10 @@ async function renderBook(id) {
     await draw();
     const m = $('#rd-hit'); if (m) m.scrollIntoView({ block: 'center' });
     if (keepFocus) { const q = $('#rd-q'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
+    else if (m) {                                  // from the list: the keys go on in the text, from the word found
+      const w = m.closest('.w') || m.querySelector('.w') || [...$('#rd').querySelectorAll('.w')].find((x) => num(x.dataset.o) >= find.at[find.on]);
+      if (w) { $('#rd').querySelectorAll('.w[tabindex]').forEach((x) => x.removeAttribute('tabindex')); w.setAttribute('tabindex', '0'); w.focus({ preventScroll: true }); }
+    }
   };
   const step = (d, keepFocus) => {
     if (!find.at.length) return;
@@ -837,7 +871,7 @@ async function renderBook(id) {
     const toks = await tokens(text.slice(s, e), lang);
     if (mine !== drawn) return;
     closeCard();
-    const hl = find.on >= 0 ? [find.at[find.on], find.at[find.on] + find.len] : null;
+    const hl = find.on >= 0 ? [find.at[find.on], find.end[find.on]] : null;
     C.view.innerHTML = `<div class="readtop"><a href="/read" data-link class="btn quiet">Shelf</a><b class="grow rt-title">${esc(b.title)}</b><span class="tag">${esc(b.language)}</span></div>
       <div class="rd-wrap"><div class="rd-main">
       <div class="rd-tools">${sizeHtml()}
@@ -864,7 +898,10 @@ async function renderBook(id) {
     const now = () => { clearTimeout(t); if (find.q !== q.value) search(q.value); };
     q.oninput = () => { clearTimeout(t); t = setTimeout(() => search(q.value), 160); };
     q.onkeydown = (ev) => {
-      if (ev.key === 'Escape' && q.value) { ev.preventDefault(); ev.stopPropagation(); q.value = ''; now(); draw(); }
+      if (ev.key === 'Escape' && q.value) {
+        ev.preventDefault(); ev.stopPropagation(); q.value = ''; now();
+        draw().then(() => { const b = $('#rd-q'); if (b) b.focus(); });
+      }
       else if (ev.key === 'Enter' && ev.shiftKey) { ev.preventDefault(); now(); step(-1, true); }
     };
     $('#rd-find').onsubmit = (ev) => { ev.preventDefault(); now(); step(1, document.activeElement === q); };
@@ -948,7 +985,7 @@ async function renderWords() {
       ${n ? (r.enrolled ? `<a class="btn primary" href="/study?course=${encodeURIComponent(r.course)}" data-link>Study my words</a>`
     : '<button class="btn primary" id="mw-enrol">Add to my studies</button>') : ''}</div>
       ${n ? `<div class="row mw-copy"><button type="button" class="btn" id="mw-file">Save a copy as a text file</button>
-        <p class="dim small grow" style="margin:0">A copy, made on this device: one word a line, with its meaning, the sentence you saved it from${ROM.has(wordsLang) ? ', its romanisation' : ''} and the day, separated by tabs (a spreadsheet or another flashcard app can open it). Your words stay here in the app.</p></div>` : ''}</section>
+        <p class="dim small grow" style="margin:0">A copy, made on this device: one word a line, with its meaning, the sentence you saved it from${ROM.has(wordsLang) ? ', its romanisation' : ''} and the day, separated by tabs, under three lines starting with # that name the columns (a spreadsheet or a flashcard app can open it). Your words stay here in the app.</p></div>` : ''}</section>
     <section class="panel">${n ? `<ul class="list">${r.words.map((w) => `<li class="row"><div class="grow"><b lang="${esc(wordsLang)}">${esc(w.word)}</b>${w.rom ? ` <i class="dim">${esc(w.rom)}</i>` : ''}
         <span class="tag ${w.state === 'mastered' ? 'good' : ''}">${esc(w.state)}${w.state !== 'new' ? ` ${num(w.strength)}%` : ''}</span>
         <div>${esc(w.l1)}</div>${w.ctx ? `<div class="dim small" lang="${esc(wordsLang)}">“${esc(w.ctx)}”</div>` : ''}</div>
