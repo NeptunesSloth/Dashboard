@@ -12,6 +12,7 @@ import { listenExercise, noVoiceHtml } from '/listening.js';
 import { renderPlay, PLAY_ICON } from '/games.js';
 import { timesHtml, fullStart, renderReview, paceLine, examHtml, bindExam, drawPace } from '/tests.js';
 import { findHtml, bindFind, drawStanding } from '/learned.js';
+import { playStart, playPanels, unitPractice } from '/langpractice.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -255,6 +256,15 @@ window.addEventListener('popstate', () => go(location.pathname + location.search
 ICON.play = PLAY_ICON;
 ROUTES['/play'] = (params) => renderPlay(params, { api, esc, num, toast, view, go: (p) => go(p), setKeys: (fn) => { keyHandler = fn; } });
 NAV.splice(NAV.length - 1, 0, ['/play', 'play', 'Play']);
+
+/* ---------------- language practice (langpractice.js): put a conversation back, review by ear; this is its whole hook
+   (with one line in renderUnit): two entries on Play under the games, a run at /play?putback=<id> ---------------- */
+const lpCtx = () => ({ api, esc, num, toast, view, go: (p) => go(p), setKeys: (fn) => { keyHandler = fn; } });
+ROUTES['/play'] = ((games) => async (params) => {
+  if (await playStart(params, lpCtx())) return;
+  await games(params);
+  await playPanels(lpCtx());
+})(ROUTES['/play']);
 
 /* ---------------- search and the numbers on Progress live in learned.js; this is their hook ---------------- */
 // (built when used: the helpers it is given are declared further down)
@@ -1542,6 +1552,7 @@ async function renderUnit(cid, uid, keep) {
     <section class="panel"><h2>Items</h2><p class="dim small"><span class="dot"></span>new <span class="dot learning"></span>learning <span class="dot mastered"></span>mastered. The percentage is the chance you would recall it right now. A card that looks wrong can be set aside: it is not asked, and not counted, until you bring it back.</p>
       <div class="scroll-x"><table class="items">${u.items.map(row).join('')}</table></div></section>`;
   view.querySelectorAll('[data-say]').forEach((b) => { b.onclick = () => speak(b.dataset.say, lang); });
+  unitPractice(view, cid, uid, lang, lpCtx());           // langpractice.js: "Put it back into …" on a studied conversation
   // drawn again with the server's answer, in the same place, the focus on the card's own control
   const again = async (item) => { await refresh(); await renderUnit(cid, uid, { y: window.scrollY, item }); };
   view.querySelectorAll('[data-aside]').forEach((b) => { b.onclick = () => {

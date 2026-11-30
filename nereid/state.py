@@ -170,6 +170,7 @@ def blank() -> dict:
         "clock": clock.blank(),       # the instants the date is checked against (clock.py)
         "pace": {},                   # course -> {per_day, exam, final}: a pace per course, an exam date (pace.py)
         "tally": {"since": "", "days": {}, "all": {}},   # reviews answered / right per course and day (standing.py): the pass rate on Progress
+        "putback": {},                # conversation id -> {ts, n, same, mine}: put back into its language (lang_practice.py), practice only
     }
 
 
@@ -320,6 +321,8 @@ def sanitize(data: dict) -> dict:
     st["pace"] = pace.sanitize(data.get("pace"))
     from . import standing           # local import, as above
     st["tally"] = standing.sanitize(data.get("tally"))
+    from . import lang_practice      # local import, as above
+    st["putback"] = lang_practice.sanitize(data.get("putback"))
     return st
 
 

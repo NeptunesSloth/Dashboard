@@ -15,6 +15,9 @@ import { hasSpeech, voiceFor, voicesKnown, onVoices, cast, speakLine, hush, lang
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Say it with them: after a line, a silence about as long as the line took to say (Review by ear, langpractice.js, too)
+const GAP = { min: 1200, max: 15000, lead: 300 };
+export const gapFor = (ms) => Math.round(Math.min(GAP.max, Math.max(GAP.min, num(ms) * 1.1 + GAP.lead)));
 const HARD = [['fast', 'It was too fast'], ['words', 'Words I didn’t know'], ['apart', 'I couldn’t pick the words apart'], ['thread', 'I lost the thread'], ['nothing', 'Nothing: it was fine']];
 
 /** The message for a language with no voice here: what is missing and how to add it. */
@@ -342,8 +345,7 @@ export function listenExercise(ex, ctx) {
   /* ---------- say it with them (from the transcript): a line, then a silence as long as the line ---------- */
   // Practice for the mouth. Nothing listens (no microphone, no recognition: the learner is their own judge),
   // nothing is sent to the server, nothing is marked or scheduled. The same cast of voices as the player.
-  const GAP = { min: 1200, max: 15000, lead: 300 };
-  const gapFor = (ms) => Math.round(Math.min(GAP.max, Math.max(GAP.min, num(ms) * 1.1 + GAP.lead)));      // about as long as the line took
+  // (the silence's length: gapFor, at the top of this file; Review by ear in langpractice.js uses the same rule)
   function sayAlong() {
     leave();
     const lines = st.opened.lines; const n = ex.lines.length;
