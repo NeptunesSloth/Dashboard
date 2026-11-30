@@ -2709,7 +2709,8 @@ def stats(days: int = 60, now: float | None = None) -> dict:
             d = st["days"].get(key, {})
             out.append({"day": key, "answers": d.get("answers", 0), "correct": d.get("correct", 0),
                         "new": d.get("new", 0), "reviews": d.get("reviews", 0),
-                        "secs": d.get("secs", 0), "sessions": d.get("sessions", 0)})
+                        "secs": d.get("secs", 0), "sessions": d.get("sessions", 0),
+                        "undos": d.get("undos", 0)})          # answers taken back (undo.py): shown in the statistics only
         # forecast: cards falling due on each of the next 14 days
         eod = end_of_day(st, now)
         forecast = [0] * 14
@@ -2723,6 +2724,7 @@ def stats(days: int = 60, now: float | None = None) -> dict:
         tot_c = sum(x["correct"] for x in out)
         return {"days": out, "forecast": forecast, "accuracy": round(100 * tot_c / tot_a) if tot_a else None,
                 "answers": tot_a, "active_days": sum(1 for x in out if x["answers"]),
+                "undos": sum(x["undos"] for x in out),
                 "minutes": round(sum(x["secs"] for x in out) / 60),
                 "cards": len(live), "mastered": sum(1 for c in live if c["s"] >= MATURE_DAYS),
                 "aside": sum(1 for iid in aside if iid in packs.item_index())}

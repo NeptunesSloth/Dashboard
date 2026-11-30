@@ -714,6 +714,42 @@ def ready(st: dict, it: dict) -> bool:
     return share(st, it) >= GATE
 
 
+# The names the reader's starter shelf counts with (shelf_known.py: "you know about N% of its words"). Public, so
+# the shelf never reaches into this module's private parts; each is the function above, with no behaviour of its own.
+SENTENCE_STARTS = Romance._STARTS
+
+
+def bare(s: str) -> str:
+    return _bare(s)
+
+
+def item_texts(it: dict) -> list[str]:
+    return _item_texts(it)
+
+
+def met_items(st: dict, lang: str) -> frozenset:
+    return _met(st, lang)
+
+
+def met_mark(st: dict, lang: str) -> str:
+    return _met_mark(_met(st, lang), lang)
+
+
+def known_kept(met: frozenset, lang: str) -> dict | None:
+    """What ``known_by`` has already worked out for exactly these items met, else None (a read: nothing is worked out
+    or changed, so it may be asked outside ``state.LOCK``)."""
+    hit = _known_cache.get(lang)
+    return hit[1] if hit and hit[0] == met else None
+
+
+def memo_dir() -> Path | None:
+    return _memo_dir()
+
+
+def lookup_mark(lang: str) -> str:
+    return _lookup_mark(lang)
+
+
 # ---------------------------------------------------------------------------
 # a visit: the draw of questions and the exercise the page gets
 # ---------------------------------------------------------------------------
