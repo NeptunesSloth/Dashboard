@@ -3,7 +3,7 @@ import textwrap
 
 import pytest
 
-from sect_academy import engine, fsrs, packs, state
+from nereid import engine, fsrs, packs, state
 
 T0 = 1_800_000_000.0     # a fixed "now" (UTC)
 DAY = 86400.0
@@ -14,7 +14,6 @@ LANG = textwrap.dedent("""
     kind: language
     language: Testish
     lang: fr-FR
-    hall: tongues_west
     blurb: A tiny language.
     units:
       - id: t-01
@@ -53,17 +52,17 @@ def _cert() -> str:
                   f"      - {{id: {uid}-o0, type: order, q: 'Order {uid}.', steps: [first, second, third, fourth], why: Because.}}"]
         units.append(f"  - id: {uid}\n    title: Unit {dom}\n    goal: I can.\n    notes: Notes.\n    domain: '{dom}'\n    items:\n"
                      + "\n".join(items))
-    return ("id: testcert\ntitle: Test Cert\nkind: cert\nhall: ward_hall\nblurb: A tiny cert.\n"
+    return ("id: testcert\ntitle: Test Cert\nkind: cert\nblurb: A tiny cert.\n"
             "exam: {name: Test Cert, code: TC-1, questions: 10, minutes: 10, pass_pct: 80,\n"
             "       domains: [{id: '1', title: One, weight: 70}, {id: '2', title: Two, weight: 30}]}\n"
             "units:\n" + "\n".join(units) + "\n")
 
 
 @pytest.fixture(autouse=True)
-def academy(tmp_path, monkeypatch):
+def fresh(tmp_path, monkeypatch):
     (tmp_path / "lang.yaml").write_text(LANG, encoding="utf-8")
     (tmp_path / "cert.yaml").write_text(_cert(), encoding="utf-8")
-    monkeypatch.setenv("SECT_ACADEMY_FILE", ":memory:")
+    monkeypatch.setenv("NEREID_FILE", ":memory:")
     monkeypatch.setattr(packs, "PACK_DIR", tmp_path)
     packs.load_all(force=True)
     state.reset_for_tests()
@@ -103,9 +102,9 @@ def _play(session, now, wrong=()):
 # ---------------------------------------------------------------- packs
 def test_fixture_packs_valid_and_bad_pack_rejected():
     assert set(packs.load_all()) == {"testish-a1", "testcert"}
-    bad = {"id": "x1", "title": "t", "blurb": "b", "hall": "h", "kind": "cert", "units": []}
+    bad = {"id": "x1", "title": "t", "blurb": "b", "kind": "cert", "units": []}
     assert packs.validate_pack(bad)
-    errs = packs.validate_pack({"id": "ok-id", "title": "t", "blurb": "b", "hall": "h", "kind": "language",
+    errs = packs.validate_pack({"id": "ok-id", "title": "t", "blurb": "b", "kind": "language",
                                 "language": "L", "lang": "fr-FR",
                                 "units": [{"id": "u1", "title": "t", "goal": "g", "notes": "n", "items": [
                                     {"id": "i1", "type": "cloze", "text": "no blank", "answer": "x", "l1": "y"},
@@ -249,26 +248,26 @@ def test_local_day_follows_the_learners_timezone():
     assert engine.end_of_day(st, T0 - 60) == pytest.approx(T0)
 
 
-# ---------------------------------------------------------------- trials
-def test_cert_trial_sampled_by_domain_weight_and_graded():
+# ---------------------------------------------------------------- tests (mock exams)
+def test_cert_mock_sampled_by_domain_weight_and_graded():
     engine.enroll("testcert")
-    info = engine.trial_info("testcert", now=T0)
+    info = engine.test_info("testcert", now=T0)
     assert info["ready"] and info["questions"] == 10
-    tr = engine.start_trial("testcert", now=T0)
+    tr = engine.start_test("testcert", now=T0)
     assert tr["ok"] and len(tr["questions"]) == 10
     doms = [packs.item_index()[q["item"]]["unit"] for q in tr["questions"]]
     assert doms.count("c-1") == 7 and doms.count("c-2") == 3
     assert {q["mode"] for q in tr["questions"]} <= {"mcq", "multi", "order"}
     answers = [_truth(q) for q in tr["questions"]]
     answers[0] = ["nope"] if tr["questions"][0]["mode"] in engine.LIST_MODES else "nope"
-    res = engine.submit_trial(tr["trial"], answers, now=T0 + 300)
+    res = engine.submit_test(tr["test"], answers, now=T0 + 300)
     assert res["pct"] == 90 and res["passed"] and len(res["domains"]) == 2
     missed = tr["questions"][0]["item"]
-    assert missed not in state.get()["cards"]                    # never met: a trial must not mark it learned
-    assert not engine.submit_trial(tr["trial"], answers, now=T0 + 301)["ok"]   # single use
+    assert missed not in state.get()["cards"]                    # never met: a test must not mark it learned
+    assert not engine.submit_test(tr["test"], answers, now=T0 + 301)["ok"]   # single use
     # a wrong answer on a card you do have sends it back to the queue; a blank changes nothing
     st = state.get()
-    tr = engine.start_trial("testcert", now=T0)
+    tr = engine.start_test("testcert", now=T0)
     a, b = tr["questions"][0]["item"], tr["questions"][1]["item"]
     for iid in (a, b):
         st["cards"][iid] = fsrs.review(fsrs.new_card(), 3, T0 - 30 * DAY)
@@ -276,21 +275,21 @@ def test_cert_trial_sampled_by_domain_weight_and_graded():
     answers = [_truth(q) for q in tr["questions"]]
     answers[0] = ["nope"] if tr["questions"][0]["mode"] in engine.LIST_MODES else "nope"
     answers[1] = None
-    engine.submit_trial(tr["trial"], answers, now=T0 + 60)
+    engine.submit_test(tr["test"], answers, now=T0 + 60)
     assert st["cards"][a]["lapses"] == 1 and st["cards"][a]["due"] <= T0 + 60
     assert st["cards"][b] == keep
-    tr = engine.start_trial("testcert", now=T0)
-    assert engine.abandon_trial(tr["trial"])["abandoned"] and not engine.submit_trial(tr["trial"], [], now=T0)["ok"]
+    tr = engine.start_test("testcert", now=T0)
+    assert engine.abandon_test(tr["test"])["abandoned"] and not engine.submit_test(tr["test"], [], now=T0)["ok"]
 
 
-def test_trial_overtime_fails_and_language_trial_needs_material():
+def test_overtime_fails_a_test_and_a_language_test_needs_material():
     engine.enroll("testcert")
-    tr = engine.start_trial("testcert", now=T0)
-    res = engine.submit_trial(tr["trial"], [_truth(q) for q in tr["questions"]], now=T0 + 3600)
+    tr = engine.start_test("testcert", now=T0)
+    res = engine.submit_test(tr["test"], [_truth(q) for q in tr["questions"]], now=T0 + 3600)
     assert res["pct"] == 100 and res["overtime"] and not res["passed"]
     engine.enroll("testish-a1")
-    assert not engine.trial_info("testish-a1", now=T0)["ready"]
-    assert not engine.start_trial("testish-a1", now=T0)["ok"]
+    assert not engine.test_info("testish-a1", now=T0)["ready"]
+    assert not engine.start_test("testish-a1", now=T0)["ok"]
 
 
 # ---------------------------------------------------------------- the game
@@ -307,31 +306,31 @@ def test_trial_overtime_fails_and_language_trial_needs_material():
 
 
 def test_state_roundtrip_on_disk(tmp_path, monkeypatch):
-    p = tmp_path / "academy.json"
-    monkeypatch.setenv("SECT_ACADEMY_FILE", str(p))
+    p = tmp_path / "state.json"
+    monkeypatch.setenv("NEREID_FILE", str(p))
     engine.enroll("testish-a1")
     engine.answer("t-01-a", "choose_l1", "hello", now=T0)
     assert p.exists()
     state._state = None                                          # simulate a restart
     assert state.get()["cards"]["t-01-a"]["reps"] == 1 and state.get()["settings"]["courses"] == ["testish-a1"]
     # A damaged file is never overwritten: it is moved aside and the backup restored.
-    assert (tmp_path / "academy.json.bak").exists()
+    assert (tmp_path / "state.json.bak").exists()
     p.write_text("{corrupt", encoding="utf-8")
     state._state = None
     assert state.get()["cards"]["t-01-a"]["reps"] == 1
-    kept = list(tmp_path.glob("academy.json.corrupt-*"))
+    kept = list(tmp_path.glob("state.json.corrupt-*"))
     assert len(kept) == 1 and kept[0].read_text() == "{corrupt"
     assert "damaged" in engine.overview(now=T0)["problem"]
     # ... and with no backup either, the evidence still survives a later save.
-    (tmp_path / "academy.json.bak").unlink()
+    (tmp_path / "state.json.bak").unlink()
     p.write_text("", encoding="utf-8")
     state._state = None
     state.last_error = ""
     assert state.get()["cards"] == {}
     engine.enroll("testish-a1")
-    assert len(list(tmp_path.glob("academy.json.corrupt-*"))) == 2
+    assert len(list(tmp_path.glob("state.json.corrupt-*"))) == 2
     # a failed save is reported, not swallowed
-    monkeypatch.setenv("SECT_ACADEMY_FILE", str(tmp_path / "missing" / "x" / "a.json"))
+    monkeypatch.setenv("NEREID_FILE", str(tmp_path / "missing" / "x" / "a.json"))
     monkeypatch.setattr(state.Path, "mkdir", lambda *a, **k: (_ for _ in ()).throw(OSError("read-only")))
     state._state = None
     engine.enroll("testish-a1")
@@ -489,7 +488,7 @@ def test_cert_placement_samples_every_unit_and_readiness_is_strict():
     assert not r["done"] and not r["passed_unit"]
     r = engine.placement_answer(p["placement"], [_truth(q) for q in r["questions"]], now=T0)   # … still tests unit two
     assert r["done"] and r["passed_units"] == 1 and r["start_at"] == "Unit 1"
-    info = engine.trial_info("testcert", now=T0)
+    info = engine.test_info("testcert", now=T0)
     assert not info["readiness"]["ready"] and len(info["readiness"]["checks"]) == 4
     assert info["full"] is None                                                       # fixture pack has no full mock
 
@@ -500,7 +499,6 @@ SCRIPT = textwrap.dedent("""
     kind: language
     language: Mandarin
     lang: zh-CN
-    hall: tongues_west
     blurb: A tiny script course.
     units:
       - id: tz-01

@@ -9,12 +9,12 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from sect_academy import app as server
-from sect_academy.app import app
+from nereid import app as server
+from nereid.app import app
 
 client = TestClient(app)
-STATIC = Path(__file__).resolve().parent.parent / "sect_academy" / "static"
-CSS = (STATIC / "academy.css").read_text(encoding="utf-8")
+STATIC = Path(__file__).resolve().parent.parent / "nereid" / "static"
+CSS = (STATIC / "main.css").read_text(encoding="utf-8")
 
 
 def _block(selector: str) -> dict[str, str]:
@@ -42,10 +42,10 @@ def _contrast(a: str, b: str) -> float:
 def test_the_palette_is_set_before_the_first_paint_by_a_script_file():
     page = client.get("/").text
     head = page[:page.index("</head>")]
-    assert '<script src="/look.js"></script>' in head and head.index("/look.js") < head.index("/academy.css")
+    assert '<script src="/look.js"></script>' in head and head.index("/look.js") < head.index("/main.css")
     assert not re.search(r"<script(?![^>]*\bsrc=)[^>]*>", page), "an inline script: the CSP would refuse it"
     js = client.get("/look.js")
-    assert js.status_code == 200 and "'sect.look'" in js.text and "prefers-color-scheme: dark" in js.text
+    assert js.status_code == 200 and "'nereid.look'" in js.text and "prefers-color-scheme: dark" in js.text
     assert "data-look" in js.text and "http://" not in js.text and "https://" not in js.text
     assert "'/look.js'" in client.get("/sw.js").text                     # kept for offline with the rest of the shell
     assert "script-src" not in client.get("/").headers["content-security-policy"]      # still default-src 'self' for scripts
@@ -83,12 +83,12 @@ def test_motion_only_when_it_is_wanted_and_fonts_are_the_systems_own():
 
 
 def test_the_home_pictures_and_the_mark_are_drawn_by_the_app():
-    art = (STATIC / "art.js").read_text(encoding="utf-8")
+    art = (STATIC / "draw.js").read_text(encoding="utf-8")
     for name in ("export const MARK", "export function ring", "export function week", "export function stillLife", "export function neptune"):
         assert name in art, name
     assert "createElement('canvas')" in art               # Neptune's filters run once, into a canvas, and never again
-    academy = (STATIC / "academy.js").read_text(encoding="utf-8")
-    assert "lookchange" in academy and "studyLook" in academy and 'id="set-look"' in academy
+    shell = (STATIC / "main.js").read_text(encoding="utf-8")
+    assert "lookchange" in shell and "studyLook" in shell and 'id="set-look"' in shell
     icon = client.get("/icon.svg").text
     assert "<svg" in icon and "<script" not in icon
 
@@ -121,9 +121,9 @@ def test_painted_home_pictures_are_optional_and_served_under_two_names_only(tmp_
 
 
 def test_the_page_uses_a_painted_home_picture_only_when_the_server_says_it_is_there():
-    academy = (STATIC / "academy.js").read_text(encoding="utf-8")
-    assert "home_art" in academy and "'/art/home_day.webp'" in academy and "'/art/home_night.webp'" in academy
-    assert "stillLife(" in academy and "neptune()" in academy                 # the drawn ones stay as the fallback
+    shell = (STATIC / "main.js").read_text(encoding="utf-8")
+    assert "home_art" in shell and "'/art/home_day.webp'" in shell and "'/art/home_night.webp'" in shell
+    assert "stillLife(" in shell and "neptune()" in shell                 # the drawn ones stay as the fallback
     sw = client.get("/sw.js").text
     shell = sw[sw.index("const SHELL"):sw.index("];", sw.index("const SHELL"))]
     assert "/art/" not in shell, "a picture that may not exist must not be a condition of installing the offline shell"

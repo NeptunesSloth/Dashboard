@@ -1,6 +1,6 @@
 """Browser smoke test: drive the real app with ALL outside network blocked.
 
-Run the app first (``python -m sect_academy``), then ``python tests/smoke_browser.py``.
+Run the app first (``python -m nereid``), then ``python tests/smoke_browser.py``.
 Fails on any uncaught JS error, any console error, or any request to a host
 other than the app itself — which is how "works completely offline" is enforced.
 """
@@ -101,9 +101,9 @@ VOICES = """(() => {
 
 def _keys():
     """The answer keys of the hands-on questions, read from the course files (the page is never given them)."""
-    os.environ.setdefault("SECT_ACADEMY_FILE", ":memory:")
+    os.environ.setdefault("NEREID_FILE", ":memory:")
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from sect_academy import engine, packs
+    from nereid import engine, packs
     index = packs.item_index()
     hands = {it["q"]: it for it in index.values() if it["type"] in engine.HANDS_TYPES}
     met = [iid for cid in ("security-plus", "ccna") for u in packs.get(cid)["units"] for iid in (it["id"] for it in u["items"])
@@ -197,10 +197,10 @@ def hands_smoke(pg, errors) -> None:
     assert set(done) == {"table", "lines", "match", "cli"}, f"not every hands-on type was asked: {done}"
     assert any(True in v for v in done.values()) and any(False in v for v in done.values())
     # a mock by night: it opens with a hands-on question; answered with a part wrong, the review marks its parts
-    pg.evaluate("localStorage.setItem('sect.look', 'night')")
+    pg.evaluate("localStorage.setItem('nereid.look', 'night')")
     pg.goto(BASE + "/tests", wait_until="load", timeout=25000)
     assert pg.get_attribute("html", "data-look") == "night"
-    pg.click("[data-trial='security-plus']")
+    pg.click("[data-test='security-plus']")
     pg.wait_for_selector(".session .hx:not(.hx-marked)", timeout=10000)
     it = hands[pg.inner_text(".ex > .prompt").strip()]
     _answer(pg, it, truth(it), False)
@@ -214,7 +214,7 @@ def hands_smoke(pg, errors) -> None:
     pg.click("#t-done")
     pg.wait_for_selector(".summary.result", timeout=10000)
     pg.wait_for_selector(".hx-review .hx-marked .hx-mk.no", timeout=5000)
-    pg.evaluate("localStorage.removeItem('sect.look')")
+    pg.evaluate("localStorage.removeItem('nereid.look')")
     assert not [e for e in errors if "hands" in e], errors
 
 
@@ -248,6 +248,17 @@ def main() -> int:
         pg.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
         pg.on("console", lambda m: errors.append(f"console: {m.text}") if m.type == "error" else None)
         pg.on("dialog", lambda d: d.accept())
+
+        # 0) a browser that used the app before it was renamed: its Look and voice choice, kept under the old keys,
+        #    are copied to the new ones by look.js (the first script), and the page wears the old Look at once
+        pg.goto(BASE + "/", wait_until="load", timeout=25000)
+        pg.evaluate("""() => { localStorage.clear(); localStorage.setItem('sect.look', 'night');
+          localStorage.setItem('sect.voices', JSON.stringify({ es: { a: 'Local es-MX' } })); }""")
+        pg.reload(wait_until="load", timeout=25000)
+        assert pg.get_attribute("html", "data-look") == "night", "the Look chosen before the rename was lost"
+        kept = pg.evaluate("() => ['nereid.look', 'nereid.voices', 'sect.look'].map((k) => localStorage.getItem(k))")
+        assert kept[0] == "night" and json.loads(kept[1]) == {"es": {"a": "Local es-MX"}} and kept[2] == "night", kept
+        pg.evaluate("() => localStorage.clear()")
 
         # 1) first run: pick what to study, take a placement test, land on the home page
         pg.goto(BASE + "/", wait_until="load", timeout=25000)
@@ -307,7 +318,7 @@ def main() -> int:
         assert spoken, "the study session spoke nothing, though the language has a voice on the device"
 
         # 4) every other page renders
-        for path, sel in (("/library", ".course"), ("/tests", "[data-trial]"), ("/progress", ".stats")):
+        for path, sel in (("/library", ".course"), ("/tests", "[data-test]"), ("/progress", ".stats")):
             pg.goto(BASE + path, wait_until="load", timeout=25000)
             pg.wait_for_selector(sel, timeout=10000)
             pg.wait_for_timeout(300)
@@ -324,7 +335,7 @@ def main() -> int:
                 pg.wait_for_selector(f"{body} details.units", state="visible", timeout=5000)
                 assert more.get_attribute("aria-expanded") == "true"
             if path == "/tests":              # one line per test; with a single exam its readiness list starts open
-                assert pg.query_selector(".rw.test [data-trial]"), "the tests are not listed as lines"
+                assert pg.query_selector(".rw.test [data-test]"), "the tests are not listed as lines"
                 assert pg.is_visible(".rw.test .ready"), "the one exam's readiness list is not shown"
             if path == "/tests" and pg.query_selector("[data-ldrill]"):       # a language drill: choose, start, answer one
                 pg.click("[data-ldrill]")
@@ -404,7 +415,7 @@ def main() -> int:
         pg.wait_for_selector(".home .today", timeout=10000)
         # the page's old address still opens it
         pg.goto(BASE + "/trials", wait_until="load", timeout=25000)
-        pg.wait_for_selector("[data-trial]", timeout=10000)
+        pg.wait_for_selector("[data-test]", timeout=10000)
 
         # 6b) a listening conversation: heard line by line with a local voice, in order, the text hidden until
         # the questions are answered. (The words of the first four Spanish units are marked as met, as a
@@ -576,7 +587,7 @@ def main() -> int:
             pg.click(f"[data-hear='es'][data-second='{second}']")
             pg.wait_for_function("window.smokeLast !== ''", timeout=5000)
             assert pg.evaluate("window.smokeLast") == want and said[-1].startswith("Hola"), f"Hear it spoke with {pg.evaluate('window.smokeLast')}: {said[-1]!r}"
-        assert json.loads(pg.evaluate("localStorage.getItem('sect.voices')")) == {"es": {"a": "Local es-MX"}}, "the choice was not kept on the device"
+        assert json.loads(pg.evaluate("localStorage.getItem('nereid.voices')")) == {"es": {"a": "Local es-MX"}}, "the choice was not kept on the device"
 
         def reader_voice() -> str:
             """Reload, look a Spanish word up in the reader, press its audio button: the voice that spoke."""
@@ -591,7 +602,7 @@ def main() -> int:
             return pg.evaluate("window.smokeLast")
 
         assert reader_voice() == "Local es-MX", "the reader did not speak with the chosen voice"
-        pg.evaluate("localStorage.setItem('sect.voices', JSON.stringify({ es: { a: 'Remote es-ES', b: 'A voice since removed' } }))")
+        pg.evaluate("localStorage.setItem('nereid.voices', JSON.stringify({ es: { a: 'Remote es-ES', b: 'A voice since removed' } }))")
         assert reader_voice() == "Local es-ES", "a saved voice that is not on the device was not passed over for the default"
         assert pg.evaluate("window.smokeListened") == [], f"the reader listened: {pg.evaluate('window.smokeListened')}"
         pg.goto(BASE + "/progress", wait_until="load", timeout=25000)

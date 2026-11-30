@@ -8,7 +8,7 @@ Stage 1 streams the kaikki.org JSONL (0.6-1.1 GB) line by line straight from the
 the reader needs (headword, part of speech, forms with their tags, romanisation, glosses with their tags) in a
 small gzip "slim" file in a cache directory; the raw download is never written to disk. For Spanish and French
 it also fetches a word-frequency list (FrequencyWords, OpenSubtitles 2018, top 50,000 words; CC BY-SA 4.0), used
-only at build time to mark rare lemmas. Stage 2 builds ``sect_academy/dict/<lang>/<lang>_en.tsv.gz`` from the
+only at build time to mark rare lemmas. Stage 2 builds ``nereid/dict/<lang>/<lang>_en.tsv.gz`` from the
 slim file. The cache is deleted afterwards unless ``--keep`` is given (with ``--cache`` existing files are
 reused, so stage 2 can be re-run offline).
 
@@ -215,7 +215,7 @@ def good_head(w: str) -> bool:
 
 def romanise_ko(s: str) -> str:
     sys.path.insert(0, str(ROOT))
-    from sect_academy.lexicon.ko import romanise
+    from nereid.lexicon.ko import romanise
     return romanise(s)
 
 
@@ -479,7 +479,7 @@ def build(lang: str, slim_path: Path, freq: dict[str, int] | None = None) -> dic
             nc += 1
     rows += [f"P\t{p}" for p in phrases if p in gloss]
     rows.sort()
-    out = ROOT / "sect_academy" / "dict" / lang / f"{lang}_en.tsv.gz"
+    out = ROOT / "nereid" / "dict" / lang / f"{lang}_en.tsv.gz"
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0, compresslevel=9) as f:
         f.write(("\n".join(rows) + "\n").encode("utf-8"))

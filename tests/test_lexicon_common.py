@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from sect_academy.lexicon import es, fr, ja, ko, zh
+from nereid.lexicon import es, fr, ja, ko, zh
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lexicon_common  # noqa: E402

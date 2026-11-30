@@ -2,16 +2,16 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from sect_academy import engine, packs, state
-from sect_academy.app import app
+from nereid import engine, packs, state
+from nereid.app import app
 
 client = TestClient(app)
 
 
 @pytest.fixture(autouse=True)
 def fresh(monkeypatch):
-    monkeypatch.setenv("SECT_ACADEMY_FILE", ":memory:")
-    monkeypatch.delenv("SECT_ACADEMY_TOKEN", raising=False)
+    monkeypatch.setenv("NEREID_FILE", ":memory:")
+    monkeypatch.delenv("NEREID_TOKEN", raising=False)
     packs.load_all(force=True)
     state.reset_for_tests()
     yield
@@ -37,7 +37,7 @@ def test_shell_is_self_contained_and_offline():
         r = client.get(path)
         assert r.status_code == 200 and f"<title>{engine.APP_NAME}</title>" in r.text and "{{" not in r.text
         assert "default-src 'self'" in r.headers["content-security-policy"]
-    for asset in ("/look.js", "/academy.js", "/art.js", "/pictures.js", "/academy.css", "/sw.js", "/manifest.webmanifest", "/icon.svg"):
+    for asset in ("/look.js", "/main.js", "/draw.js", "/pictures.js", "/main.css", "/sw.js", "/manifest.webmanifest", "/icon.svg"):
         r = client.get(asset)
         assert r.status_code == 200, asset
         body = r.text.replace("http://www.w3.org/", "")           # the SVG namespace is a name, not a request
@@ -122,9 +122,9 @@ def test_first_day_setup_placement_and_study():
 
 def test_full_length_mock_backup_and_token():
     client.post("/api/setup", json={"courses": ["security-plus"]})
-    info = client.get("/api/trial", params={"course": "security-plus"}).json()
+    info = client.get("/api/test", params={"course": "security-plus"}).json()
     assert info["ready"] and info["full"] == {"questions": 90, "minutes": 90} and not info["readiness"]["ready"]
-    t = client.post("/api/trial/start", json={"course": "security-plus", "full": True}).json()
+    t = client.post("/api/test/start", json={"course": "security-plus", "full": True}).json()
     assert len(t["questions"]) == 90 and {q["mode"] for q in t["questions"]} <= {"mcq", "multi", "order", *engine.HANDS_TYPES}
     # the hands-on questions come first, three to five of them, as on the real exam
     first = [q["mode"] in engine.HANDS_TYPES for q in t["questions"]]
@@ -133,15 +133,15 @@ def test_full_length_mock_backup_and_token():
     unit = {u["id"]: u for u in packs.get("security-plus")["units"]}
     doms = [engine.item_domain(it, unit[it["unit"]]) for it in (packs.item_index()[q["item"]] for q in t["questions"])]
     assert [doms.count(d) for d in "12345"] == [14, 22, 17, 24, 13]             # 16/24/19/27/14% of 90, hands-on included
-    res = client.post("/api/trial/submit", json={"trial": t["trial"], "answers": [_truth(q) for q in t["questions"]]}).json()
+    res = client.post("/api/test/submit", json={"test": t["test"], "answers": [_truth(q) for q in t["questions"]]}).json()
     assert res["passed"] and res["pct"] == 100 and res["full"]
-    t = client.post("/api/trial/start", json={"course": "security-plus"}).json()
-    assert client.post("/api/trial/abandon", json={"trial": t["trial"]}).json()["abandoned"]
+    t = client.post("/api/test/start", json={"course": "security-plus"}).json()
+    assert client.post("/api/test/abandon", json={"test": t["test"]}).json()["abandoned"]
     blob = client.get("/api/export").json()
     state.reset_for_tests()
     assert not client.get("/api/overview").json()["onboarded"]
     assert client.post("/api/import", json=blob).json()["ok"]
-    assert client.get("/api/overview").json()["onboarded"] and len(client.get("/api/export").json()["trials"]) == 1
+    assert client.get("/api/overview").json()["onboarded"] and len(client.get("/api/export").json()["tests"]) == 1
     assert client.post("/api/import", json={"nope": 1}).status_code == 400
     assert client.post("/api/import", content=b"{not json").status_code == 400
     assert client.post("/api/import", content=b" " * (state.MAX_IMPORT_BYTES + 1)).status_code == 413
@@ -151,11 +151,11 @@ def test_full_length_mock_backup_and_token():
 
 
 def test_optional_token(monkeypatch):
-    monkeypatch.setenv("SECT_ACADEMY_TOKEN", "s3cret")
+    monkeypatch.setenv("NEREID_TOKEN", "s3cret")
     assert client.get("/").status_code == 200                                    # the shell itself is public
     assert client.get("/api/overview").status_code == 401
     assert client.post("/api/holiday", json={"on": True}).status_code == 401
-    assert client.get("/api/overview", headers={"x-academy-token": "s3cret"}).status_code == 200
+    assert client.get("/api/overview", headers={"x-nereid-token": "s3cret"}).status_code == 200
 
 
 def test_a_conversation_is_rehearsed_line_by_line_and_graded_as_a_whole():
@@ -242,20 +242,20 @@ def test_mistakes_are_remembered_until_put_right():
     assert not client.post("/api/session", json={"kind": "nonsense"}).json()["ok"]
 
 
-def test_trials_feed_the_missed_bank_and_show_where_marks_are_lost():
+def test_tests_feed_the_missed_bank_and_show_where_marks_are_lost():
     client.post("/api/setup", json={"name": "S", "master": "M", "courses": ["isc2-cc"]})
-    t = client.post("/api/trial/start", json={"course": "isc2-cc", "full": True}).json()
+    t = client.post("/api/test/start", json={"course": "isc2-cc", "full": True}).json()
     assert t["ok"], t
-    res = client.post("/api/trial/submit", json={"trial": t["trial"], "answers": ["wrong"] * len(t["questions"])}).json()
+    res = client.post("/api/test/submit", json={"test": t["test"], "answers": ["wrong"] * len(t["questions"])}).json()
     assert res["pct"] == 0 and len(res["domains"]) >= 3
     answered = sum(1 for q in t["questions"] if q["mode"] not in ("multi", "order"))       # a bare string is no answer to a list question
     assert client.get("/api/overview").json()["mistakes"] == answered
-    info = client.get("/api/trial?course=isc2-cc").json()
+    info = client.get("/api/test?course=isc2-cc").json()
     assert info["weak"] and all(w["pct"] == 0 for w in info["weak"]) and len(info["weak"]) <= 3
     blob = client.get("/api/export").json()
     assert client.post("/api/import", json=blob).json()["ok"]                    # mistakes and domain scores survive a backup
     assert client.get("/api/overview").json()["mistakes"] == answered
-    assert client.get("/api/trial?course=isc2-cc").json()["weak"]
+    assert client.get("/api/test?course=isc2-cc").json()["weak"]
 
 
 def test_listening_practice_draws_on_words_you_know():
@@ -274,7 +274,7 @@ def test_listening_practice_draws_on_words_you_know():
 def test_drills_are_generated_graded_and_show_their_working():
     import ipaddress
 
-    from sect_academy import drills
+    from nereid import drills
     for seed in range(60):
         d = drills.start("subnet", seed)
         key = drills._open[d["drill"]]["qs"]
@@ -318,5 +318,5 @@ def test_only_known_hostnames_are_answered(monkeypatch):
     assert client.get("/", headers={"host": "evil.example:8200"}).status_code == 421
     assert client.get("/api/overview", headers={"host": "localhost:8200"}).status_code == 200
     assert client.get("/api/overview", headers={"host": "127.0.0.1:8200"}).status_code == 200
-    monkeypatch.setenv("SECT_ACADEMY_HOSTS", "study.lan, 192.168.1.20")
+    monkeypatch.setenv("NEREID_HOSTS", "study.lan, 192.168.1.20")
     assert client.get("/api/overview", headers={"host": "study.lan:8200"}).status_code == 200

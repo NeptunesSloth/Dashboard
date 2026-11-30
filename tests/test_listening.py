@@ -12,8 +12,8 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from sect_academy import engine, fsrs, listening, packs, state
-from sect_academy.app import app
+from nereid import engine, fsrs, listening, packs, state
+from nereid.app import app
 
 ROOT = Path(__file__).resolve().parent.parent
 T0 = 1_800_000_000.0
@@ -252,7 +252,7 @@ def test_the_checker_catches_giveaways_names_and_the_unknown_word_question():
 
 
 def test_korean_romaniser_adds_the_n_of_listed_compounds():
-    from sect_academy.lexicon import ko
+    from nereid.lexicon import ko
     assert ko.romanise("알약") == "allyak" and ko.romanise("지하철역") == "jihacheollyeok"
     assert ko.romanise("지하철역에서") == "jihacheollyeogeseo" and ko.romanise("약") == "yak"
 
@@ -761,7 +761,7 @@ def test_the_follow_ups_are_practice_and_never_touch_the_card():
 def test_the_say_it_step_posts_nothing_and_nothing_ever_listens():
     """Saying the lines aloud is practice only: the step makes no request at all (so nothing can be graded,
     scheduled or counted), and no file of the app reaches for a microphone or speech recognition."""
-    static = ROOT / "sect_academy" / "static"
+    static = ROOT / "nereid" / "static"
     js = (static / "listening.js").read_text(encoding="utf-8")
     step = js[js.index("function sayAlong()"):js.index("/* ---------- 7: what made it hard")]
     assert "api(" not in step and "fetch(" not in step and "ctx.tally" not in step and "ctx.next" not in step
@@ -853,7 +853,7 @@ def test_conversations_stay_out_of_practice_tests_and_placement():
     _play(s, ex, wrong=3)
     assert not any(e["type"] == "listening" for e in engine.build_practice("spanish-listen", now=T0)["exercises"])
     assert engine.mistakes()["count"] == 0
-    assert engine.trial_info("spanish-listen")["ok"] is False and engine.placement_start("spanish-listen")["ok"] is False
+    assert engine.test_info("spanish-listen")["ok"] is False and engine.placement_start("spanish-listen")["ok"] is False
     assert engine.answer(ex["item"], "listening", {"wrong": 0, "early": False}, session=s["session"])["ok"] is False      # only listening.py can tally
 
 
@@ -938,20 +938,20 @@ def test_a_b1_unit_waits_for_its_b1_course_unit_then_plays_through_the_routes():
 
 
 def test_the_page_speaks_through_voices_js_only_and_never_with_a_cantonese_voice():
-    static = ROOT / "sect_academy" / "static"
+    static = ROOT / "nereid" / "static"
     js = (static / "listening.js").read_text(encoding="utf-8")
     assert "from '/voices.js'" in js and "speakLine(" in js and "http://" not in js and "https://" not in js
     assert "Listening needs" in js and "Read it instead" in js and "not counted as listening" in js
     voices = (static / "voices.js").read_text(encoding="utf-8")
     assert "CANTONESE" in voices and "zh-(hk|mo)" in voices and "yue" in voices
     assert "u.onerror" in voices and "pitch" in voices                # a failed utterance is reported; one voice: a pitch shift
-    academy = (static / "academy.js").read_text(encoding="utf-8")
-    assert "listen: 'Listening'" in academy and "kind=read" in academy
+    shell = (static / "main.js").read_text(encoding="utf-8")
+    assert "listen: 'Listening'" in shell and "kind=read" in shell
 
 
 def test_the_listening_extras_use_the_shared_look_and_hold_their_buttons():
-    static = ROOT / "sect_academy" / "static"
-    css = (static / "academy.css").read_text(encoding="utf-8")
+    static = ROOT / "nereid" / "static"
+    css = (static / "main.css").read_text(encoding="utf-8")
     block = css[css.index("listening: a conversation heard"):css.index("play: the minigames")]
     assert not re.search(r"#[0-9a-fA-F]{3,8}\b", block), "a hard-coded colour in the listening styles"
     for cls in (".ls-now", ".ls-you", ".ls-gapbar", ".ls-gapline", "input.ls-gap", ".ls-mk", ".ls-hole"):
@@ -967,8 +967,8 @@ def test_the_listening_extras_use_the_shared_look_and_hold_their_buttons():
 
 
 def test_the_play_page_uses_the_plain_tokens():
-    static = ROOT / "sect_academy" / "static"
-    css = (static / "academy.css").read_text(encoding="utf-8")
+    static = ROOT / "nereid" / "static"
+    css = (static / "main.css").read_text(encoding="utf-8")
     play = css[css.index("play: the minigames"):]
     defined = set(re.findall(r"(--[a-z-]+)\s*:", css))
     assert not re.search(r"#[0-9a-fA-F]{3,8}\b", play), "a hard-coded colour in the Play styles"

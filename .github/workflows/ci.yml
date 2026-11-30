@@ -28,7 +28,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Validate every course
-        run: python -m sect_academy.packs
+        run: python -m nereid.packs
       - name: Tests
         run: python -m pytest -q
 
@@ -44,7 +44,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - name: Start the app
         run: |
-          python -m sect_academy &
+          python -m nereid &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8200/healthz && break || sleep 1; done
       - name: Browser smoke test (all outside network blocked)
         run: python tests/smoke_browser.py

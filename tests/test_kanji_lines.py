@@ -5,8 +5,8 @@ import re
 
 import pytest
 
-from sect_academy import app as web
-from sect_academy import engine, packs, state
+from nereid import app as web
+from nereid import engine, packs, state
 
 HAN = re.compile(r"[一-鿿]")
 
@@ -59,7 +59,7 @@ def test_a_kanji_line_is_shown_over_its_kana_wherever_the_line_is_read():
         assert "l2" not in me and "l2_k" not in me
         for src, row in zip(it["lines"], ex["lines"]):
             assert ("l2_k" in row) == (bool(src.get("l2_k")) and not row["mine"])
-    # the whole exchange after the last line, and one line asked on its own (placement, trials, typed review)
+    # the whole exchange after the last line, and one line asked on its own (placement, tests, typed review)
     shown = engine._explain(it)["dialogue"]
     assert shown[i]["l2_k"] == mine["l2_k"] and shown[i]["l2"] == mine["l2"] and shown[i]["mine"]
     assert all(("l2_k" in row) == bool(src.get("l2_k")) for row, src in zip(shown, it["lines"]))

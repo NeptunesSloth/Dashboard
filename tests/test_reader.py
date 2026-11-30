@@ -4,17 +4,17 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
-from sect_academy import engine, lexicon, packs, reader, state
-from sect_academy.app import app
-from sect_academy.lexicon import es
+from nereid import engine, lexicon, packs, reader, state
+from nereid.app import app
+from nereid.lexicon import es
 
 client = TestClient(app)
 
 
 @pytest.fixture(autouse=True)
 def fresh(monkeypatch):
-    monkeypatch.setenv("SECT_ACADEMY_FILE", ":memory:")
-    monkeypatch.delenv("SECT_ACADEMY_TOKEN", raising=False)
+    monkeypatch.setenv("NEREID_FILE", ":memory:")
+    monkeypatch.delenv("NEREID_TOKEN", raising=False)
     state.reset_for_tests()
     reader.reset_for_tests()
     packs.load_all(force=True)
@@ -142,7 +142,7 @@ def test_item_ids_are_stable_and_distinct():
 
 
 def test_yaml_courses_may_not_use_personal_ids():
-    errs = packs.validate_pack({"id": "x-test", "title": "T", "kind": "language", "language": "Spanish", "lang": "es-ES", "hall": "h",
+    errs = packs.validate_pack({"id": "x-test", "title": "T", "kind": "language", "language": "Spanish", "lang": "es-ES",
                                 "blurb": "b", "units": [{"id": "u-1", "title": "t", "goal": "g", "notes": "n",
                                                           "items": [{"id": f"my-es-w{i}", "type": "vocab", "l2": "a", "l1": "b"} for i in range(4)]}]})
     assert any("learner's own words" in e for e in errs)
@@ -240,7 +240,7 @@ def test_book_round_trip_and_position():
 
 
 def test_books_on_disk_beside_the_state_file(tmp_path, monkeypatch):
-    monkeypatch.setenv("SECT_ACADEMY_FILE", str(tmp_path / "s.json"))
+    monkeypatch.setenv("NEREID_FILE", str(tmp_path / "s.json"))
     state.reset_for_tests()
     b = client.post("/api/books", json={"title": "Uno", "text": BOOK, "lang": "de"}).json()["book"]
     files = sorted(p.name for p in (tmp_path / "s.json.books").iterdir())

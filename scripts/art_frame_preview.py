@@ -4,7 +4,7 @@
 
 Each painting gets a row: on the left the day page (sand) with its cream mat, on the right the night page (deep
 blue) with its blue mat, the painting at the size a picture lesson shows it on a desktop. Needs Pillow
-(pip install pillow). Written locally; never served by the app. The colours are the tokens of academy.css.
+(pip install pillow). Written locally; never served by the app. The colours are the tokens of main.css.
 """
 from __future__ import annotations
 

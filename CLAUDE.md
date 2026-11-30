@@ -16,14 +16,10 @@ History: the repo was first "MayBot Control Center" (a fleet dashboard), then
 owner scrapped the sim **and its theme** completely; both live on only in git
 history. Do not bring back game mechanics, rewards for study, or themed wording.
 
-**Known leftovers of the old name, pending one rename pass to Nereid** (allowed; do not
-rename piecemeal; the pass must keep reading old saves, settings and browser keys): the package directory `sect_academy`, the command
-`python -m sect_academy`, the env vars `SECT_ACADEMY_*`, the state file name
-`academy_state.json`, the header `x-academy-token`, the file names `academy.js` /
-`academy.css` / `art.js`, the `localStorage` keys (`sect.token`, `sect.drill.*`,
-`sect.hw.seen`, `sect.look`, `sect.voices`), the inert `hall:` key in pack headers, and the older word
-"trial" in state keys, API routes (`/api/trial*`) and engine function names for
-what the learner sees as a **test**. The name the learner sees is `APP_NAME` in
+**Old names still read, for old saves, settings and browsers** (`tests/test_old_names.py`; add nothing new under them):
+`SECT_ACADEMY_*` when `NEREID_*` is unset, `python -m sect_academy`, `academy_state.json` (copied once to
+`nereid_state.json`), `trials` in a save, the `x-academy-token` header, `/api/trial*`, `/trials`, and the browser's
+`sect.*` / `sa-*` keys (copied once by `look.js`). The name the learner sees is `APP_NAME` in
 `engine.py`, **the one place it is written**: the overview sends it (`app`), and
 `app.py` puts it in the page title and the web manifest.
 
@@ -31,23 +27,24 @@ what the learner sees as a **test**. The name the learner sees is `APP_NAME` in
 
 ```bash
 pip install -r requirements.txt
-python -m sect_academy              # http://127.0.0.1:8200
+python -m nereid                    # http://127.0.0.1:8200
 
-python -m sect_academy.packs        # validate every course file (CI gate)
+python -m nereid.packs              # validate every course file (CI gate)
 python -m pytest -q                 # tests (CI gate)
 ruff check .                        # lint (CI gate)
-python -m sect_academy & python tests/smoke_browser.py   # browser smoke (CI gate)
+python -m nereid & python tests/smoke_browser.py   # browser smoke (CI gate)
 ```
 
-`node --check sect_academy/static/<file>.js` catches JS syntax errors. The
+`node --check nereid/static/<file>.js` catches JS syntax errors. The
 smoke test drives the real app with every non-local request blocked and fails
 if anything tries to leave the app — that is how "fully offline" is enforced.
 
 ## Layout
 
 ```
-sect_academy/
+nereid/
   app.py        the whole server: study API, reader API, static shell (page title and manifest carry APP_NAME)
+  env.py        the settings, NEREID_* (else the old SECT_ACADEMY_*): FILE, HOST, PORT, TOKEN, HOSTS
   packs.py      load + validate packs/*.yaml (courses and their part files)
   packs/        the courses (see docs/ACADEMY_CONTENT.md)
   packs/pictures/  shared picture-lesson pictures: pin ids + positions, one file each
@@ -70,7 +67,8 @@ sect_academy/
                 the checker and the run-time gate), the draw of questions, grading a conversation, the follow-ups
                 (which words of a line are blanked, grading them), the routes' logic
   streak.py     the study streak: rest days in reserve, holiday mode (state["streak"])
-  state.py      one JSON file, always on; sanitises everything it loads (and drops the old game's keys)
+  state.py      one JSON file, always on; sanitises everything it loads (and drops the old game's keys);
+                carries a save from before the rename (academy_state.json) over to nereid_state.json
   reader.py     the Read section: routes lookups to lexicon/, your own entries and
                 saved words (per language, in the state), the "My words" courses
                 (served to packs via packs.set_personal), the book shelf
@@ -88,24 +86,28 @@ sect_academy/
                 naming source and licence (es/, fr/, ko/: English Wiktionary via
                 kaikki.org, CC BY-SA 4.0 — those files are under that licence, not ours)
   static/       index.html (title filled in by app.py), look.js (a plain script in <head>: puts the palette, day or
-                night, on <html> before the first paint), academy.js (shell: setup, home, study, library,
+                night, on <html> before the first paint; first, once, it copies the browser keys of before the rename,
+                sect.* and sa-*, to nereid.*), main.js (shell: setup, home, study, library,
                 tests, progress and settings), reader.js (Read: shelf, pages, lookup card, dictionary, My words),
                 pictures.js (picture lessons: pins, drag/tap exercises),
                 hands.js (hands-on questions: the table, log, match and terminal, answered and marked),
                 handwriting.js (writing pad, live stroke hints, demo, self-check),
                 voices.js (speech: local voices only, and the learner's choice among them; every other file speaks through it),
                 listening.js (a conversation heard before it is read: player, questions, transcript, the say-it step, follow-ups),
-                art.js (everything drawn inline: the icons, the sloth mark, a course's ring, the week's
+                draw.js (everything drawn inline: the icons, the sloth mark, a course's ring, the week's
                 pebbles / moons, the Home still life and the Neptune canvas), art/pic_*.webp (the picture
                 lessons' paintings; plus home_day.webp / home_night.webp if the owner has painted the Home
-                pictures), academy.css (the whole look: the two palettes' tokens at the top), sw.js,
+                pictures), main.css (the whole look: the two palettes' tokens at the top), sw.js,
                 vendor/pdfjs/ (Mozilla pdf.js 3.11.174, Apache-2.0, LICENSE there)
 tests/          test_engine.py, test_learner.py, test_tracks.py, test_drills_lang.py, test_api.py, test_reader.py,
                 test_reader_words.py, test_lexicon_fr_ko.py, test_handwriting.py, test_pictures.py, test_content_checks.py,
                 test_kanji_lines.py, test_voices.py, test_shelf.py, test_listening.py, test_games.py, test_look.py,
                 test_old_saves.py (a save from the game days loads, studies and saves clean; data/old_save_with_colony.json),
                 test_lexicon_zh_ja.py, lexicon_quality.py (zh/ja hit rate and word boundaries on the courses),
-                test_hands.py, test_cli.py (hands-on questions; the IOS reader), smoke_browser.py
+                test_hands.py, test_cli.py (hands-on questions; the IOS reader), test_old_names.py (every name from before
+                the rename that is still read: settings, start command, save file, routes, header, browser keys),
+                smoke_browser.py
+sect_academy.py the old start command (python -m sect_academy): says the new one on stderr, runs nereid
 docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture lessons, the two Home pictures), research
                 (docs/research keeps notes on cultivation/colony games as history)
 ```
@@ -136,31 +138,34 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   (`week.marks`: seven booleans, Monday first; `week.today`).
 - **Old saves must keep loading.** `state.sanitize` drops unknown keys, so a save
   with a `colony` block and `sect_*` settings loads with all study data; the one
-  thing read from `colony` is the streak (`streak.sanitize(..., legacy=)`).
-  `tests/test_old_saves.py` holds this with a real exported save.
+  thing read from `colony` is the streak (`streak.sanitize(..., legacy=)`), and finished tests kept as
+  `trials` load as `tests`. `tests/test_old_saves.py` holds this with a real exported save. A save file from
+  before the rename (`academy_state.json`, with its `.bak` and books folder) is copied once to
+  `nereid_state.json` when that is the file asked for and does not exist yet; the old files are never changed
+  (`state._carry_over`; a path set by hand is used as it is).
 - **Exercise forms climb on right answers** (`engine._rung`: the card's `ok` count, kept by `state.py`;
   older cards use reps less lapses): choose the meaning, choose the word, build, type. A miss repeats the
   step. A new conversation is read through first (an `intro` card with every line) and rehearsed at once.
   Cloze options are shown in one case (`_cloze_case`: capitals where the blank opens a sentence, also
   after ¿ ¡), graded case-blind. Placement and tests ask characters as `glyph_type` and a conversation
-  as one typed line (`line:<n>`, `isTyped` in `academy.js`). Mandarin asks say how a tone is typed; one
+  as one typed line (`line:<n>`, `isTyped` in `main.js`). Mandarin asks say how a tone is typed; one
   syllable with no tone is wrong but flagged `no_tone` so the page can say so (tests: `test_learner.py`).
 - **Grading and scheduling are server-side.** The server records what each
   session issued; only an issued item's first answer is scheduled (an answer that was scheduled
   carries `next_days`; one that was not does not).
 - **Don't hand-tune FSRS constants.**
-- **Escape every string** with `esc()` before `innerHTML`; `academy.js` passes
+- **Escape every string** with `esc()` before `innerHTML`; `main.js` passes
   every number it prints through `num()`.
-- **The look** (`academy.css`; `tests/test_look.py` and the smoke test hold it): ONE set of components in
+- **The look** (`main.css`; `tests/test_look.py` and the smoke test hold it): ONE set of components in
   TWO palettes, "Clay" by day and "Neptune" by night. `look.js` (in `<head>`, no inline script) sets
   `<html data-look="day|night">` before the first paint: the system setting by default, or the Look choice in
-  Settings (Auto / Day / Night, `localStorage` `sect.look`). `:root` holds the day tokens and
+  Settings (Auto / Day / Night, `localStorage` `nereid.look`). `:root` holds the day tokens and
   `:root[data-look="night"]` the same tokens for night; restyle through them and the shared components, and
   keep both palettes' text at 4.5:1 or better. The components: round corners; surfaces pressed from clay (a
   highlight inside the top edge, a solid lower edge: `--hi`, `--edge`); thick buttons that sink when pressed;
-  a ring per course (`art.ring`); the week as seven pebbles, seven moons by night, today's open until studied
-  (`art.week`); in a session a flat page with no decoration and the verdict as a sheet at the bottom
-  (`.foot:has(> .verdict)`: sticky, so nothing is covered that cannot be scrolled up; `tidy` in `academy.js`
+  a ring per course (`draw.ring`); the week as seven pebbles, seven moons by night, today's open until studied
+  (`draw.week`); in a session a flat page with no decoration and the verdict as a sheet at the bottom
+  (`.foot:has(> .verdict)`: sticky, so nothing is covered that cannot be scrolled up; `tidy` in `main.js`
   scrolls the marked answers clear of it and sets the layout hints `data-cols` / `data-len`, and `settle` sets a
   short question down from the bar, `--air`, measured once so the sheet moves nothing). Type: system
   fonts only, the serif (`--display`) for headings and numerals, the sans for the interface. Right and wrong
@@ -171,9 +176,9 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   **Home**: today (the hero), the streak band, then the courses: those with work today as up to three cards
   of different size and colour, the rest as a ledger table. The Home picture differs by palette and stays on
   Home: by day a still life inside the hero, by night Neptune behind the page, painted ONCE into a canvas
-  (`art.neptune`: its SVG filters must never be left live in the page). Both are drawn stand-ins: a painted
+  (`draw.neptune`: its SVG filters must never be left live in the page). Both are drawn stand-ins: a painted
   `home_day.webp` / `home_night.webp` takes a drawn one's place when the file is there (`homeArt` in
-  `academy.js`; edges faded in CSS, no mark written on a painted still life, the page's glow off behind a
+  `main.js`; edges faded in CSS, no mark written on a painted still life, the page's glow off behind a
   painted sky). **Library and Tests** are ledgers (`.rows`: a line each, a round button opens its details in
   place, `rowsOpen` keeps what is open across a redraw): with up to three courses the Library shows each as a
   card, with more a line each, and courses not being studied are always a tighter ledger.
@@ -181,12 +186,12 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   serves exactly the `pic_*.webp` files that exist) and, optionally, the two Home paintings
   (`static/art/home_day.webp`, `home_night.webp`: exactly those names, served only while the file exists and
   listed as `home_art` in the overview, so dropping one in is the whole step; brief and prompts in
-  docs/ART_PIPELINE.md). Everything else is drawn inline by `art.js`. The lesson paintings are being repainted in the
+  docs/ART_PIPELINE.md). Everything else is drawn inline by `draw.js`. The lesson paintings are being repainted in the
   new look (the ten in the repo are from the game days: lanterns, scrolls, dusk): a repaint arrives in
   `static/art/next/` (not served), and goes live in one commit with its pin positions, never over the old
   picture on its own (`scripts/pin_preview.py --next`, `scripts/art_frame_preview.py`).
 - **Only known hostnames are answered** (`_allowed_hosts` in `app.py`); serving
-  on a LAN name needs `SECT_ACADEMY_HOSTS`.
+  on a LAN name needs `NEREID_HOSTS`.
 - **Chinese, Japanese, Korean**: `rom` (romanisation) on items and dialogue
   lines, `ex_rom` on example sentences, `glyph` items for the script. Typed
   answers in these scripts are graded by `_check_script` in engine.py (script
@@ -207,7 +212,7 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   defaulting to what the course has reached.
 - **Kanji spellings** (Japanese only): `l2_k` / `ex_k` on vocab and phrase items, `l2_k` on dialogue
   lines. `l2` / `ex` stay kana (what is graded, spoken and cut into build tiles); the kanji is the
-  main line with the kana under it (`yomi` in `academy.js`), and is accepted as a typed answer
+  main line with the kana under it (`yomi` in `main.js`), and is accepted as a typed answer
   (`_accepted`, `check_line`). Lines go to the page through `engine.line_view`; a result carries
   `expected` (kana) and `expected_k`. Only kanji the course has taught (validator + content checks).
 - **Content checks** (`tests/test_content_checks.py`): per language (`LANGS`), every key and
@@ -219,10 +224,10 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   No local voice for a language = no speech: listening falls back to typing, the reason is said once
   (with the Windows path), and Settings "Voices" says "none installed" with the steps. The smoke
   test offers a remote and a local voice per language and fails if a remote one speaks.
-  **The voice is the learner's choice** (Settings "Voices", `voiceRows` / `drawVoices` in `academy.js`): per
+  **The voice is the learner's choice** (Settings "Voices", `voiceRows` / `drawVoices` in `main.js`): per
   enrolled language a select of its local voices and, where it has two or more, one for the second speaker of a
   conversation; "Hear it" speaks a sample (`sample`, texts in `SAMPLE`). The choice is kept by `voices.js` alone
-  (`localStorage` `sect.voices`: `{es: {a, b}}`, voice ids) and applied inside `voicesFor`, so `speak`, `cast`,
+  (`localStorage` `nereid.voices`: `{es: {a, b}}`, voice ids) and applied inside `voicesFor`, so `speak`, `cast`,
   cards, listening and the reader follow it with no code of their own. A saved id is looked for among the local
   voices of that language only: one that was removed, a remote one, or a Cantonese one for Mandarin matches
   nothing and the default order (exact region first) is used, silently; the two speakers never share a voice
@@ -251,7 +256,7 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   needs a … voice on this device" with the steps, and `/study?kind=read` (`engine._build_reading`) or
   `/api/listen/read` gives the reading version: text shown, same questions, a practice session that never
   makes or moves the card. The known-word rule (98% at A1, 95% from A2: `listening.FLOOR`) is enforced by
-  `python -m sect_academy.packs`; levels so far: A1 and A2 in all five languages, B1 in French and Spanish
+  `python -m nereid.packs`; levels so far: A1 and A2 in all five languages, B1 in French and Spanish
   (units 10-13: 10-14 lines, 8 questions with an inference, only grammar and set phrases taught by `after`);
   `scripts/check_listening.py` is the full content check (giveaways in title/scene, names, romanisation,
   tenses) and `tests/test_listening.py` runs it on all five packs. The transcript page: from 1100px wide the
@@ -295,7 +300,7 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   the page loads. The CSP in `app.py` is `default-src 'self'`.
 - **State safety** (`state.py`): atomic fsynced writes, a daily `.bak`, a
   damaged file is moved aside (never overwritten), and loaded/imported state is
-  coerced and test-driven before use. Tests run with `SECT_ACADEMY_FILE=:memory:`
+  coerced and test-driven before use. Tests run with `NEREID_FILE=:memory:`
   (set in the root `conftest.py`).
 - **Reader**: books are text only, extracted in the browser (EPUB by hand,
   PDF by vendored pdf.js loaded on demand, `isEvalSupported: false`, same-origin
@@ -395,7 +400,7 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   the next unit back until that course unit is introduced, `talk_open` ("Start anyway", `POST /api/talk-open`)
   overrides. Build tiles carry `bank_rom` (`tile_roms`: pinyin cut one syllable per character, rōmaji, RR).
   Japanese items may carry `l2_k` / `ex_k` (kanji spellings): shown as the main line with the kana under it
-  (`yomi` in `academy.js`), accepted as a typed answer, never required. Number drills take `range`
+  (`yomi` in `main.js`), accepted as a typed answer, never required. Number drills take `range`
   (100 / 1000 / any; default `drills.reached_range`).
 - One process only: state is held in memory.
 - **Handwriting** (`glyph_write`): a glyph item that is known (FSRS stability >=
@@ -422,8 +427,8 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   (`games._eligible`). Grading is `engine.check` / `check_typed` / `drills.grade`; rounds
   live in memory (`games._open`). The only hooks outside those files: `engine._miss` calls
   `games.note_miss` (the miss log and the confusion pairs), `state.sanitize` calls
-  `games.sanitize`, `app.py` includes `games.pages` and `games.api`, and `academy.js` adds
+  `games.sanitize`, `app.py` includes `games.pages` and `games.api`, and `main.js` adds
   the route, the nav entry and the icon in one block. Every clock has an off switch; a
   quarter of the weak and secure pools is held back each day (`games._held`).
   The Play page and the rounds use the shared components (panel, btn, opts, verdict, the session frame); the
-  "play" block at the end of `academy.css` adds layout and each game's icon block, through the tokens (a test refuses a hard-coded colour there).
+  "play" block at the end of `main.css` adds layout and each game's icon block, through the tokens (a test refuses a hard-coded colour there).

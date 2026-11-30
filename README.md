@@ -7,15 +7,14 @@ ISC2 CC, A+, CySA+, CCNA), in short daily sessions scheduled by spaced
 repetition.
 
 The name, Nereid (one of Neptune's moons), is written in one place (`APP_NAME`
-in `sect_academy/engine.py`); the Python package, the start command and the
-`SECT_ACADEMY_*` settings keep their older names until they are renamed in one pass.
+in `nereid/engine.py`).
 
 It runs **completely offline**: no account, no internet, no AI service, no
 database. One Python process and one JSON file.
 
 ```bash
 pip install -r requirements.txt
-python -m sect_academy
+python -m nereid
 # open http://127.0.0.1:8200
 ```
 
@@ -134,27 +133,37 @@ optional add-ons of a language, switched on in the library.
   way; the last three accept the script or its romanisation).
 - The Spanish, French and Korean dictionaries are English Wiktionary via
   kaikki.org, CC BY-SA 4.0, ranked with FrequencyWords (OpenSubtitles) counts,
-  CC BY-SA 4.0 (see `sect_academy/dict/<lang>/README.md`). The Chinese one is CC-CEDICT
+  CC BY-SA 4.0 (see `nereid/dict/<lang>/README.md`). The Chinese one is CC-CEDICT
   (CC BY-SA 4.0), with word frequencies from jieba (MIT). The Japanese one uses
   the JMdict dictionary files of the Electronic Dictionary Research and
   Development Group (EDRDG), under CC BY-SA 4.0 in accordance with the Group's
   licence, https://www.edrdg.org/edrdg/licence.html. pdf.js is Apache-2.0
-  (`sect_academy/static/vendor/pdfjs/LICENSE`).
+  (`nereid/static/vendor/pdfjs/LICENSE`).
 - Handwriting stroke order: Japanese kana and kanji from KanjiVG (Ulrich Apel,
   CC BY-SA 3.0); Chinese hanzi from Make Me a Hanzi, derived from Arphic fonts,
-  under the Arphic Public License (`sect_academy/strokes/<lang>/README.md`, the
+  under the Arphic Public License (`nereid/strokes/<lang>/README.md`, the
   licence text in `strokes/zh/ARPHICPL.TXT`). Korean strokes are the app's own
-  (`sect_academy/hangul.py`).
+  (`nereid/hangul.py`).
 
 ## Running it
 
 | Setting | Default | What it does |
 |---|---|---|
-| `SECT_ACADEMY_FILE` | `./academy_state.json` | Where your progress is saved |
-| `SECT_ACADEMY_HOST` | `127.0.0.1` | Bind address |
-| `SECT_ACADEMY_PORT` | `8200` | Port |
-| `SECT_ACADEMY_TOKEN` | unset | If set, every API call needs this token (the page asks for it once). Set it before binding to anything but localhost. |
+| `NEREID_FILE` | `./nereid_state.json` | Where your progress is saved |
+| `NEREID_HOST` | `127.0.0.1` | Bind address |
+| `NEREID_PORT` | `8200` | Port |
+| `NEREID_TOKEN` | unset | If set, every API call needs this token (the page asks for it once). Set it before binding to anything but localhost. |
+| `NEREID_HOSTS` | unset | Other names or addresses the app answers to (comma-separated), for use from another device |
 
+- **Coming from before the rename** (when the app's files and settings had other
+  names): nothing needs doing. Settings named `SECT_ACADEMY_*` are still read
+  whenever the `NEREID_*` one is not set, and `python -m sect_academy` still
+  starts the app (and says the new command). If `nereid_state.json` does not
+  exist yet but `academy_state.json` does in the same folder, the old save, its
+  `.bak` and its books folder are copied to the new name on the first start;
+  the old files are left exactly as they were, as a fallback copy. A save file
+  you named yourself is used as it is. The browser keeps its Look, voices and
+  other choices.
 - **Books** are kept in `<save file>.books/` (one `.txt` and one small `.json`
   per book; at most 200 books and 64 MB of text). They are not part of the
   backup download: keep that folder if you want your shelf.
@@ -169,21 +178,21 @@ optional add-ons of a language, switched on in the library.
 - Run a single process: the app holds its state in memory.
 
 To use it from another device on your network, start it with
-`SECT_ACADEMY_HOST=0.0.0.0`, set `SECT_ACADEMY_TOKEN`, and list the name or
-address you will type into the browser in `SECT_ACADEMY_HOSTS` (for example
-`SECT_ACADEMY_HOSTS=192.168.1.20`). Requests for any other hostname are refused.
+`NEREID_HOST=0.0.0.0`, set `NEREID_TOKEN`, and list the name or
+address you will type into the browser in `NEREID_HOSTS` (for example
+`NEREID_HOSTS=192.168.1.20`). Requests for any other hostname are refused.
 
 ## Developing
 
 ```bash
-python -m sect_academy.packs        # validate every course file
+python -m nereid.packs              # validate every course file
 python -m pytest -q                 # tests
 ruff check .                        # lint
-python -m sect_academy & python tests/smoke_browser.py   # browser test, outside network blocked
+python -m nereid & python tests/smoke_browser.py   # browser test, outside network blocked
 ```
 
 - `docs/ACADEMY_CONTENT.md` — how to write or extend a course.
-- `docs/superpowers/specs/2026-11-24-sect-academy-design.md` — the design of
+- `docs/superpowers/specs/2026-11-24-study-app-design.md` — the design of
   the study side and the reasons behind it.
 - `docs/research/` — the research the design rests on (it also holds notes
   from the app's earlier life as a study-driven game, kept as history).

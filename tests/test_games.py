@@ -7,8 +7,8 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
-from sect_academy import engine, games, packs, state
-from sect_academy.app import app
+from nereid import engine, games, packs, state
+from nereid.app import app
 
 T0 = 1_800_000_000.0 + 12 * 3600     # midday UTC on a fixed day
 DAY = 86400.0
@@ -17,8 +17,8 @@ client = TestClient(app)
 
 @pytest.fixture(autouse=True)
 def fresh(monkeypatch):
-    monkeypatch.setenv("SECT_ACADEMY_FILE", ":memory:")
-    monkeypatch.delenv("SECT_ACADEMY_TOKEN", raising=False)
+    monkeypatch.setenv("NEREID_FILE", ":memory:")
+    monkeypatch.delenv("NEREID_TOKEN", raising=False)
     packs.load_all(force=True)
     state.reset_for_tests()
     games._open.clear()
@@ -177,7 +177,7 @@ def test_the_games_never_call_the_scheduler(monkeypatch):
         raise AssertionError("a game reached the scheduling path")
     for name in ("_review", "answer", "_miss", "_unmiss", "_day", "_open_session", "finish_session"):
         monkeypatch.setattr(engine, name, boom)
-    monkeypatch.setattr("sect_academy.fsrs.review", boom)
+    monkeypatch.setattr("nereid.fsrs.review", boom)
     for game in ALL:
         _play(game, {}, frozenset({1}))
 
@@ -455,7 +455,7 @@ def test_the_log_survives_a_save_and_garbage_is_dropped():
 
 def test_the_http_surface():
     seed(now=__import__("time").time())
-    assert client.get("/play").status_code == 200 and "academy.js" in client.get("/play").text
+    assert client.get("/play").status_code == 200 and "main.js" in client.get("/play").text
     assert "{{APP}}" not in client.get("/play").text       # the title carries the app's name, as on every page
     js = client.get("/games.js")
     assert js.status_code == 200 and "renderPlay" in js.text and "http://" not in js.text and "https://" not in js.text
@@ -474,8 +474,8 @@ def test_the_http_surface():
 
 
 def test_the_api_keeps_the_token_guard(monkeypatch):
-    monkeypatch.setenv("SECT_ACADEMY_TOKEN", "s3cret")
+    monkeypatch.setenv("NEREID_TOKEN", "s3cret")
     assert client.get("/api/games").status_code == 401
     assert client.post("/api/games/start", json={"game": "subnet"}).status_code == 401
-    assert client.get("/api/games", headers={"x-academy-token": "s3cret"}).status_code == 200
+    assert client.get("/api/games", headers={"x-nereid-token": "s3cret"}).status_code == 200
     assert client.get("/play").status_code == 200

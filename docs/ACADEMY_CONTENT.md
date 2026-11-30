@@ -1,11 +1,11 @@
 # Content authoring guide
 
-Courses are plain YAML "packs" in `sect_academy/packs/`. They are
+Courses are plain YAML "packs" in `nereid/packs/`. They are
 curated, original, and work with no LLM and no network. Validate with:
 
 ```bash
-python -m sect_academy.packs            # every pack
-python -m sect_academy.packs path.yaml  # one pack
+python -m nereid.packs            # every pack
+python -m nereid.packs path.yaml  # one pack
 ```
 
 A pack that fails validation is skipped at load time (the app still boots).
@@ -17,7 +17,6 @@ id: french-a1                 # lowercase, [a-z0-9_.-]
 title: "French — A1 Foundations"
 kind: language                # language | cert
 blurb: "One line shown on the course card."
-hall: tongues_west            # a short key grouping related courses (tongues_west, tongues_south, ward_hall)
 language: French              # language packs only
 lang: fr-FR                   # language packs only: BCP-47 tag used for speech
 track: french                 # optional, language packs: the language's one long course
@@ -47,7 +46,7 @@ units: [...]
 
 Part units are appended to the course in filename order. A part must not repeat
 a unit id or item id that exists anywhere else. Validate one file with
-`python -m sect_academy.packs <file>.yaml` (the course it extends is loaded
+`python -m nereid.packs <file>.yaml` (the course it extends is loaded
 automatically).
 
 ## Units
@@ -256,7 +255,7 @@ may carry `domain` (the exam domain it counts toward in a mock, when not the uni
 
 - **`cli`**: the learner types one command a line at a terminal whose prompt follows the mode (the server works
   it out from the lines: `(config-if)#`, `(config-router)#`, `(config-line)#`, `(config-vlan)#`, `exit`, `end`).
-  `sect_academy/cli.py` grades. **IOS** (the default): case and spacing are ignored (passwords and secrets keep
+  `nereid/cli.py` grades. **IOS** (the default): case and spacing are ignored (passwords and secrets keep
   their case, as on the router); keywords are expanded by unique prefix against a table of commands per mode, so
   `conf t`, `int g0/1`, `sh ip int br` and `no shut` are the full commands, and an ambiguous prefix matches nothing,
   as on a router; interface names are normalised (`g0/1`, `gi0/1`, `gig 0/1`, `GigabitEthernet0/1`; also `fa`,
@@ -424,7 +423,7 @@ authoring for it, but it is one more reason every line must read well aloud.
 ```
 
 Authoring rules (`python scripts/check_listening.py [language]` checks every one it can; a test runs it
-on all five packs, and `python -m sect_academy.packs` checks the shape and the known-word rule):
+on all five packs, and `python -m nereid.packs` checks the shape and the known-word rule):
 
 - **Known words.** 98% of a conversation's running words at A1, 95% from A2, must be words the course
   has taught by the unit's `after` (names are exempt; an inflected form counts through the lexicon
@@ -480,7 +479,7 @@ numbered pins, taps the pin a word names, and later types the word for a lit pin
 The **picture and its pin positions are shared by every language**; each language
 pack only names the pins.
 
-**1. The shared picture**: `sect_academy/packs/pictures/<id>.yaml`, one file per
+**1. The shared picture**: `nereid/packs/pictures/<id>.yaml`, one file per
 picture, named after its id. `x` and `y` are percent of the painting from the top
 left. `en` is the English word: the prompt and the meaning shown with the answer.
 `brief` is a one-line note of the composition the pins assume.
@@ -520,7 +519,7 @@ and `l1` only to override the English):
 - A pack may name a subset of the pins (at least 4; Japanese leaves out `foot`,
   since あし is both leg and foot). Pins are numbered in the picture's order.
 - Within one picture no two pins may share an `l2`.
-- **The painting** is `sect_academy/static/art/pic_<id>.webp` (1200x900; brief in
+- **The painting** is `nereid/static/art/pic_<id>.webp` (1200x900; brief in
   `docs/ART_PIPELINE.md`). A unit holding a picture that has not been
   painted yet is **held back**: it is listed as "Picture coming soon" and nothing
   asks for the image. So put each picture in **its own unit**. Progress is kept by

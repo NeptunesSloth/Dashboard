@@ -2,17 +2,17 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from sect_academy import engine, lexicon, packs, reader, state
-from sect_academy.app import app
-from sect_academy.lexicon import cjk, ja, ja_rules, zh
+from nereid import engine, lexicon, packs, reader, state
+from nereid.app import app
+from nereid.lexicon import cjk, ja, ja_rules, zh
 
 client = TestClient(app)
 
 
 @pytest.fixture(autouse=True)
 def fresh(monkeypatch):
-    monkeypatch.setenv("SECT_ACADEMY_FILE", ":memory:")
-    monkeypatch.delenv("SECT_ACADEMY_TOKEN", raising=False)
+    monkeypatch.setenv("NEREID_FILE", ":memory:")
+    monkeypatch.delenv("NEREID_TOKEN", raising=False)
     state.reset_for_tests()
     reader.reset_for_tests()
     packs.load_all()                  # cached: the YAML courses do not change between these tests
@@ -242,7 +242,7 @@ def test_course_sentences_hit_rate():
 
 # ---------------------------------------------------------------- compact tables (memory)
 def test_compact_tables_answer_as_before():
-    from sect_academy.lexicon import fr
+    from nereid.lexicon import fr
     m = cjk.IdMap()
     for k, i in (("a", 3), ("b", 5), ("b", 2), ("c", 7), ("c", 7)):
         m.add(k, i)

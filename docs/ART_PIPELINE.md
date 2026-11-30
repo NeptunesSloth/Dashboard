@@ -20,7 +20,7 @@ session does the generating; the owner chooses between variants.
 
 1. Clone the repo into the work folder and check out branch
    `claude/brave-volta-6tsola` (`git clone`, then `git checkout`). The pictures
-   are in `sect_academy/static/art/` (`pic_<id>.webp`).
+   are in `nereid/static/art/` (`pic_<id>.webp`).
 2. ComfyUI must be open. Find its local API: try `GET http://127.0.0.1:8000/system_stats`
    (Desktop's default), else port 8188. Everything stays on this machine.
 3. Get the exact workflow in **API format**: ask the owner to open the
@@ -49,7 +49,7 @@ owner can pick.
 
 ## This round: repaint the ten lesson pictures in the app's new look
 
-**Why.** The ten paintings in `sect_academy/static/art/` were made for a game the
+**Why.** The ten paintings in `nereid/static/art/` were made for a game the
 owner has scrapped, in its style: pixel art at dusk, paper lanterns, red lacquer
 pillars, scrolls, topknots. The app now has a different look, "Clay" by day and
 "Neptune" by night: warm sand, cream, terracotta, saffron, sage and plum; round,
@@ -145,7 +145,7 @@ Show them the way the app frames them, by day and by night:
 python scripts/art_frame_preview.py variants/body_sand_1.png variants/body_sage_1.png variants/kitchen_1.png --out style_test.png
 ```
 
-and put `style_test.png` beside `sect_academy/static/art/pic_body.webp` (the old
+and put `style_test.png` beside `nereid/static/art/pic_body.webp` (the old
 look) for the owner. Ask for two answers: **W or L on the look**, and **sand or
 sage** for the charts' ground. If the look is an L, stop: change nothing in the
 repo, and write down what the owner said was wrong so the cloud session can revise
@@ -164,14 +164,14 @@ delivered, however good it looks.
 ### Delivering a repaint: into `next/`, never over the live picture
 
 A repaint changes where things are, and the pin positions in
-`sect_academy/packs/pictures/<id>.yaml` belong to the old painting. A new painting
+`nereid/packs/pictures/<id>.yaml` belong to the old painting. A new painting
 dropped straight over the old one would show every ring on the wrong spot. So:
 
 - Fit each chosen picture to 1200x900 with Pillow
   (`ImageOps.fit(img, (1200, 900), Image.LANCZOS)`), save as WebP, quality about 82
-  (around 150-250 KB), as **`sect_academy/static/art/next/pic_<id>.webp`**. The app
+  (around 150-250 KB), as **`nereid/static/art/next/pic_<id>.webp`**. The app
   does not serve that folder, so the lesson keeps its old picture and old pins.
-- Do **not** touch `sect_academy/static/art/pic_<id>.webp` or the pin files.
+- Do **not** touch `nereid/static/art/pic_<id>.webp` or the pin files.
 - Keep the PNG originals in the work folder, not in the repo.
 - Commit to `claude/brave-volta-6tsola` as "Art: repaint candidate <ids>" and push.
   Pictures can arrive a few at a time.
@@ -182,7 +182,7 @@ and its pins together, so the live lesson is right at every commit.
 
 ### Placing the pins (the cloud session's step)
 
-The pin positions are in `sect_academy/packs/pictures/<id>.yaml` (`x`, `y` in
+The pin positions are in `nereid/packs/pictures/<id>.yaml` (`x`, `y` in
 percent of the picture from the top-left): the exact spot the ring sits on.
 
 ```bash
@@ -205,7 +205,7 @@ prompts below, show them pasted onto a screenshot of Home, and commit the chosen
 renamed to `nereid/` by then, the files go in `nereid/static/art/`).
 
 Home shows one picture per palette. The app draws both itself as stand-ins
-(`sect_academy/static/art.js`: a flat vector still life by day, Neptune by night),
+(`nereid/static/draw.js`: a flat vector still life by day, Neptune by night),
 and the two do not match each other. The owner may paint either or both. A painted
 one simply takes the drawn one's place: **dropping the file in is the whole step**
 (no code change, no restart: reload the page). Delete the file and the drawn one is
@@ -213,8 +213,8 @@ back. With neither file the app is exactly as before.
 
 | File | Paint at | Shown at | Where it sits on the page |
 |---|---|---|---|
-| `sect_academy/static/art/home_day.webp` | **1680x1520** | about 420x380 | By day ("Clay"), inside the terracotta block at the top of Home ("Today"), in its lower right corner, to the right of the day's numbers and the Start button. The block is the flat colour `#bd4b26` (`--hero` in `academy.css`). |
-| `sect_academy/static/art/home_night.webp` | **2800x2360** | about 700x590 | By night ("Neptune"), behind the page at its top right corner; the day's numbers stand to its left on open sky, and the streak band crosses under its lower edge. The page there is the flat colour `#050920` (`--bg` by night). |
+| `nereid/static/art/home_day.webp` | **1680x1520** | about 420x380 | By day ("Clay"), inside the terracotta block at the top of Home ("Today"), in its lower right corner, to the right of the day's numbers and the Start button. The block is the flat colour `#bd4b26` (`--hero` in `main.css`). |
+| `nereid/static/art/home_night.webp` | **2800x2360** | about 700x590 | By night ("Neptune"), behind the page at its top right corner; the day's numbers stand to its left on open sky, and the streak band crosses under its lower edge. The page there is the flat colour `#050920` (`--bg` by night). |
 
 The names are exact: the app serves these two and the `pic_*.webp` files, nothing
 else in the folder. On a narrow window the pictures are shown smaller, and on a
@@ -227,7 +227,7 @@ phone not at all.
   negative prompt, so the "no text…" words stay in the prompt.
 - **The ground is one exact flat colour, edge to edge**, so the picture has no
   visible edge on the page: `#bd4b26` by day, `#050920` by night (both checked
-  against the tokens in `academy.css`; if a token is ever changed, repaint or
+  against the tokens in `main.css`; if a token is ever changed, repaint or
   re-level to the new value). After generating, read the four corners with Pillow.
   If the model drifted, level the ground to the exact hex (flood-fill from the
   corners with a small tolerance, or paint the ground over) before saving.
@@ -273,6 +273,6 @@ owner to see each variant pasted onto a screenshot of Home (or onto a flat
 `#bd4b26` / `#050920` card of the right size) rather than alone. For the chosen
 one: fit to the exact size above (`ImageOps.fit(img, size, Image.LANCZOS)`), level
 the ground, and save as WebP, quality about 88 (roughly 150-400 KB by day,
-300-800 KB by night), with the exact filename, into `sect_academy/static/art/`.
+300-800 KB by night), with the exact filename, into `nereid/static/art/`.
 Commit as "Art: Home picture day" / "Art: Home picture night" and push. The tests
 and the offline smoke test pass with either picture, both, or neither.
