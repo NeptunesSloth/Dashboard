@@ -190,7 +190,7 @@ units:
           - "Nmap done: 1 IP address (1 host up) scanned in 14.62 seconds"
         answers: [7, 8]
         pick: 2
-        why: "Lines 8 and 9: MySQL on 3306 and a Tomcat server on 8443 answer anyone on the internet, and the change record allows neither (a database and an application server's admin port should never face the internet). Lines 6 and 7, HTTP and HTTPS, are allowed. Line 5, 22/tcp closed, means the host answered with a reset because nothing listens there: no service is exposed, though the firewall could also filter it. The 995 filtered ports got no answer at all."
+        why: "Lines 8 and 9: MySQL on 3306 and a Tomcat server on 8443 answer anyone on the internet, and the change record allows neither (a database and an application server's admin port should never face the internet). Lines 6 and 7, HTTP and HTTPS, are allowed. Line 5, 22/tcp closed, means the probe got a reset back because nothing listens there: no service is exposed, although the firewall lets probes to that port through instead of dropping them. The 995 filtered ports got no answer at all."
 
       - id: cy-h-10
         type: match
@@ -205,8 +205,8 @@ units:
           - ["Check all 65,535 TCP ports of one host and name the service and version behind each open one", "Nmap"]
           - ["Run one small, scripted test of a single ATT&CK technique to see whether the EDR raises an alert", "Atomic Red Team"]
           - ["From one scanner, log in to 300 Linux servers over SSH and list their missing patches, with open-source software", "OpenVAS"]
-        decoys: ["Angry IP Scanner", "Prowler"]
-        why: "Trivy scans container images (and their packages) for known CVEs. Burp Suite is the intercepting proxy for testing web applications by hand. Nikto checks a web server against its database of dangerous files and outdated versions. Maltego draws the relationships it finds as a graph. Metasploit runs exploits to prove a flaw. Nmap scans every port and, with -sV, identifies versions. Atomic Red Team is a library of small tests, one per ATT&CK technique. OpenVAS is the open-source vulnerability scanner, credentialed or not. Angry IP Scanner only finds live hosts and open ports, without versions, and Prowler audits cloud accounts, which no task here asks for."
+        decoys: ["Angry IP Scanner", "ScoutSuite"]
+        why: "Trivy scans container images (and their packages) for known CVEs. Burp Suite is the intercepting proxy for testing web applications by hand. Nikto checks a web server against its database of dangerous files and outdated versions. Maltego draws the relationships it finds as a graph. Metasploit runs exploits to prove a flaw. Nmap scans every port and, with -sV, identifies versions. Atomic Red Team is a library of small tests, one per ATT&CK technique. OpenVAS is the open-source vulnerability scanner, credentialed or not. Angry IP Scanner only finds live hosts and open ports, without versions, and ScoutSuite audits the settings of cloud accounts through the providers' APIs, which no task here asks for."
 
       - id: cy-h-11
         type: match
@@ -250,11 +250,12 @@ units:
           - '09:40:02 wineventlog DC01 4769 user=svc_backup service=FS01$ src=10.50.0.20'
           - '09:44:19 wineventlog DB02 4624 logon_type=3 user=CORP\sqladmin src=10.40.3.221'
           - '09:44:25 edr DB02 parent=services.exe image=PSEXESVC.exe'
+          - '10:01:58 wineventlog FS01 4624 logon_type=3 user=CORP\aokafor src=10.50.0.10'
           - '10:02:03 edr FS01 parent=services.exe image=PSEXESVC.exe'
           - '10:14:52 edr WS-221 parent=explorer.exe image=OUTLOOK.EXE cmd="C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE"'
         answers: [1, 3, 5, 6]
         pick: 4
-        why: "Line 2: wscript.exe running a .js file from Downloads is the attachment: a script, not a document. Line 4: that script starts rundll32 with comsvcs.dll's MiniDump to dump PID 664, lsass.exe, for the passwords in its memory. Line 6: twelve minutes later sqladmin, an administrator account, logs on to the database server over the network from rkeane's PC, which no administrator does from a finance workstation; line 7, six seconds later, is the PsExec service starting on DB02 for that logon. Lines 3 and 8 are aokafor's RDP and PsExec on FS01 from JMP01, inside change CHG-4471. Excel, Outlook and the backup server's Kerberos ticket are routine."
+        why: "Line 2: wscript.exe running a .js file from Downloads is the attachment: a script, not a document. Line 4: that script starts rundll32 with comsvcs.dll's MiniDump to dump PID 664, lsass.exe, for the passwords in its memory. Line 6: twelve minutes later sqladmin, an administrator account, logs on to the database server over the network from rkeane's PC, which no administrator does from a finance workstation; line 7, six seconds later, is the PsExec service starting on DB02 for that logon. Lines 3, 8 and 9 are aokafor's RDP session and PsExec run on FS01 from JMP01, inside change CHG-4471: the same pair, a network logon and then the PsExec service, but by the right account from the right host. Excel, Outlook and the backup server's Kerberos ticket are routine."
 
       - id: cy-h-14
         type: match
@@ -285,7 +286,7 @@ units:
           - ['rclone.exe copy C:\ProgramData\q.rar store1:backup (a cloud storage account outside the company)', "Exfiltration"]
           - ['vssadmin.exe delete shadows /all /quiet', "Impact"]
         decoys: ["Privilege Escalation", "Command and Control"]
-        why: "A macro starting PowerShell runs the attacker's code: Execution. Dumping lsass.exe's memory is OS Credential Dumping: Credential Access. Listing the Domain Admins group is Account Discovery. Creating a local account gives a way back in: Create Account, Persistence. Opening RDP to another server with stolen credentials is Remote Services: Lateral Movement. Packing the finance folder into a password-protected archive gathers it ready to take: Archive Collected Data, Collection. Copying the archive to outside cloud storage is Exfiltration Over Web Service. Deleting the shadow copies stops the victim from rolling files back: Inhibit System Recovery, Impact. Nothing here raises the intruder's rights or sets up a control channel."
+        why: "A macro starting PowerShell runs the attacker's code: Execution. Dumping lsass.exe's memory is OS Credential Dumping: Credential Access. Listing the members of Domain Admins is Permission Groups Discovery (ATT&CK also gives it as an example of Account Discovery): Discovery either way. Creating a local account gives a way back in: Create Account, Persistence. Opening RDP to another server with stolen credentials is Remote Services: Lateral Movement. Packing the finance folder into a password-protected archive gathers it ready to take: Archive Collected Data, Collection. Copying the archive to outside cloud storage is Exfiltration Over Web Service. Deleting the shadow copies stops the victim from rolling files back: Inhibit System Recovery, Impact. Nothing here raises the intruder's rights or sets up a control channel."
 
       - id: cy-h-16
         type: match
@@ -337,8 +338,8 @@ units:
           - ["Policy requires the change board for any change outside the monthly window, and the board next meets in three weeks", "Organizational governance"]
           - ["The fix needs the order system offline for six hours in the busiest week of the year", "Business process interruption"]
           - ["Patching the database needs a restart that would stop tonight's payroll run", "Business process interruption"]
-          - ["The fix, turning off TLS 1.0, would stop the warehouse's old handheld scanners from connecting", "Degrading functionality"]
+          - ["In testing, the patch broke the reporting application's export feature and made its queries about four times slower", "Degrading functionality"]
           - ["The fix needs a newer operating system, but the line-control software runs only on the old, unsupported one", "Legacy systems"]
           - ["The appliance is closed: only its maker can change the software on it", "Proprietary systems"]
           - ["The vendor has confirmed the flaw but will release the fix only next quarter", "Patch availability"]
-        why: "A contract that reserves patching to the provider is a contractual agreement. A rule that every change must pass the board is organizational governance. Taking the order system or the payroll run down at the wrong time is business process interruption. A fix that breaks something people still rely on, the old scanners, degrades functionality. Software tied to an unsupported operating system is a legacy system: the fix exists but cannot be used. A closed appliance that only its maker can change is a proprietary system. A fix that does not exist yet is patch availability."
+        why: "A contract that reserves patching to the provider is a contractual agreement. A rule that every change must pass the board is organizational governance. Taking the order system or the payroll run down at the wrong time is business process interruption. A patch that breaks part of the application it protects, or leaves it doing its job worse, degrades functionality: the trouble is what the fix does, not the downtime needed to apply it, and nothing about the system is old. Software tied to an unsupported operating system is a legacy system: the fix exists but cannot be used. A closed appliance that only its maker can change is a proprietary system. A fix that does not exist yet is patch availability."

@@ -126,16 +126,16 @@ units:
           - ["An acceptable use policy that every new employee signs",
              {ans: "Managerial", from: ["Managerial", "Operational", "Technical", "Physical"]},
              {ans: "Directive", from: ["Preventive", "Deterring", "Detective", "Corrective", "Compensating", "Directive"]}]
-          - ["A guard reads the badge-reader log every morning for entries outside working hours",
+          - ["A guard at reception checks each visitor's photo ID against the day's visitor list before handing over a badge",
              {ans: "Operational", from: ["Managerial", "Operational", "Technical", "Physical"]},
-             {ans: "Detective", from: ["Preventive", "Deterring", "Detective", "Corrective", "Compensating", "Directive"]}]
+             {ans: "Preventive", from: ["Preventive", "Deterring", "Detective", "Corrective", "Compensating", "Directive"]}]
           - ["The label printers' firmware cannot be patched, so they are moved to a VLAN that can reach only the print server",
              {ans: "Technical", from: ["Managerial", "Operational", "Technical", "Physical"]},
              {ans: "Compensating", from: ["Preventive", "Deterring", "Detective", "Corrective", "Compensating", "Directive"]}]
           - ["Backup software automatically puts back any file in the finance share that ransomware has changed, from the last snapshot",
              {ans: "Technical", from: ["Managerial", "Operational", "Technical", "Physical"]},
              {ans: "Corrective", from: ["Preventive", "Deterring", "Detective", "Corrective", "Compensating", "Directive"]}]
-        why: "Bollards are a physical barrier that stops a vehicle: physical, preventive. The sign stops and detects nothing; it discourages by warning of the consequences: physical, deterring. File integrity monitoring is software that finds a change after it happens: technical, detective. A signed policy is a management document that tells people what to do: managerial, directive. A guard reading a log is a person doing a routine task, which is operational, and finding entries after the fact is detective; the badge reader itself would be technical, but the control described is the review. The VLAN is technical and stands in for the patch that cannot be applied: compensating, not preventive. Software putting files back after the damage is technical and corrective."
+        why: "Bollards are a physical barrier that stops a vehicle: physical, preventive. The sign stops and detects nothing; it discourages by warning of the consequences: physical, deterring. File integrity monitoring is software that finds a change after it happens: technical, detective. A signed policy is a management document that tells people what to do: managerial, directive. A guard checking IDs is a control carried out by a person rather than by a system, which is what operational means (security guards are the standard example), and turning away anyone not on the list stops them before they get in: operational, preventive. The VLAN is technical and stands in for the patch that cannot be applied: compensating, not preventive. Software putting files back after the damage is technical and corrective."
 
       - id: sp-h-08
         type: lines
@@ -193,7 +193,7 @@ units:
       - id: sp-h-11
         type: lines
         domain: "2"
-        q: "Accounts payable received a message asking them to send the next payment to new bank details. It claims to come from the supplier Northwind, whose mail domain is northwind.example.net. Below are its header lines. Which THREE lines show that it is not genuine mail from Northwind?"
+        q: "Accounts payable received a message asking them to send the next payment to new bank details. It claims to come from the supplier Northwind, whose mail domain is northwind.example.net. Below are some of its header lines. Which THREE lines show that it is not genuine mail from Northwind?"
         lines:
           - "Received: from mx1.example.com (10.0.0.25) by mbx2.example.com with ESMTPS; Mon, 30 Nov 2026 09:14:07 +0000"
           - "Authentication-Results: mx1.example.com; spf=fail (domain of accounts@northwind.example.net does not designate 203.0.113.66 as permitted sender) smtp.mailfrom=accounts@northwind.example.net;"
@@ -342,7 +342,7 @@ units:
         q: "A company is choosing and contracting outside providers. Match each need to the agreement or document that meets it."
         pairs:
           - ["Guarantees 99.9% monthly uptime and sets the service credits owed if the provider falls short", "SLA"]
-          - ["An internal target, such as 95% of tickets answered within an hour, with no penalty attached", "SLO"]
+          - ["A measurable target for the service, such as 95% of tickets answered within an hour, with no penalty if it is missed", "SLO"]
           - ["Sets the general terms (liability, payment, confidentiality) for all future work with a consultancy", "MSA"]
           - ["Lists the deliverables, dates and price of one penetration test done under those general terms", "SOW"]
           - ["Stops a vendor from revealing what it learns about the company's network", "NDA"]
@@ -377,7 +377,7 @@ units:
           - ["Testers are given network diagrams, source code and an administrator account before they start", "Known environment"]
           - ["Testers are given only the company's name", "Unknown environment"]
           - ["Testers are given the in-scope address ranges and one ordinary user account", "Partially known environment"]
-          - ["Collecting staff names from the company's website and job adverts, without touching its systems", "Passive reconnaissance"]
+          - ["Collecting staff names from job adverts and a professional networking site, sending nothing to the company's systems", "Passive reconnaissance"]
           - ["Port-scanning the company's public address range", "Active reconnaissance"]
           - ["Attackers and defenders work side by side during the test and share what they find as they go", "Integrated testing"]
           - ["Testers try to follow staff through the data centre's door without a badge", "Physical penetration test"]
