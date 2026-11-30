@@ -6,8 +6,8 @@ update it when the shape of the project changes.
 ## What this is
 
 **Nereid** (one of Neptune's moons) — an offline, self-hosted study app: French and Spanish
-A1 to C1 (C1 in three parts) plus conversation courses, Japanese, Korean and Mandarin A1 to B2
-(B2 in two parts), each plus a conversation course, listen-first conversations, picture lessons, a reader with dictionaries, Security+,
+A1 to C1 (C1 in three parts) plus conversation courses, Korean A1 to C1, Japanese and Mandarin A1 to B2
+(B2 in two parts; C1 being written), each plus a conversation course, listen-first conversations, picture lessons, a reader with dictionaries, Security+,
 Network+, ISC2 CC, A+ Core 1 and 2, CySA+, CCNA. One FastAPI process, one JSON
 state file, a vanilla-JS front end. No network, no database, no LLM.
 
