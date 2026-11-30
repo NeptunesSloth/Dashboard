@@ -1,0 +1,254 @@
+# CompTIA A+ Core 2 (220-1202) - hands-on questions (the exam's performance-based questions).
+# Original content written against the public exam objectives (V15, document version 4.0). No real exam items.
+# Types: table, lines, match, cli (docs/ACADEMY_CONTENT.md, "Hands-on questions"). Covers 1.1 / 1.2 file systems and
+# partitions, 1.4 Windows tools, 1.5 the Windows command line (gpupdate, gpresult, net use, diskpart, sfc, chkdsk,
+# winver), 1.9 the Linux command line, 2.2 share and NTFS permissions, 2.5 social engineering, 2.6 the malware
+# removal steps, 2.10 SOHO router security, 3.1 / 3.4 Windows faults and failed updates, 4.1 ticketing,
+# 4.2 change management, 4.3 backups. Names are from example.com (reserved for documentation).
+part_of: a-plus-core2
+units:
+  - id: ap2-h
+    title: "Hands-on practice"
+    domain: "1"
+    goal: "I can run the Windows and Linux commands a technician needs, choose file systems and Windows tools, work out effective permissions, harden a SOHO router, follow the malware removal steps, read Event Viewer, and fill in tickets, change requests and backup plans."
+    notes: |
+      The exam opens with a few **performance-based questions**: a command prompt to type at, steps to put in order, permissions to work out, a log to read. Here they are **hands-on** questions, one card each.
+
+      - **Every part must be right.** One wrong cell, pair, line or command makes the answer wrong.
+      - **At a command line**, type one command a line, as you would at the real prompt. Windows ignores capitals; Linux does not (ls -R is not ls -r). Looking around with dir, cls, ls or pwd is fine: those lines are not marked. Type only what the task asks for.
+      - **Permissions**: over the network, a user gets the stricter of the share and NTFS permissions; at the server itself, NTFS alone. A Deny beats any Allow.
+      - **The malware removal steps** come in CompTIA's order, and System Restore is turned off before the cleaning and back on after it.
+
+      After you check, every part is marked right or wrong, with what was expected.
+    items:
+      - id: ap2-h-01
+        type: cli
+        domain: "1"
+        shell: windows
+        q: "A domain user's mapped drive for the finance share did not appear after a Group Policy change. At her command prompt, in this order: force a refresh of every Group Policy setting, user and computer; show the summary of the policy that applied (the RSoP summary); then map \\\\fs01.corp.example.com\\finance to drive F: yourself, so that it comes back at every sign-in."
+        prompt: 'C:\Users\mlopez>'
+        steps:
+          - ["gpupdate /force"]
+          - ["gpresult /r", "gpresult/r", "gpresult /r /scope user", "gpresult /scope user /r"]
+          - ['net use F: \\fs01.corp.example.com\finance /persistent:yes', 'net use F: \\fs01.corp.example.com\finance /p:yes']
+        why: "gpupdate /force reapplies every policy setting, not only the ones that changed (plain gpupdate applies changes only); a few settings, such as software installation and folder redirection, still wait for a restart or sign-out, and it says so. gpresult /r prints the Resultant Set of Policy summary: which GPOs applied (to the computer too when run as administrator; /scope user limits it to the user's) and which were filtered out, the quickest way to see that a drive-map GPO is linked to the wrong OU or filtered away. net use F: \\\\server\\share maps the share, and /persistent:yes (/p:yes for short) brings it back at every sign-in."
+
+      - id: ap2-h-02
+        type: cli
+        domain: "1"
+        shell: windows
+        q: "A new, empty second disk (Disk 1) is in a Windows 11 PC, and diskpart is open as administrator. Type each command in full, with no abbreviations, in this order: list the disks, select Disk 1, convert it to GPT, create one partition using all its space, quick-format it as NTFS with the label Data, and give it the drive letter E."
+        prompt: "DISKPART>"
+        steps:
+          - ["list disk"]
+          - ["select disk 1", "select disk=1"]
+          - ["convert gpt"]
+          - ["create partition primary"]
+          - ["format fs=ntfs label=Data quick", "format fs=ntfs quick label=Data", "format label=Data fs=ntfs quick", "format label=Data quick fs=ntfs", "format quick fs=ntfs label=Data", "format quick label=Data fs=ntfs", 'format fs=ntfs label="Data" quick', 'format fs=ntfs quick label="Data"', 'format label="Data" fs=ntfs quick', 'format label="Data" quick fs=ntfs', 'format quick fs=ntfs label="Data"', 'format quick label="Data" fs=ntfs']
+          - ["assign letter=E", 'assign letter="E"']
+        why: "list disk shows each disk's number, size and whether it is GPT (an asterisk in the Gpt column). select disk 1 (or select disk=1) makes it the target of everything after it, so check the number twice: clean or format on the wrong disk cannot be undone. convert gpt initializes the empty disk as GPT (needed above 2 TB and for UEFI boot disks; it works only on a disk with no partitions). create partition primary with no size takes all the free space. format fs=ntfs label=Data quick writes the file system without scanning every sector, and assign letter=E mounts it as E:."
+
+      - id: ap2-h-03
+        type: cli
+        domain: "1"
+        shell: linux
+        q: "On an Ubuntu workstation you are signed in as alex, a member of the sudo group; root cannot sign in. In this order: with apt, refresh the package lists and then install the package nginx; make /srv/site/deploy.sh owned by the user www-data and the group www-data; give it rwx for its owner, r-x for its group and nothing for others, with an octal mode; then show the line of /etc/passwd for the user www-data with grep, without sudo (everyone may read that file)."
+        prompt: "alex@ws-14:~$"
+        steps:
+          - ["sudo apt update"]
+          - ["sudo apt install nginx", "sudo apt install -y nginx", "sudo apt -y install nginx", "sudo apt install nginx -y"]
+          - ["sudo chown www-data:www-data /srv/site/deploy.sh", "sudo chown www-data: /srv/site/deploy.sh"]
+          - ["sudo chmod 750 /srv/site/deploy.sh", "sudo chmod 0750 /srv/site/deploy.sh"]
+          - ["grep www-data /etc/passwd", "grep 'www-data' /etc/passwd", 'grep "www-data" /etc/passwd', "grep ^www-data /etc/passwd", "grep '^www-data' /etc/passwd", 'grep "^www-data" /etc/passwd', "grep www-data: /etc/passwd", "grep ^www-data: /etc/passwd", "grep '^www-data:' /etc/passwd", 'grep "^www-data:" /etc/passwd', "cat /etc/passwd | grep www-data"]
+        why: "Installing software changes the system, so each apt command runs through sudo: update refreshes the lists of what can be installed, and install fetches nginx and what it depends on (-y answers its question for you). chown user:group sets both at once (user: on its own takes that user's login group). Once www-data owns the file, alex is no longer its owner, so chmod needs sudo too. In octal, r = 4, w = 2 and x = 1: rwx is 7, r-x is 5 and --- is 0, so 750. /etc/passwd is readable by everyone (the password hashes are in /etc/shadow, which only root can read), so grep needs no sudo; ^www-data anchors the match to the start of the line."
+
+      - id: ap2-h-04
+        type: table
+        domain: "1"
+        q: "Choose the partition style and the file system for each drive. The need in each row decides it."
+        cols: [Drive, Need, Partition style, File system]
+        rows:
+          - ["New 4 TB data disk in a Windows 11 PC", "Use all 4 TB; EFS file encryption", {ans: "GPT", from: ["MBR", "GPT"]}, {ans: "NTFS", from: ["NTFS", "ReFS", "FAT32", "exFAT", "ext4", "XFS", "APFS"]}]
+          - ["Boot disk of a new Windows 11 PC", "UEFI with Secure Boot", {ans: "GPT", from: ["MBR", "GPT"]}, {ans: "NTFS", from: ["NTFS", "ReFS", "FAT32", "exFAT", "ext4", "XFS", "APFS"]}]
+          - ["128 GB USB stick", "8 GB video files, read and written on a Mac and on a Windows PC", "MBR", {ans: "exFAT", from: ["NTFS", "ReFS", "FAT32", "exFAT", "ext4", "XFS", "APFS"]}]
+          - ["32 GB SD card for an older dash camera", "The camera reads FAT32 only", "MBR", {ans: "FAT32", from: ["NTFS", "ReFS", "FAT32", "exFAT", "ext4", "XFS", "APFS"]}]
+          - ["Ubuntu desktop's system disk", "The installer's default journaling file system", "GPT", {ans: "ext4", from: ["NTFS", "ReFS", "FAT32", "exFAT", "ext4", "XFS", "APFS"]}]
+          - ["Red Hat Enterprise Linux server's data disk", "The distribution's default, built for very large files", "GPT", {ans: "XFS", from: ["NTFS", "ReFS", "FAT32", "exFAT", "ext4", "XFS", "APFS"]}]
+          - ["MacBook's internal SSD", "macOS's own file system, with snapshots", "GPT", {ans: "APFS", from: ["NTFS", "ReFS", "FAT32", "exFAT", "ext4", "XFS", "APFS"]}]
+          - ["Windows Server volume for VM files on Storage Spaces", "Checksums that find and repair corruption on large volumes", "GPT", {ans: "ReFS", from: ["NTFS", "ReFS", "FAT32", "exFAT", "ext4", "XFS", "APFS"]}]
+        why: "MBR addresses at most 2 TB and cannot boot a UEFI system with Secure Boot, so both Windows disks are GPT. NTFS is Windows' own file system, with permissions, EFS encryption and compression (ReFS gives no EFS on Windows 11: file encryption on ReFS came only with Windows Server 2025). exFAT has no 4 GB file limit and both macOS and Windows read and write it; FAT32 stops at 4 GB a file, macOS only reads NTFS, and Windows cannot read APFS. A device that knows only FAT32 gets FAT32. Ubuntu installs to ext4 and Red Hat Enterprise Linux to XFS by default; macOS uses APFS. ReFS keeps checksums (integrity streams) and, on mirrored Storage Spaces, repairs damaged data from the good copy."
+
+      - id: ap2-h-05
+        type: match
+        domain: "1"
+        q: "Match each job on a Windows 11 Pro PC to the tool built for it."
+        pairs:
+          - ["Find why a service failed to start at 03:00 last night", "Event Viewer (eventvwr.msc)"]
+          - ["Roll back the display driver that came before the crashes", "Device Manager (devmgmt.msc)"]
+          - ["Run a clean-up script every Friday at 18:00", "Task Scheduler (taskschd.msc)"]
+          - ["Initialize a new disk and create a volume on it, in a window", "Disk Management (diskmgmt.msc)"]
+          - ["Add a local account to the Remote Desktop Users group", "Local Users and Groups (lusrmgr.msc)"]
+          - ["See which process is reading and writing one particular file right now", "Resource Monitor (resmon.exe)"]
+          - ["Start Windows with every non-Microsoft service turned off (a clean boot)", "System Configuration (msconfig.exe)"]
+          - ["Read the BIOS version and the installed RAM without opening the case", "System Information (msinfo32.exe)"]
+        decoys: ["Certificate Manager (certmgr.msc)", "Disk Defragment (dfrgui.exe)"]
+        why: "Event Viewer's System log records each service's start failures with the time and reason. Device Manager holds each driver and its Roll Back Driver button. Task Scheduler runs programs on a timetable or a trigger. Disk Management initializes disks and creates, formats and resizes volumes. Local Users and Groups (Pro and above) edits group membership. Resource Monitor's Disk tab lists the files each process is reading and writing. System Configuration's Services tab hides the Microsoft services so the rest can be turned off together. System Information shows the BIOS version, the board and the installed memory. Certificate Manager holds certificates and Disk Defragment optimises drives: neither does these jobs."
+
+      - id: ap2-h-06
+        type: table
+        domain: "2"
+        q: "A Windows 11 Home laptop shows pop-ups, a home page nobody chose and a new browser extension. Put CompTIA's malware removal procedure in order: choose the action for each numbered step."
+        cols: [Step, Action]
+        rows:
+          - ["1", {ans: "Confirm the pop-ups and extension are malware, not a setting", from: ["Confirm the pop-ups and extension are malware, not a setting", "Take it off the network: Wi-Fi off, cable out", "Update the anti-malware engine and definitions", "Scan and remove, in Safe Mode or from a boot environment", "Reimage or reinstall Windows if it cannot be cleaned", "Schedule scans and install pending Windows updates", "Show the user how the fake download page fooled them"]}]
+          - ["2", {ans: "Take it off the network: Wi-Fi off, cable out", from: ["Confirm the pop-ups and extension are malware, not a setting", "Take it off the network: Wi-Fi off, cable out", "Update the anti-malware engine and definitions", "Scan and remove, in Safe Mode or from a boot environment", "Reimage or reinstall Windows if it cannot be cleaned", "Schedule scans and install pending Windows updates", "Show the user how the fake download page fooled them"]}]
+          - ["3", "Turn off System Restore"]
+          - ["4", "Remediate the infected system (steps 5 to 7)"]
+          - ["5", {ans: "Update the anti-malware engine and definitions", from: ["Confirm the pop-ups and extension are malware, not a setting", "Take it off the network: Wi-Fi off, cable out", "Update the anti-malware engine and definitions", "Scan and remove, in Safe Mode or from a boot environment", "Reimage or reinstall Windows if it cannot be cleaned", "Schedule scans and install pending Windows updates", "Show the user how the fake download page fooled them"]}]
+          - ["6", {ans: "Scan and remove, in Safe Mode or from a boot environment", from: ["Confirm the pop-ups and extension are malware, not a setting", "Take it off the network: Wi-Fi off, cable out", "Update the anti-malware engine and definitions", "Scan and remove, in Safe Mode or from a boot environment", "Reimage or reinstall Windows if it cannot be cleaned", "Schedule scans and install pending Windows updates", "Show the user how the fake download page fooled them"]}]
+          - ["7", {ans: "Reimage or reinstall Windows if it cannot be cleaned", from: ["Confirm the pop-ups and extension are malware, not a setting", "Take it off the network: Wi-Fi off, cable out", "Update the anti-malware engine and definitions", "Scan and remove, in Safe Mode or from a boot environment", "Reimage or reinstall Windows if it cannot be cleaned", "Schedule scans and install pending Windows updates", "Show the user how the fake download page fooled them"]}]
+          - ["8", {ans: "Schedule scans and install pending Windows updates", from: ["Confirm the pop-ups and extension are malware, not a setting", "Take it off the network: Wi-Fi off, cable out", "Update the anti-malware engine and definitions", "Scan and remove, in Safe Mode or from a boot environment", "Reimage or reinstall Windows if it cannot be cleaned", "Schedule scans and install pending Windows updates", "Show the user how the fake download page fooled them"]}]
+          - ["9", "Turn System Restore back on and create a restore point"]
+          - ["10", {ans: "Show the user how the fake download page fooled them", from: ["Confirm the pop-ups and extension are malware, not a setting", "Take it off the network: Wi-Fi off, cable out", "Update the anti-malware engine and definitions", "Scan and remove, in Safe Mode or from a boot environment", "Reimage or reinstall Windows if it cannot be cleaned", "Schedule scans and install pending Windows updates", "Show the user how the fake download page fooled them"]}]
+        why: "CompTIA's ten steps: 1 investigate and verify the symptoms; 2 quarantine the system, so it cannot spread or reach its controller; 3 disable System Restore (on Windows Home), so infected restore points are neither kept nor used; 4 remediate, which is 5 updating the anti-malware first, 6 scanning and removing from Safe Mode or a preinstallation environment, where the malware is not running, and 7 reimaging or reinstalling when the system cannot be trusted clean; then 8 schedule scans and run updates; 9 enable System Restore and create a clean restore point; and 10 educate the user."
+
+      - id: ap2-h-07
+        type: match
+        domain: "2"
+        q: "Match each event to the social engineering attack it is, by its most specific name."
+        pairs:
+          - ["A text message with a parcel-tracking link asks for a redelivery fee", "Smishing"]
+          - ["A caller says he is from the bank's fraud team and asks for the code just texted to you", "Vishing"]
+          - ["A sticker on the car park's pay machine has a QR code that opens a fake payment page", "QR code phishing"]
+          - ["An e-mail written for the CFO alone, naming a real acquisition, asks her to approve a transfer", "Whaling"]
+          - ["A man carrying boxes follows an employee through the badge-controlled door", "Tailgating"]
+          - ["A visitor at the front desk watches the receptionist type her password", "Shoulder surfing"]
+          - ["A man in a high-visibility vest says the help desk sent him to check the server room", "Impersonation"]
+          - ["An outsider takes printed customer lists from the recycling bin behind the office", "Dumpster diving"]
+        decoys: ["Evil twin", "Dictionary attack"]
+        why: "Smishing is phishing by SMS and vishing by voice call; QR code phishing hides the link in a QR code, often stuck over a real one. Whaling is spear phishing aimed at an executive, written for that one person. Tailgating is following someone through a controlled door; shoulder surfing is watching what they type. Impersonation is posing as someone with a reason to be there. Dumpster diving finds what was thrown away, which is why paper is shredded. An evil twin is a fake Wi-Fi access point and a dictionary attack guesses passwords from a word list: neither fits these events."
+
+      - id: ap2-h-08
+        type: table
+        domain: "2"
+        q: "Harden a small office's router. Staff view the office's camera recorder (NVR, 192.168.1.20) from outside on TCP 8443, every staff device supports WPA3, and visitors use a guest Wi-Fi. Choose each setting."
+        cols: [Setting, Choose]
+        rows:
+          - ["Router admin password", {ans: "A new, unique passphrase", from: ["The default on the router's label", "A new, unique passphrase"]}]
+          - ["Router firmware", {ans: "The vendor's latest release", from: ["As shipped", "The vendor's latest release"]}]
+          - ["Universal Plug and Play (UPnP)", {ans: "Off", from: ["On", "Off"]}]
+          - ["The NVR's address", {ans: "Reserved in DHCP, or static: 192.168.1.20", from: ["Whatever DHCP leases it", "Reserved in DHCP, or static: 192.168.1.20"]}]
+          - ["Port forwarding for TCP 8443", {ans: "To 192.168.1.20, port 8443 only", from: ["To 192.168.1.20, port 8443 only", "To 192.168.1.20, every port (DMZ host)", "To 192.168.1.1, the router"]}]
+          - ["Managing the router from the internet", {ans: "Off", from: ["On, on port 80", "Off"]}]
+          - ["Staff Wi-Fi security", {ans: "WPA3-Personal", from: ["Open", "WEP", "WPA2 with TKIP", "WPA3-Personal"]}]
+          - ["Guest Wi-Fi", {ans: "Isolated from the LAN: internet only", from: ["On the staff network", "Isolated from the LAN: internet only"]}]
+          - ["Wi-Fi network name (SSID)", {ans: "Changed from the factory name", from: ["The factory name, which shows the router's model", "Changed from the factory name"]}]
+        why: "Default passwords are published, so change the admin password first; firmware updates close known holes. UPnP lets any device on the LAN open ports in the firewall by itself, which malware uses, so turn it off and forward by hand. A forward points at one address, so the NVR needs a fixed one (a DHCP reservation or a static address), and only the one port: a DMZ host exposes every port of that device. Managing the router from the internet invites attack; manage it from inside. Use WPA3-Personal when every device supports it (WEP and TKIP are broken, and Open has no encryption). Guests get the internet only, away from the office PCs and the NVR. A factory SSID tells an attacker the router's model."
+
+      - id: ap2-h-09
+        type: table
+        domain: "2"
+        q: "The folder D:\\Finance on the server FS01 is shared as \\\\FS01\\Finance with the permissions in the exhibit. Users get the permissions of every group they are in (everyone is in Everyone), and a Deny overrides any Allow. Choose each user's effective access."
+        exhibit:
+          - 'Share permissions on \\FS01\Finance    NTFS permissions on D:\Finance'
+          - '  Everyone ........ Read                Finance-Staff ...... Modify'
+          - '  Finance-Staff ... Change              Finance-Managers ... Full control'
+          - '                                        Auditors ........... Read & execute'
+          - '                                        Interns ............ Deny Full control'
+        cols: [User, Groups, Connects, Effective access]
+        rows:
+          - ["Ana", "Finance-Staff", "Over the network", {ans: "Modify", from: ["No access", "Read", "Modify", "Full control"]}]
+          - ["Ben", "Finance-Managers", "Over the network", {ans: "Read", from: ["No access", "Read", "Modify", "Full control"]}]
+          - ["Ben, at the server", "Finance-Managers", "Signed in at FS01 itself", {ans: "Full control", from: ["No access", "Read", "Modify", "Full control"]}]
+          - ["Cara", "Auditors", "Over the network", {ans: "Read", from: ["No access", "Read", "Modify", "Full control"]}]
+          - ["Dan", "Finance-Staff, Interns", "Over the network", {ans: "No access", from: ["No access", "Read", "Modify", "Full control"]}]
+          - ["Eve", "None besides Everyone", "Over the network", {ans: "No access", from: ["No access", "Read", "Modify", "Full control"]}]
+        why: "Over the network a user gets the stricter of the share and the NTFS permissions, each the sum of the user's groups. Ana: the share gives Change (Read plus Change) and NTFS gives Modify, so she reads, writes and deletes: Modify. Ben is not in Finance-Staff, so the share gives him only Everyone's Read, and his NTFS Full control cannot get past it. Signed in at FS01 itself, the share does not apply, so Ben has his NTFS Full control. Cara: Read and Read & execute make Read. Dan's Deny through Interns overrides his Allow through Finance-Staff: no access. Eve passes the share as Everyone but has no NTFS permission at all."
+
+      - id: ap2-h-10
+        type: lines
+        domain: "3"
+        q: "A PC keeps offering the same cumulative update. Below are entries from its System log in Event Viewer, oldest first. Which THREE lines show the update failing and why?"
+        lines:
+          - "Information  11/28/2026 03:02:10  WindowsUpdateClient  43  Installation Started: Windows has started installing the following update: 2026-11 Cumulative Update for Windows 11 Version 25H2 for x64-based Systems (KB5999999)"
+          - "Error  11/28/2026 03:09:44  WindowsUpdateClient  20  Installation Failure: Windows failed to install the following update with error 0x80070070: 2026-11 Cumulative Update for Windows 11 Version 25H2 for x64-based Systems (KB5999999)."
+          - "Information  11/28/2026 03:10:02  WindowsUpdateClient  19  Installation Successful: Windows successfully installed the following update: Security Intelligence Update for Microsoft Defender Antivirus - KB2267602"
+          - "Warning  11/28/2026 08:15:31  srv  2013  The C: disk is at or near capacity. You may need to delete some files."
+          - "Warning  11/28/2026 09:01:17  DistributedCOM  10016  The application-specific permission settings do not grant Local Activation permission for the COM Server application."
+          - "Information  11/29/2026 03:01:55  WindowsUpdateClient  43  Installation Started: Windows has started installing the following update: 2026-11 Cumulative Update for Windows 11 Version 25H2 for x64-based Systems (KB5999999)"
+          - "Error  11/29/2026 03:08:20  WindowsUpdateClient  20  Installation Failure: Windows failed to install the following update with error 0x80070070: 2026-11 Cumulative Update for Windows 11 Version 25H2 for x64-based Systems (KB5999999)."
+          - "Information  11/29/2026 07:58:03  Kernel-General  12  The operating system started at system time 2026-11-29T07:58:02.500000000Z."
+          - "Warning  11/29/2026 10:12:40  DNS Client Events  1014  Name resolution for the name wpad timed out after none of the configured DNS servers responded."
+        answers: [1, 3, 6]
+        pick: 3
+        why: "Lines 2 and 7: the cumulative update fails on both nights with 0x80070070, Windows' code for 'There is not enough space on the disk' (ERROR_DISK_FULL). Line 4 confirms it: C: is at or near capacity. Free some space (Disk Cleanup, with its system files option, clears old update files) and the update will install. The Defender definition update on line 3 succeeds because it is small. The DCOM 10016 warning and the failed lookup of wpad (the name used to find a proxy automatically) turn up on most healthy PCs."
+
+      - id: ap2-h-11
+        type: cli
+        domain: "3"
+        shell: windows
+        q: "A Windows 11 PC has apps crashing at random, and some files on its data drive D: will not open. In an elevated command prompt, in this order: scan the protected system files and repair them; check D: (nothing is using it) for file-system errors and bad sectors, fixing what it finds and recovering what it can read; then show the Windows version by its name (such as 25H2) with the build, to check it is current."
+        prompt: 'C:\Windows\system32>'
+        steps:
+          - ["sfc /scannow"]
+          - ["chkdsk d: /r", "chkdsk d: /f /r", "chkdsk d: /r /f", "chkdsk /r d:", "chkdsk /f /r d:", "chkdsk /r /f d:"]
+          - ["winver"]
+        why: "sfc /scannow checks every protected system file against its stored copy and replaces any that are damaged; it needs an elevated prompt, and the space before /scannow (Microsoft's instructions point it out). chkdsk /r finds bad sectors and recovers what can be read from them, and it includes everything /f does (fixing file-system errors); /f alone does not look for bad sectors. chkdsk must lock the volume, which is why it runs at once only on a drive nothing is using; on C: it offers to run at the next restart. winver opens About Windows with the version name and the build (Version 25H2, OS Build 26200.…), to compare with the latest release; ver and systeminfo give only the numbers (10.0.26200…), not the version name."
+
+      - id: ap2-h-12
+        type: match
+        domain: "3"
+        q: "Match each Windows problem to the fix that addresses its cause."
+        pairs:
+          - ["Blue screens began right after a new graphics driver was installed", "Roll back the driver (from Safe Mode if needed)"]
+          - ["'No operating system found' each morning since a USB stick was left in the PC", "Remove the stick, or put the internal disk first in the boot order"]
+          - ["A service will not start because a service it depends on is disabled", "Set the service it depends on to start"]
+          - ["'Your computer is low on memory' with many browser tabs and a large spreadsheet open", "Add RAM, or close programs"]
+          - ["A warning of not enough USB controller resources when a dock, a webcam and drives are plugged in", "Move some devices to ports on another USB controller"]
+          - ["One app crashes at launch since its last update; everything else is fine", "Repair or reinstall the app"]
+        decoys: ["Rebuild the search index", "Switch the power plan to Balanced"]
+        why: "A crash that starts with a new driver is fixed by going back to the old one (Device Manager, Roll Back Driver), from Safe Mode if Windows will not stay up. The firmware tries to boot from the USB stick, finds no system on it and stops: remove it, or boot the internal disk first. A service cannot start while one it depends on is disabled (the Dependencies tab in Services shows which). Low-memory warnings mean the programs open need more RAM than there is. Each USB controller has a limited number of endpoints, and a dock with many devices can use them up; spreading devices across controllers clears it. A fault in one app after its own update is that app's to repair."
+
+      - id: ap2-h-13
+        type: match
+        domain: "4"
+        q: "A technician writes up a printer ticket. Match each entry to the ticket field it belongs in."
+        pairs:
+          - ["Dana Ortiz, Accounts Payable, ext. 4471", "User information"]
+          - ["PRN-3F, third-floor laser printer, asset tag 00412", "Device information"]
+          - ["Since this morning every two-sided job jams in the rear tray; one-sided prints work", "Description of the issue"]
+          - ["Hardware > Printer", "Category"]
+          - ["Medium: one floor affected; one-sided printing works as a stopgap", "Severity"]
+          - ["Sent to Tier 2: the duplexer needs an on-site technician", "Escalation level"]
+          - ["10:40 cleared a jam in the rear tray; it jammed again on a test job; part ordered", "Progress notes"]
+          - ["Duplexer replaced 30 Nov; 20 two-sided test pages clean; user confirmed", "Issue resolution"]
+        decoys: ["Change request", "Service-level agreement"]
+        why: "A ticket names who is affected (user information) and on what (device information), describes the issue in the user's terms with what still works, files it under a category for reporting and routing, and rates its severity by impact and any workaround. Escalation records who it went to and why. Progress notes are dated entries of what was done; the resolution says what fixed it and how it was confirmed. Clear, concise writing lets the next technician pick it up. A change request and an SLA are separate documents."
+
+      - id: ap2-h-14
+        type: table
+        domain: "4"
+        q: "Backups run every night at 23:00. On Thursday at 15:00 the disk fails. For each scheme, choose what each Monday to Saturday backup holds, and which backups restore Wednesday night's state in the fewest restores."
+        cols: [Scheme, What Monday to Saturday's backups hold, To restore Wednesday night]
+        rows:
+          - ["A full on Sunday, an incremental Monday to Saturday", {ans: "Changes since the last backup of any kind", from: ["Everything", "Changes since the last backup of any kind", "Changes since the last full backup"]}, {ans: "Sunday's full, then Monday's, Tuesday's and Wednesday's", from: ["Wednesday's backup only", "Sunday's full and Wednesday's backup", "Sunday's full, then Monday's, Tuesday's and Wednesday's", "Sunday's full only"]}]
+          - ["A full on Sunday, a differential Monday to Saturday", {ans: "Changes since the last full backup", from: ["Everything", "Changes since the last backup of any kind", "Changes since the last full backup"]}, {ans: "Sunday's full and Wednesday's backup", from: ["Wednesday's backup only", "Sunday's full and Wednesday's backup", "Sunday's full, then Monday's, Tuesday's and Wednesday's", "Sunday's full only"]}]
+          - ["A full every night", {ans: "Everything", from: ["Everything", "Changes since the last backup of any kind", "Changes since the last full backup"]}, {ans: "Wednesday's backup only", from: ["Wednesday's backup only", "Sunday's full and Wednesday's backup", "Sunday's full, then Monday's, Tuesday's and Wednesday's", "Sunday's full only"]}]
+          - ["A full on Sunday, then each night an incremental merged into a new synthetic full", {ans: "Everything", from: ["Everything", "Changes since the last backup of any kind", "Changes since the last full backup"]}, {ans: "Wednesday's backup only", from: ["Wednesday's backup only", "Sunday's full and Wednesday's backup", "Sunday's full, then Monday's, Tuesday's and Wednesday's", "Sunday's full only"]}]
+        why: "An incremental holds the changes since the previous backup of any kind, so it is quick to take, but a restore needs the full and then every incremental since, in order. A differential holds every change since the last full, growing each day, so a restore needs only the full and the latest differential. A nightly full is a single restore, but the slowest and largest to take. A synthetic full is built on the backup system by merging the last full with the new incremental: a complete backup to restore from, without reading all the data from the source each night."
+
+      - id: ap2-h-15
+        type: match
+        domain: "4"
+        q: "A change request to upgrade the payroll application is being written. Match each entry to its part of the request."
+        pairs:
+          - ["Upgrading to version 4.3 fixes the tax-table bug the auditors found", "Purpose of the change"]
+          - ["The payroll server and its 40 users in HR", "Affected systems and impact"]
+          - ["Medium: the database changes, but the vendor has a tested upgrade path", "Risk analysis"]
+          - ["Tried first on a copy of the payroll server", "Sandbox testing"]
+          - ["Saturday 22:00 to 02:00, when nobody runs payroll", "Maintenance window"]
+          - ["If payroll fails, reinstall 4.2 from the saved installer and restore the database copy", "Rollback plan"]
+          - ["Approved at Tuesday's change advisory board meeting", "Change board approval"]
+          - ["HR runs a test payroll on Monday and signs it off", "End-user acceptance"]
+        decoys: ["Change freeze", "Emergency change"]
+        why: "A change request says why (the purpose), what it touches (affected systems and the impact on their users), how likely and how bad failure would be (risk analysis), how it was tried safely first (sandbox testing), when (a maintenance window, outside working use), how to undo it (the rollback plan), who allowed it (the change board), and how the users confirm it works (end-user acceptance). A change freeze is a period when no changes are allowed, and an emergency change skips the normal schedule for an urgent fix: this one is neither."

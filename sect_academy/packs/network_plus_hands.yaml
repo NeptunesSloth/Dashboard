@@ -1,19 +1,24 @@
 # CompTIA Network+ N10-009 - hands-on questions (the exam's performance-based questions).
 # Original content written against the public exam objectives. No real exam items.
-# Types: table, match, cli (docs/ACADEMY_CONTENT.md, "Hands-on questions"). 1.7 IPv4 addressing, 1.4 ports,
-# 5.5 the command-line tools of troubleshooting. Names are from example.com (reserved for documentation).
+# Types: table, lines, match, cli (docs/ACADEMY_CONTENT.md, "Hands-on questions"). Covers 1.4 ports, 1.5 media,
+# 1.7 IPv4 addressing and VLSM, 2.1 route selection, 2.2 VLANs, 2.3 wireless, 3.2 syslog, 3.4 DNS and DHCP,
+# 4.2 / 4.3 attacks, ACLs and switch defences, 5.1 the troubleshooting method, 5.2 / 5.3 interface and service
+# faults, 5.5 the command-line tools. Names are from example.com (reserved for documentation); public addresses
+# are from the documentation ranges (RFC 5737) and private space.
 part_of: network-plus
 units:
   - id: np-h
     title: "Hands-on practice"
     domain: "5"
-    goal: "I can plan the subnets of a /24, match well-known ports to their protocols, and run the first checks of a connectivity problem at the Linux and Windows command line."
+    goal: "I can plan subnets and switch ports, set wireless channels, choose routes, complete DNS, DHCP and firewall settings, read logs and interface counters, and run the first checks of a problem at the Linux and Windows command line."
     notes: |
-      The exam opens with a few **performance-based questions**: a subnet plan to fill in, ports to drag onto protocols, a command line to type at. Here they are **hands-on** questions, one card each.
+      The exam opens with a few **performance-based questions**: a subnet plan to fill in, cables to drag onto links, a log to read, a command line to type at. Here they are **hands-on** questions, one card each.
 
-      - **Every part must be right.** One wrong cell, pair or command makes the answer wrong.
-      - **Subnetting**: the smallest subnet that fits *n* hosts is the first block size with 2^h − 2 ≥ *n*. Hand out the largest blocks first and each one starts on a multiple of its own size, leaving no gaps.
-      - **At a command line**, type one command a line, the way you would at the real prompt. Linux reads capitals as different letters (ls -R is not ls -r); Windows does not. Looking around with ls, pwd, dir or cls is fine: those lines are not marked.
+      - **Every part must be right.** One wrong cell, pair, line or command makes the answer wrong.
+      - **Subnetting**: the smallest subnet that fits *n* hosts is the first block size with 2^h − 2 ≥ *n*. Hand out the largest blocks first; each starts on a multiple of its own size.
+      - **Routing**: the longest matching prefix wins; administrative distance only chooses between routes to the same prefix, then the metric.
+      - **Logs**: read what each line says, not how alarming it sounds. The task says how many lines to choose.
+      - **At a command line**, type one command a line. Linux reads capitals as different letters (ls -R is not ls -r); Windows does not. Looking around with ls, pwd, dir or cls is fine: those lines are not marked.
 
       After you check, every part is marked right or wrong, with what was expected.
     items:
@@ -47,14 +52,14 @@ units:
         type: cli
         domain: "5"
         shell: linux
-        q: "A Linux server cannot reach the internet. Run three checks, in any order: list its interfaces and their addresses with the ip command, send exactly four pings to its default gateway 10.20.0.1, and look up the A record of www.example.com with dig."
+        q: "A Linux server cannot reach the internet. Run three checks, in any order: list its interfaces and their addresses with the ip command (no options), send exactly four pings to its default gateway 10.20.0.1, and look up the A record of www.example.com with dig."
         prompt: "admin@web01:~$"
         steps:
-          - ["ip address show", "ip addr show", "ip a show", "ip address", "ip addr", "ip a", "ip address list", "ip addr list", "ip a list"]
+          - ["ip address show", "ip addr show", "ip a show", "ip address", "ip addr", "ip a", "ip address list", "ip addr list", "ip a list", "ip a s", "ip addr s", "ip addr ls"]
           - ["ping -c 4 10.20.0.1", "ping -c4 10.20.0.1", "ping 10.20.0.1 -c 4", "ping 10.20.0.1 -c4"]
-          - ["dig www.example.com", "dig www.example.com A", "dig A www.example.com", "dig -t A www.example.com", "dig www.example.com -t A", "dig www.example.com a", "dig -t a www.example.com"]
+          - ["dig www.example.com", "dig www.example.com A", "dig A www.example.com", "dig -t A www.example.com", "dig www.example.com -t A", "dig www.example.com a", "dig a www.example.com", "dig -t a www.example.com", "dig www.example.com -t a", "dig +short www.example.com", "dig www.example.com +short"]
         any_order: [[0, 1, 2]]
-        why: "ip address show (ip a for short) lists every interface with its addresses; ifconfig is the older tool it replaced. ping -c 4 stops after four echo requests: without -c, Linux ping runs until you stop it, unlike Windows ping, which sends four. dig asks the DNS server for a record, an A record unless you name another type."
+        why: "ip address show (ip a for short) lists every interface with its addresses; ifconfig is the older tool it replaced. ping -c 4 stops after four echo requests: without -c, Linux ping runs until you stop it, unlike Windows ping, which sends four. dig asks the DNS server for a record, an A record unless you name another type; +short prints only the answer."
 
       - id: np-h-04
         type: cli
@@ -63,7 +68,269 @@ units:
         q: "A Windows PC reaches servers by IP address but not by name. At the command prompt, in this order: show the full IP configuration (with the DNS servers), clear the DNS resolver cache, then query DNS for www.example.com."
         prompt: 'C:\Users\tech>'
         steps:
-          - ["ipconfig /all"]
-          - ["ipconfig /flushdns"]
-          - ["nslookup www.example.com"]
-        why: "ipconfig /all adds the DNS servers, the MAC address and the DHCP lease to what plain ipconfig shows. ipconfig /flushdns empties the resolver cache, so a stale or poisoned entry is not used again. nslookup sends the query to the configured DNS server and shows which server answered and what it said."
+          - ["ipconfig /all", "ipconfig/all"]
+          - ["ipconfig /flushdns", "ipconfig/flushdns"]
+          - ["nslookup www.example.com", "nslookup -type=a www.example.com", "nslookup -querytype=a www.example.com"]
+        why: "ipconfig /all adds the DNS servers, the MAC address and the DHCP lease to what plain ipconfig shows. ipconfig /flushdns empties the resolver cache, so a stale or poisoned entry is not used again. nslookup sends the query straight to the configured DNS server and shows which server answered and what it said; it skips the local cache and the hosts file, so if nslookup answers but ping by name still fails, look at the hosts file."
+
+      - id: np-h-05
+        type: table
+        domain: "1"
+        q: "Plan 10.40.0.0/22 for a distribution centre. Give each segment the smallest subnet that holds its hosts (each subnet loses its network and broadcast addresses), and hand out the blocks from the bottom of the range, largest first."
+        cols: [Segment, Hosts, Network, Mask, Last usable host]
+        rows:
+          - ["Warehouse", "300", "10.40.0.0", {ans: "255.255.254.0", from: ["255.255.252.0", "255.255.254.0", "255.255.255.0", "255.255.255.128"]}, {ans: "10.40.1.254", from: ["10.40.0.254", "10.40.1.254", "10.40.1.255", "10.40.3.254"]}]
+          - ["Offices", "254", {ans: "10.40.2.0", from: ["10.40.1.0", "10.40.2.0", "10.40.2.128", "10.40.3.0"]}, {ans: "255.255.255.0", from: ["255.255.254.0", "255.255.255.0", "255.255.255.128"]}, {ans: "10.40.2.254", from: ["10.40.2.126", "10.40.2.254", "10.40.2.255", "10.40.3.254"]}]
+          - ["Cameras", "62", "10.40.3.0", {ans: "255.255.255.192", from: ["255.255.255.128", "255.255.255.192", "255.255.255.224"]}, {ans: "10.40.3.62", from: ["10.40.3.30", "10.40.3.62", "10.40.3.63", "10.40.3.126"]}]
+          - ["Printers", "31", {ans: "10.40.3.64", from: ["10.40.3.32", "10.40.3.63", "10.40.3.64", "10.40.3.96"]}, {ans: "255.255.255.192", from: ["255.255.255.192", "255.255.255.224", "255.255.255.240"]}, {ans: "10.40.3.126", from: ["10.40.3.94", "10.40.3.95", "10.40.3.126", "10.40.3.127"]}]
+          - ["Router link", "2", {ans: "10.40.3.128", from: ["10.40.3.96", "10.40.3.128", "10.40.3.192", "10.40.3.252"]}, {ans: "255.255.255.252", from: ["255.255.255.248", "255.255.255.252", "255.255.255.254"]}, {ans: "10.40.3.130", from: ["10.40.3.129", "10.40.3.130", "10.40.3.131", "10.40.3.134"]}]
+        why: "The warehouse's 300 hosts need 9 host bits (510): a /23, mask 255.255.254.0, 10.40.0.0 to 10.40.1.255, last host .1.254. The offices' 254 fit a /24 exactly (2^8 − 2 = 254): 10.40.2.0, last host .2.254. The cameras' 62 fit a /26 exactly: 255.255.255.192, 10.40.3.0 to .63, last host .62. The printers' 31 are one too many for a /27 (30), so they take a /26 too: .64 to .127, last host .126. The link needs 2 hosts: a /30, 255.255.255.252, at .128; its hosts are .129 and .130, broadcast .131."
+
+      - id: np-h-06
+        type: match
+        domain: "1"
+        q: "Match each link to the cabling that suits it. A detail in each link decides it."
+        pairs:
+          - ["Two switches in one rack, 3 m apart, with 25 Gb/s SFP28 ports; the cheapest option", "Twinaxial direct attach copper (DAC)"]
+          - ["A 10 Gb/s link between two buildings 6 km apart", "Single-mode fiber, duplex LC"]
+          - ["A 10GBASE-SR optic to a server 150 m away in the same data hall", "Multimode fiber (OM4), duplex LC"]
+          - ["A 40GBASE-SR4 QSFP+ optic to the fiber patch panel", "Multimode trunk with MPO connectors"]
+          - ["A copper run through the air-handling space above a drop ceiling", "Plenum-rated twisted pair"]
+          - ["A copper link across a factory floor beside arc welders and large motors", "Shielded twisted pair (STP)"]
+          - ["The cable modem to the coax wall outlet", "RG-6 coaxial with F-type connectors"]
+        decoys: ["RG-59 coaxial with BNC connectors", "Cat 3 with RJ11 connectors"]
+        why: "Direct attach copper is a twinax cable with the transceivers built on: the cheapest way to join SFP ports a few metres apart. Six kilometres is beyond any multimode fiber at 10 Gb/s, so single-mode with long-reach optics. 10GBASE-SR is an 850 nm multimode optic (300 m on OM3, 400 m on OM4) with a duplex LC port; 40GBASE-SR4 sends over four fiber pairs at once, so it takes an MPO trunk. Fire codes demand plenum-rated jackets in air-handling spaces, and shielding keeps welders' and motors' noise off copper pairs. Cable modems use RG-6 with F-type connectors; RG-59 with BNC is older video cabling, and Cat 3 with RJ11 is telephone wire."
+
+      - id: np-h-07
+        type: table
+        domain: "2"
+        q: "Configure the ports of the access switch SW-2F. VLAN 10 is staff data, 20 voice, 30 printers, 99 switch management, and 999 a VLAN no device uses. Phones get a voice VLAN, not a trunk. Every trunk's native (untagged) VLAN is 999, so no user traffic crosses a trunk untagged. Spare ports are parked in 999 and turned off. The uplink tags only the VLANs this switch uses, management included."
+        cols: [Ports, Connected to, Mode, Untagged VLAN, Tagged VLANs, State]
+        rows:
+          - ["Gi1/0/1-20", "An IP phone, with the user's PC plugged into the phone", {ans: "Access", from: ["Access", "Trunk"]}, {ans: "10", from: ["10", "20", "30", "99", "999"]}, {ans: "20", from: ["None", "10", "20", "10, 20"]}, "Enabled"]
+          - ["Gi1/0/21", "A network printer", "Access", {ans: "30", from: ["10", "20", "30", "99", "999"]}, {ans: "None", from: ["None", "20", "30"]}, "Enabled"]
+          - ["Gi1/0/22-47", "Nothing (spare)", "Access", {ans: "999", from: ["10", "20", "30", "99", "999"]}, "None", {ans: "Shut down", from: ["Enabled", "Shut down"]}]
+          - ["Gi1/0/48", "Uplink to the distribution switch", {ans: "Trunk", from: ["Access", "Trunk"]}, {ans: "999", from: ["10", "20", "30", "99", "999"]}, {ans: "10, 20, 30, 99", from: ["10, 20", "10, 20, 30", "10, 20, 30, 99", "10, 20, 30, 99, 999"]}, "Enabled"]
+        why: "A phone port stays an access port: the PC behind the phone sends untagged frames, which land in the access VLAN 10, and the phone tags its own frames for the voice VLAN 20 (802.1Q), so voice can be given priority. The printer needs only its access VLAN. Spare ports sit in the unused VLAN and are shut down, so a device plugged into one gets nothing. The uplink is an 802.1Q trunk tagging 10, 20, 30 and 99 (99 so the switch can be managed through it), with 999 as its native VLAN: a native VLAN no port uses defeats VLAN hopping by double tagging."
+
+      - id: np-h-08
+        type: table
+        domain: "2"
+        q: "Set the channels of the clinic's three access points from the survey in the exhibit. Every radio avoids any channel used by a network it hears, ours or another's. On 2.4 GHz use 20 MHz channels 1, 6 or 11 only. On 5 GHz use 40 MHz channels and no DFS channel (52 to 144): a weather radar is nearby."
+        exhibit:
+          - "Site survey: what each of our access points hears (signal in dBm)"
+          - ""
+          - "AP-1  reception     our APs:  AP-2 -57, AP-3 -63"
+          - "                    others:   2.4 GHz ch 6 -60, ch 11 -66 | 5 GHz 36+40 -64, 149+153 -70"
+          - "AP-2  waiting room  our APs:  AP-1 -57, AP-3 -59"
+          - "                    others:   2.4 GHz ch 11 -71 | 5 GHz 149+153 -68"
+          - "AP-3  offices       our APs:  AP-1 -63, AP-2 -59"
+          - "                    others:   none"
+        cols: [AP, Location, 2.4 GHz channel, 5 GHz channel]
+        rows:
+          - ["AP-1", "Reception", {ans: "1", from: ["1", "3", "6", "11"]}, {ans: "44+48", from: ["36+40", "44+48", "52+56", "149+153"]}]
+          - ["AP-2", "Waiting room", {ans: "6", from: ["1", "3", "6", "11"]}, {ans: "36+40", from: ["36+40", "44+48", "52+56", "149+153"]}]
+          - ["AP-3", "Offices", {ans: "11", from: ["1", "3", "6", "11"]}, {ans: "149+153", from: ["36+40", "44+48", "52+56", "149+153"]}]
+        why: "On 2.4 GHz only 1, 6 and 11 do not overlap (3 overlaps both 1 and 6). AP-1 hears other networks on 6 and 11, so it takes 1. AP-2 hears another network on 11 and our AP-1 on 1, so it takes 6. AP-3 hears both of ours and nothing else: 11. On 5 GHz, 52+56 is a DFS channel, one a radio must leave when it detects radar (802.11h), so it is ruled out here. AP-1 hears others on 36+40 and 149+153: 44+48. AP-2 hears another on 149+153 and AP-1 on 44+48: 36+40. AP-3 hears AP-1 and AP-2: 149+153."
+
+      - id: np-h-09
+        type: table
+        domain: "2"
+        q: "R1 has the candidate routes in the exhibit, from several sources. For each destination, choose the next hop R1 forwards the packet to."
+        exhibit:
+          - "Candidate routes on R1"
+          - "Prefix           Next hop       Source   AD   Metric"
+          - "0.0.0.0/0        203.0.113.1    static    1   0"
+          - "10.0.0.0/8       192.0.2.1      OSPF    110   20"
+          - "10.8.0.0/16      192.0.2.5      OSPF    110   30"
+          - "10.8.0.0/16      192.0.2.9      EIGRP    90   3072"
+          - "10.8.4.0/24      192.0.2.13     static    1   0"
+          - "10.8.4.0/24      192.0.2.17     OSPF    110   10"
+          - "172.16.0.0/16    192.0.2.21     EIGRP    90   30720"
+          - "172.16.0.0/16    192.0.2.25     EIGRP    90   28160"
+        cols: [Packet to, Next hop]
+        rows:
+          - ["10.8.4.77", {ans: "192.0.2.13", from: ["192.0.2.1", "192.0.2.5", "192.0.2.9", "192.0.2.13", "192.0.2.17", "192.0.2.21", "192.0.2.25", "203.0.113.1"]}]
+          - ["10.8.5.1", {ans: "192.0.2.9", from: ["192.0.2.1", "192.0.2.5", "192.0.2.9", "192.0.2.13", "192.0.2.17", "192.0.2.21", "192.0.2.25", "203.0.113.1"]}]
+          - ["10.200.1.1", {ans: "192.0.2.1", from: ["192.0.2.1", "192.0.2.5", "192.0.2.9", "192.0.2.13", "192.0.2.17", "192.0.2.21", "192.0.2.25", "203.0.113.1"]}]
+          - ["172.16.30.5", {ans: "192.0.2.25", from: ["192.0.2.1", "192.0.2.5", "192.0.2.9", "192.0.2.13", "192.0.2.17", "192.0.2.21", "192.0.2.25", "203.0.113.1"]}]
+          - ["172.17.0.1", {ans: "203.0.113.1", from: ["192.0.2.1", "192.0.2.5", "192.0.2.9", "192.0.2.13", "192.0.2.17", "192.0.2.21", "192.0.2.25", "203.0.113.1"]}]
+        why: "The longest matching prefix wins whatever its source; administrative distance only chooses between routes to the same prefix, and the metric between routes from the same source. 10.8.4.77 matches the /8, the /16s and the /24s: of the two /24s the static route (AD 1) beats OSPF (110), so 192.0.2.13. 10.8.5.1 is outside 10.8.4.0/24, so the /16s decide: EIGRP (90) beats OSPF (110), 192.0.2.9 (metrics of different protocols are never compared). 10.200.1.1 matches only 10.0.0.0/8: 192.0.2.1. 172.16.30.5: both routes are EIGRP, so the lower metric, 28160 via 192.0.2.25. 172.17.0.1 is outside 172.16.0.0/16, so only the default route matches: 203.0.113.1."
+
+      - id: np-h-10
+        type: match
+        domain: "2"
+        q: "Match each wireless network to the security setting that meets its need."
+        pairs:
+          - ["Staff laptops: each person signs in with their own directory account; leavers lose access when it is disabled", "WPA3-Enterprise (802.1X with RADIUS)"]
+          - ["Company tablets that sign in with a device certificate instead of a password", "WPA3-Enterprise (802.1X with RADIUS)"]
+          - ["Lobby visitors: no password to hand out, but they must accept the terms of use first", "Open network with a captive portal"]
+          - ["Old barcode scanners that support a WPA2 passphrase with AES and nothing newer", "WPA2-Personal (AES)"]
+          - ["A remote worker's home: one passphrase for her new laptop and phone, the strongest kind", "WPA3-Personal (SAE)"]
+        decoys: ["WEP", "WPA2-Personal with TKIP"]
+        why: "802.1X sends each sign-in to a RADIUS server that checks the directory, so access follows the account; it takes device certificates too (EAP-TLS), which suits managed tablets. A captive portal holds a guest at a web page (terms, a code) before letting traffic through, with no key to share. Devices that stop at WPA2 get WPA2-Personal with AES (CCMP); TKIP and WEP are broken and belong switched off. WPA3-Personal's SAE handshake resists offline guessing of the passphrase: the best choice when everyone shares one."
+
+      - id: np-h-11
+        type: table
+        domain: "3"
+        q: "Complete the records of example.com and the reverse-lookup zone of its web server. The web server is 192.0.2.10 (IPv6 2001:db8::10); mail goes to mail.example.com, 192.0.2.25."
+        cols: [Name, Purpose, Type, Value]
+        rows:
+          - ["example.com", "The zone's authoritative name server", {ans: "NS", from: ["A", "AAAA", "CNAME", "MX", "NS", "PTR", "TXT"]}, "ns1.example.com"]
+          - ["www.example.com", "The web server's IPv4 address", {ans: "A", from: ["A", "AAAA", "CNAME", "MX", "NS", "PTR", "TXT"]}, "192.0.2.10"]
+          - ["www.example.com", "The web server's IPv6 address", {ans: "AAAA", from: ["A", "AAAA", "CNAME", "MX", "NS", "PTR", "TXT"]}, "2001:db8::10"]
+          - ["shop.example.com", "Another name for the web server, following it if its address changes", {ans: "CNAME", from: ["A", "AAAA", "CNAME", "MX", "NS", "PTR", "TXT"]}, "www.example.com"]
+          - ["example.com", "The bare domain opens the web site too", {ans: "A", from: ["A", "AAAA", "CNAME", "MX", "NS", "PTR", "TXT"]}, {ans: "192.0.2.10", from: ["192.0.2.10", "www.example.com"]}]
+          - ["example.com", "Where mail for @example.com is delivered", {ans: "MX", from: ["A", "AAAA", "CNAME", "MX", "NS", "PTR", "TXT"]}, {ans: "10 mail.example.com", from: ["10 mail.example.com", "10 192.0.2.25"]}]
+          - ["mail.example.com", "The mail server's IPv4 address", {ans: "A", from: ["A", "AAAA", "CNAME", "MX", "NS", "PTR", "TXT"]}, "192.0.2.25"]
+          - ["example.com", "The SPF policy: only the MX hosts may send its mail", {ans: "TXT", from: ["A", "AAAA", "CNAME", "MX", "NS", "PTR", "TXT"]}, "v=spf1 mx -all"]
+          - [{ans: "10.2.0.192.in-addr.arpa", from: ["10.2.0.192.in-addr.arpa", "192.0.2.10.in-addr.arpa"]}, "Reverse lookup of the web server's IPv4 address", {ans: "PTR", from: ["A", "AAAA", "CNAME", "MX", "NS", "PTR", "TXT"]}, "www.example.com"]
+        why: "A maps a name to an IPv4 address and AAAA to an IPv6 one. A CNAME makes one name an alias of another, so shop follows www wherever it moves; but a CNAME may not share its name with any other record, and the bare domain always holds NS records (here MX and TXT too), so example.com gets an A record of its own. MX names the mail server by host name, never by address, with a preference number (lower is tried first). TXT carries the SPF policy, and NS names the zone's authoritative servers. A PTR lives in the reverse zone, where the address is written backwards under in-addr.arpa: 10.2.0.192.in-addr.arpa."
+
+      - id: np-h-12
+        type: table
+        domain: "3"
+        q: "The DHCP server 10.1.1.5 is in the server VLAN. The clients of VLAN 20 (10.20.0.0/24) are behind the router, whose VLAN 20 interface 10.20.0.1 is their default gateway. Addresses .1 to .20 are kept for network gear, the label printer (MAC 3c:2a:f4:11:7e:90) must always get 10.20.0.30, and clients use the DNS servers 10.1.1.53 and 10.1.1.54. Complete the scope and the relay."
+        cols: [Setting, Value]
+        rows:
+          - ["Scope", "10.20.0.1 – 10.20.0.254"]
+          - ["Subnet mask", {ans: "255.255.255.0", from: ["255.255.0.0", "255.255.255.0", "255.255.255.128"]}]
+          - ["Exclusion range", {ans: "10.20.0.1 – 10.20.0.20", from: ["10.20.0.1 – 10.20.0.20", "10.20.0.21 – 10.20.0.254", "10.20.0.30 – 10.20.0.30"]}]
+          - ["Reservation for the label printer", {ans: "MAC 3c:2a:f4:11:7e:90 → 10.20.0.30", from: ["MAC 3c:2a:f4:11:7e:90 → 10.20.0.30", "Host name LBL-PRN-2 → 10.20.0.30", "An exclusion of 10.20.0.30"]}]
+          - ["Option 003 (router)", {ans: "10.20.0.1", from: ["10.1.1.1", "10.1.1.5", "10.20.0.1", "10.20.0.254"]}]
+          - ["Option 006 (DNS servers)", {ans: "10.1.1.53, 10.1.1.54", from: ["10.1.1.5", "10.1.1.53, 10.1.1.54", "10.20.0.1"]}]
+          - ["Relay (IP helper) configured on", {ans: "The router's VLAN 20 interface, 10.20.0.1", from: ["The DHCP server, 10.1.1.5", "The router's VLAN 20 interface, 10.20.0.1", "The router's server-VLAN interface, 10.1.1.1", "Every client PC"]}]
+          - ["Relay forwards requests to", {ans: "10.1.1.5", from: ["10.1.1.5", "10.1.1.53", "10.20.0.255", "255.255.255.255"]}]
+        why: "The scope covers the subnet and an exclusion keeps .1 to .20 from ever being leased. A reservation ties an address to the client's MAC address, which is what the server matches, so the printer always gets .30. Option 003 is the clients' own gateway, 10.20.0.1, on their subnet, never the DHCP server. Option 006 lists the DNS servers. A DHCP Discover is a broadcast, and routers do not forward broadcasts, so the router's interface on the clients' side relays it (ip helper-address) as a unicast to 10.1.1.5."
+
+      - id: np-h-13
+        type: lines
+        domain: "3"
+        q: "A syslog collector receives the switch messages below. An alert fires for severity 3 (errors) and anything more severe. Which FOUR lines fire it?"
+        lines:
+          - "000412: Nov 30 09:14:02.118 UTC: %SYS-5-CONFIG_I: Configured from console by netadmin on vty0 (10.1.1.40)"
+          - "000413: Nov 30 09:14:31.502 UTC: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/14, changed state to down"
+          - "000414: Nov 30 09:14:32.502 UTC: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/14, changed state to down"
+          - "000415: Nov 30 09:16:40.877 UTC: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 198.51.100.77] [localport: 22] [Reason: Login Authentication Failed]"
+          - "000416: Nov 30 09:18:05.230 UTC: %SPANTREE-2-BLOCK_BPDUGUARD: Received BPDU on port GigabitEthernet1/0/22 with BPDU Guard enabled. Disabling port."
+          - "000417: Nov 30 09:18:05.234 UTC: %PM-4-ERR_DISABLE: bpduguard error detected on Gi1/0/22, putting Gi1/0/22 in err-disable state"
+          - "000418: Nov 30 09:20:47.019 UTC: %ILPOWER-5-POWER_GRANTED: Interface Gi1/0/9: Power granted"
+          - "000419: Nov 30 09:23:12.664 UTC: %SYS-2-MALLOCFAIL: Memory allocation of 65536 bytes failed from 0x4012A3C, alignment 0"
+          - "000420: Nov 30 09:25:58.391 UTC: %SW_MATM-4-MACFLAP_NOTIF: Host 0011.2233.4455 in vlan 10 is flapping between port Gi1/0/3 and port Gi1/0/7"
+          - "000421: Nov 30 09:27:30.006 UTC: %PLATFORM_ENV-1-FAN: Faulty fan detected"
+          - "000422: Nov 30 09:29:14.750 UTC: %SYS-6-LOGGINGHOST_STARTSTOP: Logging to host 10.1.1.60 port 514 started - CLI initiated"
+        answers: [1, 4, 7, 9]
+        pick: 4
+        why: "A Cisco message carries its severity in its tag, %FACILITY-SEVERITY-MNEMONIC: 0 emergencies, 1 alerts, 2 critical, 3 errors, 4 warnings, 5 notifications, 6 informational, 7 debugging, lower being worse. Lines 2 (LINK-3), 5 (SPANTREE-2), 8 (SYS-2, a failed memory allocation) and 10 (PLATFORM_ENV-1, a failed fan) are 3 or below. The failed SSH login, the err-disabled port and the flapping MAC address are level-4 warnings: worth reading, but under the alert's threshold. The rest are levels 5 and 6."
+
+      - id: np-h-14
+        type: table
+        domain: "4"
+        q: "The firewall joins the internet, a screened subnet 172.16.50.0/24 (web server 172.16.50.10, mail relay 172.16.50.25) and the internal network 10.10.0.0/16 (the SQL Server database 10.10.5.20). It is stateful, so replies to an allowed connection come back in, and it reads its rules from the top: the first match wins. Allow anyone to the web server by HTTPS only and to the mail relay by SMTP; the web server to the database's SQL Server port and nothing else inside; and internal hosts out to the web by HTTP and HTTPS. Nothing else from the screened subnet may reach the internal network. Complete the rules."
+        cols: [Rule, Source, Destination, Service, Action]
+        rows:
+          - ["1", "Any", "172.16.50.10", {ans: "TCP 443", from: ["TCP 22", "TCP 80", "TCP 443", "TCP 80, 443"]}, "Allow"]
+          - ["2", "Any", {ans: "172.16.50.25", from: ["172.16.50.10", "172.16.50.25", "10.10.5.20"]}, {ans: "TCP 25", from: ["TCP 25", "TCP 110", "TCP 143", "UDP 25"]}, "Allow"]
+          - ["3", "172.16.50.10", {ans: "10.10.5.20", from: ["10.10.5.20", "10.10.0.0/16", "Any"]}, {ans: "TCP 1433", from: ["TCP 1433", "TCP 3306", "TCP 3389", "Any"]}, {ans: "Allow", from: ["Allow", "Deny"]}]
+          - ["4", "172.16.50.0/24", "10.10.0.0/16", "Any", {ans: "Deny", from: ["Allow", "Deny"]}]
+          - ["5", {ans: "10.10.0.0/16", from: ["Any", "10.10.0.0/16", "172.16.50.0/24"]}, "Any", {ans: "TCP 80, 443", from: ["TCP 443", "TCP 80, 443", "TCP 80, 443, 3389", "Any"]}, "Allow"]
+          - ["6", "Any", "Any", "Any", "Deny"]
+        why: "Rule 1 opens only TCP 443 to the web server; TCP 80 is plain HTTP. Rule 2 sends SMTP, TCP 25, to the relay; 110 and 143 are POP3 and IMAP, for collecting mail, not delivering it. Rule 3 lets the web server reach the one database on TCP 1433, SQL Server's port (3306 is MySQL, 3389 RDP), and it must sit above rule 4, which denies everything else from the screened subnet inward, because the first match wins. Rule 5's source is the internal network: with Any it would open ports 80 and 443 from the internet to every host. Rule 6 drops the rest."
+
+      - id: np-h-15
+        type: match
+        domain: "4"
+        q: "Match each attack on the office switches to the switch feature that most directly stops it."
+        pairs:
+          - ["A laptop sends frames from thousands of made-up source MACs until the switch floods every frame to every port", "Port security, limiting the MAC addresses per port"]
+          - ["A device on a user port answers DHCP requests, naming itself as the default gateway", "DHCP snooping, trusting only the uplink"]
+          - ["A host sends unasked-for ARP replies that tie the gateway's IP address to its own MAC", "Dynamic ARP inspection"]
+          - ["A PC negotiates a trunk with its switch port to reach every VLAN", "Access mode set by hand, with trunk negotiation (DTP) off"]
+          - ["Frames carrying two 802.1Q tags, sent in a trunk's native VLAN, reach a server VLAN", "A native VLAN that no port uses, on every trunk"]
+          - ["A small switch plugged into a desk port sends BPDUs claiming to be the root bridge", "BPDU guard on access ports"]
+        decoys: ["URL filtering", "Honeypot"]
+        why: "MAC flooding fills the switch's address table so it floods like a hub; port security caps the addresses a port may learn. DHCP snooping drops server replies arriving on untrusted (user) ports, which stops a rogue DHCP server. Dynamic ARP inspection checks ARP replies against the snooping table, which stops ARP poisoning. Switch spoofing needs DTP: a port hard-set to access mode with negotiation off never forms a trunk. Double tagging only works from the native VLAN, so a native VLAN nobody is in defeats it. BPDU guard shuts an access port that receives any BPDU, before a rogue switch can take over as root. URL filtering and honeypots work at other layers."
+
+      - id: np-h-16
+        type: lines
+        domain: "4"
+        q: "A user on 10.10.4.37 says HTTPS sites suddenly show certificate warnings. The default gateway 10.10.4.1 has the MAC address 70-10-6f-c2-8e-01 (read from the router itself). Below is the PC's ARP cache. Which TWO lines show an on-path attack by ARP poisoning?"
+        lines:
+          - 'C:\Users\pat>arp -a'
+          - "Interface: 10.10.4.37 --- 0x7"
+          - "  Internet Address      Physical Address      Type"
+          - "  10.10.4.1             00-1a-2b-3c-4d-5e     dynamic"
+          - "  10.10.4.12            f8-b1-56-0a-77-21     dynamic"
+          - "  10.10.4.20            00-1a-2b-3c-4d-5e     dynamic"
+          - "  10.10.4.51            3c-52-82-6e-19-04     dynamic"
+          - "  10.10.4.255           ff-ff-ff-ff-ff-ff     static"
+          - "  224.0.0.22            01-00-5e-00-00-16     static"
+          - "  224.0.0.251           01-00-5e-00-00-fb     static"
+          - "  239.255.255.250       01-00-5e-7f-ff-fa     static"
+        answers: [3, 5]
+        pick: 2
+        why: "Line 4 maps the gateway, 10.10.4.1, to 00-1a-2b-3c-4d-5e, but the router's MAC is 70-10-6f-c2-8e-01: the PC has accepted forged ARP replies, so its traffic for the internet goes to that MAC. Line 6 shows the same MAC answering for 10.10.4.20: that host is the attacker in the middle, and the certificate warnings are its own certificates. The static entries are normal on every PC: the subnet broadcast and the multicast groups, which map to 01-00-5e-… MAC addresses by rule. Dynamic ARP inspection on the switch stops this."
+
+      - id: np-h-17
+        type: lines
+        domain: "5"
+        q: "Copies to the file server FILESRV-02 have crawled since someone set its switch port and its NIC by hand last week. Which FOUR lines are evidence of a duplex mismatch: the two settings that disagree and the two counters the mismatch drives up?"
+        lines:
+          - "SW1# show interfaces GigabitEthernet1/0/5"
+          - "GigabitEthernet1/0/5 is up, line protocol is up (connected)"
+          - "  Description: FILESRV-02"
+          - "  MTU 1500 bytes, BW 100000 Kbit/sec, DLY 100 usec,"
+          - "  Full-duplex, 100Mb/s, media type is 10/100/1000BaseTX"
+          - "  5 minute input rate 18234000 bits/sec, 2011 packets/sec"
+          - "     8812 runts, 0 giants, 0 throttles"
+          - "     19455 input errors, 10643 CRC, 0 frame, 0 overrun, 0 ignored"
+          - "     0 output errors, 0 collisions, 1 interface resets"
+          - "admin@filesrv-02:~$ ethtool eth0 | grep -E 'Speed|Duplex'"
+          - "        Speed: 100Mb/s"
+          - "        Duplex: Half"
+        answers: [4, 6, 7, 11]
+        pick: 4
+        why: "Line 5: the switch port is fixed at full duplex. Line 12: the server's NIC is at half. The speeds agree (100 Mb/s on both), so the link comes up and then fails slowly. The half-duplex side stops sending whenever it hears the other side, taking it for a collision, and abandons frames part-way; the full-duplex switch receives them cut short (runts, line 7) with bad checksums (CRC errors, line 8). A full-duplex port never counts collisions, so line 9's zero proves nothing. Set both ends to auto-negotiate, or both to the same fixed values."
+
+      - id: np-h-18
+        type: lines
+        domain: "5"
+        q: "Third-floor staff (VLAN 30, 10.30.8.0/24) came in to find their laptops on 169.254 addresses; other floors are fine. Below is the DHCP server's log. Which THREE lines show why?"
+        lines:
+          - "Nov 30 08:01:12 dhcp01 dhcpd[912]: DHCPREQUEST for 10.30.8.44 from 4c:cc:6a:12:9e:01 via 10.30.8.1"
+          - "Nov 30 08:01:12 dhcp01 dhcpd[912]: DHCPACK on 10.30.8.44 to 4c:cc:6a:12:9e:01 (LAPTOP-14) via 10.30.8.1"
+          - "Nov 30 08:02:40 dhcp01 dhcpd[912]: DHCPDISCOVER from a8:5e:45:31:c0:7d via 10.30.8.1: network 10.30.8.0/24: no free leases"
+          - "Nov 30 08:02:41 dhcp01 dhcpd[912]: DHCPDISCOVER from 3a:17:b2:90:44:12 via 10.30.8.1: network 10.30.8.0/24: no free leases"
+          - "Nov 30 08:03:05 dhcp01 dhcpd[912]: DHCPINFORM from 10.30.4.20 via eth0"
+          - "Nov 30 08:03:19 dhcp01 dhcpd[912]: DHCPOFFER on 10.30.4.77 to 00:1b:63:84:45:e6 via 10.30.4.1"
+          - "Nov 30 08:03:58 dhcp01 dhcpd[912]: DHCPDISCOVER from f0:2f:74:0b:5a:3e via 10.30.8.1: network 10.30.8.0/24: no free leases"
+          - "Nov 30 08:04:02 dhcp01 dhcpd[912]: DHCPRELEASE of 10.30.4.61 from 00:1b:63:84:45:0f via eth0 (found)"
+        answers: [2, 3, 6]
+        pick: 3
+        why: "Lines 3, 4 and 7: new clients on 10.30.8.0/24 ask for an address and the server has none left. The scope is exhausted, so the laptops fall back to APIPA (169.254.x.x). Lines 1 and 2 are a laptop renewing the lease it already holds, which still works when the scope is full; the rest is another subnet behaving normally. Fixes: a shorter lease, a larger scope (a /23), or clearing stale leases. Phones that use private, randomised MAC addresses (like 3a:17:b2:…, a locally administered one) can take a new lease each visit and drain a pool quickly."
+
+      - id: np-h-19
+        type: match
+        domain: "5"
+        q: "A ticket: the second-floor printers stopped printing after last night's switch work. Match each thing the technician did to its step of CompTIA's troubleshooting method."
+        pairs:
+          - ["Checked the printer port's VLAN: it had been moved to VLAN 40, confirming the suspicion", "Test the theory to determine the cause"]
+          - ["Asked the users when it began and tried a print from a PC on the floor", "Identify the problem"]
+          - ["Moved the port back to VLAN 30", "Implement the solution or escalate"]
+          - ["Suspected last night's switch change first, as the only change on the floor", "Establish a theory of probable cause"]
+          - ["Wrote the cause, the fix and the new check into the ticket", "Document findings, actions and outcomes"]
+          - ["Planned the fix for the lunch break, warning that the printers drop off for a few seconds", "Establish a plan of action and its effects"]
+          - ["Printed test pages from three PCs and added the port to the nightly configuration check", "Verify functionality and prevent a repeat"]
+        why: "CompTIA's order: identify the problem (gather information, question users, reproduce it), establish a theory (question the obvious: the one change), test the theory (confirmed here; if not, a new theory or escalate), plan the fix with its side effects, implement it or escalate, verify the whole system works and prevent a repeat, and document everything. Testing comes before planning: nobody plans a fix for a cause that is not yet confirmed."
+
+      - id: np-h-20
+        type: cli
+        domain: "5"
+        shell: windows
+        q: "A Windows PC cannot reach the app server 198.51.100.40 but reaches other sites. At the command prompt, in this order: trace the route to 198.51.100.40 with tracert, list every connection and listening port with numeric addresses and the process ID that owns each, then show the ARP cache."
+        prompt: 'C:\Users\tech>'
+        steps:
+          - ["tracert 198.51.100.40", "tracert -d 198.51.100.40", "tracert /d 198.51.100.40"]
+          - ["netstat -ano", "netstat -aon", "netstat -nao", "netstat -noa", "netstat -oan", "netstat -ona", "netstat -a -n -o", "netstat -a -o -n", "netstat -n -a -o", "netstat -n -o -a", "netstat -o -a -n", "netstat -o -n -a"]
+          - ["arp -a", "arp -g"]
+        why: "tracert lists each router on the path with three round-trip times; where the replies stop (asterisks, 'Request timed out') is where to look next, and -d skips the name lookups. netstat -a shows all connections and listening ports, -n leaves addresses and ports as numbers instead of names, and -o adds the process ID, to find the program in Task Manager. arp -a (-g is the same) shows the IPv4-to-MAC cache: the gateway's entry should carry the router's own MAC."
