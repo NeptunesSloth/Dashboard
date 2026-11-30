@@ -176,9 +176,9 @@ units:
       - id: ap1-1x-q15
         type: mcq
         q: "A user travelling abroad wants to avoid data roaming charges but must still receive phone calls and use the hotel Wi-Fi. What should she do?"
-        choices: ["Turn on airplane mode for the whole trip", "Turn off data roaming and keep Wi-Fi on", "Remove the SIM card until she flies home", "Turn off location services and Bluetooth"]
+        choices: ["Turn on airplane mode for the whole trip", "Turn off cellular data and keep Wi-Fi on", "Remove the SIM card until she flies home", "Turn off location services and Bluetooth"]
         answer: 1
-        why: "Disabling cellular data stops roaming data charges while the phone stays registered for calls. Airplane mode or removing the SIM would stop the calls as well."
+        why: "Disabling cellular data (or just data roaming) stops roaming data charges while the phone stays registered for calls. Airplane mode or removing the SIM would stop the calls as well."
       - id: ap1-1x-q16
         type: mcq
         q: "A user modifies his enrolled phone to remove the manufacturer's operating-system restrictions. Within minutes the phone can no longer open company mail, with no action by any administrator. Which MDM function did this?"
@@ -638,9 +638,9 @@ units:
       - id: ap1-2y-q04
         type: mcq
         q: "An office installs Wi-Fi 6E access points that broadcast one network name on 5GHz and another on 6GHz. Two-year-old laptops with Wi-Fi 6 (802.11ax) adapters see the 5GHz name but never the 6GHz one. Why?"
-        choices: ["The 6GHz network is on an overlapping channel", "The laptops need a DHCP reservation on 6GHz", "Plain Wi-Fi 6 adapters cannot use the 6GHz band", "The 6GHz network name is hidden from older clients"]
+        choices: ["The 6GHz network is on an overlapping channel", "The laptops need a DHCP reservation on 6GHz", "Plain Wi-Fi 6 adapters cannot use the 6GHz band", "The 6GHz network name is too long for older adapters"]
         answer: 2
-        why: "Plain Wi-Fi 6 works in 2.4GHz and 5GHz only; the 6GHz band arrived with Wi-Fi 6E. A client cannot see a network in a band its radio lacks."
+        why: "Plain Wi-Fi 6 works in 2.4GHz and 5GHz only; the 6GHz band arrived with Wi-Fi 6E. A client cannot see a network in a band its radio lacks, and every Wi-Fi generation accepts the same network names, up to 32 bytes."
       - id: ap1-2y-q05
         type: mcq
         q: "In a crowded apartment block, an access point's 2.4GHz radio is set to a 40MHz channel width. A Wi-Fi analyzer shows that it overlaps neighbours on both sides, and throughput is poor. What is the BEST change on that band?"

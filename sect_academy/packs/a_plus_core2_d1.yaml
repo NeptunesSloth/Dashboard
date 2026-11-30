@@ -710,7 +710,7 @@ units:
           - "Keep macOS updated, Gatekeeper on and anti-malware running"
           - "Install apps only from websites, never the App Store"
         answer: 2
-        why: "macOS is targeted by malware, so desktop best practice applies: install updates and Rapid Security Responses, keep Gatekeeper and the built-in XProtect scanning on, add anti-malware where policy requires it, and back up with Time Machine. Antivirus on other PCs does not protect the Macs themselves."
+        why: "macOS is targeted by malware, so desktop best practice applies: install updates and the security fixes Apple sends between them (Rapid Security Responses, and from macOS 26.1 Background Security Improvements), keep Gatekeeper and the built-in XProtect scanning on, add anti-malware where policy requires it, and back up with Time Machine. Antivirus on other PCs does not protect the Macs themselves."
       - id: ap2-1y-q18
         type: mcq
         q: "A Mac user on macOS Sequoia needs to add the office's network printer and its scanner. Where is this done?"
@@ -763,7 +763,7 @@ units:
         why: "iMessage and FaceTime follow the Apple account (Apple ID): signed in with the same account, with Messages in iCloud on, the Mac shows her conversations and can take her calls. Bluetooth pairing alone does not sync messages, and an iPhone backup cannot be restored onto a Mac."
       - id: ap2-1y-q23
         type: mcq
-        q: "A MacBook user wants to open Mission Control without the keyboard, but swiping up with three fingers does nothing. Where is this turned on?"
+        q: "A MacBook user wants to open Mission Control without the keyboard, but swiping up with three fingers does nothing. Where is that gesture turned on?"
         choices:
           - "Trackpad settings: More Gestures"
           - "Desktop & Dock settings: Hot Corners"
@@ -795,12 +795,12 @@ units:
         type: mcq
         q: "A Linux desktop cannot reach any website. The technician first wants to see the IP address on its network interface and then its default gateway. Which commands show these?"
         choices:
-          - "dig, then curl"
-          - "df, then du"
-          - "ps, then top"
+          - "dig, then nslookup"
+          - "df -h, then du -sh"
+          - "ps aux, then top"
           - "ip addr, then ip route"
         answer: 3
-        why: "ip addr (ip a) lists each interface's addresses, and ip route shows the routing table, including the default gateway. dig and curl test DNS and web services once the addressing is known to be right."
+        why: "ip addr (ip a) lists each interface's addresses, and ip route shows the routing table, including the default gateway. dig and nslookup query DNS, which is worth testing once the addressing is known to be right; df and du report disk space, and ps and top list processes."
       - id: ap2-1y-q27
         type: mcq
         q: "A Linux workstation fails to start after a kernel update. The technician wants to start it once with the previous kernel, which is still installed. Where is that chosen?"

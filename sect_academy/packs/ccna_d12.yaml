@@ -561,8 +561,8 @@ units:
         q: "R1 logs '%IP-4-DUPADDR: Duplicate address 10.1.10.1 on GigabitEthernet0/0, sourced by 0050.56aa.0107'. 10.1.10.1 is R1's own address and the hosts' gateway, and users in 10.1.10.0/24 lose it from time to time. What should be done?"
         choices:
           - "Readdress R1's Gi0/0, because the log shows R1 is misconfigured"
-          - "Clear R1's ARP cache to remove the duplicate entry"
-          - "Trace MAC 0050.56aa.0107 to its port and correct that host's address"
+          - "Clear the hosts' ARP caches so 0050.56aa.0107 is forgotten"
+          - "Trace 0050.56aa.0107 to its port and fix that host's address"
           - "Shorten the DHCP lease so the duplicate address expires sooner"
         answer: 2
         why: "The message says another device, MAC 0050.56aa.0107, is using R1's own address, and hosts that resolve the gateway to it lose their path. 'show mac address-table address 0050.56aa.0107' on the switches leads to its port, where the typed address is fixed. Clearing ARP hides the problem only until the host speaks again, and the gateway's address is the one that should stay."

@@ -1691,10 +1691,10 @@ units:
         choices:
           - "logging trap notifications"
           - "logging source-interface Loopback0"
-          - "service timestamps log datetime msec"
+          - "logging facility local7"
           - "logging facility local5"
         answer: 3
-        why: "IOS sends syslog with facility local7 unless 'logging facility' names another, and the server sorts on that field. 'logging trap' sets which severities are sent, the source interface sets the sending address, and timestamps change the text of each message, not its facility."
+        why: "IOS sends syslog with facility local7 unless 'logging facility' names another, and the server sorts on that field, so 'logging facility local7' only restates the default. 'logging trap' sets which severities are sent, and the source interface sets the sending address, not the facility."
       - id: cn-4b-q08
         type: mcq
         q: "A switch has 'snmp-server group NMS v3 priv' and 'snmp-server user mon1 NMS v3 auth sha AuthPass1 priv aes 128 PrivPass1'. What does user mon1 get?"
