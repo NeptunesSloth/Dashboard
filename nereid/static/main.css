@@ -200,6 +200,19 @@ input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--accent); f
 #toasts { position: fixed; z-index: 60; left: 0; right: 0; top: 14px; display: grid; justify-items: center; gap: 8px; pointer-events: none; padding: 0 12px; }
 @media (min-width: 900px) { #toasts { justify-items: end; padding-right: 22px; } .toast { max-width: 360px; } }
 .toast { max-width: 520px; background: var(--ink); color: var(--bg); padding: 11px 18px; border-radius: 16px; font-size: .95rem; font-weight: 600; box-shadow: 0 10px 22px -8px var(--shade); }
+/* the notice above every page: a save that is failing (it stays until one works), or what went wrong with the save
+   file at the start (until it has been read). It says so in words; the tint is only the second cue. Then Home's
+   note on a date that reads wrong, the restore link of the first screen, and a folder's path in Settings. */
+.notice { width: min(100% - 32px, 920px); margin: 14px auto 0; padding: 14px 20px; border-radius: var(--r); background: var(--surface); color: var(--ink);
+  display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; box-shadow: inset 0 2px 0 var(--hi), 0 4px 0 var(--edge), 0 12px 16px -10px var(--shade); }
+.notice[hidden] { display: none; }
+.notice p { margin: 0; flex: 1 1 300px; overflow-wrap: anywhere; }
+.notice.bad { background: var(--bad-soft); color: var(--bad-ink); }
+.notice .btn { background: var(--raise); color: var(--ink); }
+.summary .notice { width: auto; margin: 0 0 18px; text-align: left; }
+.clock-note { margin-bottom: 26px; } .clock-note p { max-width: 72ch; } .clock-note .row { margin-top: 14px; }
+.setup-restore { margin: 22px 0 0; } .setup-restore .linkish { cursor: pointer; }
+.setting .folder { font-family: var(--mono); font-size: .86em; color: var(--ink); overflow-wrap: anywhere; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 @keyframes sheet-up { from { opacity: 0; transform: translateY(36%); } }
 @keyframes pop { 40% { transform: scale(1.035); } }

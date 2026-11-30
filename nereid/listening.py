@@ -559,16 +559,23 @@ def _memo_read(entry, mark: str) -> dict | None:
         return None
 
 
-def memo_save() -> None:
-    """Write what was worked out since the last write (best effort: a failure only costs a slower start)."""
+GATE_WRITE_EVERY = 2.0     # seconds between two writes of a language's shares when ``share`` asks for them
+
+
+def memo_save(now: bool = True) -> None:
+    """Write what was worked out since the last write (best effort: a failure only costs a slower start).
+    ``now=False`` (``share``, which Home calls for every conversation in a row): a language's shares are
+    written at most every ``GATE_WRITE_EVERY`` seconds; the ones left over go out with the next call after
+    that, so a page costs a file or two, not one for every conversation."""
     d = _memo_dir()
     for lang, m in _memo.items():
         todo = []
         if m["dirty"]:
             todo.append((f"listen_{lang}.json", {"mark": m["mark"], "items": m["items"]}))
-        if m["gate_dirty"]:
+            m["dirty"] = False
+        if m["gate_dirty"] and (now or time.monotonic() - m.get("gate_at", -GATE_WRITE_EVERY) >= GATE_WRITE_EVERY):
             todo.append((f"listen_{lang}_gate.json", {"mark": m["mark"], **m["gate"]}))
-        m["dirty"] = m["gate_dirty"] = False
+            m["gate_dirty"], m["gate_at"] = False, time.monotonic()
         if d is None:
             continue
         for name, doc in todo:
@@ -581,7 +588,7 @@ def memo_save() -> None:
                 pass
 
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=65536)          # (bounded: a saved word gets a new entry each time My words is rebuilt)
 def _delta(item_id: str, lang: str, _token: int) -> dict:
     d = _blank_taught()
     it = packs.item_index().get(item_id)
@@ -601,12 +608,32 @@ def _delta(item_id: str, lang: str, _token: int) -> dict:
 _known_cache: dict[str, tuple[frozenset, dict]] = {}
 
 
+_met_cache: tuple | None = None       # (the cards, how many, the last one added, the item index, {language: items met})
+
+
 def _met(st: dict, lang: str) -> frozenset:
-    """The items of a language this learner has met (a card with a review), in any of its courses."""
-    index = packs.item_index()
-    all_packs = packs.load_all()
-    return frozenset(iid for iid, c in st["cards"].items() if c.get("reps") and iid in index
-                     and stem(all_packs.get(index[iid]["pack"]) or {}) == lang)
+    """The items of a language this learner has met (a card with a review), in any of its courses.
+
+    Worked out for every language in one walk of the cards, and kept until a card is added or the courses are
+    rebuilt: Home asks this once for every conversation, and a learner a year in has many thousands of cards
+    (walking them each time made Home take seconds). A card is only ever added and never loses its reviews,
+    so the same cards with the same count and the same newest card hold the same items."""
+    global _met_cache
+    cards, index = st["cards"], packs.item_index()
+    newest = next(reversed(cards), None)
+    hit = _met_cache
+    if hit is None or hit[0] is not cards or hit[1] != len(cards) or hit[2] != newest or hit[3] is not index:
+        all_packs = packs.load_all()
+        stems: dict[str, str] = {}
+        by: dict[str, set] = {}
+        for iid, c in cards.items():
+            if c.get("reps") and iid in index:
+                pid = index[iid]["pack"]
+                if pid not in stems:
+                    stems[pid] = stem(all_packs.get(pid) or {})
+                by.setdefault(stems[pid], set()).add(iid)
+        hit = _met_cache = (cards, len(cards), newest, index, {k: frozenset(v) for k, v in by.items()})
+    return hit[4].get(lang, frozenset())
 
 
 def known_by(st: dict, lang: str) -> dict:
@@ -655,12 +682,14 @@ def share(st: dict, it: dict) -> float:
     own = _item_mark(it)
     kept = m["gate"]["by"].get(it["id"])
     if isinstance(kept, list) and len(kept) == 2 and kept[0] == own and isinstance(kept[1], (int, float)) and 0 <= kept[1] <= 1:
+        if m["gate_dirty"]:
+            memo_save(now=False)
         return float(kept[1])
     n, unknown = cover(it, lang, known_by(st, lang))
     out = 1 - len(unknown) / max(1, n)
     m["gate"]["by"][it["id"]] = [own, out]
     m["gate_dirty"] = True
-    memo_save()
+    memo_save(now=False)
     return out
 
 

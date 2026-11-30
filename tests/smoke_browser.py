@@ -266,6 +266,9 @@ def main() -> int:
         assert pg.title() and "{{" not in pg.title(), f"the page has no proper title: {pg.title()!r}"
         if pg.query_selector("#f-go"):
             assert not pg.is_visible("#nav"), "the nav shows before anything is chosen"
+            # after a reinstall the first screen is where a backup is brought back: the link is there, with its file input
+            assert pg.is_visible("#f-restore-l") and "Restore a backup" in pg.inner_text(".setup-restore"), "the first screen cannot restore a backup"
+            assert pg.query_selector("#f-restore[type=file]") and not pg.is_visible("#notice"), "a notice is up though nothing is wrong"
             pg.click("#f-go")                     # nothing chosen yet: it says so and stays
             assert "at least one" in pg.inner_text("#f-err")
             pg.click(".lang-tile >> nth=0")       # takes up the first language (its whole track: one course)
@@ -325,6 +328,9 @@ def main() -> int:
             if path == "/progress":           # Settings names the voice each language is spoken with: the local one
                 voices = pg.inner_text("#voices-row")
                 assert "Local " in voices and "Remote" not in voices, f"Settings does not name the local voice: {voices}"
+                # the backup button says what its file leaves out, and whether one was ever downloaded here
+                backup = pg.inner_text("#set-exp >> xpath=..")
+                assert "Books you have imported are not in that file" in backup and "not downloaded a backup" in backup, backup
             if path == "/library":            # what is not being studied is a ledger: a line each, Start, details in place
                 assert pg.query_selector(".rows.tight [data-enroll]"), "a course that is not being studied cannot be started"
                 more = pg.locator(".rows.tight .rw-more").first

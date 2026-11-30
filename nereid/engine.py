@@ -22,7 +22,7 @@ import time
 import unicodedata
 import uuid
 
-from . import fsrs, hand, hands, listening, packs, state, streak
+from . import clock, fsrs, hand, hands, listening, packs, state, streak
 
 # The app's name, in one place: the page title, the nav and every screen read it from the overview ("app").
 # The package and its env vars keep their old names until they are renamed in one pass.
@@ -1802,6 +1802,10 @@ def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: boo
                 out[k] = res[k]
         if mode.startswith("line:") and it["type"] == "dialogue":
             out["line"] = line_view(it["lines"][int(mode.split(":", 1)[1])])     # the one line asked, to show as the pair
+        if not retry and not practice and clock.wrong(st, now):
+            # The date reads wrong (clock.py): the answer is checked like a practice one, and nothing is
+            # scheduled against that date. Home says what to check.
+            practice, out["held"] = True, True
         if not retry:
             if res["correct"]:
                 _unmiss(st, item_id)
@@ -1841,6 +1845,7 @@ def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: boo
         else:
             d["reviews"] += 1
         out["next_days"] = max(0, round((new_card["due"] - now) / fsrs.DAY))
+        clock.touch(st, now)
         state.save()
         return out
 
@@ -1875,13 +1880,19 @@ def finish_session(answers: int = 0, correct: int = 0, secs: int = 0, practice: 
         due_left = len(_due_cards(st, enrolled, now))
         new_left = sum(course_stats(st, packs.get(c), now)["new_left"] for c in enrolled)
         all_done = answers >= 1 and due_left == 0 and new_left == 0
-        counted = (not practice) and (answers >= MIN_SESSION_ANSWERS or complete or all_done)
+        held = not practice and bool(clock.wrong(st, now))       # the date reads wrong: the day is not counted against it
+        counted = (not practice) and not held and (answers >= MIN_SESSION_ANSWERS or complete or all_done)
         if counted:
             d["sessions"] += 1
         events = streak.mark_study_day(st, now) if counted else []
+        if held:
+            events = [{"kind": "info", "text": "The date on this device looks wrong, so nothing in this session was "
+                                               "rescheduled and the day was not counted. Home says what to check."}]
         state.save()
+        # ``problem``: the save that is failing now, if one is: the summary says so (nothing is lost while the app stays open)
         return {"ok": True, "counted": counted, "due_left": due_left, "new_left": new_left,
-                "events": events, "streak": streak.get(st)["n"]}
+                "events": events, "streak": streak.get(st)["n"], "held": held,
+                "problem": state.take_error() if state.unsaved() else ""}
 
 
 def learn_more(course: str, n: int = 5, now: float | None = None) -> dict:
@@ -2103,6 +2114,7 @@ def submit_test(test_id: str, answers: list, now: float | None = None) -> dict:
             return {"ok": False, "error": "unknown or already submitted test"}
         pack = packs.get(test["course"])
         overtime = now - test["started"] > test["minutes"] * 60 + 30
+        held = bool(clock.wrong(st, now))          # the date reads wrong (clock.py): marked, but no card is moved by it
         by_dom: dict[str, list[int]] = {}
         review = []
         right = 0
@@ -2133,8 +2145,9 @@ def submit_test(test_id: str, answers: list, now: float | None = None) -> dict:
             # queue. Unanswered questions and items you have not met yet change nothing:
             # a test must never mark material as learned or punish a timeout.
             card = st["cards"].get(iid)
-            if not ok and given and card and card.get("reps"):
+            if not ok and given and card and card.get("reps") and not held:
                 st["cards"][iid] = _review(st, card, fsrs.AGAIN, now)
+                clock.touch(st, now)
             if not ok and given:
                 _miss(st, iid, given, now)              # the missed-questions bank
         total = len(test["items"]) or 1
@@ -2148,7 +2161,9 @@ def submit_test(test_id: str, answers: list, now: float | None = None) -> dict:
                    "domains": [{"id": d["id"], "title": d["title"], "right": d["right"], "total": d["total"]} for d in domains]}
         st["tests"] = (st["tests"] + [summary])[-200:]
         events = [{"kind": "good" if passed else "info",
-                   "text": f"Test passed with {pct}%." if passed else f"Test attempt: {pct}%. What you missed is back in your review queue."}]
+                   "text": f"Test passed with {pct}%." if passed else f"Test attempt: {pct}%. "
+                           + ("The date on this device looks wrong, so no review was moved. Home says what to check." if held
+                              else "What you missed is back in your review queue.")}]
         state.save()
         return {"ok": True, **summary, "domains": sorted(domains, key=lambda d: d["id"]),
                 "review": review, "pass_pct": test["pass_pct"], "events": events}
@@ -2254,6 +2269,8 @@ def placement_start(course: str, now: float | None = None) -> dict:
         return {"ok": False, "error": "The listening conversations have no placement test."}
     with state.LOCK:
         st = state.get()
+        if clock.wrong(st, now):               # a placement test dates the cards it makes: not against a date that reads wrong
+            return {"ok": False, "error": "This device's date looks wrong. Home says what to check; then take the placement test."}
         if t:
             walk = [c for c in t["stages"] if (packs.get(c) or {}).get("units")]
             cur = track_state(st, t, now)["current"]
@@ -2299,6 +2316,8 @@ def _mark_known(st: dict, pack: dict, unit: dict, proven: set[str], now: float) 
         card["placed"] = True
         st["cards"][it["id"]] = card
         n += 1
+    if n:
+        clock.touch(st, now)
     return n
 
 
@@ -2417,16 +2436,23 @@ def overview(now: float | None = None, voices: list[str] | None = None) -> dict:
     heard = None if voices is None else {str(v)[:8].lower() for v in voices}
     with state.LOCK:
         st = state.get()
-        migrate_tracks(st)
+        # Opening a page writes the save file only when it changed something: the courses of an old save
+        # widened to their tracks, the first look of a day (its record), a rest day credited.
+        changed = migrate_tracks(st) or day_of(st, now) not in st["days"]
         all_courses = [course_stats(st, p, now, heard) for p in packs.load_all().values()]
         mine = [c for c in all_courses if c["enrolled"]]
         events = []
         d = _day(st, now)
-        if mine and d["answers"] == 0 and not any(c["due"] or c["new_left"] for c in mine):
+        off = clock.view(st, now)                          # the date reads wrong (clock.py): Home says so
+        if mine and d["answers"] == 0 and not off and not any(c["due"] or c["new_left"] for c in mine):
             events += streak.credit_rest_day(st, now)      # nothing scheduled: the day counts
+        index, enrolled = packs.item_index(), set(_enrolled(st))
         out = {
             "events": events,
             "problem": state.take_error(),
+            "unsaved": state.unsaved(),                    # the last save failed: the page says so until one works
+            "clock": off,
+            "backup": state.backups(),                     # where the save, its dated copies and the books are
             "courses": all_courses,
             "tracks": track_views(st, {c["id"]: c for c in all_courses}),
             "today": {"due": sum(c["due"] for c in mine), "new_left": sum(c["new_left"] for c in mine),
@@ -2435,15 +2461,25 @@ def overview(now: float | None = None, voices: list[str] | None = None) -> dict:
                       "new": d["new"], "reviews": d["reviews"], "day": day_of(st, now)},
             "settings": dict(st["settings"]),
             "placements": {k: dict(v) for k, v in st.get("placements", {}).items()},
-            "mistakes": sum(1 for iid in st.get("mistakes", {}) if iid in packs.item_index() and packs.item_index()[iid]["pack"] in _enrolled(st)),
+            "mistakes": sum(1 for iid in st.get("mistakes", {}) if iid in index and index[iid]["pack"] in enrolled),
             "drills": {k: dict(v) for k, v in st.get("drills", {}).items()},
             "can_listen": any(c["kind"] == "language" and c["enrolled"] and c["seen"] > 0 for c in all_courses),
             "streak": streak.view(st, now),
             "app": APP_NAME,
             "onboarded": bool(mine),
         }
-        state.save()
+        if changed or events:
+            state.save()
         return out
+
+
+def clock_confirm(now: float | None = None) -> dict:
+    """The learner says today's date is right (the button on Home's notice): the app goes by it from here."""
+    now = now or time.time()
+    with state.LOCK:
+        res = clock.confirm(state.get(), now)
+        state.save()
+        return res
 
 
 def stats(days: int = 60, now: float | None = None) -> dict:

@@ -29,6 +29,7 @@ app = FastAPI(title=engine.APP_NAME, docs_url=None, redoc_url=None, openapi_url=
 
 TOKEN_HEADER = "x-nereid-token"
 OLD_TOKEN_HEADER = "x-academy-token"        # its name before the rename: a page loaded before it still sends this
+UNSAVED_HEADER = "x-nereid-unsaved"         # on an API answer while the last save has failed
 
 
 def guard(request: Request) -> None:
@@ -73,6 +74,10 @@ async def no_surprises(request: Request, call_next):
     resp.headers["Referrer-Policy"] = "no-referrer"
     if request.url.path.startswith("/api/"):
         resp.headers["Cache-Control"] = "no-store"
+        if state.unsaved():
+            # The last save failed. Every answer says so, so the page can put its notice up at once and take
+            # it down as soon as a save has worked (GET /api/problem has the words).
+            resp.headers[UNSAVED_HEADER] = "1"
     return resp
 
 
@@ -336,6 +341,28 @@ def holiday(body: HolidayIn):
         res = streak.set_holiday(st, body.on, time.time())
         state.save()
     return res
+
+
+@app.post("/api/clock", dependencies=API)
+def clock_ok():
+    """ "The date is right": the learner's answer to Home's notice that this device's date reads wrong
+    (clock.py). From here the app goes by the date as it is."""
+    return engine.clock_confirm()
+
+
+@app.get("/api/problem", dependencies=API)
+def problem():
+    """What is wrong with the save file right now, in words: a save that is failing (``unsaved``), or what
+    happened at the start (a damaged or missing file, a backup restored)."""
+    return {"problem": state.take_error(), "unsaved": state.unsaved()}
+
+
+@app.post("/api/problem/seen", dependencies=API)
+def problem_seen():
+    """The learner has read what went wrong at the start. (A save that is failing cannot be waved away:
+    its notice stays until a save works.)"""
+    state.dismiss_error()
+    return {"ok": True, "problem": state.take_error(), "unsaved": state.unsaved()}
 
 
 @app.post("/api/enroll", dependencies=API)
@@ -618,7 +645,10 @@ def export():
 
 
 @app.post("/api/import", dependencies=API)
-async def import_(request: Request):
+async def import_(request: Request, empty: int = Query(default=0)):
+    """Restore from a backup file. The save as it stands is kept first (``state._before_restore``). A backup
+    with no progress in it is refused when there is progress here (409, ``detail.empty``); the page then asks
+    again in plain words and sends ``empty=1``."""
     if int(request.headers.get("content-length") or 0) > state.MAX_IMPORT_BYTES:
         raise HTTPException(413, "backup file is too large")
     raw = await request.body()
@@ -630,10 +660,15 @@ async def import_(request: Request):
         body = json.loads(raw)
     except Exception:
         raise HTTPException(400, "not a backup of this app") from None
+    if isinstance(body, dict) and isinstance(body.get("cards"), dict) and not empty:
+        have = len(state.get()["cards"])
+        if have and not state._clean_cards(body["cards"]):
+            raise HTTPException(409, {"empty": True, "have": have,
+                                      "message": f"That backup holds no progress at all, and you have {have} items learned here."})
     # The blob is coerced to safe shapes and test-driven before it replaces anything.
     if not state.import_(body, probe=engine.overview):
         raise HTTPException(400, "not a backup of this app")
-    return {"ok": True}
+    return {"ok": True, "kept": state.backups()["dir"]}       # (where the save as it was before now lies)
 
 
 # ---------------------------------------------------------------------------

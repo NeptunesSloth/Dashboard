@@ -23,6 +23,7 @@ async function api(path, body, method) {
     const opts = { headers: headers() };
     if (body !== undefined) { opts.method = method || 'POST'; opts.headers = { 'Content-Type': 'application/json', ...headers() }; opts.body = JSON.stringify(body); }
     const r = await fetch(path, opts);
+    noteUnsaved(r.headers.get('x-nereid-unsaved') === '1');
     if (r.status === 401) {
       // This copy of the app was started with an access token (the NEREID_TOKEN env var).
       const t = prompt('This app needs its access token:');
@@ -43,7 +44,26 @@ function toast(text, ms = 4200) {
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = text;
   $('#toasts').appendChild(t); setTimeout(() => t.remove(), ms);
 }
-let lastProblem = '';
+/* ---------------- the notice above every page ----------------
+   Two things stay in view there until they are over. A save that is failing: every API answer carries a header
+   while it does, so the notice goes up at once, in a session too, and comes down as soon as a save has worked.
+   And what went wrong with the save file at the start (damaged or missing, a backup restored), until it is read. */
+let unsaved = false; let noticeText = '';
+function drawNotice() {
+  const el = $('#notice'); if (!el) return;
+  el.hidden = !noticeText; el.className = `notice${unsaved ? ' bad' : ''}`;
+  el.innerHTML = noticeText ? `<p><b>${unsaved ? 'Your progress is not being saved.' : 'About your saved progress.'}</b> ${esc(noticeText)}</p>
+    ${unsaved ? '' : '<button type="button" class="btn" id="notice-ok">I have read this</button>'}` : '';
+  const ok = $('#notice-ok');
+  if (ok) ok.onclick = async () => { const r = await api('/api/problem/seen', {}); if (r.ok !== false) setNotice(r.problem, r.unsaved); };
+}
+function setNotice(text, failing) { noticeText = String(text || ''); unsaved = !!failing && !!noticeText; drawNotice(); }
+function noteUnsaved(flag) {
+  if (flag === unsaved) return;
+  // the words come from the server (not through api(): its answer would come back here)
+  if (flag) setNotice('Free some disk space, or check that the folder your progress is kept in can be written to. Keep the app open: nothing is lost while it is, and the next save that works keeps everything.', true);
+  fetch('/api/problem', { headers: headers() }).then((r) => r.json()).then((p) => setNotice(p.problem, p.unsaved)).catch(() => {});
+}
 // Every field the UI prints as a bare number, by object. Strings are always esc()'d at the point of use.
 const NUMERIC = {
   today: ['due', 'new_left', 'new_chars', 'answers', 'correct', 'sessions', 'new', 'reviews'],
@@ -179,7 +199,7 @@ async function refresh() {
   if (ov && ov.courses) {
     OV = scrub(ov);
     if (ov.events && ov.events.length) showEvents(ov.events);
-    if (ov.problem && ov.problem !== lastProblem) { lastProblem = ov.problem; toast(ov.problem, 12000); }
+    setNotice(ov.problem, ov.unsaved);
   }
   drawNav();
   return OV;
@@ -254,6 +274,7 @@ function renderSetup() {
     <div class="setup-foot"><p class="chosen" id="f-picked" aria-live="polite"></p>
       <p id="f-err" class="err" role="alert"></p>
       <button class="btn primary big" id="f-go">Begin</button></div>
+    <p class="setup-restore small dim">Studied with ${esc(appName())} before? <label class="linkish" tabindex="0" role="button" id="f-restore-l">Restore a backup<input type="file" id="f-restore" accept="application/json,.json" hidden></label></p>
   </div>`;
 
   const root = view.querySelector('.setup-page');
@@ -309,6 +330,8 @@ function renderSetup() {
     if (t.classList.contains('cert')) { const id = t.dataset.id; if (picked.has(id)) picked.delete(id); else picked.add(id); sync(); }
   });
   sync();
+  $('#f-restore').onchange = (e) => { restoreFrom(e.target.files[0]); e.target.value = ''; };
+  $('#f-restore-l').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#f-restore').click(); } };
   $('#f-go').onclick = async () => {
     const list = [...picked];
     if (!list.length) { $('#f-err').textContent = 'Choose at least one course to begin.'; return; }
@@ -328,6 +351,8 @@ const newNote = (n, chars) => (num(chars) > 0 ? `${num(chars) >= num(n) ? 'Chara
 const yomi = (kanji, kana) => (kanji ? `<span class="yomi" lang="ja">${esc(kana)}</span>` : '');
 // Where a conversation unit is best taken: "A1 unit 10: Shopping".
 const afterLabel = (a) => `${a.level ? `${esc(a.level)} ` : ''}unit ${num(a.n)}: ${esc(a.title)}`;
+// A day given as YYYY-MM-DD, written out ("3 March 2027"); anything else comes back as it was (callers esc() it).
+const longDay = (iso) => { const t = new Date(`${String(iso).slice(0, 10)}T12:00:00`); return Number.isNaN(t.getTime()) ? String(iso ?? '') : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); };
 const ago = (ts) => { const s = Date.now() / 1000 - ts; if (s < 90) return 'now'; if (s < 3600) return `${Math.round(s / 60)}m`; if (s < 86400) return `${Math.round(s / 3600)}h`; return `${Math.round(s / 86400)}d`; };
 
 const shortName = (c) => { const [a, b] = String(c.title).split(' — '); return c.kind === 'language' && b ? `${a} ${b.split(' ')[0]}` : a; };
@@ -433,6 +458,23 @@ function streakBand() {
       </dl></section>`;
 }
 
+// This device's date reads wrong against the answers on record (clock.py; OV.clock): Home says which way, by how
+// much and what to check. Until the learner has settled it (the date put right, or "The date is right"), answers
+// are checked but nothing is scheduled against that date.
+function clockNote() {
+  const c = OV.clock; if (!c || !c.state) return '';
+  const day = (iso) => esc(longDay(iso));
+  const n = num(c.days); const days = `${n} day${n === 1 ? '' : 's'}`; const late = num(c.cards);
+  const body = c.state === 'behind'
+    ? `<p>This device says today is <b>${day(c.today)}</b>, but your last answers are dated <b>${day(c.then)}</b>, ${days} later.</p>
+      <p>If today's date is wrong, put it right in this device's date and time settings and come back. If it is right, the date was wrong when those answers were given${late ? `: ${late} item${late === 1 ? '' : 's'} will not come back until then` : ''}. To undo that day, restore the automatic copy from before it (Progress, Backup).</p>`
+    : `<p>This device says today is <b>${day(c.today)}</b>: ${days} after your last answer, on <b>${day(c.then)}</b>.</p>
+      <p>If you have been away that long, say so and carry on. If not, put the date right in this device's date and time settings and come back.</p>`;
+  return `<section class="panel clock-note" role="status"><h2>Check the date</h2>${body}
+    <p>Until this is settled you can still study, but answers are only checked: nothing is rescheduled and the day is not counted.</p>
+    <div class="row"><button type="button" class="btn" data-act="clock-ok">The date is right</button></div></section>`;
+}
+
 /* The home page: what is due today, the streak and its week, your courses. */
 function renderHome() {
   const lines = studyLines();
@@ -458,7 +500,7 @@ function renderHome() {
       <td class="num"><b>${num(c.seen)}</b> <span class="dim">of ${num(c.total)}</span></td><td class="num lg-m">${num(c.mastered)}</td>
       ${todo(c) ? `<td class="num lg-d">${num(c.due) || ''}</td><td class="num lg-n">${num(c.new_left) || ''}${num(c.new_left) && newWord(c.new_left, c.new_chars) !== 'new' ? ' <small>characters</small>' : ''}</td>`
     : '<td colspan="2" class="lg-done dim">Done today</td>'}</tr>`;
-  view.innerHTML = `<div class="home"><div class="sky" aria-hidden="true"></div>
+  view.innerHTML = `${clockNote()}<div class="home"><div class="sky" aria-hidden="true"></div>
     ${todayPanel(date)}
     ${streakBand()}
     ${lines.length ? `<section class="courses"><h2 class="sr">Your courses</h2>
@@ -468,6 +510,7 @@ function renderHome() {
   </div>`;
   homeArt();
   view.querySelectorAll('[data-act="end-holiday"]').forEach((un) => { un.onclick = endHoliday; });
+  view.querySelectorAll('[data-act="clock-ok"]').forEach((b) => { b.onclick = async () => { await api('/api/clock', {}); go('/', false); }; });
   // Enter starts today's session, unless a link or a button has the focus (it then does its own thing)
   keyHandler = (e) => {
     if (e.key !== 'Enter' || (e.target.closest && e.target.closest('a, button, input, select, textarea, summary'))) return;
@@ -697,9 +740,10 @@ function runSession(s) {
     const acc = st.first ? Math.round(100 * st.correct / st.first) : 0;
     const events = [...st.events, ...((res && res.events) || [])];
     view.innerHTML = `<div class="session summary"><h1>${s.kind === 'read' ? 'Read, not heard' : s.practice ? 'Practice complete' : 'Session complete'}</h1>
+      ${res && res.problem ? `<p class="notice bad" role="alert"><b>This session is not saved yet.</b> ${esc(res.problem)}</p>` : ''}
       <p class="dim">${acc >= 90 ? 'Clean recall.' : acc >= 70 ? 'Solid work. The misses will come back until they stick.' : 'A hard session is where memory is built. The misses come back until they stick.'}</p>
       <div class="gains"><div><b class="num">${acc}%</b><span>right first time</span></div><div><b class="num">${num(st.first)}</b><span>answered</span></div>${res && res.streak ? `<div id="s-streak"><b class="num">${num(res.streak)}</b><span>day streak</span></div>` : ''}</div>
-      ${res && res.counted === false && !s.practice ? '<p class="dim small">Finish a whole session for it to count toward your streak.</p>' : ''}
+      ${res && res.counted === false && !s.practice && !res.held ? '<p class="dim small">Finish a whole session for it to count toward your streak.</p>' : ''}
       <div id="s-week"></div>
       ${events.length ? `<ul class="list panel">${events.map((e) => `<li>${esc(e.text)}</li>`).join('')}</ul>` : ''}
       <div class="foot"><div class="row">
@@ -1566,6 +1610,18 @@ async function startTest(course, full) {
   draw();
 }
 
+// What the Backup row says: what the downloaded file leaves out, when the app last made a copy by itself and where
+// those copies are (OV.backup, from state.backups()), and when a backup was last downloaded with this browser.
+const BACKUP_KEY = 'nereid.backup';
+function backupLines() {
+  const b = OV.backup || {};
+  let mine = ''; try { mine = localStorage.getItem(BACKUP_KEY) || ''; } catch (_) { /* no storage */ }
+  return `<span>Download all your progress as one file, or restore from one. Books you have imported are not in that file${b.books ? `: they are kept in <span class="folder">${esc(b.books)}</span>, a folder to copy as well` : ''}.</span>
+    ${b.dir ? `<span>${num(b.count) ? `The app also keeps copies by itself: the newest is from ${esc(longDay(b.last))} (${num(b.count)} kept: one a day for a week, then one a week, then one a month)` : 'The app also keeps copies by itself, one at the first save of each day, from the second day on'}, in <span class="folder">${esc(b.dir)}</span>. Any of them can be given to Restore.</span>` : ''}
+    ${b.error ? `<span><b>${esc(b.error)}</b></span>` : ''}
+    <span id="bk-mine">${mine ? `You last downloaded a backup with this browser on ${esc(longDay(mine))}.` : 'You have not downloaded a backup with this browser yet.'}</span>`;
+}
+
 /* ================= progress ================= */
 async function renderProgress() {
   view.innerHTML = '<p class="loading">Loading…</p>';
@@ -1608,8 +1664,8 @@ async function renderProgress() {
         <div class="tabs seg" role="group" aria-label="Look" id="set-look">${[['auto', 'Auto'], ['day', 'Day'], ['night', 'Night']].map(([k, v]) => `<button type="button" data-pick="${k}" aria-pressed="${(window.studyLook ? window.studyLook.pref() : 'auto') === k}">${v}</button>`).join('')}</div></div>
       <div class="setting"><div class="grow"><b>Holiday mode</b><span>Freezes your study streak until you return. Studying ends it.</span></div>
         <button class="btn" id="set-hol">${g.holiday ? 'End the holiday' : 'Start a holiday'}</button></div>
-      <div class="setting"><div class="grow"><b>Backup</b><span>Download all your progress as one file, or restore from one.</span></div>
-        <button class="btn" id="set-exp">Download backup</button><label class="btn">Restore<input type="file" id="set-imp" accept="application/json" hidden></label></div>
+      <div class="setting"><div class="grow"><b>Backup</b>${backupLines()}</div>
+        <button class="btn" id="set-exp">Download backup</button><label class="btn">Restore<input type="file" id="set-imp" accept="application/json,.json" hidden></label></div>
     </section>
     <p class="dim small foot-note">Everything runs on this device: no account, no internet, nothing sent anywhere.</p>`;
   const save = async (patch) => { const r = await api('/api/settings', patch, 'PUT'); if (r.ok === false) toast(r.error); else { Object.assign(OV.settings, r); toast('Saved.'); } };
@@ -1637,13 +1693,28 @@ async function renderProgress() {
     const data = await api('/api/export'); if (data.ok === false) { toast(data.error); return; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
     a.download = `${appName().toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'study'}-backup-${esc(OV.today.day)}.json`; a.click(); URL.revokeObjectURL(a.href);
+    try { localStorage.setItem(BACKUP_KEY, String(OV.today.day)); } catch (_) { /* no storage: the line stays as it is */ }
+    const said = $('#bk-mine'); if (said) said.textContent = `You last downloaded a backup with this browser on ${longDay(OV.today.day)}.`;
   };
-  $('#set-imp').onchange = async (e) => {
-    const f = e.target.files[0]; if (!f) return;
-    let data; try { data = JSON.parse(await f.text()); } catch (_) { toast('That file is not a backup of this app.'); return; }
-    if (!confirm('Replace all current progress with this backup?')) return;
-    const r = await api('/api/import', data); if (r.ok === false) toast(r.error); else { toast('Backup restored.'); go('/', false); }
-  };
+  $('#set-imp').onchange = (e) => { restoreFrom(e.target.files[0]); e.target.value = ''; };
+}
+
+// Restore from a backup file (Progress, and the first screen of a fresh install). The server keeps the save as it
+// stands before it replaces it, and refuses a backup with no progress in it while there is progress here: the
+// page then asks again, in plain words, before it sends it a second time.
+async function restoreFrom(f) {
+  if (!f) return;
+  let data; try { data = JSON.parse(await f.text()); } catch (_) { toast('That file is not a backup of this app.'); return; }
+  const has = !!OV && OV.courses.some((c) => num(c.seen) > 0);
+  if (has && !confirm('Replace all current progress with this backup? What you have now is kept first, beside the automatic copies.')) return;
+  let r = await api('/api/import', data);
+  if (r.ok === false && r.error && r.error.empty) {
+    if (!confirm(`That backup holds no progress at all. Replace the ${num(r.error.have)} items you have learned here with nothing?`)) return;
+    r = await api('/api/import?empty=1', data);
+  }
+  if (r.ok === false) { toast(typeof r.error === 'string' ? r.error : 'That file could not be restored.'); return; }
+  toast(has ? 'Backup restored. What you had before is kept beside the automatic copies.' : 'Backup restored.', 7000);
+  go('/', false);
 }
 
 // Offline shell: after the first visit the pages load even with the server stopped
