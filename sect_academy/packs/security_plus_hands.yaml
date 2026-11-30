@@ -1,21 +1,30 @@
 # CompTIA Security+ SY0-801 - hands-on questions (the exam's performance-based questions).
 # Original content written against the public exam objectives. No real exam items.
 # Types: table, lines, match (docs/ACADEMY_CONTENT.md, "Hands-on questions"). Each item names the domain it
-# counts toward in a mock exam: 4.1 firewalls and mitigations, 2.5 indicators in logs, 3.3 data protection.
-# All addresses are from the documentation ranges (RFC 5737) or private space.
+# counts toward in a mock exam, spread by the blueprint's weights (16 / 24 / 19 / 27 / 14):
+#   1  1.1 control categories and types; 1.3 certificates, keys          sp-h-07, 08, 09
+#   2  2.5 indicators in logs, mail headers and IDS alerts; attacks      sp-h-02, 03, 10, 11, 19
+#   3  3.2 secure protocols; 3.3 data protection and states; 3.4 RPO/RTO sp-h-06, 12, 13, 14
+#   4  4.1 firewalls, mitigations, email security; 4.7 incident response sp-h-01, 04, 05, 15, 16
+#   5  5.2 quantitative risk; 5.3 agreements; 5.5 testing and audits     sp-h-17, 18, 20
+# A typed command line (cli) is left out on purpose: SY0-801 names no command-line task, and its
+# performance-based questions are configuration and analysis, which the three types cover.
+# All addresses are from the documentation ranges (RFC 5737) or private space; names are from
+# example.com / example.net / example.org (reserved for documentation).
 part_of: security-plus
 units:
   - id: sp-h
     title: "Hands-on practice"
     domain: "4"
-    goal: "I can complete a firewall rule table, pick the evidence of an attack out of a log, and match attacks and requirements to the controls that meet them."
+    goal: "I can complete rule, key, protocol, backup and risk tables, pick the evidence of an attack out of a log, a certificate or a mail header, and match attacks, controls and documents to what they do."
     notes: |
-      The real exam opens with a few **performance-based questions**: you fill in a rule table, read a log, or drag items onto their matches. Here they are called **hands-on** questions, and each is one card, like any other.
+      The real exam opens with a few **performance-based questions**: you fill in a table, read a log, or drag items onto their matches. Here they are called **hands-on** questions, and each is one card, like any other.
 
       - **Every part must be right.** A table with one wrong cell is a wrong answer. The exam may give part marks; this course does not, so that passing here means something.
-      - **Read the whole task first.** The constraint that decides the answer (who may connect, which line is the attacker's) is usually in one short phrase.
+      - **Read the whole task first.** The constraint that decides the answer (who may connect, which failure the backups must survive, which check the browser makes) is usually in one short phrase.
       - **Rules are read from the top.** A firewall stops at the first rule that matches, so the deny-all comes last.
-      - **In a log, compare lines.** One failure is a typo; the same source failing on many accounts in seconds is an attack.
+      - **In a log, compare lines.** One failure is a typo; the same source failing on many accounts in seconds is an attack. A line that names a scary thing is not always the evidence.
+      - **Work the numbers.** SLE, ALE, worst-case data loss and restore time are arithmetic: write them out.
 
       After you check, every part is marked right or wrong, with what was expected beside it.
     items:
@@ -98,3 +107,280 @@ units:
           - ["Data on a stolen laptop must stay unreadable", "Full-disk encryption"]
         decoys: ["Geofencing"]
         why: "Tokenization swaps the card number for a token that is worthless outside the payment system, so the app never holds the number. A salted hash can be compared with a typed password but not turned back into it. Masking hides part of a value from whoever views it. Full-disk encryption keeps a lost disk unreadable without its key. Geofencing limits where data or a device may be used; it meets none of these."
+
+      - id: sp-h-07
+        type: table
+        domain: "1"
+        q: "Each control below is in place at a logistics company. For each, choose its category (how it is put in place) and its type (what it does). Judge the control exactly as it is described."
+        cols: [Control, Category, Type]
+        rows:
+          - ["Concrete bollards in front of the office's glass entrance",
+             {ans: "Physical", from: ["Managerial", "Operational", "Technical", "Physical"]},
+             {ans: "Preventive", from: ["Preventive", "Deterring", "Detective", "Corrective", "Compensating", "Directive"]}]
+          - ["A sign on the yard fence warning that the area is watched and that trespassers will be prosecuted",
+             {ans: "Physical", from: ["Managerial", "Operational", "Technical", "Physical"]},
+             {ans: "Deterring", from: ["Preventive", "Deterring", "Detective", "Corrective", "Compensating", "Directive"]}]
+          - ["File integrity monitoring that alerts the SOC when a file in the payroll application's folder changes",
+             {ans: "Technical", from: ["Managerial", "Operational", "Technical", "Physical"]},
+             {ans: "Detective", from: ["Preventive", "Deterring", "Detective", "Corrective", "Compensating", "Directive"]}]
+          - ["An acceptable use policy that every new employee signs",
+             {ans: "Managerial", from: ["Managerial", "Operational", "Technical", "Physical"]},
+             {ans: "Directive", from: ["Preventive", "Deterring", "Detective", "Corrective", "Compensating", "Directive"]}]
+          - ["A guard reads the badge-reader log every morning for entries outside working hours",
+             {ans: "Operational", from: ["Managerial", "Operational", "Technical", "Physical"]},
+             {ans: "Detective", from: ["Preventive", "Deterring", "Detective", "Corrective", "Compensating", "Directive"]}]
+          - ["The label printers' firmware cannot be patched, so they are moved to a VLAN that can reach only the print server",
+             {ans: "Technical", from: ["Managerial", "Operational", "Technical", "Physical"]},
+             {ans: "Compensating", from: ["Preventive", "Deterring", "Detective", "Corrective", "Compensating", "Directive"]}]
+          - ["Backup software automatically puts back any file in the finance share that ransomware has changed, from the last snapshot",
+             {ans: "Technical", from: ["Managerial", "Operational", "Technical", "Physical"]},
+             {ans: "Corrective", from: ["Preventive", "Deterring", "Detective", "Corrective", "Compensating", "Directive"]}]
+        why: "Bollards are a physical barrier that stops a vehicle: physical, preventive. The sign stops and detects nothing; it discourages by warning of the consequences: physical, deterring. File integrity monitoring is software that finds a change after it happens: technical, detective. A signed policy is a management document that tells people what to do: managerial, directive. A guard reading a log is a person doing a routine task, which is operational, and finding entries after the fact is detective; the badge reader itself would be technical, but the control described is the review. The VLAN is technical and stands in for the patch that cannot be applied: compensating, not preventive. Software putting files back after the damage is technical and corrective."
+
+      - id: sp-h-08
+        type: lines
+        domain: "1"
+        q: "On 30 November 2026 browsers refuse https://pay.example.com with a certificate error. Below is the certificate the server sends, as openssl x509 -text shows it (each extension on one line). The issuing CA is one the browsers trust. Browsers compare the address only with the Subject Alternative Name entries; they ignore the subject's CN. Which TWO lines explain the error?"
+        lines:
+          - "Version: 3 (0x2)"
+          - "Serial Number: 0c:4f:91:2e:7a:d0:35:b8:61:9a:e2:47:13:cc:58:0d"
+          - "Signature Algorithm: sha256WithRSAEncryption"
+          - "Issuer: C = US, O = Example Trust Services, CN = Example TLS RSA CA G2"
+          - "Not Before: Nov 21 00:00:00 2025 GMT"
+          - "Not After : Nov 21 23:59:59 2026 GMT"
+          - "Subject: CN = www.example.com"
+          - "Public Key Algorithm: rsaEncryption, Public-Key: (2048 bit)"
+          - "X509v3 Key Usage: critical, Digital Signature, Key Encipherment"
+          - "X509v3 Extended Key Usage: TLS Web Server Authentication"
+          - "X509v3 Basic Constraints: critical, CA:FALSE"
+          - "X509v3 Subject Alternative Name: DNS:www.example.com, DNS:example.com"
+          - "Authority Information Access: OCSP - URI:http://ocsp.example.net, CA Issuers - URI:http://cacerts.example.net/g2.crt"
+          - "X509v3 CRL Distribution Points: URI:http://crl.example.net/g2.crl"
+        answers: [5, 11]
+        pick: 2
+        why: "Line 6: the certificate expired on 21 November 2026, nine days before. Line 12: its Subject Alternative Name lists www.example.com and example.com but not pay.example.com, so the name does not match; the server is sending the certificate of another site. The subject's CN (line 7) is not what browsers check, as the task says. The rest is ordinary for a server certificate: SHA-256 with RSA, a 2048-bit key, CA:FALSE (a server certificate must not be able to sign others), and OCSP and CRL addresses over plain HTTP, which is normal because the answers they give are signed by the CA."
+
+      - id: sp-h-09
+        type: table
+        domain: "1"
+        q: "Alice sends Bob a contract by e-mail. Only Bob may be able to read it, and Bob must be able to prove that Alice sent it and that nobody changed it. Their mail clients use public-key cryptography for the signature and to protect the message key, and a symmetric cipher for the message itself. For each step, choose the key that is used."
+        cols: [Step, Key used]
+        rows:
+          - ["1. Alice signs a hash of the contract", {ans: "Alice's private key", from: ["Alice's private key", "Alice's public key", "Bob's private key", "Bob's public key", "A one-time symmetric key"]}]
+          - ["2. Alice encrypts the signed contract", {ans: "A one-time symmetric key", from: ["Alice's private key", "Alice's public key", "Bob's private key", "Bob's public key", "A one-time symmetric key"]}]
+          - ["3. Alice encrypts that one-time key", {ans: "Bob's public key", from: ["Alice's private key", "Alice's public key", "Bob's private key", "Bob's public key", "A one-time symmetric key"]}]
+          - ["4. Bob recovers the one-time key", {ans: "Bob's private key", from: ["Alice's private key", "Alice's public key", "Bob's private key", "Bob's public key", "A one-time symmetric key"]}]
+          - ["5. Bob decrypts the contract", {ans: "A one-time symmetric key", from: ["Alice's private key", "Alice's public key", "Bob's private key", "Bob's public key", "A one-time symmetric key"]}]
+          - ["6. Bob checks Alice's signature", {ans: "Alice's public key", from: ["Alice's private key", "Alice's public key", "Bob's private key", "Bob's public key", "A one-time symmetric key"]}]
+        why: "Alice signs with her own private key, which only she holds, and Bob checks the signature with her public key: that proves who sent it and that nothing changed. The contract itself is encrypted with a fresh symmetric key, because symmetric ciphers are fast for bulk data, and that key is encrypted with Bob's public key so that only Bob's private key can recover it. Bob then decrypts the contract with the same symmetric key. Nobody ever uses another person's private key, and nobody encrypts with their own public key."
+
+      - id: sp-h-10
+        type: match
+        domain: "2"
+        q: "Each finding below comes from a different investigation. Match each one to the attack it most clearly shows."
+        pairs:
+          - ["One internet address tried 4,000 passwords against the administrator account in ten minutes", "Brute force"]
+          - ["One internet address tried the password Winter2026! once against each of 600 accounts", "Password spraying"]
+          - ["Before any login attempt, a script fed 2,000 names to the password-reset page and kept those that got 'e-mail sent'", "User enumeration"]
+          - ["Every workstation's ARP cache maps the default gateway's IP address to the MAC address of one desktop PC", "On-path attack"]
+          - ["The resolver began answering bank.example.com with an unknown address after a flood of forged replies", "DNS cache poisoning"]
+          - ["Someone who captured a login exchange on the network sent the same messages again later and was let in", "Replay attack"]
+          - ["A sign-in was approved after the user got 23 MFA push prompts at 2 a.m. and finally tapped Approve", "MFA bypass by push fatigue"]
+          - ["A member of staff plugged an access point bought online into a desk port; it broadcasts its own open network", "Rogue access point"]
+        decoys: ["Buffer overflow", "Distributed denial of service"]
+        why: "Thousands of guesses at one account is brute force; one common password tried once against many accounts is spraying. Telling real names from made-up ones by the reset page's different answers is user enumeration. A gateway address mapped to a desktop's MAC means ARP poisoning has put that desktop on the path between the others and the gateway. A resolver caching a forged answer after a flood of guessed replies is cache poisoning. Sending a captured login exchange again is a replay. Prompting until the user gives in is an MFA bypass. An unapproved access point on the wired network is a rogue access point. No finding shows a buffer overflow or a DDoS."
+
+      - id: sp-h-11
+        type: lines
+        domain: "2"
+        q: "Accounts payable received a message asking them to send the next payment to new bank details. It claims to come from the supplier Northwind, whose mail domain is northwind.example.net. Below are its header lines. Which THREE lines show that it is not genuine mail from Northwind?"
+        lines:
+          - "Received: from mx1.example.com (10.0.0.25) by mbx2.example.com with ESMTPS; Mon, 30 Nov 2026 09:14:07 +0000"
+          - "Authentication-Results: mx1.example.com; spf=fail (domain of accounts@northwind.example.net does not designate 203.0.113.66 as permitted sender) smtp.mailfrom=accounts@northwind.example.net;"
+          - "    dkim=none (message not signed); dmarc=fail (p=none dis=none) header.from=northwind.example.net"
+          - "Return-Path: <accounts@northwind.example.net>"
+          - 'From: "Northwind Accounts" <accounts@northwind.example.net>'
+          - "Reply-To: <northwind.accounts@billing-portal.example.org>"
+          - "To: <ap@example.com>"
+          - "Subject: Updated bank details for invoice NW-20931"
+          - "Date: Mon, 30 Nov 2026 09:14:02 +0000"
+          - "Message-ID: <a3f6c2e9-55b1-4e0d-9f3a-8c1d2b7e4f10@northwind.example.net>"
+          - "X-Mailer: Microsoft Outlook 16.0"
+        answers: [1, 2, 5]
+        pick: 3
+        why: "Line 2: SPF fails, because 203.0.113.66 is not one of the servers northwind.example.net lists as allowed to send its mail. Line 3: the message has no DKIM signature, so nothing vouches for the domain in From, and DMARC fails; Northwind's policy is only p=none, which is why the message was delivered instead of rejected. Line 6: replies would go to billing-portal.example.org, which is not Northwind's domain. The Return-Path, From and Message-ID lines name Northwind, but a sender can write anything there, which is exactly what SPF, DKIM and DMARC test. The internal Received hop, To, Subject, Date and X-Mailer are ordinary."
+
+      - id: sp-h-12
+        type: table
+        domain: "3"
+        q: "An audit found the insecure protocols below in use. For each, choose the secure protocol that should replace it and the port that protocol uses by default. The web host accepts file uploads over SSH only."
+        cols: [Found in use, Replace with, Default port]
+        rows:
+          - ["Telnet, to manage the core switches",
+             {ans: "SSH", from: ["SSH", "SFTP", "RDP", "SNMPv3"]},
+             {ans: "TCP 22", from: ["TCP 22", "TCP 389", "TCP 443", "TCP 636", "TCP 990", "TCP 993", "TCP 6514", "UDP 161"]}]
+          - ["FTP, to upload files to the web host",
+             {ans: "SFTP", from: ["FTPS", "SFTP", "TFTP", "HTTPS"]},
+             {ans: "TCP 22", from: ["TCP 22", "TCP 389", "TCP 443", "TCP 636", "TCP 990", "TCP 993", "TCP 6514", "UDP 161"]}]
+          - ["HTTP, for the intranet's sign-in page",
+             {ans: "HTTPS", from: ["HTTPS", "SSH", "LDAPS", "S/MIME"]},
+             {ans: "TCP 443", from: ["TCP 22", "TCP 389", "TCP 443", "TCP 636", "TCP 990", "TCP 993", "TCP 6514", "UDP 161"]}]
+          - ["LDAP, for applications to look up users in the directory",
+             {ans: "LDAPS", from: ["LDAPS", "SAML", "Kerberos", "SNMPv3"]},
+             {ans: "TCP 636", from: ["TCP 22", "TCP 389", "TCP 443", "TCP 636", "TCP 990", "TCP 993", "TCP 6514", "UDP 161"]}]
+          - ["IMAP, for mail clients to read the mailbox",
+             {ans: "IMAPS", from: ["IMAPS", "S/MIME", "SMTPS", "SFTP"]},
+             {ans: "TCP 993", from: ["TCP 22", "TCP 389", "TCP 443", "TCP 636", "TCP 990", "TCP 993", "TCP 6514", "UDP 161"]}]
+          - ["SNMPv2c with the community string public, to poll the routers",
+             {ans: "SNMPv3", from: ["SNMPv1", "SNMPv3", "SSH", "Syslog over TLS"]},
+             {ans: "UDP 161", from: ["TCP 22", "TCP 389", "TCP 443", "TCP 636", "TCP 990", "TCP 993", "TCP 6514", "UDP 161"]}]
+          - ["Syslog over UDP, to send device logs to the SIEM",
+             {ans: "Syslog over TLS", from: ["Syslog over TLS", "SNMPv3", "SFTP", "NetFlow"]},
+             {ans: "TCP 6514", from: ["TCP 22", "TCP 389", "TCP 443", "TCP 636", "TCP 990", "TCP 993", "TCP 6514", "UDP 161"]}]
+        why: "SSH replaces Telnet, and SFTP, which runs inside SSH, replaces FTP: both use TCP 22. FTPS (FTP over TLS) is secure too, but the web host accepts SSH only. HTTPS uses TCP 443, LDAPS TCP 636 and IMAPS TCP 993. SNMPv3 adds authentication and encryption but keeps UDP 161, as v2c did. Syslog over TLS (RFC 5425) uses TCP 6514. TCP 990 is implicit FTPS and TCP 389 plain LDAP."
+
+      - id: sp-h-13
+        type: table
+        domain: "3"
+        q: "For each piece of data below, choose the state it is in and the protection that fits that state."
+        cols: [Data, State, Protection]
+        rows:
+          - ["Payroll exports on a laptop's SSD, the laptop shut down in a car",
+             {ans: "At rest", from: ["At rest", "In transit", "In use"]},
+             {ans: "Full-disk encryption", from: ["Full-disk encryption", "Encrypted backups", "TLS 1.3", "IPsec site-to-site VPN", "Secure enclave"]}]
+          - ["Card details sent by the web shop to the payment provider's web API",
+             {ans: "In transit", from: ["At rest", "In transit", "In use"]},
+             {ans: "TLS 1.3", from: ["Full-disk encryption", "Encrypted backups", "TLS 1.3", "IPsec site-to-site VPN", "Secure enclave"]}]
+          - ["All traffic between the branch office's network and head office's network, across the internet",
+             {ans: "In transit", from: ["At rest", "In transit", "In use"]},
+             {ans: "IPsec site-to-site VPN", from: ["Full-disk encryption", "Encrypted backups", "TLS 1.3", "IPsec site-to-site VPN", "Secure enclave"]}]
+          - ["Genetic data being analysed in the memory of a cloud server that the provider's administrators look after",
+             {ans: "In use", from: ["At rest", "In transit", "In use"]},
+             {ans: "Secure enclave", from: ["Full-disk encryption", "Encrypted backups", "TLS 1.3", "IPsec site-to-site VPN", "Secure enclave"]}]
+          - ["Last night's database backup on tape, held in an off-site vault",
+             {ans: "At rest", from: ["At rest", "In transit", "In use"]},
+             {ans: "Encrypted backups", from: ["Full-disk encryption", "Encrypted backups", "TLS 1.3", "IPsec site-to-site VPN", "Secure enclave"]}]
+        why: "Stored data is at rest: the laptop's drive needs full-disk encryption, and a tape is not a disk, so the backup itself is encrypted. Data moving is in transit: one application's calls to a web API are protected by TLS, while every kind of traffic between two whole networks needs a site-to-site IPsec tunnel. Data being processed is in use: encryption on disk or on the wire does not cover memory, and a secure enclave keeps it isolated even from the server's own administrators."
+
+      - id: sp-h-14
+        type: table
+        domain: "3"
+        q: "The order database must lose no more than 4 hours of data (RPO) and be running again within 2 hours (RTO) after its storage array fails completely. Judge each design at its worst moment, and ignore how long a backup takes to run. For each, choose the most data that could be lost and whether it meets the RPO and the RTO."
+        cols: [Design, Most data lost, Meets RPO, Meets RTO]
+        rows:
+          - ["Full backup to tape every night at 01:00; a restore takes 5 hours",
+             {ans: "24 hours", from: ["5 minutes", "15 minutes", "1 hour", "3 hours", "24 hours", "All of it"]},
+             {ans: "No", from: ["Yes", "No"]}, {ans: "No", from: ["Yes", "No"]}]
+          - ["Full backup every night at 01:00, then an incremental every hour; a restore needs the full (70 min), then every incremental since (5 min each)",
+             {ans: "1 hour", from: ["5 minutes", "15 minutes", "1 hour", "3 hours", "24 hours", "All of it"]},
+             {ans: "Yes", from: ["Yes", "No"]}, {ans: "No", from: ["Yes", "No"]}]
+          - ["Full backup on Sunday, a differential every 3 hours; a restore needs the full (60 min) and the latest differential (at most 30 min)",
+             {ans: "3 hours", from: ["5 minutes", "15 minutes", "1 hour", "3 hours", "24 hours", "All of it"]},
+             {ans: "Yes", from: ["Yes", "No"]}, {ans: "Yes", from: ["Yes", "No"]}]
+          - ["Snapshots every 15 minutes, kept on the same storage array; a rollback takes 10 minutes",
+             {ans: "All of it", from: ["5 minutes", "15 minutes", "1 hour", "3 hours", "24 hours", "All of it"]},
+             {ans: "No", from: ["Yes", "No"]}, {ans: "No", from: ["Yes", "No"]}]
+          - ["Asynchronous replication to a warm site, never more than 5 minutes behind; failing over takes 3 hours",
+             {ans: "5 minutes", from: ["5 minutes", "15 minutes", "1 hour", "3 hours", "24 hours", "All of it"]},
+             {ans: "Yes", from: ["Yes", "No"]}, {ans: "No", from: ["Yes", "No"]}]
+        why: "Nightly tape can lose a whole day and takes 5 hours to restore: it fails both. Hourly incrementals lose at most an hour, but just before the next full there are 23 of them to replay: 70 + 23 x 5 = 185 minutes, over the RTO. Differentials every 3 hours lose at most 3 hours, and a restore is only the full plus the latest differential, 90 minutes: it meets both. Snapshots on the same array die with it, so nothing is left: they are not backups. Replication loses at most 5 minutes, but a 3-hour failover misses the RTO."
+
+      - id: sp-h-15
+        type: table
+        domain: "4"
+        q: "Set the firewall's rules for the network in the exhibit. Anyone on the internet may reach the web server by HTTPS, and other mail servers may deliver mail to the mail relay. Only the web server may connect to the database. Staff may browse websites anywhere over HTTPS. Nothing else is allowed (leave DNS aside: name lookups are handled elsewhere). The firewall reads its rules from the top and the first match wins; replies to an allowed connection are let back automatically."
+        exhibit:
+          - "Zone        Network           Hosts"
+          - "Outside     the internet"
+          - "DMZ         172.16.10.0/24    web server 172.16.10.20 (HTTPS), mail relay 172.16.10.25 (SMTP)"
+          - "Servers     10.20.0.0/24      database 10.20.0.15 (SQL Server, TCP 1433)"
+          - "Staff LAN   10.30.0.0/16      staff workstations"
+          - ""
+          - "All four zones meet at the firewall, which filters every connection between them."
+        cols: [Rule, Source, Destination, Service, Action]
+        rows:
+          - ["1", "Any", {ans: "172.16.10.20", from: ["172.16.10.0/24", "172.16.10.20", "172.16.10.25", "Any"]}, {ans: "TCP 443", from: ["TCP 80", "TCP 443", "TCP 1433", "TCP 3389"]}, "Allow"]
+          - ["2", "Any", "172.16.10.25", {ans: "TCP 25", from: ["TCP 25", "TCP 110", "TCP 143", "TCP 587"]}, {ans: "Allow", from: ["Allow", "Deny"]}]
+          - ["3", {ans: "172.16.10.20", from: ["Any", "172.16.10.0/24", "172.16.10.20", "10.30.0.0/16"]}, "10.20.0.15", {ans: "TCP 1433", from: ["TCP 1433", "TCP 1521", "TCP 3306", "TCP 5432"]}, {ans: "Allow", from: ["Allow", "Deny"]}]
+          - ["4", {ans: "10.30.0.0/16", from: ["Any", "10.20.0.0/24", "10.30.0.0/16", "172.16.10.0/24"]}, "Any", "TCP 443", "Allow"]
+          - ["5", "Any", "Any", "Any", {ans: "Deny", from: ["Allow", "Deny"]}]
+        why: "Rule 1 opens HTTPS (TCP 443) to the web server alone; the whole DMZ would expose the relay too. Mail servers deliver to each other on TCP 25; 587 is for users' mail programs submitting mail, and 110 and 143 are for reading it. Rule 3's source is the web server's own address, not the DMZ, so the mail relay cannot reach the database, and SQL Server listens on TCP 1433 (1521 is Oracle, 3306 MySQL, 5432 PostgreSQL). Rule 4's source is the staff LAN: Any would let the DMZ and server hosts browse out too. Rule 5 denies the rest; because the firewall is stateful, no rule is needed for the replies."
+
+      - id: sp-h-16
+        type: match
+        domain: "4"
+        q: "During a ransomware incident the team did the things below. Match each to the incident response activity it belongs to, as SY0-801 names them."
+        pairs:
+          - ["An analyst confirmed that the EDR alert on FS01 was real and declared an incident", "Identification"]
+          - ["Took a memory dump and a bit-level copy of FS01, recording every handover of the copies", "Investigation"]
+          - ["Unplugged the infected file servers from the network", "Containment"]
+          - ["Blocked the attackers' command-and-control domain at the web proxy", "Containment"]
+          - ["Through a specialist firm, exchanged messages with the attackers to learn what they claimed to hold", "Negotiation"]
+          - ["Removed the attackers' accounts and restored the file servers from immutable backups", "Eradication and recovery"]
+          - ["Told the data protection regulator and the affected customers within the legal deadline", "Notification and external reporting"]
+          - ["Wrote the root cause analysis and the post-incident report", "Post-incident"]
+        decoys: ["Preparation"]
+        why: "Confirming an alert and declaring the incident is identification. A memory dump and a bit-level copy with a record of who held them (chain of custody) is investigation: digital forensics and preservation. Pulling servers off the network and cutting off the command-and-control domain both stop the spread: containment. Dealing with an extortionist is the activity SY0-801 calls negotiation. Removing the attackers' foothold and restoring service is eradication and recovery. Regulators and customers are told under notification and external reporting, and the root cause analysis and report are post-incident. Preparation happens before an incident, so none of these is it."
+
+      - id: sp-h-17
+        type: table
+        domain: "5"
+        q: "A conveyor control server is worth $120,000. A flood in its basement room would destroy 40% of that value, and the room floods about once every four years. A water sensor and pump service costing $9,000 a year would cut that to about once every twenty years. Complete the analysis."
+        cols: [Figure, Value]
+        rows:
+          - ["Single loss expectancy (SLE)", {ans: "$48,000", from: ["$12,000", "$30,000", "$48,000", "$120,000"]}]
+          - ["Annualized rate of occurrence (ARO) today", {ans: "0.25", from: ["0.04", "0.25", "0.4", "4"]}]
+          - ["Annualized loss expectancy (ALE) today", {ans: "$12,000", from: ["$4,800", "$12,000", "$48,000", "$192,000"]}]
+          - ["ARO with the service", {ans: "0.05", from: ["0.05", "0.2", "0.25", "20"]}]
+          - ["ALE with the service", {ans: "$2,400", from: ["$600", "$2,400", "$9,600", "$12,000"]}]
+          - ["Yearly benefit of the service, after its cost", {ans: "$600", from: ["-$6,600", "$600", "$2,400", "$9,600"]}]
+        why: "SLE = asset value x exposure factor = $120,000 x 0.40 = $48,000. Once every four years is an ARO of 0.25, so the ALE is $48,000 x 0.25 = $12,000. With the service the ARO is 1/20 = 0.05 and the ALE $48,000 x 0.05 = $2,400. The service cuts the expected yearly loss by $12,000 - $2,400 = $9,600 and costs $9,000, so it is worth $600 a year: worth buying, narrowly. ($30,000 uses the ARO in place of the exposure factor, and -$6,600 subtracts the cost from the new ALE instead of from the saving.)"
+
+      - id: sp-h-18
+        type: match
+        domain: "5"
+        q: "A company is choosing and contracting outside providers. Match each need to the agreement or document that meets it."
+        pairs:
+          - ["Guarantees 99.9% monthly uptime and sets the service credits owed if the provider falls short", "SLA"]
+          - ["An internal target, such as 95% of tickets answered within an hour, with no penalty attached", "SLO"]
+          - ["Sets the general terms (liability, payment, confidentiality) for all future work with a consultancy", "MSA"]
+          - ["Lists the deliverables, dates and price of one penetration test done under those general terms", "SOW"]
+          - ["Stops a vendor from revealing what it learns about the company's network", "NDA"]
+          - ["Two hospitals record their shared intention to run a joint incident hotline; it binds neither of them", "MOU"]
+          - ["Two agencies set out each one's duties and costs for a joint exercise, in a formal document that can bind them", "MOA"]
+          - ["Asks several vendors for a price for 200 firewalls of a model already chosen", "RFQ"]
+        decoys: ["RFP", "RFI"]
+        why: "An SLA is the contracted level of service with remedies; an SLO is a measurable target, here one with no penalty. An MSA holds the general terms for all future work, and each piece of work under it gets a SOW with its deliverables, dates and price. An NDA binds a party to confidentiality. An MOU records intent and binds nobody; an MOA sets out each party's duties in more detail and can bind them. When the product is already chosen and only the price is open, the request is an RFQ; an RFP asks vendors to propose a solution, and an RFI only gathers information."
+
+      - id: sp-h-19
+        type: lines
+        domain: "2"
+        q: "The IDS watches the firewall's DMZ and inside interfaces. The staff LAN is 10.30.0.0/16, the DMZ 172.16.10.0/24 and the internal DNS server 10.20.0.53. Which TWO alerts point to a staff computer that is already infected?"
+        lines:
+          - "11/30/2026-10:01:12.404113 [**] [1:1000101:2] SCAN TCP SYN sweep on port 22 [**] [Priority: 2] {TCP} 198.51.100.14:44120 -> 172.16.10.20:22"
+          - "11/30/2026-10:02:47.118230 [**] [1:1000412:3] WEB SQL injection attempt in URI [**] [Priority: 1] {TCP} 203.0.113.90:50311 -> 172.16.10.20:80"
+          - "11/30/2026-10:03:55.902114 [**] [1:1000317:1] MALWARE Fixed-interval HTTPS check-in to a known C2 address [**] [Priority: 1] {TCP} 10.30.4.17:51522 -> 203.0.113.140:443"
+          - "11/30/2026-10:04:30.551207 [**] [1:1000533:1] POLICY Outdated browser version in User-Agent [**] [Priority: 3] {TCP} 10.30.2.40:61022 -> 192.0.2.30:80"
+          - "11/30/2026-10:05:12.004418 [**] [1:1000560:1] MALWARE EICAR antivirus test file in HTTP download [**] [Priority: 3] {TCP} 192.0.2.66:80 -> 10.30.2.51:58114"
+          - "11/30/2026-10:06:41.773920 [**] [1:1000620:1] WEB Directory traversal in URI [**] [Priority: 1] {TCP} 192.0.2.77:41630 -> 172.16.10.20:80"
+          - "11/30/2026-10:08:03.211544 [**] [1:1000318:1] MALWARE DNS query for a domain on the threat feed (upd-cdn.example.org) [**] [Priority: 1] {UDP} 10.30.4.17:53311 -> 10.20.0.53:53"
+          - "11/30/2026-10:09:20.640031 [**] [1:1000101:2] SCAN TCP SYN sweep on port 22 [**] [Priority: 2] {TCP} 198.51.100.14:44188 -> 172.16.10.25:22"
+        answers: [2, 6]
+        pick: 2
+        why: "Lines 3 and 7 both come from 10.30.4.17, a staff computer: it checks in with a known command-and-control address on a fixed interval, and asks the internal DNS server for a domain on the threat feed. Traffic a machine starts by itself towards an attacker's infrastructure is the sign of an infection already running. Lines 1, 2, 6 and 8 are attacks from the internet on the DMZ: attempts, whatever their priority, not an infected staff computer. Line 4 is an old browser, a policy matter. Line 5 is the EICAR file, a harmless string made for testing antivirus; it cannot infect anything."
+
+      - id: sp-h-20
+        type: match
+        domain: "5"
+        q: "Match each description to the kind of test or assessment it describes."
+        pairs:
+          - ["Testers are given network diagrams, source code and an administrator account before they start", "Known environment"]
+          - ["Testers are given only the company's name", "Unknown environment"]
+          - ["Testers are given the in-scope address ranges and one ordinary user account", "Partially known environment"]
+          - ["Collecting staff names from the company's website and job adverts, without touching its systems", "Passive reconnaissance"]
+          - ["Port-scanning the company's public address range", "Active reconnaissance"]
+          - ["Attackers and defenders work side by side during the test and share what they find as they go", "Integrated testing"]
+          - ["Testers try to follow staff through the data centre's door without a badge", "Physical penetration test"]
+          - ["Comparing the controls in place with those a framework requires, to list what is missing", "Gap analysis"]
+        decoys: ["Regulatory examination"]
+        why: "How much the testers are told sets the environment: everything is known, nothing is unknown, some is partially known. Reading public sources without touching the target is passive reconnaissance; sending it packets, as a port scan does, is active. Offensive and defensive teams working together is integrated testing. Getting past a door is a physical test. Measuring what is in place against what a framework requires is a gap analysis. A regulatory examination is carried out by a regulator, which none of these is."
