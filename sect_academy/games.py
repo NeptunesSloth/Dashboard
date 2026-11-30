@@ -18,6 +18,7 @@ The rules every game keeps:
   graded by ``engine.check`` / ``engine.check_typed``, generated questions by ``drills.grade``.
 * **Never a new item, never an item due today and not yet reviewed** (``_eligible``): seeing
   it in a game first would make its review answer look stronger than the memory is.
+* **Never a hands-on question** (``NOT_PLAYED``: table, lines, match, cli): they are tasks, not recall.
 * **Pools, in order:** today's misses, items that keep failing, then secure items for speed only.
   A random quarter of the weak and secure pools is held back each day (``_held``, listed in
   ``games["held"]``) so later reviews of played and unplayed items can be compared.
@@ -54,6 +55,9 @@ NEAR_MIN, NEAR_MAX, NEAR_START = 3, 6, 4      # options in Near misses; moves to
 HOLD_BACK = 4                                 # one item in this many is held back each day
 LOOKS = ("auto", "long", "hold")              # Flash and type: adaptive, double, until you hide it
 CAP_MISSED, CAP_CONF, CAP_PARTNERS, CAP_WEAK, CAP_ROUNDS, CAP_PLAYS, CAP_HELD_DAYS = 400, 1500, 6, 500, 200, 2000, 60
+# The hands-on questions of the certificate courses (a rule table, a log, a match, a terminal) are never played:
+# each is a task of minutes, studied in sessions and asked in tests, not a quick recall.
+NOT_PLAYED = engine.HANDS_TYPES
 
 _open: dict[str, dict] = {}                   # rounds in flight (the answers stay on the server)
 
@@ -173,6 +177,8 @@ def _pair(g: dict, a: str, b: str) -> None:
 def note_miss(st: dict, iid: str, given, now: float) -> None:
     """Remember a wrong scheduled answer for the games. Never raises: a review must not fail over a game log."""
     try:
+        if (packs.item_index().get(iid) or {}).get("type") in NOT_PLAYED:
+            return
         g = _g(st)
         shown = given if isinstance(given, str) else ""
         g["missed"][iid] = {"ts": float(now), "given": shown[:200], "won": 0.0}
@@ -281,7 +287,7 @@ def _pools(st: dict, now: float) -> dict:
     missed = []                                                   # today's misses, oldest first
     for iid, m in sorted(g["missed"].items(), key=lambda kv: kv[1]["ts"]):
         it = index.get(iid)
-        if it and engine.day_of(st, m["ts"]) == today and (cards.get(iid) or {}).get("reps"):
+        if it and it["type"] not in NOT_PLAYED and engine.day_of(st, m["ts"]) == today and (cards.get(iid) or {}).get("reps"):
             missed.append({"it": it, "won": bool(m.get("won"))})
     partners: dict[str, dict[str, int]] = {}                      # the confusion list, read both ways
     for a, row in g["confusions"].items():
@@ -294,7 +300,7 @@ def _pools(st: dict, now: float) -> dict:
     on_the_way = 0
     for iid, card in cards.items():
         it = index.get(iid)
-        if not it or it["pack"] not in enrolled or not _eligible(st, card, now):
+        if not it or it["pack"] not in enrolled or it["type"] in NOT_PLAYED or not _eligible(st, card, now):
             continue
         s, lapses, reps = float(card.get("s", 0.0)), int(card.get("lapses", 0)), int(card.get("reps", 0))
         out = _held(iid, today)

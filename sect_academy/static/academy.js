@@ -6,6 +6,7 @@ import { ICON, MARK, ring, week, stillLife, neptune } from '/art.js';
 import { renderRead, wordTokens, lookupWord, closeLookup } from '/reader.js';
 import { figure, label as pinLabel, introHtml as pictureIntro, labelAll, dragExercise, tapExercise } from '/pictures.js';
 import { writeExercise } from '/handwriting.js';
+import { HANDS, handsHtml, bindHands, ready as handsReady, markedHtml, verdictHtml } from '/hands.js';
 import { hasSpeech, voiceFor, speak as say, noVoiceOnce, voiceNote, onVoices, voicesKnown, spokenLangs, hush, WINDOWS_HINT, voiceChoices, chooseVoice, sample as hearVoice } from '/voices.js';
 import { listenExercise, noVoiceHtml } from '/listening.js';
 import { renderPlay, PLAY_ICON } from '/games.js';
@@ -549,8 +550,9 @@ async function runPlacement(course, done) {
   block(first);
 }
 
-/* A question with no feedback (placement, tests): text box, single choice, choose-N or put-in-order. */
+/* A question with no feedback (placement, tests): text box, single choice, choose-N, put-in-order or hands-on. */
 function questionHtml(q, value, idp) {
+  if (HANDS.has(q.mode)) return handsHtml(q, value);          // a table, a log, a match or a terminal (hands.js)
   const long = (q.prompt || '').length > 90;
   const head = `${q.picture ? figure(q.picture, q.pins, { buttons: false }) : ''}<div class="prompt ${long ? 'long' : ''} ${q.big ? 'big' : ''}" lang="${esc(q.lang || '')}">${esc(q.prompt || '')}</div>${q.rom ? `<div class="rom">${esc(q.rom)}</div>` : ''}${q.sub ? `<div class="sub">${esc(q.sub)}${yomi(q.sub_kana, q.sub_kana)}</div>` : ''}`;
   if (q.mode === 'order') {
@@ -573,6 +575,7 @@ function questionHtml(q, value, idp) {
 
 /* Wire a questionHtml() block; returns a function that reads the current answer. */
 function bindQuestion(q, value, onChange) {
+  if (HANDS.has(q.mode)) return bindHands(q, view, value, onChange, { api, toast });
   let cur = Array.isArray(value) ? value.slice() : value;
   const repaint = (sel, isOn, label) => view.querySelectorAll(sel).forEach((b) => {
     const text = b.querySelector('span').textContent; b.classList.toggle('picked', isOn(text)); b.querySelector('kbd').textContent = label(text);
@@ -804,6 +807,31 @@ function runSession(s) {
     };
   }
 
+  // A hands-on question of a certificate course (hands.js draws it; the server grades every part, right only when
+  // all are). After the check the answer area is drawn again with every part marked, and the verdict says the rest.
+  function handsExercise(ex) {
+    let locked = false;
+    shell(`<p class="ask">${esc(ex.ask || '')}${tag(ex)}</p>${handsHtml(ex, null)}
+      <div class="foot" id="s-foot"><button class="btn primary big" id="s-check">Check</button></div>`);
+    const read = bindHands(ex, view, null, () => {}, { api, toast });
+    keyHandler = null;
+    $('#s-check').onclick = async () => {
+      if (locked) return;
+      const given = read(); const missing = handsReady(ex, given);
+      if (missing) { toast(missing); return; }
+      locked = true;
+      const res = await api('/api/answer', { session: s.session, item: ex.item, mode: ex.mode, answer: given, retry: !!ex.retry });
+      if (res.ok === false) { locked = false; toast(res.error); return; }
+      if (!ex.retry) { st.first += 1; st.correct += res.correct ? 1 : 0; }
+      if (res.correct) st.done += 1; else queue.splice(Math.min(3, queue.length), 0, { ...ex, retry: true });     // it comes back until it is right
+      const box = view.querySelector('.hx'); if (box) box.outerHTML = markedHtml(ex, res);
+      const when = !ex.retry && !s.practice && res.next_days != null ? (num(res.next_days) <= 0 ? 'It returns later in this session.' : `Next review in ${num(res.next_days)} day${num(res.next_days) === 1 ? '' : 's'}.`) : '';
+      $('#s-foot').innerHTML = `<div class="verdict ${res.correct ? 'ok' : 'no'}" role="status"><div class="grow">${verdictHtml(ex, res)}${when ? `<p class="dim small">${when}</p>` : ''}</div></div>
+        <button class="btn primary big" id="s-next">Continue</button>`;
+      const b = $('#s-next'); b.onclick = next; b.focus();
+    };
+  }
+
   // Sentence tiles: tap words into order. Returns {html, bind(onReady) -> read()}.
   // ``roms``: the romanisation of each tile (pinyin, rōmaji, Revised Romanization), shown small under it.
   function tiles(bank, roms) {
@@ -963,6 +991,7 @@ function runSession(s) {
   function exercise(ex) {
     if (ex.mode === 'pic_drag' || ex.mode === 'pic_tap') { keyHandler = null; return picture(ex); }
     if (ex.mode === 'glyph_write') { keyHandler = null; return writing(ex); }
+    if (HANDS.has(ex.mode)) return handsExercise(ex);
     if (ex.mode === 'multi' || ex.mode === 'order') return listExercise(ex);
     if (ex.mode === 'dialogue_build' || ex.mode === 'dialogue_type') return dialogue(ex);
     const lang = ex.lang; const typed = TYPED.has(ex.mode);
@@ -1062,7 +1091,7 @@ const wide = (s) => { let n = 0; for (const ch of String(s)) n += /[\u1100-\u11f
 function clearOfSheet(foot) {
   const ex = foot.closest('.ex') || view;
   const box = (sel) => [...ex.querySelectorAll(sel)].map((m) => m.getBoundingClientRect());
-  const marked = box('.opt.right, .opt.wrong, .typed input, .ls-gapline, .built, .pic, .hw-pad, .chat');      // the answer given, and the right one
+  const marked = box('.opt.right, .opt.wrong, .typed input, .ls-gapline, .built, .pic, .hw-pad, .chat, .hx-marked');      // the answer given, and the right one
   if (!marked.length) return;
   const all = [...marked, ...box('.opt')];                                                         // and, where there is room, every choice
   const top = window.innerHeight - foot.offsetHeight + (parseFloat(getComputedStyle(foot).borderTopWidth) || 0);      // where the sheet's edge comes to rest
@@ -1092,7 +1121,8 @@ function tidy() {
 const SHEET_ROOM = 330;
 function settle(ex) {
   ex.dataset.air = '1';
-  if (!document.body.classList.contains('in-session') || window.innerWidth < 700 || ex.querySelector('.chat:not(.full)')) return;
+  // (a hands-on question grows as it is answered, a terminal line by line: it starts at the top)
+  if (!document.body.classList.contains('in-session') || window.innerWidth < 700 || ex.querySelector('.chat:not(.full), .hx')) return;
   const kids = [...ex.children].filter((k) => k.getClientRects().length);
   if (!kids.length) return;
   const room = window.innerHeight - (Math.max(...kids.map((k) => k.getBoundingClientRect().bottom)) + window.scrollY);
@@ -1279,7 +1309,7 @@ async function renderUnit(cid, uid) {
   const row = (it) => {
     let a, b;
     if (it.type === 'concept') { a = esc(it.term); b = esc(it.def); }
-    else if (it.type === 'mcq' || it.type === 'multi' || it.type === 'order') { a = esc(it.q); b = `<span class="dim">${esc(it.correct)}.</span> ${esc(it.why || '')}`; }
+    else if (it.type === 'mcq' || it.type === 'multi' || it.type === 'order' || HANDS.has(it.type)) { a = esc(it.q); b = `<span class="dim">${esc(it.correct)}.</span> ${esc(it.why || '')}`; }
     else if (it.type === 'dialogue') { a = `<b>${esc(it.title)}</b>`; b = esc(it.scene || ''); }
     else if (it.type === 'listening') {
       a = `<b>${esc(it.title)}</b>`;
@@ -1288,7 +1318,7 @@ async function renderUnit(cid, uid) {
     else if (it.type === 'cloze') { const full = it.full; a = `${esc(full)} ${canSpeak(lang) ? `<button class="say tiny" data-say="${esc(full)}" aria-label="Play audio">${ICON.sound}</button>` : ''}`; b = esc(it.l1 || ''); }
     else if (it.type === 'glyph') { a = `<span class="glyph" lang="${esc(lang)}">${esc(it.l2)}</span> ${canSpeak(lang) ? `<button class="say tiny" data-say="${esc(it.l2)}" aria-label="Play audio">${ICON.sound}</button>` : ''}`; b = `${esc(it.rom)}${it.l1 ? ` <span class="dim small">${esc(it.l1)}</span>` : ''}`; }
     else { a = `<span lang="${esc(lang)}">${esc(it.l2_k || it.l2)}</span>${it.l2_k ? ` <span class="yomi inline" lang="ja">${esc(it.l2)}</span>` : ''}${it.rom ? ` <span class="rom">${esc(it.rom)}</span>` : ''} ${canSpeak(lang) ? `<button class="say tiny" data-say="${esc(it.l2)}" aria-label="Play audio">${ICON.sound}</button>` : ''}`; b = `${esc(it.l1)}${it.note ? `<br><span class="dim small">${esc(it.note)}</span>` : ''}`; }
-    const hide = (it.type === 'mcq' || it.type === 'multi' || it.type === 'order') && it.state === 'new';
+    const hide = (it.type === 'mcq' || it.type === 'multi' || it.type === 'order' || HANDS.has(it.type)) && it.state === 'new';
     return `<tr><td><span class="dot ${esc(it.state)}" title="${esc(it.state)}"></span>${a}</td><td>${hide ? '<span class="dim">Answer hidden until you have met this question.</span>' : b}</td>
       <td class="dim small num nowrap">${it.state === 'new' ? '' : `${num(it.strength)}%`}</td></tr>`;
   };
@@ -1315,7 +1345,7 @@ async function renderTests() {
     const key = `test-${c.id}`; const dflt = c.kind !== 'language' && openExams;
     const rd = t.readiness; const ticked = rd ? rd.checks.filter((x) => x.ok).length : 0;
     const last = t.history.length ? t.history[t.history.length - 1] : null;
-    const detail = `${t.full ? `<p class="dim small note-line">Full mock: ${num(t.full.questions)} questions, ${num(t.full.minutes)} min.</p>` : ''}${c.exam ? `<p class="dim small note-line">Modelled on ${esc(c.exam.name)} ${esc(c.exam.code)}: questions are drawn across the official domains by their exam weights, including choose-two and put-in-order questions.</p>` : ''}
+    const detail = `${t.full ? `<p class="dim small note-line">Full mock: ${num(t.full.questions)} questions, ${num(t.full.minutes)} min.</p>` : ''}${c.exam ? `<p class="dim small note-line">Modelled on ${esc(c.exam.name)} ${esc(c.exam.code)}: questions are drawn across the official domains by their exam weights, including choose-two and put-in-order questions.${num(t.hands) ? ' As on the real exam, a test opens with hands-on questions (a table to complete, a log to read, items to match or commands to type): one in a quick test, three to five in a full mock. Each counts as one question, right only if every part is right.' : ''}</p>` : ''}
         ${rd ? `<div class="ready ${rd.ready ? 'yes' : ''}"><b>${rd.ready ? 'You are ready to book the real exam.' : 'Ready for the real exam when all four are ticked:'}</b>
           <ul class="list">${rd.checks.map((x) => `<li class="quest ${x.ok ? 'done' : ''}"><span class="mark">${x.ok ? ICON.check : ''}</span><span class="grow">${esc(x.label)}</span><span class="dim small">${esc(x.detail)}</span></li>`).join('')}</ul></div>` : ''}
         ${t.weak && t.weak.length ? `<p class="small note-line"><b>Where the marks are going</b> (last three tests): ${t.weak.map((w) => `${esc(w.title)} <span class="tag ${num(w.pct) >= num(t.pass_pct) ? 'good' : 'bad'}">${num(w.pct)}%</span>`).join(' · ')}</p>` : ''}
@@ -1470,7 +1500,7 @@ async function startTest(course, full) {
     return true;
   };
   const draw = () => {
-    const q = qs[cur]; const typed = isTyped(q.mode); const listq = q.mode === 'multi' || q.mode === 'order';
+    const q = qs[cur]; const typed = isTyped(q.mode); const listq = q.mode === 'multi' || q.mode === 'order' || HANDS.has(q.mode);
     view.innerHTML = `<div class="session"><div class="top"><span class="where grow">${esc(t.name)}</span><span class="tally num">question <b>${cur + 1}</b> of ${qs.length}</span><span class="timer" id="t-clock" role="timer" aria-label="Time left"></span></div>
       <div class="ex"><p class="ask">${esc(q.ask || '')}</p>
       ${questionHtml(q, answers[cur], 't')}
@@ -1525,7 +1555,8 @@ async function startTest(course, full) {
       ${res.domains.length > 1 ? `<section class="panel left"><h2>By domain</h2>${res.domains.map((d) => `<div class="meter"><div class="row small"><span class="grow">${esc(d.title)}</span><b class="num">${num(d.pct)}%</b></div>
         <div class="bar ${num(d.pct) >= num(res.pass_pct) ? 'good' : 'bad'}"><i style="width:${num(d.pct)}%"></i></div></div>`).join('')}</section>` : ''}
       ${misses.length ? `<section class="panel left"><h2>What you missed</h2><ul class="list">${misses.map((m) => `<li><b>${esc(m.prompt)}</b>
-        <div class="small"><span class="was">${m.given ? esc(m.given) : 'No answer'}</span> <span class="dim">should be</span> <span class="is">${esc(m.expected_k || m.expected)}</span>${m.expected_k ? ` <span class="yomi inline" lang="ja">${esc(m.expected)}</span>` : ''}</div>
+        ${qs[m.n] && HANDS.has(qs[m.n].mode) ? `<div class="hx-review">${markedHtml(qs[m.n], m)}</div>`      // a hands-on question: every part, marked
+          : `<div class="small"><span class="was">${m.given ? esc(m.given) : 'No answer'}</span> <span class="dim">should be</span> <span class="is">${esc(m.expected_k || m.expected)}</span>${m.expected_k ? ` <span class="yomi inline" lang="ja">${esc(m.expected)}</span>` : ''}</div>`}
         ${m.explain.whys && m.explain.whys[m.given] ? `<div class="small">Your choice: ${esc(m.explain.whys[m.given])}</div>` : ''}
         ${m.explain.why ? `<div class="dim small">${esc(m.explain.why)}</div>` : ''}</li>`).join('')}</ul></section>` : ''}
       <div class="row center"><a class="btn" href="/tests" data-link>Back to tests</a><a class="btn primary" href="/" data-link>Home</a></div></div>`;

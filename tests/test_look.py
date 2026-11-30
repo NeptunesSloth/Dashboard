@@ -52,7 +52,8 @@ def test_the_palette_is_set_before_the_first_paint_by_a_script_file():
 
 
 def test_both_palettes_define_the_same_colours():
-    shared = {"--sans", "--serif", "--serif-latin", "--cjk", "--display", "--display-w", "--display-ls", "--nav-h", "--side", "--r", "--r-lg", "--r-xl"}
+    shared = {"--sans", "--serif", "--serif-latin", "--cjk", "--mono", "--display", "--display-w", "--display-ls", "--nav-h", "--side", "--r", "--r-lg",
+              "--r-xl"}
     assert set(DAY) - shared == set(NIGHT), sorted((set(DAY) - shared) ^ set(NIGHT))
     assert DAY["--bg"] == "#f1dfc6" and DAY["--accent"] == "#bd4b26"          # Clay: sand and terracotta
     assert NIGHT["--accent"] == "#9db0ff" and NIGHT["--ink"] == "#e9eeff"     # Neptune: periwinkle on the void
@@ -148,6 +149,26 @@ def test_the_writing_pad_and_the_picture_pins_follow_the_palette():
     assert ".pin.ok::after" in pins and ".pin.no::after" in pins and "dashed" in pins     # right and wrong are shapes too
     for part in (".pic-side", ".pic-art", ".pic-lines", ".pic .dot"):             # a place is a ring on the paint, a line, a slot beside it
         assert part in pins, part
+
+
+def test_the_hands_on_questions_follow_the_palette():
+    """A log, an exhibit and a terminal are paper by day and a dark slate by night; everything on them reads in both,
+    and a part once checked is marked by a shape and a word as well as a colour."""
+    hands = CSS[CSS.index("hands-on questions (hands.js)"):CSS.index("progress + settings")]
+    assert not re.search(r"#[0-9a-fA-F]{3,8}\b", hands), "a hard-coded colour in the hands-on styles"
+    assert "animation" not in hands and "transition" not in hands
+    for name, pal in (("day", DAY), ("night", NIGHT)):
+        for text in ("--term-ink", "--term-dim", "--term-prompt", "--good", "--bad"):
+            assert _contrast(pal[text], pal["--term"]) >= 4.5, (name, text, round(_contrast(pal[text], pal["--term"]), 2))
+        assert _contrast(pal["--term-ink"], pal["--term"]) >= 7, name
+        assert _contrast(pal["--term-ink"], pal["--term-hl"]) >= 4.5, name           # a chosen line of a log
+        assert _contrast(pal["--term-dim"], pal["--term-hl"]) >= 4.5, name
+    assert _lum(DAY["--term"]) > .8 and _lum(NIGHT["--term"]) < .05, "the log is paper by day and dark by night"
+    for part in (".hx-grid", ".hx-log", ".hx-term", ".hx-pairs", ".hx-targets", ".hx-exhibit", ".hx-mk.no"):
+        assert part in hands, part
+    # right and wrong: a solid ring and a tick, a dashed ring and a cross
+    assert "var(--i-tick)" in hands and "var(--i-cross)" in hands and "dashed var(--bad)" in hands
+    assert "font-family" not in hands and "var(--mono)" in hands and "monospace" in CSS[:CSS.index("/* ---- type, shape ---- */") + 900]
 
 
 def test_the_night_course_cards_are_of_one_weight():

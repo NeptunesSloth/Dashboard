@@ -22,7 +22,7 @@ import time
 import unicodedata
 import uuid
 
-from . import fsrs, hand, listening, packs, state, streak
+from . import fsrs, hand, hands, listening, packs, state, streak
 
 # The app's name, in one place: the page title, the nav and every screen read it from the overview ("app").
 # The package and its env vars keep their old names until they are renamed in one pass.
@@ -548,6 +548,8 @@ def _public_item(it: dict) -> dict:
         out["correct"] = it["choices"][it["answer"]]
     if it["type"] in ("multi", "order"):
         out["correct"] = (" + " if it["type"] == "multi" else " → ").join(truth_list(it))
+    if it["type"] in hands.TYPES:
+        out["correct"] = hands.answer_text(it)        # (the page shows it only once the question has been met)
     if it["type"] == "cloze":
         out["full"] = fill_cloze(it)
     if it["type"] == "pin":
@@ -785,7 +787,7 @@ def _mode_for(it: dict, card: dict | None, pack: dict) -> str:
     if t == "dialogue":
         # First rehearsals arrange the words; after that you answer from memory.
         return "dialogue_build" if rung < 2 else "dialogue_type"
-    return t          # mcq, multi, order: always the test itself
+    return t          # mcq, multi, order and the hands-on questions (table, lines, match, cli): always the question itself
 
 
 def _write_due(it: dict, card: dict | None, pack: dict) -> bool:
@@ -1131,6 +1133,8 @@ def build_exercise(it: dict, mode: str, pack: dict, seed: int = 0, met: set[str]
             ex["sub_kana"] = prev["l2"]          # the reading of the kanji line just quoted
     elif mode in PIC_MODES:
         _pic_exercise(ex, it, mode, pack, rng)
+    elif mode in hands.TYPES and it["type"] == mode:
+        hands.exercise(ex, it, rng)          # what the page shows; never an answer
     elif mode == "order":
         steps = list(it["steps"])
         for _ in range(8):                       # never hand over the answer already in order
@@ -1151,8 +1155,10 @@ def _truth(it: dict, mode: str) -> str:
             "mcq": it["choices"][it["answer"]] if it["type"] == "mcq" else None}.get(mode) or ""
 
 
-LIST_MODES = ("multi", "order", "dialogue_build", "dialogue_type")
+HANDS_TYPES = hands.TYPES           # the hands-on questions of the certificate courses (hands.py; cli.py reads commands)
+LIST_MODES = ("multi", "order", "dialogue_build", "dialogue_type", *HANDS_TYPES)      # answered with a list of strings
 _MODES = {"multi": {"multi"}, "order": {"order"}, "dialogue": {"dialogue_build", "dialogue_type"},
+          **{t: {t} for t in HANDS_TYPES},
           "vocab": {"choose_l1", "choose_l2", "build_l2", "type_l2", "listen"},
           "phrase": {"choose_l1", "choose_l2", "build_l2", "type_l2", "listen"},
           "cloze": {"cloze_choose", "cloze_type"},
@@ -1190,7 +1196,10 @@ def line_view(ln: dict) -> dict:
 
 
 def truth_list(it: dict) -> list[str]:
-    """The keyed answer of a multi (any order), order (this order) or dialogue (your lines) item."""
+    """The keyed answer of a multi (any order), order (this order) or dialogue (your lines) item; of a hands-on
+    question, the answer in the shape the page sends it (hands.key)."""
+    if it["type"] in HANDS_TYPES:
+        return hands.key(it)
     if it["type"] == "dialogue":
         return [it["lines"][i]["l2"] for i in my_lines(it)]
     return [it["choices"][i] for i in it["answers"]] if it["type"] == "multi" else list(it["steps"])
@@ -1216,6 +1225,10 @@ def check(it: dict, mode: str, answer) -> dict:
         return {**hand.check_self(answer), "expected": it["l2"]}
     if it["type"] == "listening" and mode == "listening":   # the tally of its questions, made by listening.answer
         return listening.check(it, answer)
+    if it["type"] in HANDS_TYPES:                           # every part graded, right only when all are (hands.py)
+        if mode != it["type"]:
+            return {"correct": False, "flag": None, "expected": "", "error": "bad mode"}
+        return hands.check(it, answer)
     if mode not in _MODES[it["type"]]:
         return {"correct": False, "flag": None, "expected": "", "error": "bad mode"}
     if it["type"] == "dialogue":
@@ -1249,7 +1262,7 @@ def check(it: dict, mode: str, answer) -> dict:
 
 def _explain(it: dict) -> dict:
     out = {}
-    if it["type"] in ("mcq", "multi", "order"):
+    if it["type"] in ("mcq", "multi", "order", *HANDS_TYPES):
         out["why"] = it.get("why", "")
         if it.get("whys"):
             # per-choice reasons, keyed by the choice text (the choices are shuffled when asked)
@@ -1451,6 +1464,9 @@ def _miss(st: dict, iid: str, given, now: float) -> None:
     shown = " / ".join(str(g) for g in given) if isinstance(given, (list, tuple)) else str(given or "")
     if isinstance(given, dict):
         shown = "(handwriting)"
+    it = packs.item_index().get(iid)
+    if it and it["type"] in HANDS_TYPES:
+        shown = hands.given_text(it, given) or "No answer"
     m[iid] = {"n": min(9, m.get(iid, {}).get("n", 0) + 1), "ts": now, "given": shown[:200]}
     if len(m) > 2000:
         for old in sorted(m, key=lambda k: m[k]["ts"])[:len(m) - 2000]:
@@ -1483,6 +1499,7 @@ def mistakes(course: str | None = None, limit: int = 40) -> dict:
                          "prompt": (it["l2"] if it["type"] == "glyph" else "") or it.get("q") or it.get("l1") or it.get("term")
                                    or it.get("title") or it.get("text", ""),
                          "expected": (it["rom"] if it["type"] == "glyph" else "") or _explain(it).get("answer")
+                                     or (hands.answer_text(it) if it["type"] in HANDS_TYPES else "")
                                      or (it.get("l2") or it.get("def") or it.get("answer") or "")})
             if it["type"] == "dialogue":             # a conversation: your lines, with kanji where the pack gives them
                 mine = [it["lines"][i] for i in my_lines(it)]
@@ -1654,7 +1671,7 @@ def build_session(course: str | None = None, size: int | None = None, now: float
         for cid, it in fresh:
             pack = packs.get(cid)
             # A new conversation is read through once (the whole exchange, both parts) before it is rehearsed.
-            if it["type"] not in ("mcq", "multi", "order", "listening"):      # (a conversation to hear is never read first)
+            if it["type"] not in ("mcq", "multi", "order", "listening", *HANDS_TYPES):      # (a conversation to hear is never read first)
                 new_exs.append((build_exercise(it, "intro", pack, seed, met),
                                 build_exercise(it, _mode_for(it, None, pack), pack, seed, met)))
             else:
@@ -1765,6 +1782,9 @@ def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: boo
                "explain": _explain(it)}
         if "expected_list" in res:
             out["expected_list"] = res["expected_list"]
+        for k in ("parts", "typed"):                 # a hands-on question: each part, right or wrong (cli: each line typed)
+            if k in res:
+                out[k] = res[k]
         if mode.startswith("line:") and it["type"] == "dialogue":
             out["line"] = line_view(it["lines"][int(mode.split(":", 1)[1])])     # the one line asked, to show as the pair
         if not retry:
@@ -1886,6 +1906,8 @@ def _apportion(weights: dict[str, float], n: int, available: dict[str, int]) -> 
 
 
 TEST_TYPES = ("mcq", "multi", "order")
+FULL_HANDS = (3, 5)       # a full-length mock opens with this many hands-on questions (as CompTIA's exams do), when the course has them
+QUICK_HANDS = 1           # and a quick test with one
 
 
 def _test_pool(pack: dict) -> dict[str, list[dict]]:
@@ -1895,6 +1917,41 @@ def _test_pool(pack: dict) -> dict[str, list[dict]]:
             if it["type"] in TEST_TYPES:
                 by_dom.setdefault(u["domain"], []).append(it)
     return by_dom
+
+
+def _hands_pool(pack: dict) -> list[dict]:
+    """The course's hands-on questions (tests and mocks ask them; placement never does)."""
+    return [it for u in pack["units"] for it in u["items"] if it["type"] in HANDS_TYPES]
+
+
+def item_domain(it: dict, unit: dict) -> str:
+    """The exam domain an item counts toward: its own (a hands-on question may name one), else its unit's."""
+    return str(it.get("domain") or unit.get("domain") or "")
+
+
+def _draw_cert(pack: dict, n_q: int, full: bool, rng: random.Random) -> list[tuple[dict, str]]:
+    """A mock's questions: its hands-on questions first (FULL_HANDS of them in a full-length mock, QUICK_HANDS in a quick
+    test, when the course has them), then the rest, shuffled. The split across domains follows the exam weights
+    over the whole test: a hands-on question takes a place of its own domain's share."""
+    by_dom = _test_pool(pack)
+    pool = _hands_pool(pack)
+    k = min(len(pool), rng.randint(*FULL_HANDS) if full else QUICK_HANDS, n_q)
+    picked = rng.sample(pool, k) if k else []
+    unit_of = {u["id"]: u for u in pack["units"]}
+    took: dict[str, int] = {}
+    for it in picked:
+        d = item_domain(it, unit_of[it["unit"]])
+        took[d] = took.get(d, 0) + 1
+    weights = {str(d["id"]): float(d["weight"]) for d in pack["exam"]["domains"]}
+    split = _apportion(weights, n_q, {d: len(by_dom.get(d, [])) + took.get(d, 0) for d in weights})
+    rest = {d: max(0, split[d] - took.get(d, 0)) for d in split}
+    over = sum(rest.values()) + k - n_q          # (only when hands-on questions outnumber a domain's share)
+    while over > 0 and any(rest.values()):
+        rest[max(rest, key=lambda d: rest[d])] -= 1
+        over -= 1
+    chosen = [(it, it["type"]) for dom, n in rest.items() for it in rng.sample(by_dom.get(dom, []), n)]
+    rng.shuffle(chosen)
+    return [(it, it["type"]) for it in picked] + chosen
 
 
 def readiness(st: dict, pack: dict, now: float) -> dict:
@@ -1940,6 +1997,7 @@ def trial_info(course: str, now: float | None = None) -> dict:
         st = state.get()
         full = None
         ready_for_exam = None
+        hands_n = 0                      # the hands-on questions a mock can open with
         if pack["kind"] == "cert":
             pool = sum(len(v) for v in _test_pool(pack).values())
             ex = pack["exam"]
@@ -1950,6 +2008,7 @@ def trial_info(course: str, now: float | None = None) -> dict:
             if ex.get("full") and pool >= ex["full"]["questions"]:
                 full = {"questions": ex["full"]["questions"], "minutes": ex["full"]["minutes"]}
             ready_for_exam = readiness(st, pack, now)
+            hands_n = len(_hands_pool(pack))
         else:
             seen = sum(1 for u in pack["units"] for it in u["items"] if (st["cards"].get(it["id"]) or {}).get("reps"))
             n = 20
@@ -1968,7 +2027,8 @@ def trial_info(course: str, now: float | None = None) -> dict:
         weak = sorted(({"title": v[0], "pct": round(100 * v[1] / v[2]), "total": v[2]} for v in agg.values() if v[2] >= 3), key=lambda x: x["pct"])
         return {"ok": True, "course": course, "name": name, "questions": n, "minutes": minutes,
                 "pass_pct": pass_pct, "ready": ready, "need": need, "history": history, "full": full,
-                "readiness": ready_for_exam, "best": max((t["pct"] for t in history), default=None), "weak": weak[:3]}
+                "readiness": ready_for_exam, "best": max((t["pct"] for t in history), default=None), "weak": weak[:3],
+                "hands": hands_n}
 
 
 def start_trial(course: str, full: bool = False, now: float | None = None) -> dict:
@@ -1986,16 +2046,12 @@ def start_trial(course: str, full: bool = False, now: float | None = None) -> di
         st = state.get()
         chosen: list[tuple[dict, str]] = []
         if pack["kind"] == "cert":
-            by_dom = _test_pool(pack)
-            weights = {str(d["id"]): float(d["weight"]) for d in pack["exam"]["domains"]}
-            split = _apportion(weights, n_q, {k: len(v) for k, v in by_dom.items()})
-            for dom, k in split.items():
-                chosen += [(it, it["type"]) for it in rng.sample(by_dom.get(dom, []), k)]
+            chosen = _draw_cert(pack, n_q, bool(full), rng)      # (already in order: the hands-on questions first)
         else:
             seen = [it for u in pack["units"] for it in u["items"] if (st["cards"].get(it["id"]) or {}).get("reps")]
             for it in rng.sample(seen, n_q):
                 chosen.append((it, _typed_mode(it, rng)))
-        rng.shuffle(chosen)
+            rng.shuffle(chosen)
         tid = uuid.uuid4().hex[:12]
         seed = rng.randrange(1 << 30)
         qs = []
@@ -2045,9 +2101,11 @@ def submit_trial(trial_id: str, answers: list, now: float | None = None) -> dict
             res = check(it, mode, given)
             ok = bool(res["correct"]) and bool(given)
             shown = (" + " if mode == "multi" else " → ").join(given) if isinstance(given, list) else given
+            if it["type"] in HANDS_TYPES:
+                shown = hands.given_text(it, given)
             right += ok
             unit = next(u for u in pack["units"] if u["id"] == it["unit"])
-            dom = unit.get("domain") or unit["title"]
+            dom = item_domain(it, unit) or unit["title"]
             by_dom.setdefault(dom, [0, 0])
             by_dom[dom][0] += ok
             by_dom[dom][1] += 1
@@ -2055,7 +2113,7 @@ def submit_trial(trial_id: str, answers: list, now: float | None = None) -> dict
                            **({"expected_k": res["expected_k"]} if res.get("expected_k") else {}),
                            "prompt": it.get("q") or it.get("l1") or it.get("text", "")
                                      or (it["lines"][int(mode.split(":", 1)[1])]["l1"] if mode.startswith("line:") else ""),
-                           "explain": _explain(it)})
+                           "explain": _explain(it), **{k: res[k] for k in ("parts", "typed") if k in res}})
             # A wrong answer on something you have studied sends it back to the review
             # queue. Unanswered questions and items you have not met yet change nothing:
             # a test must never mark material as learned or punish a timeout.
@@ -2099,15 +2157,27 @@ def _stage_cap(pack: dict) -> int:
     return max(PLACEMENT_MAX_QUESTIONS, PLACEMENT_PER_UNIT[pack["kind"]] * len(pack["units"]))
 
 
+def _placement_pool(pack: dict, unit: dict) -> list[dict]:
+    """What placement may ask of a unit. Never a hands-on question: those are met in study, then in tests."""
+    if pack["kind"] == "language":
+        return list(unit["items"])
+    return [it for it in unit["items"] if it["type"] in TEST_TYPES] or [it for it in unit["items"] if it["type"] not in HANDS_TYPES]
+
+
+def _placement_skip(pl: dict) -> None:
+    """Move past the units placement has nothing to ask of (a unit of hands-on questions): they are studied as they come."""
+    pack = packs.get(pl["stages"][pl["si"]])
+    while pl["su"] < len(pack["units"]) and not _placement_pool(pack, pack["units"][pl["su"]]):
+        pl["su"] += 1
+        pl["unit"] += 1
+
+
 def _placement_block(st: dict, pl: dict) -> list[dict]:
     """The next unit's questions: the hardest format for each sampled item."""
     pack = packs.get(pl["stages"][pl["si"]])
     unit = pack["units"][pl["su"]]
     rng = random.Random(f"{pl['seed']}:{unit['id']}")
-    if pack["kind"] == "language":
-        pool = list(unit["items"])
-    else:
-        pool = [it for it in unit["items"] if it["type"] in TEST_TYPES] or list(unit["items"])
+    pool = _placement_pool(pack, unit)
     picks = rng.sample(pool, min(PLACEMENT_PER_UNIT[pack["kind"]], len(pool)))
     block = []
     for it in picks:
@@ -2165,6 +2235,9 @@ def placement_start(course: str, now: float | None = None) -> dict:
         pid = uuid.uuid4().hex[:12]
         pl = {"course": key, "stages": stages, "si": 0, "su": first, "started": now, "seed": random.randrange(1 << 30),
               "unit": first, "fails": 0, "passed": [], "asked": 0, "right": 0, "stage_asked": 0, "stage_passed": first}
+        _placement_skip(pl)
+        if pl["su"] >= len(packs.get(stages[0])["units"]):
+            return {"ok": False, "error": "This course has nothing a placement test can ask yet."}
         opens[pid] = pl
         block = _placement_block(st, pl)
         state.save()
@@ -2177,8 +2250,8 @@ def _mark_known(st: dict, pack: dict, unit: dict, proven: set[str], now: float) 
     check over the next two weeks (so a lucky pass is caught by ordinary reviews)."""
     n = 0
     for i, it in enumerate(unit["items"]):
-        if (st["cards"].get(it["id"]) or {}).get("reps"):
-            continue
+        if (st["cards"].get(it["id"]) or {}).get("reps") or it["type"] in HANDS_TYPES:
+            continue                       # (a hands-on question is never marked known by placement: it is met in study)
         card = fsrs.review(fsrs.new_card(), fsrs.EASY if it["id"] in proven else fsrs.GOOD, now,
                            float(st["settings"]["retention"]))
         card["due"] = now + fsrs.DAY * (2 + (i * 5 + len(unit["items"])) % 12)
@@ -2245,6 +2318,7 @@ def placement_answer(placement_id: str, answers: list, now: float | None = None,
         pl["placed"] = pl.get("placed", 0) + placed
         pl["unit"] += 1
         pl["su"] += 1
+        _placement_skip(pl)
         if pl["su"] >= len(pack["units"]):
             # the end of a stage: on into the next one only if every unit of this one was known
             stop = not (pl["stage_passed"] == len(pack["units"]) and pl["si"] + 1 < len(pl["stages"]))

@@ -22,7 +22,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel
 
-from . import drills, engine, hand, listening, packs, reader, state, streak
+from . import cli, drills, engine, hand, listening, packs, reader, state, streak
 
 STATIC = Path(__file__).parent / "static"
 app = FastAPI(title=engine.APP_NAME, docs_url=None, redoc_url=None, openapi_url=None)
@@ -117,6 +117,11 @@ def vendor(name: str):
         raise HTTPException(404, "no such file")
     return FileResponse(STATIC / "vendor" / "pdfjs" / name, media_type="text/javascript",
                         headers={"Cache-Control": "public, max-age=604800"})
+
+
+@app.get("/hands.js")
+def hands_js():
+    return _file("hands.js", "text/javascript")
 
 
 @app.get("/handwriting.js")
@@ -287,8 +292,8 @@ def _voices(v) -> list[str] | None:
 
 
 def _clip(a):
-    if isinstance(a, list):
-        return [str(x)[:400] for x in a[:12]]
+    if isinstance(a, list):                  # (40: the lines typed for a command-line task, the cells of a table)
+        return [str(x)[:400] for x in a[:40]]
     return a[:400] if isinstance(a, str) else a
 
 
@@ -469,6 +474,22 @@ def line(body: LineIn):
         raise HTTPException(400, res["error"])
     ln = it["lines"][body.index]
     return {**res, **engine.line_view(ln)}
+
+
+class PromptIn(BaseModel):
+    item: str
+    lines: list[str] = []
+
+
+@app.post("/api/cli/prompt", dependencies=API)
+def cli_prompt(body: PromptIn):
+    """A command-line task: the prompt shown before each line typed and after the last (it follows the mode: interface,
+    router, line...). For display only, worked out by the grader's own reading of the lines; nothing is graded or kept."""
+    it = packs.item_index().get(body.item[:80])
+    if not it or it["type"] != "cli":
+        raise HTTPException(404, "unknown task")
+    lines = [str(x)[:cli.MAX_LINE] for x in body.lines[:cli.MAX_LINES]]
+    return {"ok": True, "prompts": cli.prompts(it["prompt"], lines, it.get("shell", "ios"))}
 
 
 @app.post("/api/session/finish", dependencies=API)

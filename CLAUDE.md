@@ -63,6 +63,9 @@ sect_academy/
                 (ja/: KanjiVG, CC BY-SA 3.0; zh/: Make Me a Hanzi, Arphic Public
                 License, ARPHICPL.TXT kept unaltered beside it)
   engine.py     enrolment, sessions, server-side grading, placement, tests (mock exams); APP_NAME
+  hands.py      the hands-on questions of the cert courses (table, lines, match, cli): validation, what the page
+                is given, grading part by part, the short text of an answer; cli.py reads and grades commands
+                (IOS keyword table per mode, interface names, the mode tracker; Linux / Windows exact forms)
   listening.py  the Listening add-on: what a word counts as per language (coverage, used by the validator,
                 the checker and the run-time gate), the draw of questions, grading a conversation, the follow-ups
                 (which words of a line are blanked, grading them), the routes' logic
@@ -88,6 +91,7 @@ sect_academy/
                 night, on <html> before the first paint), academy.js (shell: setup, home, study, library,
                 tests, progress and settings), reader.js (Read: shelf, pages, lookup card, dictionary, My words),
                 pictures.js (picture lessons: pins, drag/tap exercises),
+                hands.js (hands-on questions: the table, log, match and terminal, answered and marked),
                 handwriting.js (writing pad, live stroke hints, demo, self-check),
                 voices.js (speech: local voices only, and the learner's choice among them; every other file speaks through it),
                 listening.js (a conversation heard before it is read: player, questions, transcript, the say-it step, follow-ups),
@@ -101,7 +105,7 @@ tests/          test_engine.py, test_learner.py, test_tracks.py, test_drills_lan
                 test_kanji_lines.py, test_voices.py, test_shelf.py, test_listening.py, test_games.py, test_look.py,
                 test_old_saves.py (a save from the game days loads, studies and saves clean; data/old_save_with_colony.json),
                 test_lexicon_zh_ja.py, lexicon_quality.py (zh/ja hit rate and word boundaries on the courses),
-                smoke_browser.py
+                test_hands.py, test_cli.py (hands-on questions; the IOS reader), smoke_browser.py
 docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture lessons, the two Home pictures), research
                 (docs/research keeps notes on cultivation/colony games as history)
 ```
@@ -113,7 +117,7 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
 - **Content is the product.** A wrong answer key teaches an error. New or edited
   items need the validator clean and a second, independent check.
 - **Cert courses are meant to be harder than the exam**: scenario stems, 85%
-  pass mark, `multi` (choose N) and `order` items, a full-length mock.
+  pass mark, `multi` (choose N) and `order` items, hands-on questions, a full-length mock.
   The learner calls these **Tests** (nav, `/tests`; `/trials` still opens the page).
 - **Study only.** There is no game: no rewards, currencies, levels or
   characters (the sloth is a mark beside the name: it has no moods, reacts to nothing and never speaks).
@@ -272,6 +276,18 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   script or the romanisation cut from the line's own `rom` (`_piece_roms`; pinyin by `_zh_roms`, tones as the
   line writes them; also kana as written, the kanji spelling, a Korean word romanised alone), spacing ignored.
   Both follow-ups are practice: they write nothing (the session's record keeps which gaps were issued).
+- **Hands-on questions** (`hands.py`, `cli.py`, `static/hands.js`; authoring in docs/ACADEMY_CONTENT.md): the
+  exams' performance-based questions, never called PBQs on screen. Types `table` (blanks chosen per cell), `lines`
+  (pick N lines of a log), `match` (pairs, decoys) and `cli` (commands typed at a terminal; `shell` ios by default,
+  linux, windows). One card each, mode = type, scheduled like an `mcq`, all-or-nothing; a result carries `parts`
+  (and `typed` for cli) so the page marks every part (tick or cross, solid or dashed, words). The page sends a list
+  of strings (`LIST_MODES`; `_clip` keeps 40); the prompt shown follows the mode via `/api/cli/prompt`, display
+  only. IOS lines are read as IOS reads them: keywords by unique prefix per mode, interface names normalised,
+  passwords keep their case, `exit` / `end` / `show` / saving not marked but `exit` still moves the mode (a sub-mode
+  command after it is wrong); every form in a pack must parse against the table (the validator). A full mock opens
+  with 3-5 (`FULL_HANDS`), a quick test with one, counted in their item's `domain` (`item_domain`); placement skips
+  them (`_placement_pool`, `_placement_skip`) and never marks one known; the games never play them (`NOT_PLAYED`).
+  Content: `<course>_hands.yaml`, unit "Hands-on practice", ids `<prefix>-h-NN`.
 - **Exam versions**: CySA+ is CS0-004 (June 2026). CCNA follows v2.0 (first
   test 3 February 2027; v1.1 is live until then). Topics v2.0 dropped sit in
   `cn-bg-*` units under domain `x` (weight 0), so tests never draw them.

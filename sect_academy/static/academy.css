@@ -27,6 +27,9 @@
   --pad: #f7f4ec; --pad-rim: #cfc8b6; --pad-dip: rgba(60, 40, 10, .16); --pad-grid: #c4bba6; --pad-ghost: #b3ab98; --pad-ink: #1d1e21; --pad-hint: #cf4a36;
   /* a picture lesson: the mat round the painting, and a pin (its face, its number, the rim that parts it from the paint) */
   --mat: #fff6e6; --pin: #fff6e6; --pin-ink: #3a2318; --pin-rim: #3a2318; --pin-lit: #bd4b26; --pin-lit-ink: #fff6e6;
+  /* a log, an exhibit and a terminal of the hands-on questions (paper by day, a dark slate by night): its ground, its
+     text, the line numbers, the prompt, the rim, and a chosen line */
+  --term: #fbf5ec; --term-ink: #2b1a10; --term-dim: #6e4e3b; --term-prompt: #9c3a17; --term-rim: #d9c3a3; --term-hl: #f6dcc4;
   --page-art: none;
   --i-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 12.800l4.300 4.300L18.800 7.4' fill='none' stroke='%23fff6e6' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --i-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' fill='none' stroke='%23fff6e6' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E");
@@ -35,6 +38,7 @@
   --serif-latin: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Charter, "Bitstream Charter", "Noto Serif", Georgia, "Times New Roman", "Liberation Serif";
   --serif: var(--serif-latin), serif;
   --cjk: "Noto Sans CJK SC", "Noto Sans CJK JP", "Noto Sans CJK KR", "PingFang SC", "Hiragino Sans", "Yu Gothic", "Malgun Gothic", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
   --display: var(--serif); --display-w: 700; --display-ls: -.012em;
   --nav-h: 60px; --side: 214px; --r: 16px; --r-lg: 26px; --r-xl: 38px;
 }
@@ -57,6 +61,7 @@
   --peb: #e9eeff; --peb-lo: #9fb0e8; --peb-hi: #ffffff; --peb-hole: #0a1444; --peb-rim: #e9eeff;
   --pad: #0e1b4d; --pad-rim: #3a4b99; --pad-dip: rgba(0, 0, 12, .5); --pad-grid: #5568c0; --pad-ghost: #aab8ee; --pad-ink: #eef2ff; --pad-hint: #ff9f8c;
   --mat: #162768; --pin: #0e1b4d; --pin-ink: #e9eeff; --pin-rim: #e9eeff; --pin-lit: #9db0ff; --pin-lit-ink: #0a1238;
+  --term: #040a26; --term-ink: #e4eaff; --term-dim: #97a3cc; --term-prompt: #b5c3ff; --term-rim: #2c3b86; --term-hl: #1b2c78;
   --page-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1100' height='900'%3E%3Ccircle cx='181' cy='621' r='0.8' fill='%23c7d4ff' opacity='0.36'/%3E%3Ccircle cx='1089' cy='427' r='1.4' fill='%23ffeccf' opacity='0.49'/%3E%3Ccircle cx='260' cy='3' r='0.6' fill='%23dfe7ff' opacity='0.41'/%3E%3Ccircle cx='159' cy='676' r='1.3' fill='%23bcd0ff' opacity='0.45'/%3E%3Ccircle cx='1097' cy='665' r='1.2' fill='%23dfe7ff' opacity='0.42'/%3E%3Ccircle cx='1052' cy='486' r='0.8' fill='%23ffffff' opacity='0.43'/%3E%3Ccircle cx='26' cy='667' r='0.5' fill='%23dfe7ff' opacity='0.50'/%3E%3Ccircle cx='498' cy='497' r='0.5' fill='%23c7d4ff' opacity='0.36'/%3E%3Ccircle cx='732' cy='423' r='1.1' fill='%23c7d4ff' opacity='0.19'/%3E%3Ccircle cx='229' cy='872' r='1.2' fill='%23ffeccf' opacity='0.48'/%3E%3Ccircle cx='1088' cy='64' r='0.7' fill='%23bcd0ff' opacity='0.39'/%3E%3Ccircle cx='221' cy='831' r='1.2' fill='%23ffffff' opacity='0.33'/%3E%3Ccircle cx='1050' cy='451' r='0.5' fill='%23ffffff' opacity='0.36'/%3E%3Ccircle cx='30' cy='84' r='0.9' fill='%23bcd0ff' opacity='0.58'/%3E%3Ccircle cx='3' cy='63' r='0.7' fill='%23ffeccf' opacity='0.38'/%3E%3Ccircle cx='670' cy='501' r='0.7' fill='%23c7d4ff' opacity='0.24'/%3E%3Ccircle cx='689' cy='750' r='0.5' fill='%23ffffff' opacity='0.48'/%3E%3Ccircle cx='270' cy='152' r='1.3' fill='%23bcd0ff' opacity='0.23'/%3E%3Ccircle cx='412' cy='615' r='0.8' fill='%23c7d4ff' opacity='0.54'/%3E%3Ccircle cx='448' cy='890' r='1.4' fill='%23ffffff' opacity='0.66'/%3E%3Ccircle cx='540' cy='338' r='0.5' fill='%23c7d4ff' opacity='0.53'/%3E%3Ccircle cx='618' cy='395' r='0.6' fill='%23dfe7ff' opacity='0.47'/%3E%3Ccircle cx='921' cy='47' r='0.5' fill='%23bcd0ff' opacity='0.28'/%3E%3Ccircle cx='273' cy='355' r='1.2' fill='%23c7d4ff' opacity='0.43'/%3E%3Ccircle cx='1082' cy='671' r='0.6' fill='%23ffeccf' opacity='0.27'/%3E%3Ccircle cx='1003' cy='431' r='1.4' fill='%23ffffff' opacity='0.79'/%3E%3Ccircle cx='875' cy='793' r='0.7' fill='%23ffeccf' opacity='0.34'/%3E%3Ccircle cx='993' cy='429' r='0.5' fill='%23c7d4ff' opacity='0.41'/%3E%3Ccircle cx='845' cy='9' r='0.8' fill='%23dfe7ff' opacity='0.56'/%3E%3Ccircle cx='291' cy='294' r='0.5' fill='%23bcd0ff' opacity='0.56'/%3E%3Ccircle cx='283' cy='365' r='1.4' fill='%23c7d4ff' opacity='0.79'/%3E%3Ccircle cx='156' cy='357' r='0.5' fill='%23c7d4ff' opacity='0.43'/%3E%3Ccircle cx='79' cy='107' r='0.5' fill='%23ffffff' opacity='0.29'/%3E%3Ccircle cx='436' cy='799' r='0.7' fill='%23bcd0ff' opacity='0.24'/%3E%3Ccircle cx='222' cy='670' r='0.9' fill='%23ffeccf' opacity='0.41'/%3E%3Ccircle cx='961' cy='697' r='1.0' fill='%23bcd0ff' opacity='0.16'/%3E%3Ccircle cx='951' cy='358' r='0.7' fill='%23c7d4ff' opacity='0.52'/%3E%3Ccircle cx='278' cy='627' r='0.5' fill='%23bcd0ff' opacity='0.18'/%3E%3Ccircle cx='172' cy='654' r='1.5' fill='%23ffeccf' opacity='0.75'/%3E%3Ccircle cx='539' cy='516' r='0.7' fill='%23ffeccf' opacity='0.19'/%3E%3Ccircle cx='808' cy='870' r='0.5' fill='%23ffeccf' opacity='0.45'/%3E%3Ccircle cx='834' cy='171' r='0.7' fill='%23c7d4ff' opacity='0.30'/%3E%3Ccircle cx='391' cy='286' r='1.5' fill='%23dfe7ff' opacity='0.46'/%3E%3Ccircle cx='717' cy='564' r='1.0' fill='%23ffeccf' opacity='0.57'/%3E%3Ccircle cx='684' cy='18' r='0.8' fill='%23ffeccf' opacity='0.35'/%3E%3Ccircle cx='564' cy='788' r='0.5' fill='%23bcd0ff' opacity='0.17'/%3E%3Ccircle cx='46' cy='248' r='0.7' fill='%23bcd0ff' opacity='0.33'/%3E%3Ccircle cx='502' cy='213' r='0.6' fill='%23dfe7ff' opacity='0.36'/%3E%3Ccircle cx='41' cy='156' r='0.6' fill='%23c7d4ff' opacity='0.41'/%3E%3Ccircle cx='857' cy='564' r='0.9' fill='%23ffeccf' opacity='0.44'/%3E%3Ccircle cx='769' cy='615' r='0.5' fill='%23bcd0ff' opacity='0.55'/%3E%3Ccircle cx='337' cy='344' r='0.6' fill='%23dfe7ff' opacity='0.46'/%3E%3Ccircle cx='178' cy='182' r='1.2' fill='%23dfe7ff' opacity='0.46'/%3E%3Ccircle cx='609' cy='72' r='0.5' fill='%23bcd0ff' opacity='0.56'/%3E%3Ccircle cx='1081' cy='892' r='0.5' fill='%23ffffff' opacity='0.34'/%3E%3Ccircle cx='409' cy='524' r='0.5' fill='%23dfe7ff' opacity='0.19'/%3E%3Ccircle cx='354' cy='229' r='1.1' fill='%23ffeccf' opacity='0.22'/%3E%3Ccircle cx='220' cy='538' r='0.5' fill='%23bcd0ff' opacity='0.32'/%3E%3Ccircle cx='514' cy='393' r='0.7' fill='%23c7d4ff' opacity='0.28'/%3E%3Ccircle cx='734' cy='560' r='0.5' fill='%23c7d4ff' opacity='0.57'/%3E%3Ccircle cx='38' cy='729' r='1.3' fill='%23dfe7ff' opacity='0.71'/%3E%3Ccircle cx='82' cy='522' r='0.6' fill='%23bcd0ff' opacity='0.35'/%3E%3Ccircle cx='264' cy='7' r='0.7' fill='%23ffffff' opacity='0.20'/%3E%3Ccircle cx='209' cy='334' r='0.5' fill='%23ffeccf' opacity='0.23'/%3E%3Ccircle cx='871' cy='740' r='0.6' fill='%23c7d4ff' opacity='0.18'/%3E%3Ccircle cx='459' cy='794' r='0.5' fill='%23ffeccf' opacity='0.40'/%3E%3Ccircle cx='1018' cy='795' r='0.5' fill='%23dfe7ff' opacity='0.40'/%3E%3Ccircle cx='479' cy='749' r='1.5' fill='%23c7d4ff' opacity='0.69'/%3E%3Ccircle cx='66' cy='734' r='0.7' fill='%23bcd0ff' opacity='0.42'/%3E%3Ccircle cx='747' cy='609' r='0.5' fill='%23ffffff' opacity='0.22'/%3E%3Ccircle cx='328' cy='564' r='1.2' fill='%23dfe7ff' opacity='0.19'/%3E%3Ccircle cx='205' cy='88' r='1.1' fill='%23ffffff' opacity='0.31'/%3E%3Ccircle cx='65' cy='33' r='0.6' fill='%23bcd0ff' opacity='0.45'/%3E%3Ccircle cx='174' cy='94' r='1.3' fill='%23bcd0ff' opacity='0.64'/%3E%3Ccircle cx='219' cy='174' r='1.4' fill='%23ffffff' opacity='0.59'/%3E%3Ccircle cx='910' cy='192' r='0.5' fill='%23ffeccf' opacity='0.31'/%3E%3Ccircle cx='696' cy='578' r='0.5' fill='%23bcd0ff' opacity='0.31'/%3E%3Ccircle cx='178' cy='766' r='1.0' fill='%23dfe7ff' opacity='0.54'/%3E%3Ccircle cx='239' cy='700' r='1.2' fill='%23dfe7ff' opacity='0.38'/%3E%3Ccircle cx='1067' cy='351' r='1.3' fill='%23ffffff' opacity='0.80'/%3E%3Ccircle cx='12' cy='317' r='0.7' fill='%23bcd0ff' opacity='0.42'/%3E%3Ccircle cx='712' cy='145' r='1.3' fill='%23bcd0ff' opacity='0.64'/%3E%3Ccircle cx='228' cy='898' r='0.7' fill='%23ffffff' opacity='0.49'/%3E%3Ccircle cx='1001' cy='216' r='0.7' fill='%23ffffff' opacity='0.31'/%3E%3Ccircle cx='630' cy='895' r='1.3' fill='%23dfe7ff' opacity='0.56'/%3E%3Ccircle cx='1083' cy='666' r='0.9' fill='%23ffeccf' opacity='0.25'/%3E%3C/svg%3E"), radial-gradient(1300px circle at calc(100% - 260px) 200px, #0d1a4a 0%, #091237 34%, #070b26 70%, #050920 100%);
   --i-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 12.800l4.300 4.300L18.800 7.4' fill='none' stroke='%230a1238' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --i-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' fill='none' stroke='%230a1238' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E");
@@ -656,6 +661,102 @@ table.items td:first-child { font-weight: 700; }
 .optset input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .optset label:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
 .drill-row { margin-top: 12px; }
+
+/* ---------- hands-on questions (hands.js): a table to complete, a log to read, items to match, a terminal ----------
+   The shared surfaces and controls, on the tokens. A log, an exhibit and a terminal are a sheet of paper by day and a
+   dark slate by night (--term*), in the system's monospace. Once checked, each part is marked by a tick on a solid
+   ring or a cross on a dashed one, and in words ("right", "should be 443", "missed"): never by colour alone. */
+.hx { margin-top: 22px; text-align: left; }
+.hx-exhibit { margin: 16px 0 0; }
+.hx-exhibit figcaption { margin: 0 0 6px; font-weight: 650; }
+.hx-pre, .hx-key { margin: 0; padding: 14px 18px; border-radius: var(--r); background: var(--term); color: var(--term-ink); font: 500 .86rem/1.5 var(--mono);
+  white-space: pre; overflow-x: auto; box-shadow: inset 0 2px 4px var(--press), inset 0 0 0 1px var(--term-rim); }
+.verdict .hx-key { margin-top: 6px; font-size: .84rem; }
+.hx-mk { flex: none; display: inline-block; width: 22px; height: 22px; border-radius: 50%; vertical-align: -6px; background: var(--good) var(--i-tick) center / 62% no-repeat; }
+.hx-mk.no { background: var(--bad) var(--i-cross) center / 62% no-repeat; }
+.hx-word { font: 700 .82rem/1.3 var(--sans); overflow-wrap: anywhere; }
+.hx-res { display: inline-flex; gap: 6px; align-items: center; }
+/* a table: a clay sheet with a raised header; an empty cell holds a choice pressed into it */
+.hx-grid { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border-radius: var(--r-lg); overflow: hidden;
+  box-shadow: inset 0 2px 0 var(--hi), 0 5px 0 var(--edge), 0 14px 18px -10px var(--shade); }
+.hx-grid th, .hx-grid td { padding: 10px 14px; text-align: left; vertical-align: middle; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.hx-grid th { background: var(--raise); border-top: 0; font-size: .86rem; font-weight: 700; color: var(--dim); }
+.hx-grid select.in { min-width: 9.5em; min-height: 42px; padding: 6px 10px; }
+.hx-marked .hx-blank { min-width: 9em; }
+.hx-marked .hx-blank > * { margin-right: 6px; }
+.hx-v { font-weight: 700; }
+.hx-blank.ok { background: var(--good-soft); color: var(--good-ink); box-shadow: inset 0 0 0 3px var(--good); }
+.hx-blank.no { background: var(--bad-soft); color: var(--bad-ink); outline: 3px dashed var(--bad); outline-offset: -4px; }
+.hx-blank.no .hx-v { text-decoration: line-through; text-decoration-thickness: 2px; }
+/* a log: numbered lines on the sheet; a chosen line is ringed, lit and ticked in its box */
+.hx-count { margin: 0 0 8px; color: var(--dim); font-weight: 650; }
+.hx-log { list-style: none; margin: 0; padding: 8px; border-radius: var(--r-lg); background: var(--term); box-shadow: inset 0 2px 5px var(--press), inset 0 0 0 1px var(--term-rim); }
+.hx-ln { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; width: 100%;
+  padding: 7px 10px; border-radius: 10px; color: var(--term-ink); font: 500 .86rem/1.5 var(--mono); }
+button.hx-ln { cursor: pointer; }
+button.hx-ln:hover { background: color-mix(in srgb, var(--term-hl) 55%, transparent); }
+.hx-ln:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; }
+.hx-no { color: var(--term-dim); text-align: right; user-select: none; }
+.hx-tx { white-space: pre-wrap; overflow-wrap: anywhere; }
+.hx-pick { width: 20px; height: 20px; border-radius: 6px; margin-top: 1px; box-shadow: inset 0 0 0 2px var(--term-dim); }
+.hx-ln.on { background: var(--term-hl); box-shadow: inset 0 0 0 2px var(--accent); }
+.hx-ln.on .hx-pick { background: var(--accent) var(--i-tick) center / 72% no-repeat; box-shadow: none; }
+.hx-ln.ok { background: var(--good-soft); color: var(--good-ink); box-shadow: inset 0 0 0 2px var(--good); }
+.hx-ln.no { background: var(--bad-soft); color: var(--bad-ink); outline: 2px dashed var(--bad); outline-offset: -2px; }
+.hx-ln.miss { outline: 2px dashed var(--bad); outline-offset: -2px; } .hx-ln.miss .hx-word { color: var(--bad); }
+.hx-ln.ok .hx-no, .hx-ln.no .hx-no { color: inherit; }
+/* a match: the items on clay, each with the well its match goes in; the matches beside them, numbered */
+.hx-match { display: grid; gap: 18px 26px; }
+@media (min-width: 760px) { .hx-match:not(.hx-marked) { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; } }
+.hx-pairs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hx-left { all: unset; box-sizing: border-box; display: grid; gap: 7px; width: 100%; padding: 12px 16px; border-radius: 20px; background: var(--surface); color: var(--ink);
+  box-shadow: inset 0 2px 0 var(--hi), 0 4px 0 var(--edge), 0 10px 14px -8px var(--shade); }
+button.hx-left { cursor: pointer; }
+.hx-left:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.hx-left.on { background: var(--accent-soft); box-shadow: inset 0 0 0 3px var(--accent), 0 4px 0 var(--accent); }
+.hx-lt { font-weight: 650; overflow-wrap: anywhere; }
+.hx-slot { display: block; padding: 8px 12px; border-radius: 12px; background: var(--well); box-shadow: inset 0 2px 4px var(--press); color: var(--dim); font-size: .95rem; overflow-wrap: anywhere; }
+.hx-slot.set { color: var(--ink); font-weight: 650; }
+.hx-left.ok { background: var(--good-soft); color: var(--good-ink); box-shadow: inset 0 0 0 3px var(--good), 0 4px 0 var(--edge); }
+.hx-left.no { background: var(--bad-soft); color: var(--bad-ink); outline: 3px dashed var(--bad); outline-offset: -3px; }
+.hx-left.ok .hx-slot, .hx-left.no .hx-slot { color: inherit; background: none; box-shadow: inset 0 0 0 1px currentColor; }
+.hx-left.no .hx-slot { text-decoration: line-through; text-decoration-thickness: 2px; }
+@media (min-width: 700px) {        /* once marked: the item on the left, what was given beside it, the mark under that */
+  .hx-marked .hx-left { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 16px; align-items: center; }
+  .hx-marked .hx-left .hx-lt { grid-row: span 2; } .hx-marked .hx-left .hx-res { grid-column: 2; }
+}
+.hx-side { display: grid; gap: 10px; align-content: start; }
+.hx-help { margin: 0; }
+.hx-targets { display: grid; gap: 10px; }
+.hx-t { display: flex; gap: 10px; align-items: center; text-align: left; min-height: 48px; padding: 8px 14px; border: 0; border-radius: 16px; background: var(--raise); color: var(--ink);
+  font-weight: 650; line-height: 1.3; box-shadow: inset 0 2px 0 var(--hi), 0 3px 0 var(--edge); }
+.hx-t:active { transform: translateY(3px); box-shadow: inset 0 2px 0 var(--hi); }
+.hx-t kbd { font: 700 .8rem/1 var(--sans); width: 26px; height: 26px; border-radius: 8px; background: var(--well); display: grid; place-items: center; flex: none; color: var(--dim); }
+/* a terminal: the lines typed, each after the prompt it was typed at, then the line being typed */
+.hx-term { border-radius: var(--r-lg); background: var(--term); color: var(--term-ink); padding: 14px 18px; font: 500 .95rem/1.6 var(--mono); max-height: 46dvh; overflow-y: auto;
+  box-shadow: inset 0 3px 6px var(--press), inset 0 0 0 1px var(--term-rim); }
+.hx-hist { list-style: none; margin: 0; padding: 0; }
+.hx-hist li { display: flex; flex-wrap: wrap; gap: 0 .6em; align-items: baseline; padding: 1px 0; }
+.hx-pr { color: var(--term-prompt); font-weight: 700; white-space: nowrap; }
+.hx-cmd { white-space: pre-wrap; overflow-wrap: anywhere; }
+.hx-in { display: flex; gap: .6em; align-items: center; margin: 6px -8px 0; padding: 2px 8px; border-radius: 8px; }
+.hx-in input[type=text] { all: unset; flex: 1; min-width: 6em; min-height: 34px; font: inherit; color: var(--term-ink); caret-color: var(--term-prompt); }
+.hx-in:focus-within { outline: 3px solid var(--focus); outline-offset: 0; }
+.hx-tools { display: flex; gap: 6px 14px; flex-wrap: wrap; justify-content: space-between; margin: 10px 0 0; }
+.hx-marked .hx-hist li { padding: 3px 8px; margin: 2px -8px; border-radius: 8px; }
+.hx-hist li.no { background: var(--bad-soft); color: var(--bad-ink); outline: 2px dashed var(--bad); outline-offset: -2px; }
+.hx-hist li.no .hx-pr, .hx-hist li.quiet .hx-pr { color: inherit; }
+.hx-hist li.quiet { color: var(--term-dim); }
+.hx-hist .hx-res { margin-left: auto; padding-left: 10px; align-self: center; }
+.hx-missing { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.hx-missing li { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.hx-missing code, .hx-review code { font: 600 .9rem var(--mono); padding: 2px 8px; border-radius: 8px; background: var(--well); }
+.hx-review { margin-top: 10px; } .hx-review .hx { margin-top: 0; }
+.hx-review li { border-top: 0; padding: 0; }          /* (inside a test's list of misses: no rule between the parts) */
+@media (max-width: 599.98px) {
+  .hx-ln { grid-template-columns: 2em minmax(0, 1fr); } .hx-ln .hx-res, .hx-ln .hx-pick { grid-column: 2; }
+  .hx-grid th, .hx-grid td { padding: 8px 10px; } .hx-term { padding: 12px 14px; font-size: .88rem; }
+}
 
 /* ---------- progress + settings ---------- */
 .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 24px; margin: 8px 0 32px; }

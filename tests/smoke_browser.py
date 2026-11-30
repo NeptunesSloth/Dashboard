@@ -10,6 +10,7 @@ import os
 import sys
 import time
 import zipfile
+from pathlib import Path
 from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright
@@ -96,6 +97,125 @@ VOICES = """(() => {
   Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
   window.SpeechSynthesisUtterance = function (text) { this.text = text; this.voice = null; this.lang = ''; this.rate = 1; };
 })();"""
+
+
+def _keys():
+    """The answer keys of the hands-on questions, read from the course files (the page is never given them)."""
+    os.environ.setdefault("SECT_ACADEMY_FILE", ":memory:")
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from sect_academy import engine, packs
+    index = packs.item_index()
+    hands = {it["q"]: it for it in index.values() if it["type"] in engine.HANDS_TYPES}
+    met = [iid for cid in ("security-plus", "ccna") for u in packs.get(cid)["units"] for iid in (it["id"] for it in u["items"])
+           if index[iid]["type"] not in engine.HANDS_TYPES]
+    return hands, met, engine.truth_list
+
+
+def _answer(pg, it, key, right: bool) -> None:
+    """Answer the hands-on question on the page the way a learner would: with the key, or with one part wrong."""
+    t = it["type"]
+    if t == "table":
+        for k, v in enumerate(key):
+            if not right and k == 0:
+                v = next(o for o in pg.eval_on_selector("select[data-b='0']", "s => [...s.options].map(o => o.value)") if o and o != v)
+            pg.select_option(f"select[data-b='{k}']", v)
+    elif t == "lines":
+        picks = [int(x) for x in key]
+        if not right:
+            picks[0] = next(i for i in range(len(it["lines"])) if i not in picks)
+        for i in picks:
+            pg.click(f"[data-ln='{i}']")
+        assert pg.inner_text(".hx-count") == f"{len(picks)} of {len(picks)} chosen"
+    elif t == "match":
+        targets = pg.eval_on_selector_all(".hx-t span", "els => els.map((e) => e.textContent)")
+        for i, v in enumerate(key):
+            if not right and i == 0:
+                v = next(x for x in targets if x != v)
+            pg.click(f"[data-l='{i}']")
+            if i % 2 and targets.index(v) < 9:
+                pg.keyboard.press(str(targets.index(v) + 1))        # the keyboard: the number of the match
+            else:
+                pg.click(f".hx-t >> nth={targets.index(v)}")
+    else:
+        before = pg.inner_text("#hx-pr")
+        lines = ["do show ip interface brief"] + (list(key) if right else list(key[:-1]))
+        for ln in lines:
+            pg.fill("#hx-cmd", ln)
+            pg.press("#hx-cmd", "Enter")
+        pg.wait_for_function("(p) => document.querySelector('#hx-pr').textContent !== p", arg=before, timeout=5000)   # the prompt followed the mode
+        assert pg.locator(".hx-hist li").count() == len(lines)
+
+
+def _go_on(pg) -> None:
+    """Press Continue, and wait for that very button to go: the last one waits for the server before the page changes."""
+    nxt = pg.query_selector("#s-next")
+    if nxt:
+        nxt.click()
+        pg.wait_for_function("b => !b.isConnected", arg=nxt, timeout=10000)
+
+
+def hands_smoke(pg, errors) -> None:
+    hands, met, truth = _keys()
+    status = pg.evaluate("""async (met) => {
+      const post = (p, b) => fetch(p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) });
+      for (const c of ['security-plus', 'ccna']) await post('/api/enroll', { course: c, on: true });
+      const st = await (await fetch('/api/export')).json();
+      const now = Date.now() / 1000;
+      for (const id of met) st.cards[id] = { s: 40, d: 5, due: now + 30 * 86400, last: now - 86400, reps: 3, lapses: 0, seen: now - 9 * 86400, ok: 3 };
+      return (await post('/api/import', st)).status;
+    }""", met)
+    assert status == 200, f"could not prepare the hands-on step: {status}"
+    done: dict[str, list[bool]] = {}
+    for course in ("security-plus", "ccna"):
+        pg.goto(f"{BASE}/study?course={course}", wait_until="load", timeout=25000)
+        assert pg.get_attribute("html", "data-look") == "day"
+        for _ in range(40):
+            pg.wait_for_selector(".hx:not(.hx-marked), #s-next, .gains", timeout=10000)
+            if pg.query_selector(".gains"):
+                break
+            if not pg.query_selector(".hx:not(.hx-marked)"):
+                _go_on(pg)
+                continue
+            it = hands[pg.inner_text(".ex > .prompt").strip()]
+            assert "PBQ" not in pg.inner_text(".ex")
+            right = bool(done) or it["type"] in done          # the very first one wrong, every other right
+            pg.click("#s-check")                                # nothing chosen yet: it says what is missing, and waits
+            pg.wait_for_timeout(150)
+            assert not pg.query_selector(".verdict")
+            _answer(pg, it, truth(it), right)
+            pg.click("#s-check")
+            pg.wait_for_selector(".verdict.ok" if right else ".verdict.no", timeout=10000)
+            marks = (pg.locator(".hx-marked .hx-mk.ok").count(), pg.locator(".hx-marked .hx-mk.no").count())
+            assert marks[0] >= 1 and (marks[1] == 0 if right else marks[1] >= 1), f"{it['id']}: the parts are not marked: {marks}"
+            words = pg.inner_text(".hx-marked")
+            assert right or "should be" in words or "missed" in words or "not one of them" in words or "typed in" in words, words
+            assert pg.inner_text(".verdict h3").strip(), "the verdict has no heading"
+            done.setdefault(it["type"], []).append(right)
+            _go_on(pg)
+            if len(done) == 4 and course == "ccna":
+                break
+    assert set(done) == {"table", "lines", "match", "cli"}, f"not every hands-on type was asked: {done}"
+    assert any(True in v for v in done.values()) and any(False in v for v in done.values())
+    # a mock by night: it opens with a hands-on question; answered with a part wrong, the review marks its parts
+    pg.evaluate("localStorage.setItem('sect.look', 'night')")
+    pg.goto(BASE + "/tests", wait_until="load", timeout=25000)
+    assert pg.get_attribute("html", "data-look") == "night"
+    pg.click("[data-trial='security-plus']")
+    pg.wait_for_selector(".session .hx:not(.hx-marked)", timeout=10000)
+    it = hands[pg.inner_text(".ex > .prompt").strip()]
+    _answer(pg, it, truth(it), False)
+    pg.click(f"[data-q='{pg.locator('.qnav button').count() - 1}']")
+    pg.wait_for_selector("#t-done", timeout=5000)
+    pg.click("[data-q='0']")                                    # back to the first: the answer is still there
+    pg.wait_for_selector(".session .hx", timeout=5000)
+    if it["type"] == "table":
+        assert pg.input_value("select[data-b='1']") == truth(it)[1]
+    pg.click(f"[data-q='{pg.locator('.qnav button').count() - 1}']")
+    pg.click("#t-done")
+    pg.wait_for_selector(".summary.result", timeout=10000)
+    pg.wait_for_selector(".hx-review .hx-marked .hx-mk.no", timeout=5000)
+    pg.evaluate("localStorage.removeItem('sect.look')")
+    assert not [e for e in errors if "hands" in e], errors
 
 
 def main() -> int:
@@ -479,6 +599,12 @@ def main() -> int:
         assert pg.input_value(first) == "Local es-ES", "a saved voice that is not on the device was shown as the choice"
         assert pg.evaluate("window.smokeListened") == [], f"Settings listened: {pg.evaluate('window.smokeListened')}"
 
+        # 6f) hands-on questions of the certificate courses, by day: one of each type (a table, a log, a match, a
+        #     terminal) answered in a study session, the first one wrong and the rest right, every part marked with a
+        #     tick or a cross and words; the terminal's prompt follows the mode. Then by night a mock that opens with
+        #     one, and its review with the parts marked.
+        hands_smoke(pg, errors)
+
         # 6b) picture lessons: only a small ring sits on the paint, on the exact place. Each number is in the margin
         #     beside the painting, and its line ends on its ring, so what a number points to is never covered.
         geo = pg.evaluate("""async () => {
@@ -594,7 +720,7 @@ def main() -> int:
     assert not remote, f"the app spoke with a voice that is not on the device: {remote[:5]}"
     assert len({name for name, _ in spoken}) >= 2, f"expected speech in the course and in the reader: {spoken[:5]}"
     assert not errors, f"JS errors: {errors[:5]}"
-    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, tests, drills, progress, settings and holiday mode, a listening conversation with its say-it step, its gaps to fill and its whole line, the voice picker, phone, a picture lesson's callouts, both palettes and the Look setting, a painted Home picture)")
+    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, tests, drills, progress, settings and holiday mode, a listening conversation with its say-it step, its gaps to fill and its whole line, the voice picker, hands-on questions (a table, a log, a match and a terminal in a study session by day, a mock opening with one by night, every part marked), phone, a picture lesson's callouts, both palettes and the Look setting, a painted Home picture)")
     return 0
 
 

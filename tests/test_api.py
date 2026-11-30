@@ -59,7 +59,7 @@ def test_courses_are_complete_and_every_item_can_be_asked():
         assert sum(len(v) for v in pool.values()) >= 2.5 * p["exam"]["full"]["questions"], pid
         assert set(pool) == {str(d["id"]) for d in p["exam"]["domains"]}
         kinds = {it["type"] for u in p["units"] for it in u["items"]}
-        assert kinds == {"concept", "mcq", "multi", "order"}, pid
+        assert {"concept", "mcq", "multi", "order"} <= kinds <= {"concept", "mcq", "multi", "order", *engine.HANDS_TYPES}, pid
         assert p["exam"]["pass_pct"] >= 85
     for p in all_packs.values():
         for u in p["units"]:
@@ -125,9 +125,14 @@ def test_full_length_mock_backup_and_token():
     info = client.get("/api/trial", params={"course": "security-plus"}).json()
     assert info["ready"] and info["full"] == {"questions": 90, "minutes": 90} and not info["readiness"]["ready"]
     t = client.post("/api/trial/start", json={"course": "security-plus", "full": True}).json()
-    assert len(t["questions"]) == 90 and {q["mode"] for q in t["questions"]} <= {"mcq", "multi", "order"}
-    doms = [packs.item_index()[q["item"]]["unit"][3] for q in t["questions"]]
-    assert [doms.count(d) for d in "12345"] == [14, 22, 17, 24, 13]             # 16/24/19/27/14% of 90
+    assert len(t["questions"]) == 90 and {q["mode"] for q in t["questions"]} <= {"mcq", "multi", "order", *engine.HANDS_TYPES}
+    # the hands-on questions come first, three to five of them, as on the real exam
+    first = [q["mode"] in engine.HANDS_TYPES for q in t["questions"]]
+    k = first.index(False)
+    assert 3 <= k <= 5 and not any(first[k:])
+    unit = {u["id"]: u for u in packs.get("security-plus")["units"]}
+    doms = [engine.item_domain(it, unit[it["unit"]]) for it in (packs.item_index()[q["item"]] for q in t["questions"])]
+    assert [doms.count(d) for d in "12345"] == [14, 22, 17, 24, 13]             # 16/24/19/27/14% of 90, hands-on included
     res = client.post("/api/trial/submit", json={"trial": t["trial"], "answers": [_truth(q) for q in t["questions"]]}).json()
     assert res["passed"] and res["pct"] == 100 and res["full"]
     t = client.post("/api/trial/start", json={"course": "security-plus"}).json()
