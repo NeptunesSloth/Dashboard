@@ -172,7 +172,107 @@ pack, e.g. `fr-03-avoir`) and a `type`.
   it only where one order is defensible (a named process, a handshake, a
   troubleshooting method), never for lists of equally valid things.
 - **Original questions only.** Write against the public exam objectives. Never
-  copy real exam items or "brain dump" material.
+  copy real exam items or "brain dump" material. This holds for hands-on questions too.
+
+### Hands-on questions (`table`, `lines`, `match`, `cli`)
+
+The exams' performance-based questions (CompTIA) and simulations (Cisco). The learner calls them **hands-on**
+questions, never PBQs. Each is one card, scheduled like an `mcq`, graded on the server, and **all-or-nothing**:
+right only when every part is right (the exam may give part marks; this course does not). After an answer every
+part is marked right or wrong with what was expected. They are studied as new items of their unit, then reviewed;
+a full-length mock **opens** with 3 to 5 of them and a quick test with one; placement never asks one and the Play
+page never plays one. Put them in their own part file, `<course>_hands.yaml`, one unit titled "Hands-on practice",
+ids `<course prefix>-h-NN`.
+
+Every hands-on item has `q` (the task, in full: it must hold the constraint that decides the answer) and `why`. It
+may carry `domain` (the exam domain it counts toward in a mock, when not the unit's) and, except `lines`,
+`exhibit`: a few lines shown in a monospace block above the task (a routing table, a show command's output).
+
+```yaml
+- id: sp-h-01
+  type: table
+  domain: "4"
+  q: "The web server 203.0.113.10 ... The firewall reads its rules from the top, and the first rule that matches wins. Complete the rules."
+  cols: [Rule, Source, Destination, Service, Action]
+  rows:
+    - ["1", "Any", "203.0.113.10", {ans: "TCP 443", from: ["TCP 22", "TCP 80", "TCP 443", "UDP 53"]}, {ans: "Allow", from: ["Allow", "Deny"]}]
+    - ["3", "Any", "203.0.113.10", "Any", {ans: "Deny", from: ["Allow", "Deny"]}]
+  why: "..."
+```
+
+- **`table`**: 2-6 `cols`, 1-10 `rows` of exactly one cell per column. A cell is fixed text, or a **blank**
+  `{ans, from}`: 2-8 choices (shown in natural order, so their order gives nothing away) and the right one, or a
+  list of equally right ones. At least one blank, at most 20. Quote `yes` / `no` / `on` / `off`: YAML reads them
+  as true / false. Graded cell by cell. Use: firewall rules and ACLs, a subnet plan, a value per server or service.
+
+```yaml
+- id: sp-h-02
+  type: lines
+  q: "... The security team suspects password spraying. Which THREE lines are evidence of it?"
+  lines:
+    - "Mar 14 02:13:41 jump01 sshd[4120]: Failed password for alice from 198.51.100.23 port 40122 ssh2"
+    - "..."
+  answers: [1, 2, 3]          # indexes, 0 is the first line (the page numbers them from 1)
+  pick: 3                     # = len(answers); the task says how many, in words or digits
+  why: "... Lines 2 to 4 are that pattern ..."
+```
+
+- **`lines`**: 4-30 lines of a log or a tool's output, shown in order, numbered from 1; `answers` 1-6 of them,
+  `pick` their count, and the task must say it (THREE). Graded as a set: a missed line or an extra one is wrong.
+  Quote every line (logs hold colons and quotes; single quotes when the line holds double quotes). Decoys are
+  everyday lines a careless reader would pick (a single failed login, a failed WPAD lookup), and the right lines
+  must not sit together at the end. In `why`, number lines from 1 as the page does.
+
+```yaml
+- id: sp-h-04
+  type: match
+  q: "Match each attack to the control that most directly reduces its risk."
+  pairs:
+    - ["SQL injection through a login form", "Parameterized queries"]
+    - ["Guessing one account's password over and over", "Account lockout after repeated failures"]
+  decoys: ["Full-disk encryption", "Honeypot"]
+  why: "..."
+```
+
+- **`match`**: 3-8 `[left, right]` pairs and 0-4 `decoys` (targets that match nothing); at most 10 targets in
+  all. The left items are shown in the order written, the targets shuffled; a target may be used more than once
+  (the page says so), so two lefts may share a right. Every left must have exactly one defensible target among
+  all of them: a decoy that also fits a left item is a second right answer. Graded pair by pair.
+
+```yaml
+- id: cn-h-01
+  type: cli
+  q: "On R1, set up GigabitEthernet0/1 for the user LAN: the address 192.168.10.1/24 and the description LAN-USERS, and make sure the interface is up."
+  prompt: "R1(config)#"      # where the terminal starts: R1>, R1#, R1(config)#, SW1(config-if)# ...
+  steps:                     # each step: the accepted full forms of one command (a single form may be a plain string)
+    - ["interface GigabitEthernet0/1"]
+    - ["description LAN-USERS"]
+    - ["ip address 192.168.10.1 255.255.255.0"]
+    - ["no shutdown"]
+  any_order: [[1, 2, 3]]     # runs of steps that may come in any order among themselves
+  # shell: linux | windows   # (default: Cisco IOS)
+  why: "..."
+```
+
+- **`cli`**: the learner types one command a line at a terminal whose prompt follows the mode (the server works
+  it out from the lines: `(config-if)#`, `(config-router)#`, `(config-line)#`, `(config-vlan)#`, `exit`, `end`).
+  `sect_academy/cli.py` grades. **IOS** (the default): case and spacing are ignored (passwords and secrets keep
+  their case, as on the router); keywords are expanded by unique prefix against a table of commands per mode, so
+  `conf t`, `int g0/1`, `sh ip int br` and `no shut` are the full commands, and an ambiguous prefix matches nothing,
+  as on a router; interface names are normalised (`g0/1`, `gi0/1`, `gig 0/1`, `GigabitEthernet0/1`; also `fa`,
+  `se`, `lo`, `vlan`, `po`, `te`, `tu`, `e`); `exit`, `end`, `show …`, `do show …`, ping, traceroute and saving
+  the configuration are not marked unless a step asks for one, but `exit` and `end` still move the mode, so a
+  sub-mode command typed after `exit` has left its mode is wrong. Steps come in the order written, except within
+  an `any_order` run (contiguous steps, none of which enters or leaves a mode); a line that is none of the steps
+  makes the answer wrong. Write each step's forms in full, as the router shows them; list a second form only for a
+  real alternative (`area 0` / `area 0.0.0.0`, `ip domain-name` / `ip domain name`). **The validator reads every
+  form against the IOS table**: a command it does not know is refused (a typo, or a command to add to the table in
+  `cli.py` with a test). Write the task so that the order it asks for is the one the steps give ("first … then
+  …"), and so that nothing else is needed (say "SW1 supports 802.1Q only" if no encapsulation command is wanted).
+- **`shell: linux` / `windows`**: no keyword table and no modes. Spaces are collapsed; Linux keeps case (`ls -R`
+  is not `ls -r`), Windows does not. List every accepted form (flags in another order, a short and a long option)
+  as written: the grader does not reorder flags. Blank lines, comments and a few read-only commands (`ls`, `pwd`,
+  `clear`, `cls`, `dir`) are not marked. Use documentation names and addresses (`example.com`, RFC 5737).
 
 ## Languages not written in the Latin alphabet (Chinese, Japanese, Korean)
 

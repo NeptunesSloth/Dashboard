@@ -52,7 +52,7 @@ units:
       - id: cn-h-03
         type: cli
         domain: "3"
-        q: "On R2, start OSPF process 1 with router ID 2.2.2.2. Advertise 10.0.12.0/30 and 192.168.20.0/24 in area 0, each with one network statement that matches the whole subnet. G0/1 faces the users' LAN: stop OSPF from sending hellos out of it."
+        q: "On R2, start OSPF process 1 and set its router ID to 2.2.2.2 before anything else. Then advertise 10.0.12.0/30 and 192.168.20.0/24 in area 0, each with one network statement that matches the whole subnet, and, since G0/1 faces the users' LAN, stop OSPF from sending hellos out of it."
         prompt: "R2(config)#"
         steps:
           - ["router ospf 1"]
@@ -60,8 +60,8 @@ units:
           - ["network 10.0.12.0 0.0.0.3 area 0", "network 10.0.12.0 0.0.0.3 area 0.0.0.0"]
           - ["network 192.168.20.0 0.0.0.255 area 0", "network 192.168.20.0 0.0.0.255 area 0.0.0.0"]
           - ["passive-interface GigabitEthernet0/1"]
-        any_order: [[1, 2, 3, 4]]
-        why: "router ospf 1 starts process 1 (the number matters only on R2 itself). router-id sets the ID instead of letting OSPF take an interface address. A network statement takes a wildcard mask, the inverse of the subnet mask: 0.0.0.3 for a /30 and 0.0.0.255 for a /24. passive-interface keeps the LAN subnet advertised but sends no hellos there, so no device on the LAN can form an adjacency."
+        any_order: [[2, 3, 4]]
+        why: "router ospf 1 starts process 1 (the number matters only on R2 itself). router-id sets the ID instead of letting OSPF take an interface address; set it first, because once neighbours are up a new ID waits for clear ip ospf process. A network statement takes a wildcard mask, the inverse of the subnet mask: 0.0.0.3 for a /30 and 0.0.0.255 for a /24. passive-interface keeps the LAN subnet advertised but sends no hellos there, so no device on the LAN can form an adjacency."
 
       - id: cn-h-04
         type: cli

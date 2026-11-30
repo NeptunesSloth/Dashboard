@@ -1,8 +1,8 @@
 // Service worker: keeps the app shell available offline.
 // Network-first, so an updated server is picked up at once; the cache is only
 // the fallback. API calls are never cached (they are your live progress).
-const CACHE = 'study-shell-v18';
-const SHELL = ['/', '/look.js', '/academy.js', '/art.js', '/reader.js', '/pictures.js', '/handwriting.js', '/voices.js', '/listening.js', '/games.js', '/academy.css', '/icon.svg', '/manifest.webmanifest'];
+const CACHE = 'study-shell-v19';
+const SHELL = ['/', '/look.js', '/academy.js', '/art.js', '/reader.js', '/pictures.js', '/hands.js', '/handwriting.js', '/voices.js', '/listening.js', '/games.js', '/academy.css', '/icon.svg', '/manifest.webmanifest'];
 const PAGES = ['/', '/study', '/read', '/library', '/tests', '/trials', '/play', '/progress'];
 
 self.addEventListener('install', (e) => {
