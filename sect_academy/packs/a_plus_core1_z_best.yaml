@@ -331,14 +331,14 @@ units:
           - "Remove the devices from the network"
           - "Isolate the devices on their own VLAN"
           - "Turn off UPnP on the router"
-          - "Check the vendor's site monthly for new firmware"
+          - "Change each device's default password"
         answer: 1
         why: "Segmentation keeps working-but-unpatchable devices away from the PCs, which is the realistic control here."
         whys:
           - "Removes the risk, but the devices must keep working."
           - "Best: the devices keep working while a compromised one cannot reach the PCs."
           - "Removes one route for devices to open ports, but leaves them able to reach the PCs."
-          - "The vendor has stopped issuing firmware, so there will be nothing to install."
+          - "Closes the easiest way in, but the unpatched flaws remain and a compromised device could still reach the PCs."
 
       - id: ap1-2z-b06
         type: mcq
@@ -445,7 +445,7 @@ units:
       - id: ap1-2z-b12
         type: mcq
         best: true
-        q: "Two virtualisation hosts must share storage so that a virtual machine can restart on the other host if one fails. The hypervisor needs block-level access to the shared disks. Which is the BEST choice?"
+        q: "Two virtualization hosts must share storage so that a virtual machine can restart on the other host if one fails. The hypervisor needs block-level access to the shared disks. Which is the BEST choice?"
         choices:
           - "A NAS sharing a folder over SMB"
           - "A RAID 1 pair inside each host"
@@ -611,6 +611,22 @@ units:
           - "Protects files, but leaves them scattered across ten desktops with no sharing."
           - "Shares files, but leaves no central copy, no permissions and no backups."
           - "Best: central, permission-controlled and backed up, and it works with the internet down."
+      - id: ap1-2z-b22
+        type: mcq
+        best: true
+        q: "A design studio is fitting new access points. Every laptop has a Wi-Fi 7 card, staff move very large files over Wi-Fi all day, and a Wi-Fi analyzer shows the building's 2.4GHz and 5GHz bands crowded with neighbours' networks. Which configuration is BEST?"
+        choices:
+          - "Wi-Fi 7 on 5GHz with 160MHz channels"
+          - "Wi-Fi 7 on 6GHz with 160 or 320MHz channels"
+          - "Wi-Fi 7 on 2.4GHz with 40MHz channels for range"
+          - "Wi-Fi 6 on 5GHz with 80MHz channels for every card"
+        answer: 1
+        why: "With every client able to use 6GHz, the uncrowded band and its wide channels give the most throughput and the least interference."
+        whys:
+          - "Fast, but a 160MHz channel in a crowded 5GHz band is almost sure to overlap the neighbours."
+          - "Best: 6GHz is clear of the neighbours and has room for the widest channels, and every client can use it."
+          - "Reaches further, but 2.4GHz is the most crowded band and far too narrow for wide channels."
+          - "Works with any card, but gives up both the clear 6GHz band and Wi-Fi 7's extra speed."
 
   - id: ap1-3z
     title: "Best-answer practice: Hardware"
@@ -688,7 +704,7 @@ units:
       - id: ap1-3z-b04
         type: mcq
         best: true
-        q: "New Cat 6 runs will pass through the space above a suspended ceiling that carries return air for the building's ventilation. The building code requires plenum-rated cable there. Which cable is BEST?"
+        q: "New Cat 6 runs will pass through the space above a suspended ceiling that carries return air for the building's ventilation, where the fire code limits which cable may be used. Which cable is BEST?"
         choices:
           - "Cat 6a shielded twisted pair with a PVC jacket"
           - "Direct-burial Cat 6"
@@ -727,14 +743,14 @@ units:
           - "Connect with SSH"
           - "Find its default address with a network scan and use the web interface"
           - "Use a USB-to-serial adapter and a rollover console cable"
-          - "Reset it to factory settings and try again"
+          - "Adopt it in the vendor's cloud-management app"
         answer: 2
         why: "The console port needs no IP address, so a USB-to-serial adapter and console cable reach it immediately."
         whys:
           - "Needs an IP address, which the switch does not have yet."
           - "Worth a try on some models, but the stem says the web interface is unreachable."
           - "Best: console access works with no network settings at all."
-          - "It is already at factory settings; a reset changes nothing."
+          - "Works for cloud-managed models, but the switch must first be online with an address, which is exactly what it lacks."
 
       - id: ap1-3z-b07
         type: mcq
@@ -1007,6 +1023,22 @@ units:
           - "Good posture, but far too heavy for one person."
           - "Best: the trolley and lift carry the weight, and two people share the one short lift."
           - "Lighter, but still heavy, awkward and carried on stairs when a lift is available."
+      - id: ap1-3z-b23
+        type: mcq
+        best: true
+        q: "An architect's rendering software uses every processor core it is given, and renders that take hours are her bottleneck. The board's socket supports both processors below, which cost the same. Which upgrade is BEST?"
+        choices:
+          - "A 16-core processor with a lower boost clock"
+          - "An 8-core processor with a higher boost clock"
+          - "Twice as much RAM with the current processor"
+          - "A faster NVMe SSD with the current processor"
+        answer: 0
+        why: "Work that splits across every core finishes sooner on more cores, which matters more here than a higher clock on fewer."
+        whys:
+          - "Best: rendering scales with cores, so twice the cores roughly halves render time despite the lower clock."
+          - "Faster for programs that use few cores, but rendering spreads across cores, so half as many costs time."
+          - "Helps only if the scenes run out of memory, which the stem does not say."
+          - "Speeds loading files, but rendering is processor-bound once the scene is loaded."
 
   - id: ap1-4z
     title: "Best-answer practice: Virtualization and Cloud Computing"
@@ -1091,14 +1123,14 @@ units:
           - "Spread the VMs across two or more availability zones"
           - "Take daily snapshots of the virtual machines"
           - "Move to larger virtual machines in the same availability zone"
-          - "Buy a UPS for the office"
+          - "Add a load balancer in front of the VMs in that zone"
         answer: 0
         why: "Separate zones fail independently, so the site keeps running from the zone that is still up."
         whys:
           - "Best: if one zone goes down, traffic shifts to servers in another zone."
           - "Allows recovery, but the site is down until the copies are restored elsewhere."
           - "Adds capacity, but still in the zone that fails."
-          - "Protects the office, not the provider's data centre."
+          - "Spreads traffic across the VMs, but they all go down together with the zone."
 
       - id: ap1-4z-b05
         type: mcq
@@ -1201,6 +1233,22 @@ units:
           - "Best: removes the flawed page from everyone's reach except a few admins."
           - "Slows casual discovery, but a port scan finds it quickly."
           - "Detective only: it would show an attack after it happened."
+      - id: ap1-4z-b11
+        type: mcq
+        best: true
+        q: "An insurer must keep policy records on servers in its own data centre for compliance. At each quarter-end it needs three times its usual computing power for about a week, for calculations that use no stored personal data. Which approach is BEST?"
+        choices:
+          - "Buy enough in-house servers for the quarter-end peak"
+          - "Move every workload, records included, to a public cloud"
+          - "Keep records in-house; burst quarter-end jobs to a public cloud"
+          - "Join a community cloud shared with other insurers"
+        answer: 2
+        why: "Hybrid cloud lets regulated data stay on private infrastructure while a public cloud supplies elastic capacity for the peak."
+        whys:
+          - "Meets the peak and the rule, but leaves two-thirds of the hardware idle for most of the quarter."
+          - "Elastic and cheap at the peak, but moves the records off the insurer's own servers, which compliance forbids."
+          - "Best: a hybrid design keeps regulated records in-house and rents peak capacity only for the week it is needed."
+          - "Shares costs with similar firms, but the records would still leave the insurer's own data centre."
 
   - id: ap1-5z
     title: "Best-answer practice: Hardware and Network Troubleshooting"
@@ -1451,7 +1499,7 @@ units:
       - id: ap1-5z-b14
         type: mcq
         best: true
-        q: "A laser printer feeds plain paper perfectly from its main cassette, but jams every time a user prints on heavy card stock from that cassette. The printer has a bypass tray with a straighter paper path. Which is the BEST fix?"
+        q: "A laser printer feeds plain paper perfectly from its main cassette, but jams every time a user prints on heavy card stock from that cassette. The printer also has a bypass tray. Which is the BEST fix?"
         choices:
           - "Replace the cassette's pickup roller"
           - "Fit the printer's maintenance kit"
@@ -1651,3 +1699,19 @@ units:
           - "Best: identifying the problem comes first, and her answers decide which tool to use."
           - "May clear it briefly, but loses the chance to see what was running."
           - "Changes the system before the problem is understood."
+      - id: ap1-5z-b26
+        type: mcq
+        best: true
+        q: "A desktop's PCIe 4.0 NVMe SSD copies at 7,000MB/s for the first minute of long transfers, then drops below 1,500MB/s. Its temperature reaches 85°C, and it sits bare under the graphics card; the motherboard's M.2 heat-sink plate was never fitted. Which is the BEST fix?"
+        choices:
+          - "Replace it with a SATA SSD, which runs cooler"
+          - "Run every case fan at full speed all the time"
+          - "Update the SSD's firmware to the latest version"
+          - "Fit the M.2 heat-sink plate with its thermal pad"
+        answer: 3
+        why: "A drive that slows once it reaches about 85°C is throttling to protect itself; the heat sink supplied with the board keeps it below that point."
+        whys:
+          - "Runs cooler, but SATA caps transfers near 550MB/s, a fraction of what the NVMe drive gives when cool."
+          - "Moves more air and may help a little, but adds noise and does little for a bare drive trapped under the card."
+          - "Worth keeping current, but no firmware removes the heat that causes the slowdown."
+          - "Best: it draws heat away from the drive's controller, ending the thermal throttling at no extra cost."

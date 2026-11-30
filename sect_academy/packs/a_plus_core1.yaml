@@ -89,9 +89,9 @@ units:
         q: "A technician replaces a cracked laptop screen. Afterwards the display works, but Wi-Fi shows only one bar next to the access point. What is the MOST likely cause?"
         choices:
           - "The wireless card driver was removed during the repair"
-          - "The antenna leads in the lid were not reconnected to the wireless card"
+          - "The antenna leads were not reconnected to the card"
           - "The new panel uses a different refresh rate"
-          - "The access point changed channel"
+          - "The access point changed channel during the repair"
         answer: 1
         why: "Laptop Wi-Fi antennas run up beside the screen in the lid, and their thin leads must be clipped back onto the wireless card after display work. Hardware work does not uninstall a driver, and a missing driver would give no Wi-Fi at all rather than a weak signal."
       - id: ap1-1a-q02
@@ -110,10 +110,10 @@ units:
         type: mcq
         q: "A technician is about to replace the keyboard on a laptop with an internal battery. What should be done FIRST?"
         choices:
-          - "Remove the display bezel"
-          - "Update the firmware"
+          - "Remove the display bezel to reach the keyboard screws"
+          - "Update the firmware so the new keyboard is recognised"
           - "Unplug the charger and disconnect the battery"
-          - "Remove the wireless card"
+          - "Remove the wireless card and its antenna leads"
         answer: 2
         why: "All power must be removed before touching internal parts: unplug the charger and disconnect the internal battery from the board. Pulling ribbon cables with the battery still connected can short the board."
       - id: ap1-1a-q05
@@ -139,7 +139,7 @@ units:
     domain: "1"
     goal: "I can get a phone or tablet online, pair it with an accessory, bring it under company management and keep its data in sync."
     notes: |
-      A mobile device has several radios, and each can be switched on or off by itself: **cellular data** (3G, 4G, 5G), **Wi-Fi**, **Bluetooth**, **NFC** and location. *Airplane mode* turns them all off at once, which makes it the first thing to check when "nothing connects".
+      A mobile device has several radios, and each can be switched on or off by itself: **cellular data** (3G, 4G, 5G), **Wi-Fi**, **Bluetooth**, **NFC** and location. *Airplane mode* turns off the cellular, Wi-Fi and Bluetooth radios at once, which makes it the first thing to check when "nothing connects".
 
       A phone proves who it is to the carrier with a **SIM**: a small removable card, or an **eSIM**, a profile downloaded into a chip built into the device.
 
@@ -211,9 +211,9 @@ units:
         q: "A user has Bluetooth turned on, but a brand-new wireless keyboard never appears in the phone's list of available devices. What is the MOST likely reason?"
         choices:
           - "The keyboard has not been put into pairing mode"
-          - "The phone needs a SIM card"
-          - "The wrong PIN was entered"
-          - "Location services are turned off"
+          - "The phone needs a SIM card before it can pair"
+          - "The wrong PIN was entered on the keyboard"
+          - "Location services are turned off on the phone"
         answer: 0
         why: "An accessory only advertises itself to new devices while it is in pairing (discoverable) mode. A wrong PIN cannot be the cause yet, because the PIN is only requested after the device has been found and selected."
       - id: ap1-1b-q02
@@ -226,10 +226,10 @@ units:
         type: mcq
         q: "An employee who used a personal phone for work under a BYOD policy leaves the company. What is the BEST action for the MDM administrator?"
         choices:
-          - "Factory-reset the phone remotely"
-          - "Ask the carrier to disable the SIM"
+          - "Factory-reset the whole phone remotely from the MDM"
+          - "Ask the carrier to disable the phone's SIM card"
           - "Leave the phone enrolled in case the employee returns"
-          - "Remove only the corporate apps, accounts and data from the phone"
+          - "Remove only the corporate apps, accounts and data"
         answer: 3
         why: "On a personally owned device the company should remove just its own apps and data (a selective or corporate wipe). A full factory reset would also destroy the owner's personal photos and apps, which the company has no right to erase."
       - id: ap1-1b-q04
@@ -242,10 +242,10 @@ units:
         type: mcq
         q: "A phone's map app is accurate to a few metres on the street, but inside an underground car park it shows the user somewhere within a circle hundreds of metres wide. Why?"
         choices:
-          - "The map app has lost its login"
-          - "Bluetooth is interfering with the map"
-          - "Satellite signals cannot reach the phone, so it is estimating from cell towers"
-          - "The phone has passed its data cap"
+          - "The map app's cached maps are out of date"
+          - "Bluetooth is interfering with the location receiver"
+          - "It cannot receive satellites, so it is using cell towers"
+          - "The phone has passed its data cap, so maps are throttled"
         answer: 2
         why: "GPS needs a view of the sky. Underground, the phone falls back on cellular location, which is far less precise. A data cap would slow the loading of map tiles but would not change how accurately the position is found."
       - id: ap1-1b-q06
@@ -253,9 +253,9 @@ units:
         q: "A user's phone backs up every photo to cloud storage, and the monthly cellular allowance is used up within a week. What is the BEST change?"
         choices:
           - "Set the backup to synchronise over Wi-Fi only"
-          - "Turn off location services"
-          - "Disable Bluetooth"
-          - "Replace the SIM card"
+          - "Turn off location services for the camera app"
+          - "Disable Bluetooth whenever it is not in use"
+          - "Replace the SIM card with a new one from the carrier"
         answer: 0
         why: "Photo uploads are large; restricting them to Wi-Fi keeps the backup while protecting the data cap. Location and Bluetooth use almost no cellular data, so turning them off would change nothing."
       - id: ap1-1b-q07
@@ -458,10 +458,10 @@ units:
         type: mcq
         q: "A network printer must keep the same IP address so that PCs can always find it, but the administrator wants all addressing managed in one place. What should be configured?"
         choices:
-          - "A shorter lease time"
+          - "A shorter lease time on the printer's scope"
           - "A DHCP reservation for the printer's MAC address"
-          - "A second DHCP scope"
-          - "An APIPA address on the printer"
+          - "A second DHCP scope that serves only the printers"
+          - "An APIPA address set on the printer itself"
         answer: 1
         why: "A reservation makes the DHCP server always give that device the same address, while keeping management central. A shorter lease only makes clients renew more often; it does not guarantee the same address."
       - id: ap1-2b-q02
@@ -486,10 +486,10 @@ units:
         type: mcq
         q: "A laptop set to obtain an address automatically shows 169.254.77.3 and cannot reach anything beyond its own switch. What does this tell the technician?"
         choices:
-          - "The DNS server is down"
-          - "The laptop did not receive an answer from a DHCP server"
-          - "The laptop has a public address"
-          - "The default gateway has the wrong mask"
+          - "The DNS server is down or unreachable from the laptop"
+          - "The laptop got no answer from a DHCP server"
+          - "The laptop has been given a public address by mistake"
+          - "The default gateway is set with the wrong subnet mask"
         answer: 1
         why: "169.254.x.x is an APIPA address, self-assigned when no DHCP server answers. Check the cable, the switch port and the DHCP server. A DNS failure would not change the laptop's own address."
 
@@ -583,10 +583,10 @@ units:
         type: mcq
         q: "An access point is to be mounted on a warehouse ceiling where there is a network cable but no electrical outlet, and the existing switch is a basic non-PoE model. What is the simplest way to power the access point?"
         choices:
-          - "Add a PoE injector between the switch and the access point"
-          - "Replace the cable with fiber"
-          - "Add a patch panel"
-          - "Use a loopback plug"
+          - "Add a PoE injector on the existing cable run"
+          - "Replace the copper cable with a fiber run"
+          - "Add a patch panel next to the switch"
+          - "Fit a loopback plug at the ceiling end"
         answer: 0
         why: "A PoE injector adds power to the existing Ethernet run, so no outlet is needed at the ceiling. Fiber carries light and cannot deliver power at all."
       - id: ap1-2c-q03
@@ -604,7 +604,7 @@ units:
       - id: ap1-2c-q05
         type: mcq
         q: "A farm has no cable, DSL or fiber service. It can see a local provider's tower on a nearby hill, and the owner needs low delay for video calls. Geostationary satellite service is also available. Which connection type is the BEST choice?"
-        choices: ["Geostationary satellite", "Dial-up", "A wireless internet service provider (WISP)", "A personal area network"]
+        choices: ["A geostationary satellite service", "Dial-up over the phone line", "A fixed wireless (WISP) link", "A personal area network"]
         answer: 2
         why: "A WISP link to a tower in line of sight has low latency, which suits video calls. A geostationary satellite adds around half a second of delay because of the distance the signal travels."
 
@@ -668,7 +668,7 @@ units:
       - id: ap1-3a-tpm
         type: concept
         term: "TPM"
-        def: "A security chip on the motherboard that generates and stores cryptographic keys, used for example to hold a full-disk encryption key."
+        def: "A security chip on the motherboard, or an equivalent built into the processor's firmware, that generates and stores cryptographic keys, used for example to hold a full-disk encryption key."
       - id: ap1-3a-secure-boot
         type: concept
         term: "Secure Boot"
@@ -690,10 +690,10 @@ units:
         type: mcq
         q: "A technician tries to fit DDR4 memory from an old PC into a new motherboard that takes DDR5. The modules will not seat. Why?"
         choices:
-          - "The new board needs ECC memory"
+          - "The new board accepts only ECC modules"
           - "The modules must be installed in pairs"
-          - "The firmware must be updated first"
-          - "The notch is in a different position, because the generations are not interchangeable"
+          - "The firmware must be updated before new memory"
+          - "DDR4 and DDR5 are keyed differently"
         answer: 3
         why: "Each DDR generation is keyed with its notch in a different place so that the wrong type cannot be inserted; DDR4 and DDR5 also differ electrically. No firmware update can make a board accept a different generation."
       - id: ap1-3a-q02
@@ -710,20 +710,20 @@ units:
         type: mcq
         q: "A desktop PC with a manual voltage selector on its power supply is shipped from a 120V country to an office in a 230V country. What must be done before it is plugged in?"
         choices:
-          - "Remove the CMOS battery"
-          - "Fit a modular power supply"
-          - "Set the selector switch to the 230V position"
-          - "Disable the TPM"
+          - "Remove the CMOS battery for the journey"
+          - "Swap in a modular power supply first"
+          - "Set the voltage selector to 230V"
+          - "Disable the TPM before moving the PC"
         answer: 2
         why: "A supply left at the 115V setting and fed 230V will be damaged the moment it is powered. Many modern supplies switch automatically, but one with a manual selector must be set to match the local mains."
       - id: ap1-3a-q04
         type: mcq
         q: "A user buys a laptop with an ARM processor and finds that an older program, released only for x64 processors, runs slowly. What is the MOST likely explanation?"
         choices:
-          - "The laptop needs ECC memory"
-          - "The program is being translated by an emulation layer because it was not built for ARM"
-          - "ARM processors have only one core"
-          - "Secure Boot is blocking the program"
+          - "The laptop needs ECC memory for older programs"
+          - "It runs through emulation, as it was not built for ARM"
+          - "ARM processors run only one core at a time"
+          - "Secure Boot is blocking parts of the unsigned program"
         answer: 1
         why: "ARM and x64 are different instruction sets, so x64 software must run through emulation on an ARM machine unless an ARM version exists, and emulation costs performance. ARM chips are multicore, so the core count is not the reason."
 
@@ -754,7 +754,7 @@ units:
       | Cat 6a | 10 Gbps to 100 m |
       | Coaxial | F-type connector; cable TV and internet |
       | Single-mode fiber | Laser light, long distance |
-      | Multimode fiber | LED light, shorter runs |
+      | Multimode fiber | LED or low-cost laser light, shorter runs |
 
       Twisted pair ends in RJ45 (phone lines use the smaller RJ11) and is wired to T568A or T568B. **Plenum-rated** cable is required in air-handling spaces. Fiber uses ST, SC and LC connectors. Video uses HDMI, DisplayPort, DVI and the analog VGA; USB-C and Thunderbolt can carry video too.
 
@@ -819,8 +819,8 @@ units:
         choices:
           - "M.2 drives need a separate SATA power cable"
           - "The drive must first be formatted in another PC"
-          - "The drive uses an interface that the slot does not support"
-          - "Secure Boot is hiding the drive"
+          - "The drive's interface is not one the slot supports"
+          - "Secure Boot is hiding the unsigned drive"
         answer: 2
         why: "M.2 is only the physical form factor; a drive on it speaks either SATA or NVMe, and the slot must support the one the drive uses. An unformatted drive would still be detected by the firmware."
       - id: ap1-3b-q03
@@ -912,10 +912,10 @@ units:
         type: mcq
         q: "A departmental laser printer displays 'Perform printer maintenance' after 200,000 pages. Print quality is still acceptable. What should the technician do?"
         choices:
-          - "Replace the toner cartridge only"
-          - "Update the printer driver"
-          - "Switch the driver from PCL to PostScript"
-          - "Install the maintenance kit and reset the page counter"
+          - "Replace the toner cartridge and leave the rest"
+          - "Update the printer driver on the print server"
+          - "Switch the queue's driver from PCL to PostScript"
+          - "Fit the maintenance kit and reset the page counter"
         answer: 3
         why: "The message is triggered by the page count and calls for the maker's maintenance kit; the counter must then be reset or the message returns. A new toner cartridge does not renew the fuser and rollers that the kit replaces."
       - id: ap1-3c-q03
@@ -931,17 +931,17 @@ units:
       - id: ap1-3c-q04
         type: mcq
         q: "Staff in a human-resources office send confidential letters to a shared hallway printer and worry that other people will pick the pages up first. Which feature BEST addresses this?"
-        choices: ["Duplex printing", "A printer share", "Secured print with release at the device", "An automatic document feeder"]
+        choices: ["Duplex printing for every letter", "A printer share from the HR manager's PC", "Secured print released at the device", "An automatic document feeder on the printer"]
         answer: 2
         why: "A secured print job waits until its owner authenticates at the device with a PIN or badge, so pages come out only while the owner is standing there. Duplexing and sharing change how pages are printed, not who can collect them."
       - id: ap1-3c-q05
         type: mcq
         q: "After a cashier fits a new roll, a thermal receipt printer feeds paper normally but every receipt is completely blank. What is the MOST likely cause?"
         choices:
-          - "The ink ribbon has run out"
-          - "The toner is low"
-          - "The print queue is frozen"
-          - "The roll is in upside down or is not thermal paper"
+          - "The ink ribbon has run out and needs replacing"
+          - "The toner is too low to darken the paper"
+          - "The print queue on the till is frozen"
+          - "The roll is upside down or not thermal paper"
         answer: 3
         why: "Thermal paper is coated on one side only; loaded the wrong way round, or replaced with plain paper, nothing darkens when heated. A direct thermal printer has no ribbon or toner to run out."
 
@@ -1031,20 +1031,20 @@ units:
         type: mcq
         q: "A help-desk technician receives a suspicious program from a user and wants to see what it does when run. What is the SAFEST way?"
         choices:
-          - "Run it in a sandboxed virtual machine with no access to the company network"
+          - "Run it in an isolated sandbox VM with no network access"
           - "Run it on the technician's own PC with antivirus enabled"
           - "Run it on the user's PC while watching Task Manager"
-          - "Email it to a colleague for a second opinion"
+          - "Email it to a colleague to test on another PC"
         answer: 0
         why: "An isolated VM lets the program run where it can reach nothing of value and can simply be deleted afterwards. Antivirus on a real PC may miss new malware, and that PC is attached to the company network."
       - id: ap1-4a-q04
         type: mcq
         q: "A host PC has 16GB of RAM. A user starts three virtual machines, each assigned 8GB, and everything, including the host, becomes extremely slow. What is the cause?"
         choices:
-          - "The guests need Secure Boot"
-          - "The virtual switch is misconfigured"
-          - "The host is using a Type 1 hypervisor"
-          - "More memory has been assigned to the guests than the host physically has"
+          - "The guests need Secure Boot enabled in their settings"
+          - "The virtual switch is misconfigured for three guests"
+          - "The host is running a Type 1 hypervisor underneath"
+          - "The guests were given more RAM than the host has"
         answer: 3
         why: "Three guests at 8GB ask for 24GB, more than the 16GB installed and with nothing left for the host, so the system swaps to disk constantly. A network misconfiguration would affect connectivity, not overall speed."
       - id: ap1-4a-q05
@@ -1095,7 +1095,7 @@ units:
       - **Metered utilization**: you pay for what you use. Data flowing in is *ingress*; data flowing out is *egress*, and it is usually the one that is billed.
       - **Elasticity**: capacity grows and shrinks automatically with demand.
       - **Availability**: providers spread services over several sites and promise an uptime figure.
-      - **File synchronization**: files stored in the cloud stay identical on every device.
+      - **File synchronisation**: files stored in the cloud stay identical on every device.
     items:
       - id: ap1-4b-public
         type: concept
@@ -1232,11 +1232,11 @@ units:
         q: "Put the steps of CompTIA's troubleshooting methodology in order. (Printed in the 220-1201 objectives as a competency standard that is NOT tested; kept because every troubleshooting scenario assumes it.)"
         steps:
           - "Identify the problem"
-          - "Establish a theory of probable cause"
+          - "Establish a theory of probable cause (question the obvious)"
           - "Test the theory to determine the cause"
-          - "Establish a plan of action and implement the solution"
-          - "Verify full system functionality and apply preventive measures"
-          - "Document findings, actions and outcomes"
+          - "Establish a plan of action to resolve the problem and implement the solution"
+          - "Verify full system functionality and, if applicable, implement preventive measures"
+          - "Document findings, lessons learned, actions and outcomes"
         why: "You cannot theorise about a problem you have not identified, you test a theory before acting on it, you verify after fixing, and documentation always comes last."
       - id: ap1-5a-q01
         type: mcq
@@ -1278,10 +1278,10 @@ units:
         type: mcq
         q: "After a technician adds a second drive for extra storage, a PC shows 'Bootable device not found'. The original drive is still connected and appears in the firmware setup screen. What is the MOST likely cause?"
         choices:
-          - "The original drive has failed"
-          - "The boot order now starts with the new, empty drive"
-          - "The power supply is too small"
-          - "The RAM is faulty"
+          - "The original drive failed while the PC was open"
+          - "The boot order now starts with the new drive"
+          - "The power supply is too small for two drives"
+          - "The RAM was disturbed and is now faulty"
         answer: 1
         why: "Adding a drive can change the boot sequence so that the firmware tries the blank drive first; correcting the boot order fixes it. The original drive is detected, so a failure of that drive is unlikely."
       - id: ap1-5a-q06
@@ -1298,10 +1298,10 @@ units:
         type: mcq
         q: "A desktop PC is completely dead: no lights, no fans and no sound when the power button is pressed. What should be checked FIRST?"
         choices:
-          - "The wall outlet, the power cable and the switch on the power supply"
-          - "The RAM modules"
-          - "The CMOS battery"
-          - "The boot order"
+          - "The outlet, power cable and PSU switch"
+          - "Whether the RAM modules are seated"
+          - "The CMOS battery on the motherboard"
+          - "The boot order in the firmware"
         answer: 0
         why: "Question the obvious first: a dead outlet, a loose cable or a rear switch left off is common and takes seconds to check. Faulty RAM or a wrong boot order would still leave the fans and lights working."
       - id: ap1-5a-q08
@@ -1379,14 +1379,14 @@ units:
 
       - id: ap1-5b-q01
         type: mcq
-        q: "A user moves a PC's video cable from the monitor's DisplayPort socket to its HDMI 2 socket. The monitor powers on but shows 'No signal'. The PC is running. What is the MOST likely cause?"
+        q: "A user replaces the DisplayPort cable between a PC and its monitor with an HDMI cable, plugged into the monitor's HDMI 2 socket. The monitor powers on but shows 'No signal'. The PC is running. What is the MOST likely cause?"
         choices:
-          - "The video card has failed"
-          - "The monitor has dead pixels"
-          - "The monitor is still set to the DisplayPort input"
-          - "The refresh rate is set too low"
+          - "The graphics card has failed since the swap"
+          - "The monitor's panel has too many dead pixels"
+          - "The monitor is still on the DisplayPort input"
+          - "The refresh rate is set too low for HDMI"
         answer: 2
-        why: "A monitor shows only the input it is set to; after the cable is moved, the source must be changed to HDMI 2 (or set to automatic). A failed video card is far less likely than a setting nobody changed."
+        why: "A monitor shows only the input it is set to; after the cable is changed, the source must be switched to HDMI 2 (or set to automatic). A failed video card is far less likely than a setting nobody changed."
       - id: ap1-5b-q02
         type: mcq
         q: "A ceiling projector in a meeting room turns itself off about twenty minutes into every presentation and will switch back on only after a wait. What should be checked FIRST?"
@@ -1401,10 +1401,10 @@ units:
         type: mcq
         q: "An older monitor connected by VGA suddenly shows everything with a strong pink tint. When the cable is wiggled, the colours briefly return to normal. What is the MOST likely cause?"
         choices:
-          - "Display burn-in"
-          - "A loose connector or bent pin on the video cable"
-          - "An incorrect input source"
-          - "A wrong screen resolution"
+          - "Display burn-in on the panel"
+          - "A loose plug or bent pin on the VGA cable"
+          - "The wrong input source selected on the monitor"
+          - "A screen resolution the monitor does not support"
         answer: 1
         why: "A VGA cable carries red, green and blue on separate pins; losing one through a loose plug or bent pin tints the whole picture, and movement restoring it confirms the diagnosis. A wrong input source would give no picture at all."
       - id: ap1-5b-q04
@@ -1421,9 +1421,9 @@ units:
         type: mcq
         q: "A user brings in a phone whose back cover has lifted because the battery inside is bulging. What should the technician do?"
         choices:
-          - "Press the cover back down and tape it"
+          - "Press the cover back down and tape it shut"
           - "Fully charge the phone to test the battery"
-          - "Stop using and charging it, and replace the battery, sending the old one for proper recycling"
+          - "Stop charging it; replace and recycle the battery"
           - "Pierce the battery to release the pressure"
         answer: 2
         why: "A swollen lithium-ion battery can catch fire: it must not be charged, pressed or punctured, only removed carefully and disposed of through proper recycling. Charging it adds energy to a cell that is already failing."
@@ -1437,10 +1437,10 @@ units:
         type: mcq
         q: "A phone charges only while its cable is held at a certain angle. The same cable and charger work perfectly with other phones. What should be done FIRST?"
         choices:
-          - "Inspect the charging port for lint or damage and clean it carefully"
-          - "Replace the battery"
-          - "Factory-reset the phone"
-          - "Buy a higher-wattage charger"
+          - "Inspect and carefully clean the charging port"
+          - "Replace the battery, which may be worn"
+          - "Factory-reset the phone to clear any charging bug"
+          - "Buy a higher-wattage fast charger for it"
         answer: 0
         why: "A known-good cable that makes contact only at an angle points to the port: packed pocket lint or a worn connector. The battery does accept charge when contact is made, so it is not the first suspect."
       - id: ap1-5b-q08
@@ -1511,6 +1511,8 @@ units:
       | Jobs stuck in the queue | Stalled print spooler: clear the queue and restart the service |
       | Wrong orientation, tray not recognised | Driver or tray settings do not match the paper loaded |
       | Staple or hole-punch jams | Finisher needs clearing or its capacity was exceeded |
+
+      Toner not fusing to the paper was a listed symptom on the previous exam (220-1101); 220-1201 no longer lists it, but toner that smears or rubs off is still an everyday fault.
     items:
       - id: ap1-5c-jitter
         type: concept
@@ -1557,10 +1559,10 @@ units:
         type: mcq
         q: "A managed switch logs one port going down and coming up every few seconds. The desktop PC on that port keeps losing its connection. What should the technician try FIRST?"
         choices:
-          - "Replace the patch cable with a known-good one"
-          - "Replace the switch"
+          - "Swap in a known-good patch cable"
+          - "Replace the whole switch with a new one"
           - "Reinstall the PC's operating system"
-          - "Change the DNS server address"
+          - "Change the PC's DNS server address"
         answer: 0
         why: "A flapping port is most often a damaged cable or poor connector, and swapping the cable is the quickest and cheapest test. Replacing the whole switch is not justified while its other ports work normally."
       - id: ap1-5c-q04
@@ -1593,10 +1595,10 @@ units:
         type: mcq
         q: "Nobody can print to a shared office printer. The queue on the print server shows fifteen waiting jobs, and the first one, marked 'Error', cannot be deleted. The printer itself is online and idle. What should be done?"
         choices:
-          - "Restart the print spooler service and clear the queue"
-          - "Replace the toner cartridge"
-          - "Install the maintenance kit"
-          - "Replace the network cable"
+          - "Restart the spooler and clear the queue"
+          - "Replace the toner cartridge in the printer"
+          - "Install the maintenance kit and reset it"
+          - "Replace the printer's network cable"
         answer: 0
         why: "One stuck job is blocking all those behind it; restarting the spooler releases the queue so that the bad job can be removed. The printer is online and idle, so its hardware and cabling are working."
       - id: ap1-5c-q08
@@ -1609,10 +1611,10 @@ units:
         type: mcq
         q: "After a new printer is added, a user's documents print as page after page of random symbols. The printer's own built-in test page prints perfectly. What is the MOST likely cause?"
         choices:
-          - "Low toner"
-          - "A worn pickup roller"
-          - "A failing fuser"
-          - "An incorrect or corrupt printer driver"
+          - "Low toner in the cartridge"
+          - "A worn pickup roller in the tray"
+          - "A fuser that is failing to heat"
+          - "A wrong or corrupt printer driver"
         answer: 3
         why: "Garbled characters mean the printer is being sent a language it does not understand, which is a driver problem; a clean built-in test page proves the hardware is sound. Low toner gives faded print, not wrong characters."
       - id: ap1-5c-m01
@@ -1620,9 +1622,9 @@ units:
         q: "A laser printer's pages are evenly faded from top to bottom. Which TWO of these are likely causes?"
         choices:
           - "The toner cartridge is nearly empty"
-          - "The print queue is frozen"
-          - "The page orientation is wrong"
-          - "A toner-saving (draft) mode is enabled"
+          - "The print queue on the PC is frozen"
+          - "The page orientation is set to landscape"
+          - "A toner-saving draft mode is on"
           - "The pickup roller is worn"
         answers: [0, 3]
         why: "Too little toner reaching the page, whether because the cartridge is running out or because a draft mode is on, gives pale print. A frozen queue prints nothing, orientation only turns the layout, and a worn pickup roller causes feeding faults."
