@@ -5,7 +5,7 @@ language: Korean
 lang: ko-KR
 track: korean
 addon: talk
-blurb: "Spoken-conversation practice to take alongside A1 and A2: 50 everyday exchanges you rehearse line by line, from first meetings to restaurants, shops, the doctor's, phone calls, hotels and trains."
+blurb: "Spoken-conversation practice to take alongside the course from A1 to C1: 78 exchanges you rehearse line by line, from first meetings, restaurants, shops, phone calls, hotels and trains (A1 and A2) to pay rises, interviews, complaints, specialists and school meetings (B2), and chairing meetings, condolences, toasts and delicate family talks (C1)."
 
 # rom is Revised Romanization as in korean-a1 and korean-a2, written word by word.
 # Partner lines may use forms the learner has only met passively; learner lines stay short.
@@ -949,3 +949,628 @@ units:
           - {who: B, l2: "검은색 배낭이에요. 안에 노트북이 있어요.", rom: "geomeunsaek baenangieyo. ane noteubugi isseoyo.", l1: "It's a black backpack. There's a laptop in it.", alt: ["검은색 배낭이에요.", "geomeunsaek baenangieyo.", "까만색 배낭이에요. 안에 노트북이 있어요.", "kkamansaek baenangieyo. ane noteubugi isseoyo."]}
           - {who: A, l2: "잠시만 기다려 주십시오. 이 가방이에요?", rom: "jamsiman gidaryeo jusipsio. i gabangieyo?", l1: "One moment, please. Is this the one?"}
           - {who: B, l2: "네, 맞아요! 정말 감사합니다.", rom: "ne, majayo! jeongmal gamsahamnida.", l1: "Yes, that's it! Thank you so much.", alt: ["네, 그거예요! 감사합니다.", "ne, geugeoyeyo! gamsahamnida.", "맞아요! 정말 감사합니다.", "majayo! jeongmal gamsahamnida."]}
+
+  # ───────────────────────────────────────────────────────────────── 9
+  - id: ko-talk-09
+    title: "Work and money"
+    goal: "I can ask for a pay rise, answer hard questions at an interview, hand in my notice, ask to change how I work, take a complaint to a manager, dispute a card payment and leave a staff dinner early without giving offence."
+    after: ko4-12
+    notes: |
+      At work, how you speak depends on who you are talking to and how serious the moment is.
+
+      ## Talking to your manager
+      - Day to day, 해요체 with **-시-** for what your manager does (바쁘신데, 주실 수 있을까요?) and humble verbs for what you do: 말씀드리다 (tell), 여쭤보다 (ask), 드리다 (give).
+      - For a serious step, such as resigning, the formal 합니다체 sounds right: 드릴 말씀이 있습니다.
+      - Open softly: 잠깐 시간 괜찮으세요? · 드릴 말씀이 있는데요. Give the background with **-는데(요)**, then ask.
+      - Make the request tentative: 재택근무를 할 수 있을까 **해서요** (I was wondering whether …), 봐 주**셨으면 좋겠어요**.
+      - Bargain with a second offer: 그럼 오 퍼센트에 휴가를 며칠 더 주실 수 있을까요?
+
+      ## Interviews
+      합니다체 from the first answer to the last. Expect 왜 이직하려고 하십니까? (why do you want to move?), 본인의 단점은 무엇이라고 생각하십니까? (your weaknesses?) and 희망 연봉 (the salary you are hoping for). A weakness is best answered with what you do about it.
+
+      ## Taking a complaint higher
+      Give the facts, then say what you want. If the staff cannot help, ask for someone who can: 여기 제일 높은 분하고 이야기하고 싶어요. In a shop that is the **점장** (store manager). 고쳐 봤자 소용없을 것 같아요 = another repair won't help. Shops quote their rules with **규정상** (under the rules).
+
+      ## The card company
+      | you hear | it means |
+      |---|---|
+      | 중복 결제 | a payment taken twice |
+      | 판매처 | the seller |
+      | 이의 신청을 접수하다 | to register a dispute |
+      | 청구되다 | to be billed |
+
+      ## Leaving a staff dinner early
+      **먼저 들어가 보겠습니다** is the set phrase for leaving before others, even in a 해요체 conversation. For the second round (이차), give a reason, regret it (마음은 가고 싶은데…) and promise: 다음에는 꼭 끝까지 있을게요.
+    items:
+      - id: ko-talk-09-raise
+        type: dialogue
+        title: "Asking for a pay rise"
+        scene: "Salaries are reviewed in January. You have asked your department head, Ms Park, for a few minutes to talk about yours."
+        you: B
+        lines:
+          - {who: A, l2: "들어와요. 할 이야기가 있다고 했죠?", rom: "deureowayo. hal iyagiga itdago haetjyo?", l1: "Come in. You said there was something you wanted to talk about?"}
+          - {who: B, l2: "네, 시간 내 주셔서 감사합니다. 연봉 때문에 말씀드릴 게 있어서요.", rom: "ne, sigan nae jusyeoseo gamsahamnida. yeonbong ttaemune malsseumdeuril ge isseoseoyo.", l1: "Yes, thank you for making the time. It's about my salary.", alt: ["시간 내 주셔서 감사합니다. 연봉 때문에 말씀드릴 게 있어서요.", "sigan nae jusyeoseo gamsahamnida. yeonbong ttaemune malsseumdeuril ge isseoseoyo.", "네, 시간 내 주셔서 감사합니다. 연봉 문제로 말씀드릴 게 있어서요.", "ne, sigan nae jusyeoseo gamsahamnida. yeonbong munjero malsseumdeuril ge isseoseoyo.", "네, 감사합니다. 연봉 때문에 드릴 말씀이 있어서요.", "ne, gamsahamnida. yeonbong ttaemune deuril malsseumi isseoseoyo."]}
+          - {who: A, l2: "연봉이요? 말해 봐요.", rom: "yeonbongiyo? malhae bwayo.", l1: "Your salary? Go on."}
+          - {who: B, l2: "작년보다 업무가 많이 늘었는데 연봉은 그대로예요.", rom: "jangnyeonboda eommuga mani neureonneunde yeonbongeun geudaeroyeyo.", l1: "My workload has grown a lot since last year, but my salary has stayed the same.", alt: ["작년보다 일이 많이 늘었는데 연봉은 그대로예요.", "jangnyeonboda iri mani neureonneunde yeonbongeun geudaeroyeyo.", "작년에 비해 업무가 많이 늘었는데 연봉은 그대로예요.", "jangnyeone bihae eommuga mani neureonneunde yeonbongeun geudaeroyeyo.", "작년보다 업무가 많이 늘었지만 연봉은 그대로예요.", "jangnyeonboda eommuga mani neureotjiman yeonbongeun geudaeroyeyo."]}
+          - {who: A, l2: "알고 있어요. 그런데 올해는 회사 사정이 좀 어려워요.", rom: "algo isseoyo. geureonde olhaeneun hoesa sajeongi jom eoryeowoyo.", l1: "I know. But the company is in a difficult position this year."}
+          - {who: B, l2: "그래도 지난 일 년 동안 제가 한 일을 한번 봐 주셨으면 좋겠어요.", rom: "geuraedo jinan il nyeon dongan jega han ireul hanbeon bwa jusyeosseumyeon jokesseoyo.", l1: "Even so, I'd like you to look at what I've done over the past year.", alt: ["그래도 지난 일 년 동안 제가 한 일을 한번 봐 주세요.", "geuraedo jinan il nyeon dongan jega han ireul hanbeon bwa juseyo.", "그래도 제가 지난 일 년 동안 한 일을 한번 봐 주셨으면 좋겠어요.", "geuraedo jega jinan il nyeon dongan han ireul hanbeon bwa jusyeosseumyeon jokesseoyo.", "그래도 지난 일 년 동안 제가 한 일을 봐 주셨으면 해요.", "geuraedo jinan il nyeon dongan jega han ireul bwa jusyeosseumyeon haeyo."]}
+          - {who: A, l2: "열심히 한 건 알아요. 얼마 정도 생각하고 있어요?", rom: "yeolsimhi han geon arayo. eolma jeongdo saenggakago isseoyo?", l1: "I know you've worked hard. What sort of figure do you have in mind?"}
+          - {who: B, l2: "십 퍼센트 정도 올려 주시면 좋겠어요.", rom: "sip peosenteu jeongdo ollyeo jusimyeon jokesseoyo.", l1: "I'd like a rise of about ten per cent.", alt: ["십 퍼센트쯤 올려 주시면 좋겠어요.", "sip peosenteujjeum ollyeo jusimyeon jokesseoyo.", "십 퍼센트 정도 올려 주셨으면 좋겠어요.", "sip peosenteu jeongdo ollyeo jusyeosseumyeon jokesseoyo.", "십 퍼센트 정도 생각하고 있어요.", "sip peosenteu jeongdo saenggakago isseoyo."]}
+          - {who: A, l2: "십 퍼센트는 어려울 것 같아요. 오 퍼센트는 어때요?", rom: "sip peosenteuneun eoryeoul geot gatayo. o peosenteuneun eottaeyo?", l1: "Ten will be difficult. How about five?"}
+          - {who: B, l2: "그럼 오 퍼센트에 휴가를 며칠 더 주실 수 있을까요?", rom: "geureom o peosenteue hyugareul myeochil deo jusil su isseulkkayo?", l1: "Then could I have five per cent and a few more days' holiday?", alt: ["오 퍼센트에 휴가를 며칠 더 주실 수 있을까요?", "o peosenteue hyugareul myeochil deo jusil su isseulkkayo?", "그럼 오 퍼센트에 휴가를 며칠 더 받을 수 있을까요?", "geureom o peosenteue hyugareul myeochil deo badeul su isseulkkayo?", "그럼 오 퍼센트하고 휴가를 며칠 더 주실 수 있을까요?", "geureom o peosenteuhago hyugareul myeochil deo jusil su isseulkkayo?"]}
+          - {who: A, l2: "그건 가능할 것 같네요. 위에 보고하고 다음 주에 알려 줄게요.", rom: "geugeon ganeunghal geot ganneyo. wie bogohago daeum jue allyeo julgeyo.", l1: "That should be possible. I'll put it to the people above me and let you know next week."}
+          - {who: B, l2: "감사합니다, 부장님. 좋은 소식 기다릴게요.", rom: "gamsahamnida, bujangnim. joeun sosik gidarilgeyo.", l1: "Thank you. I'll look forward to some good news.", alt: ["감사합니다. 좋은 소식 기다릴게요.", "gamsahamnida. joeun sosik gidarilgeyo.", "감사합니다, 부장님. 좋은 소식 기다리겠습니다.", "gamsahamnida, bujangnim. joeun sosik gidarigesseumnida.", "정말 감사합니다, 부장님.", "jeongmal gamsahamnida, bujangnim."]}
+
+      - id: ko-talk-09-interview
+        type: dialogue
+        title: "Hard questions at an interview"
+        scene: "After two years in your first job, you have applied to a Korean trading company. The interviewer asks some hard questions. Use the formal style throughout."
+        you: B
+        lines:
+          - {who: A, l2: "지금 회사에 들어간 지 이 년밖에 안 됐는데, 왜 이직하려고 하십니까?", rom: "jigeum hoesae deureogan ji i nyeonbakke an dwaenneunde, wae ijikaryeogo hasimnikka?", l1: "You've only been with your present company for two years. Why do you want to move?"}
+          - {who: B, l2: "지금 회사에서 많이 배웠지만 더 큰 회사에서 경력을 쌓고 싶어서 지원했습니다.", rom: "jigeum hoesaeseo mani baewotjiman deo keun hoesaeseo gyeongnyeogeul ssako sipeoseo jiwonhaesseumnida.", l1: "I've learned a lot where I am, but I applied because I want to build my career at a bigger company.", alt: ["더 큰 회사에서 경력을 쌓고 싶어서 지원했습니다.", "deo keun hoesaeseo gyeongnyeogeul ssako sipeoseo jiwonhaesseumnida.", "지금 회사에서 많이 배웠지만 더 큰 회사에서 경력을 쌓고 싶었습니다.", "jigeum hoesaeseo mani baewotjiman deo keun hoesaeseo gyeongnyeogeul ssako sipeosseumnida.", "지금 회사에서도 많이 배웠지만 더 큰 회사에서 경력을 쌓고 싶어서 지원했습니다.", "jigeum hoesaeseodo mani baewotjiman deo keun hoesaeseo gyeongnyeogeul ssako sipeoseo jiwonhaesseumnida."]}
+          - {who: A, l2: "본인의 단점은 무엇이라고 생각하십니까?", rom: "boninui danjeomeun mueosirago saenggakasimnikka?", l1: "What would you say your weaknesses are?"}
+          - {who: B, l2: "결정을 내릴 때 너무 오래 고민하는 편입니다.", rom: "gyeoljeongeul naeril ttae neomu orae gominhaneun pyeonimnida.", l1: "I tend to agonise too long over decisions.", alt: ["결정할 때 너무 오래 고민하는 편입니다.", "gyeoljeonghal ttae neomu orae gominhaneun pyeonimnida.", "저는 결정을 내릴 때 너무 오래 고민하는 편입니다.", "jeoneun gyeoljeongeul naeril ttae neomu orae gominhaneun pyeonimnida.", "결정을 내릴 때 고민을 너무 오래 하는 편입니다.", "gyeoljeongeul naeril ttae gomineul neomu orae haneun pyeonimnida."]}
+          - {who: A, l2: "그건 업무에 문제가 되지 않겠습니까?", rom: "geugeon eommue munjega doeji ankesseumnikka?", l1: "Won't that be a problem in the job?"}
+          - {who: B, l2: "그래서 요즘은 언제까지 결정할지 미리 정해 놓습니다.", rom: "geuraeseo yojeumeun eonjekkaji gyeoljeonghalji miri jeonghae nosseumnida.", l1: "That's why these days I settle in advance by when I'll decide.", alt: ["그래서 요즘은 언제까지 결정할지 미리 정해 둡니다.", "geuraeseo yojeumeun eonjekkaji gyeoljeonghalji miri jeonghae dumnida.", "그래서 요즘은 언제까지 결정할지 먼저 정해 놓습니다.", "geuraeseo yojeumeun eonjekkaji gyeoljeonghalji meonjeo jeonghae nosseumnida.", "그래서 요즘은 언제까지 결정할지 미리 정해 놓고 있습니다.", "geuraeseo yojeumeun eonjekkaji gyeoljeonghalji miri jeonghae noko isseumnida."]}
+          - {who: A, l2: "저희 회사는 출장과 야근이 많은 편입니다. 괜찮으시겠습니까?", rom: "jeohui hoesaneun chuljanggwa yageuni maneun pyeonimnida. gwaenchaneusigesseumnikka?", l1: "We have a lot of business trips and overtime here. Would that be all right?"}
+          - {who: B, l2: "네, 괜찮습니다. 필요하면 언제든지 하겠습니다.", rom: "ne, gwaenchansseumnida. piryohamyeon eonjedeunji hagesseumnida.", l1: "Yes, that's fine. Whenever it's needed, I'll do it.", alt: ["괜찮습니다. 필요하면 언제든지 하겠습니다.", "gwaenchansseumnida. piryohamyeon eonjedeunji hagesseumnida.", "네, 괜찮습니다. 필요하면 언제든지 할 수 있습니다.", "ne, gwaenchansseumnida. piryohamyeon eonjedeunji hal su isseumnida.", "네, 필요하면 언제든지 하겠습니다.", "ne, piryohamyeon eonjedeunji hagesseumnida."]}
+          - {who: A, l2: "마지막으로, 희망 연봉은 어느 정도입니까?", rom: "majimageuro, huimang yeonbongeun eoneu jeongdoimnikka?", l1: "Lastly, what salary are you hoping for?"}
+          - {who: B, l2: "지금 받는 연봉보다 조금 더 받을 수 있으면 좋겠습니다.", rom: "jigeum banneun yeonbongboda jogeum deo badeul su isseumyeon jokesseumnida.", l1: "I'd like to earn a little more than I do now.", alt: ["지금보다 조금 더 받을 수 있으면 좋겠습니다.", "jigeumboda jogeum deo badeul su isseumyeon jokesseumnida.", "지금 받는 연봉보다 조금 더 받고 싶습니다.", "jigeum banneun yeonbongboda jogeum deo batgo sipseumnida.", "지금 연봉보다 조금 더 받을 수 있으면 좋겠습니다.", "jigeum yeonbongboda jogeum deo badeul su isseumyeon jokesseumnida."]}
+          - {who: A, l2: "알겠습니다. 결과는 다음 주에 개별적으로 연락드리겠습니다.", rom: "algesseumnida. gyeolgwaneun daeum jue gaebyeoljeogeuro yeollakdeurigesseumnida.", l1: "Thank you. We'll let each candidate know the result next week."}
+          - {who: B, l2: "감사합니다. 좋은 결과 기다리겠습니다.", rom: "gamsahamnida. joeun gyeolgwa gidarigesseumnida.", l1: "Thank you. I'll look forward to hearing from you.", alt: ["감사합니다. 좋은 소식 기다리겠습니다.", "gamsahamnida. joeun sosik gidarigesseumnida.", "감사합니다. 연락 기다리겠습니다.", "gamsahamnida. yeollak gidarigesseumnida.", "오늘 감사했습니다. 좋은 결과 기다리겠습니다.", "oneul gamsahaesseumnida. joeun gyeolgwa gidarigesseumnida."]}
+
+      - id: ko-talk-09-notice
+        type: dialogue
+        title: "Handing in your notice"
+        scene: "You have accepted a job at another company. You tell your department head, who has always been good to you. This is serious, so you speak formally."
+        you: B
+        lines:
+          - {who: B, l2: "부장님, 드릴 말씀이 있습니다. 잠깐 시간 괜찮으십니까?", rom: "bujangnim, deuril malsseumi isseumnida. jamkkan sigan gwaenchaneusimnikka?", l1: "Excuse me, there's something I need to tell you. Do you have a moment?", alt: ["부장님, 드릴 말씀이 있습니다. 잠깐 시간 괜찮으세요?", "bujangnim, deuril malsseumi isseumnida. jamkkan sigan gwaenchaneuseyo?", "부장님, 잠깐 시간 괜찮으십니까? 드릴 말씀이 있습니다.", "bujangnim, jamkkan sigan gwaenchaneusimnikka? deuril malsseumi isseumnida.", "부장님, 드릴 말씀이 있는데 잠깐 시간 괜찮으세요?", "bujangnim, deuril malsseumi inneunde jamkkan sigan gwaenchaneuseyo?"]}
+          - {who: A, l2: "그래요. 그런데 표정이 왜 그래요? 무슨 일 있어요?", rom: "geuraeyo. geureonde pyojeongi wae geuraeyo? museun il isseoyo?", l1: "Of course. But why the long face? Is something the matter?"}
+          - {who: B, l2: "사실 다음 달까지만 일하고 그만두려고 합니다.", rom: "sasil daeum dalkkajiman ilhago geumanduryeogo hamnida.", l1: "The thing is, I'm planning to leave at the end of next month.", alt: ["사실은 다음 달까지만 일하고 그만두려고 합니다.", "sasireun daeum dalkkajiman ilhago geumanduryeogo hamnida.", "사실 다음 달까지만 일하려고 합니다.", "sasil daeum dalkkajiman ilharyeogo hamnida.", "사실 다음 달에 회사를 그만두려고 합니다.", "sasil daeum dare hoesareul geumanduryeogo hamnida."]}
+          - {who: A, l2: "네? 갑자기 그게 무슨 말이에요?", rom: "ne? gapjagi geuge museun marieyo?", l1: "What? Where has this come from all of a sudden?"}
+          - {who: B, l2: "오래 고민한 끝에 다른 회사로 이직하기로 했습니다.", rom: "orae gominhan kkeute dareun hoesaro ijikagiro haesseumnida.", l1: "After thinking it over for a long time, I've decided to move to another company.", alt: ["오래 생각한 끝에 다른 회사로 이직하기로 했습니다.", "orae saenggakan kkeute dareun hoesaro ijikagiro haesseumnida.", "오래 고민한 끝에 이직하기로 했습니다.", "orae gominhan kkeute ijikagiro haesseumnida.", "오래 고민한 끝에 다른 회사로 옮기기로 했습니다.", "orae gominhan kkeute dareun hoesaro omgigiro haesseumnida."]}
+          - {who: A, l2: "조건이 더 좋은 곳이에요? 연봉 때문이라면 내가 위에 이야기해 볼게요.", rom: "jogeoni deo joeun gosieyo? yeonbong ttaemuniramyeon naega wie iyagihae bolgeyo.", l1: "Are the terms better there? If it's the money, I can talk to the people above me."}
+          - {who: B, l2: "생각해 주셔서 감사하지만 연봉 때문만은 아닙니다.", rom: "saenggakae jusyeoseo gamsahajiman yeonbong ttaemunmaneun animnida.", l1: "Thank you for thinking of me, but it isn't just the money.", alt: ["감사하지만 연봉 때문만은 아닙니다.", "gamsahajiman yeonbong ttaemunmaneun animnida.", "말씀은 감사하지만 연봉 때문만은 아닙니다.", "malsseumeun gamsahajiman yeonbong ttaemunmaneun animnida.", "생각해 주셔서 감사하지만 돈 때문만은 아닙니다.", "saenggakae jusyeoseo gamsahajiman don ttaemunmaneun animnida."]}
+          - {who: A, l2: "그럼 이유가 뭐예요?", rom: "geureom iyuga mwoyeyo?", l1: "Then what's the reason?"}
+          - {who: B, l2: "제 적성에 더 맞는 일을 해 보고 싶습니다.", rom: "je jeokseonge deo manneun ireul hae bogo sipseumnida.", l1: "I'd like to try work that suits me better.", alt: ["제 적성에 더 맞는 일을 하고 싶습니다.", "je jeokseonge deo manneun ireul hago sipseumnida.", "적성에 더 맞는 일을 해 보고 싶습니다.", "jeokseonge deo manneun ireul hae bogo sipseumnida.", "제 적성에 맞는 일을 해 보고 싶습니다.", "je jeokseonge manneun ireul hae bogo sipseumnida."]}
+          - {who: A, l2: "섭섭하지만 그렇다면 어쩔 수 없죠. 그동안 정말 수고 많았어요.", rom: "seopseopajiman geureotamyeon eojjeol su eopjyo. geudongan jeongmal sugo manasseoyo.", l1: "I'm sorry to lose you, but if that's how it is, it can't be helped. You've done great work all this time."}
+          - {who: B, l2: "감사합니다. 그만두기 전까지 제 일은 다 해 놓겠습니다.", rom: "gamsahamnida. geumandugi jeonkkaji je ireun da hae nokesseumnida.", l1: "Thank you. I'll have all my work done before I leave.", alt: ["그만두기 전까지 제 일은 다 해 놓겠습니다.", "geumandugi jeonkkaji je ireun da hae nokesseumnida.", "감사합니다. 그만두기 전에 제 일은 다 해 놓겠습니다.", "gamsahamnida. geumandugi jeone je ireun da hae nokesseumnida.", "감사합니다. 그만두기 전까지 제 일은 다 하겠습니다.", "gamsahamnida. geumandugi jeonkkaji je ireun da hagesseumnida."]}
+
+      - id: ko-talk-09-remote
+        type: dialogue
+        title: "Two days at home"
+        scene: "You have moved further out of Seoul. You ask your department head whether you could work from home twice a week."
+        you: B
+        lines:
+          - {who: B, l2: "부장님, 잠깐 여쭤볼 게 있는데 괜찮으세요?", rom: "bujangnim, jamkkan yeojjwobol ge inneunde gwaenchaneuseyo?", l1: "Excuse me, could I ask you something?", alt: ["부장님, 여쭤볼 게 있는데 잠깐 괜찮으세요?", "bujangnim, yeojjwobol ge inneunde jamkkan gwaenchaneuseyo?", "부장님, 잠깐 시간 괜찮으세요?", "bujangnim, jamkkan sigan gwaenchaneuseyo?", "부장님, 잠깐 여쭤볼 게 있는데요.", "bujangnim, jamkkan yeojjwobol ge inneundeyo."]}
+          - {who: A, l2: "네, 앉아요. 무슨 일이에요?", rom: "ne, anjayo. museun irieyo?", l1: "Of course, sit down. What is it?"}
+          - {who: B, l2: "지난달에 이사를 해서 출퇴근에 세 시간이나 걸려요.", rom: "jinandare isareul haeseo chultoegeune se siganina geollyeoyo.", l1: "I moved last month, and now commuting takes me three hours.", alt: ["지난달에 이사해서 출퇴근에 세 시간이나 걸려요.", "jinandare isahaeseo chultoegeune se siganina geollyeoyo.", "이사를 해서 출퇴근에 세 시간이나 걸려요.", "isareul haeseo chultoegeune se siganina geollyeoyo.", "지난달에 이사를 해서 출퇴근하는 데 세 시간이나 걸려요.", "jinandare isareul haeseo chultoegeunhaneun de se siganina geollyeoyo."]}
+          - {who: A, l2: "세 시간이요? 많이 힘들겠네요.", rom: "se siganiyo? mani himdeulgenneyo.", l1: "Three hours? That must be hard."}
+          - {who: B, l2: "그래서 일주일에 두 번만 재택근무를 할 수 있을까 해서요.", rom: "geuraeseo iljuire du beonman jaetaekgeunmureul hal su isseulkka haeseoyo.", l1: "So I was wondering whether I could work from home just twice a week.", alt: ["그래서 일주일에 두 번 재택근무를 할 수 있을까 해서요.", "geuraeseo iljuire du beon jaetaekgeunmureul hal su isseulkka haeseoyo.", "그래서 일주일에 두 번만 재택근무를 하고 싶어서요.", "geuraeseo iljuire du beonman jaetaekgeunmureul hago sipeoseoyo.", "그래서 일주일에 두 번만 재택근무를 해도 될까요?", "geuraeseo iljuire du beonman jaetaekgeunmureul haedo doelkkayo?"]}
+          - {who: A, l2: "우리 팀은 회의가 많아서 좀 어려울 것 같은데요.", rom: "uri timeun hoeuiga manaseo jom eoryeoul geot gateundeyo.", l1: "Our team has a lot of meetings, so that might be difficult."}
+          - {who: B, l2: "회의가 있는 날에는 꼭 출근하고 업무에 문제가 없도록 할게요.", rom: "hoeuiga inneun nareneun kkok chulgeunhago eommue munjega eopdorok halgeyo.", l1: "I'd always come in on days with meetings, and I'd make sure the work doesn't suffer.", alt: ["회의가 있는 날은 꼭 출근하고 업무에 문제가 없도록 할게요.", "hoeuiga inneun nareun kkok chulgeunhago eommue munjega eopdorok halgeyo.", "회의가 있는 날에는 꼭 출근할게요. 업무에 문제가 없도록 할게요.", "hoeuiga inneun nareneun kkok chulgeunhalgeyo. eommue munjega eopdorok halgeyo.", "회의가 있는 날에는 꼭 출근할게요.", "hoeuiga inneun nareneun kkok chulgeunhalgeyo."]}
+          - {who: A, l2: "음, 그럼 일단 석 달 동안 해 보고 다시 이야기하죠.", rom: "eum, geureom ildan seok dal dongan hae bogo dasi iyagihajyo.", l1: "Hmm. Then let's try it for three months and talk again."}
+          - {who: B, l2: "감사합니다. 계약서 내용도 바꿔야 하나요?", rom: "gamsahamnida. gyeyakseo naeyongdo bakkwoya hanayo?", l1: "Thank you. Does my contract need changing as well?", alt: ["네, 감사합니다. 계약서 내용도 바꿔야 하나요?", "ne, gamsahamnida. gyeyakseo naeyongdo bakkwoya hanayo?", "감사합니다. 계약서도 바꿔야 하나요?", "gamsahamnida. gyeyakseodo bakkwoya hanayo?", "감사합니다. 계약 내용도 바꿔야 돼요?", "gamsahamnida. gyeyak naeyongdo bakkwoya dwaeyo?"]}
+          - {who: A, l2: "근무 조건이 바뀌니까 인사팀에 말해 둘게요. 서류를 하나 써야 할 거예요.", rom: "geunmu jogeoni bakkwinikka insatime malhae dulgeyo. seoryureul hana sseoya hal geoyeyo.", l1: "Your working conditions are changing, so I'll tell HR. You'll need to fill in a form."}
+          - {who: B, l2: "정말 감사합니다. 생활이 훨씬 편해질 것 같아요.", rom: "jeongmal gamsahamnida. saenghwari hwolssin pyeonhaejil geot gatayo.", l1: "Thank you so much. It will make life much easier.", alt: ["감사합니다. 생활이 훨씬 편해질 것 같아요.", "gamsahamnida. saenghwari hwolssin pyeonhaejil geot gatayo.", "정말 감사합니다. 훨씬 편해질 것 같아요.", "jeongmal gamsahamnida. hwolssin pyeonhaejil geot gatayo.", "정말 고맙습니다. 생활이 훨씬 편해질 것 같아요.", "jeongmal gomapseumnida. saenghwari hwolssin pyeonhaejil geot gatayo."]}
+
+      - id: ko-talk-09-manager
+        type: dialogue
+        title: "I'd like to speak to the manager"
+        scene: "The fridge you bought at a large electronics shop has broken down twice in a month. The assistant could only offer another repair, so you asked to speak to someone more senior. The store manager comes over."
+        you: B
+        lines:
+          - {who: A, l2: "안녕하세요, 이 매장 점장입니다. 무슨 문제가 있으신가요?", rom: "annyeonghaseyo, i maejang jeomjangimnida. museun munjega isseusingayo?", l1: "Hello, I'm the manager of this store. What seems to be the problem?"}
+          - {who: B, l2: "한 달 전에 여기서 산 냉장고가 벌써 두 번이나 고장 났어요.", rom: "han dal jeone yeogiseo san naengjanggoga beolsseo du beonina gojang nasseoyo.", l1: "The fridge I bought here a month ago has already broken down twice.", alt: ["한 달 전에 여기서 냉장고를 샀는데 벌써 두 번이나 고장 났어요.", "han dal jeone yeogiseo naengjanggoreul sanneunde beolsseo du beonina gojang nasseoyo.", "한 달 전에 산 냉장고가 벌써 두 번이나 고장 났어요.", "han dal jeone san naengjanggoga beolsseo du beonina gojang nasseoyo.", "여기서 산 냉장고가 한 달 만에 두 번이나 고장 났어요.", "yeogiseo san naengjanggoga han dal mane du beonina gojang nasseoyo."]}
+          - {who: A, l2: "정말 죄송합니다. 기사님을 다시 보내 드리겠습니다.", rom: "jeongmal joesonghamnida. gisanimeul dasi bonae deurigesseumnida.", l1: "I'm very sorry. We'll send the engineer out again."}
+          - {who: B, l2: "또 고쳐 봤자 소용없을 것 같아요. 새 제품으로 바꿔 주세요.", rom: "tto gochyeo bwatja soyongeopseul geot gatayo. sae jepumeuro bakkwo juseyo.", l1: "I don't think another repair will do any good. Please exchange it for a new one.", alt: ["또 고쳐 봤자 소용없을 것 같아요. 새 걸로 바꿔 주세요.", "tto gochyeo bwatja soyongeopseul geot gatayo. sae geollo bakkwo juseyo.", "고쳐 봤자 소용없을 것 같아요. 새 제품으로 바꿔 주세요.", "gochyeo bwatja soyongeopseul geot gatayo. sae jepumeuro bakkwo juseyo.", "또 고쳐 봤자 소용없어요. 새 제품으로 바꿔 주세요.", "tto gochyeo bwatja soyongeopseoyo. sae jepumeuro bakkwo juseyo."]}
+          - {who: A, l2: "규정상 교환은 같은 고장이 세 번 나야 가능합니다.", rom: "gyujeongsang gyohwaneun gateun gojangi se beon naya ganeunghamnida.", l1: "Under our rules, an exchange is only possible once the same fault has happened three times."}
+          - {who: B, l2: "고장 날 때마다 음식을 다 버려야 했어요.", rom: "gojang nal ttaemada eumsigeul da beoryeoya haesseoyo.", l1: "Every time it broke down, I had to throw all the food away.", alt: ["고장이 날 때마다 음식을 다 버려야 했어요.", "gojangi nal ttaemada eumsigeul da beoryeoya haesseoyo.", "고장 날 때마다 음식을 전부 버려야 했어요.", "gojang nal ttaemada eumsigeul jeonbu beoryeoya haesseoyo.", "고장 날 때마다 안에 있는 음식을 다 버려야 했어요.", "gojang nal ttaemada ane inneun eumsigeul da beoryeoya haesseoyo."]}
+          - {who: A, l2: "불편을 드려서 정말 죄송합니다.", rom: "bulpyeoneul deuryeoseo jeongmal joesonghamnida.", l1: "I'm truly sorry for the inconvenience."}
+          - {who: B, l2: "교환이 안 되면 환불해 주세요.", rom: "gyohwani an doemyeon hwanbulhae juseyo.", l1: "If you can't exchange it, I'd like a refund.", alt: ["바꿔 주실 수 없으면 환불해 주세요.", "bakkwo jusil su eopseumyeon hwanbulhae juseyo.", "교환이 안 되면 환불받고 싶어요.", "gyohwani an doemyeon hwanbulbatgo sipeoyo.", "교환이 안 되면 환불이라도 해 주세요.", "gyohwani an doemyeon hwanburirado hae juseyo."]}
+          - {who: A, l2: "알겠습니다. 이번에는 특별히 새 제품으로 교환해 드리겠습니다.", rom: "algesseumnida. ibeoneneun teukbyeolhi sae jepumeuro gyohwanhae deurigesseumnida.", l1: "Very well. On this occasion we'll make an exception and give you a new one."}
+          - {who: B, l2: "감사합니다. 언제 받을 수 있어요?", rom: "gamsahamnida. eonje badeul su isseoyo?", l1: "Thank you. When can I have it?", alt: ["감사합니다. 언제 받을 수 있을까요?", "gamsahamnida. eonje badeul su isseulkkayo?", "고맙습니다. 언제 받을 수 있어요?", "gomapseumnida. eonje badeul su isseoyo?", "감사합니다. 언제 받을 수 있나요?", "gamsahamnida. eonje badeul su innayo?"]}
+          - {who: A, l2: "내일 오후에 배송해 드리고, 고장 난 제품은 그때 가져가겠습니다.", rom: "naeil ohue baesonghae deurigo, gojang nan jepumeun geuttae gajyeogagesseumnida.", l1: "We'll deliver it tomorrow afternoon and take the faulty one away then."}
+          - {who: B, l2: "네, 내일 오후에는 집에 있을게요.", rom: "ne, naeil ohueneun jibe isseulgeyo.", l1: "Fine, I'll be at home tomorrow afternoon.", alt: ["네, 내일 오후에 집에 있을게요.", "ne, naeil ohue jibe isseulgeyo.", "알겠습니다. 내일 오후에는 집에 있을게요.", "algesseumnida. naeil ohueneun jibe isseulgeyo.", "좋아요. 내일 오후에는 집에 있을게요.", "joayo. naeil ohueneun jibe isseulgeyo."]}
+
+      - id: ko-talk-09-card
+        type: dialogue
+        title: "Charged twice"
+        scene: "You bought a book online last night, and the payment went through twice on your credit card. The shop does not answer the phone, so you call your card company."
+        you: B
+        lines:
+          - {who: A, l2: "네, 고객센터입니다. 무엇을 도와드릴까요?", rom: "ne, gogaeksenteoimnida. mueoseul dowadeurilkkayo?", l1: "Customer service, how can I help?"}
+          - {who: B, l2: "어제 인터넷으로 책을 샀는데 돈이 두 번 나갔어요.", rom: "eoje inteoneseuro chaegeul sanneunde doni du beon nagasseoyo.", l1: "I bought a book online yesterday and the money went out twice.", alt: ["어제 인터넷에서 책을 샀는데 돈이 두 번 나갔어요.", "eoje inteoneseseo chaegeul sanneunde doni du beon nagasseoyo.", "어제 인터넷으로 책을 샀는데 결제가 두 번 됐어요.", "eoje inteoneseuro chaegeul sanneunde gyeoljega du beon dwaesseoyo.", "어제 인터넷으로 책을 하나 샀는데 돈이 두 번 나갔어요.", "eoje inteoneseuro chaegeul hana sanneunde doni du beon nagasseoyo."]}
+          - {who: A, l2: "확인해 보겠습니다. 결제하신 금액이 얼마였습니까?", rom: "hwaginhae bogesseumnida. gyeoljehasin geumaegi eolmayeosseumnikka?", l1: "Let me check. How much was the payment for?"}
+          - {who: B, l2: "삼만 오천 원이요. 그 돈이 두 번 나갔어요.", rom: "samman ocheon woniyo. geu doni du beon nagasseoyo.", l1: "35,000 won. That amount went out twice.", alt: ["삼만 오천 원이에요. 그 돈이 두 번 나갔어요.", "samman ocheon wonieyo. geu doni du beon nagasseoyo.", "삼만 오천 원이요. 같은 금액이 두 번 나갔어요.", "samman ocheon woniyo. gateun geumaegi du beon nagasseoyo.", "삼만 오천 원이요.", "samman ocheon woniyo."]}
+          - {who: A, l2: "네, 확인됐습니다. 중복 결제는 보통 판매처에서 취소해 줘야 합니다.", rom: "ne, hwagindwaesseumnida. jungbok gyeoljeneun botong panmaecheoeseo chwisohae jwoya hamnida.", l1: "Yes, I can see it. A double payment normally has to be cancelled by the seller."}
+          - {who: B, l2: "서점에 벌써 연락해 봤는데 아무도 전화를 안 받아요.", rom: "seojeome beolsseo yeollakae bwanneunde amudo jeonhwareul an badayo.", l1: "I've already tried the bookshop, but nobody answers the phone.", alt: ["벌써 연락해 봤는데 아무도 전화를 안 받아요.", "beolsseo yeollakae bwanneunde amudo jeonhwareul an badayo.", "서점에 연락했는데 아무도 전화를 안 받아요.", "seojeome yeollakaenneunde amudo jeonhwareul an badayo.", "서점에 벌써 전화해 봤는데 아무도 안 받아요.", "seojeome beolsseo jeonhwahae bwanneunde amudo an badayo."]}
+          - {who: A, l2: "그러면 저희가 이의 신청을 접수해 드리겠습니다. 처리에는 일주일 정도 걸립니다.", rom: "geureomyeon jeohuiga iui sincheongeul jeopsuhae deurigesseumnida. cheorieneun iljuil jeongdo geollimnida.", l1: "Then we'll register a dispute for you. It takes about a week to deal with."}
+          - {who: B, l2: "그럼 그동안 그 돈은 어떻게 돼요?", rom: "geureom geudongan geu doneun eotteoke dwaeyo?", l1: "Then what happens to the money in the meantime?", alt: ["그동안 그 돈은 어떻게 돼요?", "geudongan geu doneun eotteoke dwaeyo?", "그럼 그동안 그 돈은 어떻게 되나요?", "geureom geudongan geu doneun eotteoke doenayo?", "그동안 돈은 어떻게 돼요?", "geudongan doneun eotteoke dwaeyo?"]}
+          - {who: A, l2: "결과가 나올 때까지 그 금액은 청구되지 않습니다.", rom: "gyeolgwaga naol ttaekkaji geu geumaegeun cheonggudoeji ansseumnida.", l1: "You won't be billed for that amount until there's a decision."}
+          - {who: B, l2: "다행이네요. 결과가 나오면 문자로 알려 주세요.", rom: "dahaengineyo. gyeolgwaga naomyeon munjaro allyeo juseyo.", l1: "That's a relief. Please text me when there's a decision.", alt: ["다행이네요. 결과가 나오면 알려 주세요.", "dahaengineyo. gyeolgwaga naomyeon allyeo juseyo.", "알겠습니다. 결과가 나오면 문자로 알려 주세요.", "algesseumnida. gyeolgwaga naomyeon munjaro allyeo juseyo.", "다행이네요. 결과는 문자로 알려 주세요.", "dahaengineyo. gyeolgwaneun munjaro allyeo juseyo."]}
+          - {who: A, l2: "네, 처리되는 대로 문자로 안내해 드리겠습니다.", rom: "ne, cheoridoeneun daero munjaro annaehae deurigesseumnida.", l1: "Certainly. We'll send you a text as soon as it's done."}
+
+      - id: ko-talk-09-secondround
+        type: dialogue
+        title: "Skipping the second round"
+        scene: "The team dinner is over and everyone is heading off to karaoke. You have an early meeting tomorrow. Minsu, a colleague who has been there longer, tries to talk you into coming."
+        you: B
+        lines:
+          - {who: A, l2: "자, 이차 가야죠! 노래방 어때요?", rom: "ja, icha gayajyo! noraebang eottaeyo?", l1: "Right, on to round two! How about karaoke?"}
+          - {who: B, l2: "죄송해요. 저는 오늘 먼저 들어가 봐야 할 것 같아요.", rom: "joesonghaeyo. jeoneun oneul meonjeo deureoga bwaya hal geot gatayo.", l1: "Sorry. I think I'll have to head home tonight.", alt: ["죄송해요. 오늘은 먼저 들어가 봐야 할 것 같아요.", "joesonghaeyo. oneureun meonjeo deureoga bwaya hal geot gatayo.", "죄송해요. 저는 오늘 먼저 들어갈게요.", "joesonghaeyo. jeoneun oneul meonjeo deureogalgeyo.", "죄송합니다. 저는 오늘 먼저 들어가 봐야 할 것 같아요.", "joesonghamnida. jeoneun oneul meonjeo deureoga bwaya hal geot gatayo."]}
+          - {who: A, l2: "에이, 벌써요? 아직 아홉 시밖에 안 됐는데요.", rom: "ei, beolsseoyo? ajik ahop sibakke an dwaenneundeyo.", l1: "Oh, come on, already? It's only nine."}
+          - {who: B, l2: "내일 아침 일찍 회의가 있어서 준비를 좀 해야 해요.", rom: "naeil achim iljjik hoeuiga isseoseo junbireul jom haeya haeyo.", l1: "I've got a meeting early tomorrow morning and need to do some preparation.", alt: ["내일 아침 일찍 회의가 있어서 준비해야 해요.", "naeil achim iljjik hoeuiga isseoseo junbihaeya haeyo.", "내일 아침에 일찍 회의가 있어서 준비를 좀 해야 돼요.", "naeil achime iljjik hoeuiga isseoseo junbireul jom haeya dwaeyo.", "내일 아침 일찍 회의가 있어서요.", "naeil achim iljjik hoeuiga isseoseoyo."]}
+          - {who: A, l2: "딱 한 시간만 있다 가요. 부장님도 오신대요.", rom: "ttak han siganman itda gayo. bujangnimdo osindaeyo.", l1: "Just stay for one hour. They say the department head is coming too."}
+          - {who: B, l2: "마음은 가고 싶은데 오늘은 정말 어려울 것 같아요.", rom: "maeumeun gago sipeunde oneureun jeongmal eoryeoul geot gatayo.", l1: "I'd love to come, but tonight really isn't possible.", alt: ["마음은 정말 가고 싶은데 오늘은 어려울 것 같아요.", "maeumeun jeongmal gago sipeunde oneureun eoryeoul geot gatayo.", "가고 싶은데 오늘은 정말 어려울 것 같아요.", "gago sipeunde oneureun jeongmal eoryeoul geot gatayo.", "마음은 가고 싶지만 오늘은 정말 어려울 것 같아요.", "maeumeun gago sipjiman oneureun jeongmal eoryeoul geot gatayo."]}
+          - {who: A, l2: "할 수 없죠. 억지로 가자고 할 수도 없고요.", rom: "hal su eopjyo. eokjiro gajago hal sudo eopgoyo.", l1: "Oh well. I can't drag you along."}
+          - {who: B, l2: "이해해 주셔서 감사해요. 다음에는 꼭 끝까지 있을게요.", rom: "ihaehae jusyeoseo gamsahaeyo. daeumeneun kkok kkeutkkaji isseulgeyo.", l1: "Thanks for understanding. Next time I'll definitely stay to the end.", alt: ["이해해 주셔서 고마워요. 다음에는 꼭 끝까지 있을게요.", "ihaehae jusyeoseo gomawoyo. daeumeneun kkok kkeutkkaji isseulgeyo.", "이해해 주셔서 감사합니다. 다음에는 꼭 끝까지 있을게요.", "ihaehae jusyeoseo gamsahamnida. daeumeneun kkok kkeutkkaji isseulgeyo.", "감사해요. 다음에는 꼭 끝까지 있을게요.", "gamsahaeyo. daeumeneun kkok kkeutkkaji isseulgeyo."]}
+          - {who: A, l2: "약속한 거예요. 부장님께는 내가 잘 말씀드릴게요.", rom: "yaksokan geoyeyo. bujangnimkkeneun naega jal malsseumdeurilgeyo.", l1: "That's a promise. I'll explain to the department head for you."}
+          - {who: B, l2: "고마워요. 그럼 먼저 들어가 보겠습니다. 즐거운 시간 보내세요.", rom: "gomawoyo. geureom meonjeo deureoga bogesseumnida. jeulgeoun sigan bonaeseyo.", l1: "Thanks. I'll be off, then. Have a good time.", alt: ["감사해요. 먼저 들어가 보겠습니다. 즐거운 시간 보내세요.", "gamsahaeyo. meonjeo deureoga bogesseumnida. jeulgeoun sigan bonaeseyo.", "그럼 먼저 들어가 보겠습니다. 즐거운 시간 보내세요.", "geureom meonjeo deureoga bogesseumnida. jeulgeoun sigan bonaeseyo.", "고마워요. 먼저 들어가 볼게요. 즐거운 시간 보내세요.", "gomawoyo. meonjeo deureoga bolgeyo. jeulgeoun sigan bonaeseyo."]}
+
+  # ───────────────────────────────────────────────────────────────── 10
+  - id: ko-talk-10
+    title: "Health, school and neighbours"
+    goal: "I can talk a specialist through my treatment, go over check-up results, get papers for an insurance claim, discuss my child with a teacher, raise a noise problem with a neighbour, help two friends make up and take my dog to the vet."
+    after: ko4-22
+    notes: |
+      ## At the hospital
+      A specialist will often set out a plan and leave the choice to you. Ask about the next step, how long, what you may do meanwhile and what it costs:
+
+      - 수술을 받아야 해요? · 치료는 얼마나 오래 받아야 해요? · 그동안 운동은 해도 돼요?
+      - 보험이 되나요? (is it covered?) National health insurance (건강 보험) covers most treatment; many people also have private insurance and claim the rest back.
+      - For a claim, the desk gives you the receipt (진료비 영수증), an itemised statement (세부 내역서) and, for a fee, a medical certificate (진단서). A prescription is 처방전.
+      - Check-ups (건강 검진) come back as readings (수치) that are 높다 or 낮다. 접수처 is the reception desk.
+
+      ## At your child's school
+      Teachers and parents speak 해요체 with -시- to each other. A teacher softens bad news: 저도 그게 좀 **마음에 걸렸어요** (that has been on my mind too). 모둠 활동 is group work in class.
+
+      ## Noise from upstairs
+      Noise between flats (층간 소음) is a common quarrel in Korea, so start gently: say who you are (칠백이 호에 사는 사람인데요; 아래층 = the flat below, 위층 = the flat above), give the fact, then ask, with **-(으)ㄹ 지경이에요** for how bad it is: 잠을 못 잘 지경이에요.
+
+      ## Between friends
+      With a friend your age, 반말 throughout; pass on what someone said with **-대** (입원하셨대, 말을 못 했대) and keep -시- for a friend's parent: 지훈이 어머니가 입원하**셨**대. 괜히 = for nothing, without reason. 중간에서 고생 많았어 = thanks for being caught in the middle.
+
+      ## At the vet
+      Pets are not covered by health insurance, so ask about cost first: 비용은 얼마나 나올까요? (대충 = roughly). 토하다 = to be sick (vomit), 설사 = diarrhoea, 장염 = a stomach infection.
+    items:
+      - id: ko-talk-10-specialist
+        type: dialogue
+        title: "Seeing a specialist"
+        scene: "Your knee has hurt for two months, ever since you started running. Your local clinic sent you to a specialist at a university hospital, who now has the results of your tests."
+        you: B
+        lines:
+          - {who: A, l2: "검사 결과를 보니까 무릎 연골이 조금 손상됐네요.", rom: "geomsa gyeolgwareul bonikka mureup yeongori jogeum sonsangdwaenneyo.", l1: "Your test results show some slight damage to the cartilage in your knee."}
+          - {who: B, l2: "많이 심각한가요? 수술을 받아야 해요?", rom: "mani simgakangayo? susureul badaya haeyo?", l1: "Is it very serious? Do I need an operation?", alt: ["심각한가요? 수술을 받아야 해요?", "simgakangayo? susureul badaya haeyo?", "많이 심각해요? 수술을 해야 하나요?", "mani simgakaeyo? susureul haeya hanayo?", "수술을 받아야 하나요?", "susureul badaya hanayo?"]}
+          - {who: A, l2: "지금 상태로는 수술까지 할 필요는 없어요. 물리 치료를 먼저 해 보죠.", rom: "jigeum sangtaeroneun susulkkaji hal piryoneun eopseoyo. mulli chiryoreul meonjeo hae bojyo.", l1: "As things are, there's no need for surgery. Let's try physiotherapy first."}
+          - {who: B, l2: "치료는 얼마나 오래 받아야 해요?", rom: "chiryoneun eolmana orae badaya haeyo?", l1: "How long will I need the treatment for?", alt: ["치료는 얼마나 받아야 해요?", "chiryoneun eolmana badaya haeyo?", "치료는 얼마 동안 받아야 하나요?", "chiryoneun eolma dongan badaya hanayo?", "얼마나 오래 치료를 받아야 해요?", "eolmana orae chiryoreul badaya haeyo?"]}
+          - {who: A, l2: "일주일에 두 번씩 한 달 정도 받으시면 돼요.", rom: "iljuire du beonssik han dal jeongdo badeusimyeon dwaeyo.", l1: "Twice a week for about a month."}
+          - {who: B, l2: "그동안 운동은 해도 돼요? 매일 아침 운동을 했거든요.", rom: "geudongan undongeun haedo dwaeyo? maeil achim undongeul haetgeodeunyo.", l1: "Can I still exercise in the meantime? I'd been exercising every morning.", alt: ["그동안 운동해도 돼요? 매일 아침 운동을 했거든요.", "geudongan undonghaedo dwaeyo? maeil achim undongeul haetgeodeunyo.", "그동안 운동은 해도 되나요? 매일 아침 운동을 했거든요.", "geudongan undongeun haedo doenayo? maeil achim undongeul haetgeodeunyo.", "그동안 운동은 해도 돼요?", "geudongan undongeun haedo dwaeyo?"]}
+          - {who: A, l2: "달리기는 당분간 쉬시고, 수영이나 자전거는 괜찮아요.", rom: "dalligineun dangbungan swisigo, suyeongina jajeongeoneun gwaenchanayo.", l1: "Give running a rest for now. Swimming or cycling is fine."}
+          - {who: B, l2: "치료를 받아도 안 나으면 어떻게 해요?", rom: "chiryoreul badado an naeumyeon eotteoke haeyo?", l1: "What if it doesn't get better even with treatment?", alt: ["치료를 받아도 낫지 않으면 어떻게 해요?", "chiryoreul badado natji aneumyeon eotteoke haeyo?", "치료를 받아도 안 나으면 어떻게 하죠?", "chiryoreul badado an naeumyeon eotteoke hajyo?", "치료해도 안 나으면 어떻게 해요?", "chiryohaedo an naeumyeon eotteoke haeyo?"]}
+          - {who: A, l2: "그때 가서 수술을 생각해 봐야죠. 회복은 본인 의지에 달려 있으니까 너무 걱정하지 마세요.", rom: "geuttae gaseo susureul saenggakae bwayajyo. hoebogeun bonin uijie dallyeo isseunikka neomu geokjeonghaji maseyo.", l1: "Then we'd have to think about surgery. A lot of the recovery is down to you, so don't worry too much."}
+          - {who: B, l2: "알겠습니다. 치료 비용은 보험이 되나요?", rom: "algesseumnida. chiryo biyongeun boheomi doenayo?", l1: "I see. Is the cost of the treatment covered by insurance?", alt: ["알겠습니다. 치료비는 보험이 되나요?", "algesseumnida. chiryobineun boheomi doenayo?", "알겠습니다. 치료 비용도 보험이 돼요?", "algesseumnida. chiryo biyongdo boheomi dwaeyo?", "치료 비용은 보험이 되나요?", "chiryo biyongeun boheomi doenayo?"]}
+          - {who: A, l2: "네, 건강 보험이 돼서 많이 비싸지는 않을 거예요.", rom: "ne, geongang boheomi dwaeseo mani bissajineun aneul geoyeyo.", l1: "Yes, health insurance covers it, so it won't be very expensive."}
+          - {who: B, l2: "다행이네요. 그럼 오늘부터 시작할 수 있어요?", rom: "dahaengineyo. geureom oneulbuteo sijakal su isseoyo?", l1: "That's a relief. Can I start today, then?", alt: ["다행이네요. 오늘부터 시작할 수 있나요?", "dahaengineyo. oneulbuteo sijakal su innayo?", "다행이에요. 그럼 오늘부터 시작할 수 있어요?", "dahaengieyo. geureom oneulbuteo sijakal su isseoyo?", "그럼 오늘부터 시작할 수 있어요?", "geureom oneulbuteo sijakal su isseoyo?"]}
+
+      - id: ko-talk-10-checkup
+        type: dialogue
+        title: "Check-up results"
+        scene: "Last week you had the yearly health check-up your company pays for. You go back to see the doctor about the results."
+        you: B
+        lines:
+          - {who: A, l2: "건강 검진 결과가 나왔는데요. 전체적으로는 괜찮은데 간 수치가 조금 높네요.", rom: "geongang geomjin gyeolgwaga nawanneundeyo. jeonchejeogeuroneun gwaenchaneunde gan suchiga jogeum nomneyo.", l1: "Your check-up results are back. On the whole you're fine, but your liver readings are a little high."}
+          - {who: B, l2: "간이요? 많이 심각한 건가요?", rom: "ganiyo? mani simgakan geongayo?", l1: "My liver? Is it very serious?", alt: ["간이요? 심각한 건가요?", "ganiyo? simgakan geongayo?", "간이요? 많이 심각해요?", "ganiyo? mani simgakaeyo?", "많이 심각한 건가요?", "mani simgakan geongayo?"]}
+          - {who: A, l2: "심각한 정도는 아니에요. 혹시 술을 자주 드세요?", rom: "simgakan jeongdoneun anieyo. hoksi sureul jaju deuseyo?", l1: "Not serious. Do you drink often, by any chance?"}
+          - {who: B, l2: "회식이 많아서 일주일에 세 번은 마셔요.", rom: "hoesigi manaseo iljuire se beoneun masyeoyo.", l1: "We have a lot of work dinners, so I drink at least three times a week.", alt: ["회식이 많아서 일주일에 서너 번은 마셔요.", "hoesigi manaseo iljuire seoneo beoneun masyeoyo.", "회식 때문에 일주일에 세 번은 마셔요.", "hoesik ttaemune iljuire se beoneun masyeoyo.", "회식이 많아서 일주일에 세 번 정도 마셔요.", "hoesigi manaseo iljuire se beon jeongdo masyeoyo."]}
+          - {who: A, l2: "그게 원인인 것 같아요. 당분간은 술을 줄이셔야 해요.", rom: "geuge woninin geot gatayo. dangbunganeun sureul jurisyeoya haeyo.", l1: "That seems to be the cause. You'll need to cut down for a while."}
+          - {who: B, l2: "회식 자리에서 안 마시기가 쉽지 않은데요.", rom: "hoesik jarieseo an masigiga swipji aneundeyo.", l1: "It isn't easy not to drink at work dinners, though.", alt: ["회식에서 안 마시기가 쉽지 않은데요.", "hoesigeseo an masigiga swipji aneundeyo.", "회식 자리에서 안 마시는 게 쉽지 않은데요.", "hoesik jarieseo an masineun ge swipji aneundeyo.", "회식에서 술을 안 마시기가 쉽지 않아요.", "hoesigeseo sureul an masigiga swipji anayo."]}
+          - {who: A, l2: "건강이 먼저죠. 의사가 마시지 말라고 했다고 하세요.", rom: "geongangi meonjeojyo. uisaga masiji mallago haetdago haseyo.", l1: "Your health comes first. Tell them your doctor told you not to drink."}
+          - {who: B, l2: "약도 먹어야 하나요?", rom: "yakdo meogeoya hanayo?", l1: "Do I need to take medicine as well?", alt: ["약도 먹어야 해요?", "yakdo meogeoya haeyo?", "약도 먹어야 돼요?", "yakdo meogeoya dwaeyo?", "약을 먹어야 하나요?", "yageul meogeoya hanayo?"]}
+          - {who: A, l2: "아니요, 약은 아직 필요 없어요. 석 달 후에 다시 검사해 봅시다.", rom: "aniyo, yageun ajik piryo eopseoyo. seok dal hue dasi geomsahae bopsida.", l1: "No, you don't need medicine yet. Let's test you again in three months."}
+          - {who: B, l2: "알겠습니다. 그리고 오늘 독감 예방 접종도 할 수 있어요?", rom: "algesseumnida. geurigo oneul dokgam yebang jeopjongdo hal su isseoyo?", l1: "All right. And can I have my flu jab today as well?", alt: ["알겠습니다. 오늘 독감 예방 접종도 할 수 있어요?", "algesseumnida. oneul dokgam yebang jeopjongdo hal su isseoyo?", "그리고 독감 예방 주사도 맞을 수 있어요?", "geurigo dokgam yebang jusado majeul su isseoyo?", "알겠습니다. 독감 예방 주사도 오늘 맞을 수 있나요?", "algesseumnida. dokgam yebang jusado oneul majeul su innayo?"]}
+          - {who: A, l2: "네, 나가실 때 접수처에 말씀하시면 돼요.", rom: "ne, nagasil ttae jeopsucheoe malsseumhasimyeon dwaeyo.", l1: "Yes, just tell reception on your way out."}
+
+      - id: ko-talk-10-claim
+        type: dialogue
+        title: "Papers for the insurance"
+        scene: "You have private medical insurance on top of the national scheme. After your treatment, you ask at the hospital desk for the papers you need to make a claim."
+        you: B
+        lines:
+          - {who: B, l2: "보험 회사에 낼 서류가 필요한데요. 어떤 서류를 받아야 해요?", rom: "boheom hoesae nael seoryuga piryohandeyo. eotteon seoryureul badaya haeyo?", l1: "I need some papers for my insurance company. Which ones should I get?", alt: ["보험 회사에 낼 서류가 필요한데 어떤 서류를 받아야 해요?", "boheom hoesae nael seoryuga piryohande eotteon seoryureul badaya haeyo?", "보험 회사에 낼 서류가 필요한데요. 뭘 받아야 해요?", "boheom hoesae nael seoryuga piryohandeyo. mwol badaya haeyo?", "보험 회사에 낼 서류가 필요해요. 어떤 서류를 받아야 하나요?", "boheom hoesae nael seoryuga piryohaeyo. eotteon seoryureul badaya hanayo?"]}
+          - {who: A, l2: "보통 진료비 영수증하고 세부 내역서가 필요하세요. 진단서도 필요하신가요?", rom: "botong jillyobi yeongsujeunghago sebu naeyeokseoga piryohaseyo. jindanseodo piryohasingayo?", l1: "Usually you need the receipt and an itemised statement. Do you need a medical certificate as well?"}
+          - {who: B, l2: "보험 회사에서 진단서도 내라고 했어요.", rom: "boheom hoesaeseo jindanseodo naerago haesseoyo.", l1: "The insurance company told me to send a medical certificate too.", alt: ["보험 회사에서 진단서도 내야 한다고 했어요.", "boheom hoesaeseo jindanseodo naeya handago haesseoyo.", "진단서도 내라고 했어요.", "jindanseodo naerago haesseoyo.", "보험 회사에서 진단서도 필요하다고 했어요.", "boheom hoesaeseo jindanseodo piryohadago haesseoyo."]}
+          - {who: A, l2: "진단서는 발급 비용이 이만 원이에요.", rom: "jindanseoneun balgeup biyongi iman wonieyo.", l1: "A medical certificate costs 20,000 won to issue."}
+          - {who: B, l2: "생각보다 비싸네요. 다른 서류로는 안 될까요?", rom: "saenggakboda bissaneyo. dareun seoryuroneun an doelkkayo?", l1: "That's more than I expected. Wouldn't another document do?", alt: ["생각보다 비싸네요. 다른 서류로는 안 돼요?", "saenggakboda bissaneyo. dareun seoryuroneun an dwaeyo?", "좀 비싸네요. 다른 서류로는 안 될까요?", "jom bissaneyo. dareun seoryuroneun an doelkkayo?", "생각보다 비싸네요. 다른 서류는 안 될까요?", "saenggakboda bissaneyo. dareun seoryuneun an doelkkayo?"]}
+          - {who: A, l2: "금액이 크지 않으면 처방전으로도 되는 경우가 많아요. 보험 회사에 한번 물어보세요.", rom: "geumaegi keuji aneumyeon cheobangjeoneurodo doeneun gyeonguga manayo. boheom hoesae hanbeon mureoboseyo.", l1: "If the amount isn't large, a prescription is often enough. Ask your insurance company."}
+          - {who: B, l2: "그럼 일단 영수증하고 내역서만 주세요.", rom: "geureom ildan yeongsujeunghago naeyeokseoman juseyo.", l1: "Then just the receipt and the statement for now, please.", alt: ["그럼 일단 영수증하고 세부 내역서만 주세요.", "geureom ildan yeongsujeunghago sebu naeyeokseoman juseyo.", "그럼 우선 영수증하고 내역서만 주세요.", "geureom useon yeongsujeunghago naeyeokseoman juseyo.", "일단 영수증하고 내역서만 주세요.", "ildan yeongsujeunghago naeyeokseoman juseyo."]}
+          - {who: A, l2: "네, 여기 있습니다. 진단서가 필요하시면 언제든지 다시 오세요.", rom: "ne, yeogi isseumnida. jindanseoga piryohasimyeon eonjedeunji dasi oseyo.", l1: "Here you are. If you need the certificate, come back any time."}
+          - {who: B, l2: "혹시 서류를 이메일로 받을 수도 있어요?", rom: "hoksi seoryureul imeillo badeul sudo isseoyo?", l1: "Could I get the papers by email, by any chance?", alt: ["혹시 서류를 이메일로 받을 수 있어요?", "hoksi seoryureul imeillo badeul su isseoyo?", "서류를 이메일로 받을 수도 있나요?", "seoryureul imeillo badeul sudo innayo?", "혹시 이메일로도 받을 수 있어요?", "hoksi imeillodo badeul su isseoyo?"]}
+          - {who: A, l2: "아니요, 직접 오셔서 받으셔야 해요. 대신 보험 회사 앱에는 사진만 찍어서 보내시면 돼요.", rom: "aniyo, jikjeop osyeoseo badeusyeoya haeyo. daesin boheom hoesa aebeneun sajinman jjigeoseo bonaesimyeon dwaeyo.", l1: "No, you have to collect them in person. But for the insurance company's app, you only need to send photos."}
+          - {who: B, l2: "아, 그렇군요. 친절하게 알려 주셔서 감사합니다.", rom: "a, geureokunyo. chinjeolhage allyeo jusyeoseo gamsahamnida.", l1: "Oh, I see. Thank you for explaining so kindly.", alt: ["아, 그렇군요. 감사합니다.", "a, geureokunyo. gamsahamnida.", "그렇군요. 친절하게 알려 주셔서 감사합니다.", "geureokunyo. chinjeolhage allyeo jusyeoseo gamsahamnida.", "아, 그래요? 알려 주셔서 감사합니다.", "a, geuraeyo? allyeo jusyeoseo gamsahamnida."]}
+
+      - id: ko-talk-10-teacher
+        type: dialogue
+        title: "Meeting your son's teacher"
+        scene: "Your son Minjun is in his third year at a Korean primary school. You have come in to talk to his class teacher."
+        you: B
+        lines:
+          - {who: A, l2: "어서 오세요. 이쪽으로 앉으세요.", rom: "eoseo oseyo. ijjogeuro anjeuseyo.", l1: "Hello, come in. Have a seat here."}
+          - {who: B, l2: "안녕하세요, 선생님. 민준이가 학교에서 어떻게 지내는지 궁금해서 왔어요.", rom: "annyeonghaseyo, seonsaengnim. minjuniga hakgyoeseo eotteoke jinaeneunji gunggeumhaeseo wasseoyo.", l1: "Hello. I wanted to know how Minjun is getting on at school.", alt: ["안녕하세요. 민준이가 학교에서 어떻게 지내는지 궁금해서 왔어요.", "annyeonghaseyo. minjuniga hakgyoeseo eotteoke jinaeneunji gunggeumhaeseo wasseoyo.", "선생님, 민준이가 학교에서 잘 지내는지 궁금해서 왔어요.", "seonsaengnim, minjuniga hakgyoeseo jal jinaeneunji gunggeumhaeseo wasseoyo.", "안녕하세요, 선생님. 민준이가 학교에서 잘 지내는지 궁금해서 왔어요.", "annyeonghaseyo, seonsaengnim. minjuniga hakgyoeseo jal jinaeneunji gunggeumhaeseo wasseoyo."]}
+          - {who: A, l2: "민준이는 수업 시간에 정말 열심히 해요. 특히 수학을 잘해요.", rom: "minjunineun sueop sigane jeongmal yeolsimhi haeyo. teuki suhageul jalhaeyo.", l1: "Minjun works really hard in class. He's especially good at maths."}
+          - {who: B, l2: "다행이네요. 그런데 집에서는 친구 이야기를 전혀 안 해요.", rom: "dahaengineyo. geureonde jibeseoneun chingu iyagireul jeonhyeo an haeyo.", l1: "That's good to hear. But at home he never talks about any friends.", alt: ["다행이네요. 그런데 집에서는 친구 얘기를 전혀 안 해요.", "dahaengineyo. geureonde jibeseoneun chingu yaegireul jeonhyeo an haeyo.", "다행이에요. 그런데 집에서는 친구 이야기를 하나도 안 해요.", "dahaengieyo. geureonde jibeseoneun chingu iyagireul hanado an haeyo.", "그런데 집에서는 친구 이야기를 전혀 안 해요.", "geureonde jibeseoneun chingu iyagireul jeonhyeo an haeyo."]}
+          - {who: A, l2: "사실 저도 그게 좀 마음에 걸렸어요. 쉬는 시간에 혼자 있을 때가 많거든요.", rom: "sasil jeodo geuge jom maeume geollyeosseoyo. swineun sigane honja isseul ttaega mankeodeunyo.", l1: "Actually, that's been on my mind too. He's often on his own at break."}
+          - {who: B, l2: "혹시 친구들하고 무슨 문제가 있는 건 아닌가요?", rom: "hoksi chingudeulhago museun munjega inneun geon aningayo?", l1: "There isn't some problem with the other children, is there?", alt: ["혹시 친구들하고 무슨 문제가 있는 건 아니에요?", "hoksi chingudeulhago museun munjega inneun geon anieyo?", "혹시 친구들이랑 무슨 문제가 있나요?", "hoksi chingudeurirang museun munjega innayo?", "혹시 친구들하고 문제가 있는 건 아닌가요?", "hoksi chingudeulhago munjega inneun geon aningayo?"]}
+          - {who: A, l2: "큰 문제는 없어요. 성격이 조용한 편이라서 먼저 다가가는 걸 어려워하는 것 같아요.", rom: "keun munjeneun eopseoyo. seonggyeogi joyonghan pyeoniraseo meonjeo dagaganeun geol eoryeowohaneun geot gatayo.", l1: "Nothing serious. He's on the quiet side, so he seems to find it hard to make the first move."}
+          - {who: B, l2: "집에서 제가 어떻게 도와주면 좋을까요?", rom: "jibeseo jega eotteoke dowajumyeon joeulkkayo?", l1: "How could I help at home?", alt: ["집에서 어떻게 도와주면 좋을까요?", "jibeseo eotteoke dowajumyeon joeulkkayo?", "제가 집에서 어떻게 도와주면 될까요?", "jega jibeseo eotteoke dowajumyeon doelkkayo?", "집에서 제가 뭘 도와주면 좋을까요?", "jibeseo jega mwol dowajumyeon joeulkkayo?"]}
+          - {who: A, l2: "주말에 반 친구 한두 명을 집에 초대해 보시면 어떨까요?", rom: "jumare ban chingu handu myeongeul jibe chodaehae bosimyeon eotteolkkayo?", l1: "How about inviting one or two of his classmates round at the weekend?"}
+          - {who: B, l2: "좋은 생각이네요. 이번 주말에 한번 해 볼게요.", rom: "joeun saenggagineyo. ibeon jumare hanbeon hae bolgeyo.", l1: "Good idea. I'll try it this weekend.", alt: ["좋은 생각이에요. 이번 주말에 한번 해 볼게요.", "joeun saenggagieyo. ibeon jumare hanbeon hae bolgeyo.", "좋은 생각이네요. 한번 해 볼게요.", "joeun saenggagineyo. hanbeon hae bolgeyo.", "좋은 생각이네요. 이번 주말에 해 볼게요.", "joeun saenggagineyo. ibeon jumare hae bolgeyo."]}
+          - {who: A, l2: "학교에서도 모둠 활동을 할 때 제가 더 신경 쓸게요.", rom: "hakgyoeseodo modum hwaldongeul hal ttae jega deo singyeong sseulgeyo.", l1: "And at school I'll keep a closer eye on him during group work."}
+          - {who: B, l2: "감사합니다, 선생님. 앞으로도 잘 부탁드립니다.", rom: "gamsahamnida, seonsaengnim. apeurodo jal butakdeurimnida.", l1: "Thank you. I hope you'll keep looking out for him.", alt: ["감사합니다. 앞으로도 잘 부탁드립니다.", "gamsahamnida. apeurodo jal butakdeurimnida.", "정말 감사합니다, 선생님. 잘 부탁드립니다.", "jeongmal gamsahamnida, seonsaengnim. jal butakdeurimnida.", "감사합니다, 선생님. 앞으로도 잘 부탁드려요.", "gamsahamnida, seonsaengnim. apeurodo jal butakdeuryeoyo."]}
+
+      - id: ko-talk-10-noise
+        type: dialogue
+        title: "Noise from upstairs"
+        scene: "You live in flat 702. For weeks there has been loud thumping from 802, the flat above, often after eleven at night. One evening you go up and ring the bell. The neighbour is older than you."
+        you: B
+        lines:
+          - {who: A, l2: "누구세요?", rom: "nuguseyo?", l1: "Who is it?"}
+          - {who: B, l2: "안녕하세요. 칠백이 호에 사는 사람인데요. 잠깐 이야기 좀 할 수 있을까요?", rom: "annyeonghaseyo. chilbaegi hoe saneun saramindeyo. jamkkan iyagi jom hal su isseulkkayo?", l1: "Hello. I live in 702. Could I have a word?", alt: ["안녕하세요. 칠백이 호에 사는 사람이에요. 잠깐 이야기 좀 할 수 있을까요?", "annyeonghaseyo. chilbaegi hoe saneun saramieyo. jamkkan iyagi jom hal su isseulkkayo?", "안녕하세요. 아래층에 사는 사람인데요. 잠깐 이야기 좀 할 수 있을까요?", "annyeonghaseyo. araecheunge saneun saramindeyo. jamkkan iyagi jom hal su isseulkkayo?", "안녕하세요. 칠백이 호에 사는데요. 잠깐 얘기 좀 할 수 있을까요?", "annyeonghaseyo. chilbaegi hoe saneundeyo. jamkkan yaegi jom hal su isseulkkayo?"]}
+          - {who: A, l2: "아, 아래층이요? 무슨 일이세요?", rom: "a, araecheungiyo? museun iriseyo?", l1: "Oh, downstairs? What's the matter?"}
+          - {who: B, l2: "밤늦게 위에서 시끄러운 소리가 자주 들려서요.", rom: "bamneutge wieseo sikkeureoun soriga jaju deullyeoseoyo.", l1: "It's just that I often hear a lot of noise from up here late at night.", alt: ["밤늦게 시끄러운 소리가 자주 들려서요.", "bamneutge sikkeureoun soriga jaju deullyeoseoyo.", "밤늦게 위에서 시끄러운 소리가 자주 들려서 왔어요.", "bamneutge wieseo sikkeureoun soriga jaju deullyeoseo wasseoyo.", "밤늦게 뛰는 소리가 자주 들려서요.", "bamneutge ttwineun soriga jaju deullyeoseoyo."]}
+          - {who: A, l2: "그래요? 우리 애들이 집에서 좀 뛰긴 하는데, 그렇게 시끄러워요?", rom: "geuraeyo? uri aedeuri jibeseo jom ttwigin haneunde, geureoke sikkeureowoyo?", l1: "Really? My children do run about the flat a bit, but is it that loud?"}
+          - {who: B, l2: "열한 시가 넘어서도 계속 들려서 잠을 못 잘 지경이에요.", rom: "yeolhan siga neomeoseodo gyesok deullyeoseo jameul mot jal jigyeongieyo.", l1: "It goes on after eleven, and I can hardly sleep.", alt: ["열한 시가 넘어도 계속 들려서 잠을 못 잘 지경이에요.", "yeolhan siga neomeodo gyesok deullyeoseo jameul mot jal jigyeongieyo.", "열한 시가 넘어서도 계속 들려서 잠을 잘 수가 없어요.", "yeolhan siga neomeoseodo gyesok deullyeoseo jameul jal suga eopseoyo.", "밤 열한 시가 넘어서도 계속 들려서 잠을 못 잘 지경이에요.", "bam yeolhan siga neomeoseodo gyesok deullyeoseo jameul mot jal jigyeongieyo."]}
+          - {who: A, l2: "아이고, 몰랐어요. 정말 미안해요.", rom: "aigo, mollasseoyo. jeongmal mianhaeyo.", l1: "Oh dear, I had no idea. I'm so sorry."}
+          - {who: B, l2: "아이들이니까 이해해요. 그래도 밤에는 좀 조심해 주셨으면 좋겠어요.", rom: "aideurinikka ihaehaeyo. geuraedo bameneun jom josimhae jusyeosseumyeon jokesseoyo.", l1: "They're children, I understand. But I'd be grateful if you could be a bit careful at night.", alt: ["아이들이니까 이해해요. 그래도 밤에는 좀 조심해 주세요.", "aideurinikka ihaehaeyo. geuraedo bameneun jom josimhae juseyo.", "아이들이니까 이해해요. 그래도 밤에는 조금만 조심해 주셨으면 좋겠어요.", "aideurinikka ihaehaeyo. geuraedo bameneun jogeumman josimhae jusyeosseumyeon jokesseoyo.", "이해해요. 그래도 밤에는 좀 조심해 주셨으면 좋겠어요.", "ihaehaeyo. geuraedo bameneun jom josimhae jusyeosseumyeon jokesseoyo."]}
+          - {who: A, l2: "알았어요. 매트도 더 깔고 애들한테도 단단히 말할게요. 또 시끄러우면 언제든지 말해 줘요.", rom: "arasseoyo. maeteudo deo kkalgo aedeulhantedo dandanhi malhalgeyo. tto sikkeureoumyeon eonjedeunji malhae jwoyo.", l1: "All right. I'll put down more mats and have a firm word with the children. If it's noisy again, tell me any time."}
+          - {who: B, l2: "이해해 주셔서 감사합니다. 안녕히 계세요.", rom: "ihaehae jusyeoseo gamsahamnida. annyeonghi gyeseyo.", l1: "Thank you for understanding. Goodbye.", alt: ["이해해 주셔서 감사합니다.", "ihaehae jusyeoseo gamsahamnida.", "네, 감사합니다. 안녕히 계세요.", "ne, gamsahamnida. annyeonghi gyeseyo.", "이해해 주셔서 고맙습니다. 안녕히 계세요.", "ihaehae jusyeoseo gomapseumnida. annyeonghi gyeseyo."]}
+
+      - id: ko-talk-10-friends
+        type: dialogue
+        title: "Making peace"
+        scene: "Your friends Minsu and Jihun have fallen out: Jihun did not turn up to Minsu's birthday dinner and did not call. You know why: his mother was taken into hospital that evening. You talk to Minsu, who is your age. You speak casually with each other."
+        you: B
+        lines:
+          - {who: A, l2: "지훈이 얘기는 하지 마. 아직도 화나.", rom: "jihuni yaegineun haji ma. ajikdo hwana.", l1: "Don't talk to me about Jihun. I'm still angry."}
+          - {who: B, l2: "화내지 말고 내 말 좀 들어 봐.", rom: "hwanaeji malgo nae mal jom deureo bwa.", l1: "Don't be angry. Just hear me out.", alt: ["화를 내지 말고 내 말 좀 들어 봐.", "hwareul naeji malgo nae mal jom deureo bwa.", "너무 화내지 말고 내 말 좀 들어 봐.", "neomu hwanaeji malgo nae mal jom deureo bwa.", "일단 내 말 좀 들어 봐.", "ildan nae mal jom deureo bwa."]}
+          - {who: A, l2: "생일에 연락도 없이 안 온 애를 어떻게 이해해?", rom: "saengire yeollakdo eopsi an on aereul eotteoke ihaehae?", l1: "How am I meant to understand someone who didn't come to my birthday without a word?"}
+          - {who: B, l2: "그때 지훈이 어머니가 갑자기 병원에 입원하셨대.", rom: "geuttae jihuni eomeoniga gapjagi byeongwone ibwonhasyeotdae.", l1: "His mother was suddenly taken into hospital just then, apparently.", alt: ["그때 지훈이 어머니가 갑자기 입원하셨대.", "geuttae jihuni eomeoniga gapjagi ibwonhasyeotdae.", "그때 지훈이 어머니께서 갑자기 병원에 입원하셨대.", "geuttae jihuni eomeonikkeseo gapjagi byeongwone ibwonhasyeotdae.", "그날 저녁에 지훈이 어머니가 갑자기 입원하셨대.", "geunal jeonyeoge jihuni eomeoniga gapjagi ibwonhasyeotdae."]}
+          - {who: A, l2: "진짜? 그런데 왜 나한테는 아무 말도 안 했지?", rom: "jinjja? geureonde wae nahanteneun amu maldo an haetji?", l1: "Really? So why didn't he say anything to me?"}
+          - {who: B, l2: "네 생일인데 분위기가 안 좋아질까 봐 말을 못 했대.", rom: "ne saengirinde bunwigiga an joajilkka bwa mareul mot haetdae.", l1: "It was your birthday, and he was afraid of spoiling the mood, so he couldn't tell you.", alt: ["네 생일인데 분위기가 안 좋아질까 봐 말 못 했대.", "ne saengirinde bunwigiga an joajilkka bwa mal mot haetdae.", "생일인데 분위기가 안 좋아질까 봐 말을 못 했대.", "saengirinde bunwigiga an joajilkka bwa mareul mot haetdae.", "네 생일 분위기를 망칠까 봐 말을 못 했대.", "ne saengil bunwigireul mangchilkka bwa mareul mot haetdae."]}
+          - {who: A, l2: "그래도 문자라도 한 통 보낼 수 있었잖아.", rom: "geuraedo munjarado han tong bonael su isseotjana.", l1: "He could at least have sent a text."}
+          - {who: B, l2: "정신이 없어서 그랬을 거야. 지훈이도 많이 미안해하고 있어.", rom: "jeongsini eopseoseo geuraesseul geoya. jihunido mani mianhaehago isseo.", l1: "He must have been in a state. He feels really bad about it too.", alt: ["정신이 없어서 그랬을 거야. 지훈이도 많이 미안해해.", "jeongsini eopseoseo geuraesseul geoya. jihunido mani mianhaehae.", "너무 정신이 없어서 그랬을 거야. 지훈이도 정말 미안해하고 있어.", "neomu jeongsini eopseoseo geuraesseul geoya. jihunido jeongmal mianhaehago isseo.", "정신이 없어서 그랬을 거야.", "jeongsini eopseoseo geuraesseul geoya."]}
+          - {who: A, l2: "그럼 내가 오해했네. 괜히 화냈다.", rom: "geureom naega ohaehaenne. gwaenhi hwanaetda.", l1: "So I got it wrong. I was angry for nothing."}
+          - {who: B, l2: "오늘 저녁에 셋이 같이 밥 먹을래? 내가 지훈이한테 연락할게.", rom: "oneul jeonyeoge sesi gachi bap meogeullae? naega jihunihante yeollakalge.", l1: "Shall the three of us have dinner tonight? I'll get hold of Jihun.", alt: ["오늘 저녁에 셋이서 밥 먹을래? 내가 지훈이한테 연락할게.", "oneul jeonyeoge sesiseo bap meogeullae? naega jihunihante yeollakalge.", "오늘 저녁에 셋이 같이 밥 먹자. 내가 지훈이한테 연락할게.", "oneul jeonyeoge sesi gachi bap meokja. naega jihunihante yeollakalge.", "오늘 셋이 같이 저녁 먹을래? 내가 지훈이한테 연락할게.", "oneul sesi gachi jeonyeok meogeullae? naega jihunihante yeollakalge."]}
+          - {who: A, l2: "그래, 좋아. 중간에서 고생 많았어. 고마워.", rom: "geurae, joa. jungganeseo gosaeng manasseo. gomawo.", l1: "Yeah, good. Thanks for being caught in the middle of all this."}
+
+      - id: ko-talk-10-vet
+        type: dialogue
+        title: "At the vet"
+        scene: "Your dog has stopped eating and seems tired. You take her to the vet."
+        you: B
+        lines:
+          - {who: A, l2: "어떻게 오셨어요?", rom: "eotteoke osyeosseoyo?", l1: "What brings you in?"}
+          - {who: B, l2: "우리 개가 이틀째 사료를 하나도 안 먹어요.", rom: "uri gaega iteuljjae saryoreul hanado an meogeoyo.", l1: "My dog hasn't eaten any of her food for two days.", alt: ["우리 개가 이틀 동안 사료를 하나도 안 먹었어요.", "uri gaega iteul dongan saryoreul hanado an meogeosseoyo.", "우리 강아지가 이틀째 사료를 하나도 안 먹어요.", "uri gangajiga iteuljjae saryoreul hanado an meogeoyo.", "개가 이틀째 사료를 전혀 안 먹어요.", "gaega iteuljjae saryoreul jeonhyeo an meogeoyo."]}
+          - {who: A, l2: "혹시 평소와 다른 걸 먹었나요?", rom: "hoksi pyeongsowa dareun geol meogeonnayo?", l1: "Has she eaten anything unusual, by any chance?"}
+          - {who: B, l2: "산책하다가 길에서 뭘 먹은 것 같아요.", rom: "sanchaekadaga gireseo mwol meogeun geot gatayo.", l1: "I think she ate something in the street on our walk.", alt: ["산책하다가 길에서 뭘 주워 먹은 것 같아요.", "sanchaekadaga gireseo mwol juwo meogeun geot gatayo.", "산책할 때 길에서 뭘 먹은 것 같아요.", "sanchaekal ttae gireseo mwol meogeun geot gatayo.", "산책하다가 길에서 뭔가 먹은 것 같아요.", "sanchaekadaga gireseo mwonga meogeun geot gatayo."]}
+          - {who: A, l2: "토하거나 설사를 하지는 않았어요?", rom: "tohageona seolsareul hajineun anasseoyo?", l1: "Has she been sick or had diarrhoea?"}
+          - {who: B, l2: "어젯밤에 한 번 토했어요.", rom: "eojetbame han beon tohaesseoyo.", l1: "She was sick once last night.", alt: ["어젯밤에 한 번 토했어요. 설사는 안 했어요.", "eojetbame han beon tohaesseoyo. seolsaneun an haesseoyo.", "어젯밤에 한 번 토했는데 설사는 안 했어요.", "eojetbame han beon tohaenneunde seolsaneun an haesseoyo.", "네, 어젯밤에 한 번 토했어요.", "ne, eojetbame han beon tohaesseoyo."]}
+          - {who: A, l2: "검사를 해 봐야 알겠지만, 장염일 가능성이 커요.", rom: "geomsareul hae bwaya algetjiman, jangnyeomil ganeungseongi keoyo.", l1: "We'll need to run tests to be sure, but it's most likely a stomach infection."}
+          - {who: B, l2: "많이 심각한 건 아니죠?", rom: "mani simgakan geon anijyo?", l1: "It's nothing serious, is it?", alt: ["심각한 건 아니죠?", "simgakan geon anijyo?", "많이 심각한 건 아니지요?", "mani simgakan geon anijiyo?", "많이 아픈 건 아니죠?", "mani apeun geon anijyo?"]}
+          - {who: A, l2: "일찍 데려오셔서 다행이에요. 주사 맞고 약 먹으면 금방 좋아질 거예요.", rom: "iljjik deryeoosyeoseo dahaengieyo. jusa matgo yak meogeumyeon geumbang joajil geoyeyo.", l1: "It's good you brought her in early. With an injection and some medicine she'll soon be better."}
+          - {who: B, l2: "다행이네요. 비용은 얼마나 나올까요?", rom: "dahaengineyo. biyongeun eolmana naolkkayo?", l1: "That's a relief. How much will it come to?", alt: ["다행이네요. 비용은 대충 얼마나 나올까요?", "dahaengineyo. biyongeun daechung eolmana naolkkayo?", "다행이에요. 비용은 얼마쯤 나올까요?", "dahaengieyo. biyongeun eolmajjeum naolkkayo?", "비용은 얼마나 나올까요?", "biyongeun eolmana naolkkayo?"]}
+          - {who: A, l2: "검사까지 하면 십만 원 정도 나올 거예요. 반려동물은 건강 보험이 안 되거든요.", rom: "geomsakkaji hamyeon simman won jeongdo naol geoyeyo. ballyeodongmureun geongang boheomi an doegeodeunyo.", l1: "With the tests, about 100,000 won. Pets aren't covered by health insurance, you see."}
+          - {who: B, l2: "알겠습니다. 잘 부탁드립니다.", rom: "algesseumnida. jal butakdeurimnida.", l1: "All right. Please take good care of her.", alt: ["네, 알겠습니다. 잘 부탁드립니다.", "ne, algesseumnida. jal butakdeurimnida.", "알겠습니다. 잘 부탁드려요.", "algesseumnida. jal butakdeuryeoyo.", "네, 잘 부탁드립니다.", "ne, jal butakdeurimnida."]}
+
+  # ───────────────────────────────────────────────────────────────── 11
+  - id: ko-talk-11
+    title: "Meetings and debate"
+    goal: "I can chair a meeting, disagree with a superior with respect, answer questions after a talk, take a supervisor's criticism, hold my ground with a supplier, calm a residents' meeting and interview a candidate."
+    after: ko5-06
+    notes: |
+      At C1 the task is less finding the words than finding the right weight for them: firm without being rude, polite without giving way.
+
+      ## Chairing
+      - Job titles take 님: 과장님 (manager), 이사님 (director).
+      - Open: 다들 오셨으니 회의를 시작하겠습니다. Give the floor: ○○ 님 의견부터 듣겠습니다.
+      - Steer: 미루는 건 마지막 방법으로 두고 … (let's keep that as a last resort). Close a point: 그럼 다음 안건으로 넘어가겠습니다 (안건 = an item on the agenda).
+      - Thank a colleague who leaves or has finished: 수고하셨습니다.
+
+      ## Disagreeing upwards
+      Grant the point first, then turn with **-지만 / -(으)ㄴ/는데**: 말씀하신 뜻은 충분히 이해합니다만, 저는 생각이 조금 다릅니다. A rhetorical **-아/어서야 되겠습니까?** questions a plan without contradicting the person: 다른 회사가 한다고 해서 저희도 서둘러서야 되겠습니까? Always end with what you will do: 다음 주까지 보고드리겠습니다.
+
+      ## Questions after a talk
+      Thank the questioner (질문 감사합니다), accept a fair criticism (맞는 말씀입니다, or more formally 좋은 지적이십니다) and point to where the answer is: 시간이 부족해서 다 말씀드리지 못했는데 … (시간 관계상 is the set phrase for "for lack of time"). 조사 대상 = the people studied.
+
+      ## Your supervisor
+      A professor speaks 해요체 to a student; you answer with -시- and 말씀: … 말씀이시지요? (you mean …?). 초고 = a first draft; 명심하겠습니다 = I'll bear it in mind.
+
+      ## Suppliers and residents
+      - 그건 제 권한 밖의 일입니다 is a polite way of saying no without refusing. Answer with a deadline: 이번 주 안에 답을 주셨으면 합니다.
+      - Under Korean law, apartment complexes of a hundred or more households must install chargers for electric cars (충전기), so the residents decide where, not whether. 관리 사무소 = the management office of the complex.
+      - Take the heat out of a complaint before answering it: 말씀하신 걱정은 충분히 이해합니다.
+
+      ## Interviewing
+      The interviewer also uses 합니다체 and -시-: 자기소개를 해 주시겠습니까? (please introduce yourself) · 예를 들어 주시겠습니까? · 좀 더 말씀해 주시겠습니까? (구체적으로 = in concrete terms).
+    items:
+      - id: ko-talk-11-chair
+        type: dialogue
+        title: "Chairing the weekly meeting"
+        scene: "You lead a small team at a Korean company and are chairing the weekly meeting. The launch of a new app is behind schedule. Manager Choi is in charge of development."
+        you: B
+        lines:
+          - {who: B, l2: "다들 오셨으니 회의를 시작하겠습니다. 오늘은 새 앱 일정부터 이야기하겠습니다.", rom: "dadeul osyeosseuni hoeuireul sijakagesseumnida. oneureun sae aep iljeongbuteo iyagihagesseumnida.", l1: "Everyone's here, so let's begin. Today we'll start with the schedule for the new app.", alt: ["다들 오셨으니까 회의를 시작하겠습니다. 오늘은 새 앱 일정부터 이야기하겠습니다.", "dadeul osyeosseunikka hoeuireul sijakagesseumnida. oneureun sae aep iljeongbuteo iyagihagesseumnida.", "다 오셨으니 회의를 시작하겠습니다. 오늘은 새 앱 일정부터 이야기하겠습니다.", "da osyeosseuni hoeuireul sijakagesseumnida. oneureun sae aep iljeongbuteo iyagihagesseumnida.", "다들 오셨으니 회의를 시작하겠습니다. 오늘은 새 앱 출시 일정부터 이야기하겠습니다.", "dadeul osyeosseuni hoeuireul sijakagesseumnida. oneureun sae aep chulsi iljeongbuteo iyagihagesseumnida."]}
+          - {who: A, l2: "시작하기 전에 한 가지 말씀드려도 될까요? 제가 세 시에 다른 회의가 있어서 먼저 나가 봐야 합니다.", rom: "sijakagi jeone han gaji malsseumdeuryeodo doelkkayo? jega se sie dareun hoeuiga isseoseo meonjeo naga bwaya hamnida.", l1: "Before we start, may I mention something? I have another meeting at three, so I'll have to leave early."}
+          - {who: B, l2: "알겠습니다. 그럼 최 과장님 의견부터 듣겠습니다. 개발은 어떻게 되고 있습니까?", rom: "algesseumnida. geureom choe gwajangnim uigyeonbuteo deutgesseumnida. gaebareun eotteoke doego isseumnikka?", l1: "Fine. Then we'll hear from you first, Manager Choi. How is development going?", alt: ["알겠습니다. 그럼 최 과장님 의견부터 듣겠습니다. 개발은 어떻게 되고 있어요?", "algesseumnida. geureom choe gwajangnim uigyeonbuteo deutgesseumnida. gaebareun eotteoke doego isseoyo?", "그럼 최 과장님 의견부터 듣겠습니다. 개발은 어떻게 되고 있습니까?", "geureom choe gwajangnim uigyeonbuteo deutgesseumnida. gaebareun eotteoke doego isseumnikka?", "알겠습니다. 최 과장님 의견부터 듣겠습니다. 개발은 잘되고 있습니까?", "algesseumnida. choe gwajangnim uigyeonbuteo deutgesseumnida. gaebareun jaldoego isseumnikka?"]}
+          - {who: A, l2: "개발이 이 주 정도 늦어지고 있습니다. 출시를 한 달 미루는 게 어떨까 합니다.", rom: "gaebari i ju jeongdo neujeojigo isseumnida. chulsireul han dal miruneun ge eotteolkka hamnida.", l1: "Development is about two weeks behind. I'd suggest putting the launch back a month."}
+          - {who: B, l2: "미루는 건 마지막 방법으로 두고 다른 방법이 없는지 먼저 이야기해 봅시다.", rom: "miruneun geon majimak bangbeobeuro dugo dareun bangbeobi eomneunji meonjeo iyagihae bopsida.", l1: "Let's keep postponing as a last resort and first see whether there's another way.", alt: ["미루는 건 마지막 방법으로 두고 다른 방법이 있는지 먼저 이야기해 봅시다.", "miruneun geon majimak bangbeobeuro dugo dareun bangbeobi inneunji meonjeo iyagihae bopsida.", "미루는 것은 마지막 방법으로 두고 다른 방법이 없는지 먼저 이야기해 봅시다.", "miruneun geoseun majimak bangbeobeuro dugo dareun bangbeobi eomneunji meonjeo iyagihae bopsida.", "미루는 건 마지막 방법으로 하고 다른 방법이 없는지 먼저 이야기해 봅시다.", "miruneun geon majimak bangbeobeuro hago dareun bangbeobi eomneunji meonjeo iyagihae bopsida."]}
+          - {who: A, l2: "사람을 더 뽑으면 가능하긴 합니다만, 비용이 꽤 듭니다.", rom: "sarameul deo ppobeumyeon ganeunghagin hamnidaman, biyongi kkwae deumnida.", l1: "It could be done if we took on more people, but it would cost quite a lot."}
+          - {who: B, l2: "비용 문제는 제가 위에 보고하겠습니다. 언제까지 알려 드리면 될까요?", rom: "biyong munjeneun jega wie bogohagesseumnida. eonjekkaji allyeo deurimyeon doelkkayo?", l1: "I'll take the question of cost upstairs. By when do you need to know?", alt: ["비용 문제는 제가 위에 보고하겠습니다. 언제까지 알려 드려야 합니까?", "biyong munjeneun jega wie bogohagesseumnida. eonjekkaji allyeo deuryeoya hamnikka?", "비용은 제가 위에 보고하겠습니다. 언제까지 알려 드리면 될까요?", "biyongeun jega wie bogohagesseumnida. eonjekkaji allyeo deurimyeon doelkkayo?", "비용 문제는 제가 위에 보고하겠습니다. 언제까지 답을 드리면 될까요?", "biyong munjeneun jega wie bogohagesseumnida. eonjekkaji dabeul deurimyeon doelkkayo?"]}
+          - {who: A, l2: "이번 주 금요일까지는 알아야 일정을 다시 짤 수 있습니다.", rom: "ibeon ju geumyoilkkajineun araya iljeongeul dasi jjal su isseumnida.", l1: "I'd need to know by this Friday to redo the schedule."}
+          - {who: B, l2: "알겠습니다. 금요일 오전까지 결정해서 알려 드리겠습니다.", rom: "algesseumnida. geumyoil ojeonkkaji gyeoljeonghaeseo allyeo deurigesseumnida.", l1: "Understood. I'll decide and let you know by Friday morning.", alt: ["알겠습니다. 금요일 오전까지 결정해서 알려 드릴게요.", "algesseumnida. geumyoil ojeonkkaji gyeoljeonghaeseo allyeo deurilgeyo.", "금요일 오전까지 결정해서 알려 드리겠습니다.", "geumyoil ojeonkkaji gyeoljeonghaeseo allyeo deurigesseumnida.", "알겠습니다. 금요일 오전까지 결정해서 말씀드리겠습니다.", "algesseumnida. geumyoil ojeonkkaji gyeoljeonghaeseo malsseumdeurigesseumnida."]}
+          - {who: A, l2: "감사합니다. 그럼 저는 먼저 일어나 보겠습니다.", rom: "gamsahamnida. geureom jeoneun meonjeo ireona bogesseumnida.", l1: "Thank you. Then, if you'll excuse me, I'll go."}
+          - {who: B, l2: "네, 수고하셨습니다. 그럼 다음 안건으로 넘어가겠습니다.", rom: "ne, sugohasyeosseumnida. geureom daeum angeoneuro neomeogagesseumnida.", l1: "Yes, thank you for your work. Then let's move on to the next item.", alt: ["수고하셨습니다. 그럼 다음 안건으로 넘어가겠습니다.", "sugohasyeosseumnida. geureom daeum angeoneuro neomeogagesseumnida.", "네, 수고하셨습니다. 다음 안건으로 넘어가겠습니다.", "ne, sugohasyeosseumnida. daeum angeoneuro neomeogagesseumnida.", "네, 수고하셨습니다. 그럼 다음 안건으로 넘어가죠.", "ne, sugohasyeosseumnida. geureom daeum angeoneuro neomeogajyo."]}
+
+      - id: ko-talk-11-disagree
+        type: dialogue
+        title: "Disagreeing with the director"
+        scene: "At a strategy meeting, the director announces a plan to replace most of the customer-service team with an AI chatbot from next year. You think it is too early, and you say so, with respect."
+        you: B
+        lines:
+          - {who: A, l2: "내년부터 상담 업무의 대부분을 인공지능으로 대체할 계획입니다.", rom: "naenyeonbuteo sangdam eommuui daebubuneul ingongjineungeuro daechehal gyehoegimnida.", l1: "From next year we plan to hand most of the customer-service work over to AI."}
+          - {who: B, l2: "이사님, 말씀하신 뜻은 충분히 이해합니다만 저는 생각이 조금 다릅니다.", rom: "isanim, malsseumhasin tteuseun chungbunhi ihaehamnidaman jeoneun saenggagi jogeum dareumnida.", l1: "I fully understand what you're aiming at, sir, but I see it a little differently.", alt: ["이사님, 말씀하신 뜻은 충분히 이해하지만 저는 생각이 조금 다릅니다.", "isanim, malsseumhasin tteuseun chungbunhi ihaehajiman jeoneun saenggagi jogeum dareumnida.", "말씀하신 뜻은 충분히 이해합니다만 저는 생각이 조금 다릅니다.", "malsseumhasin tteuseun chungbunhi ihaehamnidaman jeoneun saenggagi jogeum dareumnida.", "이사님, 무슨 뜻인지는 충분히 이해합니다만 저는 생각이 조금 다릅니다.", "isanim, museun tteusinjineun chungbunhi ihaehamnidaman jeoneun saenggagi jogeum dareumnida."]}
+          - {who: A, l2: "그래요? 어떤 점이 문제라고 생각합니까?", rom: "geuraeyo? eotteon jeomi munjerago saenggakamnikka?", l1: "Oh? What do you see as the problem?"}
+          - {who: B, l2: "인공지능은 아직 오류가 많아서 고객 불만이 많아질 우려가 있습니다.", rom: "ingongjineungeun ajik oryuga manaseo gogaek bulmani manajil uryeoga isseumnida.", l1: "AI still makes a lot of mistakes, so there's a risk of more complaints from customers.", alt: ["인공지능은 아직 오류가 많아서 고객 불만이 늘어날 우려가 있습니다.", "ingongjineungeun ajik oryuga manaseo gogaek bulmani neureonal uryeoga isseumnida.", "아직 오류가 많아서 고객 불만이 많아질 우려가 있습니다.", "ajik oryuga manaseo gogaek bulmani manajil uryeoga isseumnida.", "인공지능은 아직 오류가 많기 때문에 고객 불만이 많아질 우려가 있습니다.", "ingongjineungeun ajik oryuga manki ttaemune gogaek bulmani manajil uryeoga isseumnida."]}
+          - {who: A, l2: "비용을 생각하면 어쩔 수 없는 선택이에요. 다른 회사들도 다 그렇게 하고 있고요.", rom: "biyongeul saenggakamyeon eojjeol su eomneun seontaegieyo. dareun hoesadeuldo da geureoke hago itgoyo.", l1: "Given the costs, there's no choice. All the other companies are doing it too."}
+          - {who: B, l2: "다른 회사가 한다고 해서 저희도 서둘러서야 되겠습니까?", rom: "dareun hoesaga handago haeseo jeohuido seodulleoseoya doegesseumnikka?", l1: "But just because other companies are doing it, should we rush into it too?", alt: ["다른 회사들이 한다고 해서 저희도 서둘러서야 되겠습니까?", "dareun hoesadeuri handago haeseo jeohuido seodulleoseoya doegesseumnikka?", "다른 회사가 한다고 저희도 서둘러서야 되겠습니까?", "dareun hoesaga handago jeohuido seodulleoseoya doegesseumnikka?", "다른 회사가 한다고 해서 우리도 서둘러서야 되겠습니까?", "dareun hoesaga handago haeseo urido seodulleoseoya doegesseumnikka?"]}
+          - {who: A, l2: "그럼 다른 방법이 있어요?", rom: "geureom dareun bangbeobi isseoyo?", l1: "Then do you have another way?"}
+          - {who: B, l2: "간단한 문의만 먼저 인공지능에 맡기고 결과를 보고 판단하면 어떨까 합니다.", rom: "gandanhan munuiman meonjeo ingongjineunge matgigo gyeolgwareul bogo pandanhamyeon eotteolkka hamnida.", l1: "I'd suggest giving only simple enquiries to the AI first, and judging once we've seen the results.", alt: ["간단한 문의만 먼저 인공지능에 맡기고 결과를 보고 판단하는 게 어떨까 합니다.", "gandanhan munuiman meonjeo ingongjineunge matgigo gyeolgwareul bogo pandanhaneun ge eotteolkka hamnida.", "먼저 간단한 문의만 인공지능에 맡기고 결과를 보고 판단하면 어떨까 합니다.", "meonjeo gandanhan munuiman ingongjineunge matgigo gyeolgwareul bogo pandanhamyeon eotteolkka hamnida.", "간단한 문의만 먼저 인공지능에 맡기고 결과를 보고 판단하면 어떨까요?", "gandanhan munuiman meonjeo ingongjineunge matgigo gyeolgwareul bogo pandanhamyeon eotteolkkayo?"]}
+          - {who: A, l2: "단계적으로 하자는 거군요. 근거가 될 만한 자료가 있어요?", rom: "dangyejeogeuro hajaneun geogunyo. geungeoga doel manhan jaryoga isseoyo?", l1: "So you're saying we do it in stages. Have you got any data to back that up?"}
+          - {who: B, l2: "다음 주까지 다른 회사의 경우를 분석해서 보고드리겠습니다.", rom: "daeum jukkaji dareun hoesaui gyeongureul bunseokaeseo bogodeurigesseumnida.", l1: "I'll analyse what has happened at other companies and report back by next week.", alt: ["다음 주까지 다른 회사들의 경우를 분석해서 보고드리겠습니다.", "daeum jukkaji dareun hoesadeurui gyeongureul bunseokaeseo bogodeurigesseumnida.", "다음 주까지 다른 회사의 경우를 분석해서 보고하겠습니다.", "daeum jukkaji dareun hoesaui gyeongureul bunseokaeseo bogohagesseumnida.", "다른 회사의 경우를 분석해서 다음 주까지 보고드리겠습니다.", "dareun hoesaui gyeongureul bunseokaeseo daeum jukkaji bogodeurigesseumnida."]}
+          - {who: A, l2: "좋아요. 보고서를 보고 다시 이야기합시다.", rom: "joayo. bogoseoreul bogo dasi iyagihapsida.", l1: "Good. We'll talk again once I've seen the report."}
+          - {who: B, l2: "제 의견을 들어 주셔서 감사합니다.", rom: "je uigyeoneul deureo jusyeoseo gamsahamnida.", l1: "Thank you for hearing me out.", alt: ["제 의견을 들어 주셔서 감사드립니다.", "je uigyeoneul deureo jusyeoseo gamsadeurimnida.", "의견을 들어 주셔서 감사합니다.", "uigyeoneul deureo jusyeoseo gamsahamnida.", "제 말씀을 들어 주셔서 감사합니다.", "je malsseumeul deureo jusyeoseo gamsahamnida."]}
+
+      - id: ko-talk-11-qna
+        type: dialogue
+        title: "Questions after your talk"
+        scene: "You have just presented your research on how adults learn Korean at an academic conference in Seoul. A professor in the audience asks you some questions."
+        you: B
+        lines:
+          - {who: A, l2: "발표 잘 들었습니다. 조사 대상이 몇 명이었습니까?", rom: "balpyo jal deureosseumnida. josa daesangi myeot myeongieosseumnikka?", l1: "Thank you for your talk. How many people did you survey?"}
+          - {who: B, l2: "질문 감사합니다. 한국어를 배우는 어른 백이십 명을 조사했습니다.", rom: "jilmun gamsahamnida. hangugeoreul baeuneun eoreun baegisip myeongeul josahaesseumnida.", l1: "Thank you for the question. We surveyed 120 adults learning Korean.", alt: ["질문 감사합니다. 한국어를 배우는 어른 백이십 명을 대상으로 조사했습니다.", "jilmun gamsahamnida. hangugeoreul baeuneun eoreun baegisip myeongeul daesangeuro josahaesseumnida.", "질문 감사합니다. 성인 학습자 백이십 명을 대상으로 조사했습니다.", "jilmun gamsahamnida. seongin hakseupja baegisip myeongeul daesangeuro josahaesseumnida.", "한국어를 배우는 어른 백이십 명을 조사했습니다.", "hangugeoreul baeuneun eoreun baegisip myeongeul josahaesseumnida."]}
+          - {who: A, l2: "그 정도 숫자로 결론을 내리기에는 좀 부족하지 않습니까?", rom: "geu jeongdo sutjaro gyeolloneul naerigieneun jom bujokaji ansseumnikka?", l1: "Isn't that rather few to draw conclusions from?"}
+          - {who: B, l2: "맞는 말씀입니다. 사람 수가 충분하다고 할 수는 없습니다.", rom: "manneun malsseumimnida. saram suga chungbunhadago hal suneun eopseumnida.", l1: "You're right. The number of people can't be called large enough.", alt: ["맞는 말씀이십니다. 사람 수가 충분하다고 할 수는 없습니다.", "manneun malsseumisimnida. saram suga chungbunhadago hal suneun eopseumnida.", "좋은 지적이십니다. 사람 수가 충분하다고 할 수는 없습니다.", "joeun jijeogisimnida. saram suga chungbunhadago hal suneun eopseumnida.", "맞는 말씀입니다. 사람 수가 많다고 할 수는 없습니다.", "manneun malsseumimnida. saram suga mantago hal suneun eopseumnida."]}
+          - {who: A, l2: "그렇다면 이 결과를 어떻게 봐야 합니까?", rom: "geureotamyeon i gyeolgwareul eotteoke bwaya hamnikka?", l1: "Then how should we read these results?"}
+          - {who: B, l2: "이번 연구는 가설을 처음으로 검증해 본 것으로 봐 주시면 좋겠습니다.", rom: "ibeon yeonguneun gaseoreul cheoeumeuro geomjeunghae bon geoseuro bwa jusimyeon jokesseumnida.", l1: "I'd ask you to see this study as a first test of the hypothesis.", alt: ["이번 연구는 가설을 처음으로 검증해 본 것으로 봐 주셨으면 합니다.", "ibeon yeonguneun gaseoreul cheoeumeuro geomjeunghae bon geoseuro bwa jusyeosseumyeon hamnida.", "이 연구는 가설을 처음으로 검증해 본 것으로 봐 주시면 좋겠습니다.", "i yeonguneun gaseoreul cheoeumeuro geomjeunghae bon geoseuro bwa jusimyeon jokesseumnida.", "이번 연구는 가설을 검증하는 첫 단계로 봐 주시면 좋겠습니다.", "ibeon yeonguneun gaseoreul geomjeunghaneun cheot dangyero bwa jusimyeon jokesseumnida."]}
+          - {who: A, l2: "앞으로의 연구 계획도 있으십니까?", rom: "apeuroui yeongu gyehoekdo isseusimnikka?", l1: "Do you have plans for further research?"}
+          - {who: B, l2: "네, 내년에는 다른 지역에 사는 사람들도 조사해서 다시 분석할 계획입니다.", rom: "ne, naenyeoneneun dareun jiyeoge saneun saramdeuldo josahaeseo dasi bunseokal gyehoegimnida.", l1: "Yes, next year we plan to survey people in other regions too and analyse it again.", alt: ["네, 내년에는 다른 지역에 사는 사람들까지 조사해서 다시 분석할 계획입니다.", "ne, naenyeoneneun dareun jiyeoge saneun saramdeulkkaji josahaeseo dasi bunseokal gyehoegimnida.", "내년에는 다른 지역에 사는 사람들도 조사해서 다시 분석할 계획입니다.", "naenyeoneneun dareun jiyeoge saneun saramdeuldo josahaeseo dasi bunseokal gyehoegimnida.", "네, 내년에는 다른 지역의 학습자까지 포함해서 다시 분석할 계획입니다.", "ne, naenyeoneneun dareun jiyeogui hakseupjakkaji pohamhaeseo dasi bunseokal gyehoegimnida."]}
+          - {who: A, l2: "하나만 더 여쭙겠습니다. 공부한 시간과 성적의 관계는 어떻게 분석하셨습니까?", rom: "hanaman deo yeojjupgesseumnida. gongbuhan sigangwa seongjeogui gwangyeneun eotteoke bunseokasyeosseumnikka?", l1: "Just one more question. How did you analyse the link between hours of study and results?"}
+          - {who: B, l2: "시간이 부족해서 다 말씀드리지 못했는데 논문에 정리해 두었습니다.", rom: "sigani bujokaeseo da malsseumdeuriji motaenneunde nonmune jeongnihae dueosseumnida.", l1: "There wasn't time to go into all of it, but it's set out in the paper.", alt: ["시간이 부족해서 다 말씀드리지 못했지만 논문에 정리해 두었습니다.", "sigani bujokaeseo da malsseumdeuriji motaetjiman nonmune jeongnihae dueosseumnida.", "시간 관계상 자세히 말씀드리지 못했는데 논문에 정리해 두었습니다.", "sigan gwangyesang jasehi malsseumdeuriji motaenneunde nonmune jeongnihae dueosseumnida.", "시간이 없어서 다 말씀드리지 못했는데 논문에 정리해 두었습니다.", "sigani eopseoseo da malsseumdeuriji motaenneunde nonmune jeongnihae dueosseumnida."]}
+          - {who: A, l2: "잘 알겠습니다. 감사합니다.", rom: "jal algesseumnida. gamsahamnida.", l1: "I see. Thank you."}
+          - {who: B, l2: "더 궁금하신 점은 발표가 끝난 후에 따로 말씀 나누면 좋겠습니다.", rom: "deo gunggeumhasin jeomeun balpyoga kkeunnan hue ttaro malsseum nanumyeon jokesseumnida.", l1: "I'd be glad to take any further questions separately after the session.", alt: ["더 궁금하신 점이 있으면 발표가 끝난 후에 따로 말씀 나누면 좋겠습니다.", "deo gunggeumhasin jeomi isseumyeon balpyoga kkeunnan hue ttaro malsseum nanumyeon jokesseumnida.", "더 궁금하신 점은 발표 후에 따로 말씀 나누면 좋겠습니다.", "deo gunggeumhasin jeomeun balpyo hue ttaro malsseum nanumyeon jokesseumnida.", "더 궁금하신 점은 끝난 후에 따로 말씀 나누면 좋겠습니다.", "deo gunggeumhasin jeomeun kkeunnan hue ttaro malsseum nanumyeon jokesseumnida."]}
+
+      - id: ko-talk-11-supervisor
+        type: dialogue
+        title: "Your supervisor's comments"
+        scene: "You are writing a master's thesis at a Korean university. Your supervisor, Professor Han, has read your first draft."
+        you: B
+        lines:
+          - {who: A, l2: "초고 잘 읽었어요. 그런데 결론이 좀 약하네요.", rom: "chogo jal ilgeosseoyo. geureonde gyeolloni jom yakaneyo.", l1: "I've read your draft. But the conclusion is rather weak."}
+          - {who: B, l2: "어떤 점이 부족한지 여쭤봐도 될까요?", rom: "eotteon jeomi bujokanji yeojjwobwado doelkkayo?", l1: "May I ask what it lacks?", alt: ["어떤 점이 부족했는지 여쭤봐도 될까요?", "eotteon jeomi bujokaenneunji yeojjwobwado doelkkayo?", "어떤 점이 부족한지 여쭤봐도 되겠습니까?", "eotteon jeomi bujokanji yeojjwobwado doegesseumnikka?", "무엇이 부족한지 여쭤봐도 될까요?", "mueosi bujokanji yeojjwobwado doelkkayo?"]}
+          - {who: A, l2: "자료는 많은데, 거기서 무엇을 도출했는지가 분명하지 않아요.", rom: "jaryoneun maneunde, geogiseo mueoseul dochulhaenneunjiga bunmyeonghaji anayo.", l1: "There's plenty of data, but it isn't clear what you've drawn from it."}
+          - {who: B, l2: "분석한 결과를 더 분명히 써야 한다는 말씀이시지요?", rom: "bunseokan gyeolgwareul deo bunmyeonghi sseoya handaneun malsseumisijiyo?", l1: "You mean I need to set out the results of my analysis more clearly?", alt: ["분석한 결과를 더 분명히 써야 한다는 말씀이시죠?", "bunseokan gyeolgwareul deo bunmyeonghi sseoya handaneun malsseumisijyo?", "분석 결과를 더 분명하게 써야 한다는 말씀이시지요?", "bunseok gyeolgwareul deo bunmyeonghage sseoya handaneun malsseumisijiyo?", "결과를 더 분명히 써야 한다는 말씀이시지요?", "gyeolgwareul deo bunmyeonghi sseoya handaneun malsseumisijiyo?"]}
+          - {who: A, l2: "그렇죠. 그리고 삼 장에서 인용한 부분은 출처가 빠져 있어요.", rom: "geureochyo. geurigo sam jangeseo inyonghan bubuneun chulcheoga ppajyeo isseoyo.", l1: "Exactly. And the passages you quote in chapter three have no sources."}
+          - {who: B, l2: "죄송합니다. 표절로 오해받지 않도록 바로 고치겠습니다.", rom: "joesonghamnida. pyojeollo ohaebatji antorok baro gochigesseumnida.", l1: "I'm sorry. I'll correct it straight away so that it isn't taken for plagiarism.", alt: ["죄송합니다. 표절로 오해받지 않게 바로 고치겠습니다.", "joesonghamnida. pyojeollo ohaebatji anke baro gochigesseumnida.", "죄송합니다. 표절로 오해받지 않도록 바로 수정하겠습니다.", "joesonghamnida. pyojeollo ohaebatji antorok baro sujeonghagesseumnida.", "죄송합니다. 바로 고치겠습니다.", "joesonghamnida. baro gochigesseumnida."]}
+          - {who: A, l2: "실수는 누구나 하기 마련이지만, 논문에서는 특히 조심해야 해요.", rom: "silsuneun nuguna hagi maryeonijiman, nonmuneseoneun teuki josimhaeya haeyo.", l1: "Everyone makes mistakes, but in a thesis you have to be especially careful."}
+          - {who: B, l2: "앞으로 더 조심하겠습니다. 언제까지 수정해서 보내 드리면 될까요?", rom: "apeuro deo josimhagesseumnida. eonjekkaji sujeonghaeseo bonae deurimyeon doelkkayo?", l1: "I'll be more careful from now on. By when should I send you the revised version?", alt: ["명심하겠습니다. 언제까지 수정해서 보내 드리면 될까요?", "myeongsimhagesseumnida. eonjekkaji sujeonghaeseo bonae deurimyeon doelkkayo?", "앞으로 더 조심하겠습니다. 언제까지 고쳐서 보내 드리면 될까요?", "apeuro deo josimhagesseumnida. eonjekkaji gochyeoseo bonae deurimyeon doelkkayo?", "알겠습니다. 언제까지 수정해서 보내 드리면 될까요?", "algesseumnida. eonjekkaji sujeonghaeseo bonae deurimyeon doelkkayo?"]}
+          - {who: A, l2: "다음 달 말까지는 보내 줘요. 학위 심사 일정이 있으니까요.", rom: "daeum dal malkkajineun bonae jwoyo. hagwi simsa iljeongi isseunikkayo.", l1: "Send it by the end of next month. We have the degree examination to think of."}
+          - {who: B, l2: "알겠습니다. 바쁘신데 이렇게 다 읽어 주셔서 감사합니다.", rom: "algesseumnida. bappeusinde ireoke da ilgeo jusyeoseo gamsahamnida.", l1: "Very well. Thank you for reading all of it when you're so busy.", alt: ["알겠습니다. 바쁘신데 다 읽어 주셔서 감사합니다.", "algesseumnida. bappeusinde da ilgeo jusyeoseo gamsahamnida.", "바쁘신데 이렇게 다 읽어 주셔서 감사합니다.", "bappeusinde ireoke da ilgeo jusyeoseo gamsahamnida.", "알겠습니다. 바쁘신데 꼼꼼히 봐 주셔서 감사합니다.", "algesseumnida. bappeusinde kkomkkomhi bwa jusyeoseo gamsahamnida."]}
+
+      - id: ko-talk-11-supplier
+        type: dialogue
+        title: "A late delivery"
+        scene: "You are in charge of purchasing for your company. A supplier's sales manager calls to say that next month's delivery will be late."
+        you: B
+        lines:
+          - {who: A, l2: "죄송하지만 재료 문제로 납품이 이 주 정도 늦어질 것 같습니다.", rom: "joesonghajiman jaeryo munjero nappumi i ju jeongdo neujeojil geot gatseumnida.", l1: "I'm sorry, but because of a problem with materials, the delivery will be about two weeks late."}
+          - {who: B, l2: "이 주나요? 계약서에 정한 날짜가 있어서 저희도 어렵습니다.", rom: "i junayo? gyeyakseoe jeonghan naljjaga isseoseo jeohuido eoryeopseumnida.", l1: "Two weeks? There's a date in the contract. That's difficult for us.", alt: ["이 주요? 계약서에 정한 날짜가 있어서 저희도 어렵습니다.", "i juyo? gyeyakseoe jeonghan naljjaga isseoseo jeohuido eoryeopseumnida.", "이 주나요? 계약서에 정한 날짜가 있는데 곤란합니다.", "i junayo? gyeyakseoe jeonghan naljjaga inneunde gollanhamnida.", "이 주나요? 계약서에 날짜가 정해져 있어서 저희도 어렵습니다.", "i junayo? gyeyakseoe naljjaga jeonghaejyeo isseoseo jeohuido eoryeopseumnida."]}
+          - {who: A, l2: "저희도 최선을 다하고 있습니다만, 어쩔 수 없는 상황입니다.", rom: "jeohuido choeseoneul dahago isseumnidaman, eojjeol su eomneun sanghwangimnida.", l1: "We're doing our best, but it can't be helped."}
+          - {who: B, l2: "그럼 반이라도 먼저 납품해 주실 수 있습니까?", rom: "geureom banirado meonjeo nappumhae jusil su isseumnikka?", l1: "Then could you deliver at least half first?", alt: ["그럼 절반이라도 먼저 납품해 주실 수 있습니까?", "geureom jeolbanirado meonjeo nappumhae jusil su isseumnikka?", "그럼 반이라도 먼저 납품해 주실 수 있을까요?", "geureom banirado meonjeo nappumhae jusil su isseulkkayo?", "반이라도 먼저 납품해 주실 수 있습니까?", "banirado meonjeo nappumhae jusil su isseumnikka?"]}
+          - {who: A, l2: "반은 가능합니다. 나머지는 이 주 후에 보내 드리겠습니다.", rom: "baneun ganeunghamnida. nameojineun i ju hue bonae deurigesseumnida.", l1: "Half is possible. We'll send the rest two weeks later."}
+          - {who: B, l2: "늦어지는 부분은 단가를 낮춰 주셔야 할 것 같습니다.", rom: "neujeojineun bubuneun dangareul natchwo jusyeoya hal geot gatseumnida.", l1: "For the late part, I think you'll have to lower the unit price.", alt: ["늦어지는 부분은 단가를 좀 낮춰 주셔야 할 것 같습니다.", "neujeojineun bubuneun dangareul jom natchwo jusyeoya hal geot gatseumnida.", "늦게 오는 부분은 단가를 낮춰 주셔야 할 것 같습니다.", "neutge oneun bubuneun dangareul natchwo jusyeoya hal geot gatseumnida.", "늦어지는 부분은 단가를 낮춰 주셔야겠습니다.", "neujeojineun bubuneun dangareul natchwo jusyeoyagesseumnida."]}
+          - {who: A, l2: "그건 제 권한 밖의 일이라서 위에 보고해야 합니다.", rom: "geugeon je gwonhan bakkui iriraseo wie bogohaeya hamnida.", l1: "That's beyond my authority, so I'll have to put it to my superiors."}
+          - {who: B, l2: "이해합니다. 다만 이번 주 안에 알려 주셨으면 합니다.", rom: "ihaehamnida. daman ibeon ju ane allyeo jusyeosseumyeon hamnida.", l1: "I understand. But I'd like to hear within this week.", alt: ["이해합니다. 다만 이번 주 안에 알려 주셨으면 좋겠습니다.", "ihaehamnida. daman ibeon ju ane allyeo jusyeosseumyeon jokesseumnida.", "이해합니다. 다만 이번 주 안에 답을 주셨으면 합니다.", "ihaehamnida. daman ibeon ju ane dabeul jusyeosseumyeon hamnida.", "알겠습니다. 다만 이번 주 안에 알려 주셨으면 합니다.", "algesseumnida. daman ibeon ju ane allyeo jusyeosseumyeon hamnida."]}
+          - {who: A, l2: "알겠습니다. 늦어도 목요일까지는 연락드리겠습니다.", rom: "algesseumnida. neujeodo mogyoilkkajineun yeollakdeurigesseumnida.", l1: "Understood. I'll get back to you by Thursday at the latest."}
+          - {who: B, l2: "오래 거래해 온 사이니까 서로 손해 보지 않는 절충안을 찾았으면 좋겠습니다.", rom: "orae georaehae on sainikka seoro sonhae boji anneun jeolchunganeul chajasseumyeon jokesseumnida.", l1: "We've worked together a long time, so I hope we can find a compromise where neither side loses out.", alt: ["오래 거래해 온 사이니까 서로 손해를 보지 않는 절충안을 찾았으면 좋겠습니다.", "orae georaehae on sainikka seoro sonhaereul boji anneun jeolchunganeul chajasseumyeon jokesseumnida.", "오래 거래한 사이니까 서로 손해 보지 않는 절충안을 찾았으면 좋겠습니다.", "orae georaehan sainikka seoro sonhae boji anneun jeolchunganeul chajasseumyeon jokesseumnida.", "서로 손해 보지 않는 절충안을 찾았으면 좋겠습니다.", "seoro sonhae boji anneun jeolchunganeul chajasseumyeon jokesseumnida."]}
+
+      - id: ko-talk-11-residents
+        type: dialogue
+        title: "The residents' meeting"
+        scene: "You represent your block at the residents' meeting of your apartment complex. Chargers for electric cars are to be installed in the car park, and a resident is unhappy about losing parking spaces."
+        you: B
+        lines:
+          - {who: A, l2: "충전기 때문에 주차 자리가 줄어드는 건 말이 안 됩니다.", rom: "chungjeongi ttaemune jucha jariga jureodeuneun geon mari an doemnida.", l1: "It's ridiculous to lose parking spaces because of chargers."}
+          - {who: B, l2: "말씀하신 걱정은 충분히 이해합니다.", rom: "malsseumhasin geokjeongeun chungbunhi ihaehamnida.", l1: "I fully understand your concern.", alt: ["걱정하시는 건 충분히 이해합니다.", "geokjeonghasineun geon chungbunhi ihaehamnida.", "말씀하신 걱정은 충분히 이해가 됩니다.", "malsseumhasin geokjeongeun chungbunhi ihaega doemnida.", "그 걱정은 충분히 이해합니다.", "geu geokjeongeun chungbunhi ihaehamnida."]}
+          - {who: A, l2: "지금도 밤에는 주차할 데가 없어요.", rom: "jigeumdo bameneun juchahal dega eopseoyo.", l1: "Even now there's nowhere to park at night."}
+          - {who: B, l2: "그런데 충전기는 법으로 정해져 있어서 안 할 수는 없습니다.", rom: "geureonde chungjeongineun beobeuro jeonghaejyeo isseoseo an hal suneun eopseumnida.", l1: "But chargers are required by law, so we can't do without them.", alt: ["그런데 충전기는 법으로 정해져 있어서 안 할 수가 없습니다.", "geureonde chungjeongineun beobeuro jeonghaejyeo isseoseo an hal suga eopseumnida.", "충전기는 법으로 정해져 있어서 안 할 수는 없습니다.", "chungjeongineun beobeuro jeonghaejyeo isseoseo an hal suneun eopseumnida.", "그런데 충전기는 법으로 정해진 거라서 안 할 수는 없습니다.", "geureonde chungjeongineun beobeuro jeonghaejin georaseo an hal suneun eopseumnida."]}
+          - {who: A, l2: "그럼 주민들 의견은 아무 소용이 없다는 거예요?", rom: "geureom jumindeul uigyeoneun amu soyongi eopdaneun geoyeyo?", l1: "So the residents' views count for nothing?"}
+          - {who: B, l2: "그렇지 않습니다. 어디에 둘지는 주민분들과 같이 정하려고 합니다.", rom: "geureochi ansseumnida. eodie duljineun juminbundeulgwa gachi jeongharyeogo hamnida.", l1: "Not at all. We want to decide with the residents where they go.", alt: ["그렇지 않습니다. 어디에 둘지는 주민 여러분과 같이 정하려고 합니다.", "geureochi ansseumnida. eodie duljineun jumin yeoreobungwa gachi jeongharyeogo hamnida.", "아닙니다. 어디에 둘지는 주민분들과 같이 정하려고 합니다.", "animnida. eodie duljineun juminbundeulgwa gachi jeongharyeogo hamnida.", "그렇지 않습니다. 어디에 둘지는 주민들과 같이 정하려고 합니다.", "geureochi ansseumnida. eodie duljineun jumindeulgwa gachi jeongharyeogo hamnida."]}
+          - {who: A, l2: "그럼 지하 주차장 맨 안쪽에 두면 어떨까요?", rom: "geureom jiha juchajang maen anjjoge dumyeon eotteolkkayo?", l1: "Then how about putting them right at the back of the underground car park?"}
+          - {who: B, l2: "좋은 의견이십니다. 그 의견도 같이 투표로 정하겠습니다.", rom: "joeun uigyeonisimnida. geu uigyeondo gachi tupyoro jeonghagesseumnida.", l1: "A good suggestion. We'll put that one to the vote as well.", alt: ["좋은 의견입니다. 그 의견도 같이 투표로 정하겠습니다.", "joeun uigyeonimnida. geu uigyeondo gachi tupyoro jeonghagesseumnida.", "좋은 의견이십니다. 그 의견도 함께 투표로 정하겠습니다.", "joeun uigyeonisimnida. geu uigyeondo hamkke tupyoro jeonghagesseumnida.", "좋은 의견이십니다. 그 의견을 포함해서 세 가지 안을 투표로 정하겠습니다.", "joeun uigyeonisimnida. geu uigyeoneul pohamhaeseo se gaji aneul tupyoro jeonghagesseumnida."]}
+          - {who: A, l2: "투표는 언제 해요?", rom: "tupyoneun eonje haeyo?", l1: "When is the vote?"}
+          - {who: B, l2: "다음 주 금요일까지 관리 사무소에서 투표하시면 됩니다.", rom: "daeum ju geumyoilkkaji gwalli samusoeseo tupyohasimyeon doemnida.", l1: "You can vote at the management office until next Friday.", alt: ["다음 주 금요일까지 관리 사무소에 오셔서 투표하시면 됩니다.", "daeum ju geumyoilkkaji gwalli samusoe osyeoseo tupyohasimyeon doemnida.", "다음 주 금요일까지 관리 사무소에서 하시면 됩니다.", "daeum ju geumyoilkkaji gwalli samusoeseo hasimyeon doemnida.", "투표는 다음 주 금요일까지 관리 사무소에서 하시면 됩니다.", "tupyoneun daeum ju geumyoilkkaji gwalli samusoeseo hasimyeon doemnida."]}
+          - {who: A, l2: "알겠어요. 꼭 투표할게요.", rom: "algesseoyo. kkok tupyohalgeyo.", l1: "All right. I'll be sure to vote."}
+
+      - id: ko-talk-11-interviewer
+        type: dialogue
+        title: "On the other side of the table"
+        scene: "You now manage a team in Seoul and are interviewing a candidate for a post in it. Use the formal style."
+        you: B
+        lines:
+          - {who: B, l2: "먼저 간단하게 자기소개를 해 주시겠습니까?", rom: "meonjeo gandanhage jagisogaereul hae jusigesseumnikka?", l1: "First, could you briefly introduce yourself?", alt: ["먼저 간단히 자기소개를 해 주시겠습니까?", "meonjeo gandanhi jagisogaereul hae jusigesseumnikka?", "먼저 간단하게 자기소개를 부탁드립니다.", "meonjeo gandanhage jagisogaereul butakdeurimnida.", "간단하게 자기소개를 해 주시겠습니까?", "gandanhage jagisogaereul hae jusigesseumnikka?"]}
+          - {who: A, l2: "네, 저는 무역 회사에서 오 년 동안 해외 영업을 해 온 이민수라고 합니다.", rom: "ne, jeoneun muyeok hoesaeseo o nyeon dongan haeoe yeongeobeul hae on iminsurago hamnida.", l1: "Yes. My name is Lee Minsu, and I've worked in overseas sales at a trading company for five years."}
+          - {who: B, l2: "좋은 경험을 많이 쌓으셨네요. 그런데 왜 지금 이직을 결심하셨습니까?", rom: "joeun gyeongheomeul mani ssaeusyeonneyo. geureonde wae jigeum ijigeul gyeolsimhasyeosseumnikka?", l1: "You've built up a lot of good experience. So why have you decided to move now?", alt: ["경험을 많이 쌓으셨네요. 그런데 왜 지금 이직을 결심하셨습니까?", "gyeongheomeul mani ssaeusyeonneyo. geureonde wae jigeum ijigeul gyeolsimhasyeosseumnikka?", "좋은 경험을 많이 쌓으셨네요. 그런데 왜 지금 이직하기로 결심하셨습니까?", "joeun gyeongheomeul mani ssaeusyeonneyo. geureonde wae jigeum ijikagiro gyeolsimhasyeosseumnikka?", "좋은 경험을 많이 쌓으셨네요. 왜 지금 이직을 결심하셨습니까?", "joeun gyeongheomeul mani ssaeusyeonneyo. wae jigeum ijigeul gyeolsimhasyeosseumnikka?"]}
+          - {who: A, l2: "회사가 어려운 마당에 제 업무가 크게 줄어서 새로운 기회를 찾고 있습니다.", rom: "hoesaga eoryeoun madange je eommuga keuge jureoseo saeroun gihoereul chatgo isseumnida.", l1: "With the company in difficulties, my work has shrunk a great deal, so I'm looking for a new opportunity."}
+          - {who: B, l2: "저희 팀은 일이 많기로 유명합니다. 그 점은 괜찮으시겠습니까?", rom: "jeohui timeun iri mankiro yumyeonghamnida. geu jeomeun gwaenchaneusigesseumnikka?", l1: "Our team is known for its heavy workload. Will that be all right?", alt: ["저희 팀은 일이 많기로 유명한데 그 점은 괜찮으시겠습니까?", "jeohui timeun iri mankiro yumyeonghande geu jeomeun gwaenchaneusigesseumnikka?", "저희 팀은 일이 많기로 유명합니다. 괜찮으시겠습니까?", "jeohui timeun iri mankiro yumyeonghamnida. gwaenchaneusigesseumnikka?", "저희 팀은 업무가 많기로 유명합니다. 그 점은 괜찮으시겠습니까?", "jeohui timeun eommuga mankiro yumyeonghamnida. geu jeomeun gwaenchaneusigesseumnikka?"]}
+          - {who: A, l2: "네. 일이 많아서 힘든 건 괜찮습니다. 배울 게 없어서 힘든 게 더 문제라고 생각합니다.", rom: "ne. iri manaseo himdeun geon gwaenchansseumnida. baeul ge eopseoseo himdeun ge deo munjerago saenggakamnida.", l1: "Yes. Being busy is fine. Having nothing to learn is the bigger problem, I think."}
+          - {who: B, l2: "동료와 의견이 갈렸을 때 어떻게 해결하셨는지 예를 들어 주시겠습니까?", rom: "dongnyowa uigyeoni gallyeosseul ttae eotteoke haegyeolhasyeonneunji yereul deureo jusigesseumnikka?", l1: "Could you give me an example of how you settled a disagreement with a colleague?", alt: ["동료와 의견이 갈렸을 때 어떻게 하셨는지 예를 들어 주시겠습니까?", "dongnyowa uigyeoni gallyeosseul ttae eotteoke hasyeonneunji yereul deureo jusigesseumnikka?", "동료하고 의견이 갈렸을 때 어떻게 해결하셨는지 예를 들어 주시겠습니까?", "dongnyohago uigyeoni gallyeosseul ttae eotteoke haegyeolhasyeonneunji yereul deureo jusigesseumnikka?", "동료와 의견이 다를 때 어떻게 해결하셨는지 예를 들어 주시겠습니까?", "dongnyowa uigyeoni dareul ttae eotteoke haegyeolhasyeonneunji yereul deureo jusigesseumnikka?"]}
+          - {who: A, l2: "작년에 단가 문제로 영업팀과 생산팀이 부딪쳤을 때 제가 절충안을 냈습니다.", rom: "jangnyeone danga munjero yeongeoptimgwa saengsantimi buditchyeosseul ttae jega jeolchunganeul naesseumnida.", l1: "Last year, when sales and production clashed over unit prices, I put forward a compromise."}
+          - {who: B, l2: "어떤 절충안이었는지 좀 더 말씀해 주시겠습니까?", rom: "eotteon jeolchunganieonneunji jom deo malsseumhae jusigesseumnikka?", l1: "Could you tell me a little more about the compromise?", alt: ["어떤 절충안이었습니까?", "eotteon jeolchunganieosseumnikka?", "구체적으로 어떤 절충안이었습니까?", "guchejeogeuro eotteon jeolchunganieosseumnikka?", "어떤 절충안이었는지 조금 더 말씀해 주시겠습니까?", "eotteon jeolchunganieonneunji jogeum deo malsseumhae jusigesseumnikka?"]}
+          - {who: A, l2: "가격은 그대로 두되 납품 기간을 늘리는 안이었습니다. 양쪽 다 받아들였습니다.", rom: "gagyeogeun geudaero dudoe nappum giganeul neullineun anieosseumnida. yangjjok da badadeuryeosseumnida.", l1: "To keep the price as it was but allow longer for delivery. Both sides accepted it."}
+          - {who: B, l2: "잘 알겠습니다. 결과는 일주일 안에 연락드리겠습니다.", rom: "jal algesseumnida. gyeolgwaneun iljuil ane yeollakdeurigesseumnida.", l1: "Thank you, that's clear. We'll let you know the result within a week.", alt: ["알겠습니다. 결과는 일주일 안에 연락드리겠습니다.", "algesseumnida. gyeolgwaneun iljuil ane yeollakdeurigesseumnida.", "잘 알겠습니다. 결과는 일주일 안에 알려 드리겠습니다.", "jal algesseumnida. gyeolgwaneun iljuil ane allyeo deurigesseumnida.", "잘 알겠습니다. 일주일 안에 결과를 연락드리겠습니다.", "jal algesseumnida. iljuil ane gyeolgwareul yeollakdeurigesseumnida."]}
+          - {who: A, l2: "감사합니다. 좋은 소식 기다리겠습니다.", rom: "gamsahamnida. joeun sosik gidarigesseumnida.", l1: "Thank you. I'll look forward to hearing from you."}
+
+  # ───────────────────────────────────────────────────────────────── 12
+  - id: ko-talk-12
+    title: "Occasions and difficult conversations"
+    goal: "I can offer condolences, propose a toast, accept a prize with a few words, negotiate the return of a deposit, apologise formally to a client and raise a delicate matter with my parents."
+    after: ko5-12
+    notes: |
+      ## At a funeral
+      Korean funerals are held over three days in a funeral hall (장례식장). You bow before the portrait, then speak briefly to the chief mourner, without 안녕하세요. Say little:
+
+      - **삼가 고인의 명복을 빕니다.** (my deepest condolences)
+      - 뭐라고 위로를 드려야 할지 모르겠습니다. (I don't know what to say to comfort you)
+      - Offer practical help: 회사 일은 걱정하지 마세요.
+
+      Guests are given a meal; staying to eat is part of keeping the family company.
+
+      ## Toasts and speeches
+      At a family celebration such as a seventieth birthday (칠순), the guest asked to speak starts modestly (부족하지만 한 말씀 드리겠습니다), thanks the person honoured (a friend's father is 아버님, a friend's mother 어머님), and ends by raising a glass with **-(으)며**: 건강을 기원하며 잔을 들겠습니다. The toast itself is ○○을/를 **위하여!**, and everyone answers 위하여! For a prize, 영광스럽기 그지없습니다 and 감사할 따름입니다 are the formal register; -다기보다는 lets you play down praise.
+
+      ## The deposit
+      When you move out, the landlord may keep part of the deposit (보증금) for damage, but not for ordinary wear from living there. Agree on the fact first (photos from the day you moved in help), accept what is yours, and set terms with **-되**: 고치는 비용만 빼시되 영수증을 보여 주셨으면 합니다. 도배 = new wallpaper, 바닥 = the floor, 못 자국 = nail holes.
+
+      ## Apologising to a client
+      Name the fault as yours (저희 쪽 실수였습니다: the mistake was on our side), apologise formally with **송구하다**, give a time for the fix and a promise about the future. The client's 이번에는 넘어가겠습니다 means "we'll let it go this time".
+
+      ## With your parents
+      Many adults speak 해요체 with -시- to their parents, and their parents answer in 반말. Begin with your worry, not your plan (넘어지신 후로 계속 걱정이 돼서요), turn down a misreading with **-(이)라니요** (짐이라니요), and leave the decision with them: 어떤 결정을 하시든 엄마 뜻을 따를게요. A memorial rite (제사) for an ancestor is a long day of cooking for whoever hosts it; many families now hold a simpler one (간소화하다). 대충 = carelessly, by halves.
+    items:
+      - id: ko-talk-12-condolence
+        type: dialogue
+        title: "At the funeral hall"
+        scene: "The father of your colleague Minho has died. You go to the funeral hall in the evening. After bowing before the portrait, you speak to Minho, who is in mourning clothes."
+        you: B
+        lines:
+          - {who: B, l2: "삼가 고인의 명복을 빕니다.", rom: "samga goinui myeongbogeul bimnida.", l1: "My deepest condolences.", alt: ["삼가 명복을 빕니다.", "samga myeongbogeul bimnida.", "고인의 명복을 빕니다.", "goinui myeongbogeul bimnida."]}
+          - {who: A, l2: "바쁘신데 이렇게 와 주셔서 감사합니다.", rom: "bappeusinde ireoke wa jusyeoseo gamsahamnida.", l1: "Thank you for coming when you're so busy."}
+          - {who: B, l2: "갑자기 이런 일이 생겨서 뭐라고 위로를 드려야 할지 모르겠습니다.", rom: "gapjagi ireon iri saenggyeoseo mworago wiroreul deuryeoya halji moreugesseumnida.", l1: "This is so sudden, I don't know what to say to comfort you.", alt: ["갑자기 이런 일이 생겨서 뭐라고 위로해 드려야 할지 모르겠습니다.", "gapjagi ireon iri saenggyeoseo mworago wirohae deuryeoya halji moreugesseumnida.", "뭐라고 위로를 드려야 할지 모르겠습니다.", "mworago wiroreul deuryeoya halji moreugesseumnida.", "갑자기 이런 일이 생겨서 무슨 말씀을 드려야 할지 모르겠습니다.", "gapjagi ireon iri saenggyeoseo museun malsseumeul deuryeoya halji moreugesseumnida."]}
+          - {who: A, l2: "오랫동안 편찮으셨어요. 마지막에는 편안하게 가셨어요.", rom: "oraetdongan pyeonchaneusyeosseoyo. majimageneun pyeonanhage gasyeosseoyo.", l1: "He'd been ill for a long time. At the end he went peacefully."}
+          - {who: B, l2: "편하게 가셨다니 그래도 다행입니다.", rom: "pyeonhage gasyeotdani geuraedo dahaengimnida.", l1: "It's some comfort, at least, that he went peacefully.", alt: ["편안하게 가셨다니 그래도 다행입니다.", "pyeonanhage gasyeotdani geuraedo dahaengimnida.", "편하게 가셨다니 다행입니다.", "pyeonhage gasyeotdani dahaengimnida.", "그래도 편하게 가셨다니 다행입니다.", "geuraedo pyeonhage gasyeotdani dahaengimnida."]}
+          - {who: A, l2: "아직 실감이 잘 안 나요.", rom: "ajik silgami jal an nayo.", l1: "It still hasn't really sunk in."}
+          - {who: B, l2: "회사 일은 걱정하지 마시고 가족들하고 같이 계세요.", rom: "hoesa ireun geokjeonghaji masigo gajokdeulhago gachi gyeseyo.", l1: "Don't worry about work. Stay with your family.", alt: ["회사 일은 걱정하지 마시고 가족분들하고 같이 계세요.", "hoesa ireun geokjeonghaji masigo gajokbundeulhago gachi gyeseyo.", "회사 일은 걱정하지 마시고 가족들과 함께 계세요.", "hoesa ireun geokjeonghaji masigo gajokdeulgwa hamkke gyeseyo.", "회사 일은 걱정 마시고 가족들하고 같이 계세요.", "hoesa ireun geokjeong masigo gajokdeulhago gachi gyeseyo."]}
+          - {who: A, l2: "정말 고맙습니다. 식사라도 하고 가세요.", rom: "jeongmal gomapseumnida. siksarado hago gaseyo.", l1: "Thank you so much. Do have something to eat before you go."}
+          - {who: B, l2: "네, 감사합니다. 힘드신 일 있으면 언제든지 연락 주세요.", rom: "ne, gamsahamnida. himdeusin il isseumyeon eonjedeunji yeollak juseyo.", l1: "Yes, thank you. If there's anything difficult, call me any time.", alt: ["감사합니다. 힘드신 일 있으면 언제든지 연락 주세요.", "gamsahamnida. himdeusin il isseumyeon eonjedeunji yeollak juseyo.", "네, 감사합니다. 필요하신 일 있으면 언제든지 연락 주세요.", "ne, gamsahamnida. piryohasin il isseumyeon eonjedeunji yeollak juseyo.", "네, 감사합니다. 힘든 일 있으시면 언제든지 연락 주세요.", "ne, gamsahamnida. himdeun il isseusimyeon eonjedeunji yeollak juseyo."]}
+          - {who: A, l2: "네, 조심히 들어가세요.", rom: "ne, josimhi deureogaseyo.", l1: "I will. Get home safely."}
+
+      - id: ko-talk-12-toast
+        type: dialogue
+        title: "A toast for a seventieth birthday"
+        scene: "Your close friend Minho's father is celebrating his seventieth birthday with a family dinner, and you are one of the guests. Minho's mother asks you to propose the toast."
+        you: B
+        lines:
+          - {who: A, l2: "오늘 멀리서 와 준 손님이 건배사를 해 주면 좋겠네요.", rom: "oneul meolliseo wa jun sonnimi geonbaesareul hae jumyeon jokenneyo.", l1: "It would be lovely if our guest who's come so far would propose the toast."}
+          - {who: B, l2: "부족하지만 한 말씀 드리겠습니다.", rom: "bujokajiman han malsseum deurigesseumnida.", l1: "I'm not much of a speaker, but I'll say a few words.", alt: ["부족하지만 제가 한 말씀 드리겠습니다.", "bujokajiman jega han malsseum deurigesseumnida.", "그럼 부족하지만 한 말씀 드리겠습니다.", "geureom bujokajiman han malsseum deurigesseumnida.", "네, 부족하지만 한 말씀 드리겠습니다.", "ne, bujokajiman han malsseum deurigesseumnida."]}
+          - {who: A, l2: "다들 잔을 채워 주세요.", rom: "dadeul janeul chaewo juseyo.", l1: "Everyone, please fill your glasses."}
+          - {who: B, l2: "먼저 아버님의 칠순을 진심으로 축하드립니다.", rom: "meonjeo abeonimui chilsuneul jinsimeuro chukadeurimnida.", l1: "First of all, my heartfelt congratulations to Minho's father on his seventieth birthday.", alt: ["먼저 아버님의 생신을 진심으로 축하드립니다.", "meonjeo abeonimui saengsineul jinsimeuro chukadeurimnida.", "아버님의 칠순을 진심으로 축하드립니다.", "abeonimui chilsuneul jinsimeuro chukadeurimnida.", "먼저 아버님 칠순을 진심으로 축하드립니다.", "meonjeo abeonim chilsuneul jinsimeuro chukadeurimnida."]}
+          - {who: A, l2: "어머, 고마워요.", rom: "eomeo, gomawoyo.", l1: "Oh, thank you."}
+          - {who: B, l2: "처음 한국에 왔을 때 아버님께서 저를 가족처럼 챙겨 주셨습니다.", rom: "cheoeum hanguge wasseul ttae abeonimkkeseo jeoreul gajokcheoreom chaenggyeo jusyeosseumnida.", l1: "When I first came to Korea, he looked after me like one of the family.", alt: ["한국에 처음 왔을 때 아버님께서 저를 가족처럼 챙겨 주셨습니다.", "hanguge cheoeum wasseul ttae abeonimkkeseo jeoreul gajokcheoreom chaenggyeo jusyeosseumnida.", "처음 한국에 왔을 때 아버님이 저를 가족처럼 챙겨 주셨습니다.", "cheoeum hanguge wasseul ttae abeonimi jeoreul gajokcheoreom chaenggyeo jusyeosseumnida.", "처음 한국에 왔을 때 아버님께서 저를 가족처럼 챙겨 주셨어요.", "cheoeum hanguge wasseul ttae abeonimkkeseo jeoreul gajokcheoreom chaenggyeo jusyeosseoyo."]}
+          - {who: A, l2: "우리가 더 고맙지요.", rom: "uriga deo gomapjiyo.", l1: "We're the ones who should be grateful."}
+          - {who: B, l2: "이렇게 뜻깊은 자리에 함께하게 되어 영광스럽기 그지없습니다.", rom: "ireoke tteutgipeun jarie hamkkehage doeeo yeonggwangseureopgi geujieopseumnida.", l1: "It is an honour beyond words to share such a meaningful occasion.", alt: ["이렇게 뜻깊은 자리에 함께하게 되어 정말 영광입니다.", "ireoke tteutgipeun jarie hamkkehage doeeo jeongmal yeonggwangimnida.", "뜻깊은 자리에 함께하게 되어 영광스럽기 그지없습니다.", "tteutgipeun jarie hamkkehage doeeo yeonggwangseureopgi geujieopseumnida.", "이렇게 뜻깊은 자리에 함께해서 영광스럽기 그지없습니다.", "ireoke tteutgipeun jarie hamkkehaeseo yeonggwangseureopgi geujieopseumnida."]}
+          - {who: A, l2: "말도 참 잘하네요.", rom: "maldo cham jalhaneyo.", l1: "What a lovely speaker you are."}
+          - {who: B, l2: "아버님의 건강과 가족 여러분의 행복을 기원하며 잔을 들겠습니다.", rom: "abeonimui geonganggwa gajok yeoreobunui haengbogeul giwonhamyeo janeul deulgesseumnida.", l1: "Wishing him good health and all the family happiness, let us raise our glasses.", alt: ["아버님의 건강과 가족 여러분의 행복을 기원하면서 잔을 들겠습니다.", "abeonimui geonganggwa gajok yeoreobunui haengbogeul giwonhamyeonseo janeul deulgesseumnida.", "아버님의 건강과 가족분들의 행복을 기원하며 잔을 들겠습니다.", "abeonimui geonganggwa gajokbundeurui haengbogeul giwonhamyeo janeul deulgesseumnida.", "아버님의 건강과 가족 여러분의 행복을 기원하며 건배하겠습니다.", "abeonimui geonganggwa gajok yeoreobunui haengbogeul giwonhamyeo geonbaehagesseumnida."]}
+          - {who: A, l2: "좋습니다!", rom: "josseumnida!", l1: "Hear, hear!"}
+          - {who: B, l2: "아버님의 건강을 위하여!", rom: "abeonimui geongangeul wihayeo!", l1: "To his health!", alt: ["아버님 건강을 위하여!", "abeonim geongangeul wihayeo!", "건강을 위하여!", "geongangeul wihayeo!", "아버님의 건강을 위하여", "abeonimui geongangeul wihayeo"]}
+
+      - id: ko-talk-12-prize
+        type: dialogue
+        title: "Thanks for the prize"
+        scene: "You have won first prize in a Korean speech contest for foreign residents. On the stage, the host asks you a few questions."
+        you: B
+        lines:
+          - {who: A, l2: "대상 수상을 축하드립니다. 수상 소감 한 말씀 부탁드립니다.", rom: "daesang susangeul chukadeurimnida. susang sogam han malsseum butakdeurimnida.", l1: "Congratulations on winning first prize. Could you tell us how you feel?"}
+          - {who: B, l2: "이렇게 큰 상을 받게 되어 영광스럽기 그지없습니다.", rom: "ireoke keun sangeul batge doeeo yeonggwangseureopgi geujieopseumnida.", l1: "It is an honour beyond words to receive such a great prize.", alt: ["이렇게 큰 상을 받게 되어 정말 영광입니다.", "ireoke keun sangeul batge doeeo jeongmal yeonggwangimnida.", "큰 상을 받게 되어 영광스럽기 그지없습니다.", "keun sangeul batge doeeo yeonggwangseureopgi geujieopseumnida.", "이렇게 큰 상을 받아서 영광스럽기 그지없습니다.", "ireoke keun sangeul badaseo yeonggwangseureopgi geujieopseumnida."]}
+          - {who: A, l2: "한국어를 배우면서 가장 힘들었던 점은 무엇이었나요?", rom: "hangugeoreul baeumyeonseo gajang himdeureotdeon jeomeun mueosieonnayo?", l1: "What was the hardest thing about learning Korean?"}
+          - {who: B, l2: "존댓말이었습니다. 지금도 누구에게 어떻게 말해야 할지 고민할 때가 많습니다.", rom: "jondaenmarieosseumnida. jigeumdo nuguege eotteoke malhaeya halji gominhal ttaega mansseumnida.", l1: "Honorifics. Even now I often struggle over how to speak to whom.", alt: ["존댓말이었습니다. 지금도 누구한테 어떻게 말해야 할지 고민할 때가 많습니다.", "jondaenmarieosseumnida. jigeumdo nuguhante eotteoke malhaeya halji gominhal ttaega mansseumnida.", "존댓말입니다. 지금도 누구에게 어떻게 말해야 할지 고민할 때가 많습니다.", "jondaenmarimnida. jigeumdo nuguege eotteoke malhaeya halji gominhal ttaega mansseumnida.", "존댓말이었습니다. 지금도 어떻게 말해야 할지 고민할 때가 많습니다.", "jondaenmarieosseumnida. jigeumdo eotteoke malhaeya halji gominhal ttaega mansseumnida."]}
+          - {who: A, l2: "그런데도 이렇게 잘하시는 비결이 있나요?", rom: "geureondedo ireoke jalhasineun bigyeori innayo?", l1: "And yet you speak so well. What's your secret?"}
+          - {who: B, l2: "비결이라기보다는 틀려도 계속 말해 보려고 했을 뿐입니다.", rom: "bigyeoriragibodaneun teullyeodo gyesok malhae boryeogo haesseul ppunimnida.", l1: "It isn't really a secret. I just kept trying to speak, even when I got things wrong.", alt: ["비결이라기보다는 틀려도 계속 말하려고 했을 뿐입니다.", "bigyeoriragibodaneun teullyeodo gyesok malharyeogo haesseul ppunimnida.", "비결이라기보다는 틀려도 계속 말해 본 것뿐입니다.", "bigyeoriragibodaneun teullyeodo gyesok malhae bon geotppunimnida.", "비결이라기보다 틀려도 계속 말해 보려고 했을 뿐입니다.", "bigyeoriragiboda teullyeodo gyesok malhae boryeogo haesseul ppunimnida."]}
+          - {who: A, l2: "앞으로의 계획도 궁금합니다.", rom: "apeuroui gyehoekdo gunggeumhamnida.", l1: "We'd love to hear about your plans, too."}
+          - {who: B, l2: "한국 문학을 제 나라 말로 번역하는 번역가가 되고 싶습니다.", rom: "hanguk munhageul je nara mallo beonyeokaneun beonyeokgaga doego sipseumnida.", l1: "I'd like to become a translator, putting Korean literature into my own language.", alt: ["한국 문학을 제 나라 말로 옮기는 번역가가 되고 싶습니다.", "hanguk munhageul je nara mallo omgineun beonyeokgaga doego sipseumnida.", "한국 문학을 번역하는 번역가가 되고 싶습니다.", "hanguk munhageul beonyeokaneun beonyeokgaga doego sipseumnida.", "한국 문학을 우리나라 말로 번역하는 번역가가 되고 싶습니다.", "hanguk munhageul urinara mallo beonyeokaneun beonyeokgaga doego sipseumnida."]}
+          - {who: A, l2: "멋진 꿈이네요. 마지막으로 하고 싶은 말씀이 있으면 해 주세요.", rom: "meotjin kkumineyo. majimageuro hago sipeun malsseumi isseumyeon hae juseyo.", l1: "A wonderful dream. Lastly, is there anything else you'd like to say?"}
+          - {who: B, l2: "부족한 저를 끝까지 가르쳐 주신 선생님들께 진심으로 감사드립니다.", rom: "bujokan jeoreul kkeutkkaji gareuchyeo jusin seonsaengnimdeulkke jinsimeuro gamsadeurimnida.", l1: "My heartfelt thanks to my teachers, who never gave up on me.", alt: ["부족한 저를 끝까지 가르쳐 주신 선생님들께 감사드립니다.", "bujokan jeoreul kkeutkkaji gareuchyeo jusin seonsaengnimdeulkke gamsadeurimnida.", "저를 끝까지 가르쳐 주신 선생님들께 진심으로 감사드립니다.", "jeoreul kkeutkkaji gareuchyeo jusin seonsaengnimdeulkke jinsimeuro gamsadeurimnida.", "부족한 저를 끝까지 가르쳐 주신 선생님들께 진심으로 감사합니다.", "bujokan jeoreul kkeutkkaji gareuchyeo jusin seonsaengnimdeulkke jinsimeuro gamsahamnida."]}
+
+      - id: ko-talk-12-deposit
+        type: dialogue
+        title: "Before you hand back the keys"
+        scene: "You are moving out of a flat you have rented for two years. The landlord, a man in his sixties, has looked round it and wants to keep part of your deposit."
+        you: B
+        lines:
+          - {who: A, l2: "도배를 새로 해야 해서 보증금에서 오십만 원을 빼고 돌려줄게요.", rom: "dobaereul saero haeya haeseo bojeunggeumeseo osimman woneul ppaego dollyeojulgeyo.", l1: "The wallpaper needs redoing, so I'll give you back the deposit less 500,000 won."}
+          - {who: B, l2: "오십만 원이요? 이 년 동안 살면서 생긴 건 자연스러운 거 아닌가요?", rom: "osimman woniyo? i nyeon dongan salmyeonseo saenggin geon jayeonseureoun geo aningayo?", l1: "500,000 won? Isn't that just the wear from two years' living?", alt: ["오십만 원이요? 이 년 동안 살면서 생긴 건 자연스러운 것 아닌가요?", "osimman woniyo? i nyeon dongan salmyeonseo saenggin geon jayeonseureoun geot aningayo?", "오십만 원이나요? 이 년 동안 살면서 생긴 건 자연스러운 거 아닌가요?", "osimman woninayo? i nyeon dongan salmyeonseo saenggin geon jayeonseureoun geo aningayo?", "오십만 원이요? 이 년 살면서 생긴 건 자연스러운 거 아닌가요?", "osimman woniyo? i nyeon salmyeonseo saenggin geon jayeonseureoun geo aningayo?"]}
+          - {who: A, l2: "벽에 못 자국도 있고 바닥도 긁혀 있던데요.", rom: "byeoge mot jagukdo itgo badakdo geulkyeo itdeondeyo.", l1: "There are nail holes in the walls, and the floor is scratched."}
+          - {who: B, l2: "그건 처음 들어올 때부터 있었습니다. 그때 찍은 사진도 있습니다.", rom: "geugeon cheoeum deureool ttaebuteo isseosseumnida. geuttae jjigeun sajindo isseumnida.", l1: "Those were there when I moved in. I have photos I took at the time.", alt: ["그건 처음 들어올 때부터 있었습니다. 그때 찍은 사진이 있습니다.", "geugeon cheoeum deureool ttaebuteo isseosseumnida. geuttae jjigeun sajini isseumnida.", "못 자국은 처음 들어올 때부터 있었습니다. 그때 찍은 사진도 있습니다.", "mot jagugeun cheoeum deureool ttaebuteo isseosseumnida. geuttae jjigeun sajindo isseumnida.", "그건 이사 올 때부터 있었습니다. 그때 찍은 사진도 있습니다.", "geugeon isa ol ttaebuteo isseosseumnida. geuttae jjigeun sajindo isseumnida."]}
+          - {who: A, l2: "그래요? 그래도 바닥은 살면서 그렇게 된 거잖아요.", rom: "geuraeyo? geuraedo badageun salmyeonseo geureoke doen geojanayo.", l1: "Really? Still, the floor got like that while you were living here."}
+          - {who: B, l2: "바닥은 제 잘못이 맞으니까 그 부분은 제가 부담하겠습니다.", rom: "badageun je jalmosi majeunikka geu bubuneun jega budamhagesseumnida.", l1: "The floor is my fault, so I'll pay for that part.", alt: ["바닥은 제 잘못이 맞으니 그 부분은 제가 부담하겠습니다.", "badageun je jalmosi majeuni geu bubuneun jega budamhagesseumnida.", "바닥은 제 잘못이 맞으니까 그건 제가 부담하겠습니다.", "badageun je jalmosi majeunikka geugeon jega budamhagesseumnida.", "바닥은 제 잘못이니까 그 부분은 제가 부담하겠습니다.", "badageun je jalmosinikka geu bubuneun jega budamhagesseumnida."]}
+          - {who: A, l2: "그럼 얼마를 생각하는데요?", rom: "geureom eolmareul saenggakaneundeyo?", l1: "Then what figure did you have in mind?"}
+          - {who: B, l2: "바닥 고치는 비용만 빼시되 영수증을 보여 주셨으면 합니다.", rom: "badak gochineun biyongman ppaesidoe yeongsujeungeul boyeo jusyeosseumyeon hamnida.", l1: "Take off only the cost of repairing the floor, but I'd like to see the receipt.", alt: ["바닥 고치는 비용만 빼시되 영수증은 보여 주셨으면 합니다.", "badak gochineun biyongman ppaesidoe yeongsujeungeun boyeo jusyeosseumyeon hamnida.", "바닥을 고치는 비용만 빼시되 영수증을 보여 주셨으면 합니다.", "badageul gochineun biyongman ppaesidoe yeongsujeungeul boyeo jusyeosseumyeon hamnida.", "바닥 고치는 비용만 빼시되 영수증을 보여 주세요.", "badak gochineun biyongman ppaesidoe yeongsujeungeul boyeo juseyo."]}
+          - {who: A, l2: "이십만 원쯤 나올 거예요. 영수증은 나중에 보내 줄게요.", rom: "isimman wonjjeum naol geoyeyo. yeongsujeungeun najunge bonae julgeyo.", l1: "It'll come to about 200,000 won. I'll send you the receipt later."}
+          - {who: B, l2: "그럼 이십만 원만 빼고 나머지는 오늘 안에 보내 주시겠어요?", rom: "geureom isimman wonman ppaego nameojineun oneul ane bonae jusigesseoyo?", l1: "Then could you take off just the 200,000 and send the rest today?", alt: ["그럼 이십만 원만 빼고 나머지는 오늘 보내 주시겠어요?", "geureom isimman wonman ppaego nameojineun oneul bonae jusigesseoyo?", "이십만 원만 빼고 나머지는 오늘 안에 보내 주시겠어요?", "isimman wonman ppaego nameojineun oneul ane bonae jusigesseoyo?", "그럼 이십만 원만 빼고 나머지는 오늘 안에 보내 주세요.", "geureom isimman wonman ppaego nameojineun oneul ane bonae juseyo."]}
+          - {who: A, l2: "알겠어요. 그렇게 합시다.", rom: "algesseoyo. geureoke hapsida.", l1: "All right. Let's do that."}
+          - {who: B, l2: "감사합니다. 이렇게 합의가 돼서 다행입니다.", rom: "gamsahamnida. ireoke habuiga dwaeseo dahaengimnida.", l1: "Thank you. I'm glad we've come to an agreement.", alt: ["감사합니다. 합의가 돼서 다행입니다.", "gamsahamnida. habuiga dwaeseo dahaengimnida.", "감사합니다. 이렇게 합의가 되어서 다행입니다.", "gamsahamnida. ireoke habuiga doeeoseo dahaengimnida.", "감사합니다. 이렇게 합의해서 다행입니다.", "gamsahamnida. ireoke habuihaeseo dahaengimnida."]}
+
+      - id: ko-talk-12-apology
+        type: dialogue
+        title: "Apologising to a client"
+        scene: "A report your team sent to an important client contained wrong figures. The client's department head phones you."
+        you: B
+        lines:
+          - {who: A, l2: "보내 주신 보고서의 숫자가 저희 자료와 다르던데요.", rom: "bonae jusin bogoseoui sutjaga jeohui jaryowa dareudeondeyo.", l1: "The figures in the report you sent don't match our data."}
+          - {who: B, l2: "확인해 보니 저희 쪽 실수였습니다. 정말 송구합니다.", rom: "hwaginhae boni jeohui jjok silsuyeosseumnida. jeongmal songguhamnida.", l1: "We've checked, and the mistake was ours. I'm terribly sorry.", alt: ["확인해 보니 저희 실수였습니다. 정말 송구합니다.", "hwaginhae boni jeohui silsuyeosseumnida. jeongmal songguhamnida.", "확인해 보니 저희 쪽 실수였습니다. 정말 죄송합니다.", "hwaginhae boni jeohui jjok silsuyeosseumnida. jeongmal joesonghamnida.", "확인해 보니 저희 쪽 실수였습니다. 송구하기 그지없습니다.", "hwaginhae boni jeohui jjok silsuyeosseumnida. songguhagi geujieopseumnida."]}
+          - {who: A, l2: "그 보고서로 내일 임원 회의에서 발표할 예정이었어요.", rom: "geu bogoseoro naeil imwon hoeuieseo balpyohal yejeongieosseoyo.", l1: "I was going to present that report at tomorrow's executive meeting."}
+          - {who: B, l2: "오늘 저녁까지 수정해서 다시 보내 드리겠습니다.", rom: "oneul jeonyeokkkaji sujeonghaeseo dasi bonae deurigesseumnida.", l1: "We'll correct it and send it again by this evening.", alt: ["오늘 저녁까지 고쳐서 다시 보내 드리겠습니다.", "oneul jeonyeokkkaji gochyeoseo dasi bonae deurigesseumnida.", "오늘 저녁까지 수정해서 보내 드리겠습니다.", "oneul jeonyeokkkaji sujeonghaeseo bonae deurigesseumnida.", "오늘 저녁까지 수정한 보고서를 다시 보내 드리겠습니다.", "oneul jeonyeokkkaji sujeonghan bogoseoreul dasi bonae deurigesseumnida."]}
+          - {who: A, l2: "원인은 뭐였습니까?", rom: "wonineun mwoyeosseumnikka?", l1: "What was the cause?"}
+          - {who: B, l2: "자료를 옮기다가 오류가 생겼는데 저희가 다시 확인하지 않았습니다.", rom: "jaryoreul omgidaga oryuga saenggyeonneunde jeohuiga dasi hwaginhaji anasseumnida.", l1: "An error crept in while the data was being copied across, and we didn't check it again.", alt: ["자료를 옮기다가 오류가 생겼는데 다시 확인하지 않았습니다.", "jaryoreul omgidaga oryuga saenggyeonneunde dasi hwaginhaji anasseumnida.", "자료를 옮기는 중에 오류가 생겼는데 저희가 다시 확인하지 않았습니다.", "jaryoreul omgineun junge oryuga saenggyeonneunde jeohuiga dasi hwaginhaji anasseumnida.", "자료를 옮기다가 오류가 생겼는데 저희가 다시 확인을 안 했습니다.", "jaryoreul omgidaga oryuga saenggyeonneunde jeohuiga dasi hwagineul an haesseumnida."]}
+          - {who: A, l2: "이런 일이 다시 생기면 곤란합니다.", rom: "ireon iri dasi saenggimyeon gollanhamnida.", l1: "It would be a problem if this happened again."}
+          - {who: B, l2: "앞으로는 두 사람이 두 번씩 확인하도록 하겠습니다.", rom: "apeuroneun du sarami du beonssik hwaginhadorok hagesseumnida.", l1: "From now on we'll have two people check everything twice.", alt: ["앞으로는 두 사람이 두 번씩 확인하게 하겠습니다.", "apeuroneun du sarami du beonssik hwaginhage hagesseumnida.", "앞으로는 꼭 두 사람이 두 번씩 확인하도록 하겠습니다.", "apeuroneun kkok du sarami du beonssik hwaginhadorok hagesseumnida.", "앞으로는 두 명이 두 번씩 확인하도록 하겠습니다.", "apeuroneun du myeongi du beonssik hwaginhadorok hagesseumnida."]}
+          - {who: A, l2: "알겠습니다. 이번에는 넘어가겠습니다.", rom: "algesseumnida. ibeoneneun neomeogagesseumnida.", l1: "Very well. We'll let it go this time."}
+          - {who: B, l2: "이해해 주셔서 그저 감사할 따름입니다.", rom: "ihaehae jusyeoseo geujeo gamsahal ttareumimnida.", l1: "I can only thank you for being so understanding.", alt: ["이해해 주셔서 감사할 따름입니다.", "ihaehae jusyeoseo gamsahal ttareumimnida.", "이해해 주셔서 그저 감사드릴 따름입니다.", "ihaehae jusyeoseo geujeo gamsadeuril ttareumimnida.", "이해해 주셔서 정말 감사합니다.", "ihaehae jusyeoseo jeongmal gamsahamnida."]}
+
+      - id: ko-talk-12-mother
+        type: dialogue
+        title: "Talking to Mum"
+        scene: "Your mother, a widow in her seventies, had a fall at home last month. Over dinner you bring up the idea of her coming to live with your family. She speaks to you in 반말; you speak politely to her."
+        you: B
+        lines:
+          - {who: A, l2: "왜 갑자기 같이 밥 먹자고 했어? 무슨 일 있니?", rom: "wae gapjagi gachi bap meokjago haesseo? museun il inni?", l1: "Why did you suddenly want to have dinner together? Is something up?"}
+          - {who: B, l2: "엄마, 지난달에 넘어지신 후로 계속 걱정이 돼서요.", rom: "eomma, jinandare neomeojisin huro gyesok geokjeongi dwaeseoyo.", l1: "Mum, I haven't stopped worrying since you fell last month.", alt: ["엄마, 지난달에 넘어지신 후로 계속 걱정돼서요.", "eomma, jinandare neomeojisin huro gyesok geokjeongdwaeseoyo.", "엄마, 지난번에 넘어지신 후로 계속 걱정이 돼서요.", "eomma, jinanbeone neomeojisin huro gyesok geokjeongi dwaeseoyo.", "지난달에 넘어지신 후로 계속 걱정이 돼서요.", "jinandare neomeojisin huro gyesok geokjeongi dwaeseoyo."]}
+          - {who: A, l2: "별일 아니었어. 이제 다 나았어.", rom: "byeoril anieosseo. ije da naasseo.", l1: "It was nothing. I'm all better now."}
+          - {who: B, l2: "그래도 혼자 계시다가 또 그런 일이 생길까 봐 걱정돼요.", rom: "geuraedo honja gyesidaga tto geureon iri saenggilkka bwa geokjeongdwaeyo.", l1: "Still, I'm afraid it'll happen again while you're on your own.", alt: ["그래도 혼자 계시다가 또 그런 일이 생길까 봐 걱정이에요.", "geuraedo honja gyesidaga tto geureon iri saenggilkka bwa geokjeongieyo.", "혼자 계시다가 또 그런 일이 생길까 봐 걱정돼요.", "honja gyesidaga tto geureon iri saenggilkka bwa geokjeongdwaeyo.", "그래도 혼자 계시다가 또 그런 일이 생길까 봐 걱정이 돼요.", "geuraedo honja gyesidaga tto geureon iri saenggilkka bwa geokjeongi dwaeyo."]}
+          - {who: A, l2: "그래서 나를 요양원에 보내겠다는 거야?", rom: "geuraeseo nareul yoyangwone bonaegetdaneun geoya?", l1: "So you want to send me to a care home, is that it?"}
+          - {who: B, l2: "그런 뜻이 아니에요. 저희 집에 와서 같이 사시면 어떨까 해서요.", rom: "geureon tteusi anieyo. jeohui jibe waseo gachi sasimyeon eotteolkka haeseoyo.", l1: "That's not what I mean. I was wondering whether you'd come and live with us.", alt: ["그런 뜻이 아니에요. 저희 집에 오셔서 같이 사시면 어떨까 해서요.", "geureon tteusi anieyo. jeohui jibe osyeoseo gachi sasimyeon eotteolkka haeseoyo.", "그런 게 아니에요. 저희 집에 와서 같이 사시면 어떨까 해서요.", "geureon ge anieyo. jeohui jibe waseo gachi sasimyeon eotteolkka haeseoyo.", "그런 뜻이 아니에요. 저희 집에서 같이 사시면 어떨까 해서요.", "geureon tteusi anieyo. jeohui jibeseo gachi sasimyeon eotteolkka haeseoyo."]}
+          - {who: A, l2: "너희도 바쁜데 내가 짐이 되면 어떡해.", rom: "neohuido bappeunde naega jimi doemyeon eotteokae.", l1: "You're busy enough already. What if I became a burden?"}
+          - {who: B, l2: "짐이라니요. 엄마가 계시면 아이들도 좋아할 거예요.", rom: "jimiraniyo. eommaga gyesimyeon aideuldo joahal geoyeyo.", l1: "A burden? Never. The children would love having you there.", alt: ["짐이라니요. 엄마가 계시면 애들도 좋아할 거예요.", "jimiraniyo. eommaga gyesimyeon aedeuldo joahal geoyeyo.", "짐이라니요. 엄마가 오시면 아이들도 좋아할 거예요.", "jimiraniyo. eommaga osimyeon aideuldo joahal geoyeyo.", "짐이라니요. 엄마가 계시면 아이들이 좋아할 거예요.", "jimiraniyo. eommaga gyesimyeon aideuri joahal geoyeyo."]}
+          - {who: A, l2: "그래도 이 집을 떠나기는 싫어. 아빠랑 평생 산 집이잖아.", rom: "geuraedo i jibeul tteonagineun sireo. apparang pyeongsaeng san jibijana.", l1: "Even so, I don't want to leave this house. It's where I lived all my life with your dad."}
+          - {who: B, l2: "그 마음 알아요. 지금 바로 결정하실 필요는 없으니까 천천히 생각해 보세요.", rom: "geu maeum arayo. jigeum baro gyeoljeonghasil piryoneun eopseunikka cheoncheonhi saenggakae boseyo.", l1: "I understand. You don't have to decide right now, so take your time.", alt: ["그 마음 알아요. 지금 결정하실 필요는 없으니까 천천히 생각해 보세요.", "geu maeum arayo. jigeum gyeoljeonghasil piryoneun eopseunikka cheoncheonhi saenggakae boseyo.", "알아요. 지금 바로 결정하실 필요는 없으니까 천천히 생각해 보세요.", "arayo. jigeum baro gyeoljeonghasil piryoneun eopseunikka cheoncheonhi saenggakae boseyo.", "그 마음 알아요. 당장 결정하실 필요는 없으니까 천천히 생각해 보세요.", "geu maeum arayo. dangjang gyeoljeonghasil piryoneun eopseunikka cheoncheonhi saenggakae boseyo."]}
+          - {who: A, l2: "알았어. 생각해 볼게.", rom: "arasseo. saenggakae bolge.", l1: "All right. I'll think about it."}
+          - {who: B, l2: "어떤 결정을 하시든 저희는 엄마 뜻을 따를게요.", rom: "eotteon gyeoljeongeul hasideun jeohuineun eomma tteuseul ttareulgeyo.", l1: "Whatever you decide, we'll go along with what you want.", alt: ["어떤 결정을 하시든지 저희는 엄마 뜻을 따를게요.", "eotteon gyeoljeongeul hasideunji jeohuineun eomma tteuseul ttareulgeyo.", "어떻게 결정하시든 저희는 엄마 뜻을 따를게요.", "eotteoke gyeoljeonghasideun jeohuineun eomma tteuseul ttareulgeyo.", "어떤 결정을 하시든 엄마 뜻을 따를게요.", "eotteon gyeoljeongeul hasideun eomma tteuseul ttareulgeyo."]}
+
+      - id: ko-talk-12-rite
+        type: dialogue
+        title: "The memorial rite"
+        scene: "Every year your family holds a memorial rite (제사) for your grandfather, and your mother spends days cooking for it. Over dinner you suggest to your father that it could be simpler. He speaks to you in 반말; you speak politely to him."
+        you: B
+        lines:
+          - {who: B, l2: "아버지, 올해 할아버지 제사는 좀 간소화하면 어떨까요?", rom: "abeoji, olhae harabeoji jesaneun jom gansohwahamyeon eotteolkkayo?", l1: "Dad, how about making Grandad's memorial rite a bit simpler this year?", alt: ["아버지, 올해 할아버지 제사는 간소화하면 어떨까요?", "abeoji, olhae harabeoji jesaneun gansohwahamyeon eotteolkkayo?", "아버지, 올해는 할아버지 제사를 좀 간소화하면 어떨까요?", "abeoji, olhaeneun harabeoji jesareul jom gansohwahamyeon eotteolkkayo?", "아버지, 올해 할아버지 제사는 좀 간소하게 하면 어떨까요?", "abeoji, olhae harabeoji jesaneun jom gansohage hamyeon eotteolkkayo?"]}
+          - {who: A, l2: "간소화? 제사를 어떻게 대충 지내.", rom: "gansohwa? jesareul eotteoke daechung jinae.", l1: "Simpler? You can't do a rite by halves."}
+          - {who: B, l2: "대충 하자는 게 아니라 음식을 좀 줄이자는 거예요.", rom: "daechung hajaneun ge anira eumsigeul jom jurijaneun geoyeyo.", l1: "I'm not saying do it by halves. I mean cut down on the food.", alt: ["대충 하자는 게 아니라 음식을 조금 줄이자는 거예요.", "daechung hajaneun ge anira eumsigeul jogeum jurijaneun geoyeyo.", "대충 하자는 것이 아니라 음식을 좀 줄이자는 거예요.", "daechung hajaneun geosi anira eumsigeul jom jurijaneun geoyeyo.", "대충 하자는 게 아니고 음식을 좀 줄이자는 거예요.", "daechung hajaneun ge anigo eumsigeul jom jurijaneun geoyeyo."]}
+          - {who: A, l2: "조상님께 올리는 건데 정성이 있어야지.", rom: "josangnimkke ollineun geonde jeongseongi isseoyaji.", l1: "It's an offering to our ancestors. It has to come from the heart."}
+          - {who: B, l2: "정성은 음식이 많고 적은 게 아니라 마음이라고 생각해요.", rom: "jeongseongeun eumsigi manko jeogeun ge anira maeumirago saenggakaeyo.", l1: "I think devotion is about the heart, not how much food there is.", alt: ["정성은 음식의 양이 아니라 마음이라고 생각해요.", "jeongseongeun eumsigui yangi anira maeumirago saenggakaeyo.", "정성은 음식이 많고 적은 것이 아니라 마음이라고 생각해요.", "jeongseongeun eumsigi manko jeogeun geosi anira maeumirago saenggakaeyo.", "정성은 음식이 많은 게 아니라 마음이라고 생각해요.", "jeongseongeun eumsigi maneun ge anira maeumirago saenggakaeyo."]}
+          - {who: A, l2: "너희 엄마는 아무 말도 안 하던데.", rom: "neohui eommaneun amu maldo an hadeonde.", l1: "Your mother hasn't said a word about it."}
+          - {who: B, l2: "엄마는 며칠 동안 음식을 하시느라 허리가 아프셔도 말씀을 안 하세요.", rom: "eommaneun myeochil dongan eumsigeul hasineura heoriga apeusyeodo malsseumeul an haseyo.", l1: "Mum spends days cooking and her back aches, but she never says so.", alt: ["엄마는 며칠씩 음식을 하시느라 허리가 아프셔도 말씀을 안 하세요.", "eommaneun myeochilssik eumsigeul hasineura heoriga apeusyeodo malsseumeul an haseyo.", "엄마는 음식을 하시느라 허리가 아프셔도 말씀을 안 하세요.", "eommaneun eumsigeul hasineura heoriga apeusyeodo malsseumeul an haseyo.", "어머니는 며칠 동안 음식을 하시느라 허리가 아프셔도 말씀을 안 하세요.", "eomeonineun myeochil dongan eumsigeul hasineura heoriga apeusyeodo malsseumeul an haseyo."]}
+          - {who: A, l2: "그랬어? 나는 몰랐네.", rom: "geuraesseo? naneun mollanne.", l1: "Is that so? I didn't know."}
+          - {who: B, l2: "요즘은 제사를 간소화하는 집이 많아요. 할아버지께서도 이해해 주실 거예요.", rom: "yojeumeun jesareul gansohwahaneun jibi manayo. harabeojikkeseodo ihaehae jusil geoyeyo.", l1: "Lots of families keep it simpler these days. Grandad would understand too.", alt: ["요즘은 제사를 간소화하는 집이 많아요. 할아버지도 이해해 주실 거예요.", "yojeumeun jesareul gansohwahaneun jibi manayo. harabeojido ihaehae jusil geoyeyo.", "요즘 제사를 간소화하는 집이 많아요. 할아버지께서도 이해해 주실 거예요.", "yojeum jesareul gansohwahaneun jibi manayo. harabeojikkeseodo ihaehae jusil geoyeyo.", "요즘은 제사를 간소화하는 집이 많아요. 할아버지께서도 이해하실 거예요.", "yojeumeun jesareul gansohwahaneun jibi manayo. harabeojikkeseodo ihaehasil geoyeyo."]}
+          - {who: A, l2: "그래, 올해는 엄마랑 같이 상의해서 정해 보자.", rom: "geurae, olhaeneun eommarang gachi sanguihaeseo jeonghae boja.", l1: "All right. This year let's talk it over with your mother and decide."}
+          - {who: B, l2: "고마워요, 아버지. 음식 준비는 저희도 같이 할게요.", rom: "gomawoyo, abeoji. eumsik junbineun jeohuido gachi halgeyo.", l1: "Thanks, Dad. We'll help with the cooking too.", alt: ["감사해요, 아버지. 음식 준비는 저희도 같이 할게요.", "gamsahaeyo, abeoji. eumsik junbineun jeohuido gachi halgeyo.", "고마워요, 아버지. 음식은 저희도 같이 준비할게요.", "gomawoyo, abeoji. eumsigeun jeohuido gachi junbihalgeyo.", "고마워요. 음식 준비는 저희도 같이 할게요.", "gomawoyo. eumsik junbineun jeohuido gachi halgeyo."]}
