@@ -1136,3 +1136,46 @@ input.ls-gap.ok { outline: 3px solid var(--good); outline-offset: 0; } input.ls-
 .g-missed ul { list-style: none; margin: 0; padding: 0; }
 .g-missed li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 .g-missed li b { font-weight: 650; }
+
+/* ---------------- tests: the review of a finished test, handing in, time, the exam date and pace (tests.js) ---------------- */
+.rv-bar { display: flex; align-items: center; gap: 12px 22px; flex-wrap: wrap; margin: 0 0 8px; }
+.rv-dom { display: inline-flex; align-items: center; gap: 8px; }
+.rv-count { margin: 6px 0 14px; }
+.rv-list { display: grid; gap: 18px; }
+.rv-list .panel { margin: 0; }
+.rv-head { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.rv-head .rv-n { margin: 0; font-size: 1.2rem; }
+.rv-meta { text-align: right; }
+.rv-v { display: inline-flex; align-items: center; gap: 6px; }
+.rv-tick, .rv-cross { width: 16px; height: 16px; border-radius: 50%; background: var(--good) var(--i-tick) center / 70% no-repeat; }
+.rv-cross { background: var(--bad) var(--i-cross) center / 70% no-repeat; }
+.rv-q .prompt { margin: 4px 0 14px; }
+.rv-opts .opt { min-height: 54px; cursor: default; }
+.rv-opts .opt:not(.right):not(.wrong) { color: var(--dim); background: var(--raise); }
+.rv-why { margin: 12px 0 0; }
+.rv-order { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.rv-order ol { margin: 6px 0 0; padding-left: 22px; }
+.rv-order li.ok { color: var(--good-ink); } .rv-order li.no { color: var(--bad-ink); text-decoration: underline dashed; }
+.rv-typed { font-size: 1.02rem; }
+.rv-link { margin-left: 6px; font-weight: 650; }
+.times .tm-tab { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: .94rem; }
+.tm-tab th { text-align: left; font-weight: 650; color: var(--dim); padding: 6px 8px; border-bottom: 1px solid var(--line-strong); }
+.tm-tab td { padding: 7px 8px; border-top: 1px solid var(--line); }
+.tm-tab td.num, .tm-tab th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.handin h2 { margin-top: 0; }
+.handin-list li { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
+.handin-n { width: 2.2em; font-weight: 700; color: var(--dim); }
+.handin-q { min-width: 0; overflow-wrap: anywhere; }
+.fs-pick label { flex: 1 1 280px; align-items: flex-start; }
+.pace-line { margin: 4px 0 0; color: var(--ink); max-width: 70ch; }
+.exam-set { margin: 4px 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.exam-date { display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; }
+.exam-date input[type=date] { min-height: 42px; }
+.exam-set > p { margin: 6px 0 0; }
+.final-week { margin-top: 12px; padding: 12px 16px; border-radius: 18px; background: var(--well); box-shadow: inset 0 2px 4px var(--press); }
+.final-week p { margin: 0 0 10px; }
+.pace-set { padding: 0 0 12px; }
+.pace-set > p { margin: 0 0 4px; }
+.pace-row { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; }
+.pace-row .grow { display: grid; gap: 2px; min-width: 0; }
+.pace-row input[type=number] { width: 88px; }

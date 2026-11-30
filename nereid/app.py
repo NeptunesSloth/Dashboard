@@ -21,7 +21,7 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel
 
-from . import aside, cli, drills, engine, env, hand, listening, packs, reader, state, streak
+from . import aside, cli, drills, engine, env, hand, listening, mock, pace, packs, reader, state, streak
 
 STATIC = Path(__file__).parent / "static"
 app = FastAPI(title=engine.APP_NAME, docs_url=None, redoc_url=None, openapi_url=None)
@@ -126,6 +126,11 @@ def vendor(name: str):
         raise HTTPException(404, "no such file")
     return FileResponse(STATIC / "vendor" / "pdfjs" / name, media_type="text/javascript",
                         headers={"Cache-Control": "public, max-age=604800"})
+
+
+@app.get("/tests.js")
+def tests_js():
+    return _file("tests.js", "text/javascript")
 
 
 @app.get("/hands.js")
@@ -278,12 +283,15 @@ class LearnMoreIn(BaseModel):
 class TestStartIn(BaseModel):
     course: str
     full: bool = False
+    forward: bool = False      # an exam-shaped full mock: forward only (mock.py)
 
 
 class TestSubmitIn(BaseModel):
     test: str = ""
     trial: str = ""            # the test's id under its name before the rename (a page loaded before it sends this)
     answers: list[str | list[str] | None] = []
+    secs: list[int] = []       # seconds on each question (mock.py)
+    flags: list[int] = []      # the questions flagged for review
 
 
 class IdIn(BaseModel):
@@ -388,6 +396,8 @@ def unit(course: str, unit: str):
 
 @app.post("/api/session", dependencies=API)
 def session(body: SessionIn):
+    if body.kind == "weak":                  # practice of a certificate course's weakest domains (pace.py)
+        return pace.weak_practice(body.course)
     if body.kind:
         return engine.build_special(body.kind, body.course or None)
     if body.practice:
@@ -563,17 +573,53 @@ def test_info(course: str):
 
 @app.post("/api/test/start", dependencies=API)
 def test_start(body: TestStartIn):
-    return engine.start_test(body.course, full=body.full)
+    return engine.start_test(body.course, full=body.full, forward=body.forward)
 
 
 @app.post("/api/test/submit", dependencies=API)
 def test_submit(body: TestSubmitIn):
-    return engine.submit_test(body.test or body.trial, [_clip(a) for a in body.answers[:200]])
+    return engine.submit_test(body.test or body.trial, [_clip(a) for a in body.answers[:200]],
+                              secs=body.secs[:200], flags=body.flags[:200])
 
 
 @app.post("/api/test/abandon", dependencies=API)
 def test_abandon(body: IdIn):
     return engine.abandon_test(body.test or body.trial)
+
+
+# The review of a finished test, the forward-only mock's answers one by one (mock.py), and the pace per course,
+# the exam dates and the final week (pace.py).
+class StepIn(BaseModel):
+    test: str
+    n: int
+    answer: str | list[str] | None = None
+    secs: int = 0
+
+
+@app.post("/api/test/step", dependencies=API)
+def test_step(body: StepIn):
+    return mock.step(body.test, body.n, _clip(body.answer), body.secs)
+
+
+@app.get("/api/test/review", dependencies=API)
+def test_review(id: str = Query(max_length=32)):
+    return mock.review(id)
+
+
+class PaceIn(BaseModel):
+    course: str
+    patch: dict = {}
+
+
+@app.get("/api/pace", dependencies=API)
+def pace_view():
+    return pace.view()
+
+
+@app.post("/api/pace", dependencies=API)
+def pace_set(body: PaceIn):
+    allowed = {k: body.patch[k] for k in ("per_day", "exam", "final") if k in body.patch}
+    return pace.set_pace(body.course, allowed)
 
 
 # The same routes under their names before the rename (/api/trial*), for a page loaded before it that is still

@@ -1,0 +1,315 @@
+"""A finished test reviewed question by question, the exam-shaped mock, an exam date with its pace, and a number
+of new items a day per course (mock.py, pace.py).
+
+What is held here: every question of a finished test is kept (for the newest DETAIL_KEEP) and opens again as it was
+asked, with the verdict the test gave and never another; a test from before opens with what was kept; a year of
+mocks stays small; the forward-only mock takes each answer once, in turn, and is marked on those; the pace per
+course follows Settings until it is set, and an add-on keeps its own; an exam date gives plain numbers, the final
+week is offered only in its last seven days, takes the course's new items away and lightens its last day; a save
+from before loads unchanged."""
+import copy
+import json
+
+import pytest
+from fastapi.testclient import TestClient
+
+from nereid import engine, fsrs, mock, pace, packs, state
+from nereid.app import app
+
+T0 = 1_800_000_000.0 + 12 * 3600     # midday UTC on a fixed day (2027-01-15)
+DAY = 86400.0
+CERT = "security-plus"
+client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def fresh():
+    packs.load_all()
+    state.reset_for_tests()
+    yield
+
+
+def _truth(ex):
+    it = packs.item_index()[ex["item"]]
+    if ex["mode"] in engine.HANDS_TYPES:
+        return []                                 # (a hands-on question left blank: marked wrong)
+    if ex["mode"] in engine.LIST_MODES:
+        return engine.truth_list(it)
+    return engine._truth(it, ex["mode"])
+
+
+def _take(full=False, now=T0, wrong=(0,), flags=(), forward=False):
+    engine.enroll(CERT)
+    t = engine.start_test(CERT, full=full, now=now, forward=forward)
+    assert t["ok"]
+    answers = [_truth(q) for q in t["questions"]]
+    for i in wrong:
+        answers[i] = ["nope"] if t["questions"][i]["mode"] in engine.LIST_MODES else "nope"
+    secs = [10 + i for i in range(len(answers))]
+    res = engine.submit_test(t["test"], answers, now=now + 600, secs=secs, flags=list(flags))
+    return t, res
+
+
+# ---------------------------------------------------------------- every question kept, and read again
+def test_a_finished_test_keeps_every_question_and_opens_as_it_was_asked():
+    t, res = _take(wrong=(3,), flags=(1, 3))
+    kept = state.get()["tests"][-1]
+    assert len(kept["qs"]) == len(t["questions"]) and kept["seed"] and kept["forward"] is False
+    assert [q[0] for q in kept["qs"]] == [q["item"] for q in t["questions"]]
+    assert [q[4] for q in kept["qs"]][:3] == [10, 11, 12] and kept["qs"][1][5] == 1 and kept["qs"][0][5] == 0
+    assert res["times"]["total"] == sum(10 + i for i in range(len(t["questions"])))
+    assert sum(d["n"] for d in res["times"]["domains"]) == len(t["questions"])
+    assert res["review"][1]["flag"] and res["review"][1]["secs"] == 11
+    r = mock.review(res["id"])
+    assert r["ok"] and r["detail"] and len(r["questions"]) == len(t["questions"])
+    for asked, again, given in zip(t["questions"], r["questions"], res["review"]):
+        assert again["q"].get("choices") == asked.get("choices")            # the same options, in the same order
+        assert again["q"].get("steps") == asked.get("steps")
+        assert again["correct"] == given["correct"] and again["domain_title"]
+    assert not r["questions"][3]["correct"] and r["questions"][3]["given"] == res["review"][3]["given"]
+    # the reasons are there for every option of a single-choice question that has them
+    one = next(q for q in r["questions"] if q["q"]["mode"] == "mcq" and q["explain"].get("whys"))
+    assert set(one["explain"]["whys"]) == set(one["q"]["choices"])
+    # the brief history line says it opens with every question, and carries none of them
+    h = engine.test_info(CERT, now=T0 + 700)["history"][-1]
+    assert h["detail"] and "qs" not in h and "seed" not in h
+
+
+def test_a_review_never_marks_again():
+    t, res = _take(wrong=())
+    st = state.get()
+    st["tests"][-1]["qs"][0][3] = 0             # the verdict on record is the one shown, whatever the answer was
+    r = mock.review(res["id"])
+    assert r["questions"][0]["correct"] is False and r["questions"][1]["correct"] is True
+    before = copy.deepcopy(st["cards"]), copy.deepcopy(st.get("mistakes"))
+    client.get(f"/api/test/review?id={res['id']}")
+    assert (st["cards"], st.get("mistakes")) == before         # reading only
+
+
+def test_a_test_from_before_opens_with_what_was_kept():
+    engine.enroll(CERT)
+    t = engine.start_test(CERT, now=T0)
+    st = state.get()
+    miss = t["questions"][0]["item"]
+    st["cards"][miss] = fsrs.review(fsrs.new_card(), 3, T0 - 30 * DAY)
+    answers = [_truth(q) for q in t["questions"]]
+    answers[0] = ["nope"] if t["questions"][0]["mode"] in engine.LIST_MODES else "nope"
+    res = engine.submit_test(t["test"], answers, now=T0 + 60)
+    for k in ("qs", "seed", "forward"):         # as a save from before keeps it
+        st["tests"][-1].pop(k)
+    r = mock.review(res["id"])
+    assert r["ok"] and not r["detail"] and not r["older"] and [m["item"] for m in r["missed"]] == [miss]
+    assert r["pct"] == res["pct"] and r["domains"]
+
+
+def test_only_the_newest_tests_keep_every_question_and_a_year_stays_small():
+    for k in range(mock.DETAIL_KEEP + 5):
+        _take(full=True, now=T0 + k * DAY)
+    tests = state.get()["tests"]
+    assert sum("qs" in t for t in tests) == mock.DETAIL_KEEP and "qs" in tests[-1] and "qs" not in tests[0]
+    old = mock.review(tests[0]["id"])
+    assert not old["detail"] and old["older"]
+    one = len(json.dumps(tests[-1]))
+    assert one < 16_000, one                                  # a 90-question mock, every question kept
+    summary = len(json.dumps(tests[0]))
+    # the whole list at its cap: 20 kept whole, 180 summaries
+    assert mock.DETAIL_KEEP * one + 180 * summary < 400_000
+    # and it survives a load: sanitised, trimmed, the same
+    clean = state.sanitize(json.loads(json.dumps(state.get())))
+    assert clean["tests"] == tests
+
+
+def test_a_saved_test_is_cleaned_on_load():
+    _take()
+    raw = json.loads(json.dumps(state.get()))
+    raw["tests"][-1]["qs"][0] = ["x", "mcq", "<b>" * 300, "yes", -5, 7]
+    raw["tests"][-1]["qs"].append("junk")
+    raw["tests"][-1]["seed"] = "nan"
+    clean = state.sanitize(raw)["tests"][-1]
+    assert clean["qs"][0] == ["x", "mcq", ("<b>" * 300)[:mock.GIVEN_MAX], 0, 0, 0] and clean["seed"] == 0
+    assert len(clean["qs"]) == len(raw["tests"][-1]["qs"]) - 1
+
+
+# ---------------------------------------------------------------- the exam-shaped mock
+def test_forward_only_takes_each_answer_once_in_turn():
+    engine.enroll(CERT)
+    assert engine.start_test(CERT, full=False, now=T0, forward=True)["forward"] is False   # a full mock only
+    t = engine.start_test(CERT, full=True, now=T0, forward=True)
+    assert t["forward"]
+    qs = t["questions"]
+    h = sum(q["mode"] in engine.HANDS_TYPES for q in qs)         # (the hands-on questions open it: passed by here)
+    assert mock.step(t["test"], 1, "x")["ok"] is False                       # not out of turn
+    for i in range(h):
+        assert mock.step(t["test"], i, None, 5)["ok"]
+    assert mock.step(t["test"], h, _truth(qs[h]), 30)["ok"]
+    assert mock.step(t["test"], h, "changed my mind")["ok"] is False          # not twice
+    assert mock.step(t["test"], h + 1, "nope", 20)["next"] == h + 2
+    # what the page sends at the end is not read, but for the question on screen (the next in turn: the time ran out
+    # on it, or its step was lost): the answers given one by one are
+    res = engine.submit_test(t["test"], [_truth(q) for q in qs], now=T0 + 600, secs=[999] * len(qs), flags=[0, 1])
+    assert res["forward"] and res["right"] == 2 and res["review"][h]["correct"] and not res["review"][h + 1]["correct"]
+    assert res["review"][h + 2]["correct"] and res["review"][h + 2]["secs"] == 999
+    assert not any(r["correct"] for r in res["review"][h + 3:])
+    assert res["review"][h]["secs"] == 30 and not any(r["flag"] for r in res["review"])
+    assert state.get()["tests"][-1]["forward"] is True
+    assert mock.step(t["test"], h + 2, "late")["ok"] is False                  # not after it is handed in
+    plain = engine.start_test(CERT, now=T0)
+    assert mock.step(plain["test"], 0, "x")["ok"] is False                   # an ordinary mock goes back freely
+
+
+def test_the_routes():
+    engine.enroll(CERT)
+    t = client.post("/api/test/start", json={"course": CERT, "full": True, "forward": True}).json()
+    assert t["forward"]
+    assert client.post("/api/test/step", json={"test": t["test"], "n": 0, "answer": "a", "secs": 4}).json()["ok"]
+    res = client.post("/api/test/submit", json={"test": t["test"], "answers": [], "secs": [1], "flags": [2]}).json()
+    assert res["ok"] and res["review"][0]["secs"] == 4
+    r = client.get(f"/api/test/review?id={res['id']}").json()
+    assert r["ok"] and r["forward"] and len(r["questions"]) == len(t["questions"])
+    assert client.get("/api/test/review?id=nothere").json()["ok"] is False
+
+
+# ---------------------------------------------------------------- new items a day, per course
+def test_per_course_follows_settings_until_set_and_an_addon_keeps_its_own():
+    engine.enroll("spanish-a1")
+    engine.enroll("spanish-talk")
+    engine.enroll(CERT)
+    st = state.get()
+    t = packs.tracks()["spanish"]
+    base = engine._quota(st, T0, t["id"], *t["stages"])
+    assert base == st["settings"]["new_per_day"] == engine._quota(st, T0, CERT)
+    v = pace.view(T0)
+    keys = [c["key"] for c in v["courses"]]
+    assert "spanish" in keys and CERT in keys and "spanish-talk" not in keys and "spanish-a2" not in keys
+    assert all(c["per_day"] == base and not c["own"] for c in v["courses"])
+    pace.set_pace("spanish", {"per_day": 3}, T0)
+    assert engine._quota(st, T0, t["id"], *t["stages"]) == 3
+    assert engine._quota(st, T0, CERT) == base and engine._quota(st, T0, "spanish-talk") == base
+    assert engine.course_stats(st, packs.get("spanish-a1"), T0)["new_left"] == 3
+    engine.set_settings({"new_per_day": 12})
+    assert engine._quota(st, T0, CERT) == 12 and engine._quota(st, T0, t["id"], *t["stages"]) == 3
+    pace.set_pace("spanish", {"per_day": None}, T0)                         # back to Settings
+    assert engine._quota(st, T0, t["id"], *t["stages"]) == 12
+    assert pace.set_pace("spanish", {"per_day": 99}, T0)["ok"] is False
+    assert pace.set_pace("spanish-talk", {"per_day": 2}, T0)["ok"] is False  # an add-on is not a course here
+    assert pace.set_pace("spanish", {"exam": "2027-03-01"}, T0)["ok"] is False   # an exam date is a certificate's
+    assert client.post("/api/pace", json={"course": CERT, "patch": {"per_day": 5}}).json()["ok"]
+
+
+# ---------------------------------------------------------------- an exam date and the final week
+def test_an_exam_date_gives_plain_numbers():
+    engine.enroll(CERT)
+    st = state.get()
+    unmet = engine._unseen(st, packs.get(CERT))
+    assert pace.set_pace(CERT, {"exam": "2027-01-14"}, T0)["ok"] is False      # not a day gone by
+    v = pace.set_pace(CERT, {"exam": "2027-05-15", "per_day": 8}, T0)          # 120 days on
+    c = next(x for x in v["courses"] if x["key"] == CERT)
+    p = c["plan"]
+    assert p["left"] == 120 and p["unmet"] == unmet and p["by"] == "2027-05-01"
+    assert p["need"] == -(-unmet // 107) and p["rate"] == 8          # today to 1 May, both counted: 107 days
+    assert p["arrives"] == (-(-unmet // 8) <= 107) and not p["final_offer"]
+    assert "120 days left" in c["line"] and str(unmet) in c["line"] and "two weeks before" in c["line"]
+    v = pace.set_pace(CERT, {"per_day": 0}, T0)
+    assert "set to 0 a day" in next(x for x in v["courses"] if x["key"] == CERT)["line"]
+    assert pace.set_pace(CERT, {"final": True}, T0)["ok"] is False           # only in the last seven days
+    pace.set_pace(CERT, {"exam": ""}, T0)
+    assert pace.view(T0)["courses"][0]["plan"] is None
+
+
+def test_the_line_never_contradicts_itself():
+    """The pace it names as needed is the one that arrives: at that pace the line says it meets them all by the date
+    two weeks before, and one a day fewer does not (counted the same way, today and that day both included)."""
+    engine.enroll(CERT)
+    unmet = engine._unseen(state.get(), packs.get(CERT))
+    for left in (15, 16, 20, 45, 90, 200, 400):
+        exam = engine.day_of(state.get(), T0 + left * DAY)
+        pace.set_pace(CERT, {"exam": exam, "per_day": None}, T0)
+        need = next(x for x in pace.view(T0)["courses"] if x["key"] == CERT)["plan"]["need"]
+        if need > 40:
+            continue
+        for rate, arrives in ((need, True), (need - 1, False)):
+            if rate <= 0:
+                continue
+            p = next(x for x in pace.set_pace(CERT, {"per_day": rate}, T0)["courses"] if x["key"] == CERT)
+            assert p["plan"]["arrives"] is arrives, (left, need, rate, unmet)
+            assert ("you meet them all by" in p["line"]) is arrives and ("would meet" in p["line"]) is not arrives
+
+
+def test_a_close_exam_promises_nothing_and_a_wrong_date_counts_nothing(monkeypatch):
+    engine.enroll(CERT)
+    pace.set_pace(CERT, {"exam": "2027-02-05"}, T0)                           # three weeks on: a pace no one can set
+    line = next(x for x in pace.view(T0)["courses"] if x["key"] == CERT)["line"]
+    assert "would take" in line and f"more than the {pace.PER_DAY_MAX} a day" in line and " new a day meets" not in line
+    pace.set_pace(CERT, {"exam": "2027-01-20"}, T0)                           # five days on: two weeks before has gone
+    line = next(x for x in pace.view(T0)["courses"] if x["key"] == CERT)["line"]
+    assert "5 days left" in line and "too close now" in line and "January 2027, two" not in line and "At your" not in line
+    from nereid import clock
+    monkeypatch.setattr(clock, "wrong", lambda st, now: "behind")
+    row = next(x for x in pace.view(T0)["courses"] if x["key"] == CERT)
+    assert "looks wrong" in row["line"] and "days left" not in row["line"]
+
+
+def test_the_final_week_is_offered_not_forced_and_lightens_the_last_day():
+    engine.enroll(CERT)
+    st = state.get()
+    pace.set_pace(CERT, {"exam": "2027-01-20"}, T0)                           # five days on
+    p = next(x for x in pace.view(T0)["courses"] if x["key"] == CERT)["plan"]
+    assert p["final_offer"] and not p["final"]
+    assert engine._quota(st, T0, CERT) == st["settings"]["new_per_day"]       # offered, not on
+    pace.set_pace(CERT, {"final": True}, T0)
+    assert engine._quota(st, T0, CERT) == 0 and engine.course_stats(st, packs.get(CERT), T0)["new_left"] == 0
+    row = next(x for x in pace.view(T0)["courses"] if x["key"] == CERT)
+    assert row["final"] and row["per_day"] == st["settings"]["new_per_day"] and "final week is on" in row["line"]
+    # reviews go on: forty due cards, a whole session of them
+    items = [it for u in packs.get(CERT)["units"] for it in u["items"] if it["type"] in engine.TEST_TYPES][:40]
+    for it in items:
+        st["cards"][it["id"]] = fsrs.review(fsrs.new_card(), 3, T0 - 30 * DAY)
+    s = engine.build_session(CERT, now=T0)
+    assert s["new"] == 0 and s["reviews"] == st["settings"]["session_size"]
+    # the last day before the exam: a light session
+    dates = {it["id"]: st["cards"][it["id"]]["due"] for it in items}
+    s = engine.build_session(CERT, now=T0 + 4 * DAY)
+    assert s["reviews"] == pace.LIGHT_REVIEWS and s["due_total"] == 40
+    # the ones held back keep their dates, and are asked again once the exam is past
+    assert {i: st["cards"][i]["due"] for i in dates} == dates
+    s = engine.build_session(CERT, now=T0 + 6 * DAY)
+    assert s["reviews"] == st["settings"]["session_size"]
+    # after the exam the course is as it was
+    assert engine._quota(st, T0 + 6 * DAY, CERT) == st["settings"]["new_per_day"]
+    # a new date: the final week is chosen again when it comes
+    pace.set_pace(CERT, {"exam": "2027-01-19"}, T0)
+    assert "final" not in st["pace"][CERT]
+
+
+def test_weak_domain_practice_is_practice_of_the_weakest_domain():
+    engine.enroll(CERT)
+    st = state.get()
+    pack = packs.get(CERT)
+    weakest = str(pack["exam"]["domains"][-1]["id"])
+    unit_of = {u["id"]: u for u in pack["units"]}
+    for u in pack["units"]:
+        for it in u["items"][:6]:
+            if it["type"] in engine.TEST_TYPES:
+                st["cards"][it["id"]] = fsrs.review(fsrs.new_card(), 3, T0 - (60 if u["domain"] == weakest else 1) * DAY)
+    assert pace.weak_domains(st, pack, T0)[0] == weakest
+    before = copy.deepcopy(st["cards"])
+    s = client.post("/api/session", json={"course": CERT, "kind": "weak"}).json()
+    assert s["ok"] and s["practice"] and s["exercises"]
+    assert {engine.item_domain(packs.item_index()[e["item"]], unit_of[e["unit"]]) for e in s["exercises"]} <= set(pace.weak_domains(st, pack, T0)[:pace.WEAK_DOMAINS])
+    e = s["exercises"][0]
+    engine.answer(e["item"], e["mode"], "nope", session=s["session"], now=T0)
+    assert st["cards"] == before                                               # practice: nothing scheduled
+    assert pace.weak_practice("spanish-a1")["ok"] is False
+
+
+# ---------------------------------------------------------------- old saves
+def test_a_save_from_before_loads_unchanged():
+    raw = {"cards": {}, "settings": {"new_per_day": 6, "courses": [CERT]},
+           "tests": [{"id": "abc", "course": CERT, "ts": T0, "pct": 70, "passed": False, "right": 7, "total": 10,
+                      "domains": [{"id": "1", "title": "General", "right": 2, "total": 3}]}]}
+    st = state.sanitize(raw)
+    assert st["pace"] == {} and "qs" not in st["tests"][0] and st["tests"][0]["pct"] == 70
+    assert pace.per_day(st, "2027-01-15", CERT) == 6
+    junk = state.sanitize({**raw, "pace": {CERT: {"per_day": "9", "exam": "2027-02-30", "final": True},
+                                           "x" * 80: {"per_day": 3}, "ok": {"per_day": 50, "exam": "2027-02-01", "final": 1}}})
+    assert junk["pace"] == {"ok": {"per_day": 40, "exam": "2027-02-01"}}

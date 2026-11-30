@@ -168,6 +168,7 @@ def blank() -> dict:
         "listen": {"last": {}, "slow": {}, "hard": {}},   # listening.py: last draw of questions, "slower" steps, reasons
         "aside": {},                  # item_id -> {ts, note}: cards the learner has set aside (aside.py); their own data stays in "cards"
         "clock": clock.blank(),       # the instants the date is checked against (clock.py)
+        "pace": {},                   # course -> {per_day, exam, final}: a pace per course, an exam date (pace.py)
     }
 
 
@@ -251,6 +252,7 @@ def _clean_days(raw) -> dict:
 
 
 def _clean_tests(raw) -> list:
+    from . import mock               # (the newest tests also keep every question, for their review: mock.py)
     out = []
     for t in raw if isinstance(raw, list) else []:
         if not isinstance(t, dict):
@@ -262,8 +264,8 @@ def _clean_tests(raw) -> list:
                     "full": t.get("full") is True,
                     "domains": [{"id": _str(d.get("id"), "", 64), "title": _str(d.get("title"), "", 120), "right": _int(d.get("right"), 0, 0),
                                  "total": _int(d.get("total"), 1, 1)} for d in (t.get("domains") if isinstance(t.get("domains"), list) else [])
-                                if isinstance(d, dict)][:20]})
-    return out[-200:]
+                                if isinstance(d, dict)][:20], **mock.clean_detail(t)})
+    return mock.trim(out[-200:])
 
 
 def _clean_extra(raw) -> dict:
@@ -313,6 +315,8 @@ def sanitize(data: dict) -> dict:
     from . import aside              # local import, as above
     st["aside"] = aside.sanitize(data.get("aside"), st["words"])
     st["clock"] = clock.sanitize(data.get("clock"), st["cards"])
+    from . import pace               # local import, as above
+    st["pace"] = pace.sanitize(data.get("pace"))
     return st
 
 
