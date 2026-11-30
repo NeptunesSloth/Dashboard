@@ -26,7 +26,7 @@ units:
 
       **Usual traps**
 
-      - Picking the most powerful design (three-tier, 80 MHz channels) where the stem describes a small or dense site.
+      - Picking the most powerful option (80 MHz channels, more transmit power) where the stem describes a dense site.
       - A mask that meets the host count today and fails the growth or subnet count.
       - Changing something before measuring: survey before moving APs, read the routing table before blaming DNS.
     items:
@@ -115,22 +115,6 @@ units:
           - "Best: no address tracking, and every host gets DNS whether or not it reads RA options."
           - "Works, but is neither automatic nor easy to maintain."
 
-      - id: cn-1b2-b07
-        type: mcq
-        best: true
-        q: "Three DNS resolvers sit in three data centres. Clients must reach the nearest one through a single IPv6 address, chosen by routing with no extra hardware, and must fail over automatically if a site is lost. Which is BEST?"
-        choices:
-          - "Give each resolver its own global unicast address and list all three on clients"
-          - "One anycast address on all three resolvers, advertised from each site"
-          - "Have clients send queries to a multicast group that all three resolvers join"
-          - "Put a load balancer in one data centre in front of all three resolvers"
-        answer: 1
-        why: "Routing delivers anycast traffic to the nearest advertiser and stops sending to a site whose route is withdrawn."
-        whys:
-          - "Works, but clients try the list in order rather than by nearness, and the stem asks for one address."
-          - "Best: one address, the nearest site wins by routing metric, and a lost site's route disappears."
-          - "Every resolver in the group would receive and answer every query, tripling the load."
-          - "Adds hardware and makes one site a point that every query must cross."
 
       - id: cn-1b2-b08
         type: mcq
@@ -300,14 +284,14 @@ units:
       | "another vendor" | LACP and LLDP, not PAgP and CDP |
       | "if D1 fails" | Configure a secondary, not just a primary |
       | "only on this interface" | Per-interface command, not global |
-      | "no controller to run" | Cloud-managed, not FlexConnect |
+      | "one cable to each desk" | A voice VLAN on an access port, not a trunk |
 
       **Usual traps**
 
       - A global command (`no cdp run`, a forward-delay change) where the stem limits the change to one port.
       - Fixing a symptom (lower timers) instead of the cause (edge ports without PortFast).
-      - Forgetting fallback behaviour: who becomes root, or which login method works, when the preferred one fails.
-      - Assuming LACP everywhere: an AireOS WLC bundles only statically (`mode on`).
+      - Forgetting fallback behaviour: who becomes root when the preferred switch fails.
+      - Reaching for BPDU filter, which hides a loop, where a guard would contain it.
     items:
       - id: cn-2b2-b01
         type: mcq
@@ -315,9 +299,9 @@ units:
         q: "A campus has distribution switches D1 and D2 and 20 access switches. The root bridge for VLANs 1-100 is currently an old access switch with the lowest MAC address. D1 must be root, and D2 must take over if D1 fails. Which is the BEST change?"
         choices:
           - "On D1 'spanning-tree vlan 1-100 root primary'; on D2 'spanning-tree vlan 1-100 root secondary'"
-          - "On D1 'spanning-tree vlan 1-100 priority 0', and nothing else"
-          - "On D1 'spanning-tree vlan 1-100 root primary', and nothing else"
-          - "'spanning-tree vlan 1-100 priority 61440' on all 20 access switches"
+          - "On D1 'spanning-tree vlan 1-100 priority 0', and no change on D2 or the access switches"
+          - "On D1 'spanning-tree vlan 1-100 root primary', and no change on D2 or the access switches"
+          - "On all 20 access switches 'spanning-tree vlan 1-100 priority 61440', and nothing on D1 or D2"
         answer: 0
         why: "Two commands make D1 root and D2 the backup, so losing D1 never hands the root to an access switch."
         whys:
@@ -348,10 +332,10 @@ units:
         best: true
         q: "PCs on a Rapid PVST+ access switch wait about 30 seconds after link-up before they can get a DHCP address. The ports connect only to single end hosts. Which change BEST fixes this without weakening loop protection?"
         choices:
-          - "Lower the forward-delay timer for every VLAN"
+          - "Lower the spanning-tree forward-delay timer for every VLAN to 4 seconds"
           - "'spanning-tree portfast' plus 'spanning-tree bpduguard enable' on the access ports"
           - "Disable spanning tree on the user VLANs"
-          - "'spanning-tree portfast' on the uplink trunks"
+          - "'spanning-tree portfast trunk' on the uplinks to the distribution switches"
         answer: 1
         why: "Edge ports skip the discarding and learning wait, and BPDU guard shuts any of them that unexpectedly hears a switch."
         whys:
@@ -434,9 +418,9 @@ units:
         q: "A penetration test shows that a host in VLAN 1 can send frames into VLAN 20 by double tagging. Trunks use the default native VLAN, and every access port already has 'switchport mode access'. Which change BEST stops this attack?"
         choices:
           - "'switchport nonegotiate' on every trunk"
-          - "Port security on the attacker's access port"
+          - "Port security with a maximum of one MAC on the attacker's port"
           - "An ACL on the VLAN 20 gateway blocking VLAN 1's subnet"
-          - "Make every trunk's native VLAN an unused VLAN that no access port belongs to"
+          - "Make each trunk's native VLAN an unused VLAN with no access ports"
         answer: 3
         why: "Double tagging works only when the attacker's access VLAN is the trunk's native VLAN; an unused native VLAN removes that condition."
         whys:
@@ -696,9 +680,9 @@ units:
         best: true
         q: "Two routers were built from one template that contains 'router-id 1.1.1.1' under 'router ospf 1', and the logs show duplicate router ID messages. R2's ID must become 2.2.2.2 with the least disruption. Which is BEST?"
         choices:
-          - "Save the configuration and reload R2"
+          - "Save the configuration and reload R2 in a maintenance window"
           - "On R2, 'router-id 2.2.2.2' under 'router ospf 1', then 'clear ip ospf process'"
-          - "Change R2's Loopback0 address to 2.2.2.2"
+          - "Change R2's Loopback0 address to 2.2.2.2, then clear the OSPF process"
           - "Remove 'router ospf 1' on R2 and type it all in again"
         answer: 1
         why: "The configured router ID takes effect once the OSPF process restarts, which resets only R2's adjacencies."
@@ -781,10 +765,10 @@ units:
         best: true
         q: "A new OSPF neighbour on Gi0/0 never appears in 'show ip ospf neighbor'. The link is up/up and pings across it succeed. The router is a busy production device. Which should be run FIRST?"
         choices:
-          - "'debug ip ospf adj'"
-          - "'clear ip ospf process'"
-          - "'show ip route ospf'"
-          - "'show ip ospf interface Gi0/0' on both routers"
+          - "'debug ip ospf adj' on both routers"
+          - "'clear ip ospf process' on the busy router"
+          - "'show ip route ospf' on both routers"
+          - "'show ip ospf interface Gi0/0' on each router"
         answer: 3
         why: "It shows area, address and mask, timers, network type and whether the interface is passive: the usual causes, at no risk."
         whys:
@@ -849,10 +833,10 @@ units:
         best: true
         q: "R1 (HSRP priority 110) and R2 (priority 100) share group 10, and R1 is active. When R1's WAN uplink fails, R1 stays active, so user traffic goes to R1 and then across to R2 to leave the site. Which change is BEST?"
         choices:
-          - "Track R1's uplink with a decrement that takes R1 below 100, and enable preempt on both"
-          - "Raise R2's priority to 120"
-          - "Enable 'standby 10 preempt' on R2 only"
-          - "Lower R1's priority to 90 and leave it"
+          - "Track R1's uplink with a decrement that drops R1 below 100; preempt on both"
+          - "Raise R2's priority to 120 so that R2 is active instead"
+          - "Enable 'standby 10 preempt' on R2 only, so R2 can take over"
+          - "Lower R1's priority to 90 for good and leave preempt as it is"
         answer: 0
         why: "R1 gives up the active role only while its uplink is down, preempt lets R2 take over then, and R1 takes back over when the uplink returns."
         whys:
@@ -935,9 +919,9 @@ units:
         q: "Two routers connect through media converters, so their interfaces stay up when the fibre between them breaks. OSPF takes 40 seconds to notice; the target is under 5 seconds. Which is BEST?"
         choices:
           - "'ip ospf hello-interval 1' and 'ip ospf dead-interval 4' on both routers' interfaces"
-          - "The same two timers on R1's interface only"
+          - "'ip ospf hello-interval 1' and 'ip ospf dead-interval 4' on R1's interface only"
           - "'ip ospf network point-to-point' on both interfaces"
-          - "'carrier-delay msec 0' on both interfaces"
+          - "'carrier-delay msec 0' on both routers' interfaces facing the converters"
         answer: 0
         why: "With no link-down event, only the dead interval detects the failure, and the timers must match at both ends."
         whys:
@@ -1020,24 +1004,21 @@ units:
     domain: "4"
     goal: "I can choose the best NAT, DNS or file-transfer option for a stated requirement."
     notes: |
-      Network services best-answer questions pair a service with a requirement such as "survives a reload", "confirmed delivery", "address changes" or "encrypted". The requirement usually names the deciding feature outright.
+      Network services best-answer questions pair a service with a requirement such as "address changes", "every port" or "encrypted". The requirement usually names the deciding feature outright.
 
       **Constraints to look for**
 
       | Clue in the stem | What it decides |
       | "address from DHCP", "changes" | PAT to the interface, not a pool |
       | "every port", "fixed address" | One-to-one static NAT |
-      | "confirm receipt" | SNMP inform, not trap |
-      | "survive a reload" | A syslog server, not the buffer |
-      | "at least N percent, may use more" | CBWFQ `bandwidth`, not policing |
       | "credentials and encryption" | SCP or SFTP |
+      | a stale answer, "FIRST" | `nslookup` before flushing anything |
 
       **Usual traps**
 
-      - Choosing a severity one step too strict: `errors` drops warnings.
-      - `ntp master` on a router whose own clock is not synchronised.
+      - A pool built from today's public address, which breaks when the ISP changes it.
+      - One static PAT line per port where one static NAT line covers every port.
       - Fixing a DNS symptom (flush, hosts file) before checking what the resolver returns.
-      - Putting data in the priority queue meant for voice.
     items:
       - id: cn-4b2-b01
         type: mcq
@@ -1095,10 +1076,10 @@ units:
         best: true
         q: "A web server moved to a new IP address yesterday and its DNS A record was updated. Some PCs still reach the old server. Which should be done FIRST on an affected PC?"
         choices:
-          - "'ipconfig /flushdns'"
+          - "'ipconfig /flushdns', to clear the PC's cached answer"
           - "Add the new address to the PC's hosts file"
-          - "'nslookup' for the server's name, to see what the DNS server returns"
-          - "Reboot the PC"
+          - "'nslookup' for the name, to see what the DNS server returns"
+          - "Reboot the PC so that it starts with an empty cache"
         answer: 2
         why: "It shows whether the DNS server is still handing out the old address or the stale answer is only in the PC's own cache."
         whys:
@@ -1120,7 +1101,8 @@ units:
       | Clue in the stem | What it decides |
       | rogue DHCP server | DHCP snooping, trusted uplink |
       | forged ARP for the gateway | Dynamic ARP inspection |
-      | "stolen password" | MFA, not a stronger password |
+      | "if neither server answers" | `group tacacs+ local`: local only on no answer |
+      | "WAN down or routing broken" | Out-of-band console access |
       | "record of every command" | Accounting, not authorization |
       | "today", "until the patch" | The interim control that removes the exposure |
       | "no software on PCs" | Site-to-site, not remote access |
@@ -1171,10 +1153,10 @@ units:
         best: true
         q: "Twice this month a user plugged a home router into a wall port, and it handed out wrong addresses to the whole floor. The access switches support all the usual Layer 2 security features. Which control BEST prevents a repeat?"
         choices:
-          - "DHCP snooping, with only the uplink towards the real server trusted"
+          - "DHCP snooping, trusting only the uplink to the real server"
           - "Port security with a maximum of one MAC address"
-          - "Dynamic ARP inspection"
-          - "BPDU guard on all access ports"
+          - "Dynamic ARP inspection on the user VLANs"
+          - "BPDU guard on every access port in the building"
         answer: 0
         why: "DHCP server messages that arrive on an untrusted port are dropped, so a rogue server cannot hand out addresses."
         whys:
@@ -1290,10 +1272,10 @@ units:
         best: true
         q: "An engineer is about to apply a new inbound ACL to the only interface through which she reaches a remote router over SSH. Which should she do FIRST?"
         choices:
-          - "Confirm the startup configuration is the working one, then enter 'reload in 10'"
+          - "Check the saved configuration is good, then enter 'reload in 10'"
           - "Apply the ACL and test it at once"
-          - "Add 'permit ip any any' to the end of the ACL"
-          - "Ask a colleague to be ready to drive to the site"
+          - "Add 'permit ip any any' as the last line of the new ACL"
+          - "Ask a colleague to stand by, ready to drive to the router's site"
         answer: 0
         why: "If the ACL locks her out, the router reloads the known-good configuration in ten minutes; if it works she enters 'reload cancel'."
         whys:
@@ -1349,7 +1331,9 @@ units:
       | Clue in the stem | What it decides |
       | "without changing anything" | A check or dry run |
       | "the controller already knows" | Its northbound API |
-      | "state", "plan", "destroy" | Terraform |
+      | "confirm receipt" | SNMP inform, not trap |
+      | "survive a reload" | A syslog server, not the buffer |
+      | "no controller anywhere" | Cloud-managed |
       | "comments", "edited by hand" | YAML |
       | "no labels", "unusual" | Unsupervised learning |
       | AI output "looks plausible" | Verify and test before production |
@@ -1359,7 +1343,7 @@ units:
       - Polling or scraping every device when a controller already holds the data.
       - Running a new playbook on every device before a small test group.
       - Treating agreement between two AI answers as verification.
-      - Troubleshooting the overlay before proving the underlay.
+      - Choosing a syslog level one step too strict: `errors` drops warnings.
     items:
       - id: cn-6b2-b01
         type: mcq
@@ -1452,8 +1436,8 @@ units:
         q: "A generative AI assistant suggests a configuration change to fix an OSPF problem, and the change looks plausible. What is the BEST next step?"
         choices:
           - "Apply it to one production router and watch the result"
-          - "Check it against documentation and test it in a lab or a change window first"
-          - "Ask the assistant whether it is sure"
+          - "Check it against documentation and test it in a lab first"
+          - "Ask the assistant whether it is sure of the change"
           - "Ask a second AI assistant and apply it if both agree"
         answer: 1
         why: "Generative output can be fluent and wrong, so it is verified and tested before it reaches production."
@@ -1550,11 +1534,21 @@ units:
 
   # ─────────────── background 1 · not on the v2.0 exam ───────────────
   - id: cn-bg-1
-    title: "Background: device roles, network designs, TCP and UDP, VRFs and wireless architectures"
+    title: "Background: device roles, designs, TCP and UDP, VRFs, IPv6 anycast and multicast, wireless architectures"
     domain: "x"
-    goal: "I can name what each network device and design is for, compare TCP with UDP, say what a VRF does, and describe Cisco AP modes and controller options."
+    goal: "I can name what each network device and design is for, compare TCP with UDP, say what a VRF, an anycast address and a solicited-node group are, and describe Cisco AP modes and controller options."
     notes: |
-      These topics were on CCNA v1.1 but are not on the v2.0 exam topics (from 3 February 2027): the roles of network components, campus, data-centre, WAN and cloud designs, TCP versus UDP, VRFs, and Cisco wireless architectures, AP modes and the WLC GUI. They stay in the course because they remain useful on the job and help you read the scenarios in other units, and because v1.1 is the live exam until 2 February 2027. Mock exams for v2.0 do not draw from this unit.
+      These topics were on CCNA v1.1 but are not on the v2.0 exam topics (from 3 February 2027): the roles of network components, campus, data-centre, WAN and cloud designs, TCP versus UDP, VRFs, IPv6 anycast and multicast address types (v2.0 names only unicast and modified EUI-64), and Cisco wireless architectures, AP modes and the WLC GUI. They stay in the course because they remain useful on the job, and because v1.1 is the live exam until 2 February 2027. Mock exams for v2.0 do not draw from this unit.
+
+      **Roles.** Endpoints use the network; servers offer services to many clients; a next-generation firewall adds application awareness to stateful filtering; an **IPS** sits inline and drops attacks, while an IDS on a SPAN port can only alert.
+
+      **Designs.** A *three-tier* campus has access (hosts), distribution (inter-VLAN routing and policy) and core (fast transport); a *two-tier* (collapsed core) campus merges the top two. In a data-centre *spine-leaf* fabric every leaf connects to every spine, and never leaf to leaf. WAN services include MPLS VPNs, Metro Ethernet, internet VPNs and SD-WAN; cloud services come as IaaS, PaaS and SaaS.
+
+      **TCP and UDP.** TCP sets up a connection, numbers and acknowledges data, retransmits losses and uses a window for flow control. UDP adds only ports, a length and a checksum.
+
+      **VRFs** give one router several routing tables, so two VRFs can use the same subnet; test with `ping vrf NAME`. An IPv6 **anycast** address is one unicast address on several devices, the nearest answering; a **solicited-node** group is ff02::1:ff plus the last 24 bits of a unicast address.
+
+      **Wireless architectures.** AP modes: local, FlexConnect, monitor (scans for rogues), sniffer (captures for an analyser), bridge (wireless links and mesh) and SE-Connect (spectrum analysis). An AireOS controller's LAG does not negotiate, so the switch side is an EtherChannel in mode `on`. In the WLC GUI a WLAN ties a profile name and SSID to a controller interface (and so a VLAN), a security policy and a QoS profile: Platinum for voice, Gold for video, Silver for best effort (the default), Bronze for background. The virtual interface serves web-authentication redirects and DHCP relay.
     items:
       - id: cn-1a-ngfw
         type: concept
@@ -1576,6 +1570,14 @@ units:
         type: concept
         term: "VRF"
         def: "A feature that gives one router several separate routing tables, so interfaces in different instances can even use overlapping IP addresses."
+      - id: cn-1c-anycast
+        type: concept
+        term: "Anycast address"
+        def: "One unicast IPv6 address configured on several devices; routing delivers a packet to whichever of them is nearest."
+      - id: cn-1x-solicited-node
+        type: concept
+        term: "Solicited-node multicast address"
+        def: "ff02::1:ff followed by the last 24 bits of a unicast address; neighbour solicitations and duplicate address detection are sent to it so only a few hosts must process them."
       - id: cn-2c-lag
         type: concept
         term: "LAG (on a WLC)"
@@ -1656,10 +1658,10 @@ units:
         type: mcq
         q: "In a WLC GUI an engineer creates a WLAN for guests and wants its clients placed in VLAN 30. Which setting on the WLAN achieves that?"
         choices:
-          - "Mapping the WLAN to a dynamic interface configured for VLAN 30"
-          - "Setting the QoS profile to Bronze"
+          - "Mapping the WLAN to a dynamic interface for VLAN 30"
+          - "Setting the WLAN's QoS profile to Bronze for guests"
           - "Setting the SSID name to VLAN30"
-          - "Mapping the WLAN to the service port"
+          - "Mapping the WLAN to the service port on VLAN 30"
         answer: 0
         why: "On a controller, a WLAN is bound to an interface, and that interface carries the VLAN and addressing for its clients. The service port is for out-of-band management of the controller itself, and QoS profiles and names do not select a VLAN."
       - id: cn-2c-q04
@@ -1716,6 +1718,12 @@ units:
           - "ping vrf CUST-A 10.1.1.10"
         answer: 3
         why: "Gi0/2 is in VRF CUST-A, whose routes are in a separate table. A plain ping looks in the global table, which has no route to 10.1.1.0/24. Naming the VRF makes the router use the right table."
+      - id: cn-1x-q13
+        type: mcq
+        q: "Which solicited-node multicast group does a host with the address 2001:db8:acad:10::7a:2b9c join?"
+        choices: ["ff02::1:ff7a:2b9c", "ff02::1:ff00:2b9c", "ff02::2:ff7a:2b9c", "ff05::1:ff7a:2b9c"]
+        answer: 0
+        why: "The group is ff02::1:ff followed by the last 24 bits (six hex digits) of the unicast address, here 7a2b9c, giving ff02::1:ff7a:2b9c. Taking only the last 16 bits gives ff02::1:ff00:2b9c, and ff05 is site scope rather than link scope."
       - id: cn-1y-q18
         type: mcq
         q: "A company wants every one of its 6 sites joined directly to every other site by its own WAN circuit. How many circuits are needed?"
@@ -1797,6 +1805,22 @@ units:
           - "Best: one datagram out and one back, with the application's own retry covering any loss."
           - "Avoids repeated handshakes, but means 2,000 connections of state kept alive for one packet every ten seconds."
           - "The window governs bulk transfer inside one connection; it does nothing for many single-packet exchanges."
+      - id: cn-1b2-b07
+        type: mcq
+        best: true
+        q: "Three DNS resolvers sit in three data centres. Clients must reach the nearest one through a single IPv6 address, chosen by routing with no extra hardware, and must fail over automatically if a site is lost. Which is BEST?"
+        choices:
+          - "Give each resolver its own global unicast address and list all three on clients"
+          - "One anycast address on all three resolvers, advertised from each site"
+          - "Have clients send queries to a multicast group that all three resolvers join"
+          - "Put a load balancer in one data centre in front of all three resolvers"
+        answer: 1
+        why: "Routing delivers anycast traffic to the nearest advertiser and stops sending to a site whose route is withdrawn."
+        whys:
+          - "Works, but clients try the list in order rather than by nearness, and the stem asks for one address."
+          - "Best: one address, the nearest site wins by routing metric, and a lost site's route disappears."
+          - "Every resolver in the group would receive and answer every query, tripling the load."
+          - "Adds hardware and makes one site a point that every query must cross."
 
       - id: cn-1b2-b15
         type: mcq
@@ -1958,6 +1982,18 @@ units:
     goal: "I can explain QoS marking and queuing, NTP strata, FTP and TFTP, common attack types and the parts of a security program, BPDU filter and GLBP."
     notes: |
       These topics were on CCNA v1.1 but are not on the v2.0 exam topics (from 3 February 2027): QoS, NTP, TFTP and FTP (v2.0 asks for SFTP and SCP instead), named attack types and the security-program and password-policy topics, BPDU filter, and GLBP (v2.0 names only HSRP and VRRP). They stay in the course because they remain useful on the job, and because v1.1 is the live exam until 2 February 2027. Mock exams for v2.0 do not draw from this unit.
+
+      **QoS** acts hop by hop. Classify and mark near the source, at the trust boundary: DSCP in the IP header (EF, 46, for voice) or CoS in the 802.1Q tag. During congestion CBWFQ guarantees each class a share, LLQ adds a strict-priority queue for voice, and WRED drops early so the queue never fills. Policing drops or re-marks excess traffic; shaping buffers it.
+
+      **NTP** carries UTC. `ntp server` makes a client, which serves time too once synchronised; `ntp master` serves the device's own clock, at stratum 8 by default. A client is one stratum below its source. Authentication needs a key, a trusted key **and** `ntp authenticate`.
+
+      **TFTP and FTP.** TFTP: UDP 69, no login. FTP: TCP 21 for control and a separate data connection, with a login but in clear text.
+
+      **Security programs** combine user awareness, training and physical access control. Attacks to name: spoofing, denial of service (including reflection and amplification), reconnaissance, man-in-the-middle, malware (a virus needs a host file and a user, a worm spreads itself, a Trojan pretends to be useful) and social engineering (phishing, vishing, smishing, tailgating). Multifactor authentication combines different kinds of proof, and current guidance favours long, screened passphrases over forced expiry.
+
+      **BPDU filter** stops a port sending BPDUs; on an interface it also ignores incoming ones, so a loop can form. Applied globally it covers PortFast ports only, and turns itself off on a port the moment a BPDU arrives.
+
+      **GLBP** is Cisco's load-balancing FHRP: one gateway (the AVG) answers ARP for the virtual IP with different forwarders' virtual MACs.
     items:
       - id: cn-3d-glbp
         type: concept
@@ -2048,8 +2084,8 @@ units:
         type: mcq
         q: "Where in the network should packets be classified and marked for QoS?"
         choices:
-          - "At the core, where the links are fastest"
-          - "As close to the traffic source as possible, at the trust boundary"
+          - "At the core, where the links are fastest and least loaded"
+          - "As close to the source as possible, at the trust boundary"
           - "Only at the WAN edge, where congestion occurs"
           - "At the destination server"
         answer: 1
@@ -2065,9 +2101,9 @@ units:
         type: mcq
         q: "Which login method is true multifactor authentication?"
         choices:
-          - "A password followed by a PIN"
-          - "A fingerprint followed by a face scan"
-          - "A password followed by a one-time code from a hardware token"
+          - "A password followed by a six-digit PIN"
+          - "A fingerprint followed by a face scan on the same laptop"
+          - "A password, then a one-time code from a hardware token"
           - "Two different passwords"
         answer: 2
         why: "Multifactor means proofs from different categories: something you know (password) plus something you have (token). A password with a PIN is two things you know, and two biometrics are both something you are."
@@ -2081,6 +2117,16 @@ units:
           - "It loses PortFast and BPDU filtering and runs normal spanning tree"
         answer: 3
         why: "Global BPDU filter applies only to operational PortFast ports, and as soon as such a port receives a BPDU it drops both PortFast and filtering and takes part in spanning tree normally. Ignoring BPDUs is the interface-level behaviour; err-disabling is BPDU guard."
+      - id: cn-2y-q16
+        type: mcq
+        q: "A user connects two wall ports, Gi0/5 and Gi0/6 on the same access switch, with one patch cable, and a broadcast storm follows. Both ports have 'spanning-tree portfast' and 'spanning-tree bpdufilter enable'. Why did spanning tree not block the loop?"
+        choices:
+          - "PortFast turns off spanning tree entirely on a port"
+          - "Interface BPDU filter stops the ports sending and reading BPDUs"
+          - "BPDU guard was missing, and it is the only loop protection on access ports"
+          - "Spanning tree cannot detect a loop that stays inside one switch"
+        answer: 1
+        why: "Configured on the interface, BPDU filter both suppresses and ignores BPDUs, effectively removing the port from spanning tree. With PortFast alone, each port would still send BPDUs, the other would hear them, and one port would be blocked."
       - id: cn-4x-q07
         type: mcq
         q: "R2 has 'ntp authentication-key 1 md5 T1meKey', 'ntp trusted-key 1' and 'ntp server 192.0.2.10 key 1'. A test shows that R2 still accepts time from a server that sends no authentication at all. Which command is missing?"
@@ -2294,9 +2340,9 @@ units:
         best: true
         q: "Password-reset calls are high, and users write passwords down because of 60-day expiry and complex composition rules. Which policy change is BEST, following current NIST guidance?"
         choices:
-          - "Keep the rules and add a self-service reset portal"
-          - "Shorten expiry to 30 days"
-          - "Long passphrases screened against breached-password lists, changed only on evidence of compromise"
+          - "Keep the current rules and add a self-service password reset portal"
+          - "Shorten expiry to 30 days so leaked passwords die sooner"
+          - "Long passphrases checked against breached lists, changed only after a compromise"
           - "More composition rules, with expiry extended to 120 days"
         answer: 2
         why: "Length and screening resist guessing better than composition rules, and dropping forced expiry removes the reason to write passwords down."
@@ -2329,7 +2375,15 @@ units:
     domain: "x"
     goal: "I can read a REST exchange and a JSON document, describe SD-Access and SD-WAN roles and the overlay and underlay, and say what Terraform does."
     notes: |
-      These topics were on CCNA v1.1 but are not on the v2.0 exam topics (from 3 February 2027): REST APIs and their authentication, JSON, SDN overlay and underlay with the SD-Access and SD-WAN component roles, and Terraform by name (v2.0 keeps infrastructure as code as a management approach and Ansible as a tool). They stay in the course because they remain useful for anyone who automates a network, and because v1.1 is the live exam until 2 February 2027. Mock exams for v2.0 do not draw from this unit.
+      These topics were on CCNA v1.1 but are not on the v2.0 exam topics (from 3 February 2027): REST APIs and their authentication, JSON, SDN overlay and underlay with the SD-Access and SD-WAN component roles, and Terraform by name (v2.0 keeps infrastructure as code as a management approach and Ansible as a tool). They stay in the course because they remain useful on the job, and because v1.1 is the live exam until 2 February 2027. Mock exams for v2.0 do not draw from this unit.
+
+      **REST** exposes resources at URIs over HTTPS, statelessly. Create, read, update and delete map to POST (201 Created), GET (200 OK), PUT or PATCH, and DELETE (204 No Content). 401 means not authenticated, 403 not permitted, 404 not found, and 5xx a fault on the server. Authentication is basic (Base64, not encryption), an API key, a bearer token or OAuth 2.0. `Content-Type` describes the body sent; `Accept` names the format wanted back. GET, PUT and DELETE are idempotent; POST is not.
+
+      **JSON**: objects in braces hold double-quoted keys and values separated by commas; arrays in brackets hold ordered values; `true`, `false` and `null` are unquoted; no comma after the last item.
+
+      **Fabrics.** The *underlay* is the physical network and its routing; the *overlay* is a network of tunnels across it (VXLAN in SD-Access). SD-Access has edge, border and control plane nodes (LISP); SD-WAN has the Manager (vManage), Controller (vSmart), Validator (vBond) and WAN edge routers.
+
+      **Terraform** is declarative: providers talk to each platform's API, a state file records what was built, and the workflow is `init`, `plan` (a preview), `apply` and `destroy`.
     items:
       - id: cn-6a-underlay
         type: concept

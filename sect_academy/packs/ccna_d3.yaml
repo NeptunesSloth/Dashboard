@@ -365,6 +365,8 @@ units:
       **Cost.** Reference bandwidth divided by interface bandwidth, fraction dropped, minimum 1. Add the outgoing interfaces along the path, including the destination LAN.
 
       **HSRP.** Priority minus any tracking decrement decides who *should* be active; preemption decides whether the change happens.
+
+      **VRRP.** A router whose own interface address is the virtual address is its *owner* and runs at priority 255; otherwise the highest priority (default 100) is master, and VRRP preempts by default. `show vrrp brief` lists each group's priority, whether this router owns the address and preempts, its state, the master's address and the virtual address.
     items:
       - id: cn-3y-q01
         type: mcq
@@ -632,9 +634,9 @@ units:
         type: mcq
         q: "R1's Gi0/0 is 10.1.1.1/24 with 'vrrp 1 ip 10.1.1.1'. R2's Gi0/0 is 10.1.1.2/24 with 'vrrp 1 ip 10.1.1.1' and 'vrrp 1 priority 200'. Which router is master while both are up?"
         choices:
-          - "R2, because 200 beats the default of 100"
-          - "R1, because it owns the virtual address and so runs at priority 255"
-          - "R2, because VRRP preempts by default"
+          - "R2, because its priority of 200 beats R1's default of 100"
+          - "R1: as owner of the virtual address it runs at priority 255"
+          - "R2, because VRRP preempts by default and 200 is higher"
           - "R1, because its interface address is lower"
         answer: 1
         why: "A VRRP router whose real interface address is the virtual address is the address owner and runs at priority 255. A non-owner can be set no higher than 254, so R1 stays master."
@@ -684,6 +686,36 @@ units:
           - "ip route 10.30.0.0 255.255.0.0 GigabitEthernet0/1 200"
         answer: 2
         why: "Naming 10.0.12.2 lets R1 ARP once for R2 instead of for every destination. 'permanent' and a distance still leave an interface-only route that depends on proxy ARP, and 0.0.255.255 is a wildcard, not a mask."
+      - id: cn-3y-q38
+        type: mcq
+        q: "'show vrrp brief' on R2 shows, under the headings Interface, Grp, Pri, Time, Own, Pre, State, Master addr and Group addr: Gi0/0, 10, 110, 3570, (blank), Y, Backup, 10.1.10.3, 10.1.10.1. R3 is 10.1.10.3. What does this show?"
+        choices:
+          - "R2 owns 10.1.10.1, so it runs at priority 255"
+          - "R2 is master, and 10.1.10.3 is its backup"
+          - "R2 is backup, and R3 (10.1.10.3) is master for 10.1.10.1"
+          - "R2 will take over at once, because it is set to preempt"
+        answer: 2
+        why: "The State column says Backup and the master address is R3's, for virtual address 10.1.10.1. Own is blank, so R2 does not own the address; Pre Y means R2 would preempt a master with a lower priority, so R3 must have a higher priority, or an equal one and a higher address. Time is the master-down interval in milliseconds."
+      - id: cn-3y-q39
+        type: mcq
+        q: "R1 (VRRP priority 120) and R2 (priority 100) share group 5, and neither has any preempt command. R1 reloads, R2 becomes master, and R1 comes back up. What happens?"
+        choices:
+          - "R2 stays master until it fails, because nothing enables preemption"
+          - "R1 becomes master again, because VRRP preempts by default"
+          - "Both routers act as master until an administrator intervenes"
+          - "R1 stays backup until 'vrrp 5 preempt' is entered on it"
+        answer: 1
+        why: "VRRP has preemption on by default, so a returning router with a higher priority takes the master role back at once (after any configured delay). Staying backup until preemption is configured is HSRP's default, not VRRP's."
+      - id: cn-3y-q40
+        type: mcq
+        q: "'show standby brief' on R1 shows 'Gi0/0  1  100  Active  local  unknown  10.1.1.1', and R2 shows exactly the same: active, with an unknown standby. Both use group 1 and virtual IP 10.1.1.1 in VLAN 10, and both log a duplicate address for 10.1.1.1. What is the MOST likely cause?"
+        choices:
+          - "Both have priority 100, a tie that HSRP cannot break"
+          - "Preemption is configured on neither router"
+          - "The virtual IP must be outside the routers' own subnet"
+          - "Their hellos never arrive, such as an ACL dropping UDP 1985"
+        answer: 3
+        why: "Each router lists itself as active and its peer as unknown, so neither hears the other's hellos (version 1 sends them to 224.0.0.2 on UDP 1985), and both claim the virtual address. Look for an ACL, a VLAN that is not carried between them, or an authentication mismatch. Equal priorities are settled by the higher interface address, and preemption matters only once they hear each other."
 
       - id: cn-3y-m01
         type: multi
@@ -737,6 +769,18 @@ units:
           - "The standby router answers ARP requests for the virtual IP"
         answers: [0, 1]
         why: "Priority (default 100) decides, with the higher address breaking ties, and preemption is off by default. Hellos are every 3 seconds with a 10-second hold, and only the active router forwards and answers ARP for the virtual IP."
+      - id: cn-3y-m06
+        type: multi
+        q: "Which TWO are default behaviours of VRRP that differ from HSRP's? (Choose TWO.)"
+        choices:
+          - "A higher-priority router preempts the current master"
+          - "A router that owns the virtual address runs at priority 255"
+          - "The default priority is 100"
+          - "Hellos are sent every 3 seconds"
+          - "Hosts use the virtual MAC 0000.0c07.acxx"
+          - "The router with the highest priority forwards for the virtual IP"
+        answers: [0, 1]
+        why: "VRRP preempts by default and gives an address owner priority 255; HSRP does neither. Both default to priority 100 and let the highest priority forward, while 3-second hellos and 0000.0c07.acxx belong to HSRP (VRRP advertises every second and uses 0000.5e00.01xx)."
 
       - id: cn-3y-o01
         type: order

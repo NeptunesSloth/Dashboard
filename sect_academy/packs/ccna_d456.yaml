@@ -9,17 +9,9 @@ units:
     notes: |
       **NAT has four address names.** *Inside* or *outside* says whose host it is; *local* or *global* says where the address is seen from: local is the view from the inside network, global the view from the outside. `ip nat inside source list 1 interface GigabitEthernet0/1 overload` is PAT to the WAN interface's own address. Hosts that the list does not match are routed untranslated. `clear ip nat translation *` empties the dynamic entries; `debug ip nat` shows each translation as it happens.
 
-      **IOS as a DHCP server:** `ip dhcp excluded-address` (global), then `ip dhcp pool` with `network`, `default-router`, `dns-server` and `lease`. Check with `show ip dhcp binding`.
-
       **DNS records:** A (IPv4), AAAA (IPv6), CNAME (alias), MX (mail), NS (name server), PTR (address to name).
 
-      **NTP** carries UTC; `clock timezone` sets the local offset. Authentication needs a key, a trusted key **and** `ntp authenticate`.
-
-      **SNMP:** versions 1 and 2c use clear-text community strings (`ro` or `rw`); version 3 has users, authentication and encryption.
-
-      **Syslog destinations:** console, monitor (vty lines, needs `terminal monitor`), buffer (`show logging`) and a server (`logging trap`). Each has its own severity threshold.
-
-      **QoS:** CoS is 3 bits in the 802.1Q tag; DSCP is 6 bits in the IP header. CBWFQ guarantees bandwidth per class; LLQ adds a strict-priority queue; WRED drops early so the queue never fills.
+      **SSH version 2** needs an RSA key of at least 768 bits; 2048 is the sensible choice.
 
       **Files:** `flash:` holds IOS images, `nvram:` holds the startup configuration, and `boot system` chooses the image to load.
     items:
@@ -34,7 +26,7 @@ units:
 
       - id: cn-4x-q01
         type: mcq
-        q: "'show ip nat translations' lists 'tcp 203.0.113.5:1030  10.0.0.10:51000  198.51.100.7:443  198.51.100.7:443', with the columns in their default order. What does the last column hold?"
+        q: "'show ip nat translations' lists 'tcp 203.0.113.5:51000  10.0.0.10:51000  198.51.100.7:443  198.51.100.7:443', with the columns in their default order. What does the last column hold?"
         choices:
           - "The outside global address: the server's real address on the internet"
           - "The outside local address: the server as inside hosts address it"
@@ -136,9 +128,7 @@ units:
     domain: "4"
     goal: "I can harden device logins, describe how IPsec VPNs are built, edit and place ACLs, and tune port security, DHCP snooping and ARP inspection."
     notes: |
-      **Attacks to recognise.** *Spoofing* fakes a source address (IP, MAC or a DHCP server). *Denial of service* exhausts a target; a **reflection and amplification** attack spoofs the victim's address so that third parties flood it with large replies. *Man-in-the-middle* (ARP poisoning) puts the attacker in the path. *Reconnaissance* maps the target first. Malware: a **virus** needs a host file and a user, a **worm** spreads by itself, a **Trojan** pretends to be useful. *Social engineering* attacks people: phishing by mail, vishing by voice, smishing by text, tailgating through a door.
-
-      **A security program** has three human elements: user awareness, training, and physical access control.
+      **ARP poisoning** is a man-in-the-middle attack: forged ARP replies tie the gateway's IP address to the attacker's MAC. Dynamic ARP inspection stops it.
 
       **IOS password types.**
 
@@ -154,8 +144,6 @@ units:
       **IPsec.** IKE negotiates keys and security associations. *Tunnel mode* wraps the whole original packet in a new IP header; *transport mode* keeps the original header. Policy-based (crypto-map) IPsec does not carry multicast, so routing protocols need **GRE over IPsec** (or a tunnel interface such as a VTI). Remote users connect with a TLS or IPsec client.
 
       **Named ACLs** are edited by sequence number: `15 permit ...` inserts a line, `no 20` removes one.
-
-      **Wireless.** Personal mode shares one key; **enterprise** mode authenticates each user with 802.1X, EAP and a RADIUS server. WPA3 replaces the pre-shared-key exchange with SAE, adds forward secrecy and requires protected management frames.
     items:
       - id: cn-5x-type9
         type: concept
@@ -404,7 +392,7 @@ units:
 
       Remember the silent travellers: a DHCP Discover comes from 0.0.0.0, and routing protocols are neither TCP nor UDP.
 
-      The remaining items mix port security, DHCP snooping, ARP inspection, device passwords and VPNs.
+      The remaining items mix port security, DHCP snooping, ARP inspection, device passwords, AAA and VPNs. In a method list such as `group tacacs+ local`, the local database is used only when no server answers, never when a server rejects the login.
     items:
       - id: cn-5y-q01
         type: mcq
@@ -709,17 +697,11 @@ units:
     notes: |
       **Three planes, again.** Control decides, data forwards, and the **management plane** is how people and tools reach the device: SSH, SNMP, syslog, NETCONF.
 
-      **Cisco controllers.** *Catalyst Center* (formerly DNA Center) manages the campus: discovery, software image management (SWIM), Plug and Play, Assurance and Path Trace. *SD-Access* is its fabric: **edge nodes** connect endpoints, **border nodes** join the fabric to the outside, the **control plane node** maps each endpoint to its location with LISP, and VXLAN carries the traffic. *SD-WAN* separates the roles: vManage (management), vSmart (control), vBond (orchestration; it admits new routers) and the WAN edge routers (data).
+      **Cisco Catalyst Center** (formerly DNA Center) manages a campus from one place: discovery, software image management (SWIM), Plug and Play for zero-touch onboarding, Assurance and Path Trace. It is not in the data path, so the network keeps forwarding while it is down.
 
       **Southbound** choices: NETCONF (XML over SSH, port 830), RESTCONF (HTTP verbs, JSON or XML), OpenFlow, or plain CLI and SNMP.
 
       **Machine learning.** *Supervised* learning trains on labelled examples; *unsupervised* learning finds groups and outliers in unlabelled data; *reinforcement* learning learns from rewards. Generative output can be a **hallucination**, and a prompt can leak secrets.
-
-      **REST details.** A URI is scheme, host, path, then `?` and query parameters. Authentication: *basic* (Base64 of `user:password`, which is not encryption), *API key*, *bearer token*, *OAuth 2.0*. Codes: 200, 201, 204; 400, 401, 403, 404; 500, 503. GET, PUT and DELETE are idempotent; POST is not.
-
-      **Encodings.** JSON uses braces and brackets, XML uses `<tags>`, YAML uses indentation.
-
-      **Tools.** Ansible: push, agentless; inventory, playbook, module, Jinja2 template. Puppet and Chef: an agent pulls from a server. Terraform: providers, a state file, plan then apply.
     items:
       - id: cn-6x-mgmt-plane
         type: concept
