@@ -13,7 +13,7 @@ units:
 
       - **The control type asked for.** If the stem says *prevent*, a camera (detective) or a sign (deterring) is weaker however useful it is. If patching is impossible, the answer is a **compensating** control that removes exposure.
       - **The security goal.** *Cannot deny it* means non-repudiation - a private key only one person holds. *From the vendor and unchanged* means a signature, not a bare hash.
-      - **The process step.** Analyse impact, test, get approval, schedule, implement, document - in that order. A hard limit on downtime points to the backout plan.
+      - **The process step.** Analyze impact, test, get approval, schedule, implement, document - in that order. A hard limit on downtime points to the backout plan.
       - **The exact scope to encrypt.** Whole disk, one column, in transit - match the level to the threat named.
 
       **Usual traps:** the strongest-sounding control that ignores the budget; a control that records the problem instead of stopping it; more privilege than the task needs.
@@ -80,7 +80,7 @@ units:
         whys:
           - "Best: approval is the gate before anything else, and the test results are the evidence the CAB needs."
           - "Required, but it records a change once it has been made."
-          - "A sensible phased rollout, but only after approval - doing it now is an unauthorised change."
+          - "A sensible phased rollout, but only after approval - doing it now is an unauthorized change."
           - "A necessary step, but the window is scheduled for an approved change."
       - id: sp-1z-b05
         type: mcq
@@ -144,7 +144,7 @@ units:
         whys:
           - "Protects against stolen disks only; the running database shows cleartext to administrators."
           - "Protects the numbers in transit, not from someone querying the table."
-          - "Protects the files at rest, but the engine decrypts for any authorised query, including a DBA's."
+          - "Protects the files at rest, but the engine decrypts for any authorized query, including a DBA's."
           - "Best: only the sensitive field is encrypted and the DBAs never see cleartext or keys."
       - id: sp-1z-b09
         type: mcq
@@ -181,14 +181,14 @@ units:
       - id: sp-1z-b11
         type: mcq
         best: true
-        q: "Employees encrypt business e-mail with personal key pairs. When an employee left, the company could not read years of archived messages that a regulator now demands. Which measure would BEST prevent this while keeping messages encrypted?"
+        q: "Employees encrypt business email with personal key pairs. When an employee left, the company could not read years of archived messages that a regulator now demands. Which measure would BEST prevent this while keeping messages encrypted?"
         choices:
           - "One shared key pair per department instead of personal keys"
           - "An exit checklist requiring leavers to hand over their private keys"
-          - "Key escrow, with decryption keys recoverable by authorised recovery agents"
+          - "Key escrow, with decryption keys recoverable by authorized recovery agents"
           - "Archiving a decrypted copy of every message on a restricted server"
         answer: 2
-        why: "Key escrow lets the organisation recover decryption keys under controlled conditions without weakening the encryption or depending on the employee."
+        why: "Key escrow lets the organization recover decryption keys under controlled conditions without weakening the encryption or depending on the employee."
         whys:
           - "Makes recovery easy, but removes individual accountability and spreads one key widely."
           - "Reasonable, but it fails when someone leaves abruptly or refuses."
@@ -218,7 +218,7 @@ units:
           - "Grant domain administrator rights during shifts and review the logs weekly"
           - "Add help desk staff to a built-in operators group that manages accounts"
           - "Let help desk staff check out a domain administrator account from a password vault when needed"
-          - "Delegate reset and unlock rights on the standard-user organisational unit to a help desk group"
+          - "Delegate reset and unlock rights on the standard-user organizational unit to a help desk group"
         answer: 3
         why: "Delegating exactly the two rights needed, on exactly the accounts concerned, gives the job its permissions and no more."
         whys:
@@ -298,25 +298,25 @@ units:
           - "Serve the downloads only over HTTPS"
           - "Publish a SHA-256 hash of the file beside each download link"
           - "Digitally sign the firmware with the vendor's private key"
-          - "E-mail the file's checksum to customers who request it"
+          - "Email the file's checksum to customers who request it"
         answer: 2
         why: "A digital signature proves both origin and integrity, and an attacker who controls a mirror cannot forge it without the vendor's private key."
         whys:
           - "Protects the file in transit, not a file altered on the mirror itself."
           - "Shows integrity, but whoever replaces the file on a mirror can replace the hash too."
           - "Best: integrity and authenticity that a compromised mirror cannot fake."
-          - "A separate channel helps, but it is manual and e-mail itself can be spoofed."
+          - "A separate channel helps, but it is manual and email itself can be spoofed."
       - id: sp-1z-b19
         type: mcq
         best: true
         q: "Twelve engineers share one administrator account on the network switches. Auditors require every command to be attributable to a person, and junior engineers must be limited to show commands. Which solution BEST meets both requirements?"
         choices:
           - "Keep the shared account in a password vault that records who checked it out"
-          - "Individual logins through a central AAA server with per-command authorisation and accounting"
+          - "Individual logins through a central AAA server with per-command authorization and accounting"
           - "Send every configuration change from the switches to a syslog server"
           - "Require access through a jump server that records sessions"
         answer: 1
-        why: "Centralised AAA with individual accounts gives authentication per person, per-command authorisation and accounting of each command - all three in one control."
+        why: "Centralized AAA with individual accounts gives authentication per person, per-command authorization and accounting of each command - all three in one control."
         whys:
           - "Narrows who was logged in, but cannot limit commands and attribution is by time window only."
           - "Best: it attributes every command and restricts juniors to the commands allowed."
@@ -345,7 +345,7 @@ units:
     notes: |
       Domain 2 best-answer questions come in three shapes.
 
-      **MOST likely (actor, attack, malware).** Several options fit *some* of the evidence; the best fits *all* of it. Underline every clue - motive, patience, tooling, timing - and reject any answer that leaves one unexplained. Custom malware and no ransom is not organised crime; one password across 400 accounts is not brute force.
+      **MOST likely (actor, attack, malware).** Several options fit *some* of the evidence; the best fits *all* of it. Underline every clue - motive, patience, tooling, timing - and reject any answer that leaves one unexplained. Custom malware and no ransom is not organized crime; one password across 400 accounts is not brute force.
 
       **FIRST.** Stop the exposure before you investigate or improve: revoke the leaked key, close the public bucket. Log review and new tooling come later.
 
@@ -363,7 +363,7 @@ units:
           - "CVSS 9.8 on a server in an isolated lab network that has no route to or from other networks"
           - "CVSS 8.8 on an internal file server, exploitable only by an authenticated user"
         answer: 1
-        why: "Prioritisation weighs exposure and real-world exploitation along with the base score: an internet-facing flaw that attackers are using now is the most likely to hurt the organisation this week."
+        why: "Prioritization weighs exposure and real-world exploitation along with the base score: an internet-facing flaw that attackers are using now is the most likely to hurt the organization this week."
         whys:
           - "Worth fixing, but lower impact and reachable only from inside."
           - "Best: reachable by anyone and already being exploited, so likelihood is highest."
@@ -374,12 +374,12 @@ units:
         best: true
         q: "An aerospace manufacturer discovers that engine design files were copied out in small amounts over nine months by custom malware that used a previously unknown vulnerability. No ransom or demand was ever made. Which threat actor is MOST likely responsible?"
         choices:
-          - "An organised crime syndicate"
+          - "An organized crime syndicate"
           - "A competitor"
           - "A malicious insider"
           - "A state-sponsored group"
         answer: 3
-        why: "Long patience, custom tooling, a zero-day and espionage with no attempt to monetise point to the resources and motives of a state-sponsored group."
+        why: "Long patience, custom tooling, a zero-day and espionage with no attempt to monetize point to the resources and motives of a state-sponsored group."
         whys:
           - "Has the skill, but is financially motivated and would be expected to extort or sell quickly."
           - "Has the intellectual-property motive, but rarely the means to build custom malware around a zero-day."
@@ -404,12 +404,12 @@ units:
       - id: sp-2z-b04
         type: mcq
         best: true
-        q: "Staff receive e-mails with a QR code that leads to a fake sign-in page. The page relays the password and the texted one-time code to the real site in real time. Which mitigation is MOST effective against this attack?"
+        q: "Staff receive emails with a QR code that leads to a fake sign-in page. The page relays the password and the texted one-time code to the real site in real time. Which mitigation is MOST effective against this attack?"
         choices:
           - "Phishing-resistant authentication such as passkeys or FIDO2 security keys"
           - "Conditional access that blocks sign-ins from unfamiliar countries"
-          - "An e-mail filter rule that quarantines inbound messages containing QR code images"
-          - "Awareness training about QR codes in e-mail"
+          - "An email filter rule that quarantines inbound messages containing QR code images"
+          - "Awareness training about QR codes in email"
         answer: 0
         why: "The attack defeats any code a user can read and type. Authenticators bound to the genuine site's origin will not respond to the fake page at all."
         whys:
@@ -710,12 +710,12 @@ units:
         best: true
         q: "An accounts clerk receives a phone call in the finance director's voice asking for an urgent transfer to a new supplier. Deepfake audio is suspected. Which control BEST protects against this kind of fraud?"
         choices:
-          - "Requiring a confirming e-mail sent from the director's own corporate address"
+          - "Requiring a confirming email sent from the director's own corporate address"
           - "Checking that the caller ID shows the director's number"
-          - "Training staff to recognise the signs of synthetic audio"
+          - "Training staff to recognize the signs of synthetic audio"
           - "A call back on a known number plus a second approver for new payees"
         answer: 3
-        why: "A voice can be faked and caller ID spoofed, so the control must not rely on recognising the caller: verify through a separate, pre-agreed channel and require a second approver."
+        why: "A voice can be faked and caller ID spoofed, so the control must not rely on recognizing the caller: verify through a separate, pre-agreed channel and require a second approver."
         whys:
           - "A second channel, but the director's mailbox may be compromised or spoofed in the same attack."
           - "Caller ID is easily spoofed."
@@ -780,7 +780,7 @@ units:
 
       - **Numbers.** RTO, RPO, seconds of power loss, peak load. Discard any option that misses a number; of those left, *LEAST cost* means the cheapest that still meets it - not the most resilient.
       - **The stated priority.** Life safety beats everything; after that the stem tells you whether availability (fail open) or confidentiality (fail closed) wins.
-      - **The data state and the method.** At rest, in transit or in use - a control for one does not cover another. Masking shows part of a value, tokenisation replaces it, hashing cannot be reversed, de-identification keeps structure without identity.
+      - **The data state and the method.** At rest, in transit or in use - a control for one does not cover another. Masking shows part of a value, tokenization replaces it, hashing cannot be reversed, de-identification keeps structure without identity.
       - **Who decides.** The data owner approves access; the custodian implements it.
       - **Where the device sits.** A blocking device must be inline on the path of the traffic it protects.
 
@@ -936,7 +936,7 @@ units:
         q: "Call-centre agents confirm a caller's identity by asking for the last four digits of the payment card on file. Agents must never see the full number. Which method BEST fits?"
         choices:
           - "Hashing the number and comparing a hash of what the caller says"
-          - "Tokenising the number and showing agents the token"
+          - "Tokenizing the number and showing agents the token"
           - "Encrypting the number and letting the agent application decrypt it"
           - "Masking the number so only the last four digits are displayed"
         answer: 3
@@ -956,7 +956,7 @@ units:
           - "Encrypt the numbers in the retailer's database with AES-256 and keys in an HSM"
           - "Store only a salted hash of each number"
         answer: 1
-        why: "With tokenisation the real number lives only in the processor's vault; the retailer's systems hold a token that is useless if stolen and still works for billing."
+        why: "With tokenization the real number lives only in the processor's vault; the retailer's systems hold a token that is useless if stolen and still works for billing."
         whys:
           - "Protects the screen; the full numbers are still stored."
           - "Best: no card data remains in the retailer's systems, and billing still works."
@@ -981,7 +981,7 @@ units:
       - id: sp-3z-b13
         type: mcq
         best: true
-        q: "A bank will analyse highly sensitive data on a public cloud. Storage and network traffic are already encrypted. The remaining concern is that someone with access to the cloud host could read the data from memory while it is processed. Which control BEST addresses that concern?"
+        q: "A bank will analyze highly sensitive data on a public cloud. Storage and network traffic are already encrypted. The remaining concern is that someone with access to the cloud host could read the data from memory while it is processed. Which control BEST addresses that concern?"
         choices:
           - "Dedicated hosts not shared with other customers"
           - "Customer-managed keys for the storage encryption"
@@ -1127,7 +1127,7 @@ units:
         best: true
         q: "A partner uploads a batch file to your server every night by a script using plain FTP, which sends the password and the file unencrypted. Which replacement BEST protects both, with the LEAST change to the automated process?"
         choices:
-          - "An encrypted e-mail attachment sent to a shared mailbox"
+          - "An encrypted email attachment sent to a shared mailbox"
           - "SFTP with key-based authentication"
           - "A site-to-site VPN between the companies, carrying the existing FTP transfer"
           - "Encrypting each file before sending it by FTP"
@@ -1147,8 +1147,8 @@ units:
 
       **FIRST and NEXT.** Know the sequences and place the scenario in them:
 
-      - Incident: identify, **contain**, investigate and eradicate, recover, notify as the law requires, review. If damage is still happening, contain. If it has stopped, preserve evidence - most volatile first.
-      - Vulnerability: identify, validate, prioritise, remediate, **verify by rescanning**, report.
+      - Incident: SY0-801 lists preparation, identification, investigation, **containment**, negotiation, eradication and recovery, notification, post-incident. In a live scenario the deciding fact is whether damage is still happening: if it is, contain first. If it has stopped, preserve evidence - most volatile first.
+      - Vulnerability: identify, validate, prioritize, remediate, **verify by rescanning**, report.
       - Verify before you change anything; record custody whenever evidence changes hands.
 
       **BEST control.** Find the word that decides: *prevent* rules out detection; *unknown* malware rules out signatures; *least effort* favours roles and automation; *personal device* rules out a full wipe. Prefer the option that fixes the cause for the whole class - automatic deprovisioning, no standing privilege, logs kept off the host - over one that finds the problem later.
@@ -1162,7 +1162,7 @@ units:
         choices:
           - "Capture a forensic image of the workstation's disk"
           - "Restore the affected shares from backup"
-          - "Find the e-mail or download that delivered the malware"
+          - "Find the email or download that delivered the malware"
           - "Isolate the workstation from the network"
         answer: 3
         why: "Containment comes first: cutting the host off stops the damage spreading while leaving it powered on for evidence."
@@ -1208,7 +1208,7 @@ units:
         best: true
         q: "An analyst must examine the contents of a seized hard drive that may be used in legal proceedings. Which approach is BEST?"
         choices:
-          - "Image it through a write blocker, verify the hash, and analyse the copy"
+          - "Image it through a write blocker, verify the hash, and analyze the copy"
           - "Start the original drive in an isolated virtual environment"
           - "Copy the user's folders from the drive to an evidence share"
           - "Mount the original drive read-only on a dedicated, offline analysis workstation"
@@ -1243,7 +1243,7 @@ units:
           - "Report the breach to the police"
           - "Publish a statement on the company website"
           - "Engage legal counsel to determine the notification duties"
-          - "E-mail every affected customer straight away with the facts known so far"
+          - "Email every affected customer straight away with the facts known so far"
         answer: 2
         why: "Notification is a legal decision with a clock running: counsel and compliance decide who must be told, what and when, and all messages are coordinated through them."
         whys:
@@ -1275,7 +1275,7 @@ units:
           - "A failover test of the critical systems"
           - "A live simulation with a red team attacking production"
           - "A tabletop exercise based on a realistic scenario"
-          - "Asking each team member to read the plan and confirm by e-mail"
+          - "Asking each team member to read the plan and confirm by email"
         answer: 2
         why: "A tabletop exercise walks the real team through a scenario in discussion: cheap, no production impact, and aimed exactly at roles and decisions."
         whys:
@@ -1334,7 +1334,7 @@ units:
       - id: sp-4z-b12
         type: mcq
         best: true
-        q: "An independent researcher e-mails a report of a vulnerability in your company's product and offers to wait before publishing. Which response is BEST?"
+        q: "An independent researcher emails a report of a vulnerability in your company's product and offers to wait before publishing. Which response is BEST?"
         choices:
           - "Ask the researcher to sign a non-disclosure agreement before any discussion of the details"
           - "Fix the flaw quietly and reply once the patch is out"
@@ -1392,13 +1392,13 @@ units:
         why: "Flow records store who talked to whom, when and how many bytes - exactly the question - and are small enough to keep for months."
         whys:
           - "Best: per-conversation byte counts over time, cheaply retained."
-          - "Summarises alerts, not traffic volumes."
+          - "Summarizes alerts, not traffic volumes."
           - "Shows only what a policy matched, on hosts with the agent."
           - "Full detail, but only from today onwards."
       - id: sp-4z-b16
         type: mcq
         best: true
-        q: "Criminals are sending customers e-mail that uses your company's exact domain in the From address. SPF and DKIM records are already published, but the forged mail is still delivered. Which action is BEST?"
+        q: "Criminals are sending customers email that uses your company's exact domain in the From address. SPF and DKIM records are already published, but the forged mail is still delivered. Which action is BEST?"
         choices:
           - "Change the SPF record to end in a hard fail"
           - "Publish a DMARC record with a reject policy"
@@ -1430,7 +1430,7 @@ units:
       - id: sp-4z-b18
         type: mcq
         best: true
-        q: "Staff read company e-mail on phones they own. When a phone is lost, the company must be able to remove company data, but privacy rules forbid it from touching personal photos and apps. Which solution is BEST?"
+        q: "Staff read company email on phones they own. When a phone is lost, the company must be able to remove company data, but privacy rules forbid it from touching personal photos and apps. Which solution is BEST?"
         choices:
           - "Company-owned phones issued to all staff"
           - "A mandatory screen lock and device encryption policy, checked before mail is allowed to sync"
@@ -1446,7 +1446,7 @@ units:
       - id: sp-4z-b19
         type: mcq
         best: true
-        q: "Reception kiosks run three fixed applications. They have twice been infected by new malware that the antivirus did not recognise. The requirement is to PREVENT unknown programs from running. Which control is BEST?"
+        q: "Reception kiosks run three fixed applications. They have twice been infected by new malware that the antivirus did not recognize. The requirement is to PREVENT unknown programs from running. Which control is BEST?"
         choices:
           - "A block list of known malicious file hashes"
           - "Hourly antivirus signature updates"
@@ -1514,7 +1514,7 @@ units:
         choices:
           - "Just-in-time elevation granting administrative rights for a limited period"
           - "A longer minimum password length for administrators"
-          - "Separate administrator accounts used only for administrative work, never for e-mail"
+          - "Separate administrator accounts used only for administrative work, never for email"
           - "A quarterly review of membership of administrative groups"
         answer: 0
         why: "With just-in-time access nobody holds powerful rights until they request them for a task, so stolen credentials are ordinary credentials most of the time."
@@ -1562,14 +1562,14 @@ units:
         choices:
           - "Self-service reset that requires a previously enrolled MFA factor"
           - "Logging all resets and reviewing them weekly"
-          - "Requiring the user's manager to approve each reset by replying to an e-mail"
+          - "Requiring the user's manager to approve each reset by replying to an email"
           - "Adding more personal questions to the help desk script"
         answer: 0
         why: "The weakness is verifying identity with facts an attacker can find out. Requiring a factor the real user enrolled earlier removes that weakness and the persuadable human."
         whys:
           - "Best: the attacker needs the user's device, not facts about the user."
           - "Finds the fraudulent reset days after the account was taken."
-          - "A second check, but slow, and e-mail can be spoofed or the mailbox compromised."
+          - "A second check, but slow, and email can be spoofed or the mailbox compromised."
           - "More facts, but still facts that can be researched or stolen."
       - id: sp-4z-b27
         type: mcq
@@ -1606,7 +1606,7 @@ units:
       - id: sp-4z-b29
         type: mcq
         best: true
-        q: "A company is retiring 200 self-encrypting solid-state drives that held confidential data. It intends to resell them. Which sanitisation method is BEST?"
+        q: "A company is retiring 200 self-encrypting solid-state drives that held confidential data. It intends to resell them. Which sanitization method is BEST?"
         choices:
           - "Cryptographic erase of each drive, with verification recorded"
           - "A contract term requiring the buyer to wipe the drives"
@@ -1626,7 +1626,7 @@ units:
         choices:
           - "Support for 802.1X authentication to the network"
           - "A contractual commitment to security updates for the full service life"
-          - "Purchase only through the manufacturer's authorised resellers, to avoid counterfeits"
+          - "Purchase only through the manufacturer's authorized resellers, to avoid counterfeits"
           - "Encryption of the video stream"
         answer: 1
         why: "Over ten years new flaws will certainly be found; without a commitment to keep fixing them every other feature decays."
@@ -1646,7 +1646,7 @@ units:
 
       - **Do the arithmetic.** ALE = SLE x ARO. A treatment that costs more per year than the loss it removes is not the best answer; accepting, with sign-off, can be.
       - **Who owns it.** The business risk owner accepts risk; security advises; audit stays independent. A processor reports to its controller.
-      - **Which artefact.** Policy (intent), standard (mandatory specifics), procedure (steps), guideline (advice). SLA, right to audit, rules of engagement and legal hold each solve one distinct problem.
+      - **Which artifact.** Policy (intent), standard (mandatory specifics), procedure (steps), guideline (advice). SLA, right to audit, rules of engagement and legal hold each solve one distinct problem.
       - **What comes first.** Impact analysis before recovery strategy; gap analysis before a certification project; legal hold before collecting evidence.
       - **Strength of evidence.** Independent beats self-reported; tested over a period beats a single date; records beat interviews; behaviour beats attendance.
 
@@ -1687,7 +1687,7 @@ units:
       - id: sp-5z-b03
         type: mcq
         best: true
-        q: "A two-year-old company with no loss history needs a prioritised list of its risks for a board meeting next week. Which approach is BEST?"
+        q: "A two-year-old company with no loss history needs a prioritized list of its risks for a board meeting next week. Which approach is BEST?"
         choices:
           - "A quantitative assessment calculating annual loss expectancy for each risk"
           - "A qualitative assessment rating likelihood and impact on a simple scale"
@@ -1815,7 +1815,7 @@ units:
       - id: sp-5z-b11
         type: mcq
         best: true
-        q: "The company receives notice of a lawsuit from a former employee. Its retention policy deletes e-mail automatically after 90 days. What should be done FIRST?"
+        q: "The company receives notice of a lawsuit from a former employee. Its retention policy deletes email automatically after 90 days. What should be done FIRST?"
         choices:
           - "Review whether the 90-day retention period is still appropriate"
           - "Issue a legal hold suspending deletion for the relevant mailboxes"
@@ -1879,11 +1879,11 @@ units:
       - id: sp-5z-b15
         type: mcq
         best: true
-        q: "Two accounts-payable clerks paid fake invoices after receiving e-mails that appeared to come from a real supplier announcing new bank details. Which response BEST reduces the chance of a repeat?"
+        q: "Two accounts-payable clerks paid fake invoices after receiving emails that appeared to come from a real supplier announcing new bank details. Which response BEST reduces the chance of a repeat?"
         choices:
           - "The annual security awareness course for all staff"
-          - "Posters in the office about checking e-mail senders"
-          - "Simulated phishing e-mails sent to the whole company"
+          - "Posters in the office about checking email senders"
+          - "Simulated phishing emails sent to the whole company"
           - "Finance-specific training plus a mandatory call-back for changed bank details"
         answer: 3
         why: "The failure was specific to one role and one process, so the fix is too: targeted training for finance, anchored in a verification step they must follow."
@@ -1930,7 +1930,7 @@ units:
         q: "Several employees disciplined for breaching the acceptable use policy say they were never told about it. Which measure BEST makes the policy enforceable in future?"
         choices:
           - "A signed acknowledgement from each employee at joining and annually"
-          - "E-mailing the policy to all staff every year"
+          - "Emailing the policy to all staff every year"
           - "Covering the policy in the annual awareness course"
           - "Publishing the policy on the intranet home page"
         answer: 0

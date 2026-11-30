@@ -23,9 +23,9 @@ units:
 
       **RTO** limits downtime; **RPO** limits data loss, so it dictates backup frequency.
 
-      **Third parties.** Selection runs EOI or RFI, then RFP or RFQ, with due diligence before signing. Agreements: NDA, MOU, MOA, MSA, SOW, SLA (built from SLOs). Watch for *jurisdiction*, *ROI* and *vendor lock-in*.
+      **Third parties.** Selection runs EOI or RFI, then RFP or RFQ, with due diligence before signing. Agreements: NDA, MOU, MOA, MSA, SOW, SLA (built from SLOs). Keep every supplier in a **vendor registry**. Watch for *jurisdiction*, *ROI*, *staffing* and *vendor lock-in*.
 
-      **Audits.** An **audit charter** grants authority; evidence comes from **sampling** and **interviews**; engagements are internal, external, gap analysis or **benchmarking**. Penetration tests may be physical, offensive, defensive or integrated.
+      **Audits.** An **audit charter** grants authority; management makes an **assertion** that the auditor tests; evidence comes from **sampling**, **questionnaires** and **interviews**; engagements are internal, external, gap analysis or **benchmarking**. Penetration tests may be physical, offensive, defensive or integrated.
     items:
       - {id: sp-5c-runbook, type: concept, term: "Runbook",
          def: "A task-specific list of exact technical steps or commands, often scripted for automation, that an operator follows to perform one system operation such as a database failover."}
@@ -93,6 +93,12 @@ units:
          def: "A platform that assigns and delivers training courses and records each person's completion and scores."}
       - {id: sp-5c-opsec, type: concept, term: "Operational security (OPSEC)",
          def: "The practice of working out which everyday pieces of information would help an adversary and stopping them from leaking, for example through social media posts or overheard conversations."}
+      - {id: sp-5c-vendor-registry, type: concept, term: "Vendor registry",
+         def: "The central inventory of an organization's third parties, recording what each supplies, what data and access it holds, its risk tier, its internal owner and when it was last assessed."}
+      - {id: sp-5c-assertion, type: concept, term: "Assertion (audit)",
+         def: "Management's formal written claim that its controls are designed and operating as described, which an auditor then gathers evidence to test."}
+      - {id: sp-5c-infosec-policy, type: concept, term: "Information security policy",
+         def: "The organization's top-level security document, approved by leadership, that states its security goals, assigns responsibilities and gives authority to the more specific policies and standards beneath it."}
       - {id: sp-5c-q01, type: mcq,
          q: "A database server is valued at $400,000. A ransomware event is estimated to destroy 30% of that value and is expected once every five years. What is the annualized loss expectancy?",
          choices: ["$120,000", "$80,000", "$24,000", "$600,000"],
@@ -168,6 +174,36 @@ units:
          choices: ["Risk identification", "Risk analysis", "Risk treatment", "Risk acceptance"],
          answer: 0,
          why: "Listing what could go wrong is risk identification. Risk analysis comes next and estimates the likelihood and impact of each listed risk."}
+      - {id: sp-5c-q16, type: mcq,
+         q: "After a breach at a small marketing supplier, a company cannot quickly say which other suppliers hold customer data, who owns each relationship or when each was last reviewed. Which artifact would have answered all three questions?",
+         choices: ["A right-to-audit clause", "A statement of work", "A vendor registry", "A risk appetite statement"],
+         answer: 2,
+         why: "A vendor registry is the inventory of third parties with their data access, owners and assessment dates. A right-to-audit clause lets the company inspect one supplier but lists none, and a statement of work describes a single engagement."}
+      - {id: sp-5c-q17, type: mcq,
+         q: "A company buys a sophisticated managed monitoring platform, but only one part-time analyst is available to configure it and act on its findings, so most alerts go unread. Which third-party limitation should have been weighed before buying?",
+         choices: ["Staffing limitations", "Vendor lock-in", "Geography and jurisdiction", "Conflict of interest"],
+         answer: 0,
+         why: "A service is only as useful as the people available to work with it, so the staff needed to operate it is a constraint to weigh during selection. Nothing here concerns switching suppliers, whose law applies or a biased decision."}
+      - {id: sp-5c-q18, type: mcq,
+         q: "Two teams disagree about the format their applications should use for syslog messages. The architect settles it by requiring the message format defined in the IETF's Standards Track specification for the protocol. What kind of governance artifact is that specification?",
+         choices: ["A guideline", "A standard", "A runbook", "A policy"],
+         answer: 1,
+         why: "A Standards Track RFC is a published technical standard: it states exactly what an implementation must do to interoperate. A guideline is optional advice, a runbook gives operational steps, and a policy states management's intent."}
+      - {id: sp-5c-q19, type: mcq,
+         q: "Before building its first cloud environment, a team downloads the provider's published blueprint showing a recommended account structure, network layout and logging design, which it is free to adapt. Which type of artifact is the blueprint?",
+         choices: ["A mandatory standard set by the provider", "A procedure for the team's administrators", "A policy approved by the company's board", "A reference architecture, a form of guideline"],
+         answer: 3,
+         why: "A reference architecture is a recommended design to adapt, so it is guidance, not a requirement. It was not issued by the company's management as a policy or standard, and it describes a design rather than step-by-step tasks."}
+      - {id: sp-5c-q20, type: mcq,
+         q: "Bank tellers are taught to recognize customers splitting large cash deposits into amounts just under the reporting threshold, and to file an internal report without warning the customer. Which compliance training topic is this?",
+         choices: ["Anti-bribery and corruption", "Data handling and retention", "Anti-money laundering (AML/CTF)", "Business email compromise"],
+         answer: 2,
+         why: "Spotting structured deposits and reporting them without tipping off the customer is core anti-money laundering and counter-terrorism financing training. Anti-bribery concerns improper payments to win business, and nothing here is about handling data or a fraudulent email."}
+      - {id: sp-5c-q21, type: mcq,
+         q: "A sales manager negotiating a government contract abroad is asked by an official for a 'processing fee', paid into a personal account, to speed up approval. Which compliance training should have prepared the manager to refuse and report it?",
+         choices: ["Anti-bribery", "Anti-money laundering", "Data handling", "Situational awareness"],
+         answer: 0,
+         why: "A payment to an official's personal account to influence a decision is a bribe, which anti-bribery training (under laws such as the US FCPA and the UK Bribery Act) teaches staff to refuse and report. Money laundering concerns disguising where funds came from, not paying officials."}
 
   # ───────────────────────── Domain 5: exam-hard practice 1 ─────────────────────────
   - id: sp-5d
@@ -274,7 +310,7 @@ units:
          why: "0.1% of 43,200 minutes is 43.2 minutes, and the two unplanned outages total 20 + 30 = 50 minutes. The 240 minutes of scheduled maintenance are excluded by the contract, so 290 is the wrong count."}
       - {id: sp-5d-q16, type: mcq,
          q: "A SaaS HR system stores records in a proprietary format and offers no bulk export. The company fears it could never move to a competitor. Which contract term BEST addresses this risk?",
-         choices: ["A right-to-audit clause", "Higher service credits for missed uptime", "An exit clause requiring export of all data in an open format", "A mutual non-disclosure agreement"],
+         choices: ["A right-to-audit clause covering the supplier's controls", "Higher service credits whenever monthly uptime is missed", "An exit clause guaranteeing the return of all data in a portable form", "A mutual non-disclosure agreement covering the HR records"],
          answer: 2,
          why: "The risk is vendor lock-in, which is reduced by guaranteed data portability on exit. A right-to-audit clause lets the customer inspect controls but does nothing to get the data out."}
       - {id: sp-5d-q17, type: mcq,
@@ -372,14 +408,16 @@ units:
 
       - Whoever decides the *purpose* of processing is the **controller**, even if it began as a processor.
       - **Opt-in** needs an affirmative act; a pre-ticked box is opt-out.
-      - A **legal hold** suspends retention only while it lasts.
+      - Individuals can ask for **correction** of wrong data, a **restriction** (kept but not used, say during a dispute) or **prevention** of one use for good (such as marketing).
+      - A **legal hold** suspends retention only while it lasts; a **legal order** compels you to hand records over.
       - An *acknowledgement* is a user confirming they read something; an *attestation* is a formal declaration that controls are in place.
 
       **Audits**
 
       - The **audit charter** grants internal audit its authority; **rules of engagement** govern one test.
       - *Gap analysis* compares you with a requirement; *benchmarking* compares you with peers.
-      - External audits give independent assurance; internal audits serve management.
+      - External audits give independent assurance; internal audits and *self-assessments* serve management.
+      - *Functional* testing checks that a control works as specified; *behavioural* testing watches what people actually do.
 
       **Penetration testing**
 
@@ -389,7 +427,7 @@ units:
 
       **Awareness**
 
-      Judge training by behaviour (click, report and repeat-offender rates), and prefer role-based training for targeted staff.
+      Judge training by behaviour (click, report and repeat-offender rates), score each person's risky behaviour for their managers, prefer role-based training for targeted staff and corrective one-to-one coaching for repeat offenders.
     items:
       - {id: sp-5e-q01, type: mcq,
          q: "A payroll SaaS firm processes a client's employee records strictly on the client's instructions. Without telling the client, it also starts using those records to build a salary-benchmarking product that it sells. For this second use, which privacy role has the SaaS firm taken on?",
@@ -473,12 +511,12 @@ units:
          why: "Domains, IP addresses and servers used to deliver or control an attack are infrastructure. The malware sample itself is the capability."}
       - {id: sp-5e-q17, type: mcq,
          q: "For three quarters, awareness training shows 98% completion and a 95% average quiz score, yet the click rate in simulated phishing has stayed at 18%. What is the BEST conclusion?",
-         choices: ["The programme works, because completion and quiz scores are high", "Simulations should stop, because they are not improving", "The training is not changing behaviour, so its approach should change, for example with targeted follow-up for repeat clickers", "The completion target should be raised to 100%"],
+         choices: ["The programme works, because completion and quiz scores are high", "The simulations should stop, because their results are not improving", "The training is not changing behaviour, so its approach must change", "The completion target should be raised from 98% to 100%"],
          answer: 2,
-         why: "Effectiveness is judged by behaviour, and the click rate has not moved, so the content or delivery needs to change. Completion and quiz scores measure participation and recall, not what people do."}
+         why: "Effectiveness is judged by behaviour, and the click rate has not moved, so the content or delivery needs to change, for example with targeted follow-up for repeat clickers. Completion and quiz scores measure participation and recall, not what people do."}
       - {id: sp-5e-q18, type: mcq,
          q: "Accounts-payable staff received three fraudulent 'change of bank details' emails in a month, and one was paid. All staff already complete the same generic computer-based course each year. Which training change is BEST?",
-         choices: ["Role-based training for accounts-payable on payment fraud and out-of-band verification", "Repeating the generic annual course for all staff this quarter", "A poster campaign about phishing in every office", "Asking all staff to re-sign the acceptable use policy"],
+         choices: ["Targeted sessions for that team on payment fraud and call-back checks", "Repeating the generic annual course for all staff this quarter", "A poster campaign about phishing in every office", "Asking all staff to re-sign the acceptable use policy"],
          answer: 0,
          why: "The threat targets one role, so training tailored to that role's tasks and procedures is most effective. Repeating generic training gives the targeted team nothing new."}
       - {id: sp-5e-q19, type: mcq,
@@ -511,6 +549,66 @@ units:
          choices: ["Incident response policy", "Disaster recovery plan", "Vulnerability disclosure policy", "Access control policy"],
          answer: 0,
          why: "An incident response policy states management's requirements, roles and authority for handling incidents. A disaster recovery plan describes how systems are restored after a major outage, not who declares an incident."}
+      - {id: sp-5e-q25, type: mcq,
+         q: "A customer finds that a retailer's records give the wrong date of birth for her, which keeps blocking her age-restricted purchases, and asks for it to be fixed. Which privacy right is she exercising?",
+         choices: ["Right to be forgotten", "Data correction", "Opt-out", "Processing restriction"],
+         answer: 1,
+         why: "Asking for inaccurate personal data to be put right is the right to correction (rectification). She wants the record kept and fixed, not erased, and she is not objecting to marketing or to the processing itself."}
+      - {id: sp-5e-q26, type: mcq,
+         q: "A customer disputes the accuracy of a credit record that a lender holds about him. While the dispute is investigated, he asks that the record be kept but not used for any lending decision. Which privacy right is this?",
+         choices: ["Processing prevention", "Right to be forgotten", "Data correction", "Processing restriction"],
+         answer: 3,
+         why: "Keeping data while suspending its use, for example during an accuracy dispute, is a restriction of processing. Prevention (objection) asks for a kind of processing, such as marketing, to stop for good, and erasure would delete the record he wants kept."}
+      - {id: sp-5e-q27, type: mcq,
+         q: "A long-standing customer tells a utility company to stop using her details for direct marketing altogether, while continuing to supply and bill her as before. Which privacy right is she exercising?",
+         choices: ["Right to be forgotten", "Data correction", "Processing prevention", "Processing restriction"],
+         answer: 2,
+         why: "Objecting to one purpose, here direct marketing, so that it stops permanently while the rest of the relationship continues is processing prevention. Erasure would end the account she wants to keep, and a restriction is a temporary hold on use, typically while a dispute is resolved."}
+      - {id: sp-5e-q28, type: mcq,
+         q: "A company receives a court order requiring it to hand specified account records about a customer to investigators within 14 days. How does this differ from a legal hold?",
+         choices: ["The order compels the records' production; a hold only requires their preservation", "The order only requires the records' preservation; a hold compels their production", "Both require the records to be deleted once the case is over", "Neither has any effect on the company's retention schedule"],
+         answer: 0,
+         why: "A legal order such as a subpoena or court order compels the company to produce specific information, while a legal hold obliges it to stop destroying relevant information. Both override normal deletion for the records concerned; neither calls for deletion."}
+      - {id: sp-5e-q29, type: mcq,
+         q: "Before a SOC 2 examination, a service provider's management signs a written statement describing its system and claiming that its controls were suitably designed and operated effectively throughout the year. The auditor then tests those claims. What is management's statement?",
+         choices: ["An attestation", "An assertion", "An acknowledgement", "A gap analysis"],
+         answer: 1,
+         why: "Management's own written claim about its controls is its assertion; the independent auditor's opinion on that claim is the attestation. An acknowledgement is a user confirming that they have read a policy."}
+      - {id: sp-5e-q30, type: mcq,
+         q: "An auditor checks a documented control, 'accounts lock after five failed attempts', by entering a wrong password five times on a test account and confirming that it is then locked even when the correct password is entered. Which type of testing is this?",
+         choices: ["Behavioural testing", "Benchmarking", "Interviews", "Functional testing"],
+         answer: 3,
+         why: "Exercising a control to confirm that it does what its specification says is functional testing. Behavioural testing observes how people actually act in a realistic situation, and an interview would only ask staff how the control is meant to work."}
+      - {id: sp-5e-q31, type: mcq,
+         q: "To see whether staff follow the clean desk and visitor procedures in practice, an assessor walks the office after hours noting unlocked screens and papers left out, and has a colleague with no badge ask to be let into a secure area. Which type of testing is this?",
+         choices: ["Functional testing", "A gap analysis", "Behavioural testing", "A questionnaire"],
+         answer: 2,
+         why: "Observing what people actually do under realistic conditions is behavioural testing. Functional testing exercises a control to check it works as specified, and a gap analysis or questionnaire relies on documents and self-reported answers rather than observed behaviour."}
+      - {id: sp-5e-q32, type: mcq,
+         q: "A company must assess the security of 300 low-risk suppliers this year with a team of two. Which data-gathering technique is MOST practical for the first pass?",
+         choices: ["A standard questionnaire sent to every supplier", "An on-site audit of every supplier", "A penetration test of every supplier", "An interview with every supplier's CISO"],
+         answer: 0,
+         why: "A questionnaire collects comparable answers from many parties at low cost, and the riskiest replies can then be followed up in more depth. On-site audits, penetration tests and interviews give stronger evidence but cannot be done 300 times by two people."}
+      - {id: sp-5e-q33, type: mcq,
+         q: "A bank's security team completes the regulator's control checklist itself each quarter. Separately, once a year, the banking regulator's own staff arrive to review the bank's controls and can issue binding findings. Which pair of engagement types is this?",
+         choices: ["A regulatory examination, then a self-assessment", "A self-assessment, then a regulatory examination", "An independent third-party audit, then benchmarking", "A gap analysis, then an integrated penetration test"],
+         answer: 1,
+         why: "The team assessing itself is a self-assessment, an internal engagement; the regulator's own review is an external regulatory examination. No independent audit firm, peer comparison or testing team is involved."}
+      - {id: sp-5e-q34, type: mcq,
+         q: "A finance director has failed four phishing simulations in a row, despite completing the annual awareness course each time. Which training approach is MOST appropriate next?",
+         choices: ["The same annual course again", "A company-wide one-to-many webinar", "Exclusion from future simulations", "Corrective one-to-one coaching"],
+         answer: 3,
+         why: "Repeated failures by one person call for corrective training delivered one to one, aimed at what that person keeps getting wrong. The generic course has already failed, and excluding a high-risk executive hides the risk instead of reducing it."}
+      - {id: sp-5e-q35, type: mcq,
+         q: "A security team combines each employee's simulated-phishing results, policy violations and handling of sensitive data into a single score, and sends managers a monthly list of the highest-scoring people in their teams for follow-up. Which awareness practices are these?",
+         choices: ["Background checks with exit interviews", "Benchmarking with a gap analysis", "Behaviour risk scoring with managerial reports", "Acknowledgements with attestations"],
+         answer: 2,
+         why: "Scoring each person's risky behaviour and reporting it to their managers is how awareness effectiveness is monitored and acted on. Background checks screen people before hiring, benchmarking compares the company with others, and acknowledgements record that a policy was read."}
+      - {id: sp-5e-q36, type: mcq,
+         q: "A visitor leaves a free branded USB-C charging cable on each desk after a meeting. Security later finds that the cables hide a wireless chip that types commands when plugged into a laptop. Which awareness topic covers this risk MOST directly?",
+         choices: ["Removable media and cables", "Business email compromise", "Remote work", "Operational security"],
+         answer: 0,
+         why: "Cables and devices from unknown sources can hide malicious hardware, which is why the removable media topic covers cables as well as drives. Nothing here involves email fraud, home working or information leaking out."}
       - {id: sp-5e-m01, type: multi,
          q: "Which TWO of these are passive reconnaissance? (Choose TWO.)",
          choices: ["Reading the target's job advertisements for technology names", "Running a port scan against the target's web server", "Looking up the target's historical records in a third-party passive DNS database", "Grabbing service banners from the target's mail server", "Phoning the target's help desk while posing as an employee", "Sending a ping sweep across the target's address range"],
