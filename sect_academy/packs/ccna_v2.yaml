@@ -288,7 +288,7 @@ units:
           - "LR optics need a run of at least 2 km before they link"
           - "One port has 'speed 1000' and the other 'speed 10000'"
         answer: 0
-        why: "A duplex fibre link needs each transmit strand to land on the far receive strand. With the polarity reversed both receivers see nothing, as here, though every strand carries light on its own; swap the strands at one end. An overloaded receiver would read high, not -40 dBm, LR has no minimum distance, and a speed setting does not change the light level."
+        why: "A duplex fibre link needs each transmit strand to land on the far receive strand. With the polarity reversed both receivers see nothing, as here, though every strand carries light on its own; swap the strands at one end. An overloaded receiver would read high, not -40 dBm, LR optics work over anything from a short patch to 10 km, and a speed setting does not change the light level."
       - id: cn-v2a-q25
         type: mcq
         q: "After the 'Corp' SSID was changed from WPA2/WPA3 transition mode to WPA3-Personal only, a five-year-old Windows laptop can no longer join it; newer laptops join normally. On the old laptop, 'netsh wlan show drivers' lists WPA2-Personal and WPA2-Enterprise among the supported authentication methods, and no WPA3. What is the cause?"
@@ -701,7 +701,7 @@ units:
         choices:
           - "Two hosts in VLAN 10 have been given the same IP address"
           - "The MAC address table is full and keeps ageing entries out"
-          - "A loop through Gi1/0/3, such as a desk switch cabled to two wall ports"
+          - "A loop through Gi1/0/3, such as a desk switch on two wall ports"
           - "A duplex mismatch on the Gi1/0/24 uplink"
         answer: 2
         why: "A switch learns each source MAC on one port. The same source appearing many times a second on the uplink and on a desk port means frames are circling: a loop through Gi1/0/3 that spanning tree is not blocking, which PortFast without BPDU guard allows. Shut the port, then add BPDU guard. A duplicate IP address leaves MACs where they are, and a full table or a duplex fault does not move a MAC between ports."
@@ -1711,8 +1711,8 @@ units:
         choices:
           - "Apply both; PortFast is recommended on every port"
           - "Apply only PortFast, which is harmless on an uplink"
-          - "Reject it: Gi1/0/48 is the root port, and BPDU guard would shut it"
-          - "Apply both, but outside business hours"
+          - "Reject it: BPDU guard would shut Gi1/0/48, the root port"
+          - "Apply both, but in a change window after hours"
         answer: 2
         why: "The output the agent read shows Gi1/0/48 is the root port, which receives BPDUs from the switch towards the root, so BPDU guard would err-disable the uplink at once. PortFast belongs only on edge ports, and a change window does not make a wrong change right."
       - id: cn-v2e-q18
@@ -1727,24 +1727,24 @@ units:
         why: "10.20.4.0/22 runs from 10.20.4.0 to 10.20.7.255, so it contains the address and, being longer, wins over the /16. Administrative distance only chooses between routes to the same prefix, so 'static always wins' reaches the right next hop for the wrong reason, and metrics from different sources are never compared."
       - id: cn-v2e-q19
         type: mcq
-        q: "An engineer asks an approved assistant to review a proposed ACL change. It must not write any configuration of its own, and it must say so when the information given is not enough. Which line of the prompt does that?"
+        q: "An engineer is writing a prompt that asks an approved assistant to review a proposed ACL change. Which line of the prompt is its instructions component, the part that sets the task and its limits?"
         choices:
           - "'You are a world-class network security architect.'"
           - "'Answer in a table with columns line, effect and risk.'"
           - "'Here is the full running configuration, passwords included, for context.'"
           - "'Review only; write no configuration. If anything needed is missing, say what.'"
         answer: 3
-        why: "Instructions set the task and its limits, here a review with no configuration and an admission of gaps. The architect line is a persona, the table line an output format, and pasting the configuration with its passwords breaks data classification."
+        why: "Instructions set the task and its limits, here a review with no configuration and an admission of gaps. The architect line is a persona, the table line an output format, and the pasted configuration is input data, which here also breaks data classification by including the passwords."
       - id: cn-v2e-q20
         type: mcq
         q: "Company policy labels router configurations Confidential: they may be processed only by tools the company hosts or has approved. An engineer wants AI help with an OSPF fault. Which approach follows the policy?"
         choices:
-          - "Paste the configuration into the company's approved internal assistant"
+          - "Paste it into the AI assistant that IT runs in-house"
           - "Paste it into a public chatbot from a private browser window"
           - "Paste it into a public chatbot after deleting the hostname"
-          - "Send it to a friend whose own paid AI service can analyse it"
+          - "Paste it into a public chatbot whose terms promise no training"
         answer: 0
-        why: "The label decides where the data may go: an approved tool is allowed and a public service is not, whatever the browser does. Deleting the hostname still leaves addresses, keys and the design, and passing it to a third party breaks the same rule."
+        why: "The label decides where the data may go: a tool the company hosts is allowed and a public service is not, whatever the browser does. Deleting the hostname still leaves addresses, keys and the design, and a provider's promise not to train on chats does not make its service one the company hosts or has approved."
       - id: cn-v2e-q21
         type: mcq
         q: "A branch's APs and switches are managed from the vendor's cloud dashboard, and its SSIDs use WPA2-Personal. The branch's internet link fails for two hours. What is the effect inside the branch?"

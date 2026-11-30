@@ -1054,7 +1054,7 @@ units:
           - "Run Windows in a virtual machine on the Mac"
           - "Install the Windows program directly in macOS"
         answer: 2
-        why: "Cross-platform virtualization runs one operating system's software on another: a hypervisor on the Mac hosts Windows for ARM, which can itself run x64 programs through emulation. Boot Camp exists only on older Intel Macs, a container shares the host's macOS kernel and cannot run Windows software, and Windows programs do not install natively on macOS."
+        why: "Cross-platform virtualization runs one operating system's software on another: a hypervisor on the Mac hosts Windows for ARM, which can itself run x64 programs through emulation. Boot Camp exists only on older Intel Macs, a container runs on a host's kernel instead of its own operating system (on a Mac, a Linux one in a lightweight VM), so it cannot run Windows software, and Windows programs do not install natively on macOS."
       - id: ap1-4x-q16
         type: mcq
         q: "A virtual machine has kept a snapshot for eight months 'just in case'. The host's datastore is nearly full and the guest's disk performance has slowly worsened. What should the administrator do?"
