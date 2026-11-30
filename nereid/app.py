@@ -22,6 +22,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel
 
 from . import aside, cli, drills, engine, env, hand, listening, mock, pace, packs, reader, state, streak
+from . import undo  # undo the last answer (undo.py): the three answer routes below go through undo.answered
 
 STATIC = Path(__file__).parent / "static"
 app = FastAPI(title=engine.APP_NAME, docs_url=None, redoc_url=None, openapi_url=None)
@@ -461,7 +462,8 @@ def listen_gaps(body: ListenIn):
 
 @app.post("/api/answer", dependencies=API)
 def answer(body: AnswerIn):
-    res = engine.answer(body.item, body.mode, _clip(body.answer), retry=body.retry, claim=body.claim, session=body.session)
+    res = undo.answered(body.session, [body.item], lambda now: engine.answer(
+        body.item, body.mode, _clip(body.answer), retry=body.retry, claim=body.claim, session=body.session, now=now))
     if not res["ok"]:
         raise HTTPException(400, res["error"])
     return res
@@ -481,8 +483,9 @@ class PictureAnswerIn(BaseModel):
 @app.post("/api/answer/picture", dependencies=API)
 def answer_picture(body: PictureAnswerIn):
     """A whole drag-the-words picture at once; each pin is graded and scheduled on its own."""
-    res = engine.answer_picture([{"item": p.item[:80], "answer": p.answer[:200]} for p in body.pins[:17]],
-                                session=body.session, retry=body.retry)
+    pins = [{"item": p.item[:80], "answer": p.answer[:200]} for p in body.pins[:17]]
+    res = undo.answered(body.session, [p["item"] for p in pins],      # one answer: all its pins are undone together
+                        lambda now: engine.answer_picture(pins, session=body.session, retry=body.retry, now=now))
     if not res["ok"]:
         raise HTTPException(400, res["error"])
     return res
@@ -499,8 +502,9 @@ class WriteIn(BaseModel):
 @app.post("/api/answer/write", dependencies=API)
 def answer_write(body: WriteIn):
     """A glyph written by hand: every stroke drawn is replayed and matched here (hand.py), never on the page."""
-    res = engine.answer(body.item[:80], "glyph_write", {"chars": body.chars[:hand.MAX_CHARS], "assisted": body.assisted},
-                        retry=body.retry, session=body.session)
+    res = undo.answered(body.session, [body.item[:80]], lambda now: engine.answer(
+        body.item[:80], "glyph_write", {"chars": body.chars[:hand.MAX_CHARS], "assisted": body.assisted},
+        retry=body.retry, session=body.session, now=now))
     if not res["ok"]:
         raise HTTPException(400, res["error"])
     return res
@@ -709,6 +713,8 @@ from . import games  # noqa: E402
 
 app.include_router(games.pages)
 app.include_router(games.api, dependencies=API)
+app.include_router(undo.pages)                     # undo the last answer: its script, and POST /api/undo
+app.include_router(undo.api, dependencies=API)
 
 # search and the numbers on Progress (search.py, standing.py; the page's side: learned.js), behind the same token guard
 from . import search, standing  # noqa: E402
@@ -720,6 +726,11 @@ app.include_router(standing.api, dependencies=API)
 @app.get("/learned.js")
 def learned_js():
     return _file("learned.js", "text/javascript")
+
+# the starter shelf's known-word shares (shelf_known.py): asked by the page after the shelf is drawn, never by /api/books
+from . import shelf_known  # noqa: E402
+
+app.include_router(shelf_known.api, dependencies=API)
 
 
 # language practice: a conversation put back into its language, and review by ear (lang_practice.py; the page's
