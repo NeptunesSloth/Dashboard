@@ -89,6 +89,7 @@ def _play(s, ex, wrong=0, now=T0, reveal_after=None):
 # the packs: validator, coverage, the content checker
 # ---------------------------------------------------------------------------
 B1_PACKS = ("french", "spanish")          # the languages whose conversations go on to B1 (units 10-13)
+C1_PACKS = ("french",)                    # ... and on to B2 and C1 (units 14-16 and 17-19)
 
 
 def test_the_five_listening_packs_load_as_addons_with_their_drafted_ids():
@@ -99,11 +100,13 @@ def test_the_five_listening_packs_load_as_addons_with_their_drafted_ids():
         ids = [it["id"] for u in p["units"] for it in u["items"]]
         assert all(it["type"] == "listening" for u in p["units"] for it in u["items"])
         assert ids[0] == f"{code}-ls-01-a" and ids[26] == f"{code}-ls-09-c"            # ids as drafted: never renamed
-        assert all(re.fullmatch(rf"{code}-ls-(0[1-9]|1[0-3])-[abc]", i) for i in ids)
+        assert all(re.fullmatch(rf"{code}-ls-(0[1-9]|1[0-9])-[abc]", i) for i in ids)
         levels = [u.get("level") for u in p["units"]]
         if lang in B1_PACKS:
-            assert len(ids) == 39 and ids[-1] == f"{code}-ls-13-c" and levels == ["A1"] * 5 + ["A2"] * 4 + ["B1"] * 4
-            assert [u["after"] for u in p["units"][9:]] == [f"{code}3-{n}" for n in ("03", "06", "09", "12")]
+            up = ["B2"] * 3 + ["C1"] * 3 if lang in C1_PACKS else []
+            assert len(ids) == 39 + 3 * len(up) and ids[-1] == f"{code}-ls-{13 + len(up)}-c"
+            assert levels == ["A1"] * 5 + ["A2"] * 4 + ["B1"] * 4 + up
+            assert [u["after"] for u in p["units"][9:13]] == [f"{code}3-{n}" for n in ("03", "06", "09", "12")]
         else:
             assert len(ids) == 27 and levels == ["A1"] * 5 + ["A2"] * 4
         assert all(u.get("after") for u in p["units"])
@@ -154,7 +157,7 @@ def test_the_validator_knows_the_listening_type():
 def test_the_known_word_rule_is_part_of_the_packs_gate(monkeypatch):
     """98% at A1, 95% from A2, against what the course has taught by the unit's ``after``."""
     assert listening.coverage_problems() == []
-    assert listening.FLOOR == {"A1": 0.98, "A2": 0.95, "B1": 0.95, "B2": 0.95}
+    assert listening.FLOOR == {"A1": 0.98, "A2": 0.95, "B1": 0.95, "B2": 0.95, "C1": 0.95}
     it = packs.item_index()["es-ls-01-a"]
     early = listening.taught_by("spanish", "es")["es-01"]           # the same conversation, held against unit 1 only
     n, unknown = listening.cover(it, "es", early)
@@ -181,9 +184,10 @@ def test_the_content_checker_passes_every_pack():
     for path in files:
         bad, rows = chk.check_file(path)
         assert bad == [], bad[:10]
-        b1 = path.stem.removesuffix("_listen") in B1_PACKS
-        assert len(rows) == (39 if b1 else 27) and all(r["cover"] >= listening.FLOOR[r["level"]] for r in rows)
+        b1, c1 = (path.stem.removesuffix("_listen") in x for x in (B1_PACKS, C1_PACKS))
+        assert len(rows) == (57 if c1 else 39 if b1 else 27) and all(r["cover"] >= listening.FLOOR[r["level"]] for r in rows)
         assert sum(r["level"] == "B1" for r in rows) == (12 if b1 else 0)
+        assert [sum(r["level"] == lv for r in rows) for lv in ("B2", "C1")] == ([9, 9] if c1 else [0, 0])
 
 
 def test_b1_conversations_keep_the_floor_and_are_longer():
@@ -194,7 +198,7 @@ def test_b1_conversations_keep_the_floor_and_are_longer():
     for lang, code in (("french", "fr"), ("spanish", "es")):
         course = {u["id"] for u in packs.get(f"{lang}-b1")["units"]}
         taught = listening.taught_by(lang, code)
-        for u in packs.get(f"{lang}-listen")["units"][9:]:
+        for u in packs.get(f"{lang}-listen")["units"][9:13]:
             assert u["level"] == "B1" and u["after"] in course and len(u["items"]) == 3
             assert any(q["kind"] == "tfn" and q["answer"] == "not said" for it in u["items"] for q in it["questions"])
             for it in u["items"]:
