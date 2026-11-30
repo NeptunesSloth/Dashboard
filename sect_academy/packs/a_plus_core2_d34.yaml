@@ -290,10 +290,10 @@ units:
         choices:
           - "The phone needs a new SIM card"
           - "The payment app's stored card has expired and needs re-adding"
-          - "Rotation lock is on"
-          - "The metal plate is blocking the NFC antenna"
+          - "The case's magnet has erased the card stored in the wallet"
+          - "Metal in the case is blocking the NFC signal"
         answer: 3
-        why: "NFC works over a few centimetres and metal between the antenna and the terminal blocks it; removing the case is the quick test. Nothing else changed, so the app and SIM are unlikely culprits."
+        why: "NFC works over a few centimetres and metal between the antenna and the terminal blocks it; removing the case is the quick test. Nothing else changed, so the app and SIM are unlikely culprits, and a phone magnet does not erase a card held in a wallet app."
       - id: ap2-3x-q25
         type: mcq
         q: "A dropped phone no longer rotates its screen in any app, including the video player. Rotation lock is confirmed off and a restart did not help. What is the MOST likely cause?"
@@ -490,14 +490,14 @@ units:
         why: "A browser hijacker extension changes the home page and search provider and redirects searches; removing it and resetting the settings undoes the changes. Clearing the cache leaves the extension running."
       - id: ap2-3x-q44
         type: mcq
-        q: "Every HTTPS site on one PC shows a certificate warning. The clock is correct. The certificate details show the issuer as 'SafeWeb Inspection Root', which the company does not use. What is the MOST likely cause?"
+        q: "On one PC, every HTTPS site opens with no warning, but the certificate details of every site, including the bank's, name the same issuer: 'SafeWeb Inspection Root'. The company runs no inspection proxy, and the clock is correct. What is the MOST likely cause?"
         choices:
-          - "The browser's list of trusted certificate authorities is outdated"
-          - "The PC's time zone is wrong"
-          - "The browser cache is full"
+          - "The browser's certificate cache is out of date"
+          - "Every one of those sites now uses the same certificate authority"
+          - "The PC's time zone is set wrong"
           - "A rogue root certificate is intercepting traffic"
         answer: 3
-        why: "Malware or adware that installs its own root certificate can intercept HTTPS; sites then carry an issuer nobody chose. Remove the root certificate in Certificate Manager and the software that planted it; the clock is already ruled out."
+        why: "Sites use many different authorities, so one unknown issuer on all of them, with no warning, means software has added its own root to the PC's trusted store and re-signs every connection to read it. Remove that root in Certificate Manager and the software that planted it. A wrong clock or time zone would cause warnings, not a single trusted issuer."
 
   # ──────────────── 3y · Software troubleshooting: exam-hard ────────────────
   - id: ap2-3y
@@ -572,10 +572,10 @@ units:
         choices:
           - "Replace the RAM"
           - "Reimage the PC from the company's standard image"
-          - "Replace the motherboard"
+          - "Replace the network adapter card"
           - "Roll back or update the network adapter driver"
         answer: 3
-        why: "A repeated stop naming one driver file, which recently changed, identifies that driver; rolling it back or getting a fixed version is the targeted fix. Passing memory tests and a consistent stop code argue against RAM."
+        why: "A repeated stop naming one driver file, which recently changed, identifies that driver; rolling it back or getting a fixed version is the targeted fix. Passing memory tests and a consistent stop code argue against RAM, and a new card would still load the same faulty driver."
       - id: ap2-3y-q06
         type: mcq
         q: "A laptop shows a blue screen with DRIVER_POWER_STATE_FAILURE, but only when it wakes from sleep. It runs all day without trouble if sleep is disabled. What is the MOST likely cause?"
@@ -703,9 +703,9 @@ units:
           - "Ransomware has encrypted the files without renaming them"
           - "The files' NTFS owner is the old PC's account"
           - "The drive is failing"
-          - "The files are compressed"
+          - "The old PC still holds a lock on the files"
         answer: 1
-        why: "Unrenamed files whose owner is an unresolved account ID carry permissions from the old system; taking ownership and granting the user access fixes it. Ransomware renames or alters file contents and leaves a ransom note."
+        why: "Unrenamed files whose owner is an unresolved account ID carry permissions from the old system; taking ownership and granting the user access fixes it. Ransomware renames or alters file contents and leaves a ransom note, and the old PC cannot lock files on a drive it is no longer attached to."
       - id: ap2-3y-q19
         type: mcq
         q: "On one PC, search results in Chrome open unrelated shopping sites. The same searches in Edge on that PC behave normally. Where is the fault MOST likely to be?"
@@ -896,15 +896,15 @@ units:
 
       ## Safety and environment
 
-      Use an ESD mat and antistatic bags, keep the ground pin, and follow government regulation over habit. Watch humidity: too dry invites static, too damp invites condensation.
+      Use an ESD mat and antistatic bags, keep the ground pin, and follow government regulation over habit. Old electronics go to a certified **e-waste** recycler. Watch humidity: too dry invites static, too damp invites condensation.
 
       ## Policy and people
 
-      Know the licence types (perpetual, subscription, open-source), **DRM**, **NDA** and **MNDA**, regulated data (card data under **PCI DSS**, health data, government IDs), retention rules and log-in **splash screens**. Dress for the setting, use people's titles, avoid distractions, and keep confidences.
+      Know the licence types (perpetual, subscription, open-source), **DRM**, **NDA** and **MNDA**, regulated data (card data under **PCI DSS**, health data, government IDs), retention rules and log-in **splash screens**. Dress for the setting, use people's titles, avoid distractions, keep confidences, and project confidence without promising what you do not yet know.
 
       ## Tools
 
-      Script types include **.vbs**, **.js** and **.py**. **SPICE** reaches virtual machine desktops. AI tools can be **biased**, and a **private** model keeps data in-house.
+      Script types include **.vbs** and **.js** (both run by Windows Script Host on Windows, so a .js attachment is dangerous) and the cross-platform **.py**. Scripts back up, gather information and start updates. **SPICE** reaches virtual machine desktops, and **desktop management software** pushes software and settings to many PCs. AI tools can be **biased**; a **private** model keeps data in-house, and its **data source** decides what its answers rest on.
     items:
       - id: ap2-4x-assettag
         type: concept
@@ -987,10 +987,10 @@ units:
         type: mcq
         q: "Which ticket progress note is written BEST?"
         choices:
-          - "Fixed it, was the usual thing."
-          - "User says PC broken again, looked at it, seems OK now???"
-          - "Outlook crashed on open; started in safe mode, removed add-in X; Outlook now opens; user confirmed."
-          - "Did some troubleshooting, will check later if needed."
+          - "Fixed it - it was the usual Outlook thing again, all good now."
+          - "User says PC is broken again. Had a look around and it seems OK now???"
+          - "Outlook crashed on open; safe mode; removed add-in X; now opens; user confirmed."
+          - "Did a fair amount of troubleshooting on this one; will check back later if it is needed."
         answer: 2
         why: "A good note says what was wrong, what was done and the result, clearly enough for anyone to follow. The others are vague and would force the next technician to start again."
       - id: ap2-4x-q02
@@ -1285,6 +1285,120 @@ units:
         answer: 3
         why: "An AI feature integrated into an application may send content to an outside service, so its data handling must meet company policy. Speed and appearance do not affect privacy."
 
+      # ── 220-1202 coverage added in the second check ──
+      - id: ap2-4x-q31
+        type: mcq
+        q: "Before approving a change to a database server, the change board asks which business applications and other servers depend on it. Which record should hold that answer?"
+        choices:
+          - "The asset tag on the server"
+          - "The configuration management database"
+          - "The server's warranty certificate"
+          - "The knowledge base"
+        answer: 1
+        why: "A CMDB records configuration items and the relationships between them, so it shows what depends on the server. An asset tag identifies the device, a warranty covers repairs, and the knowledge base holds fixes for known problems."
+      - id: ap2-4x-q32
+        type: mcq
+        q: "A department head wants twenty laptops bought this week on a personal credit card and then 'handed to IT to sort out'. Which asset-management process does this bypass?"
+        choices:
+          - "The change freeze"
+          - "The backup rotation"
+          - "The procurement life cycle"
+          - "The incident report"
+        answer: 2
+        why: "Procurement is the managed start of an asset's life: an approved request, purchase from approved suppliers, then tagging and recording before deployment, through to maintenance and disposal. Buying outside it leaves devices untracked, unlicensed or unsupported."
+      - id: ap2-4x-q33
+        type: mcq
+        q: "A technician discovered that a shared folder of customer records had been open to every employee for a month, and has fixed the permissions. Which document should now be written for management?"
+        choices:
+          - "A standard operating procedure"
+          - "A service-level agreement"
+          - "An onboarding checklist"
+          - "An incident report"
+        answer: 3
+        why: "An incident report records what happened, when it was found, what was exposed, what was done and what follows, so management can decide on notification and prevention. An SOP describes a routine task; it does not record a specific event."
+      - id: ap2-4x-q34
+        type: mcq
+        q: "A photographer keeps her archive on her laptop and on a USB disk that travels in the same bag. Which change brings her backups in line with the 3-2-1 rule?"
+        choices:
+          - "Add a third copy kept offsite, such as in cloud storage"
+          - "Buy a larger USB disk for the same bag"
+          - "Copy the archive to a second folder on the laptop"
+          - "Back up to the USB disk twice a day"
+        answer: 0
+        why: "3-2-1 means three copies, on two kinds of media, with one offsite. Her two copies travel together, so one stolen bag loses both; a third copy offsite meets the rule. More copies on the same laptop or disk add nothing against theft or fire."
+      - id: ap2-4x-q35
+        type: mcq
+        q: "An office is clearing a cupboard of dead monitors, keyboards and old phones whose data has already been wiped. How should they be disposed of?"
+        choices:
+          - "In the office's general waste skip"
+          - "Through a certified e-waste recycler"
+          - "Left outside for anyone to take"
+          - "Broken up for the paper recycling"
+        answer: 1
+        why: "Electronics contain lead, mercury and other hazardous materials, and regulations in most places require them to go to an approved e-waste recycler rather than to landfill. The product's safety documentation and the local authority's rules say how each item is handled."
+      - id: ap2-4x-q36
+        type: mcq
+        q: "A technician has not seen a fault before and is unsure of its cause. The customer asks, 'Can you fix this?' Which reply BEST shows a positive attitude and confidence while staying honest?"
+        choices:
+          - "'No idea, I've never seen this one before.'"
+          - "'This model is junk; you should have bought another.'"
+          - "'I'll find what's causing it and keep you updated as I go.'"
+          - "'It's definitely the hard drive.'"
+        answer: 2
+        why: "Projecting confidence means committing to a process and keeping the customer informed, without promising an answer you do not yet have. Admitting defeat undermines trust, criticising the customer's purchase is unprofessional, and naming a cause before diagnosis sets a false expectation."
+      - id: ap2-4x-q37
+        type: mcq
+        q: "A user received an email attachment named 'invoice.pdf.js'. On a Windows PC with default settings, what happens if it is double-clicked?"
+        choices:
+          - "Adobe Reader opens it as a document"
+          - "The browser shows it safely as a web page"
+          - "Notepad opens it as plain text"
+          - "Windows Script Host runs it as a script"
+        answer: 3
+        why: "On Windows a .js file is a JavaScript (JScript) script that Windows Script Host runs when it is opened, so it can download and start malware with the user's rights. That is why mail filters block script attachments, and why some companies associate .js and .vbs files with Notepad."
+      - id: ap2-4x-q38
+        type: mcq
+        q: "An old logon script, map.vbs, must now also run on the company's new Linux and macOS workstations. Why will it not work there as it is?"
+        choices:
+          - "VBScript runs only under Windows Script Host on Windows"
+          - "The .vbs extension is blocked by every firewall"
+          - "It must first be renamed to .sh"
+          - "Scripts cannot map network drives on Linux"
+        answer: 0
+        why: "A .vbs file is VBScript, interpreted by Windows Script Host, which exists only on Windows. It has to be rewritten, for example as a .sh shell script or a cross-platform .py script; renaming the file changes nothing about the language inside it."
+      - id: ap2-4x-m02
+        type: multi
+        q: "Which THREE of these are typical jobs for a scheduled script on staff workstations? Choose THREE."
+        choices:
+          - "Copying users' documents to the file server each night"
+          - "Collecting each PC's serial number and free disk space into a report"
+          - "Starting Windows Update and restarting PCs after hours"
+          - "Approving change requests on behalf of the change board"
+          - "Replacing a failed power supply"
+          - "Deciding which staff should be given admin rights"
+        answers: [0, 1, 2]
+        why: "Automated backups, gathering information and initiating updates (with restarts) are standard scripting use cases. Approving changes and deciding who gets admin rights are human decisions, and replacing hardware is physical work."
+      - id: ap2-4x-q39
+        type: mcq
+        q: "An IT team of two must push the same software, settings and patches to 150 office PCs, and see each PC's installed software from one console, without connecting to each desktop. Which kind of tool is designed for this?"
+        choices:
+          - "Screen-sharing software"
+          - "Desktop management software"
+          - "A site-to-site VPN"
+          - "Videoconferencing software"
+        answer: 1
+        why: "Desktop (endpoint) management software keeps an inventory of every managed PC and deploys software, settings and patches to groups of them centrally. Screen-sharing and remote desktop tools work on one machine at a time, and a VPN only provides the encrypted connection."
+      - id: ap2-4x-q40
+        type: mcq
+        q: "The help desk wants an AI assistant whose answers come only from the company's own knowledge-base articles, not from whatever it learned on the public internet. Which consideration is this about?"
+        choices:
+          - "The AI's response speed"
+          - "The AI's plagiarism checker"
+          - "The data source the AI draws on"
+          - "The licence type of the help-desk tool"
+        answer: 2
+        why: "An AI's output is only as reliable as the data it draws on; limiting it to the company's own reviewed articles, in a private deployment, makes its answers match approved procedures. Speed and licence type do not decide where the answers come from."
+
   # ──────────────── 4y · Operational procedures: exam-hard ────────────────
   - id: ap2-4y
     title: "Operational procedures under pressure"
@@ -1496,20 +1610,20 @@ units:
         type: mcq
         q: "To reach a new hot-desk, network and power cables have been laid loose across a busy walkway. What is the BEST fix?"
         choices:
-          - "Reroute the cables along the wall or under a rated floor cover"
-          - "Put a warning sign beside the cables"
-          - "Tape the cables down with office tape"
-          - "Leave them, since the walkway is well lit"
+          - "Reroute them along the wall or under a cable cover"
+          - "Put a wet-floor style warning sign beside them"
+          - "Tape them flat to the floor with office tape"
+          - "Leave them, as the walkway is well lit and wide"
         answer: 0
         why: "Good cable management removes the trip hazard itself by routing cables out of the walkway or protecting them under a proper cover. A sign or tape still leaves something to trip on and wears out quickly."
       - id: ap2-4y-q20
         type: mcq
         q: "A technician helps a customer over a videoconference and shares their screen to show a setting. Another customer's open ticket, with their name and phone number, is visible on the technician's desktop. What should the technician do in future?"
         choices:
-          - "Turn off the camera during sessions"
-          - "Share only the single application window being demonstrated"
+          - "Turn off the camera during every session"
+          - "Share only the one app window being shown"
           - "Record every session for quality purposes"
-          - "Use a different videoconferencing product"
+          - "Switch to a different videoconferencing product"
         answer: 1
         why: "Sharing one window instead of the whole desktop keeps other customers' confidential data out of view. The camera and the choice of product do nothing to stop the screen share exposing data."
 
@@ -1574,9 +1688,9 @@ units:
           - "Shut down the operating system"
           - "Unplug the power cord"
           - "Clip an ESD strap to bare metal on the chassis"
-          - "Remove the old module and fit the new one"
-          - "Place the old module in an antistatic bag"
-        why: "Power must be off and disconnected before the case is touched, the technician is grounded before handling parts, and a removed part goes straight into antistatic storage."
+          - "Remove the old module and place it in an antistatic bag"
+          - "Fit the new module and close the case"
+        why: "Power must be off and disconnected before the case is touched, the technician is grounded before handling parts, and a removed part goes straight into antistatic storage before the new one is fitted."
       - id: ap2-4y-o03
         type: order
         q: "An upset customer calls about a repeated fault. Put these steps in the order a technician should take them."

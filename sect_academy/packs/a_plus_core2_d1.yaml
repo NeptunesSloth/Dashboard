@@ -12,12 +12,14 @@ units:
       ## Editions and upgrades
 
       - **Home** cannot join a domain, host Remote Desktop, or run BitLocker, gpedit.msc or lusrmgr.msc. **Pro** can.
-      - **Pro for Workstations** (Windows 10) adds very large RAM and CPU counts and ReFS; **Enterprise** comes only through volume licensing. **N** editions omit media players.
+      - **Pro for Workstations** (listed under Windows 10; Windows 11 has one too) adds very large RAM and CPU counts and ReFS; **Enterprise** is sold only to organisations, through volume licensing or a Microsoft 365 subscription. **N** editions omit media players.
       - Home to Pro is an **edition upgrade**: enter a Pro key, no reinstall. A 32-bit Windows 10 cannot be upgraded in place to Windows 11, which is 64-bit only: that needs a **clean install**.
 
       ## Installing
 
-      Boot from USB, from the network (**PXE**), from an external drive or a recovery partition. If Setup sees no disk, **load the storage driver**. **Zero-touch** devices configure themselves at first sign-in.
+      Boot from USB, from the network (**PXE**), from an external drive or a recovery partition. If Setup sees no disk, **load the storage driver**. **Zero-touch** devices configure themselves at first sign-in. **Reset this PC** reinstalls Windows from a **Cloud download** (internet-based) or a **Local reinstall** from the files already on the PC.
+
+      Each **feature update** (24H2, 25H2) is serviced for a fixed time, 24 months for Home and Pro and 36 for Enterprise; Windows 10 itself reached end of support on 14 October 2025.
 
       ## Commands worth typing exactly
 
@@ -29,6 +31,8 @@ units:
       | Show your groups | whoami /groups |
       | Ping until stopped | ping -t host |
       | Connection owner PIDs | netstat -ano |
+      | Change drive and folder together | cd /d D:\Logs |
+      | Create a folder path | md C:\Data\Exports |
 
       Add `/?` to any command for its own help.
     items:
@@ -331,6 +335,83 @@ units:
         term: "UNC path"
         def: "The \\\\server\\share\\folder form used in File Explorer or commands to reach a shared folder on another computer by name, without mapping a drive letter."
 
+      # ── 220-1202 coverage added in the second check ──
+      - id: ap2-1x-q35
+        type: mcq
+        q: "In November 2026 a dental surgery still runs eight PCs on Windows 10 22H2. They were never enrolled in Extended Security Updates, and their hardware passes every Windows 11 check. What is the situation, and the fix?"
+        choices:
+          - "No security fixes since October 2025; upgrade them to Windows 11"
+          - "22H2 is the final release, so it is supported until 2028"
+          - "Defender definitions still update, so the PCs are fully protected"
+          - "Converting them to Windows 10 Pro restores monthly patches"
+        answer: 0
+        why: "Windows 10 reached end of support on 14 October 2025, and without ESU it receives no security updates, so every new flaw stays open. Defender's definitions do keep updating for a while, but they are not operating-system patches, and changing edition does not extend support; the hardware qualifies, so an in-place upgrade to Windows 11 is the fix."
+      - id: ap2-1x-q36
+        type: mcq
+        q: "Windows Update on a Windows 11 Pro PC keeps offering a feature update. The user wants to stay on her current version, 23H2, for good because it 'works fine'. What should the technician tell her?"
+        choices:
+          - "Feature updates only add features, so skipping them carries no risk"
+          - "Each version is patched for a set time, and 23H2 Pro's time is up"
+          - "23H2 keeps getting security updates for as long as Windows 11 is sold"
+          - "Pausing updates five weeks at a time keeps 23H2 safe indefinitely"
+        answer: 1
+        why: "Every Windows feature update is serviced for a fixed period (24 months for Home and Pro, 36 for Enterprise and Education), and Windows 11 23H2 Home and Pro stopped receiving security updates in November 2025. Pausing only delays updates, for up to five weeks; installing the newer feature update keeps the PC patched."
+      - id: ap2-1x-q37
+        type: mcq
+        q: "A laptop's Windows 11 installation is damaged, and its own Windows files are too corrupt to rebuild from. Nobody has a USB installer and the firm has no deployment server, but the laptop has a fast internet connection. Which reinstall method fits?"
+        choices:
+          - "Reset this PC with Local reinstall"
+          - "A network PXE boot from a deployment server"
+          - "Reset this PC with Cloud download"
+          - "Startup Repair from the recovery environment"
+        answer: 2
+        why: "Cloud download fetches a fresh copy of Windows from Microsoft over the internet, so it does not depend on the damaged local files. Local reinstall rebuilds Windows from the files already on the PC, PXE needs a deployment server the firm does not have, and Startup Repair fixes boot files, not a damaged installation."
+      - id: ap2-1x-q38
+        type: mcq
+        q: "After moving from Windows 10 to Windows 11, a user dislikes that the Start button and app icons now sit in the middle of the taskbar, and wants them on the left as before. Where is this changed?"
+        choices:
+          - "System > Display > Scale and layout"
+          - "Accessibility > Visual effects > Animation effects"
+          - "System > Multitasking > Snap windows"
+          - "Personalization > Taskbar > Taskbar behaviors"
+        answer: 3
+        why: "Windows 11 centres the taskbar by default, one of its interface changes from Windows 10; Taskbar alignment under Personalization > Taskbar > Taskbar behaviors moves it back to the left. Display scaling changes the size of everything, not where the taskbar icons sit."
+      - id: ap2-1x-q39
+        type: mcq
+        q: "At a Command Prompt showing C:\\Users\\sam>, a technician types 'cd D:\\Logs', but the prompt still shows C:\\Users\\sam>. Which command changes to D:\\Logs in one step?"
+        choices:
+          - "cd /d D:\\Logs"
+          - "cd .. D:\\Logs"
+          - "md D:\\Logs"
+          - "dir D:\\Logs"
+        answer: 0
+        why: "In Command Prompt, cd on its own sets the current folder of the other drive without switching to it; /d changes drive and folder together (typing D: afterwards also works). cd .. moves up one level, md creates a folder, and dir only lists one."
+      - id: ap2-1x-q40
+        type: mcq
+        q: "A script must create the folder C:\\Data\\Exports\\2026, and neither Data nor Exports exists yet. Which single command creates the whole path?"
+        choices:
+          - "rmdir /s C:\\Data\\Exports\\2026"
+          - "md C:\\Data\\Exports\\2026"
+          - "cd C:\\Data\\Exports\\2026"
+          - "dir /s C:\\Data\\Exports\\2026"
+        answer: 1
+        why: "md (mkdir) creates every missing folder along the path when command extensions are on, as they are by default. rmdir removes folders, cd only moves into a folder that already exists, and dir lists contents."
+      - id: ap2-1x-q41
+        type: mcq
+        q: "A technician needs to know which robocopy switch copies NTFS permissions, on a server with no internet access. What is the quickest way to find out?"
+        choices:
+          - "robocopy /l"
+          - "winver"
+          - "robocopy /?"
+          - "man robocopy"
+        answer: 2
+        why: "Adding /? to a Windows command prints its own help, listing every switch (here /SEC, the same as /COPY:DATS). /l only lists what a copy would do without copying, winver shows the Windows version, and man is the Linux help command."
+
+      - id: ap2-1x-standby
+        type: concept
+        term: "Standby (Modern Standby)"
+        def: "The low-power state, called Sleep in current Windows, that keeps the open session in memory; on many current laptops it is a connected mode that can keep fetching mail and updates while the screen is off."
+
   # ───────── 1y · macOS, Linux, application installs, cloud productivity ─────────
   - id: ap2-1y
     title: "macOS and Linux in depth, installing apps and cloud tools"
@@ -346,7 +427,7 @@ units:
       | ~/Library | The same, for one user (hidden in Finder) |
       | /System | The protected operating system itself |
 
-      Uninstall by dragging the app to the Trash; leftovers sit in `~/Library`. **Rapid Security Responses** patch urgent flaws between full updates (macOS 26 Tahoe delivers them as **Background Security Improvements**). App permissions such as screen and audio recording are granted in **Privacy & Security**. **Continuity** passes work between devices on the same Apple account.
+      Uninstall by dragging the app to the Trash; leftovers sit in `~/Library`. **Rapid Security Responses** patch urgent flaws between full updates (macOS 26 Tahoe delivers them as **Background Security Improvements**). App permissions such as screen and audio recording are granted in **Privacy & Security**. Macs need the usual care too: updates, **Gatekeeper** and the built-in **XProtect** scanner, and backups. **Continuity** passes work between devices on the same Apple account.
 
       ## Linux syntax
 
@@ -358,8 +439,11 @@ units:
       | Mail servers for a domain | dig example.com MX |
       | Headers only from a URL | curl -I https://host |
       | Start a service at boot | systemctl enable nginx |
+      | Rename or move a file | mv old.txt new.txt |
+      | Delete a folder and its contents | rm -r ~/old |
+      | Show addresses, then routes | ip addr, ip route |
 
-      Name resolution reads `/etc/hosts` and then the servers in `/etc/resolv.conf`. Check a filesystem with `fsck` only while it is **unmounted**.
+      Name resolution reads `/etc/hosts` and then the servers in `/etc/resolv.conf`. Check a filesystem with `fsck` only while it is **unmounted**. **XFS** (the Red Hat default) can grow but never shrink; **ext4** can do both. The **GRUB** bootloader menu can start an older kernel.
 
       ## Applications and cloud
 
@@ -393,7 +477,7 @@ units:
         q: "In 2023 a Mac running macOS Ventura was offered an update named 'macOS Ventura 13.4.1 (a)' that installed in minutes with a quick restart. What was it?"
         choices: ["A beta release of the next major macOS version", "A firmware update for the Mac's SSD", "A Time Machine snapshot", "A Rapid Security Response"]
         answer: 3
-        why: "Rapid Security Responses carry urgent security fixes between full updates and are labelled with a letter suffix; 13.4.1 (a) was a real one. A beta release is installed only through the beta programme and is a full update, not a small patch. In macOS 26 Tahoe the same job is done by Background Security Improvements, which also carry a letter suffix."
+        why: "Rapid Security Responses carry urgent security fixes between full updates and are labelled with a letter suffix; 13.4.1 (a) was a real one. A beta release is installed only through the beta programme and is a full update, not a small patch. From macOS 26.1 Tahoe the same job passes to Background Security Improvements, which install automatically."
       - id: ap2-1y-q03
         type: mcq
         q: "A user copies text on her iPhone and expects to paste it on her Mac with Universal Clipboard, but nothing appears. Both have Bluetooth and Wi-Fi on. What should be checked next?"
@@ -403,7 +487,7 @@ units:
       - id: ap2-1y-q04
         type: mcq
         q: "During a video call on a Mac, the conferencing app shows only a blank desktop when the user tries to share her screen. What is the MOST likely fix?"
-        choices: ["Turn on Screen Sharing under General > Sharing", "Allow the app under Privacy & Security > Screen & System Audio Recording", "Add the app to the Dock", "Run First Aid in Disk Utility"]
+        choices: ["Turn on Screen Sharing under General > Sharing", "Allow the app in Privacy & Security settings", "Add the app to the Dock and reopen it", "Run First Aid on the startup disk in Disk Utility"]
         answer: 1
         why: "macOS requires each app to be allowed in Privacy & Security > Screen & System Audio Recording (called Screen Recording before macOS Sequoia) before it can capture the screen. Screen Sharing in Sharing lets other people remotely control the Mac, which is a different feature."
       - id: ap2-1y-m01
@@ -596,6 +680,157 @@ units:
         answer: 1
         why: "Files On-Demand lists all files but downloads each only when it is opened. 'Always keep on this device' forces full local copies, which cannot fit on the drive."
 
+      # ── 220-1202 coverage added in the second check ──
+      - id: ap2-1y-q15
+        type: mcq
+        q: "A Linux workstation's 2 TB data volume was formatted with XFS when Red Hat Enterprise Linux was installed. The administrator now wants to shrink it to free space for a new partition. What is the problem?"
+        choices:
+          - "XFS can be grown but not shrunk"
+          - "XFS cannot hold volumes larger than 1 TB"
+          - "XFS volumes cannot be mounted at boot through /etc/fstab"
+          - "Only ext4 may be used on Red Hat systems"
+        answer: 0
+        why: "XFS, the default filesystem on Red Hat Enterprise Linux, can be enlarged while mounted but cannot be shrunk; the data must be backed up, the volume recreated smaller and the data restored. ext4 can be shrunk while unmounted, which is one practical difference between the two."
+      - id: ap2-1y-q16
+        type: mcq
+        q: "A designer will use a new external SSD only with her Mac, which runs a current version of macOS, for Time Machine backups. Disk Utility offers several formats. Which should be chosen?"
+        choices:
+          - "exFAT"
+          - "APFS"
+          - "FAT32"
+          - "NTFS"
+        answer: 1
+        why: "APFS is Apple's current filesystem, and Time Machine formats new backup disks as APFS from macOS 11 Big Sur on. exFAT is for sharing a drive with Windows, FAT32 cannot hold a file of 4 GB or more, and macOS cannot write to NTFS without extra software."
+      - id: ap2-1y-q17
+        type: mcq
+        q: "A company adds Macs to its Windows fleet. A manager says Macs 'cannot get malware', so they need no protection or maintenance. What should the technician recommend?"
+        choices:
+          - "Leave them alone, since macOS cannot run malicious code"
+          - "Rely on the Windows PCs' antivirus to protect the network"
+          - "Keep macOS updated, Gatekeeper on and anti-malware running"
+          - "Install apps only from websites, never the App Store"
+        answer: 2
+        why: "macOS is targeted by malware, so desktop best practice applies: install updates and Rapid Security Responses, keep Gatekeeper and the built-in XProtect scanning on, add anti-malware where policy requires it, and back up with Time Machine. Antivirus on other PCs does not protect the Macs themselves."
+      - id: ap2-1y-q18
+        type: mcq
+        q: "A Mac user on macOS Sequoia needs to add the office's network printer and its scanner. Where is this done?"
+        choices:
+          - "Finder > Network"
+          - "Disk Utility"
+          - "System Settings > General > Sharing"
+          - "System Settings > Printers & Scanners"
+        answer: 3
+        why: "Printers & Scanners in System Settings (System Preferences before macOS 13 Ventura) adds printers and scanners, local or on the network. Sharing turns on services the Mac offers to others, such as sharing its own printer."
+      - id: ap2-1y-q19
+        type: mcq
+        q: "A Mac laptop is connected to an external monitor that sits to its left, but the pointer leaves the laptop screen only through its right edge. Where is this fixed?"
+        choices:
+          - "Displays settings: arrange the screens"
+          - "Mission Control: add a second desktop"
+          - "Accessibility settings: turn on Zoom"
+          - "Finder settings: show external disks"
+        answer: 0
+        why: "The Displays settings show each screen as a box that can be dragged to match the desk layout, and also set mirroring, resolution and the main display. Mission Control manages desktops (Spaces), not where the monitors sit."
+      - id: ap2-1y-q20
+        type: mcq
+        q: "After a user changed her email password on the web, her Mac keeps trying the old one and the mail account fails. Where is the old password saved, so that it can be updated or removed?"
+        choices:
+          - "FileVault"
+          - "Keychain Access"
+          - "Time Machine"
+          - "Disk Utility"
+        answer: 1
+        why: "Keychain stores the passwords that Mail, Safari and Wi-Fi fill in automatically; updating or deleting the stale entry in Keychain Access (or the Passwords app in newer macOS) stops the old one being sent. FileVault encrypts the disk and does not hold account passwords."
+      - id: ap2-1y-q21
+        type: mcq
+        q: "A Mac user wants one full set of windows for a project and another for email, and to swipe between them. What should she set up?"
+        choices:
+          - "A second user account for email"
+          - "Stacks on the desktop for each task"
+          - "A second desktop in Mission Control"
+          - "A separate Finder tab for each job"
+        answer: 2
+        why: "Mission Control shows a strip of desktops (Spaces) where new ones are added; each holds its own windows, and a swipe moves between them. A second user account would mean signing in and out, Stacks only group desktop files, and Finder tabs only organise folders."
+      - id: ap2-1y-q22
+        type: mcq
+        q: "A user gets a new Mac and wants the text conversations from her iPhone, and her FaceTime calls, to appear on it too. What must she do on the Mac?"
+        choices:
+          - "Pair the iPhone to the Mac over Bluetooth"
+          - "Restore her iPhone backup onto the Mac"
+          - "Copy her messages across with Time Machine"
+          - "Sign in with the same Apple account"
+        answer: 3
+        why: "iMessage and FaceTime follow the Apple account (Apple ID): signed in with the same account, with Messages in iCloud on, the Mac shows her conversations and can take her calls. Bluetooth pairing alone does not sync messages, and an iPhone backup cannot be restored onto a Mac."
+      - id: ap2-1y-q23
+        type: mcq
+        q: "A MacBook user wants to open Mission Control without the keyboard, but swiping up with three fingers does nothing. Where is this turned on?"
+        choices:
+          - "Trackpad settings: More Gestures"
+          - "Desktop & Dock settings: Hot Corners"
+          - "Accessibility settings: Pointer Control"
+          - "Keyboard settings: Shortcuts"
+        answer: 0
+        why: "Trackpad gestures, such as swiping up with three or four fingers for Mission Control, are switched on in System Settings > Trackpad > More Gestures. Hot Corners open Mission Control by moving the pointer into a screen corner, which is a different feature."
+      - id: ap2-1y-q24
+        type: mcq
+        q: "A Linux user must rename report_draft.txt to report_final.txt in the same folder, keeping only one copy. Which command does this?"
+        choices:
+          - "cp report_draft.txt report_final.txt"
+          - "mv report_draft.txt report_final.txt"
+          - "rm report_draft.txt report_final.txt"
+          - "chown report_draft.txt report_final.txt"
+        answer: 1
+        why: "mv moves a file, and moving it to a new name in the same folder renames it. cp would leave two copies, rm would delete both names given to it, and chown changes ownership."
+      - id: ap2-1y-q25
+        type: mcq
+        q: "A Linux technician must delete the folder ~/old-builds, which holds many files and subfolders. Which command removes it and everything inside?"
+        choices:
+          - "rm ~/old-builds"
+          - "rmdir ~/old-builds"
+          - "rm -r ~/old-builds"
+          - "mv ~/old-builds /tmp"
+        answer: 2
+        why: "rm -r (recursive) removes a directory and its contents. Plain rm refuses to delete a directory, rmdir removes only an empty one, and mv just moves it elsewhere."
+      - id: ap2-1y-q26
+        type: mcq
+        q: "A Linux desktop cannot reach any website. The technician first wants to see the IP address on its network interface and then its default gateway. Which commands show these?"
+        choices:
+          - "dig, then curl"
+          - "df, then du"
+          - "ps, then top"
+          - "ip addr, then ip route"
+        answer: 3
+        why: "ip addr (ip a) lists each interface's addresses, and ip route shows the routing table, including the default gateway. dig and curl test DNS and web services once the addressing is known to be right."
+      - id: ap2-1y-q27
+        type: mcq
+        q: "A Linux workstation fails to start after a kernel update. The technician wants to start it once with the previous kernel, which is still installed. Where is that chosen?"
+        choices:
+          - "The GRUB boot menu"
+          - "The /etc/fstab file"
+          - "The systemd service list"
+          - "The /etc/passwd file"
+        answer: 0
+        why: "The bootloader (GRUB on most distributions) loads the kernel, and its menu, under 'Advanced options', lists the older installed kernels to boot instead. /etc/fstab controls which filesystems are mounted, and systemd starts services only after a kernel is running."
+      - id: ap2-1y-q28
+        type: mcq
+        q: "A new hire can open the company's word processor and presentation app only in the browser; the desktop versions say they are not licensed. Colleagues in the same role have the desktop apps. What should the administrator do?"
+        choices:
+          - "Reinstall the office suite on her laptop"
+          - "Assign her the same licence as her colleagues"
+          - "Run identity synchronisation again now"
+          - "Turn on Files On-Demand in the sync client"
+        answer: 1
+        why: "Cloud suites enable features per licence: a plan that covers only the web apps lets her sign in and edit online, but the desktop apps check her account and find no entitlement. Assigning the right licence fixes it; her identity is already synchronised, since she can sign in."
+      - id: ap2-1y-spotlight
+        type: concept
+        term: "Spotlight"
+        def: "The macOS system-wide search, opened with Command + Space, that finds files, apps, settings and messages and can launch an app by typing its name."
+
+      - id: ap2-1y-terminal
+        type: concept
+        term: "Terminal (macOS)"
+        def: "The macOS application in Applications > Utilities that opens a command-line shell, zsh by default, for typing Unix commands such as ls, cd and sudo."
+
   # ───────────────── 1z2 · Exam-hard practice: operating systems ─────────────────
   - id: ap2-1z2
     title: "Exam-hard practice: operating systems"
@@ -618,6 +853,10 @@ units:
       | /etc/hosts and /etc/resolv.conf | A name entry, or which DNS server |
       | systemctl start and enable | Now, or at every boot |
       | Edition upgrade and clean install | Keeps everything, or wipes |
+
+      ## Control Panel and Settings jobs
+
+      Default printer: Devices and Printers. Default audio output: Sound. Account type: User Accounts. Static IP: Network and Sharing Center, Change adapter settings. Allow RDP: System, Remote settings. Lid action and power plans: Power Options. Shortcuts to the consoles: Administrative Tools (Windows Tools in Windows 11). Automatic clean-up: Settings > System > Storage > Storage Sense.
 
       Choose TWO and Choose THREE items are marked all-or-nothing, as on the exam. Order items stand in for the performance-based questions: think about what each step needs to have happened first.
     items:
@@ -809,13 +1048,13 @@ units:
         why: "Windows 11 requires TPM 2.0, Secure Boot-capable UEFI, 64 GB of storage, 4 GB of RAM and a supported 64-bit CPU. It needs no dedicated GPU or NVMe drive, and the RAM minimum is 4 GB, not 16 GB."
       - id: ap2-1z2-q19
         type: mcq
-        q: "A user's Windows 10 PC has damaged system files that sfc cannot fix, but she wants to keep her installed applications and files. Which installation type BEST fits?"
+        q: "A user's Windows 11 PC has damaged system files that sfc cannot fix, but she wants to keep her installed applications and files. Which installation type BEST fits?"
         choices: ["A clean install from USB", "A repair installation that keeps everything", "Restoring the recovery partition's factory image", "A multiboot setup with a second copy of Windows"]
         answer: 1
-        why: "A repair installation rewrites the operating system files while keeping applications, settings and data. Both a clean install and a factory restore remove the user's applications."
+        why: "A repair installation rewrites the operating system files while keeping applications, settings and data (Windows 11 also offers it as 'Fix problems using Windows Update' under System > Recovery). Both a clean install and a factory restore remove the user's applications."
       - id: ap2-1z2-q20
         type: mcq
-        q: "A Windows 10 Home PC runs the 32-bit version on a 64-bit capable CPU with TPM 2.0 and UEFI. The owner wants Windows 11 and to keep her files. What is the correct approach?"
+        q: "Now that Windows 10 support has ended, the owner of a Windows 10 Home PC running the 32-bit version on a 64-bit capable CPU with TPM 2.0 and UEFI wants Windows 11 and to keep her files. What is the correct approach?"
         choices:
           - "Run the Windows 11 in-place upgrade directly"
           - "Upgrade to Windows 10 Pro first, then run the in-place upgrade"
@@ -853,10 +1092,10 @@ units:
         why: "The Users tab lists every signed-in session with its resource use and offers Sign out and Disconnect. The Processes tab can end individual programs but does not end another user's session."
       - id: ap2-1z2-q25
         type: mcq
-        q: "After a Windows 11 feature update, a PC's C: drive is nearly full. The update has been stable for weeks. Which tool safely removes the previous Windows installation files?"
-        choices: ["Disk Cleanup, 'Clean up system files'", "Optimize Drives", "chkdsk /r", "Resource Monitor"]
+        q: "A Windows 11 feature update installed five days ago left a PC's C: drive nearly full. The update works well and nobody will roll it back. Which tool safely removes the previous Windows installation files?"
+        choices: ["Disk Cleanup, 'Clean up system files'", "Optimize Drives, 'Optimize' on C:", "chkdsk C: /r from an elevated prompt", "Resource Monitor, Disk tab"]
         answer: 0
-        why: "Disk Cleanup's system-file option can delete the previous Windows installation, often many gigabytes. Optimize Drives rearranges or trims data; it does not free space."
+        why: "Disk Cleanup's system-file option can delete the previous Windows installation, often many gigabytes (Windows removes it by itself after ten days; deleting it sooner gives up the way back). Optimize Drives rearranges or trims data; it does not free space."
       - id: ap2-1z2-q26
         type: mcq
         q: "A user cannot open a share that requires membership of the group 'Finance-RW'. Without opening any GUI, how can the user confirm whether the current sign-in token contains that group?"
@@ -908,3 +1147,95 @@ units:
           - "Fast startup restores open applications after a shutdown"
         answers: [0, 1]
         why: "Hibernate writes memory to disk and turns the power off, so it is the right choice for her; sleep keeps RAM powered and slowly drains the battery. Fast startup saves only the kernel session, not the user's open applications."
+
+      # ── 220-1202 coverage added in the second check ──
+      - id: ap2-1z2-q32
+        type: mcq
+        q: "A user's documents keep going to an old inkjet instead of the new office printer, which is already installed. In Control Panel, which item sets the new printer as the default?"
+        choices:
+          - "Devices and Printers"
+          - "Device Manager"
+          - "Programs and Features"
+          - "Indexing Options"
+        answer: 0
+        why: "Devices and Printers sets the default printer; in Windows 11 it opens Settings > Bluetooth & devices, where under Printers & scanners 'Let Windows manage my default printer' must also be off, or Windows keeps choosing the last printer used. Device Manager handles hardware drivers, not which printer applications print to."
+      - id: ap2-1z2-q33
+        type: mcq
+        q: "A technician must open a PC's Ethernet adapter properties to set a static IPv4 address, using the classic Control Panel. Which item leads there through 'Change adapter settings'?"
+        choices:
+          - "Internet Options"
+          - "Network and Sharing Center"
+          - "Windows Defender Firewall"
+          - "Device Manager"
+        answer: 1
+        why: "Network and Sharing Center shows the active networks and links to Change adapter settings, where each adapter's IPv4 properties are set. Internet Options holds browser and proxy settings, and Device Manager configures the adapter's driver, not its IP address."
+      - id: ap2-1z2-q34
+        type: mcq
+        q: "A Windows 11 Pro office PC must accept Remote Desktop connections from the IT team. The technician opens System Properties from System > Advanced system settings. Which setting turns this on?"
+        choices:
+          - "Advanced tab: Performance options"
+          - "Computer Name tab: Change workgroup"
+          - "Remote tab: Allow remote connections"
+          - "System Protection tab: Configure"
+        answer: 2
+        why: "The Remote tab of System Properties allows incoming RDP connections (Settings > System > Remote Desktop does the same), on Pro and above only. Performance options set visual effects and virtual memory, and the Computer Name tab joins a workgroup or domain."
+      - id: ap2-1z2-q35
+        type: mcq
+        q: "A user plugs a USB headset into a Windows PC, but meeting audio still plays through the monitor's speakers. Which Control Panel item sets the headset as the default playback device?"
+        choices:
+          - "Devices and Printers"
+          - "Ease of Access"
+          - "Power Options"
+          - "Sound"
+        answer: 3
+        why: "The Sound item's Playback tab lists every output device and sets the default (Settings > System > Sound does the same). Devices and Printers shows the headset as a device, but it is not where the default audio output is chosen."
+      - id: ap2-1z2-q36
+        type: mcq
+        q: "On a small-office Windows 11 Home PC, a technician must change an existing local account from Administrator to Standard without deleting it. Which Control Panel item does this directly?"
+        choices:
+          - "User Accounts"
+          - "Credential Manager"
+          - "Windows Defender Firewall"
+          - "Mail"
+        answer: 0
+        why: "User Accounts has 'Manage another account', where 'Change the account type' switches a local account between Administrator and Standard; on Home, which lacks lusrmgr.msc, it is the usual route. Credential Manager stores saved passwords and does not change account rights."
+      - id: ap2-1z2-q37
+        type: mcq
+        q: "A new technician asks which Control Panel item is a single folder of shortcuts to Event Viewer, Services, Task Scheduler and Performance Monitor. Which is it?"
+        choices:
+          - "Programs and Features"
+          - "Administrative Tools"
+          - "Devices and Printers"
+          - "Network and Sharing Center"
+        answer: 1
+        why: "Administrative Tools, renamed Windows Tools in Windows 11, is a folder of shortcuts to the management consoles. Programs and Features manages installed software, not the administrative snap-ins."
+      - id: ap2-1z2-q38
+        type: mcq
+        q: "A video editor's desktop renders slowly. Power Options shows the 'Power saver' plan selected, and its advanced settings cap the maximum processor state at 50%. Which change is appropriate?"
+        choices:
+          - "Turn on fast startup in Power Options"
+          - "Turn off USB selective suspend in the plan"
+          - "Select the High performance plan"
+          - "Set the plan's sleep timer to Never"
+        answer: 2
+        why: "A power plan bundles processor, display and sleep settings, and this one holds the processor at half speed to save energy; a performance plan suits a workstation doing heavy rendering. Fast startup only changes how the PC boots, and the sleep timer and USB settings do not limit the processor."
+      - id: ap2-1z2-q39
+        type: mcq
+        q: "A manager presents from a laptop connected to a projector and an external keyboard, and wants to close the lid without the laptop going to sleep. Which setting is changed?"
+        choices:
+          - "Fast startup: turned on"
+          - "USB selective suspend: disabled"
+          - "Hibernate after: 30 minutes"
+          - "Lid close action: Do nothing"
+        answer: 3
+        why: "'Choose what closing the lid does' in Power Options decides whether closing the lid sleeps, hibernates, shuts down or does nothing; set to Do nothing when plugged in, the laptop keeps driving the projector. Fast startup and selective suspend do not react to the lid."
+      - id: ap2-1z2-q40
+        type: mcq
+        q: "A Windows 11 user's C: drive keeps filling with temporary files and old Recycle Bin contents. She wants Windows to clear these automatically from now on. Which setting does this?"
+        choices:
+          - "Storage Sense, under System > Storage"
+          - "Optimize Drives, on a weekly schedule"
+          - "Indexing Options, rebuilding the index"
+          - "Disk Management, extending C:"
+        answer: 0
+        why: "Storage Sense in Settings > System > Storage deletes temporary files and old Recycle Bin items on a schedule. Optimize Drives defragments or trims, which frees no space, and extending C: in Disk Management needs unallocated space beside it."
