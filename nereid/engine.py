@@ -1595,7 +1595,12 @@ def mistakes(course: str | None = None, limit: int = 40) -> dict:
                     rows[-1]["expected_k"] = " / ".join(ln.get("l2_k") or ln["l2"] for ln in mine)
             elif it.get("l2_k") and rows[-1]["expected"] == it["l2"]:
                 rows[-1]["expected_k"] = it["l2_k"]
-        rows.sort(key=lambda r: (-r["n"], -r["ts"]))
+        from . import prompts                # sure, but wrong (prompts.py): first, and said
+        sure = prompts.marked()
+        for r in rows:
+            if r["item"] in sure:
+                r["sure"] = True
+        rows.sort(key=lambda r: (r["item"] not in sure, -r["n"], -r["ts"]))
         return {"ok": True, "count": len(rows), "items": rows[:limit]}
 
 
@@ -1613,7 +1618,9 @@ def build_special(kind: str, course: str | None = None, now: float | None = None
         aside = _aside(st)
         if kind == "mistakes":
             ms = st.get("mistakes", {})
-            for iid in sorted(ms, key=lambda k: (-ms[k]["n"], -ms[k]["ts"])):
+            from . import prompts            # sure, but wrong (prompts.py) first
+            sure = prompts.marked()
+            for iid in sorted(ms, key=lambda k: (k not in sure, -ms[k]["n"], -ms[k]["ts"])):
                 it = index.get(iid)
                 if it and it["pack"] in ids and iid not in aside:
                     pack = packs.get(it["pack"])
@@ -1812,10 +1819,12 @@ def build_session(course: str | None = None, size: int | None = None, now: float
             ex["n"] = i
         sid = _open_session(st, issued_items(woven), False, now)
         listening.opened(st, sid, woven)
+        from . import prompts      # prompts.py: a new certificate unit's pre-questions, on its note
+        prompts.offer(st, unit_notes, {it["id"] for _, it in fresh}, seed, met)
         state.save()
         return {"ok": True, "exercises": woven, "notes": unit_notes, "due_total": backlog,
                 "reviews": len(reviews), "new": len(new_exs), "courses": ids,
-                "session": sid, "practice": False}
+                "session": sid, "practice": False, "prompts": prompts.session_view(st)}
 
 
 def build_practice(course: str | None = None, now: float | None = None) -> dict:
@@ -1831,7 +1840,9 @@ def build_practice(course: str | None = None, now: float | None = None) -> dict:
             it = index.get(iid)
             if it and c.get("reps") and it["pack"] in ids and it["type"] != "listening" and iid not in aside:
                 known.append((fsrs.retrievability(max(0.0, (now - c["last"]) / fsrs.DAY), c["s"]), it, c))
-        known.sort(key=lambda t: t[0])
+        from . import prompts                # sure, but wrong (prompts.py) first, then the weakest
+        sure = prompts.marked()
+        known.sort(key=lambda t: (t[1]["id"] not in sure, t[0]))
         seed = int(now // 60)
         exs = []
         for _, it, c in known[:PRACTICE_SIZE]:
@@ -1848,7 +1859,7 @@ def build_practice(course: str | None = None, now: float | None = None) -> dict:
 
 
 def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: bool = False,
-           claim: bool = False, session: str | None = None, now: float | None = None) -> dict:
+           claim: bool = False, session: str | None = None, now: float | None = None, sure: bool | None = None) -> dict:
     """Grade one answer; schedule the card (first attempt only).
 
     With ``session`` (always, over HTTP) the server decides what counts: only an
@@ -1887,6 +1898,9 @@ def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: boo
                 out[k] = res[k]
         if mode.startswith("line:") and it["type"] == "dialogue":
             out["line"] = line_view(it["lines"][int(mode.split(":", 1)[1])])     # the one line asked, to show as the pair
+        from . import prompts                # prompts.py: "Why?" before the reason (the page folds the reasons)
+        if prompts.fold(st, it, bool(res["correct"]), sure):
+            out["fold"] = True
         if not retry and not practice and clock.wrong(st, now):
             # The date reads wrong (clock.py): the answer is checked like a practice one, and nothing is
             # scheduled against that date. Home says what to check.
@@ -1908,9 +1922,13 @@ def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: boo
             grade = fsrs.EASY       # "I already know this" — and proved it by typing it cold
         else:
             grade = fsrs.GOOD
+        grade, said = prompts.regrade(st, it, bool(res["correct"]), sure, grade, session, now)    # sure / not sure (prompts.py)
+        if said:
+            out["sure_said"] = said
         new_card = _review(st, card, grade, now)
         # right first answers: the exercise ladder (_mode_for). A conversation counts as understood on Good only.
-        new_card["ok"] = _rung(card) + (1 if res["correct"] and not (it["type"] == "listening" and res["flag"]) else 0)
+        # (a right answer the learner said was a guess, prompts.GUESS, is not counted as known: no rung)
+        new_card["ok"] = _rung(card) + (1 if res["correct"] and not (it["type"] == "listening" and res["flag"]) and said != prompts.GUESS else 0)
         new_card.pop("placed", None)         # the typed check after a placement skip has now been made
         st["cards"][item_id] = new_card
         d = _day(st, now)

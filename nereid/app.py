@@ -263,6 +263,7 @@ class AnswerIn(BaseModel):
     answer: str | list[str] = ""
     retry: bool = False
     claim: bool = False
+    sure: bool | None = None     # "Sure" / "Not sure" tapped with a certificate question (prompts.py); absent: not tapped
 
 
 class LineIn(BaseModel):
@@ -463,7 +464,8 @@ def listen_gaps(body: ListenIn):
 @app.post("/api/answer", dependencies=API)
 def answer(body: AnswerIn):
     res = undo.answered(body.session, [body.item], lambda now: engine.answer(
-        body.item, body.mode, _clip(body.answer), retry=body.retry, claim=body.claim, session=body.session, now=now))
+        body.item, body.mode, _clip(body.answer), retry=body.retry, claim=body.claim, session=body.session, now=now,
+        sure=body.sure))
     if not res["ok"]:
         raise HTTPException(400, res["error"])
     return res
@@ -721,6 +723,16 @@ from . import search, standing  # noqa: E402
 
 app.include_router(search.api, dependencies=API)
 app.include_router(standing.api, dependencies=API)
+
+# three optional prompts in a study session (prompts.py; the page's side: prompts.js), behind the same token guard
+from . import prompts  # noqa: E402
+
+app.include_router(prompts.api, dependencies=API)
+
+
+@app.get("/prompts.js")
+def prompts_js():
+    return _file("prompts.js", "text/javascript")
 
 
 @app.get("/learned.js")

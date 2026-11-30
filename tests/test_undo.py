@@ -353,7 +353,7 @@ def _changed(was: dict, now: dict) -> set:
     for k in set(was) | set(now):
         if was.get(k) == now.get(k):
             continue
-        if k in ("cards", "days", "sessions"):
+        if k in ("cards", "days", "sessions") or k in {top for top, _ in undo.NESTED}:
             out |= {(k, i) for i in set(was[k]) | set(now[k]) if was[k].get(i) != now[k].get(i)}
         else:
             out.add((k,))
@@ -362,7 +362,7 @@ def _changed(was: dict, now: dict) -> set:
 
 def _uncovered(was: dict, now: dict, sid: str, items: list[str]) -> set:
     day = engine.day_of(now, time.time())
-    kept = {("cards", i) for i in items} | {("days", day), ("sessions", sid)} | {(k,) for k in undo.WHOLE}
+    kept = {("cards", i) for i in items} | {("days", day), ("sessions", sid)} | {(k,) for k in undo.WHOLE} | set(undo.NESTED)
     return _changed(was, now) - kept
 
 
@@ -386,7 +386,7 @@ def test_an_answer_changes_nothing_undo_does_not_keep(monkeypatch):
                         st["mistakes"][it["id"]] = {"n": 1, "ts": time.time() - DAY, "given": "x"}
                     sid = _issue([it["id"]])
                     was = copy.deepcopy(state.get())
-                    engine.answer(it["id"], mode, given, session=sid)
+                    engine.answer(it["id"], mode, given, session=sid, sure=True)     # (a certificate question: "Sure", prompts.py)
                     assert not _uncovered(was, state.get(), sid, [it["id"]]), (t, mode, review)
                     seen += 1
     assert seen >= 4 * (sum(len(m) for m in engine._MODES.values()) - len(engine._MODES["listening"]))
@@ -558,3 +558,32 @@ def test_a_save_that_fails_during_the_undo(tmp_path, monkeypatch):
     assert not state.unsaved()
     saved = json.loads((tmp_path / "s.json").read_text())
     assert it["id"] not in saved["cards"] and sum(d.get("undos", 0) for d in saved["days"].values()) == 1
+
+
+def test_a_sure_miss_is_undone_exactly_and_the_settings_changed_since_are_kept():
+    """prompts.py: an answer marked "Sure" and wrong puts its card on the "sure, but wrong" list; undo takes it off
+    again, byte for byte. The prompts' switches and pre-question offers are not the answer's: changed between the
+    answer and the undo, they neither stop the undo nor are put back by it."""
+    from nereid import prompts
+    it = _first("mcq", lambda x: prompts.eligible(x))
+    engine.enroll(it["pack"])
+    sid = _issue([it["id"]])
+    before = _dump()
+    res = _answer(sid, it["id"], "mcq", "zz", sure=True)
+    assert res["sure_said"] == prompts.SURE_MISS and it["id"] in state.get()["prompts"]["sure_wrong"]
+    assert _undo(sid)[0] == 200
+    _same_as(before)
+    # a right answer marked "Not sure" (Hard, a guess), undone, then a setting changed before an undo
+    res = _answer(sid, it["id"], "mcq", engine._truth(it, "mcq"), sure=False)
+    assert res["sure_said"] == prompts.GUESS
+    undo._used.clear()
+    state.reset_for_tests()
+    engine.enroll(it["pack"])
+    sid = _issue([it["id"]])
+    _answer(sid, it["id"], "mcq", "zz", sure=True)
+    prompts.set_on({"why": "never"})
+    with state.LOCK:
+        state.get()["prompts"]["pre"]["x/y"] = "skipped"
+    assert _undo(sid)[0] == 200
+    rec = state.get()["prompts"]
+    assert rec["sure_wrong"] == {} and rec["on"]["why"] == "never" and rec["pre"] == {"x/y": "skipped"}

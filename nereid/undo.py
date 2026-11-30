@@ -60,6 +60,12 @@ WHOLE = (
     "clock",             # clock.touch
     "tally",             # standing.note: the reviews answered and right, on Progress
 )
+# One part kept inside a top-level record, where the rest of that record is written by other routes between an
+# answer and its undo and must not be checked or put back with it: prompts.py's "sure, but wrong" list is written
+# by an answer (prompts.regrade); its switches (Settings) and its pre-question offers are not.
+NESTED = (
+    ("prompts", "sure_wrong"),
+)
 
 
 def _parts(st: dict, sid: str, items: list[str], day: str) -> dict:
@@ -69,6 +75,9 @@ def _parts(st: dict, sid: str, items: list[str], day: str) -> dict:
     out[("sessions", sid)] = st.get("sessions", {}).get(sid, _ABSENT)
     for k in WHOLE:
         out[(k,)] = st.get(k, _ABSENT)
+    for top, k in NESTED:
+        home = st.get(top)
+        out[(top, k)] = home.get(k, _ABSENT) if isinstance(home, dict) else _ABSENT
     return out
 
 
@@ -135,7 +144,7 @@ def undo(session: str) -> dict:
             if (hashlib.sha1(cur).digest() if cur is not None else None) != mark:
                 return {"ok": False, "error": "Something has changed since that answer, so it can no longer be undone."}
         for k, (was, _) in changed.items():
-            home = st if len(k) == 1 else st.setdefault(k[0], {})          # (a whole part, or one entry of cards / days / sessions)
+            home = st if len(k) == 1 else st.setdefault(k[0], {})          # (a whole part, or one entry of cards / days / sessions / NESTED)
             if was is None:
                 home.pop(k[-1], None)
             else:

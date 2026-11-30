@@ -12,6 +12,7 @@ import { listenExercise, noVoiceHtml } from '/listening.js';
 import { renderPlay, PLAY_ICON } from '/games.js';
 import { timesHtml, fullStart, renderReview, paceLine, examHtml, bindExam, drawPace } from '/tests.js';
 import { findHtml, bindFind, drawStanding } from '/learned.js';
+import { offersSure, sureHtml, bindSure, saidHtml, foldHtml, bindFold, runPre, drawPromptSettings, drawSureList } from '/prompts.js';
 import { offerUndo } from '/undo.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -852,6 +853,10 @@ function runSession(s) {
 
   function showNotes() {
     const n = notes.shift(); cur = null;
+    if (n.pre && n.pre.length) {          // prompts.js: a new certificate unit's own questions first, then these notes
+      const pre = n.pre; delete n.pre; notes.unshift(n);
+      return runPre(n, pre, { shell, view, api, toast, questionHtml, bindQuestion, setKeys: (fn) => { keyHandler = fn; } }, next);
+    }
     shell(`<p class="ask">A new unit. Read this once, then practise.</p>
       <div class="introcard"><span class="newtag">New unit</span><h2>${esc(n.title)}</h2>
       <p class="dim">${esc(n.goal)}</p>${md(n.notes)}</div><div class="foot"><button class="btn primary big" id="s-next">Start learning</button></div>`);
@@ -931,10 +936,12 @@ function runSession(s) {
   // "Choose TWO" and "put these in order": build the answer, then check it.
   function listExercise(ex) {
     let locked = false;
+    const sureOn = offersSure(s, ex, (OV.courses.find((c) => c.id === ex.course) || {}).kind);      // (prompts.js)
     shell(`<p class="ask">${esc(ex.ask || '')}${ex.retry ? ' <span class="tag">once more</span>' : ''}</p>
-      ${questionHtml(ex, null, 's')}<div class="foot" id="s-foot"><button class="btn primary big" id="s-check">Check</button></div>`);
+      ${questionHtml(ex, null, 's')}<div class="foot" id="s-foot">${sureOn ? sureHtml(ex.mode) : ''}<button class="btn primary big" id="s-check">Check</button></div>`);
     const read = bindQuestion(ex, null, () => {});
-    keyHandler = null;
+    const sure = sureOn ? bindSure($('#s-foot')) : null;
+    keyHandler = sure ? (e) => { if (!locked) sure.key(e); } : null;
     $('#s-check').onclick = async () => {
       const given = read();
       if (locked || !given || (ex.mode === 'multi' && given.length !== num(ex.pick)) || (ex.mode === 'order' && given.length !== ex.steps.length)) {
@@ -942,7 +949,7 @@ function runSession(s) {
         return;
       }
       locked = true;
-      const res = await api('/api/answer', { session: s.session, item: ex.item, mode: ex.mode, answer: given, retry: !!ex.retry });
+      const res = await api('/api/answer', { session: s.session, item: ex.item, mode: ex.mode, answer: given, retry: !!ex.retry, ...(sure && sure.get() !== null ? { sure: sure.get() } : {}) });
       if (res.ok === false) { locked = false; toast(res.error); return; }
       if (!ex.retry) {
         st.first += 1; st.correct += res.correct ? 1 : 0;
@@ -1162,15 +1169,17 @@ function runSession(s) {
     const input = tile ? tile.html : typed ? `<div class="typed"><input type="text" id="s-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${esc(lang)}" aria-label="Your answer" enterkeyhint="done">
         ${accents.length ? `<div class="accents">${accents.map((a) => `<button type="button" data-acc="${a}" tabindex="-1">${a}</button>`).join('')}</div>` : ''}</div>`
       : `<div class="opts">${ex.choices.map((c, i) => { const k = (ex.choices_k || {})[c]; return `<button class="opt" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(k || c)}${yomi(k, c)}</span></button>`; }).join('')}</div>`;
+    const sureOn = !typed && !tile && offersSure(s, ex, (OV.courses.find((c) => c.id === ex.course) || {}).kind);      // (prompts.js)
     shell(`<p class="ask">${esc(ex.ask || '')}${tag(ex)}</p>${top}${input}
-      <div class="foot" id="s-foot">${typed ? `<div class="row"><button type="button" class="btn quiet" id="s-idk">I don't know</button><button class="btn primary big grow" id="s-check">Check</button></div>` : ''}</div>`);
+      <div class="foot" id="s-foot">${typed ? `<div class="row"><button type="button" class="btn quiet" id="s-idk">I don't know</button><button class="btn primary big grow" id="s-check">Check</button></div>` : sureOn ? sureHtml(ex.mode) : ''}</div>`);
+    const sure = sureOn ? bindSure($('#s-foot')) : null;
     bindSay();
     if (ex.say && ex.mode !== 'choose_l2') speak(ex.say, lang);
     let locked = false;
     // ``skipped``: "I don't know": sent as no answer, which the server grades as it grades any wrong one
     const submit = async (given, btn, skipped) => {
       if (locked) return; locked = true;
-      const res = await api('/api/answer', { session: s.session, item: ex.item, mode: ex.mode, answer: given, retry: !!ex.retry, claim: !!ex.claim });
+      const res = await api('/api/answer', { session: s.session, item: ex.item, mode: ex.mode, answer: given, retry: !!ex.retry, claim: !!ex.claim, ...(sure && sure.get() !== null ? { sure: sure.get() } : {}) });
       if (res.ok === false) { locked = false; toast(res.error); return; }
       if (!ex.retry && !ex.echo) {
         st.first += 1; st.correct += res.correct ? 1 : 0;
@@ -1205,6 +1214,7 @@ function runSession(s) {
     }
     keyHandler = (e) => {
       if (!typed && !locked && /^[1-4]$/.test(e.key)) { const o = view.querySelector(`.opt[data-i="${+e.key - 1}"]`); if (o) o.click(); }
+      else if (sure && !locked) sure.key(e);
     };
   }
 
@@ -1217,13 +1227,16 @@ function runSession(s) {
     const miss = skipped ? 'The answer' : res.flag === 'no_tone' ? (zh ? 'The right letters, but the tone is missing' : 'Nearly: the long vowel is missing') : 'Not quite';
     const when = ex.echo && !ex.retry ? 'A second look at something new. Practice only: its schedule does not change.' : !ex.retry && !s.practice && res.next_days != null ? (num(res.next_days) <= 0 ? 'It returns later in this session.' : `Next review in ${num(res.next_days)} day${num(res.next_days) === 1 ? '' : 's'}.`) : '';
     let detail;
-    if (x.whys) {
+    const fold = !!(res.fold && x.why);       // prompts.js: "Why?" before the reason
+    const whys = () => {
+      if (!x.whys) return;
       // Best-answer questions: say under each option why it is best or why it is weaker.
       view.querySelectorAll('.opt').forEach((o) => {
         const text = ex.choices[+o.dataset.i]; const why = x.whys[text];
         if (why && !o.querySelector('.whyopt')) { const d = document.createElement('small'); d.className = 'whyopt'; d.textContent = why; o.querySelector('span').appendChild(d); }
       });
-    }
+    };
+    if (!fold) whys();
     if (x.why) detail = `<p>${esc(x.why)}</p>`;
     else {
       // Show the pair once: the target-language form, then its meaning.
@@ -1235,11 +1248,12 @@ function runSession(s) {
     }
     const showExpected = x.why && !res.correct && ex.mode !== 'order';
     $('#s-foot').innerHTML = `<div class="verdict ${res.correct ? 'ok' : 'no'}" role="status"><div class="grow"><h3>${res.correct ? flag : miss}</h3>
-      ${showExpected ? `<div class="ans">${esc(res.expected)}</div>` : ''}${detail}
+      ${showExpected ? `<div class="ans">${esc(res.expected)}</div>` : ''}${fold ? foldHtml(!res.correct || !!res.sure_said) : detail}${saidHtml(res)}
       ${when ? `<p class="dim small">${when}</p>` : ''}</div></div>
       <button class="btn primary big" id="s-next">Continue</button>${asideHtml()}`;
     if (TYPED.has(ex.mode) || ex.mode === 'choose_l2') speak(x.l2 || res.expected, ex.lang);
     const b = $('#s-next'); b.onclick = next; b.focus();
+    if (fold) bindFold($('#s-foot'), detail, whys, () => { clearOfSheet($('#s-foot')); b.focus(); });
     keyHandler = null;
     setAside([{ item: ex.item }]); undoAt(res);
   }
@@ -1921,6 +1935,7 @@ async function renderProgress(params) {
       ${c.track ? `<div class="small dim levels-line">${c.track.stages.map((x) => `<span class="${x.current ? 'now' : ''}">${esc(x.level)} ${num(x.pct)}%</span>`).join(' · ')}</div>` : ''}</div>`).join('')}</section>
     <section class="panel standing" id="standing-panel" aria-labelledby="st-h"><h2 id="st-h">Reviews and time</h2></section>
     <section class="panel" id="mistakes-panel" hidden></section>
+    <section class="panel" id="sure-panel" aria-labelledby="sw-h" hidden></section>
     <section class="panel" id="aside-panel" aria-labelledby="aside-h"><h2 id="aside-h" tabindex="-1">Cards set aside</h2></section>
     <section class="panel"><h2>Settings</h2>
       <div class="setting"><div class="grow">${named('set-new', 'New items a day, per course')}<span id="set-new-d">A language counts as one course, whatever its level. More items now means more reviews later. 8 is a steady pace. Characters in a script unit (kana, Hangul, first hanzi) count half, so 8 a day is 16 of them.</span></div><input type="number" id="set-new" aria-describedby="set-new-d" min="0" max="40" value="${set.new_per_day}"></div>
@@ -1933,6 +1948,7 @@ async function renderProgress(params) {
       <div class="setting"><div class="grow"><b>Voices</b><div id="voices-row" class="voices-row"></div></div></div>
       <div class="setting"><div class="grow">${named('set-hand', 'Handwriting')}<span id="set-hand-d">Known characters are sometimes asked written, stroke by stroke, on a writing pad. Turn it off if you only type.</span></div>
         <input type="checkbox" id="set-hand" aria-describedby="set-hand-d" ${set.handwriting !== false ? 'checked' : ''}></div>
+      <div id="prompt-set"></div>
       <div class="setting"><div class="grow"><b>Look</b><span>Clay by day, Neptune by night. Auto follows this device's light or dark setting. Your choice is remembered on this device only.</span></div>
         <div class="tabs seg" role="group" aria-label="Look" id="set-look">${[['auto', 'Auto'], ['day', 'Day'], ['night', 'Night']].map(([k, v]) => `<button type="button" data-pick="${k}" aria-pressed="${(window.studyLook ? window.studyLook.pref() : 'auto') === k}">${v}</button>`).join('')}</div></div>
       <div class="setting"><div class="grow"><b>Holiday mode</b><span>Freezes your study streak until you return. Studying ends it.</span></div>
@@ -1946,12 +1962,14 @@ async function renderProgress(params) {
   drawPace($('#pace-rows'), { api, esc, num, toast });      // new items a day per course (tests.js)
   drawStanding($('#standing-panel'), learnedCtx());          // (learned.js)
   drawAside(params && params.get('show') === 'aside');      // (a course's "3 set aside" in the Library leads here)
+  drawSureList($('#sure-panel'), { api });                  // sure, but wrong (prompts.js)
+  drawPromptSettings($('#prompt-set'), { api, toast });     // the three prompts' switches (prompts.js)
   api('/api/mistakes').then((m) => {
     const el = $('#mistakes-panel'); if (!el || m.ok === false || !m.count) return;
     el.hidden = false;
     el.innerHTML = `<h2>Mistakes to put right <span class="tag bad">${num(m.count)}</span></h2>
       <p class="dim small">Everything you answered wrong in a session or a test stays here until you get it right. The number is how many times it still has to be answered correctly.</p>
-      <ul class="list">${m.items.slice(0, 20).map((x) => `<li><b>${esc(x.prompt)}</b> <span class="tag bad">×${num(x.n)}</span> <span class="dim small">${esc(x.course)}</span>
+      <ul class="list">${m.items.slice(0, 20).map((x) => `<li><b>${esc(x.prompt)}</b> <span class="tag bad">×${num(x.n)}</span>${x.sure ? ' <span class="tag">sure, but wrong</span>' : ''} <span class="dim small">${esc(x.course)}</span>
         <div class="small"><span class="was">${x.given ? esc(x.given) : 'No answer'}</span> <span class="dim">should be</span> <span class="is">${esc(x.expected_k || x.expected)}</span>${x.expected_k ? ` <span class="yomi inline" lang="ja">${esc(x.expected)}</span>` : ''}</div></li>`).join('')}</ul>
       <a class="btn primary" href="/study?kind=mistakes" data-link>Work through them</a>`;
   });
