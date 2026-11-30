@@ -2409,7 +2409,8 @@ def placement_answer(placement_id: str, answers: list, now: float | None = None,
             return {"ok": True, "done": False, "feedback": feedback, **_placement_where(pl),
                     "questions": block, "passed_unit": False}
         pl.pop("spare", None)
-        passed = n > 0 and right >= (2 if lang else n)
+        # (a language unit left with fewer than two cards, the rest set aside, is passed by all it can ask)
+        passed = n > 0 and right >= ((2 if top else min(2, n)) if lang else n)
         placed = 0
         if passed:
             pl["passed"].append(cur_unit["id"])

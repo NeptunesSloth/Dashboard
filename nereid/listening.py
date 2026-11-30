@@ -602,11 +602,18 @@ _known_cache: dict[str, tuple[frozenset, dict]] = {}
 
 
 def _met(st: dict, lang: str) -> frozenset:
-    """The items of a language this learner has met (a card with a review), in any of its courses."""
+    """The items of a language this learner has met (a card with a review), in any of its courses.
+
+    For the gate, a card the learner has set aside (``st["aside"]``, aside.py) counts as met too, whether it was
+    met or not: it will never be introduced, so its words would otherwise hold every conversation that uses them
+    back for good, and "Start anyway" never lifts the gate. (Not a conversation set aside: hearing is not
+    being taught words.)"""
     index = packs.item_index()
     all_packs = packs.load_all()
-    return frozenset(iid for iid, c in st["cards"].items() if c.get("reps") and iid in index
-                     and stem(all_packs.get(index[iid]["pack"]) or {}) == lang)
+    put = st.get("aside") if isinstance(st.get("aside"), dict) else {}
+    ids = {iid for iid, c in st["cards"].items() if c.get("reps")}
+    ids |= {iid for iid in put if (index.get(iid) or {}).get("type") not in (None, "listening")}
+    return frozenset(iid for iid in ids if iid in index and stem(all_packs.get(index[iid]["pack"]) or {}) == lang)
 
 
 def known_by(st: dict, lang: str) -> dict:

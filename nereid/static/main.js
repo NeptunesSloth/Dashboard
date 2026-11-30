@@ -1765,7 +1765,7 @@ async function copyText(text, name) {
     const ta = document.createElement('textarea'); ta.value = text; ta.readOnly = true; ta.className = 'sr'; document.body.appendChild(ta); ta.select();
     const ok = document.execCommand('copy'); ta.remove(); if (ok) return 'copied';
   } catch (_) { /* the old way is gone too: a file, then */ }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' })); a.download = name; a.click(); URL.revokeObjectURL(a.href);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);      // (revoked at once, a download can fail)
   return 'saved';
 }
 async function drawAside(show) {

@@ -456,6 +456,22 @@ def test_placement_never_asks_it_and_never_marks_it_known(small):
     assert p["ok"] and {packs.item_index()[q["item"]]["unit"] for q in p["questions"]} == {"t-02"}
 
 
+def test_a_unit_left_with_one_card_is_passed_by_it(small):
+    """A language unit is passed by two right of three. With all but one of its cards set aside, its one question
+    decides it: two right answers cannot be had, and the test would never walk on past it."""
+    engine.enroll("testish-a1")
+    st = state.get()
+    for it in packs.get("testish-a1")["units"][0]["items"][1:]:
+        assert aside.put(it["id"], now=T0)["ok"]
+    p = engine.placement_start("testish-a1", now=T0)
+    assert [q["item"] for q in p["questions"]] == ["t-01-a"]
+    r = engine.placement_answer(p["placement"], [_truth(q) for q in p["questions"]], now=T0)
+    assert r["passed_unit"] and "t-01-a" in st["cards"] and not any(i in st["cards"] for i in ("t-01-b", "t-01-g"))
+    p = engine.placement_start("testish-a1", now=T0)
+    r = engine.placement_answer(p["placement"], ["zzz"], now=T0)
+    assert r["passed_unit"] is False
+
+
 # ---------------------------------------------------------------- one card is one item: a pin, a hands-on question, a conversation
 def test_one_pin_of_a_picture_is_one_card(real):
     st = state.get()
@@ -536,6 +552,27 @@ def test_a_conversation_is_one_card(real):
     assert engine.course_stats(st, packs.get("spanish-listen"), T0)["due"] == 0
     assert convs[1]["id"] not in _asked(engine.build_session("spanish-listen", now=T0 + 240))
     assert engine.build_special("read", "spanish-listen", now=T0 + 300)["exercises"][0]["item"] not in (convs[0]["id"], convs[1]["id"])
+
+
+def test_the_words_of_a_card_set_aside_never_hold_a_conversation_back(real):
+    """The listening gate waits for 95% of a conversation's words to be met. A card set aside is never introduced,
+    so for the gate its words count as met: otherwise every conversation that uses them would wait for good, and
+    "Start anyway" never lifts the gate. A conversation set aside teaches no words."""
+    st = state.get()
+    convs = _spanish_listening(st, T0)
+    first = convs[0]
+    unit = packs.get("spanish-a1")["units"][3]
+    for it in unit["items"]:                                                           # unit 4 not met after all
+        st["cards"].pop(it["id"])
+    assert not listening.ready(st, first)
+    for it in unit["items"]:
+        assert aside.put(it["id"], "set aside before it was met", now=T0)["ok"]
+    assert listening.ready(st, first) and listening.share(st, first) == 1.0
+    assert first["id"] in _asked(engine.build_session("spanish-listen", now=T0))
+    for it in unit["items"]:
+        assert aside.back(it["id"])["back"]
+    assert not listening.ready(st, first)                                              # brought back: met only once studied
+    assert aside.put(convs[1]["id"], now=T0)["ok"] and convs[1]["id"] not in listening._met(st, "es")
 
 
 # ---------------------------------------------------------------- the games
@@ -628,6 +665,17 @@ def test_unknown_and_damaged_entries_are_dropped_and_the_rest_is_kept(real):
     assert st["aside"] == {} and len(st["cards"]) == len(blob["cards"]) and st["streak"]["n"] == 5
     blob["aside"] = raw
     assert list(state.sanitize(blob)["aside"]) == ["fr-01-bonjour", "fr-01-merci", "sp-h-01"]     # (that save has no saved words)
+
+
+def test_a_saved_word_deleted_while_set_aside_leaves_the_list_with_it(real):
+    """Deleted, it goes from the list at once (as a reload would drop it); saved again, it is studied."""
+    reader.save_word("es", "gato", "cat", now=T0)
+    mine = reader.my_item_id("es", "gato")
+    assert aside.put(mine, "a wrong gloss", now=T0)["ok"] and aside.listing(now=T0)["count"] == 1
+    assert reader.delete_word("es", "gato")["deleted"]
+    assert mine not in state.get()["aside"] and aside.listing(now=T0)["count"] == 0
+    reader.save_word("es", "gato", "cat", now=T0)
+    assert mine not in state.get()["aside"] and aside.put(mine, now=T0)["ok"]
 
 
 def test_a_damaged_record_in_the_file_does_not_stop_the_app_from_loading(real, tmp_path, monkeypatch):
