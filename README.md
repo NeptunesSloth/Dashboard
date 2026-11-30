@@ -25,7 +25,7 @@ python -m sect_academy
 
 | Course | Size | Notes |
 |---|---|---|
-| French A1, A2, B1, B2, C1 | 20 + 12 + 12 + 16 + 24 units | From zero to advanced; C1 (two of three parts): register, nuance, literary forms, law, regional French |
+| French A1, A2, B1, B2, C1 | 20 + 12 + 12 + 16 + 36 units | From zero to advanced; C1: register, nuance, literary forms, law, regional French, the essay, institutions, the hard cases of agreement |
 | French Conversations | 8 units, 56 dialogues | Rehearsed exchanges, A1 to B1: you speak one side |
 | Spanish A1, A2, B1, B2, C1 | 20 + 12 + 12 + 16 + 24 units | Spain Spanish, Latin American variants accepted; C1 (two of three parts): register, nuance, se and the subjunctive in full, older legal prose, colloquial Spain, the news |
 | Spanish Conversations | 8 units, 56 dialogues | Rehearsed exchanges, A1 to B1: you speak one side |
@@ -36,9 +36,9 @@ python -m sect_academy
 | Korean A1, A2, B1, B2 | 18 + 17 + 24 + 12 units, 2,216 items | Hangul first, then polite and formal speech, honorifics, reported speech, passives and causatives, written style; Revised Romanization |
 | Korean Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
 | Picture lessons (all five languages) | 10 pictures, ~103 words each | Drag the words onto the body, skeleton, house, town… |
-| CompTIA Security+ (SY0-801) | 25 units | Every exam domain, plus exam-hard practice |
-| CompTIA Network+ (N10-009) | 22 units | Every exam domain, heavy on subnetting and troubleshooting |
-| ISC2 Certified in Cybersecurity | 15 units | Sept 2026 outline |
+| CompTIA Security+ (SY0-801) | 30 units, 982 items | Every exam domain, plus exam-hard practice |
+| CompTIA Network+ (N10-009) | 27 units, 874 items | Every exam domain, heavy on subnetting and troubleshooting |
+| ISC2 Certified in Cybersecurity | 20 units, 590 items | Sept 2026 outline |
 | CompTIA A+ Core 1 (220-1201) | 26 units, 654 items | Hardware, networking, mobile, cloud, troubleshooting |
 | CompTIA A+ Core 2 (220-1202) | 26 units, 712 items | Operating systems, security, software troubleshooting, procedures |
 | CompTIA CySA+ (CS0-004) | 27 units, 670 items | Analyst practice built on real-looking logs and tool output |
