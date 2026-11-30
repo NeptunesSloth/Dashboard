@@ -1927,6 +1927,8 @@ def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: boo
                 hb[it["pack"]] = hb.get(it["pack"], 0) + 1
         else:
             d["reviews"] += 1
+            from . import standing           # the review pass rate per course, on Progress (standing.py)
+            standing.note(st, it["pack"], day_of(st, now), bool(res["correct"]))
         out["next_days"] = max(0, round((new_card["due"] - now) / fsrs.DAY))
         clock.touch(st, now)
         state.save()

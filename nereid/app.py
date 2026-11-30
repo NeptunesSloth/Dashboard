@@ -664,6 +664,17 @@ from . import games  # noqa: E402
 app.include_router(games.pages)
 app.include_router(games.api, dependencies=API)
 
+# search and the numbers on Progress (search.py, standing.py; the page's side: learned.js), behind the same token guard
+from . import search, standing  # noqa: E402
+
+app.include_router(search.api, dependencies=API)
+app.include_router(standing.api, dependencies=API)
+
+
+@app.get("/learned.js")
+def learned_js():
+    return _file("learned.js", "text/javascript")
+
 
 @app.get("/api/stats", dependencies=API)
 def stats(days: int = Query(default=60, ge=7, le=365)):
