@@ -24,6 +24,10 @@ units:
       | USB 2.0 / 3.0 | 480 Mbps / 5 Gbps |
       | SATA | 6 Gbps |
       | Hard disk speeds | 5,400 to 15,000 rpm |
+      | PCIe 3.0 / 4.0 / 5.0, x4 | about 4 / 8 / 16 GB/s |
+      | USB4, Thunderbolt 4 | 40 Gbps (with a cable rated for it) |
+
+      M.2 cards are keyed: **M** for NVMe drives, **E** for Wi-Fi cards, **B** for cellular modems; the digits give width and length (2280 is 22 x 80 mm). PCIe generations work together at the speed of the slower end.
 
       ## Displays and boards
 
@@ -42,7 +46,7 @@ units:
       - id: ap1-3x-va
         type: concept
         term: "VA panel"
-        def: "The LCD panel technology with the deepest blacks and highest contrast of the LCD types, sitting between the other two for viewing angle and response time."
+        def: "The LCD panel technology with the deepest blacks and highest contrast of the LCD types, with viewing angles between the other two but generally slower pixel response than the fastest type."
 
       - id: ap1-3x-miniled
         type: concept
@@ -192,7 +196,7 @@ units:
       - id: ap1-3x-q10
         type: mcq
         q: "A laptop has only an HDMI video output, and a ceiling projector has only a VGA input. What is needed to connect them?"
-        choices: ["A VGA gender changer", "An active HDMI-to-VGA converter", "An HDMI coupler", "A VGA splitter"]
+        choices: ["A VGA gender changer for the cable", "An active HDMI-to-VGA converter", "A passive HDMI coupler", "A powered VGA splitter"]
         answer: 1
         why: "HDMI is digital and VGA is analog, so the signal must be converted by an active adapter. Couplers, splitters and gender changers only join like to like."
 
@@ -267,7 +271,7 @@ units:
       - id: ap1-3x-sas
         type: concept
         term: "SAS"
-        def: "An enterprise drive interface descended from SCSI, used in servers for its reliability and 12 Gbps speed; its controllers can also run SATA drives."
+        def: "An enterprise drive interface descended from SCSI, used in servers for its reliability and speed (12 Gbps, or 24G in the newest generation); its controllers can also run SATA drives."
 
       - id: ap1-3x-msata
         type: concept
@@ -374,6 +378,74 @@ units:
         choices: ["The ribbon", "The printhead", "The tractor feed", "The platen"]
         answer: 0
         why: "An impact printer's ink comes from its ribbon, which fades evenly as it wears out. A failing printhead leaves characters with missing dots or lines, not complete but faint ones."
+      - id: ap1-3x-mkey
+        type: concept
+        term: "M.2 keying"
+        def: "The position of the notches cut into the edge connector of a small stick-shaped card or drive, which decides the sockets it fits: one pattern for NVMe drives, another for Wi-Fi cards, another for cellular modems."
+      - id: ap1-3x-pxe
+        type: concept
+        term: "PXE boot"
+        def: "Starting a computer from a server on the network instead of a local drive, using firmware in the network adapter; used to install or image many PCs at once."
+      - id: ap1-3x-q18
+        type: mcq
+        q: "In an old wiring closet, each wire of the building's telephone and data cabling is pressed into its own slot on a white block screwed to the wall; the block has no jacks. A new run must be added. What is the block, and which tool terminates the run?"
+        choices:
+          - "A patch panel; a crimper and RJ45 plugs"
+          - "A keystone wall plate; an RJ45 crimper"
+          - "A 110 punchdown block; a punchdown tool"
+          - "A fiber splice tray; a cable stripper"
+        answer: 2
+        why: "A block of insulation-displacement slots with no jacks is a punchdown block, such as the 110 type, and wires are seated in it with a punchdown tool. A patch panel has numbered jacks on its front, and crimpers fit modular plugs to the ends of cables."
+      - id: ap1-3x-q19
+        type: mcq
+        q: "A two-socket server board runs with one processor, and the owner wants to add a second. What does the board require?"
+        choices:
+          - "A second processor of the same model and stepping"
+          - "Any processor that fits the socket, whatever its model"
+          - "A second power supply for the second socket"
+          - "A firmware setting that hands control to the second CPU"
+        answer: 0
+        why: "Multisocket boards are built for matching processors, so the second must be the same model and usually the same stepping; the memory slots wired to the second socket also work only once it is fitted. Mixed models are not supported, and no extra power supply or firmware hand-over is involved."
+      - id: ap1-3x-q20
+        type: mcq
+        q: "A desktop board has two M.2 sockets: a short one keyed E and labelled WLAN, and a longer one keyed M. A technician has an NVMe SSD whose edge connector has a single notch in the M position. Where should it go?"
+        choices:
+          - "In the E-keyed WLAN socket, using a short screw"
+          - "In either socket, since both are M.2"
+          - "In neither; it needs a PCIe adapter card"
+          - "In the M-keyed socket"
+        answer: 3
+        why: "M.2 sockets are keyed for what they carry: M for NVMe (and many SATA) drives, E for Wi-Fi and Bluetooth cards, B for cellular modems and some SATA drives. An M-keyed drive fits only an M socket; the shared M.2 name does not make sockets interchangeable."
+      - id: ap1-3x-q21
+        type: mcq
+        q: "A laptop's M.2 SSD socket has its retaining screw post 42mm from the socket, with no other post, and the laptop has no 2.5-inch bay. Which replacement drive will fit and be held down correctly?"
+        choices:
+          - "An M.2 2280 drive"
+          - "An M.2 2242 drive"
+          - "An mSATA drive"
+          - "A 2.5-inch SATA SSD"
+        answer: 1
+        why: "The four digits give an M.2 card's width and length in millimetres: 2242 is 22mm wide and 42mm long, so it reaches the post. A 2280 drive is 80mm long and will not fit the space, mSATA uses a different socket, and there is no bay for a 2.5-inch drive."
+      - id: ap1-3x-q22
+        type: mcq
+        q: "A PCIe 5.0 NVMe SSD rated at 12,000MB/s is fitted in a motherboard M.2 slot that runs at PCIe 4.0 x4. What happens?"
+        choices:
+          - "It is not detected, because PCIe generations are incompatible"
+          - "It runs at the full 12,000MB/s through the faster link"
+          - "It works, at roughly PCIe 4.0 speed of about 7,000MB/s"
+          - "It falls back to SATA speed of about 550MB/s"
+        answer: 2
+        why: "PCIe is backward and forward compatible: the link runs at the highest generation both ends support, so a 5.0 drive in a 4.0 x4 slot is held to about 7-8GB/s. Each generation doubles the speed per lane, nothing makes the slot faster, and an NVMe drive never switches to SATA."
+      - id: ap1-3x-q23
+        type: mcq
+        q: "A replacement power supply is being fitted to an older PC whose motherboard has a 20-pin main power socket. The new supply's main plug has 24 pins. What should the technician do?"
+        choices:
+          - "Plug the extra 4 pins into the CPU power socket"
+          - "Buy a 24-pin to Molex adapter for the board"
+          - "Return the supply; the plug cannot fit the board"
+          - "Unclip the 4-pin section and fit the 20-pin part"
+        answer: 3
+        why: "Main motherboard plugs are made as 20+4 so that the extra four pins detach for older 20-pin boards. They are not the processor's 4-pin 12V connector, which is keyed and wired differently, and no Molex adapter is involved."
 
   # ─────────────────── 3y · Hardware: exam-hard practice ───────────────────
   - id: ap1-3y
@@ -455,7 +527,7 @@ units:
       - id: ap1-3y-q09
         type: mcq
         q: "A newly built PC powers off about ten minutes into any game. The UEFI hardware monitor shows: CPU 96 C and rising at idle, CPU_FAN 0 RPM, SYS_FAN1 1,200 RPM. What should be checked FIRST?"
-        choices: ["The power supply's wattage rating", "The CPU cooler's fan and its header connection", "The graphics card's driver version", "The seating of the memory modules"]
+        choices: ["The power supply's wattage and its 12V rail", "The CPU fan and the header it is plugged into", "The graphics driver and the game's settings", "The seating of the memory modules in their slots"]
         answer: 1
         why: "The temperature monitor shows the processor overheating and the fan monitor shows its fan not turning, so the shutdown is thermal protection. An undersized power supply would not make the CPU read 96 C at idle."
 
@@ -511,7 +583,7 @@ units:
       - id: ap1-3y-q17
         type: mcq
         q: "A laser printer is delivered on a winter morning after a night in an unheated van, and the office is warm. What should the technician do before switching it on?"
-        choices: ["Run the calibration routine twice", "Let it stand until it reaches room temperature", "Fit the maintenance kit", "Update the firmware from a USB stick"]
+        choices: ["Run the calibration routine twice in a row", "Leave it to reach room temperature", "Fit the maintenance kit before first use", "Update the firmware from a USB stick first"]
         answer: 1
         why: "Cold equipment brought into warm air collects condensation inside, which can cause shorts and print defects, so it must acclimatise first. Calibration and firmware come after it is safely running."
 
@@ -525,14 +597,14 @@ units:
       - id: ap1-3y-q19
         type: mcq
         q: "Immediately after a new toner cartridge is fitted, every page comes out completely blank. The old cartridge had been printing faintly but legibly. What is the MOST likely cause?"
-        choices: ["The fuser has failed", "The pickup roller is worn", "The driver is set to draft mode", "The cartridge's sealing tape is still in place"]
+        choices: ["The fuser has failed and is not heating", "The pickup roller is worn and slipping", "The driver has been set to draft mode", "The cartridge's seal was not removed"]
         answer: 3
         why: "New cartridges ship with a sealing strip that holds the toner in; left in place, no toner reaches the drum. A failed fuser gives toner that smears off the page, not a clean blank sheet."
 
       - id: ap1-3y-q20
         type: mcq
         q: "On a multifunction device, printing, copying and scan-to-folder all work. Scan-to-email stopped on the day the company moved its mail to a new hosted provider. What should be changed on the device?"
-        choices: ["The SMTP server settings and credentials", "The SMB share path and account", "The DHCP reservation", "The PCL driver version"]
+        choices: ["The SMTP server and its sign-in", "The SMB share path and its account", "The device's DHCP reservation", "The PCL driver version on the device"]
         answer: 0
         why: "The device sends scans by logging in to a mail server, and that server has changed. The SMB settings belong to scan-to-folder, which still works."
 
@@ -574,7 +646,7 @@ units:
       - id: ap1-3y-m01
         type: multi
         q: "Visitors keep starting a public kiosk PC from their own USB sticks. The kiosk must still start by itself with no one typing anything. Which TWO firmware settings together stop this?"
-        choices: ["Set a UEFI administrator password", "Remove USB devices from the boot options", "Set a boot (power-on) password", "Turn on virtualization support", "Set the fan profile to silent"]
+        choices: ["Set a UEFI administrator password", "Remove USB devices from the boot options", "Set a boot (power-on) password for every start", "Turn on virtualization support in the firmware", "Set the fan profile to silent"]
         answers: [0, 1]
         why: "Taking USB out of the boot options stops the sticks starting, and the administrator password stops anyone putting it back. A boot password would stop the kiosk starting unattended."
 
@@ -655,6 +727,96 @@ units:
         q: "A technician is making a straight-through patch cable. Put the steps for terminating one end in order."
         steps: ["Strip back the outer jacket", "Untwist the pairs and arrange the wires in T568B order", "Trim the wires to an even length", "Push the wires fully into the RJ45 plug", "Crimp the plug", "Check the finished cable with a cable tester"]
         why: "The wires can only be ordered once the jacket is off, they are trimmed after ordering so that all eight reach the contacts, and crimping fixes them for good, so testing comes last."
+      - id: ap1-3y-q26
+        type: mcq
+        q: "A compact workstation's new 16-core processor overheats during long renders. The case has no room for a taller tower cooler, but it has a mount for a 240mm radiator at the top, and the owner wants it quiet. Which cooling upgrade fits BEST?"
+        choices:
+          - "A fresh layer of thermal paste on the original cooler"
+          - "An all-in-one liquid cooler with a 240mm radiator"
+          - "Faster case fans running at full speed all the time"
+          - "A low-profile heat sink of the kind used in small PCs"
+        answer: 1
+        why: "A liquid cooler carries the heat to a large radiator where there is room for one, cooling a high-power processor quietly. The processor is new, so its paste is fresh and the cooler is simply too small; fans at full speed add noise without fixing that, and a low-profile heat sink handles less heat, not more."
+      - id: ap1-3y-q27
+        type: mcq
+        q: "A user lost the cable of a Thunderbolt 4 dock and uses a spare USB-C cable from a phone charger, marked 'USB 2.0, 60W'. The laptop charges and the dock's keyboard works, but both monitors stay dark and an SSD on the dock copies at about 35MB/s. With the original cable everything worked. What is the fix?"
+        choices:
+          - "Use a 40Gbps Thunderbolt 4 or USB4 cable"
+          - "Update the dock's firmware for the monitors"
+          - "Set both monitors to a lower refresh rate"
+          - "Use a shorter cable of the same USB 2.0 type"
+        answer: 0
+        why: "A USB-C cable can be built for charging and USB 2.0 data only: it fits the same ports but carries neither the video nor the 40Gbps link a Thunderbolt dock needs. The original cable worked with the same laptop and dock, so the firmware and monitors are not at fault, and a shorter cable of the same kind has the same limits."
+      - id: ap1-3y-q28
+        type: mcq
+        q: "A builder argues that a small file server needs no ECC memory because DDR5 already has ECC built in. Silent data corruption is the owner's main worry. What is correct?"
+        choices:
+          - "DDR5's on-die ECC gives the same protection as ECC modules, so any DDR5 will do"
+          - "ECC protection depends on the operating system, not on the memory installed"
+          - "Only DDR4 was made as ECC modules; DDR5 servers rely on RAID for memory errors"
+          - "On-die ECC fixes errors only inside the chips; ECC modules guard the whole path"
+        answer: 3
+        why: "DDR5 chips correct some errors internally so that dense chips stay reliable, but they do not protect data travelling between module and processor, nor report errors. True ECC modules carry extra chips and need a processor and board that support them. RAID protects disks, not memory."
+      - id: ap1-3y-q29
+        type: mcq
+        q: "Fifty new desktops must be imaged from a deployment server over the network, with nobody inserting USB sticks or discs. Which firmware setting should be enabled on each PC first?"
+        choices:
+          - "Secure Boot with the manufacturer's default keys"
+          - "Virtualization support for the processor"
+          - "Network (PXE) boot, placed first in the boot options"
+          - "Wake-on-LAN, so the network can switch each PC on"
+        answer: 2
+        why: "PXE lets the network adapter's firmware load a boot program from the deployment server, so each PC can be imaged with no local media. Wake-on-LAN only powers a PC on remotely, and Secure Boot and virtualization support are useful settings, but none of them makes a PC start from the network."
+      - id: ap1-3y-q30
+        type: mcq
+        q: "In a secure lab, the front USB ports of every PC must be unusable even if someone starts the PC from another operating system, while the rear ports must keep the keyboard and mouse working. Where should this be configured?"
+        choices:
+          - "Device Manager in the installed operating system"
+          - "The firmware's USB port settings, behind a setup password"
+          - "The boot order, with USB devices removed from it"
+          - "Secure Boot, set to allow only signed boot loaders"
+        answer: 1
+        why: "Firmware USB settings can switch off individual ports before any operating system loads, and a setup password stops anyone switching them back. Device Manager applies only to the installed system, and the boot order and Secure Boot control what may start, not which ports work once something is running."
+      - id: ap1-3y-q31
+        type: mcq
+        q: "A customer's microATX motherboard is moving into a new ATX mid-tower case that came with brass standoffs already screwed into every ATX position. What should the technician do?"
+        choices:
+          - "Fit the board, first removing any standoff with no matching hole"
+          - "Return the case, because microATX needs a microATX case"
+          - "Fit a microATX-to-ATX adapter plate before mounting"
+          - "Fit the board over all the standoffs, as more support is better"
+        answer: 0
+        why: "microATX uses a subset of ATX's mounting holes, so it fits an ATX case, but a standoff left where the smaller board has no hole can touch its underside and short it. No adapter plate is needed, and it is the reverse, an ATX board in a microATX case, that does not fit."
+      - id: ap1-3y-q32
+        type: mcq
+        q: "An inkjet printer stops with a paper jam, and a torn sheet is visible inside the access door near the printhead carriage. What should the technician do?"
+        choices:
+          - "Run the printhead cleaning cycle so the carriage pushes the paper clear"
+          - "Pull the sheet back out through the input tray as fast as possible"
+          - "Replace the ink cartridges, which a jam usually damages"
+          - "Turn it off and ease the sheet and any scraps out along the paper path"
+        answer: 3
+        why: "Turning the printer off stops the carriage moving while hands are inside, and pulling slowly in the direction the paper travels, finding every torn piece, stops a scrap causing the next jam. A cleaning cycle moves ink, not paper, and yanking the sheet backwards tears it further."
+      - id: ap1-3y-q33
+        type: mcq
+        q: "A direct-thermal label printer has started feeding labels at an angle and stopping with a media error. Inside, the rubber platen roller is coated with label adhesive and small bits of backing paper. Print darkness is fine. What should be done FIRST?"
+        choices:
+          - "Replace the heating element, which is failing"
+          - "Fit a new ribbon, since the old one is slipping"
+          - "Clean the roller and clear the debris from the feed path"
+          - "Raise the darkness setting so labels grip better"
+        answer: 2
+        why: "The platen roller is part of the feed assembly that grips and moves the labels; adhesive and scraps on it make labels skew and misfeed, so cleaning it (isopropyl alcohol) and clearing the debris comes first. Good darkness shows the heating element works, and a direct-thermal printer has no ribbon."
+      - id: ap1-3y-q34
+        type: mcq
+        q: "A laser printer's interior is coated with loose toner after a cartridge split. Which is the correct way to clean it out?"
+        choices:
+          - "With compressed air, blown out through the paper path"
+          - "With a vacuum cleaner rated for toner"
+          - "With an ordinary household vacuum cleaner"
+          - "With a damp cloth and warm water on the fuser"
+        answer: 1
+        why: "Toner particles are fine enough to pass through ordinary vacuum filters and can be ignited by a static spark, so a vacuum with a toner-rated fine filter is used. Compressed air spreads the toner through the printer and the room, and the fuser is cleaned only when cool and dry, never with water."
 
   # ─────────────────── 4x · Virtualization and cloud: coverage and practice ───────────────────
   - id: ap1-4x
@@ -672,7 +834,7 @@ units:
       - **Network**: guests connect to a **virtual switch**. *Bridged* puts a guest on the real LAN with its own address; *NAT* hides it behind the host; *host-only* keeps it off the LAN.
       - **Security**: each guest is a full computer and needs its own patches and protection. The hypervisor must be patched too, because a **VM escape** reaches every guest on the host.
 
-      **Snapshots** make virtual machines ideal for **test development**: try, break, roll back.
+      **Snapshots** make virtual machines ideal for **test development**: try, break, roll back. A snapshot is not a backup, and it grows with every change until it is deleted.
 
       ## Cloud characteristics
 
@@ -813,14 +975,14 @@ units:
       - id: ap1-4x-q12
         type: mcq
         q: "A user edits a report on a laptop with no connection, and later edits the same report on a desktop. Once the laptop is back online, the synced folder holds the report plus a second file marked 'conflicted copy'. What happened?"
-        choices: ["The storage quota was exceeded", "The file was changed in two places before syncing", "Egress limits blocked the upload", "The file was encrypted by malware"]
+        choices: ["The account's storage quota was exceeded", "It was edited in two places before syncing", "Egress limits blocked the laptop's upload", "Malware encrypted the file and renamed it"]
         answer: 1
         why: "The service found two different new versions and could not tell which should win, so it kept both. This protects the user's work; nothing was lost or blocked."
 
       - id: ap1-4x-q13
         type: mcq
         q: "A developer leaves ten large cloud virtual machines running over a two-week shutdown. Nobody logs in to them. How will those machines be billed for the two weeks?"
-        choices: ["Nothing, because nobody used them", "Storage only, because the CPUs were idle", "The full running rate, because they stayed allocated", "A reduced rate, because of elasticity"]
+        choices: ["Nothing, because nobody logged in to them", "Storage only, because the CPUs were idle", "The full rate, because they stayed allocated", "A reduced rate, because elasticity scaled them"]
         answer: 2
         why: "Metering counts the resources allocated while a machine is running, whether or not anyone uses them. Elasticity only saves money if something actually shuts the machines down."
 
@@ -841,21 +1003,21 @@ units:
       - id: ap1-4x-m02
         type: multi
         q: "A company rents virtual servers under an IaaS agreement. Which TWO of these remain the company's responsibility?"
-        choices: ["Patching the guest operating systems", "Securing its own applications and data", "Replacing failed physical servers", "Patching the hypervisor", "Powering and cooling the data centre"]
+        choices: ["Patching the guest operating systems", "Securing its own applications and data", "Replacing failed physical servers and their disks", "Patching the hypervisor", "Powering, cooling and securing the data centre"]
         answers: [0, 1]
         why: "In IaaS the provider runs everything up to and including the hypervisor; the customer manages the operating system and everything above it."
 
       - id: ap1-4x-m03
         type: multi
         q: "A Type 2 hypervisor on a desktop PC refuses to start 64-bit guests. Which TWO conditions must both be true before it can?"
-        choices: ["The CPU supports hardware virtualization extensions", "Virtualization support is turned on in UEFI setup", "The PC has error-correcting memory", "The drives are in a RAID 1 mirror", "The PC has a second network card"]
+        choices: ["The CPU has virtualization extensions", "Virtualization is enabled in UEFI setup", "The PC has error-correcting (ECC) memory fitted", "The drives are in a RAID 1 mirror", "The PC has a second network card"]
         answers: [0, 1]
         why: "Guests of this kind need the processor's virtualization extensions (Intel VT-x or AMD-V), and those are often switched off in firmware by default. ECC, RAID and extra network cards are optional extras."
 
       - id: ap1-4x-m04
         type: multi
         q: "A firm is moving to a multitenant public cloud. Which TWO concerns arise specifically from multitenancy?"
-        choices: ["Its data is kept apart from other customers' only by logical separation", "Other customers' heavy workloads may slow its own", "It must buy and install its own servers", "Capacity can no longer be scaled up", "It pays a fixed fee whatever it uses"]
+        choices: ["Only logical separation keeps its data apart", "Other customers' heavy workloads may slow its own", "It must still buy and install its own physical servers", "Capacity can no longer be scaled up", "It pays one fixed monthly fee whatever it actually uses"]
         answers: [0, 1]
         why: "Sharing hardware means isolation depends on the provider's software, and neighbours compete for the same resources. The other three statements are simply untrue of public cloud."
 
@@ -875,11 +1037,51 @@ units:
       - id: ap1-4x-o02
         type: order
         q: "An administrator uses a virtual machine to test a risky update, and the update turns out to break the application. Put the steps in order."
-        steps: ["Take a snapshot of the virtual machine", "Install the update", "Test the application", "Revert the virtual machine to the snapshot", "Report the failure before production is touched"]
-        why: "The snapshot must exist before the change is made, or there is nothing to return to. Testing reveals the fault, the snapshot undoes it, and the result decides what happens in production."
+        steps: ["Take a snapshot of the virtual machine", "Install the update", "Test the application", "Revert the virtual machine to the snapshot", "Confirm the application works again on the reverted machine"]
+        why: "The snapshot must exist before the change is made, or there is nothing to return to. Testing reveals the fault, the snapshot undoes it, and only a check after the revert proves the machine is back to its working state."
 
       - id: ap1-4x-o03
         type: order
         q: "Arrange these ways of running an application from the one where the customer manages the MOST of the technology stack to the one where the customer manages the LEAST."
         steps: ["Servers in the company's own server room", "IaaS", "PaaS", "SaaS"]
         why: "On its own premises the company manages everything. IaaS hands over the hardware and hypervisor, PaaS also hands over the operating system and runtime, and SaaS hands over the application itself."
+      - id: ap1-4x-q15
+        type: mcq
+        q: "A user's new Mac has an Apple silicon (ARM) processor, and she needs a Windows-only accounting program a few times a week alongside her Mac apps. Which approach works?"
+        choices:
+          - "Install Windows alongside macOS with Boot Camp"
+          - "Run the program in a container on macOS"
+          - "Run Windows in a virtual machine on the Mac"
+          - "Install the Windows program directly in macOS"
+        answer: 2
+        why: "Cross-platform virtualization runs one operating system's software on another: a hypervisor on the Mac hosts Windows for ARM, which can itself run x64 programs through emulation. Boot Camp exists only on older Intel Macs, a container shares the host's macOS kernel and cannot run Windows software, and Windows programs do not install natively on macOS."
+      - id: ap1-4x-q16
+        type: mcq
+        q: "A virtual machine has kept a snapshot for eight months 'just in case'. The host's datastore is nearly full and the guest's disk performance has slowly worsened. What should the administrator do?"
+        choices:
+          - "Delete the old snapshot so its changes merge into the base disk"
+          - "Take another snapshot so a newer restore point exists"
+          - "Give the guest more virtual memory to speed up the disk"
+          - "Move the snapshot to the guest's own disk as a backup"
+        answer: 0
+        why: "A snapshot records every change made since it was taken in a growing difference file, which eats datastore space and slows disk access; once it is no longer needed it is deleted, merging the changes back. Another snapshot adds a second chain, and a snapshot is not a backup: it depends on the base disk and is lost with it."
+      - id: ap1-4x-q17
+        type: mcq
+        q: "A guest on a laptop's Type 2 hypervisor must download updates from the internet, but it must not take an address on the office network or be reachable from it. Which virtual network mode fits?"
+        choices:
+          - "NAT"
+          - "Bridged"
+          - "Host-only"
+          - "A private network joining only the VMs"
+        answer: 0
+        why: "In NAT mode the guest reaches out through the host's own address, so it gets internet access without an office address and cannot be reached from the LAN unless ports are forwarded. Bridged puts it on the office network, and host-only or VM-only networks give no internet access."
+      - id: ap1-4x-q18
+        type: mcq
+        q: "A firm uses a SaaS customer-relationship application. Months after a salesperson left, her account was still active and was used to export the customer list. Under the SaaS model, whose job was it to disable that account?"
+        choices:
+          - "The provider's, because SaaS includes everything"
+          - "The provider's, because it runs the application servers"
+          - "Nobody's, because SaaS accounts expire automatically"
+          - "The firm's, because it manages its own users and data"
+        answer: 3
+        why: "In SaaS the provider runs the application and everything beneath it, but the customer still decides who has accounts and what is done with its data. Removing leavers is the customer's task in every service model."

@@ -24,7 +24,7 @@ units:
       ## Networks and management
 
       - Cellular generations: 3G (retired by many carriers), **4G/LTE**, **5G**.
-      - **Airplane mode** switches every radio off; turning off cellular data or roaming is the narrower tool.
+      - **Airplane mode** switches cellular, Wi-Fi and Bluetooth off together (the last two can be turned back on by themselves); turning off cellular data or roaming is the narrower tool.
       - **Location services** combine satellite, cell-tower and Wi-Fi information, and each app needs permission.
       - MDM treats a **corporate-owned** device as wholly the company's, and a BYOD device as personal with a separate work area. **Policy enforcement** blocks devices that break the rules.
 
@@ -81,7 +81,7 @@ units:
       - id: ap1-1x-airplane
         type: concept
         term: "Airplane mode"
-        def: "A single switch that turns off all of a device's radios at once: cellular, Wi-Fi and Bluetooth."
+        def: "A single switch that turns off a device's wireless transmitters at once: cellular, Wi-Fi and Bluetooth; Wi-Fi and Bluetooth can then be switched back on by themselves."
       - id: ap1-1x-locsvc
         type: concept
         term: "Location services"
@@ -176,7 +176,7 @@ units:
       - id: ap1-1x-q15
         type: mcq
         q: "A user travelling abroad wants to avoid data roaming charges but must still receive phone calls and use the hotel Wi-Fi. What should she do?"
-        choices: ["Turn on airplane mode", "Turn off cellular data (or data roaming) and leave Wi-Fi on", "Remove the SIM card", "Turn off location services"]
+        choices: ["Turn on airplane mode for the whole trip", "Turn off data roaming and keep Wi-Fi on", "Remove the SIM card until she flies home", "Turn off location services and Bluetooth"]
         answer: 1
         why: "Disabling cellular data stops roaming data charges while the phone stays registered for calls. Airplane mode or removing the SIM would stop the calls as well."
       - id: ap1-1x-q16
@@ -188,7 +188,7 @@ units:
       - id: ap1-1x-q17
         type: mcq
         q: "A ride-hailing app reports 'location unavailable', yet the map app on the same phone, used at the same spot, shows the user's exact position. What is the MOST likely cause?"
-        choices: ["The ride-hailing app has been denied location permission", "The GPS receiver has failed", "The phone is in airplane mode", "The phone has no view of the sky"]
+        choices: ["That app was denied location permission", "The phone's GPS receiver has failed", "The phone is still in airplane mode", "The phone has no clear view of the sky"]
         answer: 0
         why: "Location works for one app, so the hardware and signals are fine; permission is granted per app. A failed receiver or blocked sky would affect the map app too."
 
@@ -201,7 +201,7 @@ units:
       - id: ap1-1x-h02
         type: mcq
         q: "A user connects a new USB-C docking station to a budget laptop. The keyboard and mouse on the dock work, but both monitors stay black and the laptop does not charge. The same dock works fully with a colleague's laptop. What is the MOST likely cause?"
-        choices: ["The dock's power supply has failed", "The laptop's USB-C port carries data only, without video output or power input", "The monitors are set to the wrong refresh rate", "The laptop needs a port replicator instead"]
+        choices: ["The dock's power supply has failed under the load", "Its USB-C port carries data only, not video or charging", "The monitors are set to a refresh rate it cannot send", "The laptop needs a port replicator instead of a dock"]
         answer: 1
         why: "USB-C is a connector shape; whether a port also carries video and charging depends on the laptop. The dock is proven good on another machine, and data devices work, so the port's capabilities are the limit."
       - id: ap1-1x-h03
@@ -219,7 +219,7 @@ units:
       - id: ap1-1x-h05
         type: mcq
         q: "A user upgrades to a new phone. The old phone had cellular service but nothing in its SIM tray, and the new phone shows 'No service'. How is the service moved?"
-        choices: ["Move the SIM tray from the old phone to the new one", "Pair the two phones over Bluetooth", "Synchronise the cloud account on the new phone", "Transfer or download the carrier's eSIM profile onto the new phone"]
+        choices: ["Move the SIM tray from the old phone to the new one", "Pair the two phones over Bluetooth to copy the line", "Synchronise the cloud account on the new phone", "Transfer the carrier's eSIM profile to the new phone"]
         answer: 3
         why: "An empty tray with working service means the old phone used an eSIM, which is a downloaded profile, not a card. Cloud synchronisation restores data but not the carrier subscription."
       - id: ap1-1x-h06
@@ -231,7 +231,7 @@ units:
       - id: ap1-1x-h07
         type: mcq
         q: "Under a BYOD policy, a company must be able to erase its mail and documents from an employee's phone without touching personal photos, and must stop work files being copied into personal apps. Which configuration BEST meets both needs?"
-        choices: ["Full device management with remote factory reset", "A VPN client that connects on demand", "A managed work profile that keeps corporate apps and data in a separate container", "A stronger screen-lock passcode"]
+        choices: ["Full device management with remote factory reset", "A VPN client that connects whenever work apps open", "A managed work profile that isolates corporate data", "A stronger screen-lock passcode on the whole phone"]
         answer: 2
         why: "A work profile separates corporate from personal data, so it can be wiped alone and copying out of it can be blocked. A factory reset would destroy the personal photos."
       - id: ap1-1x-m01
@@ -262,6 +262,46 @@ units:
         q: "This company's MDM enrols phones through the vendor's management app, and its rules release work apps and mail only to devices that have passed the compliance check. Put the steps by which an employee's phone is brought under MDM and receives its work tools in order."
         steps: ["The user installs the company's management app", "The user signs in with corporate credentials", "The user accepts the management profile, which enrols the device", "The MDM system checks the device against the compliance policy", "Corporate apps and mail settings are pushed to the device"]
         why: "The app must be installed before the user can sign in through it, and signing in identifies the organisation whose profile is then accepted. A device must be enrolled before it can be checked, and here apps and mail are released only after the check is passed."
+      - id: ap1-1x-q18
+        type: mcq
+        q: "After a technician replaces a laptop's display assembly, the built-in webcam and the built-in microphone have both vanished from the operating system's device list. A USB headset works normally, and the Wi-Fi signal is at full strength. What is the MOST likely cause?"
+        choices:
+          - "The audio driver was removed when the display was replaced"
+          - "The camera and microphone cable in the lid was not reconnected"
+          - "The privacy settings now block apps from the camera and the microphone"
+          - "The wireless card's two antenna leads were swapped over"
+        answer: 1
+        why: "Laptops mount the webcam and microphones in the display bezel and join them to the board with a thin cable through the hinge, so both vanishing together straight after display work points to that cable. Privacy settings stop apps using a device but leave it listed, the working headset shows the audio driver is present, and full Wi-Fi signal clears the antenna leads."
+      - id: ap1-1x-q19
+        type: mcq
+        q: "Ward nurses share laptops and must sign in quickly while wearing gloves and surgical masks. Fingerprint sign-in fails through gloves and face sign-in fails behind masks. Every nurse carries a contactless ID badge. Which built-in component BEST suits sign-in here?"
+        choices:
+          - "An infrared camera for face recognition"
+          - "A fingerprint reader set to a higher sensitivity"
+          - "A Bluetooth radio paired with each nurse's phone"
+          - "A near-field (NFC) badge reader in the palm rest"
+        answer: 3
+        why: "A contactless badge is read by a near-field scanner from a few centimetres away, through gloves and with a mask on. Face recognition needs the face uncovered, a fingerprint reader needs bare skin, and pairing every nurse's phone with every shared laptop is impractical."
+      - id: ap1-1x-q20
+        type: mcq
+        q: "A user's old phone still powers on and has a valid SIM, but since last month it can make no calls and has no data. Newer phones on the same plan work in the same places, and the carrier's notice says one of its older networks has been switched off. What is the MOST likely explanation?"
+        choices:
+          - "The phone supports only 3G, which the carrier has retired"
+          - "The SIM card has expired and must be reissued by the carrier"
+          - "The phone's 5G radio has failed after a software update"
+          - "Airplane mode was switched on during the last update"
+        answer: 0
+        why: "Many carriers have shut down 3G to reuse its spectrum for 4G and 5G, so a phone that cannot use 4G (with voice over LTE) loses calls and data entirely; the fix is a newer phone. A failed 5G radio would leave 4G working, and airplane mode would show plainly on the screen."
+      - id: ap1-1x-q21
+        type: mcq
+        q: "A thin laptop has 16GB of memory soldered to the system board and no memory slot. Its owner now runs virtual machines that need 32GB in total. What should the technician tell her?"
+        choices:
+          - "Fit a 16GB SODIMM beside the soldered memory"
+          - "Replace the soldered chips with larger ones at the bench"
+          - "It cannot be expanded; she needs a model with more RAM"
+          - "Turn on extra memory with a firmware update"
+        answer: 2
+        why: "Soldered memory has no slot to add to, so the amount bought is the amount the laptop will ever have; she needs a machine with 32GB or more. Reworking memory chips on the board is not a field repair, and firmware cannot create memory that is not fitted."
 
   # ─────────────────────── 2x · Networking: full coverage ───────────────────────
   - id: ap1-2x
@@ -289,7 +329,7 @@ units:
       | 802.11ax (Wi-Fi 6 / 6E) | 2.4 and 5GHz; 6E adds 6GHz |
       | 802.11be (Wi-Fi 7) | 2.4, 5 and 6GHz |
 
-      Wider channels are faster but leave fewer clear ones, and each country's regulations decide which channels may be used.
+      Wider channels are faster but leave fewer clear ones, and each country's regulations decide which channels may be used. Many 5GHz channels are **DFS** channels, which an access point must leave when it detects radar.
 
       ## Services and appliances
 
@@ -467,7 +507,7 @@ units:
       - id: ap1-2x-q03
         type: mcq
         q: "An access point bought in North America is installed in an office in Europe. Why should its country or region setting be changed?"
-        choices: ["Each country's regulations set which channels and transmit power are permitted", "The setting selects the DNS servers that clients are given", "The setting chooses between IPv4 and IPv6", "European clients use different port numbers"]
+        choices: ["National rules set which channels and power are allowed", "The setting selects the DNS servers that clients are given", "The setting decides whether clients use IPv4 or IPv6", "European clients expect different port numbers for Wi-Fi"]
         answer: 0
         why: "Radio spectrum is regulated nationally, so the permitted channels and power levels differ between regions. The setting has nothing to do with addressing or ports."
       - id: ap1-2x-q04
@@ -485,9 +525,9 @@ units:
       - id: ap1-2x-q06
         type: mcq
         q: "A small office's file server must be reachable at the same address even when the DHCP service is down. How should its address be configured?"
-        choices: ["Dynamically, with a long lease", "By APIPA", "Statically, entered by hand on the server", "By a DHCP reservation"]
+        choices: ["Dynamically, with a very long lease", "By APIPA, which needs no server", "Statically, typed in on the server", "By a DHCP reservation for its MAC address"]
         answer: 2
-        why: "Only a static configuration does not depend on the DHCP service at all. A reservation gives a fixed address but still needs the DHCP server to answer."
+        why: "Only a static configuration does not depend on the DHCP service at all. A reservation gives a fixed address but still needs the DHCP server to answer, and an APIPA address, though it needs no server, is picked at random from 169.254.x.x and works only on the local link."
       - id: ap1-2x-q07
         type: mcq
         q: "Which of these IPv4 addresses is a public address?"
@@ -503,7 +543,7 @@ units:
       - id: ap1-2x-q09
         type: mcq
         q: "A remote cabin uses a dish pointed at a geostationary satellite for internet access. Which characteristic should the owner expect?"
-        choices: ["Uploads as fast as downloads", "High latency that makes real-time calls awkward", "Immunity to the weather", "A need for a telephone line"]
+        choices: ["Uploads that are as fast as its downloads", "High latency that hampers live calls", "Immunity to rain, snow and other weather", "A need for a telephone line to the cabin"]
         answer: 1
         why: "The signal's long journey to orbit and back adds a delay of around half a second. Heavy rain can degrade the link, and no telephone line is involved."
       - id: ap1-2x-q10
@@ -524,6 +564,40 @@ units:
         choices: ["DSL", "Cable", "Satellite", "Fiber"]
         answer: 3
         why: "Fiber offers the highest speeds, commonly symmetrical, and light is immune to electrical interference. DSL and cable normally give much slower uploads than downloads."
+      - id: ap1-2x-dfs
+        type: concept
+        term: "DFS (dynamic frequency selection)"
+        def: "A rule set by radio regulators for many 5GHz Wi-Fi channels: an access point must listen for radar before using such a channel and leave it at once when radar is detected."
+      - id: ap1-2x-q13
+        type: mcq
+        q: "A laboratory's 20-year-old instrument PC shares its results only through NetBIOS over TCP/IP: it has no DNS record, and its software cannot use direct SMB on port 445. Since a host firewall was turned on, analysts in the same office can neither find it by name nor open its share. Which ports must the firewall let in?"
+        choices:
+          - "Port 445 only"
+          - "Ports 137 to 139"
+          - "Port 389"
+          - "Port 3389"
+        answer: 1
+        why: "NetBIOS over TCP/IP uses 137 for names, 138 for datagrams and 139 for sessions, so the old PC needs all three. Port 445 is SMB directly over TCP, which this software cannot use; 389 is LDAP and 3389 is Remote Desktop."
+      - id: ap1-2x-q14
+        type: mcq
+        q: "A town council links its offices, library, depots and leisure centre across the town with fiber leased from the local utility. Which network type is this?"
+        choices:
+          - "LAN"
+          - "SAN"
+          - "MAN"
+          - "WLAN"
+        answer: 2
+        why: "A network that joins sites across one town or city is a metropolitan area network. A LAN covers one building or site, a WLAN is a LAN over Wi-Fi, and a SAN links servers to shared storage."
+      - id: ap1-2x-q15
+        type: mcq
+        q: "A runner's phone, smartwatch and wireless earbuds are linked to one another by Bluetooth, all within a metre or so of her body. Which network type do they form?"
+        choices:
+          - "PAN"
+          - "WLAN"
+          - "LAN"
+          - "MAN"
+        answer: 0
+        why: "A personal area network links devices within one person's reach, usually by Bluetooth. A WLAN is a local network over Wi-Fi, and LANs and MANs cover buildings and towns."
 
   # ─────────────────────── 2y · Networking: exam-hard practice ───────────────────────
   - id: ap1-2y
@@ -558,13 +632,13 @@ units:
       - id: ap1-2y-q03
         type: mcq
         q: "A developer is choosing the transport for a live voice application. A packet that arrives late is useless, and pausing to resend lost packets would cause audible gaps. Which choice is BEST, and why?"
-        choices: ["TCP, because it guarantees delivery in order", "UDP, because it sends without handshakes or retransmissions", "TCP, because it uses port numbers", "UDP, because it encrypts the stream"]
+        choices: ["TCP, because it guarantees delivery in order", "UDP, because it never pauses to resend", "TCP, because only it uses port numbers", "UDP, because it encrypts the voice stream"]
         answer: 1
         why: "Real-time voice prefers the low overhead of connectionless UDP and tolerates a little loss. TCP's retransmission is exactly what would cause the gaps, and UDP provides no encryption."
       - id: ap1-2y-q04
         type: mcq
         q: "An office installs Wi-Fi 6E access points that broadcast one network name on 5GHz and another on 6GHz. Two-year-old laptops with Wi-Fi 6 (802.11ax) adapters see the 5GHz name but never the 6GHz one. Why?"
-        choices: ["The 6GHz network is on an overlapping channel", "The laptops need a DHCP reservation", "Their adapters have no 6GHz radio; only Wi-Fi 6E and later include one", "6GHz signals cannot pass through the office air"]
+        choices: ["The 6GHz network is on an overlapping channel", "The laptops need a DHCP reservation on 6GHz", "Plain Wi-Fi 6 adapters cannot use the 6GHz band", "The 6GHz network name is hidden from older clients"]
         answer: 2
         why: "Plain Wi-Fi 6 works in 2.4GHz and 5GHz only; the 6GHz band arrived with Wi-Fi 6E. A client cannot see a network in a band its radio lacks."
       - id: ap1-2y-q05
@@ -606,7 +680,7 @@ units:
       - id: ap1-2y-q11
         type: mcq
         q: "A company starts sending invoices through a third-party bulk-mail service, and many now land in customers' junk folders. A message header reads: spf=fail (sending IP is not permitted by the domain). What is the fix?"
-        choices: ["Change the MX record to point to the mail service", "Add the mail service's servers to the domain's SPF TXT record", "Create a CNAME record for the mail service", "Add an AAAA record for the mail server"]
+        choices: ["Change the MX record to point to the mail service", "Add the service's servers to the SPF TXT record", "Create a CNAME record for the mail service", "Add an AAAA record for the service's server"]
         answer: 1
         why: "SPF fails because the service's servers are not on the domain's list of permitted senders, which is published in a TXT record. The MX record controls where incoming mail is delivered, not who may send."
       - id: ap1-2y-q12
@@ -659,10 +733,10 @@ units:
         why: "Hosts in different IP networks need a router to forward packets between them. Adding another switch only extends the same layer-2 network."
       - id: ap1-2y-q20
         type: mcq
-        q: "A home's internet is down. On the wall is the provider's box, with a thin optical cable entering and an Ethernet cable running to the router. A light on the box labelled for the optical signal is red. What is this box, and what should the technician do?"
-        choices: ["A cable modem; replace the coaxial splitter", "A DSL modem; fit a filter to the telephone", "An optical network terminal; report the loss of signal to the provider", "A patch panel; punch the cable down again"]
+        q: "A home's internet is down. On the wall is the provider's box: a thin fiber cable enters it, an Ethernet cable runs from it to the router, and its LOS light is red. What is this box, and what should the technician do?"
+        choices: ["A cable modem; replace the coaxial splitter", "A DSL modem; fit a filter to the telephone", "An ONT; report a line fault to the provider", "A patch panel; punch the cable down again"]
         answer: 2
-        why: "A box that converts the provider's fiber to Ethernet is an ONT, and a red optical light means the fault is on the provider's side. Cable and DSL modems connect to coaxial and telephone lines, not fiber."
+        why: "A box that converts the provider's fiber to Ethernet is an optical network terminal (ONT), and a red LOS (loss of signal) light means no light is arriving from the provider's side. Cable and DSL modems connect to coaxial and telephone lines, not fiber."
       - id: ap1-2y-q21
         type: mcq
         q: "A shop's card terminals must keep working if the street cabling is cut during road works. The landlord forbids any dish or outdoor antenna, and the terminals need low delay. Which backup internet connection is BEST?"
@@ -678,7 +752,7 @@ units:
       - id: ap1-2y-q23
         type: mcq
         q: "A PC shows only one IPv6 address, beginning fe80::, and cannot reach IPv6 sites on the internet. What does that address indicate?"
-        choices: ["A public address issued by the provider", "A link-local address the PC assigned itself, valid only on its own network segment", "An IPv4 address written in hexadecimal", "The address of the DNS server"]
+        choices: ["A public address issued by the provider", "A self-assigned link-local address", "An IPv4 address written in hexadecimal", "The address of the router's DNS service"]
         answer: 1
         why: "Addresses starting fe80 are link-local: every IPv6 interface creates one, and routers never forward them. Reaching the internet needs a global address as well."
       - id: ap1-2y-q24
@@ -702,7 +776,7 @@ units:
       - id: ap1-2y-q27
         type: mcq
         q: "A water utility's pump controllers are run from SCADA workstations whose operating system no longer receives patches. The vendor will not certify an upgrade for two years. What is the BEST way to reduce the risk meanwhile?"
-        choices: ["Give the workstations public addresses so the vendor can monitor them", "Isolate the SCADA systems on their own network segment with tightly restricted access", "Move the workstations onto the office Wi-Fi", "Shorten the DHCP lease for the workstations"]
+        choices: ["Give the workstations public addresses so the vendor can monitor them", "Isolate them on their own tightly restricted segment", "Move the workstations onto the office Wi-Fi network", "Shorten the DHCP lease for the SCADA workstations"]
         answer: 1
         why: "Legacy systems that cannot be patched are protected by isolating them and limiting what can reach them. Public addresses or the office Wi-Fi would expose them to more threats."
       - id: ap1-2y-q28
@@ -715,7 +789,7 @@ units:
       - id: ap1-2y-m01
         type: multi
         q: "An office installs smart cameras that arrive with a well-known factory username and password. Which TWO actions BEST reduce the risk they bring to the office network?"
-        choices: ["Change the factory credentials on every camera", "Forward the cameras' ports from the internet", "Turn off automatic firmware updates", "Place the cameras in a separate VLAN from the office PCs", "Give the cameras public IP addresses"]
+        choices: ["Change every camera's factory login", "Forward the cameras' ports from the internet", "Turn off the cameras' automatic firmware updates", "Put the cameras in their own VLAN", "Give the cameras public IP addresses"]
         answers: [0, 3]
         why: "Default credentials are the commonest way IoT devices are taken over, and segmentation limits the damage if one is. The other three actions increase exposure or leave flaws unpatched."
       - id: ap1-2y-m02
@@ -769,3 +843,65 @@ units:
         q: "A laptop is switched on, joins the network and opens a secure website. Put the events in order."
         steps: ["The laptop obtains an IP address and DNS server setting by DHCP", "The laptop asks the DNS server for the website's address", "The laptop opens a TCP connection to the web server on port 443", "The browser sends its HTTPS request for the page"]
         why: "Without an address and a DNS server the laptop can ask nothing; the name must be resolved before a connection can be opened, and the request travels over that connection."
+      - id: ap1-2y-q29
+        type: mcq
+        q: "A company moves its mail to a hosted provider. Messages now reach customers with spf=pass but dkim=fail (no key for signature), and some land in junk folders. What should the administrator do?"
+        choices:
+          - "Add the provider's sending servers to the SPF record"
+          - "Point the MX record at the provider's mail servers"
+          - "Publish the provider's DKIM public key in the domain's DNS"
+          - "Tighten the DMARC policy so failing mail is rejected"
+        answer: 2
+        why: "The provider signs each message, but receivers look for the matching public key in the sending domain's DNS (a TXT record, or a CNAME the provider supplies) and find none. SPF already passes, the MX record governs incoming mail, and a stricter DMARC policy would reject more of the company's own mail rather than fix it."
+      - id: ap1-2y-q30
+        type: mcq
+        q: "An access point on 5GHz channel 100 drops every client for about a minute a few times a week. Each time its log reads 'radar detected, moving to channel 36'. What is happening, and what is the BEST fix?"
+        choices:
+          - "A microwave oven interferes; move the clients to the 2.4GHz band"
+          - "Channel 100 is a DFS channel; pick a non-DFS one such as 36 to 48"
+          - "The access point overheats; clean its vents and lower its power"
+          - "The DHCP scope runs out; lengthen the lease on the 5GHz network"
+        answer: 1
+        why: "Regulators require an access point on a DFS channel to leave it as soon as radar is detected and to listen before using it again, so clients drop while it moves. A channel outside the DFS range avoids the interruptions. Microwave ovens disturb 2.4GHz, not 5GHz, and the log names radar, not heat or addressing."
+      - id: ap1-2y-q31
+        type: mcq
+        q: "Phishing and malware-laden messages keep reaching staff inboxes. The company wants every inbound message scanned, and junk stopped before it reaches the mail server, without installing anything on staff PCs. Which should be deployed?"
+        choices:
+          - "A proxy server"
+          - "A load balancer"
+          - "A syslog server"
+          - "A spam gateway"
+        answer: 3
+        why: "A spam gateway sits in front of the mail server and filters inbound mail for junk, phishing and malicious attachments. A proxy server handles users' web requests, a load balancer spreads connections across servers, and a syslog server only collects log messages."
+      - id: ap1-2y-q32
+        type: mcq
+        q: "A school wants pupils' web browsing to pass through one server that blocks unsuitable sites, caches popular pages to save bandwidth, and logs which user requested each page. Which server is this?"
+        choices:
+          - "A proxy server"
+          - "A spam gateway"
+          - "A DNS server"
+          - "A load balancer"
+        answer: 0
+        why: "A proxy makes web requests on behalf of its clients, so it can filter, cache and log them by user. A spam gateway filters mail, a DNS server resolves names but cannot cache pages or log what each user viewed, and a load balancer spreads incoming requests across servers."
+      - id: ap1-2y-q33
+        type: mcq
+        q: "A new help-desk application on a server in the DMZ must look up users' accounts and group memberships in the company directory before granting access. Its firewall rules allow only DNS and HTTPS into the internal network. Which additional port does it need?"
+        choices:
+          - "445"
+          - "3389"
+          - "389"
+          - "143"
+        answer: 2
+        why: "Directory queries use LDAP on port 389. Port 445 is SMB file sharing, 3389 is Remote Desktop and 143 is IMAP mail retrieval."
+      - id: ap1-2y-m07
+        type: multi
+        q: "A technician is reviewing which services normally use UDP rather than TCP. Which TWO of these send their ordinary traffic over UDP?"
+        choices:
+          - "DHCP address assignment"
+          - "SSH sessions"
+          - "DNS name lookups"
+          - "SMTP mail delivery"
+          - "IMAP mail retrieval"
+          - "Telnet sessions"
+        answers: [0, 2]
+        why: "DHCP runs on UDP 67 and 68, and ordinary DNS queries use UDP 53 because they are short and a lost one is simply asked again. SSH, SMTP, IMAP and Telnet need every byte delivered in order, so they run over TCP."

@@ -146,7 +146,7 @@ units:
           - "The files are too large for the drive's capacity"
           - "Writes were still cached when it was removed"
         answer: 3
-        why: "The operating system may still be writing buffered data after the progress window closes; ejecting the drive safely first makes sure everything has been written. A wrong file system or a full drive would stop the copy with an error rather than corrupt it afterwards."
+        why: "The operating system (or the drive itself) may still be writing buffered data after the progress window closes, especially where write caching is on; ejecting the drive safely first makes sure everything has been written. A wrong file system or a full drive would stop the copy with an error rather than corrupt it afterwards."
       - id: ap1-5x-q09
         type: mcq
         q: "A video editor's workstation stores its projects on two disks in RAID 0. One disk fails completely. What is the state of the data, and what must be done?"
@@ -171,10 +171,10 @@ units:
         type: mcq
         q: "Opening files from a 5,400rpm hard drive has become very slow. The drive is 98% full; its S.M.A.R.T. counters show no reallocated sectors and a surface scan finds no errors. What should be done FIRST?"
         choices:
-          - "Replace the drive's data cable"
-          - "Replace the drive immediately"
+          - "Replace the drive's SATA data cable"
+          - "Replace the drive with a new one immediately"
           - "Free up space, then defragment the drive"
-          - "Update the motherboard firmware"
+          - "Update the motherboard's firmware"
         answer: 2
         why: "A nearly full hard drive has to scatter files into whatever gaps are left, which makes reads and writes very slow; clearing space and defragmenting cures it. The clean S.M.A.R.T. data and surface scan show the drive itself is healthy, so replacing it is not yet justified."
       - id: ap1-5x-q12
@@ -335,10 +335,10 @@ units:
         type: mcq
         q: "After a tablet's screen is replaced, every tap registers about a centimetre to the left of the finger, evenly across the whole screen. What should be tried FIRST?"
         choices:
-          - "Replace the battery"
-          - "Factory-reset the tablet"
+          - "Replace the tablet's battery"
+          - "Factory-reset the tablet's settings"
           - "Run the touch calibration routine"
-          - "Replace the screen again"
+          - "Replace the new screen again"
         answer: 2
         why: "A constant offset over the whole screen means touch is being sensed but mapped to the wrong place, which calibration corrects. A faulty digitizer gives dead zones or erratic touches, not a uniform shift."
       - id: ap1-5x-q28
@@ -469,22 +469,22 @@ units:
         type: mcq
         q: "A laser printer has made a loud grinding noise as it feeds ever since someone tore a jammed sheet out by force. What should the technician do FIRST?"
         choices:
-          - "Replace the toner cartridge"
-          - "Update the printer firmware"
-          - "Restart the print spooler"
-          - "Check the paper path and gears for debris"
+          - "Replace the toner cartridge and drum"
+          - "Update the printer firmware to the latest"
+          - "Restart the print spooler on the server"
+          - "Inspect the paper path and gears"
         answer: 3
         why: "Forcing a jam out can leave torn scraps behind or damage gear teeth, and either one grinds; inspect before running it further. Firmware and the spooler are software and make no mechanical noise."
       - id: ap1-5x-q41
         type: mcq
         q: "A copier's finisher jams whenever users staple their 80-page reports. Its specification gives a stapling limit of 50 sheets, and shorter stapled jobs are fine. What is the fix?"
         choices:
-          - "Keep stapled sets within the rated limit"
-          - "Replace the imaging drum"
-          - "Reinstall the print driver"
-          - "Replace the pickup rollers"
+          - "Staple no more than 50 sheets a set"
+          - "Fit a new staple cartridge in the finisher"
+          - "Reinstall the print driver on each PC"
+          - "Replace the pickup rollers in the trays"
         answer: 0
-        why: "The stapler jams because the sets are thicker than it is built for; split the job or bind it another way. Shorter jobs stapling correctly shows that nothing is broken."
+        why: "The stapler jams because the sets are thicker than it is built for; split the job or bind it another way. Shorter jobs stapling correctly shows that nothing is broken, and a fresh staple cartridge does not change how thick a set the stapler can pierce."
       - id: ap1-5x-q42
         type: mcq
         q: "A copier stops punching holes and shows a finisher warning, although stapling and plain printing still work. What should be checked FIRST?"
@@ -499,20 +499,20 @@ units:
         type: mcq
         q: "A wide spreadsheet prints upright on the page with its right-hand columns cut off. Other documents print normally. What should be changed?"
         choices:
-          - "The printer's firmware"
-          - "The paper tray's guides"
-          - "The page orientation, to landscape"
-          - "The toner cartridge"
+          - "The printer's firmware version"
+          - "The paper tray's side guides"
+          - "The orientation, to landscape"
+          - "The toner density setting"
         answer: 2
         why: "The job is being printed in portrait when its layout needs landscape; the orientation is set in the application's page setup or the print dialog. The tray guides hold the paper straight but do not turn the layout."
       - id: ap1-5x-q44
         type: mcq
         q: "An optional 500-sheet tray is added to a laser printer. The printer's own panel lists Tray 3, but the Windows print dialog does not offer it. What is the fix?"
         choices:
-          - "Replace the new tray"
-          - "Restart the print spooler"
-          - "Load a different paper size"
-          - "Enable the tray in the driver's device settings"
+          - "Replace the new tray, which must be faulty"
+          - "Restart the print spooler on the PC"
+          - "Load a different paper size into Tray 3"
+          - "Enable the tray in the driver's settings"
         answer: 3
         why: "The printer recognises the tray, but the driver on the PC has not been told that the option is installed; it is switched on in the printer's properties. The tray hardware is proven good by the printer's own panel."
       - id: ap1-5x-q45
@@ -525,6 +525,96 @@ units:
           - "Restart the print spooler on each PC"
         answer: 0
         why: "After a restart, DHCP hands the printer a different address while the PCs keep sending to the old one; a reservation or static address keeps it fixed. Reinstalling the driver only repairs the mismatch until the next restart."
+      - id: ap1-5x-q46
+        type: mcq
+        q: "A desktop with 8GB of RAM becomes sluggish whenever a spreadsheet and many browser tabs are open. Task Manager shows memory 97% in use, the disk constantly busy with the page file, the processor at 20% and normal temperatures. What is the BEST fix?"
+        choices:
+          - "Replace the processor with a faster model"
+          - "Add more memory to the PC"
+          - "Renew the thermal paste on the processor"
+          - "Replace the power supply with a larger unit"
+        answer: 1
+        why: "Memory nearly full with the disk busy paging means the PC is swapping working data to disk, which is far slower than RAM; more memory removes the cause. A processor at 20% and normal temperatures rule out the CPU and its cooling, and the power supply plays no part."
+      - id: ap1-5x-q47
+        type: mcq
+        q: "A bus-powered 2.5-inch external hard drive clicks repeatedly and drops off the PC when plugged into an unpowered USB hub. Plugged straight into a rear port of the same PC, it runs silently and its S.M.A.R.T. data is clean. What is the MOST likely cause?"
+        choices:
+          - "The drive's heads are failing and it must be replaced now"
+          - "The hub's USB 2.0 chip is corrupting the drive's data"
+          - "The drive needs a different file system to work on hubs"
+          - "The hub cannot supply enough power to spin the drive up"
+        answer: 3
+        why: "A drive starved of current keeps trying to spin up and park its heads, which sounds like the clicking of a failing drive; running silently on a direct port with clean health data clears the drive itself. A powered hub or a direct port fixes it. A slow hub limits speed rather than causing clicks, and the file system has nothing to do with power."
+      - id: ap1-5x-q48
+        type: mcq
+        q: "After a phone was dropped, it shows 'No SIM' and has no cellular service, although Wi-Fi works. The SIM tray sits very slightly out from the side of the case. What should be done FIRST?"
+        choices:
+          - "Ask the carrier to issue a replacement SIM card at once"
+          - "Factory-reset the phone to restore its network settings"
+          - "Power off, then reseat the SIM card and push the tray fully home"
+          - "Replace the phone's cellular antenna and its cable"
+        answer: 2
+        why: "A drop can knock the tray out far enough to break contact with the card, and reseating it is free and quick. A new SIM or a reset costs time and data before that simple check, and a failed antenna would show a weak signal rather than 'No SIM'."
+      - id: ap1-5x-q49
+        type: mcq
+        q: "A user cannot install a newly released app on an eight-year-old tablet: the store says the app requires a newer operating system version. The tablet has plenty of free space, and its settings report that the installed version is the last one the maker released for it. What is the MOST likely cause?"
+        choices:
+          - "The tablet's OS is below the app's minimum and cannot be updated"
+          - "The tablet's storage is too full for the app to install"
+          - "The tablet's battery is too worn to allow app installations"
+          - "The tablet's digitizer is rejecting the install button"
+        answer: 0
+        why: "Apps set a minimum operating system version, and a device its maker no longer updates cannot reach it; the choices are an older version of the app, if one is offered, or a newer device. The stem rules out storage, and the battery and digitizer have nothing to do with installing apps."
+      - id: ap1-5x-q50
+        type: mcq
+        q: "A four-year-old phone has become slow to open apps and stutters in games. Its battery settings report 71% maximum capacity and say performance management was applied after an unexpected shutdown. Storage is half empty. What is the fix?"
+        choices:
+          - "Factory-reset the phone"
+          - "Clear the storage of old photos"
+          - "Turn on low-power mode"
+          - "Replace the battery"
+        answer: 3
+        why: "A worn battery cannot deliver peak current, so the phone limits its processor to avoid shutting down, which feels like general slowness; a new battery lifts the limit. A reset or freed storage would not restore the battery, and low-power mode slows the phone further."
+      - id: ap1-5x-q51
+        type: mcq
+        q: "An office's access points were switched from WPA2 to WPA3-Personal only. Three older laptops now fail with 'Can't connect to this network' as soon as the passphrase is entered, while newer laptops and phones join with the same passphrase. What is the BEST fix?"
+        choices:
+          - "Shorten the DHCP lease so the old laptops get addresses"
+          - "Use WPA2/WPA3 transition mode, or fit WPA3-capable adapters"
+          - "Move the old laptops to a different Wi-Fi channel"
+          - "Change the passphrase to one without special characters"
+        answer: 1
+        why: "Adapters or drivers that support only WPA2 cannot complete WPA3's authentication, so they fail at the passphrase whatever is typed. Transition mode accepts both while the old adapters are replaced or updated. Addressing and channels come into play only after authentication succeeds, and the same passphrase works on newer devices."
+      - id: ap1-5x-q52
+        type: mcq
+        q: "A laser printer has started pulling two or three sheets at once, but only from Tray 2. Users have been loading that tray by pushing a whole ream in, above the maximum-fill mark on its guide. The paper is dry and of the correct weight. What should be done FIRST?"
+        choices:
+          - "Replace the fuser assembly"
+          - "Replace the toner cartridge"
+          - "Load the tray only to its fill mark"
+          - "Reinstall the printer driver"
+        answer: 2
+        why: "An overfilled tray presses the stack too hard against the pickup roller and separation pad, so several sheets feed together; loading it to the mark is the free first step. The fuser and toner act after the paper is picked up, and a driver cannot change how many sheets the rollers take."
+      - id: ap1-5x-q53
+        type: mcq
+        q: "After a laser printer was lifted onto a new stand, its own control panel no longer lists the optional Tray 2 beneath it, and jobs that need Tray 2 wait for paper. The tray is loaded. What should be checked FIRST?"
+        choices:
+          - "Whether the printer is seated squarely on the tray's connector"
+          - "Whether Tray 2 is enabled in the driver's device settings"
+          - "Whether the print spooler on the server needs restarting"
+          - "Whether the printer firmware needs to be updated"
+        answer: 0
+        why: "An optional tray links to the printer through a connector on its top, which engages only when the printer sits correctly on it; when the printer itself cannot see the tray, the fault is there. Enabling the tray in the driver is the fix when the printer lists it but the PC does not, the opposite case."
+      - id: ap1-5x-q54
+        type: mcq
+        q: "The office router was replaced, and the new one uses a different network name and passphrase. Since then the wireless printer shows as offline on every PC, and its own panel reports 'Wi-Fi: not connected'. What is the fix?"
+        choices:
+          - "Reinstall the printer driver on every PC"
+          - "Join the printer to the new wireless network"
+          - "Restart the print spooler on each PC"
+          - "Replace the printer's wireless card"
+        answer: 1
+        why: "The printer is still set up for the old network, which no longer exists, so it has no connection at all; joining it to the new network (and keeping its address fixed) fixes every PC at once. Drivers and spoolers on the PCs cannot help a printer that is not on the network."
 
   # ─────────────────── 5y · Domain 5 exam-hard practice ───────────────────
   - id: ap1-5y
@@ -571,8 +661,8 @@ units:
         q: "After a high-end video card is added, a PC with a 350W power supply shuts off within seconds of starting any game but runs office software all day. Temperatures stay below 65°C. The card's box states 'minimum 550W'. What is the fix?"
         choices:
           - "Renew the processor's thermal paste"
-          - "Add more case fans"
-          - "Fit a power supply with a higher wattage rating"
+          - "Add more case fans for airflow"
+          - "Fit a higher-wattage power supply"
           - "Roll back the graphics driver"
         answer: 2
         why: "The card draws its full power only in games, and at that point the system needs more than the 350W unit can supply, so it cuts out. Temperatures below 65°C rule out overheating, so paste and fans would change nothing."
@@ -600,10 +690,10 @@ units:
         type: mcq
         q: "A desktop will not start from its front button. The motherboard's standby light is on, and when a technician briefly bridges the two power-switch header pins with a screwdriver, the PC starts and runs normally. What has failed?"
         choices:
-          - "The power supply"
-          - "The case's power button or its lead"
-          - "The motherboard"
-          - "The processor"
+          - "The power supply's standby circuit"
+          - "The case button or its lead"
+          - "The motherboard's power circuitry"
+          - "The processor or its socket"
         answer: 1
         why: "Bridging the header pins does exactly what the button should do, and it works, so the power supply and board are sound; the switch or its lead is broken or unplugged. A dead power supply would give no standby light and no start by any method."
       - id: ap1-5y-q06
@@ -746,10 +836,10 @@ units:
         type: mcq
         q: "A laptop's pointer jumps and clicks on its own. The trackpad has risen above the palm rest and the bottom cover no longer sits flat. What should be done?"
         choices:
-          - "Reinstall the trackpad driver"
-          - "Run the touch calibration routine"
-          - "Press the trackpad back into place"
-          - "Stop using it and have the battery replaced"
+          - "Reinstall the trackpad driver and reboot"
+          - "Run the trackpad calibration routine"
+          - "Press the trackpad firmly back into place"
+          - "Stop using it; have the battery replaced"
         answer: 3
         why: "A lifted trackpad and a bulging case mean the battery beneath is swelling and pressing on the trackpad, which causes the false clicks; it is a fire risk and must be replaced. Pressing the trackpad down squeezes a swollen lithium cell, which is dangerous."
       - id: ap1-5y-q20
@@ -766,29 +856,29 @@ units:
         type: mcq
         q: "Near the end of each billing month a phone's cellular data slows to a crawl although it shows a full 5G signal. Wi-Fi stays fast, and cellular speed returns on the first day of the next month. What is the MOST likely cause?"
         choices:
-          - "A failing cellular antenna"
+          - "A failing cellular antenna in the phone"
           - "The plan's data cap has been reached"
-          - "A damaged SIM card"
-          - "Malware using the connection"
+          - "A damaged or worn SIM card"
+          - "Malware using the connection in secret"
         answer: 1
         why: "Slowness that arrives late in the billing period and clears when the period resets is the carrier slowing the line after the plan's allowance is used. A failing antenna would show weak signal and would not recover on a calendar date."
       - id: ap1-5y-q22
         type: mcq
         q: "A phone's touch screen has missed taps and registered false ones ever since a thick glass protector was applied last week. The picture is perfect and the phone has not been dropped. What should be done FIRST?"
         choices:
-          - "Replace the digitizer"
-          - "Factory-reset the phone"
+          - "Replace the digitizer layer"
+          - "Factory-reset the phone's settings"
           - "Remove the protector and test again"
-          - "Replace the battery"
+          - "Replace the battery in case it is swelling"
         answer: 2
         why: "The fault began when the protector was fitted, and a thick or badly seated protector interferes with touch sensing; removing it is a free, reversible test. Replacing the digitizer comes only if the fault remains without the protector."
       - id: ap1-5y-q23
         type: mcq
         q: "A phone that will not charge is brought in as 'stopped working for no reason'. The port looks clean, and the small indicator sticker inside the SIM slot, normally white, has turned red. What does this show?"
         choices:
-          - "The battery has swollen"
-          - "The phone has overheated"
-          - "The SIM card has failed"
+          - "The battery has swollen inside the case"
+          - "The phone has overheated while charging"
+          - "The SIM card has failed in its tray"
           - "The phone has been exposed to liquid"
         answer: 3
         why: "Makers fit liquid contact indicators that change from white to red when wetted, so the charging fault is very likely liquid damage. The sticker reacts to moisture, not to heat or to pressure from a swollen battery."
@@ -844,9 +934,9 @@ units:
         type: mcq
         q: "A PC is plugged straight into a switch, and that port flaps every few minutes. The patch cable has been replaced with a tested one, and when the PC is moved to a different port that has worked for months, the new port starts flapping too. What should be replaced next?"
         choices:
-          - "The switch"
-          - "The router"
-          - "The patch panel"
+          - "The switch's power supply"
+          - "The office router"
+          - "The patch panel port"
           - "The PC's network adapter"
         answer: 3
         why: "The fault follows the PC from port to port with a known-good cable, so the PC's adapter is the common factor. The switch is cleared because a port that had been stable began flapping only when this PC was attached."
@@ -886,9 +976,9 @@ units:
         type: mcq
         q: "Copies made through a multifunction device's document feeder have a thin vertical line. Copies of the same page made on the flatbed are clean, and so are prints sent from PCs. What should be cleaned?"
         choices:
-          - "The imaging drum"
-          - "The fuser"
-          - "The toner cartridge"
+          - "The imaging drum in the print engine"
+          - "The fuser's pressure roller"
+          - "The toner cartridge's wiper blade"
           - "The feeder's narrow scanning glass"
         answer: 3
         why: "Pages from the feeder pass over a narrow strip of glass, and a speck there is scanned as a line down every sheet. Clean prints and clean flatbed copies show the print engine, including the drum, is not at fault."
@@ -948,10 +1038,10 @@ units:
         type: multi
         q: "A PC shows random stop screens with a different code each time, and files copied between folders are sometimes corrupted. Which TWO steps BEST test the theory that its memory is faulty?"
         choices:
-          - "Replace the CMOS battery"
+          - "Replace the CMOS battery on the motherboard"
           - "Run a memory diagnostic for several passes"
-          - "Defragment the system drive"
-          - "Test with one memory module installed at a time"
+          - "Defragment the system drive and recheck it"
+          - "Test with one module fitted at a time"
           - "Lower the screen resolution"
         answers: [1, 3]
         why: "A diagnostic exercises every memory cell, and running on one module at a time shows which module (or slot) carries the fault. The CMOS battery, defragmentation and screen resolution have no bearing on memory errors."
@@ -959,11 +1049,11 @@ units:
         type: multi
         q: "A technician reads a hard drive's S.M.A.R.T. report. Which TWO readings warn that the drive is likely to fail soon?"
         choices:
-          - "A reallocated-sector count that rises every week"
-          - "A power-on time of 900 hours"
+          - "A reallocated-sector count rising weekly"
+          - "A power-on time of 900 hours since it was new"
           - "A temperature of 35°C"
-          - "A used capacity of 60%"
-          - "A growing count of sectors pending reallocation"
+          - "A used capacity of 60% of the whole drive"
+          - "A growing pending-sector count"
         answers: [0, 4]
         why: "Sectors already remapped and sectors waiting to be remapped both show the surface going bad, and a rising trend predicts failure. 900 hours is a young drive, 35°C is a normal temperature, and how full a drive is says nothing about its health."
       - id: ap1-5y-m03
@@ -993,11 +1083,11 @@ units:
         type: multi
         q: "A laser printer with 300,000 pages on its original rollers jams and misfeeds at the tray. Its paper is kept unwrapped in a damp basement. Which TWO actions address the likely causes?"
         choices:
-          - "Replace the toner cartridge"
-          - "Fit the maintenance kit, with its new rollers"
-          - "Install a PostScript driver"
+          - "Replace the toner cartridge and its drum"
+          - "Fit the maintenance kit's new rollers"
+          - "Install a PostScript driver on every PC"
           - "Turn on draft mode"
-          - "Switch to dry paper from a sealed ream"
+          - "Use dry paper from a sealed ream"
         answers: [1, 4]
         why: "Worn feed rollers and damp, curled paper are the two classic causes of jams and misfeeds at the tray; the maintenance kit renews the rollers and dry paper feeds cleanly. Toner, the driver language and draft mode affect the image, not the feeding."
       - id: ap1-5y-m06
@@ -1073,3 +1163,13 @@ units:
           - "Refit the heat sink and reconnect its fan"
           - "Start the PC and watch the temperature"
         why: "Power is removed before any work inside the case; old paste must be cleaned off before new paste goes on, or the layer is too thick and uneven. Watching the temperature afterwards verifies the repair."
+      - id: ap1-5y-q38
+        type: mcq
+        q: "A server's hardware RAID controller fails. The replacement, a different model from another vendor, detects all four disks but lists no array, and it offers to initialize them. What should the technician do?"
+        choices:
+          - "Initialize the four disks so the new controller can rebuild the array"
+          - "Fit a compatible controller and import the array's configuration"
+          - "Replace all four disks, since the array metadata has been lost"
+          - "Convert the disks to RAID 0 so that their data becomes readable"
+        answer: 1
+        why: "A hardware array keeps its layout on the disks in a format its controller family understands, so a compatible controller can read it and import it as a foreign configuration. Initializing would wipe that layout, and the disks are healthy, so replacing them achieves nothing; restore from backup only if no compatible controller can be found."
