@@ -664,6 +664,11 @@ from . import games  # noqa: E402
 app.include_router(games.pages)
 app.include_router(games.api, dependencies=API)
 
+# the starter shelf's known-word shares (shelf_known.py): asked by the page after the shelf is drawn, never by /api/books
+from . import shelf_known  # noqa: E402
+
+app.include_router(shelf_known.api, dependencies=API)
+
 
 @app.get("/api/stats", dependencies=API)
 def stats(days: int = Query(default=60, ge=7, le=365)):
