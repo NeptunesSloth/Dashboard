@@ -19,8 +19,8 @@ units:
     items:
       - id: ko-ls-01-a
         type: listening
-        title: "A first hello"
-        scene: "Two people get talking at a language exchange."
+        title: "Language exchange"
+        scene: "Two people are sitting at the same table."
         predict:
           q: "Which of these words do you expect to hear?"
           options: ["이름", "의사", "대학생", "회사원", "선생님", "친구"]
@@ -34,16 +34,16 @@ units:
           - {who: A, name: "지은", l2: "아니요, 저는 의사예요.", rom: "aniyo, jeoneun uisayeyo.", l1: "No, I'm a doctor."}
           - {who: B, name: "톰", l2: "아, 그래요? 만나서 반갑습니다.", rom: "a, geuraeyo? mannaseo bangapseumnida.", l1: "Oh, really? Nice to meet you."}
         questions:
-          - {stage: gist, kind: choose, q: "What are the two people doing?", options: ["Saying goodbye", "Meeting for the first time", "Talking about a friend", "Asking for help"], answer: "Meeting for the first time", lines: [0, 5], why: "They give their names and end with 만나서 반갑습니다, nice to meet you."}
-          - {stage: gist, kind: choose, q: "What do they find out about each other?", options: ["Age and country", "Only names", "Name, country and job", "Job and family"], answer: "Name, country and job", lines: [0, 2, 4], why: "이름이 뭐예요, 미국 사람이에요? and 의사예요."}
+          - {stage: gist, kind: choose, q: "What are the two people doing?", options: ["Saying goodbye after a class", "Meeting for the first time", "Talking about the weekend", "Asking each other for help"], answer: "Meeting for the first time", lines: [0, 5], why: "They give their names and end with 만나서 반갑습니다, nice to meet you."}
+          - {stage: gist, kind: choose, q: "What do they ask each other about?", options: ["Only each other's names", "Names and ages", "Name, country and work", "Work and families"], answer: "Name, country and work", lines: [0, 2, 3], why: "이름이 뭐예요?, 미국 사람이에요? and 대학생이에요?"}
           - {stage: detail, kind: choose, q: "Where is Tom from?", options: ["Korea", "America", "It is not said"], answer: "America", lines: [2, 3], why: "네, 미국 사람이에요."}
-          - {stage: detail, kind: tfn, q: "Jieun is a university student.", answer: "false", lines: [3, 4], why: "Asked 대학생이에요?, she answers 아니요."}
-          - {stage: detail, kind: choose, q: "What is Jieun's job?", options: ["Teacher", "Office worker", "Doctor"], answer: "Doctor", lines: [4], why: "저는 의사예요."}
+          - {stage: detail, kind: tfn, q: "Tom asks Jieun whether she is a university student.", answer: "true", lines: [3], why: "지은 씨는 대학생이에요? is Tom's question."}
+          - {stage: detail, kind: choose, q: "What does Jieun do?", options: ["She is a university student", "She is a doctor", "She is a nurse"], answer: "She is a doctor", lines: [4], why: "아니요, 저는 의사예요."}
           - {stage: detail, kind: tfn, q: "Tom is a student.", answer: "not said", lines: [3], why: "Tom gives his name and country; his job never comes up."}
           - {stage: detail, kind: choose, q: "Who asks for the other person's name?", options: ["Jieun", "Tom", "Both"], answer: "Jieun", lines: [0], why: "이름이 뭐예요? is Jieun's question."}
       - id: ko-ls-01-b
         type: listening
-        title: "In Korean class"
+        title: "Before class"
         scene: "Two people sit next to each other before a lesson starts."
         lines:
           - {who: A, name: "유나", l2: "안녕하세요? 저는 유나예요. 한국 사람이에요.", rom: "annyeonghaseyo? jeoneun yunayeyo. hanguk saramieyo.", l1: "Hello. I'm Yuna. I'm Korean."}
@@ -53,13 +53,13 @@ units:
           - {who: A, name: "유나", l2: "아, 그래요? 제 친구도 미국 사람이에요. 의사예요.", rom: "a, geuraeyo? je chingudo miguk saramieyo. uisayeyo.", l1: "Oh, really? A friend of mine is American too. She's a doctor."}
           - {who: B, name: "마리", l2: "그래요? 만나서 반갑습니다, 유나 씨.", rom: "geuraeyo? mannaseo bangapseumnida, yuna ssi.", l1: "Is that so? Nice to meet you, Yuna."}
         questions:
-          - {stage: gist, kind: choose, q: "What is happening?", options: ["Two old friends meet again", "A teacher greets a student", "Two people introduce themselves", "Someone asks the way"], answer: "Two people introduce themselves", lines: [0, 1], why: "Each gives a name with 저는 …예요, then they ask about country and job."}
-          - {stage: gist, kind: choose, q: "Which of them is a student?", options: ["Yuna", "Mari", "Both", "Neither"], answer: "Yuna", lines: [2, 3], why: "Yuna: 대학생이에요. Mari: 회사원이에요."}
+          - {stage: gist, kind: choose, q: "What is happening?", options: ["Two old friends meet again", "Two classmates talk about homework", "Two people introduce themselves", "Two students plan their evening"], answer: "Two people introduce themselves", lines: [0, 1], why: "Each gives a name with 저는 …예요, then they ask about country and job."}
+          - {stage: gist, kind: choose, q: "How does the conversation end?", options: ["The teacher comes in and the lesson starts", "Mari says it is nice to meet Yuna", "Yuna goes to call her friend", "Mari asks for Yuna's number"], answer: "Mari says it is nice to meet Yuna", lines: [5], why: "Mari's last words are 만나서 반갑습니다, 유나 씨."}
           - {stage: detail, kind: choose, q: "Where is Yuna from?", options: ["America", "Korea", "It is not said"], answer: "Korea", lines: [0], why: "한국 사람이에요."}
-          - {stage: detail, kind: choose, q: "What does Mari do?", options: ["She is a doctor", "She is a student", "She is an office worker"], answer: "She is an office worker", lines: [3], why: "회사원이에요."}
-          - {stage: detail, kind: choose, q: "Who is the doctor?", options: ["Yuna", "Mari", "Yuna's friend"], answer: "Yuna's friend", lines: [4], why: "제 친구도 … 의사예요, said by Yuna."}
+          - {stage: detail, kind: choose, q: "What does Mari do?", options: ["She is a doctor", "She is a university student", "She is an office worker"], answer: "She is an office worker", lines: [3], why: "회사원이에요."}
+          - {stage: detail, kind: choose, q: "What does Yuna say her friend is?", options: ["A doctor", "An office worker", "A student"], answer: "A doctor", lines: [4], why: "제 친구도 미국 사람이에요. 의사예요."}
           - {stage: detail, kind: tfn, q: "Mari is American.", answer: "true", lines: [3], why: "저는 미국 사람이에요."}
-          - {stage: detail, kind: tfn, q: "Yuna's friend is in the same class.", answer: "not said", lines: [4], why: "Yuna says the friend is American and a doctor, nothing more."}
+          - {stage: detail, kind: tfn, q: "Yuna's friend is Korean.", answer: "false", lines: [4], why: "제 친구도 미국 사람이에요: the friend is American too."}
       - id: ko-ls-01-c
         type: listening
         title: "In a café"
@@ -72,13 +72,13 @@ units:
           - {who: A, name: "준호", l2: "네, 민수 씨는 제 친구예요. 의사예요.", rom: "ne, minsu ssineun je chinguyeyo. uisayeyo.", l1: "Yes, Minsu is my friend. He's a doctor."}
           - {who: B, name: "톰", l2: "아, 그래요? 만나서 반갑습니다.", rom: "a, geuraeyo? mannaseo bangapseumnida.", l1: "Oh, really? Nice to meet you."}
         questions:
-          - {stage: gist, kind: choose, q: "Why does Junho speak to Tom?", options: ["He wants to practise English", "He takes Tom for someone else", "He is looking for a doctor", "Tom is in his seat"], answer: "He takes Tom for someone else", lines: [0, 1], why: "민수 씨예요? Tom answers 저는 민수가 아니에요."}
-          - {stage: gist, kind: choose, q: "How does it end?", options: ["Junho leaves at once", "Tom calls Minsu", "They introduce themselves", "Tom gets angry"], answer: "They introduce themselves", lines: [2, 5], why: "Junho gives his name, and Tom ends with 만나서 반갑습니다."}
-          - {stage: detail, kind: choose, q: "Who is Minsu?", options: ["Tom's friend", "Junho's friend", "Tom's doctor"], answer: "Junho's friend", lines: [4], why: "민수 씨는 제 친구예요, said by Junho."}
+          - {stage: gist, kind: choose, q: "Why does Junho speak to Tom?", options: ["He wants to practise English", "He takes Tom for someone else", "He wants to share Tom's table", "Tom is sitting in his seat"], answer: "He takes Tom for someone else", lines: [0, 1], why: "민수 씨예요? Tom answers 저는 민수가 아니에요."}
+          - {stage: gist, kind: choose, q: "How does it end?", options: ["Junho walks away at once", "Tom phones Minsu for him", "They introduce themselves", "Tom gets angry and leaves"], answer: "They introduce themselves", lines: [2, 5], why: "Junho gives his name, and Tom ends with 만나서 반갑습니다."}
+          - {stage: detail, kind: choose, q: "Who is Minsu?", options: ["Tom's friend", "Junho's friend", "Tom's colleague"], answer: "Junho's friend", lines: [4], why: "민수 씨는 제 친구예요, said by Junho."}
           - {stage: detail, kind: choose, q: "What is Tom's job?", options: ["Student", "Doctor", "Office worker"], answer: "Office worker", lines: [2, 3], why: "아니요, 회사원이에요."}
           - {stage: detail, kind: choose, q: "What does Minsu do?", options: ["He is a student", "He is a doctor", "He is an office worker"], answer: "He is a doctor", lines: [4], why: "의사예요."}
           - {stage: detail, kind: tfn, q: "Junho says sorry.", answer: "true", lines: [2], why: "죄송합니다."}
-          - {stage: detail, kind: tfn, q: "Tom knows Minsu.", answer: "not said", lines: [3], why: "Tom asks whether Junho is Minsu's friend; whether Tom knows him is not said."}
+          - {stage: detail, kind: tfn, q: "Tom is waiting for someone.", answer: "not said", lines: [1, 3], why: "Tom gives his name and his job; why he is in the café is never said."}
 
   # ──────────────────────────────────────────────────────────── A1
   - id: ko-ls-02
@@ -94,9 +94,9 @@ units:
         scene: "Tom walks in and sees someone he knows at work."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["커피", "주스", "사천", "우유", "사과", "오백"]
-          options_rom: ["keopi", "juseu", "sacheon", "uyu", "sagwa", "obaek"]
-          heard: ["커피", "주스", "사천"]
+          options: ["커피", "주스", "잔", "우유", "사과", "병"]
+          options_rom: ["keopi", "juseu", "jan", "uyu", "sagwa", "byeong"]
+          heard: ["커피", "주스", "잔"]
         lines:
           - {who: A, name: "지은", l2: "어서 오세요. 아, 톰 씨, 안녕하세요?", rom: "eoseo oseyo. a, tom ssi, annyeonghaseyo?", l1: "Welcome. Oh, hello, Tom."}
           - {who: B, name: "톰", l2: "안녕하세요, 지은 씨? 커피 두 잔 주세요.", rom: "annyeonghaseyo, jieun ssi? keopi du jan juseyo.", l1: "Hello, Jieun. Two coffees, please."}
@@ -105,12 +105,12 @@ units:
           - {who: A, name: "지은", l2: "네, 있어요. 주스는 오천 원이에요.", rom: "ne, isseoyo. juseuneun ocheon wonieyo.", l1: "Yes, there is. Juice is five thousand won."}
           - {who: B, name: "톰", l2: "그럼 주스도 한 잔 주세요.", rom: "geureom juseudo han jan juseyo.", l1: "Then one juice as well, please."}
         questions:
-          - {stage: gist, kind: choose, q: "Where is Tom?", options: ["At a market", "At school", "In a café", "At home"], answer: "In a café", lines: [0, 1], why: "어서 오세요 greets a customer, and Tom orders 커피 두 잔."}
+          - {stage: gist, kind: choose, q: "What is the conversation mostly about?", options: ["Small talk between two friends", "An order and what it costs", "A complaint about the prices", "The way to another shop"], answer: "An order and what it costs", lines: [1, 2, 5], why: "커피 두 잔 주세요, 한 잔에 사천 원이에요, 주스도 한 잔 주세요: an order, with its prices."}
           - {stage: gist, kind: choose, q: "What does Tom order altogether?", options: ["Two coffees", "One coffee and one juice", "Two juices", "Two coffees and one juice"], answer: "Two coffees and one juice", lines: [1, 5], why: "커피 두 잔, then 주스도 한 잔."}
-          - {stage: detail, kind: choose, q: "How much is one coffee?", options: ["5,000 won", "4,000 won", "8,000 won"], answer: "4,000 won", lines: [2], why: "한 잔에 사천 원."}
-          - {stage: detail, kind: choose, q: "How much is the juice?", options: ["4,000 won", "1,000 won", "5,000 won"], answer: "5,000 won", lines: [4], why: "주스는 오천 원이에요."}
-          - {stage: detail, kind: tfn, q: "The café has juice.", answer: "true", lines: [3, 4], why: "네, 있어요."}
-          - {stage: detail, kind: choose, q: "How much do the two coffees cost together?", options: ["4,000 won", "8,000 won", "9,000 won"], answer: "8,000 won", lines: [1, 2], why: "One cup is 사천 원 and Tom orders 두 잔."}
+          - {stage: detail, kind: choose, q: "How much is one coffee?", options: ["3,000 won", "4,000 won", "8,000 won"], answer: "4,000 won", lines: [2], why: "한 잔에 사천 원."}
+          - {stage: detail, kind: choose, q: "How much is the juice?", options: ["5,000 won", "6,000 won", "8,000 won"], answer: "5,000 won", lines: [4], why: "주스는 오천 원이에요."}
+          - {stage: detail, kind: tfn, q: "A juice costs more than a coffee.", answer: "true", lines: [2, 4], why: "커피는 한 잔에 사천 원이에요; 주스는 오천 원이에요."}
+          - {stage: detail, kind: choose, q: "What does Tom want to know about the juice?", options: ["Whether they have any", "How much it costs", "How big one cup of it is"], answer: "Whether they have any", lines: [3], why: "주스도 있어요?: is there juice too? The price is Jieun's own addition."}
           - {stage: detail, kind: tfn, q: "Tom pays by card.", answer: "not said", lines: [5], why: "Paying is never mentioned."}
       - id: ko-ls-02-b
         type: listening
@@ -124,11 +124,11 @@ units:
           - {who: A, name: "유나", l2: "네. 사과도 있어요. 사과 드릴까요?", rom: "ne. sagwado isseoyo. sagwa deurilkkayo?", l1: "OK. There are apples too. Shall I give you an apple?"}
           - {who: B, name: "마리", l2: "네, 사과 한 개 주세요. 감사합니다.", rom: "ne, sagwa han gae juseyo. gamsahamnida.", l1: "Yes, one apple, please. Thank you."}
         questions:
-          - {stage: gist, kind: choose, q: "What is Yuna doing?", options: ["Ordering in a café", "Offering her guest something", "Shopping for fruit", "Asking for a drink"], answer: "Offering her guest something", lines: [0, 4], why: "뭐 드릴까요? and 사과 드릴까요? are offers."}
-          - {stage: gist, kind: choose, q: "What does Mari have in the end?", options: ["Coffee and milk", "Tea with milk", "Only tea", "Tea and an apple"], answer: "Tea and an apple", lines: [3, 5], why: "차 한 잔 주세요, then 사과 한 개 주세요."}
-          - {stage: detail, kind: choose, q: "Which drink does Mari choose?", options: ["Coffee", "Milk", "Tea"], answer: "Tea", lines: [1], why: "저는 차 주세요."}
+          - {stage: gist, kind: choose, q: "What is Yuna doing?", options: ["Asking Mari to help her cook", "Asking Mari what she would like", "Showing Mari round her home", "Asking what Mari has brought"], answer: "Asking Mari what she would like", lines: [0, 4], why: "뭐 드릴까요? and 사과 드릴까요? ask what she can give her guest."}
+          - {stage: gist, kind: choose, q: "What does Mari have in the end?", options: ["Coffee and an apple", "Only a cup of tea", "Tea and an apple", "Only a cup of coffee"], answer: "Tea and an apple", lines: [3, 5], why: "차 한 잔 주세요, then 사과 한 개 주세요."}
+          - {stage: detail, kind: choose, q: "How many cups of tea does Mari ask for?", options: ["One", "Two", "Three"], answer: "One", lines: [3], why: "차 한 잔 주세요: one cup."}
           - {stage: detail, kind: tfn, q: "There is milk in the house.", answer: "false", lines: [2], why: "우유는 없어요."}
-          - {stage: detail, kind: choose, q: "How many apples does Mari ask for?", options: ["One", "Two", "None"], answer: "One", lines: [5], why: "사과 한 개."}
+          - {stage: detail, kind: choose, q: "Who is the first to mention the apples?", options: ["Yuna, who offers Mari one", "Mari, who asks if there are any", "Mari, who has brought some"], answer: "Yuna, who offers Mari one", lines: [4], why: "사과도 있어요. 사과 드릴까요? is Yuna's offer."}
           - {stage: detail, kind: tfn, q: "Yuna offers coffee.", answer: "true", lines: [0], why: "커피가 있어요."}
           - {stage: detail, kind: tfn, q: "Yuna drinks tea as well.", answer: "not said", lines: [0], why: "Yuna says what there is; what she drinks herself is not mentioned."}
       - id: ko-ls-02-c
@@ -148,7 +148,7 @@ units:
           - {stage: detail, kind: choose, q: "How much is one apple?", options: ["500 won", "1,000 won", "5,000 won"], answer: "1,000 won", lines: [2], why: "한 개에 천 원."}
           - {stage: detail, kind: choose, q: "How many apples does Sara take?", options: ["Two", "Four", "Five"], answer: "Five", lines: [3], why: "다섯 개."}
           - {stage: detail, kind: choose, q: "How much is a bottle of water?", options: ["500 won", "1,000 won", "2,000 won"], answer: "500 won", lines: [4], why: "한 병에 오백 원."}
-          - {stage: detail, kind: choose, q: "How much do the apples cost together?", options: ["1,000 won", "6,000 won", "5,000 won"], answer: "5,000 won", lines: [2, 3], why: "A thousand won each, five of them."}
+          - {stage: detail, kind: choose, q: "What does Sara ask Junho first?", options: ["How much the apples are", "Whether he has any apples", "Whether he has any water"], answer: "How much the apples are", lines: [1, 3], why: "사과 얼마예요? is her first question; 물도 있어요? comes later."}
           - {stage: detail, kind: tfn, q: "Sara buys three bottles of water.", answer: "false", lines: [5], why: "물 두 병: two."}
           - {stage: detail, kind: tfn, q: "The apples are from Junho's own trees.", answer: "not said", lines: [2], why: "Only the price is given."}
 
@@ -166,9 +166,9 @@ units:
         scene: "Two classmates talk in the afternoon."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["지금", "학교", "내일", "회사", "영화", "주말"]
-          options_rom: ["jigeum", "hakgyo", "naeil", "hoesa", "yeonghwa", "jumal"]
-          heard: ["지금", "학교", "내일"]
+          options: ["지금", "학교", "오늘", "회사", "영화", "주말"]
+          options_rom: ["jigeum", "hakgyo", "oneul", "hoesa", "yeonghwa", "jumal"]
+          heard: ["지금", "학교", "오늘"]
         lines:
           - {who: A, name: "지은", l2: "톰 씨, 지금 몇 시예요?", rom: "tom ssi, jigeum myeot siyeyo?", l1: "Tom, what time is it now?"}
           - {who: B, name: "톰", l2: "지금 두 시 반이에요.", rom: "jigeum du si banieyo.", l1: "It's half past two."}
@@ -177,17 +177,17 @@ units:
           - {who: A, name: "지은", l2: "아니요, 저는 오늘 집에서 공부해요.", rom: "aniyo, jeoneun oneul jibeseo gongbuhaeyo.", l1: "No, I'm studying at home today."}
           - {who: B, name: "톰", l2: "그래요? 그럼 내일 만나요.", rom: "geuraeyo? geureom naeil mannayo.", l1: "I see. Then see you tomorrow."}
         questions:
-          - {stage: gist, kind: choose, q: "What are they talking about?", options: ["A film", "The time and going to school", "Their families", "Breakfast"], answer: "The time and going to school", lines: [0, 2], why: "지금 몇 시예요? and 몇 시에 학교에 가요?"}
+          - {stage: gist, kind: choose, q: "What are they talking about?", options: ["A new teacher at school", "The time and going to school", "Homework for school tomorrow", "Lunch and where to eat it"], answer: "The time and going to school", lines: [0, 2], why: "지금 몇 시예요? and 몇 시에 학교에 가요?"}
           - {stage: gist, kind: choose, q: "Who goes to school today?", options: ["Only Jieun", "Both of them", "Neither", "Only Tom"], answer: "Only Tom", lines: [3, 4], why: "Tom: 세 시에 가요. Jieun: 아니요, … 집에서 공부해요."}
           - {stage: detail, kind: choose, q: "What time is it now?", options: ["Two o'clock", "Half past two", "Three o'clock", "Half past three"], answer: "Half past two", lines: [1], why: "두 시 반이에요."}
-          - {stage: detail, kind: choose, q: "When does Tom go to school?", options: ["At half past two", "Tomorrow", "At three"], answer: "At three", lines: [3], why: "세 시에 가요."}
-          - {stage: detail, kind: choose, q: "Where does Jieun study today?", options: ["At school", "At home", "At a friend's house"], answer: "At home", lines: [4], why: "집에서 공부해요."}
-          - {stage: detail, kind: choose, q: "When will they meet next?", options: ["At three today", "Tomorrow", "At the weekend"], answer: "Tomorrow", lines: [5], why: "내일 만나요."}
+          - {stage: detail, kind: choose, q: "When does Tom go to school?", options: ["At half past two", "At three", "At four"], answer: "At three", lines: [3], why: "세 시에 가요."}
+          - {stage: detail, kind: choose, q: "What is Jieun doing today?", options: ["Studying at home", "Working at home", "Resting at home"], answer: "Studying at home", lines: [4], why: "저는 오늘 집에서 공부해요."}
+          - {stage: detail, kind: choose, q: "When will they meet next?", options: ["At three today", "Tomorrow", "On Saturday"], answer: "Tomorrow", lines: [5], why: "내일 만나요."}
           - {stage: detail, kind: tfn, q: "Jieun is ill.", answer: "not said", lines: [4], why: "She says she is studying at home; she gives no reason."}
       - id: ko-ls-03-b
         type: listening
         title: "Saturday"
-        scene: "Two friends make a plan."
+        scene: "Two friends talk about the weekend."
         lines:
           - {who: A, name: "민수", l2: "사라 씨, 토요일에 뭐 해요?", rom: "sara ssi, toyoire mwo haeyo?", l1: "Sara, what are you doing on Saturday?"}
           - {who: B, name: "사라", l2: "오전에 한국어를 공부해요. 오후에는 시간이 있어요.", rom: "ojeone hangugeoreul gongbuhaeyo. ohueneun sigani isseoyo.", l1: "In the morning I'm studying Korean. In the afternoon I have time."}
@@ -196,13 +196,13 @@ units:
           - {who: A, name: "민수", l2: "네 시에 학교에서 만나요.", rom: "ne sie hakgyoeseo mannayo.", l1: "Let's meet at school at four."}
           - {who: B, name: "사라", l2: "네, 민수 씨. 토요일 네 시에 만나요.", rom: "ne, minsu ssi. toyoil ne sie mannayo.", l1: "OK, Minsu. See you on Saturday at four."}
         questions:
-          - {stage: gist, kind: choose, q: "What does Minsu suggest?", options: ["Studying Korean together", "Meeting at his home", "Seeing a film", "Going to school on Sunday"], answer: "Seeing a film", lines: [2], why: "영화를 봐요. 어때요?"}
-          - {stage: gist, kind: choose, q: "What does Sara say to the plan?", options: ["Yes", "No", "She will think about it", "She has no time"], answer: "Yes", lines: [3], why: "좋아요."}
-          - {stage: detail, kind: choose, q: "What is Sara doing on Saturday morning?", options: ["Working", "Studying Korean", "Seeing a film"], answer: "Studying Korean", lines: [1], why: "오전에 한국어를 공부해요."}
+          - {stage: gist, kind: choose, q: "What does Minsu suggest?", options: ["Having lunch together", "Meeting at his home", "Seeing a film together", "Going to school on Sunday"], answer: "Seeing a film together", lines: [2], why: "영화를 봐요. 어때요?"}
+          - {stage: gist, kind: choose, q: "What does Sara say to the plan?", options: ["She says yes", "She says no", "She will think about it", "She says she has no time"], answer: "She says yes", lines: [3], why: "좋아요."}
+          - {stage: detail, kind: choose, q: "What is Sara doing on Saturday morning?", options: ["Going to work", "Studying Korean", "Seeing a film"], answer: "Studying Korean", lines: [1], why: "오전에 한국어를 공부해요."}
           - {stage: detail, kind: choose, q: "What time do they meet?", options: ["At two", "At three", "At four"], answer: "At four", lines: [4, 5], why: "네 시에."}
           - {stage: detail, kind: choose, q: "Where do they meet?", options: ["At the cinema", "At school", "At Sara's home"], answer: "At school", lines: [4], why: "학교에서 만나요."}
-          - {stage: detail, kind: tfn, q: "Sara is free on Saturday afternoon.", answer: "true", lines: [1], why: "오후에는 시간이 있어요."}
-          - {stage: detail, kind: tfn, q: "Minsu is studying on Saturday morning too.", answer: "not said", lines: [0, 1], why: "Only Sara's morning is described."}
+          - {stage: detail, kind: tfn, q: "It is Sara who asks what time they should meet.", answer: "true", lines: [3, 4], why: "몇 시에 만나요? is Sara's question; Minsu answers 네 시에."}
+          - {stage: detail, kind: tfn, q: "Minsu is busy on Saturday morning.", answer: "not said", lines: [0, 1], why: "Only Sara says what she does in the morning (오전에 한국어를 공부해요); Minsu's morning is never mentioned."}
       - id: ko-ls-03-c
         type: listening
         title: "Colleagues"
@@ -217,11 +217,11 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "What are they comparing?", options: ["Their homes", "What they like to eat", "Their daily timetables", "Their weekends"], answer: "Their daily timetables", lines: [2, 4], why: "몇 시에 회사에 가요? and the times they go and come home."}
           - {stage: gist, kind: choose, q: "Whose day is longer, from going to work to coming home?", options: ["Yuna", "Junho", "They are the same"], answer: "Junho", lines: [3, 4, 5], why: "Junho goes at eight and is home at seven; Yuna goes at half past nine and is home at six."}
-          - {stage: detail, kind: choose, q: "What does Junho have in the morning?", options: ["Milk", "Rice and water", "An apple and coffee"], answer: "An apple and coffee", lines: [1], why: "사과를 먹어요. 커피를 마셔요."}
-          - {stage: detail, kind: choose, q: "When does Junho go to work?", options: ["At eight", "At half past nine", "At seven"], answer: "At eight", lines: [3], why: "오전 여덟 시에 가요."}
+          - {stage: detail, kind: choose, q: "What does Junho have in the morning?", options: ["Milk and some bread", "Rice and some water", "An apple and coffee"], answer: "An apple and coffee", lines: [1], why: "사과를 먹어요. 커피를 마셔요."}
+          - {stage: detail, kind: choose, q: "When does Junho go to work?", options: ["At eight", "At half past nine", "At nine"], answer: "At eight", lines: [3], why: "오전 여덟 시에 가요."}
           - {stage: detail, kind: choose, q: "When does Yuna go to work?", options: ["At eight", "At nine", "At half past nine"], answer: "At half past nine", lines: [4], why: "아홉 시 반에 가요."}
-          - {stage: detail, kind: choose, q: "When does Yuna come home?", options: ["At seven", "At six", "At half past six"], answer: "At six", lines: [4], why: "저녁 여섯 시에 집에 와요."}
-          - {stage: detail, kind: tfn, q: "Yuna eats breakfast.", answer: "not said", lines: [0, 1], why: "Only Junho says what he has in the morning."}
+          - {stage: detail, kind: choose, q: "When does Yuna come home?", options: ["At eight", "At six", "At half past six"], answer: "At six", lines: [4], why: "저녁 여섯 시에 집에 와요."}
+          - {stage: detail, kind: tfn, q: "Yuna and Junho get home at the same time.", answer: "false", lines: [4, 5], why: "Yuna: 저녁 여섯 시에 집에 와요. Junho: 저녁 일곱 시에 집에 와요."}
 
   # ──────────────────────────────────────────────────────────── A1
   - id: ko-ls-04
@@ -248,8 +248,8 @@ units:
           - {who: A, name: "지은", l2: "아니요, 저는 언니가 없어요. 오빠하고 동생이 있어요.", rom: "aniyo, jeoneun eonniga eopseoyo. oppahago dongsaengi isseoyo.", l1: "No, I have no older sister. I have an older brother and a younger sibling."}
           - {who: B, name: "톰", l2: "아, 그래요?", rom: "a, geuraeyo?", l1: "Oh, I see."}
         questions:
-          - {stage: gist, kind: choose, q: "What are they talking about?", options: ["Their teachers", "Their families", "Their jobs", "Their homes"], answer: "Their families", lines: [0], why: "가족이 몇 명이에요?"}
-          - {stage: gist, kind: choose, q: "Do both of them have brothers or sisters?", options: ["Only Tom", "Only Jieun", "Neither", "Yes, both"], answer: "Yes, both", lines: [1, 4], why: "Tom has a 누나; Jieun has an 오빠 and a 동생."}
+          - {stage: gist, kind: choose, q: "Whose family do they talk about?", options: ["Only Tom's", "Only Jieun's", "Tom's and Jieun's", "Their teacher's"], answer: "Tom's and Jieun's", lines: [0, 3, 4], why: "가족이 몇 명이에요? is about Tom's family; 지은 씨는 언니가 있어요? turns to Jieun's."}
+          - {stage: gist, kind: choose, q: "How does the conversation go?", options: ["Jieun asks about Tom's family, then Tom asks about hers", "Tom asks about Jieun's family, then Jieun asks about his", "Only Jieun asks about family", "They talk about a friend's family"], answer: "Jieun asks about Tom's family, then Tom asks about hers", lines: [0, 3], why: "톰 씨, 가족이 몇 명이에요? opens it; later Tom asks 지은 씨는 언니가 있어요?"}
           - {stage: detail, kind: choose, q: "How many people are in Tom's family?", options: ["Three", "Four", "Five"], answer: "Four", lines: [1], why: "네 명이에요."}
           - {stage: detail, kind: choose, q: "What does Tom's sister do?", options: ["She is a student", "She is a teacher", "She is a doctor"], answer: "She is a doctor", lines: [3], why: "누나는 의사예요."}
           - {stage: detail, kind: tfn, q: "Jieun has an older sister.", answer: "false", lines: [4], why: "저는 언니가 없어요."}
@@ -267,10 +267,10 @@ units:
           - {who: A, name: "민수", l2: "동생은 몇 살이에요?", rom: "dongsaengeun myeot sarieyo?", l1: "How old is your sibling?"}
           - {who: B, name: "사라", l2: "스무 살이에요. 민수 씨는 동생이 있어요?", rom: "seumu sarieyo. minsu ssineun dongsaengi isseoyo?", l1: "Twenty. Do you have a younger sibling, Minsu?"}
         questions:
-          - {stage: gist, kind: choose, q: "What is the conversation about?", options: ["Minsu's parents", "A trip to America", "Where Sara's family are", "Sara's studies"], answer: "Where Sara's family are", lines: [0, 2], why: "부모님은 미국에 있어요? and 동생도 미국에 있어요?"}
+          - {stage: gist, kind: choose, q: "What is the conversation about?", options: ["Where Minsu's parents live", "A trip to America next year", "Where Sara's family are", "What Sara studies in Korea"], answer: "Where Sara's family are", lines: [0, 2], why: "부모님은 미국에 있어요? and 동생도 미국에 있어요?"}
           - {stage: gist, kind: choose, q: "Is all of Sara's family in America?", options: ["Yes, all of them", "No, one of them is in Korea", "No, they are all in Korea", "It is not said"], answer: "No, one of them is in Korea", lines: [1, 3], why: "Parents and sister in America; 동생은 한국에 있어요."}
           - {stage: detail, kind: choose, q: "Who is in Korea?", options: ["Sara's parents", "Sara's older sister", "Sara's younger sibling"], answer: "Sara's younger sibling", lines: [3], why: "동생은 한국에 있어요."}
-          - {stage: detail, kind: choose, q: "How old is the younger sibling?", options: ["Ten", "Twenty", "Twenty-five"], answer: "Twenty", lines: [5], why: "스무 살이에요."}
+          - {stage: detail, kind: choose, q: "How old is the younger sibling?", options: ["Nineteen", "Twenty", "Twenty-one"], answer: "Twenty", lines: [5], why: "스무 살이에요."}
           - {stage: detail, kind: tfn, q: "Sara's younger sibling is a university student.", answer: "true", lines: [3], why: "대학생이에요."}
           - {stage: detail, kind: tfn, q: "Sara has an older sister.", answer: "true", lines: [1], why: "부모님하고 언니."}
           - {stage: detail, kind: tfn, q: "Minsu has a younger sibling.", answer: "not said", lines: [5], why: "Sara asks, but the conversation ends before he answers."}
@@ -287,12 +287,12 @@ units:
           - {who: B, name: "준호", l2: "아니요, 유나 씨. 아내는 선생님이에요.", rom: "aniyo, yuna ssi. anaeneun seonsaengnimieyo.", l1: "No, Yuna. My wife is a teacher."}
         questions:
           - {stage: gist, kind: choose, q: "Whose family are they talking about?", options: ["Yuna's", "Junho's", "Both", "A friend's"], answer: "Junho's", lines: [0, 1], why: "준호 씨, 아이가 있어요? and Junho answers about his children."}
-          - {stage: gist, kind: choose, q: "What does Yuna ask about?", options: ["His parents and his home", "His brothers and sisters", "His children and his wife", "His job"], answer: "His children and his wife", lines: [0, 2, 4], why: "아이가 있어요?, 아들은 몇 살이에요?, 아내는 회사원이에요?"}
-          - {stage: detail, kind: choose, q: "How many children does Junho have?", options: ["One", "Two", "Three"], answer: "Two", lines: [1], why: "아들 한 명하고 딸 한 명."}
-          - {stage: detail, kind: choose, q: "How old is his daughter?", options: ["Seven", "Four", "Three"], answer: "Three", lines: [3], why: "딸은 세 살이에요."}
+          - {stage: gist, kind: choose, q: "What does Yuna ask about?", options: ["His parents and his home", "His brothers and sisters", "His children and wife", "His job"], answer: "His children and wife", lines: [0, 2, 4], why: "아이가 있어요?, 아들은 몇 살이에요?, 아내는 회사원이에요?"}
+          - {stage: detail, kind: choose, q: "Which child does Yuna ask the age of?", options: ["The son", "The daughter", "Both children"], answer: "The son", lines: [2], why: "아들은 몇 살이에요? Junho adds the daughter's age himself."}
+          - {stage: detail, kind: choose, q: "How old is his daughter?", options: ["Two", "Three", "Four"], answer: "Three", lines: [3], why: "딸은 세 살이에요."}
           - {stage: detail, kind: tfn, q: "His son is older than his daughter.", answer: "true", lines: [3], why: "The son is 일곱 살, the daughter 세 살."}
           - {stage: detail, kind: choose, q: "What does his wife do?", options: ["She is an office worker", "She is a teacher", "She is a doctor"], answer: "She is a teacher", lines: [4, 5], why: "아내는 선생님이에요."}
-          - {stage: detail, kind: tfn, q: "Yuna has children too.", answer: "not said", lines: [0], why: "Only Junho's family is described."}
+          - {stage: detail, kind: tfn, q: "Yuna guesses right about Junho's wife's job.", answer: "false", lines: [4, 5], why: "Yuna asks 아내는 회사원이에요?, and Junho answers 아니요 … 아내는 선생님이에요."}
 
   # ──────────────────────────────────────────────────────────── A1
   - id: ko-ls-05
@@ -320,11 +320,11 @@ units:
           - {who: B, name: "지은", l2: "걸어서 오 분이에요. 톰 씨, 똑바로 가세요.", rom: "georeoseo o bunieyo. tom ssi, ttokbaro gaseyo.", l1: "Five minutes on foot. Go straight on, Tom."}
         questions:
           - {stage: gist, kind: choose, q: "What is Tom looking for?", options: ["A hospital", "The station", "A bank", "A shop"], answer: "A bank", lines: [0], why: "은행이 있어요?"}
-          - {stage: gist, kind: choose, q: "Is it easy to reach?", options: ["Yes, it is a short walk", "No, it is far", "He needs a bus", "Jieun does not know"], answer: "Yes, it is a short walk", lines: [3, 5], why: "여기에서 가까워요, and 걸어서 오 분이에요."}
-          - {stage: detail, kind: choose, q: "What is the bank next to?", options: ["The station", "The hospital", "The school"], answer: "The hospital", lines: [1], why: "병원 옆에 있어요."}
-          - {stage: detail, kind: choose, q: "Where is the hospital?", options: ["Behind the station", "Next to the school", "In front of the station"], answer: "In front of the station", lines: [3], why: "역 앞에 있어요."}
-          - {stage: detail, kind: choose, q: "How long does the walk take?", options: ["Two minutes", "Five minutes", "Fifteen minutes"], answer: "Five minutes", lines: [5], why: "걸어서 오 분이에요."}
-          - {stage: detail, kind: tfn, q: "The hospital is far from where they are.", answer: "false", lines: [3], why: "여기에서 가까워요: it is near here."}
+          - {stage: gist, kind: choose, q: "Is it easy to reach?", options: ["Yes, it is a short walk", "No, it is a long way off", "No, he has to take a bus", "Jieun is not sure herself"], answer: "Yes, it is a short walk", lines: [3, 5], why: "여기에서 가까워요, and 걸어서 오 분이에요."}
+          - {stage: detail, kind: choose, q: "Where is the bank?", options: ["Next to the hospital", "In front of the hospital", "Next to the station"], answer: "Next to the hospital", lines: [1], why: "병원 옆에 있어요."}
+          - {stage: detail, kind: choose, q: "Where is the hospital?", options: ["Just behind the station", "Next to the station", "In front of the station"], answer: "In front of the station", lines: [3], why: "역 앞에 있어요."}
+          - {stage: detail, kind: choose, q: "How long does the walk take?", options: ["Two minutes", "Five minutes", "Ten minutes"], answer: "Five minutes", lines: [5], why: "걸어서 오 분이에요."}
+          - {stage: detail, kind: tfn, q: "Jieun tells Tom to go straight on.", answer: "true", lines: [5], why: "톰 씨, 똑바로 가세요."}
           - {stage: detail, kind: tfn, q: "Tom wants to take out money.", answer: "not said", lines: [0], why: "He asks where a bank is, not what he wants there."}
       - id: ko-ls-05-b
         type: listening
@@ -339,8 +339,8 @@ units:
           - {who: B, name: "민수", l2: "네, 사라 씨. 여기에서 가까워요.", rom: "ne, sara ssi. yeogieseo gakkawoyo.", l1: "Yes, Sara. It's near here."}
         questions:
           - {stage: gist, kind: choose, q: "What does Sara need?", options: ["A restaurant", "A convenience store", "A toilet", "A bank"], answer: "A toilet", lines: [0], why: "화장실이 어디에 있어요?"}
-          - {stage: gist, kind: choose, q: "Why does Sara ask a second question?", options: ["She did not hear", "She does not know where the restaurant is", "She wants to eat first", "Minsu was wrong"], answer: "She does not know where the restaurant is", lines: [2], why: "식당은 어디예요?"}
-          - {stage: detail, kind: choose, q: "Where is the toilet?", options: ["Next to the restaurant", "Behind the restaurant", "In front of the convenience store"], answer: "Behind the restaurant", lines: [1], why: "식당 뒤에 있어요."}
+          - {stage: gist, kind: choose, q: "Why does Sara ask a second question?", options: ["She did not hear Minsu's answer", "She does not know the restaurant", "She wants to eat something first", "She thinks Minsu has it wrong"], answer: "She does not know the restaurant", lines: [2], why: "식당은 어디예요?"}
+          - {stage: detail, kind: choose, q: "Where is the toilet?", options: ["Next to the restaurant", "Behind the restaurant", "In front of the restaurant"], answer: "Behind the restaurant", lines: [1], why: "식당 뒤에 있어요."}
           - {stage: detail, kind: choose, q: "Where is the restaurant?", options: ["To the right of the convenience store", "Behind the convenience store", "To the left of the convenience store"], answer: "To the left of the convenience store", lines: [3], why: "편의점 왼쪽이에요."}
           - {stage: detail, kind: tfn, q: "It is far from where they are.", answer: "false", lines: [5], why: "여기에서 가까워요."}
           - {stage: detail, kind: tfn, q: "Sara repeats the directions back.", answer: "true", lines: [4], why: "She says the whole route again as a question."}
@@ -357,11 +357,11 @@ units:
           - {who: A, name: "유나", l2: "우리 집 옆에 시장이 있어요. 그리고 우리 집은 역에서 너무 멀어요.", rom: "uri jip yeope sijangi isseoyo. geurigo uri jibeun yeogeseo neomu meoreoyo.", l1: "There's a market next to my home. And my home is too far from the station."}
           - {who: B, name: "준호", l2: "아, 그래요? 유나 씨, 저는 걸어서 역에 가요.", rom: "a, geuraeyo? yuna ssi, jeoneun georeoseo yeoge gayo.", l1: "Oh, really? Yuna, I walk to the station."}
         questions:
-          - {stage: gist, kind: choose, q: "What are they comparing?", options: ["Two markets", "Their jobs", "Where they live", "Two stations"], answer: "Where they live", lines: [0, 4], why: "준호 씨 집은 …, then 우리 집 …."}
-          - {stage: gist, kind: choose, q: "What is the main difference?", options: ["Junho lives near the station; Yuna lives near a market", "Junho lives near a market; Yuna lives near the station", "Both live far from the station", "Both live next to a market"], answer: "Junho lives near the station; Yuna lives near a market", lines: [1, 3, 4], why: "Junho: 역 근처에 있어요, 시장은 없어요. Yuna: 우리 집 옆에 시장이 있어요, 역에서 너무 멀어요."}
+          - {stage: gist, kind: choose, q: "What are they comparing?", options: ["Two markets nearby", "Their jobs", "Where they live", "Two stations"], answer: "Where they live", lines: [0, 4], why: "준호 씨 집은 …, then 우리 집 …."}
+          - {stage: gist, kind: choose, q: "Which of them lives nearer the station?", options: ["Junho", "Yuna", "Both live next to it", "Both live far from it"], answer: "Junho", lines: [1, 4], why: "Junho: 역 근처에 있어요. Yuna: 우리 집은 역에서 너무 멀어요."}
           - {stage: detail, kind: tfn, q: "Junho's home is far from here.", answer: "false", lines: [0, 1], why: "아니요, 가까워요."}
           - {stage: detail, kind: choose, q: "What is near Junho's home?", options: ["A market and a bank", "A convenience store and a bank", "A hospital and a market"], answer: "A convenience store and a bank", lines: [3], why: "편의점하고 은행이 있어요."}
-          - {stage: detail, kind: choose, q: "What is next to Yuna's home?", options: ["A bank", "A station", "A market"], answer: "A market", lines: [4], why: "우리 집 옆에 시장이 있어요."}
+          - {stage: detail, kind: choose, q: "What is next to Yuna's home?", options: ["A bank", "A market", "A hospital"], answer: "A market", lines: [4], why: "우리 집 옆에 시장이 있어요."}
           - {stage: detail, kind: choose, q: "How does Junho get to the station?", options: ["By bus", "On foot", "It is not said"], answer: "On foot", lines: [5], why: "걸어서 역에 가요."}
           - {stage: detail, kind: tfn, q: "Yuna takes the bus to the station.", answer: "not said", lines: [4], why: "She says the station is too far; how she gets there is not said."}
 
@@ -379,9 +379,9 @@ units:
         scene: "Sara, a customer, speaks to an assistant in a clothes shop."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["티셔츠", "사이즈", "할인", "바지", "구두", "영수증"]
-          options_rom: ["tisyeocheu", "saijeu", "harin", "baji", "gudu", "yeongsujeung"]
-          heard: ["티셔츠", "사이즈", "할인"]
+          options: ["색", "사이즈", "얼마", "가방", "모자", "영수증"]
+          options_rom: ["saek", "saijeu", "eolma", "gabang", "moja", "yeongsujeung"]
+          heard: ["색", "사이즈", "얼마"]
         lines:
           - {who: A, name: "점원", l2: "어서 오세요. 뭐 찾으세요?", rom: "eoseo oseyo. mwo chajeuseyo?", l1: "Welcome. What are you looking for?"}
           - {who: B, name: "사라", l2: "티셔츠를 사고 싶어요.", rom: "tisyeocheureul sago sipeoyo.", l1: "I'd like to buy a T-shirt."}
@@ -397,12 +397,12 @@ units:
           - {who: B, name: "사라", l2: "그럼 흰색하고 파란색, 두 장 주세요.", rom: "geureom huinsaekago paransaek, du jang juseyo.", l1: "Then the white and the blue, two, please."}
         questions:
           - {stage: gist, kind: choose, q: "What is Sara shopping for?", options: ["Trousers", "Shoes", "A dress", "A T-shirt"], answer: "A T-shirt", lines: [1], why: "티셔츠를 사고 싶어요."}
-          - {stage: gist, kind: choose, q: "What does she buy in the end?", options: ["One white T-shirt", "One blue T-shirt", "A white one and a blue one", "Nothing"], answer: "A white one and a blue one", lines: [11], why: "흰색하고 파란색, 두 장 주세요."}
-          - {stage: detail, kind: choose, q: "What is wrong with the first T-shirt?", options: ["It is dear", "It is a bit big", "She does not like the colour"], answer: "It is a bit big", lines: [3], why: "예쁘지만 조금 커요."}
-          - {stage: detail, kind: choose, q: "What do you think 탈의실 means?", options: ["The till", "The way out", "A room for trying clothes on", "The toilet"], answer: "A room for trying clothes on", lines: [5, 6], why: "Sara asks where she can put the T-shirt on (어디에서 입을 수 있어요?), and the answer says where the 탈의실 is."}
-          - {stage: detail, kind: choose, q: "Which other colours are there?", options: ["Red and black", "Blue and black", "Blue and yellow"], answer: "Blue and black", lines: [8], why: "파란색하고 검은색."}
+          - {stage: gist, kind: choose, q: "What does she buy in the end?", options: ["Only the white T-shirt", "Only the blue T-shirt", "One white and one blue", "Two of the blue ones"], answer: "One white and one blue", lines: [11], why: "흰색하고 파란색, 두 장 주세요."}
+          - {stage: detail, kind: choose, q: "What is wrong with the first T-shirt?", options: ["It is a bit small", "It is a bit big", "It is much too long"], answer: "It is a bit big", lines: [3], why: "예쁘지만 조금 커요."}
+          - {stage: detail, kind: choose, q: "What do you think 탈의실 means?", options: ["The place where you pay", "The way out of the shop", "Where you try clothes on", "The toilet for customers"], answer: "Where you try clothes on", lines: [5, 6], why: "Sara asks where she can put the T-shirt on (어디에서 입을 수 있어요?), and the answer says where the 탈의실 is."}
+          - {stage: detail, kind: choose, q: "Which other colours are there?", options: ["Blue and red", "Blue and black", "Blue and yellow"], answer: "Blue and black", lines: [8], why: "파란색하고 검은색."}
           - {stage: detail, kind: choose, q: "How much does she pay for the two?", options: ["20,000 won", "40,000 won", "30,000 won"], answer: "30,000 won", lines: [10, 11], why: "두 장에 삼만 원입니다."}
-          - {stage: detail, kind: tfn, q: "The small size fits her.", answer: "true", lines: [7], why: "이 사이즈는 맞아요."}
+          - {stage: detail, kind: tfn, q: "The T-shirt Sara tries on fits her.", answer: "true", lines: [7], why: "이 사이즈는 맞아요."}
           - {stage: detail, kind: tfn, q: "Sara pays by card.", answer: "not said", lines: [11], why: "Paying is never mentioned."}
       - id: ko-ls-06-b
         type: listening
@@ -425,9 +425,9 @@ units:
           - {stage: detail, kind: choose, q: "Which colour does Yuna prefer?", options: ["Red", "Yellow", "She likes both the same"], answer: "Yellow", lines: [3], why: "노란색이 더 마음에 들어요."}
           - {stage: detail, kind: choose, q: "How much is the dress Jieun buys?", options: ["50,000 won", "45,000 won", "40,000 won"], answer: "40,000 won", lines: [5, 6], why: "노란색은 사만 원이에요, and she buys the yellow."}
           - {stage: detail, kind: choose, q: "What does Yuna want to buy?", options: ["A dress", "Trainers", "A hat"], answer: "Trainers", lines: [7], why: "운동화를 사고 싶지만 …."}
-          - {stage: detail, kind: choose, q: "When will Yuna buy them?", options: ["Today", "Tomorrow", "Next week"], answer: "Next week", lines: [7], why: "다음 주에 살 거예요."}
+          - {stage: detail, kind: choose, q: "When will Yuna buy them?", options: ["Tomorrow", "Next week", "Next month"], answer: "Next week", lines: [7], why: "다음 주에 살 거예요."}
           - {stage: detail, kind: tfn, q: "Yuna waits while Jieun pays.", answer: "true", lines: [8, 9], why: "여기에서 기다릴게요."}
-          - {stage: detail, kind: tfn, q: "The red dress is too small for Jieun.", answer: "not said", lines: [3], why: "Yuna only says the red one is a bit expensive."}
+          - {stage: detail, kind: tfn, q: "The red dress is cheaper than the yellow one.", answer: "false", lines: [3, 5], why: "빨간색은 조금 비싸요: the red is 오만 원, the yellow 사만 원."}
       - id: ko-ls-06-c
         type: listening
         title: "Back at the shop"
@@ -444,13 +444,13 @@ units:
           - {who: A, name: "민수", l2: "그래요? 그럼 파란색으로 바꿔 주세요.", rom: "geuraeyo? geureom paransaegeuro bakkwo juseyo.", l1: "Really? Then please change them for the blue ones."}
           - {who: C, name: "점원", l2: "네, 알겠습니다.", rom: "ne, algesseumnida.", l1: "Certainly."}
         questions:
-          - {stage: gist, kind: choose, q: "Why has Minsu come back to the shop?", options: ["To buy a second pair", "The colour is wrong", "He lost the receipt", "The trousers are too small"], answer: "The trousers are too small", lines: [0, 2], why: "사이즈가 안 맞아요. 너무 작아요."}
-          - {stage: gist, kind: choose, q: "How is it settled?", options: ["He gets his money back", "He keeps the black pair", "He takes a blue pair in a bigger size", "He leaves with nothing"], answer: "He takes a blue pair in a bigger size", lines: [5, 8], why: "No black in the big size, so 파란색으로 바꿔 주세요."}
+          - {stage: gist, kind: choose, q: "Why has Minsu come back to the shop?", options: ["To buy a second pair of trousers", "The colour is not what he wanted", "He left his bag in the shop", "The pair he bought is too small"], answer: "The pair he bought is too small", lines: [0, 2], why: "사이즈가 안 맞아요. 너무 작아요."}
+          - {stage: gist, kind: choose, q: "How is it settled?", options: ["He gets his money back", "He keeps the pair he bought", "He changes them for another pair", "He will come back again next week"], answer: "He changes them for another pair", lines: [5, 8], why: "No black in the big size, so 파란색으로 바꿔 주세요."}
           - {stage: detail, kind: choose, q: "When did he buy the trousers?", options: ["Today", "Yesterday", "Last week"], answer: "Yesterday", lines: [0], why: "어제."}
           - {stage: detail, kind: tfn, q: "Minsu has the receipt.", answer: "true", lines: [3, 4], why: "네, 여기 있어요."}
           - {stage: detail, kind: tfn, q: "The shop has black in the big size.", answer: "false", lines: [5], why: "큰 사이즈는 검은색이 없어요."}
-          - {stage: detail, kind: choose, q: "What does Tom think of the blue?", options: ["It is too bright", "He has no opinion", "It is nicer than the black"], answer: "It is nicer than the black", lines: [7], why: "검은색보다 예뻐요."}
-          - {stage: detail, kind: tfn, q: "The blue pair costs more.", answer: "not said", lines: [5], why: "No price is mentioned."}
+          - {stage: detail, kind: choose, q: "What does Tom say when Minsu asks him?", options: ["Blue would go with more clothes", "Blue is easier to keep clean", "Blue looks nicer than the black"], answer: "Blue looks nicer than the black", lines: [7], why: "검은색보다 예뻐요."}
+          - {stage: detail, kind: tfn, q: "The new pair costs more than the old one.", answer: "not said", lines: [5], why: "No price is mentioned."}
 
   # ──────────────────────────────────────────────────────────── A2
   - id: ko-ls-07
@@ -462,8 +462,8 @@ units:
     items:
       - id: ko-ls-07-a
         type: listening
-        title: "What would you like?"
-        scene: "Minsu and Sara sit down in a restaurant and speak to the waiter."
+        title: "In the restaurant"
+        scene: "Minsu and Sara are in a restaurant with a waiter."
         predict:
           q: "Which of these words do you expect to hear?"
           options: ["메뉴판", "된장찌개", "비빔밥", "냉면", "김밥", "맥주"]
@@ -484,11 +484,11 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "What is happening?", options: ["They are paying", "They are complaining about the food", "They are choosing and ordering", "They are asking for a table for later"], answer: "They are choosing and ordering", lines: [1, 7], why: "They ask for the menu, talk it over, then order with 주세요."}
           - {stage: gist, kind: choose, q: "Why does Sara not order the kimchi stew?", options: ["The restaurant has none", "It is expensive", "Minsu does not like it", "It is too spicy for her"], answer: "It is too spicy for her", lines: [4], why: "매운 음식을 잘 못 먹어요."}
-          - {stage: detail, kind: choose, q: "What does Sara order?", options: ["Kimchi stew", "Bibimbap", "Soybean paste stew"], answer: "Soybean paste stew", lines: [6], why: "저는 된장찌개로 할게요."}
-          - {stage: detail, kind: choose, q: "What does Minsu have?", options: ["Soybean paste stew", "Bibimbap", "Cold noodles"], answer: "Bibimbap", lines: [7], why: "된장찌개 하나 is Sara's; the 비빔밥 is his."}
-          - {stage: detail, kind: choose, q: "How does Minsu want his bibimbap?", options: ["Very spicy", "Not spicy at all", "A little less spicy"], answer: "A little less spicy", lines: [9], why: "조금 덜 맵게 해 주세요."}
-          - {stage: detail, kind: choose, q: "What else does Minsu ask for?", options: ["Chopsticks", "Water", "Beer"], answer: "Water", lines: [9], why: "물도 좀 주세요."}
-          - {stage: detail, kind: tfn, q: "Minsu says the soybean paste stew is not spicy.", answer: "true", lines: [5], why: "된장찌개는 어때요? 안 매워요."}
+          - {stage: detail, kind: choose, q: "What does Sara order?", options: ["Kimchi fried rice", "Bibimbap", "Soybean paste stew"], answer: "Soybean paste stew", lines: [6], why: "저는 된장찌개로 할게요."}
+          - {stage: detail, kind: choose, q: "What does Minsu have?", options: ["Soybean paste stew", "Bibimbap", "Kimchi stew"], answer: "Bibimbap", lines: [7], why: "된장찌개 하나 is Sara's; the 비빔밥 is his."}
+          - {stage: detail, kind: choose, q: "How spicy does Minsu ask for his food to be?", options: ["Very spicy", "Not spicy at all", "A little less spicy"], answer: "A little less spicy", lines: [9], why: "조금 덜 맵게 해 주세요."}
+          - {stage: detail, kind: choose, q: "What does Minsu ask for besides the food?", options: ["Some chopsticks", "Some water", "Some more rice"], answer: "Some water", lines: [9], why: "물도 좀 주세요."}
+          - {stage: detail, kind: tfn, q: "The waiter gives them the menu before they ask for it.", answer: "false", lines: [1, 2], why: "Minsu asks first: 메뉴판 좀 주세요. Only then: 네, 여기 있어요."}
           - {stage: detail, kind: tfn, q: "Sara has eaten here before.", answer: "not said", lines: [4], why: "She says what she can and cannot eat; earlier visits are not mentioned."}
       - id: ko-ls-07-b
         type: listening
@@ -506,13 +506,13 @@ units:
           - {who: A, name: "지은", l2: "톰 씨, 오늘은 제가 살게요.", rom: "tom ssi, oneureun jega salgeyo.", l1: "Tom, it's on me today."}
           - {who: B, name: "톰", l2: "정말이에요? 고마워요. 그럼 다음 주에는 제가 커피를 살게요.", rom: "jeongmarieyo? gomawoyo. geureom daeum jueneun jega keopireul salgeyo.", l1: "Really? Thank you. Then next week I'll buy the coffee."}
         questions:
-          - {stage: gist, kind: choose, q: "What are they mostly talking about?", options: ["What to order", "A mistake on the bill", "How the food tastes and finishing the meal", "Where to eat next week"], answer: "How the food tastes and finishing the meal", lines: [0, 5, 7], why: "어때요? opens it; then 배불러요, 포장 and 계산 close the meal."}
+          - {stage: gist, kind: choose, q: "What are they mostly talking about?", options: ["What to order for lunch", "A mistake on the bill", "The food and ending the meal", "Where to eat together next week"], answer: "The food and ending the meal", lines: [0, 5, 7], why: "어때요? opens it; then 배불러요, 포장 and 계산 close the meal."}
           - {stage: gist, kind: choose, q: "Who pays today?", options: ["Tom", "They split it", "It is not decided", "Jieun"], answer: "Jieun", lines: [7, 8], why: "Tom offers to pay, but Jieun says 오늘은 제가 살게요."}
-          - {stage: detail, kind: choose, q: "What does Tom think of the tteokbokki?", options: ["Bland", "Too salty", "Tasty but a bit spicy"], answer: "Tasty but a bit spicy", lines: [1], why: "맛있지만 조금 매워요."}
+          - {stage: detail, kind: choose, q: "What does Tom think of the tteokbokki?", options: ["Tasty but a bit bland", "Tasty but a bit salty", "Tasty but a bit spicy"], answer: "Tasty but a bit spicy", lines: [1], why: "맛있지만 조금 매워요."}
           - {stage: detail, kind: choose, q: "What is the gimbap like?", options: ["A bit spicy", "A bit bland", "A bit salty"], answer: "A bit bland", lines: [2], why: "조금 싱거워요."}
           - {stage: detail, kind: tfn, q: "Tom likes the gimbap.", answer: "true", lines: [3], why: "싱거운 음식을 좋아해요. 맛있어요!"}
           - {stage: detail, kind: tfn, q: "They order ramyeon as well.", answer: "false", lines: [4, 5], why: "Jieun suggests it, but Tom says 아니요, 저는 배불러요."}
-          - {stage: detail, kind: choose, q: "What happens to the gimbap that is left?", options: ["They leave it", "Tom finishes it", "They have it wrapped to take away"], answer: "They have it wrapped to take away", lines: [6, 7], why: "남은 김밥 좀 포장해 주세요."}
+          - {stage: detail, kind: choose, q: "What happens to the gimbap that is left?", options: ["They leave it on the table", "Tom eats the rest of it", "They have it wrapped up"], answer: "They have it wrapped up", lines: [6, 7], why: "남은 김밥 좀 포장해 주세요."}
           - {stage: detail, kind: tfn, q: "They come to this place every week.", answer: "not said", lines: [9], why: "Next week is mentioned only for the coffee Tom will buy."}
       - id: ko-ls-07-c
         type: listening
@@ -530,14 +530,14 @@ units:
           - {who: A, name: "유나", l2: "괜찮아요. 준호 씨, 오늘 저녁에 같이 갈까요?", rom: "gwaenchanayo. junho ssi, oneul jeonyeoge gachi galkkayo?", l1: "That's fine. Junho, shall we go together this evening?"}
           - {who: B, name: "준호", l2: "좋아요. 여섯 시에 역 앞에서 만나요.", rom: "joayo. yeoseot sie yeok apeseo mannayo.", l1: "Good. Let's meet in front of the station at six."}
         questions:
-          - {stage: gist, kind: choose, q: "What does Yuna want from Junho?", options: ["A recipe", "Money for lunch", "The name of a good restaurant", "Help with her work"], answer: "The name of a good restaurant", lines: [0], why: "맛있는 식당을 추천해 주세요."}
-          - {stage: gist, kind: choose, q: "What do they decide?", options: ["Yuna will go alone tomorrow", "To go there together this evening", "To eat at the office", "To look for a cheaper place"], answer: "To go there together this evening", lines: [8, 9], why: "오늘 저녁에 같이 갈까요? 좋아요."}
-          - {stage: detail, kind: choose, q: "What kind of food does Yuna like?", options: ["Noodles", "Vegetables", "Meat"], answer: "Meat", lines: [2], why: "고기를 좋아해요."}
-          - {stage: detail, kind: choose, q: "Where is the restaurant?", options: ["Next to the office", "In front of the station", "Behind the market"], answer: "In front of the station", lines: [3], why: "역 앞에 삼겹살 식당이 있어요."}
+          - {stage: gist, kind: choose, q: "What does Yuna want from Junho?", options: ["The recipe for a dish she likes", "Some money to buy her lunch", "The name of a good restaurant", "Help with a report for work"], answer: "The name of a good restaurant", lines: [0], why: "맛있는 식당을 추천해 주세요."}
+          - {stage: gist, kind: choose, q: "What do they decide?", options: ["Yuna will go alone tomorrow", "They will go together today", "They will eat at the office", "They will look for a cheaper place"], answer: "They will go together today", lines: [8, 9], why: "오늘 저녁에 같이 갈까요? 좋아요."}
+          - {stage: detail, kind: choose, q: "What food does Yuna say she likes?", options: ["Noodles", "Vegetables", "Meat"], answer: "Meat", lines: [2], why: "고기를: meat."}
+          - {stage: detail, kind: choose, q: "Where is the restaurant?", options: ["Next to their office", "In front of the station", "Behind the big market"], answer: "In front of the station", lines: [3], why: "역 앞에 삼겹살 식당이 있어요."}
           - {stage: detail, kind: choose, q: "How much is one portion?", options: ["2,000 won", "10,000 won", "12,000 won"], answer: "12,000 won", lines: [5], why: "일 인분에 만 이천 원."}
           - {stage: detail, kind: tfn, q: "Yuna thinks it is expensive.", answer: "false", lines: [6], why: "싸요!"}
-          - {stage: detail, kind: choose, q: "Why may they have to wait?", options: ["The food is slow", "It is crowded in the evening", "It opens late"], answer: "It is crowded in the evening", lines: [7], why: "저녁에는 사람이 많아요. 그래서 조금 기다려요."}
-          - {stage: detail, kind: tfn, q: "Junho ate there yesterday.", answer: "not said", lines: [3], why: "He says it is really good, not when he last went."}
+          - {stage: detail, kind: choose, q: "Why may they have to wait?", options: ["The kitchen is slow", "There are many customers", "It does not open until late"], answer: "There are many customers", lines: [7], why: "저녁에는 사람이 많아요. 그래서 조금 기다려요."}
+          - {stage: detail, kind: tfn, q: "The restaurant has cold noodles as well.", answer: "true", lines: [6, 7], why: "냉면도 있어요? — 네, 냉면도 시원하고 맛있어요."}
 
   # ──────────────────────────────────────────────────────────── A2
   - id: ko-ls-08
@@ -553,9 +553,9 @@ units:
         scene: "Tom stops someone in the street."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["박물관", "호선", "출구", "택시", "공항", "사거리"]
-          options_rom: ["bangmulgwan", "hoseon", "chulgu", "taeksi", "gonghang", "sageori"]
-          heard: ["박물관", "호선", "출구"]
+          options: ["똑바로", "걸어서", "멀어요", "사거리", "오른쪽", "왼쪽"]
+          options_rom: ["ttokbaro", "georeoseo", "meoreoyo", "sageori", "oreunjjok", "oenjjok"]
+          heard: ["똑바로", "걸어서", "멀어요"]
         lines:
           - {who: A, name: "톰", l2: "실례합니다. 박물관에 어떻게 가요?", rom: "sillyehamnida. bangmulgwane eotteoke gayo?", l1: "Excuse me. How do I get to the museum?"}
           - {who: B, name: "지은", l2: "박물관에 가요? 여기에서 지하철 사 호선을 타세요.", rom: "bangmulgwane gayo? yeogieseo jihacheol sa hoseoneul taseyo.", l1: "You're going to the museum? Take underground line four from here."}
@@ -569,13 +569,13 @@ units:
           - {who: B, name: "지은", l2: "아니에요.", rom: "anieyo.", l1: "Not at all."}
         questions:
           - {stage: gist, kind: choose, q: "Where does Tom want to go?", options: ["To the airport", "To a station", "To a museum", "To a hospital"], answer: "To a museum", lines: [0], why: "박물관에 어떻게 가요?"}
-          - {stage: gist, kind: choose, q: "How will he get there?", options: ["By taxi", "On foot all the way", "By bus", "By underground, then a short walk"], answer: "By underground, then a short walk", lines: [1, 5], why: "지하철 사 호선을 타세요, then 걸어서 오 분쯤."}
+          - {stage: gist, kind: choose, q: "How will he get there?", options: ["By taxi, then the rest on foot", "On foot all the way there", "By bus, then on foot", "By underground, then on foot"], answer: "By underground, then on foot", lines: [1, 5], why: "지하철 사 호선을 타세요, then 걸어서 오 분쯤."}
           - {stage: detail, kind: choose, q: "Which line does he take?", options: ["Line two", "Line three", "Line four"], answer: "Line four", lines: [1, 2], why: "사 호선."}
           - {stage: detail, kind: choose, q: "Where does he get off?", options: ["At the second station", "At the third station", "At the fifth station"], answer: "At the third station", lines: [3], why: "세 번째 역에서 내리세요."}
           - {stage: detail, kind: choose, q: "Which exit does he use?", options: ["Exit two", "Exit three", "Exit four"], answer: "Exit two", lines: [5, 6], why: "이 번 출구로 나가서."}
-          - {stage: detail, kind: choose, q: "How long is the walk from the station?", options: ["About two minutes", "About twenty minutes", "About five minutes"], answer: "About five minutes", lines: [5], why: "걸어서 오 분쯤 걸려요."}
+          - {stage: detail, kind: choose, q: "How long is the walk from the station?", options: ["About two minutes", "About five minutes", "About ten minutes"], answer: "About five minutes", lines: [5], why: "걸어서 오 분쯤 걸려요."}
           - {stage: detail, kind: choose, q: "How long does the whole trip take?", options: ["About five minutes", "About twenty minutes", "About an hour"], answer: "About twenty minutes", lines: [6, 7], why: "이십 분쯤 걸려요."}
-          - {stage: detail, kind: tfn, q: "The museum is open today.", answer: "not said", lines: [5], why: "The passer-by explains the way, not the opening days."}
+          - {stage: detail, kind: tfn, q: "Tom repeats the line number and the exit number after her.", answer: "true", lines: [2, 6], why: "사 호선이에요? and 이 번 출구요: he says each one back."}
       - id: ko-ls-08-b
         type: listening
         title: "To the airport"
@@ -592,14 +592,14 @@ units:
           - {who: C, name: "기사", l2: "네, 돼요.", rom: "ne, dwaeyo.", l1: "Yes, you can."}
           - {who: A, name: "민수", l2: "사라 씨, 택시는 제가 계산할게요.", rom: "sara ssi, taeksineun jega gyesanhalgeyo.", l1: "Sara, I'll pay for the taxi."}
         questions:
-          - {stage: gist, kind: choose, q: "What are Minsu and Sara doing?", options: ["Coming home from the airport", "Going to the airport to meet a friend", "Catching a plane", "Showing a friend around"], answer: "Going to the airport to meet a friend", lines: [0], why: "다섯 시에 공항에서 친구를 만나요."}
-          - {stage: gist, kind: choose, q: "Why do they take a taxi?", options: ["The underground is closed", "Sara has a lot of luggage", "The underground takes longer", "The taxi is cheaper"], answer: "The underground takes longer", lines: [1, 2, 5], why: "The underground takes 한 시간 반쯤; the taxi 한 시간쯤."}
+          - {stage: gist, kind: choose, q: "What are Minsu and Sara doing?", options: ["Going to the airport to catch a plane", "Going to the airport to meet a friend", "Going to the airport to start work", "Taking a friend to the airport"], answer: "Going to the airport to meet a friend", lines: [0], why: "다섯 시에 공항에서 친구를 만나요."}
+          - {stage: gist, kind: choose, q: "Why do they take a taxi?", options: ["The underground is closed", "Sara has a lot of luggage", "The underground is slower", "The taxi is cheaper"], answer: "The underground is slower", lines: [1, 2, 5], why: "The underground takes 한 시간 반쯤; the taxi 한 시간쯤."}
           - {stage: detail, kind: choose, q: "What time is it now?", options: ["Three o'clock", "Four o'clock", "Five o'clock"], answer: "Three o'clock", lines: [0], why: "지금 세 시예요."}
           - {stage: detail, kind: choose, q: "How many times would they change on the underground?", options: ["Once", "Twice", "Three times"], answer: "Twice", lines: [1], why: "두 번 갈아타요."}
           - {stage: detail, kind: choose, q: "About when will they reach the airport?", options: ["About three", "About five", "About four"], answer: "About four", lines: [5, 6], why: "한 시간쯤 걸려요, so 네 시쯤이에요."}
           - {stage: detail, kind: tfn, q: "The roads are completely clear.", answer: "false", lines: [3], why: "길이 조금 막혀요."}
           - {stage: detail, kind: choose, q: "Who pays for the taxi?", options: ["Sara", "Minsu", "Their friend"], answer: "Minsu", lines: [9], why: "택시는 제가 계산할게요, said by Minsu."}
-          - {stage: detail, kind: tfn, q: "Their friend is coming from America.", answer: "not said", lines: [0], why: "They only say they are meeting a friend at the airport."}
+          - {stage: detail, kind: tfn, q: "The driver takes cards.", answer: "true", lines: [7, 8], why: "카드 돼요? — 네, 돼요."}
       - id: ko-ls-08-c
         type: listening
         title: "Where are you now?"
@@ -618,11 +618,11 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "What does Junho ask Yuna for?", options: ["More time to get there", "The weather forecast", "The way to the café", "A lift from the station"], answer: "The way to the café", lines: [1], why: "카페에 어떻게 가요?"}
           - {stage: gist, kind: choose, q: "What changes at the end?", options: ["Junho goes home", "They meet tomorrow instead", "Junho takes a taxi", "Yuna comes to fetch him"], answer: "Yuna comes to fetch him", lines: [8], why: "출구 앞에서 기다리세요. 제가 우산을 가져갈게요."}
-          - {stage: detail, kind: choose, q: "Where is Junho?", options: ["At the crossroads", "In the café", "In front of exit three"], answer: "In front of exit three", lines: [1], why: "역에 있어요. 삼 번 출구 앞이에요."}
+          - {stage: detail, kind: choose, q: "Which exit is Junho standing at?", options: ["Exit two", "Exit three", "Exit four"], answer: "Exit three", lines: [1], why: "삼 번 출구 앞이에요."}
           - {stage: detail, kind: order, q: "Put Yuna's directions in order.", items: ["Come straight on from the exit", "Cross the road at the crossroads", "Turn right", "Find the café next to the bank"], lines: [2, 4], why: "똑바로 오세요, 사거리에서 길을 건너세요, 오른쪽으로 도세요, 은행 옆에 카페가 있어요."}
           - {stage: detail, kind: choose, q: "How far is the café?", options: ["About three minutes on foot", "About five minutes on foot", "About fifteen minutes on foot"], answer: "About five minutes on foot", lines: [6], why: "오 분쯤 걸려요."}
-          - {stage: detail, kind: choose, q: "Why does Yuna tell Junho to wait?", options: ["He would get lost", "The café is closed", "It is raining and he has no umbrella"], answer: "It is raining and he has no umbrella", lines: [7, 8], why: "비가 와요. 저는 우산이 없어요."}
-          - {stage: detail, kind: tfn, q: "Junho is already at the café.", answer: "false", lines: [1], why: "역에 있어요: he is at the station and asks the way to the café."}
+          - {stage: detail, kind: choose, q: "Why does Yuna tell Junho to wait?", options: ["He keeps losing his way there", "The café has not opened yet", "He has no umbrella in the rain"], answer: "He has no umbrella in the rain", lines: [7, 8], why: "비가 와요. 저는 우산이 없어요."}
+          - {stage: detail, kind: tfn, q: "Junho asks how long it takes by bus.", answer: "false", lines: [5], why: "걸어서 얼마나 걸려요?: he asks how long it takes on foot."}
           - {stage: detail, kind: tfn, q: "The bank next to the café is open.", answer: "not said", lines: [4], why: "The bank is only a landmark: 은행 옆에 카페가 있어요."}
 
   # ──────────────────────────────────────────────────────────── A2
@@ -639,9 +639,9 @@ units:
         scene: "Two colleagues talk during a break."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["비행기", "바닷가", "기념품", "여권", "지도", "등산"]
-          options_rom: ["bihaenggi", "badatga", "ginyeompum", "yeogwon", "jido", "deungsan"]
-          heard: ["비행기", "바닷가", "기념품"]
+          options: ["비행기", "바닷가", "경치", "여권", "공항", "기차"]
+          options_rom: ["bihaenggi", "badatga", "gyeongchi", "yeogwon", "gonghang", "gicha"]
+          heard: ["비행기", "바닷가", "경치"]
         lines:
           - {who: A, name: "지은", l2: "톰 씨, 제주도에 가 봤어요?", rom: "tom ssi, jejudoe ga bwasseoyo?", l1: "Tom, have you ever been to Jeju?"}
           - {who: B, name: "톰", l2: "아니요, 아직 못 가 봤어요. 지은 씨는 가 봤어요?", rom: "aniyo, ajik mot ga bwasseoyo. jieun ssineun ga bwasseoyo?", l1: "No, I haven't been yet. Have you, Jieun?"}
@@ -657,12 +657,12 @@ units:
           - {who: B, name: "톰", l2: "정말이에요? 고마워요!", rom: "jeongmarieyo? gomawoyo!", l1: "Really? Thank you!"}
         questions:
           - {stage: gist, kind: choose, q: "What is Jieun telling Tom about?", options: ["A trip she is planning", "A trip she made last month", "A hotel she works for", "A friend who lives in Jeju"], answer: "A trip she made last month", lines: [2], why: "지난달에 처음 가 봤어요."}
-          - {stage: gist, kind: choose, q: "What does Tom decide?", options: ["To stay at home", "To go with Jieun in summer", "To book a hotel today", "To go during his holiday next month"], answer: "To go during his holiday next month", lines: [9], why: "다음 달 휴가 때 가 볼게요."}
+          - {stage: gist, kind: choose, q: "What does Tom decide?", options: ["To stay at home all this year", "To go with Jieun in summer", "To book a hotel this week", "To go on holiday next month"], answer: "To go on holiday next month", lines: [9], why: "다음 달 휴가 때 가 볼게요."}
           - {stage: detail, kind: tfn, q: "Tom has been to Jeju.", answer: "false", lines: [0, 1], why: "아직 못 가 봤어요."}
           - {stage: detail, kind: choose, q: "How long is the flight?", options: ["About two hours", "About half an hour", "About an hour"], answer: "About an hour", lines: [2], why: "비행기로 한 시간쯤 걸려요."}
-          - {stage: detail, kind: choose, q: "What did Jieun do there?", options: ["Swam and went shopping", "Took photos at the seaside and went up a mountain", "Stayed in the hotel"], answer: "Took photos at the seaside and went up a mountain", lines: [4], why: "바닷가에서 사진을 많이 찍었어요. 산에도 갔어요."}
-          - {stage: detail, kind: choose, q: "When are hotels expensive?", options: ["Now", "Always", "In summer"], answer: "In summer", lines: [8], why: "여름에는 비싸지만 지금은 안 비싸요."}
-          - {stage: detail, kind: choose, q: "What does Jieun give Tom?", options: ["Photos", "A map", "A souvenir"], answer: "A souvenir", lines: [10], why: "제주도 기념품이에요."}
+          - {stage: detail, kind: choose, q: "What did Jieun do there?", options: ["She went swimming and walked round a market", "She took photos and went up a mountain", "She rested at the hotel and ate a lot"], answer: "She took photos and went up a mountain", lines: [4], why: "바닷가에서 사진을 많이 찍었어요. 산에도 갔어요."}
+          - {stage: detail, kind: choose, q: "When are hotels expensive?", options: ["Right now", "All year round", "In summer"], answer: "In summer", lines: [8], why: "여름에는 비싸지만 지금은 안 비싸요."}
+          - {stage: detail, kind: choose, q: "What does Jieun give Tom?", options: ["Some photos", "A map of Jeju", "A souvenir"], answer: "A souvenir", lines: [10], why: "제주도 기념품이에요."}
           - {stage: detail, kind: tfn, q: "Jieun went to Jeju with her family.", answer: "not said", lines: [2, 4], why: "She says what she did, not who went with her."}
       - id: ko-ls-09-b
         type: listening
@@ -682,38 +682,38 @@ units:
           - {who: A, name: "민수", l2: "그럼 영화를 보러 가요.", rom: "geureom yeonghwareul boreo gayo.", l1: "Then let's go and see a film."}
           - {who: B, name: "사라", l2: "알겠어요. 토요일 저녁에 전화할게요.", rom: "algesseoyo. toyoil jeonyeoge jeonhwahalgeyo.", l1: "All right. I'll phone you on Saturday evening."}
         questions:
-          - {stage: gist, kind: choose, q: "What are they planning?", options: ["A film night", "A picnic by the sea", "A hike", "A trip abroad"], answer: "A hike", lines: [2], why: "같이 등산할까요? The film is only the fallback."}
+          - {stage: gist, kind: choose, q: "What are they planning?", options: ["A long bike ride", "A picnic by the sea", "A hike up a mountain", "A short trip abroad"], answer: "A hike up a mountain", lines: [2], why: "같이 등산할까요? The film is only the fallback."}
           - {stage: gist, kind: choose, q: "Why do they choose Sunday?", options: ["Sara works on Saturday", "The mountain is closed on Saturday", "Minsu is busy on Saturday", "Rain is forecast for Saturday"], answer: "Rain is forecast for Saturday", lines: [3, 4], why: "토요일에 비가 올 거예요, so 그럼 일요일에 가요."}
           - {stage: detail, kind: choose, q: "What time do they set off?", options: ["At six", "At seven", "At nine"], answer: "At seven", lines: [6], why: "아침 일곱 시."}
-          - {stage: detail, kind: choose, q: "Why so early?", options: ["The bus leaves early", "It gets hot later", "There are a lot of people on the mountain"], answer: "There are a lot of people on the mountain", lines: [6], why: "산에 사람이 많으니까 일찍 가야 해요."}
+          - {stage: detail, kind: choose, q: "Why so early?", options: ["The first bus leaves early", "It gets very hot later on", "The mountain gets crowded"], answer: "The mountain gets crowded", lines: [6], why: "산에 사람이 많으니까 일찍 가야 해요."}
           - {stage: detail, kind: choose, q: "What should Sara bring?", options: ["An umbrella and a map", "Water and gimbap", "Coffee and fruit"], answer: "Water and gimbap", lines: [8], why: "물하고 김밥을 가져가요."}
           - {stage: detail, kind: choose, q: "What will they do if it rains on Sunday too?", options: ["Hike anyway", "Stay at home", "See a film"], answer: "See a film", lines: [9, 10], why: "그럼 영화를 보러 가요."}
-          - {stage: detail, kind: tfn, q: "Sara says seven o'clock is too early for her.", answer: "false", lines: [7], why: "일찍 일어나야 하지만 괜찮아요: she will have to get up early, but it is all right."}
-          - {stage: detail, kind: tfn, q: "Sara has climbed this mountain before.", answer: "not said", lines: [3], why: "She agrees to go; earlier hikes are never mentioned."}
+          - {stage: detail, kind: tfn, q: "Sara says the starting time is too early for her.", answer: "false", lines: [7], why: "일찍 일어나야 하지만 괜찮아요: she will have to get up early, but it is all right."}
+          - {stage: detail, kind: tfn, q: "Sara will phone Minsu on Saturday evening.", answer: "true", lines: [11], why: "토요일 저녁에 전화할게요."}
       - id: ko-ls-09-c
         type: listening
         title: "Checking in"
-        scene: "Yuna and Junho arrive at a hotel by the sea and speak to the receptionist."
+        scene: "Yuna and Junho arrive at a hotel and speak to the receptionist."
         lines:
           - {who: C, name: "직원", l2: "어서 오세요. 예약하셨어요?", rom: "eoseo oseyo. yeyakasyeosseoyo?", l1: "Welcome. Have you booked?"}
           - {who: A, name: "유나", l2: "네, 인터넷으로 예약했어요. 제 이름은 유나예요.", rom: "ne, inteoneseuro yeyakaesseoyo. je ireumeun yunayeyo.", l1: "Yes, I booked on the internet. My name is Yuna."}
           - {who: C, name: "직원", l2: "네, 잠시만요. 방은 오 층이에요. 방에서 바다를 볼 수 있어요.", rom: "ne, jamsimanyo. bangeun o cheungieyo. bangeseo badareul bol su isseoyo.", l1: "Yes, one moment. Your room is on the fifth floor. You can see the sea from the room."}
           - {who: B, name: "준호", l2: "아침은 몇 시에 먹을 수 있어요?", rom: "achimeun myeot sie meogeul su isseoyo?", l1: "What time can we have breakfast?"}
-          - {who: C, name: "직원", l2: "아침 일곱 시부터 아홉 시까지예요. 식당은 일 층에 있어요.", rom: "achim ilgop sibuteo ahop sikkajiyeyo. sikdangeun il cheunge isseoyo.", l1: "From seven to nine in the morning. The restaurant is on the first floor."}
+          - {who: C, name: "직원", l2: "아침 일곱 시부터 아홉 시까지예요. 식당은 일 층에 있어요.", rom: "achim ilgop sibuteo ahop sikkajiyeyo. sikdangeun il cheunge isseoyo.", l1: "From seven to nine in the morning. The restaurant is on the ground floor."}
           - {who: A, name: "유나", l2: "이 근처에서 뭐 구경할 수 있어요?", rom: "i geuncheoeseo mwo gugyeonghal su isseoyo?", l1: "What can we see around here?"}
           - {who: C, name: "직원", l2: "걸어서 십 분쯤 가면 큰 시장이 있어요. 바닷가도 가까워요. 지도를 드릴까요?", rom: "georeoseo sip bunjjeum gamyeon keun sijangi isseoyo. badatgado gakkawoyo. jidoreul deurilkkayo?", l1: "If you walk about ten minutes there's a big market. The seaside is near too. Shall I give you a map?"}
           - {who: A, name: "유나", l2: "네, 주세요. 감사합니다.", rom: "ne, juseyo. gamsahamnida.", l1: "Yes, please. Thank you."}
           - {who: B, name: "준호", l2: "유나 씨, 방에 가기 전에 바닷가에서 사진을 찍을까요?", rom: "yuna ssi, bange gagi jeone badatgaeseo sajineul jjigeulkkayo?", l1: "Yuna, shall we take photos at the seaside before going to the room?"}
           - {who: A, name: "유나", l2: "짐이 많으니까 방에 가서 쉬고 나중에 가요.", rom: "jimi maneunikka bange gaseo swigo najunge gayo.", l1: "We have a lot of luggage, so let's go to the room, rest, and go later."}
         questions:
-          - {stage: gist, kind: choose, q: "What do they learn from the receptionist?", options: ["The price of the room", "That there is no booking in their name", "Where the room is, when breakfast is and what is nearby", "When they have to leave"], answer: "Where the room is, when breakfast is and what is nearby", lines: [2, 4, 6], why: "방은 오 층이에요, 아침 일곱 시부터 아홉 시까지예요, and a market and the seaside are near."}
-          - {stage: gist, kind: choose, q: "What will they do first?", options: ["Go to the seaside", "Go to the market", "Have breakfast", "Go to their room and rest"], answer: "Go to their room and rest", lines: [8, 9], why: "Junho suggests the seaside first, but Yuna says 방에 가서 쉬고 나중에 가요."}
+          - {stage: gist, kind: choose, q: "What do they learn from the receptionist?", options: ["How much the room costs a night", "That their booking has gone missing", "The room, breakfast and the area", "When they have to leave the room"], answer: "The room, breakfast and the area", lines: [2, 4, 6], why: "방은 오 층이에요, 아침 일곱 시부터 아홉 시까지예요, and a market and the seaside are near."}
+          - {stage: gist, kind: choose, q: "What will they do first?", options: ["Take photos at the seaside", "Walk to the big market", "Have breakfast downstairs", "Go up to their room and rest"], answer: "Go up to their room and rest", lines: [8, 9], why: "Junho suggests the seaside first, but Yuna says 방에 가서 쉬고 나중에 가요."}
           - {stage: detail, kind: choose, q: "How did Yuna book?", options: ["By phone", "On the internet", "She did not book"], answer: "On the internet", lines: [1], why: "인터넷으로 예약했어요."}
-          - {stage: detail, kind: choose, q: "Which floor is the room on?", options: ["The first", "The third", "The fifth"], answer: "The fifth", lines: [2], why: "방은 오 층이에요."}
+          - {stage: detail, kind: choose, q: "Which floor is the room on?", options: ["The ground floor", "The third", "The fifth"], answer: "The fifth", lines: [2], why: "방은 오 층이에요."}
           - {stage: detail, kind: choose, q: "When is breakfast?", options: ["From six to eight", "From eight to ten", "From seven to nine"], answer: "From seven to nine", lines: [4], why: "일곱 시부터 아홉 시까지."}
           - {stage: detail, kind: choose, q: "How far is the market?", options: ["About five minutes on foot", "About ten minutes on foot", "About thirty minutes on foot"], answer: "About ten minutes on foot", lines: [6], why: "걸어서 십 분쯤 가면."}
-          - {stage: detail, kind: choose, q: "Why does Yuna want to go to the room first?", options: ["She is hungry", "It is raining", "They have a lot of luggage"], answer: "They have a lot of luggage", lines: [9], why: "짐이 많으니까."}
-          - {stage: detail, kind: tfn, q: "They are staying for three nights.", answer: "not said", lines: [1, 2], why: "The booking and the room are mentioned, not how long they stay."}
+          - {stage: detail, kind: choose, q: "Why does Yuna want to go to the room first?", options: ["She is very hungry by now", "It has started to rain", "They have a lot of bags"], answer: "They have a lot of bags", lines: [9], why: "짐이 많으니까."}
+          - {stage: detail, kind: tfn, q: "They can see the sea from their room.", answer: "true", lines: [2], why: "방에서 바다를 볼 수 있어요."}
 
   # ──────────────────────────────────────────────────────────── B1
   - id: ko-ls-10
@@ -729,9 +729,9 @@ units:
         scene: "Kim Hyeonu phones the doctor's."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["허리", "회의", "토요일", "치과", "주사", "어깨"]
-          options_rom: ["heori", "hoeui", "toyoil", "chigwa", "jusa", "eokkae"]
-          heard: ["허리", "회의", "토요일"]
+          options: ["허리", "예약", "토요일", "치과", "주사", "어깨"]
+          options_rom: ["heori", "yeyak", "toyoil", "chigwa", "jusa", "eokkae"]
+          heard: ["허리", "예약", "토요일"]
         lines:
           - {who: A, name: "직원", l2: "네, 서울 병원입니다.", rom: "ne, seoul byeongwonimnida.", l1: "Hello, Seoul Clinic."}
           - {who: B, name: "김현우", l2: "여보세요? 허리가 많이 아파서 전화했어요. 오늘 갈 수 있어요?", rom: "yeoboseyo? heoriga mani apaseo jeonhwahaesseoyo. oneul gal su isseoyo?", l1: "Hello? I'm calling because my back hurts a lot. Can I come in today?"}
@@ -748,14 +748,14 @@ units:
           - {who: A, name: "직원", l2: "네, 월요일 오후 네 시 반에 예약했어요. 십 분 전에 오세요.", rom: "ne, woryoil ohu ne si bane yeyakaesseoyo. sip bun jeone oseyo.", l1: "Right, you're booked for half past four on Monday afternoon. Please come ten minutes early."}
           - {who: B, name: "김현우", l2: "네, 감사합니다.", rom: "ne, gamsahamnida.", l1: "Yes, thank you."}
         questions:
-          - {stage: gist, kind: choose, q: "Why does Hyeonu phone?", options: ["To book a visit for his back", "To move a visit he has already booked", "To ask when they open on Monday", "To say he will be late today"], answer: "To book a visit for his back", lines: [1], why: "허리가 많이 아파서 전화했어요. 오늘 갈 수 있어요?"}
+          - {stage: gist, kind: choose, q: "Why does Hyeonu phone?", options: ["To book a visit as soon as possible", "To move a visit he has already booked", "To ask when they open on Monday", "To say he will be late today"], answer: "To book a visit as soon as possible", lines: [1], why: "허리가 많이 아파서 전화했어요. 오늘 갈 수 있어요?"}
           - {stage: gist, kind: choose, q: "When will he see the doctor?", options: ["Today, before one", "Monday at ten in the morning", "Monday at half past four", "Saturday at half past four"], answer: "Monday at half past four", lines: [9, 12], why: "월요일 네 시 반에 예약해 주세요."}
-          - {stage: detail, kind: choose, q: "Why does Hyeonu not want Monday morning?", options: ["He has a meeting at work", "He cannot sit for long at a time", "He starts work early on Mondays"], answer: "He has a meeting at work", lines: [5], why: "중요한 회의가 있거든요."}
+          - {stage: detail, kind: choose, q: "Why does Hyeonu not want Monday morning?", options: ["He has an important meeting at work", "He cannot sit down for long at a time", "He starts work early on Mondays"], answer: "He has an important meeting at work", lines: [5], why: "중요한 회의가 있거든요."}
           - {stage: detail, kind: choose, q: "How long has his back been hurting?", options: ["Since yesterday", "About a week", "About a month"], answer: "About a week", lines: [7], why: "일주일쯤 됐어요."}
-          - {stage: detail, kind: choose, q: "What is he told to do until then?", options: ["Not to sit for long, and to rest", "To take some medicine at the weekend", "To come in today if it gets worse"], answer: "Not to sit for long, and to rest", lines: [8], why: "오래 앉아 있지 마세요. 그리고 주말에는 푹 쉬세요."}
+          - {stage: detail, kind: choose, q: "What is he told to do until then?", options: ["To sit less and rest at the weekend", "To take some medicine at the weekend", "To come in today if it gets worse"], answer: "To sit less and rest at the weekend", lines: [8], why: "오래 앉아 있지 마세요. 그리고 주말에는 푹 쉬세요."}
           - {stage: detail, kind: tfn, q: "Hyeonu is asked to arrive ten minutes early.", answer: "true", lines: [12], why: "십 분 전에 오세요."}
-          - {stage: detail, kind: choose, q: "Why can he not be seen today?", options: ["He would arrive after they close", "The doctor does not work on Saturdays", "There are no free times left today"], answer: "He would arrive after they close", lines: [2, 3], why: "Nobody says why, but they work 한 시까지만, it is already 열한 시 반, and he is 버스로 두 시간쯤 away."}
-          - {stage: detail, kind: tfn, q: "Hyeonu has been to this clinic before.", answer: "not said", lines: [1], why: "He asks to come in; whether he has been there before is never mentioned."}
+          - {stage: detail, kind: choose, q: "Why can he not be seen today?", options: ["He could not get there before closing", "The doctor does not work on Saturdays", "There are no free times left today"], answer: "He could not get there before closing", lines: [2, 3], why: "Nobody says why, but they work 한 시까지만, it is already 열한 시 반, and he is 버스로 두 시간쯤 away."}
+          - {stage: detail, kind: tfn, q: "Hyeonu is at work when he phones.", answer: "false", lines: [3], why: "지금 부모님 댁에 있어요: he is at his parents' home."}
       - id: ko-ls-10-b
         type: listening
         title: "Jaemin and Soyeong"
@@ -778,9 +778,9 @@ units:
           - {stage: gist, kind: choose, q: "What do they agree to do?", options: ["Go swimming together in the morning", "Go for a walk together after lunch", "Go to the gym together after work", "Leave work early together"], answer: "Go for a walk together after lunch", lines: [8, 10], why: "점심을 먹고 같이 산책할까요? … 내일부터 같이 산책해요."}
           - {stage: detail, kind: choose, q: "How many cups of coffee does Soyeong drink a day?", options: ["About two", "About five", "About nine"], answer: "About five", lines: [3], why: "다섯 잔쯤 마셔요."}
           - {stage: detail, kind: choose, q: "What did Jaemin do last year?", options: ["He drank less coffee and began to exercise", "He went to bed earlier and began to exercise", "He saw a doctor and had his sleep checked"], answer: "He drank less coffee and began to exercise", lines: [4, 6], why: "커피를 줄이고 운동을 시작했어요."}
-          - {stage: detail, kind: choose, q: "Why does Soyeong say she cannot exercise?", options: ["She leaves work too late", "She has her children to look after", "She does not like swimming"], answer: "She leaves work too late", lines: [7], why: "퇴근하면 벌써 아홉 시예요."}
+          - {stage: detail, kind: choose, q: "Why does Soyeong say she cannot exercise?", options: ["She gets out of work too late", "She has her children to look after", "She does not like swimming"], answer: "She gets out of work too late", lines: [7], why: "퇴근하면 벌써 아홉 시예요."}
           - {stage: detail, kind: choose, q: "Why can Soyeong not go for a walk today?", options: ["She has tests at the hospital", "She has a meeting at lunchtime", "She feels too tired to walk today"], answer: "She has tests at the hospital", lines: [9], why: "점심에 병원에 가야 하거든요 … 검사를 받기로 했어요."}
-          - {stage: detail, kind: choose, q: "Why will Soyeong drink coffee only in the morning from now on?", options: ["So that she can sleep better", "Because the coffee at work is bad", "Because the doctor told her to"], answer: "So that she can sleep better", lines: [4, 11], why: "She gives no reason, but it is Jaemin's advice: 잠을 잘 자려면 오후에는 커피를 마시지 마세요."}
+          - {stage: detail, kind: choose, q: "Why will Soyeong drink coffee only in the morning from now on?", options: ["So that she can sleep better at night", "So that she does as her doctor told her", "So that she is less stressed at work"], answer: "So that she can sleep better at night", lines: [4, 11], why: "She gives no reason, but it is Jaemin's advice: 잠을 잘 자려면 오후에는 커피를 마시지 마세요."}
           - {stage: detail, kind: tfn, q: "Jaemin swims with people from the office.", answer: "not said", lines: [6], why: "요즘은 매일 아침에 수영을 해요: who with is never said."}
       - id: ko-ls-10-c
         type: listening
@@ -803,13 +803,13 @@ units:
           - {who: B, name: "동민", l2: "네, 알겠습니다. 감사합니다.", rom: "ne, algesseumnida. gamsahamnida.", l1: "Yes, I understand. Thank you."}
         questions:
           - {stage: gist, kind: choose, q: "Who is the medicine for?", options: ["Dongmin himself", "Dongmin's mother", "Dongmin's grandmother", "Dongmin's child"], answer: "Dongmin's mother", lines: [1], why: "어머니께서 감기에 걸리셨어요. 그래서 감기약을 사러 왔어요."}
-          - {stage: gist, kind: choose, q: "What does the pharmacist say matters most for getting better quickly?", options: ["A stronger medicine", "A good rest", "Seeing a doctor today", "Eating at regular times"], answer: "A good rest", lines: [8], why: "약보다 푹 쉬시는 게 더 중요해요."}
+          - {stage: gist, kind: choose, q: "Besides the cold medicine, what does Dongmin get from the pharmacist?", options: ["A stronger medicine than the first one", "Advice on how his mother can get well", "The name of a doctor who is open late", "A second medicine to take with it"], answer: "Advice on how his mother can get well", lines: [8, 10, 12], why: "푹 쉬시는 게 더 중요해요, 물도 충분히 드셔야 해요, and 열이 심해지거든 … 꼭 병원에 가세요: advice, not more medicine."}
           - {stage: detail, kind: choose, q: "What are her symptoms?", options: ["A temperature and a cough", "A cough and dizziness", "A temperature and a sore back"], answer: "A temperature and a cough", lines: [3], why: "열이 나고 기침을 많이 하세요."}
           - {stage: detail, kind: choose, q: "When should she take the cold medicine?", options: ["Thirty minutes after each meal", "Every morning with her other medicine", "Only at night, before she sleeps"], answer: "Thirty minutes after each meal", lines: [6], why: "밥을 드시고 삼십 분 후에."}
           - {stage: detail, kind: choose, q: "Why does Dongmin want her to get better quickly?", options: ["Her birthday is on Saturday", "She is going away on Saturday", "He is very busy this week"], answer: "Her birthday is on Saturday", lines: [7], why: "토요일이 어머니 생신이에요."}
           - {stage: detail, kind: choose, q: "What would she need to get a better medicine?", options: ["A prescription from a doctor", "The name of her other medicine", "To come to the pharmacy herself"], answer: "A prescription from a doctor", lines: [8], why: "그런 약은 병원에서 처방전을 받으셔야 해요."}
           - {stage: detail, kind: choose, q: "From what the two of them say, what could stop her getting better quickly?", options: ["She does housework instead of resting", "Her cold medicine is not strong enough", "She takes another medicine every morning"], answer: "She does housework instead of resting", lines: [8, 9], why: "Nobody puts it that way, but rest matters most (푹 쉬시는 게 더 중요해요) and she 쉬지 않으세요 … 하루 종일 청소하고 요리하세요."}
-          - {stage: detail, kind: tfn, q: "The pharmacist says the cold medicine may make her sleepy.", answer: "not said", lines: [6], why: "하루에 세 번, 밥을 드시고 삼십 분 후에 드세요: the pharmacist says when to take it, never what it does."}
+          - {stage: detail, kind: tfn, q: "His mother has been ill for about a week.", answer: "false", lines: [3], why: "어제부터 열이 나고 기침을 많이 하세요: since yesterday."}
 
   # ──────────────────────────────────────────────────────────── B1
   - id: ko-ls-11
@@ -825,9 +825,9 @@ units:
         scene: "Taeho stops at Eunji's desk in the afternoon."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["회의", "이메일", "출장", "면접", "이력서", "월급"]
-          options_rom: ["hoeui", "imeil", "chuljang", "myeonjeop", "iryeokseo", "wolgeup"]
-          heard: ["회의", "이메일", "출장"]
+          options: ["회의", "이메일", "보고서", "면접", "이력서", "월급"]
+          options_rom: ["hoeui", "imeil", "bogoseo", "myeonjeop", "iryeokseo", "wolgeup"]
+          heard: ["회의", "이메일", "보고서"]
         lines:
           - {who: A, name: "태호", l2: "은지 씨, 내일 회의 자료는 다 준비했어요?", rom: "eunji ssi, naeil hoeui jaryoneun da junbihaesseoyo?", l1: "Eunji, have you got the materials for tomorrow's meeting ready?"}
           - {who: B, name: "은지", l2: "내일이요? 회의는 목요일 아니에요? 저는 목요일이라고 들었어요.", rom: "naeiriyo? hoeuineun mogyoil anieyo? jeoneun mogyoirirago deureosseoyo.", l1: "Tomorrow? Isn't the meeting on Thursday? I was told it was Thursday."}
@@ -844,12 +844,12 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "What has Eunji got wrong?", options: ["The day of the meeting", "The time of the meeting", "Where the meeting is", "Who is going to the meeting"], answer: "The day of the meeting", lines: [1, 2], why: "저는 목요일이라고 들었어요, but 부장님이 수요일로 바꿨다고 하셨어요."}
           - {stage: gist, kind: choose, q: "How does Taeho help?", options: ["He finds photos for her materials", "He writes what the materials say", "He tells the department head for her", "He lends her his own report"], answer: "He finds photos for her materials", lines: [8, 9], why: "사진을 찾을게요."}
-          - {stage: detail, kind: choose, q: "When is the meeting now?", options: ["Wednesday at two", "Thursday at two", "Thursday morning"], answer: "Wednesday at two", lines: [2, 6], why: "수요일로 바꿨다고 … 오후 두 시예요."}
+          - {stage: detail, kind: choose, q: "When is the meeting now?", options: ["Wednesday at two", "Wednesday morning", "Thursday at two"], answer: "Wednesday at two", lines: [2, 6], why: "수요일로 바꿨다고 … 오후 두 시예요."}
           - {stage: detail, kind: choose, q: "Why did Eunji not see the email?", options: ["She was on a business trip to Busan", "It was sent to another colleague by mistake", "She was ill yesterday"], answer: "She was on a business trip to Busan", lines: [3], why: "어제는 부산에 출장을 가서 이메일을 못 봤어요."}
           - {stage: detail, kind: choose, q: "Why was the meeting moved?", options: ["The department head has another meeting then", "The meeting room is not free that day", "Taeho's report would not be ready by then"], answer: "The department head has another meeting then", lines: [4], why: "부장님이 목요일에 다른 회의에 참석하시게 됐어요."}
           - {stage: detail, kind: tfn, q: "Taeho has already finished his report.", answer: "true", lines: [8], why: "보고서는 지난주에 다 써 놓았어요."}
           - {stage: detail, kind: choose, q: "What day is it today?", options: ["Monday", "Tuesday", "Wednesday", "Thursday"], answer: "Tuesday", lines: [0, 2], why: "Nobody says it, but Taeho speaks of 내일 회의, tomorrow's meeting, and the meeting is now on 수요일."}
-          - {stage: detail, kind: tfn, q: "Eunji is angry with the colleague who gave her the wrong day.", answer: "not said", lines: [3], why: "She says who told her (다른 동료가 목요일이라고 했거든요), not how she feels about it."}
+          - {stage: detail, kind: tfn, q: "Eunji has more than half of the materials ready.", answer: "false", lines: [5], why: "아직 자료를 반도 못 만들었어요: not even half."}
       - id: ko-ls-11-b
         type: listening
         title: "A call for the department head"
@@ -869,8 +869,8 @@ units:
           - {who: B, name: "박성호", l2: "감사합니다. 제 전화번호는 부장님께서 알고 계십니다.", rom: "gamsahamnida. je jeonhwabeonhoneun bujangnimkkeseo algo gyesimnida.", l1: "Thank you. The department head has my number."}
           - {who: A, name: "이하준", l2: "네, 알겠습니다. 감사합니다.", rom: "ne, algesseumnida. gamsahamnida.", l1: "Right, understood. Thank you."}
         questions:
-          - {stage: gist, kind: choose, q: "Why does Mr Park call?", options: ["To change the time of a meeting", "To cancel a business trip", "To ask for some papers", "To invite the department head to Busan"], answer: "To change the time of a meeting", lines: [3, 5], why: "내일 오전 열 시에 부장님을 뵙기로 했는데, 그 시간에 못 갈 것 같습니다."}
-          - {stage: gist, kind: choose, q: "Which new time is put forward?", options: ["Thursday at five", "Thursday at six", "Friday afternoon", "Tomorrow at ten"], answer: "Thursday at six", lines: [8, 9], why: "목요일은 저녁 여섯 시에 … 여섯 시는 괜찮으십니까? — 좋습니다."}
+          - {stage: gist, kind: choose, q: "Why does Mr Park call?", options: ["To change the time of a meeting", "To call a meeting off for good", "To ask for some papers", "To invite the department head to lunch"], answer: "To change the time of a meeting", lines: [3, 5], why: "내일 오전 열 시에 부장님을 뵙기로 했는데, 그 시간에 못 갈 것 같습니다."}
+          - {stage: gist, kind: choose, q: "Which new time do they settle on, if the department head agrees?", options: ["Thursday at five", "Thursday at six", "Friday afternoon", "Tomorrow at ten"], answer: "Thursday at six", lines: [8, 9], why: "목요일은 저녁 여섯 시에 … 여섯 시는 괜찮으십니까? — 좋습니다."}
           - {stage: detail, kind: choose, q: "Why can Mr Park not come tomorrow?", options: ["He has to go to Busan on business", "He has another meeting at ten", "He has to stay at home with a cold"], answer: "He has to go to Busan on business", lines: [5], why: "부산에 출장을 가게 됐습니다."}
           - {stage: detail, kind: choose, q: "Why is Friday no good?", options: ["The department head is out all day", "Mr Park is busy all day on Friday", "The office is closed on Fridays"], answer: "The department head is out all day", lines: [6], why: "금요일에는 부장님께서 하루 종일 회사에 안 계십니다."}
           - {stage: detail, kind: choose, q: "Where is the department head during the call?", options: ["In a meeting", "On a business trip", "Out at lunch"], answer: "In a meeting", lines: [2], why: "지금 회의 중이십니다."}
@@ -899,9 +899,9 @@ units:
           - {stage: gist, kind: choose, q: "Why is Subin upset?", options: ["She was told her report is too long", "She has to come in to work at the weekend", "Her senior will not help her", "She is younger than Jiho"], answer: "She was told her report is too long", lines: [5], why: "부장님이 내 보고서가 너무 길다고 하셨어."}
           - {stage: detail, kind: choose, q: "When must the report be handed in?", options: ["By Friday", "By tomorrow", "By the end of the month"], answer: "By Friday", lines: [5], why: "금요일까지 다시 써야 해."}
           - {stage: detail, kind: choose, q: "What did Jiho do when it happened to him?", options: ["He read a senior's report from last year", "He asked the department head what to write", "He wrote it again at home"], answer: "He read a senior's report from last year", lines: [8], why: "선배한테 작년 보고서를 빌려서 봤어."}
-          - {stage: detail, kind: tfn, q: "Jiho and Subin were born in the same year.", answer: "true", lines: [1, 2], why: "구십구 년생이에요 — 저도 구십구 년생이에요! 우리 동갑이네요."}
+          - {stage: detail, kind: tfn, q: "Subin was born in ninety-nine.", answer: "true", lines: [1], why: "구십구 년생, born in ninety-nine."}
           - {stage: detail, kind: choose, q: "What does Jiho offer?", options: ["To buy her dinner", "To write the report for her", "To talk to the department head"], answer: "To buy her dinner", lines: [10], why: "같이 저녁 먹자. 내가 살게."}
-          - {stage: detail, kind: choose, q: "What will Subin's new report probably be like?", options: ["Short, with just the main points", "Longer, with more detail and photos", "Much the same as her first report"], answer: "Short, with just the main points", lines: [6, 8], why: "Nobody says what she will write, but the department head likes 짧은 보고서, and the old report had 한 장에 중요한 내용만."}
+          - {stage: detail, kind: choose, q: "What will Subin's new report probably be like?", options: ["About a page, with only the main points", "About half as long, with more photos", "About as long, but in simpler words"], answer: "About a page, with only the main points", lines: [6, 8], why: "Nobody says what she will write, but the department head likes 짧은 보고서, and the old report had 한 장에 중요한 내용만."}
           - {stage: detail, kind: tfn, q: "The department head was angry with Subin.", answer: "not said", lines: [5], why: "He said the report was 너무 길다; how he said it is not said."}
 
   # ──────────────────────────────────────────────────────────── B1
@@ -918,9 +918,9 @@ units:
         scene: "Two university friends meet in the library."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["바다", "태풍", "기차표", "등산", "비행기", "단풍"]
-          options_rom: ["bada", "taepung", "gichapyo", "deungsan", "bihaenggi", "danpung"]
-          heard: ["바다", "태풍", "기차표"]
+          options: ["시험", "기차표", "숙소", "비행기", "단풍", "여권"]
+          options_rom: ["siheom", "gichapyo", "sukso", "bihaenggi", "danpung", "yeogwon"]
+          heard: ["시험", "기차표", "숙소"]
         lines:
           - {who: A, name: "민재", l2: "하은아, 시험 끝나면 뭐 할 거야?", rom: "haeuna, siheom kkeunnamyeon mwo hal geoya?", l1: "Haeun, what are you going to do when the exams are over?"}
           - {who: B, name: "하은", l2: "아직 계획 없어. 왜?", rom: "ajik gyehoek eopseo. wae?", l1: "No plans yet. Why?"}
@@ -941,7 +941,7 @@ units:
           - {stage: detail, kind: choose, q: "When will they go?", options: ["In two weeks, Friday evening to Sunday", "In two weeks, Saturday morning to Sunday", "In two weeks, Friday evening to Saturday"], answer: "In two weeks, Friday evening to Sunday", lines: [5, 7], why: "그다음 주에 가자 … 금요일 저녁에 출발해서 일요일에 오자."}
           - {stage: detail, kind: choose, q: "Why can Minjae only go at the weekend?", options: ["He has his part-time job that week", "He has an exam that week", "The trains are cheaper at the weekend"], answer: "He has his part-time job that week", lines: [6], why: "그다음 주에는 내가 아르바이트를 해야 해."}
           - {stage: detail, kind: choose, q: "What will Haeun see to?", options: ["The train tickets", "Where they will stay", "Both of them"], answer: "The train tickets", lines: [7, 8], why: "기차표는 내가 살게. The room is Minjae's: 숙소는 내가 예약할게."}
-          - {stage: detail, kind: choose, q: "What kind of room does Minjae want?", options: ["One with a view of the sea", "One with a view of the mountains", "One near the station"], answer: "One with a view of the sea", lines: [8], why: "바다가 보이는 방으로."}
+          - {stage: detail, kind: choose, q: "What kind of room is going to be booked?", options: ["One with a view of the sea", "One with a view of the mountains", "One near the station"], answer: "One with a view of the sea", lines: [8], why: "바다가 보이는 방으로."}
           - {stage: detail, kind: choose, q: "Why does Haeun decide to save money?", options: ["The room Minjae wants will cost more", "She wants to buy Minjae a present", "She has spent too much on coffee this month"], answer: "The room Minjae wants will cost more", lines: [9, 10, 11], why: "She gives no reason, but it follows the talk of the price: 비쌀 텐데 — 조금 비싸도 괜찮아 — 그럼 … 돈을 아껴야 해."}
           - {stage: detail, kind: tfn, q: "Haeun has been to Busan before.", answer: "not said", lines: [3], why: "부산 좋아!: whether she has been there is never said."}
       - id: ko-ls-12-b
@@ -969,9 +969,9 @@ units:
           - {stage: detail, kind: choose, q: "What is the grandmother's first worry?", options: ["Her legs hurt", "It will be cold", "The hotel will be expensive"], answer: "Her legs hurt", lines: [3], why: "나는 다리가 아파서 산에 못 가."}
           - {stage: detail, kind: choose, q: "How will she get there?", options: ["Yerin's father will drive her", "By train with Yerin and her mother", "By bus with Yerin's mother"], answer: "Yerin's father will drive her", lines: [4], why: "아빠가 차로 모시고 갈 거예요."}
           - {stage: detail, kind: choose, q: "When are they going?", options: ["The first week of next month", "The last week of next month", "The first week of this month"], answer: "The first week of next month", lines: [6], why: "다음 달 첫 주에 가요."}
-          - {stage: detail, kind: tfn, q: "The trip is a birthday present for the grandmother.", answer: "true", lines: [8], why: "할머니 생신 선물이에요."}
+          - {stage: detail, kind: tfn, q: "The autumn leaves can be seen from the hotel room.", answer: "true", lines: [4], why: "호텔 방에서도 단풍이 보인대요."}
           - {stage: detail, kind: choose, q: "Who is paying for the hotel?", options: ["Yerin's parents", "Yerin", "The grandmother"], answer: "Yerin's parents", lines: [7, 8], why: "Nobody says who pays, but to 호텔은 비쌀 텐데 Yerin answers that it is a present and 부모님이 벌써 예약해 놓으셨어요."}
-          - {stage: detail, kind: tfn, q: "Yerin's grandfather is coming on the trip too.", answer: "not said", lines: [2], why: "Only 가족들 is said; a grandfather is never mentioned."}
+          - {stage: detail, kind: tfn, q: "In the end the grandmother lets Yerin make the food.", answer: "false", lines: [12, 13], why: "아니야. 내 김밥이 제일 맛있어: she will make the gimbap herself."}
       - id: ko-ls-12-c
         type: listening
         title: "A room by the sea"
@@ -997,8 +997,8 @@ units:
           - {stage: detail, kind: choose, q: "Why can he not have next Saturday?", options: ["There are no rooms that day", "The hotel is closed that day", "He has to work that day"], answer: "There are no rooms that day", lines: [8], why: "다음 주 토요일에는 방이 없어요."}
           - {stage: detail, kind: choose, q: "About when will he arrive on Friday?", options: ["About ten at night", "About six in the evening", "After midnight"], answer: "About ten at night", lines: [9], why: "밤 열 시쯤."}
           - {stage: detail, kind: tfn, q: "Someone at the hotel will wait up for him.", answer: "true", lines: [10], why: "늦게 오셔도 괜찮아요. 제가 기다릴게요."}
-          - {stage: detail, kind: choose, q: "Why does Doyun not cancel?", options: ["He does not want to pay the fee", "The hotel will not let him cancel", "The forecast has changed"], answer: "He does not want to pay the fee", lines: [4, 5], why: "He never says why, but on hearing 방 가격의 반이에요 he asks 반이요? 그럼 다른 날로 바꿀 수 있어요?"}
-          - {stage: detail, kind: tfn, q: "Doyun is travelling alone.", answer: "not said", lines: [1], why: "He booked 방, a room; who is coming with him is never said."}
+          - {stage: detail, kind: choose, q: "Why does Doyun not cancel?", options: ["He does not want to pay the fee", "He decides the rain does not matter", "He hears the rain will not last"], answer: "He does not want to pay the fee", lines: [4, 5], why: "He never says why, but on hearing 방 가격의 반이에요 he asks 반이요? 그럼 다른 날로 바꿀 수 있어요?"}
+          - {stage: detail, kind: tfn, q: "Doyun is told that the roads are safe at night.", answer: "false", lines: [12], why: "밤에는 길이 위험하니까 운전 조심하세요: dangerous at night."}
 
   # ──────────────────────────────────────────────────────────── B1
   - id: ko-ls-13
@@ -1014,9 +1014,9 @@ units:
         scene: "Junseo, who lives in the same building, comes to see Miyeong one evening."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["소리", "아이들", "운동", "택배", "주차", "냄새"]
-          options_rom: ["sori", "aideul", "undong", "taekbae", "jucha", "naemsae"]
-          heard: ["소리", "아이들", "운동"]
+          options: ["층", "아이들", "아기", "택배", "주차", "냄새"]
+          options_rom: ["cheung", "aideul", "agi", "taekbae", "jucha", "naemsae"]
+          heard: ["층", "아이들", "아기"]
         lines:
           - {who: A, name: "준서", l2: "안녕하세요? 저는 사 층에 사는 사람인데요.", rom: "annyeonghaseyo? jeoneun sa cheunge saneun saramindeyo.", l1: "Hello. I live on the fourth floor."}
           - {who: B, name: "미영", l2: "아, 안녕하세요? 무슨 일이세요?", rom: "a, annyeonghaseyo? museun iriseyo?", l1: "Oh, hello. What can I do for you?"}
@@ -1032,11 +1032,11 @@ units:
           - {who: B, name: "미영", l2: "네, 남편한테 앞으로는 밖에서 운동하라고 할게요.", rom: "ne, nampyeonhante apeuroneun bakkeseo undongharago halgeyo.", l1: "Yes, I'll tell my husband to exercise outside from now on."}
           - {who: A, name: "준서", l2: "이해해 주셔서 감사합니다.", rom: "ihaehae jusyeoseo gamsahamnida.", l1: "Thank you for understanding."}
         questions:
-          - {stage: gist, kind: choose, q: "Why has Junseo come?", options: ["To ask them to be quieter at night", "To invite them round to see his baby", "To ask for help moving some chairs", "To say that he is moving out"], answer: "To ask them to be quieter at night", lines: [2], why: "요즘 밤마다 위에서 소리가 많이 들려서요."}
-          - {stage: gist, kind: choose, q: "What is agreed in the end?", options: ["The husband will exercise outside", "The children will not play at home", "Junseo's baby will sleep in another room", "Miyeong's family will go to bed at ten"], answer: "The husband will exercise outside", lines: [10, 11], why: "남편한테 앞으로는 밖에서 운동하라고 할게요."}
+          - {stage: gist, kind: choose, q: "Why has Junseo come?", options: ["To ask them to be quieter at night", "To invite them round to see his baby", "To ask for help carrying a sofa", "To say that he is moving out"], answer: "To ask them to be quieter at night", lines: [2], why: "요즘 밤마다 위에서 소리가 많이 들려서요."}
+          - {stage: gist, kind: choose, q: "How does Miyeong take the complaint?", options: ["She says sorry and promises a change", "She says the noise is not from her flat", "She says children cannot help being loud", "She asks him to come back another day"], answer: "She says sorry and promises a change", lines: [5, 9, 11], why: "정말 죄송해요 … 정말 죄송합니다 … 남편한테 앞으로는 밖에서 운동하라고 할게요: sorry twice, then a promise."}
           - {stage: detail, kind: choose, q: "What noises does Junseo hear?", options: ["Children playing, chairs moving", "Children playing, music on", "Children crying, a door banging"], answer: "Children playing, chairs moving", lines: [4], why: "아이들이 노는 소리하고 의자를 옮기는 소리요."}
           - {stage: detail, kind: choose, q: "Until what time did he hear it last night?", options: ["Nine", "Ten", "Twelve"], answer: "Twelve", lines: [4], why: "어젯밤에는 열두 시까지."}
-          - {stage: detail, kind: choose, q: "What does Miyeong say about her husband's work?", options: ["He gets home late", "He starts very early", "He works from home"], answer: "He gets home late", lines: [7], why: "남편이 늦게 퇴근해서."}
+          - {stage: detail, kind: choose, q: "What does Miyeong say about work in her family?", options: ["Her husband gets home late", "Her husband starts very early", "Her husband works from home"], answer: "Her husband gets home late", lines: [7], why: "남편이 늦게 퇴근해서."}
           - {stage: detail, kind: tfn, q: "Junseo does not mind the children's noise in the afternoon.", answer: "true", lines: [10], why: "오후에는 아이들 소리도 괜찮아요."}
           - {stage: detail, kind: choose, q: "What was the noise late last night?", options: ["Miyeong's husband exercising", "The children playing in their room", "Junseo's own baby"], answer: "Miyeong's husband exercising", lines: [5, 7], why: "Nobody says it in one go, but the children were asleep 아홉 시에, and her husband 밤에 집에서 운동을 하거든요."}
           - {stage: detail, kind: tfn, q: "Junseo's baby has been ill.", answer: "not said", lines: [8], why: "우리 아기가 자다가 일어나서 울어요: the noise wakes the baby; whether it has been ill is never said."}
@@ -1061,12 +1061,12 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "Why does the older woman stop Seojin?", options: ["It is the wrong day for plastic", "His bag is about to break open", "He has left the building door open", "She needs some help with her box"], answer: "It is the wrong day for plastic", lines: [2], why: "플라스틱은 오늘 버리면 안 돼요. 오늘은 목요일이에요."}
           - {stage: gist, kind: choose, q: "How does it end?", options: ["He carries her box and she gives him apples", "He takes all his rubbish back up to his flat", "She takes his rubbish out for him", "She asks him in for tea"], answer: "He carries her box and she gives him apples", lines: [9, 10], why: "제가 들어 드릴게요 … 이거 아들이 보낸 사과예요. 몇 개 가져가요."}
-          - {stage: detail, kind: choose, q: "Why did Seojin not know the rule?", options: ["He moved in last week", "Nobody in the building told him", "The rule changed this week"], answer: "He moved in last week", lines: [3], why: "지난주에 이사해서 몰랐어요."}
-          - {stage: detail, kind: choose, q: "What can Seojin put out today?", options: ["The paper", "The plastic", "Nothing"], answer: "The paper", lines: [6], why: "종이는 오늘 버려도 돼요."}
+          - {stage: detail, kind: choose, q: "Why did Seojin not know the rule?", options: ["He moved in only last week", "Nobody in the building told him", "The rule changed this week"], answer: "He moved in only last week", lines: [3], why: "지난주에 이사해서 몰랐어요."}
+          - {stage: detail, kind: choose, q: "What does she say about his paper?", options: ["It can be put out today", "It goes out twice a week", "It needs a special bag"], answer: "It can be put out today", lines: [6], why: "종이는 오늘 버려도 돼요."}
           - {stage: detail, kind: choose, q: "Where can he buy bags for food waste?", options: ["At the convenience store", "From the older woman", "At the market near the building"], answer: "At the convenience store", lines: [8], why: "봉투는 편의점에서 살 수 있어요."}
           - {stage: detail, kind: choose, q: "Which floor does the older woman live on?", options: ["The third", "The fifth", "The first"], answer: "The third", lines: [6], why: "삼 층에 살아요."}
-          - {stage: detail, kind: choose, q: "When is the first day Seojin can put his plastic out?", options: ["Tomorrow", "Next Tuesday", "Today"], answer: "Tomorrow", lines: [2, 12], why: "Nobody says it, but today is 목요일 and plastic goes out 화요일하고 금요일: the next of those is tomorrow."}
-          - {stage: detail, kind: tfn, q: "The older woman lives alone.", answer: "not said", lines: [10], why: "She mentions a son who sent the apples; who she lives with is never said."}
+          - {stage: detail, kind: choose, q: "When is the first day Seojin can put his plastic out?", options: ["Tomorrow", "On Saturday", "Next Tuesday"], answer: "Tomorrow", lines: [2, 12], why: "Nobody says it, but today is 목요일 and plastic goes out 화요일하고 금요일: the next of those is tomorrow."}
+          - {stage: detail, kind: tfn, q: "Food waste can go out on only two days a week.", answer: "false", lines: [8], why: "음식 쓰레기는 매일 버릴 수 있어요: every day."}
       - id: ko-ls-13-c
         type: listening
         title: "A call to 119"
@@ -1091,9 +1091,9 @@ units:
           - {stage: detail, kind: choose, q: "Which floor is the smoke on?", options: ["The seventh", "The sixth", "The first"], answer: "The seventh", lines: [3], why: "칠 층이에요."}
           - {stage: detail, kind: choose, q: "Can Gyeongmin see flames?", options: ["No, only smoke", "Yes, behind the door", "He has not looked"], answer: "No, only smoke", lines: [7], why: "불은 안 보이고 연기만 보여요."}
           - {stage: detail, kind: choose, q: "What has already been done?", options: ["A fire engine has been sent", "The neighbour has been phoned", "The lift has been stopped"], answer: "A fire engine has been sent", lines: [6], why: "소방차가 지금 출발했습니다."}
-          - {stage: detail, kind: choose, q: "Why will Gyeongmin help the man on the sixth floor?", options: ["His legs are bad", "He is asleep at home", "He has no phone"], answer: "His legs are bad", lines: [11], why: "육 층 할아버지는 다리가 불편하세요."}
+          - {stage: detail, kind: choose, q: "Why will Gyeongmin help an old man in the building?", options: ["His legs are bad", "He is asleep at home", "He has no phone"], answer: "His legs are bad", lines: [11], why: "육 층 할아버지는 다리가 불편하세요."}
           - {stage: detail, kind: choose, q: "Why does nobody answer next door?", options: ["She is probably at the hospital", "She is asleep and does not hear him", "She has moved out of the flat"], answer: "She is probably at the hospital", lines: [4, 5], why: "Nobody says she is out, but she does not answer, and this morning she 병원에 가신다고 하셨어요."}
-          - {stage: detail, kind: tfn, q: "The fire started in the kitchen.", answer: "not said", lines: [1, 7], why: "He only sees the smoke; where it started is never said."}
+          - {stage: detail, kind: tfn, q: "He is told to bring the old man out however much smoke there is.", answer: "false", lines: [11, 12], why: "연기가 많으면 먼저 대피하십시오: if there is a lot of smoke, he is to get out first."}
 
   # ──────────────────────────────────────────────────────────── B2
   - id: ko-ls-14
@@ -1133,9 +1133,9 @@ units:
           - {stage: detail, kind: choose, q: "What does Dohyeon tell her about himself?", options: ["He went home before the karaoke too", "He stayed with the others until the end", "He paid for the karaoke himself"], answer: "He went home before the karaoke too", lines: [5], why: "사실 저도 노래방 앞에서 집에 갔어요."}
           - {stage: detail, kind: choose, q: "What did the department head like about Jimin?", options: ["She said honestly that she cannot drink", "She poured a drink for everyone at the table", "She sang a song at the staff dinner"], answer: "She said honestly that she cannot drink", lines: [7], why: "못 마신다고 솔직하게 말해서 좋았다고 하셨어요."}
           - {stage: detail, kind: choose, q: "When Dohyeon says 예의를 지키는 것하고 억지로 마시는 건 다르죠, he means that…", options: ["you can be polite without drinking alcohol", "young people today have no manners", "the department head drinks far too much at dinners"], answer: "you can be polite without drinking alcohol", lines: [9], why: "He goes on: pour the department head a drink, and for yourself 물이든지 주스든지 아무거나 마시면 돼요."}
-          - {stage: detail, kind: choose, q: "What should Jimin do at the next staff dinner?", options: ["Pour the department head a drink first", "Go on to the second round, if only for a while", "Leave at the same time as the department head"], answer: "Pour the department head a drink first", lines: [9], why: "지민 씨가 먼저 부장님께 한 잔 따라 드리세요."}
-          - {stage: detail, kind: choose, q: "How does Dohyeon know who paid for the karaoke?", options: ["He doesn't: he is guessing", "He saw the department head pay", "The department head told him so"], answer: "He doesn't: he is guessing", lines: [11], why: "저도 안 가서 잘 모르지만, 부장님이 내셨을걸요: -(으)ㄹ걸요 is a guess, resting on 항상 그러시거든요."}
-          - {stage: detail, kind: tfn, q: "The department head sang at the karaoke.", answer: "not said", lines: [5, 11], why: "Neither of them went to the karaoke, and nobody says what happened there."}
+          - {stage: detail, kind: choose, q: "What should Jimin do at the next staff dinner?", options: ["Pour the department head a drink first", "Go on to the second round for a while", "Leave at the same time as the department head"], answer: "Pour the department head a drink first", lines: [9], why: "지민 씨가 먼저 부장님께 한 잔 따라 드리세요."}
+          - {stage: detail, kind: choose, q: "How does Dohyeon know who paid for the karaoke?", options: ["He doesn't: it is only a guess", "He saw the department head pay", "The department head told him so"], answer: "He doesn't: it is only a guess", lines: [11], why: "저도 안 가서 잘 모르지만, 부장님이 내셨을걸요: -(으)ㄹ걸요 is a guess, resting on 항상 그러시거든요."}
+          - {stage: detail, kind: tfn, q: "The next staff dinner is next week.", answer: "not said", lines: [9], why: "다음 회식 때는: when the next staff dinner will be is never said."}
       - id: ko-ls-14-b
         type: listening
         title: "Seoyeon and Yujin"
@@ -1163,7 +1163,7 @@ units:
           - {stage: detail, kind: choose, q: "Why had Yujin thought Seoyeon was older?", options: ["Seoyeon always looks out for her", "Seoyeon always speaks so politely to her", "Seoyeon is the better walker"], answer: "Seoyeon always looks out for her", lines: [5], why: "항상 저를 잘 챙겨 주셔서요."}
           - {stage: detail, kind: tfn, q: "Yujin offers to bring the food next week.", answer: "true", lines: [9], why: "이번에는 내가 김밥 싸 올게."}
           - {stage: detail, kind: choose, q: "What does Seoyeon say about next week?", options: ["Work may stop her from coming", "Her legs will need a rest", "She has already made other plans"], answer: "Work may stop her from coming", lines: [10, 12], why: "회사 일 때문에 못 갈지도 몰라 … 금요일까지 일이 끝나면 꼭 갈게."}
-          - {stage: detail, kind: choose, q: "Why, most likely, does Seoyeon ask when Yujin was born?", options: ["To know how they should speak to each other", "Because Yujin looks so young", "Because the club needs everyone's year of birth"], answer: "To know how they should speak to each other", lines: [2, 6], why: "She does not say why, but as soon as she hears they are 동갑, she asks 말 놓을까요?"}
+          - {stage: detail, kind: choose, q: "From what both of them say, how was the climb for Seoyeon?", options: ["It was harder for her than it looked", "It was easy for her all the way up", "She nearly turned back before the top"], answer: "It was harder for her than it looked", lines: [1, 2], why: "Nobody says it in one go, but Yujin saw she 한 번도 안 쉬던데요, and Seoyeon says 마지막 한 시간은 거의 울 뻔했어요."}
       - id: ko-ls-14-c
         type: listening
         title: "A call from home"
@@ -1187,11 +1187,11 @@ units:
           - {stage: gist, kind: choose, q: "What does Daeun's mother want?", options: ["Daeun to come to her cousin's wedding", "Daeun to visit her grandfather", "Daeun to buy her cousin a really good present", "Daeun to take her on a trip"], answer: "Daeun to come to her cousin's wedding", lines: [2], why: "사촌 언니 결혼하는 거 알지? 너도 꼭 와야 돼."}
           - {stage: gist, kind: choose, q: "How does the call end?", options: ["Daeun will try to change her tickets", "Daeun will send a present instead", "Her mother lets her go on her trip", "Daeun says she still won't go to the wedding"], answer: "Daeun will try to change her tickets", lines: [11], why: "비행기 표를 바꿀 수 있는지 한번 확인해 볼게."}
           - {stage: detail, kind: choose, q: "What does her mother's question 토요일인데 회사에 간다고? show?", options: ["She does not quite believe Daeun", "She has forgotten which day it is", "She is glad Daeun works so hard"], answer: "She does not quite believe Daeun", lines: [3, 4, 5], why: "회사에 간다고? repeats the excuse back in disbelief, and she is right to doubt it: 사실 회사 일은 아니고 …"}
-          - {stage: detail, kind: choose, q: "What has Daeun planned for the day of the wedding?", options: ["A trip with her friends", "Something important at work", "A visit to her grandfather"], answer: "A trip with her friends", lines: [5], why: "친구들하고 여행 가기로 했어. 비행기 표도 벌써 샀어."}
+          - {stage: detail, kind: choose, q: "What has Daeun planned for the day of the wedding?", options: ["Going away with her friends", "Something important at work", "A visit to her grandfather"], answer: "Going away with her friends", lines: [5], why: "친구들하고 여행 가기로 했어. 비행기 표도 벌써 샀어."}
           - {stage: detail, kind: choose, q: "What does her mother mean by 엄마 체면도 생각해 줘?", options: ["She would lose face with the relatives", "She cannot afford to go to the wedding", "She does not want to go there on her own"], answer: "She would lose face with the relatives", lines: [6], why: "친척들이 다 오는데 너만 안 오면: 체면 is how she stands in the eyes of the family."}
-          - {stage: detail, kind: choose, q: "Why does Daeun say the wedding would be awkward?", options: ["She and her cousin have lost touch", "She has never met the man her cousin is marrying", "She and her cousin fell out badly years ago"], answer: "She and her cousin have lost touch", lines: [7], why: "사촌 언니하고 십 년 동안 한 번도 연락을 안 했어."}
-          - {stage: detail, kind: choose, q: "Why did Daeun miss her grandfather's birthday?", options: ["She was ill", "She was away with friends", "She had to work"], answer: "She was ill", lines: [10, 11], why: "그건 내가 아파서 그랬지."}
-          - {stage: detail, kind: choose, q: "Who will pay if changing the tickets costs more?", options: ["Daeun", "Her mother", "Daeun's friends"], answer: "Daeun", lines: [12, 13], why: "Her mother offers (엄마가 내 줄게), but Daeun turns it down: 아니야, 그건 내가 낼게."}
+          - {stage: detail, kind: choose, q: "Why does Daeun say the wedding would be awkward?", options: ["She and her cousin have lost touch", "She has never met the groom", "She and her cousin fell out badly years ago"], answer: "She and her cousin have lost touch", lines: [7], why: "사촌 언니하고 십 년 동안 한 번도 연락을 안 했어."}
+          - {stage: detail, kind: choose, q: "Why did Daeun miss her grandfather's birthday?", options: ["She was ill at the time", "She was away with friends", "She had to work"], answer: "She was ill at the time", lines: [10, 11], why: "그건 내가 아파서 그랬지."}
+          - {stage: detail, kind: choose, q: "Who will pay if changing the tickets costs more?", options: ["Daeun herself", "Her mother", "Daeun's friends"], answer: "Daeun herself", lines: [12, 13], why: "Her mother offers (엄마가 내 줄게), but Daeun turns it down: 아니야, 그건 내가 낼게."}
 
   # ──────────────────────────────────────────────────────────── B2
   - id: ko-ls-15
@@ -1207,8 +1207,8 @@ units:
         scene: "Somin opens her door one Monday evening. A man who lives in the same building is there."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["유기견", "보호소", "수의사", "사료", "목줄", "동물원"]
-          options_rom: ["yugigyeon", "bohoso", "suuisa", "saryo", "mokjul", "dongmurwon"]
+          options: ["유기견", "보호소", "수의사", "사료", "고양이", "동물원"]
+          options_rom: ["yugigyeon", "bohoso", "suuisa", "saryo", "goyangi", "dongmurwon"]
           heard: ["유기견", "보호소", "수의사"]
         lines:
           - {who: A, name: "이웃", l2: "안녕하세요. 저 삼 층에 사는 사람인데요, 이야기 좀 할 수 있을까요?", rom: "annyeonghaseyo. jeo sam cheunge saneun saramindeyo, iyagi jom hal su isseulkkayo?", l1: "Hello. I live on the third floor. Could I have a word?"}
@@ -1232,7 +1232,7 @@ units:
           - {stage: detail, kind: choose, q: "Why is the barking so hard on the man?", options: ["He works nights and sleeps in the mornings", "He has a baby who keeps waking up", "He works from home all day and needs it quiet"], answer: "He works nights and sleeps in the mornings", lines: [6], why: "제가 밤에 일하고 아침에 자거든요."}
           - {stage: detail, kind: choose, q: "How long has Somin had the dog?", options: ["Two weeks", "Two months", "Nine days"], answer: "Two weeks", lines: [7], why: "우리 집에 온 지 이 주밖에 안 돼서"}
           - {stage: detail, kind: choose, q: "What does Somin think makes the dog bark?", options: ["It is still afraid of being alone", "It wants to go out for a walk", "It hears people going up and down the stairs"], answer: "It is still afraid of being alone", lines: [7], why: "아직 혼자 있는 게 무서운가 봐요: -나 보다 is her guess."}
-          - {stage: detail, kind: choose, q: "Is this the first time the man has said anything?", options: ["Yes: he had put up with it until now", "No: he has spoken to her about it before", "No: he went to the building office first"], answer: "Yes: he had put up with it until now", lines: [5, 6, 10], why: "Nobody says first time, but she 전혀 몰랐어요, he says 저도 처음에는 참았는데요, and he thought it better 먼저 직접 말씀드리는 게."}
+          - {stage: detail, kind: choose, q: "Is this the first time the man has said anything?", options: ["Yes: he had put up with it until now", "No: he has told her about it before", "No: he went to the building office first"], answer: "Yes: he had put up with it until now", lines: [5, 6, 10], why: "Nobody says first time, but she 전혀 몰랐어요, he says 저도 처음에는 참았는데요, and he thought it better 먼저 직접 말씀드리는 게."}
           - {stage: detail, kind: choose, q: "How does Somin take what he says?", options: ["She doubts it at first, then accepts it", "She accepts it at once and offers money", "She says that every dog barks"], answer: "She doubts it at first, then accepts it", lines: [3, 5], why: "그럴 리가 없어요 at first; then 정말 죄송해요. 전혀 몰랐어요."}
       - id: ko-ls-15-b
         type: listening
@@ -1261,7 +1261,7 @@ units:
           - {stage: detail, kind: choose, q: "How does Chaewon know about shelter animals?", options: ["She adopted her own cat from one", "She works for a vet", "She gives money to a shelter every month"], answer: "She adopted her own cat from one", lines: [5], why: "나도 우리 고양이를 보호소에서 입양했잖아."}
           - {stage: detail, kind: choose, q: "Why does Chaewon bring up the time Taemin finishes work?", options: ["A dog would be left alone far too long", "The shops would be shut by then", "He would be too tired to play with a puppy"], answer: "A dog would be left alone far too long", lines: [7, 9], why: "She never puts it in one sentence, but 매일 밤 열 시에 퇴근하잖아 … 하루 종일 혼자 있으면 계속 짖어 대고."}
           - {stage: detail, kind: choose, q: "Why would a cat not do either?", options: ["Taemin is allergic to cat fur", "A cat needs a walk too", "Chaewon's cat would not like it"], answer: "Taemin is allergic to cat fur", lines: [11], why: "털이 정말 많이 빠지는데 너 털 알레르기 있잖아."}
-          - {stage: detail, kind: choose, q: "What does Chaewon mean by 귀여운 것만 보고 키우면 안 돼?", options: ["Cuteness is no reason to get a pet", "A cute puppy will cost him far too much", "He should wait until the puppy is older"], answer: "Cuteness is no reason to get a pet", lines: [13], why: "생명을 키우는 건 큰 책임이야: wanting one because it is cute is not enough."}
+          - {stage: detail, kind: choose, q: "What does Chaewon mean by 귀여운 것만 보고 키우면 안 돼?", options: ["Being cute is no reason to get a pet", "A cute puppy will cost him far too much", "He should wait until the puppy is older"], answer: "Being cute is no reason to get a pet", lines: [13], why: "생명을 키우는 건 큰 책임이야: wanting one because it is cute is not enough."}
       - id: ko-ls-15-c
         type: listening
         title: "Eunseo and the vet"
@@ -1285,7 +1285,7 @@ units:
           - {stage: gist, kind: choose, q: "Why has Eunseo brought her cat in?", options: ["It has hardly eaten for three days", "It hurt its mouth on something three days ago", "It is due for its yearly check-up", "It ate some human food"], answer: "It has hardly eaten for three days", lines: [1], why: "삼 일 전부터 밥을 거의 안 먹어요."}
           - {stage: gist, kind: choose, q: "What does the vet find?", options: ["The cat's teeth are bad", "The cat has a bad stomach", "The cat does not like its food", "The cat has eaten something bad"], answer: "The cat's teeth are bad", lines: [4, 6], why: "이가 많이 안 좋네요 … 이를 두 개 빼야 할 것 같아요."}
           - {stage: detail, kind: choose, q: "How old is the cat?", options: ["Fourteen", "Four", "Eighteen"], answer: "Fourteen", lines: [3], why: "열네 살이에요."}
-          - {stage: detail, kind: choose, q: "What will happen first?", options: ["A blood test", "Two teeth will come out", "A day in the animal hospital"], answer: "A blood test", lines: [8], why: "먼저 피 검사를 해 볼 거예요."}
+          - {stage: detail, kind: choose, q: "What will happen first?", options: ["A blood test for the cat", "Two teeth will come out", "A day in the animal hospital"], answer: "A blood test for the cat", lines: [8], why: "먼저 피 검사를 해 볼 거예요."}
           - {stage: detail, kind: choose, q: "Roughly how much will it all cost?", options: ["Five hundred thousand won", "Fifty thousand won", "A million won"], answer: "Five hundred thousand won", lines: [10], why: "오십만 원쯤 들 거예요."}
           - {stage: detail, kind: choose, q: "When Eunseo asks 제가 가끔 사람 음식을 줘서 이렇게 된 걸까요?, she is…", options: ["afraid that it is her fault", "asking which food to buy", "complaining about the price"], answer: "afraid that it is her fault", lines: [11, 12], why: "제가 … 줘서 이렇게 된 걸까요: she asks whether what she did caused it, and the vet answers 너무 걱정하지 마세요."}
           - {stage: detail, kind: choose, q: "What does the vet say about human food?", options: ["It is not good for the teeth", "It is fine for an old cat", "It is the main cause of the problem"], answer: "It is not good for the teeth", lines: [12], why: "사람 음식이 이에 좋지 않은 건 맞아요, but 이 나이 고양이는 대부분 이가 안 좋아요: age, more than the food."}
@@ -1305,9 +1305,9 @@ units:
         scene: "Seungwoo has come home for dinner with his mother."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["사표", "적성", "경력", "복권", "승진", "연금"]
-          options_rom: ["sapyo", "jeokseong", "gyeongnyeok", "bokgwon", "seungjin", "yeongeum"]
-          heard: ["사표", "적성", "경력"]
+          options: ["연봉", "학원", "경력", "복권", "결혼", "연금"]
+          options_rom: ["yeonbong", "hagwon", "gyeongnyeok", "bokgwon", "gyeolhon", "yeongeum"]
+          heard: ["연봉", "학원", "경력"]
         lines:
           - {who: A, name: "엄마", l2: "승우야, 밥 더 먹어. 요즘 회사 일은 괜찮아?", rom: "seunguya, bap deo meogeo. yojeum hoesa ireun gwaenchana?", l1: "Seungwoo, have some more rice. Is work all right these days?"}
           - {who: B, name: "승우", l2: "엄마, 사실 할 얘기가 있어요. 저 지난주에 회사에 사표 냈어요.", rom: "eomma, sasil hal yaegiga isseoyo. jeo jinanjue hoesae sapyo naesseoyo.", l1: "Mum, actually there's something I need to tell you. Last week I handed in my notice."}
@@ -1327,9 +1327,9 @@ units:
           - {stage: gist, kind: choose, q: "What is Seungwoo's news?", options: ["He has quit his job to become a cook", "He has been promoted at work", "He is moving to another company next month", "He has opened a restaurant"], answer: "He has quit his job to become a cook", lines: [1, 5], why: "회사에 사표 냈어요 … 요리를 배워서 제 식당을 하고 싶어요."}
           - {stage: gist, kind: choose, q: "What does his mother tell him in the end?", options: ["To give it a try, so he has no regrets", "To go back to his old company", "To find a steadier job first, then think again", "To open his restaurant at once"], answer: "To give it a try, so he has no regrets", lines: [12], why: "그러니까 너는 후회하지 않게 한번 해 봐."}
           - {stage: detail, kind: choose, q: "Why did Seungwoo leave his job?", options: ["The work did not suit him", "The salary was too low for the hours", "He was asked to leave"], answer: "The work did not suit him", lines: [3], why: "연봉은 많지만 일이 적성에 안 맞아요."}
-          - {stage: detail, kind: choose, q: "How long has he been taking cookery classes?", options: ["Two years", "Seven years", "Since last week"], answer: "Two years", lines: [5], why: "이 년 전부터 주말마다 요리 학원에 다녔어요."}
+          - {stage: detail, kind: choose, q: "How long has he been taking cookery classes?", options: ["Two years now", "Seven years", "Since last week"], answer: "Two years now", lines: [5], why: "이 년 전부터 주말마다 요리 학원에 다녔어요."}
           - {stage: detail, kind: choose, q: "Why had he not told his mother before?", options: ["He thought she would be against it", "He wanted it to be a surprise", "He was not sure until last week that he would quit"], answer: "He thought she would be against it", lines: [7], why: "엄마가 반대하실 것 같아서요."}
-          - {stage: detail, kind: choose, q: "Why will he work in someone else's restaurant first?", options: ["Restaurants fail easily", "The cookery school told him to", "His mother has asked him to"], answer: "Restaurants fail easily", lines: [8, 9], why: "She says 식당은 실패하기 쉽잖아, and he answers 알아요. 그래서 … 먼저 다른 식당에서 일하면서 경력을 쌓을 거예요."}
+          - {stage: detail, kind: choose, q: "Why will he work in someone else's restaurant first?", options: ["Restaurants can fail easily", "The cookery school told him to", "His mother has asked him to"], answer: "Restaurants can fail easily", lines: [8, 9], why: "She says 식당은 실패하기 쉽잖아, and he answers 알아요. 그래서 … 먼저 다른 식당에서 일하면서 경력을 쌓을 거예요."}
           - {stage: detail, kind: choose, q: "Why does his mother tell him about her painting?", options: ["She knows what it is to give up a dream", "She hopes he will take up painting", "She wants to take up painting again herself"], answer: "She knows what it is to give up a dream", lines: [10, 12], why: "She does not say why, but she 포기했지, and 그때 포기하지 말았어야 했는데 … 그러니까 너는 후회하지 않게."}
           - {stage: detail, kind: tfn, q: "Seungwoo's father already knows about his plan.", answer: "not said", lines: [1, 6], why: "His father is never mentioned: the grandfather is her father, in her own story."}
       - id: ko-ls-16-b
@@ -1354,11 +1354,11 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "What do the two friends find out?", options: ["They each envy the other's life", "They both want to move abroad", "They are both unhappy with their work", "They both gave up music"], answer: "They each envy the other's life", lines: [11], why: "우리 둘 다 서로를 부러워하고 있었네."}
           - {stage: gist, kind: choose, q: "What does Hyejin urge Jeongwoo to do?", options: ["Take up the guitar again", "Come and live in America", "Leave his job at the hospital", "Spend more time with his parents"], answer: "Take up the guitar again", lines: [12, 13], why: "지금이라도 기타 다시 시작해 봐."}
-          - {stage: detail, kind: choose, q: "How long did Hyejin first mean to stay in America?", options: ["A year", "Ten years", "Until she graduated"], answer: "A year", lines: [2], why: "처음에는 일 년만 있으려고 했는데 벌써 십 년이 됐어."}
+          - {stage: detail, kind: choose, q: "How long did Hyejin first mean to stay in America?", options: ["Only a year", "Ten years", "Until she graduated"], answer: "Only a year", lines: [2], why: "처음에는 일 년만 있으려고 했는데 벌써 십 년이 됐어."}
           - {stage: detail, kind: choose, q: "Why did Jeongwoo become a doctor?", options: ["His parents wanted him to", "He wanted to help people", "He did not get into music"], answer: "His parents wanted him to", lines: [5], why: "의사는 부모님이 원하셔서 된 거야."}
-          - {stage: detail, kind: choose, q: "What does Jeongwoo have no time for now?", options: ["Playing the guitar", "Seeing his parents", "Travelling abroad"], answer: "Playing the guitar", lines: [7], why: "기타를 만질 시간도 없어."}
+          - {stage: detail, kind: choose, q: "Why does Jeongwoo hardly touch his guitar now?", options: ["He is at the hospital all day", "His parents do not want him to", "He has sold his old guitar"], answer: "He is at the hospital all day", lines: [7], why: "병원에서 하루 종일 일하느라고 기타를 만질 시간도 없어."}
           - {stage: detail, kind: choose, q: "What does Hyejin find hard about living abroad?", options: ["Being so far from her family", "Her work is badly paid", "The language is still hard"], answer: "Being so far from her family", lines: [8], why: "명절에는 혼자 있고, 부모님이 아프셔도 바로 올 수가 없어."}
-          - {stage: detail, kind: choose, q: "How does Jeongwoo feel about the way his life has gone?", options: ["He has some regrets about it", "He is entirely happy with it", "He wants to give up medicine at once"], answer: "He has some regrets about it", lines: [3, 7], why: "갔더라면 인생이 많이 달랐을 거야 and 그때 용기를 냈어야 했는데: he looks back on two chances he missed."}
+          - {stage: detail, kind: choose, q: "When Hyejin says 만약 다시 졸업한다면 한국에 남을지도 몰라, she…", options: ["is imagining a choice she can no longer make", "is planning to move back to Korea next year", "is sure she made the wrong choice"], answer: "is imagining a choice she can no longer make", lines: [10], why: "만약 다시 졸업한다면: -는다면 imagines what is not so, and 남을지도 몰라 is only a maybe."}
           - {stage: detail, kind: choose, q: "Hyejin quotes 늦었다고 생각할 때가 가장 빠를 때. What does she mean?", options: ["It is not too late to start again", "He must hurry before it is too late", "He is always late for everything"], answer: "It is not too late to start again", lines: [12], why: "She says it to make him 지금이라도 기타 다시 시작해: thinking it is too late is the moment to begin."}
       - id: ko-ls-16-c
         type: listening
@@ -1381,13 +1381,13 @@ units:
           - {who: B, name: "재원", l2: "좋아요. 그런데 커피 두 잔은 오천 원보다 비쌀걸요.", rom: "joayo. geureonde keopi du janeun ocheon wonboda bissalgeoryo.", l1: "All right. But I bet two coffees cost more than five thousand won."}
         questions:
           - {stage: gist, kind: choose, q: "What are they mainly talking about?", options: ["What they would do if they won the lottery", "Where to go on holiday this year", "Whether Jaewon should hand in his notice at work", "How to save money for a house"], answer: "What they would do if they won the lottery", lines: [3, 4, 5], why: "만약 당첨된다면 소연 씨는 뭐 할 거예요?"}
-          - {stage: gist, kind: choose, q: "How does Jaewon's ticket turn out?", options: ["It has not won anything", "It has won five thousand won", "It has won the big prize", "He has not finished checking"], answer: "It has not won anything", lines: [11], why: "다 확인했어요. 이번에도 안 됐어요."}
+          - {stage: gist, kind: choose, q: "How does Jaewon's ticket turn out?", options: ["It has not won any money", "It has won five thousand won", "It has won the big prize", "He has not finished checking"], answer: "It has not won any money", lines: [11], why: "다 확인했어요. 이번에도 안 됐어요."}
           - {stage: detail, kind: choose, q: "How much does Jaewon spend on the lottery?", options: ["Five thousand won a week", "Five thousand won a month", "Fifty thousand won a week"], answer: "Five thousand won a week", lines: [3], why: "일주일에 오천 원이에요."}
           - {stage: detail, kind: choose, q: "What would Soyeon do first if she won?", options: ["Buy her parents a house", "Hand in her notice", "Go on a long trip round the world"], answer: "Buy her parents a house", lines: [4], why: "일단 부모님께 집을 사 드리고 싶어요."}
-          - {stage: detail, kind: choose, q: "Why did her friend's brother go back to work?", options: ["He was too bored", "He had spent all the money", "His family asked him to"], answer: "He was too bored", lines: [7, 8], why: "아니요, 너무 심심해서요."}
+          - {stage: detail, kind: choose, q: "Why did her friend's brother go back to work?", options: ["He got bored doing nothing", "He had spent all the money", "His family asked him to"], answer: "He got bored doing nothing", lines: [7, 8], why: "아니요, 너무 심심해서요."}
           - {stage: detail, kind: choose, q: "Why does Soyeon tell the story of her friend's brother?", options: ["To show that quitting may not make you happy", "To show that lottery winners soon spend it all", "To show that someone she knows really has won"], answer: "To show that quitting may not make you happy", lines: [5, 6, 8], why: "She tells it just after Jaewon says he would 바로 사표를 낼 거예요, and ends 할 일이 없으면 행복하지 않대요."}
           - {stage: detail, kind: choose, q: "When Soyeon asks 꼭 당첨돼야 할 수 있는 거예요?, she means that…", options: ["he does not need to win to do those things", "he will never win the lottery", "his plans would cost far more than he could win"], answer: "he does not need to win to do those things", lines: [10], why: "그거 지금 조금씩 해 보면 되잖아요: travel and the café can start small, now."}
-          - {stage: detail, kind: tfn, q: "Soyeon's friend's brother went back to his old company.", answer: "not said", lines: [6], why: "다시 일을 시작했대요: he started work again; where is never said."}
+          - {stage: detail, kind: tfn, q: "This is the first lottery ticket Jaewon has bought.", answer: "false", lines: [1, 2], why: "또 샀어요? 매주 사잖아요: he buys one every week."}
 
   # ──────────────────────────────────────────────────────────── C1
   - id: ko-ls-17
@@ -1403,9 +1403,9 @@ units:
         scene: "Yun Jaeha, a painter, has come to see the director of a gallery in Seoul."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["전시회", "작품", "조건", "판소리", "서예", "붓"]
-          options_rom: ["jeonsihoe", "jakpum", "jogeon", "pansori", "seoye", "but"]
-          heard: ["전시회", "작품", "조건"]
+          options: ["제목", "작품", "계약서", "판소리", "서예", "붓"]
+          options_rom: ["jemok", "jakpum", "gyeyakseo", "pansori", "seoye", "but"]
+          heard: ["제목", "작품", "계약서"]
         lines:
           - {who: A, name: "관장", l2: "윤재하 작가님, 이렇게 와 주셔서 감사합니다. 앉으시죠.", rom: "yunjaeha jakganim, ireoke wa jusyeoseo gamsahamnida. anjeusijyo.", l1: "Mr Yun, thank you for coming. Please, have a seat."}
           - {who: B, name: "윤재하", l2: "아닙니다. 연락 주셔서 정말 감사했습니다.", rom: "animnida. yeollak jusyeoseo jeongmal gamsahaesseumnida.", l1: "Not at all. I was very grateful for your call."}
@@ -1486,7 +1486,7 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "What is the interview mainly about?", options: ["How Park came to calligraphy late in life", "How to sell calligraphy online", "Why fewer young people learn calligraphy now than before", "How AI can help a calligrapher"], answer: "How Park came to calligraphy late in life", lines: [2, 7, 11], why: "육십이 넘어서 붓을 처음 드셨다고 … 붓을 들고 마음을 정리하는 그 시간이 서예예요."}
           - {stage: gist, kind: choose, q: "What is Park's view of AI and calligraphy?", options: ["AI cannot do what calligraphy really is", "AI will soon take calligraphers' place", "AI is a useful tool for learners", "She has not thought about it"], answer: "AI cannot do what calligraphy really is", lines: [11], why: "인공지능이 아무리 잘 쓴들 그걸 서예라고 할 수 있을까요?"}
-          - {stage: detail, kind: choose, q: "When did Park start calligraphy?", options: ["After she retired, past sixty", "As a child, at school", "Fifteen years before she retired"], answer: "After she retired, past sixty", lines: [2, 3], why: "육십이 넘어서 붓을 처음 드셨다고 … 은퇴하고 나니까 … 그래서 동네 문화 센터에서 시작했죠."}
+          - {stage: detail, kind: tfn, q: "Park took up calligraphy while she was still working.", answer: "false", lines: [2, 3], why: "은퇴하고 나니까 … 그래서 동네 문화 센터에서 시작했죠: after she had retired."}
           - {stage: detail, kind: choose, q: "Park answers 재능이 있기는요. What does she mean?", options: ["She had no special gift for it", "Talent matters more than practice", "She is tired of being asked about talent"], answer: "She had no special gift for it", lines: [4, 5], why: "재능이 있기는요 brushes the praise aside: 처음 일 년은 선 하나도 제대로 못 그렸어요."}
           - {stage: detail, kind: choose, q: "What did her teacher tell her?", options: ["Write daily, and brush and hand will become one", "Throw away any brush that does not work for you", "Stop after an hour or so, or your hand will tire"], answer: "Write daily, and brush and hand will become one", lines: [7], why: "매일 쓰노라면 붓이 손하고 하나가 되는 날이 온다고요."}
           - {stage: detail, kind: choose, q: "When Park says 이제 반쯤은 하나가 된 것 같아요, she means that…", options: ["after fifteen years she still has much to learn", "she now writes with both hands, as her teacher did", "she only writes half as much as before"], answer: "after fifteen years she still has much to learn", lines: [7, 9], why: "Brush and hand only 반쯤 one, after 십오 년: she is modest about how far she has come."}
@@ -1529,8 +1529,8 @@ units:
           - {who: B, name: "미경", l2: "네, 그렇게 할게요. 영수증을 다 모아 두었기에 망정이지, 아니었으면 증거도 없을 뻔했어요.", rom: "ne, geureoke halgeyo. yeongsujeungeul da moa dueotgie mangjeongiji, anieosseumyeon jeunggeodo eopseul ppeonhaesseoyo.", l1: "Yes, I'll do that. It's a good thing I kept all the receipts, or I'd have had no evidence at all."}
         questions:
           - {stage: gist, kind: choose, q: "Why has Migyeong come to the lawyer?", options: ["Her father's will leaves the house to her brother", "She wants to make a will of her own", "Her brother has taken her to court", "She wants to buy her brother's half of the family house"], answer: "Her father's will leaves the house to her brother", lines: [1], why: "유언장에 집을 오빠한테 다 준다고 쓰셨더라고요."}
-          - {stage: gist, kind: choose, q: "What will happen next?", options: ["She will bring evidence; the lawyer will call her brother", "She will take her brother to court straight away, on her own", "She will move out of the house", "She will accept the will as it stands"], answer: "She will bring evidence; the lawyer will call her brother", lines: [14, 15], why: "증거를 모두 가지고 다음 주에 다시 오십시오. 제가 … 오빠께 직접 연락드리겠습니다."}
-          - {stage: detail, kind: choose, q: "What did her father want done with the money in the bank?", options: ["Split half and half", "Given all to her", "Used for the hospital bills"], answer: "Split half and half", lines: [5], why: "그건 둘이 반씩 나누라고 하셨어요."}
+          - {stage: gist, kind: choose, q: "What will happen next?", options: ["She will come back; the lawyer will call her brother", "She will take her brother to court straight away, on her own", "She will move out of the house", "She will accept the will as it stands"], answer: "She will come back; the lawyer will call her brother", lines: [14, 15], why: "증거를 모두 가지고 다음 주에 다시 오십시오. 제가 … 오빠께 직접 연락드리겠습니다."}
+          - {stage: detail, kind: tfn, q: "Migyeong's father wanted the money in the bank shared equally between his two children.", answer: "true", lines: [5], why: "그건 둘이 반씩 나누라고 하셨어요."}
           - {stage: detail, kind: choose, q: "What does the lawyer say she can claim?", options: ["About a quarter of all her father left", "Half of the house", "Nothing, if the will was properly made"], answer: "About a quarter of all her father left", lines: [10], why: "아버지가 남기신 재산의 이십오 퍼센트 정도를 요구하실 수 있습니다."}
           - {stage: detail, kind: choose, q: "When Migyeong says 이십오 퍼센트요… 오 년 동안 모셨는데, she…", options: ["feels it is unfair after all she did", "is pleased it is more than she expected", "does not follow the figure"], answer: "feels it is unfair after all she did", lines: [5, 11], why: "-는데 left hanging: she cared for him 오 년 동안, and the law gives her only a quarter."}
           - {stage: detail, kind: choose, q: "Why does the lawyer suggest talking to her brother first?", options: ["Court takes long and can come between them", "The will was probably not made properly", "Her brother is sure to agree once they have talked"], answer: "Court takes long and can come between them", lines: [12], why: "소송까지 가면 시간도 오래 걸리거니와 형제 사이가 나빠지기 십상입니다."}
@@ -1559,7 +1559,7 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "What is the call about?", options: ["Their mother's plan to marry again", "Selling the flat their father left them", "Their mother's illness", "Their own wills"], answer: "Their mother's plan to marry again", lines: [0], why: "엄마가 그분하고 결혼하신다고 하셨어."}
           - {stage: gist, kind: choose, q: "How does Minhyeok's view change?", options: ["He comes round, and will apologise to his mother", "He decides to see a lawyer of his own", "He still refuses to accept the marriage", "He asks his sister to speak to their mother for him"], answer: "He comes round, and will apologise to his mother", lines: [11, 13], why: "내가 심했네 … 오늘 저녁에 엄마한테 전화해서 사과할게."}
-          - {stage: detail, kind: choose, q: "What is Minhyeok really worried about?", options: ["Who will end up with the flat one day", "That the man is too old", "That his mother will move away from them"], answer: "Who will end up with the flat one day", lines: [5, 7], why: "나중에 엄마 재산도 그분이 상속받게 되잖아 … 집 때문에 소송이라도 하면 어떻게 해?"}
+          - {stage: detail, kind: choose, q: "What is Minhyeok really worried about?", options: ["Who will end up with the flat one day", "That the man will move into the flat", "That his mother will have to sell the flat"], answer: "Who will end up with the flat one day", lines: [5, 7], why: "나중에 엄마 재산도 그분이 상속받게 되잖아 … 집 때문에 소송이라도 하면 어떻게 해?"}
           - {stage: detail, kind: choose, q: "What does his sister see as one good thing about registering?", options: ["The hospital would treat them as family", "They would pay less tax", "Their mother could keep the flat in her name"], answer: "The hospital would treat them as family", lines: [4], why: "법적으로 부부가 되면 아플 때 병원에서도 가족으로 인정해 주잖아."}
           - {stage: detail, kind: choose, q: "When his sister asks 너 지금 엄마가 행복한 것보다 집이 더 걱정인 거야?, she is…", options: ["accusing him of caring more about the flat", "asking him what the flat is worth", "agreeing that the flat matters more than anything"], answer: "accusing him of caring more about the flat", lines: [5, 6], why: "He has just brought up 그 집도 아빠가 남기신 집이고, and she turns it back on him."}
           - {stage: detail, kind: choose, q: "What has the man himself suggested?", options: ["Seeing a lawyer first, to protect her children", "Living together without marrying", "Selling the flat and sharing the money between them"], answer: "Seeing a lawyer first, to protect her children", lines: [8], why: "혼인 신고 전에 변호사하고 상담해서 우리한테 불리하지 않게 하자고."}
@@ -1589,7 +1589,7 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "What are they discussing?", options: ["Whose surname their children will take", "Whether to register their marriage at all", "What to call their first child", "Which parents to live with"], answer: "Whose surname their children will take", lines: [0, 2], why: "아이가 엄마 성씨를 따를 건지 묻는 칸."}
           - {stage: gist, kind: choose, q: "What do they decide?", options: ["To wait a week and talk to their parents first", "To give the children Junyeong's surname, as usual", "To give the children Seoyun's surname", "To choose today and change it later"], answer: "To wait a week and talk to their parents first", lines: [11, 14, 15], why: "우리 부모님하고 네 부모님께 말씀드린 다음에 … 혼인 신고는 다음 주에 하자."}
-          - {stage: detail, kind: choose, q: "What does the law allow, according to Seoyun?", options: ["The mother's name, if both agree at registration", "Any surname the child chooses, once grown up", "The father's surname only"], answer: "The mother's name, if both agree at registration", lines: [2], why: "혼인 신고할 때 둘이 합의하면 엄마 성씨를 줄 수 있도록 되어 있다고 해."}
+          - {stage: detail, kind: choose, q: "What does the law allow, according to Seoyun?", options: ["The mother's name, if both agree", "Any surname the child chooses, once grown up", "The father's surname only"], answer: "The mother's name, if both agree", lines: [2], why: "혼인 신고할 때 둘이 합의하면 엄마 성씨를 줄 수 있도록 되어 있다고 해."}
           - {stage: detail, kind: choose, q: "What does Junyeong mean by 할아버지가 아시면 쓰러지실 거야?", options: ["His grandfather would be deeply shocked", "His grandfather's health is poor these days", "His grandfather would agree"], answer: "His grandfather would be deeply shocked", lines: [5], why: "Keeling over is a figure of speech: 옛날부터 그렇게 해 왔으니까, and his grandfather would never accept it."}
           - {stage: detail, kind: choose, q: "How does Seoyun answer 옛날부터 그렇게 해 왔으니까?", options: ["What has always been done can still be wrong", "Tradition matters more than the law", "Nobody really keeps to the old traditions these days"], answer: "What has always been done can still be wrong", lines: [5, 6], why: "옛날부터 해 온 일도 틀릴 수 있잖아."}
           - {stage: detail, kind: choose, q: "Why does Junyeong think the child might have a hard time?", options: ["Other children at school might tease them", "Teachers at school would not accept the name", "It would cost money every year"], answer: "Other children at school might tease them", lines: [7], why: "아이가 학교에서 놀림을 받을 수도 있어."}
@@ -1610,9 +1610,9 @@ units:
         scene: "Kim Narae and her younger brother Taeyun are at home in the evening."
         predict:
           q: "Which of these words do you expect to hear?"
-          options: ["축사", "신부", "진심", "건배", "선물", "사진"]
-          options_rom: ["chuksa", "sinbu", "jinsim", "geonbae", "seonmul", "sajin"]
-          heard: ["축사", "신부", "진심"]
+          options: ["축사", "신부", "대학교", "건배", "선물", "사진"]
+          options_rom: ["chuksa", "sinbu", "daehakgyo", "geonbae", "seonmul", "sajin"]
+          heard: ["축사", "신부", "대학교"]
         lines:
           - {who: A, name: "김나래", l2: "태윤아, 내 축사 한번 들어 볼래? 내일 결혼식에서 할 거야.", rom: "taeyuna, nae chuksa hanbeon deureo bollae? naeil gyeolhonsigeseo hal geoya.", l1: "Taeyun, will you listen to my speech? I'm giving it at the wedding tomorrow."}
           - {who: B, name: "태윤", l2: "또? 벌써 세 번째야. 알았어, 해 봐.", rom: "tto? beolsseo se beonjjaeya. arasseo, hae bwa.", l1: "Again? That's the third time. OK, go on."}
@@ -1661,7 +1661,7 @@ units:
           - {who: A, name: "최영수", l2: "부장님께서 편하게 쉬시기를 기원하겠습니다.", rom: "bujangnimkkeseo pyeonhage swisigireul giwonhagesseumnida.", l1: "I'll pray that he rests in peace."}
         questions:
           - {stage: gist, kind: choose, q: "Who is Choi Yeongsu?", options: ["A man who once worked in the father's team", "An old school friend of the son", "A doctor who looked after the father in hospital", "A neighbour of the family"], answer: "A man who once worked in the father's team", lines: [2], why: "이십 년 전에 부장님 팀에서 일했던 최영수라고 합니다."}
-          - {stage: gist, kind: choose, q: "What does Choi mainly tell the son?", options: ["How his father once stood by him at work", "Why he never visited the father in hospital", "How the company is doing today", "That he will help with the funeral"], answer: "How his father once stood by him at work", lines: [6, 8], why: "부장님께서 모든 책임을 지시고 저를 지켜 주셨어요 … 다 부장님 덕분입니다."}
+          - {stage: gist, kind: choose, q: "What does Choi mainly tell the son?", options: ["What the father once did for him at work", "Why he never visited the father in hospital", "How the company is doing today", "That he will help with the funeral"], answer: "What the father once did for him at work", lines: [6, 8], why: "부장님께서 모든 책임을 지시고 저를 지켜 주셨어요 … 다 부장님 덕분입니다."}
           - {stage: detail, kind: choose, q: "What had the father said about Choi?", options: ["He was the junior he thought the most of", "He was the best worker in the whole company", "He had left without a word"], answer: "He was the junior he thought the most of", lines: [3], why: "제일 아끼던 후배라고요."}
           - {stage: detail, kind: choose, q: "Why does Choi say he is 송구하기 그지없습니다?", options: ["He seldom kept in touch with him", "He has arrived late at the funeral", "He once made a mistake at work"], answer: "He seldom kept in touch with him", lines: [4], why: "자주 연락드렸어야 했는데, 회사를 옮긴 뒤로는 연락을 드리는 둥 마는 둥 했습니다."}
           - {stage: detail, kind: choose, q: "What did the father do after Choi's big mistake?", options: ["Took all the blame and stood by him", "Told him off in front of everyone", "Moved him to another team"], answer: "Took all the blame and stood by him", lines: [6], why: "모든 책임을 지시고 저를 지켜 주셨어요."}
@@ -1691,9 +1691,9 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "What is the meeting about?", options: ["Solar power for the building", "Repairing the lifts, which broke down last year", "Raising the fee for cleaning", "Choosing a new chair"], answer: "Solar power for the building", lines: [0], why: "태양광으로 아파트 전기를 만드는 문제를 논의하고자 합니다."}
           - {stage: gist, kind: choose, q: "How does Mr Bae's attitude change?", options: ["From doubtful to broadly in favour", "From in favour to against", "He is against it all the way through", "He is in favour all the way through"], answer: "From doubtful to broadly in favour", lines: [3, 5, 9], why: "He starts with the cost and 전망은 전망일 뿐이지요, and ends 반대할 이유는 없습니다."}
-          - {stage: detail, kind: choose, q: "How will the cost be shared?", options: ["Half by the city, half through the fees", "Residents pay it all at once, in one payment", "The city pays all of it"], answer: "Half by the city, half through the fees", lines: [2], why: "비용의 반은 시에서 지원하고, 나머지는 관리비로 나누어 내게 됩니다."}
+          - {stage: detail, kind: tfn, q: "The city will pay the whole cost of the work.", answer: "false", lines: [2], why: "비용의 반은 시에서 지원하고, 나머지는 관리비로 나누어 내게 됩니다: half."}
           - {stage: detail, kind: choose, q: "Why does Mr Bae quote 티끌 모아 태산?", options: ["Small sums add up to a lot over time", "The work on the building will be huge", "Everyone must do their little bit"], answer: "Small sums add up to a lot over time", lines: [3], why: "Specks of dust make a mountain: 삼천 원이라도 몇 년이면 큽니다."}
-          - {stage: detail, kind: choose, q: "When Mr Bae says 전망은 전망일 뿐이지요 and brings up the lifts, he is…", options: ["doubting the chair's promises", "praising the work on the lifts", "asking when the lifts will be fixed"], answer: "doubting the chair's promises", lines: [5], why: "A forecast is only a forecast, and 작년에 … 비슷한 말씀을 하셨는데 결과가 어땠습니까?: the last promise was not kept."}
+          - {stage: detail, kind: choose, q: "When Mr Bae says 전망은 전망일 뿐이지요 and brings up the lifts, he is…", options: ["unsure the chair's forecast can be trusted", "complaining that the lifts are still broken", "asking for the lifts to be repaired again"], answer: "unsure the chair's forecast can be trusted", lines: [5], why: "A forecast is only a forecast, and 작년에 … 비슷한 말씀을 하셨는데 결과가 어땠습니까?: the last promise was not kept."}
           - {stage: detail, kind: choose, q: "Why is Mr Bae worried about safety?", options: ["The building is over thirty years old", "Panels like these have caught fire before", "Children play up on top of the building"], answer: "The building is over thirty years old", lines: [7], why: "이 아파트는 지은 지 삼십 년이 넘었습니다."}
           - {stage: detail, kind: choose, q: "How does the chair answer the complaint about the lifts?", options: ["With a formal apology for the delay", "By blaming the company that did the work", "By saying the work finished on time"], answer: "With a formal apology for the delay", lines: [6], why: "다시 한번 사과드립니다 … 불편하게 해 드려서 송구합니다."}
           - {stage: detail, kind: choose, q: "Why does Mr Bae ask for the vote to run over two days?", options: ["Some residents work on Saturdays", "The room is too small for everyone", "Counting the votes takes a long time"], answer: "Some residents work on Saturdays", lines: [12, 13], why: "토요일에 일하는 사람도 있으니, 이틀에 걸쳐서 하면 좋겠습니다."}

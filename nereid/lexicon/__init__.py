@@ -8,6 +8,8 @@ A module provides:
     CREDIT                              one line naming the source and licence, shown with every result
     norm_word(raw) -> str               a tapped/typed word as a dictionary key ("" if it is not a word)
     lookup(word, mine) -> dict          {found, word, lemma, path, how, senses[{src, text}], also, weak}
+                                        weak: the reading is unsure (the dictionary has the spelling only as a
+                                        name; or, Korean, a rule only guessed it and ``gram`` starts "a guess: ")
     search(q, direction, mine, limit)   -> [{w, en, src}] rows: w the word in the language, en its gloss;
                                         direction "from" (by headword) or "en" (English -> the language, by gloss)
     segment(text) -> [{t, k}]           the text cut into tokens whose ``t`` joined give the text back;
@@ -25,7 +27,8 @@ rather than splitting it itself. Optional extras a module may have:
     romanise_alt(word) -> [str]         other spellings of it that are accepted too (gakkō for gakkou)
 
 A result may also carry ``reading`` / ``rom`` (and per sense ``read``/``rom``),
-``forms`` (other ways to write the word) and ``how_text`` (a conjugation, in words).
+``forms`` (other ways to write the word), ``how_text`` (a conjugation, in words) and ``modern`` (Korean: the
+modern spelling an older or spoken one was read as, 기쁘겠읍니까 -> 기쁘겠습니까, said in ``gram`` too).
 
 ``gram`` is a short grammar note, shown as it is: Korean the particle or ending taken off ("는: topic"),
 French an elision ("l' = le / la (the; him, her, it)", "qu' = que + elle"), and Spanish and French the

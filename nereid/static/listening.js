@@ -29,6 +29,7 @@ export function noVoiceHtml(lang, language) {
 /**
  * Run one conversation. ctx: {view, shell(html), api, toast, next(), tally(ok), audioOn(), questionHtml, bindQuestion,
  * setKeys(fn), session, practice, words(text, lang) -> tokens, lookup(word, lang, sentence, el), closeLookup(),
+ * wordKeys(el) (the reader's: the words of a text reached by keyboard as one tab stop), keysHint (how, in words),
  * accents(lang) -> the accent keys offered under a box to type in}.
  */
 export function listenExercise(ex, ctx) {
@@ -315,7 +316,7 @@ export function listenExercise(ex, ctx) {
   // each word of the transcript opens the reader's lookup card (meanings, "Save word" to My words)
   // Where the card opens: on a wide screen in the column beside the text (a hint holds the place until a word is
   // tapped), so the text never moves and is never covered; on a narrow one the card is a sheet at the bottom.
-  const cardSlot = `<p class="ls-hint dim small">Tap a word in the text: its meaning and a way to save it appear here, beside the text.</p>
+  const cardSlot = `<p class="ls-hint dim small">Tap a word in the text: its meaning and a way to save it appear here, beside the text. ${esc(ctx.keysHint || '')}</p>
         <aside id="lk" class="lookup" aria-live="polite" hidden></aside>`;
   async function wordsIn(lines) {
     for (let i = 0; i < lines.length; i += 1) {
@@ -331,6 +332,7 @@ export function listenExercise(ex, ctx) {
         const o = num(w.dataset.o); const word = w.textContent;
         ctx.lookup(word, lang, lines[i].l2, { pre: text.slice(Math.max(0, o - 6), o), post: text.slice(o + word.length, o + word.length + 6) }, w);
       }; });
+      if (ctx.wordKeys) ctx.wordKeys(view.querySelector('#ls-text'));      // the whole text is one tab stop; the arrows move between its words
     }
   }
 

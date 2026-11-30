@@ -26,14 +26,14 @@ history. Do not bring back game mechanics, rewards for study, or themed wording.
 ## Run / test
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt -r requirements-dev.txt   # run + tests; requirements.txt alone runs the app (Python 3.11 to 3.14)
 python -m nereid                    # http://127.0.0.1:8200
 
 python -m nereid.packs              # validate every course file (CI gate)
 python -m pytest -q                 # tests (CI gate)
 ruff check .                        # lint (CI gate)
 python -m nereid & python tests/smoke_browser.py   # browser smoke (CI gate)
-python scripts/build_release.py     # the Windows download: dist/Nereid-<date>-windows.zip (start files: release/; tests/test_release.py)
+python scripts/build_release.py     # the Windows download: dist/Nereid-<date>-windows.zip, with its own Python (python.org's embeddable package: BUNDLED + its SHA-256 in the script, fetched at build time, never run; built from requirements.txt alone, which pins every run-time package, the transitive ones too, and the build stops on one that is not pinned; test packages live in requirements-dev.txt; packages installed into python/site-packages; an installed Python + wheels/ is the fallback; start files and the offline checklist: release/; tests/test_release.py, which also holds CI's Python matrix to PYTHONS)
 ```
 
 `node --check nereid/static/<file>.js` catches JS syntax errors. The
@@ -111,7 +111,9 @@ tests/          test_engine.py, test_learner.py, test_tracks.py, test_drills_lan
                 test_hands.py, test_cli.py (hands-on questions; the IOS reader), test_old_names.py (every name from before
                 the rename that is still read: settings, start command, save file, routes, header, browser keys),
                 test_year.py (a year on one machine: the dated copies, a restore, a save that fails, a wrong clock,
-                what stays bounded), smoke_browser.py
+                what stays bounded),
+                test_audit_fixes.py (what an audit found the app telling a lone learner wrong: checkpoint names, the
+                memory tick, placement's early stop, the backlog, the next review, "I don't know"), smoke_browser.py
 sect_academy.py the old start command (python -m sect_academy): says the new one on stderr, runs nereid
 docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture lessons, the two Home pictures), research
                 (docs/research keeps notes on cultivation/colony games as history)
@@ -125,7 +127,10 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   items need the validator clean and a second, independent check.
 - **Cert courses are meant to be harder than the exam**: scenario stems, 85%
   pass mark, `multi` (choose N) and `order` items, hands-on questions, a full-length mock.
-  The learner calls these **Tests** (nav, `/tests`; `/trials` still opens the page).
+  The learner calls these **Tests** (nav, `/tests`; `/trials` still opens the page). The readiness list
+  (`engine.readiness`) is strict and each tick means what it says: the memory tick is recall averaged over every
+  item of the course, an item not met yet counting as 0. A language course's checkpoint is named in full
+  (`_checkpoint_name`: "Spanish A1", "Spanish Swearing & slang").
 - **Study only.** There is no game: no rewards, currencies, levels or
   characters (the sloth is a mark beside the name: it has no moods, reacts to nothing and never speaks).
   Game feel comes only from how things answer input. Words the learner must never see again: sect, arts, cultivate,
@@ -155,9 +160,16 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   after ¿ ¡), graded case-blind. Placement and tests ask characters as `glyph_type` and a conversation
   as one typed line (`line:<n>`, `isTyped` in `main.js`). Mandarin asks say how a tone is typed; one
   syllable with no tone is wrong but flagged `no_tone` so the page can say so (tests: `test_learner.py`).
+  A typed exercise and a conversation's line have a quiet "I don't know" (`#s-idk`): an empty answer, graded
+  as any wrong one, the answer shown.
 - **Grading and scheduling are server-side.** The server records what each
   session issued; only an issued item's first answer is scheduled (an answer that was scheduled
   carries `next_days`; one that was not does not).
+- **A large backlog** (`engine.big_backlog`: more reviews due over everything studied than `BACKLOG_SESSIONS`
+  sessions at the learner's size for each course studied, a language with its add-ons counting once, as after a long break): every session and the overview hold new items back but
+  what "Learn more today" asked for (`_asked_halves`; the one place in `build_session` is its `deep` / `fit`), and
+  Home says so in one sentence (`today.backlog`) without a word about the break. Once today is done Home says when
+  the next review is (`today.next_days`), and a course learned to the end says so and offers nothing that is not there.
 - **Don't hand-tune FSRS constants.**
 - **Escape every string** with `esc()` before `innerHTML`; `main.js` passes
   every number it prints through `num()`.
@@ -191,10 +203,10 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   serves exactly the `pic_*.webp` files that exist) and, optionally, the two Home paintings
   (`static/art/home_day.webp`, `home_night.webp`: exactly those names, served only while the file exists and
   listed as `home_art` in the overview, so dropping one in is the whole step; brief and prompts in
-  docs/ART_PIPELINE.md). Everything else is drawn inline by `draw.js`. The lesson paintings are being repainted in the
-  new look (the ten in the repo are from the game days: lanterns, scrolls, dusk): a repaint arrives in
-  `static/art/next/` (not served), and goes live in one commit with its pin positions, never over the old
-  picture on its own (`scripts/pin_preview.py --next`, `scripts/art_frame_preview.py`).
+  docs/ART_PIPELINE.md). Everything else is drawn inline by `draw.js`. All ten lesson paintings are in the new
+  look (repainted from the game days' pictures, rings set; docs/ART_PIPELINE.md). A later repaint arrives in
+  `static/art/next/` (not served; empty now), and goes live in one commit with its pin positions, never over the
+  live picture on its own (`scripts/pin_preview.py --next`, `scripts/art_frame_preview.py`).
 - **Only known hostnames are answered** (`_allowed_hosts` in `app.py`); serving
   on a LAN name needs `NEREID_HOSTS`.
 - **Chinese, Japanese, Korean**: `rom` (romanisation) on items and dialogue
@@ -356,6 +368,9 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   in `MODULES`; the reader asks the server to segment each page
   (`POST /api/dict/segment`) so CJK can segment by dictionary.
   Starter shelf (`shelf/`, README): A2 to C1 per language, easiest first, each with evidence and a shown `level`.
+  The Dictionary, My words, the import picker and the shelf start on the first language studied that has a lookup
+  (`studyLang`); a language with none says "no lookup", never "coming". The words of a page or a transcript are
+  one tab stop (`wordKeys`: the arrows move between words, Enter looks one up).
 - **Dictionary licence**: `dict/es/`, `dict/fr/` and `dict/ko/` are CC BY-SA 4.0
   (English Wiktionary via kaikki.org). Keep the credit lines (`CREDIT` in each
   module) shown with results, and keep each `dict/<lang>/README.md`. Rebuild
@@ -367,12 +382,18 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   tense/person, given as `gram` ("ser / ir, preterite, 3rd person singular").
   `dict/<lang>/function_*.tsv` (ours) gives function words a learner's gloss
   shown first (src "core"); `dict/ko/core_ko_en.tsv` (ours) glosses the
-  course words the Korean data has no entry for (under 100; never a word it has, each as the course teaches it; the
+  course words the Korean data has no entry for, and the common modern words of the shelf's Korean stories (under 250;
+  never a word it has, each as the course teaches it, except `S` lines: a word the data has only in another sense,
+  ours shown first: 기생, 너, 애, 밤새; the
   kaikki-built files are not edited by hand). `python scripts/lexicon_hit_rate.py es fr ko`
   measures lookup on every course sentence, and by level (99.7% / 99.9% / 99.7% when built,
-  Korean 98.8% with C1 in, C1 itself 99.6% through its endings in `lexicon/ko.py` and its words in
+  Korean 98.9% with C1 in, C1 itself 99.6% through its endings in `lexicon/ko.py` and its words in
   `core_ko_en.tsv`, the misses mostly people's names; `tests/test_lexicon_fr_ko.py` holds a floor
-  overall and for Korean C1), and `tests/lexicon_common.py`
+  overall, for Korean C1 and for the Korean shelf: 90.3% sure (90.7% with guesses), from 84.7%, through the endings, particles, copula forms and
+  compound verbs of its 1920s-30s style, lookup-time respellings of older spellings (기쁘겠읍니까 is read as
+  기쁘겠습니까 and says so, `modern`) and glosses of its common words; the rest mostly names, hanja, dialect and sound
+  words; a reading a rule only guesses (a compound noun, the copula with its 이 left out, a prefix 금- / 은-) is
+  `weak` and its `gram` starts "a guess: " (`ko.GUESS`): the card says it is unsure, and the floor counts it as missed), and `tests/lexicon_common.py`
   checks the first meaning of ~200 common words per language (all five; held
   at 100% by `tests/test_lexicon_common.py`). Korean results carry `rom`,
   `lemma_rom` and `gram` (the particle or ending taken off); My words (Korean)
@@ -423,7 +444,9 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   third only when one of the two was wrong (`spare`, `_placement_top_up`), so a unit is still passed by 2 right of
   the same 3 and a learner who knows it all reaches C1 in one sitting while a beginner's test is no longer;
   a new test starts at the first unit of the current stage not yet done, so one cut off by the cap carries on),
-  saved under the track id. The UI deals in
+  saved under the track id. A certificate's test samples every unit, but stops after `PLACEMENT_BLANK` units in a
+  row with nothing right while none has been known (`early`; the page states the rule from `PLACEMENT` in
+  `main.js`, which a test compares); its counter counts only the units the test can reach (`_placement_units`). The UI deals in
   `OV.tracks` (library card with a level strip, "French · A2" in today/progress).
 - **How a language is taught** (`tests/test_learner.py` pins each): a new item is met, chosen, then comes
   back once later in the same session one form up (`engine._echo_mode`: typed, built from tiles for a

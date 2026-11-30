@@ -278,12 +278,16 @@ def main() -> int:
             pg.click("#f-go")
             pg.wait_for_selector("[data-place]", timeout=10000)
             pg.click("[data-place]")
-            pg.wait_for_selector("#pl-idk", timeout=10000)
             for _ in range(20):
+                # Each press draws the next question (a new button) or, once the server has answered the block, the
+                # result. Wait for one of the two, never for a fixed time: on a busy machine the answer comes late,
+                # and a press on the old button, replaced meanwhile by the result, would wait for ever.
+                pg.wait_for_selector("#pl-idk, #pl-done", timeout=15000)
                 if pg.query_selector("#pl-done"):
                     break
-                pg.click("#pl-idk")
-                pg.wait_for_timeout(200)
+                idk = pg.query_selector("#pl-idk")
+                idk.click()
+                pg.wait_for_function("b => !b.isConnected", arg=idk, timeout=15000)
             pg.click("#pl-done")
             pg.wait_for_selector("#pl-skip", timeout=10000)
             pg.click("#pl-skip")
@@ -304,9 +308,8 @@ def main() -> int:
         for _ in range(80):
             if answered >= 4 or pg.query_selector(".gains"):
                 break
-            nxt = pg.query_selector("#s-next")
-            if nxt:
-                nxt.click()
+            if pg.query_selector("#s-next"):
+                _go_on(pg)                        # (and wait for that button to go: the next card, or the summary)
             elif pg.query_selector(".opt[data-i]:not(:disabled)"):
                 pg.click(".opt[data-i]:not(:disabled)")
                 pg.wait_for_selector(".verdict", timeout=5000)
@@ -320,17 +323,56 @@ def main() -> int:
         assert answered >= 1, "the study session produced no answerable exercise"
         assert spoken, "the study session spoke nothing, though the language has a voice on the device"
 
+        # 3b) "I don't know" in a typed exercise: no need to type something wrong to go on. It is graded as a wrong
+        # answer is, and the answer is shown. (A Spanish word met four times is the one thing due, with no new items
+        # today: the session is that word, asked typed. The day's new items are given back after.)
+        status = pg.evaluate("""async () => {
+          const post = (p, b) => fetch(p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) });
+          const st = await (await fetch('/api/export')).json();
+          const now = Date.now() / 1000;
+          const d = await (await fetch('/api/unit?course=spanish-a1&unit=es-01')).json();
+          const it = d.items.find((x) => x.type === 'vocab');
+          for (const c of Object.values(st.cards)) c.due = Math.max(c.due, now + 5 * 86400);
+          st.cards[it.id] = { s: 20, d: 5, due: now - 3600, last: now - 21 * 86400, reps: 4, lapses: 0, seen: now - 30 * 86400, ok: 4 };
+          const was = st.settings.new_per_day; st.settings.new_per_day = 0;
+          return [(await post('/api/import', st)).status, was];
+        }""")
+        status, per_day = status
+        assert status == 200, f"could not prepare the typed step: {status}"
+        pg.goto(BASE + "/study?course=spanish", wait_until="load", timeout=25000)
+        for _ in range(60):
+            pg.wait_for_selector("#s-idk, .opt[data-i]:not(:disabled), #s-next, .gains", timeout=10000)
+            assert not pg.query_selector(".gains"), "the session ended before a typed exercise came"
+            if pg.query_selector("#s-idk"):
+                pg.click("#s-idk")
+                pg.wait_for_selector(".verdict.no", timeout=10000)
+                assert pg.inner_text(".verdict h3").strip() == "The answer", pg.inner_text(".verdict")
+                break
+            if pg.query_selector("#s-next"):
+                _go_on(pg)
+            else:
+                pg.click(".opt[data-i]:not(:disabled)")
+                pg.wait_for_selector("#s-next", timeout=10000)
+        else:
+            raise AssertionError("no typed exercise came to say \"I don't know\" to")
+        pg.evaluate("""(n) => fetch('/api/settings', { method: 'PUT', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ new_per_day: n }) }).then((r) => r.status)""", per_day)
+
         # 4) every other page renders
         for path, sel in (("/library", ".course"), ("/tests", "[data-test]"), ("/progress", ".stats")):
             pg.goto(BASE + path, wait_until="load", timeout=25000)
             pg.wait_for_selector(sel, timeout=10000)
-            pg.wait_for_timeout(300)
             if path == "/progress":           # Settings names the voice each language is spoken with: the local one
+                # (the row is drawn again when the device's voices arrive: wait for the names, not for a set time)
+                pg.wait_for_function("() => /Local /.test((document.querySelector('#voices-row') || {}).textContent || '')", timeout=10000)
                 voices = pg.inner_text("#voices-row")
                 assert "Local " in voices and "Remote" not in voices, f"Settings does not name the local voice: {voices}"
                 # the backup button says what its file leaves out, and whether one was ever downloaded here
                 backup = pg.inner_text("#set-exp >> xpath=..")
                 assert "Books you have imported are not in that file" in backup and "not downloaded a backup" in backup, backup
+                unnamed = pg.evaluate("ids => ids.filter((id) => !document.getElementById(id).labels.length)",
+                                      ["set-new", "set-size", "set-ret", "set-audio", "set-hand"])
+                assert not unnamed, f"a setting has no label: {unnamed}"
             if path == "/library":            # what is not being studied is a ledger: a line each, Start, details in place
                 assert pg.query_selector(".rows.tight [data-enroll]"), "a course that is not being studied cannot be started"
                 more = pg.locator(".rows.tight .rw-more").first
@@ -381,6 +423,16 @@ def main() -> int:
             pg.locator("#rd .w", has_text="casas").first.click()
             pg.wait_for_selector(".lookup .lk-senses", timeout=10000)
             assert "casa" in pg.inner_text(".lookup .lk-path"), f"{name}: casas did not lead to casa"
+        # a word is reached by keyboard: the text is one tab stop (the word last tapped), the arrows move from word to
+        # word, Enter looks one up as a tap does
+        assert pg.locator("#rd .w[tabindex='0']").count() == 1, "the words of a page are not one tab stop"
+        pg.focus("#rd .w[tabindex='0']")
+        was = pg.evaluate("document.activeElement.textContent")
+        pg.keyboard.press("ArrowRight")
+        assert pg.evaluate("(w) => document.activeElement.classList.contains('w') && document.activeElement.textContent !== w", was), \
+            "the arrow key did not move to the next word"
+        pg.keyboard.press("Enter")
+        pg.wait_for_function("() => document.activeElement.classList.contains('on')", timeout=10000)
         assert not pg.evaluate("window.__epubRan"), "a script inside an EPUB ran"
         # old plain-text encodings, each with the markup its source wraps it in: a Korean book in EUC-KR, a French one
         # in windows-1252 inside a Gutenberg wrapper, a Japanese one in Shift_JIS with Aozora Bunko markup, a Chinese

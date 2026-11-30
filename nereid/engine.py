@@ -1457,6 +1457,50 @@ def _due_cards(st: dict, course_ids: list[str], now: float) -> list[tuple[dict, 
     return out
 
 
+BACKLOG_SESSIONS = 10     # more reviews due than this many sessions hold, at the learner's session size: a large backlog
+
+
+def big_backlog(st: dict, now: float, due: int | None = None) -> dict | None:
+    """A large backlog, as after a long absence: more reviews are due, over everything studied, than
+    ``BACKLOG_SESSIONS`` sessions hold at the learner's session size, for each course studied (200 a course at the
+    default 20). While there is one
+    a session holds no new items (``build_session``), the overview offers none, and Home says so with how many
+    sessions the backlog is; only what the learner asks for with "Learn more today" is still offered.
+    ``due``: the reviews due over everything studied, when the caller has counted them.
+    -> {due, size, sessions, limit} or None."""
+    size = int(min(max(int(st["settings"]["session_size"]), 5), 60))
+    enrolled = _enrolled(st)
+    if due is None:
+        due = len(_due_cards(st, enrolled, now))
+    # per course studied (a language's levels and add-ons are one): five languages at eight new a day bring
+    # some hundreds of reviews every morning, which is an ordinary day and not a backlog
+    studied = len({(packs.track_of(c)[0] or {}).get("id") or c for c in enrolled}) or 1
+    limit = BACKLOG_SESSIONS * size * studied
+    if due <= limit:
+        return None
+    return {"due": due, "size": size, "sessions": -(-due // size), "limit": limit}
+
+
+def _asked_halves(st: dict, now: float, course: str) -> int:
+    """What is left today of the extra new items the learner asked for in a course or track ("Learn more
+    today"), in halves of a place (as ``_fit`` counts an allowance)."""
+    t = track_for(course)
+    keys, used = ((t["id"], *t["stages"]), t["stages"]) if t else ((course,), (course,))
+    extra = st.get("extra_new", {}).get(day_of(st, now), {})
+    return max(0, 2 * sum(int(extra.get(k, 0)) for k in keys) - _used_halves(st, now, *used))
+
+
+def _asked_new(st: dict, now: float, course: str) -> tuple[int, int]:
+    """Behind a large backlog, the new items a course still has on offer today: only what is left of what the
+    learner asked for, and for a language only in its current level -> (items, how many are characters)."""
+    asked = _asked_halves(st, now, course)
+    t = track_for(course)
+    if not asked or (t and track_state(st, t, now)["current"] != course):
+        return 0, 0
+    got, _, chars = _fit(st, packs.get(course), asked)
+    return len(got), chars
+
+
 def _new_items(st: dict, pack: dict, limit: int, halves: int | None = None, ok=None) -> list[dict]:
     """Next unseen items, in order, from the first unit that still has any (one unit per session, so its
     notes frame what is taught): at most ``limit``, and no more than ``halves`` of session room covers
@@ -1642,9 +1686,12 @@ def build_session(course: str | None = None, size: int | None = None, now: float
         due = _listen_due(_due_cards(st, ids, now), voices)
         backlog = len(due)
         reviews = due[:size]
-        # Review debt comes first: when the backlog is deep, hold new material back.
+        # Review debt comes first: when the backlog is deep, hold new material back. Deep is this session's own
+        # queue (more than two sessions of it) or a large backlog over everything studied (``big_backlog``: the
+        # learner has been away). What the learner asked for today ("Learn more today") is offered all the same.
         room = size - len(reviews)
-        new_budget = 0 if backlog > 2 * size else max(room, min(5, size // 4))
+        new_budget = max(room, min(5, size // 4))
+        deep = backlog > 2 * size or bool(big_backlog(st, now, None if course else backlog))
         seed = int(now // 60)
         met = _met(st)
         exercises: list[dict] = []
@@ -1655,15 +1702,19 @@ def build_session(course: str | None = None, size: int | None = None, now: float
         new_exs: list[tuple[dict, dict]] = []
         unit_notes: list[dict] = []
         lines = _lines(ids)
-        per_line = max(1, new_budget // len(lines)) if new_budget else 0
+        per_line = max(1, new_budget // len(lines))
         fresh: list[tuple[str, dict]] = []
         for line in lines:
             t = track_for(line[0])
+            # the line's room for new items (in halves); behind a deep backlog, only what the learner asked for today
+            fit = min(2 * new_budget, _asked_halves(st, now, line[0])) if deep else 2 * per_line
+            if fit <= 0:
+                continue
             if t:
                 # A track: only its current stage introduces; when that stage runs out of new
                 # items here, the next stage begins in the same session if there is room.
                 # (room is counted in halves: a character of a script unit takes half a place)
-                room_left, ts = 2 * per_line, track_state(st, t, now)
+                room_left, ts = fit, track_state(st, t, now)
                 for cid in line:
                     if room_left <= 0 or ts["new_left"].get(cid, 0) <= 0:
                         continue
@@ -1679,7 +1730,7 @@ def build_session(course: str | None = None, size: int | None = None, now: float
                 limit = stats["new_left"]
                 if pack.get("addon") == "listen":      # one new conversation a session, fewer when some are due in it
                     limit = min(limit, 1, max(0, listening.PER_SESSION - sum(1 for it, _ in reviews if it["type"] == "listening")))
-                fresh += [(line[0], it) for it in _new_items(st, pack, limit, 2 * per_line, ok=listen_gate(st, pack))]
+                fresh += [(line[0], it) for it in _new_items(st, pack, limit, fit, ok=listen_gate(st, pack))]
         # wrong options are drawn from what has been met: the words introduced in this session count
         met |= {it["id"] for _, it in fresh}
         echoes: dict[str, dict] = {}
@@ -1983,16 +2034,23 @@ def _draw_cert(pack: dict, n_q: int, full: bool, rng: random.Random) -> list[tup
 def readiness(st: dict, pack: dict, now: float) -> dict:
     """Are you ready for the real exam? Deliberately strict: the whole course
     met, memory holding, and the last three mock exams all above the in-app
-    pass mark (which is set above the real exam's)."""
+    pass mark (which is set above the real exam's).
+
+    The memory tick is about the whole course, as the other three are: the chance of recalling an item now, averaged
+    over every item of the course, an item not met yet counting as 0. (Averaged over the items met alone, four items
+    answered a minute ago ticked it for a course of a thousand.) So it cannot be ticked before 85% of the course
+    has been met, and the number on the page grows as the course is learned."""
     stats = course_stats(st, pack, now)
-    coverage = round(100 * stats["seen"] / max(stats["total"], 1))
+    met_all = stats["total"] > 0 and stats["seen"] >= stats["total"]
+    coverage = 100 if met_all else min(99, round(100 * stats["seen"] / max(stats["total"], 1)))
+    memory = round(stats["strength"] * stats["seen"] / max(stats["total"], 1))
     recent = [t for t in st["tests"] if t["course"] == pack["id"]][-3:]
     full = [t for t in st["tests"] if t["course"] == pack["id"] and t.get("full")]
     need = pack["exam"]["pass_pct"]
     checks = [
-        {"label": "Met every item in the course", "ok": coverage >= 100, "detail": f"{coverage}% covered"},
-        {"label": "Memory strength at 85% or better", "ok": stats["seen"] > 0 and stats["strength"] >= 85,
-         "detail": f"{stats['strength']}% now"},
+        {"label": "Met every item in the course", "ok": met_all, "detail": f"{coverage}% covered"},
+        {"label": "Memory strength at 85% or better over the whole course", "ok": stats["total"] > 0 and memory >= 85,
+         "detail": f"{memory}% now" if met_all else f"{memory}% now (an item not met yet counts as 0)"},
         {"label": f"Last three mock exams all {need}% or better", "ok": len(recent) == 3 and all(t["pct"] >= need for t in recent),
          "detail": ", ".join(f"{t['pct']}%" for t in recent) or "no mock exams yet"},
         {"label": "Passed a full-length mock", "ok": any(t["passed"] for t in full),
@@ -2010,6 +2068,17 @@ def _typed_mode(it: dict, rng: random.Random) -> str:
     if it["type"] == "dialogue":
         return f"line:{rng.choice(my_lines(it))}"
     return "type_l2"
+
+
+def _checkpoint_name(pack: dict) -> str:
+    """A language course as its checkpoint test names it: a level by the language and the level ("Spanish A1"),
+    an add-on by its whole name, not its first word ("Spanish Picture lessons", "Spanish Swearing & slang"),
+    any other course by its title ("My words (Spanish)")."""
+    head, dash, tail = str(pack["title"]).partition(" — ")
+    if not dash:
+        return head
+    _, role = packs.track_of(pack["id"])
+    return f"{head} {pack['level']}" if role == "stage" and pack.get("level") else f"{head} {tail}"
 
 
 def test_info(course: str, now: float | None = None) -> dict:
@@ -2041,7 +2110,7 @@ def test_info(course: str, now: float | None = None) -> dict:
             ready = seen >= 20
             need = "" if ready else f"Learn {20 - seen} more items to unlock the checkpoint test."
             minutes, pass_pct = 10, 80
-            name = f"{pack['title'].split(' — ')[0]} {pack['title'].split(' — ')[-1].split(' ')[0]} checkpoint test"
+            name = f"{_checkpoint_name(pack)} checkpoint test"
         history = [t for t in st["tests"] if t["course"] == course][-8:]
         # where the marks are being lost, over the last three tests
         agg: dict[str, list] = {}
@@ -2177,6 +2246,11 @@ PLACEMENT_MAX_QUESTIONS = 60          # per course, and per stage of a track (a 
 PLACEMENT_TRACK_MAX = 150             # over a whole track (it walks on into the next stage) ...
 PLACEMENT_TRACK_MORE = 60             # ... and this many more for each stage of the walk tested out of from first unit to last
 PLACEMENT_RUN = 6                     # right answers in a row after which a language unit is asked two first, not three
+# A certificate test stops when this many units in a row drew a blank (not one right answer: the same six answers in
+# a row as PLACEMENT_RUN) and no unit has been known so far. Once a unit is known the test goes on to sample every
+# unit: a certificate's units are not a ladder (its domains come round again), so a blank stretch says nothing
+# about the units after it.
+PLACEMENT_BLANK = PLACEMENT_RUN // PLACEMENT_PER_UNIT["cert"]
 
 
 def _track_cap(pl: dict) -> int:
@@ -2248,10 +2322,29 @@ def _placement_top_up(pl: dict, right: int, proven: set[str]) -> list[dict]:
     return [build_exercise(packs.item_index()[iid], mode, pack, pl["seed"])]
 
 
+def _placement_units(pl: dict) -> int:
+    """How many units the test can ask about, over the whole walk: never a unit placement has nothing to ask of (hands-on
+    questions only), and in a course that is not a track no further than its question cap reaches (60 questions at
+    two a unit are 30 units, however many the course has). The counter and the result count against this."""
+    n = 0
+    for cid in pl["stages"]:
+        pack = packs.get(cid)
+        per, cap, asked = PLACEMENT_PER_UNIT[pack["kind"]], _stage_cap(pack), 0
+        for u in pack["units"]:
+            pool = len(_placement_pool(pack, u))
+            if pool and asked < cap:
+                n += 1
+                asked += min(per, pool)
+    return n
+
+
 def _placement_where(pl: dict) -> dict:
-    """Where the test is: the unit counter over the whole walk, and the stage's level."""
+    """Where the test is: the unit counter over the whole walk (``step`` of ``units``: the units it can ask about),
+    and the stage's level. ``unit`` names the block (a double tap sends the same one twice): it is not for show."""
     pack = packs.get(pl["stages"][pl["si"]])
-    return {"unit": pl["unit"], "units": sum(len(packs.get(c)["units"]) for c in pl["stages"]),
+    asks = lambda p, units: sum(1 for u in units if _placement_pool(p, u))      # noqa: E731
+    before = sum(asks(packs.get(c), packs.get(c)["units"]) for c in pl["stages"][:pl["si"]]) + asks(pack, pack["units"][:pl["su"]])
+    return {"unit": pl["unit"], "step": before + 1, "units": _placement_units(pl),
             "unit_title": pack["units"][pl["su"]]["title"], "stage": pack["id"],
             "level": pack.get("level", "") if track_for(pack["id"]) else ""}
 
@@ -2330,7 +2423,9 @@ def placement_answer(placement_id: str, answers: list, now: float | None = None,
     After a run of right answers a language unit is asked two first and the third only when
     one of the two was wrong, so a learner who keeps passing gets through a stage in two
     thirds of the questions. Certifications sample every unit, since their units are not a
-    ladder."""
+    ladder; but a learner who plainly does not know the material is not asked 60 questions:
+    the test stops after ``PLACEMENT_BLANK`` units in a row with not one right answer, as long
+    as no unit has been known (``early`` in the result)."""
     now = now or time.time()
     index = packs.item_index()
     with state.LOCK:
@@ -2390,10 +2485,13 @@ def placement_answer(placement_id: str, answers: list, now: float | None = None,
             placed = _mark_known(st, pack, cur_unit, proven, now)
         else:
             pl["fails"] += 1
+        pl["blank"] = 0 if right else pl.get("blank", 0) + 1      # units in a row with not one right answer
         pl["placed"] = pl.get("placed", 0) + placed
         pl["unit"] += 1
         pl["su"] += 1
         _placement_skip(pl)
+        # a certificate: the learner plainly does not know the material (PLACEMENT_BLANK), so the test ends here
+        early = not lang and pl["blank"] >= PLACEMENT_BLANK and not pl["passed"] and pl["su"] < len(pack["units"])
         if pl["su"] >= len(pack["units"]):
             # the end of a stage: on into the next one only if every unit of this one was known
             stop = not (pl["stage_passed"] == len(pack["units"]) and pl["si"] + 1 < len(pl["stages"]))
@@ -2401,7 +2499,7 @@ def placement_answer(placement_id: str, answers: list, now: float | None = None,
                 pl.update(si=pl["si"] + 1, su=0, stage_asked=0, stage_passed=0, fails=0,
                           stages_done=pl.get("stages_done", 0) + 1)
         else:
-            stop = pl["stage_asked"] >= _stage_cap(pack) or (lang and pl["fails"] >= 2)
+            stop = pl["stage_asked"] >= _stage_cap(pack) or (lang and pl["fails"] >= 2) or early
         stop = stop or pl["asked"] >= _track_cap(pl)
         if not stop:
             block = _placement_block(st, pl)
@@ -2418,17 +2516,44 @@ def placement_answer(placement_id: str, answers: list, now: float | None = None,
                 level, stage = c.get("level", "") if track_for(cid) else "", cid
                 break
         summary = {"ts": now, "passed_units": len(pl["passed"]),
-                   "units": sum(len(packs.get(c)["units"]) for c in pl["stages"]), "placed": pl["placed"],
+                   "units": _placement_units(pl), "placed": pl["placed"],
                    "asked": pl["asked"], "right": pl["right"], "level": level, "stage": stage}
         st.setdefault("placements", {})[pl["course"]] = summary
         state.save()
+        # ``early``: a certificate test that stopped because that many units in a row drew a blank (the page says so)
         return {"ok": True, "done": True, "feedback": feedback, "passed_unit": passed, **summary,
-                "start_at": start, "course": pl["course"]}
+                "start_at": start, "course": pl["course"], "early": PLACEMENT_BLANK if early else 0}
 
 
 # ---------------------------------------------------------------------------
 # overview + stats
 # ---------------------------------------------------------------------------
+def _more_to_meet(st: dict, c: dict) -> bool:
+    """Could this course (its ``course_stats``) introduce something new on a later day, as things stand? Not a unit
+    waiting for its course unit, not a conversation whose words are not known yet or that has no voice here, and
+    nothing at all with new items switched off."""
+    if c["silent"]:
+        return False
+    if c["listen"] is not None:
+        return c["listen"]["ready"] > 0
+    if int(st["settings"]["new_per_day"]) <= 0:
+        return False
+    return c["hold"]["open"] > 0 if c["hold"] else c["seen"] < c["total"]
+
+
+def _next_days(st: dict, mine: list[dict], now: float) -> int | None:
+    """Once today is done: how many days until there is something to do again. 1 (tomorrow) while a course still
+    has new items to give, else the days until the next review falls due; None when nothing is scheduled at all.
+    Home says it, so "nothing until tomorrow" is never said of a course whose next review is a month away."""
+    if any(_more_to_meet(st, c) for c in mine):
+        return 1
+    eod, index = end_of_day(st, now), packs.item_index()
+    ids = {c["id"] for c in mine if not c["silent"]}
+    due = [card["due"] for iid, card in st["cards"].items()
+           if card.get("reps") and card["due"] > eod and (index.get(iid) or {}).get("pack") in ids]
+    return days_since(st, now, min(due)) if due else None
+
+
 def overview(now: float | None = None, voices: list[str] | None = None) -> dict:
     """``voices``: the languages this device has a local voice for (None: not said). A listening add-on
     whose language has none shows nothing due or new (``silent``): it is not issued as listening."""
@@ -2447,6 +2572,10 @@ def overview(now: float | None = None, voices: list[str] | None = None) -> dict:
         if mine and d["answers"] == 0 and not off and not any(c["due"] or c["new_left"] for c in mine):
             events += streak.credit_rest_day(st, now)      # nothing scheduled: the day counts
         index, enrolled = packs.item_index(), set(_enrolled(st))
+        held = big_backlog(st, now, sum(c["due"] for c in mine))
+        if held:                 # new items wait for the reviews: only what the learner asked for today is on offer
+            for c in mine:
+                c["new_left"], c["new_chars"] = _asked_new(st, now, c["id"])
         out = {
             "events": events,
             "problem": state.take_error(),
@@ -2458,7 +2587,8 @@ def overview(now: float | None = None, voices: list[str] | None = None) -> dict:
             "today": {"due": sum(c["due"] for c in mine), "new_left": sum(c["new_left"] for c in mine),
                       "new_chars": sum(c["new_chars"] for c in mine),
                       "answers": d["answers"], "correct": d["correct"], "sessions": d["sessions"],
-                      "new": d["new"], "reviews": d["reviews"], "day": day_of(st, now)},
+                      "new": d["new"], "reviews": d["reviews"], "day": day_of(st, now),
+                      "backlog": held, "next_days": _next_days(st, mine, now)},
             "settings": dict(st["settings"]),
             "placements": {k: dict(v) for k, v in st.get("placements", {}).items()},
             "mistakes": sum(1 for iid in st.get("mistakes", {}) if iid in index and index[iid]["pack"] in enrolled),

@@ -1,8 +1,10 @@
 """Start Nereid from its downloaded folder.
 
-"Start Nereid.bat" (Windows) and start.sh (macOS, Linux) run this with the Python they set up in ``.venv``,
-once the packages are installed. It is the download's, not the app's: the app is ``nereid/``, and
-``python -m nereid`` starts it as before.
+"Start Nereid.bat" (Windows) runs this with the Python the download carries (``python/python.exe``, its
+packages beside it), or, when that one is missing or will not start, with the Python it set up in ``.venv``;
+start.sh (macOS, Linux) with the one in ``.venv``. It is the download's, not the app's: the app is
+``nereid/``, and ``python -m nereid`` starts it as before. (The download's own Python does not put this
+file's folder on its path by itself; the lines under the imports do, whichever Python runs it.)
 
     --carry-over   the start file chose where progress is kept (it set NEREID_FILE): the first time, a save
                    that an earlier copy kept in this folder is copied there

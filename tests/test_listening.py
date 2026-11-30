@@ -466,7 +466,9 @@ def test_the_exercise_carries_what_to_say_and_ask_but_no_answers():
     assert stages == sorted(stages, key=lambda x: x != "gist") and 1 <= stages.count("gist") <= 2 and 2 <= stages.count("detail") <= 3
     for q in ex["questions"]:
         assert set(q) <= {"n", "stage", "kind", "q", "options", "steps"}       # never answer, why or lines
-    assert ex["scene"] == it["scene"] and ex["predict"]["options"] == it["predict"]["options"] and "heard" not in ex["predict"]
+    # the prediction's words, shuffled (the files list the heard ones first), and never which were heard
+    assert ex["scene"] == it["scene"] and sorted(ex["predict"]["options"]) == sorted(it["predict"]["options"])
+    assert "heard" not in ex["predict"]
     text = str(ex)
     assert all(q["why"] not in text for q in it["questions"]) and all(ln["l1"] not in text for ln in it["lines"])
 
@@ -479,7 +481,8 @@ def test_japanese_speaks_the_say_text_at_the_level_rate():
     it = packs.item_index()[ex["item"]]
     assert [ln["say"] for ln in ex["lines"]] == [ln["say"] for ln in it["lines"]]      # the kanji spelling, for the voice
     assert ex["lines"][0]["say"] != it["lines"][0]["l2"] and ex["rate"] == 0.8
-    assert ex["predict"]["options_rom"] == it["predict"]["options_rom"]
+    rom = dict(zip(it["predict"]["options"], it["predict"]["options_rom"]))      # each word keeps its rōmaji
+    assert ex["predict"]["options_rom"] == [rom[o] for o in ex["predict"]["options"]]
     # an A2 conversation is played at 0.9
     a2 = next(i for u in packs.get("japanese-listen")["units"] if u["level"] == "A2" for i in u["items"])
     ex2 = engine.build_exercise(a2, "listening", packs.get("japanese-listen"))
@@ -514,6 +517,29 @@ def test_a_draw_asks_four_or_five_and_differs_on_return():
                 assert 4 <= len(first) <= 5 and len(set(first)) == len(first)
                 assert set(first) != set(again), it["id"]
                 assert sum(it["questions"][i]["stage"] == "gist" for i in first) in (1, 2)
+
+
+def test_the_prediction_words_are_shown_in_no_telling_order():
+    """The files list the words that are heard first (in 86 of 95 predictions when this was written): shown
+    in file order, "the first three" was the answer. The page gets them shuffled, each with its romanisation."""
+    n = heard_first = 0
+    for p in ("spanish-listen", "japanese-listen", "mandarin-listen", "korean-listen", "french-listen"):
+        pack = packs.get(p)
+        for u in pack["units"]:
+            for it in u["items"]:
+                pred = it.get("predict")
+                if not pred:
+                    continue
+                ex: dict = {}
+                listening.exercise(ex, it, pack, seed=3)
+                shown = ex["predict"]
+                assert sorted(shown["options"]) == sorted(pred["options"]), it["id"]
+                if pred.get("options_rom"):
+                    rom = dict(zip(pred["options"], pred["options_rom"]))
+                    assert [rom[o] for o in shown["options"]] == shown["options_rom"], it["id"]
+                n += 1
+                heard_first += set(shown["options"][:len(pred["heard"])]) == set(pred["heard"])
+    assert n > 80 and heard_first < 0.2 * n, (n, heard_first)
 
 
 def test_detail_questions_are_asked_in_the_order_the_conversation_answers_them():

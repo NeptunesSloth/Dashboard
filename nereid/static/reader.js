@@ -23,7 +23,21 @@ async function loadLangs() {
   }
 }
 const hasLookup = (lang) => LOOKUP.includes(lang);
-const noLookupNote = (lang) => `Lookup for ${LANG_NAME[lang] || 'this language'} is coming; for now it covers ${LOOKUP.map((l) => LANG_NAME[l] || l).join(', ')}.`;
+/** The languages that have a dictionary, in words: "Spanish, French and Korean". */
+const lookupNames = () => { const n = LOOKUP.map((l) => LANG_NAME[l] || l); return n.length > 1 ? `${n.slice(0, -1).join(', ')} and ${n[n.length - 1]}` : n.join(''); };
+/** Said plainly, with no promise: a language without a dictionary has no lookup; its books can still be read and heard. */
+const noLookupNote = (lang) => `There is no word lookup for ${lang === 'other' || !LANG_NAME[lang] ? 'this language' : LANG_NAME[lang]}: lookup covers ${lookupNames()}.`;
+/** The language the learner studies: the first one enrolled that has a dictionary (else the first that has one).
+ *  The Dictionary, My words, the import picker and the starter shelf start on it, not on Spanish whatever is studied. */
+function studyLang() {
+  const ov = C && C.ov ? C.ov() : null;
+  const by = new Map(((ov && ov.courses) || []).map((c) => [c.id, c]));
+  for (const id of ((ov && ov.settings && ov.settings.courses) || [])) {
+    const c = by.get(id); const l = c && c.kind === 'language' ? String(c.lang || '').split('-')[0] : '';
+    if (l && hasLookup(l)) return l;
+  }
+  return LOOKUP[0] || 'es';
+}
 const speechNote = (lang) => voiceNote(lang, LANG_NAME);
 /** The "no voice" explanation is shown in full once per session (per language); after that a muted icon carries it. */
 const noteFirstTime = (lang) => !!noVoiceOnce(lang, LANG_NAME);
@@ -344,7 +358,7 @@ async function showCard(word, lang, ctx = '', around = null, tapped = null) {
   const more = hiddenSenses || also ? `<details class="lk-more"><summary>More meanings ▾</summary>${hiddenSenses ? `<ol class="lk-senses" start="3">${hiddenSenses}</ol>` : ''}${also ? `<p class="small dim lk-also">It may also be</p><ul class="lk-alsos">${also}</ul>` : ''}</details>` : '';
   const target = r.found ? r.lemma : r.word;
   el.innerHTML = `${head(r.word || word, ROM.has(lang) && !r.reading ? r.rom : '')}${reading}${path}
-    ${r.found ? `<ol class="lk-senses">${shown}</ol>${r.weak ? '<p class="dim small">The dictionary only knows this spelling as a name; its everyday meaning may be missing. Add your own below.</p>' : ''}`
+    ${r.found ? `<ol class="lk-senses">${shown}</ol>${r.weak ? `<p class="dim small">${/^a guess:/.test(String(r.gram || '')) ? 'This reading is a guess: the word is not in the dictionary as written, and it may be another word. Check it against the sentence, or add your own meaning below.' : 'The dictionary only knows this spelling as a name; its everyday meaning may be missing. Add your own below.'}</p>` : ''}`
     : '<p class="lk-only">Not in the dictionary yet.</p>'}
     ${more}
     ${r.saved ? `<p class="small"><span class="tag good">Saved</span> in My words. <button class="btn quiet small" data-unsave="${esc(target)}">Remove</button></p>`
@@ -431,9 +445,9 @@ function starterHtml(list) {
   const { esc, num } = C;
   starter = list.filter((e) => e && SHELF_LANGS.includes(String(e.lang)));
   if (!starter.length) return '';
-  let on = store.get('nereid.starter-lang');
-  if (!SHELF_LANGS.includes(on)) on = starter[0].lang;
   const langs = SHELF_LANGS.filter((l) => starter.some((e) => e.lang === l));
+  let on = store.get('nereid.starter-lang');
+  if (!langs.includes(on)) on = langs.includes(studyLang()) ? studyLang() : starter[0].lang;      // the language studied, until one is chosen
   const row = (e) => {
     const pct = readPct(num(e.pos), num(e.chars));
     return `<li class="row st-row"><div class="grow"><a href="/read?book=${encodeURIComponent(e.id)}" data-link class="bk-title" lang="${esc(e.lang)}">${esc(e.title)}</a>
@@ -485,9 +499,55 @@ function poemHtml(toks, lines) {
   flush();
   return rows.join('');
 }
+/* ---------------- words by keyboard ---------------- */
+// A page holds hundreds of words: each as a tab stop would bury everything after the text. So the text is ONE stop
+// (a roving tabindex: the word last on, else the first one) and the arrow keys move within it: Left / Right to the
+// word before / after, Up / Down to the line above / below, Home / End to the ends of the line. Enter or Space
+// looks the word up, as a tap does. Used by a book's page, a poem and the transcript of a listening conversation.
+const wordBox = (w) => w.getClientRects()[0] || w.getBoundingClientRect();
+function wordOnLine(all, w, dir) {            // dir -1 / 1: the nearest word on the line above / below; 0: this line
+  const r = wordBox(w); const mid = (r.left + r.right) / 2; const half = Math.max(4, r.height / 2);
+  let best = null, bestDy = 0, bestGap = 0; const line = [];
+  for (const o of all) {
+    const b = wordBox(o); const dy = (b.top - r.top) * (dir || 1);
+    if (!dir) { if (Math.abs(dy) < half) line.push(o); continue; }
+    if (dy < half) continue;                                     // not on a line further that way
+    const gap = Math.abs((b.left + b.right) / 2 - mid);
+    if (!best || dy < bestDy - half || (Math.abs(dy - bestDy) < half && gap < bestGap)) { best = o; bestDy = dy; bestGap = gap; }
+  }
+  return dir ? best : line;
+}
+export function wordKeys(root) {
+  if (!root) return;
+  const all = () => [...root.querySelectorAll('.w')];
+  // the one word that is the text's tab stop (only it carries a tabindex)
+  const stop = (w) => { w.setAttribute('tabindex', '0'); root.querySelectorAll('.w[tabindex]').forEach((x) => { if (x !== w) x.removeAttribute('tabindex'); }); };
+  const first = root.querySelector('.w');
+  if (first && !root.querySelector('.w[tabindex]')) stop(first);
+  if (root.dataset.wordKeys) return;                 // (a text may be filled line by line: the keys are bound once)
+  root.dataset.wordKeys = '1';
+  root.addEventListener('click', (e) => { const w = e.target.closest ? e.target.closest('.w') : null; if (w) stop(w); });      // the keys go on from a word that was tapped
+  root.addEventListener('keydown', (e) => {
+    const w = e.target.closest ? e.target.closest('.w') : null;
+    if (!w || e.ctrlKey || e.metaKey || e.altKey) return;
+    const list = all(); const i = list.indexOf(w); let to = null;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); w.click(); return; }
+    if (e.key === 'ArrowRight') to = list[i + 1];
+    else if (e.key === 'ArrowLeft') to = list[i - 1];
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') to = wordOnLine(list, w, e.key === 'ArrowDown' ? 1 : -1);
+    else if (e.key === 'Home' || e.key === 'End') { const line = wordOnLine(list, w, 0); to = e.key === 'Home' ? line[0] : line[line.length - 1]; }
+    else return;
+    e.preventDefault(); e.stopPropagation();           // (the arrows turn the page only when the text does not have the focus)
+    if (to && to !== w) { to.setAttribute('tabindex', '0'); to.focus(); stop(to); }
+  });
+}
+const keysHint = (lookup = true) => `With the keyboard: Tab to the text, the arrow keys move from word to word, Enter ${lookup ? 'looks one up' : 'plays one'}.`;
+export const KEYS_HINT = keysHint();
+
 /** Tap a word: highlight it, speak it if audio is on, and look it up with its sentence around it. */
 function bindWords(el, text, lang) {
   const num = C.num;
+  wordKeys(el);
   el.onclick = (ev) => {
     const w = ev.target.closest('.w'); if (!w) return;
     C.view.querySelectorAll('.w.on').forEach((x) => x.classList.remove('on')); w.classList.add('on');
@@ -512,7 +572,7 @@ async function renderPoem(id, r) {
     <article class="page poem${showR ? '' : ' no-r'}${showT ? '' : ' no-en'}" lang="${esc(lang)}" id="rd">
       <p class="dim small" style="margin:0 0 12px">${esc(b.author)}</p>${poemHtml(toks, lines)}</article>
     ${creditHtml(b)}
-    <p class="dim small" style="text-align:center">${hasLookup(lang) ? 'Tap any word for its meaning.' : 'Tap any word to hear it.'}</p></div>
+    <p class="dim small" style="text-align:center">${hasLookup(lang) ? 'Tap any word for its meaning.' : 'Tap any word to hear it.'} ${esc(keysHint(hasLookup(lang)))}</p></div>
     <div class="rd-side"><p class="rd-hint dim small">${hasLookup(lang) ? 'Tap a word in the poem: its meaning and a way to save it appear here.' : 'Tap a word to hear it.'}</p>
       <aside id="lk" class="lookup" aria-live="polite" hidden></aside></div></div>
     <div id="rd-pad" aria-hidden="true"></div>`;
@@ -537,8 +597,9 @@ async function renderBooks() {
     <section class="panel"><h2>Add a book</h2>
       <p class="dim small">EPUB, PDF, plain text, Markdown or HTML. The text is taken out here on this device and kept by this app's server, so your phone and your computer share one shelf. Scanned PDFs (pictures of pages) have no text to read.</p>
       <div class="row imp"><label class="field grow" style="margin:0"><span>Language of the book</span>
-        <select class="in" id="rb-lang">${Object.entries(langs).map(([k, v]) => `<option value="${esc(k)}" ${k === 'es' ? 'selected' : ''}>${esc(v)}${hasLookup(k) || k === 'other' ? '' : ' (lookup coming)'}</option>`).join('')}</select></label>
+        <select class="in" id="rb-lang">${Object.entries(langs).map(([k, v]) => `<option value="${esc(k)}" ${k === studyLang() ? 'selected' : ''}>${esc(v)}${hasLookup(k) ? '' : ' (no lookup)'}</option>`).join('')}</select></label>
       <label class="btn primary">Choose a file<input type="file" id="rb-file" accept=".epub,.pdf,.txt,.md,.html,.htm,application/epub+zip,application/pdf,text/plain" hidden></label></div>
+      <p class="dim small" id="rb-note">Words can be looked up in ${esc(lookupNames())}. A book in any other language can still be read here, and heard if this device has a voice for it: there is no lookup for it.</p>
       <p class="small" id="rb-msg" role="status"></p>
       <p class="dim small" style="margin:0">Shelf: ${num(r.books.length)} of ${num(r.max_count)} books, ${kb(num(r.used))} of ${kb(num(r.max_bytes))}.</p></section>
     <section class="panel shelf">${r.books.length ? `<ul class="list">${r.books.map((b) => {
@@ -610,7 +671,7 @@ async function renderBook(id) {
         <span class="dim small num grow" style="text-align:center">Page ${i + 1} of ${pages.length} · ${readPct(e, num(b.chars) || text.length)}% read</span>
         <button class="btn primary" id="rd-next" ${i < pages.length - 1 ? '' : 'disabled'}>Next</button></div>
       ${i === pages.length - 1 ? creditHtml(b) : ''}
-      <p class="dim small" style="text-align:center">${hasLookup(lang) ? 'Tap any word for its meaning.' : `Tap any word to hear it. ${esc(noLookupNote(lang))}`}</p></div>
+      <p class="dim small" style="text-align:center">${hasLookup(lang) ? 'Tap any word for its meaning.' : `Tap any word to hear it. ${esc(noLookupNote(lang))}`} ${esc(keysHint(hasLookup(lang)))}</p></div>
       <div class="rd-side"><p class="rd-hint dim small">${hasLookup(lang) ? 'Tap a word on the page: its meaning, its grammar and a way to save it appear here, beside the text.' : 'Tap a word on the page to hear it.'}</p>
         <aside id="lk" class="lookup" aria-live="polite" hidden></aside></div></div>
       <div id="rd-pad" aria-hidden="true"></div>`;
@@ -630,7 +691,7 @@ async function renderBook(id) {
   await draw();
 }
 
-let dictLang = 'es', dictDir = 'from', dictQ = '';
+let dictLang = '', dictDir = 'from', dictQ = '';      // dictLang: the language studied (studyLang) until one is chosen here
 const DICT_HINT = { es: 'Busca una palabra: casas, dímelo, cúrale…', fr: 'Cherche un mot : chevaux, l’homme, dit-il…',
   zh: 'Characters or pinyin: 学习, xuéxí, xue2xi2, xuexi…', ja: 'Kanji, kana or rōmaji: 食べました, たべる, taberu…',
   ko: '단어 검색: 먹었어요, 학교에서… or romanised: hakgyo' };
@@ -641,6 +702,7 @@ const DICT_ABOUT = { es: 'About 85,000 Spanish words with their forms, plus your
   ko: 'About 32,000 Korean words and 320,000 conjugated forms (English Wiktionary, CC BY-SA 4.0), plus your own entries. Particles and endings are taken off for you. ' };
 function renderDict() {
   const { esc } = C;
+  if (!hasLookup(dictLang)) dictLang = studyLang();
   const name = LANG_NAME[dictLang] || dictLang;
   C.view.innerHTML = `${tabs('dict')}
     <section class="panel"><div class="row" style="margin-bottom:10px">${langPicker('d-lang', dictLang)}<div class="tabs seg" style="margin:0">
@@ -681,9 +743,10 @@ function renderDict() {
   C.setKeys((ev) => { if (ev.key === 'Escape') closeCard(); });
 }
 
-let wordsLang = 'es';
+let wordsLang = '';          // the language studied (studyLang) until one is chosen here
 async function renderWords() {
   const { esc, num } = C;
+  if (!hasLookup(wordsLang)) wordsLang = studyLang();
   C.view.innerHTML = `${tabs('words')}<p class="loading">Gathering your words…</p>`;
   bindTabs();
   const r = await C.api(`/api/words?lang=${encodeURIComponent(wordsLang)}`);
