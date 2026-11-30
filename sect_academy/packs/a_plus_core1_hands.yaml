@@ -1,0 +1,257 @@
+# CompTIA A+ Core 1 (220-1201) - hands-on questions (the exam's performance-based questions).
+# Original content written against the public exam objectives (V15, document version 4.0). No real exam items.
+# Types: table, lines, match (docs/ACADEMY_CONTENT.md, "Hands-on questions"); Core 1 has no command-line objective.
+# Covers 1.1 replacement parts, 1.2 / 1.3 mobile connectivity, 2.1 ports, 2.4 / 2.6 DHCP and SOHO addressing,
+# 2.8 tools, 3.2 connectors, 3.3-3.6 building a PC, 3.4 RAID, 3.8 printer maintenance, 4.1 virtualization,
+# 4.2 cloud, 5.1 / 5.2 PC and drive faults, 5.5 wireless interference, 5.6 printer faults.
+# Addresses are from private space and the documentation ranges (RFC 5737).
+part_of: a-plus-core1
+units:
+  - id: ap1-h
+    title: "Hands-on practice"
+    domain: "5"
+    goal: "I can choose compatible parts for a PC or laptop, pick a RAID level, set up SOHO addressing, match connectors, tools, ports and printer fixes, plan virtual machines, and read a drive's S.M.A.R.T. data and a Wi-Fi scan."
+    notes: |
+      The exam opens with a few **performance-based questions**: parts to choose for a build, connectors to drag onto ports, a symptom to match to its cause. Here they are **hands-on** questions, one card each.
+
+      - **Every part must be right.** One wrong cell, pair or line makes the answer wrong.
+      - **Read the need in each row.** It holds the detail that decides the answer: a socket, a slot's key, a disk count, "any two disks".
+      - **Compatibility** is socket, memory generation and form factor first, then power and firmware.
+      - **RAID**: 1 mirrors, 0 stripes with no safety, 5 gives up one disk to parity, 6 two, and 10 mirrors then stripes.
+      - **Symptoms**: choose the most likely cause, the one the clue points to, not every cause that is possible.
+
+      After you check, every part is marked right or wrong, with what was expected.
+    items:
+      - id: ap1-h-01
+        type: table
+        domain: "1"
+        q: "A technician is upgrading and repairing laptops. For each job, choose the part that fits what the laptop has."
+        cols: [Job, What the laptop has, Part to fit]
+        rows:
+          - ["Add memory", "Two SODIMM slots; one holds a 16 GB DDR5-5600 module", {ans: "16 GB DDR5-5600 SODIMM", from: ["16 GB DDR4-3200 SODIMM", "16 GB DDR5-5600 SODIMM", "16 GB DDR5-5600 DIMM", "16 GB DDR5-5600 ECC RDIMM"]}]
+          - ["Replace the SSD", "One M.2 2280 slot, M key, wired for PCIe NVMe only", {ans: "M.2 2280 NVMe SSD", from: ["M.2 2280 NVMe SSD", "M.2 2280 SATA SSD", "mSATA SSD", "2.5-inch SATA SSD"]}]
+          - ["Replace the Wi-Fi card", "An M.2 2230 E-key slot with two antenna leads", {ans: "M.2 2230 E-key Wi-Fi 6E card", from: ["M.2 2230 E-key Wi-Fi 6E card", "Mini PCIe Wi-Fi card", "M.2 2242 B-key cellular modem", "USB Wi-Fi adapter"]}]
+          - ["Replace the battery", "A swollen internal battery with the maker's part number printed on it", {ans: "A new battery with the same part number", from: ["A new battery with the same part number", "Any lithium-ion pack of the same voltage", "A used battery from a scrapped laptop of another model"]}]
+          - ["Replace the keyboard", "A keyboard riveted to the palm-rest cover", {ans: "The palm-rest cover with the keyboard fitted", from: ["The palm-rest cover with the keyboard fitted", "The keyboard on its own", "A USB keyboard"]}]
+          - ["Replace the screen", "A touch screen: the glass is cracked and touch has stopped working", {ans: "A display assembly with the digitizer", from: ["A display assembly with the digitizer", "An LCD panel without a digitizer", "A screen protector"]}]
+        why: "Laptops take SODIMMs, and DDR5 and DDR4 are keyed differently; matching the size and speed of the fitted module lets the pair run in dual channel. An M-key slot wired for NVMe only will not see an M.2 SATA SSD even though it fits; mSATA and 2.5-inch drives need other connectors. Wi-Fi cards sit in the short 2230 E-key slot. A swollen battery is replaced with the maker's part, never pressed back in or charged, and the old one goes to battery recycling. A keyboard riveted to the palm rest is changed together with the palm rest. On a touch screen the digitizer is the touch layer, so a panel without one leaves touch dead."
+
+      - id: ap1-h-02
+        type: match
+        domain: "1"
+        q: "Match each user's need to the phone or laptop feature that meets it."
+        pairs:
+          - ["Get the laptop online on a train through the phone's 5G plan", "Mobile hotspot (tethering)"]
+          - ["Pay at a café's card reader by holding the phone close to it", "NFC"]
+          - ["Use a new headset that is in pairing mode and asks for a PIN", "Bluetooth pairing"]
+          - ["Move the phone number to a new phone that has no SIM tray", "eSIM"]
+          - ["Have the same calendar and contacts on the phone and the laptop", "Account synchronization"]
+          - ["Keep calls and texts but avoid data charges while travelling abroad", "Turn off data roaming"]
+          - ["A delivery app needs the driver's position on a map", "Location services (GPS)"]
+          - ["Staff-owned phones get the work mail app and a PIN rule, while personal data stays private", "MDM with a BYOD work profile"]
+        decoys: ["Port replicator", "Developer mode"]
+        why: "A hotspot shares the phone's cellular data over Wi-Fi (or USB / Bluetooth tethering). NFC works over a few centimetres, which is what contactless payment uses. Bluetooth pairing finds the device in pairing mode and confirms it with a PIN. An eSIM is a SIM profile downloaded into the phone, moved by the carrier or the phone's transfer tool. Synchronising an account (Exchange, Google, iCloud) keeps calendar and contacts the same everywhere. Turning off data roaming stops foreign data use while calls and texts still arrive. Location services use GPS (and cell and Wi-Fi positions). MDM enrols a staff-owned phone with a work profile: the company manages its apps and rules there and cannot see the personal side. A port replicator adds ports to a laptop, and developer mode is a risk, not a feature for users."
+
+      - id: ap1-h-03
+        type: table
+        domain: "2"
+        q: "A small office's router has the LAN address 192.168.10.1/24, and its DHCP server leases 192.168.10.100 to .199. Complete the setup."
+        cols: [Device or setting, Need, Choose]
+        rows:
+          - ["Printer: IP address", "A static address outside the DHCP pool", {ans: "192.168.10.50", from: ["192.168.10.50", "192.168.10.150", "192.168.10.255", "192.168.11.50"]}]
+          - ["Printer: subnet mask", "The LAN's mask", {ans: "255.255.255.0", from: ["255.255.0.0", "255.255.255.0", "255.255.255.128"]}]
+          - ["Printer: default gateway", "Reach the internet", {ans: "192.168.10.1", from: ["192.168.10.0", "192.168.10.1", "192.168.10.100", "192.168.10.255"]}]
+          - ["Owner's PC (MAC 58-11-22-AB-CD-EF)", "Always gets 192.168.10.120 from DHCP", {ans: "DHCP reservation", from: ["DHCP reservation", "DHCP exclusion", "A shorter lease time"]}]
+          - ["Addresses .100 to .109", "Never leased: kept for a batch of access points", {ans: "DHCP exclusion", from: ["DHCP reservation", "DHCP exclusion", "A shorter lease time"]}]
+          - ["A laptop shows 169.254.33.7", "What the address means", {ans: "No DHCP server answered (APIPA)", from: ["It leased the address from the router", "No DHCP server answered (APIPA)", "It is a public address from the ISP", "It is the loopback address"]}]
+          - ["Router's WAN port: 203.0.113.58", "What kind of address it is", {ans: "Public", from: ["Public", "Private (RFC 1918)", "APIPA", "Loopback"]}]
+        why: "A static address must sit inside the LAN (192.168.10.x) but outside the pool, or DHCP may hand it to another device; .255 is the broadcast address and 192.168.11.50 another network. The mask is the LAN's /24, 255.255.255.0, and the gateway is the router's LAN address, .1. A reservation makes DHCP always give one MAC address the same IP; an exclusion keeps addresses from ever being leased. 169.254.x.x is APIPA: Windows gives itself one when no DHCP server answers, so the laptop can reach only other APIPA hosts. 203.0.113.58 is outside the private ranges (10/8, 172.16/12, 192.168/16): the public address the ISP gave the router."
+
+      - id: ap1-h-04
+        type: match
+        domain: "2"
+        q: "Match each service in a small office to the TCP port it listens on by default."
+        pairs:
+          - ["Mail apps read mail kept on the server, in sync on every device", "143"]
+          - ["An old mail client downloads mail and deletes it from the server", "110"]
+          - ["The mail server receives mail from other mail servers", "25"]
+          - ["Staff open a Windows PC's desktop from home through the VPN", "3389"]
+          - ["Windows file sharing straight over TCP, without NetBIOS", "445"]
+          - ["Windows file sharing over the old NetBIOS session service", "139"]
+          - ["Applications look up user accounts in the directory", "389"]
+          - ["An encrypted command line to the Linux server", "22"]
+        decoys: ["23", "53"]
+        why: "IMAP (143) keeps mail on the server and syncs folders across devices; POP3 (110) downloads it, by default removing it from the server. SMTP (25) carries mail between servers. Remote Desktop listens on 3389. SMB runs directly on TCP 445; the older NetBIOS over TCP/IP uses 137 to 139, with 139 for its sessions, where file sharing ran. LDAP is 389 and SSH 22. 23 is Telnet, which is not encrypted, and 53 is DNS: name lookups, not account lookups."
+
+      - id: ap1-h-05
+        type: match
+        domain: "2"
+        q: "Match each job on the office network to the tool for it."
+        pairs:
+          - ["Find which unlabelled patch-panel port a wall jack's cable ends at", "Toner probe"]
+          - ["Terminate a new cable run on the back of the patch panel", "Punchdown tool"]
+          - ["Fit RJ45 plugs to the ends of a new patch cable", "Crimper"]
+          - ["Remove the outer jacket of a Cat 6 cable without nicking the pairs", "Cable stripper"]
+          - ["Check that a new patch cable's eight wires are in order, with none open or shorted", "Cable tester"]
+          - ["Check that a switch port sends and receives with no device attached", "Loopback plug"]
+          - ["Pick the least crowded channel before installing an access point", "Wi-Fi analyzer"]
+          - ["Copy all the traffic on one link to a monitoring laptop without touching the switch's settings", "Network tap"]
+        why: "A toner puts a signal on the cable at the jack and the probe finds the wire carrying it at the panel. A punchdown tool seats each wire in the patch panel's or block's IDC slots and trims it. A crimper presses the RJ45 plug's pins onto the wires after a stripper has removed the jacket. A cable tester checks each wire end to end for order (the wiremap), opens and shorts. A loopback plug sends a port's output back into its input. A Wi-Fi analyzer shows the networks on each channel and their signal. A tap sits in the link and copies its traffic, unlike a mirror port, which is set on the switch."
+
+      - id: ap1-h-06
+        type: table
+        domain: "3"
+        q: "Build a workstation for a video editor around one CPU: socket AM5, DDR5 memory only, 105 W, sold without a cooler. For each part, choose the one that is compatible and meets the need."
+        cols: [Part, Need, Choose]
+        rows:
+          - ["Motherboard", "Fits the CPU; full-size ATX", {ans: "AM5 ATX board", from: ["AM4 ATX board", "AM5 ATX board", "AM5 Mini-ITX board", "LGA 1851 ATX board"]}]
+          - ["Memory", "32 GB as two modules, to run in dual channel", {ans: "2 × 16 GB DDR5 DIMM", from: ["1 × 32 GB DDR5 DIMM", "2 × 16 GB DDR4 DIMM", "2 × 16 GB DDR5 DIMM", "2 × 16 GB DDR5 SODIMM"]}]
+          - ["CPU cooling", "The CPU comes with no cooler", {ans: "An AM5 tower cooler, with thermal paste", from: ["An AM5 tower cooler, with thermal paste", "An LGA 1851 tower cooler", "Case fans only", "A thermal pad, no heat sink"]}]
+          - ["Boot drive", "The fastest drive for the board's M.2 slot", {ans: "M.2 NVMe SSD", from: ["3.5-inch 7200 rpm HDD", "2.5-inch SATA SSD", "M.2 NVMe SSD", "M.2 SATA SSD"]}]
+          - ["Power supply", "The GPU needs 750 W or more and a native 12V-2x6 power cable", {ans: "850 W ATX 3.1, with a 12V-2x6 cable", from: ["550 W ATX, 6+2-pin cables only", "750 W ATX, 6+2-pin cables only", "850 W ATX 3.1, with a 12V-2x6 cable"]}]
+          - ["Case", "Holds the ATX board", {ans: "ATX mid tower", from: ["ATX mid tower", "microATX mini tower", "Mini-ITX cube"]}]
+          - ["Firmware", "Windows 11 will install", {ans: "UEFI, with Secure Boot and TPM 2.0 on", from: ["Legacy BIOS (CSM) mode", "UEFI, with Secure Boot and TPM 2.0 on", "UEFI, with the TPM off"]}]
+        why: "An AM5 board takes AM5 CPUs and DDR5 only; AM4 and Intel's LGA 1851 are other sockets, and a Mini-ITX board is not the ATX asked for. Two matched DIMMs fill both memory channels (one module runs single channel); DDR4 is keyed differently and SODIMMs are laptop modules. A CPU sold without a cooler needs one made for its socket, with a thin layer of thermal paste. An NVMe SSD runs over PCIe lanes, several times faster than SATA. The power supply must meet the GPU's wattage and give it a native 12V-2x6 cable (ATX 3.x). An ATX board needs an ATX case. Windows 11 needs UEFI with Secure Boot capability and TPM 2.0 (on AMD, the firmware TPM)."
+
+      - id: ap1-h-07
+        type: table
+        domain: "3"
+        q: "Choose the RAID level for each server, and the usable space it leaves. The need in each row decides it."
+        cols: [Server, Disks, Need, RAID level, Usable space]
+        rows:
+          - ["Web server boot volume", "2 × 1 TB", "Keeps running if one disk fails", {ans: "1", from: ["0", "1", "5", "6", "10"]}, {ans: "1 TB", from: ["0.5 TB", "1 TB", "2 TB"]}]
+          - ["Video render scratch", "2 × 2 TB", "Fastest and largest; the files can be made again", {ans: "0", from: ["0", "1", "5", "6", "10"]}, {ans: "4 TB", from: ["2 TB", "3 TB", "4 TB"]}]
+          - ["File server", "4 × 4 TB", "Survives one disk failing, with the most space", {ans: "5", from: ["0", "1", "5", "6", "10"]}, {ans: "12 TB", from: ["8 TB", "12 TB", "16 TB"]}]
+          - ["Backup store", "6 × 8 TB", "Survives any two disks failing at once, with the most space", {ans: "6", from: ["0", "1", "5", "6", "10"]}, {ans: "32 TB", from: ["24 TB", "32 TB", "40 TB", "48 TB"]}]
+          - ["Database", "4 × 2 TB", "Survives a disk failing; fast writes, so no parity; one volume on all four disks", {ans: "10", from: ["0", "1", "5", "6", "10"]}, {ans: "4 TB", from: ["2 TB", "4 TB", "6 TB"]}]
+        why: "RAID 1 mirrors two disks: half the raw space, and either disk may fail. RAID 0 stripes with no redundancy: all the space and the speed, and one failure loses everything, which is acceptable only for data that can be re-created. RAID 5 spends one disk's worth of space on parity (n − 1 disks: 12 TB) and survives one failure; RAID 6 spends two (n − 2: 32 TB) and survives any two. RAID 10 stripes across mirrored pairs: half the space (4 TB), no parity to calculate on each write, and it survives one disk per pair, but not any two (both disks of one pair is fatal)."
+
+      - id: ap1-h-08
+        type: match
+        domain: "3"
+        q: "Match each connection to the connector it uses."
+        pairs:
+          - ["The coax input of a cable modem", "F-type"]
+          - ["A DSL modem's phone line", "RJ11"]
+          - ["Two 4K monitors daisy-chained from one video port on the PC", "DisplayPort"]
+          - ["An old projector whose only input is an analog, 15-pin socket", "VGA"]
+          - ["The 9-pin serial management port of an old UPS", "DB9"]
+          - ["An old case fan that takes the 4-pin peripheral power plug", "Molex"]
+          - ["An external drive enclosure with a SATA data port on its back", "eSATA"]
+          - ["Fiber to a switch's SFP module: the small, duplex push-pull connector", "LC"]
+        decoys: ["HDMI", "BNC"]
+        why: "Cable TV and cable modems use F-type coax connectors; BNC is a bayonet coax connector for older video and test gear. Phone and DSL lines use the small RJ11. DisplayPort can daisy-chain monitors (MST); HDMI cannot. VGA is the blue 15-pin analog video socket. DB9 is the 9-pin serial connector. Molex is the old 4-pin peripheral power plug. eSATA is SATA's shielded external port. SFP optics take the small duplex LC connector."
+
+      - id: ap1-h-09
+        type: match
+        domain: "3"
+        q: "Match each printer's job to the maintenance it calls for."
+        pairs:
+          - ["Laser printer: the panel says maintenance is due at 200,000 pages", "Install the maintenance kit and reset the page count"]
+          - ["Colour laser printer: the colours print out of line since it was moved", "Run the calibration"]
+          - ["Laser printer: prints fade evenly and the toner-low light is on", "Replace the toner cartridge"]
+          - ["Inkjet printer: thin white lines run through printed text", "Clean the printheads"]
+          - ["Thermal receipt printer: dust and paper bits under the cover, and blank streaks on receipts", "Clean the heating element and remove the debris"]
+          - ["Dot-matrix printer for multipart forms: faint print on every copy and a frayed ribbon", "Replace the ribbon"]
+        why: "A laser printer's maintenance kit holds the parts that wear with the page count (fuser, rollers, separation pad); after fitting it, reset the counter. Calibration lines up the colours again (registration). Even fading with the low-toner light means the toner is running out. Thin white lines on an inkjet are clogged nozzles: run the printhead cleaning. A thermal printer has no ink: its heating element marks heat-sensitive paper, and dirt on it leaves blank streaks. An impact printer strikes a ribbon through to multipart paper, so a worn ribbon gives faint print on every copy."
+
+      - id: ap1-h-10
+        type: table
+        domain: "4"
+        q: "A small company is setting up virtual machines. For each need, choose what meets it."
+        cols: [Need, Choose]
+        rows:
+          - ["A developer runs a test Linux VM inside an app installed on her Windows laptop", {ans: "Type 2 hypervisor", from: ["Type 1 hypervisor", "Type 2 hypervisor", "Container", "Virtual desktop infrastructure (VDI)"]}]
+          - ["Twelve server VMs on a rack server, with no other operating system under them", {ans: "Type 1 hypervisor", from: ["Type 1 hypervisor", "Type 2 hypervisor", "Container", "Virtual desktop infrastructure (VDI)"]}]
+          - ["One web app packaged with only its libraries, sharing the host's kernel", {ans: "Container", from: ["Type 1 hypervisor", "Type 2 hypervisor", "Container", "Virtual desktop infrastructure (VDI)"]}]
+          - ["Staff use Windows desktops that run in the data centre, from thin clients", {ans: "Virtual desktop infrastructure (VDI)", from: ["Type 1 hypervisor", "Type 2 hypervisor", "Container", "Virtual desktop infrastructure (VDI)"]}]
+          - ["The hypervisor will not start: the firmware has the CPU's virtualization turned off", {ans: "Enable Intel VT-x or AMD-V in UEFI setup", from: ["Enable Intel VT-x or AMD-V in UEFI setup", "Turn on Secure Boot", "Clear the TPM", "Update the graphics driver"]}]
+          - ["Host RAM: Windows needs 8 GB and two 4 GB VMs run at once; the least that does it", {ans: "16 GB", from: ["8 GB", "12 GB", "16 GB", "32 GB"]}]
+          - ["A VM gets an address from the office DHCP server, and other PCs can reach it", {ans: "Bridged network adapter", from: ["Bridged network adapter", "NAT network adapter", "Host-only network adapter", "No network adapter"]}]
+          - ["A VM for opening a suspicious attachment must have no network at all", {ans: "No network adapter", from: ["Bridged network adapter", "NAT network adapter", "Host-only network adapter", "No network adapter"]}]
+        why: "A Type 2 hypervisor runs as an application on a host operating system; a Type 1 runs on the hardware itself (bare metal). A container shares the host's kernel and carries only the app and its libraries. VDI runs desktops on servers and sends the screen to thin clients. A hypervisor needs the CPU's virtualization extensions (VT-x or AMD-V) enabled in the firmware. Memory adds up: 8 GB for the host and 4 + 4 for the VMs make 16 GB. A bridged adapter puts the VM on the LAN like a real PC (its own DHCP lease, reachable by others); NAT hides it behind the host's address; host-only joins it to the host alone; a sandbox for malware gets no adapter at all."
+
+      - id: ap1-h-11
+        type: match
+        domain: "4"
+        q: "Match each description to the cloud model or characteristic it shows."
+        pairs:
+          - ["Rent virtual servers and storage; you manage the operating system and everything on it", "IaaS"]
+          - ["Developers upload code to a managed runtime and never patch an operating system", "PaaS"]
+          - ["Staff use hosted e-mail and office apps in a browser", "SaaS"]
+          - ["Several hospitals share one cloud built to their common regulations", "Community cloud"]
+          - ["The company runs a cloud in its own data centre for its departments only", "Private cloud"]
+          - ["Payroll stays on premises; the web shop runs at a public provider, linked to it", "Hybrid cloud"]
+          - ["Extra web servers start by themselves for the January sale and stop after it", "Elasticity"]
+          - ["The monthly bill counts the data sent out of the provider's network", "Metered utilization (egress)"]
+        decoys: ["File synchronization"]
+        why: "IaaS rents the infrastructure (VMs, storage, networks) and leaves the OS up to you; PaaS also runs the OS and runtime, so you bring only code; SaaS is the finished application. A community cloud is shared by organisations with the same needs, a private cloud serves one organisation, and a hybrid cloud joins on-premises or private systems to a public cloud. Elasticity adds and removes capacity with demand, automatically. Metered utilization bills what is used, and providers commonly charge for egress (data leaving their network) far more than for ingress."
+
+      - id: ap1-h-12
+        type: match
+        domain: "5"
+        q: "Each symptom below is on the office's laser printer. Match it to its most likely cause."
+        pairs:
+          - ["Toner smudges and rubs off the page when touched", "The fuser is not heating"]
+          - ["Pages print with random symbols and stray characters", "A wrong or damaged printer driver"]
+          - ["Several sheets feed through together", "A worn separation pad"]
+          - ["The printer does not pull paper from the tray at all", "A worn pickup roller"]
+          - ["Jobs sit in the queue and the queue cannot be cleared", "The Print Spooler service is stuck"]
+          - ["Windows shows tray 3 as missing, though it is fitted", "The tray is not set in the driver's installable options"]
+          - ["A faint copy of the image repeats lower down the page", "A worn imaging drum"]
+          - ["A grinding noise each time a page feeds", "A worn or broken gear in the paper path"]
+        decoys: ["Low toner", "The duplexing unit is missing"]
+        why: "The fuser melts toner into the paper; when it does not heat, toner sits loose and smears. Garbled output is the computer sending what the printer does not understand: a wrong or corrupt driver. The separation pad lets only the top sheet past the pickup roller, so a worn pad feeds several and a worn roller feeds none. A stuck queue is cleared by restarting the Print Spooler service (and emptying its folder if needed). Optional trays must be set in the driver's device settings (installable options). A ghost image repeating down the page comes from a drum that is not cleaned between turns. Grinding is a mechanical fault: a gear with worn or broken teeth."
+
+      - id: ap1-h-13
+        type: lines
+        domain: "5"
+        q: "A desktop takes minutes to open files and sometimes freezes. smartctl reports the S.M.A.R.T. data below for its hard drive (some columns left out). Which THREE lines show the drive itself failing?"
+        lines:
+          - "=== START OF READ SMART DATA SECTION ==="
+          - "SMART overall-health self-assessment test result: PASSED"
+          - "ID# ATTRIBUTE_NAME          VALUE WORST THRESH TYPE      RAW_VALUE"
+          - "  5 Reallocated_Sector_Ct   062   062   010    Pre-fail  1752"
+          - "  9 Power_On_Hours          071   071   000    Old_age   25890"
+          - " 12 Power_Cycle_Count       099   099   020    Old_age   1234"
+          - "194 Temperature_Celsius     034   045   000    Old_age   34"
+          - "197 Current_Pending_Sector  100   100   000    Old_age   96"
+          - "198 Offline_Uncorrectable   100   100   000    Old_age   96"
+          - "199 UDMA_CRC_Error_Count    200   200   000    Old_age   0"
+        answers: [3, 7, 8]
+        pick: 3
+        why: "Line 4: 1,752 reallocated sectors, bad sectors the drive has already swapped for spares. Line 8: 96 pending sectors, unreadable ones waiting to be swapped. Line 9: 96 that could not be read even offline, with retries. All three mean the surface is failing: back up now and replace the drive. 'PASSED' on line 2 only means no normalised value has reached its threshold yet; it is no clean bill of health. 25,890 hours, 1,234 power cycles and 34 °C are normal, and a zero CRC count clears the cable."
+
+      - id: ap1-h-14
+        type: table
+        domain: "5"
+        q: "Each PC below came to the bench with one problem. Choose its most likely cause."
+        cols: [PC, Symptom, Most likely cause]
+        rows:
+          - ["PC-01", "The date and time are wrong each time it has been unplugged", {ans: "Dead CMOS battery", from: ["Dead CMOS battery", "Failed power supply", "Overheating", "Failing motherboard", "Memory not seated or incompatible", "Failing fan bearing", "Failing hard drive"]}]
+          - ["PC-02", "No lights, no fans, nothing at the power button; the outlet and the cord work", {ans: "Failed power supply", from: ["Dead CMOS battery", "Failed power supply", "Overheating", "Failing motherboard", "Memory not seated or incompatible", "Failing fan bearing", "Failing hard drive"]}]
+          - ["PC-03", "Shuts itself off after ten minutes of gaming; the CPU heat sink is caked with dust", {ans: "Overheating", from: ["Dead CMOS battery", "Failed power supply", "Overheating", "Failing motherboard", "Memory not seated or incompatible", "Failing fan bearing", "Failing hard drive"]}]
+          - ["PC-04", "Random reboots; bulging, leaking capacitors near the CPU socket", {ans: "Failing motherboard", from: ["Dead CMOS battery", "Failed power supply", "Overheating", "Failing motherboard", "Memory not seated or incompatible", "Failing fan bearing", "Failing hard drive"]}]
+          - ["PC-05", "Fans spin, no picture, and a repeating beep pattern, right after a memory upgrade", {ans: "Memory not seated or incompatible", from: ["Dead CMOS battery", "Failed power supply", "Overheating", "Failing motherboard", "Memory not seated or incompatible", "Failing fan bearing", "Failing hard drive"]}]
+          - ["PC-06", "A rattle from the rear case fan that rises and falls with the fan's speed", {ans: "Failing fan bearing", from: ["Dead CMOS battery", "Failed power supply", "Overheating", "Failing motherboard", "Memory not seated or incompatible", "Failing fan bearing", "Failing hard drive"]}]
+          - ["PC-07", "Clicking from inside the case, and files that take minutes to open", {ans: "Failing hard drive", from: ["Dead CMOS battery", "Failed power supply", "Overheating", "Failing motherboard", "Memory not seated or incompatible", "Failing fan bearing", "Failing hard drive"]}]
+        why: "The CMOS battery keeps the clock running while the PC has no power, so a dead one loses the time at every unplugging. No sign of life with good mains power points at the power supply. Heat that builds under load until the CPU protects itself by shutting down is overheating: clean the dust, check the fan and thermal paste. Swollen or leaking capacitors are a failing board. Beep codes with no picture right after a RAM change mean the new memory is unseated or incompatible. A noise that follows a fan's speed is its bearing. Clicking is a hard drive's heads failing to read, and slow file access goes with it: back up first."
+
+      - id: ap1-h-15
+        type: lines
+        domain: "5"
+        q: "Staff at reception lose the office's 2.4 GHz network, OFFICE, several times an hour. A Wi-Fi analyzer at the reception desk shows the networks below. Which THREE lines are other networks that share or overlap OFFICE's 2.4 GHz channel?"
+        lines:
+          - "SSID           BSSID              BAND     CH  WIDTH   SIGNAL   SECURITY"
+          - "OFFICE         a4:2b:b0:10:20:01  2.4 GHz   6  20 MHz  -48 dBm  WPA2"
+          - "OFFICE         a4:2b:b0:10:20:05  5 GHz    36  80 MHz  -55 dBm  WPA2"
+          - "Cafe-Guest     b8:27:eb:44:01:9a  2.4 GHz   6  20 MHz  -52 dBm  Open"
+          - "Dental-Suite   d4:6e:0e:73:22:10  2.4 GHz   1  20 MHz  -58 dBm  WPA2"
+          - "PrintShop      00:1e:58:a1:b2:c3  2.4 GHz   4  20 MHz  -61 dBm  WPA2"
+          - "Law-Office     6c:3b:6b:90:17:42  2.4 GHz  11  20 MHz  -63 dBm  WPA3"
+          - "Studio5        f4:92:bf:2e:5c:08  5 GHz   149  80 MHz  -66 dBm  WPA2"
+          - "DIRECT-HP-M28  9e:5c:8e:11:33:aa  2.4 GHz   8  20 MHz  -70 dBm  WPA2"
+          - "Cafe-Guest     b8:27:eb:44:01:9b  5 GHz    44  40 MHz  -71 dBm  Open"
+        answers: [3, 5, 8]
+        pick: 3
+        why: "A 2.4 GHz channel is about 20 MHz wide but the channels are only 5 MHz apart, so any channel within four of 6 overlaps it. Line 4 (Cafe-Guest) is on 6 itself, and lines 6 (PrintShop, channel 4) and 9 (a printer's Wi-Fi Direct network on 8) overlap it. Dental-Suite on 1 and Law-Office on 11 are 25 MHz away and do not overlap; the 5 GHz networks, OFFICE's own included, are another band. Moving OFFICE's clients to 5 GHz and asking the neighbours on 4 and 8 to use 1, 6 or 11 would help."
