@@ -750,9 +750,10 @@ def problems(item: dict) -> list[str]:
 # grading
 # ---------------------------------------------------------------------------
 def grade(item: dict, typed: list[str]) -> dict:
-    """Grade the lines typed for a cli item -> {correct, steps: [{n, ok, expected, given, why}], typed: [{n, status,
-    step, prompt, note}]}. ``why`` / ``status``: "missing", "order" (typed, but out of order), "mode" (typed in the
-    wrong mode), "extra" (not part of the task), "quiet" (not marked), "ok"."""
+    """Grade the lines typed for a cli item -> {correct, steps: [{n, ok, expected, given, why, where}], typed: [{n,
+    status, step, prompt, line, note}]}. ``why`` / ``status``: "missing", "order" (typed, but out of order), "mode"
+    (typed in the wrong mode), "extra" (not part of the task), "quiet" (not marked), "ok". ``prompt`` is the prompt
+    the line was typed at, ``line`` the line as typed."""
     shell = item.get("shell", "ios")
     steps = plan(item)
     n = len(steps)

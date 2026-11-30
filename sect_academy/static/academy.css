@@ -747,11 +747,12 @@ button.hx-left { cursor: pointer; }
 .hx-hist li.no { background: var(--bad-soft); color: var(--bad-ink); outline: 2px dashed var(--bad); outline-offset: -2px; }
 .hx-hist li.no .hx-pr, .hx-hist li.quiet .hx-pr { color: inherit; }
 .hx-hist li.quiet { color: var(--term-dim); }
-.hx-hist .hx-res { margin-left: auto; padding-left: 10px; }
+.hx-hist .hx-res { margin-left: auto; padding-left: 10px; align-self: center; }
 .hx-missing { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
 .hx-missing li { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
 .hx-missing code, .hx-review code { font: 600 .9rem var(--mono); padding: 2px 8px; border-radius: 8px; background: var(--well); }
 .hx-review { margin-top: 10px; } .hx-review .hx { margin-top: 0; }
+.hx-review li { border-top: 0; padding: 0; }          /* (inside a test's list of misses: no rule between the parts) */
 @media (max-width: 599.98px) {
   .hx-ln { grid-template-columns: 2em minmax(0, 1fr); } .hx-ln .hx-res, .hx-ln .hx-pick { grid-column: 2; }
   .hx-grid th, .hx-grid td { padding: 8px 10px; } .hx-term { padding: 12px 14px; font-size: .88rem; }
