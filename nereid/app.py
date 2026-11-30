@@ -326,6 +326,7 @@ def overview(tz: int | None = Query(default=None), voices: str | None = Query(de
         engine.set_settings({"tz_offset_min": tz})
     ov = engine.overview(voices=None if voices is None else _voices(voices.split(",")))
     ov["home_art"] = home_art()               # the Home pictures that are painted; the page draws the others itself
+    ov["aids"] = recall.view()                # blank-page recall and contrast sets: their switches, the sets ready (recall.py)
     return ov
 
 
@@ -720,6 +721,23 @@ app.include_router(standing.api, dependencies=API)
 @app.get("/learned.js")
 def learned_js():
     return _file("learned.js", "text/javascript")
+
+
+# unit recall from a blank page and contrast sets (recall.py, contrast.py; the page's side: recall.js, contrast.js)
+from . import contrast, recall  # noqa: E402
+
+app.include_router(recall.api, dependencies=API)
+app.include_router(contrast.api, dependencies=API)
+
+
+@app.get("/recall.js")
+def recall_js():
+    return _file("recall.js", "text/javascript")
+
+
+@app.get("/contrast.js")
+def contrast_js():
+    return _file("contrast.js", "text/javascript")
 
 
 @app.get("/api/stats", dependencies=API)

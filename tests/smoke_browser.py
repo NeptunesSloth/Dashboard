@@ -547,6 +547,69 @@ def main() -> int:
         pg.click("#g-exit")
         pg.wait_for_selector(".play .game", timeout=10000)
 
+        # 4c) a contrast set (contrast.py, contrast.js), then recall from a blank page (recall.py, recall.js), on a unit of
+        #     Spanish A1 met in full: the set is practised from the unit's page and ends side by side; the recall is typed,
+        #     two points ticked, the rest brought forward, and the unit's page says how it went. Nothing is graded.
+        cut = pg.evaluate("""async () => {
+          const post = (p, b) => fetch(p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) });
+          const st = await (await fetch('/api/export')).json();
+          const now = Date.now() / 1000;
+          const ids = ['es-02-c3', 'es-17-c2', ...(await (await fetch('/api/unit?course=spanish-a1&unit=es-07')).json()).items.map((x) => x.id)];
+          for (const id of ids) st.cards[id] = { s: 20, d: 5, due: now + 6 * 86400, last: now - 10 * 86400, reps: 4, lapses: 0, seen: now - 30 * 86400, ok: 4 };
+          return [(await post('/api/import', st)).status, ids];
+        }""")
+        assert cut[0] == 200, f"could not prepare the unit: {cut[0]}"
+        pg.goto(BASE + "/library?course=spanish-a1&unit=es-07", wait_until="load", timeout=25000)
+        pg.wait_for_selector("tr[data-item='es-07-c3'] .cs-line a", timeout=10000)
+        assert "Often confused with" in pg.inner_text("tr[data-item='es-07-c3'] .cs-line")
+        pg.click("tr[data-item='es-07-c3'] .cs-line a")
+        asked = 0
+        for _ in range(40):
+            pg.wait_for_selector(".opt[data-i]:not(:disabled), #s-next, .gains", timeout=10000)
+            if pg.query_selector(".cs-card"):
+                break
+            if pg.query_selector(".opt[data-i]:not(:disabled)"):
+                opts = [o.strip().split("\n")[-1].lower() for o in pg.locator(".opt[data-i]").all_inner_texts()]
+                assert set(opts) == {"es", "está"}, opts       # the other members' answers, nothing else
+                where = any(w in pg.inner_text(".ex") for w in ("Madrid", "sofá"))      # (es-07-c3, es-17-c2: a place)
+                pg.click(f".opt[data-i] >> nth={opts.index('está' if where else 'es')}")
+                pg.wait_for_selector(".verdict", timeout=5000)
+                asked += 1
+            _go_on(pg)
+        assert asked == 4 and pg.query_selector(".cs-card"), "the contrast set was not asked back to back and shown side by side"
+        assert "What tells them apart" in pg.inner_text(".cs-card") and pg.locator(".cs-m").count() == 4
+        _go_on(pg)
+        pg.wait_for_selector(".gains", timeout=10000)
+        assert "Practice complete" in pg.inner_text(".summary h1")
+        after = pg.evaluate("async () => (await fetch('/api/export')).json()")
+        assert all(after["cards"][i]["due"] > time.time() + 5 * 86400 for i in cut[1]), "contrast practice moved a card"
+        pg.goto(BASE + "/library?course=spanish-a1&unit=es-07", wait_until="load", timeout=25000)
+        pg.wait_for_selector("#rc-line a", timeout=10000)
+        pg.click("#rc-line a")
+        pg.wait_for_selector("#rc-text:focus", timeout=10000)
+        assert "Nothing is checked" in pg.inner_text(".rc-write") and "not saved" in pg.inner_text(".rc-write")
+        pg.keyboard.type("estar for where things are, ser for what they are; hay")
+        pg.click("#rc-done")
+        pg.wait_for_selector(".rc-list [data-p]", timeout=10000)
+        assert pg.get_attribute("#rc-text", "readonly") is not None and "hay" in pg.input_value("#rc-text")
+        points = pg.eval_on_selector_all(".rc-list [data-p]", "els => els.map((e) => e.dataset.p)")
+        pg.check(f".rc-list [data-p='{points[0]}']")
+        pg.check(f".rc-list [data-p='{points[1]}']")
+        pg.click("#rc-mark")
+        pg.wait_for_selector("#rc-fwd", timeout=10000)
+        assert f"You had 2 of {len(points)} points." in pg.inner_text("#rc-next")
+        pg.click("#rc-fwd")
+        pg.wait_for_function("() => /will come up in today/.test(document.querySelector('#rc-next').textContent)", timeout=10000)
+        after = pg.evaluate("async () => (await fetch('/api/export')).json()")
+        moved = {i for i in cut[1] if after["cards"][i]["due"] <= time.time() + 60}
+        assert moved == set(points[2:]), (moved, points)           # the points left unticked, and only those
+        assert all(after["cards"][i]["s"] == 20 and after["cards"][i]["reps"] == 4 for i in moved), "a card's memory changed"
+        rec = after["recall"]["units"]["spanish-a1/es-07"]
+        assert rec["had"] == 2 and rec["of"] == len(points) and "hay" not in json.dumps(after["recall"]), "the text was kept"
+        pg.goto(BASE + "/library?course=spanish-a1&unit=es-07", wait_until="load", timeout=25000)
+        pg.wait_for_selector("#rc-line", timeout=10000)
+        assert f"Recalled today: 2 of {len(points)} points." in pg.inner_text("#rc-line"), pg.inner_text("#rc-line")
+
         # 5) Read: a dictionary lookup, then a PDF (through the vendored pdf.js and its worker) and an EPUB
         #    imported, opened and a word tapped — all of it with the outside world blocked.
         pg.goto(BASE + "/read?tab=dict", wait_until="load", timeout=25000)

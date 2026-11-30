@@ -12,6 +12,8 @@ import { listenExercise, noVoiceHtml } from '/listening.js';
 import { renderPlay, PLAY_ICON } from '/games.js';
 import { timesHtml, fullStart, renderReview, paceLine, examHtml, bindExam, drawPace } from '/tests.js';
 import { findHtml, bindFind, drawStanding } from '/learned.js';
+import { unitRecall, renderRecall, drawSwitches } from '/recall.js';      // unit recall from a blank page (recall.py)
+import { contrastSession, contrastCard, contrastEntry, contrastLines } from '/contrast.js';      // contrast sets (contrast.py)
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -733,8 +735,9 @@ async function renderStudy(params) {
   const practice = params && params.get('practice') === '1';
   const course = (params && params.get('course')) || '';
   view.innerHTML = '<p class="loading">Preparing your session…</p>';
-  const kind = params && ['mistakes', 'listen', 'read', 'weak'].includes(params.get('kind')) ? params.get('kind') : '';
-  const s = await api('/api/session', { course, practice, kind, voices: heardLangs() });
+  const kind = params && ['mistakes', 'listen', 'read', 'weak', 'contrast'].includes(params.get('kind')) ? params.get('kind') : '';
+  const s = kind === 'contrast' ? await contrastSession(api, course, params.get('set'))      // a contrast set's practice (contrast.js)
+    : await api('/api/session', { course, practice, kind, voices: heardLangs() });
   if (!s.exercises || !s.exercises.length) {
     const t = OV.today;
     const quiet = OV.courses.find((c) => c.id === course && c.addon === 'listen' && c.enrolled && c.silent);
@@ -871,6 +874,7 @@ function runSession(s) {
 
   function intro(ex) {
     const c = ex.card; const lang = ex.lang;
+    if (c.type === 'contrast') { shell(contrastCard(c, lang, esc)); $('#s-next').onclick = next; $('#s-next').focus(); return; }      // a set side by side (contrast.js)
     if (c.type === 'picture') {
       // A picture's new words, all on the picture at once.
       shell(`<p class="ask">A new picture. Read each word on it aloud, then put them back yourself.</p>
@@ -1356,7 +1360,7 @@ function bindRows() {
 /* ================= library ================= */
 function renderLibrary(params) {
   const cid = params && params.get('course'); const uid = params && params.get('unit');
-  if (cid && uid) return renderUnit(cid, uid);
+  if (cid && uid) return params.get('recall') ? renderRecall(learnedCtx(), cid, uid) : renderUnit(cid, uid);      // (recall.js)
   const findQ = (params && params.get('q')) || '';         // search (learned.js): the query is kept in the address
   const others = OV.courses.filter((c) => !c.track);
   const mine = others.filter((c) => c.enrolled), rest = others.filter((c) => !c.enrolled);
@@ -1394,6 +1398,7 @@ function renderLibrary(params) {
   // what else can be done with a course being studied: more today, the placement test, stopping
   const manage = (o, placed) => `${o.seen < o.total ? `<button class="btn" data-more="${esc(o.id)}">Learn 5 more today</button>` : ''}
         ${o.seen < o.total ? `<button class="btn" data-place="${esc(o.id)}">${placed ? 'Retake the placement test' : 'Placement test'}</button>` : ''}
+        ${contrastEntry(OV, o.id, esc, num)}
         <button class="btn quiet" data-drop="${esc(o.id)}">Stop studying</button>`;
   // a certificate's name in two parts: "A+ Core 2" and "220-1202"
   const named = (c) => { const m = /^(.*?)\s*\(([^)]+)\)$/.exec(shortName(c)); return m ? [m[1], m[2]] : [shortName(c), '']; };
@@ -1542,6 +1547,7 @@ async function renderUnit(cid, uid, keep) {
     <section class="panel"><h2>Items</h2><p class="dim small"><span class="dot"></span>new <span class="dot learning"></span>learning <span class="dot mastered"></span>mastered. The percentage is the chance you would recall it right now. A card that looks wrong can be set aside: it is not asked, and not counted, until you bring it back.</p>
       <div class="scroll-x"><table class="items">${u.items.map(row).join('')}</table></div></section>`;
   view.querySelectorAll('[data-say]').forEach((b) => { b.onclick = () => speak(b.dataset.say, lang); });
+  unitRecall(learnedCtx(), cid, uid); contrastLines(learnedCtx(), cid, uid);      // the recall line, "often confused with" (recall.js, contrast.js)
   // drawn again with the server's answer, in the same place, the focus on the card's own control
   const again = async (item) => { await refresh(); await renderUnit(cid, uid, { y: window.scrollY, item }); };
   view.querySelectorAll('[data-aside]').forEach((b) => { b.onclick = () => {
@@ -1920,6 +1926,7 @@ async function renderProgress(params) {
       <div class="setting"><div class="grow"><b>Voices</b><div id="voices-row" class="voices-row"></div></div></div>
       <div class="setting"><div class="grow">${named('set-hand', 'Handwriting')}<span id="set-hand-d">Known characters are sometimes asked written, stroke by stroke, on a writing pad. Turn it off if you only type.</span></div>
         <input type="checkbox" id="set-hand" aria-describedby="set-hand-d" ${set.handwriting !== false ? 'checked' : ''}></div>
+      <div id="aids-set"></div>
       <div class="setting"><div class="grow"><b>Look</b><span>Clay by day, Neptune by night. Auto follows this device's light or dark setting. Your choice is remembered on this device only.</span></div>
         <div class="tabs seg" role="group" aria-label="Look" id="set-look">${[['auto', 'Auto'], ['day', 'Day'], ['night', 'Night']].map(([k, v]) => `<button type="button" data-pick="${k}" aria-pressed="${(window.studyLook ? window.studyLook.pref() : 'auto') === k}">${v}</button>`).join('')}</div></div>
       <div class="setting"><div class="grow"><b>Holiday mode</b><span>Freezes your study streak until you return. Studying ends it.</span></div>
@@ -1933,6 +1940,7 @@ async function renderProgress(params) {
   drawPace($('#pace-rows'), { api, esc, num, toast });      // new items a day per course (tests.js)
   drawStanding($('#standing-panel'), learnedCtx());          // (learned.js)
   drawAside(params && params.get('show') === 'aside');      // (a course's "3 set aside" in the Library leads here)
+  drawSwitches($('#aids-set'), learnedCtx());               // recall from a blank page, contrast sets: on or off (recall.js)
   api('/api/mistakes').then((m) => {
     const el = $('#mistakes-panel'); if (!el || m.ok === false || !m.count) return;
     el.hidden = false;

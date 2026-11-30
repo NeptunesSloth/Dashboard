@@ -1,0 +1,96 @@
+# Contrast sets for Security+ (contrast.py): items that are easy to mix up, asked side by side.
+# Each "apart" line was checked against the members' own definitions in the course.
+course: security-plus
+sets:
+  - id: sp-cs-control-functions
+    title: "Preventive, detective, corrective, deterring"
+    apart: "What the control does about the event: stops it before it happens, notices it, repairs after it, or only discourages the attempt."
+    items: [sp-1c-preventive-control, sp-1c-detective-control, sp-1c-corrective-control, sp-1c-deterring-control]
+  - id: sp-cs-control-categories
+    title: "Technical, managerial, operational, physical"
+    apart: "How the control is carried out: by hardware or software, by oversight and decisions, by people in daily work, or as something you can touch."
+    items: [sp-1a-technical-control, sp-1a-managerial-control, sp-1a-operational-control, sp-1c-physical-control]
+  - id: sp-cs-recovery-sites
+    title: "Hot, warm and cold sites"
+    apart: "How ready the alternate facility is: running with near-current data (hot), hardware without current data (warm), or only space, power and cooling (cold)."
+    items: [sp-3b-hot-site, sp-3c-warm-site, sp-3b-cold-site]
+  - id: sp-cs-recovery-metrics
+    title: "RTO, RPO, MTTR, MTBF"
+    apart: "RTO and RPO are limits you set (how long down, how much data lost); MTTR and MTBF are averages you measure (time to repair, time between breakdowns)."
+    items: [sp-3b-rto, sp-3b-rpo, sp-3b-mttr, sp-3b-mtbf]
+  - id: sp-cs-phishing-channels
+    title: "Kinds of phishing"
+    apart: "Spear phishing and whaling are by target (a chosen person, a senior executive); vishing, smishing and quishing are by channel (a call, a text, a QR code)."
+    items: [sp-2c-spear-phishing, sp-2b-whaling, sp-2b-vishing, sp-2c-smishing, sp-2b-quishing]
+  - id: sp-cs-malware
+    title: "Virus, worm, trojan, rootkit, logic bomb"
+    apart: "A virus needs a person to run its host, a worm spreads by itself, a trojan poses as a wanted program, a rootkit hides itself, a logic bomb waits for a condition."
+    items: [sp-2c-virus, sp-2b-worm, sp-2b-trojan, sp-2b-rootkit, sp-2c-logic-bomb]
+  - id: sp-cs-ids-ips
+    title: "IDS, IPS, HIPS, WIPS"
+    apart: "An IDS only alerts; an IPS sits inline and blocks; a HIPS blocks on one host; a WIPS watches the radio spectrum."
+    items: [sp-4a-ids, sp-4a-ips, sp-4c-hips, sp-4c-wips]
+  - id: sp-cs-access-models
+    title: "Access control models"
+    apart: "Who or what decides: the job role (RBAC), labels against clearance (MAC), the resource's owner (DAC), or one fixed set of rules for every request (rule-based)."
+    items: [sp-4b-rbac, sp-4b-mac, sp-4b-dac, sp-4c-rule-based]
+  - id: sp-cs-policy-documents
+    title: "Policy, standard, procedure, guideline"
+    apart: "A policy states intent, a standard sets a specific mandatory requirement, a procedure gives the steps, and a guideline only recommends."
+    items: [sp-5a-policy, sp-5a-standard, sp-5a-procedure, sp-5a-guideline]
+  - id: sp-cs-loss-numbers
+    title: "SLE, ALE, ARO, EF"
+    apart: "EF is the share of the asset lost once; SLE is the cost of one event; ARO is how many a year; ALE is the yearly cost (SLE times ARO)."
+    items: [sp-5a-sle, sp-5a-ale, sp-5a-aro, sp-5c-exposure-factor]
+  - id: sp-cs-data-roles
+    title: "Data owner, custodian, steward, controller, processor"
+    apart: "The owner is accountable and classifies; the custodian stores and protects; the steward keeps quality and labels; the controller decides why personal data is used; the processor acts on its instructions."
+    items: [sp-3b-owner, sp-3b-custodian, sp-3c-steward, sp-5b-controller, sp-5b-processor]
+  - id: sp-cs-deception
+    title: "Honeypot, honeynet, honeytoken, honeyfile"
+    apart: "The size of the decoy: one system (honeypot), a whole network (honeynet), one piece of fake data (honeytoken), or one bait document (honeyfile)."
+    items: [sp-4a-honeypot, sp-4c-honeynet, sp-4a-honeytoken, sp-4c-honeyfile]
+  - id: sp-cs-email-auth
+    title: "SPF, DKIM, DMARC, BIMI"
+    apart: "SPF lists the sending servers, DKIM signs each message, DMARC says what to do when the checks fail, BIMI shows the brand's logo once DMARC is enforced."
+    items: [sp-4a-spf, sp-4a-dkim, sp-4a-dmarc, sp-4c-bimi]
+  - id: sp-cs-pentest-knowledge
+    title: "Known, partially known, unknown environment tests"
+    apart: "How much the testers are told beforehand: everything, a little (such as user credentials), or nothing."
+    items: [sp-5b-known-environment, sp-5c-partially-known, sp-5b-unknown-environment]
+  - id: sp-cs-request-attacks
+    title: "CSRF, SSRF, session hijacking, replay"
+    apart: "CSRF misuses the victim's browser, SSRF misuses the server, session hijacking steals a live session's token, a replay sends a captured exchange again."
+    items: [sp-2c-csrf, sp-2c-ssrf, sp-2c-session-hijacking, sp-2c-replay]
+  - id: sp-cs-encryption-levels
+    title: "Levels of encryption at rest"
+    apart: "What is wrapped: the whole drive, one slice of it, one logical volume, chosen files, or single rows and fields."
+    items: [sp-1c-fde, sp-1c-partition-encryption, sp-1c-volume-encryption, sp-1c-file-encryption, sp-1c-record-encryption]
+  - id: sp-cs-cloud-models
+    title: "Public, private, community, hybrid, multicloud"
+    apart: "Who shares it: any customer (public), one organization (private), organizations with a common mission (community), your own plus a public one (hybrid), several providers at once (multicloud)."
+    items: [sp-3c-public-cloud, sp-3c-private-cloud, sp-3c-community-cloud, sp-3a-hybrid-cloud, sp-3c-multicloud]
+  - id: sp-cs-agreements
+    title: "MOU, MOA, SLA, SOW, MSA"
+    apart: "An MOU states intent, an MOA sets each party's duties, an SLA sets measurable service levels, an SOW scopes one engagement, an MSA sets terms for all future work."
+    items: [sp-5c-mou, sp-5c-moa, sp-5a-sla, sp-5a-sow, sp-5c-msa]
+  - id: sp-cs-procurement
+    title: "RFI, RFP, RFQ"
+    apart: "An RFI asks what exists (no prices), an RFP asks for a full solution with prices, an RFQ asks only the price of something already specified."
+    items: [sp-5c-rfi, sp-5c-rfp, sp-5c-rfq]
+  - id: sp-cs-plans
+    title: "BCP, DRP, runbook, playbook"
+    apart: "The BCP keeps the business running, the DRP restores IT, a runbook is the exact steps of one system task, a playbook the steps for one type of incident."
+    items: [sp-5c-bcp, sp-5c-drp, sp-5c-runbook, sp-4b-playbook]
+  - id: sp-cs-key-hardware
+    title: "TPM and HSM"
+    apart: "A TPM is built into one computer and seals keys for it; an HSM is a separate appliance that keeps keys for many servers."
+    items: [sp-1c-tpm, sp-1c-hsm]
+  - id: sp-cs-fail-modes
+    title: "Fail-closed and fail-open"
+    apart: "When the device breaks, fail-closed blocks everything (protection first) and fail-open lets everything through (uptime first)."
+    items: [sp-3a-fail-closed, sp-3c-fail-open]
+  - id: sp-cs-hiding-data
+    title: "Tokenization, masking, deidentification"
+    apart: "Tokenization swaps the value for a substitute kept mapped in a vault; masking hides part of it on display; deidentification removes what points to a person."
+    items: [sp-3b-tokenization, sp-3b-masking, sp-3c-deidentification]
