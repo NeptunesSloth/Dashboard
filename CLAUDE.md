@@ -70,8 +70,11 @@ nereid/
                 the checker and the run-time gate), the draw of questions, grading a conversation, the follow-ups
                 (which words of a line are blanked, grading them), the routes' logic
   streak.py     the study streak: rest days in reserve, holiday mode (state["streak"])
+  clock.py      is the device's date believable? (state["clock"]: the newest and the last scheduled answer, the
+                learner's "the date is right"); while it reads wrong nothing is scheduled against it
   state.py      one JSON file, always on; sanitises everything it loads (and drops the old game's keys);
-                carries a save from before the rename (academy_state.json) over to nereid_state.json
+                carries a save from before the rename (academy_state.json) over to nereid_state.json;
+                the dated copies in <save file>.backups/
   reader.py     the Read section: routes lookups to lexicon/, your own entries and
                 saved words (per language, in the state), the "My words" courses
                 (served to packs via packs.set_personal), the book shelf
@@ -109,6 +112,8 @@ tests/          test_engine.py, test_learner.py, test_tracks.py, test_drills_lan
                 test_lexicon_zh_ja.py, lexicon_quality.py (zh/ja hit rate and word boundaries on the courses),
                 test_hands.py, test_cli.py (hands-on questions; the IOS reader), test_old_names.py (every name from before
                 the rename that is still read: settings, start command, save file, routes, header, browser keys),
+                test_year.py (a year on one machine: the dated copies, a restore, a save that fails, a wrong clock,
+                what stays bounded),
                 test_audit_fixes.py (what an audit found the app telling a lone learner wrong: checkpoint names, the
                 memory tick, placement's early stop, the backlog, the next review, "I don't know"),
                 test_aside.py (cards set aside: never issued or counted, brought back as they were, the record, the routes),
@@ -143,7 +148,7 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
 - **Streak** (`streak.py`): a counted session marks the day; 2 rest days in
   reserve (one earned back every 7 days); a day with nothing scheduled counts by
   itself (`credit_rest_day`, from the overview); holiday mode (`POST /api/holiday`)
-  freezes it and studying ends it. `streak.view` casts every number and gives the week as the page draws it
+  freezes it and studying ends it; a last study day more than `AHEAD_MAX` (2) days after today was marked under a wrong date, and the streak goes on from today. `streak.view` casts every number and gives the week as the page draws it
   (`week.marks`: seven booleans, Monday first; `week.today`).
 - **Old saves must keep loading.** `state.sanitize` drops unknown keys, so a save
   with a `colony` block and `sect_*` settings loads with all study data; the one
@@ -345,10 +350,35 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   to fill it.
 - **Offline is a hard rule**: no CDN, no web font, no external URL in anything
   the page loads. The CSP in `app.py` is `default-src 'self'`.
-- **State safety** (`state.py`): atomic fsynced writes, a daily `.bak`, a
-  damaged file is moved aside (never overwritten), and loaded/imported state is
-  coerced and test-driven before use. Tests run with `NEREID_FILE=:memory:`
-  (set in the root `conftest.py`).
+- **State safety** (`state.py`; `tests/test_year.py`): atomic fsynced writes (on Windows a write refused for a
+  moment by a scanner is tried again, `_RETRY`), a daily `.bak`, a damaged file is moved aside (never
+  overwritten), and loaded/imported state is coerced and test-driven before use. Tests run with
+  `NEREID_FILE=:memory:` (set in the root `conftest.py`). **Dated copies** live in `<save file>.backups/`
+  (`<YYYY-MM-DD>.json`, the save as it stood when that day began): made at the first save of each day and at a
+  start (`_dated_copy`, which refreshes the `.bak` too, so an app left running has both), kept 7 days / 8 weeks /
+  12 months counted over the copies that are there, never against today's date (`_keep`: the 7 daily ones are the
+  7 made last, by `rev`; a day's copy named by a clock that ran ahead is replaced when that day comes, `_out_of_turn`);
+  a copy that fails never
+  stops a start or a save (`backup_error`). The file ends with `"rev"`, the saves it has seen (not part of the
+  state dict): a damaged **or missing** save is restored from the copy with the highest `rev`, so a clock that was
+  wrong cannot pick an old one. A restore first keeps the save it replaces (`before-restore-*.json`, the last 3 by
+  `rev`, never the one just made; else `<save>.before-restore.json`; when neither can be written nothing is replaced:
+  507, `restore_error`), then makes the `.bak` a copy of what was restored (a damage after it goes back to the
+  restore, not to what it replaced); `/api/import` refuses a backup with no progress while there is progress (409,
+  then `?empty=1`) and reads at most `MAX_IMPORT_BYTES`, with or without a length. A save that
+  fails is `save_error` until one works: every `/api/` answer then carries `x-nereid-unsaved`, the page keeps a
+  notice up (`#notice`, also for what went wrong at the start until it is read) and the session summary says it.
+  **Opening a page writes nothing** unless it changed something (`overview`: the day's first look, a new zone, a
+  rest day credited: the streak is compared, since a credit with no day missed says nothing).
+  One day record a day is the only part of a save that grows without end: `MAX_DAYS` (three years) at load.
+- **The clock** (`clock.py`): cards are scheduled by the date, so a date that reads wrong is never scheduled
+  against. `wrong()` is "behind" when now is more than 26 h before the newest scheduled answer (26 h: a clock
+  moved by hand across every time zone changes nothing), "ahead" after 183 days with no answer. While it reads
+  wrong, `engine.answer` grades like practice (`held`), `finish_session` does not count the day, a test moves no
+  card, a placement test is refused, and Home says which way and what to check (`overview.clock`, `clockNote`).
+  It ends when the date is put right, or when the learner says it is right (`POST /api/clock`,
+  `clock.confirm`: then a streak whose last day is later than today goes on from today). Nothing rewrites a card:
+  answers dated ahead keep their date, and the note says how many and to restore the dated copy from before.
 - **Reader**: books are text only, extracted in the browser (EPUB by hand,
   PDF by vendored pdf.js loaded on demand, `isEvalSupported: false`, same-origin
   worker, so the CSP needed no change), stored in `<state file>.books/`

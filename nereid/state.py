@@ -14,38 +14,69 @@ or deleted: they stay as a fallback copy (``_carry_over``).
 Safety rules:
 
 * writes are atomic (tmp file, fsync, ``os.replace``);
-* a ``.bak`` is refreshed at most once a day, and only from a file that parsed;
+* a ``.bak`` is refreshed at most once a day (at a start or a day's first save), and only from a file that parsed;
+* dated copies are kept in ``<file>.backups/`` (``<YYYY-MM-DD>.json``: the save as it stood when that day
+  began): one a day for the last 7, one a week for the last 8 weeks, one a month for the last 12 months,
+  pruned by what is there, never against the clock (``_keep``); and the save as it stood before each
+  restore (``before-restore-*.json``, the last 3). A copy that cannot be made never stops a start or a save;
 * a file that exists but cannot be read is **never** overwritten — it is moved
-  aside to ``.corrupt-<timestamp>`` and the ``.bak`` is used instead;
+  aside to ``.corrupt-<timestamp>`` and the newest copy that reads is used instead (the ``.bak`` or a dated
+  one; "newest" is the one that has seen the most saves, ``rev``, so a wrong clock cannot pick an old one).
+  A save file that is gone while copies of it exist is restored the same way;
 * everything loaded from disk or imported is coerced to the expected shapes, so
   a hand-edited or hostile file cannot crash the app or smuggle markup into
   fields the UI treats as numbers;
-* a failed save is remembered in ``last_error`` and surfaced by the overview.
+* a failed save is remembered in ``save_error`` until a save works again, and what went wrong at the start
+  in ``last_error`` until it has been read; the overview carries both (``take_error``) and the page keeps
+  them in view.
 
 The process holds the state in memory: run a single worker.
 """
 from __future__ import annotations
 
+import datetime as _dt
 import json
 import logging
 import math
 import os
+import re
 import shutil
 import threading
 import time
 from pathlib import Path
 
-from . import env, streak
+from . import clock, env, streak
 
 log = logging.getLogger("nereid")
 
 LOCK = threading.RLock()
 _state: dict | None = None
 _path_loaded: str | None = None
-last_error: str = ""
+last_error: str = ""     # what went wrong at the start (a damaged or missing file), until the learner has read it
+save_error: str = ""     # why the last save failed; "" as soon as a save works again
 
 VERSION = 1
-MAX_IMPORT_BYTES = 8 * 1024 * 1024
+# The largest backup a restore takes. A save holds at most a card for every item of every course (about
+# 6 MB), 3000 saved words and 3000 dictionary entries of your own in each of five languages (some 35 MB with
+# every text at its longest, in Chinese), and the bounded logs: the fullest save must still fit (a test
+# builds one). A year of five languages and two certificates, as measured, is under 5 MB.
+MAX_IMPORT_BYTES = 64 * 1024 * 1024
+MAX_DAYS = 1100          # day records kept (see _clean_days)
+
+# Dated copies of the save file, kept beside it (the module text above; ``_dated_copy``).
+BACKUPS_SUFFIX = ".backups"
+KEEP_DAILY, KEEP_WEEKLY, KEEP_MONTHLY = 7, 8, 12
+KEEP_BEFORE_RESTORE = 3
+_DATED = re.compile(r"^(\d{4}-\d{2}-\d{2})\.json$")
+_BEFORE = re.compile(r"^before-restore-[0-9-]+\.json$")
+_REV_TAIL = re.compile(rb'"rev": (\d+)\}\s*$')
+_rev = 0                 # the saves this file has seen: written last in it, so the newest of several copies is known
+_copied_day = ""         # the day whose dated copy has been seen to (a save then compares a string, not the disk)
+backup_error = ""        # why the last dated copy could not be made ("" when it could)
+_last_copy: tuple = ((), "")   # (the folder's copies as last listed, the day of the one made last): see backups()
+# Windows: a virus scanner, the search indexer or a sync tool may hold a file just written for a moment, and the
+# write or the rename is then refused. Such a refusal is tried again a few times before the save is given up.
+_RETRY = (0.02, 0.05, 0.1, 0.2, 0.4) if os.name == "nt" else ()
 
 
 FILE_NAME = "nereid_state.json"
@@ -136,6 +167,7 @@ def blank() -> dict:
         "games": {},                  # the minigames' own log (games.py); never read by the scheduler
         "listen": {"last": {}, "slow": {}, "hard": {}},   # listening.py: last draw of questions, "slower" steps, reasons
         "aside": {},                  # item_id -> {ts, note}: cards the learner has set aside (aside.py); their own data stays in "cards"
+        "clock": clock.blank(),       # the instants the date is checked against (clock.py)
     }
 
 
@@ -213,7 +245,9 @@ def _clean_days(raw) -> dict:
                   "half_by_course": {_str(c, "", 64): _int(n, 0, 0) for c, n in hb.items() if isinstance(c, str)},
                   "courses": [_str(c, "", 64) for c in d.get("courses", []) if isinstance(c, str)]
                   if isinstance(d.get("courses"), list) else []}
-    return out
+    # One record a day is the one part of a save that grows for ever. Progress shows a year at most, so the
+    # newest three years are kept (about a quarter of a megabyte); older days are let go at a start.
+    return {k: out[k] for k in sorted(out)[-MAX_DAYS:]} if len(out) > MAX_DAYS else out
 
 
 def _clean_tests(raw) -> list:
@@ -278,6 +312,7 @@ def sanitize(data: dict) -> dict:
     st["listen"] = listening.sanitize(data.get("listen"))
     from . import aside              # local import, as above
     st["aside"] = aside.sanitize(data.get("aside"), st["words"])
+    st["clock"] = clock.sanitize(data.get("clock"), st["cards"])
     return st
 
 
@@ -285,75 +320,289 @@ def _looks_like_state(data) -> bool:
     return isinstance(data, dict) and isinstance(data.get("cards"), dict)
 
 
-def _read(p: Path):
-    """-> (state | None, problem). problem is '' when missing, else why it failed."""
-    try:
-        raw = p.read_text(encoding="utf-8")
-    except FileNotFoundError:
-        return None, ""
-    except Exception as e:  # noqa: BLE001
-        return None, f"unreadable: {e}"
+def _load(p: Path):
+    """-> (state | None, problem, rev). problem is '' when missing, else why it failed; rev: the saves the
+    file has seen (-1 for a file written before they were counted)."""
+    raw = None
+    for wait in (0.0, *_RETRY):               # (Windows: a scanner holding the file for a moment is waited for)
+        if wait:
+            time.sleep(wait)
+        try:
+            raw = p.read_text(encoding="utf-8")
+            break
+        except FileNotFoundError:
+            return None, "", -1
+        except PermissionError as e:
+            refused = e
+        except Exception as e:  # noqa: BLE001
+            return None, f"unreadable: {e}", -1
+    if raw is None:
+        return None, f"unreadable: {refused}", -1
     try:
         data = json.loads(raw)
     except Exception as e:  # noqa: BLE001
-        return None, f"not valid JSON: {e}"
+        return None, f"not valid JSON: {e}", -1
     if not _looks_like_state(data):
-        return None, "not a saved-progress file"
+        return None, "not a saved-progress file", -1
     try:
-        return sanitize(data), ""
+        return sanitize(data), "", _int(data.get("rev"), -1, -1)
     except Exception as e:  # noqa: BLE001
-        return None, f"could not be read as saved progress: {e}"
+        return None, f"could not be read as saved progress: {e}", -1
+
+
+def _read(p: Path):
+    """-> (state | None, problem). problem is '' when missing, else why it failed."""
+    return _load(p)[:2]
 
 
 def _atomic_write(target: Path, data: str | bytes) -> None:
     tmp = target.with_name(target.name + ".tmp")
-    with open(tmp, "wb") as f:
-        f.write(data.encode("utf-8") if isinstance(data, str) else data)
-        f.flush()
-        os.fsync(f.fileno())
-    os.replace(tmp, target)
+    payload = data.encode("utf-8") if isinstance(data, str) else data
+    for wait in (0.0, *_RETRY):
+        if wait:
+            time.sleep(wait)
+        try:
+            with open(tmp, "wb") as f:
+                f.write(payload)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, target)
+            return
+        except PermissionError as e:           # held by another program for a moment (see _RETRY)
+            refused = e
+    raise refused
+
+
+# ---------------------------------------------------------------------------
+# copies of the save file: the daily .bak, and the dated ones in <file>.backups/
+# ---------------------------------------------------------------------------
+def _today(st: dict, now: float) -> str:
+    """The learner's day (their own time zone), or "" for a clock no date can be made of."""
+    try:
+        return streak.today(st, now)
+    except (OverflowError, OSError, ValueError):
+        return ""
+
+
+def _keep(days, revs: dict | None = None) -> set[str]:
+    """Which dated copies stay: the newest ``KEEP_DAILY``; the newest copy of each of the newest ``KEEP_WEEKLY``
+    weeks that have one; the newest of each of the newest ``KEEP_MONTHLY`` months. Counted over the copies that
+    are there, never against today's date: a clock a year out can add one odd copy, it cannot empty the folder.
+    ``revs`` ({day: the saves that copy had seen}): the daily ones are then the ones MADE last, not the ones
+    named latest, so a week of copies named by a clock a year ahead cannot push out the days after it."""
+    days = sorted(set(days), reverse=True)
+    keep = set(sorted(days, key=lambda d: (revs.get(d, -1), d), reverse=True)[:KEEP_DAILY] if revs else days[:KEEP_DAILY])
+    for bucket, n in ((lambda d: _dt.date.fromisoformat(d).isocalendar()[:2], KEEP_WEEKLY), (lambda d: d[:7], KEEP_MONTHLY)):
+        seen: list = []
+        for d in days:                         # newest first: the first met of a week or a month is its newest
+            b = bucket(d)
+            if b in seen:
+                continue
+            if len(seen) >= n:
+                break
+            seen.append(b)
+            keep.add(d)
+    return keep
+
+
+def _dated(d: Path) -> dict[str, Path]:
+    """{day: file} of the dated copies in a folder (anything else in it is left alone)."""
+    out = {}
+    try:
+        for f in d.iterdir():
+            m = _DATED.match(f.name)
+            if m:
+                try:
+                    _dt.date.fromisoformat(m.group(1))
+                    out[m.group(1)] = f
+                except ValueError:
+                    pass
+    except OSError:
+        pass
+    return out
+
+
+def _prune(d: Path, made: str = "") -> None:
+    """``made``: the copy just written, which is never the one let go (its name comes from the clock, which
+    may have gone back since the others were made)."""
+    dated = _dated(d)
+    keep = _keep(dated, {day: _file_rev(f) for day, f in dated.items()})
+    gone = [f for day, f in dated.items() if day not in keep and f.name != made]
+    try:
+        before = sorted((f for f in d.iterdir() if _BEFORE.match(f.name) and f.name != made),
+                        key=lambda f: (_file_rev(f), f.name))
+        gone += before[:max(0, len(before) - (KEEP_BEFORE_RESTORE - (1 if made and _BEFORE.match(made) else 0)))]
+    except OSError:
+        pass
+    for f in gone:
+        try:
+            f.unlink()
+        except OSError:
+            pass
+
+
+def _copy_to_backups(target: Path, name: str, raw: bytes | None = None) -> bool:
+    """The save file as it stands, copied (atomically) into its backups folder under ``name``; only a file
+    that reads as a save is copied. -> whether a copy was made. Raises what the disk raises."""
+    if raw is None:
+        raw = target.read_bytes()
+        if not _looks_like_state(json.loads(raw)):
+            return False
+    d = Path(f"{target}{BACKUPS_SUFFIX}")
+    d.mkdir(parents=True, exist_ok=True)
+    _atomic_write(d / name, raw)
+    _prune(d, name)
+    return True
+
+
+def _dated_copy(target: Path, day: str, read_ok: bool = False) -> None:
+    """Once a day, at the first start or the first save of it (an app left running makes its copies too): the
+    save file as it stands, so as the day before left it, is kept as the ``.bak`` (when that is a day old or
+    there is none) and as the day's dated copy (when the day has none). ``read_ok``: the file has just been
+    read as a save. One try a day; a failure is kept in ``backup_error`` and never raised. (A fresh install's
+    first day has nothing from before it to keep: its first copies are made at its next start or day.)"""
+    global _copied_day, backup_error
+    if not day or day == _copied_day:
+        return
+    _copied_day = day
+    try:
+        if not target.is_file():
+            return
+        bak, dated = Path(f"{target}.bak"), Path(f"{target}{BACKUPS_SUFFIX}") / f"{day}.json"
+        # (abs: a .bak dated after today, left by a clock that ran ahead, is refreshed too, not kept for good)
+        stale = not bak.exists() or abs(time.time() - bak.stat().st_mtime) > 86400
+        if dated.exists() and _out_of_turn(dated):
+            dated.unlink()                      # made under a clock that ran ahead: older than copies named before it
+        if not stale and dated.exists():
+            return
+        raw = target.read_bytes()
+        if not read_ok and not _looks_like_state(json.loads(raw)):
+            return                              # never a copy of a file that is not a save
+        if stale:
+            _atomic_write(bak, raw)
+        if not dated.exists():
+            _copy_to_backups(target, dated.name, raw)
+        backup_error = ""
+    except Exception as e:  # noqa: BLE001 — a copy that cannot be made must never stop a start or a save
+        backup_error = f"The automatic copy of {day} could not be made ({e})."
+        log.warning("nereid: %s", backup_error)
+
+
+def _out_of_turn(f: Path) -> bool:
+    """A dated copy that has seen fewer saves than a copy named before it: it was named by a clock that ran
+    ahead (the day it names came round later), so it does not hold that day, and the day's own copy replaces it."""
+    mine = _file_rev(f)
+    return mine >= 0 and any(day < f.name[:10] and _file_rev(g) > mine for day, g in _dated(f.parent).items())
+
+
+def _file_rev(f: Path) -> int:
+    """The saves a copy has seen, read from its last bytes (-1: not said)."""
+    try:
+        with open(f, "rb") as fh:
+            fh.seek(max(0, f.stat().st_size - 64))
+            m = _REV_TAIL.search(fh.read())
+        return int(m.group(1)) if m else -1
+    except (OSError, ValueError):
+        return -1
+
+
+def _copies(p: str) -> list[Path]:
+    """Every copy of the save file there is, the newest first: by the saves each has seen, then by its time."""
+    d = Path(p + BACKUPS_SUFFIX)
+    found = [Path(p + ".bak"), *_dated(d).values()]
+    try:
+        found += [f for f in d.iterdir() if _BEFORE.match(f.name)]
+    except OSError:
+        pass
+    ranked = []
+    for f in found:
+        try:
+            ranked.append((_file_rev(f), f.stat().st_mtime, f))
+        except OSError:
+            pass
+    return [f for _, _, f in sorted(ranked, key=lambda r: (r[0], r[1]), reverse=True)]
+
+
+def backups() -> dict:
+    """Where progress is kept, for the page: the save file, the folder of its dated copies with the newest
+    one's day and how many there are, the folder of imported books (which no backup file holds), any problem."""
+    p = path()
+    if p == ":memory:":
+        return {"file": "", "dir": "", "books": "", "last": "", "count": 0, "bytes": 0, "error": ""}
+    global _last_copy
+    d = Path(p + BACKUPS_SUFFIX)
+    dated = _dated(d)
+    seen = []
+    for day, f in dated.items():
+        try:
+            s = f.stat()
+            seen.append((day, s.st_size, s.st_mtime_ns))
+        except OSError:
+            pass
+    # The newest copy is the one made last: the one that has seen the most saves, not the latest name (a copy
+    # named while the clock was a year ahead is not the newest). Read again only when the folder has changed.
+    key = tuple(sorted(seen))
+    if _last_copy[0] != key:
+        made = max(seen, key=lambda r: (_file_rev(dated[r[0]]), r[2]), default=("",))
+        _last_copy = (key, made[0])
+    return {"file": os.path.abspath(p), "dir": os.path.abspath(d), "books": os.path.abspath(p + ".books"),
+            "last": _last_copy[1], "count": len(seen), "bytes": sum(r[1] for r in seen), "error": backup_error}
 
 
 def get() -> dict:
     """The live state dict (loaded lazily). Mutate under ``LOCK`` then ``save()``."""
-    global _state, _path_loaded, last_error
+    global _state, _path_loaded, last_error, _rev, _copied_day
     with LOCK:
         p = path()
         if _state is not None and _path_loaded == p:
             return _state
         st = None
+        _rev, _copied_day = 0, ""
         if p != ":memory:":
-            target, bak = Path(p), Path(p + ".bak")
-            st, problem = _read(target)
+            target = Path(p)
+            st, problem, rev = _load(target)
+            copies = _copies(p) if st is None else []
             if st is not None:
-                # A good main file: refresh the daily backup from it (atomically).
-                try:
-                    if not bak.exists() or time.time() - bak.stat().st_mtime > 86400:
-                        _atomic_write(bak, target.read_text(encoding="utf-8"))
-                except Exception as e:  # noqa: BLE001
-                    log.warning("nereid: could not refresh backup: %s", e)
-            elif problem:
-                # The file exists but is damaged. Never overwrite it: move it aside.
-                aside = Path(f"{p}.corrupt-{int(time.time())}")
-                n = 1
-                while aside.exists():                 # never clobber earlier evidence
-                    n += 1
-                    aside = Path(f"{p}.corrupt-{int(time.time())}-{n}")
-                try:
-                    os.replace(target, aside)
-                except Exception:  # noqa: BLE001
-                    aside = target
-                st, bak_problem = _read(bak)
-                last_error = (f"Your saved progress file was damaged ({problem}) and was kept at {aside.name}. "
-                              + ("Yesterday's backup was restored." if st is not None
+                # A good main file: refresh the daily backup from it, and keep it as the day's dated copy.
+                _dated_copy(target, _today(st, time.time()), read_ok=True)
+            elif problem or copies:
+                # The file is damaged, or gone while copies of it exist. A damaged one is never overwritten:
+                # it is moved aside. Then the newest copy that reads is restored.
+                aside = target
+                if problem:
+                    aside = Path(f"{p}.corrupt-{int(time.time())}")
+                    n = 1
+                    while aside.exists():                 # never clobber earlier evidence
+                        n += 1
+                        aside = Path(f"{p}.corrupt-{int(time.time())}-{n}")
+                    try:
+                        os.replace(target, aside)
+                    except Exception:  # noqa: BLE001
+                        try:                              # (held open elsewhere: a copy of it is kept instead)
+                            shutil.copy2(target, aside)
+                        except Exception:  # noqa: BLE001
+                            aside = target
+                used, why = None, []
+                for f in copies:
+                    st, bad, rev = _load(f)
+                    if st is not None:
+                        used = f
+                        break
+                    why.append(f"{f.name}: {bad}")
+                last_error = ((f"Your saved progress file was damaged ({problem}) and was kept at {aside.name}. " if problem
+                               else f"Your saved progress file ({target.name}) was not found. ")
+                              + (f"The newest backup was restored ({used.name})." if used is not None
                                  else "No usable backup was found, so you are starting afresh."))
-                log.error("nereid: %s %s", last_error, bak_problem)
+                log.error("nereid: %s %s", last_error, "; ".join(why))
+            # Count on from the newest copy there is: a save put back by hand from an older copy then still
+            # writes the highest number, so it is the one a later restore takes.
+            _rev = max([rev, *(_file_rev(f) for f in _copies(p))])
         _state, _path_loaded = st or blank(), p
         return _state
 
 
 def save() -> None:
-    global last_error
+    global save_error, _rev
     with LOCK:
         if _state is None:
             return
@@ -363,24 +612,40 @@ def save() -> None:
         try:
             target = Path(p)
             target.parent.mkdir(parents=True, exist_ok=True)
-            _atomic_write(target, json.dumps(_state, ensure_ascii=False))
-            if last_error.startswith("Progress could not be saved"):
-                last_error = ""
+            # The first save of a new day (an app left running overnight): what is on disk becomes the day's copy.
+            _dated_copy(target, _today(_state, time.time()))
+            _rev = max(0, _rev) + 1
+            _atomic_write(target, json.dumps({**_state, "rev": _rev}, ensure_ascii=False))
+            save_error = ""
         except Exception as e:  # noqa: BLE001 — never let a disk error break a study session
-            last_error = f"Progress could not be saved ({e}). Check disk space and permissions for {p}."
-            log.error("nereid: %s", last_error)
+            save_error = (f"Progress could not be saved ({e}). Free some disk space, or check that this folder can be "
+                          f"written to: {os.path.dirname(os.path.abspath(p))}. Keep the app open: everything since the "
+                          "last save is still here, and the next save that works keeps all of it.")
+            log.error("nereid: %s", save_error)
 
 
 def take_error() -> str:
-    """The pending load/save problem, for the UI to show."""
-    return last_error
+    """The pending problem, for the page to show: a save that is failing now, else what went wrong at the start."""
+    return save_error or last_error
+
+
+def unsaved() -> bool:
+    """Whether the last save failed (what has been done since then is in memory only)."""
+    return bool(save_error)
+
+
+def dismiss_error() -> None:
+    """The learner has read what went wrong at the start (a damaged or missing file, a backup restored)."""
+    global last_error
+    last_error = ""
 
 
 def reset_for_tests() -> dict:
     """Fresh in-memory state (call with NEREID_FILE=:memory:)."""
-    global _state, _path_loaded, last_error
+    global _state, _path_loaded, last_error, save_error, _rev, _copied_day, backup_error
     with LOCK:
-        _state, _path_loaded, last_error = blank(), path(), ""
+        _state, _path_loaded, last_error, save_error = blank(), path(), "", ""
+        _rev, _copied_day, backup_error = 0, "", ""
         return _state
 
 
@@ -392,25 +657,81 @@ def export() -> dict:
         return out
 
 
+restore_error = ""       # why the last restore was refused before anything was replaced ("" when it was not)
+
+
 def import_(data, probe=None) -> bool:
     """Replace state from an exported blob.
 
-    The blob is coerced to the expected shapes, then ``probe`` (the engine's
-    overview) is run against it; if anything raises, the previous state stays.
+    The save file as it stands is copied first (``_before_restore``); when no copy of it can be made, nothing is
+    replaced (``restore_error`` says why). The blob is coerced to the expected shapes, then ``probe`` (the
+    engine's overview) is run against it; if anything raises, the previous state stays.
     """
-    global _state, _path_loaded
+    global _state, _path_loaded, restore_error
+    restore_error = ""
     if not _looks_like_state(data):
         return False
     with LOCK:
         previous = get()
+        p = path()
+        try:                                  # the save file as it stands, read before the probe can write over it
+            was = Path(p).read_bytes() if p != ":memory:" else None
+        except FileNotFoundError:
+            was = None
+        except OSError as e:
+            restore_error = f"Your progress as it stands could not be read to keep a copy of it first ({e}). Nothing was replaced."
+            return False
+        if not _before_restore(was):
+            return False
         try:
             candidate = sanitize(data)
-            _state, _path_loaded = candidate, path()
+            _state, _path_loaded = candidate, p
             if probe is not None:
                 probe()
         except Exception as e:  # noqa: BLE001
             log.warning("nereid: import rejected: %s", e)
             _state = previous
+            save()                            # (the probe may have saved what it was given: the file is put back)
             return False
         save()
+        if not save_error:
+            # The restored save is now the newest: the .bak becomes a copy of it, so a save damaged before the
+            # next day's copies is put back to what was restored, not to the progress the restore replaced
+            # (that is in the before-restore copy, and the day's dated copy holds the day's start).
+            try:
+                _atomic_write(Path(f"{p}.bak"), Path(p).read_bytes())
+            except Exception as e:  # noqa: BLE001
+                log.warning("nereid: the .bak could not be brought up to the restored save (%s)", e)
         return True
+
+
+def _before_restore(was: bytes | None) -> bool:
+    """A restore replaces everything: the save file as it stood (``was``) is first kept in the backups folder
+    (``before-restore-<date>-<time>.json``, the last few), so a restore from the wrong file can be undone. When
+    that folder cannot be written, the copy goes beside the save file (``<file>.before-restore.json``, the last
+    one only); when neither can be made -> False and ``restore_error``: the restore must not go ahead."""
+    global backup_error, restore_error
+    p = path()
+    if p == ":memory:" or not was:
+        return True
+    try:
+        stamp = time.strftime("%Y-%m-%d-%H%M%S", time.gmtime(max(0.0, time.time())))
+        d = Path(p + BACKUPS_SUFFIX)
+        name, n = f"before-restore-{stamp}.json", 1
+        while (d / name).exists():
+            n += 1
+            name = f"before-restore-{stamp}-{n}.json"
+        _copy_to_backups(Path(p), name, was)
+        return True
+    except Exception as e:  # noqa: BLE001
+        first = e
+    try:
+        _atomic_write(Path(f"{p}.before-restore.json"), was)
+        backup_error = f"The copy made before a restore could not go in the backups folder ({first}); it is beside the save file."
+        log.warning("nereid: %s", backup_error)
+        return True
+    except Exception as e:  # noqa: BLE001
+        restore_error = (f"A copy of your progress as it stands could not be made first ({first}; {e}), so nothing was "
+                         "replaced. Free some disk space, or check that the folder your progress is kept in can be written to.")
+        log.warning("nereid: %s", restore_error)
+        return False

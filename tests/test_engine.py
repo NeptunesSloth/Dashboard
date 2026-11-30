@@ -1,4 +1,5 @@
 """Content packs, the FSRS scheduler and the study engine (on small fixture packs)."""
+import shutil
 import textwrap
 
 import pytest
@@ -359,8 +360,9 @@ def test_state_roundtrip_on_disk(tmp_path, monkeypatch):
     kept = list(tmp_path.glob("state.json.corrupt-*"))
     assert len(kept) == 1 and kept[0].read_text() == "{corrupt"
     assert "damaged" in engine.overview(now=T0)["problem"]
-    # ... and with no backup either, the evidence still survives a later save.
+    # ... and with no backup either (the .bak and the dated copies gone), the evidence still survives a later save.
     (tmp_path / "state.json.bak").unlink()
+    shutil.rmtree(tmp_path / "state.json.backups")
     p.write_text("", encoding="utf-8")
     state._state = None
     state.last_error = ""

@@ -298,8 +298,22 @@ and Swearing & slang are optional add-ons of a language, switched on in the Libr
   backup download: keep that folder if you want your shelf.
 - **`<save file>.cache/`** holds only what the app has worked out about the listening courses, so that
   it starts quickly. It can be deleted at any time: the next start is a few seconds slower, once.
-- **Backups:** Progress → Download backup. A damaged save file is never
-  overwritten; it is moved aside and yesterday's automatic backup is restored.
+- **Backups:** Progress → Download backup (your progress in one file; books are
+  not in it, see above), and Restore (also on the first screen of a fresh
+  install). The app also keeps copies by itself in `<save file>.backups/`: one
+  made at the first save of each day, kept for a week, then one a week for
+  eight weeks and one a month for a year (27 files at most), plus the save as
+  it stood before each of the last three restores. Any of them can be given
+  to Restore. A damaged save file is never overwritten: it is moved aside
+  (`.corrupt-<time>`) and the newest copy that reads is restored; a save file
+  that has gone missing is restored the same way. Copying the whole folder
+  the save file is in, to another disk, is the backup that also survives the
+  laptop.
+- **The date:** reviews are scheduled by this device's date. If it reads wrong
+  (more than a day before your last answers, or six months after them) Home
+  says so, and until you put it right or say it is right, answers are checked
+  but nothing is rescheduled. A clock or time zone moved a few hours for
+  travel changes nothing.
 - **Phone:** open it in the phone's browser and "Add to Home Screen". (The
   server must be reachable from the phone, so bind it to your LAN address and
   set a token.)

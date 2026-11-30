@@ -18,6 +18,7 @@ import datetime as _dt
 
 GRACE_MAX = 2
 WEEK_GOAL = 5
+AHEAD_MAX = 2        # days a last study day can be ahead of today's date (UTC+14 against UTC-12, a day and two hours)
 
 
 def blank() -> dict:
@@ -103,6 +104,12 @@ def mark_study_day(st: dict, now: float) -> list[dict]:
         set_holiday(st, False, now)
         events.append({"kind": "info", "text": "You studied, so your holiday is over. Your streak was kept."})
     day = today(st, now)
+    if s["last_day"] > day and (_date(s["last_day"]) - _date(day)).days > AHEAD_MAX:
+        # A study day later than today by more than any time zone can make it: it was marked under a date that
+        # was wrong (nereid/clock.py says so on Home and holds the day; this is for one it let through, or one
+        # the learner vouched for). Waiting for that day would leave every day until then uncounted, so the
+        # streak goes on from today instead.
+        s["last_day"] = (_date(day) - _dt.timedelta(days=1)).isoformat()
     if s["last_day"] and s["last_day"] >= day:
         return events
     missed = max(0, (_date(day) - _date(s["last_day"])).days - 1) if s["last_day"] else 0
