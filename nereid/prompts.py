@@ -6,8 +6,10 @@
   true, false, or absent). Only a scheduled first answer is changed by it (``regrade``, called by
   ``engine.answer`` where the grade is decided):
 
-  - right + not sure is a guess: graded Hard rather than Good, so it returns sooner. It still counts as the right
-    answer it was (the day's tally, the review tally of standing.py, the card's ``ok``);
+  - right + not sure is a guess: graded Hard rather than Good (only where it would have been Good), so it returns
+    sooner. It counts as the right answer it was in the day's tally and the review tally of standing.py, but not
+    toward the card's ``ok`` (right in three sessions = known, on Progress and in search): the learner said it was
+    not known;
   - wrong + sure is a confident error: graded Again like any miss (no interval is invented), and the card is put
     on a list, ``state["prompts"]["sure_wrong"]``: item id -> {ts, left, sid}. The mistakes list and "Practise
     weak items" put these first, and Progress lists them. ``left`` is how many later sessions must still answer
@@ -27,8 +29,8 @@
 * **Pre-questions** (pretesting meta-analysis: g = 0.54 for the questions asked, 0.04 for the rest): when a
   session introduces the first items of a certificate unit not started, and the unit's domain weighs more than 0,
   its note carries ``pre``: ``PRE_MIN`` to ``PRE_MAX`` of the unit's own questions (mcq, multi, order; never one
-  set aside or already met), spread over the unit's order of topics and taken first from the items this session
-  does not introduce. They are asked before the notes, each followed by its answer and reason, and graded here
+  set aside or already met), spread over the unit's order of topics, and only from the items this session does
+  not introduce (fewer when there are fewer of those, none under ``PRE_FEW``). They are asked before the notes, each followed by its answer and reason, and graded here
   (``pre_answer``): no card, no schedule, no mistake, no count, no streak. Each is still introduced later as an
   ordinary new card. The offer is made once per unit: ``state["prompts"]["pre"]``: "<course>/<unit>" ->
   "taken" | "skipped", written when the first is answered or the offer skipped.
@@ -49,6 +51,7 @@ TYPES = ("mcq", "multi", "order")      # the questions the prompts are for
 WHY = ("auto", "always", "never")
 LEFT = 2                                # a sure miss stays listed until right in this many later sessions
 PRE_MIN, PRE_MAX = 3, 5                 # pre-questions before a new unit
+PRE_FEW = 2                             # fewer than this left that the session does not introduce: no offer
 CAP_MARKS = 3000
 CAP_UNITS = 3000
 
@@ -68,9 +71,10 @@ def sanitize(raw) -> dict:
     if on.get("why") in WHY:
         out["on"]["why"] = on["why"]
     marks = raw.get("sure_wrong") if isinstance(raw.get("sure_wrong"), dict) else {}
+    known = packs.file_item_ids() if marks else set()       # an id that no longer names a course card is dropped
     for iid, v in marks.items():
-        if isinstance(iid, str) and iid and isinstance(v, dict) and len(out["sure_wrong"]) < CAP_MARKS:
-            out["sure_wrong"][iid[:96]] = {"ts": float(state._num(v.get("ts"), 0.0, 0.0, 1e11)),
+        if isinstance(iid, str) and iid in known and isinstance(v, dict) and len(out["sure_wrong"]) < CAP_MARKS:
+            out["sure_wrong"][iid] = {"ts": float(state._num(v.get("ts"), 0.0, 0.0, 1e11)),
                                            "left": state._int(v.get("left"), LEFT, 1, LEFT),
                                            "sid": state._str(v.get("sid"), "", 32)}
     pre = raw.get("pre") if isinstance(raw.get("pre"), dict) else {}
@@ -113,7 +117,8 @@ def regrade(st: dict, it: dict, correct: bool, sure, grade: int, session: str | 
     said = ""
     if correct:
         if sure is False:
-            grade, said = min(grade, fsrs.HARD), GUESS
+            if grade == fsrs.GOOD:          # only a plain right answer becomes Hard (a slip is Hard already)
+                grade, said = fsrs.HARD, GUESS
         elif iid in marks and marks[iid]["sid"] != sid:
             marks[iid]["left"] -= 1
             marks[iid]["sid"] = sid
@@ -193,14 +198,13 @@ def offer(st: dict, notes: list[dict], fresh: set[str], seed: int, met: set[str]
         if pack.get("kind") != "cert" or not unit or _key(pack["id"], unit["id"]) in rec["pre"] or not _weighs(pack, unit):
             continue
         pool = _pool(st, unit)
-        if len(pool) < PRE_MIN:
+        # only questions this session does not introduce: one met as a card minutes after it was asked here would
+        # have its first grade lifted by the answer just shown. A unit with too few of them asks fewer (or none).
+        later = [it for it in pool if it["id"] not in fresh]
+        k = min(PRE_MAX, max(PRE_MIN, len(pool) // 6), len(later))
+        if k < PRE_FEW:
             continue
-        k = min(PRE_MAX, max(PRE_MIN, len(pool) // 6))
-        later = [it for it in pool if it["id"] not in fresh]      # met as cards in a later session, first
         pick = _spread(later, k)
-        if len(pick) < k:
-            now_ = [it for it in pool if it["id"] in fresh]
-            pick += now_[len(now_) - (k - len(pick)):]
         order = {it["id"]: i for i, it in enumerate(unit["items"])}
         pick.sort(key=lambda it: order[it["id"]])
         n["pre"] = [{**engine.build_exercise(it, it["type"], pack, seed, met), "pre": True} for it in pick]

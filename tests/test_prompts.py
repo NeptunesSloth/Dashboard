@@ -117,13 +117,22 @@ def test_not_sure_and_right_is_a_guess_graded_hard_and_still_right(small):
     card = state.get()["cards"]["c-1-q0"]
     want = _fresh_card(fsrs.HARD)
     assert (card["s"], card["due"]) == (want["s"], want["due"])
-    assert card["ok"] == 1                              # it counts as the right answer it was
+    assert card["ok"] == 0                              # right, but not counted toward known: it was a guess
     d = engine._day(state.get(), T0)
     assert d["correct"] == 1 and d["answers"] == 1
     # without a tap, the same answer is Good
     _answer("c-1-q1", True)
     good = _fresh_card(fsrs.GOOD)
     assert state.get()["cards"]["c-1-q1"]["due"] == good["due"] > card["due"]
+
+
+def test_a_guess_changes_only_a_good_grade(small):
+    engine.enroll("testcert")
+    with state.LOCK:
+        it = packs.item_index()["c-1-q0"]
+        assert prompts.regrade(state.get(), it, True, False, fsrs.HARD, "s", T0) == (fsrs.HARD, "")    # a slip: Hard already
+        assert prompts.regrade(state.get(), it, True, False, fsrs.EASY, "s", T0) == (fsrs.EASY, "")
+        assert prompts.regrade(state.get(), it, True, False, fsrs.GOOD, "s", T0) == (fsrs.HARD, prompts.GUESS)
 
 
 def test_a_guess_on_a_review_is_still_tallied_as_right(small):
@@ -307,6 +316,21 @@ def test_a_new_unit_offers_its_own_questions_first(small):
         assert "answer" not in q and "why" not in q and "answers" not in q
 
 
+def test_pre_questions_never_ask_what_the_session_introduces(small):
+    """A pre-question met as a new card minutes later would have its first grade lifted by the answer just shown:
+    a unit with few questions left outside the session's new items asks fewer, and under PRE_FEW none."""
+    engine.enroll("testcert")
+    unit = next(u for u in packs.get("testcert")["units"] if u["id"] == "c-1")
+    pool = [it["id"] for it in unit["items"] if it["type"] in prompts.TYPES]
+    for left, want in ((len(pool), prompts.PRE_MIN), (2, 2), (1, 0), (0, 0)):
+        notes = [{"unit": "c-1", "course": "testcert", "title": "", "goal": "", "notes": ""}]
+        fresh = set(pool[left:])
+        with state.LOCK:
+            prompts.offer(state.get(), notes, fresh, 0, set())
+        got = [q["item"] for q in notes[0].get("pre", [])]
+        assert len(got) == want and not set(got) & fresh, (left, got)
+
+
 def test_pre_questions_write_nothing_but_the_offer(small):
     engine.enroll("testcert")
     s = _first()
@@ -386,12 +410,14 @@ def test_an_old_save_loads_with_the_defaults(small):
 
 
 def test_junk_is_sanitised_entry_by_entry():
+    packs.load_all(force=True)
+    a, b = sorted(i for i, it in packs.item_index().items() if it["type"] == "mcq")[:2]
     raw = {"on": {"sure": "yes", "why": "loud", "pre": False},
-           "sure_wrong": {"a": {"ts": "x", "left": 9, "sid": 3}, "b": "nope", 7: {}},
+           "sure_wrong": {a: {"ts": "x", "left": 9, "sid": 3}, b: "nope", 7: {}, "no-such-card": {"ts": 1, "left": 1}},
            "pre": {"c/u": "taken", "d/u": "maybe", "e/u": "skipped"}}
     out = prompts.sanitize(raw)
     assert out["on"] == {"sure": True, "why": "auto", "pre": False}
-    assert out["sure_wrong"] == {"a": {"ts": 0.0, "left": prompts.LEFT, "sid": ""}}
+    assert out["sure_wrong"] == {a: {"ts": 0.0, "left": prompts.LEFT, "sid": ""}}      # a card that is gone is dropped
     assert out["pre"] == {"c/u": "taken", "e/u": "skipped"}
     assert prompts.sanitize(None) == prompts.blank() and prompts.sanitize([1]) == prompts.blank()
     assert state.sanitize({"prompts": raw})["prompts"] == out

@@ -1927,7 +1927,8 @@ def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: boo
             out["sure_said"] = said
         new_card = _review(st, card, grade, now)
         # right first answers: the exercise ladder (_mode_for). A conversation counts as understood on Good only.
-        new_card["ok"] = _rung(card) + (1 if res["correct"] and not (it["type"] == "listening" and res["flag"]) else 0)
+        # (a right answer the learner said was a guess, prompts.GUESS, is not counted as known: no rung)
+        new_card["ok"] = _rung(card) + (1 if res["correct"] and not (it["type"] == "listening" and res["flag"]) and said != prompts.GUESS else 0)
         new_card.pop("placed", None)         # the typed check after a placement skip has now been made
         st["cards"][item_id] = new_card
         d = _day(st, now)

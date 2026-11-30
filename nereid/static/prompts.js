@@ -14,8 +14,10 @@ const TYPES = new Set(['mcq', 'multi', 'order']);
 /* ---------- sure / not sure ---------- */
 // Offered for a first answer to a choice question of a certificate course, in a scheduled session.
 export const offersSure = (s, ex, kind) => !!(s && s.prompts && s.prompts.sure && !s.practice && !ex.retry && TYPES.has(ex.mode) && kind === 'cert');
-export const sureHtml = () => `<div class="sure" role="group" aria-label="How sure are you? Optional">
-  <span class="dim small" id="sure-l">Optional: how sure are you? <span class="kbd">S</span> <span class="kbd">N</span></span>
+// Asked before the answer is sent (a single choice answers at once, so the tap comes before the click): the learner
+// has read the options and judges the answer they are about to give. The wording says so.
+export const sureHtml = (mode) => `<div class="sure" role="group" aria-label="Optional: sure of your answer?">
+  <span class="dim small" id="sure-l">Optional, ${mode === 'mcq' ? 'before you choose' : 'before Check'}: sure of your answer? <span class="kbd">S</span> <span class="kbd">N</span></span>
   <div class="tabs seg" aria-labelledby="sure-l"><button type="button" data-sure="1" aria-pressed="false">Sure</button><button type="button" data-sure="0" aria-pressed="false">Not sure</button></div></div>`;
 // Wire the pair in ``root``; returns { get: () => true | false | null, key: (e) => bool (handled) }.
 export function bindSure(root) {
@@ -30,6 +32,7 @@ export function bindSure(root) {
     key: (e) => {
       const k = String(e.key || '').toLowerCase();
       if (k !== 's' && k !== 'n') return false;
+      if (e.target && e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return false;     // typing is typing
       if (!root.querySelector('[data-sure]:not(:disabled)')) return false;
       pick(k === 's'); return true;
     },
@@ -39,11 +42,13 @@ export const saidHtml = (res) => (res && res.sure_said ? `<p class="dim small su
 
 /* ---------- "Why?" before the reason ---------- */
 export const FOLD_LINE = 'Before you read why: say to yourself why this answer is right and the tempting one is wrong.';
-export const foldHtml = () => `<div class="why-fold"><p class="dim small">${ESC(FOLD_LINE)}</p><button type="button" class="btn" id="s-why">Show the reason</button></div>`;
+// ``first``: "Show the reason" takes the focus (Enter shows it) after a wrong answer or a guess; after a plain right
+// answer (a best-answer question) Continue keeps the focus and its Enter, so a learner who reads on costs no press.
+export const foldHtml = (first) => `<div class="why-fold"${first ? ' data-enter' : ''}><p class="dim small" id="s-why-l">${ESC(FOLD_LINE)}</p><button type="button" class="btn" id="s-why" aria-describedby="s-why-l">Show the reason</button></div>`;
 // ``reasons``: the html the fold stands for; ``more()``: draws what else waits (the reason under each option).
 export function bindFold(foot, reasons, more, after) {
   const b = foot.querySelector('#s-why'); if (!b) return;
-  b.focus();
+  if (foot.querySelector('.why-fold[data-enter]')) b.focus();
   b.onclick = () => {
     const box = foot.querySelector('.why-fold'); if (box) box.outerHTML = `<div class="why-shown">${reasons}</div>`;
     if (more) more();
@@ -126,7 +131,7 @@ export async function drawPromptSettings(el, { api, toast }) {
       <input type="checkbox" id="set-sure" aria-describedby="set-sure-d" ${on.sure ? 'checked' : ''}></div>
     <div class="setting"><div class="grow"><label for="set-why"><b>Why, before the reason</b></label><span id="set-why-d">Before the reason for an answer is shown, one line asks you to say to yourself why the answer is right and the tempting one is wrong. As needed: for best-answer questions, wrong answers and guesses.</span></div>
       <select class="in" id="set-why" aria-describedby="set-why-d">${WHY_PICK.map(([k, v]) => `<option value="${k}" ${on.why === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
-    <div class="setting"><div class="grow"><label for="set-pre"><b>Questions before a new unit</b></label><span id="set-pre-d">Before a certificate unit you have not started, three to five of its questions with no teaching first, offered once. Nothing is marked.</span></div>
+    <div class="setting"><div class="grow"><label for="set-pre"><b>Questions before a new unit</b></label><span id="set-pre-d">Before a certificate unit you have not started, a few of its questions (up to five) with no teaching first, offered once. Nothing is marked.</span></div>
       <input type="checkbox" id="set-pre" aria-describedby="set-pre-d" ${on.pre ? 'checked' : ''}></div>`;
   const put = async (patch) => { const res = await api('/api/prompts', patch, 'PUT'); toast(res.ok === false ? res.error : 'Saved.'); };
   el.querySelector('#set-sure').onchange = (e) => put({ sure: e.target.checked });

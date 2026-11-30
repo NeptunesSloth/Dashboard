@@ -155,7 +155,7 @@ def _go_on(pg) -> None:
         pg.wait_for_function("b => !b.isConnected", arg=nxt, timeout=10000)
 
 
-def undo_smoke(pg, before: dict, answer) -> None:
+def undo_smoke(pg, before: dict, answer, sure: bool = False) -> None:
     """Undo the answer just given (undo.js, undo.py): the quiet control sits in the verdict sheet's corner above "Set
     this card aside", clear of Continue; it is the next stop after Continue; pressed, the server's state is what it
     was before the answer (but the day's count of undos) and the same exercise is there again, unanswered. Answered
@@ -164,6 +164,11 @@ def undo_smoke(pg, before: dict, answer) -> None:
     pg.wait_for_selector(".foot > .verdict .grow, .foot > .verdict", timeout=5000)
     pg.wait_for_timeout(500)                                                  # (the sheet has come to rest)
     assert pg.query_selector(".foot > .aside > .undo-open"), "the verdict does not offer to undo the answer"
+    folded = bool(pg.query_selector("#s-why"))                                # (prompts.js: a wrong answer's reasons wait)
+    if folded:                                                                # Show the reason, then Continue, then Undo
+        assert pg.evaluate("document.activeElement.id") == "s-why"
+        pg.keyboard.press("Enter")
+        pg.wait_for_selector(".why-shown", timeout=5000)
     box = pg.evaluate("""() => ['.undo-open', '.aside-open', '#s-next'].map((q) => {
       const r = document.querySelector(q).getBoundingClientRect(); return [r.top, r.bottom]; })""")
     assert box[0][1] <= box[1][0] + 0.5 and box[1][1] <= box[2][0] + 0.5, f"the undo control overlaps its neighbours: {box}"
@@ -172,8 +177,10 @@ def undo_smoke(pg, before: dict, answer) -> None:
     assert pg.evaluate("document.activeElement.classList.contains('undo-open')"), "Undo is not the next stop after Continue"
     pg.keyboard.press("Enter")
     pg.wait_for_function("() => !document.querySelector('.foot > .verdict')", timeout=10000)
+    if sure:                                                                  # the question as first drawn: the tap offered again
+        assert pg.eval_on_selector_all("#s-foot [data-sure]", "bs => bs.map((b) => b.getAttribute('aria-pressed'))") == ["false", "false"]
     now = pg.evaluate(export)
-    for k in ("cards", "mistakes", "sessions", "streak", "clock"):
+    for k in ("cards", "mistakes", "sessions", "streak", "clock", "prompts"):
         assert now.get(k) == before.get(k), f"undo did not put back {k}"
     for k, d in now["days"].items():
         was = dict(before["days"].get(k) or {})
@@ -184,6 +191,7 @@ def undo_smoke(pg, before: dict, answer) -> None:
     answer()                                                                  # the same exercise, answered again
     pg.wait_for_selector(".foot > .verdict", timeout=5000)
     assert not pg.query_selector(".undo-open"), "an answer given again after an undo is offered undo again"
+    assert bool(pg.query_selector("#s-why")) == folded, "the reasons are not folded as on the first answer"
 
 
 def _blank_day() -> dict:
@@ -351,9 +359,11 @@ def prompts_smoke(pg) -> None:
     pg.click("#pre-skip")
     pg.wait_for_selector(".introcard h2", timeout=10000)
     assert pg.evaluate(export)["prompts"]["pre"].get(f"{cert}/{unit}") == "skipped"
-    # (the steps after this one were written before the prompts: their sessions get the reasons at once)
+    # The steps after this one run with a learner's defaults (Sure / Not sure offered and left alone, the reasons
+    # folded as needed: they press Continue, which is there either way), but for the offer of questions before a
+    # new unit, switched off: those steps open sessions of new certificate units and expect the notes first.
     pg.evaluate("""() => fetch('/api/prompts', { method: 'PUT', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ why: 'never', pre: false }) })""")
+      body: JSON.stringify({ pre: false }) })""")
 
 
 def main() -> int:
@@ -452,10 +462,11 @@ def main() -> int:
                 _go_on(pg)                        # (and wait for that button to go: the next card, or the summary)
             elif pg.query_selector(".opt[data-i]:not(:disabled)"):
                 kept = pg.evaluate("fetch('/api/export').then((r) => r.json())") if not answered else None
+                sure = bool(pg.query_selector("#s-foot .sure"))
                 pg.click(".opt[data-i]:not(:disabled)")
                 pg.wait_for_selector(".verdict", timeout=5000)
                 if kept is not None:              # the first answer is taken back, then given again
-                    undo_smoke(pg, kept, lambda: pg.click(".opt[data-i]:not(:disabled)"))
+                    undo_smoke(pg, kept, lambda: pg.click(".opt[data-i]:not(:disabled)"), sure)
                 answered += 1
             elif pg.query_selector("#s-in:not(:disabled)"):
                 kept = pg.evaluate("fetch('/api/export').then((r) => r.json())") if not answered else None

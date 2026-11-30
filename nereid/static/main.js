@@ -938,7 +938,7 @@ function runSession(s) {
     let locked = false;
     const sureOn = offersSure(s, ex, (OV.courses.find((c) => c.id === ex.course) || {}).kind);      // (prompts.js)
     shell(`<p class="ask">${esc(ex.ask || '')}${ex.retry ? ' <span class="tag">once more</span>' : ''}</p>
-      ${questionHtml(ex, null, 's')}<div class="foot" id="s-foot">${sureOn ? sureHtml() : ''}<button class="btn primary big" id="s-check">Check</button></div>`);
+      ${questionHtml(ex, null, 's')}<div class="foot" id="s-foot">${sureOn ? sureHtml(ex.mode) : ''}<button class="btn primary big" id="s-check">Check</button></div>`);
     const read = bindQuestion(ex, null, () => {});
     const sure = sureOn ? bindSure($('#s-foot')) : null;
     keyHandler = sure ? (e) => { if (!locked) sure.key(e); } : null;
@@ -1171,7 +1171,7 @@ function runSession(s) {
       : `<div class="opts">${ex.choices.map((c, i) => { const k = (ex.choices_k || {})[c]; return `<button class="opt" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(k || c)}${yomi(k, c)}</span></button>`; }).join('')}</div>`;
     const sureOn = !typed && !tile && offersSure(s, ex, (OV.courses.find((c) => c.id === ex.course) || {}).kind);      // (prompts.js)
     shell(`<p class="ask">${esc(ex.ask || '')}${tag(ex)}</p>${top}${input}
-      <div class="foot" id="s-foot">${typed ? `<div class="row"><button type="button" class="btn quiet" id="s-idk">I don't know</button><button class="btn primary big grow" id="s-check">Check</button></div>` : sureOn ? sureHtml() : ''}</div>`);
+      <div class="foot" id="s-foot">${typed ? `<div class="row"><button type="button" class="btn quiet" id="s-idk">I don't know</button><button class="btn primary big grow" id="s-check">Check</button></div>` : sureOn ? sureHtml(ex.mode) : ''}</div>`);
     const sure = sureOn ? bindSure($('#s-foot')) : null;
     bindSay();
     if (ex.say && ex.mode !== 'choose_l2') speak(ex.say, lang);
@@ -1248,7 +1248,7 @@ function runSession(s) {
     }
     const showExpected = x.why && !res.correct && ex.mode !== 'order';
     $('#s-foot').innerHTML = `<div class="verdict ${res.correct ? 'ok' : 'no'}" role="status"><div class="grow"><h3>${res.correct ? flag : miss}</h3>
-      ${showExpected ? `<div class="ans">${esc(res.expected)}</div>` : ''}${fold ? foldHtml() : detail}${saidHtml(res)}
+      ${showExpected ? `<div class="ans">${esc(res.expected)}</div>` : ''}${fold ? foldHtml(!res.correct || !!res.sure_said) : detail}${saidHtml(res)}
       ${when ? `<p class="dim small">${when}</p>` : ''}</div></div>
       <button class="btn primary big" id="s-next">Continue</button>${asideHtml()}`;
     if (TYPED.has(ex.mode) || ex.mode === 'choose_l2') speak(x.l2 || res.expected, ex.lang);
