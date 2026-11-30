@@ -3,7 +3,8 @@
 # Syllabus: docs/research/notes/blueprint_cysa_plus.md
 #   cy-2x  coverage of the domain 2 topics the base course names but does not test
 #   cy-2y  exam-hard practice built around inline artefacts (tool output, CVSS vectors)
-# CVSS scores quoted here are v3.1 base scores, each re-derived from its vector.
+# CVSS scores quoted here are v3.1 base scores, each re-derived from its vector;
+# the CVSS 4.0 items quote vectors only (v4.0 scores come from a lookup table, not a formula).
 part_of: cysa-plus
 units:
   - id: cy-2x
@@ -26,7 +27,7 @@ units:
       | ScoutSuite, Prowler | failed cloud configuration checks |
       | Caldera, Atomic Red Team | which ATT&CK techniques ran, and which were seen |
 
-      **CVSS, metric by metric.** AV, AC, PR and UI say how hard the attack is. Scope says whether the damage crosses a security boundary. C, I and A say what the damage is. Environmental metrics fit the score to your own systems.
+      **CVSS, metric by metric.** AV, AC, PR and UI say how hard the attack is. Scope says whether the damage crosses a security boundary. C, I and A say what the damage is. Environmental metrics fit the score to your own systems. **CVSS 4.0** keeps AV, AC and PR, adds **AT** (attack requirements: a race to win, a position on the path), splits UI into **Passive** and **Active**, swaps Scope for separate impacts on the **vulnerable** system (VC/VI/VA) and **subsequent** systems (SC/SI/SA), and keeps only **Exploit Maturity** as a threat metric. A base-only v4.0 score (CVSS-B) assumes the worst: exploitation.
 
       **Fixing.** Secure coding removes a flaw at its source; patching and configuration management remove it at scale; a compensating control covers it when neither is possible.
 
@@ -66,6 +67,16 @@ units:
          choices: ["ISO/IEC 27001 applies only to systems that handle payment cards", "ISO/IEC 27001 has been withdrawn in favour of the CIS benchmarks", "ISO/IEC 27001 sets management-system requirements, not product settings", "ISO/IEC 27001 may be used only by accredited external auditors"],
          answer: 2,
          why: "ISO/IEC 27001 says that secure configuration must be managed; it does not say what value each Windows setting should have. A CIS benchmark gives setting-by-setting values a scanner can test. Payment cards are the subject of PCI DSS."}
+      - {id: cy-2x-q26, type: mcq,
+         q: "A merchant's quarterly internal vulnerability scans of its cardholder data environment run without credentials. Under PCI DSS v4.0.1, what has been required of those internal scans since 31 March 2025?",
+         choices: ["They must be authenticated, with systems that cannot accept credentials documented", "They must be run by an Approved Scanning Vendor instead of by internal staff", "They must be replaced by passive monitoring of the cardholder data environment", "They must be run every week instead of every quarter"],
+         answer: 0,
+         why: "Requirement 11.3.1.2 calls for internal vulnerability scans to use authenticated scanning with enough privilege, and for any system that cannot accept credentials to be documented. Approved Scanning Vendors are required for the external scans, not the internal ones, and the quarterly frequency is unchanged."}
+      - {id: cy-2x-q27, type: mcq,
+         q: "The asset inventory lists 10.20.4.77 as a Windows print server. An Nmap scan with -O from the same subnet returns: 22/tcp open ssh; 80/tcp open http; MAC Address: B8:27:EB:4C:11:02 (Raspberry Pi Foundation); Running: Linux 4.X|5.X; OS details: Linux 4.15 - 5.19; Network Distance: 1 hop. What should the analyst conclude?",
+         choices: ["A Linux single-board computer holds the address, not the print server; trace it", "The print server was moved to Linux and the inventory is simply out of date", "OS detection is unreliable at one hop, so the result can be ignored", "The print server is running a Linux virtual machine for its web console"],
+         answer: 0,
+         why: "The MAC vendor prefix belongs to Raspberry Pi and the TCP/IP fingerprint says Linux, so whatever answers at that address is not the Windows server the inventory expects: a possible rogue device until someone finds it. One hop is the best case for fingerprinting, not the worst, and assuming a benign change skips the check that matters."}
       # ── 2.2 tools ──
       - {id: cy-2x-angry-ip, type: concept, term: "Angry IP Scanner",
          def: "A lightweight, cross-platform graphical tool that pings a range of addresses and lists the live ones with response time, hostname and selected open ports."}
@@ -125,6 +136,16 @@ units:
          choices: ["Local file inclusion", "Remote file inclusion", "Directory traversal", "Cross-site request forgery"],
          answer: 1,
          why: "The application was made to fetch and run a file from the attacker's server: remote file inclusion. Local file inclusion would load a file already on the web server, and traversal only reads a file outside the intended folder."}
+      - {id: cy-2x-q28, type: mcq,
+         q: "Angry IP Scanner, left on its default ICMP echo pinging, lists only 3 of the 40 servers in a DMZ range as alive; the rest are shown as dead and no ports were scanned on them. The servers are up and serving web traffic. What is the MOST likely cause, and the fix?",
+         choices: ["The firewall drops ICMP echo; ping by TCP or UDP probe, or scan dead hosts too", "The thread count is too high, so replies are lost; rescan with a single thread", "The servers refuse unauthenticated scans; add administrator credentials to the scan", "The web servers answer only HTTPS; add port 443 to the list of ports to scan"],
+         answer: 0,
+         why: "Angry IP Scanner decides whether a host is alive by pinging it and, by default, skips the port scan on hosts that do not answer, so a DMZ firewall that drops ICMP echo makes healthy servers look dead. A TCP or UDP pinging method, or the option to scan dead hosts, fixes it; adding port 443 changes nothing while those hosts are skipped."}
+      - {id: cy-2x-q29, type: mcq,
+         q: "Starting from the company's domain, a Maltego graph built with DNS and email transforms shows two MX records, 14 staff email addresses taken from public pages, and the subdomain vpn-old.corp.example resolving to 203.0.113.60, an address missing from the asset inventory. Which finding should the vulnerability team act on FIRST?",
+         choices: ["The unrecorded vpn-old host, to be identified and then scanned or retired", "The two MX records, which should be removed from public DNS", "The 14 staff addresses, which must be removed from every public page", "The graph itself, which should be deleted as unauthorized scanning"],
+         answer: 0,
+         why: "An internet-facing host nobody has recorded is unmanaged attack surface: it has not been scanned or patched, and an old VPN gateway is a common way in. MX records must be public for mail to arrive, the addresses are a phishing concern for awareness rather than a flaw to remediate, and Maltego's transforms query public sources, not the company's hosts."}
       - {id: cy-2x-m01, type: multi,
          q: "Which THREE tools assess cloud accounts or infrastructure-as-code for insecure configuration? (Choose THREE.)",
          choices: ["ScoutSuite", "Nikto", "Prowler", "Recon-ng", "Checkov", "Angry IP Scanner"],
@@ -143,13 +164,13 @@ units:
       - {id: cy-2x-attack-vector, type: concept, term: "Attack vector (AV)",
          def: "The CVSS base metric recording how close the attacker must be to the target: across a routed network, on the same segment, logged in on the machine, or physically touching it."}
       - {id: cy-2x-attack-complexity, type: concept, term: "Attack complexity (AC)",
-         def: "The CVSS base metric recording whether success depends on conditions outside the attacker's control, such as winning a race or finding a non-default configuration."}
+         def: "The CVSS v3.1 base metric recording whether success depends on conditions outside the attacker's control, such as winning a race or finding a non-default configuration."}
       - {id: cy-2x-privileges-required, type: concept, term: "Privileges required (PR)",
          def: "The CVSS base metric recording the level of access the attacker must already hold on the target before the exploit can be attempted."}
       - {id: cy-2x-user-interaction, type: concept, term: "User interaction (UI)",
          def: "The CVSS base metric recording whether someone other than the attacker must do something, such as opening a file, for the exploit to work."}
       - {id: cy-2x-scope, type: concept, term: "Scope (S)",
-         def: "The CVSS v3 base metric recording whether a successful exploit can affect resources beyond the security authority of the vulnerable component, as in an escape from a virtual machine to its host."}
+         def: "The CVSS v3 base metric, dropped in v4.0, recording whether a successful exploit can affect resources beyond the security authority of the vulnerable component, as in an escape from a virtual machine to its host."}
       - {id: cy-2x-environmental, type: concept, term: "Environmental metrics (CVSS)",
          def: "The optional CVSS group in which an organization re-weights confidentiality, integrity and availability and adjusts base values to reflect its own deployment of the affected system."}
       - {id: cy-2x-kev, type: concept, term: "Known Exploited Vulnerabilities (KEV) catalog",
@@ -187,7 +208,7 @@ units:
          why: "Isolation reduces the chance that the flaws can be reached, which is what the missing patch would have done. An exception only documents the decision, and insurance transfers cost without protecting the device."}
       - {id: cy-2x-q19, type: mcq,
          q: "A product review containing a script tag is saved and later runs in the browser of every customer who views the product. Which secure coding practice fixes the root cause?",
-         choices: ["Binding user values to parameterized queries", "Encrypting the reviews table at rest", "Encoding user-supplied data when it is written into the page", "Lengthening the session identifier"],
+         choices: ["Binding user values to parameterized queries", "Encrypting the reviews table at rest in the database", "Output-encoding user data written into the page", "Lengthening and rotating the session identifier"],
          answer: 2,
          why: "Cross-site scripting happens when user data is written into a page as markup; output encoding makes the browser display it instead of running it. Parameterized queries stop SQL injection, which is a different flaw."}
       - {id: cy-2x-q20, type: mcq,
@@ -200,11 +221,26 @@ units:
          choices: ["Technical and detective", "Technical and preventative", "Administrative and detective", "Physical and corrective"],
          answer: 0,
          why: "It is implemented in software (technical) and reports a change after it has happened (detective). It does not stop the change, so it is not preventative."}
+      - {id: cy-2x-q30, type: mcq,
+         q: "A vendor advisory scores a server-side request forgery flaw in a public image-preview service, which lets an attacker read data from internal systems behind it, as CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:H/SI:N/SA:N. An analyst used to CVSS v3.1 looks for the scope metric. How does v4.0 record what scope used to?",
+         choices: ["Separate impacts on the vulnerable system and on subsequent systems", "A new Attack Requirements metric, AT, that replaces it", "A Changed value added to the Privileges Required metric", "Scope still exists but has moved to the supplemental group"],
+         answer: 0,
+         why: "v4.0 dropped Scope and scores the impact on the vulnerable system (VC/VI/VA) and on any subsequent system (SC/SI/SA) separately; here the preview service itself leaks little (VC:L) while the internal systems behind it lose a lot (SC:H). AT records conditions the attack depends on, and the supplemental metrics never change the score."}
+      - {id: cy-2x-q31, type: mcq,
+         q: "A flaw in a PDF reader is triggered only when the victim deliberately opens a crafted file that was emailed to them. Which CVSS v4.0 User Interaction value fits?",
+         choices: ["UI:A (Active)", "UI:P (Passive)", "UI:N (None)", "UI:R (Required)"],
+         answer: 0,
+         why: "In v4.0, Active means the user must take a specific, conscious action, such as opening a crafted file; Passive is limited, involuntary interaction, such as merely viewing a page that serves malicious content. UI:R is the v3.1 value and does not exist in v4.0."}
       - {id: cy-2x-m03, type: multi,
          q: "Which TWO of these are CVSS v3.1 base metrics? (Choose TWO.)",
          choices: ["Attack complexity", "Exploit code maturity", "Scope", "Confidentiality requirement", "Remediation level"],
          answers: [0, 2],
          why: "Attack complexity and Scope are part of the base group. Exploit code maturity and remediation level are temporal metrics, and confidentiality requirement is an environmental metric."}
+      - {id: cy-2x-m04, type: multi,
+         q: "Which TWO base metrics were added in CVSS v4.0 and do not exist in CVSS v3.1? (Choose TWO.)",
+         choices: ["Attack Requirements (AT)", "Subsequent System Confidentiality (SC)", "Scope (S)", "Attack Vector (AV)", "Remediation Level (RL)"],
+         answers: [0, 1],
+         why: "AT is new, and the subsequent-system impacts SC, SI and SA take over the job Scope did. Scope itself was removed, Attack Vector exists in both versions, and Remediation Level was a v3.1 temporal metric that v4.0 retired."}
       - {id: cy-2x-o02, type: order,
          q: "Put the stages of the vulnerability management cycle in order.",
          steps: ["Identify the assets in scope from the inventory", "Scan the assets", "Analyse and prioritise the findings", "Remediate or mitigate", "Rescan to validate the fix"],
@@ -238,6 +274,11 @@ units:
          choices: ["The analyst who found the flaw", "The administrator who would apply the patch", "A risk owner with the authority the policy assigns", "The scanner vendor's support team"],
          answer: 2,
          why: "Accepting risk beyond policy is a business decision, so it belongs to an accountable owner at the level the policy names. The analyst advises and the administrator implements; neither should approve their own exception."}
+      - {id: cy-2x-q32, type: mcq,
+         q: 'A critical advisory (Log4Shell) names log4j-core versions 2.0-beta9 to 2.14.1. One application''s CycloneDX SBOM lists two components: {"name":"log4j-api","version":"2.14.1","purl":"pkg:maven/org.apache.logging.log4j/log4j-api@2.14.1"} and {"name":"log4j-core","version":"2.17.1","purl":"pkg:maven/org.apache.logging.log4j/log4j-core@2.17.1"}. What does the SBOM show?',
+         choices: ["Not affected: log4j-core is at a fixed release; log4j-api is not the named package", "Affected: log4j version 2.14.1 is present among the application's components", "Affected: every application that ships any Log4j package must be rebuilt", "Unknown: an SBOM lists component names but cannot show their versions"],
+         answer: 0,
+         why: "The flaw lies in log4j-core, which this SBOM lists at 2.17.1, a fixed release; log4j-api 2.14.1 is a different package that the advisory does not name. Matching on 'log4j' and a version number alone raises a false positive, which is why the package URL that names the exact component matters; aligning the two versions is still good hygiene."}
 
   - id: cy-2y
     title: "Vulnerability management: exam-hard practice"
@@ -258,6 +299,7 @@ units:
       | S | Does the damage land in another security authority? |
       | E, RL, RC | Temporal: exploit code, fix status, confidence |
       | M* | Environmental: rescored for *your* deployment |
+      | v4.0 | AT added; UI is N, P or A; Scope becomes VC/VI/VA plus SC/SI/SA; Threat keeps only E (A, P or U) |
 
       EPSS is a 30-day probability of exploitation activity; the KEV catalog says exploitation has already happened.
 
@@ -346,7 +388,7 @@ units:
       - id: cy-2y-q14
         type: mcq
         q: "A finding shows the vector CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N/E:H/RL:O/RC:C. What do the last three metrics add?"
-        choices: ["Attacks have been seen in the wild, a temporary workaround exists, and the score is certified", "Exploit code is hard to write, only a workaround exists, and the report is unconfirmed", "Exploit code that works in every situation exists (or none is needed), an official fix is available, and the flaw is confirmed", "The asset has a high confidentiality requirement, and its attack vector has been modified"]
+        choices: ["Attacks have been seen in the wild, a temporary workaround exists, and the score is certified", "Exploit code is hard to write, only a workaround exists, and the report is unconfirmed", "Exploit code works in every situation (or none is needed), an official fix exists, and the flaw is confirmed", "The asset has a high confidentiality requirement, and its attack vector has been modified"]
         answer: 2
         why: "These are temporal metrics. E:H, the level above Functional, means exploit code works in every situation or is not needed at all; RL:O means an official vendor fix is available; RC:C means the flaw is confirmed. E:H measures exploit code maturity, not attacks in the wild, which come from threat intelligence such as the KEV catalog."
       - id: cy-2y-q15
@@ -369,6 +411,24 @@ units:
         answer: 0
         why: "A combines known exploitation, internet exposure and a business-critical asset, so both likelihood and impact are highest. B has the higher base score, but it is internal and very unlikely to be exploited soon."
         whys: ["Known exploitation on an exposed, business-critical system: the highest likelihood and impact.", "The top base score, but internal and with a very low EPSS, so exploitation is unlikely soon.", "Known exploitation matters less on a host nobody can reach; its isolation already protects it.", "A public exploit makes it urgent, but it is internal and less likely to be hit than a flaw already exploited in the wild on an exposed system."]
+      - id: cy-2y-q31
+        type: mcq
+        q: "A stored cross-site scripting flaw in a company forum is scored CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N. Which reading of the vector is correct?"
+        choices: ["A logged-in attacker plants script that runs when visitors simply view the page; the forum itself loses nothing", "Any anonymous attacker can take over the forum server once an administrator clicks a crafted link", "The attacker must be on the forum's local network, and the forum's own data is changed", "Only the forum's availability is hit, and each victim must first approve a security prompt"]
+        answer: 0
+        why: "PR:L means the attacker needs an ordinary account to post, UI:P means victims only have to view the page, VC/VI/VA:N say the forum (the vulnerable system) is not harmed, and SC/SI:L put a limited impact on the subsequent system, the visitor's browser session. Clicking a link or approving a prompt is Active interaction, and AV:N means reachable over the network, not only locally."
+      - id: cy-2y-q32
+        type: mcq
+        q: "A scanner reports a flaw with a CVSS v4.0 base-only score (CVSS-B). Threat intelligence shows no public proof-of-concept and no reported attacks, so the analyst adds E:U to the vector. What happens to the score, and why?"
+        choices: ["It falls, because a base-only v4.0 score assumes the worst case, Attacked, for exploit maturity", "It rises, because an exploit nobody has reported may be an unknown zero-day", "It stays the same, because threat metrics are supplemental and never change the score", "It stays the same, because Exploit Maturity is scored only in CVSS v3.1"]
+        answer: 0
+        why: "In v4.0 an unset Exploit Maturity (X) is scored as Attacked, so CVSS-B is a worst-case figure; recording Unreported produces a lower CVSS-BT score. The supplemental metrics are the ones that never change the score, and v3.1's nearest equivalent was the temporal Exploit Code Maturity."
+      - id: cy-2y-q33
+        type: mcq
+        q: "A flaw can be exploited only if the attacker wins a race condition in the target's session handling, which may take many attempts. Under CVSS v4.0, which metric value records this?"
+        choices: ["AT:P (Attack Requirements: Present)", "AC:H (Attack Complexity: High)", "UI:A (User Interaction: Active)", "PR:H (Privileges Required: High)"]
+        answer: 0
+        why: "v4.0 split the old complexity idea in two: Attack Requirements covers conditions of the target's deployment or execution, such as a race to win or a position on the network path, while Attack Complexity now covers evading built-in protections such as ASLR or DEP. In v3.1 a race condition was scored AC:H, which is the trap."
       # ── web application scanner output ──
       - id: cy-2y-q18
         type: mcq
@@ -412,7 +472,7 @@ units:
         q: "ScoutSuite flags a bucket named payroll-exports whose policy has the statement: Effect Allow; Principal *; Action s3:GetObject; Resource arn:aws:s3:::payroll-exports/*. A monthly export lands there and HR downloads it with their own AWS credentials. Which change fixes the finding?"
         choices: ["Remove the statement and turn on Block Public Access", "Turn on default server-side encryption for the bucket", "Enable versioning so overwritten exports can be recovered", "Move the bucket to a region with stricter privacy law"]
         answer: 0
-        why: "Principal * with s3:GetObject lets anyone on the internet read every export, and HR does not need it because they use their own credentials; Block Public Access stops it being added back. Server-side encryption does not help, because S3 decrypts objects transparently for any request the policy allows."
+        why: "Principal * with s3:GetObject lets anyone on the internet read every export, and HR does not need it because they use their own credentials; Block Public Access stops it being added back. Default server-side encryption (on for every new S3 object since 2023) does not help, because S3 decrypts those objects transparently for any request the policy allows."
       - id: cy-2y-q25
         type: mcq
         best: true
@@ -441,7 +501,7 @@ units:
         why: "Anonymous blob access lets anyone who knows or guesses a blob's URL download a contract with no credentials. TLS 1.0 weakens the transport for legitimate users, but it is not an open door to the files."
       - id: cy-2y-q29
         type: mcq
-        q: "A Caldera operation against a test workstation returns: T1003.001 LSASS Memory: ran, blocked by EDR, no SIEM alert; T1059.001 PowerShell: ran, not blocked, SIEM alert raised; T1053.005 Scheduled Task: ran, not blocked, SIEM alert raised. What gap does this show?"
+        q: "The team matches each step of a Caldera operation against a test workstation with what its tools recorded: T1003.001 LSASS Memory: ran, blocked by EDR, no SIEM alert; T1059.001 PowerShell: ran, not blocked, SIEM alert raised; T1053.005 Scheduled Task: ran, not blocked, SIEM alert raised. What gap does this show?"
         choices: ["Credential dumping is blocked, but those blocks never reach the SIEM", "The EDR fails to prevent credential dumping on this workstation", "PowerShell is unrestricted, so constrained language mode must be enforced", "The SIEM rules for scheduled tasks are producing false positives"]
         answer: 0
         why: "The LSASS technique was blocked, so prevention works, but the SOC never learned of the attempt, and a failed credential dump by a real intruder is an important lead. Saying the EDR failed misreads the 'blocked' result; the fix is to forward or alert on EDR prevention events."

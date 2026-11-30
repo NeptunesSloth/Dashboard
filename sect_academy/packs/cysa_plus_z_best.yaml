@@ -262,7 +262,7 @@ units:
       - id: cy-1b2-b16
         type: mcq
         best: true
-        q: "A web log shows these requests from one address, with status and response size: `/item?id=7'` 500 312; `/item?id=7 UNION SELECT null,null--` 500 318; `/item?id=7 UNION SELECT user,pass FROM users--` 200 48211. A normal item page is about 2,100 bytes. Which conclusion does the evidence BEST support?"
+        q: "A web log shows these requests from one address, with status and response size: `/item?id=7'` 500 312; `/item?id=7 UNION SELECT null--` 500 318; `/item?id=7 UNION SELECT user,pass FROM users--` 200 48211. A normal item page is about 2,100 bytes. Which conclusion does the evidence BEST support?"
         choices:
           - "A scanner probed for SQL injection and every attempt failed"
           - "SQL injection succeeded and account data was probably returned"
@@ -1169,7 +1169,7 @@ units:
           - "Declare an incident and page the on-call incident manager"
           - "Arrange for the laptop to be reimaged"
         answer: 1
-        why: "This is the detection and analysis stage: a vague report must be validated before it is treated as an incident."
+        why: "A vague report is a detection; analysis must validate it before it is treated as an incident."
         whys:
           - "A containment step; nothing yet shows there is anything to contain."
           - "Best: it establishes whether this is a security event at all, quickly and without disruption."
