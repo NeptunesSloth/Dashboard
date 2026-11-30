@@ -717,19 +717,19 @@ units:
           - {who: B, name: "刘洋", l2: "周阿姨，请进。怎么了？", rom: "Zhōu āyí, qǐng jìn. Zěnme le?", l1: "Mrs Zhou, come in. What's the matter?"}
           - {who: A, name: "周阿姨", l2: "你们家最近晚上太吵了。昨天晚上十二点了，还有人在唱歌。", rom: "Nǐmen jiā zuìjìn wǎnshang tài chǎo le. Zuótiān wǎnshang shí'èr diǎn le, hái yǒu rén zài chànggē.", l1: "Your flat has been far too noisy in the evenings lately. Last night at twelve o'clock someone was still singing."}
           - {who: B, name: "刘洋", l2: "真对不起！昨天是我同学的生日，几个朋友在我家开聚会。", rom: "Zhēn duìbuqǐ! Zuótiān shì wǒ tóngxué de shēngrì, jǐ ge péngyou zài wǒ jiā kāi jùhuì.", l1: "I'm really sorry! Yesterday was a classmate's birthday; a few friends had a party at my place."}
-          - {who: A, name: "周阿姨", l2: "我知道你们喜欢热闹。可是我妈妈八十多岁了，晚上一吵就睡不着。", rom: "Wǒ zhīdào nǐmen xǐhuan rènao. Kěshì wǒ māma bāshí duō suì le, wǎnshang yì chǎo jiù shuì bu zháo.", l1: "I know you all like a bit of fun. But my mother is over eighty: at night, the moment there's noise, she can't sleep."}
+          - {who: A, name: "周阿姨", l2: "我知道你们喜欢热闹。可是我妈妈八十岁了，晚上一吵就睡不着。", rom: "Wǒ zhīdào nǐmen xǐhuan rènao. Kěshì wǒ māma bāshí suì le, wǎnshang yì chǎo jiù shuì bu zháo.", l1: "I know you all like a bit of fun. But my mother is eighty: at night, the moment there's noise, she can't sleep."}
           - {who: B, name: "刘洋", l2: "我不知道您家有老人。以后过了十点，我们一定安静。", rom: "Wǒ bù zhīdào nín jiā yǒu lǎorén. Yǐhòu guò le shí diǎn, wǒmen yídìng ānjìng.", l1: "I didn't know there was someone elderly in your home. From now on, after ten we'll be quiet, I promise."}
           - {who: A, name: "周阿姨", l2: "谢谢你。还有一件事：你们别把垃圾放在门口，夏天味道很大。", rom: "Xièxie nǐ. Hái yǒu yí jiàn shì: nǐmen bié bǎ lājī fàng zài ménkǒu, xiàtiān wèidào hěn dà.", l1: "Thank you. One more thing: please don't leave your rubbish outside the door. In summer it smells."}
           - {who: B, name: "刘洋", l2: "那是我朋友放的，他们走的时候忘了拿下去。", rom: "Nà shì wǒ péngyou fàng de, tāmen zǒu de shíhou wàng le ná xiàqu.", l1: "My friends left that there; they forgot to take it down when they went."}
           - {who: A, name: "周阿姨", l2: "没关系，以后注意一点儿就好了。", rom: "Méi guānxi, yǐhòu zhùyì yìdiǎnr jiù hǎo le.", l1: "Never mind; just take a little more care from now on."}
-          - {who: B, name: "刘洋", l2: "我现在就把垃圾拿下去。周阿姨，这个星期六我们还打算开一个聚会，我们去外面的饭馆吧。", rom: "Wǒ xiànzài jiù bǎ lājī ná xiàqu. Zhōu āyí, zhège xīngqīliù wǒmen hái dǎsuàn kāi yí ge jùhuì, wǒmen qù wàimiàn de fànguǎn ba.", l1: "I'll take the rubbish down right now. Mrs Zhou, we were planning another party this Saturday; we'll go out to a restaurant instead."}
+          - {who: B, name: "刘洋", l2: "我现在就把垃圾拿下去。周阿姨，这个星期六我们还打算开一个聚会，我们就去外面的饭馆吧。", rom: "Wǒ xiànzài jiù bǎ lājī ná xiàqu. Zhōu āyí, zhège xīngqīliù wǒmen hái dǎsuàn kāi yí ge jùhuì, wǒmen jiù qù wàimiàn de fànguǎn ba.", l1: "I'll take the rubbish down right now. Mrs Zhou, we were planning another party this Saturday; we'll go out to a restaurant instead."}
           - {who: A, name: "周阿姨", l2: "不用。星期六我妈妈去我姐姐家住，不在家。你们玩儿到十一点也没问题。", rom: "Bú yòng. Xīngqīliù wǒ māma qù wǒ jiějie jiā zhù, bú zài jiā. Nǐmen wánr dào shíyī diǎn yě méi wèntí.", l1: "No need. On Saturday my mother stays at my sister's, so she won't be at home. You can carry on until eleven, no problem."}
           - {who: B, name: "刘洋", l2: "太好了，谢谢周阿姨！", rom: "Tài hǎo le, xièxie Zhōu āyí!", l1: "Great, thank you, Mrs Zhou!"}
         questions:
           - {stage: gist, kind: choose, q: "What has Mrs Zhou come about?", options: ["The noise from his flat", "A party she is planning for her mother", "A parcel left at the wrong door", "Her sister coming to stay"], answer: "The noise from his flat", lines: [2], why: "你们家最近晚上太吵了: far too noisy in the evenings, and at twelve 还有人在唱歌."}
-          - {stage: gist, kind: choose, q: "What do they agree about Saturday's party?", options: ["It can go on at his flat until eleven", "It moves to a restaurant, as Liu Yang offers", "There will be no party at all", "It must end at ten, like every evening"], answer: "It can go on at his flat until eleven", lines: [9, 10], why: "He offers 我们去外面的饭馆吧; she answers 不用 … 你们玩儿到十一点也没问题."}
+          - {stage: gist, kind: choose, q: "What do they agree about Saturday's party?", options: ["It can go on at his flat until eleven", "It moves to a restaurant, as Liu Yang offers", "There will be no party at all", "It must end at ten, like every evening"], answer: "It can go on at his flat until eleven", lines: [9, 10], why: "He offers 我们就去外面的饭馆吧; she answers 不用 … 你们玩儿到十一点也没问题."}
           - {stage: detail, kind: choose, q: "Why was there a party last night?", options: ["It was a classmate's birthday", "It was Liu Yang's birthday", "Friends had come to stay"], answer: "It was a classmate's birthday", lines: [3], why: "昨天是我同学的生日."}
-          - {stage: detail, kind: tfn, q: "Mrs Zhou's mother is over eighty.", answer: "true", lines: [4], why: "我妈妈八十多岁了."}
+          - {stage: detail, kind: tfn, q: "Mrs Zhou's mother is eighty.", answer: "true", lines: [4], why: "我妈妈八十岁了."}
           - {stage: detail, kind: choose, q: "Who left the rubbish by the door?", options: ["Liu Yang's friends", "Liu Yang", "Mrs Zhou's neighbours"], answer: "Liu Yang's friends", lines: [7], why: "那是我朋友放的: they 忘了拿下去, forgot to take it down."}
           - {stage: detail, kind: choose, q: "What does Liu Yang promise for the evenings from now on?", options: ["Quiet after ten", "Quiet after eleven", "No more parties at all"], answer: "Quiet after ten", lines: [5], why: "以后过了十点，我们一定安静. Eleven is only for this Saturday."}
           - {stage: detail, kind: choose, q: "Why is Mrs Zhou happy for the party to go on later this Saturday?", options: ["The noise will not keep her mother awake", "She has been invited to the party herself", "Liu Yang has taken the rubbish down"], answer: "The noise will not keep her mother awake", lines: [4, 10], why: "She does not say so, but her mother 一吵就睡不着, and on Saturday her mother 不在家."}
@@ -741,7 +741,7 @@ units:
         lines:
           - {who: A, name: "陈静", l2: "喂，王先生吗？我是租您房子的陈静。", rom: "Wéi, Wáng xiānsheng ma? Wǒ shì zū nín fángzi de Chén Jìng.", l1: "Hello, is that Mr Wang? It's Chen Jing, who rents your flat."}
           - {who: B, name: "王先生", l2: "陈静，你好。怎么了？", rom: "Chén Jìng, nǐ hǎo. Zěnme le?", l1: "Hello, Chen Jing. What's up?"}
-          - {who: A, name: "陈静", l2: "家里的空调不能用了，开了以后一点儿也不凉快。这两天热极了，我晚上都睡不着。", rom: "Jiāli de kōngtiáo bù néng yòng le, kāi le yǐhòu yìdiǎnr yě bù liángkuai. Zhè liǎng tiān rè jí le, wǒ wǎnshang dōu shuì bu zháo.", l1: "The air conditioning in the flat has stopped working: when it's on, it doesn't cool at all. It's been terribly hot these two days; I can't sleep at night."}
+          - {who: A, name: "陈静", l2: "家里的空调不能用了，开着跟没开一样。这两天热极了，我晚上都睡不着。", rom: "Jiāli de kōngtiáo bù néng yòng le, kāi zhe gēn méi kāi yíyàng. Zhè liǎng tiān rè jí le, wǒ wǎnshang dōu shuì bu zháo.", l1: "The air conditioning in the flat has stopped working: on or off, it makes no difference. It's been terribly hot these two days; I can't sleep at night."}
           - {who: B, name: "王先生", l2: "是吗？去年夏天没有问题啊。我马上找人来修。", rom: "Shì ma? Qùnián xiàtiān méiyǒu wèntí a. Wǒ mǎshàng zhǎo rén lái xiū.", l1: "Really? It was fine last summer. I'll get someone to come and fix it straight away."}
           - {who: A, name: "陈静", l2: "今天能来吗？今天我在家。", rom: "Jīntiān néng lái ma? Jīntiān wǒ zài jiā.", l1: "Can they come today? I'm at home today."}
           - {who: B, name: "王先生", l2: "今天是星期天，修空调的人不上班。", rom: "Jīntiān shì xīngqītiān, xiū kōngtiáo de rén bú shàngbān.", l1: "Today's Sunday; the air-conditioning people don't work."}
@@ -754,14 +754,14 @@ units:
           - {who: A, name: "陈静", l2: "好吧。这么热，我今天晚上去朋友家睡。", rom: "Hǎo ba. Zhème rè, wǒ jīntiān wǎnshang qù péngyou jiā shuì.", l1: "All right. In this heat, I'll sleep at a friend's tonight."}
           - {who: B, name: "王先生", l2: "对不起啊。有什么问题再给我打电话。", rom: "Duìbuqǐ a. Yǒu shénme wèntí zài gěi wǒ dǎ diànhuà.", l1: "Sorry about all this. If anything else goes wrong, ring me again."}
         questions:
-          - {stage: gist, kind: choose, q: "Why does Chen Jing ring Mr Wang?", options: ["The air conditioning is broken", "She has lost the key to her flat", "Her elderly neighbour is ill", "She wants to talk about the rent"], answer: "The air conditioning is broken", lines: [2], why: "空调不能用了，开了以后一点儿也不凉快."}
+          - {stage: gist, kind: choose, q: "Why does Chen Jing ring Mr Wang?", options: ["The air conditioning is broken", "She has lost the key to her flat", "Her elderly neighbour is ill", "She wants to talk about the rent"], answer: "The air conditioning is broken", lines: [2], why: "空调不能用了，开着跟没开一样."}
           - {stage: gist, kind: choose, q: "What do they arrange?", options: ["A morning visit; a neighbour has the key", "Today, as she is at home", "Tomorrow after six, once she is back from work", "No visit: she must deal with it herself"], answer: "A morning visit; a neighbour has the key", lines: [7], why: "把钥匙交给邻居 … 明天上午 … 去邻居家拿钥匙."}
           - {stage: detail, kind: choose, q: "Why can nobody come today?", options: ["The repair people do not work on Sundays", "Mr Wang cannot find anyone to do it until Monday", "Chen Jing will not be at home today"], answer: "The repair people do not work on Sundays", lines: [5], why: "今天是星期天，修空调的人不上班. Chen Jing is at home: 今天我在家."}
           - {stage: detail, kind: choose, q: "When will Chen Jing get home tomorrow?", options: ["After six in the evening", "In the afternoon", "At lunchtime"], answer: "After six in the evening", lines: [6], why: "晚上六点以后回家. In the morning she works, and in the afternoon she has a meeting."}
           - {stage: detail, kind: choose, q: "Why does Mr Wang suggest leaving the key with a neighbour?", options: ["She will be at work when they come", "The neighbour knows how to repair air conditioners", "Mr Wang has lost his own key to the flat"], answer: "She will be at work when they come", lines: [6, 7], why: "He does not say why, but she works 明天上午, and that is when the repair people come: nobody would be in to open the door."}
-          - {stage: detail, kind: tfn, q: "Mr Wang will pay for the new kitchen light.", answer: "false", lines: [11], why: "灯你自己换一个吧: she is to put in a new one herself."}
+          - {stage: detail, kind: tfn, q: "Mr Wang will send someone to change the kitchen light.", answer: "false", lines: [11], why: "灯你自己换一个吧: she is to put in a new one herself."}
           - {stage: detail, kind: choose, q: "Where will Chen Jing sleep tonight?", options: ["At a friend's", "At her neighbour's", "At home"], answer: "At a friend's", lines: [12], why: "我今天晚上去朋友家睡."}
-          - {stage: detail, kind: tfn, q: "Chen Jing's friend lives in the same building.", answer: "not said", lines: [12], why: "She will sleep 去朋友家; where the friend lives is never said."}
+          - {stage: detail, kind: tfn, q: "Chen Jing's neighbour lives on her own.", answer: "not said", lines: [8], why: "The neighbour 是一个老人，每天都在家; whether she lives alone is never said."}
       - id: zh-ls-10-c
         type: listening
         title: "Which one?"
@@ -770,7 +770,7 @@ units:
           - {who: A, name: "孙丽", l2: "赵磊，今天看的两个房子，你觉得哪个好？", rom: "Zhào Lěi, jīntiān kàn de liǎng ge fángzi, nǐ juéde nǎge hǎo?", l1: "Zhao Lei, of the two flats we saw today, which do you think is better?"}
           - {who: B, name: "赵磊", l2: "我喜欢第一个。离地铁站只有五分钟，交通很方便。", rom: "Wǒ xǐhuan dì yī ge. Lí dìtiězhàn zhǐ yǒu wǔ fēnzhōng, jiāotōng hěn fāngbiàn.", l1: "I like the first one. It's only five minutes from the subway station, so getting around is easy."}
           - {who: A, name: "孙丽", l2: "可是房租太贵了，一个月六千。第二个一个月四千。", rom: "Kěshì fángzū tài guì le, yí ge yuè liùqiān. Dì èr ge yí ge yuè sìqiān.", l1: "But the rent is too high: six thousand a month. The second one is four thousand a month."}
-          - {who: B, name: "赵磊", l2: "第二个太远了，坐公交车上班要一个多小时。而且厨房特别小。", rom: "Dì èr ge tài yuǎn le, zuò gōngjiāochē shàngbān yào yí ge duō xiǎoshí. Érqiě chúfáng tèbié xiǎo.", l1: "The second one is too far: it's over an hour to work by bus. And the kitchen is tiny."}
+          - {who: B, name: "赵磊", l2: "第二个太远了，坐公交车上班要一个小时。而且厨房特别小。", rom: "Dì èr ge tài yuǎn le, zuò gōngjiāochē shàngbān yào yí ge xiǎoshí. Érqiě chúfáng tèbié xiǎo.", l1: "The second one is too far: it's an hour to work by bus. And the kitchen is tiny."}
           - {who: A, name: "孙丽", l2: "厨房小没关系，我们不太做饭。", rom: "Chúfáng xiǎo méi guānxi, wǒmen bú tài zuò fàn.", l1: "A small kitchen doesn't matter; we don't cook much."}
           - {who: B, name: "赵磊", l2: "第一个房子还有一个好的地方：房东说可以把客厅改成一个房间。", rom: "Dì yī ge fángzi hái yǒu yí ge hǎo de dìfang: fángdōng shuō kěyǐ bǎ kètīng gǎi chéng yí ge fángjiān.", l1: "The first flat has one more good point: the landlord says the living room can be turned into another room."}
           - {who: A, name: "孙丽", l2: "改成房间？为什么要改？", rom: "Gǎi chéng fángjiān? Wèi shénme yào gǎi?", l1: "Turned into a room? Why would we want that?"}
@@ -784,8 +784,8 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "What are Sun Li and Zhao Lei deciding?", options: ["Which of two flats to rent", "Whether to buy a flat", "Who should do the cooking", "Where to meet Wang Ming"], answer: "Which of two flats to rent", lines: [0], why: "今天看的两个房子，你觉得哪个好: which of the two flats is better."}
           - {stage: gist, kind: choose, q: "What do they decide in the end?", options: ["To take the first flat if a third person moves in", "To take the second flat, as it is cheaper", "To take the first flat, but only for the two of them", "To keep looking"], answer: "To take the first flat if a third person moves in", lines: [7, 12], why: "三个人一起交房租, then 如果他想跟我们一起住，我们就 … 签合同."}
-          - {stage: detail, kind: choose, q: "How much is the rent of the second flat?", options: ["Four thousand a month", "Six thousand, like the first one", "Two thousand a month"], answer: "Four thousand a month", lines: [2], why: "第二个一个月四千. Six thousand is the first flat."}
-          - {stage: detail, kind: choose, q: "What does Zhao Lei not like about the second flat?", options: ["It is far from work, and the kitchen is tiny", "It is far from work, and the rent is too high", "It has no living room"], answer: "It is far from work, and the kitchen is tiny", lines: [3], why: "坐公交车上班要一个多小时。而且厨房特别小."}
+          - {stage: detail, kind: choose, q: "How much is the rent of the second flat?", options: ["Four thousand a month", "Six thousand a month", "Two thousand a month"], answer: "Four thousand a month", lines: [2], why: "第二个一个月四千. Six thousand is the first flat."}
+          - {stage: detail, kind: choose, q: "What does Zhao Lei not like about the second flat?", options: ["It is far from work, and the kitchen is tiny", "It is far from work, and the rent is too high", "It has no living room"], answer: "It is far from work, and the kitchen is tiny", lines: [3], why: "坐公交车上班要一个小时。而且厨房特别小."}
           - {stage: detail, kind: tfn, q: "Sun Li and Zhao Lei cook a lot.", answer: "false", lines: [4], why: "我们不太做饭: we don't cook much."}
           - {stage: detail, kind: choose, q: "With a third person in the first flat, what would each of them pay, compared with sharing the second flat between two?", options: ["The same", "More", "Less"], answer: "The same", lines: [2, 7], why: "Nobody works it out aloud, but 六千 shared by 三个人 is two thousand each, and 四千 shared by two is two thousand each too."}
           - {stage: detail, kind: choose, q: "Where would friends sit and chat in the first flat?", options: ["In the kitchen", "In the living room", "In Wang Ming's room"], answer: "In the kitchen", lines: [8, 9], why: "在厨房啊 … 可以放一张大桌子."}
@@ -815,7 +815,7 @@ units:
           - {who: B, name: "林芳", l2: "我没看见啊。什么时候发的？", rom: "Wǒ méi kànjiàn a. Shénme shíhou fā de?", l1: "I didn't see it. When did he send it?"}
           - {who: A, name: "黄强", l2: "星期五下午。你看一下你的邮件。", rom: "Xīngqīwǔ xiàwǔ. Nǐ kàn yíxià nǐ de yóujiàn.", l1: "Friday afternoon. Have a look at your email."}
           - {who: B, name: "林芳", l2: "啊，在这儿！星期五下午我请假了，带我女儿去看医生了。", rom: "A, zài zhèr! Xīngqīwǔ xiàwǔ wǒ qǐngjià le, dài wǒ nǚ'ér qù kàn yīshēng le.", l1: "Oh, here it is! On Friday afternoon I had time off: I took my daughter to the doctor."}
-          - {who: A, name: "黄强", l2: "别着急，王经理没生气。他还觉得你生病了。", rom: "Bié zháojí, Wáng jīnglǐ méi shēngqì. Tā hái juéde nǐ shēngbìng le.", l1: "Don't worry, Manager Wang isn't angry. He even thought you were ill."}
+          - {who: A, name: "黄强", l2: "别着急，王经理没生气。他还担心你生病了。", rom: "Bié zháojí, Wáng jīnglǐ méi shēngqì. Tā hái dānxīn nǐ shēngbìng le.", l1: "Don't worry, Manager Wang isn't angry. He was even worried you were ill."}
           - {who: B, name: "林芳", l2: "我得去跟他道歉。会上说了什么？", rom: "Wǒ děi qù gēn tā dàoqiàn. Huì shang shuō le shénme?", l1: "I must go and apologise to him. What was said at the meeting?"}
           - {who: A, name: "黄强", l2: "说了下个月去上海出差的事。王经理让你也去。", rom: "Shuō le xià ge yuè qù Shànghǎi chūchāi de shì. Wáng jīnglǐ ràng nǐ yě qù.", l1: "It was about next month's business trip to Shanghai. Manager Wang wants you to go too."}
           - {who: B, name: "林芳", l2: "我也去？真的吗？", rom: "Wǒ yě qù? Zhēn de ma?", l1: "Me too? Really?"}
@@ -828,7 +828,7 @@ units:
           - {stage: gist, kind: choose, q: "What will Lin Fang do this afternoon?", options: ["Go and apologise to Manager Wang", "Take her daughter to the doctor again", "Leave for Shanghai", "Write an email to Manager Wang"], answer: "Go and apologise to Manager Wang", lines: [7, 12, 13], why: "我得去跟他道歉; he is back 三点, and she says 三点我就去."}
           - {stage: detail, kind: choose, q: "When did Lin Fang think the meeting was?", options: ["Tomorrow afternoon", "This morning", "Friday afternoon"], answer: "Tomorrow afternoon", lines: [1], why: "开会不是明天下午吗?"}
           - {stage: detail, kind: choose, q: "Why did Lin Fang not know about the new time?", options: ["The email came while she was off work", "Huang Qiang forgot to tell her", "The email went to someone else in the office"], answer: "The email came while she was off work", lines: [4, 5], why: "She does not put it that way, but the email came 星期五下午, and 星期五下午我请假了."}
-          - {stage: detail, kind: tfn, q: "Manager Wang is angry with Lin Fang.", answer: "false", lines: [6], why: "王经理没生气: he even thought she was ill."}
+          - {stage: detail, kind: tfn, q: "Manager Wang is angry with Lin Fang.", answer: "false", lines: [6], why: "王经理没生气: he was even worried she was ill."}
           - {stage: detail, kind: choose, q: "What was the meeting about?", options: ["A business trip to Shanghai next month", "Opening a new office in Shanghai next month", "Lin Fang's time off"], answer: "A business trip to Shanghai next month", lines: [8], why: "说了下个月去上海出差的事."}
           - {stage: detail, kind: tfn, q: "Lin Fang has to finish this week's work first.", answer: "true", lines: [10], why: "你得先把这个星期的工作做完."}
           - {stage: detail, kind: choose, q: "When will Manager Wang be back in the office?", options: ["At three this afternoon", "Tomorrow afternoon", "This evening"], answer: "At three this afternoon", lines: [12], why: "今天下午三点才回办公室: not until three."}
@@ -863,13 +863,13 @@ units:
       - id: zh-ls-11-c
         type: listening
         title: "Something to ask"
-        scene: "Zheng Xue is new at the company. She has something to ask her colleague Yang Fan."
+        scene: "At the office, Zheng Xue goes over to her colleague Yang Fan."
         lines:
           - {who: A, name: "郑雪", l2: "杨帆，我能问你一件事吗？", rom: "Yáng Fān, wǒ néng wèn nǐ yí jiàn shì ma?", l1: "Yang Fan, can I ask you something?"}
           - {who: B, name: "杨帆", l2: "可以啊，什么事？", rom: "Kěyǐ a, shénme shì?", l1: "Of course. What is it?"}
           - {who: A, name: "郑雪", l2: "你们每天中午一起去吃饭，为什么从来不叫我？你们不喜欢我吗？", rom: "Nǐmen měi tiān zhōngwǔ yìqǐ qù chī fàn, wèi shénme cónglái bú jiào wǒ? Nǐmen bù xǐhuan wǒ ma?", l1: "Every day at lunchtime you all go out to eat together. Why do you never ask me? Don't you like me?"}
           - {who: B, name: "杨帆", l2: "不是不是！你误会了。", rom: "Bú shì bú shì! Nǐ wùhuì le.", l1: "No, no! You've got it wrong."}
-          - {who: A, name: "郑雪", l2: "那为什么？我来公司一个月了，一次也没跟你们吃过饭。", rom: "Nà wèi shénme? Wǒ lái gōngsī yí ge yuè le, yí cì yě méi gēn nǐmen chī guo fàn.", l1: "Then why? I've been at the company for a month, and I haven't eaten with you once."}
+          - {who: A, name: "郑雪", l2: "那为什么？我来公司一个月了，还没跟你们一起吃过一次饭。", rom: "Nà wèi shénme? Wǒ lái gōngsī yí ge yuè le, hái méi gēn nǐmen yìqǐ chī guo yí cì fàn.", l1: "Then why? I've been at the company for a month, and I haven't eaten with you once."}
           - {who: B, name: "杨帆", l2: "你刚来的时候，我们叫过你。你说你自己带了饭。", rom: "Nǐ gāng lái de shíhou, wǒmen jiào guo nǐ. Nǐ shuō nǐ zìjǐ dài le fàn.", l1: "When you'd just started, we did ask you. You said you'd brought your own lunch."}
           - {who: A, name: "郑雪", l2: "对，那时候我带了。", rom: "Duì, nà shíhou wǒ dài le.", l1: "Yes, that time I had."}
           - {who: B, name: "杨帆", l2: "后来我们看你每天中午都在办公室吃东西，就觉得你喜欢自己带饭，所以没再叫你。", rom: "Hòulái wǒmen kàn nǐ měi tiān zhōngwǔ dōu zài bàngōngshì chī dōngxi, jiù juéde nǐ xǐhuan zìjǐ dài fàn, suǒyǐ méi zài jiào nǐ.", l1: "After that we saw you eating in the office every lunchtime, so we thought you liked bringing your own lunch, and we didn't ask again."}
@@ -933,7 +933,7 @@ units:
       - id: zh-ls-12-b
         type: listening
         title: "This evening"
-        scene: "Hu Ting is going to meet Tang Hao off a plane this evening. Her phone rings."
+        scene: "Tang Hao is flying back this evening. He rings Hu Ting."
         lines:
           - {who: A, name: "唐浩", l2: "胡婷，是我。我的航班晚点了。", rom: "Hú Tíng, shì wǒ. Wǒ de hángbān wǎndiǎn le.", l1: "Hu Ting, it's me. My flight's late."}
           - {who: B, name: "胡婷", l2: "晚多久？你不是七点降落吗？", rom: "Wǎn duō jiǔ? Nǐ bú shì qī diǎn jiàngluò ma?", l1: "How late? Weren't you landing at seven?"}
@@ -953,8 +953,8 @@ units:
           - {stage: gist, kind: choose, q: "What happens to Tang Hao's flight in the end?", options: ["It is cancelled, and he flies tomorrow", "It leaves three hours late and lands at ten", "It lands at seven after all", "It goes to another airport"], answer: "It is cancelled, and he flies tomorrow", lines: [6, 8], why: "他们刚说，我们的航班取消了, so he must 换明天早上的航班."}
           - {stage: gist, kind: choose, q: "What does Hu Ting want to do?", options: ["Meet Tang Hao at the airport", "Let him take a taxi home", "Book him a hotel", "Wait at home for his message"], answer: "Meet Tang Hao at the airport", lines: [5, 11], why: "我去接你, and after the cancellation 我还去接你."}
           - {stage: detail, kind: choose, q: "Why has the plane not taken off?", options: ["It is snowing hard in Beijing", "There are too many passengers", "The plane is being repaired"], answer: "It is snowing hard in Beijing", lines: [2], why: "北京下大雪."}
-          - {stage: detail, kind: choose, q: "When was Tang Hao meant to land?", options: ["At seven", "At ten", "At twelve"], answer: "At seven", lines: [1], why: "你不是七点降落吗? Ten is with the delay; twelve is tomorrow's flight."}
-          - {stage: detail, kind: tfn, q: "Hu Ting has to work tomorrow.", answer: "false", lines: [5], why: "我明天不上班."}
+          - {stage: detail, kind: choose, q: "When was Tang Hao meant to land?", options: ["At seven", "At ten", "At nine"], answer: "At seven", lines: [1], why: "你不是七点降落吗? Ten is with the delay; nine is when tomorrow's flight takes off."}
+          - {stage: detail, kind: tfn, q: "At first, Tang Hao says he will get a taxi from the airport.", answer: "true", lines: [4], why: "我自己打车回去: he tells her not to come, 太晚了."}
           - {stage: detail, kind: choose, q: "Where will Tang Hao spend the night?", options: ["In a hotel by the airport", "At Hu Ting's", "In the airport"], answer: "In a hotel by the airport", lines: [10], why: "他们会给乘客找酒店，就在机场旁边."}
           - {stage: detail, kind: choose, q: "Why will meeting him tomorrow be easy for Hu Ting?", options: ["She is free, and he lands around midday", "He lands early in the morning, before she starts work", "Her office is at the airport"], answer: "She is free, and he lands around midday", lines: [5, 12], why: "Two lines together: 我明天不上班, and the new flight lands 十二点左右."}
           - {stage: detail, kind: choose, q: "How many people are queuing ahead of Tang Hao?", options: ["Almost a hundred", "Over a hundred", "About ten"], answer: "Almost a hundred", lines: [8], why: "前面排队的人几乎有一百个: 几乎 is almost."}
@@ -970,18 +970,18 @@ units:
           - {who: A, name: "罗琳", l2: "别着急。下一个出口离这儿多远？", rom: "Bié zháojí. Xià yí ge chūkǒu lí zhèr duō yuǎn?", l1: "Don't panic. How far is the next exit from here?"}
           - {who: B, name: "郭涛", l2: "二十公里。从那儿下去，再往回开二十公里。", rom: "Èrshí gōnglǐ. Cóng nàr xiàqu, zài wǎng huí kāi èrshí gōnglǐ.", l1: "Twenty kilometres. We come off there, then drive twenty kilometres back."}
           - {who: A, name: "罗琳", l2: "那还来得及吗？", rom: "Nà hái láidejí ma?", l1: "Will we still make it?"}
-          - {who: B, name: "郭涛", l2: "如果不堵车，差不多能到。可是周末的高速公路往往很堵。", rom: "Rúguǒ bù dǔchē, chàbuduō néng dào. Kěshì zhōumò de gāosù gōnglù wǎngwǎng hěn dǔ.", l1: "If there's no traffic, we should just about get there. But the motorway tends to be jammed at weekends."}
-          - {who: A, name: "罗琳", l2: "我给王明打个电话，告诉他我们可能晚一点儿到。", rom: "Wǒ gěi Wáng Míng dǎ ge diànhuà, gàosu tā wǒmen kěnéng wǎn yìdiǎnr dào.", l1: "I'll ring Wang Ming and tell him we may be a little late."}
-          - {who: B, name: "郭涛", l2: "都怪我，开车的时候一直在跟你聊天。", rom: "Dōu guài wǒ, kāichē de shíhou yìzhí zài gēn nǐ liáotiān.", l1: "It's all my fault: I was chatting to you the whole time I was driving."}
-          - {who: A, name: "罗琳", l2: "不怪你，我也没看路。……王明说没关系，婚礼十一点半才开始。", rom: "Bú guài nǐ, wǒ yě méi kàn lù. … Wáng Míng shuō méi guānxi, hūnlǐ shíyī diǎn bàn cái kāishǐ.", l1: "It's not your fault; I wasn't watching the road either. … Wang Ming says it's fine: the wedding doesn't start until half past eleven."}
+          - {who: B, name: "郭涛", l2: "如果不堵车，差不多能到。可是周末的高速公路往往很堵。都怪我，开车的时候一直在跟你聊天。", rom: "Rúguǒ bù dǔchē, chàbuduō néng dào. Kěshì zhōumò de gāosù gōnglù wǎngwǎng hěn dǔ. Dōu guài wǒ, kāichē de shíhou yìzhí zài gēn nǐ liáotiān.", l1: "If there's no traffic, we should just about get there. But the motorway tends to be jammed at weekends. It's all my fault: I was chatting to you the whole time I was driving."}
+          - {who: A, name: "罗琳", l2: "不怪你，我也没看路。我给王明打个电话，告诉他我们可能晚一点儿到。", rom: "Bú guài nǐ, wǒ yě méi kàn lù. Wǒ gěi Wáng Míng dǎ ge diànhuà, gàosu tā wǒmen kěnéng wǎn yìdiǎnr dào.", l1: "It's not your fault; I wasn't watching the road either. I'll ring Wang Ming and tell him we may be a little late."}
+          - {who: B, name: "郭涛", l2: "他怎么说？", rom: "Tā zěnme shuō?", l1: "What did he say?"}
+          - {who: A, name: "罗琳", l2: "他说没关系，婚礼十一点半才开始。", rom: "Tā shuō méi guānxi, hūnlǐ shíyī diǎn bàn cái kāishǐ.", l1: "He says it's fine: the wedding doesn't start until half past eleven."}
           - {who: B, name: "郭涛", l2: "太好了！那我们慢慢开吧。", rom: "Tài hǎo le! Nà wǒmen mànmàn kāi ba.", l1: "Great! Then we can take it easy."}
           - {who: A, name: "罗琳", l2: "别太慢，我还想在婚礼开始以前跟他们拍照。", rom: "Bié tài màn, wǒ hái xiǎng zài hūnlǐ kāishǐ yǐqián gēn tāmen pāizhào.", l1: "Not too slowly: I still want to have photos taken with them before the wedding starts."}
         questions:
           - {stage: gist, kind: choose, q: "What is the problem?", options: ["They have missed their exit", "Their phone has stopped working", "They are stuck in a traffic jam", "They cannot reach Wang Ming"], answer: "They have missed their exit", lines: [0, 2], why: "刚才那个出口 … 我们走错了！应该在刚才的出口下高速."}
           - {stage: gist, kind: choose, q: "How does it turn out?", options: ["They will be in time after all", "They will be half an hour late", "They will miss the wedding", "Wang Ming will come and fetch them"], answer: "They will be in time after all", lines: [10, 11], why: "婚礼十一点半才开始, so 那我们慢慢开吧."}
           - {stage: detail, kind: choose, q: "How far away is the next exit?", options: ["Twenty kilometres", "Five kilometres", "Two kilometres"], answer: "Twenty kilometres", lines: [5], why: "二十公里. Five is what the phone showed for the exit they wanted."}
-          - {stage: detail, kind: choose, q: "Why did they miss the exit, according to Guo Tao?", options: ["He was chatting the whole time he drove", "The phone showed the wrong way", "There was too much traffic"], answer: "He was chatting the whole time he drove", lines: [9], why: "都怪我，开车的时候一直在跟你聊天."}
-          - {stage: detail, kind: tfn, q: "Luo Lin says the mistake was Guo Tao's fault.", answer: "false", lines: [10], why: "不怪你，我也没看路."}
+          - {stage: detail, kind: choose, q: "Why did they miss the exit, according to Guo Tao?", options: ["He was chatting the whole time he drove", "The phone showed the wrong way", "There was too much traffic"], answer: "He was chatting the whole time he drove", lines: [7], why: "都怪我，开车的时候一直在跟你聊天."}
+          - {stage: detail, kind: tfn, q: "Luo Lin says the mistake was Guo Tao's fault.", answer: "false", lines: [8], why: "不怪你，我也没看路."}
           - {stage: detail, kind: choose, q: "How much more time do they have than they thought?", options: ["Half an hour", "An hour", "Ten minutes"], answer: "Half an hour", lines: [3, 10], why: "Nobody says it as a number: they thought 婚礼十一点开始, and Wang Ming says 十一点半才开始."}
           - {stage: detail, kind: choose, q: "Why does Luo Lin not want to drive too slowly?", options: ["She wants photos with them before it starts", "Because the motorway tends to be jammed at weekends", "Wang Ming is waiting at the exit"], answer: "She wants photos with them before it starts", lines: [12], why: "我还想在婚礼开始以前跟他们拍照."}
           - {stage: detail, kind: tfn, q: "Guo Tao has driven this way before.", answer: "not said", lines: [1], why: "He goes by the phone (手机上说); whether he knows the road is never said."}
@@ -1006,7 +1006,7 @@ units:
         lines:
           - {who: A, name: "韩梅", l2: "谢军，我是你家楼下的韩梅。你先别着急，你父亲在楼梯上摔倒了。", rom: "Xiè Jūn, wǒ shì nǐ jiā lóuxià de Hán Méi. Nǐ xiān bié zháojí, nǐ fùqīn zài lóutī shang shuāidǎo le.", l1: "Xie Jun, it's Han Mei from downstairs. Now don't panic: your father has had a fall on the stairs."}
           - {who: B, name: "谢军", l2: "什么？他现在怎么样？", rom: "Shénme? Tā xiànzài zěnmeyàng?", l1: "What? How is he now?"}
-          - {who: A, name: "韩梅", l2: "他好像摔得很厉害，站不起来。头没有受伤，可是手流了一点儿血。", rom: "Tā hǎoxiàng shuāi de hěn lìhai, zhàn bu qǐlai. Tóu méiyǒu shòushāng, kěshì shǒu liú le yìdiǎnr xuè.", l1: "It seems he's had a bad fall: he can't get up. His head isn't hurt, but his hand has bled a little."}
+          - {who: A, name: "韩梅", l2: "他好像摔得很厉害，站不起来。头没有受伤，可是手流血了。", rom: "Tā hǎoxiàng shuāi de hěn lìhai, zhàn bu qǐlai. Tóu méiyǒu shòushāng, kěshì shǒu liúxuè le.", l1: "It seems he's had a bad fall: he can't get up. His head isn't hurt, but his hand is bleeding."}
           - {who: B, name: "谢军", l2: "您叫救护车了吗？", rom: "Nín jiào jiùhùchē le ma?", l1: "Have you called an ambulance?"}
           - {who: A, name: "韩梅", l2: "叫了，他们说十分钟以内就到。你千万别着急，开车要小心。", rom: "Jiào le, tāmen shuō shí fēnzhōng yǐnèi jiù dào. Nǐ qiānwàn bié zháojí, kāichē yào xiǎoxīn.", l1: "Yes, they say they'll be here within ten minutes. Whatever you do, don't panic, and drive carefully."}
           - {who: B, name: "谢军", l2: "好。他怎么会摔倒？", rom: "Hǎo. Tā zěnme huì shuāidǎo?", l1: "All right. How did he come to fall?"}
@@ -1021,7 +1021,7 @@ units:
         questions:
           - {stage: gist, kind: choose, q: "Why does Han Mei ring Xie Jun?", options: ["His father has had a fall", "The lift in their building is broken", "She wants him to do her shopping", "His father has gone missing"], answer: "His father has had a fall", lines: [0], why: "你父亲在楼梯上摔倒了."}
           - {stage: gist, kind: choose, q: "What will happen next?", options: ["An ambulance takes him; Xie Jun meets them", "Xie Jun drives home and takes his father to hospital", "His father stays at home with Han Mei", "A doctor comes to the flat"], answer: "An ambulance takes him; Xie Jun meets them", lines: [4, 9, 11, 12], why: "The ambulance 十分钟以内就到; Xie Jun 现在就过去, and Han Mei will 在医院门口等你."}
-          - {stage: detail, kind: choose, q: "How is the father hurt?", options: ["He cannot get up, and his hand has bled", "He has hurt his head", "He has passed out"], answer: "He cannot get up, and his hand has bled", lines: [2], why: "站不起来 … 头没有受伤，可是手流了一点儿血."}
+          - {stage: detail, kind: choose, q: "How is the father hurt?", options: ["He cannot get up, and his hand is bleeding", "He can get up, but his head is bleeding", "He has passed out on the stairs"], answer: "He cannot get up, and his hand is bleeding", lines: [2], why: "站不起来 … 头没有受伤，可是手流血了."}
           - {stage: detail, kind: choose, q: "Why did the father take the stairs?", options: ["The lift was out of order", "He wanted the exercise", "Han Mei was using the lift"], answer: "The lift was out of order", lines: [6], why: "电梯坏了."}
           - {stage: detail, kind: choose, q: "How did Han Mei find out?", options: ["She heard someone calling for help", "The father rang her", "She saw him from her window"], answer: "She heard someone calling for help", lines: [6], why: "我听见有人叫救命才出来."}
           - {stage: detail, kind: tfn, q: "Xie Jun had told his father to leave the shopping to him.", answer: "true", lines: [7], why: "我早就跟他说过，买东西让我来买."}
@@ -1068,12 +1068,12 @@ units:
           - {who: B, name: "警察", l2: "多长时间了？", rom: "Duō cháng shíjiān le?", l1: "How long ago was that?"}
           - {who: A, name: "冯燕", l2: "差不多二十分钟。我把超市找了一遍，也没找到。", rom: "Chàbuduō èrshí fēnzhōng. Wǒ bǎ chāoshì zhǎo le yí biàn, yě méi zhǎodào.", l1: "About twenty minutes. I've been right round the supermarket, and I haven't found him."}
           - {who: B, name: "警察", l2: "他以前也这样过吗？", rom: "Tā yǐqián yě zhèyàng guo ma?", l1: "Has he done this before?"}
-          - {who: A, name: "冯燕", l2: "没有。不过他特别喜欢狗，一看见狗就走不动了。", rom: "Méiyǒu. Búguò tā tèbié xǐhuan gǒu, yí kànjiàn gǒu jiù zǒu bu dòng le.", l1: "No. But he loves dogs: the moment he sees one, he won't budge."}
+          - {who: A, name: "冯燕", l2: "没有。不过他特别喜欢狗，一看见狗就不想走了。", rom: "Méiyǒu. Búguò tā tèbié xǐhuan gǒu, yí kànjiàn gǒu jiù bù xiǎng zǒu le.", l1: "No. But he loves dogs: the moment he sees one, he doesn't want to leave."}
           - {who: B, name: "警察", l2: "超市出口旁边有一家卖小狗的店。我们先去那儿看看。", rom: "Chāoshì chūkǒu pángbiān yǒu yì jiā mài xiǎogǒu de diàn. Wǒmen xiān qù nàr kànkan.", l1: "Next to the supermarket exit there's a shop that sells puppies. Let's look there first."}
           - {who: A, name: "冯燕", l2: "好！如果他也不在那儿，怎么办？", rom: "Hǎo! Rúguǒ tā yě bú zài nàr, zěnme bàn?", l1: "Yes! And if he isn't there either, what then?"}
           - {who: B, name: "警察", l2: "那我们再想办法。你别哭，孩子不会走得很远。", rom: "Nà wǒmen zài xiǎng bànfǎ. Nǐ bié kū, háizi bú huì zǒu de hěn yuǎn.", l1: "Then we'll think again. Don't cry; a child that age won't have gone far."}
           - {who: A, name: "冯燕", l2: "你看！他在那儿！原来他在看小狗！", rom: "Nǐ kàn! Tā zài nàr! Yuánlái tā zài kàn xiǎogǒu!", l1: "Look! There he is! So he was looking at the puppies!"}
-          - {who: B, name: "警察", l2: "你看，他没事。以后买东西的时候，千万要看着孩子。", rom: "Nǐ kàn, tā méi shì. Yǐhòu mǎi dōngxi de shíhou, qiānwàn yào kān zhe háizi.", l1: "There, he's fine. When you go shopping from now on, be sure to keep an eye on him."}
+          - {who: B, name: "警察", l2: "你看，他没事。以后买东西的时候，千万要注意孩子在哪儿。", rom: "Nǐ kàn, tā méi shì. Yǐhòu mǎi dōngxi de shíhou, qiānwàn yào zhùyì háizi zài nǎr.", l1: "There, he's fine. When you go shopping from now on, be sure to keep track of where he is."}
         questions:
           - {stage: gist, kind: choose, q: "What has happened?", options: ["Feng Yan cannot find her son", "Feng Yan's son has been hurt", "Someone has taken Feng Yan's dog", "Feng Yan has lost her bag"], answer: "Feng Yan cannot find her son", lines: [0], why: "我找不到我儿子了！"}
           - {stage: gist, kind: choose, q: "How does it end?", options: ["They find the boy looking at the puppies", "They call for more police", "The boy comes back to look for his mother", "They are still looking"], answer: "They find the boy looking at the puppies", lines: [12], why: "他在那儿！原来他在看小狗！"}
