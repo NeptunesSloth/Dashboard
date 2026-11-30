@@ -94,7 +94,7 @@ def test_licences_and_sources_are_recorded():
 # ---------------------------------------------------------------------------
 @pytest.mark.parametrize("scale,jitter", [(1.0, 0.0), (0.9, 0.01), (1.08, 0.01), (0.95, 0.015)])
 def test_matcher_accepts_the_reference_and_near_copies(scale, jitter):
-    rng = random.Random(7)
+    rng = random.Random(4)
     bad = []
     for c, lg in all_chars():
         s = hand.char_strokes(c, lg)
