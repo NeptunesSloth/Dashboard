@@ -25,9 +25,7 @@ units:
     domain: "1"
     goal: "I can read an interface's status and counters to find a shutdown port, a duplex mismatch or a speed fault."
     notes: |
-      CCNA expects you to know what each box is for and then to prove a link is healthy from the command line.
-
-      **Designs.** A **three-tier** campus has access, distribution and core layers. A **two-tier** (collapsed core) campus merges distribution and core. A data-centre **spine-leaf** fabric has two layers: every leaf connects to every spine, leaves never connect to leaves, and spines never connect to spines.
+      CCNA v2.0 expects you to diagnose a link from the command line: its status, its speed and duplex, and its error counters.
 
       **How a switch forwards.** It learns the *source* MAC of every frame against the incoming port, then looks up the *destination*. Known unicast goes out of one port; broadcasts and unknown unicasts are flooded within the VLAN. Idle entries age out after 300 seconds.
 
@@ -110,8 +108,6 @@ units:
       - `no shutdown`
 
       Verify with `show ip interface brief`. IOS refuses a network or broadcast address with a *Bad mask* message.
-
-      **TCP versus UDP.** TCP sets up a connection, numbers and acknowledges data, retransmits losses and uses a window for flow control. UDP adds only ports and a checksum: no setup, no recovery, less delay.
     items:
       - id: cn-1b-ip-address-cmd
         type: concept
@@ -192,7 +188,6 @@ units:
       | Unique local | fc00::/7 (seen as fd...) | Private, inside an organisation |
       | Link-local | fe80::/10 | One link only; made automatically on every IPv6 interface |
       | Multicast | ff00::/8 | One to many; ff02::1 all nodes, ff02::2 all routers |
-      | Anycast | any unicast address | Same address on several devices; the nearest answers |
 
       There is no broadcast in IPv6.
 
@@ -226,10 +221,6 @@ units:
         type: concept
         term: "ipv6 unicast-routing"
         def: "The global command that makes a Cisco router forward IPv6 packets and send router advertisements; without it the device behaves only as an IPv6 host."
-      - id: cn-1c-anycast
-        type: concept
-        term: "Anycast address"
-        def: "One unicast IPv6 address configured on several devices; routing delivers a packet to whichever of them is nearest."
 
       - id: cn-1c-q01
         type: mcq
@@ -240,7 +231,7 @@ units:
           - "2001:db8::a0:0:0:1"
           - "2001:db8:0:0:a::1"
         answer: 2
-        why: "Leading zeros are dropped (0db8 becomes db8, 00a0 becomes a0) and one run of zero groups becomes '::'. '::' may appear only once, which rules out the first choice, and a0 cannot be cut to a because trailing zeros are significant."
+        why: "Leading zeros are dropped (0db8 becomes db8, 00a0 becomes a0) and one run of zero groups becomes '::'. '::' may appear only once, which rules out 2001:db8::a0::1, and a0 cannot be cut to a because trailing zeros are significant."
       - id: cn-1c-q02
         type: mcq
         q: "An interface with MAC address 0c1a.2b3c.4d5e is configured with 'ipv6 address 2001:db8:1:1::/64 eui-64'. Which address does it get?"
@@ -250,7 +241,7 @@ units:
           - "2001:db8:1:1:e1a:2b3c:4dff:fe5e"
           - "2001:db8:1:1:c1a:2bfe:ff3c:4d5e"
         answer: 1
-        why: "Insert fffe between 0c1a2b and 3c4d5e, then flip the seventh bit of the first byte: 0c (00001100) becomes 0e (00001110). The first choice forgets the bit flip; the others put fffe in the wrong place or write it backwards."
+        why: "Insert fffe between 0c1a2b and 3c4d5e, then flip the seventh bit of the first byte: 0c (00001100) becomes 0e (00001110). An ID that keeps c1a forgets the bit flip; the other two put fffe in the wrong place or write it backwards."
       - id: cn-1c-q03
         type: mcq
         q: "A router has 'ipv6 address 2001:db8:acad:1::1/64' and 'no shutdown' on Gi0/0 and on Gi0/1 (a different /64). Hosts can ping their own gateway address over IPv6, but the router will not pass IPv6 traffic between the two LANs. IPv4 works. What is missing?"
@@ -296,14 +287,22 @@ units:
     notes: |
       **Wireless.** An access point advertises a network name, the **SSID**. In the 2.4 GHz band each channel is about 22 MHz wide but the channels are only 5 MHz apart, so just three do not overlap: **1, 6 and 11**. Neighbouring APs should use different ones. The 5 GHz band has many more non-overlapping channels and less interference, but its signal is absorbed more by walls, so each cell is smaller.
 
+      **Wi-Fi security.**
+
+      | Generation | Encryption | Personal mode |
+      | WPA | TKIP | Pre-shared key |
+      | WPA2 | AES-CCMP | Pre-shared key, 4-way handshake |
+      | WPA3 | AES: CCMP, or GCMP-256 in the Enterprise 192-bit mode | SAE, resists offline guessing |
+
+      A personal-mode key is 8 to 63 ASCII characters (or exactly 64 hexadecimal digits).
+
       **Virtualization.**
 
       | Technology | What is shared | What each instance has |
       | Virtual machine | The hardware, through a hypervisor | Its own full guest operating system |
       | Container | The host's OS kernel | Only the application and its libraries |
-      | VRF | One physical router | Its own routing table and interfaces |
 
-      A **Type 1** hypervisor runs directly on the hardware; a **Type 2** hypervisor runs as a program on a normal operating system. VMs reach the network through a **virtual switch** inside the hypervisor. Because each VRF has its own routing table, two VRFs on one router can use the same IP subnet without conflict.
+      A **Type 1** hypervisor runs directly on the hardware; a **Type 2** hypervisor runs as a program on a normal operating system. VMs reach the network through a **virtual switch** inside the hypervisor.
 
       **Checking a client.**
 
@@ -435,8 +434,8 @@ units:
         type: mcq
         q: "Clients are in 10.1.10.0/24 on router interface Gi0/0. The DHCP server is 10.1.99.5, reached through Gi0/1. The clients get no addresses. The engineer finds 'ip helper-address 10.1.99.5' under Gi0/1. What is the fix?"
         choices:
-          - "Change the helper address to 255.255.255.255"
-          - "Move the command to Gi0/0, the interface that receives the clients' broadcasts"
+          - "Change the helper address to 255.255.255.255 so the request is broadcast"
+          - "Move the command to Gi0/0, where the clients' broadcasts arrive"
           - "Add 'ip address dhcp' to Gi0/0"
           - "Configure the helper address on the DHCP server instead"
         answer: 1
@@ -558,9 +557,9 @@ units:
         q: "Two switches are cabled together. Both ports are left at 'switchport mode dynamic auto'. What is the result?"
         choices:
           - "The link becomes an 802.1Q trunk"
-          - "The link stays an access link, because neither side starts the negotiation"
-          - "The ports are err-disabled by DTP"
-          - "The link becomes a trunk only for VLAN 1"
+          - "It stays an access link: neither side starts the negotiation"
+          - "The ports are err-disabled by DTP for a negotiation failure"
+          - "The link becomes a trunk, but carries only VLAN 1, the native VLAN"
         answer: 1
         why: "Dynamic auto only answers DTP; it never initiates. With auto on both ends nobody asks, so both remain access ports. At least one end must be 'dynamic desirable' or 'trunk' for a trunk to form."
       - id: cn-2a-q03
@@ -738,13 +737,7 @@ units:
       | Autonomous AP, or FlexConnect with local switching | Trunk: client VLANs are dropped off at the AP |
       | WLC | Trunk, often a LAG of several ports |
 
-      A LAG on a classic (AireOS) controller does not negotiate, so the switch side is an EtherChannel in mode **on**. (The newer Catalyst 9800 controllers can also negotiate with LACP.)
-
-      **AP modes.** *Local* is the default and serves clients. *FlexConnect* suits branches: it can switch traffic locally and survive loss of the WLC. *Monitor* only scans. *Sniffer* captures frames for an analyser.
-
-      **In the WLC GUI** a WLAN ties together a profile name, an SSID, the controller **interface** (and so the VLAN) clients are placed in, a security policy and a QoS profile: Platinum for voice, Gold for video, Silver for best effort (the default) and Bronze for background.
-
-      **Managing devices.** The console port works with no network at all. Remote CLI should be SSH (TCP 22), never Telnet (TCP 23, clear text); web management should be HTTPS, not HTTP. Logins can be checked against a TACACS+ or RADIUS server, and cloud-managed devices are configured from a vendor-hosted dashboard.
+      **AP modes.** *Local* is the default and serves clients. *FlexConnect* suits branches: it can switch traffic locally and survive loss of the WLC.
     items:
       - id: cn-2c-capwap
         type: concept
@@ -964,10 +957,10 @@ units:
         type: mcq
         q: "PC1 (192.168.1.10) is on R1's LAN and PC2 (192.168.2.10) is on R2's LAN. R1 and R2 share 10.0.0.0/30. R1 has 'ip route 192.168.2.0 255.255.255.0 10.0.0.2'. R2 has only its connected routes. PC1 pings PC2 and gets no reply. Why?"
         choices:
-          - "The echo request is dropped by R1"
-          - "R1 needs a default route as well"
+          - "R1 drops the echo request, because R2's LAN is not directly connected"
+          - "R1 needs a default route as well as the static route"
           - "PC2 has no ARP entry for PC1"
-          - "The echo reply is dropped by R2, which has no route to 192.168.1.0/24"
+          - "R2 drops the echo reply: it has no route to 192.168.1.0/24"
         answer: 3
         why: "R1 can deliver the request, and PC2 answers through its gateway R2. R2 knows only 10.0.0.0/30 and 192.168.2.0/24, so it discards the reply. Add 'ip route 192.168.1.0 255.255.255.0 10.0.0.1' on R2."
       - id: cn-3b-q04
@@ -1141,7 +1134,6 @@ units:
       | Protocol | Origin | Roles | Preemption by default |
       | HSRP | Cisco | Active, standby | Off |
       | VRRP | Open standard | Master, backup | On |
-      | GLBP | Cisco | AVG and forwarders; load-balances | Off for the AVG (on for the forwarders) |
 
       In HSRP the highest priority (default 100) becomes active. Typical lines: `standby 1 ip 10.1.1.1`, `standby 1 priority 110`, `standby 1 preempt`. Check with `show standby brief`.
     items:
@@ -1238,8 +1230,6 @@ units:
 
       The pool is defined with `ip nat pool POOL 203.0.113.1 203.0.113.6 netmask 255.255.255.248`, and the ACL (`access-list 1 permit 10.0.0.0 0.0.0.255`) says which inside addresses may be translated. Every kind also needs `ip nat inside` on the LAN interface and `ip nat outside` on the WAN interface. Without `overload` a pool gives each host a whole address, so it can run out. Verify with `show ip nat translations` and `show ip nat statistics`.
 
-      **DHCP** hands out address, mask, gateway and DNS server in four messages: Discover, Offer, Request, Acknowledge. Discover is a broadcast, which a router will not forward. When the server is on another subnet, put `ip helper-address <server>` on the router interface **facing the clients**; the router relays the request as a unicast. A router interface can itself be a client with `ip address dhcp`.
-
       **DNS** turns names into addresses. If a host can ping 8.8.8.8 but not a name, the fault is DNS, not routing. On IOS, `ip name-server` sets the resolver and `ip domain lookup` enables lookups.
     items:
       - id: cn-4a-inside-local
@@ -1285,14 +1275,14 @@ units:
         why: "Without overload each inside host holds a whole pool address. When the pool is exhausted, further hosts cannot be translated and their packets are discarded until an entry times out. Sharing one address by port is PAT, which needs 'overload'."
       - id: cn-4a-q03
         type: mcq
-        q: "'show ip nat translations' lists two lines: 'tcp 203.0.113.5:1025  10.0.0.10:51000  198.51.100.7:443  198.51.100.7:443' and 'tcp 203.0.113.5:1026  10.0.0.11:51000  198.51.100.7:443  198.51.100.7:443'. The columns are inside global, inside local, outside local, outside global. Which kind of NAT is in use?"
+        q: "'show ip nat translations' lists two lines: 'tcp 203.0.113.5:51000  10.0.0.10:51000  198.51.100.7:443  198.51.100.7:443' and 'tcp 203.0.113.5:1024  10.0.0.11:51000  198.51.100.7:443  198.51.100.7:443'. The columns are inside global, inside local, outside local, outside global. Which kind of NAT is in use?"
         choices:
           - "Static NAT"
           - "Dynamic NAT from a pool, without overload"
           - "PAT (NAT overload)"
           - "No translation is taking place"
         answer: 2
-        why: "Two different inside hosts appear behind the same inside global address, distinguished only by port (1025 and 1026). That is port address translation. Static or plain pool NAT would give each host its own public address."
+        why: "Two different inside hosts appear behind the same inside global address, told apart only by port: IOS kept the first host's port 51000 and, because the second host used the same port, gave it 1024. That is port address translation. Static or plain pool NAT would give each host its own public address."
 
   # ─────────────── 5a · device access, AAA, VPN ───────────────
   - id: cn-5a
@@ -1300,8 +1290,6 @@ units:
     domain: "4"
     goal: "I can protect console, vty and privileged access with local passwords and SSH, tell the three parts of AAA apart, and describe the two kinds of VPN."
     notes: |
-      **Vocabulary.** A **vulnerability** is a weakness. An **exploit** is the tool or technique that uses it. A **threat** is the possibility that someone will. A **mitigation** reduces the chance or the damage.
-
       **Local passwords on IOS.**
 
       | Command | Effect |
@@ -1313,7 +1301,7 @@ units:
 
       A vty line with `login` but no password refuses every connection.
 
-      **Password policy** covers length, complexity, management (expiry, reuse, storage) and alternatives: **multifactor** authentication combines different kinds of proof (something you know, have or are), and certificates or biometrics can replace passwords altogether.
+      **Remote access.** The console works with no network at all. Remote CLI should be SSH (TCP 22), never Telnet (TCP 23, clear text). SSH needs a hostname, `ip domain name`, `crypto key generate rsa`, a local user, then `transport input ssh` and `login local` on the vty lines. Web management should be HTTPS, not HTTP.
 
       **AAA.** *Authentication*: who are you? *Authorization*: what may you do? *Accounting*: what did you do? A central server speaks **TACACS+** (TCP 49, encrypts the whole payload, authorises command by command; used for device administration) or **RADIUS** (UDP 1812 and 1813, encrypts only the password; used for network access such as 802.1X).
 
@@ -1462,9 +1450,9 @@ units:
         type: mcq
         q: "To block one department, an engineer configures only 'access-list 10 deny 192.168.1.0 0.0.0.255' and applies it outbound on the server-facing interface. Now no subnet at all can reach the servers. Why?"
         choices:
-          - "Standard ACLs cannot be applied outbound"
-          - "The wildcard mask matches every address"
-          - "The list has no permit line, so the implicit deny drops everything else"
+          - "Standard ACLs cannot be applied outbound on a server-facing port"
+          - "The wildcard mask 0.0.0.255 matches every source address"
+          - "With no permit line, the implicit deny drops everything else"
           - "ACL 10 is reserved for vty lines"
         answer: 2
         why: "Every ACL ends with an unseen 'deny any'. With no permit statement nothing can pass. Adding 'access-list 10 permit any' after the deny line restores the other subnets."
@@ -1534,15 +1522,6 @@ units:
       **DHCP snooping** (`ip dhcp snooping` plus `ip dhcp snooping vlan 10`) makes every port untrusted unless you add `ip dhcp snooping trust`. Server messages arriving on an untrusted port are dropped, which stops rogue DHCP servers, and the switch records each lease in a **binding table**.
 
       **Dynamic ARP inspection** (`ip arp inspection vlan 10`) compares ARP messages on untrusted ports with that binding table and drops forgeries, which stops ARP poisoning. Uplinks towards the real DHCP server and other switches are set as trusted for both features.
-
-      **Wireless security.**
-
-      | Generation | Encryption | Personal mode |
-      | WPA | TKIP | Pre-shared key |
-      | WPA2 | AES-CCMP | Pre-shared key, 4-way handshake |
-      | WPA3 | AES: CCMP, or GCMP-256 in the Enterprise 192-bit mode | SAE, resists offline guessing |
-
-      In the WLC GUI a WPA2-PSK WLAN is set under the WLAN's Security, Layer 2 tab: WPA2 policy with AES, key management PSK, and a key of 8 to 63 ASCII characters.
     items:
       - id: cn-5c-port-security
         type: concept
@@ -1609,9 +1588,7 @@ units:
     domain: "5"
     goal: "I can read a syslog message and its severity, send logs to the right place, and choose the SNMP version and message type for a monitoring need."
     notes: |
-      **NTP** keeps clocks aligned, so log timestamps agree. `ntp server 192.0.2.10` makes a device a client; `ntp master` makes it a source. **Stratum** counts hops from a reference clock: a client of a stratum 2 server is stratum 3. Check with `show ntp associations` and `show ntp status`.
-
-      **Syslog** messages look like `%LINK-3-UPDOWN`: facility, severity, mnemonic.
+      **Syslog** messages look like `%LINK-3-UPDOWN`: facility, severity, mnemonic, then the text.
 
       | Level | Name | Level | Name |
       | 0 | Emergency | 4 | Warning |
@@ -1619,15 +1596,9 @@ units:
       | 2 | Critical | 6 | Informational |
       | 3 | Error | 7 | Debugging |
 
-      `logging trap 4` sends levels 0 to 4 to the server named by `logging host`. A memory aid: *Every Awesome Cisco Engineer Will Need Ice-cream Daily*.
+      A memory aid: *Every Awesome Cisco Engineer Will Need Ice-cream Daily*. Each destination has its own threshold and takes that level and everything more urgent: `logging console`, `logging monitor` (vty sessions, after `terminal monitor`), `logging buffered` (read with `show logging`) and `logging trap` for the server named by `logging host`. On the server, messages are also sorted by the syslog **facility** they arrive with: local7 from IOS unless `logging facility` names another.
 
-      **SNMP**: a manager polls agents with Get (UDP 161) and agents send unsolicited **traps** (UDP 162). Version 3 adds authentication and encryption.
-
-      **SSH** needs, in order: a hostname, `ip domain name`, `crypto key generate rsa`, a local user, then `transport input ssh` and `login local` on the vty lines.
-
-      **QoS** tools act hop by hop. *Classify* and *mark* (DSCP in the IP header; EF, 46, for voice) as close to the source as possible. *Queue* during congestion, with a priority queue for voice. *Police* by dropping or re-marking excess traffic; *shape* by buffering it.
-
-      **File transfer.** TFTP: UDP 69, no login, simple. FTP: TCP 21 and 20, username and password, better for large images.
+      **SNMP**: a manager polls agents with Get and changes them with Set (UDP 161); agents send unsolicited **traps**, or **informs** that must be acknowledged (UDP 162). Each value is an object in the **MIB**, named by an OID. Versions 1 and 2c use clear-text community strings, `ro` or `rw`; version 3 has users and three levels: noAuthNoPriv, authNoPriv and authPriv (authentication and encryption).
     items:
       - id: cn-4b-trap
         type: concept
@@ -1714,6 +1685,26 @@ units:
           - "On the console, in the buffer and on the server"
         answer: 1
         why: "Each destination has its own threshold and takes messages at that level or more urgent. A severity 5 message passes the buffer's level 6, but is less urgent than the console's level 2 and the server's level 4, so it appears only in 'show logging'."
+      - id: cn-4b-q07
+        type: mcq
+        q: "The syslog server files messages by facility: local5 goes to network.log and everything else to a catch-all file. Every router message lands in the catch-all. Which router command fixes it?"
+        choices:
+          - "logging trap notifications"
+          - "logging source-interface Loopback0"
+          - "service timestamps log datetime msec"
+          - "logging facility local5"
+        answer: 3
+        why: "IOS sends syslog with facility local7 unless 'logging facility' names another, and the server sorts on that field. 'logging trap' sets which severities are sent, the source interface sets the sending address, and timestamps change the text of each message, not its facility."
+      - id: cn-4b-q08
+        type: mcq
+        q: "A switch has 'snmp-server group NMS v3 priv' and 'snmp-server user mon1 NMS v3 auth sha AuthPass1 priv aes 128 PrivPass1'. What does user mon1 get?"
+        choices:
+          - "SNMPv3 authPriv: every request authenticated and encrypted"
+          - "SNMPv3 with authentication only; requests travel in clear text"
+          - "SNMPv2c access with NMS as its community string"
+          - "SNMPv3 with encryption but no authentication of the user"
+        answer: 0
+        why: "The group is at the priv level and the user has both an authentication password (SHA) and a privacy password (AES-128): authPriv, so every request is authenticated and encrypted. 'auth' alone would be authNoPriv, communities belong to versions 1 and 2c, and SNMPv3 has no level that encrypts without authenticating."
       - id: cn-4x-m01
         type: multi
         q: "A switch has 'logging trap errors'. Which THREE of these severities are sent to the syslog server?"
@@ -1737,8 +1728,6 @@ units:
       In a **traditional** network every device runs its own control plane and is configured one at a time. In a **controller-based** network a central controller holds the view of the whole network and programs the devices; they keep the data plane.
 
       **APIs.** *Southbound*: controller to devices (NETCONF, RESTCONF, OpenFlow, even SSH and SNMP). *Northbound*: controller to applications and scripts, usually REST.
-
-      **Software-defined architecture.** The **underlay** is the physical network and the routing that gives every device IP reachability. The **overlay** is a virtual network of tunnels (VXLAN in Cisco SD-Access) built across it. Together, managed as one, they are a **fabric**.
 
       **Why automate?** One change pushed identically to hundreds of devices: faster, fewer typing errors, less configuration drift, and intent that can be checked. Automation also repeats a mistake everywhere at once, so templates are tested first.
 
@@ -1769,10 +1758,10 @@ units:
         type: mcq
         q: "A campus moves from a traditional design to a controller-based one. What changes for the switches?"
         choices:
-          - "They stop forwarding frames and send all traffic through the controller"
-          - "They lose their data plane but keep an independent control plane"
+          - "They stop forwarding frames themselves and send all user traffic through the controller"
+          - "They lose their data plane but each keeps a fully independent control plane"
           - "They no longer need IP addresses"
-          - "Control decisions are centralised on the controller, while the switches still forward traffic themselves"
+          - "Control decisions move to the controller; the switches still forward traffic themselves"
         answer: 3
         why: "The controller takes over some or all of the control plane and programs the devices; packet forwarding, the data plane, stays in the switch hardware. User traffic does not pass through the controller."
       - id: cn-6a-q02
@@ -1789,20 +1778,20 @@ units:
         type: mcq
         q: "The NTP server address must be changed on 200 switches. What is the main operational benefit of pushing the change with an automation tool instead of typing it on each switch?"
         choices:
-          - "The change no longer needs to be tested"
+          - "The change no longer needs to be tested before it is rolled out"
           - "The switches no longer need a control plane"
-          - "The same change is applied identically everywhere, quickly and without typing errors"
-          - "The change cannot fail on any device"
+          - "The change is applied identically everywhere, fast and without typing errors"
+          - "The change cannot fail on any device, because the tool checks the syntax"
         answer: 2
         why: "Automation gives speed and consistency and removes per-device manual errors and drift. It does not remove the need for testing: an untested template spreads a mistake to all 200 switches just as consistently."
       - id: cn-6a-q05
         type: mcq
         q: "Which task is an example of predictive AI in network operations, rather than generative AI?"
         choices:
-          - "Drafting an ACL from a sentence typed by an engineer"
+          - "Drafting an ACL from a sentence that an engineer types into a chat window"
           - "Summarising a long syslog file in plain language"
           - "Writing a Python script that backs up configurations"
-          - "Forecasting from months of telemetry which access points will run out of capacity"
+          - "Forecasting from months of telemetry which APs will run out of capacity"
         answer: 3
         why: "Predictive AI learns patterns from historical data and forecasts or flags what is likely to happen. The other three create new text or code from a prompt, which is generative AI."
       - id: cn-6a-m01
@@ -1823,32 +1812,15 @@ units:
     domain: "5"
     goal: "I can say what Ansible does and how it differs from agent-based tools, read a playbook, and use it to push and check configuration safely."
     notes: |
-      **REST APIs** expose resources at URIs over HTTP(S). They are client-server and **stateless**: every request carries all the server needs, including credentials.
-
-      | CRUD action | HTTP verb | Typical success code |
-      | Create | POST | 201 Created |
-      | Read | GET | 200 OK |
-      | Update | PUT (replace) or PATCH (modify) | 200 or 204 |
-      | Delete | DELETE | 204 No Content |
-
-      Codes in the 400s are the client's fault (401 not authenticated, 403 not permitted, 404 not found); the 500s are the server's. Authentication is by basic username and password, an API key, or a **token** fetched once and sent in a header. The `Content-Type` header says what format the body is in; `Accept` says what format the client wants back.
-
-      **JSON** is the usual encoding.
-
-      - An **object** is in curly braces and holds `"key": value` pairs separated by commas.
-      - An **array** is in square brackets and holds an ordered list of values.
-      - Keys and text values use double quotes. Numbers, `true`, `false` and `null` are not quoted.
-      - No comma after the last item.
-
-      Example: `{"hostname": "SW1", "vlans": [10, 20], "enabled": true}`
-
       **Configuration management.**
 
       | Tool | Style | Notes |
       | Ansible | Push, agentless | Connects with SSH or NETCONF; tasks in YAML playbooks; hosts listed in an inventory |
-      | Terraform | Declarative provisioning | Desired state in HCL; plan shows the difference; apply makes it so; tracks a state file |
+      | Puppet, Chef | Pull, agent-based | An agent on each device checks in with a server and applies its manifest |
 
-      Both treat configuration as code: stored in version control, reviewed, and repeatable.
+      **Ansible terms.** The *inventory* lists hosts in groups. A *playbook* holds plays, each naming its `hosts` and a list of `tasks`, and each task calls a *module*. Modules are idempotent: a second run against devices already in the desired state reports `changed=0`. A *Jinja2 template* fills per-host variables into a common configuration, and *check mode* reports what would change without changing it.
+
+      Both styles treat configuration as code: stored in version control, reviewed, and repeatable.
     items:
       - id: cn-6b-ansible
         type: concept

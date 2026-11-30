@@ -15,7 +15,7 @@ units:
 
       **The relay.** `ip helper-address` on the interface facing the clients relays their broadcast as a unicast, with that interface's address in *giaddr*. The server picks the pool containing giaddr and replies to that address, so it needs a route back.
 
-      **Links.** Read the status pair, speed and duplex, then the counters. CRC errors alone point at the cable; late collisions on one side and CRC errors on the other at a duplex mismatch; down/down at no signal, a speed mismatch or a broken pair. TDR tests copper pairs; `show interfaces transceiver` shows fibre light levels in dBm. Copper Ethernet stops at 100 m whatever the cable category.
+      **Links.** Read the status pair, speed and duplex, then the counters. CRC errors alone point at the cable; late collisions on one side and CRC errors on the other at a duplex mismatch; down/down at no signal, a speed mismatch or a broken pair. TDR tests copper pairs; `show interfaces transceiver` shows fibre light levels in dBm: received light below the low threshold means loss on the path, above the high threshold an overloaded receiver. A duplex fibre must be crossed, each transmit strand reaching the far receive strand. Copper Ethernet stops at 100 m whatever the cable category. A straight-through cable is wired the same at both ends (T568B); a crossover swaps pairs 1-2 and 3-6; Auto-MDIX makes either work. A *split pair* (right pins, wrong pairs) passes a simple continuity test but couples noise into the link.
 
       **Clients.** Check link, address and mask, gateway, then DNS.
 
@@ -223,10 +223,10 @@ units:
         type: mcq
         q: "On a Linux laptop, 'iw dev wlan0 link' prints 'Not connected.' and NetworkManager reports that secrets were required but not provided for the Corp SSID, which uses WPA2-Personal. What is the MOST likely problem?"
         choices:
-          - "The DHCP server has no free addresses"
+          - "The DHCP server has no free addresses left in its pool"
           - "The passphrase stored for the SSID is missing or wrong"
           - "The DNS server is unreachable"
-          - "The access port's VLAN is wrong"
+          - "The AP's switch port is in the wrong VLAN"
         answer: 1
         why: "The laptop never associated, and the error is about the key, so authentication is failing. DHCP, DNS and VLANs matter only after association succeeds."
       - id: cn-v2a-q19
@@ -249,6 +249,66 @@ units:
           - "Run fibre, or add a switch midway so no copper segment exceeds 100 m"
         answer: 3
         why: "Twisted-pair Ethernet is specified to 100 m regardless of category; Cat6a raises the speed it supports, not the distance. Hard-coding speed cannot fix signal loss."
+      - id: cn-v2a-q21
+        type: mcq
+        q: "A technician wires one end of a patch cable to T568A and the other to T568B. Between two older Fast Ethernet switches with Auto-MDIX turned off it links; between one of those switches and a PC it stays down. What has the technician made?"
+        choices:
+          - "A straight-through cable, which links like devices only"
+          - "A rollover cable, which reverses the order of all eight pins"
+          - "A crossover cable, which swaps pairs 1-2 and 3-6"
+          - "A split-pair cable, which links only at 10 Mb/s"
+        answer: 2
+        why: "T568A and T568B swap the orange and green pairs, so a cable with one standard at each end crosses transmit (pins 1 and 2) to receive (pins 3 and 6): a crossover. Without Auto-MDIX, like devices such as two switches need one, while a switch and a PC need a straight-through cable, wired the same at both ends. A rollover reverses every pin and is a console cable."
+      - id: cn-v2a-q22
+        type: mcq
+        q: "A new 30 m Cat6 run passes a simple tester that checks each pin reaches the same pin at the far end. At 1 Gb/s the port's CRC counter climbs steadily, while another cable on the same route works. Both ends autonegotiate 1000 Mb/s full duplex. What is the MOST likely fault?"
+        choices:
+          - "The run is too long for Gigabit Ethernet over Cat6"
+          - "A split pair: right pins, but wires twisted with the wrong partners"
+          - "A duplex mismatch between the switch port and the PC's NIC"
+          - "Auto-MDIX has swapped the pairs the wrong way round at one end"
+        answer: 1
+        why: "A pin-to-pin tester cannot see two wires that reach the right pins but belong to different twisted pairs. The pair then loses its twist and picks up crosstalk, so frames are corrupted at speed. 30 m is far inside 100 m, both ends agree on full duplex, and Auto-MDIX swaps whole pairs correctly; a certifier that measures crosstalk finds the fault."
+      - id: cn-v2a-q23
+        type: mcq
+        q: "Two switches in the same room are joined by 10GBASE-ER optics, rated for 40 km, over a 15 m single-mode patch. The link flaps with input errors. 'show interfaces transceiver' shows receive power +1.9 dBm against a high alarm threshold of -1.0 dBm; transmit power is normal at both ends. What is the fix?"
+        choices:
+          - "Clean both connectors, because too much light is being lost"
+          - "Replace the near-end optic, whose transmitter is failing"
+          - "Add an in-line attenuator, or use optics meant for a short run"
+          - "Replace the patch with multimode fibre, which suits short runs"
+        answer: 2
+        why: "Long-reach optics transmit hard enough to cross 40 km, so over 15 m the receiver gets more light than it can take, as the reading above the high threshold shows. An attenuator, or optics rated for the distance, brings the level into range. Dirty connectors and a failing transmitter both lower the received power, and ER optics need single-mode fibre."
+      - id: cn-v2a-q24
+        type: mcq
+        q: "A new duplex LC patch joins two 10GBASE-LR ports 20 m apart, and the link stays down. On both switches 'show interfaces transceiver' shows transmit power -2.1 dBm, which is normal, and receive power -40.0 dBm, meaning no light at all. Each strand passes light when tested on its own. What is the MOST likely fault?"
+        choices:
+          - "The strands are not crossed: transmitter faces transmitter"
+          - "The receivers are overloaded by too much light on a short run"
+          - "LR optics need a run of at least 2 km before they link"
+          - "One port has 'speed 1000' and the other 'speed 10000'"
+        answer: 0
+        why: "A duplex fibre link needs each transmit strand to land on the far receive strand. With the polarity reversed both receivers see nothing, as here, though every strand carries light on its own; swap the strands at one end. An overloaded receiver would read high, not -40 dBm, LR has no minimum distance, and a speed setting does not change the light level."
+      - id: cn-v2a-q25
+        type: mcq
+        q: "After the 'Corp' SSID was changed from WPA2/WPA3 transition mode to WPA3-Personal only, a five-year-old Windows laptop can no longer join it; newer laptops join normally. On the old laptop, 'netsh wlan show drivers' lists WPA2-Personal and WPA2-Enterprise among the supported authentication methods, and no WPA3. What is the cause?"
+        choices:
+          - "The passphrase saved on the laptop no longer matches the SSID"
+          - "WPA3 needs 802.1X, so the laptop also needs a certificate"
+          - "The laptop needs a static address on the WPA3 network"
+          - "Its adapter or driver cannot do WPA3 (SAE), so it cannot join"
+        answer: 3
+        why: "WPA3-Personal requires SAE in the client's adapter and driver, and this driver lists only WPA2 methods. A newer driver or adapter, or transition mode on the SSID, lets it join again. The passphrase was not changed, WPA3-Personal uses a passphrase rather than 802.1X, and addressing comes only after the laptop has joined."
+      - id: cn-v2a-q26
+        type: mcq
+        q: "A user at the far end of a warehouse says Wi-Fi drops and crawls. 'netsh wlan show interfaces' shows SSID Corp, authentication WPA2-Enterprise, channel 11, receive rate 6.5 Mbps and signal 28%. Users near the AP see 70 to 90% and rates above 100 Mbps. What is the MOST likely cause?"
+        choices:
+          - "Near the cell edge, a weak signal forces a low data rate"
+          - "WPA2-Enterprise limits each client to the lowest data rate"
+          - "Channel 11 is not permitted outside North America"
+          - "The laptop's DHCP lease has expired and is being renewed"
+        answer: 0
+        why: "A 28% signal with the lowest rates is a client at the edge of coverage: it falls back to slow, robust rates and loses frames. A survey of that area, then another AP or a better-placed one, fixes it. Security does not cap the rate, channel 11 is permitted in most countries, and an expired lease would stop traffic altogether."
       - id: cn-v2a-m01
         type: multi
         q: "Clients on R2's Gi0/1 (10.1.20.0/24) must lease addresses from the IOS DHCP server R1, whose address is 10.1.99.1 on another subnet. Which THREE are required? (Choose THREE)"
@@ -303,6 +363,16 @@ units:
           - "Pings the address to check nothing is using it"
           - "Sends an Offer to the relay at giaddr"
         why: "The pool cannot be chosen before giaddr is read, the address comes from that pool, the ping check comes before anything is offered, and the reply goes back through the relay."
+      - id: cn-v2a-o03
+        type: order
+        q: "A laptop on Wi-Fi cannot open an internal web page. Put the checks of a bottom-up approach in order."
+        steps:
+          - "Confirm it is associated with the right SSID, with a usable signal"
+          - "Confirm it completed authentication with the SSID's security settings"
+          - "Check that it received an address, mask and gateway"
+          - "Ping the default gateway"
+          - "Resolve the server's name and open the page"
+        why: "Each check depends on the one before: without association there is no authentication, without authentication no DHCP, without an address no gateway, and the name lookup and the page need a working path."
 
   # ─────────────── v2b · edge ports, PoE, SVIs, L3 bundles, troubleshooting tools ───────────────
   - id: cn-v2b
@@ -326,7 +396,7 @@ units:
 
       **Records.** CDP and LLDP name the neighbour and *its* port. Third-party devices speak only LLDP.
 
-      **Tools.** In ping output `!` is a reply, `.` a timeout, `U` an unreachable and `M` "could not fragment". Extended ping sets the source, size, count and DF bit. Embedded Packet Capture (`monitor capture`) records packets on the switch itself.
+      **Tools.** In ping output `!` is a reply, `.` a timeout, `U` an unreachable and `M` "could not fragment". Extended ping sets the source, size, count and DF bit. Embedded Packet Capture (`monitor capture`) records packets on the switch itself. A `%SW_MATM-4-MACFLAP_NOTIF` log means one MAC address keeps being learned on two ports in turn, usually a loop.
     items:
       - id: cn-v2b-never
         type: concept
@@ -559,9 +629,9 @@ units:
         type: mcq
         q: "A capture on the switch shows: '1 10.1.10.25 -> 10.1.99.80 TCP 51544 -> 443 [SYN]' then '2 10.1.99.80 -> 10.1.10.25 TCP 443 -> 51544 [RST, ACK]' less than a millisecond later. What is the MOST likely explanation?"
         choices:
-          - "A firewall silently drops the SYN"
+          - "A firewall between them silently drops the client's SYN"
           - "The client has no route to 10.1.99.80"
-          - "The server's TLS certificate has expired"
+          - "The server's TLS certificate has expired, so it refuses the session"
           - "The server is reachable but nothing is listening on TCP 443"
         answer: 3
         why: "A reset in reply to a SYN comes from a host that received it but has no service on that port. A silent drop would show repeated SYNs, and TLS never starts without a completed handshake."
@@ -615,6 +685,46 @@ units:
           - "Test or replace the cable and the patch leads on Gi1/0/20"
         answer: 3
         why: "A link that keeps dropping while CRC errors climb is a physical-layer fault, and the cable is the commonest cause. BPDU guard and VLANs act above Layer 1, and hiding the log fixes nothing."
+      - id: cn-v2b-q26
+        type: mcq
+        q: "A hypervisor's virtual switch balances its two uplinks by IP hash, so one VM's flows can leave on either NIC; the virtual switch does not run LACP. On the switch, Gi1/0/11 and Gi1/0/12 are ordinary trunks, and the log shows '%SW_MATM-4-MACFLAP_NOTIF: Host 0050.56aa.0b01 in vlan 20 is flapping between port Gi1/0/11 and port Gi1/0/12'. Which switch change matches the host's teaming?"
+        choices:
+          - "'spanning-tree bpduguard enable' on both ports"
+          - "Bundle both ports with 'channel-group 3 mode on'"
+          - "Bundle both ports with 'channel-group 3 mode active'"
+          - "Move Gi1/0/12 into a different native VLAN"
+        answer: 1
+        why: "IP-hash teaming sends one VM's flows out of either NIC, so the switch keeps relearning that MAC on two ports. The host treats its two links as one EtherChannel, and since its virtual switch does not speak LACP the bundle must be static, mode on; LACP active would find no partner. BPDU guard and native VLAN changes do not stop one MAC appearing on two ports."
+      - id: cn-v2b-q27
+        type: mcq
+        q: "'show logging' on SW2 shows, many times a second, '%SW_MATM-4-MACFLAP_NOTIF: Host 0011.2233.4455 in vlan 10 is flapping between port Gi1/0/3 and port Gi1/0/24'. Gi1/0/24 is the uplink to the distribution switch and Gi1/0/3 a desk port with PortFast. Users in VLAN 10 say the network is crawling. What is the MOST likely cause?"
+        choices:
+          - "Two hosts in VLAN 10 have been given the same IP address"
+          - "The MAC address table is full and keeps ageing entries out"
+          - "A loop through Gi1/0/3, such as a desk switch cabled to two wall ports"
+          - "A duplex mismatch on the Gi1/0/24 uplink"
+        answer: 2
+        why: "A switch learns each source MAC on one port. The same source appearing many times a second on the uplink and on a desk port means frames are circling: a loop through Gi1/0/3 that spanning tree is not blocking, which PortFast without BPDU guard allows. Shut the port, then add BPDU guard. A duplicate IP address leaves MACs where they are, and a full table or a duplex fault does not move a MAC between ports."
+      - id: cn-v2b-q28
+        type: mcq
+        q: "A host with MAC 0050.56aa.1234 must be found. On access switch SW3, 'show mac address-table address 0050.56aa.1234' shows '20  0050.56aa.1234  DYNAMIC  Gi1/0/48', and Gi1/0/48 is SW3's uplink to SW2. What should the engineer do next?"
+        choices:
+          - "Run the same lookup on SW2, the neighbour on Gi1/0/48"
+          - "Shut Gi1/0/48, since the host is attached to that port"
+          - "Look for the host in VLAN 48, the number shown with the port"
+          - "Clear SW3's MAC table so the host is learned on its real port"
+        answer: 0
+        why: "A MAC learned on an uplink means the host sits beyond it. CDP or LLDP on Gi1/0/48 names the neighbour, and the same lookup there leads closer, until the address appears on an access port. Shutting the uplink would cut off everyone behind it, the 20 in the first column is the VLAN, and clearing the table only makes the switch learn the same thing again."
+      - id: cn-v2b-q29
+        type: mcq
+        q: "SW1's trunk to R1 has 'switchport trunk native vlan 99'. R1 has 'interface Gi0/0.99' with 'encapsulation dot1Q 99' and address 10.1.99.1/24. Hosts in VLAN 99 cannot reach 10.1.99.1, while VLANs 10 and 20 on other subinterfaces work. Which change on R1 fixes it?"
+        choices:
+          - "Renumber the subinterface as Gi0/0.1 to match VLAN 1"
+          - "Add 'ip routing' in global configuration"
+          - "Change the subinterface to 'encapsulation dot1Q 99 native'"
+          - "Add 'switchport trunk native vlan 99' under Gi0/0"
+        answer: 2
+        why: "The switch sends VLAN 99 untagged because it is the native VLAN, but a subinterface with plain 'encapsulation dot1Q 99' accepts only frames tagged 99. The 'native' keyword makes it take the untagged frames. Routers route by default, subinterface numbers are only labels, and switchport commands do not exist on a router port."
       - id: cn-v2b-b01
         type: mcq
         best: true
@@ -973,13 +1083,13 @@ units:
 
       RADIUS is the same with `radius server` and `aaa group server radius`; the standard ports are UDP 1812/1813, but IOS defaults to the older 1645/1646 unless `auth-port` and `acct-port` are set. Methods are tried in order, and `local` is reached only when the servers give **no answer**, never after a rejection. With `aaa new-model`, a vty line that has no list applied, when no default list exists, uses the local username database.
 
-      **Files.** SCP and SFTP both run inside SSH (TCP 22). To push files *to* a router, configure `ip scp server enable` (SSH, AAA login and exec authorization at level 15 are prerequisites). From the router: `copy running-config scp://user@host/r1.cfg` or `copy scp: flash:`.
+      **Files.** SCP and SFTP both run inside SSH (TCP 22). To push files *to* a router, configure `ip scp server enable` (SSH, AAA login and exec authorization at level 15 are prerequisites). From the router: `copy running-config scp://user@host/r1.cfg`, `copy sftp://user@host/image.bin flash:` or `copy scp: flash:`. Afterwards, `verify /md5 flash:<file>` compares a copied image with its published hash.
 
       **DNS records.** A (IPv4), AAAA (IPv6), CNAME (alias for another name), MX (mail host for a domain, lowest preference first), NS (the zone's name servers), PTR (address to name). `nslookup` and `dig` ask DNS directly and ignore the hosts file.
 
-      **Layer 2 floods.** Storm control drops broadcast, multicast or unicast above a level (or err-disables with `action shutdown`). RA guard drops router advertisements on ports classed as hosts.
+      **Layer 2 floods.** Storm control drops broadcast, multicast or unicast above a level, a percentage or a `pps` or `bps` rate; `action trap` adds a trap and `action shutdown` err-disables the port instead. RA guard drops router advertisements on ports classed as hosts.
 
-      **IPsec.** Site-to-site joins networks; remote access joins one device. Tunnel mode wraps the whole packet; transport mode protects only the payload.
+      **IPsec.** Site-to-site joins networks; remote access joins one device. Tunnel mode wraps the whole packet; transport mode protects only the payload. IKE runs on UDP 500; the protected packets are ESP, IP protocol 50, carried in UDP 4500 when NAT is on the path.
     items:
       - id: cn-v2d-new-model
         type: concept
@@ -1080,9 +1190,9 @@ units:
         type: mcq
         q: "R1 has 'radius server RAD1' with 'address ipv4 10.1.99.11 auth-port 1645 acct-port 1646'. The RADIUS server listens only on UDP 1812 and 1813. What happens when an admin logs in with 'aaa authentication login default group RAD-GRP local'?"
         choices:
-          - "The server rejects the login, so access is denied"
+          - "The server rejects the login, so access is denied without trying local"
           - "The login succeeds through RADIUS on port 1812 anyway"
-          - "R1 hears no reply, so after the timeout it falls back to the local database"
+          - "R1 gets no reply, times out and falls back to the local database"
           - "R1 switches to TACACS+ on TCP 49"
         answer: 2
         why: "Requests to 1645 reach nothing that answers, which counts as no response, so the next method, local, is used. A rejection would have ended the attempt there."
@@ -1186,10 +1296,10 @@ units:
         type: mcq
         q: "After example.com moved to a new DNS host, internal users resolve its names, because the internal resolvers hold a copy of the zone, but nobody outside can. The parent zone still names ns1.oldhost.example and ns2.oldhost.example, both shut down. What is the fix?"
         choices:
-          - "Update the A records in the new zone"
+          - "Update the A records in the new zone to the new addresses"
           - "Lower the TTL of every record"
-          - "Add PTR records for the new name servers"
-          - "Update the NS delegation at the registrar to the new name servers"
+          - "Add PTR records for the new name servers in the reverse zone"
+          - "Point the NS delegation at the registrar to the new servers"
         answer: 3
         why: "Outside resolvers follow the parent's NS records to the zone, and those point at dead servers. The records inside the new zone are fine; nobody outside is sent there."
       - id: cn-v2d-q16
@@ -1236,10 +1346,10 @@ units:
         type: mcq
         q: "'show storm-control Gi1/0/5 broadcast' shows 'Filter State Blocking, Upper 5.00%, Lower 5.00%, Current 38.71%'. No action is configured. What is happening?"
         choices:
-          - "The port is err-disabled"
-          - "The switch is dropping broadcast traffic on Gi1/0/5 because it is above the level"
+          - "The port is err-disabled until it is bounced"
+          - "Broadcasts above the level are being dropped on Gi1/0/5"
           - "All traffic on Gi1/0/5 is blocked by spanning tree"
-          - "Broadcasts are forwarded and a trap is sent"
+          - "Broadcasts are still forwarded, and an SNMP trap is sent"
         answer: 1
         why: "With no action set, storm control filters the traffic type that crossed the level while the rest of the port's traffic still flows. Err-disabling needs 'action shutdown'."
       - id: cn-v2d-q21
@@ -1284,8 +1394,8 @@ units:
         type: mcq
         q: "A remote-access IPsec client behind a hotel's PAT router completes IKE on UDP 500, but no ESP traffic gets through. What fixes it?"
         choices:
-          - "Use AH instead of ESP"
-          - "Switch to transport mode"
+          - "Use AH instead of ESP, which PAT can translate"
+          - "Switch the tunnel to transport mode to save a header"
           - "Enable NAT traversal, so ESP is carried inside UDP 4500"
           - "Open TCP 49 on the hotel's router"
         answer: 2
@@ -1300,6 +1410,56 @@ units:
           - "Move the home users onto site-to-site tunnels to headquarters"
         answer: 0
         why: "Split tunnelling sends internet-bound traffic such as video straight out of each home. The mode and protocol change overhead slightly but still haul everything through headquarters."
+      - id: cn-v2d-q28
+        type: mcq
+        q: "R1 must fetch isr4400-universalk9.17.09.05.SPA.bin from the SFTP server 10.1.99.20, account 'imgadmin', into flash:. Which command does that?"
+        choices:
+          - "copy tftp://10.1.99.20/isr4400-universalk9.17.09.05.SPA.bin flash:"
+          - "copy sftp://imgadmin@10.1.99.20/isr4400-universalk9.17.09.05.SPA.bin flash:"
+          - "sftp imgadmin@10.1.99.20:isr4400-universalk9.17.09.05.SPA.bin flash:"
+          - "'ip scp server enable', then copy the file from the server's side"
+        answer: 1
+        why: "IOS copies from an sftp:// URL that names the account and server, then prompts for the password. TFTP is unauthenticated and unencrypted, 'sftp user@host:file' is what a workstation would type, and enabling the SCP server only lets others push files to the router."
+      - id: cn-v2d-q29
+        type: mcq
+        q: "After copying isr4400-universalk9.17.09.05.SPA.bin to flash: by SCP, an engineer must be sure it matches the MD5 hash Cisco publishes before 'boot system' points at it. Which command checks that?"
+        choices:
+          - "verify /md5 flash:isr4400-universalk9.17.09.05.SPA.bin"
+          - "dir flash:isr4400-universalk9.17.09.05.SPA.bin"
+          - "show file information flash:isr4400-universalk9.17.09.05.SPA.bin"
+          - "show version | include isr4400"
+        answer: 0
+        why: "'verify /md5' computes the file's hash for comparison with the published value; a truncated or corrupted copy will not match. 'dir' shows only its name and size, 'show file information' its type, and 'show version' the image that is running."
+      - id: cn-v2d-q30
+        type: mcq
+        q: "RA guard policy HOSTS, with 'device-role host', is attached to Gi1/0/1 to 46, and the main router is on Gi1/0/48. A lab router for a new IPv6 subnet is plugged into Gi1/0/20, and the lab hosts on Gi1/0/21 and 22 get no IPv6 gateway from it. The protection must stay on every user port. What is the fix?"
+        choices:
+          - "Attach a 'device-role router' policy to Gi1/0/20 only"
+          - "Remove the HOSTS policy from Gi1/0/1 to 46"
+          - "Enter 'ipv6 unicast-routing' on the access switch"
+          - "Enter 'ip dhcp snooping trust' on Gi1/0/20"
+        answer: 0
+        why: "Gi1/0/20 is still in the host range, so the lab router's advertisements are dropped there. A router-role policy on that one port lets it advertise while every other user port stays protected. The switch need not route IPv6 to filter RAs, and DHCP snooping trust concerns DHCPv4."
+      - id: cn-v2d-q31
+        type: mcq
+        q: "On access port Gi1/0/9, broadcasts must be limited to 500 packets per second: the excess dropped, the port kept up, and an SNMP trap sent when it happens. Which configuration does that?"
+        choices:
+          - "'storm-control broadcast level 500' and 'storm-control action shutdown'"
+          - "'storm-control broadcast level pps 500' and 'storm-control action shutdown'"
+          - "'storm-control broadcast level pps 500' and 'storm-control action trap'"
+          - "'ip dhcp snooping limit rate 500' on Gi1/0/9"
+        answer: 2
+        why: "'level pps 500' sets the threshold in packets per second (a bare number is a percentage, and 500 per cent is refused), and the trap action keeps the default filtering while sending a trap. 'action shutdown' err-disables the port instead, and the DHCP rate limit counts only DHCP packets."
+      - id: cn-v2d-q32
+        type: mcq
+        q: "A site-to-site IPsec tunnel between two routers crosses a firewall that permits only UDP 500 between their public addresses; there is no NAT on the path. IKE completes, but no traffic passes through the tunnel. What else must the firewall permit?"
+        choices:
+          - "IP protocol 51 (AH), which carries the encrypted traffic"
+          - "UDP 4500, which ESP always uses"
+          - "TCP 49, for the tunnel's keys"
+          - "IP protocol 50 (ESP)"
+        answer: 3
+        why: "IKE on UDP 500 only negotiates the tunnel; the protected packets are ESP, IP protocol 50, which needs its own rule. UDP 4500 carries ESP only when NAT traversal finds a NAT device on the path, AH (protocol 51) provides no encryption, and TCP 49 is TACACS+."
       - id: cn-v2d-m01
         type: multi
         q: "A firewall between the management network and the routers allows only TCP 22. Which TWO methods can still move image files to the routers? (Choose TWO)"
@@ -1360,9 +1520,9 @@ units:
 
       **Judge the output.** Check every command exists on the platform, every fact against the evidence you gave, and every recommendation against what it would break. An answer that contradicts the show output is wrong, however confident.
 
-      **Management approaches.** *Device-based*: box by box over SSH. *Cloud-based*: a vendor dashboard. *Controller-based*: an on-site controller holds the model and pushes policy. *Automation-based*: scripts and playbooks push changes. *Infrastructure as code*: the intended state lives in version control and a pipeline applies reviewed changes.
+      **Management approaches.** *Device-based*: box by box over SSH. *Cloud-based*: a vendor dashboard that devices call out to over HTTPS; they keep forwarding if they lose it. *Controller-based*: an on-site controller holds the model and pushes policy. *Automation-based*: scripts and playbooks push changes. *Infrastructure as code*: the intended state lives in version control and a pipeline applies reviewed changes.
 
-      **Ansible** runs show commands with `cisco.ios.ios_command` over `ansible.netcommon.network_cli`; configuration lines belong to `cisco.ios.ios_config`.
+      **Ansible** runs show commands with `cisco.ios.ios_command` over `ansible.netcommon.network_cli`; configuration lines belong to `cisco.ios.ios_config`, with `parents` for the section they go under and `save_when` to copy the result to the startup configuration.
     items:
       - id: cn-v2e-agentic
         type: concept
@@ -1405,10 +1565,10 @@ units:
         type: mcq
         q: "Asked why branch 12 cannot reach the ERP server, an assistant runs show commands on three routers through an API, reads their routing tables, notices a missing route and drafts a fix for approval. What makes this agentic rather than a chat answer?"
         choices:
-          - "It explains its answer in plain language"
-          - "It was trained on networking documents"
+          - "It explains its findings to the engineer in plain language"
+          - "It was trained on Cisco documentation and networking books"
           - "It uses a large language model"
-          - "It plans steps and calls tools, using each result to decide the next step"
+          - "It plans, calls tools and uses each result to choose its next step"
         answer: 3
         why: "An agent acts towards a goal in a loop of tool calls and observations. Plain-language answers, training data and the underlying model are shared with an ordinary chatbot."
       - id: cn-v2e-q02
@@ -1436,7 +1596,7 @@ units:
           - "'You are a senior network engineer. Here are both full running configurations, keys and passwords included, so you have everything. Fix OSPF and give me commands for every router in the network.'"
           - "'Write a script that logs in to every router and rewrites its OSPF configuration.'"
         answer: 1
-        why: "It sets a persona, limits the task to the evidence supplied, asks for a ranked, evidence-backed format and allows 'not enough data'. The third prompt has a persona too but leaks secrets and asks for changes far beyond the problem."
+        why: "It sets a persona, limits the task to the evidence supplied, asks for a ranked, evidence-backed format and allows 'not enough data'. The prompt that hands over full configurations has a persona too, but it leaks secrets and asks for changes far beyond the problem."
       - id: cn-v2e-q05
         type: mcq
         q: "An engineer wants an assistant's list of interface errors from twenty devices loaded straight into a spreadsheet. Which instruction helps MOST?"
@@ -1471,10 +1631,10 @@ units:
         type: mcq
         q: "An assistant states: 'TACACS+ uses UDP port 49 and encrypts only the password.' How accurate is it?"
         choices:
-          - "Both parts are wrong: TACACS+ uses TCP 49 and encrypts the whole body"
+          - "Both are wrong: it uses TCP 49 and encrypts the whole body"
           - "Correct as written"
-          - "The port is right, but it encrypts the whole body"
-          - "The encryption claim is right, but it uses TCP"
+          - "UDP 49 is right, but TACACS+ encrypts the whole body"
+          - "Encrypting only the password is right, but it uses TCP"
         answer: 0
         why: "TACACS+ runs over TCP 49 and encrypts the entire payload. UDP and password-only encryption describe RADIUS, which the assistant has mixed up with TACACS+."
       - id: cn-v2e-q09
@@ -1520,8 +1680,8 @@ units:
         q: "A playbook targets 'hosts: branch_routers' with 'gather_facts: false'. Its first task uses 'cisco.ios.ios_command' with 'commands: [show version]' and 'register: ver'; the second uses 'ansible.builtin.debug' with 'var: ver.stdout_lines'. What does it do?"
         choices:
           - "Upgrades the routers' software"
-          - "Runs 'show version' on every router in the group and prints the output; nothing is changed"
-          - "Saves each router's configuration to the control node"
+          - "Runs 'show version' on each router in the group and prints the output"
+          - "Saves each router's 'show version' output to a file on the control node"
           - "Runs 'show version' only on the first router in the group"
         answer: 1
         why: "ios_command runs the show command, register stores the result and debug prints it, for every host in the group. Nothing is configured or saved."
@@ -1545,14 +1705,84 @@ units:
           - "Use the debug module"
         answer: 0
         why: "Privilege escalation in Ansible's network modules uses become with the enable method. ios_config would hit the same privilege problem, and facts gathering does not raise privilege."
+      - id: cn-v2e-q17
+        type: mcq
+        q: "An AI agent reads 'show spanning-tree vlan 10' on an access switch, sees 'Gi1/0/48 Root FWD 4 128.48 P2p', and recommends 'spanning-tree portfast' and 'spanning-tree bpduguard enable' on Gi1/0/48 to speed up convergence. What should the engineer do?"
+        choices:
+          - "Apply both; PortFast is recommended on every port"
+          - "Apply only PortFast, which is harmless on an uplink"
+          - "Reject it: Gi1/0/48 is the root port, and BPDU guard would shut it"
+          - "Apply both, but outside business hours"
+        answer: 2
+        why: "The output the agent read shows Gi1/0/48 is the root port, which receives BPDUs from the switch towards the root, so BPDU guard would err-disable the uplink at once. PortFast belongs only on edge ports, and a change window does not make a wrong change right."
+      - id: cn-v2e-q18
+        type: mcq
+        q: "Asked where R1 sends traffic for 10.20.5.9, an assistant reads R1's table, 'O 10.20.0.0/16 [110/30] via 10.0.0.2' and 'S 10.20.4.0/22 [1/0] via 10.0.0.6', and answers: 'Via 10.0.0.2, because the OSPF route covers more addresses.' How should this be judged?"
+        choices:
+          - "Right: the broader route is preferred because it is learned dynamically"
+          - "Wrong: the /22 holds 10.20.5.9 and is the longer match, so via 10.0.0.6"
+          - "Wrong: a static route always wins, whatever the prefix, so via 10.0.0.6"
+          - "Right: OSPF's metric of 30 beats the static route's metric of 0"
+        answer: 1
+        why: "10.20.4.0/22 runs from 10.20.4.0 to 10.20.7.255, so it contains the address and, being longer, wins over the /16. Administrative distance only chooses between routes to the same prefix, so 'static always wins' reaches the right next hop for the wrong reason, and metrics from different sources are never compared."
+      - id: cn-v2e-q19
+        type: mcq
+        q: "An engineer asks an approved assistant to review a proposed ACL change. It must not write any configuration of its own, and it must say so when the information given is not enough. Which line of the prompt does that?"
+        choices:
+          - "'You are a world-class network security architect.'"
+          - "'Answer in a table with columns line, effect and risk.'"
+          - "'Here is the full running configuration, passwords included, for context.'"
+          - "'Review only; write no configuration. If anything needed is missing, say what.'"
+        answer: 3
+        why: "Instructions set the task and its limits, here a review with no configuration and an admission of gaps. The architect line is a persona, the table line an output format, and pasting the configuration with its passwords breaks data classification."
+      - id: cn-v2e-q20
+        type: mcq
+        q: "Company policy labels router configurations Confidential: they may be processed only by tools the company hosts or has approved. An engineer wants AI help with an OSPF fault. Which approach follows the policy?"
+        choices:
+          - "Paste the configuration into the company's approved internal assistant"
+          - "Paste it into a public chatbot from a private browser window"
+          - "Paste it into a public chatbot after deleting the hostname"
+          - "Send it to a friend whose own paid AI service can analyse it"
+        answer: 0
+        why: "The label decides where the data may go: an approved tool is allowed and a public service is not, whatever the browser does. Deleting the hostname still leaves addresses, keys and the design, and passing it to a third party breaks the same rule."
+      - id: cn-v2e-q21
+        type: mcq
+        q: "A branch's APs and switches are managed from the vendor's cloud dashboard, and its SSIDs use WPA2-Personal. The branch's internet link fails for two hours. What is the effect inside the branch?"
+        choices:
+          - "Local traffic keeps flowing; dashboard changes and monitoring wait"
+          - "Every device stops forwarding until it reaches the dashboard again"
+          - "The devices erase their configuration and wait for a new push"
+          - "Wi-Fi clients are dropped, because the dashboard authenticates them"
+        answer: 0
+        why: "Cloud-managed devices keep their configuration locally and forward on their own; the dashboard is a management plane reached over the internet. While the link is down, changes and monitoring wait, and the devices resynchronise when it returns. With a pre-shared key, clients are authenticated at the AP."
+      - id: cn-v2e-q22
+        type: mcq
+        q: "A task uses 'cisco.ios.ios_config' with 'lines: [ntp server 10.1.99.123]'. The run reports 'changed' on every switch, but after a power cut the NTP server is missing from all of them. Which task option was needed?"
+        choices:
+          - "gather_facts: true"
+          - "save_when: modified"
+          - "check_mode: true"
+          - "register: ntp_result"
+        answer: 1
+        why: "ios_config changes the running configuration; 'save_when: modified' also writes it to the startup configuration when the two differ, so it survives a reload. Check mode would only report the change, and gather_facts and register only collect data."
+      - id: cn-v2e-q23
+        type: mcq
+        q: "A playbook task must add 'description Uplink' under interface GigabitEthernet1/0/48 with 'cisco.ios.ios_config'. Which task options do that?"
+        choices:
+          - "'lines: [description Uplink]' on its own"
+          - "'commands: [interface Gi1/0/48, description Uplink]' with cisco.ios.ios_command"
+          - "'src: interface GigabitEthernet1/0/48' and 'lines: [description Uplink]'"
+          - "'parents: interface GigabitEthernet1/0/48' and 'lines: [description Uplink]'"
+        answer: 3
+        why: "'parents' names the section the lines belong under, so the module enters interface mode before applying the description. Lines with no parent are applied in global configuration, where 'description' is not a command; ios_command cannot enter configuration mode; and 'src' names a file of configuration to send."
       - id: cn-v2e-b01
         type: mcq
         best: true
         q: "An AI agent will help the night shift troubleshoot 2,000 devices. The team fears an unreviewed change during business hours more than a slower fix. Which control is BEST?"
         choices:
-          - "Give the agent a privilege 15 account so it never stalls"
-          - "Let it apply changes automatically but log each one"
-          - "Give it read-only tools and require an engineer to approve each change it proposes"
+          - "Give the agent a privilege 15 account so that it never stalls waiting"
+          - "Let it apply changes automatically, but log every change it makes"
+          - "Give it read-only tools and have an engineer approve each change"
           - "Turn the agent off and troubleshoot by hand"
         answer: 2
         why: "Read-only access keeps the agent useful for diagnosis, and approval stops any unreviewed change."

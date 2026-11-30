@@ -9,10 +9,6 @@ units:
     notes: |
       This unit fills in the infrastructure and connectivity topics the first pass left out.
 
-      **Roles.** Endpoints use the network; servers offer services to many clients; an **IPS** sits inline and drops attacks. Switches power phones, cameras and APs with **PoE**: 802.3af gives 15.4 W per port, 802.3at (PoE+) 30 W, 802.3bt 60 or 90 W. `show power inline` shows each port's draw and the remaining budget.
-
-      **Designs.** Three tiers: *access* (hosts), *distribution* (inter-VLAN routing and policy), *core* (fast transport). WAN services include MPLS VPNs, Metro Ethernet, internet VPNs and SD-WAN.
-
       | Medium | Typical reach |
       | Cat5e (1 Gbps) or Cat6a (10 Gbps) copper | 100 m |
       | Multimode fibre | a few hundred metres |
@@ -24,7 +20,9 @@ units:
 
       **IPv6 hosts.** A router advertisement gives the prefix and the gateway. SLAAC builds the address; the **O** flag sends hosts to stateless DHCPv6 for DNS; the **M** flag to stateful DHCPv6 for the address itself.
 
-      **Wireless.** A BSS is one AP's cell; an ESS joins cells under one SSID. Walls and water absorb, metal reflects. WPA2 encrypts with CCMP (AES).
+      **Wireless.** A BSS is one AP's cell; an ESS joins cells under one SSID. Walls and water absorb, metal reflects. The 6 GHz band (Wi-Fi 6E and 7) adds many clean channels but admits only WPA3 or Enhanced Open. Some 5 GHz channels are **DFS** channels, which an AP must leave when it detects radar. Microwave ovens, Bluetooth and cordless phones interfere in 2.4 GHz.
+
+      **Wi-Fi security.** WPA2 encrypts with CCMP (AES). *Personal* mode shares one key; *enterprise* mode authenticates each user with 802.1X, EAP and a RADIUS server. WPA3 replaces the pre-shared-key exchange with SAE, adds forward secrecy and requires protected management frames. *Enhanced Open* (OWE) encrypts an open network without any password.
     items:
       - id: cn-1x-smf
         type: concept
@@ -62,10 +60,6 @@ units:
         type: concept
         term: "Stateful DHCPv6"
         def: "A server assigns each host its IPv6 address and records the lease; signalled by the M flag in router advertisements."
-      - id: cn-1x-solicited-node
-        type: concept
-        term: "Solicited-node multicast address"
-        def: "ff02::1:ff followed by the last 24 bits of a unicast address; neighbour solicitations and duplicate address detection are sent to it so only a few hosts must process them."
       - id: cn-1x-ra
         type: concept
         term: "Router advertisement (RA)"
@@ -139,10 +133,10 @@ units:
         type: mcq
         q: "Both ends of a link show 'Full-duplex, 1000Mb/s'. On SW1 the CRC counter climbs steadily, with no collisions and no late collisions. What should be checked FIRST?"
         choices:
-          - "The duplex setting at both ends"
+          - "The duplex setting at both ends of the link"
           - "The native VLAN at both ends"
-          - "The cable, its connectors and nearby sources of interference"
-          - "The spanning-tree state of the port"
+          - "The cable, its connectors and any nearby interference"
+          - "The spanning-tree state of the port on both switches"
         answer: 2
         why: "Both ends are full duplex at the same speed, so a duplex mismatch is ruled out; CRC errors alone point to the physical layer: a damaged or badly terminated cable, or electrical noise. VLAN and spanning-tree settings do not corrupt frames."
       - id: cn-1x-q08
@@ -183,12 +177,6 @@ units:
         choices: ["ipv6 address dhcp", "ipv6 enable", "ipv6 nd managed-config-flag", "ipv6 address autoconfig"]
         answer: 3
         why: "'ipv6 address autoconfig' makes the interface use SLAAC from received RAs. 'ipv6 address dhcp' makes it a DHCPv6 client, 'ipv6 enable' gives only a link-local address, and 'ipv6 nd managed-config-flag' sets the M flag in RAs this router sends."
-      - id: cn-1x-q13
-        type: mcq
-        q: "Which solicited-node multicast group does a host with the address 2001:db8:acad:10::7a:2b9c join?"
-        choices: ["ff02::1:ff7a:2b9c", "ff02::1:ff00:2b9c", "ff02::2:ff7a:2b9c", "ff05::1:ff7a:2b9c"]
-        answer: 0
-        why: "The group is ff02::1:ff followed by the last 24 bits (six hex digits) of the unicast address, here 7a2b9c, giving ff02::1:ff7a:2b9c. Taking only the last 16 bits gives the second choice, and ff05 is site scope rather than link scope."
       - id: cn-1x-q14
         type: mcq
         q: "A router has 'ipv6 unicast-routing' and a global address on Gi0/0; no routing protocol runs. In 'show ipv6 interface Gi0/0', which joined group shows that the interface is acting as a router?"
@@ -227,6 +215,56 @@ units:
           - "Type 1, because it uses hardware virtualization extensions"
         answer: 1
         why: "A hypervisor that runs as a program on top of a normal operating system is Type 2. Both types use the CPU's virtualization extensions, so that does not make it Type 1, and each Linux guest boots its own kernel rather than sharing the Windows one."
+      - id: cn-1x-q23
+        type: mcq
+        q: "A new Wi-Fi 6E AP serves the SSID 'Corp' on 2.4, 5 and 6 GHz, with WPA2-Personal security. Wi-Fi 6E laptops join it only on 2.4 or 5 GHz and never see it on 6 GHz. Why?"
+        choices:
+          - "6 GHz needs 160 MHz channels, which the AP has not been given"
+          - "Clients use 6 GHz only within a few metres of the AP"
+          - "The AP keeps 6 GHz for its own mesh links to other APs"
+          - "6 GHz admits only WPA3 or Enhanced Open, so the AP leaves it off"
+        answer: 3
+        why: "The rules for 6 GHz forbid WPA2 and plain open security: an SSID there must use WPA3 or OWE (Enhanced Open), with protected management frames, so a WPA2 SSID is not offered on that band. Moving it to WPA3, with transition mode on the other bands if older clients need it, brings 6 GHz into use. Channel width and distance change performance, not whether the SSID is offered."
+      - id: cn-1x-q24
+        type: mcq
+        q: "Where the whole 6 GHz band is open for Wi-Fi, a dense lecture hall of Wi-Fi 6E clients needs as many non-overlapping 80 MHz channels as possible. Which band offers the most?"
+        choices:
+          - "2.4 GHz"
+          - "5 GHz, using every channel including DFS"
+          - "6 GHz"
+          - "5 GHz, using only the channels outside DFS"
+        answer: 2
+        why: "The full 6 GHz band holds 1,200 MHz of clean spectrum, fourteen 80 MHz channels, against about six in 5 GHz even with every DFS channel, and none in 2.4 GHz. Only 6E clients can use it, which these are."
+      - id: cn-1x-q25
+        type: mcq
+        q: "Clients on one AP drop off for about a minute some afternoons. The controller's event log shows 'Radar detected on channel 100; radio moved to channel 36'. What is happening, and what stops the drops?"
+        choices:
+          - "Channel 100 is a DFS channel; give the AP non-DFS channels only"
+          - "A microwave oven is jamming 5 GHz; move the AP to 2.4 GHz"
+          - "The AP is overheating and resets its radio; replace the AP"
+          - "Channel 36 overlaps channel 100; disable band steering"
+        answer: 0
+        why: "Channels 52 to 144 in the 5 GHz band are DFS channels, shared with radar. An AP that detects radar must leave the channel at once and avoid it for a while, so its clients drop and reassociate. Near a radar source, keeping the AP on non-DFS channels such as 36 to 48 ends the disruption. Microwave ovens affect 2.4 GHz, and channels 36 and 100 are far apart."
+      - id: cn-1x-q26
+        type: mcq
+        q: "Users on 2.4 GHz near the staff kitchen lose throughput for a few minutes several times a day, always around meal times. Colleagues at the same desks on 5 GHz are unaffected. What is the MOST likely source?"
+        choices:
+          - "Co-channel interference from neighbouring APs on channel 6"
+          - "A radar event forcing the AP off a DFS channel"
+          - "Water in the kitchen walls absorbing the signal"
+          - "A microwave oven leaking energy near 2.45 GHz while it runs"
+        answer: 3
+        why: "A running microwave oven radiates around 2.45 GHz, so 2.4 GHz clients nearby suffer only while it is on, at meal times, and 5 GHz is untouched. Co-channel interference and absorption are present all day, and DFS events happen only in 5 GHz. Spectrum analysis confirms it; steering those users to 5 GHz avoids it."
+      - id: cn-1x-q27
+        type: mcq
+        q: "A café wants its guest Wi-Fi to stay open, with no password to hand out, yet each guest's traffic must be encrypted over the air. Which security setting fits?"
+        choices:
+          - "An open SSID with a web login page"
+          - "Enhanced Open (OWE)"
+          - "WPA2-Personal with the key printed on every receipt"
+          - "WPA3-Enterprise with guest accounts"
+        answer: 1
+        why: "Opportunistic Wireless Encryption runs a key exchange with each client as it joins, so traffic is encrypted with nothing to type. A web login page adds no encryption, and the personal and enterprise modes need a password or an account."
       - id: cn-1x-m01
         type: multi
         q: "Which THREE counters are included in the 'input errors' total of 'show interfaces'?"
@@ -255,6 +293,17 @@ units:
           - "The address of the stateful DHCPv6 server"
         answers: [0, 1]
         why: "An RA carries the prefix information and its source is the router's link-local address, which hosts use as the gateway. The host makes its own interface ID, an RA says nothing about IPv4, and it only flags that DHCPv6 is in use: clients find the server by multicasting to ff02::1:2."
+      - id: cn-1x-m04
+        type: multi
+        q: "Which TWO security settings allow an SSID to be offered on the 6 GHz band? (Choose TWO.)"
+        choices:
+          - "WPA3-Personal (SAE)"
+          - "WPA2-Personal (PSK)"
+          - "Enhanced Open (OWE)"
+          - "Open, with a captive portal"
+          - "WPA2-Enterprise"
+        answers: [0, 2]
+        why: "6 GHz admits only WPA3, Personal or Enterprise, and Enhanced Open, each with protected management frames. Every WPA2 mode and plain open security are excluded there."
       - id: cn-1x-o01
         type: order
         q: "Put the steps by which a newly connected IPv6 host gets a global address by SLAAC in order, following the usual sequence in which it verifies its link-local address before soliciting a router."
@@ -329,9 +378,9 @@ units:
 
       **1. Physical first.** Is the link up/up? Do both ends agree on speed and duplex? CRC errors and runts on a full-duplex port, with late collisions at the far end, mean a duplex mismatch. Ordinary collisions on a half-duplex port into a hub are normal; late ones are not. A link that never comes up with fibre optics usually means mismatched optics or fibre type.
 
-      **2. Then the address.** Convert the mask to a block size, find the subnet, and check that the gateway sits inside it. macOS writes masks in hex: 0xffffffc0 is 255.255.255.192.
+      **2. Then the address.** Convert the mask to a block size, find the subnet, and check that the gateway sits inside it. macOS writes masks in hex: 0xffffffc0 is 255.255.255.192. A `%IP-4-DUPADDR` log, or a Windows warning about an address conflict, means two hosts hold one address.
 
-      **3. IPv6 hosts need router advertisements.** No `ipv6 unicast-routing`, or suppressed RAs, means no SLAAC and no gateway, even when DHCPv6 works. Missing DNS with working SLAAC means the O flag is not set.
+      **3. IPv6 hosts need router advertisements.** No `ipv6 unicast-routing`, or suppressed RAs, means no SLAAC and no gateway, even when DHCPv6 works. Missing DNS with working SLAAC means the O flag is not set. SLAAC works only with a /64 prefix.
 
       **4. RF arithmetic.** +3 dB doubles power and −3 dB halves it; +10 dB multiplies it by ten. 20 dBm is 100 mW. SNR is signal minus noise, in dB.
 
@@ -367,9 +416,9 @@ units:
         type: mcq
         q: "A Windows PC cannot reach other subnets. 'ipconfig' shows IPv4 address 10.20.30.45, subnet mask 255.255.255.248, default gateway 10.20.30.49. The router's LAN interface is 10.20.30.49/29. What is wrong?"
         choices:
-          - "The mask should be 255.255.255.240"
+          - "The PC's mask should be 255.255.255.240 instead"
           - "The PC needs a DNS server"
-          - "10.20.30.49 is a broadcast address"
+          - "10.20.30.49 is the broadcast address of the PC's subnet"
           - "The PC and the gateway are in different /29 subnets"
         answer: 3
         why: "A /29 has a block size of 8: the PC's subnet is 10.20.30.40 to .47, and the gateway is in 10.20.30.48/29. The PC must be readdressed into .49's subnet (.50 to .54) or the gateway moved. .49 is a host address, not a broadcast."
@@ -501,12 +550,32 @@ units:
         type: mcq
         q: "A switch port connects to an old hub. 'show interfaces' shows 'Half-duplex, 10Mb/s', '845 collisions, 0 late collision' and no CRC errors. What does this indicate?"
         choices:
-          - "A duplex mismatch with the hub"
-          - "A cable longer than 100 metres"
+          - "A duplex mismatch between the port and the hub"
+          - "A cable run longer than the 100-metre limit"
           - "Normal operation on a shared half-duplex segment"
           - "A speed mismatch with the hub"
         answer: 2
         why: "Collisions are expected on a hub, where devices share the medium; CSMA/CD handles them. Late collisions or CRC errors would suggest a duplex mismatch or an over-long cable, and a speed mismatch would keep the link down."
+      - id: cn-1y-q25
+        type: mcq
+        q: "R1 logs '%IP-4-DUPADDR: Duplicate address 10.1.10.1 on GigabitEthernet0/0, sourced by 0050.56aa.0107'. 10.1.10.1 is R1's own address and the hosts' gateway, and users in 10.1.10.0/24 lose it from time to time. What should be done?"
+        choices:
+          - "Readdress R1's Gi0/0, because the log shows R1 is misconfigured"
+          - "Clear R1's ARP cache to remove the duplicate entry"
+          - "Trace MAC 0050.56aa.0107 to its port and correct that host's address"
+          - "Shorten the DHCP lease so the duplicate address expires sooner"
+        answer: 2
+        why: "The message says another device, MAC 0050.56aa.0107, is using R1's own address, and hosts that resolve the gateway to it lose their path. 'show mac address-table address 0050.56aa.0107' on the switches leads to its port, where the typed address is fixed. Clearing ARP hides the problem only until the host speaks again, and the gateway's address is the one that should stay."
+      - id: cn-1y-q26
+        type: mcq
+        q: "R1's LAN interface has 'ipv6 address 2001:db8:10:1::1/80', and 'ipv6 unicast-routing' is on. Hosts on the LAN keep only their link-local addresses and never form a global address by SLAAC. What is wrong?"
+        choices:
+          - "A /80 leaves too few addresses for the hosts on the LAN"
+          - "SLAAC needs a /64 prefix, so hosts ignore one of /80"
+          - "Routers never advertise prefixes longer than /48"
+          - "Each host needs 'ipv6 address autoconfig' first"
+        answer: 1
+        why: "SLAAC appends a 64-bit interface ID, so it works only with a 64-bit prefix, and hosts ignore an autoconfiguration prefix of any other length. Readdress the LAN as a /64. A /80 still holds 2^48 addresses, and 'ipv6 address autoconfig' is what a router types to become a SLAAC client itself."
       - id: cn-1y-m01
         type: multi
         q: "There is a duplex mismatch between SW1 (full duplex) and SW2 (half duplex). Which TWO counters rise on SW1? (Choose TWO.)"
@@ -592,9 +661,8 @@ units:
       | BPDU guard | any BPDU | err-disabled |
       | Root guard | superior BPDU | root-inconsistent |
       | Loop guard | BPDUs stop | loop-inconsistent |
-      | BPDU filter | — | sends no BPDUs |
 
-      **Wireless.** AP modes add *bridge* (wireless links and mesh) and *SE-Connect* (spectrum analysis). Controllers may be appliances, embedded or cloud. On a WLC the *virtual interface* serves web authentication and DHCP relay.
+      **PoE.** Switches power phones, cameras and APs: 802.3af gives 15.4 W per port, 802.3at (PoE+) 30 W, 802.3bt 60 or 90 W. Power is granted by class from the switch's budget; `show power inline` shows each port's draw and what is left.
     items:
       - id: cn-2x-vlan1
         type: concept
@@ -767,19 +835,19 @@ units:
         type: mcq
         q: "Both switches have 'channel-group 2 mode auto' on their two connecting ports. What is the result?"
         choices:
-          - "A PAgP bundle forms"
-          - "An LACP bundle forms"
+          - "A PAgP bundle forms, because auto is a PAgP mode"
+          - "An LACP bundle forms after a short delay"
           - "The ports err-disable"
-          - "No bundle forms; the links run as separate ports"
+          - "No bundle forms; the links stay separate"
         answer: 3
         why: "Auto is the PAgP mode that only answers; with auto on both ends no one starts the negotiation. One side must be desirable. LACP is not involved, and spanning tree simply blocks the redundant link."
       - id: cn-2x-q11
         type: mcq
         q: "Two servers are joined through a four-link 1 Gbps LACP EtherChannel. A single large backup between them never exceeds 1 Gbps. Why?"
         choices:
-          - "LACP limits each bundle to the speed of one member"
-          - "Each flow is hashed to one member link, so one conversation uses one link"
-          - "The other three links are in hot-standby"
+          - "LACP limits the whole bundle to the speed of its slowest member"
+          - "Each flow is hashed to one member, so one conversation uses one link"
+          - "The other three links are hot-standby members waiting for a failure"
           - "The servers' NICs must be set to 4 Gbps"
         answer: 1
         why: "EtherChannel load balancing hashes header fields per flow, so all frames of one conversation take the same member, which also keeps them in order. Many flows spread across the links, but one flow cannot exceed one link."
@@ -886,9 +954,7 @@ units:
       - Designated port on each segment: lowest cost to root, then lowest bridge ID of the two switches.
       - Everything else: alternate (or backup on a shared segment) and discarding.
 
-      **Edge protection.** BPDU guard err-disables and needs manual or timed recovery. Root guard and loop guard block and recover by themselves. Interface BPDU filter hides loops; global BPDU filter gives up as soon as a BPDU arrives.
-
-      **AAA.** The `local` fallback is used only when no server answers, never when a server rejects the login.
+      **Edge protection.** BPDU guard err-disables and needs manual or timed recovery. Root guard and loop guard block and recover by themselves. PortFast belongs on host ports only (`spanning-tree portfast trunk` for a host that trunks).
     items:
       - id: cn-2y-q01
         type: mcq
@@ -981,9 +1047,9 @@ units:
         q: "SW3's Gi0/1 is a 1 Gbps link straight to the root. Its Te0/2 is a 10 Gbps link to SW2, and SW2 reaches the root over another 10 Gbps link. Costs are 4 for 1 Gbps and 2 for 10 Gbps. Which is SW3's root port?"
         choices:
           - "Te0/2, because 10 Gbps links always win"
-          - "Te0/2, because it has the lower local cost"
-          - "Neither; both ports forward because the costs tie"
-          - "Gi0/1, because the costs tie and the root has the lower bridge ID than SW2"
+          - "Te0/2, because its own link has the lower local cost"
+          - "Neither; both ports forward and share the load, because the costs tie"
+          - "Gi0/1: the costs tie, and the root's bridge ID is lower than SW2's"
         answer: 3
         why: "Path via Gi0/1 costs 4; via Te0/2 it costs 2 + 2 = 4. On a tie the next test is the sender's bridge ID: Gi0/1 hears the root itself, which has the lowest ID of all, so Gi0/1 is the root port. Te0/2 becomes alternate, because SW2 advertises the lower root cost (2) onto that link and is designated there."
       - id: cn-2y-q11
@@ -1036,16 +1102,6 @@ units:
           - "After 300 seconds the port recovers and BPDU guard is removed"
         answer: 2
         why: "Recovery re-enables the port after the configured 120 seconds, but BPDU guard is still on and the switch is still sending BPDUs, so the port err-disables again, in a cycle. 300 seconds is only the default interval."
-      - id: cn-2y-q16
-        type: mcq
-        q: "A user connects two wall ports, Gi0/5 and Gi0/6 on the same access switch, with one patch cable, and a broadcast storm follows. Both ports have 'spanning-tree portfast' and 'spanning-tree bpdufilter enable'. Why did spanning tree not block the loop?"
-        choices:
-          - "PortFast turns off spanning tree entirely on a port"
-          - "Interface BPDU filter stops the ports sending and reading BPDUs"
-          - "BPDU guard was missing, and it is the only loop protection on access ports"
-          - "Spanning tree cannot detect a loop that stays inside one switch"
-        answer: 1
-        why: "Configured on the interface, BPDU filter both suppresses and ignores BPDUs, effectively removing the port from spanning tree. With PortFast alone, each port would still send BPDUs, the other would hear them, and one port would be blocked."
       - id: cn-2y-q18
         type: mcq
         q: "Gi0/1 is a trunk to a virtualization host. After 'spanning-tree portfast' is entered, IOS replies '%Portfast has been configured on GigabitEthernet0/1 but will only have effect when the interface is in a non-trunking mode.' Which command makes PortFast apply?"
