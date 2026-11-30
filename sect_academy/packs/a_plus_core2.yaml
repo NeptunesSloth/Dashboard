@@ -33,6 +33,8 @@ units:
       | exFAT | Flash media | Large files, readable by Windows and macOS |
       | APFS | macOS | Apple's current default |
       | ext4 | Linux | The usual Linux default |
+      | XFS | Linux (Red Hat) | Large volumes; can grow but not shrink |
+      | ReFS | Windows storage volumes | Checksums against corruption; no EFS, not the system drive |
 
       ## Partition styles
 
@@ -50,7 +52,7 @@ units:
       | Group Policy Editor (gpedit.msc) | No | Yes |
       | Accept Remote Desktop connections | No | Yes |
 
-      Home supports 128 GB of RAM; Pro supports 2 TB. Windows 11 needs **UEFI with Secure Boot** and a **TPM 2.0** chip. An operating system past its **end-of-life** date gets no more security patches and should be replaced or isolated.
+      Home supports 128 GB of RAM; Pro supports 2 TB. Windows 11 needs **UEFI with Secure Boot** and a **TPM 2.0** chip. An operating system past its **end-of-life** date gets no more security patches and should be replaced or isolated. **Windows 10 reached end of support on 14 October 2025**: the objectives still list its editions, but without the paid Extended Security Updates (ESU) programme a Windows 10 PC now gets no security fixes.
     items:
       - id: ap2-1a-ntfs
         type: concept
@@ -263,10 +265,10 @@ units:
         type: mcq
         q: "A user receives an attachment that appears as 'invoice.pdf' but is really 'invoice.pdf.exe'. Which Windows setting should be changed so that the true file type is always visible?"
         choices:
-          - "Indexing Options: rebuild the index"
-          - "Power Options: turn off fast startup"
-          - "File Explorer Options: stop hiding extensions for known file types"
-          - "File Explorer Options: show hidden files"
+          - "Indexing Options: index file properties and contents"
+          - "User Account Control: set it to Always notify"
+          - "File Explorer Options: show extensions of known types"
+          - "File Explorer Options: show hidden files, folders and drives"
         answer: 2
         why: "With 'Hide extensions for known file types' cleared, the final .exe is displayed. Showing hidden files reveals files with the hidden attribute; it does not reveal extensions."
 
@@ -406,7 +408,7 @@ units:
       | Force Quit | Close a frozen app (Option + Command + Esc) |
       | Terminal | The command line |
 
-      Finder is the file manager and the Dock is the launcher. iCloud ties Apple devices together under one Apple ID.
+      Finder is the file manager and the Dock is the launcher. iCloud ties Apple devices together under one Apple account (Apple ID). **System Settings** (called System Preferences before macOS 13 Ventura, and in the objectives) holds Displays, Network, Printers & Scanners, Privacy & Security, Accessibility and Time Machine.
 
       ## Linux
 
@@ -550,7 +552,7 @@ units:
       | WPA2 | AES (CCMP) | TKIP is the legacy option; avoid it |
       | WPA3 | AES: CCMP, or GCMP-256 in the Enterprise 192-bit mode | Replaces the pre-shared key handshake with SAE |
 
-      **RADIUS** centralises network logins (Wi-Fi, VPN). **TACACS+** does the same for administering network devices, over TCP, with the whole exchange encrypted. **Kerberos** issues time-stamped tickets in a Windows domain.
+      **RADIUS** centralises network logins (Wi-Fi, VPN). **TACACS+** does the same for administering network devices, over TCP, encrypting the whole body of each packet (RADIUS hides only the password). **Kerberos** issues time-stamped tickets in a Windows domain.
     items:
       - id: ap2-2a-vestibule
         type: concept
@@ -613,18 +615,18 @@ units:
         type: mcq
         q: "A home user replaces a router and sees WPA3-Personal offered. What is the main security improvement over WPA2-Personal?"
         choices:
-          - "It replaces AES with TKIP"
-          - "It uses SAE in place of the pre-shared key handshake, resisting offline password guessing"
-          - "It hides the SSID automatically"
-          - "It requires a RADIUS server for every client"
+          - "It replaces AES with TKIP, the stronger of the two ciphers"
+          - "SAE replaces the PSK handshake, so offline guessing fails"
+          - "It hides the SSID from devices that have not yet joined"
+          - "It makes every client authenticate to a RADIUS server"
         answer: 1
         why: "WPA3-Personal uses Simultaneous Authentication of Equals, so a captured handshake cannot be attacked offline with a dictionary as the WPA2 four-way handshake can. TKIP is the older, weaker option, and a RADIUS server belongs to Enterprise mode."
       - id: ap2-2a-q04
         type: mcq
-        q: "A network team wants administrators' logins to routers and switches checked centrally, with each command authorised separately, the entire session exchange encrypted and TCP as the transport. Which protocol fits?"
+        q: "A network team wants administrators' logins to routers and switches checked centrally, with each command authorised separately, the full body of every packet encrypted and TCP as the transport. Which protocol fits?"
         choices: ["RADIUS", "Kerberos", "SAML", "TACACS+"]
         answer: 3
-        why: "TACACS+ runs over TCP, encrypts the whole payload and separates authentication, authorisation and accounting, which allows per-command authorisation. RADIUS runs over UDP, encrypts only the password and combines authentication with authorisation."
+        why: "TACACS+ runs over TCP, encrypts the whole packet body and separates authentication, authorisation and accounting, which allows per-command authorisation. RADIUS runs over UDP, encrypts only the password and combines authentication with authorisation."
       - id: ap2-2a-q05
         type: mcq
         q: "An older access point offers 'WPA2 with TKIP' or 'WPA2 with AES'. All clients support both. Which should be chosen, and why?"
@@ -745,10 +747,10 @@ units:
         type: mcq
         q: "During malware removal on a Windows PC, why is System Restore disabled before the system is cleaned?"
         choices:
-          - "It speeds up the anti-malware scan"
-          - "It stops the malware from reaching the network"
-          - "It prevents Windows Update from running"
-          - "Existing restore points may contain the malware and could reinfect the system"
+          - "It frees disk space so the anti-malware scan runs faster"
+          - "It stops the malware spreading to other PCs on the network"
+          - "It stops Windows Update replacing files during the scan"
+          - "Old restore points may hold the malware and reinfect the PC"
         answer: 3
         why: "Restore points snapshot system files, so they can include infected files; turning the feature off deletes them. Stopping network spread is the purpose of the quarantine step, not this one."
       - id: ap2-2b-q03
@@ -1005,10 +1007,10 @@ units:
         type: mcq
         q: "A charity will donate twenty working PCs to a school. The hard drives must stay usable, but none of the charity's data may be recoverable. Which method is BEST?"
         choices:
-          - "Degauss each drive"
-          - "Perform a quick format"
-          - "Wipe each drive with a tool that overwrites all sectors"
-          - "Drill through each drive"
+          - "Degauss each drive, then reinstall Windows"
+          - "Perform a quick format, then reinstall Windows"
+          - "Overwrite every sector with a wiping tool"
+          - "Drill through each drive's platters"
         answer: 2
         why: "Overwriting every sector removes the data while leaving the drive reusable. A quick format leaves the data recoverable, and degaussing or drilling would make the drives useless to the school."
       - id: ap2-2d-q04
@@ -1116,20 +1118,20 @@ units:
         type: mcq
         q: "Since a new video driver was installed this morning, a PC shows a blue screen about a minute after every sign-in. What is the BEST next step?"
         choices:
-          - "Reimage the PC"
-          - "Start in Safe Mode and roll back the driver"
-          - "Replace the graphics card"
-          - "Increase the page file size"
+          - "Reimage the PC from the standard build"
+          - "Start in Safe Mode, roll back the driver"
+          - "Replace the graphics card under warranty"
+          - "Increase the page file size and restart"
         answer: 1
         why: "The crashes began with the driver change, and Safe Mode loads a basic display driver so the faulty one can be rolled back. Reimaging would work but destroys far more than is needed, and nothing yet points to failed hardware."
       - id: ap2-3a-q03
         type: mcq
         q: "A domain PC that has been in storage for months rejects every domain sign-in, although the passwords are correct and the network works. Its clock is 25 minutes slow. What is the MOST likely cause?"
         choices:
-          - "The user profile is corrupt"
-          - "The default gateway is wrong"
-          - "The disk is nearly full"
-          - "Kerberos is rejecting the PC because of the time difference"
+          - "The users' cached profiles are corrupt"
+          - "The PC's default gateway is wrong"
+          - "The disk is nearly full, so sign-in stalls"
+          - "Kerberos rejects the clock difference"
         answer: 3
         why: "Kerberos tickets are time-stamped, and by default a difference of more than five minutes between client and domain controller causes authentication to fail. Correct the clock and, if it resets again when powered off, replace the CMOS battery."
       - id: ap2-3a-q04
@@ -1146,30 +1148,30 @@ units:
         type: mcq
         q: "A print service fails to start and Event Viewer records 'The dependency service or group failed to start'. What should the technician do next?"
         choices:
-          - "Reinstall the printer driver"
-          - "Run chkdsk /r"
-          - "Find the service it depends on in the Services console and get that running"
-          - "Disable the firewall"
+          - "Reinstall the printer driver and restart"
+          - "Run chkdsk /r on the system drive"
+          - "Fix the service it depends on first"
+          - "Disable the firewall and retry the start"
         answer: 2
         why: "The message says another service that this one needs did not start; the Dependencies tab in the Services console names it. Fixing that service is the direct remedy, whereas the driver and the disk are not implicated by this error."
       - id: ap2-3a-q06
         type: mcq
         q: "After plugging a fourth device into a USB 3.0 hub, a user sees 'Not enough USB controller resources'. What is the BEST fix?"
         choices:
-          - "Increase the page file"
-          - "Move some devices to a different controller or to USB 2.0 ports"
-          - "Run System Restore"
-          - "Replace the CMOS battery"
+          - "Increase the page file to free resources"
+          - "Move some devices to another controller"
+          - "Run System Restore to before the hub"
+          - "Swap the hub for a larger 7-port one"
         answer: 1
-        why: "Each USB controller supports a limited number of endpoints, and the devices on this one have used them up. Spreading devices across another controller or onto USB 2.0 ports frees resources; this is not a memory or system-file problem."
+        why: "Each USB controller supports a limited number of endpoints, and the devices on this one have used them up. Spreading devices across another controller or onto USB 2.0 ports frees resources; a bigger hub on the same controller changes nothing, and this is not a memory or system-file problem."
       - id: ap2-3a-q07
         type: mcq
         q: "On a domain PC, a user waits ten minutes at 'Welcome' each morning. Other users on the same PC sign in quickly. The slow user's roaming profile is 40 GB. What is the MOST likely cause?"
         choices:
-          - "A failing power supply"
-          - "A blocked USB controller"
-          - "An expired Windows licence"
-          - "The large roaming profile is copied from the server at every sign-in"
+          - "The PC's power supply is failing under load"
+          - "A USB device is delaying the sign-in"
+          - "The user's Windows licence has expired"
+          - "The profile is downloaded at each sign-in"
         answer: 3
         why: "A roaming profile is downloaded at sign-in, so a very large one means a long wait for that user only. Reducing its size, for example by redirecting folders to a server share, fixes it; a hardware fault would affect every user."
 
@@ -1295,12 +1297,12 @@ units:
         type: mcq
         q: "A user reports that documents now end in '.locked', none will open, and a text file in each folder demands payment. The PC has already been disconnected from the network. Which recovery approach is BEST?"
         choices:
-          - "Rename the files back to their original extensions"
-          - "Run Disk Cleanup"
-          - "Pay the demand to obtain the key"
-          - "Remove the malware or reimage, then restore the files from a clean backup"
+          - "Rename the files to their original extensions"
+          - "Run Disk Cleanup to delete the locked copies"
+          - "Pay the demand to get the decryption key"
+          - "Clean or reimage, then restore from backup"
         answer: 3
-        why: "The files are encrypted, so only a clean backup reliably brings them back once the malware has been removed. Renaming changes the label, not the encryption, and paying funds criminals with no guarantee of a working key."
+        why: "The files are encrypted, so only a clean backup reliably brings them back once the malware has been removed or the PC reimaged. Renaming changes the label, not the encryption, and paying funds criminals with no guarantee of a working key."
       - id: ap2-3b-q07
         type: mcq
         q: "A user's phone will no longer make tap-to-pay purchases at shop terminals. Calls, mobile data, Wi-Fi and Bluetooth all work. What is the MOST likely cause?"
@@ -1525,7 +1527,7 @@ units:
         choices:
           - "Delete the material so that nobody else sees it"
           - "Confront the user and ask for an explanation"
-          - "Stop work, preserve the system as it is, and report it through the proper channel"
+          - "Stop, preserve it as found, and report it"
           - "Copy the files to a personal USB drive as proof"
         answer: 2
         why: "The first response is to stop, preserve the evidence and report to management or the designated contact, who decide whether to involve law enforcement. Deleting destroys evidence, and copying it to personal media breaks the chain of custody."
@@ -1533,18 +1535,18 @@ units:
         type: mcq
         q: "An investigator is handed a hard drive as evidence. Why is a bit-for-bit copy made and hashed before any analysis begins?"
         choices:
-          - "The analysis can be done on the copy while the hash proves the original has not changed"
-          - "Copying the drive decrypts its contents"
-          - "The copy is smaller and therefore quicker to search"
-          - "It removes any malware from the original"
+          - "To analyse a copy and prove the original is unchanged"
+          - "Copying a drive decrypts its contents for analysis"
+          - "The copy is compressed, so it is quicker to search"
+          - "Copying removes any malware from the original drive"
         answer: 0
-        why: "Working on a verified copy preserves the integrity of the original, and matching hashes prove nothing was altered. An image is the same size as the source and does nothing to decrypt or clean it."
+        why: "Working on a verified copy preserves the integrity of the original, and matching hashes prove nothing was altered. A bit-for-bit image is the same size as the source and does nothing to decrypt or clean it."
       - id: ap2-4b-q03
         type: mcq
         q: "A technician must move a 30 kg UPS from the floor onto a low shelf. Which approach is correct?"
         choices:
-          - "Bend at the waist and lift quickly"
-          - "Get help or a trolley, and lift with the legs while keeping the back straight"
+          - "Bend at the waist, keeping the legs straight, and lift quickly"
+          - "Get help or a trolley; lift with the legs, back straight"
           - "Twist the body while lifting to save time"
           - "Hold the unit at arm's length for better balance"
         answer: 1
@@ -1675,20 +1677,20 @@ units:
         type: mcq
         q: "Because an earlier job overran, a field technician will arrive about forty minutes late for the next appointment. What is the correct action?"
         choices:
-          - "Arrive late and apologise at the door"
+          - "Arrive late and apologise sincerely at the door"
           - "Skip the appointment and rebook it for another day"
-          - "Rush the remaining work on the current job"
-          - "Contact the customer now, explain the delay and give a new arrival time"
+          - "Rush the rest of the current job to save time"
+          - "Call the customer now with a new arrival time"
         answer: 3
         why: "If you will be late, contact the customer as soon as you know and reset the expectation. Simply turning up late leaves the customer waiting without information."
       - id: ap2-4c-q03
         type: mcq
         q: "While fixing a printer in the HR office, a technician finds a printed page of salary figures in the output tray. What should the technician do?"
         choices:
-          - "Read it to check the print quality"
+          - "Read it to check the print quality is fixed"
           - "Take a photo in case it is needed for the ticket"
-          - "Without reading it, hand it face down to the HR staff or ask them to remove it"
-          - "Put it in the recycling bin"
+          - "Hand it, unread and face down, to HR staff"
+          - "Put it in the recycling bin by the printer"
         answer: 2
         why: "Customers' confidential material must be handled discreetly: do not read, copy or dispose of it yourself, and return it to its owner. Throwing it in a bin leaves the data exposed."
       - id: ap2-4c-q04
@@ -1715,9 +1717,9 @@ units:
         type: mcq
         q: "To write a reply faster, a support agent pastes a customer's full name, address and account history into a free public AI chatbot. What is the MAIN concern?"
         choices:
-          - "The reply may contain spelling mistakes"
-          - "The chatbot may answer too slowly"
-          - "The customer may prefer a phone call"
-          - "Confidential personal data has been disclosed to a third party outside the company's control"
+          - "The reply may contain spelling or grammar mistakes"
+          - "The chatbot may answer too slowly for live chat"
+          - "The customer may prefer a phone call to an email"
+          - "Customer PII has left the company's control"
         answer: 3
         why: "Data entered into a public AI service leaves the organisation and may be stored or reused, which is a privacy and policy breach. Accuracy of the reply still matters, but the disclosure of PII is the primary issue."

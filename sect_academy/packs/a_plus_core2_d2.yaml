@@ -22,7 +22,7 @@ units:
       | PAM + JIT | Admin rights only on approval, only for a while |
       | MDM | Policy and remote control for phones and tablets |
 
-      MFA methods differ in strength: a **hardware security key** or **authenticator app** beats codes sent by **SMS**, **voice call** or **email**, because those channels can be hijacked.
+      MFA methods differ in strength: a **hardware security key** or **authenticator app** beats codes sent by **SMS**, **voice call** or **email**, because those channels can be hijacked. Authenticator codes (**TOTP**) are worked out from the time, so a phone clock that is minutes out produces codes that fail.
 
       ## Windows
 
@@ -362,6 +362,68 @@ units:
           - "Enable System Restore and create a restore point"
         why: "Quarantine comes first to stop spread, and System Restore is disabled before cleaning so infected restore points are discarded. Definitions are updated before the scan, and a fresh restore point is made only once the system is clean and patched."
 
+      # ── 220-1202 coverage added in the second check ──
+      - id: ap2-2x-q17
+        type: mcq
+        q: "A stone-masonry firm wants biometric entry to its noisy workshop. Fingerprint readers fail often because the masons' fingertips are worn, and staff wear dust masks and safety glasses, which defeat face scanning. Which biometric is MOST suitable?"
+        choices:
+          - "A retina scanner at the door"
+          - "A palm scanner reading the vein pattern"
+          - "Facial recognition at the door"
+          - "Voice recognition at the door"
+        answer: 1
+        why: "A palm scanner reads the whole hand, or the veins beneath the skin, so worn fingertips matter little and it works with masks and glasses on. Retina scanning needs the eye close to the reader without glasses, face recognition is blocked by masks, and voice recognition struggles in a noisy workshop through a mask."
+      - id: ap2-2x-q18
+        type: mcq
+        q: "A user's authenticator app shows six-digit codes that change every 30 seconds, but every code is rejected at sign-in. The phone's date and time were set by hand and are four minutes fast. What is the cause?"
+        choices:
+          - "The app needs mobile signal to send each code"
+          - "Each code is valid only once per day"
+          - "TOTP codes depend on the phone's clock"
+          - "The account's SMS credits have run out"
+        answer: 2
+        why: "TOTP codes are calculated from a shared secret and the current time, so a clock several minutes off produces codes the server will not accept; setting the time automatically fixes it. Authenticator apps work offline, and SMS plays no part in app-generated codes."
+      - id: ap2-2x-q19
+        type: mcq
+        q: "A new web-based help-desk tool can keep its own list of users, or look staff up over LDAP in the company's existing central database of accounts and groups. The company wants one place to manage every account. Which should it use?"
+        choices:
+          - "The tool's own user list"
+          - "A shared spreadsheet of staff"
+          - "Local accounts on each PC"
+          - "The directory service"
+        answer: 3
+        why: "A directory service, such as Active Directory, is the central database of users and groups that other systems query, so accounts are created, changed and disabled in one place. A separate user list in the tool is a second set of accounts to keep in step."
+      - id: ap2-2x-q20
+        type: mcq
+        q: "A user installs a free 'video converter' from a pop-up advert. It converts files as promised, but since then the firewall log shows the PC connecting to an unknown server and taking remote commands. The program has not copied itself anywhere. What is it?"
+        choices:
+          - "A Trojan"
+          - "A worm"
+          - "A boot sector virus"
+          - "Adware"
+        answer: 0
+        why: "A Trojan hides a malicious payload, here a remote-access backdoor, inside software the user installs willingly, and it does not replicate on its own. A worm spreads by itself across the network, and adware shows advertisements rather than taking remote commands."
+      - id: ap2-2x-q21
+        type: mcq
+        q: "Network monitoring shows a PC sending traffic to a known malicious address, yet Task Manager, the services list and a scan inside Windows show nothing unusual. An offline scan from boot media finds a modified system driver. Which kind of malware is this?"
+        choices:
+          - "A cryptominer"
+          - "A rootkit"
+          - "Spyware"
+          - "A potentially unwanted program"
+        answer: 1
+        why: "A rootkit runs with system-level privileges, often as a driver, and hides its files, processes and connections from tools running inside the OS; scanning from outside, while it is not loaded, reveals it. A cryptominer would show heavy CPU use, and a PUP makes no attempt to hide."
+      - id: ap2-2x-q22
+        type: mcq
+        q: "Several staff who use one shared reception PC have had their webmail accounts taken over. Inspecting the PC, a technician finds a small adapter fitted between the keyboard's plug and the USB port. What is it MOST likely to be?"
+        choices:
+          - "A USB network adapter"
+          - "A smart card reader"
+          - "A hardware keylogger"
+          - "A USB data blocker"
+        answer: 2
+        why: "A hardware keylogger sits inline on the keyboard connection and records every keystroke, including passwords typed into webmail. It needs no software, so scans of the PC will not find it; remove it and have the affected staff change their passwords from a clean device."
+
   # ──────────── 2y · Domain 2 coverage, part two: threats, hardening, disposal, SOHO, browsers ────────────
   - id: ap2-2y
     title: "Security coverage — threats, vulnerabilities, hardening and disposal"
@@ -387,7 +449,7 @@ units:
       | BEC | Payment fraud by email, often no malware |
       | Supply chain | A trusted vendor or update is the carrier |
 
-      Vulnerabilities on the list: **non-compliant**, **unpatched** and **unprotected** systems (no antivirus or firewall), **EOL** products and **BYOD** devices.
+      Vulnerabilities on the list: **non-compliant**, **unpatched** (missing updates) and **unprotected** systems (no antivirus or firewall), **EOL** products and **BYOD** devices. A phone lock of **swipe** protects nothing.
 
       ## Hardening
 
@@ -645,6 +707,58 @@ units:
         answer: 1
         why: "The extension from an untrusted source is injecting the adverts and redirects; removing it removes the cause. Clearing the cache only deletes stored copies of pages, and the extension would keep running."
 
+      # ── 220-1202 coverage added in the second check ──
+      - id: ap2-2y-q14
+        type: mcq
+        q: "Only the four people in a company's payroll team receive an email that names each of them, mentions their new payroll software by name, and asks them to 'validate' their logins on a linked page. Which attack is this?"
+        choices:
+          - "Whaling"
+          - "Vishing"
+          - "Dumpster diving"
+          - "Spear phishing"
+        answer: 3
+        why: "A phishing message tailored to a small, named group using details about them is spear phishing. Whaling targets senior executives, which payroll staff are not, and vishing is carried out by phone."
+      - id: ap2-2y-q15
+        type: mcq
+        q: "A vulnerability scan finds a supported Windows 11 PC with antivirus and firewall running but no updates installed for seven months, because a 'tuning' tool disabled the Windows Update service. Which vulnerability does it represent?"
+        choices:
+          - "An unpatched system"
+          - "An unprotected system"
+          - "An end-of-life system"
+          - "A BYOD device"
+        answer: 0
+        why: "The OS is supported and its protections run, but it lacks months of security fixes, which makes it an unpatched system. 'Unprotected' means missing antivirus or firewall, and end-of-life means the vendor no longer issues fixes at all."
+      - id: ap2-2y-q16
+        type: mcq
+        q: "During a desk check, a technician finds that a sales assistant keeps her 25 work passwords on a sticky note under the keyboard, because she 'cannot remember them all'. Which measure addresses the cause?"
+        choices:
+          - "Make every password expire every 30 days"
+          - "Provide a company password manager"
+          - "Require more complex passwords"
+          - "Lock the note in her desk drawer"
+        answer: 1
+        why: "A password manager remembers a unique strong password for every account behind one master credential, so nothing needs writing down. More frequent expiry and complexity rules make passwords harder to remember, and locking the note away still leaves them written down."
+      - id: ap2-2y-q17
+        type: mcq
+        q: "An MDM policy requires every company phone to have a screen lock. A compliance report shows one phone set to 'Swipe', and others set to a pattern, fingerprint and a six-digit PIN. Which phone fails the intent of the policy?"
+        choices:
+          - "The phone set to a pattern"
+          - "The phone using fingerprint unlock"
+          - "The phone set to Swipe"
+          - "The phone set to a six-digit PIN"
+        answer: 2
+        why: "A swipe lock only wakes the screen; anyone who picks up the phone can open it. A pattern, PIN or fingerprint each needs something the owner knows or is, though a pattern is the weakest of those."
+      - id: ap2-2y-q18
+        type: mcq
+        q: "A disposal checklist says hard disks moving to another department must be 'low-level formatted'. The technician runs the drive maker's zero-fill utility. What is the result?"
+        choices:
+          - "The platters are demagnetised and the disk is unusable"
+          - "Only the file table is replaced, so data can be recovered"
+          - "The disk's factory track layout is rebuilt"
+          - "Every sector is overwritten and the disk is reusable"
+        answer: 3
+        why: "In everyday support, 'low-level format' means a maker's utility that writes zeros over every sector and clears the partitions, so the data is gone but the disk can be reused. The true factory low-level format cannot be repeated on modern drives, demagnetising is degaussing, and replacing only the file table is a quick format."
+
   # ───────────────────── 2z2 · Security, exam-hard practice ─────────────────────
   - id: ap2-2z2
     title: "Security — exam-hard practice"
@@ -807,7 +921,7 @@ units:
         type: mcq
         q: "An employee received an email asking her to install a 'VPN profile' to keep accessing the intranet, and she did. Her iPhone now shows the profile under VPN & Device Management and routes traffic through an unfamiliar server. What is the problem and the fix?"
         choices:
-          - "A malicious configuration profile; remove it and report the email"
+          - "A rogue configuration profile; delete it and report the message"
           - "A jailbroken phone; restore iOS from backup"
           - "A failed OS update; reinstall the latest iOS update from a computer"
           - "Stalkerware; reset the phone to factory settings"
@@ -899,12 +1013,12 @@ units:
         type: mcq
         q: "A user signed in to her personal browser profile and sync on a shared library PC, then signed out of the PC. The next user found her saved passwords offered on her email site. What should the technician do on the shared PC?"
         choices:
-          - "Clear the browser cache and restart the computer"
+          - "Pause sync in her profile and clear the browser cache"
           - "Turn on the pop-up blocker"
           - "Remove her browser profile and turn off sync on the PC"
           - "Enable secure DNS and HTTPS-only mode for every profile"
         answer: 2
-        why: "Browser sync stores her passwords and history in the PC's browser profile, which survives the Windows sign-out; removing that profile and disabling sync on shared machines stops it. Clearing the cache leaves saved passwords and cookies in place."
+        why: "Browser sync stores her passwords and history in the PC's browser profile, which survives the Windows sign-out; removing that profile and disabling sync on shared machines stops it. Pausing sync and clearing the cache leave the saved passwords and cookies in place."
       - id: ap2-2z2-q22
         type: mcq
         q: "On one PC, every website is slow and some banking pages show certificate warnings. Other PCs are fine. In the browser's settings, a manual proxy of 127.0.0.1:8080 has been set that nobody configured. What is the MOST likely cause?"
@@ -936,11 +1050,11 @@ units:
         q: "A manager wants a group that lets the Projects team open the \\\\files\\projects share with Modify rights and also lets them receive team-wide emails. The existing 'Projects-All' group is a distribution group. What should the technician do?"
         choices:
           - "Grant 'Projects-All' Modify on the folder as it is"
-          - "Create an organizational unit named Projects and grant that OU Modify"
-          - "Use a security group for the team (convert Projects-All or create a new, mail-enabled one) and grant it Modify"
-          - "Add each user's home folder to the share"
+          - "Create a Projects OU and grant that OU Modify"
+          - "Use a mail-enabled security group and grant it Modify"
+          - "Add each member's home folder to the projects share"
         answer: 2
-        why: "Only security groups can be named in permissions, and where the mail system supports it a security group can also be mail-enabled for team email. An OU groups objects for policy but cannot be granted permissions."
+        why: "Only security groups can be named in permissions, and where the mail system supports it a security group can also be mail-enabled for team email (convert Projects-All or create a new one). An OU groups objects for policy but cannot be granted permissions."
       - id: ap2-2z2-q25
         type: mcq
         q: "A home PC running Windows 11 Home has been reinstalled after a malware infection. Its definitions are current and a full scan is clean. Which malware-removal step comes next?"
