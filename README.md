@@ -37,7 +37,7 @@ python -m sect_academy
 | Korean Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
 | Picture lessons (all five languages) | 10 pictures, ~103 words each | Drag the words onto the body, skeleton, house, town… |
 | CompTIA Security+ (SY0-801) | 30 units, 982 items | Every exam domain, plus exam-hard practice |
-| CompTIA Network+ (N10-009) | 27 units, 874 items | Every exam domain, heavy on subnetting and troubleshooting |
+| CompTIA Network+ (N10-009) | 27 units, 897 items | Every exam domain, heavy on subnetting and troubleshooting |
 | ISC2 Certified in Cybersecurity | 20 units, 590 items | Sept 2026 outline |
 | CompTIA A+ Core 1 (220-1201) | 26 units, 654 items | Hardware, networking, mobile, cloud, troubleshooting |
 | CompTIA A+ Core 2 (220-1202) | 26 units, 712 items | Operating systems, security, software troubleshooting, procedures |
