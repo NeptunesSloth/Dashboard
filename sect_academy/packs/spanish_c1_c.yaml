@@ -188,7 +188,7 @@ units:
       - {id: es-c1-26-anillo-dedo, type: vocab, l2: "venir como anillo al dedo", l1: "to be just what was needed / to suit (someone) perfectly",
          ex: "Este dinero extra me viene como anillo al dedo.", ex_l1: "This extra money is just what I needed.",
          note: "It works like gustar: me viene, nos viene. el anillo = the ring."}
-      - {id: es-c1-26-perro-gato, type: vocab, l2: "llevarse como el perro y el gato", l1: "to fight like cat and dog",
+      - {id: es-c1-26-perro-gato, type: vocab, l2: "llevarse como el perro y el gato", l1: "to fight like cat and dog", alt: ["llevarse como perro y gato"],
          ex: "Mis dos hijos se llevan como el perro y el gato.", ex_l1: "My two children fight like cat and dog.",
          note: "llevarse bien / mal = to get on well / badly. The animals come the other way round in Spanish."}
       - {id: es-c1-26-gotas-agua, type: vocab, l2: "parecerse como dos gotas de agua", l1: "to be as alike as two peas in a pod",
@@ -218,7 +218,7 @@ units:
       - {id: es-c1-26-c3, type: cloze, text: "Agua ___ no mueve molino.", answer: "pasada",
          l1: "It's water under the bridge. (proverb)", note: "Literally 'water that has gone by turns no mill'. Also just: Es agua pasada"}
       - {id: es-c1-26-c4, type: cloze, text: "En boca ___ no entran moscas.", answer: "cerrada",
-         l1: "Least said, soonest mended. (proverb)", note: "Literally 'no flies get into a closed mouth'. la mosca = the fly"}
+         l1: "Silence is golden. (proverb: keep your mouth shut and you'll stay out of trouble)", note: "Literally 'no flies get into a closed mouth'. la mosca = the fly"}
       - {id: es-c1-26-c5, type: cloze, text: "Quien avisa no es ___.", answer: "traidor",
          l1: "Don't say I didn't warn you. (proverb)", note: "Literally 'whoever warns you is no traitor'. el traidor = the traitor"}
       - {id: es-c1-26-c6, type: cloze, text: "El hábito no hace al ___.", answer: "monje",
@@ -270,7 +270,7 @@ units:
       | -ería | a shop; a kind of behaviour | la ferretería, la frutería; la grosería, la tontería |
 
       - **Verb + plural noun** compounds are masculine and do not change in the plural: *el abrelatas → los abrelatas*, *el rascacielos → los rascacielos*. You already know *el paraguas*. Those that name people take the article of the person: *el / la guardaespaldas*, *el / la aguafiestas*.
-      - **in-** adds "not": *inolvidable, imprescindible*; before *r* it is written **ir-**: *irreconocible*.
+      - **in-** adds "not": *inolvidable*. It is written **im-** before *b* and *p* (*imprescindible, imposible*) and **i-** before *l* and *r*, where the *r* doubles: *ilegal, irreconocible*.
       - -ble words from **-ar** verbs end in **-able**; from **-er** and **-ir** verbs in **-ible**: *lavable, comprensible, discutible*.
       - Prefixes are written joined to the word (*exmarido, autoescuela, sobrecargado*); they stand apart only before a phrase of several words: *ex primer ministro*.
       - Compare *la grosería* (rudeness, a rude remark) and *la palabrería* (empty talk): the same -ería, a different job.
@@ -332,7 +332,7 @@ units:
          note: "dejarse de algo = to stop (doing) something: ¡Déjate de tonterías!"}
       - {id: es-c1-27-irreconocible, type: phrase, l2: "Con barba está irreconocible.", l1: "With a beard he's unrecognisable.",
          alt: ["Está irreconocible con barba", "Con la barba está irreconocible"],
-         note: "i- + reconocer + -ble; before r the prefix is written ir-: irreconocible, irresponsable."}
+         note: "in- + reconocer + -ble: before r, in- loses its n and the r doubles: irreconocible, irresponsable."}
       - {id: es-c1-27-rehacer, type: phrase, l2: "He tenido que rehacer todo el informe.", l1: "I've had to redo the whole report.",
          alt: ["Tuve que rehacer todo el informe", "He tenido que rehacer el informe entero", "He tenido que volver a hacer todo el informe", "Tuve que volver a hacer todo el informe"],
          note: "re- = again: rehacer (like hacer: rehíce, rehecho), reabrir, releer. In speech, volver a hacer says the same."}
@@ -398,9 +398,9 @@ units:
 
       **Women's job titles.** Most change -o to -a or add -a: *la abogada, la ministra, la jefa*. Usage has moved fast:
       - Standard in Spain today: *la presidenta, la jueza, la concejala, la ingeniera, la arquitecta*. *La juez* and *la concejal* are still correct.
-      - Split: *la médica* is the dictionary's form and is spreading, but you will also hear *la médico*, which some women doctors prefer.
+      - *La médica* is the form the RAE and Fundéu recommend, and it is spreading; you will still hear *la médico*, which some women doctors prefer, but in writing use *la médica*.
       - Words in **-ista** and most in **-nte** change only the article: *la periodista, la estudiante, la representante*; a few have a form in -a: *la presidenta, la dependienta, la clienta*.
-      - Some keep one form: *la piloto, la soldado, la modelo, la testigo, la fiscal*.
+      - Some keep one form: *la piloto, la soldado, la modelo, la testigo*. *La fiscal* is usual in Spain; *la fiscala* is also correct, and commoner in parts of Latin America.
       - In Spain *la asistenta* usually means a cleaning lady; a personal assistant is *la asistente*.
       - Also here: *el parachoques* (the bumper), *de guardia* (on duty), *abollado* (dented).
     items:
@@ -453,7 +453,7 @@ units:
          ex: "Es la primera mujer piloto de la compañía.", ex_l1: "She's the airline's first woman pilot.",
          note: "One form for both: el piloto, la piloto. Likewise la soldado, la modelo, la testigo."}
       - {id: es-c1-28-al-frente, type: phrase, l2: "Está al frente del negocio desde hace diez años.", l1: "She has been in charge of the business for ten years.",
-         alt: ["Lleva diez años al frente del negocio", "Está al frente del negocio desde hace diez años", "Hace diez años que está al frente del negocio"],
+         alt: ["Lleva diez años al frente del negocio", "Hace diez años que está al frente del negocio"],
          note: "al frente de = in charge of, at the head of."}
       - {id: es-c1-28-dar-parte, type: phrase, l2: "Hay que dar parte del robo a la policía.", l1: "We have to report the theft to the police.",
          alt: ["Tenemos que dar parte del robo a la policía", "Hay que denunciar el robo a la policía", "Tenemos que denunciar el robo a la policía", "Hay que dar parte a la policía del robo"],
@@ -462,8 +462,8 @@ units:
          alt: ["Las Cortes aprobaron la reforma"],
          note: "las Cortes (Generales) = the Spanish Parliament: el Congreso de los Diputados and el Senado."}
       - {id: es-c1-28-medica-guardia, type: phrase, l2: "La médica de guardia me atendió enseguida.", l1: "The doctor on duty, a woman, saw me straight away.",
-         alt: ["La médico de guardia me atendió enseguida", "La médica de guardia me atendió en seguida", "La médico de guardia me atendió en seguida", "La doctora de guardia me atendió enseguida"],
-         note: "de guardia = on duty, on call. la médica is the dictionary's form; la médico is also heard, and in speech doctora is common too."}
+         alt: ["La médica de guardia me atendió en seguida", "La doctora de guardia me atendió enseguida", "La doctora de guardia me atendió en seguida"],
+         note: "de guardia = on duty, on call. la médica is the form the RAE recommends (la médico is heard, but avoid it in writing); in speech la doctora is common too."}
       - {id: es-c1-28-que-corte, type: phrase, l2: "¡Qué corte! Me he equivocado de nombre.", l1: "How embarrassing! I got the name wrong. (colloquial, Spain)",
          alt: ["¡Qué corte! Me equivoqué de nombre", "¡Qué vergüenza! Me he equivocado de nombre", "¡Qué corte! Me he confundido de nombre"],
          note: "el corte (colloquial) = embarrassment: Me da corte hablar en público. equivocarse de algo = to get something wrong."}
@@ -600,7 +600,7 @@ units:
          l1: "I don't understand why you've got so angry.", note: "an indirect question: por qué, with an accent"}
       - {id: es-c1-29-c2, type: cloze, text: "Alguien ha ___ la puerta del coche con una llave.", answer: "rayado",
          l1: "Someone has scratched the car door with a key.", note: "rayar (with y) = to scratch; rallar (with ll) = to grate"}
-      - {id: es-c1-29-c3, type: cloze, text: "Me gustaría entender los ___ de tu decisión.", answer: "porqués", alt: ["motivos", "razones"],
+      - {id: es-c1-29-c3, type: cloze, text: "Me gustaría entender los ___ de tu decisión.", answer: "porqués", alt: ["motivos"],
          l1: "I'd like to understand the reasons for your decision.", note: "el porqué (a noun) → los porqués"}
       - {id: es-c1-29-c4, type: cloze, text: "Esa es la razón ___ no vino.", answer: "por que", alt: ["por la que", "por la cual"],
          l1: "That is the reason why he didn't come.", note: "por que = por la que (for which): two words, no accent"}
@@ -728,8 +728,8 @@ units:
          l1: "I've known Pedro since school.", note: "lo, or le (leísmo, accepted for a man)"}
       - {id: es-c1-30-c3, type: cloze, text: "A mis padres ___ he regalado un viaje a Roma.", answer: "les",
          l1: "I've given my parents a trip to Rome.", note: "the indirect object doubled: les … a mis padres"}
-      - {id: es-c1-30-c4, type: cloze, text: "Las llaves ___ dejé en el coche, así que no puedo entrar.", answer: "las",
-         l1: "I left the keys in the car, so I can't get in.", note: "the object comes first: las picks it up"}
+      - {id: es-c1-30-c4, type: cloze, text: "Las llaves ___ tiene tu hermano, así que no puedo entrar.", answer: "las",
+         l1: "The keys? Your brother's got them, so I can't get in.", note: "the object comes first: las picks it up"}
       - {id: es-c1-30-c5, type: cloze, text: "Los deberes ya ___ he hecho, mamá.", answer: "los",
          l1: "I've already done my homework, Mum.", note: "los deberes (plural) first: los picks it up"}
       - {id: es-c1-30-c6, type: cloze, text: "___ dije a María que viniera a las nueve.", answer: "le",
@@ -766,14 +766,14 @@ units:
 
   # ---------------------------------------------------------------- 31
   - id: es-c1-31
-    title: "Ever so nice: intensity beyond muy — a cual más, la mar de, -ísimo and -érrimo"
+    title: "Ever so nice: intensity beyond muy — a cuál más, la mar de, -ísimo and -érrimo"
     goal: "I can make words stronger in every register: la mar de and de lo lindo among friends, -ísimo everywhere, the learned -érrimo forms in formal writing, and say 'far from it' with ni mucho menos."
     notes: |
       *muy* and *-ísimo* (B1) are only the start. Spanish has a ladder of intensifiers, from the bar to the lecture hall.
 
       | Form | Register | Example |
       | la mar de + adjective or adverb | colloquial, Spain | Es la mar de simpática. |
-      | a cual más + adjective | any | Tres hermanos, a cual más listo. |
+      | a cuál más + adjective | any | Tres hermanos, a cuál más listo. |
       | requete- / archi- | colloquial | requetebién, archiconocido |
       | -ísimo | any | riquísimo, amabilísimo |
       | -érrimo | formal, literary | paupérrimo, celebérrimo |
@@ -781,7 +781,7 @@ units:
       - **-ísimo** follows the spelling rules: *rico → riquísimo, largo → larguísimo, amable → amabilísimo, joven → jovencísimo, antiguo → antiquísimo*.
       - A few adjectives also have a learned form: *bueno → bonísimo* (formal; *buenísimo* everywhere), *fuerte → fortísimo*, *nuevo → novísimo*. In speech, use the everyday one.
       - The **-érrimo** forms come from Latin: *pobre → paupérrimo, célebre → celebérrimo, pulcro → pulquérrimo, libre → libérrimo*. They sound formal or ironic; in speech say *pobrísimo, pulcrísimo*. **acérrimo** (*un acérrimo defensor*) is the one heard every day.
-      - **a cual más** (also written *a cuál más*) says each one of a group is as … as the others: *tres propuestas a cual más absurda*. The adjective usually stays singular.
+      - **a cuál más** says each one of a group is as … as the others: *tres propuestas a cuál más absurda*. It takes an accent, although it is often seen written without one. The adjective stays singular and agrees in gender with the group; the RAE advises against the plural (*a cuál más absurdas*).
       - **ni mucho menos** = far from it: *No es un mal plan, ni mucho menos.*
       - **de lo lindo**, **a más no poder** and **hasta decir basta** go after the verb: *Nos divertimos de lo lindo*.
       - Already met: *de lo más* + adjective (C1-04), *cuanto más…, más* (C1-22).
@@ -789,9 +789,9 @@ units:
       - {id: es-c1-31-la-mar-de, type: vocab, l2: "la mar de", l1: "ever so / really (+ adjective or adverb; colloquial, Spain)",
          ex: "Lo pasamos la mar de bien en la boda.", ex_l1: "We had a really great time at the wedding.",
          note: "el mar is masculine, but in this phrase it is la mar. With a noun it means 'loads of': había la mar de gente."}
-      - {id: es-c1-31-a-cual-mas, type: vocab, l2: "a cual más", l1: "each one as … as the others (+ adjective)", alt: ["a cuál más"],
-         ex: "Tiene tres hijos, a cual más simpático.", ex_l1: "She has three children, each as nice as the others.",
-         note: "The adjective usually stays singular and agrees with the group: dos hermanas a cual más guapa."}
+      - {id: es-c1-31-a-cual-mas, type: vocab, l2: "a cuál más", l1: "each one as … as the others (+ adjective)",
+         ex: "Tiene tres hijos, a cuál más simpático.", ex_l1: "She has three children, each as nice as the others.",
+         note: "Written with an accent on cuál, although it is often seen without one. The adjective stays singular and agrees in gender with the group: dos hermanas a cuál más guapa."}
       - {id: es-c1-31-requetebien, type: vocab, l2: "requetebién", l1: "brilliantly / really really well (colloquial)",
          ex: "El examen me ha salido requetebién.", ex_l1: "The exam went brilliantly for me.",
          note: "requete- (colloquial, a little jokey) piles it on: requetebueno, requeteguapo."}
@@ -840,9 +840,8 @@ units:
       - {id: es-c1-31-amabilisimo, type: phrase, l2: "Es usted amabilísimo, muchas gracias.", l1: "You're extremely kind, thank you very much. (formal, to a man)",
          alt: ["Es usted muy amable, muchas gracias", "Muchas gracias, es usted amabilísimo", "Es usted amabilísimo. Muchas gracias"],
          note: "amable → amabilísimo (-ble → -bilísimo). To a woman: amabilísima."}
-      - {id: es-c1-31-a-cual-mas-absurda, type: phrase, l2: "Las tres propuestas son a cual más absurda.", l1: "The three proposals are each as absurd as the other.",
-         alt: ["Las tres propuestas son a cuál más absurda", "Las tres propuestas son a cual más absurdas"],
-         note: "a cual más + a singular adjective that agrees in gender: propuesta → absurda."}
+      - {id: es-c1-31-a-cual-mas-absurda, type: phrase, l2: "Las tres propuestas son a cuál más absurda.", l1: "The three proposals are each as absurd as the others.",
+         note: "a cuál más + a singular adjective that agrees in gender: propuesta → absurda (not absurdas)."}
       - {id: es-c1-31-mil-demonios, type: phrase, l2: "Hacía un calor de mil demonios.", l1: "It was fiendishly hot. (colloquial)",
          alt: ["Hacía un calor de narices", "Hacía un calor horroroso", "Hacía un calor infernal"],
          note: "de mil demonios = dreadful, fiendish: un humor de mil demonios (a foul mood)."}
@@ -857,8 +856,8 @@ units:
          l1: "It's an extremely well-known song: everyone knows it.", note: "archi- + conocido; it agrees with la canción"}
       - {id: es-c1-31-c4, type: cloze, text: "La fiesta estuvo la ___ de bien: bailamos hasta las cinco.", answer: "mar",
          l1: "The party was ever so good: we danced until five.", note: "la mar de + adjective or adverb (colloquial)"}
-      - {id: es-c1-31-c5, type: cloze, text: "Tiene cuatro hijos, a ___ más travieso.", answer: "cual", alt: ["cuál"],
-         l1: "She has four children, each as naughty as the others.", note: "a cual más + a singular adjective"}
+      - {id: es-c1-31-c5, type: cloze, text: "Tiene cuatro hijos, a ___ más travieso.", answer: "cuál",
+         l1: "She has four children, each as naughty as the others.", note: "a cuál más (with an accent) + a singular adjective"}
       - {id: es-c1-31-c6, type: cloze, text: "Las ventas de este año han superado con ___ las del anterior.", answer: "creces",
          l1: "This year's sales have far exceeded last year's.", note: "superar con creces = to far exceed"}
       - {id: es-c1-31-c7, type: cloze, text: "Bailamos hasta decir ___ y volvimos a casa de día.", answer: "basta",
@@ -885,8 +884,8 @@ units:
           - {who: B, l2: "Carísimo, pero estaba todo buenísimo.", l1: "Really expensive, but everything was delicious.",
              alt: ["Carísimo, pero todo estaba buenísimo.", "Sí, carísimo, pero estaba todo buenísimo.", "Carísimo, pero estaba todo riquísimo.", "Carísimo, pero todo estaba riquísimo."]}
           - {who: A, l2: "¿Y los discursos? En las bodas de tu familia siempre son larguísimos.", l1: "And the speeches? At your family's weddings they're always endless."}
-          - {who: B, l2: "Hubo tres, a cual más largo.", l1: "There were three, each one as long as the others.",
-             alt: ["Hubo tres, a cuál más largo.", "Hubo tres discursos, a cual más largo.", "Tres, a cual más largo.", "Hubo tres, a cual más pesado."]}
+          - {who: B, l2: "Hubo tres, a cuál más largo.", l1: "There were three, each one as long as the others.",
+             alt: ["Hubo tres discursos, a cuál más largo.", "Tres, a cuál más largo.", "Hubo tres, a cuál más pesado.", "Hubo tres, cada uno más largo que el anterior."]}
           - {who: A, l2: "¡Qué horror! ¿Y bailasteis mucho?", l1: "How awful! And did you dance a lot?"}
           - {who: B, l2: "Hasta decir basta. Volví a las seis.", l1: "Until we dropped. I got back at six.",
              alt: ["Hasta decir basta. Volví a casa a las seis.", "Bailamos hasta decir basta. Volví a las seis.", "Hasta decir basta: volví a las seis.", "Hasta decir basta. Llegué a casa a las seis."]}
@@ -966,7 +965,7 @@ units:
       - {id: es-c1-32-que-lo-pases-bien, type: phrase, l2: "¡Que lo pases muy bien!", l1: "Have a great time! (informal)",
          alt: ["¡Que lo pases bien!", "¡Que te lo pases bien!", "¡Que te lo pases muy bien!", "¡Que te diviertas!", "¡Que te diviertas mucho!"],
          note: "pasarlo bien = to have a good time; Spain often adds te: que te lo pases bien."}
-      - {id: es-c1-32-que-cumplas, type: phrase, l2: "¡Que cumplas muchos más!", l1: "Many happy returns! (on a birthday)",
+      - {id: es-c1-32-que-cumplas, type: phrase, l2: "¡Que cumplas muchos más!", l1: "Here's to many more! (a birthday wish)",
          alt: ["¡Feliz cumpleaños y que cumplas muchos más!"],
          note: "cumplir años = to have a birthday: ¿Cuántos cumples? = How old will you be?"}
       - {id: es-c1-32-mejor-pelicula, type: phrase, l2: "Es la mejor película que haya visto nunca.", l1: "It's the best film I've ever seen.",
@@ -996,7 +995,7 @@ units:
       - {id: es-c1-32-c10, type: cloze, text: "Es lo más bonito que me ___ dicho nunca.", answer: "hayan", alt: ["han"],
          l1: "It's the nicest thing anyone has ever said to me.", note: "after a superlative: hayan (subjunctive) or han"}
       - {id: es-c1-32-c11, type: cloze, text: "¡Que ___ el siguiente, por favor!", answer: "pase", alt: ["entre"],
-         l1: "Next one in, please!", note: "que + subjunctive passes an order on: let the next one come in"}
+         l1: "Send the next person in, please!", note: "que + subjunctive passes an order on: let the next one come in"}
 
       - id: es-c1-32-jubilacion-antonio
         type: dialogue
@@ -1061,7 +1060,7 @@ units:
          ex: "El juez declaró el despido improcedente.", ex_l1: "The judge ruled the dismissal unfair.",
          note: "A court rules a dismissal procedente (fair), improcedente (unfair) or nulo (void, for example for discrimination: the worker must be taken back)."}
       - {id: es-c1-33-prestacion, type: vocab, l2: "la prestación por desempleo", l1: "unemployment benefit (the official name)",
-         ex: "Para cobrar la prestación por desempleo hay que haber cotizado al menos un año.", ex_l1: "To draw unemployment benefit you must have paid contributions for at least a year.",
+         ex: "Para cobrar la prestación por desempleo hay que haber cotizado al menos trescientos sesenta días en los últimos seis años.", ex_l1: "To draw unemployment benefit you must have paid contributions for at least 360 days in the last six years.",
          note: "In speech: cobrar el paro. It is paid by the SEPE."}
       - {id: es-c1-33-cotizar, type: vocab, l2: "cotizar", l1: "to pay (social security) contributions",
          ex: "Lleva veinte años cotizando.", ex_l1: "He's been paying contributions for twenty years.",
@@ -1105,7 +1104,7 @@ units:
       - {id: es-c1-33-c1, type: cloze, text: "Este mes la ___ ha llegado con un error: me han pagado de menos.", answer: "nómina",
          l1: "This month my payslip came with a mistake: they've underpaid me.", note: "la nómina = the payslip"}
       - {id: es-c1-33-c2, type: cloze, text: "Con la paga ___ de verano nos vamos de vacaciones.", answer: "extra",
-         l1: "We go on holiday on the summer extra payment.", note: "la paga extra: in Spain, usually one in summer and one at Christmas"}
+         l1: "We use the summer extra payment to go on holiday.", note: "la paga extra: in Spain, usually one in summer and one at Christmas"}
       - {id: es-c1-33-c3, type: cloze, text: "Antes de firmar el ___, comprueba que incluye las vacaciones.", answer: "finiquito",
          l1: "Before you sign the final settlement, check that it includes your holiday.", note: "el finiquito = the final settlement"}
       - {id: es-c1-33-c4, type: cloze, text: "Según el ___ colectivo, la jornada semanal es de treinta y siete horas y media.", answer: "convenio",
@@ -1200,7 +1199,7 @@ units:
       - {id: es-c1-34-placebo, type: vocab, l2: "el placebo", l1: "the placebo",
          ex: "Muchos pacientes mejoraron solo con el placebo.", ex_l1: "Many patients improved with the placebo alone.",
          note: "el efecto placebo. Its negative twin is el efecto nocebo."}
-      - {id: es-c1-34-doble-ciego, type: vocab, l2: "a doble ciego", l1: "double-blind (of a trial)", alt: ["doble ciego"],
+      - {id: es-c1-34-doble-ciego, type: vocab, l2: "a doble ciego", l1: "double-blind (of a trial)", alt: ["doble ciego", "de doble ciego"],
          ex: "Fue un estudio a doble ciego con mil voluntarios.", ex_l1: "It was a double-blind study with a thousand volunteers.",
          note: "Neither the patients nor the doctors know who receives the treatment. ciego = blind."}
       - {id: es-c1-34-revision-pares, type: vocab, l2: "la revisión por pares", l1: "peer review",
@@ -1268,9 +1267,9 @@ units:
           - {who: A, l2: "¿Y eso qué quiere decir?", l1: "And what does that mean?"}
           - {who: B, l2: "Que quizá los que toman café hacen más vida social.", l1: "That maybe coffee drinkers have a busier social life.",
              alt: ["Que a lo mejor los que toman café hacen más vida social.", "Que tal vez los que toman café hacen más vida social.", "Que quizá los que toman café hagan más vida social.", "Que quizá los que toman café salen más."]}
-          - {who: A, l2: "Vaya. ¿Y lo ha revisado alguien?", l1: "Oh. And has anyone checked it?"}
+          - {who: A, l2: "Vaya. Y aquí pone que el estudio aún no se ha publicado.", l1: "Oh. And it says here the study hasn't been published yet."}
           - {who: B, l2: "Ni siquiera ha pasado la revisión por pares.", l1: "It hasn't even been through peer review.",
-             alt: ["Todavía no ha pasado la revisión por pares.", "No, ni siquiera ha pasado la revisión por pares.", "Ni siquiera ha superado la revisión por pares.", "Ni siquiera ha pasado todavía la revisión por pares."]}
+             alt: ["Todavía no ha pasado la revisión por pares.", "Entonces ni siquiera ha pasado la revisión por pares.", "Ni siquiera ha superado la revisión por pares.", "Ni siquiera ha pasado todavía la revisión por pares."]}
 
   # ---------------------------------------------------------------- 35
   - id: es-c1-35
@@ -1370,7 +1369,7 @@ units:
          l1: "The bank is three blocks from here, straight on. (Latin America)", note: "la cuadra (Latin America) = la manzana (Spain)"}
       - {id: es-c1-35-c6, type: cloze, text: "Caminá por la ___, no por la calle.", answer: "vereda", alt: ["acera", "banqueta"],
          l1: "Walk on the pavement, not in the road. (Argentina)", note: "la vereda (Southern Cone) = la acera (Spain). caminá = camina (vos)"}
-      - {id: es-c1-35-c7, type: cloze, text: "Hacía frío, así que me puse el ___.", answer: "saco", alt: ["chaqueta"],
+      - {id: es-c1-35-c7, type: cloze, text: "Hacía frío, así que me puse el ___.", answer: "saco",
          l1: "It was cold, so I put my jacket on. (Latin America)", note: "el saco (Latin America) = la chaqueta (Spain)"}
       - {id: es-c1-35-c8, type: cloze, text: "Cuando le dije que no iba, se ___ muchísimo.", answer: "enojó", alt: ["enfadó"],
          l1: "When I told him I wasn't going, he got really cross. (Latin America)", note: "enojarse (Latin America) = enfadarse (Spain)"}
@@ -1419,7 +1418,7 @@ units:
       - *Los dos estáis de acuerdo en que…*
       - *¿Y si buscamos un término medio?*
       - Disagree softly: *Entiendo tu postura, pero no lo veo del todo así*; *Con todos mis respetos, discrepo*.
-      - At a Spanish wedding the guests often call out *¡Que se besen!* after the toast, and *¡Vivan los novios!*
+      - At a Spanish wedding the guests often call out *¡Vivan los novios!* and, during the meal, chant *¡Que se besen!* until the couple kiss.
       - Also here: *los novios* (the bride and groom), *¡Salud!* (Cheers!), *lanzar* (to launch).
     items:
       - {id: es-c1-36-discurso, type: vocab, l2: "el discurso", l1: "the speech",
