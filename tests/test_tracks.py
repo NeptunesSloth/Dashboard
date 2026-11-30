@@ -98,8 +98,9 @@ def test_real_language_tracks_keep_their_pack_and_item_ids(monkeypatch):
         c1 = (pathlib.Path(packs.__file__).parent / "packs" / f"{lang}_c1.yaml").is_file()      # a C1 stage, where it is written
         assert tr[lang]["stages"] == [f"{lang}-{lv}" for lv in ("a1", "a2", "b1", "b2")] + ([f"{lang}-c1"] if c1 else [])
     for lang in ("mandarin", "japanese", "korean"):
-        b1 = (pathlib.Path(packs.__file__).parent / "packs" / f"{lang}_b1.yaml").is_file()      # a B1 stage, where it is written
-        assert tr[lang]["stages"] == [f"{lang}-a1", f"{lang}-a2"] + ([f"{lang}-b1"] if b1 else [])
+        later = [lv for lv in ("b1", "b2")                                  # the later stages, where they are written
+                 if (pathlib.Path(packs.__file__).parent / "packs" / f"{lang}_{lv}.yaml").is_file()]
+        assert tr[lang]["stages"] == [f"{lang}-a1", f"{lang}-a2"] + [f"{lang}-{lv}" for lv in later]
         assert sorted(tr[lang]["addons"]) == [f"{lang}-listen", f"{lang}-pictures", f"{lang}-swear", f"{lang}-talk"]
     assert packs.item_index()["fr-01-bonjour"]["pack"] == "french-a1"
     assert all(p.get("track") is None for p in packs.load_all().values() if p["kind"] == "cert")
