@@ -618,6 +618,13 @@ def test_the_blanked_words_are_the_ones_that_carry_the_missed_answer():
     # with no reason to go by: the longer content words
     idx, carried = listening.gap_words(it, line)
     assert said(idx) == ["madre", "española"] and not carried
+    # a word the reason quotes in straight or curly quotes counts as quoted ('미국', ‘미국’)
+    ko = packs.item_index()["ko-ls-01-a"]
+    kp = [p for p, _ask in listening.LANGS["ko"].pieces(ko["lines"][2]["l2"], listening.names(ko))]
+    assert ko["lines"][2]["l2"] == "톰 씨는 미국 사람이에요?"
+    for why in ("Tom is asked if he is '미국' (American).", "Asked: ‘미국’."):
+        idx, carried = listening.gap_words(ko, 2, [why])
+        assert [kp[k] for k in idx] == ["미국"] and carried, why
     # Chinese: whole words as the reader's segmenter cuts them, the speakers' names left whole and unasked
     zh = packs.item_index()["zh-ls-01-a"]
     line = next(i for i, ln in enumerate(zh["lines"]) if ln["l2"] == "我是英国人。你呢？")

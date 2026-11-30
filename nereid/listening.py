@@ -895,7 +895,7 @@ def gap_words(it: dict, line: int, whys: list[str] | tuple[str, ...] = ()) -> tu
     once = [i for i in words if count[key[i]] == 1] or words
     common = _common(it["pack"], lang, id(packs.load_all()))
     pool = [i for i in once if key[i] not in common] or once
-    quoted = {p.lower() for why in whys for p, ask in h.pieces(str(why), who) if ask}
+    quoted = {p.strip("'‘’").lower() for why in whys for p, ask in h.pieces(str(why), who) if ask}   # '내일' quoted
     n = min(GAPS_MAX, 1 if len(words) <= 4 else 2 if len(words) <= 8 else 3, len(pool))
     picked = sorted(pool, key=lambda i: (key[i] not in quoted, -len(key[i]), i))[:n]
     return sorted(picked), any(key[i] in quoted for i in picked)
