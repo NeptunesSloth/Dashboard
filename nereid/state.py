@@ -170,6 +170,7 @@ def blank() -> dict:
         "clock": clock.blank(),       # the instants the date is checked against (clock.py)
         "pace": {},                   # course -> {per_day, exam, final}: a pace per course, an exam date (pace.py)
         "tally": {"since": "", "days": {}, "all": {}},   # reviews answered / right per course and day (standing.py): the pass rate on Progress
+        "tables": {"clean": {}, "acr": {}},   # tables written from memory, acronym lists (tables.py): practice only, never scheduled
     }
 
 
@@ -320,6 +321,8 @@ def sanitize(data: dict) -> dict:
     st["pace"] = pace.sanitize(data.get("pace"))
     from . import standing           # local import, as above
     st["tally"] = standing.sanitize(data.get("tally"))
+    from . import tables             # local import, as above
+    st["tables"] = tables.sanitize(data.get("tables"))
     return st
 
 

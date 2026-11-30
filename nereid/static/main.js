@@ -12,6 +12,7 @@ import { listenExercise, noVoiceHtml } from '/listening.js';
 import { renderPlay, PLAY_ICON } from '/games.js';
 import { timesHtml, fullStart, renderReview, paceLine, examHtml, bindExam, drawPace } from '/tests.js';
 import { findHtml, bindFind, drawStanding } from '/learned.js';
+import { tablesPanel } from '/tables.js';        // tables from memory and the acronym lists (Tests page, Drills)
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -1620,8 +1621,9 @@ async function renderTests(params) {
   if (mine.some((c) => c.kind === 'cert')) {
     const best = (k) => (OV.drills && OV.drills[k] ? ` <span class="dim small">best ${num(OV.drills[k].best)}%, ${num(OV.drills[k].runs)} run${num(OV.drills[k].runs) === 1 ? '' : 's'}</span>` : '');
     view.insertAdjacentHTML('beforeend', `<section class="panel"><h2>Drills</h2><p class="dim small">Ten fresh questions made on the spot, with the working shown. Speed at these comes only from doing a great many.</p>
-      <div class="row"><button class="btn" data-drill="subnet">Subnetting</button>${best('subnet')}<button class="btn" data-drill="ports">Ports and protocols</button>${best('ports')}</div></section>`);
+      <div class="row"><button class="btn" data-drill="subnet">Subnetting</button>${best('subnet')}<button class="btn" data-drill="ports">Ports and protocols</button>${best('ports')}</div><div id="tables-slot"></div></section>`);
     view.querySelectorAll('[data-drill]').forEach((b) => { b.onclick = () => runDrill(b.dataset.drill); });
+    tablesPanel($('#tables-slot'), { api, esc, num, toast, view, go: (p) => go(p) });      // (tables.js)
   }
   const dlangs = [...new Set(mine.filter((c) => c.kind === 'language').map((c) => String(c.lang || '').slice(0, 2)))].filter((l) => DRILL_LANGS[l]);
   if (dlangs.length) {

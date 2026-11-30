@@ -1,0 +1,58 @@
+# CompTIA's acronym lists, one file per exam (<course id>.tsv: acronym, a tab, the spelled-out form, as printed).
+# Source documents and how they were transcribed: README.md beside this file. Nothing here is ours but the notes.
+#
+# notes: where a printed entry looks like a misprint, the entry is kept exactly as printed and the note is shown
+# with it. `also` lists spelled-out forms accepted besides the printed one, `also_acr` acronym spellings accepted
+# besides the printed one. A note never changes what is shown as the list's own entry.
+security-plus:
+  title: "Security+ acronyms"
+  exam: "CompTIA Security+"
+  code: "SY0-801"
+  doc: "CompTIA Security+ SY0-801 V8 Certification Exam Objectives, Exam Objectives Document Version 2.0 (Copyright 2025)"
+  notes:
+    PDF: {also: ["Portable Document Format"], note: "Printed as \"Formats\"; the usual name is Portable Document Format."}
+    SAML: {also: ["Security Assertion Markup Language"], note: "Printed as \"Assertions\"; the standard's name is Security Assertion Markup Language."}
+network-plus:
+  title: "Network+ acronyms"
+  exam: "CompTIA Network+"
+  code: "N10-009"
+  doc: "CompTIA Network+ N10-009 V9 Certification Exam Objectives, Exam Objectives Document Version 6.0 (Copyright 2023, printed 11563-Dec2024)"
+  notes:
+    TACAS+: {also_acr: ["TACACS+"], note: "Printed as TACAS+; the protocol is written TACACS+ everywhere else, this document's objectives included."}
+    WAP: {also: ["Wireless Access Point"], note: "The same document's hardware list writes \"Wireless access point (WAP)\", the sense the objectives use."}
+    IGP: {also: ["Interior Gateway Protocol"], note: "The usual name is Interior Gateway Protocol."}
+    LC: {also: ["Lucent Connector"], note: "The A+ lists print Lucent Connector, the usual name."}
+    VTP: {also: ["VLAN Trunking Protocol"], note: "Cisco's name is VLAN Trunking Protocol."}
+a-plus-core1:
+  title: "A+ Core 1 acronyms"
+  exam: "CompTIA A+ Core 1"
+  code: "220-1201"
+  doc: "CompTIA A+ Core 1 (220-1201) V15 Certification Exam Objectives, Exam Objectives Document Version 4.0 (Copyright 2024, printed 11273-May2024)"
+  notes:
+    XXS: {also_acr: ["XSS"], note: "Printed as XXS; cross-site scripting is XSS, as the Core 2 list prints it."}
+    NAT: {also: ["Network Address Translation"], note: "Printed as \"Network Access Translation\"; it is Network Address Translation, as the Core 2 list prints it."}
+    HDMI: {also: ["High-Definition Multimedia Interface"], note: "The usual name is High-Definition Multimedia Interface."}
+    IMAP: {also: ["Internet Message Access Protocol"], note: "The usual name is Internet Message Access Protocol."}
+    WISP: {also: ["Wireless Internet Service Provider"], note: "In networking a WISP is a Wireless Internet Service Provider."}
+    RADIUS: {also: ["Remote Authentication Dial-in User Service"], note: "The usual name ends in Service, as the Network+ list prints it."}
+    OTP: {also: ["One-time Password", "One-time Passcode"]}
+a-plus-core2:
+  title: "A+ Core 2 acronyms"
+  exam: "CompTIA A+ Core 2"
+  code: "220-1202"
+  doc: "CompTIA A+ Core 2 (220-1202) V15 Certification Exam Objectives, Exam Objectives Document Version 4.0 (Copyright 2024, printed 11273-May2024)"
+  notes:
+    HDMI: {also: ["High-Definition Multimedia Interface"], note: "The usual name is High-Definition Multimedia Interface."}
+    IMAP: {also: ["Internet Message Access Protocol"], note: "The usual name is Internet Message Access Protocol."}
+    WISP: {also: ["Wireless Internet Service Provider"], note: "In networking a WISP is a Wireless Internet Service Provider."}
+    RADIUS: {also: ["Remote Authentication Dial-in User Service"], note: "The usual name ends in Service, as the Network+ list prints it."}
+    OTP: {also: ["One-time Password", "One-time Passcode"]}
+cysa-plus:
+  title: "CySA+ acronyms"
+  exam: "CompTIA CySA+"
+  code: "CS0-004"
+  doc: "CompTIA CySA+ CS0-004 V4 Certification Exam Objectives, Exam Objectives Document Version 2.0 (Copyright 2025)"
+  notes:
+    ASN: {also: ["Autonomous System Number"], note: "Printed as \"Anonymous\"; in routing an ASN is an Autonomous System Number."}
+    EPSS: {also: ["Exploit Prediction Scoring System"], note: "Printed as \"Exploitability Predication\"; FIRST names it the Exploit Prediction Scoring System."}
+    DNS: {also: ["Domain Name System"], note: "The other CompTIA lists print Domain Name System."}
