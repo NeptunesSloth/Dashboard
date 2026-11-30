@@ -610,13 +610,13 @@ units:
       - {id: zh3-08-xiangxin, type: vocab, l2: "相信", rom: "xiāngxìn", l1: "to believe (someone or something), to trust", ex: "我相信你说的话。", ex_rom: "Wǒ xiāngxìn nǐ shuō de huà.", ex_l1: "I believe what you say.", note: "相 is xiāng here; in 照相 (to take photos) it is xiàng."}
       - {id: zh3-08-qishi, type: vocab, l2: "其实", rom: "qíshí", l1: "actually, in fact", ex: "他看起来很年轻，其实已经五十岁了。", ex_rom: "Tā kàn qǐlai hěn niánqīng, qíshí yǐjīng wǔshí suì le.", ex_l1: "He looks young, but actually he is already fifty."}
       - {id: zh3-08-yexu, type: vocab, l2: "也许", rom: "yěxǔ", l1: "perhaps, maybe (it may be that …)", alt: ["可能", "kěnéng", "或许", "huòxǔ"], ex: "也许他忘了。", ex_rom: "Yěxǔ tā wàng le.", ex_l1: "Perhaps he has forgotten."}
-      - {id: zh3-08-jinguan, type: vocab, l2: "尽管", rom: "jǐnguǎn", l1: "even though, despite the fact that", alt: ["虽然", "suīrán"], ex: "尽管很累，他还在工作。", ex_rom: "Jǐnguǎn hěn lèi, tā hái zài gōngzuò.", ex_l1: "Even though he is tired, he is still working."}
+      - {id: zh3-08-jinguan, type: vocab, l2: "尽管", rom: "jǐnguǎn", l1: "even though, despite the fact that", alt: ["虽然", "suīrán", "虽说", "suīshuō"], ex: "尽管很累，他还在工作。", ex_rom: "Jǐnguǎn hěn lèi, tā hái zài gōngzuò.", ex_l1: "Even though he is tired, he is still working."}
       - {id: zh3-08-budan, type: vocab, l2: "不但", rom: "búdàn", l1: "not only (with 而且: but also)", alt: ["不仅", "bùjǐn"], ex: "这个菜不但好吃，而且便宜。", ex_rom: "Zhège cài búdàn hǎochī, érqiě piányi.", ex_l1: "This dish is not only tasty but cheap as well."}
       - {id: zh3-08-tongyinidekanfa, type: phrase, l2: "我同意你的看法。", rom: "Wǒ tóngyì nǐ de kànfǎ.", l1: "I agree with you. (I share your view)", alt: ["我同意。", "Wǒ tóngyì.", "我同意你的意见。", "Wǒ tóngyì nǐ de yìjiàn.", "我同意你说的。", "Wǒ tóngyì nǐ shuō de."]}
       - {id: zh3-08-youdaoli, type: phrase, l2: "你说得有道理。", rom: "Nǐ shuō de yǒu dàolǐ.", l1: "You have a point. (What you say makes sense)", alt: ["你说得很有道理。", "Nǐ shuō de hěn yǒu dàolǐ.", "你说的有道理。", "Nǐ shuō de yǒu dàolǐ.", "有道理。", "Yǒu dàolǐ."], note: "道理 (dàolǐ) = sense, reason."}
       - {id: zh3-08-buzhemerenwei, type: phrase, l2: "我不这么认为。", rom: "Wǒ bú zhème rènwéi.", l1: "I don't think so.", alt: ["我不这样认为。", "Wǒ bú zhèyàng rènwéi.", "我不这么想。", "Wǒ bú zhème xiǎng.", "我不这么看。", "Wǒ bú zhème kàn."], note: "Softer than 我不同意."}
       - {id: zh3-08-c1, type: cloze, text: "他不但会说英语，___会说汉语。", answer: "而且", alt: ["érqiě", "还", "hái", "也", "yě"], l1: "He can speak not only English but Chinese as well."}
-      - {id: zh3-08-c2, type: cloze, text: "___工作很忙，他每天都去锻炼。", answer: "尽管", alt: ["jǐnguǎn", "虽然", "suīrán"], l1: "Even though work is busy, he goes to exercise every day."}
+      - {id: zh3-08-c2, type: cloze, text: "___工作很忙，他每天都去锻炼。", answer: "尽管", alt: ["jǐnguǎn", "虽然", "suīrán", "虽说", "suīshuō"], l1: "Even though work is busy, he goes to exercise every day."}
       - {id: zh3-08-c3, type: cloze, text: "姐姐很爱说话，妹妹___很安静。", answer: "却", alt: ["què"], l1: "My older sister is very talkative, yet my younger sister is very quiet.", note: "却 follows the subject; 但是 could only go before 妹妹."}
       - {id: zh3-08-c4, type: cloze, text: "你迟到的___是什么？", answer: "原因", alt: ["yuányīn", "理由", "lǐyóu"], l1: "What is the reason you were late?"}
       - {id: zh3-08-c5, type: cloze, text: "比赛的___怎么样？谁赢了？", answer: "结果", alt: ["jiéguǒ"], l1: "How did the match turn out? Who won?"}
@@ -954,7 +954,7 @@ units:
       - {id: zh3-12-c3, type: cloze, text: "___学好汉语，他每天学习三个小时。", answer: "为了", alt: ["wèile"], l1: "In order to learn Chinese well, he studies for three hours every day."}
       - {id: zh3-12-c4, type: cloze, text: "对不起，是我错了，你能___我吗？", answer: "原谅", alt: ["yuánliàng"], l1: "I'm sorry, I was in the wrong; can you forgive me?"}
       - {id: zh3-12-c5, type: cloze, text: "我很___以前没好好学习，现在找不到好工作。", answer: "后悔", alt: ["hòuhuǐ"], l1: "I really regret not studying properly in the past; now I can't find a good job."}
-      - {id: zh3-12-c6, type: cloze, text: "对我___，学汉语最难的是写汉字。", answer: "来说", alt: ["lái shuō", "来讲", "lái jiǎng"], l1: "For me, the hardest part of learning Chinese is writing characters."}
+      - {id: zh3-12-c6, type: cloze, text: "对我___，学汉语最难的是写汉字。", answer: "来说", alt: ["lái shuō", "来讲", "lái jiǎng", "而言", "éryán"], l1: "For me, the hardest part of learning Chinese is writing characters."}
       - id: zh3-12-d1
         type: dialogue
         title: "After the row"
