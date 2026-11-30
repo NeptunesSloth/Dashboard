@@ -25,7 +25,7 @@ python -m sect_academy
 
 | Course | Size | Notes |
 |---|---|---|
-| French A1, A2, B1, B2, C1 | 20 + 12 + 12 + 16 + 12 units | From zero to advanced; C1 (first of three parts): register, nuance, literary forms |
+| French A1, A2, B1, B2, C1 | 20 + 12 + 12 + 16 + 24 units | From zero to advanced; C1 (two of three parts): register, nuance, literary forms, law, regional French |
 | French Conversations | 8 units, 56 dialogues | Rehearsed exchanges, A1 to B1: you speak one side |
 | Spanish A1, A2, B1, B2, C1 | 20 + 12 + 12 + 16 + 12 units | Spain Spanish, Latin American variants accepted; C1 (first of three parts): register, nuance, se and the subjunctive in full |
 | Spanish Conversations | 8 units, 56 dialogues | Rehearsed exchanges, A1 to B1: you speak one side |
