@@ -33,7 +33,7 @@ python -m sect_academy
 | Mandarin Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
 | Japanese A1, A2, B1, B2 | 18 + 18 + 24 + 12 units, 2,420 items | All kana, ~530 kanji; polite and plain style, conditionals, passive and causative, keigo, the rest of N3, business Japanese and written style |
 | Japanese Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
-| Korean A1, A2, B1, B2 | 18 + 17 + 24 + 12 units, 2,216 items | Hangul first, then polite and formal speech, honorifics, reported speech, passives and causatives, written style; Revised Romanization |
+| Korean A1, A2, B1, B2 | 18 + 17 + 24 + 24 units, 2,601 items | Hangul first, then polite and formal speech, honorifics, reported speech, passives and causatives, written style, proverbs, dialects and the news; Revised Romanization |
 | Korean Conversations | 8 units, 50 dialogues | Everyday situations: you speak one side |
 | Picture lessons (all five languages) | 10 pictures, ~103 words each | Drag the words onto the body, skeleton, house, town… |
 | CompTIA Security+ (SY0-801) | 30 units, 982 items | Every exam domain, plus exam-hard practice |

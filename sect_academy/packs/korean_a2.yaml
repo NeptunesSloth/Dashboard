@@ -799,7 +799,7 @@ units:
       - {id: ko2-10-cheobangjeon, type: vocab, l2: "처방전", rom: "cheobangjeon", l1: "prescription", ex: "처방전을 약국에 가져가세요.", ex_rom: "cheobangjeoneul yakguge gajyeogaseyo.", ex_l1: "Take the prescription to the pharmacy."}
       - {id: ko2-10-dachida, type: vocab, l2: "다치다", rom: "dachida", l1: "to get hurt / to injure", ex: "손을 다쳤어요.", ex_rom: "soneul dachyeosseoyo.", ex_l1: "I've hurt my hand."}
       - {id: ko2-10-puk, type: vocab, l2: "푹", rom: "puk", l1: "(rest / sleep) well, deeply", ex: "푹 쉬세요.", ex_rom: "puk swiseyo.", ex_l1: "Get plenty of rest."}
-      - {id: ko2-10-natda, type: vocab, l2: "낫다", rom: "natda", l1: "to get better / to recover", ex: "감기가 다 나았어요.", ex_rom: "gamgiga da naasseoyo.", ex_l1: "My cold has completely cleared up.", note: "ㅅ-irregular: 나아요, 나았어요."}
+      - {id: ko2-10-natda, type: vocab, l2: "낫다", rom: "natda", l1: "to get better / to recover", alt: ["회복하다", "hoebokada"], ex: "감기가 다 나았어요.", ex_rom: "gamgiga da naasseoyo.", ex_l1: "My cold has completely cleared up.", note: "ㅅ-irregular: 나아요, 나았어요."}
       - {id: ko2-10-momsal, type: vocab, l2: "몸살", rom: "momsal", l1: "aches and chills (feeling run-down)", ex: "몸살이 났어요.", ex_rom: "momsari nasseoyo.", ex_l1: "I ache all over."}
       - {id: ko2-10-geongang, type: vocab, l2: "건강", rom: "geongang", l1: "health", ex: "건강이 제일 중요해요.", ex_rom: "geongangi jeil jungyohaeyo.", ex_l1: "Health is the most important thing.", note: "건강하다 = to be healthy. 건강하세요! = stay well. 중요하다 = to be important."}
       - {id: ko2-10-haru, type: vocab, l2: "하루", rom: "haru", l1: "one day / a day", ex: "하루 종일 잤어요.", ex_rom: "haru jongil jasseoyo.", ex_l1: "I slept all day.", note: "하루 종일 = all day long."}
@@ -984,7 +984,7 @@ units:
       - {id: ko2-12-c1, type: cloze, text: "저는 수영할 수 ___.", answer: "있어요", alt: ["isseoyo"], l1: "I can swim.", note: "-(으)ㄹ 수 있어요 = can."}
       - {id: ko2-12-c2, type: cloze, text: "다리가 아파서 등산을 할 수 ___.", answer: "없어요", alt: ["eopseoyo"], l1: "My leg hurts, so I can't go hiking.", note: "-(으)ㄹ 수 없어요 = can't."}
       - {id: ko2-12-c3, type: cloze, text: "피아노를 ___ 수 있어요?", answer: "칠", alt: ["chil"], l1: "Can you play the piano?", note: "치다 → 칠 수 있어요."}
-      - {id: ko2-12-c4, type: cloze, text: "저는 한국 노래를 ___ 수 있어요.", answer: "부를", alt: ["bureul"], l1: "I can sing Korean songs.", note: "부르다 → 부를 수 있어요."}
+      - {id: ko2-12-c4, type: cloze, text: "저는 한국 노래를 ___ 수 있어요.", answer: "부를", alt: ["bureul", "할", "hal"], l1: "I can sing Korean songs.", note: "부르다 → 부를 수 있어요."}
       - {id: ko2-12-c5, type: cloze, text: "김치를 먹___ 수 있어요?", answer: "을", alt: ["eul"], l1: "Can you eat kimchi?", note: "Consonant stem (먹): 을 수 있어요."}
       - {id: ko2-12-c6, type: cloze, text: "저는 자전거를 ___ 수 없어요.", answer: "탈", alt: ["tal"], l1: "I can't ride a bicycle.", note: "타다 → 탈 수 없어요."}
       - {id: ko2-12-c7, type: cloze, text: "주말에 친구들하고 춤을 ___.", answer: "춰요", alt: ["chwoyo"], l1: "I dance with my friends at the weekend.", note: "추 + 어요 → 춰요."}
@@ -1113,7 +1113,7 @@ units:
       - {id: ko2-14-yeogwon, type: vocab, l2: "여권", rom: "yeogwon", l1: "passport", ex: "여권을 잃어버렸어요!", ex_rom: "yeogwoneul ireobeoryeosseoyo!", ex_l1: "I've lost my passport!"}
       - {id: ko2-14-bihaenggi, type: vocab, l2: "비행기", rom: "bihaenggi", l1: "aeroplane / flight", ex: "비행기가 열 시에 출발해요.", ex_rom: "bihaenggiga yeol sie chulbalhaeyo.", ex_l1: "The plane leaves at ten."}
       - {id: ko2-14-hotel, type: vocab, l2: "호텔", rom: "hotel", l1: "hotel", ex: "호텔이 바다 앞에 있어요.", ex_rom: "hoteri bada ape isseoyo.", ex_l1: "The hotel is right on the sea."}
-      - {id: ko2-14-yeyakada, type: vocab, l2: "예약하다", rom: "yeyakada", l1: "to book / to reserve", ex: "식당을 예약했어요.", ex_rom: "sikdangeul yeyakaesseoyo.", ex_l1: "I've booked a restaurant."}
+      - {id: ko2-14-yeyakada, type: vocab, l2: "예약하다", rom: "yeyakada", l1: "to book / to reserve", alt: ["예매하다", "yemaehada"], ex: "식당을 예약했어요.", ex_rom: "sikdangeul yeyakaesseoyo.", ex_l1: "I've booked a restaurant."}
       - {id: ko2-14-jim, type: vocab, l2: "짐", rom: "jim", l1: "luggage / bags", ex: "짐이 너무 많아요.", ex_rom: "jimi neomu manayo.", ex_l1: "I have too much luggage."}
       - {id: ko2-14-gugyeonghada, type: vocab, l2: "구경하다", rom: "gugyeonghada", l1: "to look around / to go sightseeing", ex: "시장을 구경했어요.", ex_rom: "sijangeul gugyeonghaesseoyo.", ex_l1: "I looked around the market."}
       - {id: ko2-14-gyeongchi, type: vocab, l2: "경치", rom: "gyeongchi", l1: "scenery / the view", ex: "경치가 정말 아름다워요.", ex_rom: "gyeongchiga jeongmal areumdawoyo.", ex_l1: "The scenery is really beautiful.", note: "아름답다 (beautiful) is ㅂ-irregular: 아름다워요."}
@@ -1125,7 +1125,7 @@ units:
       - {id: ko2-14-hyuga, type: vocab, l2: "휴가", rom: "hyuga", l1: "holiday / time off (from work)", ex: "여름 휴가 때 부산에 가요.", ex_rom: "yeoreum hyuga ttae busane gayo.", ex_l1: "I'm going to Busan for my summer holiday."}
       - {id: ko2-14-sukso, type: vocab, l2: "숙소", rom: "sukso", l1: "accommodation / where you are staying", ex: "숙소가 역 근처에 있어요.", ex_rom: "suksoga yeok geuncheoe isseoyo.", ex_l1: "Our accommodation is near the station."}
       - {id: ko2-14-jido, type: vocab, l2: "지도", rom: "jido", l1: "map", ex: "지도를 봐요.", ex_rom: "jidoreul bwayo.", ex_l1: "Let's look at the map."}
-      - {id: ko2-14-oeguk, type: vocab, l2: "외국", rom: "oeguk", l1: "a foreign country / abroad", ex: "외국에 가 봤어요?", ex_rom: "oeguge ga bwasseoyo?", ex_l1: "Have you ever been abroad?", note: "외국 사람 / 외국인 = foreigner."}
+      - {id: ko2-14-oeguk, type: vocab, l2: "외국", rom: "oeguk", l1: "a foreign country / abroad", alt: ["해외", "haeoe"], ex: "외국에 가 봤어요?", ex_rom: "oeguge ga bwasseoyo?", ex_l1: "Have you ever been abroad?", note: "외국 사람 / 외국인 = foreigner."}
       - {id: ko2-14-jejudo, type: vocab, l2: "제주도", rom: "jejudo", l1: "Jeju Island", ex: "제주도에 비행기로 가요.", ex_rom: "jejudoe bihaenggiro gayo.", ex_l1: "I'm going to Jeju by plane."}
       - {id: ko2-14-gwangwanggaek, type: vocab, l2: "관광객", rom: "gwangwanggaek", l1: "tourist", ex: "여름에는 관광객이 많아요.", ex_rom: "yeoreumeneun gwangwanggaegi manayo.", ex_l1: "There are lots of tourists in summer."}
       - {id: ko2-14-danyeooseyo, type: phrase, l2: "여행 잘 다녀오세요.", rom: "yeohaeng jal danyeooseyo", l1: "Have a good trip! (to someone leaving and coming back)", alt: ["잘 다녀오세요.", "jal danyeooseyo"]}
@@ -1296,7 +1296,7 @@ units:
       - {id: ko2-16-c1, type: cloze, text: "저기 안경을 ___ 사람이 제 형이에요.", answer: "쓴", alt: ["sseun", "쓰고 있는", "sseugo inneun"], l1: "The person over there with glasses on is my older brother.", note: "Something worn: the finished form, 쓴."}
       - {id: ko2-16-c2, type: cloze, text: "어제 ___ 영화가 재미있었어요.", answer: "본", alt: ["bon"], l1: "The film I saw yesterday was fun.", note: "Finished action: 보다 → 본."}
       - {id: ko2-16-c3, type: cloze, text: "지금 커피를 마시___ 사람이 누구예요?", answer: "는", alt: ["neun"], l1: "Who is the person drinking coffee right now?", note: "Happening now: -는."}
-      - {id: ko2-16-c4, type: cloze, text: "주말에 ___ 책이 있어요?", answer: "읽을", alt: ["ilgeul"], l1: "Do you have a book to read at the weekend?", note: "Not yet done: -(으)ㄹ. 읽다 → 읽을."}
+      - {id: ko2-16-c4, type: cloze, text: "주말에 ___ 책이 있어요?", answer: "읽을", alt: ["ilgeul", "볼", "bol"], l1: "Do you have a book to read at the weekend?", note: "Not yet done: -(으)ㄹ. 읽다 → 읽을."}
       - {id: ko2-16-c5, type: cloze, text: "제 친구는 아주 ___ 사람이에요.", answer: "친절한", alt: ["chinjeolhan", "착한", "chakan"], l1: "My friend is a very kind person.", note: "Adjective + ㄴ before a noun."}
       - {id: ko2-16-c6, type: cloze, text: "저는 ___ 강아지를 좋아해요.", answer: "귀여운", alt: ["gwiyeoun"], l1: "I like cute puppies.", note: "귀엽다: ㅂ → 우, then ㄴ: 귀여운."}
       - {id: ko2-16-c7, type: cloze, text: "이 식당에는 정말 ___ 음식이 많아요.", answer: "맛있는", alt: ["masinneun"], l1: "This restaurant has lots of really tasty dishes.", note: "있다 / 없다 words take -는: 맛있는."}
