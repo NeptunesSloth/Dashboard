@@ -265,7 +265,9 @@ may carry `domain` (the exam domain it counts toward in a mock, when not the uni
   sub-mode command typed after `exit` has left its mode is wrong. Steps come in the order written, except within
   an `any_order` run (contiguous steps, none of which enters or leaves a mode); a line that is none of the steps
   makes the answer wrong. Write each step's forms in full, as the router shows them; list a second form only for a
-  real alternative (`area 0` / `area 0.0.0.0`, `ip domain-name` / `ip domain name`). **The validator reads every
+  real alternative (`area 0` / `area 0.0.0.0`, `ip domain-name` / `ip domain name`). A step that opens a sub-mode
+  may list alternatives too (`interface range g0/1 - 2` / `interface range g0/1, g0/2`): they must open the same
+  mode, and the commands under it are right after any of them. **The validator reads every
   form against the IOS table**: a command it does not know is refused (a typo, or a command to add to the table in
   `cli.py` with a test). Write the task so that the order it asks for is the one the steps give ("first … then
   …"), and so that nothing else is needed (say "SW1 supports 802.1Q only" if no encapsulation command is wanted).

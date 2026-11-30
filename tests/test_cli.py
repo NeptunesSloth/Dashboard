@@ -45,6 +45,32 @@ def test_ios_keywords_are_expanded_by_unique_prefix(mode, typed, want):
     assert read(typed, mode) == want
 
 
+@pytest.mark.parametrize("mode, typed, want", [
+    # PortFast with the edge keyword (IOS 15.2(4)E and IOS XE write it so), beside the older forms, which still read
+    ("if", "span portf edge", "spanning-tree portfast edge"),
+    ("if", "spanning-tree portfast edge trunk", "spanning-tree portfast edge trunk"),
+    ("if", "span portf", "spanning-tree portfast"),
+    ("if", "no span portf edge", "no spanning-tree portfast edge"),
+    ("config", "spanning-tree portfast edge default", "spanning-tree portfast edge default"),
+    ("config", "span portf edge bpdug def", "spanning-tree portfast edge bpduguard default"),
+    ("config", "span portf def", "spanning-tree portfast default"),
+    ("config", "span portf bpdug def", "spanning-tree portfast bpduguard default"),
+    # static NAT for one port (port forwarding), beside the one-to-one form
+    ("config", "ip nat in so static tcp 192.168.50.10 443 203.0.113.10 443",
+     "ip nat inside source static tcp 192.168.50.10 443 203.0.113.10 443"),
+    ("config", "ip nat inside source static udp 192.168.50.53 53 203.0.113.12 53",
+     "ip nat inside source static udp 192.168.50.53 53 203.0.113.12 53"),
+    ("config", "ip nat in so stat 192.168.50.10 203.0.113.10", "ip nat inside source static 192.168.50.10 203.0.113.10"),
+])
+def test_portfast_edge_and_static_port_nat_are_known(mode, typed, want):
+    assert read(typed, mode) == want
+
+
+def test_a_half_typed_static_port_nat_is_not_understood():
+    assert read("ip nat inside source static tcp 192.168.50.10 443 203.0.113.10").startswith("?")
+    assert read("spanning-tree portfast edge", "config").startswith("?")      # an interface command, not a global one
+
+
 def test_an_ambiguous_or_unknown_word_is_left_as_typed_and_matches_nothing():
     assert read("con t", "priv") == "?con t"                 # configure or connect: IOS refuses it too
     assert read("s", "if") == "?s"                           # shutdown, speed, switchport, standby ...
@@ -140,6 +166,35 @@ def test_a_sub_mode_command_in_the_wrong_mode_is_wrong():
     item = {"prompt": "R1(config)#", "steps": [["interface g0/0"], ["ip address 10.0.0.1 255.255.255.252"], ["ip route 0.0.0.0 0.0.0.0 10.0.0.2"]]}
     assert grade(["int g0/0", "ip add 10.0.0.1 255.255.255.252", "ip route 0.0.0.0 0.0.0.0 10.0.0.2"], item)[0]
     assert grade(["int g0/0", "ip add 10.0.0.1 255.255.255.252", "exit", "ip route 0.0.0.0 0.0.0.0 10.0.0.2"], item)[0]
+
+
+RANGE_TASK = {"prompt": "SW1(config)#", "steps": [["interface range GigabitEthernet0/1 - 2", "interface range GigabitEthernet0/1, GigabitEthernet0/2"],
+                                                ["channel-group 1 mode active"], ["description UPLINK"]], "any_order": [[1, 2]]}
+
+
+def test_a_step_that_opens_a_sub_mode_may_list_alternative_forms():
+    assert cli.problems(RANGE_TASK) == []
+    assert grade(["int range g0/1 - 2", "channel-g 1 mo act", "desc UPLINK"], RANGE_TASK)[0]
+    # the second form opens the same sub-mode, so the commands under it are right too
+    assert grade(["int range g0/1, g0/2", "desc UPLINK", "channel-group 1 mode active"], RANGE_TASK)[0]
+    assert grade(["interface range gi0/1 , gi0/2", "channel-group 1 mode active", "description UPLINK"], RANGE_TASK)[0]
+    # another range is none of the forms, and what follows it is under the wrong opening command
+    ok, why, status = grade(["int range g0/1 - 3", "channel-group 1 mode active", "desc UPLINK"], RANGE_TASK)
+    assert not ok and why == ["missing", "mode", "mode"] and status == ["extra", "mode", "mode"]
+    # exit still leaves the sub-mode, whichever form opened it
+    ok, why, _ = grade(["int range g0/1, g0/2", "exit", "channel-group 1 mode active", "desc UPLINK"], RANGE_TASK)
+    assert not ok and why == ["", "mode", "mode"]
+    r = cli.grade(RANGE_TASK, ["int range g0/1 - 3", "channel-group 1 mode active", "desc UPLINK"])
+    assert r["typed"][1]["note"] == ("typed under interface range gigabitethernet0/1-3: it belongs under "
+                                     "interface range gigabitethernet0/1-2")
+
+
+def test_the_forms_of_a_step_must_open_the_same_mode():
+    item = {"prompt": "R1(config)#", "steps": [["interface GigabitEthernet0/0", "interface GigabitEthernet0/0.10"], ["description WAN"]]}
+    assert any("different modes" in e for e in cli.problems(item))
+    # forms of a step that stays in its mode are unaffected
+    assert cli.problems({**IF_TASK, "any_order": [], "steps": IF_TASK["steps"][:2] + [["ip address 192.168.10.1 255.255.255.0",
+                                                                                         "ip address 192.168.10.1 255.255.255.0 secondary"]]}) == []
 
 
 def test_each_line_comes_back_with_its_prompt_and_what_it_was():

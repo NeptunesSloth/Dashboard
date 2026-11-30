@@ -17,7 +17,9 @@ lines typed: the page never sees the answer, and the shown prompt (``prompts``) 
 ``exit``, ``end``, ``show …``, ``do show …``, ping / traceroute and saving the configuration are not marked
 unless a step asks for one; but ``exit`` and ``end`` still move the mode, so a sub-mode command typed after
 ``exit`` has left its mode is wrong ("typed in the wrong mode"). Steps come in the order written, except those
-named together in ``any_order`` (contiguous runs). A line that is none of the steps makes the answer wrong.
+named together in ``any_order`` (contiguous runs). A line that is none of the steps makes the answer wrong. A step
+that opens a sub-mode may list alternative forms (``interface range g0/1 - 2`` / ``interface range g0/1, g0/2``):
+the commands under it are right after any of them.
 
 **Linux** and **Windows** (``shell: linux`` / ``windows``): no keyword table. Spaces are collapsed; Linux keeps
 case (``ls -R`` is not ``ls -r``), Windows ignores it. Every accepted form must be listed. Blank lines, comments
@@ -215,6 +217,7 @@ ip nat inside source list <w> interface <if> overload
 ip nat inside source list <w> pool <w>
 ip nat inside source list <w> pool <w> overload
 ip nat inside source static <w> <w>
+ip nat inside source static tcp|udp <w> <w> <w> <w>
 ip nat pool <w> <w> <w> netmask <w>
 ip nat pool <w> <w> <w> prefix-length <w>
 access-list <w> permit|deny <ace>
@@ -235,6 +238,8 @@ spanning-tree vlan <w> root primary|secondary
 spanning-tree vlan <w> priority <w>
 spanning-tree portfast default
 spanning-tree portfast bpduguard default
+spanning-tree portfast edge default
+spanning-tree portfast edge bpduguard default
 spanning-tree loopguard default
 vtp mode server|client|transparent|off
 vtp domain <w>
@@ -315,6 +320,8 @@ switchport port-security aging time <w>
 spanning-tree portfast
 spanning-tree portfast trunk
 spanning-tree portfast disable
+spanning-tree portfast edge
+spanning-tree portfast edge trunk
 spanning-tree bpduguard enable|disable
 spanning-tree guard root|loop|none
 spanning-tree cost <w>
@@ -706,25 +713,31 @@ def groups(item: dict) -> list[list[int]]:
 
 def plan(item: dict) -> list[dict]:
     """Each step read as the grader reads it: {forms: normalised forms, show: the first form as written, ctx: the
-    command that opened the sub-mode it is typed in ("" outside one), mode, sub: a command of a sub-mode (so the
-    mode it is typed in matters), ok: every form understood, bad: the forms that were not}."""
+    command that opened the sub-mode it is typed in ("" outside one; as its first form reads), ctxs: that command as
+    any of its step's forms reads (``interface range g0/1 - 2`` / ``interface range g0/1, g0/2``), mode, sub: a
+    command of a sub-mode (so the mode it is typed in matters), ok: every form understood, bad: the forms that were
+    not, moves: it enters or leaves a mode, lands: the modes its forms leave IOS in}."""
     shell = item.get("shell", "ios")
     steps = step_forms(item)
     out = []
     if shell != "ios":
         for forms in steps:
-            out.append({"forms": {plain(f, shell) for f in forms}, "show": forms[0], "ctx": "", "mode": "", "sub": False,
-                        "ok": True, "bad": [], "moves": False})
+            out.append({"forms": {plain(f, shell) for f in forms}, "show": forms[0], "ctx": "", "ctxs": {""}, "mode": "",
+                        "sub": False, "ok": True, "bad": [], "moves": False, "lands": {""}})
         return out
     s = Session(item.get("prompt", ""))
+    ctxs = {""}                                  # the opening command of the sub-mode, as any of its forms reads
     for forms in steps:
-        before = s.copy()
-        reads = [before.copy().feed(f) for f in forms]
-        info = s.feed(forms[0])
-        moves = (s.mode, s.ctx) != (before.mode, before.ctx)
-        out.append({"forms": {r["text"] for r in reads}, "show": forms[0], "ctx": before.ctx, "mode": before.mode,
-                    "sub": info["where"] == "sub" and bool(before.ctx), "ok": all(r["ok"] for r in reads),
-                    "bad": [f for f, r in zip(forms, reads) if not r["ok"]], "moves": moves})
+        before = s
+        afters = [before.copy() for _ in forms]
+        reads = [a.feed(f) for a, f in zip(afters, forms)]
+        s = afters[0]                            # the session goes on as the first form leaves it
+        moves = any((a.mode, a.ctx) != (before.mode, before.ctx) for a in afters)
+        out.append({"forms": {r["text"] for r in reads}, "show": forms[0], "ctx": before.ctx, "ctxs": ctxs, "mode": before.mode,
+                    "sub": reads[0]["where"] == "sub" and bool(before.ctx), "ok": all(r["ok"] for r in reads),
+                    "bad": [f for f, r in zip(forms, reads) if not r["ok"]], "moves": moves, "lands": {a.mode for a in afters}})
+        if moves:
+            ctxs = {a.ctx for a in afters}
     return out
 
 
@@ -740,6 +753,8 @@ def problems(item: dict) -> list[str]:
             errs.append(f"step {n}: {f!r} is not a command the IOS table knows in {MODE_NAMES.get(st['mode'], st['mode'])}")
         if len(st["forms"]) != len(step_forms(item)[n]):
             errs.append(f"step {n}: two of its forms read as the same command")
+        if len(st["lands"]) > 1:
+            errs.append(f"step {n}: its forms leave IOS in different modes ({', '.join(sorted(st['lands']))})")
     for g in groups(item):
         if shell == "ios" and any(steps[i]["moves"] for i in g if i < len(steps)):
             errs.append(f"any_order {g}: a step that enters or leaves a mode cannot change places")
@@ -818,7 +833,7 @@ def grade(item: dict, typed: list[str]) -> dict:
         k = got[i]
         why = "missing" if k is None else "order" if late[i] else ""
         if not why and shell == "ios" and (read_lines[k]["text"] not in st["forms"]
-                                           or (st["sub"] and read_lines[k]["ctx"] != st["ctx"])):
+                                           or (st["sub"] and read_lines[k]["ctx"] not in st["ctxs"])):
             why = "mode"
             status[k]["status"] = "mode"
         out_steps.append({"n": i, "ok": not why, "expected": st["show"], "given": lines[k] if k is not None else "", "why": why,
