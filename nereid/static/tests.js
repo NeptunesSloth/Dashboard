@@ -21,12 +21,13 @@ export function timesHtml(t, rows, { esc, num }) {
 /* ---------------- a full mock: how it runs, chosen at the start ---------------- */
 export function fullStart(t, ctx) {
   const { esc, num, view, start } = ctx;
+  const fwd = /ISC2/.test(String(t.name || ''));   // the way the real exam runs is the one offered first
   view.innerHTML = `<h1>${esc(t.name)}, full length</h1>
     <p class="dim lede">${num(t.full.questions)} questions, ${num(t.full.minutes)} minutes, ${num(t.pass_pct)}% to pass. Choose how it runs.</p>
     <section class="panel"><h2>How the test runs</h2>
       <div class="optset fs-pick" role="radiogroup" aria-label="How the test runs">
-        <label><input type="radio" name="fs-how" value="back" checked><span>Go back and flag</span><span class="dim small">You can return to any question, change an answer and flag questions to look at before you hand the test in, as on CompTIA's exams.</span></label>
-        <label><input type="radio" name="fs-how" value="forward"><span>Forward only</span><span class="dim small">Each answer is final when you go on, and there is no going back, as on ISC2's exams.</span></label>
+        <label><input type="radio" name="fs-how" value="back"${fwd ? '' : ' checked'}><span>Go back and flag</span><span class="dim small">You can return to any question, change an answer and flag questions to look at before you hand the test in, as on CompTIA's exams.</span></label>
+        <label><input type="radio" name="fs-how" value="forward"${fwd ? ' checked' : ''}><span>Forward only</span><span class="dim small">Each answer is final when you go on, and there is no going back, as on ISC2's exams.</span></label>
       </div>
       <div class="row acts"><a class="btn" href="/tests" data-link>Back</a><button class="btn primary grow" id="fs-go">Start the test</button></div></section>`;
   window.scrollTo(0, 0);
