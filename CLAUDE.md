@@ -325,12 +325,13 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   orders common Korean homographs); `C` lines hold each verb form's
   tense/person, given as `gram` ("ser / ir, preterite, 3rd person singular").
   `dict/<lang>/function_*.tsv` (ours) gives function words a learner's gloss
-  shown first (src "core"); `dict/ko/core_ko_en.tsv` (ours) glosses the few
-  course words the Korean data has no entry for (never a word it has; the
+  shown first (src "core"); `dict/ko/core_ko_en.tsv` (ours) glosses the
+  course words the Korean data has no entry for (under 100; never a word it has, each as the course teaches it; the
   kaikki-built files are not edited by hand). `python scripts/lexicon_hit_rate.py es fr ko`
-  measures lookup on every course sentence (99.7% / 99.9% / 99.7% when built,
-  Korean 99.1% with B1 in, the misses mostly people's names;
-  `tests/test_lexicon_fr_ko.py` holds a floor), and `tests/lexicon_common.py`
+  measures lookup on every course sentence, and by level (99.7% / 99.9% / 99.7% when built,
+  Korean 98.8% with C1 in, C1 itself 99.6% through its endings in `lexicon/ko.py` and its words in
+  `core_ko_en.tsv`, the misses mostly people's names; `tests/test_lexicon_fr_ko.py` holds a floor
+  overall and for Korean C1), and `tests/lexicon_common.py`
   checks the first meaning of ~200 common words per language (all five; held
   at 100% by `tests/test_lexicon_common.py`). Korean results carry `rom`,
   `lemma_rom` and `gram` (the particle or ending taken off); My words (Korean)

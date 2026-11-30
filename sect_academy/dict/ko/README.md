@@ -59,10 +59,13 @@ what the course teaches.
 
 ## `core_ko_en.tsv`: our own glosses
 
-`core_ko_en.tsv` (`L <tab> word <tab> gloss`, a few lines, our own, under this
-repository's terms, not Wiktionary's) holds words the Korean courses use that
-`ko_en.tsv.gz` has no entry for and no rule reaches: 분실물, 인분, 기차표,
-여쭤보다 … The lookup shows such a gloss with the source "Core". Rules for it:
+`core_ko_en.tsv` (`L <tab> word <tab> gloss`, under a hundred lines, our own,
+under this repository's terms, not Wiktionary's) holds words the Korean courses
+use that `ko_en.tsv.gz` has no entry for and no rule reaches: 분실물, 인분,
+기차표, 여쭤보다 …, and from C1 the words of its themes (금리, 안보, 정체성,
+유언장, 절충안 …) and of its grammar (둥 of -는 둥 마는 둥, 십상 of -기 십상이다,
+나위 of -(으)ㄹ 나위도 없다, 그지없다). The lookup shows such a gloss with the
+source "Core". Rules for it:
 only a word the data does not have (a test refuses a second opinion on a
 headword), written in the dictionary form, with a gloss that agrees with the
 course item that teaches the word. It is read by `lookup` and so by the
