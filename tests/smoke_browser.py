@@ -491,6 +491,9 @@ def main() -> int:
             if "/api/" in req.url:
                 asked.append(f"{req.method} {urlparse(req.url).path}")
 
+        # the transcript cuts its lines into words for lookup (POST /api/dict/segment) as it opens; let that finish
+        # first, so only what the say-it step itself asks is counted
+        pg.wait_for_load_state("networkidle")
         pg.on("request", note)
         before = len(said)
         n = len(shown)
