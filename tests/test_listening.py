@@ -92,7 +92,7 @@ def _play(s, ex, wrong=0, now=T0, reveal_after=None):
 B1_PACKS = {"french": ("03", "06", "09", "12"), "spanish": ("03", "06", "09", "12"), "mandarin": ("04", "12", "19", "23"),
             "korean": ("06", "12", "18", "24"), "japanese": ("06", "12", "18", "24")}
 B1_CODES = {"french": "fr", "spanish": "es", "mandarin": "zh", "korean": "ko", "japanese": "ja"}
-C1_PACKS = ("french", "spanish", "mandarin", "korean")        # ... and on to B2 and C1 (units 14-16 and 17-19)
+C1_PACKS = ("french", "spanish", "mandarin", "korean", "japanese")     # ... and on to B2 and C1 (units 14-16 and 17-19)
 LATER = {lang: ["B2"] * 3 + ["C1"] * 3 for lang in C1_PACKS}     # the units after B1 (14-16 at B2, 17-19 at C1)
 
 
