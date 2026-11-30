@@ -382,7 +382,9 @@ def _validate_listening(it: dict, iid: str, kind, lang: str, addon: str, err) ->
 
 
 def _validate_units(units, kind, domains: set[str], err, seen_units: set[str], seen_items: set[str],
-                    lang: str = "", addon: str = "") -> None:
+                    lang: str = "", addon: str = "", background: frozenset[str] = frozenset()) -> None:
+    """``background``: the exam domains of weight 0. A unit there is never tested (a topic the exam dropped, kept
+    for what it explains) and may hold as few as two items: only what the exam no longer lists goes there."""
     if not isinstance(units, list) or not units:
         err("no units")
         return
@@ -406,7 +408,7 @@ def _validate_units(units, kind, domains: set[str], err, seen_units: set[str], s
         elif "level" in u and addon != "listen":
             err(f"unit {uid}: level belongs to the units of a listening add-on")
         items = u.get("items")
-        least = 3 if addon == "listen" else 4
+        least = 3 if addon == "listen" else 2 if kind == "cert" and str(u.get("domain", "")) in background else 4
         if not isinstance(items, list) or sum(len(item_ids(it)) for it in items) < least:
             err(f"unit {uid}: needs at least {least} items")
             continue
@@ -632,11 +634,12 @@ def validate_pack(pack, source: str = "", base: dict | None = None) -> list[str]
         extra = set(pack) - {"part_of", "units"}
         if extra:
             err(f"a part file may only contain part_of and units (found {sorted(extra)})")
-        domains = {str(d["id"]) for d in (base.get("exam") or {}).get("domains", [])}
+        doms = (base.get("exam") or {}).get("domains", [])
+        domains = {str(d["id"]) for d in doms}
         seen_units = {u["id"] for u in base.get("units", [])}
         seen_items = {iid for u in base.get("units", []) for it in u["items"] for iid in item_ids(it)}
         _validate_units(pack.get("units"), base.get("kind"), domains, err, seen_units, seen_items, _s(base.get("lang")),
-                        _s(base.get("addon")) if base.get("track") else "")
+                        _s(base.get("addon")) if base.get("track") else "", _background(doms))
         return errs
     pid = _s(pack.get("id"))
     if not _ID.match(pid):
@@ -680,8 +683,14 @@ def validate_pack(pack, source: str = "", base: dict | None = None) -> list[str]
             if doms and abs(total - 100) > 0.5:
                 err(f"exam domain weights sum to {total}, not 100")
     _validate_units(pack.get("units"), kind, domains, err, set(), set(), _s(pack.get("lang")),
-                    _s(pack.get("addon")) if pack.get("track") else "")
+                    _s(pack.get("addon")) if pack.get("track") else "",
+                    _background((pack.get("exam") or {}).get("domains") if kind == "cert" else None))
     return errs
+
+
+def _background(doms) -> frozenset[str]:
+    """The ids of the exam domains of weight 0 (never drawn by a test)."""
+    return frozenset(str(d["id"]) for d in doms or [] if isinstance(d, dict) and d.get("weight") == 0 and "id" in d)
 
 
 def _normalise(pack: dict) -> dict:

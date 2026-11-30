@@ -2144,7 +2144,16 @@ def submit_test(test_id: str, answers: list, now: float | None = None) -> dict:
 # ---------------------------------------------------------------------------
 PLACEMENT_PER_UNIT = {"language": 3, "cert": 2}
 PLACEMENT_MAX_QUESTIONS = 60          # per course, and per stage of a track (a longer stage of a track gets enough to finish it)
-PLACEMENT_TRACK_MAX = 150             # over a whole track (it walks on into the next stage)
+PLACEMENT_TRACK_MAX = 150             # over a whole track (it walks on into the next stage) ...
+PLACEMENT_TRACK_MORE = 60             # ... and this many more for each stage of the walk tested out of from first unit to last
+PLACEMENT_RUN = 6                     # right answers in a row after which a language unit is asked two first, not three
+
+
+def _track_cap(pl: dict) -> int:
+    """The questions the whole walk may take: it grows with every stage passed, so a learner who keeps passing can
+    walk from the stage they start at to C1 in one sitting. A learner who stops passing stops as before (two units
+    failed in a row, or a stage not known from first unit to last), so a beginner's test is no longer."""
+    return PLACEMENT_TRACK_MAX + PLACEMENT_TRACK_MORE * pl.get("stages_done", 0)
 
 
 def _stage_cap(pack: dict) -> int:
@@ -2173,7 +2182,10 @@ def _placement_skip(pl: dict) -> None:
 
 
 def _placement_block(st: dict, pl: dict) -> list[dict]:
-    """The next unit's questions: the hardest format for each sampled item."""
+    """The next unit's questions: the hardest format for each sampled item. A language unit is asked three; after a
+    run of right answers (``PLACEMENT_RUN``) the first two only, the third kept back (``spare``): two right pass the
+    unit and none right fail it, as they would have with the third asked; one right, and the third is asked next
+    (``_placement_top_up``). Passing a unit still takes two right answers of the same three questions."""
     pack = packs.get(pl["stages"][pl["si"]])
     unit = pack["units"][pl["su"]]
     rng = random.Random(f"{pl['seed']}:{unit['id']}")
@@ -2189,8 +2201,21 @@ def _placement_block(st: dict, pl: dict) -> list[dict]:
             mode = it["type"]
         ex = build_exercise(it, mode, pack, pl["seed"])
         block.append(ex)
+    pl.pop("spare", None)
+    if pack["kind"] == "language" and pl.get("run", 0) >= PLACEMENT_RUN and len(block) > 2:
+        pl["spare"] = [(ex["item"], ex["mode"]) for ex in block[2:]]
+        block = block[:2]
     pl["block"] = [(ex["item"], ex["mode"]) for ex in block]
     return block
+
+
+def _placement_top_up(pl: dict, right: int, proven: set[str]) -> list[dict]:
+    """The question kept back from a unit asked two first, when one of the two was right: it decides the unit."""
+    pack = packs.get(pl["stages"][pl["si"]])
+    iid, mode = pl.pop("spare")[0]
+    pl["top"] = {"right": right, "proven": sorted(proven)}
+    pl["block"] = [(iid, mode)]
+    return [build_exercise(packs.item_index()[iid], mode, pack, pl["seed"])]
 
 
 def _placement_where(pl: dict) -> dict:
@@ -2267,8 +2292,11 @@ def placement_answer(placement_id: str, answers: list, now: float | None = None,
 
     Languages stop after two units in a row are failed (the level is found); in a track, a
     stage tested out of from first unit to last leads on into the next stage (with the same
-    rules and its own question cap). Certifications sample every unit, since their units are
-    not a ladder."""
+    rules and its own question cap; the cap over the whole walk grows with each such stage).
+    After a run of right answers a language unit is asked two first and the third only when
+    one of the two was wrong, so a learner who keeps passing gets through a stage in two
+    thirds of the questions. Certifications sample every unit, since their units are not a
+    ladder."""
     now = now or time.time()
     index = packs.item_index()
     with state.LOCK:
@@ -2284,6 +2312,8 @@ def placement_answer(placement_id: str, answers: list, now: float | None = None,
             return {"ok": False, "error": "This placement test has expired. Start it again."}   # the course changed under it
         cur_unit = pack["units"][pl["su"]]
         answers = answers if isinstance(answers, list) else []
+        if pl.get("top") and len(answers) != len(pl.get("block", [])):
+            return {"ok": False, "error": "That block was already answered."}     # the unit's first two, sent again
         right = 0
         proven: set[str] = set()
         feedback = []
@@ -2301,11 +2331,22 @@ def placement_answer(placement_id: str, answers: list, now: float | None = None,
             if ok:
                 proven.add(iid)
             feedback.append({"correct": ok, "expected": res["expected"], **({"expected_k": res["expected_k"]} if res.get("expected_k") else {})})
+            pl["run"] = pl.get("run", 0) + 1 if ok else 0
         n = len(pl.get("block", []))
         pl["asked"] += n
         pl["stage_asked"] += n
         pl["right"] += right
         lang = pack["kind"] == "language"
+        top = pl.pop("top", None)
+        if top:                                     # the third question of a unit asked two first
+            right += top["right"]
+            proven |= set(top["proven"])
+        elif lang and pl.get("spare") and right == 1:
+            block = _placement_top_up(pl, right, proven)
+            state.save()
+            return {"ok": True, "done": False, "feedback": feedback, **_placement_where(pl),
+                    "questions": block, "passed_unit": False}
+        pl.pop("spare", None)
         passed = n > 0 and right >= (2 if lang else n)
         placed = 0
         if passed:
@@ -2323,10 +2364,11 @@ def placement_answer(placement_id: str, answers: list, now: float | None = None,
             # the end of a stage: on into the next one only if every unit of this one was known
             stop = not (pl["stage_passed"] == len(pack["units"]) and pl["si"] + 1 < len(pl["stages"]))
             if not stop:
-                pl.update(si=pl["si"] + 1, su=0, stage_asked=0, stage_passed=0, fails=0)
+                pl.update(si=pl["si"] + 1, su=0, stage_asked=0, stage_passed=0, fails=0,
+                          stages_done=pl.get("stages_done", 0) + 1)
         else:
             stop = pl["stage_asked"] >= _stage_cap(pack) or (lang and pl["fails"] >= 2)
-        stop = stop or pl["asked"] >= PLACEMENT_TRACK_MAX
+        stop = stop or pl["asked"] >= _track_cap(pl)
         if not stop:
             block = _placement_block(st, pl)
             state.save()

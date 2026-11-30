@@ -295,7 +295,10 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   Content: `<course>_hands.yaml`, unit "Hands-on practice", ids `<prefix>-h-NN`.
 - **Exam versions**: CySA+ is CS0-004 (June 2026). CCNA follows v2.0 (first
   test 3 February 2027; v1.1 is live until then). Topics v2.0 dropped sit in
-  `cn-bg-*` units under domain `x` (weight 0), so tests never draw them.
+  `cn-bg-*` units under domain `x` (weight 0), so tests never draw them; A+ Core 1 (220-1201) does the same
+  with `ap1-bg` (the laser imaging process and the troubleshooting method, ids unchanged). A unit under a
+  weight-0 domain may hold as few as two items (the validator; everywhere else four), so nothing is written
+  to fill it.
 - **Offline is a hard rule**: no CDN, no web font, no external URL in anything
   the page loads. The CSP in `app.py` is `default-src 'self'`.
 - **State safety** (`state.py`): atomic fsynced writes, a daily `.bak`, a
@@ -330,12 +333,13 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   orders common Korean homographs); `C` lines hold each verb form's
   tense/person, given as `gram` ("ser / ir, preterite, 3rd person singular").
   `dict/<lang>/function_*.tsv` (ours) gives function words a learner's gloss
-  shown first (src "core"); `dict/ko/core_ko_en.tsv` (ours) glosses the few
-  course words the Korean data has no entry for (never a word it has; the
+  shown first (src "core"); `dict/ko/core_ko_en.tsv` (ours) glosses the
+  course words the Korean data has no entry for (under 100; never a word it has, each as the course teaches it; the
   kaikki-built files are not edited by hand). `python scripts/lexicon_hit_rate.py es fr ko`
-  measures lookup on every course sentence (99.7% / 99.9% / 99.7% when built,
-  Korean 99.1% with B1 in, the misses mostly people's names;
-  `tests/test_lexicon_fr_ko.py` holds a floor), and `tests/lexicon_common.py`
+  measures lookup on every course sentence, and by level (99.7% / 99.9% / 99.7% when built,
+  Korean 98.8% with C1 in, C1 itself 99.6% through its endings in `lexicon/ko.py` and its words in
+  `core_ko_en.tsv`, the misses mostly people's names; `tests/test_lexicon_fr_ko.py` holds a floor
+  overall and for Korean C1), and `tests/lexicon_common.py`
   checks the first meaning of ~200 common words per language (all five; held
   at 100% by `tests/test_lexicon_common.py`). Korean results carry `rom`,
   `lemma_rom` and `gram` (the particle or ending taken off); My words (Korean)
@@ -381,8 +385,12 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   the next stage only once the current one is fully introduced); add-ons keep their
   own. Placement for a track is one test that walks on into the next stage only
   when every unit of the stage was passed (`PLACEMENT_MAX_QUESTIONS` per stage, raised by `_stage_cap` to
-  3 a unit for a longer stage so it can be finished; `PLACEMENT_TRACK_MAX` overall; a new test starts at the
-  first unit of the current stage not yet done, so one cut off by the cap carries on), saved under the track id. The UI deals in
+  3 a unit for a longer stage so it can be finished; `PLACEMENT_TRACK_MAX` overall, plus `PLACEMENT_TRACK_MORE`
+  for each stage passed (`_track_cap`); after `PLACEMENT_RUN` right answers in a row a unit is asked two first, the
+  third only when one of the two was wrong (`spare`, `_placement_top_up`), so a unit is still passed by 2 right of
+  the same 3 and a learner who knows it all reaches C1 in one sitting while a beginner's test is no longer;
+  a new test starts at the first unit of the current stage not yet done, so one cut off by the cap carries on),
+  saved under the track id. The UI deals in
   `OV.tracks` (library card with a level strip, "French · A2" in today/progress).
 - **How a language is taught** (`tests/test_learner.py` pins each): a new item is met, chosen, then comes
   back once later in the same session one form up (`engine._echo_mode`: typed, built from tiles for a

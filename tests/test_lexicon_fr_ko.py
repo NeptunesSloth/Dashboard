@@ -151,6 +151,75 @@ def test_an_older_reading_is_not_displaced_by_a_b1_ending():
     assert ko.lookup("오나", {})["lemma"] == "오다"                 # 비가 오나 봐요: the verb, not 오 "five" + 나 "or"
 
 
+@pytest.mark.parametrize("word,lemma,gram", [
+    # B2: -고자, -는데도, -느니, -다니, -다니까요, -더라, -더라도, -기는커녕, -(으)ㄴ/는다면, -느라고, -자마자, -(으)ㄹ수록 ...
+    ("되고자", "되다", "-고자"), ("말하고자", "말하다", "-고자"), ("먹는데도", "먹다", "-는데도"),
+    ("바쁜데도", "바쁘다", "-ㄴ데도"), ("잤는데도", "자다", "-었는데도"), ("기다리느니", "기다리다", "-느니"),
+    ("버리다니", "버리다", "-다니"), ("떠난다니", "떠나다", "-ㄴ다니"), ("했다니요", "하다", "-었다니요"),
+    ("괜찮다니까요", "괜찮다", "-다니까요"), ("간다니까요", "가다", "-ㄴ다니까요"), ("맛있더라", "맛있다", "-더라"),
+    ("있더라도", "있다", "-더라도"), ("모으기는커녕", "모으다", "-기는커녕"), ("태어난다면", "태어나다", "-ㄴ다면"),
+    ("먹는다면", "먹다", "-는다면"), ("있다면", "있다", "-다면"), ("쓰느라고", "쓰다", "-느라고"),
+    ("나오자마자", "나오다", "-자마자"), ("배울수록", "배우다", "-ㄹ수록"), ("할지", "하다", "-ㄹ지"), ("뽑을지", "뽑다", "-을지"),
+    ("빠르긴", "빠르다", "-긴"), ("훔치지는", "훔치다", "-지는"), ("싸길래", "싸다", "-길래"), ("갔더니", "가다", "-었더니"),
+    ("출발했더라면", "출발하다", "-었더라면"), ("바꿨어야", "바꾸다", "-었어야"), ("모아야겠네요", "모으다", "-아야겠네요"),
+    ("간다면서요", "가다", "-ㄴ다면서요"), ("가벼우며", "가볍다", "-며"),
+    # C1: -거니와, -(으)ㄹ지언정, -(으)ㄴ들, -노라면, -건만, -기에 (망정이지), -다시피, -(으)므로, -(으)ㄹ뿐더러, -되, -고서야
+    ("좋거니와", "좋다", "-거니와"), ("굶을지언정", "굶다", "-을지언정"), ("불편할지언정", "불편하다", "-ㄹ지언정"),
+    ("힘드실지언정", "힘들다", "-ㄹ지언정"), ("후회한들", "후회하다", "-ㄴ들"), ("뛴들", "뛰다", "-ㄴ들"),
+    ("많은들", "많다", "-은들"),
+    ("기다리노라면", "기다리다", "-노라면"), ("왔건만", "오다", "-었건만"), ("있건만", "있다", "-건만"),
+    ("확인했기에", "확인하다", "-었기에"), ("살다시피", "살다", "-다시피"), ("아시다시피", "알다", "-다시피"),
+    ("부족하므로", "부족하다", "-므로"), ("새로울뿐더러", "새롭다", "-ㄹ뿐더러"), ("낮추되", "낮추다", "-되"),
+    ("잃고서야", "잃다", "-고서야"),
+])
+def test_korean_lookup_takes_off_the_endings_of_b2_and_c1(word, lemma, gram, monkeypatch):
+    """By the ending rules alone (the form table emptied), as for B1."""
+    monkeypatch.setattr(ko.dictionary(), "frm", {})
+    r = ko.lookup(word, {})
+    assert r["found"] and r["lemma"] == lemma and r["how"] == "ending" and gram in r["gram"] and not r["weak"], r
+
+
+@pytest.mark.parametrize("word,lemma,gram", [
+    # particles: -(이)야말로, -치고, -(이)나마, -(이)라도, -끼리, -만큼, -은커녕, and the spoken topic ㄴ (그건 = 그것은)
+    ("건강이야말로", "건강", "이야말로"), ("저야말로", "저", "야말로"), ("처음치고는", "처음", "치고"),
+    ("사람치고", "사람", "치고"), ("조금이나마", "조금", "이나마"), ("방이나마", "방", "이나마"), ("빵이라도", "빵", "이라도"),
+    ("커피라도", "커피", "라도"), ("가족끼리", "가족", "끼리"), ("건강만큼", "건강", "만큼"), ("칭찬은커녕", "칭찬", "커녕"),
+    ("그건", "그거", "ㄴ: topic"), ("이건", "이거", "ㄴ: topic"), ("친구란", "친구", "란"),
+    # the copula after a noun: 망정이지 (-기에 망정이지), 마당에 (-는 마당에), 문제이다 (written after a vowel too) ...
+    ("망정이지", "망정", "이지"), ("마당에", "마당", "에"), ("문제이다", "문제", "이다"), ("추세잖아요", "추세", "잖아요"),
+    ("북한이거든요", "북한", "이거든요"), ("사람인지", "사람", "인지"), ("책임일까", "책임", "일까"),
+    ("공휴일이니까", "공휴일", "이니까"), ("유기견이었대요", "유기견", "이었대요"),
+    # nouns that make verbs with 받다, 시키다, 스럽다
+    ("상속받으면", "상속", "noun + 받다"), ("오염시키고", "오염", "noun + 시키다"), ("부담스러워요", "부담", "noun + 스럽다"),
+    # -아/어지다, "become": the stem it is made on, where the data has no -지다 verb
+    ("따뜻해져요", "따뜻하다", "-아/어지다"), ("어려워졌다", "어렵다", "-아/어지다"), ("길어지고", "길다", "-아/어지다"),
+    ("지어진", "짓다", "-아/어지다"), ("심각해지자", "심각하다", "-아/어지다"),
+    # an ending in -지 with a particle on
+    ("판단하는지에", "판단하다", "-는지"), ("커졌는지를", "커지다", "whether"),
+])
+def test_korean_particles_copula_and_derived_verbs_of_b2_and_c1(word, lemma, gram):
+    r = look(word, "ko")
+    assert r["found"] and r["lemma"] == lemma and gram in r["gram"] and not r["weak"], r
+
+
+def test_a_new_reading_does_not_displace_an_older_one():
+    """나라는 is 나라 + 는 (not 나 + 라는), 나는 still 나 + 는; a verb ending never lands on a noun spelled like a stem
+    + 다 while a verb fits (아네요 is 알다, not 아다); 단가 and 한지 are the course's nouns, the verb readings after."""
+    for word, lemma in [("나라는", "나라"), ("나는", "나"), ("저는", "저"), ("아네요", "알다"), ("내세요", "내다"),
+                        ("바다가", "바다"), ("단가", "단가"), ("한지", "한지"), ("살지도", "살다"), ("가셨어요", "가다")]:
+        assert ko.lookup(word, {})["lemma"] == lemma, word
+    assert "달다" in [a["lemma"] for a in ko.lookup("단가", {})["also"]]
+    assert "하다" in [a["lemma"] for a in ko.lookup("한지", {})["also"]]
+
+
+def test_a_quote_inside_an_eojeol_is_left_out_of_the_key():
+    text = "김소월의 '진달래꽃'은 '김민수 올림'이라고"
+    toks = ko.segment(text)
+    assert "".join(t["t"] for t in toks) == text
+    assert [t["k"] for t in toks if t["k"]] == ["김소월의", "진달래꽃은", "김민수", "올림이라고"]
+    assert look("올림'이라고", "ko")["lemma"] == "올림"
+
+
 @pytest.mark.parametrize("word,lemma,how,gram", [
     ("부장님", "부장", "particle", "님: honorific"), ("부장님께서는", "부장", "particle", "님: honorific"),
     ("사장님이", "사장", "particle", "님: honorific"), ("선생님", "선생님", "exact", ""),     # a headword stays whole
@@ -347,9 +416,16 @@ def test_hostile_lookups_are_harmless(lang, bad):
 
 
 # ---------------------------------------------------------------- real text
-@pytest.mark.parametrize("lang,floor", [("fr", 0.97), ("ko", 0.95)])
+@pytest.mark.parametrize("lang,floor", [("fr", 0.97), ("ko", 0.97)])
 def test_hit_rate_on_the_course_sentences(lang, floor):
-    """Measured at 99.9% (fr) and 99.7% (ko) when built; a fall below the floor means lookup or data broke."""
+    """Measured at 99.9% (fr) and 99.7% (ko) when built, ko 98.8% with C1 in (the misses mostly names); a fall
+    below the floor means lookup or data broke."""
     texts = lexicon_hit_rate.sentences(lang)[::3]
     rate, n, misses = lexicon_hit_rate.hit_rate(lang, texts)
     assert n > 300 and rate >= floor, (rate, misses.most_common(10))
+
+
+def test_hit_rate_on_the_korean_c1_sentences():
+    """C1 measured at 99.6% (91.5% before its endings and our own glosses): -는 마당에, -거니와, -(으)ㄹ지언정 …"""
+    rate, n, misses = lexicon_hit_rate.hit_rate("ko", lexicon_hit_rate.sentences("ko", "C1"))
+    assert n > 2000 and rate >= 0.98, (rate, misses.most_common(10))
