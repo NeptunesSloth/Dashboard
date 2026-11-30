@@ -766,9 +766,16 @@ def exercise(ex: dict, it: dict, pack: dict, seed: int = 0, reading: bool = Fals
         ex["scene"] = it["scene"]
         pred = it.get("predict")
         if pred and not card.get("reps"):
-            ex["predict"] = {"q": pred["q"], "options": list(pred["options"])}
-            if pred.get("options_rom"):
-                ex["predict"]["options_rom"] = list(pred["options_rom"])
+            # shuffled: the files list the words that are heard first, which a learner would soon notice
+            order = list(range(len(pred["options"])))
+            rng.shuffle(order)
+            ex["predict"] = {"q": pred["q"], "options": [pred["options"][i] for i in order]}
+            roms = pred.get("options_rom")
+            if roms and len(roms) == len(order):
+                ex["predict"]["options_rom"] = [roms[i] for i in order]
+            elif roms:
+                ex["predict"]["options_rom"] = list(roms)
+                ex["predict"]["options"] = list(pred["options"])
     if reading:
         ex["reading"] = True
         ex["text"] = [_text_line(ln) for ln in it["lines"]]

@@ -516,6 +516,29 @@ def test_a_draw_asks_four_or_five_and_differs_on_return():
                 assert sum(it["questions"][i]["stage"] == "gist" for i in first) in (1, 2)
 
 
+def test_the_prediction_words_are_shown_in_no_telling_order():
+    """The files list the words that are heard first (in 86 of 95 predictions when this was written): shown
+    in file order, "the first three" was the answer. The page gets them shuffled, each with its romanisation."""
+    n = heard_first = 0
+    for p in ("spanish-listen", "japanese-listen", "mandarin-listen", "korean-listen", "french-listen"):
+        pack = packs.get(p)
+        for u in pack["units"]:
+            for it in u["items"]:
+                pred = it.get("predict")
+                if not pred:
+                    continue
+                ex: dict = {}
+                listening.exercise(ex, it, pack, seed=3)
+                shown = ex["predict"]
+                assert sorted(shown["options"]) == sorted(pred["options"]), it["id"]
+                if pred.get("options_rom"):
+                    rom = dict(zip(pred["options"], pred["options_rom"]))
+                    assert [rom[o] for o in shown["options"]] == shown["options_rom"], it["id"]
+                n += 1
+                heard_first += set(shown["options"][:len(pred["heard"])]) == set(pred["heard"])
+    assert n > 80 and heard_first < 0.2 * n, (n, heard_first)
+
+
 def test_detail_questions_are_asked_in_the_order_the_conversation_answers_them():
     """As a listening paper does. Asked in the file's order, the "not said" question (written last) was the
     last true / false of a visit 96 times in 100, so its answer could be given without listening."""
