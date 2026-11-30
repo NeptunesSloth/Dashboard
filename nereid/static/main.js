@@ -10,6 +10,7 @@ import { HANDS, handsHtml, bindHands, ready as handsReady, markedHtml, verdictHt
 import { hasSpeech, voiceFor, speak as say, noVoiceOnce, voiceNote, onVoices, voicesKnown, spokenLangs, hush, WINDOWS_HINT, voiceChoices, chooseVoice, sample as hearVoice } from '/voices.js';
 import { listenExercise, noVoiceHtml } from '/listening.js';
 import { renderPlay, PLAY_ICON } from '/games.js';
+import { timesHtml, fullStart, renderReview, paceLine, examHtml, bindExam, drawPace } from '/tests.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -1553,11 +1554,14 @@ async function renderUnit(cid, uid, keep) {
 }
 
 /* ================= tests (mock exams, checkpoints) and drills ================= */
-async function renderTests() {
+async function renderTests(params) {
+  // tests.js: a finished test read again (?review=<test id>)
+  if (params && params.get('review')) { renderReview(params.get('review'), { api, esc, num, view, HANDS, markedHtml }); return; }
   // A language's levels each have a checkpoint, shown once the level is begun (or is the current one).
   const mine = OV.courses.filter((c) => c.enrolled && (!isStage(c) || c.seen > 0 || c.current_stage));
   view.innerHTML = '<p class="loading">Loading…</p>';
-  const infos = await Promise.all(mine.map((c) => api(`/api/test?course=${encodeURIComponent(c.id)}`)));
+  const [infos, pv] = await Promise.all([Promise.all(mine.map((c) => api(`/api/test?course=${encodeURIComponent(c.id)}`))), api('/api/pace')]);
+  const paceOf = (id) => ((pv && pv.courses) || []).find((x) => x.key === id);      // an exam date and its pace (tests.js)
   // One ledger line per test: its course's ring, what it asks, where you stand, and its buttons. What else there is to
   // say (the readiness list, where the marks went, past results) opens in place under "Details". Mock exams come
   // first, then the checkpoints of the languages; with one or two exams their details start open.
@@ -1568,18 +1572,18 @@ async function renderTests() {
     const key = `test-${c.id}`; const dflt = c.kind !== 'language' && openExams;
     const rd = t.readiness; const ticked = rd ? rd.checks.filter((x) => x.ok).length : 0;
     const last = t.history.length ? t.history[t.history.length - 1] : null;
-    const detail = `${t.full ? `<p class="dim small note-line">Full mock: ${num(t.full.questions)} questions, ${num(t.full.minutes)} min.</p>` : ''}${c.exam ? `<p class="dim small note-line">Modelled on ${esc(c.exam.name)} ${esc(c.exam.code)}: questions are drawn across the official domains by their exam weights, including choose-two and put-in-order questions.${num(t.hands) ? ' As on the real exam, a test opens with hands-on questions (a table to complete, a log to read, items to match or commands to type): one in a quick test, three to five in a full mock. Each counts as one question, right only if every part is right.' : ''}</p>` : ''}
+    const detail = `${examHtml(paceOf(c.id), { esc, num }, pv.today, pv.light)}${t.full ? `<p class="dim small note-line">Full mock: ${num(t.full.questions)} questions, ${num(t.full.minutes)} min.</p>` : ''}${c.exam ? `<p class="dim small note-line">Modelled on ${esc(c.exam.name)} ${esc(c.exam.code)}: questions are drawn across the official domains by their exam weights, including choose-two and put-in-order questions.${num(t.hands) ? ' As on the real exam, a test opens with hands-on questions (a table to complete, a log to read, items to match or commands to type): one in a quick test, three to five in a full mock. Each counts as one question, right only if every part is right.' : ''}</p>` : ''}
         ${rd ? `<div class="ready ${rd.ready ? 'yes' : ''}"><b>${rd.ready ? 'You are ready to book the real exam.' : 'Ready for the real exam when all four are ticked:'}</b>
           <ul class="list">${rd.checks.map((x) => `<li class="quest ${x.ok ? 'done' : ''}"><span class="mark">${x.ok ? ICON.check : ''}</span><span class="grow">${esc(x.label)}</span><span class="dim small">${esc(x.detail)}</span></li>`).join('')}</ul></div>` : ''}
         ${t.weak && t.weak.length ? `<p class="small note-line"><b>Where the marks are going</b> (last three tests): ${t.weak.map((w) => `${esc(w.title)} <span class="tag ${num(w.pct) >= num(t.pass_pct) ? 'good' : 'bad'}">${num(w.pct)}%</span>`).join(' · ')}</p>` : ''}
-        ${t.history.length ? `<ul class="list small history">${t.history.slice().reverse().slice(0, 5).map((h) => `<li><span class="tag ${h.passed ? 'good' : 'bad'}">${h.passed ? 'Passed' : 'Failed'}</span> ${num(h.pct)}% (${num(h.right)}/${num(h.total)})${h.full ? ' full mock' : ''} <span class="dim">${ago(num(h.ts))} ago</span></li>`).join('')}</ul>` : ''}`;
+        ${t.history.length ? `<ul class="list small history">${t.history.slice().reverse().slice(0, 5).map((h) => `<li><span class="tag ${h.passed ? 'good' : 'bad'}">${h.passed ? 'Passed' : 'Failed'}</span> ${num(h.pct)}% (${num(h.right)}/${num(h.total)})${h.full ? ' full mock' : ''} <span class="dim">${ago(num(h.ts))} ago</span> <a href="/tests?review=${encodeURIComponent(h.id)}" data-link class="rv-link">Review</a></li>`).join('')}</ul>` : ''}`;
     const more = (r) => !!(r.c.exam || r.t.readiness || (r.t.weak && r.t.weak.length) || r.t.history.length);
     const has = more({ t, c });
     return `<div class="rw test">
       <div class="rw-line"><span class="rw-ring">${ring(c.seen, c.mastered, c.total, { glyph: markOf(c.lang, shortName(c)), lang: c.lang, label: false })}</span>
         <div class="rw-name"><h3>${esc(t.name)}</h3>
           <p class="dim small">${num(t.questions)} questions, ${num(t.minutes)} minutes, ${num(t.pass_pct)}% to pass</p>
-          ${t.need ? `<p class="dim small">${esc(t.need)}</p>` : ''}
+          ${t.need ? `<p class="dim small">${esc(t.need)}</p>` : ''}${paceLine(paceOf(c.id), { esc })}
           ${rd || last || t.best != null ? `<p class="small rw-ready">${!rd ? '' : rd.ready ? '<span class="tag good">Ready for the real exam</span>' : `<span class="rw-pips"><span class="pips" aria-hidden="true">${rd.checks.map((x) => `<i class="${x.ok ? 'on' : ''}"></i>`).join('')}</span><span class="dim">${num(ticked)} of ${num(rd.checks.length)} ticked for the real exam</span></span>`}
             ${last ? `<span class="rw-last"><span class="tag ${last.passed ? 'good' : 'bad'}">${last.passed ? 'Passed' : 'Failed'} ${num(last.pct)}%</span> <span class="dim">${ago(num(last.ts)) === 'now' ? 'just now' : `${ago(num(last.ts))} ago`}</span></span>` : ''}
             ${t.best != null ? `<span class="dim rw-last">Your best: ${num(t.best)}%</span>` : ''}</p>` : ''}</div>
@@ -1593,6 +1597,7 @@ async function renderTests() {
     ${checks.length ? `<h2 class="sec">Checkpoints</h2><div class="panel rows">${checks.map(testLine).join('')}</div>` : ''}
     ${rows.length ? '' : '<div class="panel dim">Start a course to unlock its test.</div>'}`;
   bindRows();
+  bindExam(view, { api, toast }, () => renderTests());
   if (mine.some((c) => c.kind === 'cert')) {
     const best = (k) => (OV.drills && OV.drills[k] ? ` <span class="dim small">best ${num(OV.drills[k].best)}%, ${num(OV.drills[k].runs)} run${num(OV.drills[k].runs) === 1 ? '' : 's'}</span>` : '');
     view.insertAdjacentHTML('beforeend', `<section class="panel"><h2>Drills</h2><p class="dim small">Ten fresh questions made on the spot, with the working shown. Speed at these comes only from doing a great many.</p>
@@ -1609,7 +1614,9 @@ async function renderTests() {
   if (OV.mistakes) view.insertAdjacentHTML('beforeend', `<section class="panel"><h2>Missed questions</h2><p class="dim small">${num(OV.mistakes)} question${num(OV.mistakes) === 1 ? '' : 's'} you got wrong, in sessions or tests, and have not yet put right.</p>
     <a class="btn primary" href="/study?kind=mistakes" data-link>Work through them</a></section>`);
   view.querySelectorAll('[data-test]').forEach((b) => { b.onclick = () => startTest(b.dataset.test, false); });
-  view.querySelectorAll('[data-full]').forEach((b) => { b.onclick = () => startTest(b.dataset.full, true); });
+  // a full mock: how it runs is chosen first (tests.js)
+  view.querySelectorAll('[data-full]').forEach((b) => { b.onclick = () => { const r = rows.find((x) => x.c.id === b.dataset.full);
+    fullStart(r.t, { esc, num, view, start: (fwd) => startTest(b.dataset.full, true, fwd) }); }; });
 }
 
 const DRILL_LANGS = { es: 'Spanish', fr: 'French', zh: 'Chinese', ja: 'Japanese', ko: 'Korean' };
@@ -1710,11 +1717,18 @@ async function runDrill(kind, opts) {
   window.scrollTo(0, 0);        // (started from low on the Tests page)
 }
 
-async function startTest(course, full) {
-  const t = await api('/api/test/start', { course, full: !!full });
+// ``forward``: an exam-shaped full mock (tests.js offers it): each answer is sent as the question is left and is final
+// there (the server takes it once, in turn: mock.py), so there is no Back, no list of questions and no flag. An
+// ordinary mock goes back freely and flags for review; the flagged ones are listed before it is handed in. The
+// seconds each question is on screen are counted for the result and the review.
+async function startTest(course, full, forward = false) {
+  const t = await api('/api/test/start', { course, full: !!full, forward: !!forward });
   if (t.ok === false) { toast(t.error); return; }
   document.body.classList.add('in-session');
   const qs = t.questions; const answers = qs.map(() => null); const flagged = new Set(); let cur = 0; let over = false; let sending = false;
+  const fwd = !!t.forward; const spent = qs.map(() => 0); let shownAt = Date.now();
+  // (shownAt is null while no question is on screen: the list before handing in)
+  const clockOff = () => { if (shownAt != null) spent[cur] += Math.max(0, Date.now() - shownAt) / 1000; shownAt = Date.now(); };
   const deadline = Date.now() + num(t.minutes) * 60000;
   let timer = null;
   leaveGuard = async () => {
@@ -1724,45 +1738,83 @@ async function startTest(course, full) {
     api('/api/test/abandon', { test: t.test });
     return true;
   };
+  const top = () => `<div class="top timed"><span class="where grow">${esc(t.name)}${fwd ? ' <span class="tag">forward only</span>' : ''}</span><span class="tally num">question <b>${cur + 1}</b> of ${qs.length}</span><span class="timer" id="t-clock" role="timer" aria-label="Time left"></span></div>`;
   const draw = () => {
     const q = qs[cur]; const typed = isTyped(q.mode); const listq = q.mode === 'multi' || q.mode === 'order' || HANDS.has(q.mode);
-    view.innerHTML = `<div class="session"><div class="top timed"><span class="where grow">${esc(t.name)}</span><span class="tally num">question <b>${cur + 1}</b> of ${qs.length}</span><span class="timer" id="t-clock" role="timer" aria-label="Time left"></span></div>
+    view.innerHTML = `<div class="session">${top()}
       <div class="ex"><p class="ask">${esc(q.ask || '')}</p>
       ${questionHtml(q, answers[cur], 't')}
-      <p class="flagrow"><button class="btn quiet" id="t-flag" aria-pressed="${flagged.has(cur)}">${flagged.has(cur) ? '⚑ Flagged for review (tap to clear)' : '⚐ Flag for review'}</button></p>
-      <div class="qnav">${qs.map((_, i) => `<button class="${i === cur ? 'cur' : ''} ${answers[i] ? 'done' : ''} ${flagged.has(i) ? 'flag' : ''}" data-q="${i}" aria-label="Question ${i + 1}${flagged.has(i) ? ', flagged' : ''}${answers[i] ? '' : ', unanswered'}">${i + 1}</button>`).join('')}</div>
-      <div class="foot"><div class="row"><button class="btn grow" id="t-prev" ${cur ? '' : 'disabled'}>Back</button>
+      ${fwd ? '<p class="dim small flagrow">Your answer is final when you go on: this test does not go back.</p>'
+        : `<p class="flagrow"><button class="btn quiet" id="t-flag" aria-pressed="${flagged.has(cur)}">${flagged.has(cur) ? '⚑ Flagged for review (tap to clear)' : '⚐ Flag for review'}</button></p>
+      <div class="qnav">${qs.map((_, i) => `<button class="${i === cur ? 'cur' : ''} ${answers[i] ? 'done' : ''} ${flagged.has(i) ? 'flag' : ''}" data-q="${i}" aria-label="Question ${i + 1}${flagged.has(i) ? ', flagged' : ''}${answers[i] ? '' : ', unanswered'}">${i + 1}</button>`).join('')}</div>`}
+      <div class="foot"><div class="row">${fwd ? '' : `<button class="btn grow" id="t-prev" ${cur ? '' : 'disabled'}>Back</button>`}
         ${cur < qs.length - 1 ? '<button class="btn primary grow" id="t-next">Next</button>' : '<button class="btn primary grow" id="t-done">Submit test</button>'}</div></div></div></div>`;
     const read = bindQuestion(q, answers[cur], (v) => {
       answers[cur] = v;
-      if (!typed && !listq && v) { if (cur < qs.length - 1) move(cur + 1); else draw(); }
+      if (!fwd && !typed && !listq && v) { if (cur < qs.length - 1) move(cur + 1); else draw(); }
     });
     tick();
     const keep = () => { answers[cur] = read(); };
-    function move(n) { keep(); const other = n !== cur; cur = n; draw(); if (other) window.scrollTo(0, 0); }      // another question starts at its top
+    function move(n) { keep(); clockOff(); const other = n !== cur; cur = n; draw(); if (other) window.scrollTo(0, 0); }      // another question starts at its top
+    // forward only: the answer goes to the server as the question is left, and stays as it was given
+    async function onward(last) {
+      keep();
+      if (!answers[cur] && !confirm(`Leave question ${cur + 1} unanswered? This test does not go back to it.`)) return;
+      clockOff();
+      const r = await api('/api/test/step', { test: t.test, n: cur, answer: answers[cur], secs: Math.round(spent[cur]) });
+      if (r.ok === false && r.next == null) { toast(`${r.error} Your answer is still here: try again.`, 8000); return; }
+      if (last) { submit(); return; }
+      cur = r.ok === false ? num(r.next) : cur + 1; draw(); window.scrollTo(0, 0);
+    }
+    if (fwd) {
+      if ($('#t-next')) $('#t-next').onclick = () => onward(false);
+      if ($('#t-done')) $('#t-done').onclick = () => onward(true);
+      keyHandler = (e) => { if (!typed && !listq && /^[1-4]$/.test(e.key)) { const o = view.querySelector(`.opt[data-i="${+e.key - 1}"]`); if (o) o.click(); } };
+      return;
+    }
     view.querySelectorAll('[data-q]').forEach((b) => { b.onclick = () => move(+b.dataset.q); });
     const inp = $('#t-in');
     if (inp) inp.onkeydown = (e) => { if (e.key === 'Enter' && cur < qs.length - 1) move(cur + 1); };
     $('#t-flag').onclick = () => { keep(); if (flagged.has(cur)) flagged.delete(cur); else flagged.add(cur); draw(); };
     $('#t-prev').onclick = () => move(cur - 1);
     if ($('#t-next')) $('#t-next').onclick = () => move(cur + 1);
-    if ($('#t-done')) $('#t-done').onclick = () => { keep(); const blank = answers.filter((a) => !a).length; const fl = flagged.size;
-      const msg = [blank ? `${blank} unanswered` : '', fl ? `${fl} flagged for review` : ''].filter(Boolean).join(' and ');
-      if (!msg || confirm(`You have ${msg}. Submit anyway?`)) submit(); else { const first = [...flagged].sort((a, b) => a - b)[0]; const b0 = answers.findIndex((a) => !a); move(first != null ? first : b0 >= 0 ? b0 : cur); } };
+    if ($('#t-done')) $('#t-done').onclick = () => { keep(); clockOff();
+      if (!flagged.size && answers.every((a) => a)) submit(); else handIn(); };
     keyHandler = (e) => { if (!typed && !listq && /^[1-4]$/.test(e.key)) { const o = view.querySelector(`.opt[data-i="${+e.key - 1}"]`); if (o) o.click(); } };
+  };
+  // Before an ordinary mock is handed in: the questions flagged for review and those not answered, each a step away.
+  const clip = (x, n) => (x.length <= n ? x : `${x.slice(0, n).replace(/\s+\S*$/, '')}…`);      // a long question, cut at a word
+  const handIn = () => {
+    keyHandler = null; shownAt = null;
+    const list = qs.map((q, i) => ({ q, i })).filter(({ i }) => flagged.has(i) || !answers[i]);
+    view.innerHTML = `<div class="session">${top()}
+      <div class="ex handin"><h2>Before you hand it in</h2>
+      <p class="dim">${[flagged.size ? `${flagged.size} flagged for review` : '', answers.filter((a) => !a).length ? `${answers.filter((a) => !a).length} not answered` : ''].filter(Boolean).join(', ')}. Open one to look at it again, or hand the test in as it is.</p>
+      <ul class="list handin-list">${list.map(({ q, i }) => `<li><span class="num handin-n">${i + 1}</span><span class="grow handin-q">${esc(clip(String(q.prompt || q.ask || ''), 140))}</span>
+        ${flagged.has(i) ? '<span class="tag">⚑ flagged</span>' : ''}${answers[i] ? '' : '<span class="tag">not answered</span>'}<button class="btn" data-goq="${i}">Open question ${i + 1}</button></li>`).join('')}</ul>
+      <div class="foot"><div class="row"><button class="btn grow" id="t-back">Back to the test</button><button class="btn primary grow" id="t-hand">Hand it in</button></div></div></div></div>`;
+    tick();
+    view.querySelectorAll('[data-goq]').forEach((b) => { b.onclick = () => { cur = +b.dataset.goq; shownAt = Date.now(); draw(); window.scrollTo(0, 0); }; });
+    $('#t-back').onclick = () => { shownAt = Date.now(); draw(); };
+    $('#t-hand').onclick = () => submit();
+    window.scrollTo(0, 0);
   };
   const tick = () => {
     if (over) return;
     const el = $('#t-clock'); if (!el) return;
     const left = Math.max(0, Math.round((deadline - Date.now()) / 1000));
     el.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; el.classList.toggle('low', left < 60);
-    if (left <= 0 && !over) submit();
+    if (left <= 0 && !over) submit(true);
   };
   timer = setInterval(() => { if (over) clearInterval(timer); else tick(); }, 1000);
-  const submit = async () => {
+  const submit = async (timeUp) => {
     if (over || sending) return; sending = true;
     const live = $('#t-in'); if (live) answers[cur] = live.value.trim() || null;
-    const res = await api('/api/test/submit', { test: t.test, answers });
+    if (timeUp && fwd && $('#t-clock')) {      // time is up on a question not yet sent: it goes as it stands
+      clockOff();
+      await api('/api/test/step', { test: t.test, n: cur, answer: answers[cur], secs: Math.round(spent[cur]) });
+    } else if (timeUp) clockOff();
+    const res = await api('/api/test/submit', { test: t.test, answers, secs: spent.map((s) => Math.round(s)), flags: [...flagged] });
     sending = false;
     if (res.ok === false) {
       // Keep every answer: the learner can submit again once the connection is back.
@@ -1777,8 +1829,10 @@ async function startTest(course, full) {
     view.innerHTML = `<div class="summary result"><h1>${res.passed ? 'You passed' : 'Not passed this time'}</h1>
       <p class="dim">${res.passed ? 'A pass at this level is a good sign for the real thing.' : res.overtime ? 'The time ran out before you finished.' : `You need ${num(res.pass_pct)}% to pass. What you missed is listed below, and the ones you have studied are back in your review queue.`}</p>
       <div class="gains"><div><b class="num">${num(res.pct)}%</b><span>score</span></div><div><b class="num">${num(res.right)}/${num(res.total)}</b><span>correct</span></div><div><b class="num">${num(res.pass_pct)}%</b><span>pass mark</span></div></div>
+      <div class="row center"><a class="btn primary" id="t-review" href="/tests?review=${encodeURIComponent(res.id)}" data-link>Review every question</a></div>
       ${res.domains.length > 1 ? `<section class="panel left"><h2>By domain</h2>${res.domains.map((d) => `<div class="meter"><div class="row small"><span class="grow">${esc(d.title)}</span><b class="num">${num(d.pct)}%</b></div>
         <div class="bar ${num(d.pct) >= num(res.pass_pct) ? 'good' : 'bad'}"><i style="width:${num(d.pct)}%"></i></div></div>`).join('')}</section>` : ''}
+      ${res.times ? timesHtml(res.times, res.review, { esc, num }) : ''}
       ${misses.length ? `<section class="panel left"><h2>What you missed</h2><ul class="list">${misses.map((m) => `<li><b>${esc(m.prompt)}</b>
         ${qs[m.n] && HANDS.has(qs[m.n].mode) ? `<div class="hx-review">${markedHtml(qs[m.n], m)}</div>`      // a hands-on question: every part, marked
           : `<div class="small"><span class="was">${m.given ? esc(m.given) : 'No answer'}</span> <span class="dim">should be</span> <span class="is">${esc(m.expected_k || m.expected)}</span>${m.expected_k ? ` <span class="yomi inline" lang="ja">${esc(m.expected)}</span>` : ''}</div>`}
@@ -1836,6 +1890,7 @@ async function renderProgress(params) {
     <section class="panel" id="aside-panel" aria-labelledby="aside-h"><h2 id="aside-h" tabindex="-1">Cards set aside</h2></section>
     <section class="panel"><h2>Settings</h2>
       <div class="setting"><div class="grow">${named('set-new', 'New items a day, per course')}<span id="set-new-d">A language counts as one course, whatever its level. More items now means more reviews later. 8 is a steady pace. Characters in a script unit (kana, Hangul, first hanzi) count half, so 8 a day is 16 of them.</span></div><input type="number" id="set-new" aria-describedby="set-new-d" min="0" max="40" value="${set.new_per_day}"></div>
+      <div class="pace-set" id="pace-rows" hidden></div>
       <div class="setting"><div class="grow">${named('set-size', 'Session length')}<span id="set-size-d">The number of exercises in one session.</span></div><input type="number" id="set-size" aria-describedby="set-size-d" min="5" max="60" value="${set.session_size}"></div>
       <div class="setting"><div class="grow">${named('set-ret', 'Target recall')}<span id="set-ret-d">How sure you want to be of remembering an item when it comes back. Higher means more reviews.</span></div>
         <select class="in" id="set-ret" aria-describedby="set-ret-d">${[0.85, 0.9, 0.93].map((r) => `<option value="${r}" ${Math.abs(set.retention - r) < 0.005 ? 'selected' : ''}>${Math.round(r * 100)}%</option>`).join('')}</select></div>
@@ -1854,6 +1909,7 @@ async function renderProgress(params) {
     <p class="dim small foot-note">Everything runs on this device: no account, no internet, nothing sent anywhere.</p>`;
   const save = async (patch) => { const r = await api('/api/settings', patch, 'PUT'); if (r.ok === false) toast(r.error); else { Object.assign(OV.settings, r); toast('Saved.'); } };
   drawVoices();
+  drawPace($('#pace-rows'), { api, esc, num, toast });      // new items a day per course (tests.js)
   drawAside(params && params.get('show') === 'aside');      // (a course's "3 set aside" in the Library leads here)
   api('/api/mistakes').then((m) => {
     const el = $('#mistakes-panel'); if (!el || m.ok === false || !m.count) return;
@@ -1864,7 +1920,7 @@ async function renderProgress(params) {
         <div class="small"><span class="was">${x.given ? esc(x.given) : 'No answer'}</span> <span class="dim">should be</span> <span class="is">${esc(x.expected_k || x.expected)}</span>${x.expected_k ? ` <span class="yomi inline" lang="ja">${esc(x.expected)}</span>` : ''}</div></li>`).join('')}</ul>
       <a class="btn primary" href="/study?kind=mistakes" data-link>Work through them</a>`;
   });
-  $('#set-new').onchange = (e) => save({ new_per_day: +e.target.value });
+  $('#set-new').onchange = (e) => save({ new_per_day: +e.target.value }).then(() => drawPace($('#pace-rows'), { api, esc, num, toast }));
   $('#set-size').onchange = (e) => save({ session_size: +e.target.value });
   $('#set-ret').onchange = (e) => save({ retention: +e.target.value });
   $('#set-audio').onchange = (e) => save({ audio: e.target.checked });

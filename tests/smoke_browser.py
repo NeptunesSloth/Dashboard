@@ -212,8 +212,19 @@ def hands_smoke(pg, errors) -> None:
         assert pg.input_value("select[data-b='1']") == truth(it)[1]
     pg.click(f"[data-q='{pg.locator('.qnav button').count() - 1}']")
     pg.click("#t-done")
+    # questions left unanswered: they are listed before the test is handed in (tests.js / mock.py)
+    pg.wait_for_selector("#t-hand", timeout=5000)
+    assert pg.locator("[data-goq]").count() >= 1
+    pg.click("#t-hand")
     pg.wait_for_selector(".summary.result", timeout=10000)
     pg.wait_for_selector(".hx-review .hx-marked .hx-mk.no", timeout=5000)
+    assert "a question on average" in pg.inner_text(".times")
+    # the finished test opens again as a review: every question, filtered, the hands-on one marked part by part
+    pg.click("#t-review")
+    pg.wait_for_selector(".rv-q", timeout=10000)
+    pg.click("[data-show='all']")
+    assert pg.locator(".rv-q:not([hidden])").count() == pg.locator(".rv-q").count() >= 10
+    assert pg.locator(".rv-q .hx-marked").count() >= 1
     pg.evaluate("localStorage.removeItem('nereid.look')")
     assert not [e for e in errors if "hands" in e], errors
 
@@ -472,6 +483,9 @@ def main() -> int:
                 unnamed = pg.evaluate("ids => ids.filter((id) => !document.getElementById(id).labels.length)",
                                       ["set-new", "set-size", "set-ret", "set-audio", "set-hand"])
                 assert not unnamed, f"a setting has no label: {unnamed}"
+                # new items a day per course (tests.js): each number box is named by its course
+                pg.wait_for_function("() => { const el = document.getElementById('pace-rows'); return el && (el.hidden || el.querySelector('input')); }", timeout=10000)
+                assert pg.evaluate("[...document.querySelectorAll('#pace-rows input')].every((i) => i.labels.length)")
             if path == "/library":            # what is not being studied is a ledger: a line each, Start, details in place
                 assert pg.query_selector(".rows.tight [data-enroll]"), "a course that is not being studied cannot be started"
                 more = pg.locator(".rows.tight .rw-more").first

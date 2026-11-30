@@ -131,7 +131,8 @@ def _unseen(st: dict, pack: dict) -> int:
 def _quota(st: dict, now: float, *keys: str) -> int:
     """Today's new-item allowance for a course or track (the setting plus any 'learn more')."""
     extra = st.get("extra_new", {}).get(day_of(st, now), {})
-    return int(st["settings"]["new_per_day"]) + sum(int(extra.get(k, 0)) for k in keys)
+    from . import pace          # per course (pace.py): its own number, else the setting; none in its final week
+    return pace.per_day(st, day_of(st, now), keys[0]) + sum(int(extra.get(k, 0)) for k in keys)
 
 
 def script_unit(unit: dict) -> bool:
@@ -1714,7 +1715,8 @@ def build_session(course: str | None = None, size: int | None = None, now: float
         size = int(min(max(int(size or st["settings"]["session_size"]), 5), 60))
         due = _listen_due(_due_cards(st, ids, now), voices)
         backlog = len(due)
-        reviews = due[:size]
+        from . import pace      # the last day before an exam in its final week: a light session for that course
+        reviews = pace.light(st, due, day_of(st, now))[:size]
         # Review debt comes first: when the backlog is deep, hold new material back. Deep is this session's own
         # queue (more than two sessions of it) or a large backlog over everything studied (``big_backlog``: the
         # learner has been away). What the learner asked for today ("Learn more today") is offered all the same.
@@ -2146,7 +2148,8 @@ def test_info(course: str, now: float | None = None) -> dict:
             need = "" if ready else f"Learn {20 - seen} more items to unlock the checkpoint test."
             minutes, pass_pct = 10, 80
             name = f"{_checkpoint_name(pack)} checkpoint test"
-        history = [t for t in st["tests"] if t["course"] == course][-8:]
+        from . import mock      # (the history lines: a test's summary, and whether it opens as a review: mock.py)
+        history = [mock.brief(t) for t in st["tests"] if t["course"] == course][-8:]
         # where the marks are being lost, over the last three tests
         agg: dict[str, list] = {}
         for t in history[-3:]:
@@ -2161,7 +2164,8 @@ def test_info(course: str, now: float | None = None) -> dict:
                 "hands": hands_n}
 
 
-def start_test(course: str, full: bool = False, now: float | None = None) -> dict:
+def start_test(course: str, full: bool = False, now: float | None = None, forward: bool = False) -> dict:
+    """``forward``: an exam-shaped full mock, forward only (mock.py): each answer is final once given."""
     now = now or time.time()
     info = test_info(course, now)
     if not info.get("ok") or not info["ready"]:
@@ -2195,10 +2199,11 @@ def start_test(course: str, full: bool = False, now: float | None = None) -> dic
         for old in sorted(opens, key=lambda k: opens[k]["started"])[:-3]:
             opens.pop(old, None)
         opens[tid] = {"course": course, "started": now, "minutes": minutes, "full": bool(full),
-                      "pass_pct": info["pass_pct"], "items": [(it["id"], mode) for it, mode in chosen]}
+                      "pass_pct": info["pass_pct"], "items": [(it["id"], mode) for it, mode in chosen],
+                      "seed": seed, **({"forward": True, "got": []} if full and forward else {})}   # (mock.py)
         state.save()
         return {"ok": True, "test": tid, "name": info["name"] + (" (full length)" if full else ""), "minutes": minutes,
-                "pass_pct": info["pass_pct"], "questions": qs, "full": bool(full)}
+                "pass_pct": info["pass_pct"], "questions": qs, "full": bool(full), "forward": bool(full and forward)}
 
 
 def abandon_test(test_id: str) -> dict:
@@ -2210,14 +2215,19 @@ def abandon_test(test_id: str) -> dict:
         return {"ok": True, "abandoned": found}
 
 
-def submit_test(test_id: str, answers: list, now: float | None = None) -> dict:
+def submit_test(test_id: str, answers: list, now: float | None = None, secs: list | None = None, flags: list | None = None) -> dict:
+    """``secs``: the seconds each question was on screen, ``flags``: the questions flagged for review (as the page
+    kept them; mock.py cleans both). A forward-only mock is marked on the answers it was given one by one."""
     now = now or time.time()
+    from . import mock          # every question of a finished test is kept for its review (mock.py)
     index = packs.item_index()
     with state.LOCK:
         st = state.get()
         test = st["open_tests"].pop(test_id, None)
         if not test:
             return {"ok": False, "error": "unknown or already submitted test"}
+        answers, secs, flags = mock.given(test, answers, secs, flags)
+        kept: list = []
         pack = packs.get(test["course"])
         overtime = now - test["started"] > test["minutes"] * 60 + 30
         held = bool(clock.wrong(st, now))          # the date reads wrong (clock.py): marked, but no card is moved by it
@@ -2242,7 +2252,8 @@ def submit_test(test_id: str, answers: list, now: float | None = None) -> dict:
             by_dom.setdefault(dom, [0, 0])
             by_dom[dom][0] += ok
             by_dom[dom][1] += 1
-            review.append({"n": i, "correct": ok, "given": shown, "expected": res["expected"],
+            kept.append(mock.row(iid, mode, given, ok, secs, flags, i, dom))
+            review.append({"n": i, "correct": ok, "given": shown, "expected": res["expected"], **mock.marks(kept[-1]),
                            **({"expected_k": res["expected_k"]} if res.get("expected_k") else {}),
                            "prompt": it.get("q") or it.get("l1") or it.get("text", "")
                                      or (it["lines"][int(mode.split(":", 1)[1])]["l1"] if mode.startswith("line:") else ""),
@@ -2267,14 +2278,15 @@ def submit_test(test_id: str, answers: list, now: float | None = None) -> dict:
         summary = {"id": test_id, "course": test["course"], "ts": now, "pct": pct, "passed": passed,
                    "right": right, "total": total, "overtime": overtime, "full": bool(test.get("full")),
                    "domains": [{"id": d["id"], "title": d["title"], "right": d["right"], "total": d["total"]} for d in domains]}
-        st["tests"] = (st["tests"] + [summary])[-200:]
+        st["tests"] = mock.trim((st["tests"] + [{**summary, **mock.detail(test, kept)}])[-200:])      # (the detail: mock.py)
         events = [{"kind": "good" if passed else "info",
                    "text": f"Test passed with {pct}%." if passed else f"Test attempt: {pct}%. "
                            + ("The date on this device looks wrong, so no review was moved. Home says what to check." if held
                               else "What you missed is back in your review queue.")}]
         state.save()
         return {"ok": True, **summary, "domains": sorted(domains, key=lambda d: d["id"]),
-                "review": review, "pass_pct": test["pass_pct"], "events": events}
+                "review": review, "pass_pct": test["pass_pct"], "events": events,
+                "times": mock.times(kept, titles), "forward": bool(test.get("forward"))}
 
 
 # ---------------------------------------------------------------------------
@@ -2579,7 +2591,7 @@ def placement_answer(placement_id: str, answers: list, now: float | None = None,
 # ---------------------------------------------------------------------------
 # overview + stats
 # ---------------------------------------------------------------------------
-def _more_to_meet(st: dict, c: dict) -> bool:
+def _more_to_meet(st: dict, c: dict, now: float | None = None) -> bool:
     """Could this course (its ``course_stats``) introduce something new on a later day, as things stand? Not a unit
     waiting for its course unit, not a conversation whose words are not known yet or that has no voice here, and
     nothing at all with new items switched off."""
@@ -2587,7 +2599,8 @@ def _more_to_meet(st: dict, c: dict) -> bool:
         return False
     if c["listen"] is not None:
         return c["listen"]["ready"] > 0
-    if int(st["settings"]["new_per_day"]) <= 0:
+    from . import pace          # (pace.py: the course's own number of new items a day)
+    if pace.per_day(st, day_of(st, now or time.time()), c["track"] if c["track"] and not c["addon"] else c["id"]) <= 0:
         return False
     return c["hold"]["open"] > 0 if c["hold"] else c["seen"] < c["total"]
 
@@ -2596,7 +2609,7 @@ def _next_days(st: dict, mine: list[dict], now: float) -> int | None:
     """Once today is done: how many days until there is something to do again. 1 (tomorrow) while a course still
     has new items to give, else the days until the next review falls due; None when nothing is scheduled at all.
     Home says it, so "nothing until tomorrow" is never said of a course whose next review is a month away."""
-    if any(_more_to_meet(st, c) for c in mine):
+    if any(_more_to_meet(st, c, now) for c in mine):
         return 1
     eod, index = end_of_day(st, now), packs.item_index()
     ids = {c["id"] for c in mine if not c["silent"]}
