@@ -155,6 +155,42 @@ def _go_on(pg) -> None:
         pg.wait_for_function("b => !b.isConnected", arg=nxt, timeout=10000)
 
 
+def undo_smoke(pg, before: dict, answer) -> None:
+    """Undo the answer just given (undo.js, undo.py): the quiet control sits in the verdict sheet's corner above "Set
+    this card aside", clear of Continue; it is the next stop after Continue; pressed, the server's state is what it
+    was before the answer (but the day's count of undos) and the same exercise is there again, unanswered. Answered
+    again, it is not offered a second time for that card."""
+    export = "fetch('/api/export').then((r) => r.json())"
+    pg.wait_for_selector(".foot > .verdict .grow, .foot > .verdict", timeout=5000)
+    pg.wait_for_timeout(500)                                                  # (the sheet has come to rest)
+    assert pg.query_selector(".foot > .aside > .undo-open"), "the verdict does not offer to undo the answer"
+    box = pg.evaluate("""() => ['.undo-open', '.aside-open', '#s-next'].map((q) => {
+      const r = document.querySelector(q).getBoundingClientRect(); return [r.top, r.bottom]; })""")
+    assert box[0][1] <= box[1][0] + 0.5 and box[1][1] <= box[2][0] + 0.5, f"the undo control overlaps its neighbours: {box}"
+    assert pg.evaluate("document.activeElement.id") == "s-next"
+    pg.keyboard.press("Tab")
+    assert pg.evaluate("document.activeElement.classList.contains('undo-open')"), "Undo is not the next stop after Continue"
+    pg.keyboard.press("Enter")
+    pg.wait_for_function("() => !document.querySelector('.foot > .verdict')", timeout=10000)
+    now = pg.evaluate(export)
+    for k in ("cards", "mistakes", "sessions", "streak", "clock"):
+        assert now.get(k) == before.get(k), f"undo did not put back {k}"
+    for k, d in now["days"].items():
+        was = dict(before["days"].get(k) or {})
+        if d.get("undos"):
+            assert d["undos"] == was.get("undos", 0) + 1 and {**d, "undos": 0} == {**_blank_day(), **was, "undos": 0}, (d, was)
+        else:
+            assert d == was
+    answer()                                                                  # the same exercise, answered again
+    pg.wait_for_selector(".foot > .verdict", timeout=5000)
+    assert not pg.query_selector(".undo-open"), "an answer given again after an undo is offered undo again"
+
+
+def _blank_day() -> dict:
+    return {"answers": 0, "correct": 0, "reviews": 0, "new": 0, "sessions": 0, "secs": 0, "new_by_course": {},
+            "half_by_course": {}, "courses": [], "typed": 0}
+
+
 def hands_smoke(pg, errors) -> None:
     hands, met, truth = _keys()
     status = pg.evaluate("""async (met) => {
@@ -375,13 +411,19 @@ def main() -> int:
             if pg.query_selector("#s-next"):
                 _go_on(pg)                        # (and wait for that button to go: the next card, or the summary)
             elif pg.query_selector(".opt[data-i]:not(:disabled)"):
+                kept = pg.evaluate("fetch('/api/export').then((r) => r.json())") if not answered else None
                 pg.click(".opt[data-i]:not(:disabled)")
                 pg.wait_for_selector(".verdict", timeout=5000)
+                if kept is not None:              # the first answer is taken back, then given again
+                    undo_smoke(pg, kept, lambda: pg.click(".opt[data-i]:not(:disabled)"))
                 answered += 1
             elif pg.query_selector("#s-in:not(:disabled)"):
+                kept = pg.evaluate("fetch('/api/export').then((r) => r.json())") if not answered else None
                 pg.fill("#s-in", "test")
                 pg.click("#s-check")
                 pg.wait_for_selector(".verdict", timeout=5000)
+                if kept is not None:
+                    undo_smoke(pg, kept, lambda: (pg.fill("#s-in", "test"), pg.click("#s-check")))
                 answered += 1
             pg.wait_for_timeout(60)
         assert answered >= 1, "the study session produced no answerable exercise"
@@ -449,6 +491,8 @@ def main() -> int:
                     where = pg.evaluate("document.querySelector('#s-next').getBoundingClientRect().bottom")
                     assert pg.evaluate("document.activeElement.id") == "s-next"
                     pg.keyboard.press("Tab")                                      # the control is the next stop after Continue
+                    if pg.evaluate("document.activeElement.classList.contains('undo-open')"):
+                        pg.keyboard.press("Tab")                                  # (after "Undo this answer", above it: undo.js)
                     assert pg.evaluate("document.activeElement.classList.contains('aside-open')"), "the control is not reached by Tab"
                     pg.keyboard.press("Enter")
                     pg.wait_for_selector("#aside-note:focus", timeout=5000)
@@ -864,6 +908,116 @@ def main() -> int:
         assert pg.input_value(first) == "Local es-ES", "a saved voice that is not on the device was shown as the choice"
         assert pg.evaluate("window.smokeListened") == [], f"Settings listened: {pg.evaluate('window.smokeListened')}"
 
+        # 6g) reader comforts. Text size: five steps, kept on this device; the page, its "% read" and the words in view
+        #     stay put, and a transcript's lines follow it. Search in the open book (a 500,000-character one: measured):
+        #     accent- and case-blind, places listed with their page, a click goes there and marks the match, Next goes
+        #     on; Japanese by substring. My words as a text file made on the device. The starter shelf: each Spanish
+        #     text says how much of it the learner knows, worked out after the shelf is drawn.
+        big = pg.evaluate("""async () => {
+          const para = 'El viejo pescador miraba el mar desde la puerta de su casa. Nadie sabía su nombre en el pueblo. ';
+          let text = ''; let k = 0;
+          while (text.length < 500000) { text += (k % 40 === 7 ? 'Tenía el Corazón cansado. ' : '') + para + (k % 9 === 0 ? '\\n\\n' : ''); k++; }
+          const r = await fetch('/api/books', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ title: 'El mar', text, lang: 'es' }) });
+          const m = await import('/reader.js');
+          const t0 = performance.now(); const folded = m.foldText(text); const t1 = performance.now();
+          const hits = m.findIn(folded, 'CORAZON'); const t2 = performance.now();
+          const want = text.split('Corazón').length - 1;
+          return { id: (await r.json()).book.id, n: text.length, fold: t1 - t0, find: t2 - t1, hits: hits.at.length, want, same: folded.length === text.length };
+        }""")
+        assert big["same"] and big["hits"] == big["want"] > 100, big
+        assert big["fold"] + big["find"] < 250, f"searching a 500,000-character book took {big['fold'] + big['find']:.0f} ms"
+        print(f"  a 500,000-character book: folded in {big['fold']:.0f} ms, searched in {big['find']:.1f} ms")
+        pg.evaluate("localStorage.removeItem('nereid.text-size')")
+        pg.goto(BASE + f"/read?book={big['id']}", wait_until="load", timeout=25000)
+        pg.wait_for_selector("#rd .w", timeout=20000)
+        for k in range(3):
+            pg.click("#rd-next")
+            pg.wait_for_function("(n) => (document.querySelector('#rd-at') || {}).textContent?.startsWith(n)", arg=f"Page {k + 2} of", timeout=10000)
+        at = pg.inner_text("#rd-at")
+        size0 = pg.evaluate("parseFloat(getComputedStyle(document.querySelector('#rd')).fontSize)")
+        pg.evaluate("window.scrollTo(0, 420)")
+        anchor = pg.evaluate("""() => { const w = [...document.querySelectorAll('#rd .w')].find((x) => x.getBoundingClientRect().bottom > 0);
+          w.id = 'smoke-anchor'; return w.getBoundingClientRect().top; }""")
+        pg.click("[data-size='1']")
+        pg.click("[data-size='1']")
+        assert pg.is_disabled("[data-size='1']"), "the text size has more than five steps"
+        size1 = pg.evaluate("parseFloat(getComputedStyle(document.querySelector('#rd')).fontSize)")
+        moved = pg.evaluate("document.getElementById('smoke-anchor').getBoundingClientRect().top")
+        assert size1 > size0 * 1.2 and pg.inner_text("#rd-at") == at, f"the size did not change, or the page did: {size0} {size1} {at}"
+        assert abs(moved - anchor) < 4, f"the words in view moved with the new size: {anchor} -> {moved}"
+        assert pg.evaluate("localStorage.getItem('nereid.text-size')") == "4", "the text size was not kept on this device"
+        line = pg.evaluate("""() => { const d = document.createElement('div'); d.className = 'ls-text'; d.innerHTML = '<div class="l2">Hola</div>';
+          document.body.appendChild(d); const px = parseFloat(getComputedStyle(d.firstChild).fontSize); d.remove(); return px; }""")
+        assert line > 18.4 * 1.2, f"a transcript's lines do not follow the text size: {line}px"
+        pg.reload(wait_until="load", timeout=25000)
+        pg.wait_for_selector("#rd .w", timeout=20000)
+        assert pg.inner_text("#rd-at") == at and abs(pg.evaluate("parseFloat(getComputedStyle(document.querySelector('#rd')).fontSize)") - size1) < 0.5
+        pg.fill("#rd-q", "corazon")                                    # no accent, no capital
+        pg.wait_for_selector(".rd-hit", timeout=10000)
+        assert pg.inner_text("#rd-count").endswith("places") and "Page" in pg.inner_text(".rd-hit >> nth=0")
+        assert pg.locator(".rd-hit").count() == 100, pg.locator(".rd-hit").count()
+        pg.click(".rd-hit >> nth=5")
+        pg.wait_for_selector("#rd-hit", timeout=10000)
+        assert pg.inner_text("#rd-hit") == "Corazón" and pg.inner_text("#rd-count").startswith("6 of"), pg.inner_text("#rd-found")
+        page6 = pg.inner_text("#rd-at")
+        assert pg.evaluate("(() => { const r = document.getElementById('rd-hit').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })()"), "the match is not in view"
+        pg.click("#rd-fnext")
+        pg.wait_for_function("() => document.querySelector('#rd-count') && document.querySelector('#rd-count').textContent.startsWith('7 of')", timeout=10000)
+        pg.click("#rd-fprev")
+        pg.wait_for_function("() => document.querySelector('#rd-count') && document.querySelector('#rd-count').textContent.startsWith('6 of')", timeout=10000)
+        assert pg.inner_text("#rd-at") == page6 and pg.query_selector("#rd-hit")
+        pg.fill("#rd-q", "zzzz")
+        pg.wait_for_function("() => document.querySelector('#rd-count').textContent === 'Not in this book.'", timeout=10000)
+        pg.press("#rd-q", "Escape")                                     # Escape clears the search, the keys stay in the box
+        pg.wait_for_function("() => document.activeElement.id === 'rd-q' && !document.activeElement.value", timeout=10000)
+        pg.keyboard.type("corazon")
+        pg.wait_for_selector(".rd-hit", timeout=10000)
+        pg.focus(".rd-hit >> nth=2")
+        pg.keyboard.press("Enter")                                      # a place from the list: the keys go on in the text
+        pg.wait_for_function("() => document.activeElement.classList.contains('w') && document.activeElement.contains(document.getElementById('rd-hit'))", timeout=10000)
+        pg.goto(BASE + "/read?book=shelf:ja:niimi-gongitsune", wait_until="load", timeout=25000)
+        pg.wait_for_selector("#rd .w", timeout=20000)
+        pg.fill("#rd-q", "ごん")
+        pg.wait_for_selector(".rd-hit", timeout=10000)
+        pg.press("#rd-q", "Enter")
+        pg.wait_for_selector("#rd-hit", timeout=10000)
+        assert pg.inner_text("#rd-hit") == "ごん" and pg.evaluate("document.activeElement.id") == "rd-q"
+        pg.evaluate("localStorage.removeItem('nereid.text-size')")
+        # My words as a text file: made here (no request), tab-separated, the words still in the app
+        pg.evaluate("""() => fetch('/api/words', { method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ lang: 'es', word: 'casa', meaning: 'house', form: 'casas', ctx: 'Las casas del pueblo son blancas.' }) })""")
+        pg.goto(BASE + "/read?tab=words", wait_until="load", timeout=25000)
+        pg.wait_for_selector("#mw-file", timeout=10000)
+        assert "stay here in the app" in pg.inner_text(".mw-copy")
+        with pg.expect_download(timeout=10000) as dl:
+            pg.click("#mw-file")
+        raw = Path(dl.value.path()).read_bytes()
+        assert raw.startswith(b"\xef\xbb\xbf"), "the file has no UTF-8 mark (a spreadsheet would misread accents)"
+        got = raw.decode("utf-8-sig").split("\r\n")
+        assert got[:3] == ["#separator:tab", "#html:false", "#columns:word\tmeaning\tsentence\tromanisation\tsaved"], got[:3]
+        row = next(r.split("\t") for r in got[1:] if r.startswith("casa\t"))
+        assert row[:4] == ["casa", "house", "Las casas del pueblo son blancas.", ""] and len(row[4]) == 10, row
+        assert dl.value.suggested_filename.startswith("my-words-es-") and dl.value.suggested_filename.endswith(".txt")
+        # the starter shelf: the shelf is drawn first, then each Spanish text says how much of it is known
+        shelf_asked: list[str] = []
+
+        def shelf_ask(req):
+            if "/api/" in req.url:
+                shelf_asked.append(urlparse(req.url).path)
+
+        pg.on("request", shelf_ask)
+        pg.evaluate("localStorage.setItem('nereid.starter-lang', 'es')")
+        pg.goto(BASE + "/read", wait_until="load", timeout=25000)
+        pg.wait_for_selector(".starter [data-known]", timeout=10000)
+        took = pg.evaluate("performance.getEntriesByType('resource').filter((e) => e.name.endsWith('/api/books')).map((e) => e.duration)[0]")
+        print(f"  the shelf's request took {took:.0f} ms")
+        pg.wait_for_function("() => [...document.querySelectorAll('[data-stl=\"es\"] [data-known]')].filter((x) => x.textContent).length >= 3", timeout=60000)
+        first_known = pg.locator("[data-stl='es'] [data-known]").first.inner_text()
+        assert "you know about" in first_known and "% of its words" in first_known, first_known
+        assert pg.is_visible("[data-knote='es']") and "95" in pg.inner_text("[data-knote='es']")
+        assert shelf_asked.index("/api/books") < shelf_asked.index("/api/shelf/known"), shelf_asked
+        pg.remove_listener("request", shelf_ask)
+
         # 6f) hands-on questions of the certificate courses, by day: one of each type (a table, a log, a match, a
         #     terminal) answered in a study session, the first one wrong and the rest right, every part marked with a
         #     tick or a cross and words; the terminal's prompt follows the mode. Then by night a mock that opens with
@@ -987,7 +1141,7 @@ def main() -> int:
     assert not remote, f"the app spoke with a voice that is not on the device: {remote[:5]}"
     assert len({name for name, _ in spoken}) >= 2, f"expected speech in the course and in the reader: {spoken[:5]}"
     assert not errors, f"JS errors: {errors[:5]}"
-    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, tests, drills, progress, settings and holiday mode, search (the / key, a result opened in its unit) and the numbers on Progress, a card set aside in a session and brought back (the list, the Library count, its unit's page), a listening conversation with its say-it step, its gaps to fill and its whole line, the voice picker, hands-on questions (a table, a log, a match and a terminal in a study session by day, a mock opening with one by night, every part marked), the subnet chart written from memory (a wrong cell marked, then clean) and an acronym round, phone, a picture lesson's callouts, both palettes and the Look setting, a painted Home picture)")
+    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), reader comforts (text size, search in a 500,000-character book, My words as a file, the known share of a starter text), library, tests, drills, progress, settings and holiday mode, search (the / key, a result opened in its unit) and the numbers on Progress, an answer undone and given again, a card set aside in a session and brought back (the list, the Library count, its unit's page), a listening conversation with its say-it step, its gaps to fill and its whole line, the voice picker, hands-on questions (a table, a log, a match and a terminal in a study session by day, a mock opening with one by night, every part marked), the subnet chart written from memory (a wrong cell marked, then clean) and an acronym round, phone, a picture lesson's callouts, both palettes and the Look setting, a painted Home picture)")
     return 0
 
 
