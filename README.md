@@ -18,16 +18,26 @@ python -m nereid
 # open http://127.0.0.1:8200
 ```
 
+`requirements.txt` is what the app runs on and nothing else, with every package pinned (Python 3.11 to
+3.14); the tests and tools are in `requirements-dev.txt`.
+
 ## Download and start
 
 For a Windows PC without this repository, `python scripts/build_release.py` makes
-`dist/Nereid-<date>-windows.zip`: the app, its Python packages as Windows wheels (Python 3.11 to 3.14), and
-the start files from `release/`. On the PC:
+`dist/Nereid-<date>-windows.zip`: the app, a Python of its own with the app's packages already installed
+(`python/`), the same packages as Windows wheels for a Python installed on the PC (`wheels/`, Python 3.11 to
+3.14: the fallback), and the start files from `release/`. Nothing has to be installed on the PC, and nothing
+needs the internet once the zip is on it:
 
-1. Install Python 3.14 from python.org once (the Windows installer, 64-bit; tick "Add python.exe to PATH").
-2. Unzip, open the `Nereid` folder and double-click **Start Nereid**. The first start makes `.venv` there
-   and installs the packages from `wheels/` with no internet, then Nereid opens in the browser. Closing the
-   black window stops it. (A Python newer than the wheels downloads its packages once, and says so.)
+1. Unzip, open the `Nereid` folder and double-click **Start Nereid**. It runs `python\python.exe` from that
+   folder, and Nereid opens in the browser. Closing the black window stops it. The first line in that
+   window says which Python is in use.
+2. If the `python` folder is missing or will not start, Start Nereid says so on that first line and uses a
+   Python installed on the PC instead (3.11 to 3.14 from python.org: the Windows installer, 64-bit, with
+   "Add python.exe to PATH" ticked): its first start makes `.venv` in the folder and installs the packages
+   from `wheels/`, also with no internet. (With only a Python the wheels do not cover, it tries the internet
+   once, says so, and if that fails says which Python to install.) Unzipping the download again brings the
+   `python` folder back.
 3. Progress is kept in `%LOCALAPPDATA%\Nereid\nereid_state.json` (with its daily `.bak` and its books), not
    in the unzipped folder, so a newer zip unzipped beside the old one goes on with the same progress. A
    `NEREID_FILE` you set yourself wins. To back up, copy that folder, or Progress → Download backup.
@@ -36,9 +46,78 @@ the start files from `release/`. On the PC:
    Start Nereid before the first start: it is copied over once, and the original is left as it was. It is
    never copied over progress that already exists; to bring one in later, use Restore in Settings.
 
-On macOS or Linux, `sh start.sh` does the same and keeps progress in `~/Library/Application Support/Nereid`
-or `~/.local/share/Nereid`. The Windows wheels do not fit there, so its first start downloads the packages
-once and says so (`--target linux` builds a zip with Linux wheels).
+On macOS or Linux, `sh start.sh` starts it with a Python installed there (3.11 to 3.14) and a `.venv`, and
+keeps progress in `~/Library/Application Support/Nereid` or `~/.local/share/Nereid`. The `python` folder is
+for Windows only and the Windows wheels do not fit there, so its first start downloads the packages once
+and says so (`--target linux` builds a zip with Linux wheels and no Python of its own).
+
+The Python in the zip is CPython 3.14.10 for 64-bit Windows, python.org's "Windows embeddable package". It is
+not in this repository: the build fetches that one file from python.org, refuses it unless it has the SHA-256
+python.org publishes for it (written in `scripts/build_release.py`), and puts it in the zip as it is, but for
+`python314._pth`, the list of folders it looks in. The packages of `requirements.txt` are installed into
+`python/site-packages` when the zip is built, from the same wheels, so the PC needs no pip and no `.venv`.
+The zip is built from `requirements.txt` alone: it pins every package the app runs on, the ones those bring
+with them too, and the build stops if a package needs one the file does not pin, so nothing is chosen on the
+day of the build and no test package is in the zip.
+Nothing in `python/` can be run where the zip is built, so the build checks it by reading it (the packages'
+tags, the compiled files and the DLLs they ask for, every module the app imports); the first start on a real
+PC is the test that is left: step 1 of the checklist below, which is in the zip too, as
+`BEFORE YOU GO OFFLINE.txt`. Licences: see the credits under Reading.
+
+## Before a long time offline
+
+Nereid needs no internet, and it brings its own Python. But Windows needs the internet to install voices
+and to keep its clock right, and you need it to fetch a spare. So do these on the PC you will take, while
+you still have it.
+
+1. Test the first start with the internet off. Unzip the download on that PC, turn on flight mode, and
+   double-click "Start Nereid". You should see a black window whose first line begins "Nereid is using the
+   Python in this folder", soon after it "Nereid is running at http://127.0.0.1:8200", and Nereid opening in
+   your browser. Study one session in each of your courses. Then close the black window, start it again, and
+   check that your progress is still there.
+   - Windows asks whether to run it, or says it protected your PC: Run, or More info then Run anyway. To stop
+     it asking at every start: right-click "Start Nereid", Properties, tick Unblock, OK.
+   - The first line says it "falls back on a Python installed on this PC": the python folder is missing or
+     damaged. Unzip the download again (right-click it, Extract All) into a new folder and start it from
+     there.
+   - It says another program is using port 8200: restart the PC and try again.
+   - Anything else: read what the black window says, and settle it before you leave.
+   <!-- LATER (set a card aside): when setting a card aside is merged, say here, in one line, that a card you cannot check without the internet can be set aside, and where. The same line goes in release/BEFORE YOU GO OFFLINE.txt, at its @LATER@ line. -->
+2. Install a voice for each language you study. In Windows: Settings → Time & language → Language & region →
+   Add a language, with "Text-to-speech" ticked. Windows downloads the voice, so it has to be done now.
+   Restart the browser. Then in Nereid open Progress and look under Settings at "Voices": it lists each
+   language you study with the voice it found on the PC, or "none installed". Press "Hear it" for each.
+   Nereid speaks only with voices that are on the PC, so what you hear now is what you will have. Listening
+   needs one; without a voice, a language is read and typed instead of spoken.
+3. Set the clock. Check the date, the time and the time zone in Windows: Settings → Time & language → Date &
+   time. Nereid has no clock of its own: what is due each day, and whether your streak carries on, follow
+   the PC's date and time zone. Without the internet Windows cannot correct its clock, so look at the date
+   now and then: a wrong date brings cards back too early or too late.
+   <!-- LATER (clock warning): when the clock warning is merged, say here, in one line, what Nereid shows when the PC's date has jumped. The same line goes in release/BEFORE YOU GO OFFLINE.txt, at its @LATER@ line. -->
+4. Know where your progress is. It is not in the unzipped folder: it is in `%LOCALAPPDATA%\Nereid` (paste
+   that into File Explorer's address bar). In it, `nereid_state.json` is your progress,
+   `nereid_state.json.bak` is a copy of it that Nereid makes when it starts, at most once a day, and the
+   `nereid_state.json.books` folder holds your books.
+5. Back up once a week, off the PC. Close Nereid (close the black window), then copy the whole Nereid folder
+   from `%LOCALAPPDATA%` to a USB stick, into a folder named for the date, and keep the last few. The copy
+   Nereid makes by itself is on the same disk as your progress, so it is lost with it. (In Nereid, Progress
+   has "Download backup" under Settings: it saves your progress as one file, without your books.)
+   <!-- LATER (backup generations): when the rotating backups are merged, say here, in one line, how many copies Nereid keeps by itself and where. The same line goes in release/BEFORE YOU GO OFFLINE.txt, at its @LATER@ line. -->
+6. Keep two spares on the USB stick. The zip you unzipped: unzipping it again repairs anything in the Nereid
+   folder. And the Python installer from python.org: the "Windows installer (64-bit)" of Python 3.14, a file
+   named like python-3.14.10-amd64.exe (not the "Python install manager", which downloads Python when it is
+   first used). The installer is only for a PC on which the python folder will not start: install it with
+   "Add python.exe to PATH" ticked, and Start Nereid uses it, still without the internet.
+7. To move to another PC, unzip the zip there and, before the first start, copy your Nereid folder into
+   `%LOCALAPPDATA%` on that PC. Or start Nereid there, choose any course to get past the first screen, then
+   open Progress and under Settings use Restore with a backup file: it replaces everything with what is in
+   the file. Install the voices there too. The voices and the Look you chose are kept by the browser, so
+   choose them again.
+8. The `nereid_state.json.cache` folder beside your progress holds only what Nereid has worked out so that
+   it starts quickly. It is safe to delete and need not be backed up: the next start is a few seconds
+   slower, once.
+
+After this, nothing in Nereid needs the internet.
 
 ## What is in it
 
@@ -172,6 +251,11 @@ optional add-ons of a language, switched on in the library.
   under the Arphic Public License (`nereid/strokes/<lang>/README.md`, the
   licence text in `strokes/zh/ARPHICPL.TXT`). Korean strokes are the app's own
   (`nereid/hangul.py`).
+- The Windows download also carries a Python (`python/` in the zip, not in this repository): CPython
+  3.14.10 from python.org, under the Python Software Foundation License Version 2, whose full text, with
+  the licences of the libraries built into it, is `python/LICENSE.txt` in the zip. The Python packages in
+  `python/site-packages` and `wheels/` (FastAPI, Uvicorn, PyYAML and what they need) keep their own
+  licences, each in its `.dist-info` folder.
 
 ## Running it
 
@@ -215,6 +299,7 @@ address you will type into the browser in `NEREID_HOSTS` (for example
 ## Developing
 
 ```bash
+pip install -r requirements.txt -r requirements-dev.txt   # the app's packages, then the tests' and tools'
 python -m nereid.packs              # validate every course file
 python -m pytest -q                 # tests
 ruff check .                        # lint

@@ -2,7 +2,8 @@ FROM python:3.12-slim
 
 WORKDIR /app
 COPY requirements.txt ./
-RUN pip install --no-cache-dir fastapi==0.136.3 uvicorn==0.48.0 pyyaml==6.0.3
+# what the app runs on, every package pinned: the same file the Windows download is built from
+RUN pip install --no-cache-dir -r requirements.txt
 COPY nereid ./nereid
 # the start command from before the rename (python -m sect_academy), for a compose file that still names it
 COPY sect_academy.py ./

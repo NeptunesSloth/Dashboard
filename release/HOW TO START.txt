@@ -1,10 +1,14 @@
 How to start Nereid
 
-1. Once: install Python @PYTHON_BEST@ from python.org (the Windows installer, 64-bit) and tick "Add python.exe to PATH".
-2. Unzip this download (right-click it, Extract All). After that nothing needs the internet.
-3. In the folder, double-click "Start Nereid" (if Windows warns you: More info, then Run anyway). Nereid opens in your browser; closing its black window stops it.
-4. Your progress is kept in %LOCALAPPDATA%\Nereid, not in this folder (paste that into File Explorer's address bar to open it).
-5. To back up, copy that Nereid folder somewhere safe (it holds your books too), or in Nereid: Progress, Download backup.
-6. To update, unzip the newer zip to a new folder and start it from there: your progress carries on. Delete the old folder when you like.
+1. Unzip this download (right-click it, Extract All). Nothing needs installing and nothing needs the internet: Nereid brings its own Python, in the "python" folder.
+2. In the folder, double-click "Start Nereid" (if Windows warns you: Run, or More info then Run anyway; to stop it asking at every start, right-click "Start Nereid", Properties, tick Unblock, OK). Nereid opens in your browser; closing its black window stops it. The first line in that window says which Python is in use.
+3. Your progress is kept in %LOCALAPPDATA%\Nereid, not in this folder (paste that into File Explorer's address bar to open it).
+4. To back up, copy that Nereid folder somewhere safe (it holds your books too), or in Nereid: Progress, then under Settings, Download backup.
+5. To update, unzip the newer zip to a new folder and start it from there: your progress carries on. Delete the old folder when you like.
+6. Going to be without the internet for a long time? Read "BEFORE YOU GO OFFLINE.txt" in this folder first, while you still have it: the voices Nereid speaks with have to be installed in Windows beforehand, the PC's clock has to be right, and your progress needs a regular copy on a USB stick.
 
-On a Mac or Linux: run "sh start.sh" in a terminal in this folder. Progress is kept in ~/Library/Application Support/Nereid (Mac) or ~/.local/share/Nereid (Linux).
+If the python folder is ever missing or will not start, Start Nereid says so on its first line and uses a Python installed on the PC instead: Python @PYTHONS_TEXT@ from python.org (the Windows installer, 64-bit, with "Add python.exe to PATH" ticked). Its first start then makes a ".venv" folder here from the "wheels" folder, also without the internet. Unzipping this download again brings the python folder back.
+
+On a Mac or Linux: run "sh start.sh" in a terminal in this folder (the python folder is for Windows; there you need Python @PYTHONS_TEXT@ installed). Progress is kept in ~/Library/Application Support/Nereid (Mac) or ~/.local/share/Nereid (Linux).
+
+The python folder is CPython @PYTHON_BUNDLED@ for 64-bit Windows, as python.org publishes it (the "Windows embeddable package"), with one file of it rewritten: @PYTHON_PTH@, the list of folders it looks in. It is under the Python Software Foundation License: the full text is python\LICENSE.txt. The packages in python\site-packages and in wheels are each under their own licence, kept in their .dist-info folders.
