@@ -53,8 +53,8 @@ let lastFail = null;      // the last overview's failure ({error, gone}), or nul
 const NUMERIC = {
   today: ['due', 'new_left', 'new_chars', 'answers', 'correct', 'sessions', 'new', 'reviews', 'next_days'],
   settings: ['new_per_day', 'session_size', 'retention', 'tz_offset_min'],
-  course: ['total', 'seen', 'mastered', 'due', 'new_left', 'new_chars', 'strength', 'units_done'],
-  unit: ['items', 'seen', 'mastered'],
+  course: ['total', 'seen', 'mastered', 'due', 'new_left', 'new_chars', 'strength', 'units_done', 'aside'],
+  unit: ['items', 'seen', 'mastered', 'aside'],
 };
 const fix = (o, keys) => { if (o && typeof o === 'object') keys.forEach((k) => { if (k in o && o[k] !== null) o[k] = num(o[k]); }); return o; };
 function scrub(ov) {
@@ -63,9 +63,9 @@ function scrub(ov) {
   (ov.courses || []).forEach((c) => { fix(c, NUMERIC.course); (c.units || []).forEach((u) => fix(u, NUMERIC.unit)); });
   Object.values(ov.placements || {}).forEach((pl) => fix(pl, ['passed_units', 'units', 'placed', 'asked', 'right']));
   (ov.tracks || []).forEach((t) => {
-    fix(t, ['total', 'seen', 'mastered', 'due', 'new_left', 'new_chars', 'strength', 'units']);
+    fix(t, ['total', 'seen', 'mastered', 'due', 'new_left', 'new_chars', 'strength', 'units', 'aside']);
     (t.stages || []).forEach((x) => fix(x, ['total', 'seen', 'mastered', 'due', 'units', 'pct']));
-    (t.addons || []).forEach((x) => fix(x, ['total', 'seen', 'due', 'new_left', 'units', 'soon']));
+    (t.addons || []).forEach((x) => fix(x, ['total', 'seen', 'due', 'new_left', 'units', 'soon', 'aside']));
     if (t.placement) fix(t.placement, ['passed_units', 'units', 'placed', 'asked', 'right']);
   });
   return ov;
@@ -713,6 +713,22 @@ function runSession(s) {
   // the first answer was a miss (that item already comes back "once more" until it is right) or was typed as a claim.
   const dropEcho = (item) => { for (let i = queue.length - 1; i >= 0; i -= 1) if (queue[i].echo && queue[i].item === item) { queue.splice(i, 1); total -= 1; } };
   const tag = (ex) => (ex.retry ? ' <span class="tag">once more</span>' : ex.echo ? ' <span class="tag">practice</span>' : '');
+  // A card set aside from its marked answer (asideHtml / bindAside below): whatever the session still held for it goes
+  // (its second look, its "once more"; of a picture's pins asked together, that pin and its word), and the session
+  // moves on. The answer already given stays as the server graded it.
+  const dropCard = (item, word) => {
+    for (let i = queue.length - 1; i >= 0; i -= 1) {
+      const q = queue[i];
+      if (q.mode === 'pic_drag' && q.pins) {
+        if (!q.pins.some((x) => x.item === item)) continue;
+        q.pins = q.pins.filter((x) => x.item !== item);
+        const k = (q.chips || []).findIndex((c) => c.l2 === word); if (k >= 0) q.chips.splice(k, 1);
+        if (q.pins.length) { q.item = q.pins[0].item; continue; }
+      } else if (q.item !== item || (q.mode === 'intro' && q.card && q.card.type === 'picture')) continue;
+      queue.splice(i, 1); if (q.mode !== 'intro') total -= 1;
+    }
+  };
+  const setAside = (cards) => bindAside(view.querySelector('.aside'), cards, (card) => { dropCard(card.item, card.label); next(); });
   const st = { done: 0, first: 0, correct: 0, start: Date.now(), events: [], finished: false };
   leaveGuard = async () => {
     if (st.finished || !st.first) return true;
@@ -888,8 +904,9 @@ function runSession(s) {
       const box = view.querySelector('.hx'); if (box) box.outerHTML = markedHtml(ex, res);
       const when = !ex.retry && !s.practice && res.next_days != null ? (num(res.next_days) <= 0 ? 'It returns later in this session.' : `Next review in ${num(res.next_days)} day${num(res.next_days) === 1 ? '' : 's'}.`) : '';
       $('#s-foot').innerHTML = `<div class="verdict ${res.correct ? 'ok' : 'no'}" role="status"><div class="grow">${verdictHtml(ex, res)}${when ? `<p class="dim small">${when}</p>` : ''}</div></div>
-        <button class="btn primary big" id="s-next">Continue</button>`;
+        <button class="btn primary big" id="s-next">Continue</button>${asideHtml()}`;
       const b = $('#s-next'); b.onclick = next; b.focus();
+      setAside([{ item: ex.item }]);
     };
   }
 
@@ -975,8 +992,9 @@ function runSession(s) {
       shell(`<p class="ask">${res.correct ? (right === mine.length ? 'That conversation went well.' : 'You got through it. A few lines to polish.') : 'Let us run that conversation again.'}</p>
         <div class="chat full">${(res.explain.dialogue || []).map((l) => bubble(l.mine ? 'me' : 'them', l.l2, l.l1, '', l.rom, l.l2_k)).join('')}</div>
         <p class="dim small">${right} of ${mine.length} of your lines were right${!ex.retry && res.next_days != null ? (num(res.next_days) <= 0 ? '. It returns later in this session.' : `. Next rehearsal in ${num(res.next_days)} day${num(res.next_days) === 1 ? '' : 's'}.`) : '.'}</p>
-        <div class="foot"><button class="btn primary big" id="s-next">Continue</button></div>`);
+        <div class="foot"><button class="btn primary big" id="s-next">Continue</button>${asideHtml()}</div>`);
       const b = $('#s-next'); b.onclick = next; b.focus();
+      setAside([{ item: ex.item }]);
     };
     step();
   }
@@ -1010,8 +1028,9 @@ function runSession(s) {
             <h3>${wrong.length ? `${num(res.right)} of ${num(res.total)} in place` : 'Every word in its place'}</h3>
             ${wrong.length ? `<p class="dim small">Each slot now shows the word that belongs there; a cross marks the ones you missed. ${wrong.length === 1 ? 'That one comes' : 'Those come'} back in a moment.</p>` : ''}
             ${!ex.retry && !s.practice && nd.length ? `<p class="dim small">${Math.min(...nd.map(num)) <= 0 ? 'Some return later in this session.' : `Next review in ${Math.min(...nd.map(num))} day${Math.min(...nd.map(num)) === 1 ? '' : 's'}.`}</p>` : ''}</div></div>
-            <button class="btn primary big" id="s-next">Continue</button>`;
+            <button class="btn primary big" id="s-next">Continue</button>${asideHtml()}`;
           const b = $('#s-next'); b.onclick = next; b.focus(); keyHandler = null;
+          setAside((res.pins || []).map((r) => ({ item: r.item, label: (r.explain && r.explain.l2) || r.expected })));
         } });
     }
     return tapExercise(ex, { ...ctx,
@@ -1029,6 +1048,7 @@ function runSession(s) {
   // A conversation to hear (listening.js plays it and asks; the server grades each answer and schedules the one card).
   function listening(ex) {
     listenExercise(ex, { view, shell, api, toast, next, audioOn, questionHtml, bindQuestion, session: s.session,
+      aside: { html: asideHtml, bind: (leave) => bindAside(view.querySelector('.aside'), [{ item: ex.item }], (card) => { leave(); dropCard(card.item); next(); }) },
       setKeys: (fn) => { keyHandler = fn; },
       tally: (ok) => { st.first += 1; st.correct += ok ? 1 : 0; st.done += 1; },
       accents: (lang) => ACCENTS[String(lang || '').slice(0, 2)] || [],
@@ -1143,14 +1163,68 @@ function runSession(s) {
     $('#s-foot').innerHTML = `<div class="verdict ${res.correct ? 'ok' : 'no'}" role="status"><div class="grow"><h3>${res.correct ? flag : miss}</h3>
       ${showExpected ? `<div class="ans">${esc(res.expected)}</div>` : ''}${detail}
       ${when ? `<p class="dim small">${when}</p>` : ''}</div></div>
-      <button class="btn primary big" id="s-next">Continue</button>`;
+      <button class="btn primary big" id="s-next">Continue</button>${asideHtml()}`;
     if (TYPED.has(ex.mode) || ex.mode === 'choose_l2') speak(x.l2 || res.expected, ex.lang);
     const b = $('#s-next'); b.onclick = next; b.focus();
     keyHandler = null;
+    setAside([{ item: ex.item }]);
   }
 
   next();
 }
+/* ---------------- cards set aside: the control under a marked answer (and on a unit's page), and its small form ---------------- */
+// The courses cannot be corrected while the app is in use, so a card the learner believes is wrong, or that is broken
+// for them, can be taken out by the learner: after an answer is marked, "Set this card aside" (text, never a button
+// that competes with Continue) opens a small form in place: a note of why, for whoever looks after the courses, then
+// Set aside or Cancel. The server takes the card out of the schedule at once (aside.py) and the session moves on:
+// the card is not asked again in it (dropCard in runSession), and the answer just given stays as it was graded.
+// The same form opens under an item on its unit's page in the Library, for a card remembered rather than met.
+// The list, and "Bring back", are on the Progress page.
+// On the verdict sheet the form is a row of the sheet above the verdict, so the sheet grows upward: the verdict and
+// Continue stay where they are, and what was answered is scrolled clear of the taller sheet (clearOfSheet).
+const ASIDE_NOTE_MAX = 200;        // as aside.NOTE_MAX on the server, which clips the note whatever is sent
+const asideHtml = () => '<div class="aside"><button type="button" class="linkish aside-open" aria-expanded="false">Set this card aside</button></div>';
+// The form, put into ``host``. ``cards``: [{item, label}], more than one only for a picture's pins asked together (the
+// form then asks which word). ``done(card)``: the server has set it aside. ``close()``: Cancel or Escape.
+function asideForm(host, cards, { done, close, where = 'under Progress' }) {
+  host.insertAdjacentHTML('beforeend', `<form class="aside-form" novalidate aria-label="Set this card aside">
+    <p class="aside-h"><b>Set this card aside</b> <span class="dim small">It is not asked again until you bring it back, ${esc(where)}.</span></p>
+    ${cards.length > 1 ? `<label class="aside-f aside-which"><span>Which word?</span><select class="in" id="aside-which">${cards.map((c, i) => `<option value="${num(i)}">${esc(c.label)}</option>`).join('')}</select></label>` : ''}
+    <label class="aside-f"><span>Why? For yourself: the answer looks wrong, a typo… <span class="dim">(optional)</span></span>
+      <input type="text" id="aside-note" maxlength="${ASIDE_NOTE_MAX}" autocomplete="off" enterkeyhint="done"></label>
+    <div class="aside-acts"><button type="submit" class="btn" id="aside-yes">Set aside</button><button type="button" class="btn quiet" id="aside-no">Cancel</button></div></form>`);
+  const form = host.querySelector('.aside-form'); const note = form.querySelector('#aside-note');
+  let busy = false;
+  form.onsubmit = async (e) => {
+    e.preventDefault(); if (busy) return; busy = true;
+    const which = form.querySelector('#aside-which'); const card = cards[which ? num(which.value) : 0] || cards[0];
+    form.querySelectorAll('button').forEach((x) => { x.disabled = true; });
+    const r = await api('/api/aside', { item: card.item, note: note.value.slice(0, ASIDE_NOTE_MAX) });
+    if (r.ok === false) { busy = false; form.querySelectorAll('button').forEach((x) => { x.disabled = false; }); toast(r.error); return; }
+    done(card);
+  };
+  form.querySelector('#aside-no').onclick = close;
+  form.onkeydown = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  return form;
+}
+// The control under a marked answer: ``box`` is what asideHtml() drew.
+function bindAside(box, cards, done) {
+  if (!box) return;
+  if (!cards || !cards.length) { box.remove(); return; }
+  const opener = box.querySelector('.aside-open');
+  const sheet = () => { const foot = box.closest('.foot'); return foot && foot.querySelector(':scope > .verdict') ? foot : null; };
+  const close = () => {
+    const form = box.querySelector('.aside-form'); if (form) form.remove();
+    box.classList.remove('open'); opener.hidden = false; opener.setAttribute('aria-expanded', 'false'); opener.focus();
+  };
+  opener.onclick = () => {
+    opener.hidden = true; opener.setAttribute('aria-expanded', 'true'); box.classList.add('open');
+    const form = asideForm(box, cards, { close, done: (card) => { toast('Set aside; your answer still counts. You can bring it back under Progress.'); done(card); } });
+    (form.querySelector('#aside-which') || form.querySelector('#aside-note')).focus({ preventScroll: !!sheet() });
+    if (sheet()) clearOfSheet(sheet()); else form.scrollIntoView({ block: 'nearest' });
+  };
+}
+
 /* ---------------- layout hints, set here for every module that draws a question ---------------- */
 // Choices short enough to sit two abreast do; a short prompt is set large. When the verdict sheet comes up, what the
 // learner answered (the marked choices, the box they typed in) is scrolled clear of it: the sheet never covers them.
@@ -1248,6 +1322,8 @@ function renderLibrary(params) {
         <span><b>${esc(u.title)}</b><span class="dim small">Picture coming soon: this lesson opens once its picture is ready.</span></span></div>`).join('')}</div></details>`;
   };
   const crest = (o, name) => ring(o.seen, o.mastered, o.total, { glyph: markOf(o.lang, name), lang: o.lang, label: false });
+  // cards the learner has set aside: said on the course's line when there are any; the words lead to the list
+  const asideNote = (o) => (num(o.aside) > 0 ? ` · <a href="/progress?show=aside" data-link class="aside-n">${num(o.aside)} set aside</a>` : '');
   // A course with everything learned and nothing due is not offered a session of 0: it says so (LEARNED) and offers practice.
   const spent = (o, n) => !num(n) && allLearned(o);
   const practise = (o, cls = '') => `<a class="btn ${cls}" href="/study?practice=1&course=${encodeURIComponent(o.id)}" data-link>Practise weak items</a>`;
@@ -1264,7 +1340,7 @@ function renderLibrary(params) {
     <header><span class="crest">${crest(c, shortName(c))}</span>
       <div class="grow"><h2>${esc(c.title)}</h2><p class="dim small">${esc(c.blurb)}</p></div>
       <span class="tag on">${allLearned(c) ? 'All learned' : 'Studying'}</span></header>
-    <p class="small dim meta">${num(c.seen)} of ${num(c.total)} learned · ${num(c.mastered)} mastered · memory ${num(c.strength)}%</p>
+    <p class="small dim meta">${num(c.seen)} of ${num(c.total)} learned · ${num(c.mastered)} mastered · memory ${num(c.strength)}%${asideNote(c)}</p>
       <div class="bar"><i style="width:${Math.round(100 * c.seen / Math.max(c.total, 1))}%"></i></div>${learned(c)}
       <div class="row acts">${study(c, c.due + c.new_left)}
         ${manage(c, (OV.placements || {})[c.id])}</div>
@@ -1294,7 +1370,7 @@ function renderLibrary(params) {
     const addons = t.addons.map((a) => byId(a.id)).filter(Boolean);
     const about = `One course, ${esc(t.span)}: ${num(t.total).toLocaleString('en')} items in ${num(t.units)} units. Each level opens as you finish introducing the one before.`;
     const extras = `${addons.length ? `<div class="addons"><h3>Add-ons</h3>${addons.map((c) => `<div class="addon"><span class="grow"><b>${esc(addonName(c))}</b>
-        <span class="dim small">${c.units.length ? `${esc(ADDON_NOTE[c.addon] || '')} · ${num(c.total)} ${c.addon === 'listen' ? 'conversations' : 'items'}${c.enrolled ? ` · ${num(c.seen)} ${c.addon === 'listen' ? 'heard' : 'learned'}` : ''}` : 'Pictures coming soon'}</span></span>
+        <span class="dim small">${c.units.length ? `${esc(ADDON_NOTE[c.addon] || '')} · ${num(c.total)} ${c.addon === 'listen' ? 'conversations' : 'items'}${c.enrolled ? ` · ${num(c.seen)} ${c.addon === 'listen' ? 'heard' : 'learned'}` : ''}${asideNote(c)}` : 'Pictures coming soon'}</span></span>
         ${c.enrolled && c.due + c.new_left > 0 ? `<a class="btn" href="/study?course=${encodeURIComponent(c.id)}" data-link>Study <span class="num">${num(c.due + c.new_left)}</span></a>` : ''}
         <button type="button" class="toggle" role="switch" aria-checked="${c.enrolled}" data-addon="${esc(c.id)}" ${c.units.length || c.enrolled ? '' : 'disabled'} aria-label="${esc(addonName(c))}: ${c.enrolled ? 'on' : 'off'}"><i></i><span>${c.enrolled ? 'On' : 'Off'}</span></button></div>
         ${c.enrolled && c.hold && c.hold.held ? `<div class="addon held"><span class="grow small"><b>${esc(c.hold.title)}</b> opens after ${afterLabel(c.hold.after)}.
@@ -1313,7 +1389,7 @@ function renderLibrary(params) {
       <div class="grow"><h2>${esc(t.language)}</h2><p class="dim small">${x.about}</p></div>
       <span class="tag on">${allLearned(t) ? 'All learned' : `Studying · ${esc(t.level)}`}</span></header>
     ${x.strip}
-    <p class="small dim meta">${x.cur ? `Now: <b>${esc(x.cur.title.split(' — ').pop())}</b> · ` : ''}${num(t.seen)} of ${num(t.total)} learned · ${num(t.mastered)} mastered · memory ${num(t.strength)}%</p>${learned(t)}
+    <p class="small dim meta">${x.cur ? `Now: <b>${esc(x.cur.title.split(' — ').pop())}</b> · ` : ''}${num(t.seen)} of ${num(t.total)} learned · ${num(t.mastered)} mastered · memory ${num(t.strength)}%${asideNote(t)}</p>${learned(t)}
       <div class="row acts">${study(t, t.due + t.new_left, t.language)}
         ${manage(t, t.placement)}</div>
     ${x.extras}
@@ -1332,13 +1408,13 @@ function renderLibrary(params) {
   const trackLine = (t) => {
     const x = trackParts(t);
     return line(`lib-${t.id}`, t.language, { ringHtml: crest(t, t.language), name: t.language, tag: t.level,
-      sub: `${allLearned(t) ? 'All learned · ' : x.cur ? `${esc(x.cur.title.split(' — ').pop())} · ` : ''}${num(t.mastered)} mastered · memory ${num(t.strength)}%`,
+      sub: `${allLearned(t) ? 'All learned · ' : x.cur ? `${esc(x.cur.title.split(' — ').pop())} · ` : ''}${num(t.mastered)} mastered · memory ${num(t.strength)}%${asideNote(t)}`,
       stat: far(t), acts: today(t, t.due + t.new_left),
       body: `<p class="dim small">${x.about}</p>${learned(t)}${x.strip}<div class="row acts">${manage(t, t.placement)}</div>${x.extras}` });
   };
   const courseLine = (c) => {
     const [name, tag] = named(c);
-    return line(`lib-${c.id}`, name, { ringHtml: crest(c, shortName(c)), name, tag, sub: `${allLearned(c) ? 'All learned · ' : ''}${num(c.mastered)} mastered · memory ${num(c.strength)}%`,
+    return line(`lib-${c.id}`, name, { ringHtml: crest(c, shortName(c)), name, tag, sub: `${allLearned(c) ? 'All learned · ' : ''}${num(c.mastered)} mastered · memory ${num(c.strength)}%${asideNote(c)}`,
       stat: far(c), acts: today(c, c.due + c.new_left),
       body: `<p class="dim small">${esc(c.blurb)}</p>${learned(c)}<div class="row acts">${manage(c, (OV.placements || {})[c.id])}</div>${units(c, true, false, '')}` });
   };
@@ -1372,8 +1448,9 @@ function renderLibrary(params) {
   view.querySelectorAll('[data-more]').forEach((b) => { b.onclick = async () => { const r = await api('/api/learn-more', { course: b.dataset.more, n: 5 }); if (r.ok !== false) { toast('5 more new items added to today.'); go(`/study?course=${encodeURIComponent(b.dataset.more)}`); } else toast(r.error); }; });
 }
 
-async function renderUnit(cid, uid) {
-  view.innerHTML = '<p class="loading">Loading…</p>';
+// ``keep``: drawn again after a card was set aside or brought back: {y, item} keep the place and the focus.
+async function renderUnit(cid, uid, keep) {
+  if (!keep) view.innerHTML = '<p class="loading">Loading…</p>';
   const u = await api(`/api/unit?course=${encodeURIComponent(cid)}&unit=${encodeURIComponent(uid)}`);
   if (u.ok === false) { view.innerHTML = `<div class="panel"><p>${esc(u.error)}</p><a class="btn" href="/library" data-link>Back to the Library</a></div>`; return; }
   const lang = u.lang;
@@ -1390,14 +1467,42 @@ async function renderUnit(cid, uid) {
     else if (it.type === 'glyph') { a = `<span class="glyph" lang="${esc(lang)}">${esc(it.l2)}</span> ${canSpeak(lang) ? `<button class="say tiny" data-say="${esc(it.l2)}" aria-label="Play audio">${ICON.sound}</button>` : ''}`; b = `${esc(it.rom)}${it.l1 ? ` <span class="dim small">${esc(it.l1)}</span>` : ''}`; }
     else { a = `<span lang="${esc(lang)}">${esc(it.l2_k || it.l2)}</span>${it.l2_k ? ` <span class="yomi inline" lang="ja">${esc(it.l2)}</span>` : ''}${it.rom ? ` <span class="rom">${esc(it.rom)}</span>` : ''} ${canSpeak(lang) ? `<button class="say tiny" data-say="${esc(it.l2)}" aria-label="Play audio">${ICON.sound}</button>` : ''}`; b = `${esc(it.l1)}${it.note ? `<br><span class="dim small">${esc(it.note)}</span>` : ''}`; }
     const hide = (it.type === 'mcq' || it.type === 'multi' || it.type === 'order' || HANDS.has(it.type)) && it.state === 'new';
-    return `<tr><td><span class="dot ${esc(it.state)}" title="${esc(it.state)}"></span>${a}</td><td>${hide ? '<span class="dim">Answer hidden until you have met this question.</span>' : b}</td>
-      <td class="dim small num nowrap">${it.state === 'new' ? '' : `${num(it.strength)}%`}</td></tr>`;
+    // one card, one line: it can be set aside here (a card remembered, not only one just met), and brought back
+    const name = it.l2_k || it.l2 || it.term || it.q || it.title || it.full || '';
+    const act = it.aside ? `<button type="button" class="linkish aside-open" data-back="${esc(it.id)}" aria-label="Bring back: ${esc(name)}">Bring back</button>`
+      : `<button type="button" class="linkish aside-open" data-aside="${esc(it.id)}" aria-expanded="false" aria-label="Set aside: ${esc(name)}">Set aside</button>`;
+    return `<tr class="${it.aside ? 'is-aside' : ''}"><td><span class="dot ${esc(it.state)}" title="${esc(it.state)}"></span>${a}</td><td>${hide ? '<span class="dim">Answer hidden until you have met this question.</span>' : b}</td>
+      <td class="dim small num nowrap">${it.aside ? '<span class="tag">set aside</span>' : it.state === 'new' ? '' : `${num(it.strength)}%`}</td><td class="it-act">${act}</td></tr>`;
   };
   view.innerHTML = `<p class="crumb"><a href="/library" data-link>Library</a></p><h1>${esc(u.title)}</h1><p class="dim lede">${esc(u.goal)}</p>
     <section class="panel">${md(u.notes)}</section>
-    <section class="panel"><h2>Items</h2><p class="dim small"><span class="dot"></span>new <span class="dot learning"></span>learning <span class="dot mastered"></span>mastered. The percentage is the chance you would recall it right now.</p>
+    <section class="panel"><h2>Items</h2><p class="dim small"><span class="dot"></span>new <span class="dot learning"></span>learning <span class="dot mastered"></span>mastered. The percentage is the chance you would recall it right now. A card that looks wrong can be set aside: it is not asked, and not counted, until you bring it back.</p>
       <div class="scroll-x"><table class="items">${u.items.map(row).join('')}</table></div></section>`;
   view.querySelectorAll('[data-say]').forEach((b) => { b.onclick = () => speak(b.dataset.say, lang); });
+  // drawn again with the server's answer, in the same place, the focus on the card's own control
+  const again = async (item) => { await refresh(); await renderUnit(cid, uid, { y: window.scrollY, item }); };
+  view.querySelectorAll('[data-aside]').forEach((b) => { b.onclick = () => {
+    if (b.getAttribute('aria-expanded') === 'true') return;
+    view.querySelectorAll('.aside-tr').forEach((x) => x.remove());                 // one form at a time
+    view.querySelectorAll('[data-aside][aria-expanded="true"]').forEach((x) => x.setAttribute('aria-expanded', 'false'));
+    const line = document.createElement('tr'); line.className = 'aside-tr';
+    line.innerHTML = '<td colspan="4"><div class="aside open"></div></td>';
+    b.closest('tr').after(line); b.setAttribute('aria-expanded', 'true');
+    const form = asideForm(line.querySelector('.aside'), [{ item: b.dataset.aside }], { where: 'here or under Progress',
+      close: () => { line.remove(); b.setAttribute('aria-expanded', 'false'); b.focus(); },
+      done: (card) => { toast('Set aside. It is not asked until you bring it back.'); again(card.item); } });
+    form.querySelector('#aside-note').focus(); form.scrollIntoView({ block: 'nearest' });
+  }; });
+  view.querySelectorAll('[data-back]').forEach((b) => { b.onclick = async () => {
+    b.disabled = true;
+    const r = await api('/api/aside/back', { item: b.dataset.back });
+    if (r.ok === false) { b.disabled = false; toast(r.error); return; }
+    toast('Brought back. It is in your schedule again, as it was.'); again(b.dataset.back);
+  }; });
+  if (keep) {
+    window.scrollTo(0, keep.y);
+    const b = [...view.querySelectorAll('[data-aside], [data-back]')].find((x) => (x.dataset.aside || x.dataset.back) === keep.item); if (b) b.focus({ preventScroll: true });
+  }
 }
 
 /* ================= tests (mock exams, checkpoints) and drills ================= */
@@ -1640,7 +1745,7 @@ async function startTest(course, full) {
 }
 
 /* ================= progress ================= */
-async function renderProgress() {
+async function renderProgress(params) {
   view.innerHTML = '<p class="loading">Loading…</p>';
   const s = await api('/api/stats?days=119');
   if (s.ok === false) { view.innerHTML = `<div class="panel">${esc(s.error)}</div>`; return; }
@@ -1669,6 +1774,7 @@ async function renderProgress() {
       <div class="bar"><i style="width:${Math.round(100 * num(c.seen) / Math.max(num(c.total), 1))}%"></i></div>
       ${c.track ? `<div class="small dim levels-line">${c.track.stages.map((x) => `<span class="${x.current ? 'now' : ''}">${esc(x.level)} ${num(x.pct)}%</span>`).join(' · ')}</div>` : ''}</div>`).join('')}</section>
     <section class="panel" id="mistakes-panel" hidden></section>
+    <section class="panel" id="aside-panel" aria-labelledby="aside-h"><h2 id="aside-h" tabindex="-1">Cards set aside</h2></section>
     <section class="panel"><h2>Settings</h2>
       <div class="setting"><div class="grow">${named('set-new', 'New items a day, per course')}<span id="set-new-d">A language counts as one course, whatever its level. More items now means more reviews later. 8 is a steady pace. Characters in a script unit (kana, Hangul, first hanzi) count half, so 8 a day is 16 of them.</span></div><input type="number" id="set-new" aria-describedby="set-new-d" min="0" max="40" value="${set.new_per_day}"></div>
       <div class="setting"><div class="grow">${named('set-size', 'Session length')}<span id="set-size-d">The number of exercises in one session.</span></div><input type="number" id="set-size" aria-describedby="set-size-d" min="5" max="60" value="${set.session_size}"></div>
@@ -1689,6 +1795,7 @@ async function renderProgress() {
     <p class="dim small foot-note">Everything runs on this device: no account, no internet, nothing sent anywhere.</p>`;
   const save = async (patch) => { const r = await api('/api/settings', patch, 'PUT'); if (r.ok === false) toast(r.error); else { Object.assign(OV.settings, r); toast('Saved.'); } };
   drawVoices();
+  drawAside(params && params.get('show') === 'aside');      // (a course's "3 set aside" in the Library leads here)
   api('/api/mistakes').then((m) => {
     const el = $('#mistakes-panel'); if (!el || m.ok === false || !m.count) return;
     el.hidden = false;
@@ -1719,6 +1826,55 @@ async function renderProgress() {
     if (!confirm('Replace all current progress with this backup?')) return;
     const r = await api('/api/import', data); if (r.ok === false) toast(r.error); else { toast('Backup restored.'); go('/', false); }
   };
+}
+
+/* ---------------- the list of cards set aside (Progress): what each asks, its note, the day, "Bring back" ---------------- */
+// A ledger, a line a card, newest first. A line shows what the card asks (never its answer, and not its id: a word's id
+// spells the word), its course, the note and the day it was set aside. "Bring back" puts the card in the schedule again
+// exactly as it was. "Copy the list" gives the whole list as plain text (course, item id, what it asks, note), to hand to
+// whoever looks after the courses: on the clipboard, or, where the browser will not write to it, as a text file. Neither
+// leaves this device. (A card not met yet is set aside from its unit's page, in the Library.)
+async function copyText(text, name) {
+  try { await navigator.clipboard.writeText(text); return 'copied'; } catch (_) { /* no clipboard here (a page not on localhost, an old browser) */ }
+  try {
+    const ta = document.createElement('textarea'); ta.value = text; ta.readOnly = true; ta.className = 'sr'; document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove(); if (ok) return 'copied';
+  } catch (_) { /* the old way is gone too: a file, then */ }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);      // (revoked at once, a download can fail)
+  return 'saved';
+}
+async function drawAside(show) {
+  const el = document.getElementById('aside-panel'); if (!el) return;
+  const d = await api('/api/aside');
+  if (!el.isConnected) return;
+  const head = (n) => `<div class="aside-top"><h2 id="aside-h" tabindex="-1">Cards set aside${n ? ` <span class="tag">${num(n)}</span>` : ''}</h2>${n ? '<button type="button" class="btn" id="aside-copy">Copy the list</button>' : ''}</div>`;
+  if (d.ok === false) { el.innerHTML = `${head(0)}<p class="err">${esc(d.error)}</p>`; return; }
+  const items = d.items || [];
+  const day = (v) => { const t = new Date(`${v}T12:00:00`); return v && !Number.isNaN(t.getTime()) ? t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''; };
+  const course = (r) => { const c = OV.courses.find((x) => x.id === r.course); return c ? courseLabel(c) : r.course_title; };
+  const row = (r) => `<div class="rw"><div class="rw-line">
+      <div class="rw-name"><h3 class="${String(r.prompt).length > 70 ? 'long' : ''}" ${r.lang ? `lang="${esc(r.lang)}"` : ''}>${esc(r.prompt)}</h3>
+        <p class="dim small">${esc(course(r))}${r.picture ? ` · ${esc(r.picture)}` : ''} · ${esc(r.kind)}${day(r.day) ? ` · set aside ${esc(day(r.day))}` : ''}${r.met ? '' : ' · not met yet'}</p>
+        ${r.note ? `<p class="aside-note"><span class="sr">Your note: </span>${esc(r.note)}</p>` : ''}</div>
+      <div class="rw-acts"><button type="button" class="btn" data-back="${esc(r.item)}" aria-label="Bring back: ${esc(r.prompt)}">Bring back</button></div></div></div>`;
+  el.innerHTML = `${head(items.length)}
+    ${items.length ? `<p class="dim small">Not asked and not counted until you bring them back; each keeps its progress as it was. The notes are yours: copy the list for whoever looks after the courses.</p>
+      <div class="rows aside-list">${items.map(row).join('')}</div>`
+    : '<p class="dim aside-none">No cards are set aside. In a session, “Set this card aside” is under every marked answer.</p>'}`;
+  // drawn again after a change (the counts in the nav and the courses with it); the heading takes the focus the button had
+  const again = async () => { await refresh(); await drawAside(false); const h = document.getElementById('aside-h'); if (h) h.focus({ preventScroll: true }); };
+  el.querySelectorAll('[data-back]').forEach((b) => { b.onclick = async () => {
+    b.disabled = true;
+    const r = await api('/api/aside/back', { item: b.dataset.back });
+    if (r.ok === false) { b.disabled = false; toast(r.error); return; }
+    toast('Brought back. It is in your schedule again, as it was.'); again();
+  }; });
+  const copy = el.querySelector('#aside-copy');
+  if (copy) copy.onclick = async () => {
+    const how = await copyText(d.text || '', `${appName().toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'study'}-set-aside-${String(OV.today.day).replace(/[^0-9-]/g, '')}.txt`);
+    toast(how === 'copied' ? 'The list is copied, as plain text.' : 'The list could not be copied here, so it was saved as a text file.');
+  };
+  if (show) el.scrollIntoView({ block: 'start' });
 }
 
 // Offline shell: after the first visit the pages load even with the server stopped

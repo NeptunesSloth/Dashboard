@@ -19,6 +19,7 @@ The rules every game keeps:
 * **Never a new item, never an item due today and not yet reviewed** (``_eligible``): seeing
   it in a game first would make its review answer look stronger than the memory is.
 * **Never a hands-on question** (``NOT_PLAYED``: table, lines, match, cli): they are tasks, not recall.
+* **Never a card the learner has set aside** (``engine._aside``): not asked, and not offered as a wrong option.
 * **Pools, in order:** today's misses, items that keep failing, then secure items for speed only.
   A random quarter of the weak and secure pools is held back each day (``_held``, listed in
   ``games["held"]``) so later reviews of played and unplayed items can be compared.
@@ -284,15 +285,17 @@ def _pools(st: dict, now: float) -> dict:
     cards = st["cards"]
     today = engine.day_of(st, now)
     enrolled = set(engine._enrolled(st)) | {pid for pid, p in packs.load_all().items() if p.get("personal")}
+    aside = engine._aside(st)                                     # cards set aside: in no pool, and no one's wrong option
     missed = []                                                   # today's misses, oldest first
     for iid, m in sorted(g["missed"].items(), key=lambda kv: kv[1]["ts"]):
         it = index.get(iid)
-        if it and it["type"] not in NOT_PLAYED and engine.day_of(st, m["ts"]) == today and (cards.get(iid) or {}).get("reps"):
+        if (it and it["type"] not in NOT_PLAYED and iid not in aside and engine.day_of(st, m["ts"]) == today
+                and (cards.get(iid) or {}).get("reps")):
             missed.append({"it": it, "won": bool(m.get("won"))})
     partners: dict[str, dict[str, int]] = {}                      # the confusion list, read both ways
     for a, row in g["confusions"].items():
         for b, n in row.items():
-            if a in index and b in index:
+            if a in index and b in index and a not in aside and b not in aside:
                 partners.setdefault(a, {})[b] = max(n, partners.get(a, {}).get(b, 0))
                 partners.setdefault(b, {}).setdefault(a, n)
     missed_ids = {m["it"]["id"] for m in missed}
@@ -300,7 +303,7 @@ def _pools(st: dict, now: float) -> dict:
     on_the_way = 0
     for iid, card in cards.items():
         it = index.get(iid)
-        if not it or it["pack"] not in enrolled or it["type"] in NOT_PLAYED or not _eligible(st, card, now):
+        if not it or it["pack"] not in enrolled or it["type"] in NOT_PLAYED or iid in aside or not _eligible(st, card, now):
             continue
         s, lapses, reps = float(card.get("s", 0.0)), int(card.get("lapses", 0)), int(card.get("reps", 0))
         out = _held(iid, today)
@@ -374,7 +377,8 @@ def menu(now: float | None = None) -> dict:
         left = sum(1 for m in p["missed"] if not m["won"])
         won = len(p["missed"]) - left
         near_items = [*p["missed_near"], *p["weak"], *p["tangled"]]
-        mixups = sum(len(v) for v in g["confusions"].values())
+        aside = engine._aside(st)                 # (a mix-up with a card set aside is kept on record, and not counted or played)
+        mixups = sum(1 for a, row in g["confusions"].items() if a not in aside for b in row if b not in aside)
         secure = [it for _, it in p["secure"]]
         flash = [it for it, _ in p["sentences"]]
         games = [

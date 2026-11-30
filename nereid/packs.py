@@ -808,6 +808,16 @@ def item_index() -> dict[str, dict]:
     return index
 
 
+def file_item_ids() -> set[str]:
+    """The item ids of the course files alone. The personal courses are left out, and their source is not asked:
+    it reads the state, and this is what a state is checked against while it is being loaded (aside.sanitize)."""
+    global _files
+    with _lock:
+        if _files is None:
+            _files = _load_files()
+        return {it["id"] for p in _files.values() for u in p["units"] for it in u["items"]}
+
+
 def main(argv: list[str]) -> int:
     """Validate packs. With file arguments, only those are reported (bases are still loaded)."""
     only = {Path(a).name for a in argv}

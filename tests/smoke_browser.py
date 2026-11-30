@@ -354,6 +354,105 @@ def main() -> int:
             raise AssertionError("no typed exercise came to say \"I don't know\" to")
         pg.evaluate("""(n) => fetch('/api/settings', { method: 'PUT', headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ new_per_day: n }) }).then((r) => r.status)""", per_day)
+        # 3b) a card set aside. In a session, a card just answered wrong is set aside from its verdict, by keyboard, with a
+        #     note: the session moves on and does not ask it again (not as "once more", not as a second look). It is in
+        #     the list under Progress with its note, counted on its course in the Library and marked on its unit's page;
+        #     "Bring back" puts it back exactly as it was. A unit's page sets a card aside too.
+        posted: list[dict] = []              # every answer the page sends, in order
+
+        def answers(req):
+            if req.method == "POST" and urlparse(req.url).path == "/api/answer":
+                posted.append(json.loads(req.post_data or "{}"))
+
+        export = "fetch('/api/export').then((r) => r.json())"
+        pg.on("request", answers)
+        pg.goto(BASE + "/study", wait_until="load", timeout=25000)
+        pg.wait_for_selector(".session", timeout=10000)
+        aside_item, at, after, note = None, 0, 0, "The answer looks wrong to me"
+        for _ in range(120):
+            pg.wait_for_selector("#s-next, .opt[data-i]:not(:disabled), #s-in:not(:disabled), #s-bank .tile:not(:disabled), .gains", timeout=10000)
+            if pg.query_selector(".gains") or after >= 8:
+                break
+            if pg.query_selector(".foot > .verdict"):
+                assert pg.query_selector(".foot .aside-open"), "a marked answer does not offer to set the card aside"
+                if aside_item is None and pg.query_selector(".verdict.no"):
+                    aside_item, at = posted[-1]["item"], len(posted)
+                    card = pg.evaluate(export)["cards"][aside_item]              # as the answer just given left it
+                    pg.wait_for_timeout(500)                                      # (the sheet has come to rest)
+                    where = pg.evaluate("document.querySelector('#s-next').getBoundingClientRect().bottom")
+                    assert pg.evaluate("document.activeElement.id") == "s-next"
+                    pg.keyboard.press("Tab")                                      # the control is the next stop after Continue
+                    assert pg.evaluate("document.activeElement.classList.contains('aside-open')"), "the control is not reached by Tab"
+                    pg.keyboard.press("Enter")
+                    pg.wait_for_selector("#aside-note:focus", timeout=5000)
+                    assert abs(pg.evaluate("document.querySelector('#s-next').getBoundingClientRect().bottom") - where) < 1, "Continue moved when the form opened"
+                    pg.keyboard.press("Escape")                                   # Cancel by keyboard: closed, the focus back
+                    assert not pg.query_selector(".aside-form") and pg.evaluate("document.activeElement.classList.contains('aside-open')")
+                    pg.keyboard.press("Enter")
+                    pg.wait_for_selector("#aside-note:focus", timeout=5000)
+                    pg.keyboard.type(note)
+                    pg.keyboard.press("Enter")
+                    pg.wait_for_function("() => !document.querySelector('.aside-form')", timeout=10000)      # the session has moved on
+                    continue
+                after += aside_item is not None
+                _go_on(pg)
+            elif pg.query_selector("#s-next"):
+                _go_on(pg)
+            elif pg.query_selector(".opt[data-i]:not(:disabled)"):
+                pg.click(".opt[data-i]:not(:disabled)")
+                pg.wait_for_selector(".foot > .verdict", timeout=5000)
+            elif pg.query_selector("#s-in:not(:disabled)"):
+                pg.fill("#s-in", "test")
+                pg.click("#s-check")
+                pg.wait_for_selector(".foot > .verdict", timeout=5000)
+            else:                                                                 # a sentence to build from tiles: any order will do
+                for _tile in range(pg.locator("#s-bank .tile").count()):
+                    pg.click("#s-bank .tile:not(:disabled)")
+                pg.click("#s-check")
+                pg.wait_for_selector(".foot > .verdict", timeout=5000)
+        pg.remove_listener("request", answers)
+        assert aside_item, "no answer of the session was wrong, so nothing was set aside"
+        assert after >= 3 or pg.query_selector(".gains"), "the session did not go on after the card was set aside"
+        assert aside_item not in [a.get("item") for a in posted[at:]], "the card set aside was asked again in the same session"
+        saved = pg.evaluate(export)
+        assert saved["aside"][aside_item]["note"] == note and saved["cards"][aside_item] == card, "the card's own data changed when it was set aside"
+        # the list, under Progress: what the card asks and the note (the list never prints the card's id, which can spell its answer)
+        pg.goto(BASE + "/library", wait_until="load", timeout=25000)
+        pg.wait_for_selector(".aside-n", timeout=10000)
+        assert pg.inner_text(".aside-n").strip() == "1 set aside", pg.inner_text(".aside-n")
+        pg.click(".aside-n")
+        pg.wait_for_selector("#aside-panel [data-back]", timeout=10000)
+        panel = pg.inner_text("#aside-panel")
+        assert note in panel and aside_item not in panel and pg.locator("#aside-panel .rw").count() == 1, panel
+        pg.click("#aside-copy")                                                   # as plain text, on this device
+        pg.wait_for_selector(".toast:has-text('The list')", timeout=5000)
+        # its unit's page marks it, and brings it back; then sets it aside again from there, and the list brings it back
+        unit = pg.evaluate("""async (item) => { const ov = await (await fetch('/api/overview')).json();
+          for (const c of ov.courses.filter((x) => x.aside > 0)) for (const u of c.units.filter((x) => x.aside > 0)) {
+            const d = await (await fetch(`/api/unit?course=${c.id}&unit=${u.id}`)).json();
+            if (d.items.some((it) => it.id === item && it.aside)) return `/library?course=${c.id}&unit=${u.id}`; }
+          return ''; }""", aside_item)
+        assert unit, "the card set aside is not marked on its unit's page"
+        pg.goto(BASE + unit, wait_until="load", timeout=25000)
+        pg.wait_for_selector(f"table.items [data-back='{aside_item}']", timeout=10000)
+        assert pg.locator("table.items tr.is-aside").count() == 1 and pg.locator("table.items [data-aside]").count() >= 3
+        pg.click(f"table.items [data-back='{aside_item}']")
+        pg.wait_for_selector(f"table.items [data-aside='{aside_item}']", timeout=10000)
+        back = pg.evaluate(export)
+        assert back["aside"] == {} and back["cards"][aside_item] == card, "bringing the card back did not leave it as it was"
+        pg.click(f"table.items [data-aside='{aside_item}']")
+        pg.wait_for_selector(".aside-tr #aside-note:focus", timeout=5000)
+        pg.keyboard.type("from its unit")
+        pg.keyboard.press("Enter")
+        pg.wait_for_selector(f"table.items [data-back='{aside_item}']", timeout=10000)
+        pg.goto(BASE + "/progress?show=aside", wait_until="load", timeout=25000)
+        pg.wait_for_selector("#aside-panel [data-back]", timeout=10000)
+        assert "from its unit" in pg.inner_text("#aside-panel")
+        pg.click("#aside-panel [data-back]")
+        pg.wait_for_selector("#aside-panel .aside-none", timeout=10000)           # an empty list says so, in a line
+        assert "No cards are set aside." in pg.inner_text("#aside-panel")
+        back = pg.evaluate(export)
+        assert back["aside"] == {} and back["cards"][aside_item] == card
 
         # 4) every other page renders
         for path, sel in (("/library", ".course"), ("/tests", "[data-test]"), ("/progress", ".stats")):
@@ -786,7 +885,7 @@ def main() -> int:
     assert not remote, f"the app spoke with a voice that is not on the device: {remote[:5]}"
     assert len({name for name, _ in spoken}) >= 2, f"expected speech in the course and in the reader: {spoken[:5]}"
     assert not errors, f"JS errors: {errors[:5]}"
-    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, tests, drills, progress, settings and holiday mode, a listening conversation with its say-it step, its gaps to fill and its whole line, the voice picker, hands-on questions (a table, a log, a match and a terminal in a study session by day, a mock opening with one by night, every part marked), phone, a picture lesson's callouts, both palettes and the Look setting, a painted Home picture)")
+    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), library, tests, drills, progress, settings and holiday mode, a card set aside in a session and brought back (the list, the Library count, its unit's page), a listening conversation with its say-it step, its gaps to fill and its whole line, the voice picker, hands-on questions (a table, a log, a match and a terminal in a study session by day, a mock opening with one by night, every part marked), phone, a picture lesson's callouts, both palettes and the Look setting, a painted Home picture)")
     return 0
 
 

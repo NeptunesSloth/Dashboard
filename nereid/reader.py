@@ -250,7 +250,11 @@ def delete_word(lang, word) -> dict:
     with state.LOCK:
         st = state.get()
         words = (st.get("words") or {}).get(lang) or {}
-        gone = words.pop(lexicon.norm_word(lang, word), None) is not None
+        key = lexicon.norm_word(lang, word)
+        gone = words.pop(key, None) is not None
+        if gone and isinstance(st.get("aside"), dict):
+            # a saved word set aside goes from that list with it (the load drops it anyway): saved again, it is studied
+            st["aside"].pop(my_item_id(lang, key), None)
         _rev[0] += 1
         state.save()
     return {"ok": True, "deleted": gone}
