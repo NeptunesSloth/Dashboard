@@ -20,9 +20,9 @@ units:
       | Warm | hours to days | medium |
       | Cold | days to weeks | lowest |
 
-      Backups: an *incremental* is small but slow to restore; a *differential* is larger but needs only two sets.
+      Backups: an *incremental* is small but slow to restore; a *differential* is larger but needs only two sets. A *call tree* says who alerts whom when the plan is invoked. For an AI service, back up the model, its configuration and its data too, and treat **model drift** (accuracy quietly falling as real data changes) as a continuity risk.
 
-      **Awareness.** Phishing has relatives named by channel or target: *spear phishing*, *whaling*, *vishing*, *smishing* and *business email compromise*. Culture is set by what leaders do.
+      **Awareness.** Phishing has relatives named by channel or target: *spear phishing*, *whaling*, *vishing*, *smishing* and *business email compromise*. AI now writes fluent lures and clones voices, so verify the request, not the spelling. Culture is set by what leaders do.
 
       **Measurement.** *Dashboards* are live; *scorecards* grade against targets; **MTTD** shows how long attackers go unnoticed.
     items:
@@ -175,6 +175,28 @@ units:
         choices: ["Locking accounts after five failed attempts", "Using a different password for every site", "Requiring at least one symbol in every password", "Hiding the password as it is typed"]
         answer: 1
         why: "The attacker is replaying pairs leaked from the other site (credential stuffing); unique passwords make those pairs useless here. Lockout is tempting, but it never triggers because each login succeeds first time."
+      - id: cc-2b-model-drift
+        type: concept
+        term: "Model drift"
+        def: "The gradual decline in an AI system's accuracy as the real-world data it meets moves away from the data it was trained on, quietly degrading whatever business function depends on it."
+      - id: cc-2b-q11
+        type: mcq
+        q: "An insurer's claims-triage service depends on an AI model. Over several months its decisions grow steadily less accurate as the kinds of claims change, and the backlog grows until the service misses the targets in its continuity plan. Nothing was attacked and no server failed. Which risk does this illustrate?"
+        choices: ["Data poisoning", "Model drift", "A denial-of-service attack", "A single point of failure"]
+        answer: 1
+        why: "Accuracy that declines because real-world data has moved away from what the model learned is model drift, and ISC2 treats it as a continuity risk because a critical function degrades without any outage. Poisoning needs an attacker corrupting the training data, and the stem rules that out."
+      - id: cc-2b-q12
+        type: mcq
+        q: "When the business continuity plan is invoked, the incident manager phones two team leads, each of whom phones three staff, and the plan names a stand-in for anyone who cannot be reached. Which plan component is this?"
+        choices: ["A risk register", "A chain of custody", "A call tree", "A recovery point objective"]
+        answer: 2
+        why: "A call tree (notification tree) sets out who contacts whom, and in what order, so that everyone is reached quickly when the plan is activated. A chain of custody records who has handled evidence, which belongs to incident investigation."
+      - id: cc-2b-q13
+        type: mcq
+        q: "Staff were taught to spot phishing by its poor spelling and odd phrasing. Attackers now use generative AI to write fluent, personalised emails in the company's own style. Which point should the updated awareness training stress MOST?"
+        choices: ["Delete, unread, any email that contains a spelling or grammar mistake", "Trust an email that gives your name, job title and manager correctly", "Report only the emails that arrive from addresses outside the country", "Verify any unexpected request for money, credentials or data through a separate, known channel"]
+        answer: 3
+        why: "AI removes the old clues, so the reliable test is the request itself, verified out of band. Names and job titles are easy for an attacker to research, so getting them right proves nothing."
 
   # ───────────────────── Domain 2 — exam-hard practice ─────────────────────
   - id: cc-2c
@@ -276,7 +298,7 @@ units:
       - id: cc-2c-q13
         type: mcq
         q: "The infrastructure team proposes setting every system's RTO at 24 hours because that is what the current restore tooling can achieve. What is the BEST objection?"
-        choices: ["RTOs should be taken from the backup vendor's service levels", "RTOs should all equal the shortest RPO in the organization", "RTOs should come from the business impact analysis with process owners; technology is then chosen to meet them", "RTOs should be set after the first real disaster shows what is realistic"]
+        choices: ["RTOs should be taken from the backup vendor's published service levels for restores", "RTOs should all be set equal to the shortest RPO anywhere in the organization", "RTOs should come from the BIA with process owners, and technology is then chosen to meet them", "RTOs should be set after the first real disaster has shown what is realistic"]
         answer: 2
         why: "Recovery targets express what the business can tolerate, which the BIA establishes with the process owners. Starting from what the tooling can do reverses the logic and may leave critical functions down far too long."
       - id: cc-2c-q14
@@ -312,13 +334,13 @@ units:
       - id: cc-2c-q19
         type: mcq
         q: "An audit finds that under a rule forcing complex 8-character passwords to change every 30 days, most staff choose patterns such as 'Autumn2026!' and simply increment them. Which policy change would MOST improve password protection?"
-        choices: ["Allow long passphrases, screen them against breach lists, and change only on suspected compromise", "Shorten the forced-change interval from 30 days to 14 days", "Require two more symbols and one more digit in every password", "Replace the help desk reset process with personal security questions"]
+        choices: ["Allow long passphrases, screen them against breach lists, and change only on suspected compromise", "Shorten the forced-change interval from 30 days to 14 days for all staff", "Require two more symbols and one more digit in every new password", "Replace the help desk reset process with personal security questions"]
         answer: 0
         why: "Length and screening against known-compromised passwords add real strength, while frequent forced changes push people into predictable patterns. Shortening the interval intensifies the very behaviour the audit found."
       - id: cc-2c-q20
         type: mcq
         q: "A risk committee asks for a key risk indicator, not a key performance indicator. Which measure fits BEST?"
-        choices: ["Percentage of staff who completed awareness training by the deadline", "Number of internet-facing systems running an unsupported operating system, tracked against a threshold", "Average time for the help desk to close a password-reset ticket", "Number of planned internal audits completed this year"]
+        choices: ["Percentage of staff who completed awareness training by the deadline", "Internet-facing systems on an unsupported operating system, against a threshold", "Average time for the help desk to close a password-reset ticket this month", "Number of planned internal audits that were completed on time this year"]
         answer: 1
         why: "A count of exposed, unsupported systems against a threshold warns that exposure to loss is rising, which is what a KRI does. Training completion is the tempting choice, but it measures whether a process hit its target, making it a KPI."
       - id: cc-2c-q21
@@ -345,6 +367,18 @@ units:
         choices: ["The average score staff achieved in the end-of-course quiz", "The trend in staff reporting simulated phishing emails versus clicking them", "The number of awareness posters and newsletters issued in the year", "The count of staff who signed the acceptable use policy this year"]
         answer: 1
         why: "Reporting and click rates in simulations measure what people do when faced with a lure. Quiz scores are tempting but show knowledge recalled in a classroom, not behaviour at the inbox."
+      - id: cc-2c-q25
+        type: mcq
+        q: "A recovery test rebuilds the company's customer-service chatbot from the application servers' backups. The restored chatbot runs, but its answers are poor and months out of date. Which addition to the backup and recovery plan is MOST needed?"
+        choices: ["More frequent backups of the web and application servers", "A longer recovery time objective agreed for the chatbot", "Backups of the AI model version, its configuration and the data sets it uses", "A second internet link from another provider for the recovery site"]
+        answer: 2
+        why: "An AI service depends on its model, settings and data as well as its servers, so those must be backed up and restored together. More frequent server backups would still leave out what makes the chatbot answer correctly."
+      - id: cc-2c-q26
+        type: mcq
+        q: "The risk committee wants one key risk indicator for the organization's use of AI tools. Which measure fits BEST?"
+        choices: ["Number of AI tools in use that have not passed the security review, against a threshold", "Number of staff who attended this year's AI awareness webinar, against the plan", "Average response time of the approved AI assistant over the quarter", "Number of AI products the procurement team evaluated this year for purchase"]
+        answer: 0
+        why: "Unreviewed AI tools in use are growing exposure, and a threshold turns the count into an early warning, which is what a KRI is. Webinar attendance is the tempting choice, but it measures whether a process hit its target, which makes it a KPI."
 
       - id: cc-2c-m01
         type: multi
@@ -407,7 +441,7 @@ units:
       | OAuth 2.0 | delegated *authorization* |
       | OpenID Connect | *authentication* on top of OAuth |
 
-      *IGA* tooling automates requests and reviews.
+      *IGA* tooling automates requests and reviews. **NIST SP 800-63** sets assurance levels for proofing and sign-in. AI bots and agents are identities too: give each its own account, an owner, least privilege, reviews and deprovisioning. AI also guards sign-in, flagging *impossible travel* and other anomalies.
 
       **Logical access.** A *subject* acts on an *object*; an *access control list* records what is allowed, and anything unlisted meets **implicit deny**. *Need to know* narrows access beyond clearance. *Rule-based* control applies the same rules to everyone.
 
@@ -566,6 +600,38 @@ units:
         choices: ["A service account", "A shared guest account", "An orphaned account", "A break-glass account"]
         answer: 3
         why: "An emergency account kept outside the normal sign-in path, with its use alerted and reviewed, is a break-glass account. A service account is used routinely by software, not by a person in an emergency."
+      - id: cc-3b-nist-800-63
+        type: concept
+        term: "NIST SP 800-63 (Digital Identity Guidelines)"
+        def: "A United States publication that sets graded assurance levels for how thoroughly a person is proven to be who they claim before an account is issued, for the strength of the factors they then sign in with, and for sign-in passed between organizations."
+      - id: cc-3b-impossible-travel
+        type: concept
+        term: "Impossible travel"
+        def: "An alert raised when one account signs in from two places so far apart that nobody could have got from one to the other in the time between, a sign that its credentials are in someone else's hands."
+      - id: cc-3b-q11
+        type: mcq
+        q: "A government agency is building an online service and must decide how much evidence to demand before issuing an account, and how strong each person's sign-in factors must be. It wants a published framework with graded assurance levels. Which should it use?"
+        choices: ["ISO/IEC 27001", "CIS Benchmarks", "NIST SP 800-63", "The NIST Cybersecurity Framework"]
+        answer: 2
+        why: "NIST SP 800-63 sets identity assurance levels for proofing, authenticator assurance levels for sign-in strength and federation assurance levels. ISO/IEC 27001 and the NIST CSF organize a whole security programme; neither defines identity assurance levels."
+      - id: cc-3b-q12
+        type: mcq
+        q: "A user signs in from Leeds at 09:00 and, 20 minutes later, from Singapore with the same password. The identity provider's machine-learning analytics raises an alert. What is the MOST likely explanation?"
+        choices: ["The user's access has built up through privilege creep", "The user's credentials are being used by someone else", "The fingerprint reader produced a false rejection", "The two sign-ins came through federation with a partner organization"]
+        answer: 1
+        why: "Nobody can travel that far in 20 minutes, so this impossible-travel pattern points to stolen credentials, and a step-up challenge or a block is the usual response. Privilege creep is about how much access an account holds, not where it signs in from."
+      - id: cc-3b-q13
+        type: mcq
+        q: "A team deploys an AI agent that reads support tickets and issues small refunds. To save time, it was set up to run under a developer's personal administrator account. Which approach fits identity life cycle management?"
+        choices: ["Keep the developer's administrator account, but change its password every month from now on", "Move this agent and all the other automation onto one shared administrator account", "Let the agent create whatever further accounts it decides it needs as it works on tickets", "Give it its own identity with an owner and only the rights its tasks need, reviewed and removed when retired"]
+        answer: 3
+        why: "AI bots and service accounts go through the same identity life cycle as people: a defined role, provisioning with least privilege, review and deprovisioning. Running the agent as a developer's administrator gives it far more rights than refunds need and records its actions against the wrong person."
+      - id: cc-3b-q14
+        type: mcq
+        q: "A pilot chatbot was switched off three months ago, but its API key still works and still has read access to the HR database. Which stage of the identity life cycle was missed?"
+        choices: ["Deprovisioning", "Role definition", "Provisioning", "Review"]
+        answer: 0
+        why: "When an identity's purpose ends, its credentials and access must be removed, and that applies to bots as much as to people. A periodic review should eventually catch the key, but the failure is that deprovisioning never happened when the chatbot was retired."
 
   # ───────────────────── Domain 3 — exam-hard practice ─────────────────────
   - id: cc-3c
@@ -596,13 +662,13 @@ units:
       - id: cc-3c-q01
         type: mcq
         q: "An employee transfers from payroll to procurement on Monday. Her new manager asks IT to 'add procurement access', and her old manager suggests leaving her payroll access in place for a month in case of questions. What is the BEST action?"
-        choices: ["Grant the procurement role and remove payroll access at the transfer; meet any handover need with a time-limited approved request", "Add procurement access now and let the next annual access review remove payroll access", "Keep both sets of access for one month, as the old manager suggests", "Create a second account for procurement work and leave the first unchanged"]
+        choices: ["Grant procurement and remove payroll at the transfer; meet any handover need with a time-limited request", "Add procurement access now, and let the next annual access review remove the payroll access", "Keep both sets of access for one month, as the old manager suggests, then remove payroll", "Create a second account for the procurement work and leave the first account unchanged"]
         answer: 0
         why: "A mover's old access should go when the new access arrives, or privilege creep begins; holding payroll and procurement rights together also weakens separation of duties. Relying on the annual review leaves the excess in place for up to a year."
       - id: cc-3c-q02
         type: mcq
         q: "A help desk ticket reads: 'New starter in claims. Copy permissions from J. Okafor, who has been here 12 years.' What is the MAIN risk in fulfilling it as written?"
-        choices: ["The new account will share J. Okafor's password", "The new starter inherits access that J. Okafor accumulated beyond what the role requires", "The new starter cannot sign in until J. Okafor approves", "J. Okafor's account will be locked while it is copied"]
+        choices: ["The new account will share J. Okafor's password and sign-in", "The new starter inherits access J. Okafor built up beyond what the role needs", "The new starter cannot sign in until J. Okafor approves each login", "J. Okafor's account will be locked out while it is being copied"]
         answer: 1
         why: "A long-serving employee's account usually carries years of extra permissions, and cloning it hands them all to the newcomer. Provisioning should start from the defined role; copying permissions does not copy a password."
       - id: cc-3c-q03
@@ -626,7 +692,7 @@ units:
       - id: cc-3c-q06
         type: mcq
         q: "At 02:00 a user receives 30 push-approval prompts on his phone within ten minutes and finally taps 'Approve' to make them stop. An attacker who already had his password is now signed in. Which change BEST counters this technique?"
-        choices: ["Increasing the minimum password length", "Requiring the user to enter into the authenticator app a number shown on the sign-in screen", "Sending the approval prompt by SMS instead of through the app", "Adding a security question after the password"]
+        choices: ["Increasing the minimum password length from 12 to 16 characters", "Requiring the user to type into the app a number shown on the sign-in screen", "Sending the approval prompt by SMS text message instead of through the app", "Adding a security question to answer after the password is entered"]
         answer: 1
         why: "Number matching ties the approval to the session the user can actually see, so a prompt from an attacker's session cannot be approved blindly. A longer password does nothing here, because the attacker already has the password."
       - id: cc-3c-q07
@@ -686,7 +752,7 @@ units:
       - id: cc-3c-q16
         type: mcq
         q: "An audit finds 40 accounts with permanent domain administrator rights, each used for administration about twice a month. Which measure MOST reduces the time these privileges are exposed to attack?"
-        choices: ["Requiring MFA at every sign-in on all 40 accounts", "Having managers review the 40 accounts every quarter", "Rotating the passwords of the 40 accounts every month", "Just-in-time elevation that grants the rights on approval and removes them afterwards"]
+        choices: ["Requiring MFA at every sign-in on all 40 of the accounts", "Having managers review all 40 accounts and their rights every quarter", "Rotating the passwords of all 40 accounts automatically every month", "Just-in-time elevation that grants the rights on approval and removes them afterwards"]
         answer: 3
         why: "Just-in-time access removes standing privilege, so the rights exist for hours a month, not all the time. MFA is worthwhile but leaves the privileges permanently attached to the accounts."
       - id: cc-3c-q17
@@ -722,7 +788,7 @@ units:
       - id: cc-3c-q22
         type: mcq
         q: "A leaver's directory account is disabled within an hour, which ends her single sign-on access. Two weeks later she is still using a SaaS survey tool, where she had set a local password outside single sign-on. What BEST prevents a repeat?"
-        choices: ["Shortening the single sign-on session timeout for all staff", "Bringing the tool under the central identity provider, with a leaver-checklist entry until then", "Requiring a stronger password on every directory account", "Running the review of directory accounts monthly, not quarterly"]
+        choices: ["Shortening the single sign-on session timeout for all staff to one hour", "Bringing the tool under the identity provider, with a leaver-checklist entry until then", "Requiring a stronger password on every account in the directory", "Running the review of directory accounts monthly instead of quarterly"]
         answer: 1
         why: "Deprovisioning only reaches accounts the central identity system controls; applications with local credentials must be integrated or removed by hand. Reviewing directory accounts more often would not reveal an account that lives outside the directory."
       - id: cc-3c-q23
@@ -737,6 +803,12 @@ units:
         choices: ["Leave the account untouched so that it is ready for the next emergency", "Delete the account, because it has now been exposed", "Give the engineer permanent administrator rights to avoid future delays", "Review what the account did, then change its credential and reseal it"]
         answer: 3
         why: "Every use of an emergency account is reviewed for accountability, and the credential is replaced because it is now known to someone. Leaving it untouched means a known, highly privileged credential stays valid indefinitely."
+      - id: cc-3c-q25
+        type: mcq
+        q: "An identity governance tool rejects an access request: the user already holds 'create supplier' in the finance system and is now asking for 'approve payments'. Which principle is the tool enforcing?"
+        choices: ["Need to know", "Job rotation", "Dual control", "Separation of duties"]
+        answer: 3
+        why: "Holding both rights would let one person create a supplier and then pay it, so the tool applies a separation-of-duties rule. Dual control is the near neighbour, but it needs two people acting together on one operation, not a ban on one person holding two conflicting rights."
 
       - id: cc-3c-m01
         type: multi
