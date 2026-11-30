@@ -59,22 +59,49 @@ what the course teaches.
 
 ## `core_ko_en.tsv`: our own glosses
 
-`core_ko_en.tsv` (`L <tab> word <tab> gloss`, under two hundred lines, our
-own, under this repository's terms, not Wiktionary's) holds words the Korean
-courses use that `ko_en.tsv.gz` has no entry for and no rule reaches: 분실물,
-인분, 기차표, 여쭤보다 …, and from C1 the words of its themes (금리, 안보,
-정체성, 유언장, 절충안 …) and of its grammar (둥 of -는 둥 마는 둥, 십상 of
--기 십상이다, 나위 of -(으)ㄹ 나위도 없다, 그지없다); and, after them, the common
+`core_ko_en.tsv` (`L <tab> word <tab> gloss`, under two hundred and fifty
+lines, our own, under this repository's terms, not Wiktionary's) holds words
+the Korean courses use that `ko_en.tsv.gz` has no entry for and no rule
+reaches: 분실물, 인분, 기차표, 여쭤보다 …, and from C1 the words of its themes
+(금리, 안보, 정체성, 유언장, 절충안 …) and of its grammar (둥 of -는 둥 마는 둥,
+십상 of -기 십상이다, 나위 of -(으)ㄹ 나위도 없다, 그지없다); after them, the common
 modern words of the Korean stories on the starter shelf that the data lacks
-(즈음, 어느덧, 다시금, 괴상하다, 하염없다, 방바닥, 읍내, 한몫 …): never a name,
-a dialect word or a one-off sound word. The lookup shows such a gloss with the
-source "Core". Rules for it:
-only a word the data does not have (a test refuses a second opinion on a
-headword), written in the dictionary form, with a gloss that agrees with the
-course item that teaches the word (for a shelf word, with how the stories use
-it). It is read by `lookup` and so by the
-headword search; the English → Korean search goes through the Wiktionary
-glosses only. `ko_en.tsv.gz` itself is never edited by hand: it is rebuilt by
-the script.
+(즈음, 어느덧, 다시금, 괴상하다, 하염없다, 방바닥, 읍내, 한몫 …); and last the
+words a rule reached wrongly because the data lacks them, each found by reading
+the lookup's answer in its sentence: a compound that does not mean its parts
+(빌려주다 "to lend" is no 빌리다 "borrow" + 주다; 쳐들다, 물러가다, 자아내다),
+a word that looks like a shorter one with an ending or a particle (원고지,
+진단서, 육아, 아무거나, 열두, 흘기다, 세들다), a 하다 adjective whose root is
+another noun's spelling (초연하다, 심상하다, 멍멍하다, 유심히). Never a name, a
+dialect word or a one-off sound word. The lookup shows such a gloss with the
+source "Core". Rules for an `L` line: only a word the data does not have (a
+test refuses a second opinion on a headword), written in the dictionary form,
+with a gloss that agrees with the course item that teaches the word (for a
+shelf word, with how the stories use it).
+
+The few `S <tab> word <tab> gloss` lines at the end are the other case: a word
+the data **has**, but only in a sense a learner seldom meets, so that the card
+was wrong for the everyday word (기생 only as "parasitism", 너 only as "four",
+애 only as "anxiety", 밤새 only as "a nocturnal bird"). The `S` gloss is the
+missing sense, shown first, with the data's own after it; a test holds that
+every `S` word is a headword of the data, that there are at most ten, and that
+both senses show.
+
+The file is read by `lookup` and so by the headword search; the English →
+Korean search goes through the Wiktionary glosses only. `ko_en.tsv.gz` itself
+is never edited by hand: it is rebuilt by the script.
+
+**What the rules do when they are not sure.** A reading that is only a guess
+has a grammar note that begins "a guess:" and is `weak`, so the hit rate does
+not count it: a compound noun the data does not list (연못가 = 연못 + 가), a
+noun after 금- / 은- / 쇠- / 맨-, the copula with its 이 left out (편지고), a
+compound verb on a form two verbs share (걸어 = 걷다 or 걸다), an adverb in -히
+read as a noun. Checked on every word of the courses and the shelf that the
+shelf's rules newly read (1,076), these were wrong more than one time in
+twenty with nothing in the word to tell which; the other rules were kept to
+where they hold (서 for 에서 only after a word for a place, the vocative 아 only
+after a word one calls someone by, a letter for a name only before a title)
+and a word they still misread is left unanswered. On the Korean shelf 90.3% of
+word tokens get a sure answer, 90.8% with the guesses.
 
 Your own entries live in the state file, not here.
