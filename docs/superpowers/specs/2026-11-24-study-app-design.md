@@ -16,21 +16,21 @@ certificates, in short sessions scheduled by spaced repetition.
 | Ask | How |
 |---|---|
 | Works completely offline | One local process; no CDN, font, API or LLM. CSP `default-src 'self'`. The browser smoke test blocks every non-local request and fails if one is attempted. |
-| Remove everything not needed | The fleet dashboard, host agent, trading, LLM features, AI tutor and, later, the game are gone. The repo is one package, `sect_academy` (to be renamed with the app). |
+| Remove everything not needed | The fleet dashboard, host agent, trading, LLM features, AI tutor and, later, the game are gone. The repo is one package, `nereid`, named after the app. |
 | Finishing a cert course should mean passing the exam; make it harder than the test | Full objective coverage per domain, scenario questions written above exam difficulty, choose-N and ordering items, 85% pass mark, full-length mocks, a strict readiness checklist. |
 | A test at the start to find your level, and adjust | Adaptive placement test per course; units tested out of are skipped and return as reviews. |
 
 ## Architecture
 
 ```
-sect_academy/
+nereid/
   app.py     server (study API, reader API, static shell, optional token)
   packs.py   course loader/validator; packs/*.yaml (+ part files)
   fsrs.py    FSRS-6
   engine.py  sessions, grading, placement, tests, readiness, stats
   streak.py  the study streak, rest days, holiday mode
   state.py   one JSON file; sanitises what it loads
-  static/    look.js, academy.js, art.js, reader.js, pictures.js, handwriting.js, academy.css, sw.js
+  static/    look.js, main.js, draw.js, reader.js, pictures.js, handwriting.js, main.css, sw.js
 ```
 
 ## Study
@@ -92,7 +92,7 @@ inline; the only picture files are the picture lessons' paintings.
 ## Decisions made on the builder's call
 
 - Security+ targets SY0-801 (launched 17 Nov 2026).
-- No accounts; optional single token (`SECT_ACADEMY_TOKEN`).
+- No accounts; optional single token (`NEREID_TOKEN`).
 
 ## Left for later
 
