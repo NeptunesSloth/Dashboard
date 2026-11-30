@@ -18,6 +18,28 @@ python -m nereid
 # open http://127.0.0.1:8200
 ```
 
+## Download and start
+
+For a Windows PC without this repository, `python scripts/build_release.py` makes
+`dist/Nereid-<date>-windows.zip`: the app, its Python packages as Windows wheels (Python 3.11 to 3.14), and
+the start files from `release/`. On the PC:
+
+1. Install Python 3.14 from python.org once (the Windows installer, 64-bit; tick "Add python.exe to PATH").
+2. Unzip, open the `Nereid` folder and double-click **Start Nereid**. The first start makes `.venv` there
+   and installs the packages from `wheels/` with no internet, then Nereid opens in the browser. Closing the
+   black window stops it. (A Python newer than the wheels downloads its packages once, and says so.)
+3. Progress is kept in `%LOCALAPPDATA%\Nereid\nereid_state.json` (with its daily `.bak` and its books), not
+   in the unzipped folder, so a newer zip unzipped beside the old one goes on with the same progress. A
+   `NEREID_FILE` you set yourself wins. To back up, copy that folder, or Progress → Download backup.
+4. Coming from a copy that kept progress in its own folder (`nereid_state.json`, or `academy_state.json`
+   from before the rename)? Put that file, with its `.bak` and `.books` folder if there are any, beside
+   Start Nereid before the first start: it is copied over once, and the original is left as it was. It is
+   never copied over progress that already exists; to bring one in later, use Restore in Settings.
+
+On macOS or Linux, `sh start.sh` does the same and keeps progress in `~/Library/Application Support/Nereid`
+or `~/.local/share/Nereid`. The Windows wheels do not fit there, so its first start downloads the packages
+once and says so (`--target linux` builds a zip with Linux wheels).
+
 ## What is in it
 
 **Courses** (about 8,900 items, all original, each independently re-checked)

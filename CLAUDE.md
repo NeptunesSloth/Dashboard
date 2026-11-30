@@ -33,6 +33,7 @@ python -m nereid.packs              # validate every course file (CI gate)
 python -m pytest -q                 # tests (CI gate)
 ruff check .                        # lint (CI gate)
 python -m nereid & python tests/smoke_browser.py   # browser smoke (CI gate)
+python scripts/build_release.py     # the Windows download: dist/Nereid-<date>-windows.zip (start files: release/; tests/test_release.py)
 ```
 
 `node --check nereid/static/<file>.js` catches JS syntax errors. The
