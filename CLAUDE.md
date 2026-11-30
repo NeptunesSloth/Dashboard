@@ -347,7 +347,7 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   count on the course's Library line. Say set aside and bring back; never suspend, bury or report. Tests, placement
   and the games do not offer the control (their items can be set aside from the unit's page).
 - **Exam versions**: CySA+ is CS0-004 (June 2026). CISSP follows the outline in force from 15 April 2027
-  (`cissp.yaml` + `cissp_d1.yaml` … `cissp_d8.yaml`, one file a domain, ids `cs-`; syllabus and the open questions an
+  (`cissp.yaml` + `cissp_d1.yaml` … `cissp_d8.yaml`, one file a domain, and `cissp_hands.yaml`; ids `cs-`; syllabus and the open questions an
   author must not guess at: docs/research/notes/blueprint_cissp.md). CCNA follows v2.0 (first
   test 3 February 2027; v1.1 is live until then). Topics v2.0 dropped sit in
   `cn-bg-*` units under domain `x` (weight 0), so tests never draw them; A+ Core 1 (220-1201) does the same
