@@ -92,7 +92,8 @@ def _play(s, ex, wrong=0, now=T0, reveal_after=None):
 B1_PACKS = {"french": ("03", "06", "09", "12"), "spanish": ("03", "06", "09", "12"), "mandarin": ("04", "12", "19", "23"),
             "korean": ("06", "12", "18", "24"), "japanese": ("06", "12", "18", "24")}
 B1_CODES = {"french": "fr", "spanish": "es", "mandarin": "zh", "korean": "ko", "japanese": "ja"}
-C1_PACKS = ("french",)                    # ... and on to B2 and C1 (units 14-16 and 17-19)
+C1_PACKS = ("french", "spanish")                    # ... and on to B2 and C1 (units 14-16 and 17-19)
+LATER = {lang: ["B2"] * 3 + ["C1"] * 3 for lang in C1_PACKS}     # the units after B1 (14-16 at B2, 17-19 at C1)
 
 
 def test_the_five_listening_packs_load_as_addons_with_their_drafted_ids():
@@ -215,6 +216,28 @@ def test_b1_conversations_keep_the_floor_and_are_longer():
     early = listening.taught_by("french", "fr")["fr2-06"]
     n, unknown = listening.cover(packs.item_index()["fr-ls-10-a"], "fr", early)
     assert early["level"] == "A2" and len(set(unknown)) > 1
+
+
+def test_b2_and_c1_conversations_follow_their_stage_and_keep_the_floor():
+    """A B2 or C1 unit follows a course unit of that stage and is held to 95% of it (``FLOOR``); a conversation
+    has the level's length (``LINES``), 8 questions, at least 6 on detail, and each unit asks one "not said"."""
+    chk = _checker()
+    assert listening.FLOOR["B2"] == listening.FLOOR["C1"] == 0.95 and chk.LINES["C1"][0] == 14
+    for lang, levels in LATER.items():
+        code = listening.stem(packs.get(f"{lang}-listen"))
+        stage = {u["id"]: p.get("level") for p in listening.stages(lang) for u in p["units"]}
+        taught = listening.taught_by(lang, code)
+        units = packs.get(f"{lang}-listen")["units"][13:]
+        assert [u["level"] for u in units] == levels
+        for u in units:
+            assert stage[u["after"]] == u["level"] and len(u["items"]) == 3
+            assert any(q["kind"] == "tfn" and q["answer"] == "not said" for it in u["items"] for q in it["questions"])
+            lo, hi = chk.LINES[u["level"]]
+            for it in u["items"]:
+                n, unknown = listening.cover(it, code, taught[u["after"]])
+                assert 1 - len(unknown) / n >= listening.FLOOR[u["level"]] and len(set(unknown)) <= 1, it["id"]
+                assert lo <= len(it["lines"]) <= hi and len(it["questions"]) == 8, it["id"]
+                assert sum(q["stage"] == "detail" for q in it["questions"]) >= 6, it["id"]
 
 
 def test_the_checker_holds_a_b1_conversation_to_its_length(tmp_path):
@@ -983,3 +1006,15 @@ def test_the_play_page_uses_the_plain_tokens():
     assert set(re.findall(r"var\((--[a-z-]+)\)", css)) <= defined, "a token that is not defined"
     games = (static / "games.js").read_text(encoding="utf-8")
     assert not re.search(r"#[0-9a-fA-F]{6}\b", games) and "g-after-miss" not in games and "azure" not in games
+
+
+def test_a_c1_conversation_may_run_to_twenty_lines_and_a_b2_one_to_fourteen():
+    """The validator lets a C1 conversation be longer (up to 20 lines); below C1 the most is still 14."""
+    keep = ("id", "type", "title", "scene", "predict", "lines", "questions")
+    base = {k: v for k, v in packs.get("french-listen")["units"][-1]["items"][0].items() if k in keep}
+    longer = dict(base, lines=list(base["lines"]) + [dict(base["lines"][i % 2]) for i in range(20 - len(base["lines"]))])
+    for level, extra, ok in (("C1", 20, True), ("B2", 15, False), ("C1", 21, False)):
+        it = dict(longer, lines=list(longer["lines"])[:extra] if extra <= 20 else list(longer["lines"]) + [dict(base["lines"][0])])
+        errs: list[str] = []
+        packs._validate_listening(it, it["id"], "language", "fr", "listen", errs.append, level=level)
+        assert (not any("needs 4-" in e for e in errs)) == ok, (level, extra, errs)

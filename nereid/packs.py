@@ -31,7 +31,7 @@ Item types:
                     it is read; only in a track's ``addon: listen`` pack, whose units carry ``after`` and
                     ``level`` (A1, A2, B1…) and hold three conversations each.
                     predict   {q, options [6], options_rom? (zh/ja/ko), heard [some of the options]}
-                    lines     4-14 of {who (A|B|C), name, l2, l1, rom (zh/ja/ko), l2_k?, say?}; ``say`` is what
+                    lines     4-14 (4-20 at C1) of {who (A|B|C), name, l2, l1, rom (zh/ja/ko), l2_k?, say?}; ``say`` is what
                               the voice is given when it would misread ``l2`` (Japanese kana: the kanji spelling)
                     questions 6-8 of {stage (gist|detail), kind, q, lines [indexes], why} with
                               kind choose: options [3-4], answer;  tfn: answer (true|false|not said);
@@ -301,8 +301,12 @@ def _validate_kanji_spelling(where: str, kana, kanji, lang: str, err) -> None:
 _TFN = ("true", "false", "not said")
 
 
-def _validate_listening(it: dict, iid: str, kind, lang: str, addon: str, err) -> None:
-    """A ``listening`` item: the conversation, its optional prediction and its questions."""
+LISTEN_MAX_LINES = {"C1": 20}   # a conversation's longest, by its unit's level (14 below C1)
+
+
+def _validate_listening(it: dict, iid: str, kind, lang: str, addon: str, err, level: str | None = None) -> None:
+    """A ``listening`` item: the conversation, its optional prediction and its questions. A C1 conversation may run
+    to 20 lines (longer listening is part of the level); below C1 the most is 14."""
     if kind != "language" or addon != "listen":
         err(f"item {iid}: listening items belong in a track's listening add-on (addon: listen)")
         return
@@ -312,8 +316,9 @@ def _validate_listening(it: dict, iid: str, kind, lang: str, addon: str, err) ->
     if not _s(it.get("title")) or not _s(it.get("scene")):
         err(f"item {iid}: needs title and scene")
     lines = it.get("lines")
-    if not isinstance(lines, list) or not 4 <= len(lines) <= 14 or not all(isinstance(ln, dict) for ln in lines):
-        err(f"item {iid}: needs 4-14 lines")
+    most = LISTEN_MAX_LINES.get(level or "", 14)
+    if not isinstance(lines, list) or not 4 <= len(lines) <= most or not all(isinstance(ln, dict) for ln in lines):
+        err(f"item {iid}: needs 4-{most} lines")
         return
     who: dict = {}
     script = False
@@ -430,7 +435,7 @@ def _validate_units(units, kind, domains: set[str], err, seen_units: set[str], s
                 _validate_picture_item(it, iid, kind, err, seen_items)
                 continue
             if t == "listening":
-                _validate_listening(it, iid, kind, lang, addon, err)
+                _validate_listening(it, iid, kind, lang, addon, err, level=u.get("level"))
                 continue
             if addon == "listen":
                 err(f"item {iid}: a listening add-on holds listening items only")
