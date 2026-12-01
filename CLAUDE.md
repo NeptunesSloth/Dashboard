@@ -396,7 +396,8 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   from `engine.card_state`. A language's levels are one line and each add-on its own on every panel (`standing._groups`
   as the Courses panel), so learned and set-aside counts agree. **The mistakes** are one set everywhere (Home, Tests,
   Progress, `engine.mistakes`, the session): the courses being studied; a course stopped keeps its mistakes in the
-  save. So are Progress's "Reviews coming due" (`engine.stats` forecast) and the games' pools (`games._pools`): the
+  save. A right answer a list names (the mistakes, sure but wrong, a unit's page) is `engine.expected_text`: the text
+  a session's verdict gives, never the index of a choice. The same set as the mistakes: Progress's "Reviews coming due" (`engine.stats` forecast) and the games' pools (`games._pools`): the
   courses being studied (a My words course once chosen), nothing set aside. A saved word deleted takes its card, its
   mistakes, its sure-but-wrong mark and its games' log with it (`reader.delete_word`): saved again, it starts fresh.
   Progress's time tile is all the day records kept, on the days with study time (Progress's one meaning of a

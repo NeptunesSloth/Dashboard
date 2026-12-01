@@ -264,7 +264,7 @@ def view(now: float | None = None) -> dict:
             if not it or iid in aside or it["pack"] not in studied:
                 continue
             rows.append({"item": iid, "course": (packs.get(it["pack"]) or {}).get("title", ""), "prompt": it.get("q", ""),
-                         "expected": engine.check(it, it["type"], None)["expected"], "left": m["left"], "ts": m["ts"]})
+                         "expected": engine.expected_text(it), "left": m["left"], "ts": m["ts"]})
         return {"ok": True, "on": dict(rec["on"]), "sure_wrong": rows}
 
 

@@ -278,3 +278,43 @@ def test_the_pages_say_what_is_true():
         assert f"named('{sid}'," in main, sid
     assert "const named = (id, title) => `<label for=\"${id}\">" in main
 
+
+
+def test_a_mistakes_right_answer_is_text_for_every_kind_of_item(real):
+    """QA P2P-1: a missed certificate question's "should be" showed the index of its right choice ("3"), or nothing
+    for the first choice or a choose-N question. Every kind of item gives its right answer as the learner reads it,
+    the same on the mistakes list, sure but wrong and a unit's page (engine.expected_text)."""
+    from nereid import hands
+    st = state.get()
+    seen = {}
+    for it in packs.item_index().values():
+        if it["type"] not in seen and it["type"] != "listening" and not it["pack"].startswith("my-"):
+            seen[it["type"]] = it
+    assert {"mcq", "multi", "order", "vocab", "cloze", "glyph", "concept", "dialogue", *engine.HANDS_TYPES} <= set(seen)
+    extra = [it for it in packs.item_index().values() if it["type"] == "mcq" and it["answer"] == 0][:1]
+    items = [*seen.values(), *extra]
+    st["settings"]["courses"] = sorted({it["pack"] for it in items})
+    for it in items:
+        st["mistakes"][it["id"]] = {"n": 1, "ts": T0, "given": "zzz"}
+    rows = {r["item"]: r for r in engine.mistakes(limit=1000)["items"]}
+    for it in items:
+        want = rows[it["id"]]["expected"]
+        t = it["type"]
+        assert isinstance(want, str) and want.strip(), (it["id"], want)
+        assert not want.strip().isdigit() or t == "pin", (it["id"], want)
+        if t == "mcq":
+            assert engine.check(it, "mcq", want)["correct"], (it["id"], want)
+        elif t in ("multi", "order", "dialogue"):
+            assert all(x in want for x in engine.truth_list(it)), (it["id"], want)
+        elif t in engine.HANDS_TYPES:
+            assert want == hands.answer_text(it)
+        elif t == "cloze":
+            assert it["answer"] in want
+        elif t == "glyph":
+            assert engine.check(it, "glyph_type", want)["correct"], (it["id"], want)
+        elif t in ("vocab", "phrase"):
+            assert engine.check(it, "type_l2", want)["correct"], (it["id"], want)
+        assert engine.expected_text(it) == want
+        pub = engine._public_item(it)
+        if t in ("mcq", "multi", "order", *engine.HANDS_TYPES):
+            assert "answer" not in pub and pub["correct"] == want

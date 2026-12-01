@@ -582,12 +582,9 @@ def _public_item(it: dict) -> dict:
     keys = ("id", "type", "l1", "l2", "l2_k", "rom", "alt", "note", "ex", "ex_k", "ex_rom", "ex_l1", "text", "answer", "term", "def", "q", "why",
             "title", "scene", "you", "lines", "best", "n", "x", "y")
     out = {k: it[k] for k in keys if k in it and it[k] not in ("", None, [])}
-    if it["type"] == "mcq":
-        out["correct"] = it["choices"][it["answer"]]
-    if it["type"] in ("multi", "order"):
-        out["correct"] = (" + " if it["type"] == "multi" else " → ").join(truth_list(it))
-    if it["type"] in hands.TYPES:
-        out["correct"] = hands.answer_text(it)        # (the page shows it only once the question has been met)
+    if it["type"] in ("mcq", "multi", "order", *hands.TYPES):
+        out.pop("answer", None)                       # (an mcq's is the index of its right choice: never shown)
+        out["correct"] = expected_text(it)            # (the page shows it only once the question has been met)
     if it["type"] == "cloze":
         out["full"] = fill_cloze(it)
     if it["type"] == "pin":
@@ -1260,6 +1257,25 @@ def truth_list(it: dict) -> list[str]:
     return [it["choices"][i] for i in it["answers"]] if it["type"] == "multi" else list(it["steps"])
 
 
+def expected_text(it: dict) -> str:
+    """The right answer as a learner reads it, for a list that names it (the mistakes, sure but wrong, a unit's
+    page): as a session's verdict says it. Never an index into the choices."""
+    t = it["type"]
+    if t in HANDS_TYPES:
+        return hands.answer_text(it)
+    if t == "mcq":
+        return str(it["choices"][it["answer"]])
+    if t in ("multi", "order", "dialogue"):
+        return {"multi": " + ", "order": " → ", "dialogue": " / "}[t].join(truth_list(it))
+    if t == "glyph":
+        return it.get("rom") or it.get("l1", "")
+    if t == "cloze":
+        return fill_cloze(it)
+    if t == "concept":
+        return it.get("def", "")
+    return str(it.get("l2") or it.get("l1") or "")
+
+
 def check(it: dict, mode: str, answer) -> dict:
     """Grade one answer for an item in a mode -> {correct, flag, expected}.
 
@@ -1608,12 +1624,9 @@ def mistakes(course: str | None = None, limit: int = 40, studied: bool = True) -
                          # a character is asked by its shape and answered by its sound
                          "prompt": (it["l2"] if it["type"] == "glyph" else "") or it.get("q") or it.get("l1") or it.get("term")
                                    or it.get("title") or it.get("text", ""),
-                         "expected": (it["rom"] if it["type"] == "glyph" else "") or _explain(it).get("answer")
-                                     or (hands.answer_text(it) if it["type"] in HANDS_TYPES else "")
-                                     or (it.get("l2") or it.get("def") or it.get("answer") or "")})
+                         "expected": expected_text(it)})
             if it["type"] == "dialogue":             # a conversation: your lines, with kanji where the pack gives them
                 mine = [it["lines"][i] for i in my_lines(it)]
-                rows[-1]["expected"] = " / ".join(ln["l2"] for ln in mine)
                 if any(ln.get("l2_k") for ln in mine):
                     rows[-1]["expected_k"] = " / ".join(ln.get("l2_k") or ln["l2"] for ln in mine)
             elif it.get("l2_k") and rows[-1]["expected"] == it["l2"]:
