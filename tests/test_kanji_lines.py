@@ -100,6 +100,7 @@ def test_the_kanji_spelling_of_the_learners_line_is_accepted_beside_kana_and_rom
 
 def test_feedback_and_the_mistakes_list_show_the_kanji_line():
     _pack, it, i = _pick()
+    engine.enroll(_pack["id"], True)                  # (the mistakes list is of the courses being studied)
     ln = it["lines"][i]
     res = engine.answer(it["id"], f"line:{i}", "ちがいます")
     assert res["ok"] and not res["correct"]
