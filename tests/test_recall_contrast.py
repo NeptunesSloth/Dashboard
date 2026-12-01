@@ -477,3 +477,17 @@ def test_look_alike_characters_are_drawn_large():
     assert contrast._side(it)["glyph"] is True
     css = (Path(__file__).parent.parent / "nereid" / "static" / "main.css").read_text(encoding="utf-8")
     assert '.opts[data-contrast="glyph"] .opt span' in css and ".cs-a.cs-glyph" in css
+
+
+def test_a_recall_in_a_course_not_studied_says_so_and_offers_nothing_to_bring_forward(small):
+    """QA N5: the page said the unticked points' cards were already due or reviewed today, which was false: the
+    course is not being studied. The points say studied=False (none forwardable) and the page says why."""
+    _meet("tc-1-prev", "tc-1-det")
+    p = recall.points("tcert", "tc-1", now=T0)
+    assert p["studied"] is False and not any(x.get("forward") for x in p["points"])
+    engine.enroll("tcert")
+    p = recall.points("tcert", "tc-1", now=T0)
+    assert p["studied"] is True and any(x.get("forward") for x in p["points"])
+    js = (Path(__file__).resolve().parent.parent / "nereid" / "static" / "recall.js").read_text(encoding="utf-8")
+    i, j = js.index("if (p.studied === false)"), js.index("if (!can.length)")
+    assert i < j and "You are not studying this course now, so none of its cards is brought forward" in js

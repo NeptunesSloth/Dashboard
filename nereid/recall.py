@@ -182,7 +182,7 @@ def points(course: str, unit_id: str, now: float | None = None) -> dict:
         for p in items:
             p["forward"] = studied and _forwardable(st, p["item"], now)
         return {"ok": True, "title": unit["title"], "goal": unit.get("goal", ""), "lang": pack.get("lang", ""),
-                "kind": pack.get("kind", ""), "points": items + notes, "total": total,
+                "kind": pack.get("kind", ""), "points": items + notes, "total": total, "studied": studied,
                 "held": bool(clock.wrong(st, now))}
 
 

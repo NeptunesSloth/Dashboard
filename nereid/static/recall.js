@@ -77,6 +77,7 @@ export async function renderRecall(ctx, cid, uid) {
       const head = `<p><b>You had ${num(r.had)} of ${num(r.of)} points.</b> This is kept for the unit's page, with today's date; what you wrote is not.</p>`;
       const done = `<div class="row"><a class="btn" href="${esc(back)}" data-link>Back to the unit</a></div>`;
       if (p.held) { next.innerHTML = `${head}<p class="dim">This device's date looks wrong, so no card can be moved now. Home says what to check.</p>${done}`; return; }
+      if (p.studied === false) { next.innerHTML = `${head}<p class="dim">You are not studying this course now, so none of its cards is brought forward: they would not come up in your reviews.</p>${done}`; return; }
       if (!can.length) {
         next.innerHTML = `${head}<p class="dim">${missed.length ? 'The cards of the points you did not tick are already due today, or were reviewed today, so they stay as they are.' : 'There is nothing to bring forward.'}</p>${done}`;
         return;
