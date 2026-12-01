@@ -73,12 +73,12 @@ function weekMark(state, i) {
   return '<svg class="wk" viewBox="0 0 24 24" aria-hidden="true"><circle class="wk-dot" cx="12" cy="12" r="2"/></svg>';
 }
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-/** marks: seven booleans, Monday first (studied or not); today: 0-6. */
+/** marks: seven booleans, Monday first (marked for the streak or not: studied, or nothing was scheduled); today: 0-6. */
 export function week(marks, today) {
   const t = Math.max(0, Math.min(6, Math.round(num(today))));
   const st = DAYS.map((_, i) => (marks && marks[i] === true ? 'done' : i === t ? 'open' : i < t ? 'missed' : 'future'));
   const said = DAYS.filter((_, i) => st[i] === 'done');
-  const aria = `This week: ${said.length ? `studied ${said.join(', ')}` : 'no study days yet'}; today ${st[t] === 'done' ? 'is done' : 'is still open'}.`;
+  const aria = `This week: ${said.length ? `marked ${said.join(', ')}` : 'no day marked yet'}; today ${st[t] === 'done' ? 'is done' : 'is still open'}.`;
   return `<ol class="week" role="img" aria-label="${esc(aria)}">${DAYS.map((d, i) => `<li class="${st[i]}${i === t ? ' today' : ''}">${weekMark(st[i], i)}<span>${d[0]}</span></li>`).join('')}</ol>`;
 }
 

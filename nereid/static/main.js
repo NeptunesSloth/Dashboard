@@ -523,7 +523,9 @@ function homeArt() {
 }
 document.addEventListener('lookchange', homeArt);
 
-// The streak: the number, the week as seven pebbles (seven moons by night), three plain facts.
+// The streak: the number, the week as seven pebbles (seven moons by night), three plain facts. "This week" counts the
+// days marked for the streak, the pebbles: a day studied, or one with nothing scheduled (streak.credit_rest_day).
+// Progress counts something else and says so: the days with study time.
 function streakBand() {
   const g = OV.streak; const wk = g.week || {}; const n = num(g.streak);
   return `<section class="streak" aria-label="Your streak"><p class="st-n"><b class="num">${n}</b><span>day${n === 1 ? '' : 's'} in a row</span></p>
@@ -531,8 +533,8 @@ function streakBand() {
       <dl class="facts">
         <div><dt>Best</dt><dd class="num">${num(g.best)} day${num(g.best) === 1 ? '' : 's'}</dd></div>
         <div><dt>This week</dt><dd class="num">${num(wk.days) > num(wk.goal)
-    ? `${num(wk.days)} study days (goal ${num(wk.goal)})`
-    : `${num(wk.days)} of ${num(wk.goal)} study days`}</dd></div>
+    ? `${num(wk.days)} days marked (goal ${num(wk.goal)})`
+    : `${num(wk.days)} of ${num(wk.goal)} days marked`}</dd></div>
         <div><dt>Today</dt><dd class="num">${num(OV.today.answers)} answer${num(OV.today.answers) === 1 ? '' : 's'}</dd></div>
       </dl></section>`;
 }

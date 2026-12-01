@@ -152,7 +152,7 @@ export async function drawStanding(el, ctx) {
       <div class="scroll-x"><table class="items st-weeks"><caption class="dim small">Minutes in finished sessions, by week (Monday to Sunday)</caption><tbody>
         <tr><th scope="row">Week of</th>${t.weeks.map((w) => `<td>${esc(shortDay(w.start))}</td>`).join('')}</tr>
         <tr><th scope="row">Minutes</th>${t.weeks.map((w) => `<td class="num">${num(w.min)}</td>`).join('')}</tr>
-        <tr><th scope="row">Days studied</th>${t.weeks.map((w) => `<td class="num">${num(w.days)}</td>`).join('')}</tr></tbody></table></div>
+        <tr><th scope="row">Days with study time</th>${t.weeks.map((w) => `<td class="num">${num(w.days)}</td>`).join('')}</tr></tbody></table></div>
       <div class="scroll-x"><table class="items st-days"><caption class="dim small">Minutes, the last 14 days</caption><tbody>
         <tr><th scope="row">Day</th>${t.days.map((d) => `<td>${esc(shortDay(d.day))}</td>`).join('')}</tr>
         <tr><th scope="row">Minutes</th>${t.days.map((d) => `<td class="num">${num(d.min)}</td>`).join('')}</tr></tbody></table></div>

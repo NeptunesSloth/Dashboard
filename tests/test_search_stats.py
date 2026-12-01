@@ -524,3 +524,28 @@ def test_a_search_result_and_its_unit_page_say_the_same_state_from_one_function(
     for s in ("new", "learning", "known", "mastered"):
         assert f'class="dot{" " + s if s != "new" else ""}"></span>{s}' in key, s
     assert "set aside" in key
+
+
+def test_homes_days_marked_and_progress_days_with_study_time_say_what_each_counts(small):
+    """QA N6: Home's "study days" counted a credited rest day, Progress's "Days studied" counted days with study time:
+    two numbers for one week under one name. Each now says what it counts."""
+    from nereid import streak
+    engine.enroll("testish-a1", True)
+    st = state.get()
+    monday = T0 - (dt_weekday(T0)) * DAY
+    with state.LOCK:
+        streak.mark_study_day(st, monday - DAY)                      # studied on the Sunday before
+        streak.credit_rest_day(st, monday)                          # nothing scheduled that day: marked, no study time
+    st["days"].setdefault(engine.day_of(st, monday + DAY), {})["secs"] = 300      # practice only: time, not marked
+    v = streak.view(st, monday + DAY)
+    assert v["week"]["days"] == 1                                    # Home: days marked (the pebbles)
+    assert standing._time(st, monday + DAY)["weeks"][-1]["days"] == 1      # Progress: days with study time
+    main = (STATIC / "main.js").read_text(encoding="utf-8")
+    assert "of ${num(wk.goal)} days marked" in main and "study days" not in main
+    assert "<th scope=\"row\">Days with study time</th>" in (STATIC / "learned.js").read_text(encoding="utf-8")
+    assert "no day marked yet" in (STATIC / "draw.js").read_text(encoding="utf-8")
+
+
+def dt_weekday(t: float) -> int:
+    import datetime
+    return datetime.datetime.fromtimestamp(t, datetime.timezone.utc).weekday()
