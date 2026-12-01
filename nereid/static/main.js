@@ -14,6 +14,7 @@ import { timesHtml, fullStart, renderReview, paceLine, examHtml, bindExam, drawP
 import { findHtml, bindFind, drawStanding } from '/learned.js';
 import { offersSure, sureHtml, bindSure, saidHtml, foldHtml, bindFold, runPre, drawPromptSettings, drawSureList } from '/prompts.js';
 import { tablesPanel } from '/tables.js';        // tables from memory and the acronym lists (Tests page, Drills)
+import { playStart, playPanels, unitPractice } from '/langpractice.js';
 import { offerUndo } from '/undo.js';
 import { unitRecall, renderRecall, drawSwitches } from '/recall.js';      // unit recall from a blank page (recall.py)
 import { contrastSession, contrastCard, contrastEntry, contrastLines } from '/contrast.js';      // contrast sets (contrast.py)
@@ -260,6 +261,15 @@ window.addEventListener('popstate', () => go(location.pathname + location.search
 ICON.play = PLAY_ICON;
 ROUTES['/play'] = (params) => renderPlay(params, { api, esc, num, toast, view, go: (p) => go(p), setKeys: (fn) => { keyHandler = fn; } });
 NAV.splice(NAV.length - 1, 0, ['/play', 'play', 'Play']);
+
+/* ---------------- language practice (langpractice.js): put a conversation back, review by ear; this is its whole hook
+   (with one line in renderUnit): two entries on Play under the games, a run at /play?putback=<id> ---------------- */
+const lpCtx = () => ({ api, esc, num, toast, view, go: (p) => go(p), setKeys: (fn) => { keyHandler = fn; } });
+ROUTES['/play'] = ((games) => async (params) => {
+  if (await playStart(params, lpCtx())) return;
+  await games(params);
+  await playPanels(lpCtx());
+})(ROUTES['/play']);
 
 /* ---------------- search and the numbers on Progress live in learned.js; this is their hook ---------------- */
 // (built when used: the helpers it is given are declared further down)
@@ -728,7 +738,7 @@ function bindQuestion(q, value, onChange) {
 
 /* ================= study session ================= */
 const ACCENTS = { fr: 'é è ê à ç ù â î ô û ë ï œ'.split(' '), es: 'á é í ó ú ñ ü ¿ ¡'.split(' '),
-  zh: 'ā á ǎ à ē é ě è ī í ǐ ì ō ó ǒ ò ū ú ǔ ù ǖ ǘ ǚ ǜ'.split(' '), ja: 'ā ī ū ē ō'.split(' ') };
+  zh: 'ā á ǎ à ē é ě è ī í ǐ ì ō ó ǒ ò ū ú ǔ ù ǖ ǘ ǚ ǜ'.split(' ') };   // (none for Japanese: rōmaji is typed as the kana are written, gakkou, and a macron is not accepted)
 const TYPED = new Set(['type_l2', 'listen', 'cloze_type', 'build_l2', 'glyph_type']);
 const TILES = new Set(['build_l2']);
 // A question answered by typing: the typed modes, and one line of a conversation asked on its own (placement, tests).
@@ -1577,6 +1587,7 @@ async function renderUnit(cid, uid, keep) {
       <div class="scroll-x"><table class="items">${u.items.map(row).join('')}</table></div></section>`;
   view.querySelectorAll('[data-say]').forEach((b) => { b.onclick = () => speak(b.dataset.say, lang); });
   unitRecall(learnedCtx(), cid, uid); contrastLines(learnedCtx(), cid, uid);      // the recall line, "often confused with" (recall.js, contrast.js)
+  unitPractice(view, cid, uid, lang, lpCtx());           // langpractice.js: "Put it back into …" on a studied conversation
   // drawn again with the server's answer, in the same place, the focus on the card's own control
   const again = async (item) => { await refresh(); await renderUnit(cid, uid, { y: window.scrollY, item }); };
   view.querySelectorAll('[data-aside]').forEach((b) => { b.onclick = () => {

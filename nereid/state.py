@@ -173,6 +173,7 @@ def blank() -> dict:
         "prompts": {"on": {"sure": True, "why": "auto", "pre": True}, "sure_wrong": {}, "pre": {}},   # prompts.py: the switches, sure but wrong, pre-questions offered
         "tables": {"clean": {}, "acr": {}},   # tables written from memory, acronym lists (tables.py): practice only, never scheduled
         "recall": {"units": {}, "off": []},              # recall.py: per unit the last blank-page recall (day, points ticked); the switches
+        "putback": {},                # conversation id -> {ts, n, same, mine}: put back into its language (lang_practice.py), practice only
     }
 
 
@@ -331,6 +332,8 @@ def sanitize(data: dict) -> dict:
     st["tables"] = tables.sanitize(data.get("tables"))
     from . import recall             # local import, as above
     st["recall"] = recall.sanitize(data.get("recall"))
+    from . import lang_practice      # local import, as above
+    st["putback"] = lang_practice.sanitize(data.get("putback"))
     return st
 
 

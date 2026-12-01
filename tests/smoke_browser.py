@@ -100,6 +100,16 @@ VOICES = """(() => {
 })();"""
 
 
+def _lang_ids():
+    """For language practice: the first Spanish conversation, and words of Spanish and Korean to know well."""
+    os.environ.setdefault("NEREID_FILE", ":memory:")
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from nereid import packs
+    words = lambda pid: [it["id"] for u in packs.get(pid)["units"] for it in u["items"] if it["type"] == "vocab"][:8]   # noqa: E731
+    talk = packs.get("spanish-talk")["units"][0]["items"][0]
+    return talk, words("spanish-a1"), words("korean-a1")
+
+
 def _keys():
     """The answer keys of the hands-on questions, read from the course files (the page is never given them)."""
     os.environ.setdefault("NEREID_FILE", ":memory:")
@@ -741,7 +751,7 @@ def main() -> int:
         # 4b) Play: the five games are listed; a port run (always there) starts, grades a typed answer and stops
         pg.goto(BASE + "/play", wait_until="load", timeout=25000)
         pg.wait_for_selector(".play .game", timeout=10000)
-        assert len(pg.query_selector_all(".play .game")) == 5, "the Play page does not list five games"
+        assert len(pg.query_selector_all(".play > .game")) == 5, "the Play page does not list five games"
         pg.click("[data-start='ports']")
         pg.wait_for_selector("#g-in", timeout=10000)
         pg.fill("#g-in", "22")
@@ -812,6 +822,61 @@ def main() -> int:
         pg.goto(BASE + "/library?course=spanish-a1&unit=es-07", wait_until="load", timeout=25000)
         pg.wait_for_selector("#rc-line", timeout=10000)
         assert f"Recalled today: 2 of {len(points)} points." in pg.inner_text("#rc-line"), pg.inner_text("#rc-line")
+        # 4c) language practice on Play: a studied conversation put back (one line the same as the original, one
+        #     different and marked "Mine means the same"), a short review by ear in Spanish (local voices), and the
+        #     "no voice" message for Korean (only a remote Korean voice here)
+        talk, es_words, ko_words = _lang_ids()
+        status = pg.evaluate("""async ([talk, es, ko]) => {
+          const st = await (await fetch('/api/export')).json();
+          const now = Date.now() / 1000;
+          const card = (s) => ({ s, d: 5, due: now + 20 * 86400, last: now - 5 * 86400, reps: 4, lapses: 0, seen: now - 40 * 86400, ok: 4 });
+          st.settings.courses = [...new Set([...st.settings.courses, 'spanish-talk', 'korean-a1'])];
+          st.cards[talk] = card(6);
+          for (const id of [...es, ...ko]) st.cards[id] = card(40);
+          return (await fetch('/api/import', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(st) })).status;
+        }""", [talk["id"], es_words, ko_words])
+        assert status == 200, f"could not prepare language practice: {status}"
+        pg.goto(BASE + "/play", wait_until="load", timeout=25000)
+        pg.wait_for_selector(".lp-play #lp-go", timeout=10000)
+        assert len(pg.query_selector_all(".play > .game")) == 5 and len(pg.query_selector_all(".lp-play .game")) == 2
+        pg.select_option("#lp-conv", talk["id"])
+        pg.click("#lp-go")
+        pg.wait_for_selector("#lp-in", timeout=10000)
+        assert pg.inner_text("#lp-l1").strip() == talk["lines"][0]["l1"], "the first line was not asked in English"
+        pg.fill("#lp-in", talk["lines"][0]["l2"])
+        pg.keyboard.press("Enter")
+        pg.wait_for_selector(".verdict.ok", timeout=10000)
+        assert "The same as the original" in pg.inner_text(".verdict") and not pg.query_selector("#lp-mine")
+        pg.click("#lp-next")
+        pg.wait_for_selector("#lp-in:not(:disabled)", timeout=10000)
+        assert talk["lines"][0]["l2"] in pg.inner_text(".lp-before"), "the line before is not shown in the language"
+        pg.fill("#lp-in", "Sí. Hola, ¿qué pasa contigo?")
+        pg.click("#lp-check")
+        pg.wait_for_selector(".verdict.lp-diff", timeout=10000)
+        text = pg.inner_text(".verdict")
+        assert "Different from the original" in text and "wrong" not in text.lower() and pg.query_selector(".lp-w.dif"), text
+        pg.click("#lp-mine")
+        pg.wait_for_function("() => /Marked: yours means the same/.test(document.querySelector('.verdict').innerText)", timeout=10000)
+        pg.click("#lp-exit")
+        pg.wait_for_selector(".lp-play #lp-ear-go", timeout=10000)
+        pg.select_option("#lp-ear-lang", "ko")
+        pg.wait_for_selector(".lp-novoice", timeout=5000)
+        assert "Review by ear needs a Korean voice" in pg.inner_text(".lp-novoice") and pg.is_disabled("#lp-ear-go")
+        pg.select_option("#lp-ear-lang", "es")
+        pg.select_option("#lp-ear-size", "10")
+        assert not pg.is_disabled("#lp-ear-go") and not pg.query_selector(".lp-novoice")
+        heard_from = len(said)
+        pg.click("#lp-ear-go")
+        pg.wait_for_selector("#lp-ear", timeout=10000)
+        pg.keyboard.press("2")                                # "Not yet" for the first item
+        pg.wait_for_function("() => /^2 of /.test((document.querySelector('#lp-status') || {}).textContent || '')", timeout=20000)
+        pg.click("#lp-exit")
+        pg.wait_for_selector(".lp-end .g-missed", timeout=10000)
+        assert "Not yet: look at these" in pg.inner_text(".lp-end"), pg.inner_text(".lp-end")
+        assert len(said) - heard_from >= 3, "review by ear spoke too little"
+        assert {name for name, _ in spoken[heard_from:]} <= {"Local en-GB", "Local es-ES", "Local es-MX"}, spoken[heard_from:]
+        pg.click("#lp-done")
+        pg.wait_for_selector(".play .game", timeout=10000)
 
         # 5) Read: a dictionary lookup, then a PDF (through the vendored pdf.js and its worker) and an EPUB
         #    imported, opened and a word tapped — all of it with the outside world blocked.
@@ -1312,6 +1377,7 @@ def main() -> int:
     assert len({name for name, _ in spoken}) >= 2, f"expected speech in the course and in the reader: {spoken[:5]}"
     assert not errors, f"JS errors: {errors[:5]}"
     print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), reader comforts (text size, search in a 500,000-character book, My words as a file, the known share of a starter text), library, tests, drills, progress, settings and holiday mode, search (the / key, a result opened in its unit) and the numbers on Progress, an answer undone and given again, a card set aside in a session and brought back (the list, the Library count, its unit's page), a listening conversation with its say-it step, its gaps to fill and its whole line, the voice picker, hands-on questions (a table, a log, a match and a terminal in a study session by day, a mock opening with one by night, every part marked), the subnet chart written from memory (a wrong cell marked, then clean) and an acronym round, phone, a picture lesson's callouts, both palettes and the Look setting, a painted Home picture)")
+    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), reader comforts (text size, search in a 500,000-character book, My words as a file, the known share of a starter text), library, tests, drills, progress, settings and holiday mode, search (the / key, a result opened in its unit) and the numbers on Progress, an answer undone and given again, a card set aside in a session and brought back (the list, the Library count, its unit's page), a listening conversation with its say-it step, its gaps to fill and its whole line, the voice picker, hands-on questions (a table, a log, a match and a terminal in a study session by day, a mock opening with one by night, every part marked), phone, a picture lesson's callouts, both palettes and the Look setting, a painted Home picture, language practice (a conversation put back, review by ear))")
     return 0
 
 

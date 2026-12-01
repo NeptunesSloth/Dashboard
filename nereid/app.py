@@ -770,6 +770,16 @@ def recall_js():
 @app.get("/contrast.js")
 def contrast_js():
     return _file("contrast.js", "text/javascript")
+# language practice: a conversation put back into its language, and review by ear (lang_practice.py; the page's
+# side: langpractice.js), behind the same token guard
+from . import lang_practice  # noqa: E402
+
+app.include_router(lang_practice.api, dependencies=API)
+
+
+@app.get("/langpractice.js")
+def langpractice_js():
+    return _file("langpractice.js", "text/javascript")
 
 
 @app.get("/api/stats", dependencies=API)

@@ -76,6 +76,8 @@ nereid/
   acronyms/     CompTIA's acronym lists, one .tsv per exam AS PRINTED; corrections.yaml (misprints taught in their
                 established form, each with its source) and index.yaml (titles; notes for prints kept); README there
   streak.py     the study streak: rest days in reserve, holiday mode (state["streak"])
+  lang_practice.py language practice on Play and a unit's page (page: static/langpractice.js): a studied conversation
+                put back into its language, and review by ear; state["putback"] is all it keeps
   mock.py       a finished test kept whole for its review (newest 20; older keep the summary), the forward-only
                 mock (answers taken one by one: /api/test/step), flags and seconds per question
   pace.py       per course: new items a day (else settings.new_per_day), an exam date with its pace, the final
@@ -128,6 +130,7 @@ tests/          test_engine.py, test_learner.py, test_tracks.py, test_drills_lan
                 memory tick, placement's early stop, the backlog, the next review, "I don't know"),
                 test_aside.py (cards set aside: never issued or counted, brought back as they were, the record, the routes),
                 test_recall_contrast.py (recall from a blank page, bringing cards forward; contrast sets and their practice),
+                test_lang_practice.py (put it back and review by ear: what is offered, grading, the record, the silence),
                 smoke_browser.py
 sect_academy.py the old start command (python -m sect_academy): says the new one on stderr, runs nereid
 docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture lessons, the two Home pictures), research
@@ -581,3 +584,22 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   misses not logged; `state["games"]["confusions"]` is read to order the sets, never written. "Often confused with"
   on a unit's page names only members on that page or met, and links only a set ready. The sets are read once per
   load of the course files (`_load`), not again when My words changes; `ov["aids"]` costs about 2 ms.
+- **Put it back** (`lang_practice.py` start/answer/mine, `static/langpractice.js`; `tests/test_lang_practice.py`): a
+  conversation the learner has studied (a talk dialogue whose card has `reps` and is not `placed`; a listening one
+  understood, card `ok` >= 1), never one set aside or due today and not yet reviewed (`games._eligible`), shown a line at
+  a time in English with the scene and the earlier lines in the language; the learner types the original. Asked: lines
+  of 3 different words (Korean 2, `MIN_WORDS_BY`), not counting interjections (`_INTERJ`, compared as made plain:
+  Hangul is taken apart) and names; Chinese and Japanese counted on `rom`. Graded with `engine.check_typed` on the
+  forms `check_line` accepts; the verdict is "the same as" / "different from the original", never wrong, never a
+  mistake; "Show the original" is the I-don't-know; "Mine means the same" is the learner's own judgement. `diff`
+  aligns word by word (difflib; characters in Chinese / Japanese script), marks same / accent / slip / diff, ignores
+  spacing alone, and says which form it compared with. The API never sends a line before it is answered, nor anything
+  of a conversation that is not offered. It keeps only `state["putback"]` (id -> {ts, n, same, mine}, sanitised, `CAP`);
+  runs in flight are in memory (`_open`, `OPEN_MAX`). No Japanese macron keys: rōmaji is typed as the kana are written.
+- **Review by ear** (`lang_practice.ear_run`, `byEar` in `langpractice.js`): known-well items (stability >=
+  `games.QUICK_MIN_S`, eligible, not set aside) given ONCE as a list; the page speaks the cue, leaves a silence
+  (`earGap`: `gapFor` of the answer's estimated length, never under 3 s to say it aloud or 2.5 s to think of the meaning,
+  Slower lengthens both), then speaks the answer, all through `voices.js`. Japanese is spoken in kana as in sessions; a
+  cloze filled in; the English is spoken as `l1_say` (`spoken_meaning`: first sense, no bracketed notes) and shown whole.
+  No local voice for the language: no run; no English voice: the meaning is shown, not spoken. Had it / Not yet only
+  make the end list; nothing is sent, kept or scheduled.
