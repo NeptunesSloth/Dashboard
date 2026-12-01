@@ -187,15 +187,17 @@ def test_saved_words_become_a_scheduled_deck_that_pays():
     assert rows[packs.item_index()[ex["item"]]["l2"]]["state"] == "learning"
 
 
-def test_deleting_and_resaving_a_word_keeps_its_progress():
+def test_deleting_a_word_takes_its_card_and_resaving_starts_fresh():
+    # (QA P2R-3: a deleted word's card was kept, and counted on Progress's forecast for good; the learner deleted the
+    # word on purpose, so its card goes with it, and saved again it is a new word)
     _save([("casa", "house"), ("perro", "dog"), ("gato", "cat"), ("año", "year")])
     iid = reader.my_item_id("es", "año")
     st = state.get()
     st["cards"][iid] = {"s": 3.0, "d": 5.0, "due": 1.0, "last": 1.0, "reps": 2, "lapses": 0, "seen": 1.0}
     assert client.delete("/api/words", params={"w": "año"}).json()["deleted"]
-    assert iid not in packs.item_index()
+    assert iid not in packs.item_index() and iid not in state.get()["cards"]
     _save([("año", "year")])
-    assert iid in packs.item_index() and state.get()["cards"][iid]["reps"] == 2
+    assert iid in packs.item_index() and iid not in state.get()["cards"]
     client.delete("/api/words", params={"w": "casa"})
     client.delete("/api/words", params={"w": "perro"})
     client.delete("/api/words", params={"w": "gato"})
