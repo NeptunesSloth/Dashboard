@@ -161,7 +161,9 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   certificate chips), then Begin (`POST /api/setup` with the ids) and the
   placement offer. `overview.onboarded` is simply "enrolled in something"; with
   nothing enrolled the nav is hidden and every route shows setup.
-- **Streak** (`streak.py`): a counted session marks the day; 2 rest days in
+- **Streak** (`streak.py`): a counted session marks the days its answers were given (the session record's first and
+  last scheduled answers, `at0` / `at`: answered at 23:50 and closed at 00:02, it is the day before; the session and
+  its time go on the first day's record), not the moment it is closed; 2 rest days in
   reserve (one earned back every 7 days); a day with nothing scheduled counts by
   itself (`credit_rest_day`, from the overview); holiday mode (`POST /api/holiday`)
   freezes it and studying ends it; a last study day more than `AHEAD_MAX` (2) days after today was marked under a wrong date, and the streak goes on from today. `streak.view` casts every number and gives the week as the page draws it
@@ -197,6 +199,9 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   puts back what the answer changed when none of it has changed since.
   The last answer of the newest open session only, once per item a day (the re-answer is graded and scheduled
   normally), counted in the day as `undos` (shown only in the statistics); never tests, placement, games or listening.
+  Not offered on an answer that changed nothing but the session's own record (a "once more", a second look, a practice
+  or wrong-date answer that wrote nothing), so it never spends the card's undo of the day; a newer session opened
+  since has its own refusal ("Another session was started after this one…").
 - **Don't hand-tune FSRS constants.**
 - **Escape every string** with `esc()` before `innerHTML`; `main.js` passes
   every number it prints through `num()`.
@@ -263,6 +268,14 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   alternative grades as correct, choices have one right answer, cloze shape, punctuation and article
   rules, romanisation matches the script, kanji spellings read as their kana. A new language is added
   to `LANGS` with its rules.
+- **Leaving a page stops its speech, pauses included** (`voices.js`: `viewNow` / `here` / `whenLeft` / `leaveView`):
+  `go()` calls `leaveView()` on every route change (the view token moves on, each `whenLeft` stop runs once, speech is
+  hushed). A loop that speaks (listening `play`, the pauses follow-up, say it with them, review by ear) takes `viewNow()`
+  when it starts and goes on after every wait only while `here(token)`; a review-by-ear run also checks that its own
+  page node is the one shown, so two runs never overlap. `hush()` alone does not stop the pause before a next line.
+- **A page left open** (`freshen` in `main.js`): when the tab is shown again on another day or after `STALE_MS`, Home,
+  Library, Tests or Progress is drawn again from a fresh overview; never while a session, test, placement, drill,
+  game, sheet or a box with typed text is open.
 - **Voices are local only** (`static/voices.js`, the one file that touches `speechSynthesis`): only
   `localService === true` voices are listed or used; a remote voice would send text off the machine.
   No local voice for a language = no speech: listening falls back to typing, the reason is said once
@@ -375,8 +388,18 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   to fill it.
 - **Offline is a hard rule**: no CDN, no web font, no external URL in anything
   the page loads. The CSP in `app.py` is `default-src 'self'`.
+- **One word, one meaning** (`engine.card_state`; `tests/test_search_stats.py`): learned = met (the card exists; the
+  Library's "N of T learned", the top tiles), known = right in three or more sessions (search, the unit page's dots,
+  Progress's "cards known"), mastered = stability of 21 days or more. A card's state on search and its unit page comes
+  from `engine.card_state`. A language's levels are one line and each add-on its own on every panel (`standing._groups`
+  as the Courses panel), so learned and set-aside counts agree. **The mistakes** are one set everywhere (Home, Tests,
+  Progress, `engine.mistakes`, the session): the courses being studied; a course stopped keeps its mistakes in the
+  save. "Sure, but wrong" (`prompts.py`) links to a practice of exactly its cards (`build_special("sure")`); a card
+  leaves the list after two right answers at its reviews, never by practice. Home's week is "days marked" (the
+  pebbles, credited days too); Progress's is "days with study time".
 - **State safety** (`state.py`; `tests/test_year.py`): atomic fsynced writes (on Windows a write refused for a
-  moment by a scanner is tried again, `_RETRY`), a daily `.bak`, a damaged file is moved aside (never
+  moment by a scanner is tried again, `_RETRY`, but not when the file itself is marked read-only: `ReadOnlyFile`, given
+  up at once, the notice names the file), a daily `.bak`, a damaged file is moved aside (never
   overwritten), and loaded/imported state is coerced and test-driven before use. Tests run with
   `NEREID_FILE=:memory:` (set in the root `conftest.py`). **Dated copies** live in `<save file>.backups/`
   (`<YYYY-MM-DD>.json`, the save as it stood when that day began): made at the first save of each day and at a
@@ -527,8 +550,13 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   review (`/tests?review=<id>`) shows the stored verdict, never a new one. A full mock may be forward only (chosen at
   its start). `engine._quota` reads `pace.per_day` (a track id or a pack id; add-ons keep the global number); the
   final week (offered in the last 7 days, never forced) gives no new items and, on the day before the exam and the day
-  itself, caps each session at `LIGHT_REVIEWS` of that course's reviews (per session, as the page says; the rest keep
-  their dates). A forward-only mock is marked on its steps plus the answer to the question on screen at hand-in (the
+  itself, asks at most `LIGHT_REVIEWS` of that course's reviews in the WHOLE DAY (`pace.light`: the cap less the
+  course's cards answered today, applied in `engine._due_cards`, so every session, `due_left` and the backlog rule follow;
+  `pace.light_left` caps the course's `due` in `course_stats`, so Home and the Library count only what will be asked;
+  Home says why, `today.light`). The rest keep their dates. With no exam plan nothing changes (a seeded fortnight
+  hashes the same with the rule taken out). A test left by a reload: `test_info.left` lists the course's open tests in
+  time; a forward-only one is continued (`POST /api/test/resume`: the same questions, from the next in turn, with its
+  time left), an ordinary one is said to be unmarked. A forward-only mock is marked on its steps plus the answer to the question on screen at hand-in (the
   next in turn: a lost step or the time running out loses nothing). The exam line counts today and the day two weeks
   before; it names no pace above 40 a day as one to set, and counts no days while the clock reads wrong.
 - **Handwriting** (`glyph_write`): a glyph item that is known (FSRS stability >=
