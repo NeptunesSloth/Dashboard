@@ -1369,6 +1369,43 @@ def main() -> int:
                 pp.wait_for_selector(".home .sky canvas.neptune.on", state="attached", timeout=20000)
                 assert not pp.query_selector(".home .sky img"), "a picture that failed to load was left on the page"
             pp.close()
+
+        # 8c) Home left open overnight, or a laptop woken from sleep: when the tab is shown again after a while (or on
+        #     another day) the page is drawn again from a fresh overview; shown again at once, nothing is asked; with a
+        #     search typed into the Library it is left as it is
+        hc = b.new_context(viewport={"width": 1280, "height": 900}, service_workers="block")
+        hc.route("**/*", gate)
+        hp = hc.new_page()
+        hp.on("pageerror", lambda e: errors.append(f"pageerror(overnight): {e}"))
+        hp.clock.install()
+        asked: list[str] = []
+        hp.on("request", lambda r: asked.append(r.url) if "/api/overview" in r.url else None)
+        hp.goto(BASE + "/", wait_until="load", timeout=25000)
+        hp.wait_for_selector(".home .today", timeout=10000)
+        wake = """() => { Object.defineProperty(document, 'visibilityState', {configurable: true, get: () => 'hidden'});
+          document.dispatchEvent(new Event('visibilitychange'));
+          Object.defineProperty(document, 'visibilityState', {configurable: true, get: () => 'visible'});
+          document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('focus')); }"""
+        n0 = len(asked)
+        hp.evaluate(wake)
+        hp.wait_for_timeout(600)
+        assert len(asked) == n0, f"Home asked again for a tab shown a moment later: {asked[n0:]}"
+        hp.evaluate("() => document.querySelector('.home .today h1').setAttribute('data-old', '1')")
+        hp.clock.fast_forward("08:00:00")
+        hp.evaluate(wake)
+        hp.wait_for_function("() => document.querySelector('.home .today h1') && !document.querySelector('.home .today h1[data-old]')", timeout=10000)
+        assert len(asked) == n0 + 1, f"Home was not drawn again once, from a fresh overview, the next morning: {asked[n0:]}"
+        hp.goto(BASE + "/library", wait_until="load", timeout=25000)
+        hp.wait_for_selector("#find-q, input[type=search]", timeout=10000)
+        box = "#find-q" if hp.query_selector("#find-q") else "input[type=search]"
+        hp.fill(box, "hola")
+        hp.evaluate("() => document.activeElement.blur()")
+        n1 = len(asked)
+        hp.clock.fast_forward("08:00:00")
+        hp.evaluate(wake)
+        hp.wait_for_timeout(600)
+        assert len(asked) == n1 and hp.input_value(box) == "hola", "a search being typed was thrown away by a refresh"
+        hc.close()
         b.close()
 
     assert not outside, f"the app tried to reach outside hosts: {outside[:5]}"

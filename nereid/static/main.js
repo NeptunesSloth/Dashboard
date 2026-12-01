@@ -212,7 +212,7 @@ async function refresh() {
   const ov = await api(`/api/overview?tz=${tz}${heard ? `&voices=${encodeURIComponent(heard.join(','))}` : ''}`);
   lastFail = ov && ov.ok === false ? ov : null;
   if (ov && ov.courses) {
-    OV = scrub(ov);
+    OV = scrub(ov); ovAt = Date.now(); ovDay = localDay();
     if (ov.events && ov.events.length) showEvents(ov.events);
     setNotice(ov.problem, ov.unsaved);
   }
@@ -220,6 +220,34 @@ async function refresh() {
   return OV;
 }
 let herePath = location.pathname + location.search;
+// A page left open overnight, or a laptop woken from sleep, must not go on showing yesterday. When the tab is shown
+// again and the local day has changed since the overview was fetched, or STALE_MS have passed, a page that only shows
+// numbers (Home, Library, Tests, Progress) is drawn again from a fresh overview, where it was scrolled. Never while
+// a session, a test, a placement, a drill, a game or a form with something in it is open (nothing is lost), and it
+// asks only what opening the page asks (the overview writes only the day's first look, as on any visit).
+let ovAt = 0, ovDay = '';
+const STALE_MS = 5 * 60000;
+const localDay = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const FRESH_ROUTES = new Set(['/', '/library', '/tests', '/trials', '/progress']);
+function busyHere() {
+  if (leaveGuard || document.body.classList.contains('in-session')) return true;
+  const a = document.activeElement;
+  if (a && view.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
+  if (view.querySelector('.aside.open, .rc-list') || ($('#sheet') && !$('#sheet').hidden)) return true;         // a note, a recall being marked, a sheet
+  return [...view.querySelectorAll('textarea, input[type="text"], input[type="search"], input:not([type])')].some((x) => x.value.trim());
+}
+async function freshen() {
+  if (document.visibilityState === 'hidden' || !OV || !FRESH_ROUTES.has(location.pathname)) return;
+  if (Date.now() - ovAt < STALE_MS && localDay() === ovDay) return;
+  if (busyHere()) return;
+  ovAt = Date.now();                       // (one at a time: the three events of a wake ask once)
+  const y = window.scrollY;
+  await go(location.pathname + location.search, false);
+  window.scrollTo(0, y);
+}
+document.addEventListener('visibilitychange', freshen);
+window.addEventListener('pageshow', (e) => { if (e.persisted) freshen(); });
+window.addEventListener('focus', freshen);
 async function go(path, push = true) {
   if (leaveGuard && !(await leaveGuard())) {
     // The learner chose to stay: put the address bar back where the session lives.
