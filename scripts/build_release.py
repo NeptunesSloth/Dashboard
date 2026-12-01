@@ -120,7 +120,6 @@ START_FILES = {
     "launch.py": ("launch.py", False, False),
 }
 # A line of a start file that begins with this is a note for whoever edits it next: it is left out of the zip.
-LATER = "@LATER@"
 
 SKIP_DIRS = {"__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".git", "node_modules"}
 SKIP_SUFFIXES = (".pyc", ".pyo", ".tmp", ".swp", "~", ".orig", ".rej")
@@ -189,7 +188,7 @@ def _mm(version: str) -> str:
 
 def fill(text: str, pythons: tuple[str, ...], bundled: str = BUNDLED) -> str:
     """The start files' placeholders: the Pythons covered (newest first), the same in words, the one to install,
-    the one in the zip and the name of its settings file. Lines kept for later (``LATER``) are dropped."""
+    the one in the zip and the name of its settings file."""
     newest_first = sorted(pythons, key=lambda v: tuple(int(x) for x in v.split(".")), reverse=True)
     for key, value in (("@PYTHONS_TEXT@", versions_text(pythons)), ("@PYTHON_BEST@", newest_first[0]),
                        ("@PYTHONS@", " ".join(newest_first)), ("@PYTHON_BUNDLED@", bundled),
@@ -197,7 +196,7 @@ def fill(text: str, pythons: tuple[str, ...], bundled: str = BUNDLED) -> str:
         text = text.replace(key, value)
     if "@PYTHON" in text:
         raise SystemExit("a start file has a placeholder this script does not fill")
-    return "".join(ln for ln in text.splitlines(keepends=True) if not ln.startswith(LATER))
+    return text
 
 
 def start_files(pythons: tuple[str, ...], release: Path = RELEASE, bundled: str = BUNDLED) -> list[Entry]:

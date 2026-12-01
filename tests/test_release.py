@@ -689,13 +689,14 @@ def test_the_checklist_in_the_zip_is_the_readme_section_and_says_only_what_is_so
     assert 'Path(p + ".cache")' in (ROOT / "nereid" / "listening.py").read_text(encoding="utf-8") and "nereid_state.json.cache" in text
     assert "getTimezoneOffset" in page and "time zone" in text               # the day follows the PC's clock and zone
     assert f"python-{build.BUNDLED}-amd64.exe" in text
-    # one marked line each, in both sources, for what other work will add: none of it reaches the zip
+    # the three lines once kept for later are written: a card set aside, the date warning, the dated copies
     source = (ROOT / "release" / "BEFORE YOU GO OFFLINE.txt").read_text(encoding="utf-8")
-    later = [ln for ln in source.splitlines() if ln.startswith(build.LATER)]
-    assert len(later) == 3 and len(re.findall(r"<!-- LATER \(", section)) == 3
-    for topic in ("set a card aside", "clock warning", "backup generations"):
-        assert sum(f"({topic})" in ln for ln in later) == 1 and f"<!-- LATER ({topic})" in section, topic
-    assert "LATER" not in text and "merged" not in text
+    assert "@LATER@" not in source and "LATER" not in section and "LATER" not in text and "merged" not in text
+    assert "Set this card aside" in page and "Cards set aside" in page and '"Set this card aside"' in text
+    assert "<h2>Check the date</h2>" in page and "The date is right" in page and '"Check the date"' in text
+    assert 'BACKUPS_SUFFIX = ".backups"' in state
+    assert "KEEP_DAILY, KEEP_WEEKLY, KEEP_MONTHLY = 7, 8, 12" in state and "last 7 days, 8 weeks and 12 months" in text
+    assert "nereid_state.json.backups folder" in text and "goes to the USB stick" in text
 
 
 def test_the_readme_credits_the_python_in_the_zip():

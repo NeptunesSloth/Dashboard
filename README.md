@@ -82,7 +82,9 @@ you still have it.
      there.
    - It says another program is using port 8200: restart the PC and try again.
    - Anything else: read what the black window says, and settle it before you leave.
-   <!-- LATER (set a card aside): when setting a card aside is merged, say here, in one line, that a card you cannot check without the internet can be set aside, and where. The same line goes in release/BEFORE YOU GO OFFLINE.txt, at its @LATER@ line. -->
+   - A card you believe is wrong, and cannot check without the internet, can be set aside: press "Set this
+     card aside" under its answer in a session, or "Set aside" beside it on its unit's page in the Library. It
+     is not asked again until you bring it back (Progress, "Cards set aside").
 2. Install a voice for each language you study. In Windows: Settings → Time & language → Language & region →
    Add a language, with "Text-to-speech" ticked. Windows downloads the voice, so it has to be done now.
    Restart the browser. Then in Nereid open Progress and look under Settings at "Voices": it lists each
@@ -93,16 +95,22 @@ you still have it.
    time. Nereid has no clock of its own: what is due each day, and whether your streak carries on, follow
    the PC's date and time zone. Without the internet Windows cannot correct its clock, so look at the date
    now and then: a wrong date brings cards back too early or too late.
-   <!-- LATER (clock warning): when the clock warning is merged, say here, in one line, what Nereid shows when the PC's date has jumped. The same line goes in release/BEFORE YOU GO OFFLINE.txt, at its @LATER@ line. -->
+   If the PC's date jumps (a flat clock battery, a date set by hand), Home says "Check the date": which way it
+   looks wrong and what to do. Until it is put right, or you press "The date is right", you can study, but
+   nothing is rescheduled and the day is not counted.
 4. Know where your progress is. It is not in the unzipped folder: it is in `%LOCALAPPDATA%\Nereid` (paste
    that into File Explorer's address bar). In it, `nereid_state.json` is your progress,
-   `nereid_state.json.bak` is a copy of it that Nereid makes when it starts, at most once a day, and the
+   `nereid_state.json.bak` is a copy of it that Nereid makes when it starts, at most once a day, the
+   `nereid_state.json.backups` folder holds the dated copies Nereid keeps (step 5), and the
    `nereid_state.json.books` folder holds your books.
 5. Back up once a week, off the PC. Close Nereid (close the black window), then copy the whole Nereid folder
-   from `%LOCALAPPDATA%` to a USB stick, into a folder named for the date, and keep the last few. The copy
-   Nereid makes by itself is on the same disk as your progress, so it is lost with it. (In Nereid, Progress
+   from `%LOCALAPPDATA%` to a USB stick, into a folder named for the date, and keep the last few. The copies
+   Nereid makes by itself are on the same disk as your progress, so they are lost with it. (In Nereid, Progress
    has "Download backup" under Settings: it saves your progress as one file, without your books.)
-   <!-- LATER (backup generations): when the rotating backups are merged, say here, in one line, how many copies Nereid keeps by itself and where. The same line goes in release/BEFORE YOU GO OFFLINE.txt, at its @LATER@ line. -->
+   Nereid also keeps dated copies of your progress by itself, in the `nereid_state.json.backups` folder beside
+   it: one for each of the last 7 days, 8 weeks and 12 months. If your progress file is ever damaged or
+   missing, Nereid starts from the newest of them. That folder is on the same disk too, so it goes to the USB
+   stick with the rest of the Nereid folder.
 6. Keep two spares on the USB stick. The zip you unzipped: unzipping it again repairs anything in the Nereid
    folder. And the Python installer from python.org: the "Windows installer (64-bit)" of Python 3.14, a file
    named like python-3.14.10-amd64.exe (not the "Python install manager", which downloads Python when it is
@@ -185,6 +193,11 @@ and Swearing & slang are optional add-ons of a language, switched on in the Libr
   Afterwards every option gets its own reason.
 - **Mistakes log**: anything you get wrong, in a session or a test, stays on a
   list until you answer it right, and one tap starts a session of just those.
+- **Undo**: "Undo this answer" under a verdict takes back a slip of the hand, once a card a day.
+- **Set a card aside**: a card you think is wrong is not asked or counted until you bring it back.
+- **Search** (the Library, or / on any page): every item of your courses, by word, meaning, term or id.
+- **Recall from a blank page** (a unit's page): write what you remember, then tick the unit's key points.
+- **Contrast sets**: items that are easy to mix up, asked back to back.
 - **Listening practice** (languages): hear a word or phrase you already know,
   and type it.
 - **Drills** (Tests page): for the certifications, ten freshly generated subnetting
@@ -192,7 +205,10 @@ and Swearing & slang are optional add-ons of a language, switched on in the Libr
   (all but Mandarin) and numbers, times, dates, prices and counters, with the rule shown.
 - **Play**: five short games on what you have already learned (today's misses, the
   answers you confuse, quick recall, a sentence flashed and typed, subnet and port runs).
-  A game never changes your schedule and pays nothing.
+  A game never changes your schedule and pays nothing. For a language, also **Review by ear**
+  (a cue, a silence to answer aloud, the answer) and **Put it back** (a conversation typed back from English).
+- **Tables and acronyms** (Tests page): the subnet chart, the powers of two and a course's port table written
+  from memory, and rounds of CompTIA's acronyms.
 - **Tests** are timed mock exams drawn across the official domains by their
   exam weights. They are deliberately harder than the real thing: the questions
   are scenario-based and the pass mark is 85%. Each cert course has a
@@ -201,6 +217,9 @@ and Swearing & slang are optional add-ons of a language, switched on in the Libr
   met yet counts as 0); the last three mocks at the pass mark; a full mock passed.
   You can flag questions for review before submitting, and the Tests page
   shows which exam domains have cost you the most marks lately.
+- **Test review**: every question of a finished test opens again as it was asked, with your answer and the reasons.
+- **Exam date and pace** (Tests, Details): a date gives the new items a day that meet everything in time; the final
+  week drops new items, and the day before the exam and the day itself ask at most 10 reviews.
 
 **Keeping at it**
 
@@ -217,7 +236,8 @@ and Swearing & slang are optional add-ons of a language, switched on in the Libr
   Markdown or HTML. The text is pulled out in the browser (PDF through a
   vendored copy of Mozilla pdf.js, served by the app itself) and kept by the
   server beside the save file, so a phone and a PC share one shelf and each
-  book opens where you left it. Pick the book's language on import.
+  book opens where you left it. Pick the book's language on import. **Text size** has five steps,
+  for a page, a poem and a listening transcript.
 - **A starter shelf** comes with the app, so there is something to read on day one: 62 public-domain
   stories and essays (10 to 14 in each language, from short fables at A2 to essays and novellas at C1,
   listed easiest first) and 42 famous poems with an English line to show or hide. Each names its author,
