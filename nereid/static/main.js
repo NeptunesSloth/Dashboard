@@ -1642,7 +1642,7 @@ async function renderTests(params) {
         ${rd ? `<div class="ready ${rd.ready ? 'yes' : ''}"><b>${rd.ready ? 'You are ready to book the real exam.' : 'Ready for the real exam when all four are ticked:'}</b>
           <ul class="list">${rd.checks.map((x) => `<li class="quest ${x.ok ? 'done' : ''}"><span class="mark">${x.ok ? ICON.check : ''}</span><span class="grow">${esc(x.label)}</span><span class="dim small">${esc(x.detail)}</span></li>`).join('')}</ul></div>` : ''}
         ${t.weak && t.weak.length ? `<p class="small note-line"><b>Where the marks are going</b> (last three tests): ${t.weak.map((w) => `${esc(w.title)} <span class="tag ${num(w.pct) >= num(t.pass_pct) ? 'good' : 'bad'}">${num(w.pct)}%</span>`).join(' · ')}</p>` : ''}
-        ${t.history.length ? `<ul class="list small history">${t.history.slice().reverse().slice(0, 5).map((h) => `<li><span class="tag ${h.passed ? 'good' : 'bad'}">${h.passed ? 'Passed' : 'Failed'}</span> ${num(h.pct)}% (${num(h.right)}/${num(h.total)})${h.full ? ' full mock' : ''} <span class="dim">${ago(num(h.ts)) === 'now' ? 'just now' : `${ago(num(h.ts))} ago`}</span> <a href="/tests?review=${encodeURIComponent(h.id)}" data-link class="rv-link">Review</a></li>`).join('')}</ul>` : ''}`;
+        ${t.history.length ? `<ul class="list small history">${t.history.slice().reverse().slice(0, 5).map((h) => `<li><span class="tag ${h.passed ? 'good' : 'bad'}">${h.passed ? 'Passed' : 'Not passed'}</span> ${num(h.pct)}% (${num(h.right)}/${num(h.total)})${h.full ? ' full mock' : ''} <span class="dim">${ago(num(h.ts)) === 'now' ? 'just now' : `${ago(num(h.ts))} ago`}</span> <a href="/tests?review=${encodeURIComponent(h.id)}" data-link class="rv-link">Review</a></li>`).join('')}</ul>` : ''}`;
     const more = (r) => !!(r.c.exam || r.t.readiness || (r.t.weak && r.t.weak.length) || r.t.history.length);
     const has = more({ t, c });
     return `<div class="rw test">
@@ -1651,7 +1651,7 @@ async function renderTests(params) {
           <p class="dim small">${num(t.questions)} questions, ${num(t.minutes)} minutes, ${num(t.pass_pct)}% to pass</p>
           ${t.need ? `<p class="dim small">${esc(t.need)}</p>` : ''}${paceLine(paceOf(c.id), { esc })}
           ${rd || last || t.best != null ? `<p class="small rw-ready">${!rd ? '' : rd.ready ? '<span class="tag good">Ready for the real exam</span>' : `<span class="rw-pips"><span class="pips" aria-hidden="true">${rd.checks.map((x) => `<i class="${x.ok ? 'on' : ''}"></i>`).join('')}</span><span class="dim">${num(ticked)} of ${num(rd.checks.length)} ticked for the real exam</span></span>`}
-            ${last ? `<span class="rw-last"><span class="tag ${last.passed ? 'good' : 'bad'}">${last.passed ? 'Passed' : 'Failed'} ${num(last.pct)}%</span> <span class="dim">${ago(num(last.ts)) === 'now' ? 'just now' : `${ago(num(last.ts))} ago`}</span></span>` : ''}
+            ${last ? `<span class="rw-last"><span class="tag ${last.passed ? 'good' : 'bad'}">${last.passed ? 'Passed' : 'Not passed'} ${num(last.pct)}%</span> <span class="dim">${ago(num(last.ts)) === 'now' ? 'just now' : `${ago(num(last.ts))} ago`}</span></span>` : ''}
             ${t.best != null ? `<span class="dim rw-last">Your best: ${num(t.best)}%</span>` : ''}</p>` : ''}</div>
         <div class="rw-stat"></div>
         <div class="rw-acts"><button class="btn rw-go" data-test="${esc(c.id)}" ${t.ready ? '' : 'disabled'}>Quick test</button>

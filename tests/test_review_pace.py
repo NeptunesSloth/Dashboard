@@ -393,3 +393,13 @@ def test_a_language_checkpoints_review_is_headed_with_its_full_name():
     assert mock.review(res["id"])["name"] == "Spanish A1" == engine._checkpoint_name(packs.get("spanish-a1"))
     _, cert = _take()
     assert mock.review(cert["id"])["name"] == str(packs.get(CERT)["title"]).split(" — ")[0]
+
+
+def test_a_test_not_passed_is_called_that_everywhere():
+    """QA T5: the history and the last-result tag said "Failed" where the result and the review say "not passed"."""
+    from pathlib import Path
+    static = Path(__file__).resolve().parent.parent / "nereid" / "static"
+    for f in static.glob("*.js"):
+        assert "'Failed'" not in f.read_text(encoding="utf-8"), f.name
+    main = (static / "main.js").read_text(encoding="utf-8")
+    assert "${h.passed ? 'Passed' : 'Not passed'}" in main and "${last.passed ? 'Passed' : 'Not passed'}" in main
