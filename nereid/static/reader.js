@@ -129,8 +129,15 @@ function loadPdfJs() {
 async function pdfText(buf, progress) {
   const lib = await loadPdfJs();
   lib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.js';      // same origin: no blob worker needed
-  const doc = await lib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false, disableFontFace: true, useSystemFonts: false,
-    disableAutoFetch: true, disableStream: true }).promise;
+  let doc;
+  try {
+    doc = await lib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false, disableFontFace: true, useSystemFonts: false,
+      disableAutoFetch: true, disableStream: true }).promise;
+  } catch (err) {         // pdf.js's own words ("No password given", "Invalid PDF structure.") say nothing to a learner
+    throw new Error(err && err.name === 'PasswordException'
+      ? 'That PDF is locked with a password, so its text cannot be read. Open it in a PDF reader with its password, save or print it as a new PDF without one, then add that.'
+      : 'That PDF is damaged or is not a PDF, so its text cannot be read. If it opens in a PDF reader, save or print it as a new PDF, then add that.');
+  }
   let out = '', title = '';
   try {
     try { const m = await doc.getMetadata(); title = String((m && m.info && m.info.Title) || '').replace(/\s+/g, ' ').trim(); } catch (_) { /* no metadata */ }
@@ -154,8 +161,37 @@ async function pdfText(buf, progress) {
 function legacyEncoding(lang) {
   return { ja: ['shift_jis', 'euc-jp'], zh: ['gb18030', 'big5'], ko: ['euc-kr'], fr: ['windows-1252'], es: ['windows-1252'] }[lang] || [];
 }
+/** UTF-16 (Notepad's "Unicode") by its byte-order mark, or without one by its zero bytes (every other byte of
+ *  Latin text); UTF-8 by its mark. '' when the bytes say nothing. */
+function sniffEncoding(u8) {
+  if (u8[0] === 0xFF && u8[1] === 0xFE) return 'utf-16le';
+  if (u8[0] === 0xFE && u8[1] === 0xFF) return 'utf-16be';
+  if (u8[0] === 0xEF && u8[1] === 0xBB && u8[2] === 0xBF) return 'utf-8';
+  const n = Math.min(u8.length, 4096) & ~1; let even = 0, odd = 0;
+  for (let i = 0; i < n; i += 2) { if (!u8[i]) even++; if (!u8[i + 1]) odd++; }
+  if (n >= 8 && odd > n / 8 && even < n / 64) return 'utf-16le';
+  if (n >= 8 && even > n / 8 && odd < n / 64) return 'utf-16be';
+  return '';
+}
+const READS = 'Nereid reads plain text, EPUB and PDF';
+/** What a file IS by its first bytes, for the ones that are not text: a message saying so, else ''. */
+function notText(u8) {
+  const head = String.fromCharCode(...u8.subarray(0, 80));
+  if (head.startsWith('PK\x03\x04')) return `That file is a zipped document (a Word .docx, an OpenDocument file or the like), not an EPUB. ${READS}: save it as plain text or EPUB first, then add that.`;
+  if (head.startsWith('BOOKMOBI') || head.slice(60, 68) === 'BOOKMOBI' || head.slice(60, 68) === 'TEXtREAd') return `That file is a Kindle book (MOBI or AZW). ${READS}: convert it to EPUB or plain text first, then add that.`;
+  if (head.startsWith('{\\rtf')) return `That file is a rich-text (RTF) document. ${READS}: save it as plain text first, then add that.`;
+  if (head.startsWith('\xD0\xCF\x11\xE0')) return `That file is an older Word or Office document (.doc). ${READS}: save it as plain text first, then add that.`;
+  return '';
+}
+/** Decoded text that is not text (binary read as letters, a wrong encoding): many replacement or control characters. */
+function looksLikeText(s) {
+  const bad = (s.match(/[�\x00-\x08\x0B\x0E-\x1F\x7F-\x9F]/g) || []).length;
+  return bad <= Math.max(2, s.length * 0.005);
+}
 async function decodeText(f, lang) {
   const buf = await f.arrayBuffer();
+  const sniffed = sniffEncoding(new Uint8Array(buf, 0, Math.min(buf.byteLength, 4096)));
+  if (sniffed) return new TextDecoder(sniffed).decode(buf);          // (the mark itself is dropped)
   try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch (_) { /* not UTF-8: try the language's own */ }
   const encs = legacyEncoding(lang);
   for (const enc of encs) {
@@ -195,10 +231,15 @@ function textTitle(raw, text, md) {
 const nameTitle = (n) => String(n).replace(/\.[^.]+$/, '').replace(/_+/g, ' ').replace(/\s+/g, ' ').trim() || 'Untitled';
 async function fileText(f, progress, lang = '') {
   let title = '', text;
-  if (/\.epub$/i.test(f.name)) ({ title, text } = await epubText(await f.arrayBuffer()));
-  else if (/\.pdf$/i.test(f.name)) ({ title, text } = await pdfText(await f.arrayBuffer(), progress));
+  // what the file is goes by its first bytes, whatever its name says ("All files" in the picker takes anything)
+  const u8 = new Uint8Array(await f.slice(0, 80).arrayBuffer()), head = String.fromCharCode(...u8);
+  const epub = head.startsWith('PK\x03\x04') && head.slice(30, 58) === 'mimetypeapplication/epub+zip';
+  if (epub || (/\.epub$/i.test(f.name) && !head.startsWith('%PDF'))) ({ title, text } = await epubText(await f.arrayBuffer()));
+  else if (head.startsWith('%PDF') || /\.pdf$/i.test(f.name)) ({ title, text } = await pdfText(await f.arrayBuffer(), progress));
+  else if (notText(u8)) throw new Error(notText(u8));
   else {
     const raw = (await decodeText(f, lang)).replace(/\r/g, '');
+    if (!looksLikeText(raw)) throw new Error(`That file does not read as text. ${READS}: if it is a document, save it as plain text or EPUB first, then add that.`);
     text = raw;
     if (/\.html?$/i.test(f.name)) {
       const doc = new DOMParser().parseFromString(raw, 'text/html');
@@ -784,7 +825,7 @@ async function renderBooks() {
     msg.textContent = `Importing ${f.name}…`;
     try {
       const { title, text } = await fileText(f, (t) => { msg.textContent = t; }, lang);
-      if (text.trim().length < 50) throw new Error('No readable text was found in that file. A scanned PDF made of images cannot be read.');
+      if (text.trim().length < 50) throw new Error('No readable text was found in that file. A scanned PDF is pictures of pages, with no text to read: look for the book as plain text, EPUB or a PDF made from text.');
       msg.textContent = 'Saving it to the shelf…';
       const res = await C.api('/api/books', { title, text, lang });
       if (res.ok === false) throw new Error(res.error);

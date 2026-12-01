@@ -931,6 +931,38 @@ def main() -> int:
                 assert not pg.query_selector(".lookup [data-say]"), "a Korean word offers audio with no local voice"
             where = ".lookup .lk-path" if lang in ("ko", "fr") else ".lookup"
             assert want in pg.inner_text(where), f"{name}: {tap} gave {pg.inner_text('.lookup')}"
+        # Notepad's "Unicode" (UTF-16 with its mark, and without one) and UTF-8 with a mark read as the text they are
+        # (QA P2R-1); a Word file, a Kindle book, an RTF, binary noise and a damaged PDF are refused, said in plain
+        # words, and nothing is stored (QA P2R-2, P2R-6)
+        for name, data in (("fr16.txt", FR_STORY.encode("utf-16")), ("fr16be.txt", FR_STORY.encode("utf-16-be")),
+                           ("fr8.txt", b"\xef\xbb\xbf" + FR_STORY.encode("utf-8"))):
+            pg.goto(BASE + "/read", wait_until="load", timeout=25000)
+            pg.wait_for_selector("#rb-file", state="attached", timeout=10000)
+            pg.select_option("#rb-lang", "fr")
+            pg.set_input_files("#rb-file", files=[{"name": name, "mimeType": "text/plain", "buffer": data}])
+            pg.wait_for_selector("#rd .w", timeout=30000)
+            page_text = pg.inner_text("#rd")
+            assert "allons" in page_text and "ÿþ" not in page_text and "﻿" not in page_text and "ï»¿" not in page_text, page_text[:200]
+        docx = io.BytesIO()
+        with zipfile.ZipFile(docx, "w") as z:
+            z.writestr("[Content_Types].xml", "<Types/>" * 50)
+            z.writestr("word/document.xml", "<w:document>" + FR_STORY + "</w:document>")
+        for name, data, says in (("lettre.docx", docx.getvalue(), "not an EPUB"),
+                                 ("lettre.txt", docx.getvalue(), "not an EPUB"),
+                                 ("roman.mobi", b"\0" * 60 + b"BOOKMOBI" + bytes(range(256)) * 4, "Kindle"),
+                                 ("note.rtf", b"{\\rtf1\\ansi " + FR_STORY.encode("cp1252") + b"}", "RTF"),
+                                 ("old.doc", b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + bytes(range(256)) * 4, ".doc"),
+                                 ("noise.bin", bytes(range(256)) * 8, "does not read as text"),
+                                 ("broken.pdf", b"%PDF-1.4\n" + b"this is not a pdf body " * 20, "PDF is damaged")):
+            had = len(pg.evaluate("() => fetch('/api/books').then((r) => r.json())")["books"])
+            pg.goto(BASE + "/read", wait_until="load", timeout=25000)
+            pg.wait_for_selector("#rb-file", state="attached", timeout=10000)
+            pg.select_option("#rb-lang", "fr")
+            pg.set_input_files("#rb-file", files=[{"name": name, "mimeType": "application/octet-stream", "buffer": data}])
+            pg.wait_for_function("(s) => document.querySelector('#rb-msg').textContent.includes(s)", arg=says, timeout=30000)
+            msg = pg.inner_text("#rb-msg")
+            assert "then add that" in msg, f"{name}: {msg}"
+            assert len(pg.evaluate("() => fetch('/api/books').then((r) => r.json())")["books"]) == had, f"{name} was stored"
 
         # 6) settings: holiday mode freezes the streak and the home page says so; ending it brings today's work back
         pg.goto(BASE + "/progress", wait_until="load", timeout=25000)

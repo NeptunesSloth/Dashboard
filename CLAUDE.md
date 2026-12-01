@@ -431,7 +431,11 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   answers dated ahead keep their date, and the note says how many and to restore the dated copy from before.
 - **Reader**: books are text only, extracted in the browser (EPUB by hand,
   PDF by vendored pdf.js loaded on demand, `isEvalSupported: false`, same-origin
-  worker, so the CSP needed no change), stored in `<state file>.books/`
+  worker, so the CSP needed no change; `fileText` goes by a file's first bytes, not its name: an EPUB or a PDF is
+  read as one, a zip that is not an EPUB, a MOBI/AZW, an RTF or an old Office file is refused saying what it is and
+  to save it as plain text or EPUB first; a text file is decoded by its byte-order mark or UTF-16's zero bytes
+  (`sniffEncoding`), else UTF-8, else the language's old encodings, and refused when it does not read as text
+  (`looksLikeText`); pdf.js's own errors are said in plain words; nothing refused is stored), stored in `<state file>.books/`
   (`<id>.txt` + `<id>.json`; ids are 12 hex, checked before any path is built;
   capped at 200 books / 64 MB; `:memory:` keeps them in a dict). Only reading
   positions (`book_pos`: the END of the page last open, so shelf and pager
