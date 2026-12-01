@@ -164,7 +164,7 @@ function page(app, ov) {
       <li>Tap a word for its meaning. ${nm('Save word')} keeps it, with its sentence, in ${nm('My words')}; ${nm('Add to my studies')} there makes your saved words a course. Deleting a word from My words deletes its progress too.</li>
       <li>With the keyboard: Tab to the text, the arrow keys move from word to word, Enter looks one up.</li>
       <li>${nm('Search this book')}, then ${nm('Next')} and ${nm('Previous')}. The two A buttons beside it make the text smaller or larger.</li>
-      <li>${nm('Dictionary')} looks up a word either way.</li>
+      <li>${nm('Dictionary')} looks up a word either way. Type a whole sentence in the language and it is shown word by word, each word with its first meaning: that is not a translation (the app has no translator), but it shows what each word is.</li>
     </ul>
     <h3>Play</h3>
     <p>${nm('Play')} has short games on what you already know: ${nm('Rematch')}, ${nm('Near misses')}, ${nm('Quick recall')}, ${nm('Flash and type')}, and for certificates ${nm('Subnet and port runs')}. A game never changes when a card comes back.</p>

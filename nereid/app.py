@@ -879,6 +879,12 @@ def dict_search(q: str = Query(default="", max_length=200), dir: str = "from", l
     return reader.search(lang, q, "en" if dir == "en" else "from")
 
 
+@app.get("/api/dict/sentence", dependencies=API)
+def dict_sentence(q: str = Query(default="", max_length=300), lang: str = LangQ):
+    """A sentence typed into the dictionary: its words one by one, each with its first meaning (not a translation)."""
+    return reader.sentence(lang, q)
+
+
 @app.post("/api/dict/segment", dependencies=API)
 def dict_segment(body: SegmentIn):
     """A page cut into tokens with their lookup keys (Spanish: split on spaces; CJK will need the dictionary)."""
