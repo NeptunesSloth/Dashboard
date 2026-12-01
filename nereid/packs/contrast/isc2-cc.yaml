@@ -1,0 +1,107 @@
+# Contrast sets for ISC2 CC (contrast.py). Each "apart" line was checked against the members' definitions.
+course: isc2-cc
+sets:
+  - id: cc-cs-iaaa
+    title: "Identification, authentication, authorization, accounting"
+    apart: "In order: claiming who you are, proving it, being allowed what you may do, and the record of what you did."
+    items: [cc-3-identification, cc-1-authentication, cc-1-authorization, cc-1-accounting]
+  - id: cc-cs-cia
+    title: "Confidentiality, integrity, availability, non-repudiation"
+    apart: "Kept from the wrong eyes, kept unaltered, there when needed, and impossible to deny having done."
+    items: [cc-1-confidentiality, cc-1-integrity, cc-1-availability, cc-1-nonrepudiation]
+  - id: cc-cs-risk-treatment
+    title: "Mitigate, avoid, accept, transfer"
+    apart: "Keep the activity with safeguards (mitigate), stop the activity (avoid), decide to bear the loss (accept), or pass the cost to someone else, as with insurance (transfer)."
+    items: [cc-1b-mitigation, cc-1b-avoidance, cc-1b-acceptance, cc-1-transference]
+  - id: cc-cs-inherent-residual
+    title: "Inherent and residual risk"
+    apart: "Inherent risk is before any safeguard; residual risk is what remains after them."
+    items: [cc-1b-inherent-risk, cc-1b-residual-risk]
+  - id: cc-cs-risk-analysis
+    title: "Qualitative and quantitative analysis"
+    apart: "Qualitative rates with words such as high, medium, low; quantitative rates with numbers, usually money per year."
+    items: [cc-1b-qualitative, cc-1b-quantitative]
+  - id: cc-cs-documents
+    title: "Policy, standard, procedure, guideline"
+    apart: "A policy states intent, a standard sets a specific mandatory requirement, a procedure gives the steps, a guideline is optional advice."
+    items: [cc-1-policy, cc-2-standard, cc-1-procedure, cc-2-guideline]
+  - id: cc-cs-due-care
+    title: "Due care and due diligence"
+    apart: "Due care is doing the reasonable thing; due diligence is checking that it is really in place and working."
+    items: [cc-1b-due-care, cc-1-due-diligence]
+  - id: cc-cs-canons
+    title: "The four canons of the ISC2 Code of Ethics"
+    apart: "In ranked order: protect society; act honorably and legally; serve your principals diligently; advance the profession."
+    items: [cc-1b-canon-1, cc-1b-canon-2, cc-1b-canon-3, cc-1b-canon-4]
+  - id: cc-cs-recovery-times
+    title: "RTO, RPO, MTD"
+    apart: "RTO is the target time to restore, RPO the data loss allowed (as time), MTD the outer limit of an outage that every target must stay under."
+    items: [cc-2-rto, cc-2-rpo, cc-2b-mtd]
+  - id: cc-cs-sites
+    title: "Hot, warm and cold sites"
+    apart: "Running with current data (minutes to hours), hardware without current data (hours to days), or only space and power (days to weeks)."
+    items: [cc-2b-hot-site, cc-2b-warm-site, cc-2b-cold-site]
+  - id: cc-cs-backups
+    title: "Incremental and differential backups"
+    apart: "Incremental: changes since the last backup of any kind (restore needs every one); differential: changes since the last full (restore needs only the latest)."
+    items: [cc-2b-incremental, cc-2b-differential]
+  - id: cc-cs-continuity
+    title: "BC, DR, BIA"
+    apart: "BC keeps critical functions running, DR restores IT, and the BIA works out which functions are critical and what losing them costs."
+    items: [cc-2-bc, cc-2-dr, cc-2-bia]
+  - id: cc-cs-social-engineering
+    title: "Spear phishing, vishing, smishing, BEC"
+    apart: "Spear phishing is a message made for one person; vishing is by phone; smishing is by text; BEC poses as an executive or supplier to redirect payments."
+    items: [cc-2b-spear-phishing, cc-2b-vishing, cc-2b-smishing, cc-2b-bec]
+  - id: cc-cs-indicators
+    title: "KRI and KPI"
+    apart: "A KRI warns that exposure to loss is rising; a KPI measures how well a process meets its targets."
+    items: [cc-2-kri, cc-2-kpi]
+  - id: cc-cs-access-models
+    title: "DAC, MAC, RBAC, ABAC, rule-based"
+    apart: "Who or what decides: the owner (DAC), labels against clearance (MAC), the job role (RBAC), attributes and context (ABAC), one rule set for everyone (rule-based)."
+    items: [cc-3-dac, cc-3-mac, cc-3-rbac, cc-3-abac, cc-3b-rule-based]
+  - id: cc-cs-people-controls
+    title: "Separation of duties, dual control, job rotation, least privilege, need to know"
+    apart: "A task split between people; two people acting together on one operation; people moved between posts; minimum access; information only when duties require it."
+    items: [cc-3-sod, cc-3b-dual-control, cc-3b-job-rotation, cc-3-least-privilege, cc-3b-need-to-know]
+  - id: cc-cs-sign-on-standards
+    title: "SAML, OAuth 2.0, OpenID Connect"
+    apart: "SAML passes signed XML statements for browser sign-on; OAuth grants delegated access with tokens; OIDC adds an ID token saying who the user is."
+    items: [cc-3b-saml, cc-3b-oauth, cc-3b-oidc]
+  - id: cc-cs-cloud-services
+    title: "IaaS, PaaS, SaaS"
+    apart: "What you still manage: everything from the operating system up (IaaS), only your code and data (PaaS), nothing but using the application (SaaS)."
+    items: [cc-4-iaas, cc-4-paas, cc-4-saas]
+  - id: cc-cs-cloud-deployments
+    title: "Public, private, community, hybrid cloud"
+    apart: "Shared by any customer, used by one organization, shared by organizations with a common mission, or two kinds linked together."
+    items: [cc-4b-public-cloud, cc-4b-private-cloud, cc-4b-community-cloud, cc-4-hybrid-cloud]
+  - id: cc-cs-ids-ips
+    title: "IDS and IPS"
+    apart: "An IDS watches and alerts without blocking; an IPS sits in the path and drops attacks itself."
+    items: [cc-4b-ids, cc-4b-ips]
+  - id: cc-cs-crypto
+    title: "Symmetric, asymmetric, hashing"
+    apart: "One shared key locks and unlocks; a public and a private key work as a pair; a hash is one way and detects change instead of hiding content."
+    items: [cc-5-symmetric, cc-5-asymmetric, cc-5-hashing]
+  - id: cc-cs-event-incident
+    title: "Event and incident"
+    apart: "An event is anything observable, harmless or not; an incident actually or potentially harms confidentiality, integrity or availability."
+    items: [cc-5b-event, cc-5b-incident]
+  - id: cc-cs-teams
+    title: "Red, blue and purple teams"
+    apart: "The red team attacks, the blue team defends, the purple team is both working side by side."
+    items: [cc-5-red-team, cc-5b-blue-team, cc-5b-purple-team]
+  - id: cc-cs-code-analysis
+    title: "Static and dynamic analysis"
+    apart: "Static analysis reads the code without running it; dynamic analysis runs it and watches what it does."
+    items: [cc-5-static-analysis, cc-5b-dynamic-analysis]
+  - id: cc-cs-switch-router
+    title: "Switch and router"
+    apart: "A switch forwards frames inside one network by MAC address; a router forwards packets between networks by IP address."
+    items: [cc-4b-switch, cc-4b-router]
+  - id: cc-cs-segmentation
+    title: "VLAN, micro-segmentation, DMZ"
+    apart: "A VLAN separates broadcast domains on shared switches; micro-segmentation puts rules around each workload; a DMZ holds public-facing servers between internet and LAN."
+    items: [cc-4-vlan, cc-4-microsegmentation, cc-4-dmz]

@@ -1,0 +1,1606 @@
+# ISC2 CISSP (2027 outline) - Domain 3, Security Architecture and Engineering.
+# Original content written against the public exam outline. No real exam items.
+# Syllabus: docs/research/notes/blueprint_cissp.md (section 5; unit plan in section 13)
+#   cs-3a  secure design principles (3.1)
+#   cs-3b  security models, evaluation and system capabilities (3.2-3.4)
+#   cs-3c  weak points of architectures and systems (3.5)
+#   cs-3d  cryptographic solutions and key management (3.6)
+#   cs-3e  cryptanalytic and other attacks (3.7)
+#   cs-3f  site and facility security (3.8-3.9)
+#   cs-3g  the information system lifecycle (3.10)
+#   cs-3z  best-answer practice across the domain
+part_of: cissp
+units:
+  - id: cs-3a
+    title: "Secure design principles"
+    domain: "3"
+    goal: "I can choose and combine secure design principles when a system is being designed, and say which one a design decision applies."
+    notes: |
+      Security+ and ISC2 CC taught you least privilege, defence in depth, Zero Trust, fail open and fail closed, separation of duties, shared responsibility and SASE as words. CISSP asks you to **design with them**: to see which principle a decision serves, and which one wins when they pull apart.
+
+      | Principle | The design question it answers |
+      |---|---|
+      | **Secure defaults** | What state does it ship in? Everything risky is off until someone turns it on. |
+      | **Fail securely** | What happens on an error? Access is refused, secrets stay secret, the error says little. |
+      | **Keep it simple and small** | Can the security part be reviewed in full? Less code, fewer paths. |
+      | **Defence in depth** | If this control fails, what still stands? |
+      | **Zero Trust** | Is each request checked, whatever network it came from? |
+      | **Privacy by design** | Is personal data minimised from the start, not patched in later? |
+
+      **Fail securely is not fail-safe.** A fail-secure lock stays locked when power fails (it protects assets); a fail-safe fire door unlocks (it protects people). Where they conflict, people come first.
+
+      **Privacy-enhancing technologies (PETs)** let data be used while revealing less: differential privacy (noise added to results), homomorphic encryption (computing on ciphertext), secure multiparty computation (several parties compute a joint result without showing each other their inputs), pseudonymisation.
+
+      **People principles.** *Separation of duties* splits a task between people (one enters, another approves). *Two-person integrity* puts two qualified people at the same act together, each watching the other. *Rotation of duties* moves people between roles, so a hidden fraud comes to light when someone else does the work.
+
+      **Threat modelling in design** starts by drawing the data flows and marking each **trust boundary**: checks go where data crosses one. Zero Trust shrinks the **implicit trust zone** behind each enforcement point. A **well-architected framework** (the generic idea) reviews a workload's design against principles grouped by concern, security among them, again and again.
+    items:
+      - {id: cs-3a-secure-defaults, type: concept, term: "Secure defaults",
+         def: "Delivering a product or system in its most protective state, so that risky features, open services and accounts stay disabled until someone deliberately enables them."}
+      - {id: cs-3a-fail-securely, type: concept, term: "Fail securely",
+         def: "Designing a component so that, when it errors or loses a dependency, it ends in a state that keeps protecting the assets: access refused, data kept confidential, and little internal detail revealed."}
+      - {id: cs-3a-keep-simple, type: concept, term: "Keep it simple and small (economy of mechanism)",
+         def: "Keeping the security-relevant part of a design as small and plain as possible, so that every path through it can be reviewed and tested and fewer flaws can hide in it."}
+      - {id: cs-3a-privacy-by-design, type: concept, term: "Privacy by design",
+         def: "Building the protection of personal data into a system from its first requirements, with data minimised and protective settings on by default, instead of adding it after the system is built."}
+      - {id: cs-3a-pets, type: concept, term: "Privacy-enhancing technologies (PETs)",
+         def: "A family of techniques that let personal data be analysed or shared while revealing less about the individuals in it, such as adding statistical noise, computing on encrypted values or computing jointly without pooling inputs."}
+      - {id: cs-3a-homomorphic, type: concept, term: "Homomorphic encryption",
+         def: "Encryption that allows calculations to be performed directly on ciphertext, giving an encrypted result that, once decrypted, matches the result of the same calculation on the plaintext."}
+      - {id: cs-3a-well-architected, type: concept, term: "Well-architected framework",
+         def: "A structured set of design principles and review questions, grouped by concerns such as security, reliability and cost, against which a workload's architecture is assessed and improved again and again over its life."}
+      - {id: cs-3a-rotation, type: concept, term: "Rotation of duties",
+         def: "Moving people between sensitive roles on a schedule, so that nobody holds one long enough to hide wrongdoing and the next holder is likely to notice what the last one concealed."}
+      - {id: cs-3a-two-person, type: concept, term: "Two-person integrity",
+         def: "A rule that a critical action may only be carried out with two authorised and qualified people present together throughout, each able to detect an improper act by the other."}
+      - {id: cs-3a-trust-boundary, type: concept, term: "Trust boundary",
+         def: "A line in a system's data-flow diagram where data or commands pass between parts trusted to different degrees, which marks where validation and authentication must take place."}
+      - {id: cs-3a-implicit-trust-zone, type: concept, term: "Implicit trust zone",
+         def: "In a Zero Trust architecture, the area behind an enforcement point in which everything is trusted to the same level; the design aims to make it as small as possible."}
+      - id: cs-3a-q01
+        type: mcq
+        q: "A network appliance used to ship with remote administration switched on and a printed default password. The design team changes it so remote administration stays off until the installer enables it and sets a password during setup. Which principle does the change apply?"
+        choices: ["Least privilege", "Fail securely", "Secure defaults", "Defence in depth"]
+        answer: 2
+        why: "The change is to the state the product is delivered in: risky features off until deliberately enabled. Least privilege limits the rights given to a subject; it says nothing about what a product ships with turned on."
+      - id: cs-3a-q02
+        type: mcq
+        q: "A badge controller for the server room loses its connection to the access database. The designers decided that the door then stays locked and the reader shows only 'denied', with no error code. Which principle did they apply?"
+        choices: ["Fail securely", "Secure defaults", "Keep it simple and small", "Zero Trust"]
+        answer: 0
+        why: "The behaviour on failure is what was designed: access refused and no internal detail shown. Secure defaults is about the delivered configuration, not about what a component does when a dependency fails."
+      - id: cs-3a-q03
+        type: mcq
+        q: "Two designs are offered for a new authentication module. One is 40,000 lines with a plug-in system for future features; the other is 3,000 lines that do one job. The reviewers choose the smaller one because they can read and test all of it. Which principle drove the choice?"
+        choices: ["Defence in depth", "Keep it simple and small", "Secure defaults", "Separation of duties and privileges"]
+        answer: 1
+        why: "Less code with fewer paths can be reviewed completely, so fewer flaws hide in it: economy of mechanism. Defence in depth adds layers; it would not prefer one module over another on size."
+      - id: cs-3a-q04
+        type: mcq
+        q: "Two hospitals want the combined rate of a rare complication across both their patient records. Neither may disclose its patient records to the other or to a third party, and no trusted central party is available. Which privacy-enhancing technique fits this need?"
+        choices: ["Tokenisation of patient identifiers", "Static data masking of both databases", "Hashing each patient record before sharing", "Secure multiparty computation"]
+        answer: 3
+        why: "Secure multiparty computation lets several parties compute a joint result while each keeps its own inputs hidden. Masking or tokenising still requires handing over the records, and hashed records can often be matched or guessed and still leave one party holding the other's data."
+      - id: cs-3a-q05
+        type: mcq
+        q: "A company wants a cloud analytics service to total encrypted sales figures from its branches. The service must never be able to read the individual figures, and the company decrypts only the final total. Which technology makes this possible?"
+        choices: ["Homomorphic encryption", "Encryption at rest with provider-managed keys", "TLS between the branches and the service", "Format-preserving tokenisation"]
+        answer: 0
+        why: "Homomorphic encryption lets the service add ciphertexts and return an encrypted total that only the company can decrypt. Encryption at rest and TLS protect storage and transit, but the service must decrypt the figures to add them."
+      - id: cs-3a-q06
+        type: mcq
+        q: "In a bank's payment system, a clerk enters each large transfer and a second employee must approve it before it is sent. The system refuses approval by the same person who entered the transfer. Which principle does this enforce?"
+        choices: ["Two-person integrity", "Rotation of duties", "Separation of duties", "Least privilege"]
+        answer: 2
+        why: "The task is split into two parts done by different people, so one person cannot complete a fraudulent transfer alone. Two-person integrity would need both people present together at the same act; here they act at different steps."
+      - id: cs-3a-q07
+        type: mcq
+        q: "The root key ceremony of a certificate authority takes place in a vault. Policy requires two named officers to be inside the vault together for the whole ceremony, each watching what the other does, and neither may be alone with the equipment. Which control is this?"
+        choices: ["Separation of duties", "Two-person integrity", "Split knowledge", "Rotation of duties"]
+        answer: 1
+        why: "Two qualified people present together throughout, each able to detect an improper act by the other, is two-person integrity. Split knowledge would divide a secret so nobody holds all of it; the stem is about presence at the act, not about who knows the key."
+      - id: cs-3a-q08
+        type: mcq
+        q: "Architects draw the data flows of a new claims portal. Requests from the public website pass to an internal claims service, which writes to a payroll database run by another department. Which threat-modelling idea tells them where authentication and input checks must sit?"
+        choices: ["Shared responsibility", "Secure defaults", "Defence in depth", "Trust boundaries"]
+        answer: 3
+        why: "Checks belong wherever data crosses between parts trusted to different degrees: the website-to-service and service-to-database hops are trust boundaries. Defence in depth says to have several layers, but not where on the data flow each check must go."
+      - id: cs-3a-q09
+        type: mcq
+        q: "A team moves an order API to a cloud provider's function-as-a-service platform: the provider runs the servers, operating system and runtime, and the team uploads only its code. Which security task stays with the team?"
+        choices: ["Patching the operating system and runtime on the hosts that run the functions", "The permissions given to each function and how it validates input", "Physical security of the data centres that host the function platform", "Keeping each customer's functions isolated from other customers' functions"]
+        answer: 1
+        why: "In function-as-a-service the customer still owns its code, what that code is allowed to reach and how it treats input. Host patching, physical security and isolation between tenants are the provider's side of the shared responsibility model."
+      - id: cs-3a-b01
+        type: mcq
+        best: true
+        q: "You are the security architect for a retailer's new payment microservice. The company's stated design goal is that the failure of any single control must not expose stored card data. Which design choice BEST meets that goal?"
+        choices: ["A web application firewall in front of the service, tuned and updated by its vendor", "Segmentation, in-app authorisation and stored-data encryption together", "An external penetration test before go-live and after each major release", "The strongest available encryption algorithm, with long keys, for stored card data"]
+        answer: 1
+        why: "The goal is that no single failure exposes the data, which needs several independent layers: defence in depth."
+        whys:
+          - "Useful, but it is one control: if it is bypassed or mistuned, nothing else stands."
+          - "Best: three independent layers, so a failure of any one still leaves the data protected."
+          - "Finds weaknesses once, but it is an assessment, not a design that survives a control failing."
+          - "Strong encryption is still one layer; a stolen key or an application flaw that decrypts on request defeats it."
+      - id: cs-3a-b02
+        type: mcq
+        best: true
+        q: "A city designs a traffic system that photographs number plates. The planners need only average journey times between junctions, and the privacy regulator requires no more personal data than the purpose needs. Which design BEST meets the requirement?"
+        choices: ["Encrypt the stored plate images and restrict viewing to named traffic engineers", "Publish a clear privacy notice on signs at every camera and on the city website", "Keep the images for 30 days, then delete them automatically", "Hash plates at the camera with a daily key and keep only journey times"]
+        answer: 3
+        why: "Privacy by design minimises at the source: the purpose needs only journey times, so no images or readable plates should ever be stored."
+        whys:
+          - "Protects the images, but still collects and keeps far more personal data than the purpose needs."
+          - "Transparency is required, but telling people about collection does not reduce it."
+          - "Limits how long data is kept, but 30 days of plate images is still more than the purpose needs."
+          - "Best: matching works within a day, nothing readable is stored, and the daily key stops long-term tracking."
+      - id: cs-3a-b03
+        type: mcq
+        best: true
+        q: "In a five-person finance team, one employee has handled supplier reconciliation alone for six years and rarely takes leave. The CFO wants the control MOST likely to bring to light a fraud that may already be running, without adding staff. Which should you recommend?"
+        choices: ["Rotate the reconciliation among colleagues for weeks at a time", "Require a second approver for every new supplier payment from now on", "Commission an annual external audit of the accounts and payments", "Deploy data loss prevention on the finance department's file shares"]
+        answer: 0
+        why: "A hidden scheme usually depends on the same person doing the work; when someone else does it, the anomalies surface. That is rotation of duties."
+        whys:
+          - "Best: a colleague doing the reconciliation is likely to find what the incumbent has been concealing."
+          - "Makes future fraud harder, but does not bring to light manipulation already hidden in past reconciliations."
+          - "Auditors sample, and a scheme designed to pass reconciliation often passes a sample too."
+          - "Watches data leaving the shares, which is not how a reconciliation fraud works."
+      - id: cs-3a-b04
+        type: mcq
+        best: true
+        q: "A defence contractor loads cryptographic keys into equipment with a key-loading device. The named risk is that a cleared insider, alone with the device, tampers with it during loading; nobody is concerned that the key value itself becomes known. Which control BEST addresses this risk?"
+        choices: ["Record the loading room on camera and have security review the footage weekly", "Re-investigate every cleared employee's background once a year", "Require two qualified people present throughout each loading", "Split the key into two components held by different custodians"]
+        answer: 2
+        why: "The risk is a lone person acting during the act itself, and two-person integrity puts a second qualified person there to see it."
+        whys:
+          - "Detective and delayed: the tampering is found a week later, if at all."
+          - "Reduces the chance of a bad insider, but does nothing during the act."
+          - "Best: no one is ever alone with the device, so tampering is seen as it happens."
+          - "Protects knowledge of the key, which the stem says is not the concern; one custodian could still tamper with the device."
+      - id: cs-3a-b05
+        type: mcq
+        best: true
+        q: "An attacker phished one employee's VPN password and then moved freely across the internal network for weeks. The CISO wants the architectural change that MOST reduces how far one stolen credential can reach. Which should you propose?"
+        choices: ["Stronger encryption and a longer key on the VPN tunnel", "Zero Trust, authorising every request by identity and device state", "More intrusion detection sensors placed on the internal network segments", "Phishing awareness training and simulated phishing for every employee"]
+        answer: 1
+        why: "The damage came from implicit trust once inside the network. Zero Trust removes that, so a stolen credential reaches only what it is authorised for, on a healthy device, request by request."
+        whys:
+          - "The tunnel was not broken; the attacker used a valid password."
+          - "Best: shrinks the implicit trust zone, so one credential no longer opens the whole network."
+          - "Helps find the movement, but does not limit where the credential can go."
+          - "Reduces the chance of the next phish, not how far a stolen credential reaches once it works."
+      - id: cs-3a-b06
+        type: mcq
+        best: true
+        q: "A company runs 40 cloud workloads built by different teams. Leadership wants a repeatable way to find design weaknesses in security, reliability and cost across all of them, revisited as they change. Which approach BEST fits?"
+        choices: ["A penetration test of each workload once a year", "A posture tool scanning the cloud configuration continuously", "A policy telling every team to follow good practice", "Scheduled well-architected reviews of each workload, findings tracked"]
+        answer: 3
+        why: "The need is design review across several concerns, repeated over time: that is what a well-architected framework review does."
+        whys:
+          - "Tests security once a year, but not reliability or cost, and finds exploitable flaws rather than design weaknesses."
+          - "Valuable for misconfiguration, but it checks settings, mostly for security, not the design against reliability and cost."
+          - "Sets an expectation but gives no repeatable way of finding where a design falls short."
+          - "Best: the same structured questions across security, reliability and cost, revisited and tracked."
+      - id: cs-3a-b07
+        type: mcq
+        best: true
+        q: "A company with 2,000 home workers and 30 small branches sends all internet traffic back through the head office VPN, and performance is poor. The goal is the same security policy for every user wherever they are, without routing through head office. Which design BEST meets it?"
+        choices: ["Secure access service edge, enforcing policy close to each user", "Double the internet bandwidth and the VPN concentrator capacity at head office", "A next-generation firewall at each branch office, managed centrally", "Split tunnelling so internet traffic leaves directly from each device"]
+        answer: 0
+        why: "SASE delivers network security as a cloud service close to each user, so policy follows the user without the trip through head office."
+        whys:
+          - "Best: one policy, enforced near every user and branch, with no backhaul."
+          - "Eases the bottleneck but keeps the backhaul the goal wants to remove."
+          - "Covers the branches but not the 2,000 home workers."
+          - "Fixes performance by letting internet traffic bypass the security policy, which the goal forbids."
+      - id: cs-3a-m01
+        type: multi
+        q: "A research team must publish statistics drawn from patient records and let a partner run analyses on the data, while exposing as little as possible about any one patient. Which TWO are privacy-enhancing technologies suited to this? Choose TWO."
+        choices: ["Differential privacy", "Full-disk encryption on the analysis servers", "Homomorphic encryption", "Multifactor authentication for the analysts", "Data loss prevention on outgoing email"]
+        answers: [0, 2]
+        why: "Differential privacy adds calibrated noise so no single patient can be picked out of a result, and homomorphic encryption lets analysis run on data that stays encrypted. Disk encryption, MFA and DLP protect storage, logins and outbound mail, not what an analysis reveals."
+      - id: cs-3a-m02
+        type: multi
+        q: "A design document requires every IT component to fail securely, protecting the organisation's assets when something goes wrong. Which TWO behaviours meet that requirement? Choose TWO."
+        choices: ["A payment API that times out on its fraud check rejects the transaction and returns a generic error", "An authentication service that cannot reach its directory lets every user in until the directory returns", "A web page that hits an error shows the full stack trace to help users report it", "A firewall that crashes stops forwarding traffic until it restarts", "A fire-exit door unlocks when the building loses power, as life safety requires"]
+        answers: [0, 3]
+        why: "Rejecting the unchecked payment and stopping traffic both keep assets protected on failure. Letting everyone in fails open, a stack trace leaks internal detail, and the fire-exit door is fail-safe, and rightly so: people's safety always overrides asset protection, so an exit door is never designed to fail secure. It protects people, not assets, so it is not what this requirement asks for."
+      - id: cs-3a-o01
+        type: order
+        q: "In the Zero Trust architecture described by NIST SP 800-207, put the handling of one access request in order."
+        steps:
+          - "A user's device asks to reach a resource"
+          - "The policy enforcement point intercepts the request and passes it on for a decision"
+          - "The policy engine weighs identity, device state and policy and decides"
+          - "The policy administrator tells the enforcement point to open or refuse the session"
+          - "The session reaches that one resource only, and is evaluated again later"
+        why: "The enforcement point stands in front of the resource and cannot decide alone: the engine decides, the administrator acts on the decision, and only then does a session open, scoped to one resource and not trusted for ever."
+  - id: cs-3b
+    title: "Security models, evaluation and system capabilities"
+    domain: "3"
+    goal: "I can say what each formal security model enforces, read an evaluation certificate for what it does and does not promise, and pick the hardware capability that fits a protection need."
+    notes: |
+      None of the app's earlier courses teaches **security models**: formal rules that say which accesses keep a system in a secure state. Learn what each protects and its rules.
+
+      | Model | Protects | Its rules |
+      |---|---|---|
+      | **Bell-LaPadula** | confidentiality | *simple security property*: no read up; *star property*: no write down; *strong star*: read and write only at your own level |
+      | **Biba** | integrity | *simple integrity axiom*: no read down; *star integrity axiom*: no write up; *invocation*: do not call a subject of higher integrity |
+      | **Clark-Wilson** | integrity in commerce | data changed only by certified programs (well-formed transactions), separation of duties, the subject-program-object *access triple*, verification procedures that check consistency |
+      | **Brewer-Nash** (Chinese Wall) | conflicts of interest | once you have seen one client's data, competitors' data in the same conflict class is closed to you |
+      | **Non-interference** | hidden flows | what a high-level subject does must not change anything a low-level subject can observe |
+
+      Bell-LaPadula lets a subject *write up* (blindly) and *read down*; Biba is its mirror image. Neither stops a **covert channel**, a hidden flow through timing or shared state, which is why non-interference exists.
+
+      **Choosing controls (3.3).** Controls follow from the system's security requirements: how much harm a loss of confidentiality, integrity or availability would cause, the laws that apply, and the threat model. Start from a recognised baseline, tailor it to those requirements, and record why each control is there. A control that serves no stated requirement is cost without purpose.
+
+      **Evaluation: Common Criteria (ISO/IEC 15408).** A *protection profile* states a class of buyers' needs, independent of any product; a vendor's *security target* states what its product (the *target of evaluation*) claims; a lab evaluates the product against the security target; the *evaluation assurance level* (EAL1 to EAL7) says how rigorously the claims were checked, not how strong they are. A certificate covers only the evaluated configuration. The current edition (CC:2022) still defines EAL1 to EAL7 as predefined assurance packages, though many evaluations now claim exact conformance to a protection profile instead of an EAL.
+
+      **System internals (3.4).** The **reference monitor** is the abstract rule that every access is checked; the **security kernel** implements it; together with everything else that enforces policy it forms the **trusted computing base**. **Protection rings** and **memory protection** keep processes from each other's memory. A **TPM** is a chip in one device (measured boot, keys sealed to its state); an **HSM** is a dedicated, tamper-responsive device that generates, stores and uses keys at scale.
+    items:
+      - {id: cs-3b-blp, type: concept, term: "Bell-LaPadula model",
+         def: "A state-machine security model for confidentiality in which subjects with clearances and objects with classifications are kept apart by rules that stop information flowing from higher to lower levels."}
+      - {id: cs-3b-simple-security, type: concept, term: "Simple security property",
+         def: "The confidentiality rule that a subject may not read an object classified above the subject's clearance."}
+      - {id: cs-3b-star-property, type: concept, term: "Star property (*-property) of Bell-LaPadula",
+         def: "The confidentiality rule that a subject may not write information into an object at a lower classification than its own level, so secrets cannot be copied downward."}
+      - {id: cs-3b-biba, type: concept, term: "Biba model",
+         def: "An integrity model with ordered integrity levels in which a subject may not read data of lower integrity than its own nor write to objects of higher integrity."}
+      - {id: cs-3b-clark-wilson, type: concept, term: "Clark-Wilson model",
+         def: "A commercial integrity model in which users may change protected data only through certified programs, with duties separated and procedures that verify the data stays consistent."}
+      - {id: cs-3b-brewer-nash, type: concept, term: "Brewer-Nash (Chinese Wall) model",
+         def: "A model in which a person's access changes with what they have already opened: after seeing one client's data, the data of that client's competitors becomes closed to them."}
+      - {id: cs-3b-noninterference, type: concept, term: "Non-interference model",
+         def: "A model requiring that nothing done by subjects at a higher level can change what subjects at a lower level are able to observe, which rules out hidden flows such as timing channels."}
+      - {id: cs-3b-common-criteria, type: concept, term: "Common Criteria (ISO/IEC 15408)",
+         def: "An international framework in which accredited labs evaluate a product's security claims against a stated set of requirements, so buyers in many countries can rely on one certificate."}
+      - {id: cs-3b-protection-profile, type: concept, term: "Protection profile",
+         def: "An implementation-independent statement of the security requirements a class of buyers needs from a type of product, against which vendors can claim conformance."}
+      - {id: cs-3b-security-target, type: concept, term: "Security target",
+         def: "The vendor's document that describes one specific product to be evaluated and states the security functions and assurance it claims for it."}
+      - {id: cs-3b-eal, type: concept, term: "Evaluation assurance level (EAL)",
+         def: "A predefined grade from 1 to 7 that says how rigorously a product's design and security claims were tested and verified during evaluation, not how strong the claimed functions are."}
+      - {id: cs-3b-tcb, type: concept, term: "Trusted computing base (TCB)",
+         def: "All the hardware, firmware and software in a system that enforces its security policy, so that a flaw anywhere inside it can undermine the whole policy."}
+      - {id: cs-3b-reference-monitor, type: concept, term: "Reference monitor",
+         def: "The abstract concept of a mediator that checks every access by every subject to every object, cannot be bypassed or tampered with, and is small enough to be verified."}
+      - {id: cs-3b-rings, type: concept, term: "Protection rings",
+         def: "Hardware-enforced privilege levels in a processor, with the operating system core in the innermost and most privileged level and applications in an outer one that must call inward through controlled gates."}
+      - id: cs-3b-q01
+        type: mcq
+        q: "A system enforces Bell-LaPadula. An analyst cleared SECRET opens a report classified TOP SECRET and is refused. Which rule caused the refusal?"
+        choices: ["The star property", "The strong star property", "The simple security property", "Biba's simple integrity axiom"]
+        answer: 2
+        why: "Reading an object above your clearance is 'read up', forbidden by the simple security property. The star property governs writing, not reading, and the simple integrity axiom belongs to Biba."
+      - id: cs-3b-q02
+        type: mcq
+        q: "In a Bell-LaPadula system, a process running at SECRET tries to save a summary into a file classified CONFIDENTIAL and is refused. What is the rule protecting against?"
+        choices: ["Secret data being copied down where lower-cleared users can read it", "A lower-integrity process corrupting data that is held at a higher level", "A user reading an object above their own clearance", "A user moving between competing clients' data sets"]
+        answer: 0
+        why: "The star property forbids writing down, because the written data could carry secrets to a lower level. Corruption by lower-integrity sources is Biba's concern, and reading above one's clearance is the simple security property."
+      - id: cs-3b-q03
+        type: mcq
+        q: "A laboratory's calibration program runs at high integrity under a Biba policy. It is refused when it tries to load values from a spreadsheet uploaded by an unverified user at low integrity. Which rule applied?"
+        choices: ["The star integrity axiom", "The simple security property", "The invocation property", "The simple integrity axiom"]
+        answer: 3
+        why: "Biba's simple integrity axiom forbids reading down, so low-integrity data cannot contaminate a high-integrity subject. The star integrity axiom forbids writing up, which is the opposite direction."
+      - id: cs-3b-q04
+        type: mcq
+        q: "At a consulting firm, an analyst who opened Bank A's merger file is then refused access to Bank B's files. The same analyst can still open the files of an oil company the firm also advises. Which model is being enforced?"
+        choices: ["Brewer-Nash", "Biba", "Bell-LaPadula", "Clark-Wilson"]
+        answer: 0
+        why: "Access that depends on what the person has already seen, closing only competitors in the same conflict class, is the Chinese Wall model. Bell-LaPadula uses fixed clearances and labels that do not change with history."
+      - id: cs-3b-q05
+        type: mcq
+        q: "In an accounting system, staff can never edit the ledger tables directly. All changes go through approved programs that enforce double entry, the person who raises an invoice cannot approve it, and a nightly procedure checks that the books balance. Which model does this design follow?"
+        choices: ["Biba", "Clark-Wilson", "Brewer-Nash", "Bell-LaPadula"]
+        answer: 1
+        why: "Changes only through certified programs, separation of duties and a verification procedure are the elements of Clark-Wilson. Biba also protects integrity, but through integrity levels, not well-formed transactions and separated duties."
+      - id: cs-3b-q06
+        type: mcq
+        q: "A multilevel system correctly blocks every read up and write down. Testers show that a TOP SECRET process can still signal to an UNCLASSIFIED process by varying how heavily it loads the shared processor. Which model's goal does this break?"
+        choices: ["Biba", "Bell-LaPadula", "Non-interference", "Brewer-Nash"]
+        answer: 2
+        why: "Non-interference requires that nothing a high-level subject does can be observed at a lower level, which a timing channel violates. Bell-LaPadula is being enforced as written; its rules cover explicit reads and writes, not hidden flows like this."
+      - id: cs-3b-q07
+        type: mcq
+        q: "A group of government agencies writes down the security requirements every network firewall they buy must meet, without referring to any vendor's product. Vendors can then claim their products conform. What is this document in Common Criteria terms?"
+        choices: ["Security target", "Target of evaluation", "Evaluation assurance level", "Protection profile"]
+        answer: 3
+        why: "A product-independent statement of a class of buyers' needs is a protection profile. A security target is the vendor's description of one specific product and its claims."
+      - id: cs-3b-q08
+        type: mcq
+        q: "A product holds a Common Criteria certificate at EAL4 for a stated configuration. A customer deploys it with a remote management feature switched on that the evaluated configuration left off. What does the certificate tell the customer about this deployment?"
+        choices: ["The configuration in use was not evaluated, so it carries no assurance", "EAL4 means the product has no exploitable vulnerabilities in any configuration", "The certificate covers every configuration of that product version and build", "EAL4 guarantees strong cryptography in the management feature"]
+        answer: 0
+        why: "An evaluation covers the target of evaluation as described in its security target, in the evaluated configuration. An EAL grades how rigorously claims were checked; it promises neither the absence of flaws nor anything about features outside the evaluation."
+      - id: cs-3b-q09
+        type: mcq
+        q: "An operating system's design specification describes an abstract mechanism that must check every access by every subject to every object, must be impossible to bypass or tamper with, and must be small enough to verify. What is being described?"
+        choices: ["The trusted computing base", "The security kernel", "The reference monitor", "Protection ring 0"]
+        answer: 2
+        why: "Those three requirements define the reference monitor, an abstract concept. The security kernel is the hardware, firmware and software that implement it, and the trusted computing base is everything that enforces policy."
+      - id: cs-3b-q10
+        type: mcq
+        q: "A company wants the disk encryption keys on each of its laptops to become usable only if the firmware and boot loader measured at start-up are unchanged. Which capability, built into the laptops, provides this?"
+        choices: ["A network-attached hardware security module", "A smart card issued to each user", "A key escrow server in the data centre", "The trusted platform module"]
+        answer: 3
+        why: "A TPM records measurements of the boot chain and can seal a key so it is released only when those measurements match. An HSM is a separate device serving many systems and cannot vouch for one laptop's boot state."
+      - id: cs-3b-q11
+        type: mcq
+        q: "A process in a multi-user system tries to read a memory page that belongs to another process. The processor raises a fault and the operating system ends the offending process. Which capability stopped the read?"
+        choices: ["Processor-enforced memory protection", "The trusted platform module's sealed storage", "Encryption of the swap file and hibernation file", "The discretionary access control lists on the process's files"]
+        answer: 0
+        why: "Memory protection keeps each process inside its own address space, with the processor checking every access. A TPM protects keys and boot measurements, and swap encryption protects pages written to disk, not live memory between processes."
+      - id: cs-3b-b01
+        type: mcq
+        best: true
+        q: "The requirements for a new HR system say confidentiality of salary data is critical, while availability can tolerate a two-day outage. The budget covers one more control. Which control BEST fits the stated requirements?"
+        choices: ["A second data centre with live replication of the HR system", "Field-level encryption of salary data, readable only by HR roles", "A DDoS protection service for the HR portal", "Hourly instead of nightly full backups of the HR database"]
+        answer: 1
+        why: "Controls are chosen from the system's requirements: the critical need is confidentiality, and availability is explicitly tolerant."
+        whys:
+          - "Strengthens availability, which the requirements say can wait two days; it does nothing for salary confidentiality."
+          - "Best: protects exactly what the requirements call critical."
+          - "Protects availability against floods, again the property the requirements rate low."
+          - "Improves recovery, which is an availability concern, not the critical one."
+      - id: cs-3b-b02
+        type: mcq
+        best: true
+        q: "An agency's procurement policy says every firewall it buys must be certified as conformant to the agency's own protection profile. Product A is certified at EAL4 against the vendor's own security target; product B is certified conformant to the agency's protection profile at a lower EAL. Which choice BEST meets the policy?"
+        choices: ["Product A, because its higher EAL means more rigorous evaluation", "Product B, evaluated against the agency's own requirements", "Product A, after the agency's own team runs a penetration test", "Product A, with the vendor warranting in the contract that it meets the profile"]
+        answer: 1
+        why: "The policy asks for conformance to the agency's protection profile. A higher EAL shows more rigour about the vendor's own claims, which may not be the agency's needs."
+        whys:
+          - "More rigour, but about claims the vendor chose; the policy asks for the agency's requirements."
+          - "Best: the only product shown to meet the requirements the agency wrote."
+          - "A useful extra check, but it does not supply the certified conformance the policy requires."
+          - "A contractual promise, not the certified conformance the policy requires."
+      - id: cs-3b-b03
+        type: mcq
+        best: true
+        q: "A payment processor signs millions of transactions a day from a cluster of servers. Its security requirement is that signing keys are generated, stored and used only inside tamper-resistant hardware and never leave it in plaintext. Which design BEST meets the requirement?"
+        choices: ["A software key vault on a hardened, monitored server", "Keys stored encrypted in each server's configuration, with the master key in the TPM", "A cluster of shared hardware security modules", "Keys kept on smart cards inserted into each server"]
+        answer: 2
+        why: "HSMs are built to generate, hold and use keys inside tamper-responsive hardware at high volume, and can be clustered for many servers."
+        whys:
+          - "Hardened, but the keys live in software memory on a general-purpose server."
+          - "The TPM guards a master key, but the signing keys are decrypted into server memory to be used."
+          - "Best: keys never leave tamper-resistant hardware, and the cluster handles the volume."
+          - "Hardware-held, but smart cards are far too slow for millions of signatures and awkward to manage across a cluster."
+      - id: cs-3b-b04
+        type: mcq
+        best: true
+        q: "A pharmacy chain is designing access rules for its dispensing records. Records may change only through approved transactions that check business rules; the pharmacist who enters a prescription must not be the one who approves its release; auditors run checks that the records are consistent. Which model BEST suits as the basis of the design?"
+        choices: ["Biba, with integrity levels for each user group", "Bell-LaPadula, with clearances for pharmacists", "Brewer-Nash, with conflict classes for each branch", "Clark-Wilson, with well-formed transactions"]
+        answer: 3
+        why: "Every stated rule is a Clark-Wilson element: well-formed transactions, separation of duties and integrity verification procedures."
+        whys:
+          - "Protects integrity, but by levels; it has no notion of approved transactions or separated duties."
+          - "A confidentiality model; the stated needs are all about integrity."
+          - "Manages conflicts of interest, which the stem does not mention."
+          - "Best: matches every requirement the pharmacy stated."
+      - id: cs-3b-m01
+        type: multi
+        q: "A system enforces Bell-LaPadula with the simple security property and the star property (not the strong star property). A subject is cleared SECRET and holds every compartment. Which TWO actions are allowed? Choose TWO."
+        choices: ["Reading a CONFIDENTIAL file", "Reading a TOP SECRET file", "Writing to a CONFIDENTIAL file", "Appending to a TOP SECRET file", "Writing to an UNCLASSIFIED file"]
+        answers: [0, 3]
+        why: "Reading down and writing up are allowed: neither lets secret information reach a lower level. Reading up breaks the simple security property, and writing to CONFIDENTIAL or UNCLASSIFIED breaks the star property. Strong star would also refuse the append, but it is not in force here."
+      - id: cs-3b-m02
+        type: multi
+        q: "A system enforces Biba. A subject runs at medium integrity. Which TWO actions are allowed? Choose TWO."
+        choices: ["Reading a high-integrity object", "Reading a low-integrity object", "Writing to a high-integrity object", "Writing to a low-integrity object", "Invoking a high-integrity subject"]
+        answers: [0, 3]
+        why: "Biba forbids reading down (simple integrity axiom), writing up (star integrity axiom) and invoking a subject of higher integrity. Reading up and writing down cannot contaminate anything of higher integrity, so they are allowed."
+      - id: cs-3b-m03
+        type: multi
+        q: "An evaluator checks whether an operating system's access-control core can serve as a reference monitor. Which THREE properties must it have? Choose THREE."
+        choices: ["It is invoked on every access, with no path around it", "It runs in an outer, less privileged processor ring", "It is protected from modification by the subjects it controls", "It stores its rules in encrypted memory", "It is small and simple enough to be analysed and tested", "It keeps its decisions in a hardware TPM"]
+        answers: [0, 2, 4]
+        why: "A reference monitor must give complete mediation, be tamper-proof and be verifiable. It runs in the most privileged part of the system, not an outer ring, and neither encryption of its rules nor a TPM is part of the definition."
+      - id: cs-3b-o01
+        type: order
+        q: "A firewall is to be evaluated under Common Criteria and will claim conformance to a published protection profile. Put the steps in order."
+        steps:
+          - "A group of buyers publishes a protection profile stating their needs"
+          - "The vendor writes a security target for its product, claiming conformance"
+          - "An accredited lab evaluates the product against the security target"
+          - "The certification body reviews the lab's results and issues the certificate"
+          - "A buyer checks that its intended configuration matches the evaluated one"
+        why: "The vendor can only claim conformance to a profile that exists; the lab tests against the security target; certification follows the lab's work; and a certificate only helps a buyer who deploys the configuration that was evaluated."
+      - id: cs-3b-o02
+        type: order
+        q: "Put these Common Criteria evaluation assurance levels in order, from the least assurance to the most."
+        steps:
+          - "Functionally tested"
+          - "Methodically tested and checked"
+          - "Methodically designed, tested and reviewed"
+          - "Semiformally designed and tested"
+          - "Formally verified design and tested"
+        why: "These are EAL1, EAL3, EAL4, EAL5 and EAL7. Each level adds rigour in design, testing and verification; it is the depth of checking that rises, not the strength of the functions."
+  - id: cs-3c
+    title: "Weak points of architectures and systems"
+    domain: "3"
+    goal: "I can find the weakness typical of a type of system (database, server, client, distributed, cloud, OT, IoT, containers, edge, high-performance, autonomous, quantum-threatened) and choose a design change that reduces it."
+    notes: |
+      Security+ and CySA+ showed you OT, IoT, embedded systems, containers, serverless and VM escape as things to defend. CISSP asks an architect's question: **what weakness does this kind of system carry by its design, and which change removes it?**
+
+      | System | Typical weak point | Design answer |
+      |---|---|---|
+      | **Database** | *aggregation* (harmless items combine into a secret), *inference* (deducing what you may not see) | query restrictions, noise on small groups, *polyinstantiation* (several rows with the same key at different levels) |
+      | **Server** | one service account or one host doing everything | separate accounts, least privilege, isolated services |
+      | **Client** | secrets or checks living on the user's device | keep credentials and authorisation on the server |
+      | **Distributed** | nodes trusting any message from the cluster | mutual authentication between nodes, consistent policy |
+      | **Cloud** (SaaS, PaaS, IaaS, FaaS) | the customer's half of shared responsibility left undone | know your half: data, identities, configuration, code |
+      | **OT / ICS** | long life, no authentication, patching means stopping the process | segmentation, *data diodes*, compensating controls |
+      | **IoT / embedded** | default credentials, no secure update | unique credentials, signed updates, own network segment |
+      | **Containers, microservices** | a shared host kernel; flat service-to-service trust | patched hosts, mutual TLS through a *service mesh* |
+      | **Virtualised** | hypervisor escape | separate host pools by trust level |
+      | **Edge** | devices in places you do not control | tamper resistance, encryption at rest, remote attestation |
+      | **HPC** | speed traded for security, shared file systems | separation of users' data and jobs |
+      | **Autonomous** | acts on sensors without a human | an independent safety layer |
+
+      **Covert channels** leak through timing (varying load) or storage (a shared attribute such as a file's existence). **Supply chain**: a component can arrive tampered with; secure boot verifies signatures before code runs. **Quantum computing** threatens today's public-key algorithms, and *harvest now, decrypt later* makes that a present risk for long-lived secrets; **cryptographic agility** lets you swap algorithms without redesign.
+    items:
+      - {id: cs-3c-aggregation, type: concept, term: "Aggregation (databases)",
+         def: "The problem that many items, each of low sensitivity on its own, become more sensitive once collected together than any one of them."}
+      - {id: cs-3c-inference, type: concept, term: "Inference (databases)",
+         def: "Deducing information one is not permitted to see by reasoning from data one is permitted to see, such as combining two aggregate results."}
+      - {id: cs-3c-polyinstantiation, type: concept, term: "Polyinstantiation",
+         def: "Keeping several versions of the same record, with the same key, at different classification levels, so that a lower-level user is neither refused nor shown the higher-level version."}
+      - {id: cs-3c-covert-channel, type: concept, term: "Covert channel",
+         def: "A path that was never intended for communication, such as varying resource use or a shared attribute, through which a process passes information in breach of the security policy."}
+      - {id: cs-3c-hpc, type: concept, term: "High-performance computing (HPC)",
+         def: "Clusters of many tightly linked compute nodes, a job scheduler and shared parallel storage used to run very large calculations, often tuned for speed at the expense of isolation."}
+      - {id: cs-3c-edge, type: concept, term: "Edge computing",
+         def: "Processing data on devices or small sites close to where it is produced, instead of sending it all to a central data centre or cloud region."}
+      - {id: cs-3c-autonomous, type: concept, term: "Autonomous system",
+         def: "A machine or software agent that senses its surroundings, decides and acts without a person approving each action, such as a self-driving vehicle or a warehouse robot."}
+      - {id: cs-3c-hndl, type: concept, term: "Harvest now, decrypt later",
+         def: "Recording encrypted traffic or data today in order to decrypt it years later, once a large quantum computer or other advance can break the key exchange that protected it."}
+      - {id: cs-3c-data-diode, type: concept, term: "Data diode (unidirectional gateway)",
+         def: "A device that physically lets data flow in one direction only, used to send information out of a sensitive network such as a control system while making any return path impossible."}
+      - {id: cs-3c-service-mesh, type: concept, term: "Service mesh",
+         def: "A layer of proxies beside each microservice that handles service-to-service traffic, adding mutual authentication, encryption and policy without changing the services' code."}
+      - {id: cs-3c-crypto-agility, type: concept, term: "Cryptographic agility",
+         def: "Designing systems so that algorithms, key sizes and protocols can be replaced through configuration or a contained change, without redesigning the system."}
+      - id: cs-3c-q01
+        type: mcq
+        q: "A clerk at a logistics depot may view any single shipping record, and each record on its own is unclassified. Analysts point out that the full set of records, read together, reveals where military units will be next month, which is classified SECRET. Which database problem is this?"
+        choices: ["Inference", "Polyinstantiation", "Aggregation", "Data remanence"]
+        answer: 2
+        why: "Individually harmless items becoming sensitive when collected is aggregation. Inference is deducing a specific restricted fact by reasoning; here the sensitivity comes from simply holding the whole collection."
+      - id: cs-3c-q02
+        type: mcq
+        q: "An HR reporting tool lets managers see the average salary of any group of five or more people. A manager asks for the average of a team of six, then of the same team without one colleague, and works out that colleague's exact salary. Which problem does this show?"
+        choices: ["Inference", "Aggregation", "SQL injection", "Polyinstantiation"]
+        answer: 0
+        why: "The manager reasoned from two permitted results to a value they may not see: inference. No query was malformed, so it is not injection, and the sensitivity of the data set as a whole did not change, so it is not aggregation."
+      - id: cs-3c-q03
+        type: mcq
+        q: "A multilevel database holds a SECRET row for the ship 'Ajax' showing a classified destination. When an UNCLASSIFIED user inserts a row for 'Ajax', refusing the insert would reveal that a hidden row exists, so the database stores both rows under the same key at different levels. What is this technique?"
+        choices: ["Cell suppression", "Polyinstantiation", "Database views", "Static data masking"]
+        answer: 1
+        why: "Several versions of one record with the same key at different levels is polyinstantiation, which defeats this kind of inference. Views and suppression hide data, but a refused insert would still reveal that the hidden row exists."
+      - id: cs-3c-q04
+        type: mcq
+        q: "On a shared host, malware in a highly classified process sends data to a colluding low-level process by switching between heavy and light processor use at agreed intervals; the low-level process measures its own speed. What is this?"
+        choices: ["A covert storage channel", "A side-channel attack by an outsider", "Steganography in shared files", "A covert timing channel"]
+        answer: 3
+        why: "Two colluding processes signalling through the timing of a shared resource is a covert timing channel. A storage channel would use a shared attribute such as a file's existence, and a side-channel attack is an outsider measuring a victim that is not cooperating."
+      - id: cs-3c-q05
+        type: mcq
+        q: "An internal application server runs its web front end, reporting module, file import job and database connector all under one service account that has administrator rights on the server and the database. An attacker exploits a flaw in the reporting module. What does the design give the attacker?"
+        choices: ["Only the reporting module's own data, because the modules are separate programs", "The shared account's rights across every service", "Nothing until the attacker cracks the service account's password", "Read access to the web front end's static files only"]
+        answer: 1
+        why: "Code running in any module runs with the shared account's rights, so one flaw opens everything that account can reach. Separate accounts with least privilege would have limited the damage to the reporting module."
+      - id: cs-3c-q06
+        type: mcq
+        q: "A power plant must send readings from its control network to a data historian on the corporate network. The safety case says that nothing, under any configuration error, may ever flow from the corporate network back into the control network. Which device meets this?"
+        choices: ["A stateful firewall that allows only outbound connections", "A site-to-site VPN with strict access lists", "A data diode", "A separate VLAN for the historian traffic"]
+        answer: 2
+        why: "A data diode is physically one-way, so no rule mistake can open a return path. A stateful firewall allows reply traffic and can be misconfigured, which the safety case rules out."
+      - id: cs-3c-q07
+        type: mcq
+        q: "An order system runs on 200 nodes across six regions. Each node accepts any message that arrives from the internal cluster network and acts on it. Which weakness does this design carry?"
+        choices: ["The system has a single point of failure in one region", "Customer data will be stored in the wrong country", "Clock differences will make the logs useless", "One compromised node can forge orders the others obey"]
+        answer: 3
+        why: "Without mutual authentication between nodes, the trust is placed in the network, so any node an attacker controls speaks for the whole cluster. The design is spread over six regions, so a single regional failure is not its weakness."
+      - id: cs-3c-q08
+        type: mcq
+        q: "A security review notes that a critical kernel vulnerability on a host running 50 containers matters more than the same flaw inside a single virtual machine guest. Why?"
+        choices: ["Every container on the host shares that one kernel", "Containers cannot be patched, so the flaw stays for ever", "Containers hold more data than virtual machines", "Virtual machines have no kernel to exploit"]
+        answer: 0
+        why: "Containers isolate processes but share the host's kernel, so a kernel flaw can break the isolation of all of them at once. A virtual machine guest has its own kernel, with the hypervisor as a further boundary."
+      - id: cs-3c-q09
+        type: mcq
+        q: "A retailer installs small servers in 500 stores to analyse camera video locally, sending only summaries to its cloud. The servers sit in back rooms that store staff and contractors can enter. Compared with the central data centre, which weakness is MOST specific to this design?"
+        choices: ["The cloud region could suffer an outage", "The analytics model could be biased against some shoppers", "Physical access to the devices is not under company control", "The summaries may be too large for the stores' links"]
+        answer: 2
+        why: "Edge devices live in places the organisation does not physically control, so theft and tampering must be designed for with tamper resistance, encryption at rest and attestation. A cloud outage is a risk of the central design too, not one specific to the edge."
+      - id: cs-3c-q10
+        type: mcq
+        q: "A university's research cluster of 2,000 nodes shares one parallel file system and job scheduler among hundreds of research groups. To gain speed, host security agents were removed and the nodes sit on one flat internal network. Which weakness does this design MOST create?"
+        choices: ["A compromised job can reach other groups' data", "A shortage of computing capacity at busy times", "Results that differ between runs because of parallel rounding", "Licence breaches by the scientific software on the nodes"]
+        answer: 0
+        why: "High-performance clusters trade isolation for speed; with shared storage, a flat network and no host controls, one compromised account or job can reach far beyond its owner. Capacity and rounding are operational issues, not security weaknesses."
+      - id: cs-3c-q11
+        type: mcq
+        q: "An agency's diplomatic traffic must stay confidential for 25 years. It is protected today by TLS sessions whose keys are agreed with classical public-key algorithms. Why is a large future quantum computer a risk to this traffic now?"
+        choices: ["Quantum computers will make AES unusable at any key length", "Traffic recorded now can be decrypted once the exchange is broken", "Quantum computers will make hash functions reversible", "TLS certificates will expire before quantum computers exist"]
+        answer: 1
+        why: "Recorded sessions can be decrypted once the classical key exchange falls to a quantum computer: harvest now, decrypt later. Symmetric ciphers such as AES are weakened only modestly by known quantum methods and stay usable at longer key lengths."
+      - id: cs-3c-q12
+        type: mcq
+        q: "Thousands of network appliances create their RSA keys at first boot, before the device has gathered enough randomness. Researchers scanning the internet find that many of the appliances share a prime factor, which lets them work out those private keys. What weakness of the cryptographic system does this show?"
+        choices: ["An algorithm broken by new cryptanalysis", "Keys shorter than current guidance", "Too little entropy when keys were made", "Certificates from an untrusted authority"]
+        answer: 2
+        why: "The RSA algorithm and key length were sound; the keys were made from a predictable random source, so devices produced related keys. Key generation needs an approved, well-seeded random source, which a cryptographic design must provide before the first key is made."
+      - id: cs-3c-b01
+        type: mcq
+        best: true
+        q: "A logistics firm deploys autonomous forklifts in a warehouse where people also work. The safety officer's stated priority is that no attack on, or fault in, the fleet may cause a forklift to injure a person. Which control BEST serves that priority?"
+        choices: ["Encryption and authentication of the fleet's wireless commands", "An independent safety stop that halts forklifts near people", "Anomaly detection on the fleet's telemetry, watched by the control room", "Monthly patching of the navigation software"]
+        answer: 1
+        why: "Only a safety layer independent of the navigation software protects people whatever the cause, attack or fault."
+        whys:
+          - "Stops forged commands, but not a software fault or a compromised forklift."
+          - "Best: protects people no matter what has gone wrong in the software or network."
+          - "Detects trouble, but a person may be hurt before anyone reacts."
+          - "Reduces known flaws, but leaves unknown faults and attacks able to cause harm."
+      - id: cs-3c-b02
+        type: mcq
+        best: true
+        q: "Forty microservices call each other over the internal network in clear text, and any compromised service can call any other. The goal is that every service proves its identity to every other one, applied the same way across all teams with the least work for each team. Which approach BEST meets it?"
+        choices: ["Each team adds its own TLS and authentication code", "A firewall between the cluster and the internet", "An API gateway in front of the public endpoints", "A service mesh that adds mutual TLS and service-level policy"]
+        answer: 3
+        why: "A mesh gives mutual authentication and encryption for every call in one consistent layer, without changes to each service."
+        whys:
+          - "Can achieve the goal, but costs every team effort and will be applied unevenly."
+          - "Controls traffic in and out of the cluster, not calls between services."
+          - "Guards the front door only; calls between services stay unauthenticated."
+          - "Best: every call authenticated and encrypted, consistently, with little work for the teams."
+      - id: cs-3c-b03
+        type: mcq
+        best: true
+        q: "A hosting company runs customers' virtual machines of very different sensitivity on shared hosts. The board has named an unknown, unpatched hypervisor escape as the risk it most wants reduced. Which measure BEST addresses it?"
+        choices: ["Separate host pools by trust level", "Patch the hypervisor within 24 hours of every vendor release", "Install intrusion detection inside every guest", "Encrypt every virtual machine's disks"]
+        answer: 0
+        why: "An unknown escape cannot be patched in advance; separating trust levels on different hardware limits what an escape can reach."
+        whys:
+          - "Best: an escape from one pool cannot reach guests of a different trust level."
+          - "Essential hygiene, but it cannot fix a flaw no patch exists for yet."
+          - "Watches inside guests, while the escape happens below them in the hypervisor."
+          - "Protects disks at rest; an attacker controlling the host can read running memory."
+      - id: cs-3c-b04
+        type: mcq
+        best: true
+        q: "A health research database lets analysts run any aggregate query on patient records. A researcher shows that individual diagnoses can be worked out by combining results for very small groups. Analysts still need group statistics. Which control BEST closes this weakness?"
+        choices: ["Encrypt the database at rest with keys held in a hardware module", "Require every analyst to sign a confidentiality agreement", "Log every query and review the logs monthly", "Suppress small-group results and add noise to others"]
+        answer: 3
+        why: "The flaw is inference from small groups; restricting small results and adding noise stops it while keeping statistics usable."
+        whys:
+          - "Protects stored data, but the inference happens through permitted queries."
+          - "Deters misuse, but leaves the technical path open."
+          - "Detects it a month later, after the diagnoses have been worked out."
+          - "Best: removes the inference path while analysts keep their statistics."
+      - id: cs-3c-b05
+        type: mcq
+        best: true
+        q: "A medical-device maker is designing an infusion pump whose firmware comes from three subcontractors. The risk it named is tampered firmware being loaded in the factory or in the field. Which design choice BEST addresses that risk?"
+        choices: ["Contract clauses requiring each subcontractor to follow secure practices", "Inspection of a sample of finished pumps before they ship", "Secure boot accepting only firmware the maker signed", "A software bill of materials for every firmware release"]
+        answer: 2
+        why: "Secure boot refuses any firmware not signed by the maker, wherever and whenever it was tampered with."
+        whys:
+          - "Sets expectations, but cannot stop a tampered image from running."
+          - "A sample may miss tampered units, and it does nothing against tampering in the field."
+          - "Best: tampered code fails signature verification and never runs."
+          - "Lists what is in the firmware, which helps with vulnerabilities, but does not stop a tampered image from loading."
+      - id: cs-3c-b06
+        type: mcq
+        best: true
+        q: "A bank's CISO is warned that quantum computing may break today's public-key algorithms within the life of data the bank holds. Nobody knows where the bank uses public-key cryptography. What should the bank do FIRST?"
+        choices: ["Replace every RSA and elliptic-curve key with a post-quantum algorithm now", "Double the key length of all symmetric encryption", "Inventory where public-key cryptography is used", "Ask each vendor for its post-quantum roadmap"]
+        answer: 2
+        why: "You cannot plan a migration of what you have not found; the inventory tells you what to move and in which order."
+        whys:
+          - "Premature and unplanned: without an inventory the bank cannot know what to replace or what will break."
+          - "Cheap insurance for symmetric data, but it does nothing for the public-key exposure."
+          - "Best: the inventory is the basis of every later decision."
+          - "Useful later, but you first need to know which vendors' products carry the risk."
+      - id: cs-3c-m01
+        type: multi
+        q: "An assessment covers a desktop 'thick client' that connects straight to a central database. Which TWO findings are weaknesses of the client side of this design? Choose TWO."
+        choices: ["The database password is stored in the client's configuration file", "The database server is missing operating system patches", "The client decides which records the user may edit, and the database does not check", "The database backups are not encrypted", "The database server allows weak TLS versions"]
+        answers: [0, 2]
+        why: "Credentials and authorisation living on the user's machine are client-side weaknesses: anyone with the client can extract the password or bypass the checks. The other three are server or database weaknesses."
+      - id: cs-3c-m02
+        type: multi
+        q: "A manufacturer's IT team proposes treating its plant control systems like office servers. Which TWO traits of industrial control systems make that approach wrong? Choose TWO."
+        choices: ["Controllers often run for decades and patching may mean stopping the physical process", "Availability and human safety come before confidentiality", "Industrial protocols authenticate and encrypt by default", "Controllers have spare processing power for security agents", "Control systems can be rebooted at any time without effect"]
+        answers: [0, 1]
+        why: "Long lifetimes, patching that halts production, and safety-first priorities set OT apart. Many industrial protocols have no authentication at all, controllers have little spare capacity, and reboots can stop a process."
+      - id: cs-3c-m03
+        type: multi
+        q: "A smart-building project will add 3,000 sensors from one supplier. Which THREE design choices address weaknesses common to such devices? Choose THREE."
+        choices: ["A unique credential for each device instead of a shared default", "A separate network segment for the sensors", "A way to deliver signed firmware updates", "A domain administrator account for each sensor to report with", "Management interfaces open to the internet for vendor support", "Logging turned off to save device power"]
+        answers: [0, 1, 2]
+        why: "Default credentials, flat networks and no update path are the classic IoT weaknesses. Domain administrator rights, internet-facing management and no logging each make things worse."
+      - id: cs-3c-o01
+        type: order
+        q: "Under the shared responsibility model, put these ways of running a business application in order, from the one where the customer is responsible for the most to the one where it is responsible for the least."
+        steps:
+          - "On-premises in the customer's own data centre"
+          - "Infrastructure as a service"
+          - "Platform as a service"
+          - "Software as a service"
+        why: "Each step hands another layer to the provider: facilities and hardware with IaaS, then the operating system and runtime with PaaS, then the application with SaaS. The data, its users and their access always stay with the customer."
+  - id: cs-3d
+    title: "Cryptographic solutions and key management"
+    domain: "3"
+    goal: "I can choose an algorithm family for a need, run keys through their lifecycle, and plan for post-quantum cryptography."
+    notes: |
+      Security+ taught you the tools: symmetric and asymmetric encryption, hashing, digital signatures, PKI, certificate revocation, key escrow and Diffie-Hellman. CISSP asks how they are **chosen and run over years**.
+
+      **Algorithm choice.** Symmetric ciphers are fast, for bulk data; public-key algorithms solve key exchange and signatures. **Elliptic-curve cryptography** gives the strength of a much longer RSA key with small keys, which suits constrained devices. Use publicly reviewed, standardised algorithms: by **Kerckhoffs's principle** a system must stay secure even when everything about it except the key is known. Size keys to the life of the data.
+
+      **The key lifecycle**: generate, distribute, use, rotate, deactivate (decrypt only), destroy. A key's **cryptoperiod** is how long it may be used; the more data it protects and the more exposed it is, the shorter. **Rotate** on schedule and at once on suspected compromise. **Envelope encryption** encrypts data with data keys and the data keys with a **key-encrypting key**, so rotating the master key means re-wrapping small keys, not re-encrypting terabytes.
+
+      **Access management for keys.** Separate who *administers* a key (policy, rotation, deletion) from who *uses* it, give each application use-only rights, and log every use. **Split knowledge** means nobody knows the whole key; **dual control** means two people must act together.
+
+      **Distribution.** A hierarchical PKI vouches for keys through certificate authorities; a **web of trust** relies on people signing each other's keys. Symmetric keys travel by authenticated key agreement or out of band.
+
+      **Signatures and certificates.** A signature is a hash signed with the private key: it gives integrity and, because only the signer holds that key, **non-repudiation**, which a shared-secret MAC cannot.
+
+      **Post-quantum.** A large quantum computer would break RSA, Diffie-Hellman and elliptic-curve algorithms (Shor's algorithm) but only weaken symmetric ciphers and hashes, which longer keys and outputs offset. **Post-quantum** algorithms run on today's computers and resist both; many systems first deploy them in **hybrid** with a classical algorithm.
+    items:
+      - {id: cs-3d-cryptoperiod, type: concept, term: "Cryptoperiod",
+         def: "The span of time during which a particular key is authorised for use, set shorter when the key protects more data or is more exposed."}
+      - {id: cs-3d-key-rotation, type: concept, term: "Key rotation",
+         def: "Replacing a key in use with a newly generated one, on a schedule or at once after a suspected compromise, and moving protected data or wrapped keys to the new key."}
+      - {id: cs-3d-split-knowledge, type: concept, term: "Split knowledge",
+         def: "Dividing a key or secret into parts held by different people so that no single person ever knows the whole value."}
+      - {id: cs-3d-dual-control, type: concept, term: "Dual control (key management)",
+         def: "A requirement that two or more authorised people act together to perform a sensitive key operation, such as loading or recovering a master key, so no one can do it alone."}
+      - {id: cs-3d-kek, type: concept, term: "Key-encrypting key (envelope encryption)",
+         def: "A master key used only to encrypt other keys: data is encrypted with data keys, and those keys are stored wrapped under the master key."}
+      - {id: cs-3d-ecc, type: concept, term: "Elliptic-curve cryptography (ECC)",
+         def: "Public-key cryptography built on the algebra of points on a curve over a finite field, giving the same strength as other public-key methods with much smaller keys."}
+      - {id: cs-3d-pqc, type: concept, term: "Post-quantum cryptography",
+         def: "Public-key algorithms that run on ordinary computers but are designed to resist attack by both classical and large quantum computers."}
+      - {id: cs-3d-kem, type: concept, term: "Key encapsulation mechanism (KEM)",
+         def: "A public-key method in which the sender produces a fresh shared secret together with an encapsulated form of it that only the holder of the matching private key can open."}
+      - {id: cs-3d-hybrid-pq, type: concept, term: "Hybrid key exchange (classical with post-quantum)",
+         def: "Deriving a session key from both a classical and a post-quantum key agreement, so the session stays protected unless an attacker can break both."}
+      - {id: cs-3d-web-of-trust, type: concept, term: "Web of trust",
+         def: "A decentralised way of vouching for public keys in which users sign each other's keys and trust a key according to who has signed it, with no certificate authority."}
+      - {id: cs-3d-kerckhoffs, type: concept, term: "Kerckhoffs's principle",
+         def: "The rule that a cryptographic system should stay secure even if everything about it except the key is public knowledge."}
+      - id: cs-3d-q01
+        type: mcq
+        q: "A start-up offers a 'military-grade' cipher and says its strength comes from keeping the algorithm secret; it will not allow outside review. Which principle gives the reason to reject it?"
+        choices: ["Defence in depth", "Kerckhoffs's principle", "Economy of mechanism", "Least privilege"]
+        answer: 1
+        why: "Security must rest on the secrecy of the key alone; an algorithm that fails once it is known, and cannot be reviewed, gives no assurance. Economy of mechanism concerns simplicity, not secrecy of the design."
+      - id: cs-3d-q02
+        type: mcq
+        q: "A key-management standard gives a shorter cryptoperiod to a key that encrypts very large volumes of data than to one that encrypts a few records. What is the reason?"
+        choices: ["Long-used keys physically degrade in storage", "Regulations require every key to change once a year", "Larger volumes need longer keys, which expire sooner", "More data under one key helps attackers and widens any compromise"]
+        answer: 3
+        why: "The more a key protects, the more material an attacker has to work on and the more is exposed if it leaks, so its use is limited sooner. Keys do not degrade, and no general rule sets one year for all keys."
+      - id: cs-3d-q03
+        type: mcq
+        q: "A company must encrypt 2 TB of nightly backups written to tape. The same team runs the backup and restore servers, and restore speed matters. Which approach fits the need?"
+        choices: ["AES, with its key held in the key-management system", "RSA encryption applied directly to the backup data", "Elliptic-curve encryption applied directly to the backup data", "Hashing the backup with SHA-256 before it is written"]
+        answer: 0
+        why: "Bulk data calls for a fast symmetric cipher; public-key algorithms are far too slow for terabytes and are used to exchange or wrap keys. A hash cannot be reversed, so it would make the backups unrecoverable."
+      - id: cs-3d-q04
+        type: mcq
+        q: "Battery-powered sensors with very small processors must sign their readings. The designers want the strength of a 3072-bit RSA key with much smaller keys and signatures. Which family should they use?"
+        choices: ["RSA with 1024-bit keys", "Finite-field Diffie-Hellman", "Elliptic-curve cryptography", "Triple DES with keyed hashes"]
+        answer: 2
+        why: "Elliptic curves give strength comparable to 3072-bit RSA with keys of about 256 bits. RSA-1024 is small but far weaker, Diffie-Hellman agrees keys rather than signing, and a keyed hash under a shared key is not a public-key signature."
+      - id: cs-3d-q05
+        type: mcq
+        q: "Two firms exchange contracts. Firm A wants proof that would convince a third party that Firm B sent a particular contract. Why does a digital signature give this when a message authentication code with a shared key does not?"
+        choices: ["Only the signature encrypts the contract", "Only the signature detects any change made to the contract", "Only Firm B holds the private key that made the signature", "Only the signature works without a certificate authority"]
+        answer: 2
+        why: "A signature can be made only with the signer's private key, so it binds the contract to Firm B: non-repudiation. Both a MAC and a signature detect changes, but with a MAC either party could have produced the tag."
+      - id: cs-3d-q06
+        type: mcq
+        q: "A storage service encrypts each object with its own data key, keeps that key only in wrapped form under a master key held in a hardware module, and rotates the master key by re-wrapping the data keys. What is this design?"
+        choices: ["Key escrow with a trusted third party", "Envelope encryption", "Key stretching", "Split knowledge"]
+        answer: 1
+        why: "Data keys wrapped under a key-encrypting key is envelope encryption, which makes master-key rotation cheap. Key escrow is a copy of a key held for recovery by a third party."
+      - id: cs-3d-q07
+        type: mcq
+        q: "A backup containing a public web server's TLS private key was posted on a file-sharing site. The certificate still has eight months to run. What must the administrators do?"
+        choices: ["Revoke the certificate and reissue it on a new key pair", "Renew the certificate early, keeping the existing key pair", "Turn on OCSP stapling so clients check status faster", "Change the web server's administrator password"]
+        answer: 0
+        why: "The leaked private key lets anyone impersonate the server, so the old certificate must be revoked and a new key pair generated. Renewing with the same key leaves the stolen key valid."
+      - id: cs-3d-q08
+        type: mcq
+        q: "A bank loads the master key into its hardware security module as three components. Each is held by a different officer, and no officer ever sees the other components. Which property does the fact that nobody knows the full key provide?"
+        choices: ["Dual control", "Two-person integrity", "Key escrow", "Split knowledge"]
+        answer: 3
+        why: "Nobody knowing the whole key is split knowledge. Dual control is the related rule that several people must act together; the stem's point is about what each person knows."
+      - id: cs-3d-q09
+        type: mcq
+        q: "An open-source project has no certificate authority. Its developers check each other's identities at conferences and sign each other's public keys; a user trusts a key if people they already trust have signed it. What is this model?"
+        choices: ["A hierarchical PKI", "Key escrow", "A web of trust", "Certificate pinning"]
+        answer: 2
+        why: "Trust built from users signing each other's keys, with no central authority, is a web of trust. A hierarchical PKI depends on certificate authorities."
+      - id: cs-3d-q10
+        type: mcq
+        q: "A crypto inventory lists AES-256 for stored data, SHA-384 for hashing, RSA for key transport and ECDSA for code signing. Which entries does a large quantum computer threaten MOST?"
+        choices: ["AES-256, which a quantum computer could break outright", "SHA-384, which a quantum computer could reverse", "Only ECDSA, because RSA keys are long enough", "RSA and ECDSA, whose maths quantum methods solve"]
+        answer: 3
+        why: "Shor's algorithm solves factoring and discrete logarithms, which breaks RSA and elliptic-curve algorithms whatever the key size. Known quantum methods only weaken AES and SHA-2, which their large sizes already offset."
+      - id: cs-3d-q11
+        type: mcq
+        q: "A messaging service derives each session key from two exchanges run together: a classical elliptic-curve exchange and a post-quantum key encapsulation. Why combine them?"
+        choices: ["Secure unless both exchanges are broken", "Post-quantum algorithms cannot run without a classical one", "It makes the handshake faster than either alone", "It removes the need for certificates"]
+        answer: 0
+        why: "A hybrid hedges both ways: against quantum attacks on the classical exchange and against undiscovered flaws in the newer post-quantum one. It adds work to the handshake and does nothing to replace authentication."
+      - id: cs-3d-b01
+        type: mcq
+        best: true
+        q: "An auditor finds that developers can both use production encryption keys and change their policies or delete them in the key-management service. You are asked for the change that BEST fixes the finding."
+        choices: ["Rotate every production key now", "Separate key administration from key use", "Log every key use and review the logs weekly", "Require multifactor authentication for developers using the console"]
+        answer: 1
+        why: "The finding is one role holding both administration and use of keys; separating them is least privilege and separation of duties for keys."
+        whys:
+          - "Changes the keys but leaves the same people with full control of the new ones."
+          - "Best: removes the combination of rights the auditor flagged."
+          - "Detects misuse, but the excessive rights remain."
+          - "Strengthens sign-in, but the signed-in developer still holds both rights."
+      - id: cs-3d-b02
+        type: mcq
+        best: true
+        q: "A new records system must keep data confidential for 30 years. A start-up offers a proprietary cipher it says is faster than anything standard, and has released it for no public review. Which choice BEST meets the requirement?"
+        choices: ["Use the proprietary cipher after a private NDA review", "Layer the proprietary cipher on top of a standard one", "A standard, publicly reviewed algorithm sized for 30 years", "Use AES-128 because it is the fastest standard choice"]
+        answer: 2
+        why: "Only publicly reviewed, standardised algorithms give assurance, and a 30-year need calls for key sizes and a post-quantum plan to match."
+        whys:
+          - "A private review by one team cannot replace years of public cryptanalysis."
+          - "Probably no weaker than the standard cipher alone, but adds complexity and gains no assurance."
+          - "Best: proven algorithms, sized and planned for the stated lifetime."
+          - "Standard and fast, but the shorter key leaves less margin over 30 years."
+      - id: cs-3d-b03
+        type: mcq
+        best: true
+        q: "A customer database of 40 TB has been encrypted with one key for six years. Re-encrypting it all in one offline pass would mean weeks of downtime, which the business refuses. What is the BEST way to begin rotating keys?"
+        choices: ["Keep the key, since no compromise has been detected", "Re-encrypt over a series of weekends, accepting downtime each time", "Encrypt new data with a new key and leave the old key in use for old data", "Envelope encryption, re-encrypting old data in the background"]
+        answer: 3
+        why: "Envelope encryption puts new data under new keys at once and makes later master-key rotation cheap, while the old data moves to new keys in the background, without the downtime the business refuses."
+        whys:
+          - "Six years over a growing data set is already beyond a sensible cryptoperiod."
+          - "Achieves rotation, but imposes the downtime the business has refused."
+          - "A start, but the old key protects the old data indefinitely."
+          - "Best: rotation starts at once, every record reaches a new key in time, and the system keeps running."
+      - id: cs-3d-b04
+        type: mcq
+        best: true
+        q: "An organisation uses about 10,000 internal certificates for service-to-service TLS. Expired certificates caused two outages this year, and the team managing them is small. Which change BEST prevents a recurrence?"
+        choices: ["Automate renewal; shorten lifetimes", "Issue certificates valid for ten years to reduce renewals", "Set calendar reminders for each expiry date", "Hire another PKI administrator"]
+        answer: 0
+        why: "At this scale only automation renews reliably, and short lifetimes then cost nothing while limiting the harm of a stolen key."
+        whys:
+          - "Best: renewal no longer depends on people remembering, at any volume."
+          - "Fewer expiries, but a stolen key stays useful for a decade."
+          - "Ten thousand reminders for a small team is how the outages happened."
+          - "More hands, but a manual process at this scale will still miss some."
+      - id: cs-3d-b05
+        type: mcq
+        best: true
+        q: "Two banks must share a symmetric key for an encrypted link. The key must change every week, and the banks want no person ever to handle key material. Which method BEST meets this?"
+        choices: ["Courier the key on paper in two halves by different couriers", "Read the key over the phone to a known contact", "Email the key in a password-protected archive, with the password sent by text", "Authenticated key agreement using each bank's certificate"]
+        answer: 3
+        why: "An authenticated key agreement creates fresh keys automatically, with no person ever seeing them, as often as needed."
+        whys:
+          - "Secure out of band, but people handle the key, and weekly couriers are impractical."
+          - "Out of band, but a person hears and types the key."
+          - "People handle the key, and both channels can be intercepted."
+          - "Best: no human handles key material, and weekly changes are routine."
+      - id: cs-3d-m01
+        type: multi
+        q: "A software supplier signs every update with its private key, and customers' systems verify the signature before installing. Which TWO assurances does this give the customers? Choose TWO."
+        choices: ["The update has not been altered since it was signed", "The update was produced by the holder of the supplier's private key", "The contents of the update are hidden from anyone who intercepts it", "The update contains no vulnerabilities", "The update server will stay available during outages"]
+        answers: [0, 1]
+        why: "A signature gives integrity and origin (non-repudiation). It does not encrypt, so the update can be read, and it says nothing about the code's quality or the server's availability."
+      - id: cs-3d-m02
+        type: multi
+        q: "A key's planned cryptoperiod has 18 months left. Which TWO events should cause it to be rotated now? Choose TWO."
+        choices: ["An administrator who held custody of the key left the company under suspicion", "The key was found in a public source code repository", "The server that uses the key was rebooted for maintenance", "A new member of staff joined the operations team", "The volume of data protected by the key fell"]
+        answers: [0, 1]
+        why: "A suspect custodian and a published key both mean the key may be compromised, which calls for rotation at once. A reboot, a new hire or less data changes nothing about the key's exposure."
+      - id: cs-3d-m03
+        type: multi
+        q: "An inventory for a post-quantum migration lists the algorithms below. Which THREE must be replaced or supplemented because a large quantum computer would break them outright? Choose THREE."
+        choices: ["RSA key transport", "Elliptic-curve Diffie-Hellman key agreement", "Finite-field Diffie-Hellman key agreement", "AES-256 encryption", "SHA-3 hashing", "A one-time pad"]
+        answers: [0, 1, 2]
+        why: "RSA and both forms of Diffie-Hellman rest on factoring or discrete logarithms, which Shor's algorithm solves. AES-256 and SHA-3 are only weakened, and a properly used one-time pad cannot be broken by any computer."
+      - id: cs-3d-o01
+        type: order
+        q: "Put the stages of a symmetric key's lifecycle in order."
+        steps:
+          - "Generate the key with an approved random source"
+          - "Distribute it securely to the systems that will use it"
+          - "Use it to protect data during its cryptoperiod"
+          - "Deactivate it, so it only decrypts existing data"
+          - "Destroy it once nothing still depends on it"
+        why: "A key must exist before it is shared and shared before it is used; after its cryptoperiod it stops protecting new data but may still be needed to decrypt, and is destroyed only when nothing depends on it."
+      - id: cs-3d-o02
+        type: order
+        q: "Put the steps of signing a message and verifying the signature in order."
+        steps:
+          - "The sender computes a hash of the message"
+          - "The sender signs the hash with its private key"
+          - "The message and signature are sent to the receiver"
+          - "The receiver computes its own hash of the received message"
+          - "The receiver checks the signature with the sender's public key against that hash"
+        why: "The signature is made over the hash with the private key, travels with the message, and is checked with the public key against a fresh hash; a match proves both origin and integrity."
+  - id: cs-3e
+    title: "Cryptanalytic and other attacks"
+    domain: "3"
+    goal: "I can name a cryptanalytic attack from what the attacker holds, recognise attacks on implementations, credentials and AI systems, and choose the design change that defeats each."
+    notes: |
+      Security+ and CySA+ taught ransomware, zero-days, on-path attacks, pass the hash, Kerberos attacks, deepfakes and model poisoning as events to detect. Two things are new here: the **cryptanalytic classes**, and the architect's view of each attack.
+
+      **Classes by what the attacker has** (from least to most power):
+
+      | Attack | The attacker has |
+      |---|---|
+      | **Ciphertext-only** | only intercepted ciphertext |
+      | **Known-plaintext** | some plaintext and its ciphertext (a standard header, a known greeting) |
+      | **Chosen-plaintext** | the ability to have plaintexts of its choice encrypted |
+      | **Chosen-ciphertext** | the ability to have ciphertexts of its choice decrypted, or to see how the system reacts to them |
+
+      **Brute force** tries every key: long keys defeat it. **Frequency analysis** matches symbol counts to a language's letter frequencies: it breaks simple substitution, not modern ciphers.
+
+      **Implementation attacks** leave the maths alone and attack how it is built. **Side channels** read power, electromagnetic emanations or sound; **timing attacks** measure how long operations take (fix: constant-time code); **fault injection** glitches voltage, clock or a laser to make a device skip a check or leak a key.
+
+      **Credentials and protocols.** *Adversary-in-the-middle*: sitting between two parties and relaying, defeated by authenticated channels. *Pass the hash*: reusing a stolen password hash without cracking it. *Kerberos*: Kerberoasting (cracking service tickets offline), golden tickets (forged ticket-granting tickets signed with the key-distribution service's own stolen key), silver tickets (forged service tickets), pass the ticket.
+
+      **Ransomware** and **zero-days** are an architect's problem too: separate backup authentication, segmentation and allowlisting limit damage before any signature or patch exists.
+
+      **AI threats.** *Adversarial examples* (evasion) feed crafted input to a working model; *model poisoning* corrupts what it learns from; *deepfakes* are synthetic voice or video used to deceive people. A verification step that does not rely on the voice or face defeats the last.
+    items:
+      - {id: cs-3e-brute-force, type: concept, term: "Brute-force key search",
+         def: "Trying every possible key until one turns ciphertext into sensible plaintext, an attack defeated by making the key space too large to search."}
+      - {id: cs-3e-ciphertext-only, type: concept, term: "Ciphertext-only attack",
+         def: "Cryptanalysis in which the attacker holds nothing but intercepted encrypted messages and must recover plaintext or the key from them alone."}
+      - {id: cs-3e-known-plaintext, type: concept, term: "Known-plaintext attack",
+         def: "Cryptanalysis in which the attacker holds some messages in both readable and encrypted form and uses the pairs to work out the key or other messages."}
+      - {id: cs-3e-chosen-plaintext, type: concept, term: "Chosen-plaintext attack",
+         def: "Cryptanalysis in which the attacker can have messages of its own choosing encrypted under the target key and studies the results."}
+      - {id: cs-3e-chosen-ciphertext, type: concept, term: "Chosen-ciphertext attack",
+         def: "Cryptanalysis in which the attacker submits ciphertexts of its own choosing for decryption, or watches how the system reacts to them, to learn about the key or the plaintext."}
+      - {id: cs-3e-frequency, type: concept, term: "Frequency analysis",
+         def: "Breaking a substitution cipher by comparing how often each ciphertext symbol appears with how often letters appear in the language of the message."}
+      - {id: cs-3e-implementation, type: concept, term: "Implementation attack",
+         def: "An attack on the way a cryptographic algorithm is coded or built into a device, such as flawed padding checks or poor randomness, instead of on its mathematics."}
+      - {id: cs-3e-side-channel, type: concept, term: "Side-channel attack",
+         def: "Recovering secrets by measuring physical effects of a device at work, such as power draw, electromagnetic radiation or sound, without breaking the algorithm."}
+      - {id: cs-3e-timing, type: concept, term: "Timing attack",
+         def: "Inferring secret values from small differences in how long a system takes to process different inputs."}
+      - {id: cs-3e-fault-injection, type: concept, term: "Fault injection",
+         def: "Deliberately disturbing a device with voltage or clock glitches, heat or a laser so that it skips a check or computes wrongly in a way that reveals secrets."}
+      - {id: cs-3e-adversarial-example, type: concept, term: "Adversarial example (evasion attack)",
+         def: "Input crafted with small, often invisible changes so that a trained model classifies it wrongly, used against a model already in service."}
+      - id: cs-3e-q01
+        type: mcq
+        q: "An analyst intercepts a batch of enciphered radio messages. There is no known plaintext, no way to have anything encrypted, and no access to the equipment. What class of attack is the analyst limited to?"
+        choices: ["Chosen-plaintext", "Known-plaintext", "Chosen-ciphertext", "Ciphertext-only"]
+        answer: 3
+        why: "Holding only ciphertext is the weakest position: a ciphertext-only attack. Every other class needs plaintext pairs or the ability to make the system encrypt or decrypt."
+      - id: cs-3e-q02
+        type: mcq
+        q: "Every encrypted daily report from a remote station begins with the same fixed heading, and the attacker knows that heading word for word. Which kind of attack does this make possible?"
+        choices: ["Known-plaintext", "Chosen-plaintext", "Ciphertext-only", "Chosen-ciphertext"]
+        answer: 0
+        why: "Knowing part of the plaintext of captured ciphertext gives known-plaintext pairs. The attacker did not choose the heading, so it is not chosen-plaintext."
+      - id: cs-3e-q03
+        type: mcq
+        q: "A web application encrypts whatever text a user types into a 'nickname' field and stores it in a cookie the user can read. An attacker submits thousands of nicknames designed to reveal patterns in the cipher. What class of attack is this?"
+        choices: ["Known-plaintext", "Chosen-plaintext", "Chosen-ciphertext", "Frequency analysis"]
+        answer: 1
+        why: "The attacker chooses the plaintexts and gets them encrypted under the target key. Known-plaintext would mean pairs the attacker happened to learn, not ones of its own making."
+      - id: cs-3e-q04
+        type: mcq
+        q: "An attacker repeatedly sends altered encrypted cookies to a server and notes whether it answers 'invalid padding' or 'invalid session'. From these answers the attacker decrypts the cookie byte by byte. What class of attack is this?"
+        choices: ["Chosen-plaintext", "Timing attack", "Chosen-ciphertext", "Brute-force key search"]
+        answer: 2
+        why: "The attacker submits ciphertexts of its choosing and learns from how the system reacts to decrypting them: a chosen-ciphertext attack, here a padding oracle. It uses the content of the error, not how long the server takes."
+      - id: cs-3e-q05
+        type: mcq
+        q: "A puzzle-solver studying an old letter in a simple substitution cipher sees that one symbol makes up about 12 percent of the text, and guesses it stands for 'e'. What technique is being used?"
+        choices: ["Brute-force key search", "Known-plaintext", "Birthday attack", "Frequency analysis"]
+        answer: 3
+        why: "Matching symbol counts with the language's letter frequencies is frequency analysis, which breaks simple substitution. No known plaintext is involved, and no keys are being tried one by one."
+      - id: cs-3e-q06
+        type: mcq
+        q: "A login service compares a submitted token with the stored one byte by byte and returns as soon as a byte differs. An attacker measures response times precisely and recovers the token one byte at a time. Which design change defeats this?"
+        choices: ["Constant-time comparison of the token", "A longer token from the same generator", "Encrypting the token in transit with TLS", "Logging every failed comparison for later review"]
+        answer: 0
+        why: "This is a timing attack, and a constant-time comparison removes the signal. A longer token only adds bytes to recover one at a time, and TLS does nothing about the server's timing."
+      - id: cs-3e-q07
+        type: mcq
+        q: "Researchers briefly drop the supply voltage of a payment card's chip at the instant it checks the PIN, and the card skips the check. What kind of attack is this?"
+        choices: ["Side-channel power analysis", "Fault injection", "Chosen-plaintext", "Brute-force key search"]
+        answer: 1
+        why: "Deliberately disturbing the device so that it skips a check is fault injection. Power analysis only measures consumption; it does not change what the chip does."
+      - id: cs-3e-q08
+        type: mcq
+        q: "An attacker copies the stored password hash of an administrator from one server's memory and uses it directly to log on to other servers, without ever learning the password. Which attack is this?"
+        choices: ["Kerberoasting", "Credential stuffing", "Golden ticket", "Pass the hash"]
+        answer: 3
+        why: "Authenticating with a stolen hash, never cracked, is pass the hash. Credential stuffing replays known passwords from breaches, and Kerberoasting cracks service tickets offline."
+      - id: cs-3e-q09
+        type: mcq
+        q: "After a domain compromise, investigators find ticket-granting tickets for non-existent users with ten-year lifetimes. They were signed with the stolen key of the account the key distribution centre uses to sign such tickets. What is this?"
+        choices: ["A golden ticket", "Pass the ticket", "A silver ticket", "Kerberoasting"]
+        answer: 0
+        why: "Forged ticket-granting tickets made with the key distribution centre's own signing key are golden tickets, good for any user. A silver ticket forges a single service's ticket with that service's key."
+      - id: cs-3e-q10
+        type: mcq
+        q: "A finance clerk receives a video call from someone who looks and sounds exactly like the CFO, urgently ordering a transfer to a new supplier. Which control would MOST reliably have stopped the fraud?"
+        choices: ["Voice recognition on the finance team's phone lines", "A call-back on a known number for any new payee", "Stronger end-to-end encryption on the video-conferencing platform", "An email filter that blocks lookalike domains"]
+        answer: 1
+        why: "A deepfake defeats recognition by face or voice, so the check must rest on something the attacker does not control, such as a call-back on a number already on file. Encryption protects the call, not its truth, and the instruction did not come by email."
+      - id: cs-3e-b01
+        type: mcq
+        best: true
+        q: "A payment-terminal maker learns that researchers recovered keys from a rival's terminals by measuring their power use. Its requirement is that keys survive an attacker who has a terminal in hand for days. Which design choice BEST meets this?"
+        choices: ["Longer keys for the terminal's cipher", "Hardware with side-channel countermeasures", "Tamper-evident seals on the terminal's case", "Encryption of the terminal's firmware image"]
+        answer: 1
+        why: "Power analysis targets the implementation, so the defence is hardware built to hide its power signature, such as constant-power operation and masking."
+        whys:
+          - "Side channels read the key directly, so a longer key leaks just the same."
+          - "Best: tackles the leak itself, where the attacker is measuring."
+          - "Shows tampering afterwards, but the attack needs no opening of the case."
+          - "Protects the code, not the key leaking through power use while it runs."
+      - id: cs-3e-b02
+        type: mcq
+        best: true
+        q: "Ransomware encrypted a company's servers and its backups, because the backup server sat in the same directory domain and the attacker had a domain administrator account. The stated goal is that the company can restore even if the whole domain is compromised again. Which change BEST meets it?"
+        choices: ["Endpoint detection and response agents on every server", "Backups taken every hour instead of every night", "Immutable backups outside the domain", "Ransomware awareness training for all staff"]
+        answer: 2
+        why: "The goal assumes the domain falls again; only backups the domain's administrators cannot reach or change survive that."
+        whys:
+          - "Helps stop the next attack, but the goal assumes one succeeds."
+          - "Less data lost, but the new backups are just as reachable."
+          - "Best: survives full domain compromise, which is exactly the goal."
+          - "Reduces the chance of infection, not the reach of an attacker who has the domain."
+      - id: cs-3e-b03
+        type: mcq
+        best: true
+        q: "Field engineers regularly use hotel Wi-Fi to reach an internet-facing web application. An adversary-in-the-middle with a fake certificate captured sessions because users clicked through the browser warning. The application must stay internet-facing for partners, and there is no VPN. Which control BEST prevents a repeat?"
+        choices: ["Training engineers not to click through warnings", "Stronger cipher suites on the web server", "Monitoring for lookalike domains and certificates", "HSTS, so browsers refuse certificate-error bypass"]
+        answer: 3
+        why: "The attack depended on a person overriding the warning; HSTS takes that choice away (with the site on the browsers' preload list, even on a first visit), so the fake certificate fails."
+        whys:
+          - "Right message, but the attack already showed people click through."
+          - "The ciphers were not broken; the attacker presented a fake certificate."
+          - "Detects some attempts, but does not stop a session being captured."
+          - "Best: removes the click-through that made the attack work."
+      - id: cs-3e-m01
+        type: multi
+        q: "An architect is asked how to limit the damage of a zero-day exploit against a widely used server application, before any patch or detection signature exists. Which TWO measures help? Choose TWO."
+        choices: ["Signature-based antivirus on the servers", "Application allowlisting, so only approved programs can run", "Segmentation that limits what the server can reach", "Applying the vendor's patch as soon as possible", "A vulnerability scan of the server"]
+        answers: [1, 2]
+        why: "Allowlisting and segmentation do not depend on knowing the flaw: they limit what an attacker can run and reach. Antivirus signatures, a patch and scanner checks all need the flaw to be known, which a zero-day is not."
+      - id: cs-3e-m02
+        type: multi
+        q: "A company's spam filter is retrained each week on messages users mark as 'not spam'. Which TWO of these are model poisoning attacks? Choose TWO."
+        choices: ["Attackers mark thousands of their own spam messages as 'not spam' through throwaway accounts", "Attackers plant mislabelled messages in a public dataset the filter is trained on", "An attacker adds invisible characters to one message so it slips past the current filter", "An attacker queries the filter thousands of times to build a copy of it", "An attacker sends a synthetic voice message imitating the CEO"]
+        answers: [0, 1]
+        why: "Poisoning corrupts what the model learns from: here the feedback loop and the public dataset. Crafting one message to fool the model in service is evasion, copying it by queries is extraction, and the voice message is a deepfake."
+      - id: cs-3e-o01
+        type: order
+        q: "Put the steps of a Kerberoasting attack in order."
+        steps:
+          - "Log on to the domain as any ordinary user"
+          - "Find service accounts that have service principal names registered"
+          - "Request service tickets for those services from the key distribution centre"
+          - "Take the tickets offline and guess passwords against the part encrypted with the service account's key"
+          - "Use a recovered password to log on as the service account"
+        why: "Any authenticated user may request service tickets; the attacker first needs a foothold, then targets, then the tickets, then offline cracking, and only a cracked password can be used. Long random service-account passwords defeat the cracking step."
+  - id: cs-3f
+    title: "Site and facility security"
+    domain: "3"
+    goal: "I can apply security principles to the design of a site and choose the controls for wiring closets, data centres, media and evidence storage, utilities, fire and power."
+    notes: |
+      Security+ taught guards, badges, cameras, access control vestibules, UPSs and recovery sites. CISSP asks for **facility design**: where to build, how to lay out, and which environmental controls fit each room. People's safety always comes before the equipment.
+
+      **Design first.** Start from a risk assessment of the site: natural threats (flood, earthquake, storm) and man-made ones (crime, nearby hazards, vehicles). Put sensitive rooms in the interior of a middle floor: basements flood, top floors take roof leaks, ground floors face the street. **Layers** run from the outside in: perimeter, building, floor, room, rack. **CPTED** (crime prevention through environmental design) uses the layout itself: *natural surveillance* (open sightlines, lighting), *natural access control* (paths and planting that guide people to entrances), *territorial reinforcement* (clear signs of ownership).
+
+      **Rooms.** Wiring closets and **intermediate distribution frames** hold a floor's network gear: locked, used for nothing else. Server rooms and data centres: few doors, logged access, dedicated cooling, **positive air pressure** so air (and smoke) flows out, not in; humidity neither too low (static) nor too high (condensation). Media storage: controlled climate, logged access. **Evidence storage**: dedicated, access-limited and logged, so the chain of custody holds.
+
+      **Power.** Momentary low voltage is a *sag*, prolonged a *brownout*; momentary high a *spike*, prolonged a *surge*; momentary loss a *fault*, prolonged a *blackout*. A UPS bridges seconds to minutes; a generator carries long outages.
+
+      **Fire.** Detectors: photoelectric smoke (smouldering fires), ionisation smoke (fast flaming fires), heat, flame. Water systems:
+
+      | System | How it works | Fits |
+      |---|---|---|
+      | **Wet pipe** | water in the pipes; a hot head opens | offices |
+      | **Dry pipe** | air in the pipes until a head opens | unheated spaces |
+      | **Pre-action** | detection fills the pipes; a hot head must also open | data centres |
+      | **Deluge** | all heads open at once | high-hazard industry |
+
+      **Clean-agent (gaseous)** systems put out fires without water; the room's air handling shuts down so the agent stays. Fuel classes and their letters differ between countries, so learn them by fuel: never water on live electrical equipment or burning metals.
+    items:
+      - {id: cs-3f-cpted, type: concept, term: "Crime prevention through environmental design (CPTED)",
+         def: "Reducing crime by shaping the physical layout of a site, its sightlines, lighting, paths and boundaries, so that offenders feel watched and legitimate use is plain."}
+      - {id: cs-3f-natural-surveillance, type: concept, term: "Natural surveillance",
+         def: "Arranging windows, lighting, planting and open sightlines so that people going about their normal business can easily see what happens around a building."}
+      - {id: cs-3f-positive-pressure, type: concept, term: "Positive air pressure",
+         def: "Keeping a room's air pressure slightly above that of its surroundings so that, when a door opens, air flows out and dust or smoke is kept from flowing in."}
+      - {id: cs-3f-idf, type: concept, term: "Intermediate distribution frame (IDF)",
+         def: "A wiring closet, usually one per floor, where the floor's cabling ends and its network switches connect back to the building's main distribution point."}
+      - {id: cs-3f-wet-pipe, type: concept, term: "Wet-pipe sprinkler system",
+         def: "A sprinkler system whose pipes are always filled with water, so water flows as soon as heat opens an individual head."}
+      - {id: cs-3f-dry-pipe, type: concept, term: "Dry-pipe sprinkler system",
+         def: "A sprinkler system whose pipes hold pressurised air, with water held back at a valve until a head opens and the air escapes, used where pipes could freeze."}
+      - {id: cs-3f-pre-action, type: concept, term: "Pre-action sprinkler system",
+         def: "A sprinkler system that fills its pipes with water only after a separate detector senses fire, and then releases water only from heads that heat has opened."}
+      - {id: cs-3f-deluge, type: concept, term: "Deluge sprinkler system",
+         def: "A sprinkler system with open heads that discharges water from every head at once when the detection system triggers it, used for fast-spreading, high-hazard fires."}
+      - {id: cs-3f-clean-agent, type: concept, term: "Clean-agent (gaseous) suppression",
+         def: "Putting out a fire in an enclosed room by releasing a gas that interrupts combustion or lowers oxygen and leaves no residue, so electronic equipment is not damaged by water."}
+      - {id: cs-3f-brownout, type: concept, term: "Brownout",
+         def: "A prolonged drop in supply voltage below normal, as opposed to a momentary dip."}
+      - id: cs-3f-q01
+        type: mcq
+        q: "A campus redesign trims hedges to waist height, lights the paths through the car park, and puts office windows overlooking the entrances so staff can see who comes and goes. Which CPTED strategy is this?"
+        choices: ["Territorial reinforcement", "Natural access control", "Target hardening", "Natural surveillance"]
+        answer: 3
+        why: "Open sightlines, lighting and windows let ordinary users see activity: natural surveillance. Natural access control guides where people can go, which the changes here do not do."
+      - id: cs-3f-q02
+        type: mcq
+        q: "A company will put its data centre in an existing six-storey office building that stands in a river flood plain. Which location inside the building is BEST for the data centre?"
+        choices: ["The basement, which is easiest to keep secure and out of sight", "An interior space on a middle floor", "The top floor, furthest from flood water", "Ground-floor rooms with direct access for deliveries"]
+        answer: 1
+        why: "An interior room on a middle floor avoids flood water below, roof leaks and weather above, and the street-level exposure of the ground floor. The basement is the first place a flood reaches."
+      - id: cs-3f-q03
+        type: mcq
+        q: "Facilities staff notice that when the server room door opens, a steady draught flows from the room into the corridor. A visitor asks whether this is a fault. What is the reason for it?"
+        choices: ["It keeps dust and smoke from being drawn into the room", "It pulls heat out of the corridor into the room's cooling", "It shows that the clean-agent system has discharged", "It lowers humidity in the room to prevent condensation"]
+        answer: 0
+        why: "The room is kept at positive pressure so that air, and anything carried in it, flows out rather than in. A discharge would be an emergency, not a steady draught."
+      - id: cs-3f-q04
+        type: mcq
+        q: "An unheated warehouse that holds archived records drops below freezing every winter. Local code requires sprinklers. Which type suits the space?"
+        choices: ["Wet pipe", "Deluge", "Dry pipe", "Clean-agent gas flooding"]
+        answer: 2
+        why: "Dry-pipe systems keep water out of the pipes until a head opens, so the pipes cannot freeze. Wet pipes would freeze and burst, deluge would soak the whole archive at once, and a gas system is not the sprinkler system the code requires."
+      - id: cs-3f-q05
+        type: mcq
+        q: "In a data hall that must use water-based suppression, managers fear a forklift knocking off a sprinkler head and flooding the racks when there is no fire. Which system would release no water in that case?"
+        choices: ["Wet pipe", "Pre-action", "Dry pipe", "Deluge"]
+        answer: 1
+        why: "Pre-action pipes stay dry until a separate detector senses fire, so a broken head alone releases nothing. A dry-pipe system would lose air pressure through the broken head and then let water flow."
+      - id: cs-3f-q06
+        type: mcq
+        q: "On a hot afternoon the grid operator lowers the supply voltage across the region for about two hours to cope with demand. Lights dim and some older equipment resets. What is this event called?"
+        choices: ["A voltage sag", "A brownout", "A fault", "A surge"]
+        answer: 1
+        why: "A prolonged drop in voltage is a brownout. A sag is the momentary version, and a surge is prolonged high voltage."
+      - id: cs-3f-q07
+        type: mcq
+        q: "An overheating cable under a raised floor begins to smoulder, giving off smoke but almost no flame and little heat. Which detector type is likely to sense it EARLIEST?"
+        choices: ["A photoelectric smoke detector", "An infrared flame detector", "A fixed-temperature heat detector", "A rate-of-rise heat detector"]
+        answer: 0
+        why: "Photoelectric detectors respond well to the larger smoke particles of smouldering fires. Heat and flame detectors wait for heat or flame, which a smouldering fire produces late."
+      - id: cs-3f-q08
+        type: mcq
+        q: "An incident response team keeps seized hard drives in a locked cabinet that also holds spare laptops. Eight staff hold keys and nobody records openings. Defence counsel will challenge the evidence. What is the weakness?"
+        choices: ["The drives should have been imaged before they were stored", "The cabinet should be fireproof and kept off site", "The cabinet should be in the data centre for cooling", "Access is not limited or logged, so custody cannot be shown"]
+        answer: 3
+        why: "Evidence storage must be dedicated, limited and logged so custody can be proven; shared keys and no record break that. Imaging matters too, but it does not fix the storage the question is about."
+      - id: cs-3f-q09
+        type: mcq
+        q: "A clean-agent system protects a server room. When it discharges, what should happen to the room's air handling?"
+        choices: ["It should switch to full outside air to dilute smoke", "It should keep running so the servers stay cool", "It should shut down and close its dampers", "It should run at full speed to spread the agent"]
+        answer: 2
+        why: "The agent must stay at its design concentration in the room; air handling that runs or draws outside air carries it away. Cooling the servers matters less than putting the fire out."
+      - id: cs-3f-b01
+        type: mcq
+        best: true
+        q: "A data centre is protected by a total-flooding carbon dioxide system, a concentration dangerous to people. Technicians sometimes work inside. The facility manager's stated priority is that nobody is harmed, and the budget does not allow replacing the system this year. Which measure BEST serves the priority?"
+        choices: ["More frequent inspection and weighing of the gas cylinders and valves", "Cameras inside the room recorded by the security desk", "Yearly training for technicians on the dangers of the gas", "Pre-discharge alarm, delay and abort switch"]
+        answer: 3
+        why: "With the system staying, the way to protect people is to make sure they are warned and out before it discharges, and can hold the discharge if someone is inside."
+        whys:
+          - "Keeps the system reliable, which does nothing for a person inside when it fires."
+          - "Shows who is inside, but nobody can act on that in the seconds before discharge."
+          - "Knowing the danger does not warn anyone of a discharge or give them time to leave."
+          - "Best: people get warning, time to leave and a way to stop it while they are inside."
+      - id: cs-3f-b02
+        type: mcq
+        best: true
+        q: "On every floor, the wiring closet holding the floor's switches is also the cleaners' store, and its door is usually unlocked. The budget for the fix is small. Which improvement should come FIRST?"
+        choices: ["Lock the closet, limit keys to network staff, move the cleaning out", "Add cameras covering each closet door", "Enable port security on every switch", "Install temperature, humidity and water-leak sensors in each closet"]
+        answer: 0
+        why: "The basic flaw is uncontrolled physical access to network equipment; restricting it is cheap and removes most of the risk at once."
+        whys:
+          - "Best: cheap, and it stops anyone walking up to the switches."
+          - "Records who goes in but does not stop them."
+          - "Helps against rogue devices, but someone in the room can still unplug or replace the switch."
+          - "Useful, but environmental alarms do not address the open door."
+      - id: cs-3f-b03
+        type: mcq
+        best: true
+        q: "A hospital data centre's utility outages have lasted up to two days. Its UPS runs the load for 15 minutes. Which addition BEST protects availability?"
+        choices: ["Extra batteries to extend the UPS runtime to two hours", "A second utility feed from the same local substation", "A generator, with the UPS bridging until it starts", "Surge protection and power conditioning on every rack"]
+        answer: 2
+        why: "Outages of days need a generator; the UPS's job is to carry the load for the seconds until the generator takes over."
+        whys:
+          - "Much more expensive per hour than a generator, and still far short of two days."
+          - "Helps with local faults, but a substation failure takes out both feeds."
+          - "Best: covers outages of any length that fuel allows."
+          - "Protects against spikes and surges, not against loss of power."
+      - id: cs-3f-b04
+        type: mcq
+        best: true
+        q: "You are the security architect on the team planning a new regional office and data room. Nothing has yet been decided about the site or the layout. What should you do FIRST?"
+        choices: ["Choose the camera and badge systems so they can be ordered early", "Write the guards' post orders", "Assess the threats to the site", "Design the badge access levels for each area"]
+        answer: 2
+        why: "Facility design follows from the site's threats and the organisation's requirements; every later choice depends on that assessment."
+        whys:
+          - "Products chosen before the threats are known may not fit them."
+          - "Guard procedures depend on a layout that does not yet exist."
+          - "Best: the assessment drives where to build, the layout and the controls."
+          - "Access levels need the layout and the areas' sensitivity first."
+      - id: cs-3f-b05
+        type: mcq
+        best: true
+        q: "Backup tapes holding regulated data are kept off site by a storage vendor whose contract requires climate control. An inspection finds them in an unheated room with damp walls. You are the security manager. Which action is BEST?"
+        choices: ["Encrypt all future tapes before they leave the site", "Move every tape back to the main data centre today", "Restore a sample of tapes to test whether they are readable", "Make the vendor move them into climate control now"]
+        answer: 3
+        why: "The vendor is failing a contractual environmental requirement while the damp works on the tapes; making it move them into the contracted conditions at once, and checking that it did, stops the damage and keeps the copies off site. If the vendor cannot, the tapes go to another off-site store."
+        whys:
+          - "Protects confidentiality, but damp still destroys the tapes."
+          - "Ends the off-site protection the tapes exist to give."
+          - "A sensible check, but it measures the damage rather than stopping it."
+          - "Best: stops the damage at once, holds the vendor to its contract and keeps the backups off site."
+      - id: cs-3f-m01
+        type: multi
+        q: "A city council asks its architects to apply crime prevention through environmental design to a new library. Which THREE are CPTED strategies? Choose THREE."
+        choices: ["Natural surveillance", "Natural access control", "Territorial reinforcement", "Biometric locks on staff doors", "Armed guards at the entrance", "Recorded CCTV monitored off site"]
+        answers: [0, 1, 2]
+        why: "CPTED works through the design of the place itself: sightlines, guided movement and clear ownership. Locks, guards and cameras are mechanical or organised controls, not environmental design."
+      - id: cs-3f-m02
+        type: multi
+        q: "A facilities team is setting humidity limits for a new server room. Which TWO statements about humidity are correct? Choose TWO."
+        choices: ["Air that is too dry raises the risk of static discharge", "Air that is too humid can cause condensation and corrosion", "Air that is too dry causes corrosion of contacts", "Air that is too humid makes static discharge more likely", "Humidity has no effect on electronic equipment"]
+        answers: [0, 1]
+        why: "Dry air lets static build up; damp air condenses on cool surfaces and corrodes. The other statements swap the effects or deny them."
+      - id: cs-3f-o01
+        type: order
+        q: "Put the operation of a pre-action sprinkler system during a real fire in order."
+        steps:
+          - "A smoke or heat detector senses the fire"
+          - "The control valve opens and water fills the pipes"
+          - "Heat from the fire opens the sprinkler head above it"
+          - "Water flows from that head onto the fire"
+        why: "Pre-action needs two events: detection fills the pipes, and only a head opened by heat lets water out, which is why a single broken head or a false alarm alone releases nothing."
+      - id: cs-3f-o02
+        type: order
+        q: "A visitor walks from the road to a server rack in a well-designed facility. Put the layers of physical control in the order the visitor meets them."
+        steps:
+          - "The site perimeter, with fence, lighting and gate"
+          - "The building entrance, with reception and badge check"
+          - "The controlled floor or work area"
+          - "The data hall entrance, with an access control vestibule"
+          - "The locked rack"
+        why: "Layered physical security runs from the outside in, each layer protecting something more valuable, so an intruder must defeat several in turn."
+  - id: cs-3g
+    title: "The information system lifecycle"
+    domain: "3"
+    goal: "I can place security work in each phase of a system's life, from stakeholder needs to secure disposal, and tell verification from validation."
+    notes: |
+      No earlier course teaches the **system lifecycle** as an engineer runs it. The phases below are the ones the outline names (they follow systems-engineering standards such as ISO/IEC/IEEE 15288 and NIST SP 800-160 Volume 1). Security belongs in every one, and it is cheapest at the start.
+
+      | Phase | Security work |
+      |---|---|
+      | **Stakeholder needs and requirements** | what the owners, users and regulators need protected, and how much loss they can bear |
+      | **Requirements analysis** | turning needs into specific, testable security requirements, traced forward |
+      | **Secure architectural design** | design principles, trust boundaries, controls chosen from the requirements |
+      | **Development and implementation** | building to the design, secure coding |
+      | **Integration** | joining components and testing the interfaces between them |
+      | **Verification and validation** | proving each requirement is met, and that the system does the job users need |
+      | **Transition and deployment** | moving into production with the risk understood and accepted by the owner |
+      | **Operations and maintenance** | patching, monitoring, change control |
+      | **Continuous security review** | revisiting the system as threats, components and use change |
+      | **Retirement and secure disposal** | keeping what must be kept, sanitising the rest, recording it |
+
+      **Verification** asks "did we build it right?": against the written specification. **Validation** asks "did we build the right thing?": against the stakeholders' real needs. A system can pass every verification test and still fail validation. (ISO/IEC/IEEE 15288 runs verification before transition and lets validation continue in the operational environment after it; the outline names the two as one phase.)
+
+      A **requirements traceability matrix** links each requirement to the design element that meets it and the test that proves it, so nothing is lost between phases and auditors can follow the thread.
+
+      **Who decides.** The security professional advises; the **system owner** accepts residual risk at go-live. A vague need such as "the system must be secure" is not a requirement until it is specific and testable.
+    items:
+      - {id: cs-3g-verification, type: concept, term: "Verification (systems engineering)",
+         def: "Checking that a system or component meets its specified requirements and design, answering whether it was built correctly to the specification."}
+      - {id: cs-3g-validation, type: concept, term: "Validation (systems engineering)",
+         def: "Checking that a system meets the real needs of its stakeholders in its intended use, answering whether the right thing was built."}
+      - {id: cs-3g-requirements-analysis, type: concept, term: "Requirements analysis",
+         def: "The lifecycle activity that turns stakeholders' stated needs into a complete, consistent set of specific and testable requirements for the system."}
+      - {id: cs-3g-traceability, type: concept, term: "Requirements traceability matrix",
+         def: "A table linking each requirement to the design elements that satisfy it and the tests that prove it, so that every requirement can be followed through the lifecycle."}
+      - {id: cs-3g-continuous-review, type: concept, term: "Continuous security review",
+         def: "Re-examining a system's security throughout its operational life, as threats, components, configuration and use change, instead of relying on the checks made before it went live."}
+      - id: cs-3g-q01
+        type: mcq
+        q: "Testers confirm that a new claims system implements all 120 written requirements. Then claims handlers try it on their real daily work and find it cannot handle claims with several policyholders, which is a third of their workload. Which activity found the problem?"
+        choices: ["Verification", "Integration", "Validation", "Requirements analysis"]
+        answer: 2
+        why: "Checking the system against users' real needs in real use is validation; the system had passed verification against the written requirements, which missed the need. The flaw arose in requirements analysis, but validation is what found it."
+      - id: cs-3g-q02
+        type: mcq
+        q: "An auditor asks the project to show which control satisfies the requirement 'personal data is encrypted at rest', where it appears in the design, and which test proved it works. Which artefact answers all three questions?"
+        choices: ["The system security plan's executive summary", "The requirements traceability matrix", "The risk register", "The change management log for the project"]
+        answer: 1
+        why: "The traceability matrix links each requirement to its design element and test. The risk register records risks and their treatment, not the path of a requirement through design and testing."
+      - id: cs-3g-q03
+        type: mcq
+        q: "A system passed every security test before going live two years ago and has not been examined since. In that time its libraries were updated twice, it was connected to a partner's network, and new attacks on its login method were published. Which lifecycle activity has been missing?"
+        choices: ["Continuous security review", "Verification and validation", "Requirements analysis", "Transition and deployment"]
+        answer: 0
+        why: "A system's risk changes after go-live, so its security must be revisited as threats and components change. Verification and validation were done; they show the state at one moment."
+      - id: cs-3g-q04
+        type: mcq
+        q: "A project manager wants to leave security requirements until testing, 'when we know what the system looks like'. At which point in the lifecycle is a security requirement generally cheapest to meet?"
+        choices: ["During verification, when the system can be tested as a whole", "During operations, when real threats can be observed", "During integration, when the components are joined", "Before design, with the stakeholder requirements"]
+        answer: 3
+        why: "A requirement known before design shapes the architecture at little cost; found later, it forces rework of design and code. Testing can only show a requirement is missing, by which time it is expensive."
+      - id: cs-3g-q05
+        type: mcq
+        q: "Two components each passed their own tests. When joined, the session token passing between them travels in clear text over an internal interface that neither team's tests covered. In which phase should this have been caught?"
+        choices: ["Integration", "Stakeholder needs and requirements", "Retirement and disposal", "Operations and maintenance"]
+        answer: 0
+        why: "Integration joins components and tests the interfaces between them, which is exactly where this flaw lives. Finding it in operations means it went live exposed."
+      - id: cs-3g-b01
+        type: mcq
+        best: true
+        q: "You join a project as its security architect. Development is under way, and no security requirements were ever written. What should you do FIRST?"
+        choices: ["Run a static analysis tool over all the code written so far", "Book a penetration test before go-live", "Write a secure coding standard for the developers", "Derive and trace security requirements"]
+        answer: 3
+        why: "Every other activity needs a definition of 'secure' to test or build against; the requirements, traced to the design, give it."
+        whys:
+          - "Finds coding flaws, but cannot tell whether the system meets needs nobody has defined."
+          - "Late and costly, and testers have no requirements to test against."
+          - "Improves code quality, but does not say what the system must protect."
+          - "Best: the missing foundation that every later check depends on."
+      - id: cs-3g-b02
+        type: mcq
+        best: true
+        q: "A system is due to go live tomorrow. Final verification found a high-risk weakness that will take two weeks to fix. You are the security adviser; the system owner holds the authority to accept risk. What is the BEST action?"
+        choices: ["Block the go-live yourself until the fix is in", "Put the risk and options to the system owner to decide", "Go live and fix it quietly in the next release", "Fix the weakness yourself overnight"]
+        answer: 1
+        why: "The adviser's job is to inform; the owner decides whether to delay or accept the risk with compensating controls, and that decision is recorded."
+        whys:
+          - "Protective, but it takes a decision that belongs to the owner."
+          - "Best: the person accountable decides, with the risk made clear and on record."
+          - "Hides a known risk from the person accountable for it."
+          - "A rushed, untested change at the last minute adds risk and skips change control."
+      - id: cs-3g-b03
+        type: mcq
+        best: true
+        q: "A retired system's drives hold regulated personal data. The drives are leased, and the lease requires them to be returned in working order. Which disposal approach is BEST?"
+        choices: ["Delete the files and reformat each drive before return", "Shred the drives and pay the lease penalty for them", "Purge suited to the media, verified and certified", "Keep the drives in a locked store indefinitely"]
+        answer: 2
+        why: "Purging that suits the media, verified and documented, protects the data and still returns working drives as the lease requires."
+        whys:
+          - "Reformatting leaves recoverable data on the drives."
+          - "Protects the data, but breaks the lease condition the stem states."
+          - "Best: meets both the data protection need and the lease."
+          - "Avoids exposure for now, but keeps regulated data with no purpose and breaks the lease."
+      - id: cs-3g-b04
+        type: mcq
+        best: true
+        q: "At a requirements workshop for a new customer portal, the business sponsor's only security requirement is 'the system must be secure'. What is the BEST next step?"
+        choices: ["Make it specific and testable with the sponsor", "Adopt every control in a recognised framework's highest baseline", "Ask the development vendor to decide what secure means", "Record it as written and move on to design"]
+        answer: 0
+        why: "A requirement that cannot be tested cannot be designed for or verified; it must become specific (for example, administrators sign in with two factors) and be agreed by the sponsor."
+        whys:
+          - "Best: gives design and testing something definite to meet."
+          - "Gold-plates without reference to the portal's actual needs and budget."
+          - "Hands an owner's decision to a supplier."
+          - "Leaves nothing to verify against."
+      - id: cs-3g-m01
+        type: multi
+        q: "A project plan lists the activities below. Which TWO are verification rather than validation? Choose TWO."
+        choices: ["Testing each requirement in the specification", "Reviewing the design against the written specification", "A pilot in which real users run their daily work on the system", "User acceptance by the business in the live environment", "Asking stakeholders whether the system meets their purpose"]
+        answers: [0, 1]
+        why: "Verification checks the work against the specification: requirement tests and design reviews. Pilots, acceptance and stakeholder judgement check the system against real needs, which is validation."
+      - id: cs-3g-o01
+        type: order
+        q: "Put these early phases of the information system lifecycle in order."
+        steps:
+          - "Identify stakeholder needs and requirements"
+          - "Analyse the requirements"
+          - "Design the secure architecture"
+          - "Develop and implement"
+          - "Integrate the components"
+        why: "Needs come first, then the analysis that makes them testable requirements, then a design that meets them, then building, then joining the parts."
+      - id: cs-3g-o02
+        type: order
+        q: "Put these later phases of the information system lifecycle in order."
+        steps:
+          - "Integrate the components"
+          - "Verify that the integrated system meets its requirements"
+          - "Transition and deploy into production"
+          - "Operate and maintain under continuous security review"
+          - "Retire the system and dispose of it securely"
+        why: "Only an integrated system can be verified as a whole; it goes into production after verification, runs under review for its working life, and is retired last."
+      - id: cs-3g-o03
+        type: order
+        q: "A business system is being retired. Put the disposal steps in order."
+        steps:
+          - "Confirm with the system owner that the system is no longer needed"
+          - "Archive the data that must be kept under the retention schedule"
+          - "Sanitise or destroy the storage media"
+          - "Record the disposal and remove the system from the asset inventory"
+        why: "The owner's decision starts it; data to be kept must be copied out before the media is wiped; and the records are completed once disposal is done."
+  - id: cs-3z
+    title: "Best-answer practice: architecture and engineering"
+    domain: "3"
+    goal: "I can pick the best design, engineering or facility decision when every option on offer is sound, from the constraint the question states."
+    notes: |
+      Every choice here is something a competent architect might do. One fact in the stem decides between them: find it before you read the choices.
+
+      **Constraints to look for in Domain 3**
+
+      - **Your seat.** As architect or adviser you design and recommend; the system owner accepts risk.
+      - **The named risk.** An *unknown* flaw cannot be patched away, so isolation wins; a *tampering* risk is not solved by a control on *knowledge* of a key.
+      - **What cannot change.** No budget to replace a system, a process that must not stop, a lease, a law: the best answer works inside it.
+      - **People first.** Where a person is in danger, their safety comes before equipment and data.
+      - **Sequence.** FIRST is about order: assess and inventory before buying and replacing; requirements before tests.
+      - **Fit to the requirement.** The best control serves the property the requirements call critical, not the one that is easiest to buy.
+
+      **Usual traps:** the strongest algorithm when the leak is in the implementation; detection when the stem asks to prevent; a control that protects a different property; a broad answer the stem never asked for.
+    items:
+      - id: cs-3z-b01
+        type: mcq
+        best: true
+        q: "Your company is about to ship an IoT gateway with every service enabled, to cut support calls. The stated priority is that no customer is breached through the configuration the product ships with. As the security architect, which design do you recommend as BEST?"
+        choices: ["Ship services off, with guided setup to enable what is needed", "Ship everything enabled, with a hardening guide in the box", "Ship everything enabled, with automatic security updates", "Ship everything enabled, then email a reminder to harden"]
+        answer: 0
+        why: "The priority is about the shipped configuration; secure defaults make that configuration safe whatever the customer does next."
+        whys:
+          - "Best: the delivered state is safe, and customers turn on only what they need."
+          - "Relies on every customer reading and following the guide."
+          - "Fixes known flaws, but leaves an unnecessarily large exposed surface."
+          - "A reminder after the fact leaves the shipped state exposed."
+      - id: cs-3z-b02
+        type: mcq
+        best: true
+        q: "A small company has three system administrators, and full separation of duties between them is impossible without more staff, which the budget will not allow. Which compensating control is BEST?"
+        choices: ["Rotate administrative duties among the three each month", "A tamper-proof log of admin actions, reviewed by a manager", "Have each administrator sign an acceptable-use agreement every year", "Fresh background checks on all three administrators"]
+        answer: 1
+        why: "When duties cannot be separated, independent review of what each person does is the usual compensation; the log must be beyond the administrators' reach."
+        whys:
+          - "Helps reveal problems in time, but each person still holds full rights unobserved for a month."
+          - "Best: every action is visible to someone outside the group and cannot be erased."
+          - "Sets expectations, but nobody checks what is actually done."
+          - "Screens the people once, but shows nothing of what they later do with full rights."
+      - id: cs-3z-b03
+        type: mcq
+        best: true
+        q: "A multilevel system correctly enforces Bell-LaPadula's read and write rules. Testing shows that a malicious SECRET process can signal to an UNCLASSIFIED one by creating and deleting a file whose existence both can see. Which measure BEST addresses this?"
+        choices: ["Encrypt every SECRET file on the system", "Deploy data loss prevention on all outgoing email and file transfer", "Close covert channels in shared resources", "Audit every read of SECRET files"]
+        answer: 2
+        why: "The leak is a covert storage channel, which the model's read and write rules do not cover; it has to be found in the shared resources and closed or slowed."
+        whys:
+          - "Protects file contents, but the channel carries no file content: only whether a file exists."
+          - "Watches one exit route, not the channel inside the system."
+          - "Best: treats the actual leak path."
+          - "Records reads, but the channel uses no read of a SECRET file."
+      - id: cs-3z-b04
+        type: mcq
+        best: true
+        q: "A logistics company's new tracking system has these requirements: data integrity is critical, confidentiality is moderate, and availability can tolerate a day's outage. One control fits the remaining budget. Which is BEST?"
+        choices: ["Sign tracking records and verify every update", "Add a hot standby site", "Encrypt all tracking data at rest with managed keys", "Add a DDoS protection service"]
+        answer: 0
+        why: "The critical requirement is integrity, and signing and verifying records protects exactly that."
+        whys:
+          - "Best: protects the property the requirements call critical."
+          - "Serves availability, which can tolerate a day's outage."
+          - "Serves confidentiality, rated only moderate."
+          - "Serves availability again."
+      - id: cs-3z-b05
+        type: mcq
+        best: true
+        q: "A software platform runs third-party plug-ins inside its main process. A faulty plug-in recently crashed and exposed other customers' data held in shared memory. Which design change BEST prevents a recurrence?"
+        choices: ["Review the code of each plug-in before it is accepted", "Require plug-in vendors to carry liability insurance", "Run a web application firewall in front of the platform", "Isolate each plug-in in its own protected process"]
+        answer: 3
+        why: "Process isolation enforced by the processor and operating system means one plug-in's fault cannot reach another's memory, whatever the plug-in does."
+        whys:
+          - "Catches some faults, but cannot guarantee none slips through."
+          - "Pays for the damage instead of preventing it."
+          - "Filters web requests; the fault was inside the process."
+          - "Best: isolation holds even when a plug-in misbehaves."
+      - id: cs-3z-b06
+        type: mcq
+        best: true
+        q: "A firm will analyse sensitive data on a public cloud platform. Its requirement is that the data stay protected while being processed, even from the provider's own administrators. Which capability BEST meets this?"
+        choices: ["Encryption of the data at rest with customer-managed keys", "A trusted execution environment for the processing", "TLS for all traffic to and from the platform", "A contract forbidding the provider's staff to access the data"]
+        answer: 1
+        why: "The requirement is about data in use; a hardware-based trusted execution environment protects memory even from those who run the host."
+        whys:
+          - "Protects stored data, but it is decrypted into memory to be processed."
+          - "Best: covers the state the requirement names, data in use."
+          - "Protects data in transit only."
+          - "A legal remedy, not a technical protection."
+      - id: cs-3z-b07
+        type: mcq
+        best: true
+        q: "A misconfigured sharing setting in the company's SaaS customer-relationship tool exposed thousands of customer records to the internet. The provider's platform worked as designed. Which action BEST prevents a recurrence?"
+        choices: ["Regular review of tenant settings against a baseline", "Ask the provider to patch the platform", "Encrypt all traffic to the SaaS tool", "Buy cyber insurance covering SaaS breaches"]
+        answer: 0
+        why: "Under shared responsibility, a SaaS tenant's configuration is the customer's job; checking it against a baseline catches such settings."
+        whys:
+          - "Best: puts the customer's own half of the responsibility under control."
+          - "There is no flaw on the provider's side to patch."
+          - "The data was exposed by a setting, not intercepted in transit."
+          - "Transfers part of the cost, but does nothing to prevent it."
+      - id: cs-3z-b08
+        type: mcq
+        best: true
+        q: "A building uses 400 environmental sensors whose firmware cannot be updated and which have no room for software agents. Which of these measures is LEAST effective for them?"
+        choices: ["Putting the sensors on their own network segment", "Allowing them to talk only to the building-management server", "Monitoring their traffic for unusual destinations", "Requiring endpoint protection software on every sensor"]
+        answer: 3
+        why: "The stem says the devices cannot run agents, so a requirement for endpoint software cannot be met; the other measures work around the device."
+        whys:
+          - "Effective: limits what a compromised sensor can reach."
+          - "Effective: shrinks the paths in and out."
+          - "Effective: detects misuse without touching the device."
+          - "LEAST effective: impossible on devices that cannot run software agents."
+      - id: cs-3z-b09
+        type: mcq
+        best: true
+        q: "A critical vulnerability is announced in the controllers on a production line. The vendor's fix requires stopping the line, and the plant manager has ruled out any stop before the planned shutdown in four months. What is the BEST action now?"
+        choices: ["Apply the fix tonight and accept the lost production", "Do nothing until the planned shutdown", "Replace the controllers now with a different vendor's model", "Restrict and monitor access to the controllers"]
+        answer: 3
+        why: "When the fix cannot be applied, compensating controls reduce the risk until it can, within the stated constraint that the line keeps running."
+        whys:
+          - "Fixes the flaw, but breaks the constraint the plant manager set."
+          - "Leaves a critical flaw exposed for four months."
+          - "Also needs the line to stop, and takes longer."
+          - "Best: reduces exposure now while respecting the no-stop decision."
+      - id: cs-3z-b10
+        type: mcq
+        best: true
+        q: "The CISO has approved a key management policy. Keys and certificates are scattered across hundreds of servers, and nobody knows who owns most of them. What should the team do FIRST?"
+        choices: ["Buy a hardware security module cluster", "Rotate every key now", "Inventory keys and certificates and give each an owner", "Shorten every certificate's validity to 90 days"]
+        answer: 2
+        why: "Nothing can be governed, rotated or moved into hardware until it is known and has an owner; the policy already exists."
+        whys:
+          - "Good later, but you need to know what keys exist before you can move them in."
+          - "Rotating unknown keys risks outages and misses those nobody found."
+          - "Best: the basis for every other step the policy requires."
+          - "Affects only the certificates you know about."
+      - id: cs-3z-b11
+        type: mcq
+        best: true
+        q: "A government department holds data that must stay confidential for 20 years, and it can migrate only one area to post-quantum cryptography this year. Which area is MOST urgent?"
+        choices: ["Signatures on short-lived login tokens", "Key establishment for long-lived data", "Increasing AES key lengths from 128 to 256 bits", "Replacing the hash function used for checking file integrity"]
+        answer: 1
+        why: "Traffic recorded today can be decrypted later, so key establishment protecting long-lived secrets is already at risk; forging a signature needs a quantum computer at the time of the attack."
+        whys:
+          - "Short-lived tokens are useless to an attacker by the time a quantum computer exists."
+          - "Best: harvest now, decrypt later makes this a present risk."
+          - "Sensible, but symmetric ciphers are only weakened, not broken."
+          - "Hashes are only weakened by known quantum methods."
+      - id: cs-3z-b12
+        type: mcq
+        best: true
+        q: "An attacker moved between 300 servers with pass the hash, because every server's local administrator account had the same password. Which change BEST stops this path?"
+        choices: ["Lengthen the shared local administrator password to 30 characters", "Unique local admin passwords per server", "Require multifactor authentication on the VPN", "EDR alerts on lateral movement"]
+        answer: 1
+        why: "A stolen hash works wherever the same password is used; unique passwords make each hash useful on one server only."
+        whys:
+          - "A longer password still gives the same hash on every server."
+          - "Best: breaks the reuse that made one hash open 300 servers."
+          - "Protects the way in, not movement once inside."
+          - "Detects the movement, but does not stop the hash working."
+      - id: cs-3z-b13
+        type: mcq
+        best: true
+        q: "A bank retrains its fraud-detection model every week on transactions that customers label as genuine or fraudulent. Investigators fear organised groups will label their own fraud as genuine. Which control BEST addresses this?"
+        choices: ["Vet labels and test new models before release", "Rate-limit queries to the model's API", "Retrain the model every day instead of every week, to adapt faster", "Encrypt the model file at rest"]
+        answer: 0
+        why: "The threat is poisoning through the training data, so the defence is control of what goes into training and a check of the new model before it goes live."
+        whys:
+          - "Best: stops bad labels and catches a corrupted model before release."
+          - "Slows extraction and evasion probing, not poisoning."
+          - "Lets poisoned labels take effect faster."
+          - "Protects the model file, not what it learns."
+      - id: cs-3z-b14
+        type: mcq
+        best: true
+        q: "A workload that signs payments runs on shared cloud hosts, where researchers have shown co-tenants can read keys through cache-timing side channels. The team cannot change the cryptographic library it uses. Which measure is BEST?"
+        choices: ["Encrypt the virtual machine's disks", "Double the signing key's length", "Move signing into a hardware security module", "Monitor the host's processor use for anomalies"]
+        answer: 2
+        why: "If the key never sits in the shared host's memory or caches, a co-tenant's side channel has nothing to read."
+        whys:
+          - "Protects data at rest; the leak is from the running process."
+          - "A side channel leaks the key itself, whatever its length."
+          - "Best: takes the key out of the shared host entirely."
+          - "Unlikely to spot a quiet, passive measurement."
+      - id: cs-3z-b15
+        type: mcq
+        best: true
+        q: "There have been thefts from cars in a new office's car park. The security manager has a small budget and wants a design change rather than more staff. Which measure BEST fits?"
+        choices: ["Hire a guard to patrol the car park at night", "Install recorded CCTV with monthly review", "Put up signs warning of prosecution", "Better lighting and lower planting so the car park is overlooked"]
+        answer: 3
+        why: "Natural surveillance is a design change that deters with no ongoing staff cost."
+        whys:
+          - "Effective, but it is the staffing the manager wants to avoid."
+          - "Mostly detective, and monthly review finds thefts long after."
+          - "Cheap, but a weak deterrent on its own."
+          - "Best: a lasting design change within a small budget."
+      - id: cs-3z-b16
+        type: mcq
+        best: true
+        q: "A data hall holds equipment that would take months to replace. Local regulations require water-based sprinklers. Which system is BEST for the hall?"
+        choices: ["Wet pipe", "Pre-action", "Deluge", "Dry pipe"]
+        answer: 1
+        why: "Pre-action meets the water requirement while making accidental discharge unlikely, since it needs both detection and a heat-opened head."
+        whys:
+          - "Water is always in the pipes, so a damaged head floods the racks at once."
+          - "Best: two separate events must occur before any water flows."
+          - "Opens every head at once, soaking the whole hall."
+          - "Water flows as soon as any head opens, even without a fire."
+      - id: cs-3z-b17
+        type: mcq
+        best: true
+        q: "A leak alarm sounds in the data hall. Water is pooling around live power distribution units, and two technicians are working in that aisle. What should be done FIRST?"
+        choices: ["Shut down the servers in that row in priority order", "Get the technicians away from the hazard", "Find and stop the source of the leak", "Move the backup media stored in the hall to a dry room"]
+        answer: 1
+        why: "Two people are next to live equipment in standing water; their safety comes before any equipment or data."
+        whys:
+          - "Protects equipment, but the people are still in danger meanwhile."
+          - "Best: people's safety comes before the data hall."
+          - "Necessary next, but not while people stand in the hazard."
+          - "Protects data, which can wait while people are at risk."
+      - id: cs-3z-b18
+        type: mcq
+        best: true
+        q: "A payroll system is reviewed only once a year. Mid-year, a library it uses is reported as actively exploited, and nobody notices for five months. Which change to the lifecycle process is BEST?"
+        choices: ["Continuous review as threats change", "A second annual penetration test", "Stricter verification before the next release goes live", "Retire the payroll system and buy a new one"]
+        answer: 0
+        why: "The gap is between reviews; continuous review reacts to changes and threat news as they happen."
+        whys:
+          - "Best: the system is looked at again when its risk changes, not on a date."
+          - "Halves the gap but still leaves months of blindness."
+          - "Checks the system before release, not once it is running."
+          - "Drastic, and the new system would need the same review process."
+      - id: cs-3z-b19
+        type: mcq
+        best: true
+        q: "Self-encrypting solid-state drives that held confidential data are to be resold. The organisation wants assurance that no data can be recovered. Which method is LEAST adequate?"
+        choices: ["Cryptographic erase of the self-encrypting drives' media key", "The drive's built-in sanitise command, verified afterwards", "A single overwrite of the drive with zeros", "Physical shredding of the drives"]
+        answer: 2
+        why: "Wear levelling and spare areas mean an overwrite from the host may never reach every cell of an SSD, so it gives the least assurance."
+        whys:
+          - "Adequate: destroying the key leaves the data unreadable."
+          - "Adequate: the drive's own command reaches cells the host cannot address."
+          - "LEAST adequate: the host cannot reach every cell an SSD hides from it."
+          - "Adequate for destruction, though it prevents the resale."
+      - id: cs-3z-b20
+        type: mcq
+        best: true
+        q: "A new online service must check that customers are over 18. Marketing wants to store each customer's full date of birth, but privacy law requires collecting only what the stated purpose needs. Which design is BEST?"
+        choices: ["Store the full date of birth, encrypted", "Store the full date of birth, masked on screen", "Store the date of birth and delete it automatically after a year", "Store only an 'over 18' flag"]
+        answer: 3
+        why: "Privacy by design keeps only what the purpose needs; for an age check, that is a yes or no."
+        whys:
+          - "Protects data that should not have been kept."
+          - "Hides it from view, but still keeps more than the purpose needs."
+          - "Keeps more than needed for a year."
+          - "Best: the purpose is met and nothing more is stored."

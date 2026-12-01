@@ -328,7 +328,7 @@ def check(lang: str, word: str, want: tuple[str, str], r: dict) -> str:
 
 
 def accuracy(lang: str) -> tuple[int, int, list[str]]:
-    from sect_academy import lexicon
+    from nereid import lexicon
     mod = lexicon.get(lang)
     bad = []
     for word, want in LISTS[lang].items():

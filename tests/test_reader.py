@@ -4,17 +4,17 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
-from sect_academy import engine, lexicon, packs, reader, state
-from sect_academy.app import app
-from sect_academy.lexicon import es
+from nereid import engine, lexicon, packs, reader, state
+from nereid.app import app
+from nereid.lexicon import es
 
 client = TestClient(app)
 
 
 @pytest.fixture(autouse=True)
 def fresh(monkeypatch):
-    monkeypatch.setenv("SECT_ACADEMY_FILE", ":memory:")
-    monkeypatch.delenv("SECT_ACADEMY_TOKEN", raising=False)
+    monkeypatch.setenv("NEREID_FILE", ":memory:")
+    monkeypatch.delenv("NEREID_TOKEN", raising=False)
     state.reset_for_tests()
     reader.reset_for_tests()
     packs.load_all(force=True)
@@ -142,7 +142,7 @@ def test_item_ids_are_stable_and_distinct():
 
 
 def test_yaml_courses_may_not_use_personal_ids():
-    errs = packs.validate_pack({"id": "x-test", "title": "T", "kind": "language", "language": "Spanish", "lang": "es-ES", "hall": "h",
+    errs = packs.validate_pack({"id": "x-test", "title": "T", "kind": "language", "language": "Spanish", "lang": "es-ES",
                                 "blurb": "b", "units": [{"id": "u-1", "title": "t", "goal": "g", "notes": "n",
                                                           "items": [{"id": f"my-es-w{i}", "type": "vocab", "l2": "a", "l1": "b"} for i in range(4)]}]})
     assert any("learner's own words" in e for e in errs)
@@ -169,15 +169,13 @@ def test_saved_words_become_a_scheduled_deck_that_pays():
     tests = [e for e in s["exercises"] if e["mode"] != "intro"]
     assert tests and all(e["item"].startswith("my-es-") for e in s["exercises"])
     ex = tests[0]
-    qi_before = state.get()["colony"]["insight"]
     r = client.post("/api/answer", json={"session": s["session"], "item": ex["item"], "mode": ex["mode"], "answer": _truth(ex)}).json()
-    assert r["correct"] and r["rewards"]["insight"] == 1
-    assert state.get()["colony"]["insight"] == qi_before + 1
+    assert r["correct"] and "next_days" in r
     card = state.get()["cards"][ex["item"]]
     assert card["reps"] == 1 and card["due"] > 0                      # scheduled by FSRS
     # only the first answer to an issued item counts
     again = client.post("/api/answer", json={"session": s["session"], "item": ex["item"], "mode": ex["mode"], "answer": _truth(ex)}).json()
-    assert again["rewards"] == {} and state.get()["cards"][ex["item"]]["reps"] == 1
+    assert "next_days" not in again and state.get()["cards"][ex["item"]]["reps"] == 1
     # an item the session did not issue is graded for feedback but never scheduled
     other = next(i["id"] for i in pack["units"][0]["items"] if i["id"] not in {e["item"] for e in s["exercises"]}) \
         if len(s["exercises"]) < 10 else None
@@ -189,15 +187,17 @@ def test_saved_words_become_a_scheduled_deck_that_pays():
     assert rows[packs.item_index()[ex["item"]]["l2"]]["state"] == "learning"
 
 
-def test_deleting_and_resaving_a_word_keeps_its_progress():
+def test_deleting_a_word_takes_its_card_and_resaving_starts_fresh():
+    # (QA P2R-3: a deleted word's card was kept, and counted on Progress's forecast for good; the learner deleted the
+    # word on purpose, so its card goes with it, and saved again it is a new word)
     _save([("casa", "house"), ("perro", "dog"), ("gato", "cat"), ("año", "year")])
     iid = reader.my_item_id("es", "año")
     st = state.get()
     st["cards"][iid] = {"s": 3.0, "d": 5.0, "due": 1.0, "last": 1.0, "reps": 2, "lapses": 0, "seen": 1.0}
     assert client.delete("/api/words", params={"w": "año"}).json()["deleted"]
-    assert iid not in packs.item_index()
+    assert iid not in packs.item_index() and iid not in state.get()["cards"]
     _save([("año", "year")])
-    assert iid in packs.item_index() and state.get()["cards"][iid]["reps"] == 2
+    assert iid in packs.item_index() and iid not in state.get()["cards"]
     client.delete("/api/words", params={"w": "casa"})
     client.delete("/api/words", params={"w": "perro"})
     client.delete("/api/words", params={"w": "gato"})
@@ -242,7 +242,7 @@ def test_book_round_trip_and_position():
 
 
 def test_books_on_disk_beside_the_state_file(tmp_path, monkeypatch):
-    monkeypatch.setenv("SECT_ACADEMY_FILE", str(tmp_path / "s.json"))
+    monkeypatch.setenv("NEREID_FILE", str(tmp_path / "s.json"))
     state.reset_for_tests()
     b = client.post("/api/books", json={"title": "Uno", "text": BOOK, "lang": "de"}).json()["book"]
     files = sorted(p.name for p in (tmp_path / "s.json.books").iterdir())
@@ -344,9 +344,9 @@ def test_the_page_api_helper_sends_delete_without_a_body():
     import subprocess
     from pathlib import Path
 
-    js = (Path(reader.__file__).parent / "static" / "academy.js").read_text(encoding="utf-8")
+    js = (Path(reader.__file__).parent / "static" / "main.js").read_text(encoding="utf-8")
     m = re.search(r"async function api\(path, body, method\) \{.*?\n\}\n", js, re.S)
-    assert m, "api() not found in academy.js"
+    assert m, "api() not found in main.js"
     fn = m.group(0)
     before_body = fn.split("if (body !== undefined)", 1)[0]
     assert re.search(r"if \(method\) opts\.method = method;", before_body), "api() must send its method without a body"
@@ -354,9 +354,9 @@ def test_the_page_api_helper_sends_delete_without_a_body():
     if not node:
         return
     # Run the real helper with a stub fetch and see what it sends.
-    script = ("const localStorage = { getItem: () => '' }; const headers = () => ({}); const sent = [];\n"
+    script = ("const localStorage = { getItem: () => '' }; const headers = () => ({}); const noteUnsaved = () => {}; const sent = [];\n"
               "globalThis.fetch = async (p, o) => { sent.push([p, (o && o.method) || 'GET', !!(o && o.body)]); "
-              "return { status: 200, ok: true, json: async () => ({ ok: true }) }; };\n"
+              "return { status: 200, ok: true, headers: { get: () => null }, json: async () => ({ ok: true }) }; };\n"
               + fn + "\n(async () => { await api('/a', undefined, 'DELETE'); await api('/b'); await api('/c', {x: 1});"
               " await api('/d', {x: 1}, 'PUT'); console.log(JSON.stringify(sent)); })();")
     out = subprocess.run([node, "-e", script], capture_output=True, text=True, timeout=30, check=True).stdout

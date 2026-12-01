@@ -1,4 +1,4 @@
-"""The starter shelf (sect_academy/shelf/): public-domain texts and poems shipped with the app.
+"""The starter shelf (nereid/shelf/): public-domain texts and poems shipped with the app.
 
 Every entry must be valid, public domain by the shelf's rule (with its evidence), present, clean UTF-8
 with no archive licence text left in it, and reachable through the books API under a safe id — and no
@@ -11,8 +11,8 @@ import pytest
 import yaml
 from fastapi.testclient import TestClient
 
-from sect_academy import reader, state
-from sect_academy.app import app
+from nereid import reader, state
+from nereid.app import app
 
 client = TestClient(app)
 SHELF = reader.SHELF_DIR
@@ -23,8 +23,8 @@ POEM_FILES = {lang: yaml.safe_load((SHELF / rel).read_text(encoding="utf-8")) fo
 
 @pytest.fixture(autouse=True)
 def fresh(monkeypatch):
-    monkeypatch.setenv("SECT_ACADEMY_FILE", ":memory:")
-    monkeypatch.delenv("SECT_ACADEMY_TOKEN", raising=False)
+    monkeypatch.setenv("NEREID_FILE", ":memory:")
+    monkeypatch.delenv("NEREID_TOKEN", raising=False)
     state.reset_for_tests()
     reader.reset_for_tests()
     yield
@@ -35,10 +35,10 @@ def test_the_shelf_loads_clean():
     assert reader.load_shelf()["errors"] == []
 
 
-def test_every_language_has_three_to_five_texts_and_its_poems():
+def test_every_language_has_ten_to_sixteen_texts_and_its_poems():
     for lang in reader.SHELF_LANGS:
         texts = [e for e in ENTRIES if e["lang"] == lang and e["kind"] == "text"]
-        assert 3 <= len(texts) <= 5, lang
+        assert 10 <= len(texts) <= 16, lang
         poems = sum(len([x for x in p["lines"] if x]) if p["slug"].startswith("haiku") else 1
                     for p in POEM_FILES[lang]["poems"])
         assert poems >= 8, lang        # the haiku set counts one per haiku
@@ -49,6 +49,40 @@ def test_every_listed_text_file_exists_and_every_file_is_listed():
     on_disk = {str(p.relative_to(SHELF)) for p in SHELF.glob("*/*.txt")}
     assert listed == on_disk
     assert {str(p.relative_to(SHELF)) for p in SHELF.glob("*/*.yaml")} == set(MANIFEST["poems"].values())
+
+
+LEVEL = re.compile(r"(A1|A2|B1|B2|C1|C2)(?:–(A2|B1|B2|C1|C2))?")       # "B1", or a range "A2–B1" (en dash)
+CEFR = ["A1", "A2", "B1", "B2", "C1", "C2"]
+
+
+def _levels(label) -> list[str]:
+    """The levels a label covers: "A2–B1" -> ["A2", "B1"]; a range runs upward."""
+    m = LEVEL.fullmatch(label) if isinstance(label, str) else None
+    assert m, label
+    lo, hi = CEFR.index(m.group(1)), CEFR.index(m.group(2) or m.group(1))
+    assert lo <= hi, label
+    return CEFR[lo:hi + 1]
+
+
+@pytest.mark.parametrize("rec", MANIFEST["texts"], ids=lambda r: f"{r['lang']}:{r['slug']}")
+def test_every_text_has_its_evidence_a_level_and_its_file(rec):
+    for f in ("title", "author", "died", "published", "first_published_in", "source", "public_domain", "level"):
+        assert str(rec.get(f) or "").strip(), f
+    assert str(rec["died"]) in rec["public_domain"]          # the reason names the author's death
+    _levels(rec["level"])
+    path = SHELF / rec["lang"] / f"{rec['slug']}.txt"
+    assert path.is_file() and path.stat().st_size > 0
+    listed = {e["id"]: e for e in client.get("/api/books").json()["shelf"]}
+    assert listed[f"shelf:{rec['lang']}:{rec['slug']}"]["level"] == rec["level"]   # shown on the shelf, whole
+
+
+def test_every_language_has_a_text_at_every_level_from_a2_to_c1_easiest_first():
+    for lang in reader.SHELF_LANGS:
+        texts = [t for t in MANIFEST["texts"] if t["lang"] == lang]
+        have = {lv for t in texts for lv in _levels(t["level"])}
+        assert {"A2", "B1", "B2", "C1"} <= have, (lang, sorted(have))
+        keys = [(CEFR.index(_levels(t["level"])[0]), CEFR.index(_levels(t["level"])[-1])) for t in texts]
+        assert keys == sorted(keys), lang                    # the shelf lists a language's texts easiest first
 
 
 def _all_records():

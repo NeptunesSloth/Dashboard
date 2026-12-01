@@ -1,0 +1,682 @@
+id: mandarin-c1
+title: "Mandarin Chinese — C1 Advanced"
+kind: language
+language: Mandarin
+lang: zh-CN
+track: mandarin
+level: C1
+blurb: "After B2: the words of formal speech and writing (何况, 况且, 一旦, 就 … 而言, 在 … 看来, 不至于, 无非, 凡是, 毫无, 鉴于, 与其说 … 不如说, 难道 … 不成, 不免, 不禁, 未免, 固然, 尚且, 以便, 虽说, 归根到底) and the classical 之, 其, 以, 于, 乃, 则 and 亦 in sayings, through negotiation, academic writing, the economy, law, technology, the media, tradition, public health and the environment: about 110 new characters."
+
+# Continues mandarin_b2.yaml and mandarin_b2_x.yaml, with the same pinyin: tone marks, words grouped as
+# in standard pinyin, the changed tones of 一 and 不 written (yí ge, bú shì), third-tone sandhi not
+# written (nǐ hǎo), a neutral syllable written neutral with its full tone in alt on a word card. An
+# alternative written in characters lists its own pinyin in alt too. Every character a sentence here
+# shows that A1 to B2 never showed is taught as a glyph item in the unit that first uses it (accepted
+# alternatives in alt may hold others).
+units:
+  # ───────────────────────────────────────────────────────────────── 1
+  - id: zh5-01
+    title: "Negotiating: let alone, besides, once"
+    goal: "I can negotiate a price, terms and a deadline, turn an offer down and meet someone halfway, add a weightier point with 何况 and 况且, and say what follows once something happens with 一旦."
+    notes: |
+      At the negotiating table an argument moves on small words. Three of them carry it forward.
+
+      ## 何况: let alone; and what is more
+      **何况** brings in a case that follows all the more from what came before. After 连 … 都 / 也 it is "let alone", and the sentence often ends in 呢: 这件事连经理都不知道，**何况**我们呢？ (Even the manager doesn't know, let alone us.) **更何况** says the same with more weight. 何况 can also add a last reason that settles the matter: 时间不够，**何况**我们也没有钱。
+
+      ## 况且: besides, moreover
+      **况且** adds one more reason to back up what you have said, like 而且 or the spoken 再说 (zàishuō): 这个价格太高了，**况且**交货也太晚。 It is never "let alone": after 连 … 都 only 何况 will do.
+
+      ## 一旦: once, if ever
+      **一旦** says what will follow once something happens, often something you would rather did not: 合同**一旦**签了，就不能随便改了。 The second half usually has 就. 如果 is a plain "if"; 一旦 says "once it has happened, there is no going back". It comes before or after the subject.
+
+      ## At the table
+      In a 谈判 the 双方 (shuāngfāng, the two sides) each have a 底线 (dǐxiàn, a bottom line). They make 让步 (concessions), 妥协 (compromise) and reach a 协议 (an agreement). A 报价 (bàojià) is a quote, and 交货 (jiāohuò) is delivering the goods. 成本 is what a thing costs you, and 利润 the profit. A 折扣 (zhékòu) is a discount: 打九折 is to charge nine tenths, ten per cent off. 合作 (hézuò) is to work together, and 长期 (chángqī) long-term.
+    items:
+      - {id: zh5-01-g-dan, type: glyph, l2: "旦", rom: "dàn", l1: "dawn, daybreak (second half of yídàn)", note: "The sun (日) over a line, the horizon. To remember it: the sun just up. 元旦 (Yuándàn) = New Year's Day. Same sound as 但 and 蛋."}
+      - {id: zh5-01-g-xie, type: glyph, l2: "协", rom: "xié", l1: "to work together, to assist (first half of xiéyì)", note: "十 on the left, as in 博, and 办 on the right. Same sound as 鞋 (a shoe)."}
+      - {id: zh5-01-g-tuo, type: glyph, l2: "妥", rom: "tuǒ", l1: "proper, secure; settled (first half of tuǒxié)", note: "A hand (爫) over a woman (女). Third tone."}
+      - {id: zh5-01-g-run, type: glyph, l2: "润", rom: "rùn", l1: "moist; to moisten; a gain (second half of lìrùn)", note: "The water part 氵 and 闰 (rùn, a leap month), which gives the sound."}
+      - {id: zh5-01-g-ju, type: glyph, l2: "拒", rom: "jù", l1: "to refuse, to resist (first half of jùjué)", note: "The hand part 扌 and 巨 (jù, huge), which gives the sound. Same sound as 句 and 据."}
+      - {id: zh5-01-g-jue, type: glyph, l2: "绝", rom: "jué", l1: "to cut off; utterly (second half of jùjué)", note: "The silk part 纟 and 色. Same sound as 觉 in 觉得 and 决 in 决定. 绝对 (juéduì) = absolutely."}
+      - {id: zh5-01-g-xian, type: glyph, l2: "限", rom: "xiàn", l1: "a limit, a bound; to restrict (second half of qīxiàn)", note: "The 'hill' part 阝 on the left. Same sound as 现, 线 and 羡."}
+      - {id: zh5-01-g-cheng, type: glyph, l2: "诚", rom: "chéng", l1: "sincere, honest (first half of chéngyì)", note: "The speech part 讠 and 成, which gives the sound."}
+      - {id: zh5-01-g-kou, type: glyph, l2: "扣", rom: "kòu", l1: "to do up (a button); to deduct, to dock (second half of zhékòu)", note: "The hand part 扌 and 口, which gives the sound. 扣钱 = to dock money."}
+      - {id: zh5-01-g-ge, type: glyph, l2: "各", rom: "gè", l1: "each (of several), various", note: "A foot (夂) over a mouth (口). Same sound as 个. 各位 = everyone (to an audience)."}
+      - {id: zh5-01-g-di, type: glyph, l2: "低", rom: "dī", l1: "low; to lower (the head)", note: "The person part 亻 and 氐 (dǐ). First tone; 底 (the bottom) is third."}
+      - {id: zh5-01-tanpan, type: vocab, l2: "谈判", rom: "tánpàn", l1: "to negotiate; negotiations, talks", ex: "双方谈判了三天，终于签了合同。", ex_rom: "Shuāngfāng tánpàn le sān tiān, zhōngyú qiān le hétong.", ex_l1: "The two sides negotiated for three days and finally signed the contract."}
+      - {id: zh5-01-rangbu, type: vocab, l2: "让步", rom: "ràngbù", l1: "to make a concession, to give ground; a concession", ex: "价格上我们可以让步，但是交货时间不能改。", ex_rom: "Jiàgé shang wǒmen kěyǐ ràngbù, dànshì jiāohuò shíjiān bù néng gǎi.", ex_l1: "We can give ground on the price, but the delivery date can't change."}
+      - {id: zh5-01-tuoxie, type: vocab, l2: "妥协", rom: "tuǒxié", l1: "to compromise, to meet halfway; a compromise", ex: "谈到最后，双方都只好妥协了。", ex_rom: "Tán dào zuìhòu, shuāngfāng dōu zhǐhǎo tuǒxié le.", ex_l1: "In the end both sides had to compromise."}
+      - {id: zh5-01-xieyi, type: vocab, l2: "协议", rom: "xiéyì", l1: "an agreement (reached in talks)", ex: "两家公司签了一份合作协议。", ex_rom: "Liǎng jiā gōngsī qiān le yí fèn hézuò xiéyì.", ex_l1: "The two companies have signed an agreement to work together."}
+      - {id: zh5-01-chengben, type: vocab, l2: "成本", rom: "chéngběn", l1: "cost, costs (of making, or buying in, what you sell)", ex: "今年的成本涨了不少，我们不能再给折扣了。", ex_rom: "Jīnnián de chéngběn zhǎng le bù shǎo, wǒmen bù néng zài gěi zhékòu le.", ex_l1: "Our costs have gone up a good deal this year: we can't give any more discount."}
+      - {id: zh5-01-lirun, type: vocab, l2: "利润", rom: "lìrùn", l1: "profit", ex: "东西卖得很多，利润却不高。", ex_rom: "Dōngxi mài de hěn duō, lìrùn què bù gāo.", ex_l1: "We sell a great deal, yet the profit is low."}
+      - {id: zh5-01-jujue, type: vocab, l2: "拒绝", rom: "jùjué", l1: "to refuse, to turn down", ex: "他们拒绝了我们的报价。", ex_rom: "Tāmen jùjué le wǒmen de bàojià.", ex_l1: "They turned down our quote."}
+      - {id: zh5-01-qixian, type: vocab, l2: "期限", rom: "qīxiàn", l1: "a time limit, a deadline (set for something to be done)", ex: "合同的期限是两年。", ex_rom: "Hétong de qīxiàn shì liǎng nián.", ex_l1: "The contract runs for two years."}
+      - {id: zh5-01-chengyi, type: vocab, l2: "诚意", rom: "chéngyì", l1: "good faith, sincerity", ex: "我们是带着诚意来谈的。", ex_rom: "Wǒmen shì dài zhe chéngyì lái tán de.", ex_l1: "We've come to these talks in good faith."}
+      - {id: zh5-01-hekuang, type: vocab, l2: "何况", rom: "hékuàng", l1: "let alone, not to mention (a case that follows all the more)", ex: "这个问题连老师都答不出来，何况学生呢？", ex_rom: "Zhège wèntí lián lǎoshī dōu dá bu chūlai, hékuàng xuésheng ne?", ex_l1: "Even the teacher can't answer this question, let alone the students."}
+      - {id: zh5-01-kuangqie, type: vocab, l2: "况且", rom: "kuàngqiě", l1: "moreover (backing a point with one more reason)", alt: ["再说", "zàishuō", "而且", "érqiě", "何况", "hékuàng", "另外", "lìngwài", "此外", "cǐwài"], ex: "现在太晚了，况且外面还在下雨，明天再走吧。", ex_rom: "Xiànzài tài wǎn le, kuàngqiě wàimian hái zài xià yǔ, míngtiān zài zǒu ba.", ex_l1: "It's too late now, and besides, it's still raining outside: go tomorrow."}
+      - {id: zh5-01-yidan, type: vocab, l2: "一旦", rom: "yídàn", l1: "once, the moment (something happens, and there is no going back)", ex: "合同一旦签了，就不能随便改了。", ex_rom: "Hétong yídàn qiān le, jiù bù néng suíbiàn gǎi le.", ex_l1: "Once the contract is signed, it can't just be changed."}
+      - {id: zh5-01-dixian, type: phrase, l2: "这是我们的底线。", rom: "Zhè shì wǒmen de dǐxiàn.", l1: "We can't go any further than this. (this is our bottom line)", alt: ["这就是我们的底线。", "Zhè jiù shì wǒmen de dǐxiàn."]}
+      - {id: zh5-01-gerangyibu, type: phrase, l2: "我们各让一步吧。", rom: "Wǒmen gè ràng yí bù ba.", l1: "Let's meet each other halfway. (each give a step)", alt: ["我们双方各让一步吧。", "Wǒmen shuāngfāng gè ràng yí bù ba.", "双方各让一步吧。", "Shuāngfāng gè ràng yí bù ba.", "我们都让一步吧。", "Wǒmen dōu ràng yí bù ba."]}
+      - {id: zh5-01-yiyanweiding, type: phrase, l2: "一言为定！", rom: "Yì yán wéi dìng!", l1: "It's a deal! (one word, and it's settled)", alt: ["好，一言为定！", "Hǎo, yì yán wéi dìng!"], note: "为 is read wéi here, as in 认为 and 称为. 言 = a word, speech."}
+      - {id: zh5-01-c1, type: cloze, text: "这么简单的事，连孩子都会做，___大人呢？", answer: "何况", alt: ["hékuàng", "更何况", "gèng hékuàng"], l1: "Even a child can do something this simple, so of course a grown-up can.", note: "连 … 都 …，何况 … 呢: let alone. 况且 will not do here. 大人 (dàren) = a grown-up."}
+      - {id: zh5-01-c2, type: cloze, text: "他们的报价太高，___交货时间也太晚，我们不能接受。", answer: "况且", alt: ["kuàngqiě", "而且", "érqiě", "再说", "zàishuō", "何况", "hékuàng", "另外", "lìngwài", "此外", "cǐwài", "其次", "qícì", "而", "ér"], l1: "Their quote is too high, and besides, the delivery date is too late: we can't accept it.", note: "Adding one more reason: 况且, 而且, 再说, 另外, 此外 or 何况, or 其次 (secondly); in writing, 而 … 也 too. 接受 (jiēshòu) = to accept."}
+      - {id: zh5-01-c3, type: cloze, text: "这种机会___错过，就再也没有了。", answer: "一旦", alt: ["yídàn", "如果", "rúguǒ", "要是", "yàoshi"], l1: "Miss a chance like this and it's gone for good.", note: "一旦: once it has happened, there is no going back. 如果 or 要是 is a plainer 'if'. 错过 (cuòguò) = to miss (a chance)."}
+      - {id: zh5-01-c4, type: cloze, text: "这是我们最后一次___，价格不能再低了。", answer: "让步", alt: ["ràngbù"], l1: "This is our last concession: the price can't go any lower."}
+      - {id: zh5-01-c5, type: cloze, text: "我们公司今年的___比去年多了三成。", answer: "利润", alt: ["lìrùn"], l1: "Our company's profit this year is thirty per cent up on last year.", note: "成 = a tenth: 三成 = thirty per cent."}
+      - {id: zh5-01-c6, type: cloze, text: "他们___了我们的要求，谈判没有成功。", answer: "拒绝", alt: ["jùjué"], l1: "They turned down our request, and the talks failed."}
+      - {id: zh5-01-c7, type: cloze, text: "这份合同的___是三年，到期以后可以再签。", answer: "期限", alt: ["qīxiàn"], l1: "This contract runs for three years; when it expires, it can be renewed.", note: "到期 (dàoqī) = to fall due, to expire."}
+      - id: zh5-01-d1
+        type: dialogue
+        title: "An order for desks"
+        scene: "Your company is buying two thousand office desks. You meet the supplier's sales manager, Mr Zhao."
+        you: B
+        lines:
+          - {who: A, l2: "这是我们的报价：每张桌子五百块。", rom: "Zhè shì wǒmen de bàojià: měi zhāng zhuōzi wǔbǎi kuài.", l1: "Here's our quote: five hundred yuan a desk."}
+          - {who: B, l2: "太贵了。我们要买两千张，能不能打个折？", rom: "Tài guì le. Wǒmen yào mǎi liǎngqiān zhāng, néng bu néng dǎ ge zhé?", l1: "That's too dear. We're buying two thousand: could you give us a discount?", alt: ["太贵了。我们要买两千张，能打个折吗？", "Tài guì le. Wǒmen yào mǎi liǎngqiān zhāng, néng dǎ ge zhé ma?", "太贵了。我们买两千张，能不能打个折？", "Tài guì le. Wǒmen mǎi liǎngqiān zhāng, néng bu néng dǎ ge zhé?", "太贵了。我们要买两千张，能不能打折？", "Tài guì le. Wǒmen yào mǎi liǎngqiān zhāng, néng bu néng dǎzhé?"]}
+          - {who: A, l2: "这个价格已经很低了，何况还不用你们付运费。", rom: "Zhège jiàgé yǐjīng hěn dī le, hékuàng hái bú yòng nǐmen fù yùnfèi.", l1: "That price is already very low, and what's more, you don't pay for delivery."}
+          - {who: B, l2: "别的公司给我们的报价比你们低一成。", rom: "Bié de gōngsī gěi wǒmen de bàojià bǐ nǐmen dī yì chéng.", l1: "Another company has quoted us ten per cent less than you.", alt: ["别的公司的报价比你们低一成。", "Bié de gōngsī de bàojià bǐ nǐmen dī yì chéng.", "另外一家公司的报价比你们低一成。", "Lìngwài yì jiā gōngsī de bàojià bǐ nǐmen dī yì chéng."]}
+          - {who: A, l2: "那我们最多打九五折，这是我们的底线。", rom: "Nà wǒmen zuì duō dǎ jiǔ wǔ zhé, zhè shì wǒmen de dǐxiàn.", l1: "Then the most we can do is five per cent off. That's our bottom line."}
+          - {who: B, l2: "我们是带着诚意来的，况且以后还会长期合作。", rom: "Wǒmen shì dài zhe chéngyì lái de, kuàngqiě yǐhòu hái huì chángqī hézuò.", l1: "We've come in good faith, and besides, we'll be working with you for a long time to come.", alt: ["我们是带着诚意来的，而且以后还会长期合作。", "Wǒmen shì dài zhe chéngyì lái de, érqiě yǐhòu hái huì chángqī hézuò.", "我们是带着诚意来的，况且以后还会一直合作。", "Wǒmen shì dài zhe chéngyì lái de, kuàngqiě yǐhòu hái huì yìzhí hézuò.", "我们很有诚意，况且以后还会长期合作。", "Wǒmen hěn yǒu chéngyì, kuàngqiě yǐhòu hái huì chángqī hézuò."]}
+          - {who: A, l2: "好吧，我们各让一步，打九折。可是你们得先付三成。", rom: "Hǎo ba, wǒmen gè ràng yí bù, dǎ jiǔ zhé. Kěshì nǐmen děi xiān fù sān chéng.", l1: "All right, let's each give a little: ten per cent off. But you'll have to pay thirty per cent up front."}
+          - {who: B, l2: "没问题。交货的期限是多长时间？", rom: "Méi wèntí. Jiāohuò de qīxiàn shì duō cháng shíjiān?", l1: "That's fine. How long have you got to deliver? (the deadline)", alt: ["没问题。交货的期限是多久？", "Méi wèntí. Jiāohuò de qīxiàn shì duō jiǔ?", "好的。交货的期限是多长时间？", "Hǎo de. Jiāohuò de qīxiàn shì duō cháng shíjiān?", "没问题。什么时候交货？", "Méi wèntí. Shénme shíhou jiāohuò?"]}
+          - {who: A, l2: "一个月以内。一旦晚了，我们按合同赔偿。", rom: "Yí ge yuè yǐnèi. Yídàn wǎn le, wǒmen àn hétong péicháng.", l1: "Within a month. If we're ever late, we'll pay compensation as the contract says."}
+          - {who: B, l2: "好，一言为定！明天我们就签协议。", rom: "Hǎo, yì yán wéi dìng! Míngtiān wǒmen jiù qiān xiéyì.", l1: "Good, it's a deal! We'll sign the agreement tomorrow.", alt: ["好，一言为定！我们明天就签协议。", "Hǎo, yì yán wéi dìng! Wǒmen míngtiān jiù qiān xiéyì.", "一言为定！明天我们就签协议。", "Yì yán wéi dìng! Míngtiān wǒmen jiù qiān xiéyì.", "好，一言为定！明天我们签合同。", "Hǎo, yì yán wéi dìng! Míngtiān wǒmen qiān hétong."]}
+
+  # ───────────────────────────────────────────────────────────────── 2
+  - id: zh5-02
+    title: "Academic writing: as far as … goes, in … view"
+    goal: "I can talk and write about a thesis, its sources, data and conclusions, and frame a point formally with 就 … 而言, 对 … 而言 and 在 … 看来."
+    notes: |
+      Formal writing frames each point: in what respect it holds, whom it concerns, whose view it is.
+
+      ## 就 … 而言: as far as … goes
+      **就** + a topic + **而言** says in what respect a judgement holds: **就**价格**而言**，第一个方案最好。 **就我个人而言** is "speaking for myself". In speech, 就 … 来说 says the same.
+
+      ## 对 … 而言: for, to
+      **对** + a person or a group + **而言** is the written twin of 对 … 来说 (B1): **对**学生**而言**，这本书太难了。 It says whom the point concerns.
+
+      ## 在 … 看来: in … view
+      **在** + a person + **看来** says whose opinion it is: **在**很多学者**看来**，这个结论还不够严谨。 Only people go in the middle, and the frame takes 在, never 对. 看来 alone, opening a sentence, is "it seems": 看来他不会来了。
+
+      ## Writing a paper
+      A 论文 is a paper or a thesis, and 学术 is the world of scholarship, where 学者 (xuézhě) are scholars. You read the 文献 (the literature), 引用 (quote) what others have found and 注明 (zhùmíng) its 出处 (chūchù, the source); to copy without saying so is 抄袭. A study starts from a 假设, collects 数据 and reaches a 结论; you 得出 (déchū) a conclusion. A paper opens with a 摘要 (zhāiyào, an abstract), and is 发表 (published) in a journal. 上述 (shàngshù) is "the above, set out above", 部分 (bùfen) a part, 题目 (tímù) a title or a topic, and 作者 (zuòzhě) the author.
+    items:
+      - {id: zh5-02-g-xian, type: glyph, l2: "献", rom: "xiàn", l1: "to offer, to present (second half of wénxiàn)", note: "南 on the left and 犬 (a dog) on the right. Same sound as 现, 线 and 限."}
+      - {id: zh5-02-g-chao, type: glyph, l2: "抄", rom: "chāo", l1: "to copy (out); to copy someone's work", note: "The hand part 扌 and 少. First tone; 炒 (to stir-fry) is third."}
+      - {id: zh5-02-g-xi, type: glyph, l2: "袭", rom: "xí", l1: "to raid, to attack by surprise (second half of chāoxí)", note: "龙 (lóng, a dragon) over 衣 (clothes). Same sound as 习."}
+      - {id: zh5-02-g-jin, type: glyph, l2: "谨", rom: "jǐn", l1: "careful, cautious (second half of yánjǐn)", note: "The speech part 讠. Same sound as 仅 and 尽 in 尽管."}
+      - {id: zh5-02-g-shu, type: glyph, l2: "述", rom: "shù", l1: "to relate, to narrate (in shàngshù, the above)", note: "The walking part 辶 and 术, which gives the sound. Same sound as 术 in 艺术."}
+      - {id: zh5-02-g-kuo, type: glyph, l2: "括", rom: "kuò", l1: "to include; to draw together (second half of gàikuò)", note: "The hand part 扌 and 舌 (the tongue). 包括 (bāokuò) = to include."}
+      - {id: zh5-02-g-fan, type: glyph, l2: "范", rom: "fàn", l1: "a model, an example to follow; limits (first half of fànwéi)", note: "The grass part 艹 on top. Same sound as 饭."}
+      - {id: zh5-02-g-wei, type: glyph, l2: "围", rom: "wéi", l1: "to enclose, to gather round; all round (second half of fànwéi)", note: "An enclosure (囗) round 韦. Same sound as 为 in 认为. 周围 (zhōuwéi) = all around."}
+      - {id: zh5-02-g-jiao, type: glyph, l2: "角", rom: "jiǎo", l1: "a horn; an angle, a corner (first half of jiǎodù); a tenth of a yuan", note: "Once a picture of a horn. 一角钱 = ten fen. Same sound as 饺 in 饺子."}
+      - {id: zh5-02-g-she, type: glyph, l2: "设", rom: "shè", l1: "to set in place, to arrange; to suppose (second half of jiǎshè)", note: "The speech part 讠. Same sound as 舍 in 宿舍 and 社."}
+      - {id: zh5-02-g-zhai, type: glyph, l2: "摘", rom: "zhāi", l1: "to take off (glasses, a hat); to pick off (fruit, a flower); to extract (first half of zhāiyào)", note: "The hand part 扌. First tone. 摘苹果 = to pick apples."}
+      - {id: zh5-02-lunwen, type: vocab, l2: "论文", rom: "lùnwén", l1: "a paper, a thesis (an academic piece of writing)", ex: "她的博士论文写的是中国古代的诗。", ex_rom: "Tā de bóshì lùnwén xiě de shì Zhōngguó gǔdài de shī.", ex_l1: "Her doctoral thesis is on ancient Chinese poetry."}
+      - {id: zh5-02-xueshu, type: vocab, l2: "学术", rom: "xuéshù", l1: "academic; learning, academic research", ex: "这次学术会议有三百多位学者参加。", ex_rom: "Zhè cì xuéshù huìyì yǒu sānbǎi duō wèi xuézhě cānjiā.", ex_l1: "Over three hundred scholars are taking part in this academic conference."}
+      - {id: zh5-02-wenxian, type: vocab, l2: "文献", rom: "wénxiàn", l1: "the literature (on a subject), written sources", ex: "写论文以前，要先看很多文献。", ex_rom: "Xiě lùnwén yǐqián, yào xiān kàn hěn duō wénxiàn.", ex_l1: "Before writing a thesis, you need to read a lot of the literature."}
+      - {id: zh5-02-yinyong, type: vocab, l2: "引用", rom: "yǐnyòng", l1: "to quote, to cite", ex: "他在论文里引用了很多别人的数据。", ex_rom: "Tā zài lùnwén li yǐnyòng le hěn duō biérén de shùjù.", ex_l1: "In his thesis he cites a great deal of other people's data."}
+      - {id: zh5-02-chaoxi, type: vocab, l2: "抄袭", rom: "chāoxí", l1: "to plagiarise; plagiarism", ex: "抄袭别人的论文是很严重的问题。", ex_rom: "Chāoxí biérén de lùnwén shì hěn yánzhòng de wèntí.", ex_l1: "Plagiarising someone else's paper is a very serious matter."}
+      - {id: zh5-02-yanjin, type: vocab, l2: "严谨", rom: "yánjǐn", l1: "rigorous, meticulous (in method)", ex: "王老师做研究非常严谨。", ex_rom: "Wáng lǎoshī zuò yánjiū fēicháng yánjǐn.", ex_l1: "Professor Wang is extremely rigorous in his research."}
+      - {id: zh5-02-jielun, type: vocab, l2: "结论", rom: "jiélùn", l1: "a conclusion (what a study or an argument finds)", ex: "根据上述数据，我们得出了一个结论。", ex_rom: "Gēnjù shàngshù shùjù, wǒmen déchū le yí ge jiélùn.", ex_l1: "From the figures above, we have reached a conclusion."}
+      - {id: zh5-02-jiashe, type: vocab, l2: "假设", rom: "jiǎshè", l1: "a hypothesis; to suppose (for the sake of argument)", ex: "这只是一个假设，还需要数据来证明。", ex_rom: "Zhè zhǐ shì yí ge jiǎshè, hái xūyào shùjù lái zhèngmíng.", ex_l1: "This is only a hypothesis: it still needs data to prove it.", note: "证明 is also a verb: to prove."}
+      - {id: zh5-02-gaikuo, type: vocab, l2: "概括", rom: "gàikuò", l1: "to summarise, to boil down (in a few words); general, broad", ex: "请你用一句话概括这篇文章。", ex_rom: "Qǐng nǐ yòng yí jù huà gàikuò zhè piān wénzhāng.", ex_l1: "Please sum up this article in one sentence.", note: "文章 (wénzhāng) = an article, a piece of writing."}
+      - {id: zh5-02-fanwei, type: vocab, l2: "范围", rom: "fànwéi", l1: "scope, range, extent", ex: "这个问题不在我们的研究范围之内。", ex_rom: "Zhège wèntí bú zài wǒmen de yánjiū fànwéi zhī nèi.", ex_l1: "This question lies outside the scope of our research."}
+      - {id: zh5-02-jiaodu, type: vocab, l2: "角度", rom: "jiǎodù", l1: "an angle; a point from which you look at something", ex: "换一个角度看，这件事也不是坏事。", ex_rom: "Huàn yí ge jiǎodù kàn, zhè jiàn shì yě bú shì huài shì.", ex_l1: "Looked at from another angle, it isn't such a bad thing."}
+      - {id: zh5-02-fabiao, type: vocab, l2: "发表", rom: "fābiǎo", l1: "to publish (a paper, an article); to make (a speech, a statement)", ex: "他的第一篇论文是在大学的时候发表的。", ex_rom: "Tā de dì-yī piān lùnwén shì zài dàxué de shíhou fābiǎo de.", ex_l1: "He published his first paper while he was at university."}
+      - {id: zh5-02-zaiwokanlai, type: phrase, l2: "在我看来，这个结论还不够严谨。", rom: "Zài wǒ kànlái, zhège jiélùn hái bú gòu yánjǐn.", l1: "In my view, this conclusion isn't rigorous enough yet.", alt: ["在我看来，这个结论不够严谨。", "Zài wǒ kànlái, zhège jiélùn bú gòu yánjǐn.", "我认为这个结论还不够严谨。", "Wǒ rènwéi zhège jiélùn hái bú gòu yánjǐn."]}
+      - {id: zh5-02-jiuwogereneryan, type: phrase, l2: "就我个人而言，我同意这个观点。", rom: "Jiù wǒ gèrén éryán, wǒ tóngyì zhège guāndiǎn.", l1: "Speaking for myself, I agree with this view.", alt: ["就我个人来说，我同意这个观点。", "Jiù wǒ gèrén lái shuō, wǒ tóngyì zhège guāndiǎn.", "对我个人而言，我同意这个观点。", "Duì wǒ gèrén éryán, wǒ tóngyì zhège guāndiǎn.", "就我个人而言，我同意这个看法。", "Jiù wǒ gèrén éryán, wǒ tóngyì zhège kànfǎ."]}
+      - {id: zh5-02-zhumingchuchu, type: phrase, l2: "引用的时候要注明出处。", rom: "Yǐnyòng de shíhou yào zhùmíng chūchù.", l1: "When you quote, you must say where it comes from.", alt: ["引用的时候一定要注明出处。", "Yǐnyòng de shíhou yídìng yào zhùmíng chūchù.", "引用的时候得注明出处。", "Yǐnyòng de shíhou děi zhùmíng chūchù."]}
+      - {id: zh5-02-c1, type: cloze, text: "就价格___，第一个方案最便宜。", answer: "而言", alt: ["éryán", "来说", "lái shuō"], l1: "As far as price goes, the first plan is the cheapest.", note: "就 … 而言, or 就 … 来说 in speech. 方案 (fāng'àn) = a plan, a proposal."}
+      - {id: zh5-02-c2, type: cloze, text: "这个问题___他看来并不复杂。", answer: "在", alt: ["zài", "据", "jù", "依", "yī", "照", "zhào", "以", "yǐ"], l1: "In his view, this problem isn't complicated at all.", note: "在 … 看来: whose view it is; 据, 依, 照 and 以 … 看来 say it too. Never 对 … 看来."}
+      - {id: zh5-02-c3, type: cloze, text: "写论文可以___别人的观点，但是一定要注明出处。", answer: "引用", alt: ["yǐnyòng", "用", "yòng"], l1: "In a thesis you may quote other people's views, but you must always say where they come from."}
+      - {id: zh5-02-c4, type: cloze, text: "这篇论文有一半是从网上___来的，作者被学校开除了。", answer: "抄", alt: ["chāo", "抄袭", "chāoxí"], l1: "Half of this thesis was copied from the internet, and its author has been sent down.", note: "开除 (kāichú) = to expel, to dismiss."}
+      - {id: zh5-02-c5, type: cloze, text: "这篇文章的___太大了，最好只写一个问题。", answer: "范围", alt: ["fànwéi", "题目", "tímù"], l1: "This article covers too much ground: it would be better to take just one question."}
+      - {id: zh5-02-c6, type: cloze, text: "换一个___想一想，你就会明白他为什么这么做。", answer: "角度", alt: ["jiǎodù", "方向", "fāngxiàng"], l1: "Look at it from another angle and you'll see why he did it.", note: "换个角度 is the usual way to say it; 换个方向 says it too."}
+      - {id: zh5-02-c7, type: cloze, text: "他的话可以___为一句：钱太少了。", answer: "概括", alt: ["gàikuò"], l1: "What he said can be summed up in one line: there's too little money."}
+      - id: zh5-02-d1
+        type: dialogue
+        title: "The draft thesis"
+        scene: "You are writing a master's thesis at a Chinese university. Your supervisor, Professor Wang, has read your draft."
+        you: B
+        lines:
+          - {who: A, l2: "你的论文我看了，摘要写得不错，可是范围太大了。", rom: "Nǐ de lùnwén wǒ kàn le, zhāiyào xiě de búcuò, kěshì fànwéi tài dà le.", l1: "I've read your thesis. The abstract is well written, but it covers too much ground."}
+          - {who: B, l2: "那您觉得我应该怎么改？", rom: "Nà nín juéde wǒ yīnggāi zěnme gǎi?", l1: "So how do you think I should change it?", alt: ["那您看我应该怎么改？", "Nà nín kàn wǒ yīnggāi zěnme gǎi?", "那我应该怎么改？", "Nà wǒ yīnggāi zěnme gǎi?", "您觉得我应该怎么改？", "Nín juéde wǒ yīnggāi zěnme gǎi?"]}
+          - {who: A, l2: "在我看来，你只写一个城市就够了。", rom: "Zài wǒ kànlái, nǐ zhǐ xiě yí ge chéngshì jiù gòu le.", l1: "In my view, one city would be enough."}
+          - {who: B, l2: "好的。就数据而言，我还需要做调查吗？", rom: "Hǎo de. Jiù shùjù éryán, wǒ hái xūyào zuò diàochá ma?", l1: "Right. As far as data goes, do I still need to do a survey?", alt: ["好的。就数据来说，我还需要做调查吗？", "Hǎo de. Jiù shùjù lái shuō, wǒ hái xūyào zuò diàochá ma?", "好。就数据而言，我还需要做调查吗？", "Hǎo. Jiù shùjù éryán, wǒ hái xūyào zuò diàochá ma?", "好的。就数据而言，我还要做调查吗？", "Hǎo de. Jiù shùjù éryán, wǒ hái yào zuò diàochá ma?"]}
+          - {who: A, l2: "需要。而且你引用的文献太少了，要多看一些。", rom: "Xūyào. Érqiě nǐ yǐnyòng de wénxiàn tài shǎo le, yào duō kàn yìxiē.", l1: "Yes. And you cite too little of the literature: you need to read more."}
+          - {who: B, l2: "引用别人的观点，都要注明出处吗？", rom: "Yǐnyòng biérén de guāndiǎn, dōu yào zhùmíng chūchù ma?", l1: "Do I have to give a source every time I quote someone else's view?", alt: ["引用别人的观点，都得注明出处吗？", "Yǐnyòng biérén de guāndiǎn, dōu děi zhùmíng chūchù ma?", "引用别人的观点，都要写出处吗？", "Yǐnyòng biérén de guāndiǎn, dōu yào xiě chūchù ma?"]}
+          - {who: A, l2: "当然，否则就是抄袭。在学术上，这是很严重的问题。", rom: "Dāngrán, fǒuzé jiù shì chāoxí. Zài xuéshù shang, zhè shì hěn yánzhòng de wèntí.", l1: "Of course, or it's plagiarism. In academic work, that's a very serious matter."}
+          - {who: B, l2: "我一定注意。那结论部分呢？", rom: "Wǒ yídìng zhùyì. Nà jiélùn bùfen ne?", l1: "I'll be careful. And the conclusion?", alt: ["我一定注意。结论部分呢？", "Wǒ yídìng zhùyì. Jiélùn bùfen ne?", "我会注意的。那结论部分呢？", "Wǒ huì zhùyì de. Nà jiélùn bùfen ne?", "我一定注意。那结论呢？", "Wǒ yídìng zhùyì. Nà jiélùn ne?"]}
+          - {who: A, l2: "结论要严谨，没有数据的话，别说得太绝对。", rom: "Jiélùn yào yánjǐn, méiyǒu shùjù dehuà, bié shuō de tài juéduì.", l1: "The conclusion must be rigorous: where you have no data, don't be too categorical."}
+          - {who: B, l2: "谢谢您。下个月我把改好的论文发给您。", rom: "Xièxie nín. Xià ge yuè wǒ bǎ gǎi hǎo de lùnwén fā gěi nín.", l1: "Thank you. I'll send you the revised thesis next month.", alt: ["谢谢您。下个月我把改好的论文发给您看。", "Xièxie nín. Xià ge yuè wǒ bǎ gǎi hǎo de lùnwén fā gěi nín kàn.", "谢谢。下个月我把改好的论文发给您。", "Xièxie. Xià ge yuè wǒ bǎ gǎi hǎo de lùnwén fā gěi nín.", "谢谢您。我下个月把改好的论文发给您。", "Xièxie nín. Wǒ xià ge yuè bǎ gǎi hǎo de lùnwén fā gěi nín."]}
+
+  # ───────────────────────────────────────────────────────────────── 3
+  - id: zh5-03
+    title: "Sayings from the classics: 之, 其, 以, 于, 乃, 则, 亦"
+    goal: "I can understand and use sayings and set phrases built on the classical words 之, 其, 以, 于, 乃, 则 and 亦, and say what each stands for in modern Chinese."
+    notes: |
+      Formal Chinese keeps a handful of words from the classical language, above all in sayings, 成语 and signs. Each has a modern stand-in.
+
+      | classical | modern | in a saying |
+      |---|---|---|
+      | **之** | 的; (after a verb) 他, 它 (tā) | 千里**之**行 (a journey of a thousand li) |
+      | **其** | 他的, 它的, 他们的 | 名副**其**实 (the name fits its reality) |
+      | **以** | 用, 拿 (with, by) | **以**身作则 (take yourself as the model) |
+      | **于** | 在, 从; 比 | 青出**于**蓝 (blue comes from the indigo plant) |
+      | **乃** | 是, 就是 | 失败**乃**成功之母 |
+      | **则** | 就 | 欲速**则**不达 |
+      | **亦** | 也 | 不**亦**乐乎 |
+
+      A sign that says 请勿吸烟 (qǐng wù xīyān) is "no smoking": **勿** is the written 别 or 不要.
+
+      Many sayings come from the 论语 (Lúnyǔ, the *Analects*), the recorded sayings of 孔子 (Kǒngzǐ, Confucius): 己所不欲，勿施于人, "what you would not want for yourself, do not do to others", and 欲速则不达, "want it fast and you will not get there". The first passage of the *Analects* asks: 有朋自远方来，不亦乐乎？ (a friend comes from afar: is that not a joy?). In modern speech 不亦乐乎 has changed its meaning: after 得 it is "no end, like mad": 忙得不亦乐乎.
+
+      千里之行，始于足下 is from the 老子 (Lǎozǐ, the *Daodejing*): a journey of a thousand li begins beneath your feet. 青出于蓝 is from the 荀子 (Xúnzǐ): the blue dye comes from the indigo plant yet is bluer than the plant, as a pupil can outdo the teacher. 现代 (xiàndài) is modern, 意见 (yìjian) an opinion, 流利 (liúlì) fluent and 反而 (fǎn'ér) "on the contrary, instead". 哪里哪里 (nǎlǐ nǎlǐ) is the modest "not at all" to a compliment.
+    items:
+      - {id: zh5-03-g-nai, type: glyph, l2: "乃", rom: "nǎi", l1: "(classical) is indeed, is none other than", note: "Third tone, like 奶 in 奶奶, which has 女 beside 乃."}
+      - {id: zh5-03-g-yi, type: glyph, l2: "亦", rom: "yì", l1: "(classical) likewise: the written yě", note: "Same sound as 意, 议, 忆 and 艺."}
+      - {id: zh5-03-g-fu, type: glyph, l2: "副", rom: "fù", l1: "deputy, vice-; to match (in míngfù-qíshí); a set, a pair (measure word)", note: "The knife part 刂 on the right. Same sound as 父, 付 and 负. 副经理 = a deputy manager; 一副眼镜 = a pair of glasses."}
+      - {id: zh5-03-g-mo, type: glyph, l2: "莫", rom: "mò", l1: "(classical) no one, nothing, none", note: "The grass part 艹 on top, 日 (the sun) in the middle and 大 at the bottom: once, the sun setting in the grass. To remember it: the sun gone into the grass, and nothing left to see."}
+      - {id: zh5-03-g-miao, type: glyph, l2: "妙", rom: "miào", l1: "ingenious; marvellous, subtle", note: "The woman part 女 and 少. Fourth tone."}
+      - {id: zh5-03-g-qing, type: glyph, l2: "青", rom: "qīng", l1: "blue-green, the colour of grass or a clear sky; young", note: "It gives the sound to 请, 清, 情 and 晴, which all have it on the right. 青年 (qīngnián) = young people."}
+      - {id: zh5-03-g-yu, type: glyph, l2: "欲", rom: "yù", l1: "(written) to wish, to desire; desire", note: "谷 (gǔ, a valley) on the left and 欠 (qiàn) on the right. Same sound as 育, 预 and 豫."}
+      - {id: zh5-03-g-wu, type: glyph, l2: "勿", rom: "wù", l1: "(written, on signs and in sayings) must not", note: "It is the right half of 物 (as in 礼物). Same sound as 务 in 服务. 请勿吸烟 = no smoking."}
+      - {id: zh5-03-g-shi, type: glyph, l2: "施", rom: "shī", l1: "to carry out, to put into effect; to bestow", note: "方 on the left and 也 in the bottom right. Same sound as 师, 失 and 诗."}
+      - {id: zh5-03-g-da, type: glyph, l2: "达", rom: "dá", l1: "to attain, to get as far as (in dàodá: to get to a place)", note: "The walking part 辶 and 大. Second tone, like 答. 到达 (dàodá) = to arrive."}
+      - {id: zh5-03-g-bai, type: glyph, l2: "败", rom: "bài", l1: "to be defeated; to fail (second half of shībài)", note: "Shells (贝), money, on the left and 攵 on the right, as in 教. Same sound as 拜."}
+      - {id: zh5-03-shibai, type: vocab, l2: "失败", rom: "shībài", l1: "to fail; a failure", ex: "他第一次创业失败了，可是没有放弃。", ex_rom: "Tā dì-yī cì chuàngyè shībài le, kěshì méiyǒu fàngqì.", ex_l1: "His first business failed, but he didn't give up."}
+      - {id: zh5-03-yishenzuoze, type: vocab, l2: "以身作则", rom: "yǐshēn-zuòzé", l1: "to set an example by your own conduct", ex: "想让孩子少玩手机，父母应该先以身作则。", ex_rom: "Xiǎng ràng háizi shǎo wán shǒujī, fùmǔ yīnggāi xiān yǐshēn-zuòzé.", ex_l1: "If parents want their children to spend less time on their phones, they should set an example first.", note: "以 = 用, 则 = a model: 'take yourself as the model'."}
+      - {id: zh5-03-ziyiweishi, type: vocab, l2: "自以为是", rom: "zìyǐwéishì", l1: "to think yourself always right, opinionated", ex: "他太自以为是了，从来不听别人的意见。", ex_rom: "Tā tài zìyǐwéishì le, cónglái bù tīng biérén de yìjian.", ex_l1: "He's far too opinionated: he never listens to anyone else."}
+      - {id: zh5-03-mingfuqishi, type: vocab, l2: "名副其实", rom: "míngfù-qíshí", l1: "worthy of the name, true to its name", ex: "这儿冬天零下三十度，是名副其实的冰城。", ex_rom: "Zhèr dōngtiān língxià sānshí dù, shì míngfù-qíshí de bīngchéng.", ex_l1: "Winters here go down to thirty below: it's an ice city worthy of the name.", note: "冰城, the ice city, is what people call 哈尔滨 (Hā'ěrbīn, Harbin)."}
+      - {id: zh5-03-momingqimiao, type: vocab, l2: "莫名其妙", rom: "mòmíng-qímiào", l1: "baffling, for no reason anyone can see", ex: "他莫名其妙地生气了，谁也不知道为什么。", ex_rom: "Tā mòmíng-qímiào de shēngqì le, shéi yě bù zhīdào wèi shénme.", ex_l1: "He got angry out of the blue, and nobody knows why.", note: "'No one can name its wonder'."}
+      - {id: zh5-03-buyilehu, type: vocab, l2: "不亦乐乎", rom: "búyìlèhū", l1: "(after 得) like mad, flat out; (classical) is it not a joy?", ex: "快过年了，妈妈每天都忙得不亦乐乎。", ex_rom: "Kuài guònián le, māma měi tiān dōu máng de búyìlèhū.", ex_l1: "It's nearly New Year, and Mum is rushed off her feet every day."}
+      - {id: zh5-03-zongeryanzhi, type: vocab, l2: "总而言之", rom: "zǒng'éryánzhī", l1: "in a word, all told (the full form of zǒngzhī)", alt: ["总之", "zǒngzhī"], ex: "价格太高，时间太紧，总而言之，这个方案不行。", ex_rom: "Jiàgé tài gāo, shíjiān tài jǐn, zǒng'éryánzhī, zhège fāng'àn bù xíng.", ex_l1: "The price is too high and the time too short: in a word, this plan won't do."}
+      - {id: zh5-03-jiuerjiuzhi, type: vocab, l2: "久而久之", rom: "jiǔ'érjiǔzhī", l1: "as time goes by, little by little over a long time", ex: "他每天晚上都玩手机玩到两点，久而久之，身体就不好了。", ex_rom: "Tā měi tiān wǎnshang dōu wán shǒujī wán dào liǎng diǎn, jiǔ'érjiǔzhī, shēntǐ jiù bù hǎo le.", ex_l1: "He was on his phone till two every night, and over time his health suffered."}
+      - {id: zh5-03-zhongsuozhouzhi, type: vocab, l2: "众所周知", rom: "zhòngsuǒzhōuzhī", l1: "as everyone knows, as is common knowledge", ex: "众所周知，吸烟对身体不好。", ex_rom: "Zhòngsuǒzhōuzhī, xīyān duì shēntǐ bù hǎo.", ex_l1: "As everyone knows, smoking is bad for you."}
+      - {id: zh5-03-xianeryijian, type: vocab, l2: "显而易见", rom: "xiǎn'éryìjiàn", l1: "self-evident, plain for all to see", ex: "这个计划的问题是显而易见的。", ex_rom: "Zhège jìhuà de wèntí shì xiǎn'éryìjiàn de.", ex_l1: "The trouble with this plan is plain to see."}
+      - {id: zh5-03-bujinzetui, type: vocab, l2: "不进则退", rom: "bújìn-zétuì", l1: "if you don't go forward, you go back", ex: "学外语不进则退，每天都要练一练。", ex_rom: "Xué wàiyǔ bújìn-zétuì, měi tiān dōu yào liàn yi liàn.", ex_l1: "With a foreign language, if you don't go forward you go back: practise every day."}
+      - {id: zh5-03-qingchuyulan, type: vocab, l2: "青出于蓝", rom: "qīngchūyúlán", l1: "the pupil outdoes the master (blue from the indigo plant)", ex: "她现在比她的老师还有名，真是青出于蓝。", ex_rom: "Tā xiànzài bǐ tā de lǎoshī hái yǒumíng, zhēn shì qīngchūyúlán.", ex_l1: "She's more famous than her teacher now: the pupil has outdone the master."}
+      - {id: zh5-03-shibainaichenggongzhimu, type: phrase, l2: "失败乃成功之母。", rom: "Shībài nǎi chénggōng zhī mǔ.", l1: "Failure is the mother of success.", alt: ["失败是成功之母。", "Shībài shì chénggōng zhī mǔ."]}
+      - {id: zh5-03-yusuzebuda, type: phrase, l2: "欲速则不达。", rom: "Yù sù zé bù dá.", l1: "More haste, less speed. (want it fast, and you won't get there)"}
+      - {id: zh5-03-jisuobuyu, type: phrase, l2: "己所不欲，勿施于人。", rom: "Jǐ suǒ bú yù, wù shī yú rén.", l1: "Do not do to others what you would not want done to you."}
+      - {id: zh5-03-c1, type: cloze, text: "别难过，失败___成功之母。", answer: "乃", alt: ["nǎi", "是", "shì", "为", "wéi", "就是", "jiù shì"], l1: "Don't be upset: failure is the mother of success.", note: "乃 = 是. 失败是成功之母 is heard too, and 为 (wéi) is classical for 是 as well."}
+      - {id: zh5-03-c2, type: cloze, text: "千里之行，始___足下。", answer: "于", alt: ["yú"], l1: "A journey of a thousand li begins beneath your feet.", note: "于 = 在 or 从. 始 = 开始."}
+      - {id: zh5-03-c3, type: cloze, text: "快考试了，大家都忙得___乐乎。", answer: "不亦", alt: ["búyì"], l1: "The exams are close, and everyone is rushed off their feet.", note: "亦 = 也: after 得, 不亦乐乎 is 'no end, like mad'."}
+      - {id: zh5-03-c4, type: cloze, text: "他是一个名副___实的球迷，每场比赛都看。", answer: "其", alt: ["qí"], l1: "He's a fan worthy of the name: he watches every match.", note: "其 = its: the name fits its reality."}
+      - {id: zh5-03-c5, type: cloze, text: "当领导的要___身作则，自己先做到。", answer: "以", alt: ["yǐ"], l1: "Those in charge must set an example and do it themselves first."}
+      - {id: zh5-03-c6, type: cloze, text: "这个人太___了，总觉得自己什么都对。", answer: "自以为是", alt: ["zìyǐwéishì"], l1: "That man is far too opinionated: he always thinks he's right about everything."}
+      - {id: zh5-03-c7, type: cloze, text: "这件事早就是___的了，你还不知道吗？", answer: "众所周知", alt: ["zhòngsuǒzhōuzhī"], l1: "This has long been common knowledge: didn't you know?"}
+      - id: zh5-03-d1
+        type: dialogue
+        title: "A scroll on the wall"
+        scene: "At a Chinese friend's flat you notice a scroll of calligraphy on the wall. Your friend, Xiao Lin, tells you about it."
+        you: B
+        lines:
+          - {who: A, l2: "这是我爷爷写的书法，你认识上面的字吗？", rom: "Zhè shì wǒ yéye xiě de shūfǎ, nǐ rènshi shàngmian de zì ma?", l1: "My grandfather did this calligraphy. Can you read the characters?"}
+          - {who: B, l2: "欲速则不达。可是这是什么意思？", rom: "Yù sù zé bù dá. Kěshì zhè shì shénme yìsi?", l1: "'More haste, less speed.' But what does it mean?", alt: ["欲速则不达。这是什么意思？", "Yù sù zé bù dá. Zhè shì shénme yìsi?", "欲速则不达。可是这句话是什么意思？", "Yù sù zé bù dá. Kěshì zhè jù huà shì shénme yìsi?"]}
+          - {who: A, l2: "意思是做事太着急，反而做不好。", rom: "Yìsi shì zuò shì tài zháojí, fǎn'ér zuò bu hǎo.", l1: "It means that if you rush things, you end up doing them badly."}
+          - {who: B, l2: "这是古代的汉语吧？跟现代汉语不太一样。", rom: "Zhè shì gǔdài de Hànyǔ ba? Gēn xiàndài Hànyǔ bú tài yíyàng.", l1: "That's ancient Chinese, isn't it? It's not quite like modern Chinese.", alt: ["这是古代汉语吧？跟现代汉语不太一样。", "Zhè shì gǔdài Hànyǔ ba? Gēn xiàndài Hànyǔ bú tài yíyàng.", "这是古代的汉语吧？和现代汉语不太一样。", "Zhè shì gǔdài de Hànyǔ ba? Hé xiàndài Hànyǔ bú tài yíyàng."]}
+          - {who: A, l2: "对。比如这个“则”字，就是现在的“就”。", rom: "Duì. Bǐrú zhège zé zì, jiù shì xiànzài de jiù.", l1: "That's right. This 则, for example, is today's 就."}
+          - {who: B, l2: "那失败乃成功之母里的乃呢？", rom: "Nà shībài nǎi chénggōng zhī mǔ li de nǎi ne?", l1: "And the 乃 in 'failure is the mother of success'?", alt: ["那失败乃成功之母里的乃字呢？", "Nà shībài nǎi chénggōng zhī mǔ li de nǎi zì ne?", "失败乃成功之母里的乃呢？", "Shībài nǎi chénggōng zhī mǔ li de nǎi ne?"]}
+          - {who: A, l2: "“乃”就是“是”。你学得真快，青出于蓝啊！", rom: "Nǎi jiù shì shì. Nǐ xué de zhēn kuài, qīngchūyúlán a!", l1: "乃 is 是. You learn fast: the pupil is outdoing the master!"}
+          - {who: B, l2: "哪里哪里，我只是每天都练一点儿。", rom: "Nǎlǐ nǎlǐ, wǒ zhǐshì měi tiān dōu liàn yìdiǎnr.", l1: "Not at all: I just practise a little every day.", alt: ["哪里哪里，我只是每天练一点儿。", "Nǎlǐ nǎlǐ, wǒ zhǐshì měi tiān liàn yìdiǎnr.", "哪里，我只是每天都练一点儿。", "Nǎlǐ, wǒ zhǐshì měi tiān dōu liàn yìdiǎnr."]}
+          - {who: A, l2: "久而久之就会了。我爷爷常说：千里之行，始于足下。", rom: "Jiǔ'érjiǔzhī jiù huì le. Wǒ yéye cháng shuō: qiān lǐ zhī xíng, shǐ yú zú xià.", l1: "Keep it up and you'll get there. My grandfather always says: a journey of a thousand li begins beneath your feet."}
+          - {who: B, l2: "这句话我记住了，以后我也要写在墙上。", rom: "Zhè jù huà wǒ jìzhù le, yǐhòu wǒ yě yào xiě zài qiáng shang.", l1: "I'll remember that one. One day I'll write it on my wall too.", alt: ["这句话我记住了，以后我也要把这句话写在墙上。", "Zhè jù huà wǒ jìzhù le, yǐhòu wǒ yě yào bǎ zhè jù huà xiě zài qiáng shang.", "我记住这句话了，以后我也要写在墙上。", "Wǒ jìzhù zhè jù huà le, yǐhòu wǒ yě yào xiě zài qiáng shang."]}
+
+  # ───────────────────────────────────────────────────────────────── 4
+  - id: zh5-04
+    title: "The economy and markets: it won't come to that, nothing but"
+    goal: "I can talk about growth and recession, trade, shares and prices, reassure with 不至于, and cut something down to size with 无非 and 不外乎."
+    notes: |
+      ## 不至于: it won't come to that
+      **不至于** says that things are not, or will not be, as bad as that: 经济不太好，可是**不至于**找不到工作。 他再忙，也**不至于**连电话都不接吧？ It answers a fear with a reason, where 不会 simply denies. On its own, **至于** opens a new topic, "as for": **至于**价格，我们明天再谈。
+
+      ## 无非 / 不外乎: nothing but, no more than
+      **无非** says that something is no more than what follows, and nothing special: 他说了半天，**无非**是想多要点儿钱。 It is a written 只是 or 不过是. **不外乎** (búwàihū) gives the few things that something comes down to: 原因**不外乎**两个：成本高，需求少。
+
+      ## The economy
+      经济 is the economy and a 市场 a market. 企业 (businesses) make 产品 (products) and sell them at home and abroad: 出口 (chūkǒu) is to export, 进口 (jìnkǒu) to import, and 贸易 is trade. 投资 is to invest, or an investment. On the 股市 (gǔshì, the stock market) 股票 (shares) go up (涨) and down (跌). A 繁荣 economy booms; one in 衰退 shrinks, and people 失业 (shīyè, lose their jobs). 汇率 (huìlǜ) is the exchange rate, 利率 (lìlǜ) the interest rate and 物价 (wùjià) the prices of everyday things. 供应 (gōngyìng) is supply and 需求 (xūqiú) demand. 风险 is a risk, 变化 (biànhuà) a change, and everyone 交税, pays tax.
+    items:
+      - {id: zh5-04-g-ji, type: glyph, l2: "济", rom: "jì", l1: "to relieve, to aid (the needy) (second half of jīngjì)", note: "The water part 氵 and 齐 (qí). Same sound as 记 and 纪."}
+      - {id: zh5-04-g-chan, type: glyph, l2: "产", rom: "chǎn", l1: "to produce, to give birth to; property (first half of chǎnpǐn)", note: "Third tone. 生产 (shēngchǎn) = to produce, to make."}
+      - {id: zh5-04-g-gu, type: glyph, l2: "股", rom: "gǔ", l1: "a stock (in a company); the thigh (first half of gǔpiào)", note: "The flesh part 月 on the left. Same sound as 古."}
+      - {id: zh5-04-g-die, type: glyph, l2: "跌", rom: "diē", l1: "to slump (of prices); to trip over", note: "The foot part ⻊ and 失 (to lose). To remember it: losing your footing. First tone."}
+      - {id: zh5-04-g-shuai, type: glyph, l2: "衰", rom: "shuāi", l1: "to decline, to weaken (first half of shuāituì)", note: "First tone, like 摔 (to fall over)."}
+      - {id: zh5-04-g-qi, type: glyph, l2: "企", rom: "qǐ", l1: "to stand on tiptoe; to look forward to (first half of qǐyè)", note: "A person (人) over 止 (to stop). To remember it: a person standing still on tiptoe, looking ahead. Same sound as 起."}
+      - {id: zh5-04-g-mao, type: glyph, l2: "贸", rom: "mào", l1: "trade, commerce (first half of màoyì)", note: "Shells (贝), money, at the bottom. Same sound as 冒 in 感冒."}
+      - {id: zh5-04-g-hui, type: glyph, l2: "汇", rom: "huì", l1: "to flow together; to remit (money) (first half of huìlǜ)", note: "The water part 氵: streams flowing together. Same sound as 会."}
+      - {id: zh5-04-g-fan, type: glyph, l2: "繁", rom: "fán", l1: "numerous, teeming; elaborate (first half of fánróng)", note: "敏 (mǐn) over the silk part 糸. Same sound as 烦 in 麻烦."}
+      - {id: zh5-04-g-rong, type: glyph, l2: "荣", rom: "róng", l1: "glory, honour; to flourish (second half of fánróng)", note: "The grass part 艹 on top and 木 (a tree) at the bottom. Second tone."}
+      - {id: zh5-04-g-shui, type: glyph, l2: "税", rom: "shuì", l1: "a tax", note: "Grain (禾) on the left: tax was once paid in grain. Same sound as 睡."}
+      - {id: zh5-04-g-gong, type: glyph, l2: "供", rom: "gōng", l1: "to supply, to provide (for)", note: "The person part 亻 and 共 (gòng), which gives the sound. First tone; 共 is fourth."}
+      - {id: zh5-04-jingji, type: vocab, l2: "经济", rom: "jīngjì", l1: "the economy; economic", ex: "这几年中国的经济发展得很快。", ex_rom: "Zhè jǐ nián Zhōngguó de jīngjì fāzhǎn de hěn kuài.", ex_l1: "China's economy has grown very fast in the last few years."}
+      - {id: zh5-04-shichang, type: vocab, l2: "市场", rom: "shìchǎng", l1: "a market (for goods; the market as a whole)", ex: "手机市场的竞争越来越激烈。", ex_rom: "Shǒujī shìchǎng de jìngzhēng yuè lái yuè jīliè.", ex_l1: "Competition in the phone market is getting fiercer and fiercer."}
+      - {id: zh5-04-chanpin, type: vocab, l2: "产品", rom: "chǎnpǐn", l1: "a product (made to be sold)", ex: "这家公司的产品主要卖到国外。", ex_rom: "Zhè jiā gōngsī de chǎnpǐn zhǔyào mài dào guówài.", ex_l1: "This company's products are sold mainly abroad."}
+      - {id: zh5-04-qiye, type: vocab, l2: "企业", rom: "qǐyè", l1: "an enterprise, a business (the formal word, of any size or kind)", alt: ["公司", "gōngsī"], ex: "这是一家有一百年历史的老企业。", ex_rom: "Zhè shì yì jiā yǒu yìbǎi nián lìshǐ de lǎo qǐyè.", ex_l1: "This is an old firm with a hundred years of history."}
+      - {id: zh5-04-gupiao, type: vocab, l2: "股票", rom: "gǔpiào", l1: "shares, stocks", ex: "他把存的钱都用来买股票了。", ex_rom: "Tā bǎ cún de qián dōu yòng lái mǎi gǔpiào le.", ex_l1: "He has put all his savings into shares."}
+      - {id: zh5-04-touzi, type: vocab, l2: "投资", rom: "tóuzī", l1: "to invest; an investment", ex: "很多外国企业来中国投资。", ex_rom: "Hěn duō wàiguó qǐyè lái Zhōngguó tóuzī.", ex_l1: "A lot of foreign firms come to invest in China."}
+      - {id: zh5-04-shuaitui, type: vocab, l2: "衰退", rom: "shuāituì", l1: "to decline; (of the economy) a recession", ex: "经济衰退以后，很多人失业了。", ex_rom: "Jīngjì shuāituì yǐhòu, hěn duō rén shīyè le.", ex_l1: "After the recession, a lot of people lost their jobs."}
+      - {id: zh5-04-maoyi, type: vocab, l2: "贸易", rom: "màoyì", l1: "trade (between countries), commerce", ex: "汇率的变化对贸易的影响很大。", ex_rom: "Huìlǜ de biànhuà duì màoyì de yǐngxiǎng hěn dà.", ex_l1: "Changes in the exchange rate have a big effect on trade."}
+      - {id: zh5-04-fanrong, type: vocab, l2: "繁荣", rom: "fánróng", l1: "booming, thriving, prosperous", ex: "那时候经济很繁荣，找工作很容易。", ex_rom: "Nà shíhou jīngjì hěn fánróng, zhǎo gōngzuò hěn róngyì.", ex_l1: "The economy was booming then, and jobs were easy to find."}
+      - {id: zh5-04-gongbuyingqiu, type: vocab, l2: "供不应求", rom: "gōngbúyìngqiú", l1: "demand outstrips supply, selling faster than it can be made", ex: "这种新手机供不应求，很多人都买不到。", ex_rom: "Zhè zhǒng xīn shǒujī gōngbúyìngqiú, hěn duō rén dōu mǎi bu dào.", ex_l1: "This new phone is selling faster than it can be made: lots of people can't get one.", note: "应 is yìng here: supply cannot answer demand."}
+      - {id: zh5-04-buzhiyu, type: vocab, l2: "不至于", rom: "búzhìyú", l1: "it won't come to that, not so bad as to", ex: "这次考试是很难，可是你也不至于不及格。", ex_rom: "Zhè cì kǎoshì shì hěn nán, kěshì nǐ yě búzhìyú bù jígé.", ex_l1: "The exam was hard, yes, but not so hard that you'll fail."}
+      - {id: zh5-04-wufei, type: vocab, l2: "无非", rom: "wúfēi", l1: "nothing but, no more than (and nothing special)", ex: "他每天做的事无非是吃饭、睡觉、玩手机。", ex_rom: "Tā měi tiān zuò de shì wúfēi shì chī fàn, shuìjiào, wán shǒujī.", ex_l1: "All he does every day is eat, sleep and play on his phone."}
+      - {id: zh5-04-gushiyoudiele, type: phrase, l2: "股市又跌了。", rom: "Gǔshì yòu diē le.", l1: "The stock market has fallen again.", alt: ["股票又跌了。", "Gǔpiào yòu diē le."]}
+      - {id: zh5-04-yuanyinbuwaihu, type: phrase, l2: "原因不外乎两个。", rom: "Yuányīn búwàihū liǎng ge.", l1: "The reasons come down to two.", alt: ["原因无非是两个。", "Yuányīn wúfēi shì liǎng ge.", "原因不外乎两点。", "Yuányīn búwàihū liǎng diǎn."]}
+      - {id: zh5-04-wujiazhangdetaikuai, type: phrase, l2: "物价涨得太快了。", rom: "Wùjià zhǎng de tài kuài le.", l1: "Prices are going up too fast.", alt: ["物价涨得太快。", "Wùjià zhǎng de tài kuài.", "东西涨价涨得太快了。", "Dōngxi zhǎngjià zhǎng de tài kuài le."]}
+      - {id: zh5-04-c1, type: cloze, text: "经济虽然不太好，但是还___找不到工作。", answer: "不至于", alt: ["búzhìyú"], l1: "The economy isn't doing well, but it hasn't got so bad that you can't find a job."}
+      - {id: zh5-04-c2, type: cloze, text: "他说了半天，___是想多要点儿钱。", answer: "无非", alt: ["wúfēi", "不过", "búguò", "只", "zhǐ", "就", "jiù", "都", "dōu"], l1: "He talked for ages, but all he wants is a bit more money.", note: "无非是 = no more than: 只是, 就是, 不过是 and 都是 say it too."}
+      - {id: zh5-04-c3, type: cloze, text: "经济___，很多企业都关门了。", answer: "衰退", alt: ["shuāituì"], l1: "In the recession, a lot of businesses closed down."}
+      - {id: zh5-04-c4, type: cloze, text: "这家___有三千多个员工，在全国都很有名。", answer: "企业", alt: ["qǐyè", "公司", "gōngsī"], l1: "This firm has over three thousand staff and is known all over the country.", note: "全国 (quánguó) = the whole country."}
+      - {id: zh5-04-c5, type: cloze, text: "这种新手机太受欢迎了，一直___。", answer: "供不应求", alt: ["gōngbúyìngqiú"], l1: "This new phone is so popular that they can't make it fast enough.", note: "受欢迎 = popular."}
+      - {id: zh5-04-c6, type: cloze, text: "那时候经济很___，大家都不担心找工作。", answer: "繁荣", alt: ["fánróng"], l1: "Back then the economy was booming, and nobody worried about finding work."}
+      - {id: zh5-04-c7, type: cloze, text: "在中国，工资高的人要交更多的___。", answer: "税", alt: ["shuì"], l1: "In China, people with higher pay have to pay more tax."}
+      - id: zh5-04-d1
+        type: dialogue
+        title: "Shares and savings"
+        scene: "Over dinner, your Chinese friend Lao Zhou, who works at a bank, talks about the economy."
+        you: B
+        lines:
+          - {who: A, l2: "最近股市跌得很厉害，我的股票赔了不少钱。", rom: "Zuìjìn gǔshì diē de hěn lìhai, wǒ de gǔpiào péi le bù shǎo qián.", l1: "The stock market has fallen badly lately, and I've lost quite a bit on my shares."}
+          - {who: B, l2: "是因为经济不好吗？", rom: "Shì yīnwèi jīngjì bù hǎo ma?", l1: "Is it because the economy's doing badly?", alt: ["是不是因为经济不好？", "Shì bu shì yīnwèi jīngjì bù hǎo?", "是因为经济不太好吗？", "Shì yīnwèi jīngjì bú tài hǎo ma?"]}
+          - {who: A, l2: "有一点儿。出口少了，很多企业的产品卖不出去。", rom: "Yǒu yìdiǎnr. Chūkǒu shǎo le, hěn duō qǐyè de chǎnpǐn mài bu chūqu.", l1: "That's part of it. Exports are down, and a lot of firms can't sell what they make."}
+          - {who: B, l2: "那经济会衰退吗？", rom: "Nà jīngjì huì shuāituì ma?", l1: "So will there be a recession?", alt: ["经济会衰退吗？", "Jīngjì huì shuāituì ma?", "那经济会不会衰退？", "Nà jīngjì huì bu huì shuāituì?"]}
+          - {who: A, l2: "不至于。政府已经开始想办法了。", rom: "Búzhìyú. Zhèngfǔ yǐjīng kāishǐ xiǎng bànfǎ le.", l1: "It won't come to that. The government has already started doing something about it."}
+          - {who: B, l2: "你觉得现在投资什么比较好？", rom: "Nǐ juéde xiànzài tóuzī shénme bǐjiào hǎo?", l1: "What do you think is a good thing to invest in now?", alt: ["你觉得现在投资什么好？", "Nǐ juéde xiànzài tóuzī shénme hǎo?", "你看现在投资什么比较好？", "Nǐ kàn xiànzài tóuzī shénme bǐjiào hǎo?"]}
+          - {who: A, l2: "投资无非是买房、买股票，或者把钱存在银行。", rom: "Tóuzī wúfēi shì mǎi fáng, mǎi gǔpiào, huòzhě bǎ qián cún zài yínháng.", l1: "Investing comes down to buying property, buying shares or keeping the money in the bank."}
+          - {who: B, l2: "房价那么高，我还是把钱存在银行吧。", rom: "Fángjià nàme gāo, wǒ hái shì bǎ qián cún zài yínháng ba.", l1: "With house prices so high, I think I'll keep my money in the bank.", alt: ["房价那么高，我还是存在银行吧。", "Fángjià nàme gāo, wǒ hái shì cún zài yínháng ba.", "房价这么高，我还是把钱存在银行吧。", "Fángjià zhème gāo, wǒ hái shì bǎ qián cún zài yínháng ba."]}
+          - {who: A, l2: "也好。不过现在利率很低，物价又一直在涨。", rom: "Yě hǎo. Búguò xiànzài lìlǜ hěn dī, wùjià yòu yìzhí zài zhǎng.", l1: "Fair enough. But interest rates are low just now, and prices keep going up."}
+          - {who: B, l2: "看来做什么都有风险啊。", rom: "Kànlái zuò shénme dōu yǒu fēngxiǎn a.", l1: "It seems there's a risk whatever you do.", alt: ["看来做什么都有风险。", "Kànlái zuò shénme dōu yǒu fēngxiǎn.", "看来干什么都有风险啊。", "Kànlái gàn shénme dōu yǒu fēngxiǎn a."]}
+
+  # ───────────────────────────────────────────────────────────────── 5
+  - id: zh5-05
+    title: "Law and society: whoever, without the least, in view of"
+    goal: "I can talk about rights and duties, crime and the courts, say who a rule covers with 凡是, deny something outright with 毫无, and give the grounds for a decision with 鉴于."
+    notes: |
+      ## 凡是: whoever, whatever, without exception
+      **凡是** opens a sentence with a description of who or what it covers, and **都** follows: **凡是**年满十八岁的公民**都**有选举权。 It says "anyone (or anything) that fits this, every one of them", a formal 所有 … 的 or 只要是.
+
+      ## 毫无: without the least
+      **毫无** + a noun, usually of two characters, is "without the least …": **毫无**疑问 (without a doubt), **毫无**关系 (nothing at all to do with it), **毫无**办法. 毫 is a fine hair: "not a hair of". In speech: 一点儿也没有.
+
+      ## 鉴于: in view of
+      **鉴于** opens a sentence with the grounds on which someone acts or decides: **鉴于**他多次迟到，公司决定扣他的工资。 It is the word of rulings, notices and reports. 由于 or 因为 gives a cause and can say the same here; 鉴于 always leads to a decision or a judgement.
+
+      ## Law and society
+      The 宪法 is the constitution, the highest law. A 公民 has 权利 (rights) and 义务 (duties). Under China's constitution every citizen 年满 (niánmǎn, who has reached) eighteen has the 选举权 (xuǎnjǔquán, the right to vote), unless deprived of political rights by law, and all are equal before the law: 法律面前人人平等 (píngděng, equal). To 犯罪 is to commit a crime. A 律师 (lǜshī, a lawyer) gathers 证据 (zhèngjù, evidence); to 起诉 (qǐsù) is to take someone to court, and a 法院 gives its 判决 (pànjué, a judgement). 制度 is a system of rules, 责任 a responsibility, and 承担 to take one on. 违法 (wéifǎ) is against the law, and 承认 (chéngrèn) to admit. 疑问 (yíwèn) is a doubt, and 多次 (duō cì) many times.
+    items:
+      - {id: zh5-05-g-quan, type: glyph, l2: "权", rom: "quán", l1: "a right; authority (first half of quánlì)", note: "The wood part 木 and 又. Same sound as 全."}
+      - {id: zh5-05-g-yi, type: glyph, l2: "义", rom: "yì", l1: "what is right, justice; meaning (first half of yìwù)", note: "Same sound as 意, 议, 亦 and 艺. 意义 (yìyì) = meaning, significance."}
+      - {id: zh5-05-g-fan, type: glyph, l2: "犯", rom: "fàn", l1: "to commit (a crime, an error), to break (a law)", note: "The animal part 犭 on the left. Same sound as 饭 and 范. 犯错 = to make a mistake."}
+      - {id: zh5-05-g-zui, type: glyph, l2: "罪", rom: "zuì", l1: "a crime, guilt (second half of fànzuì)", note: "A net (罒) on top, as in 罚 and 置, over 非 (wrong). To remember it: a net for wrongdoers. Same sound as 最."}
+      - {id: zh5-05-g-xian, type: glyph, l2: "宪", rom: "xiàn", l1: "a statute, a constitution (first half of xiànfǎ)", note: "Under a roof (宀), over 先. Same sound as 现, 线, 限 and 献."}
+      - {id: zh5-05-g-zhi, type: glyph, l2: "制", rom: "zhì", l1: "to manufacture; to keep in check; a set of rules (first half of zhìdù)", note: "The knife part 刂 on the right. Same sound as 置, 质 and 至."}
+      - {id: zh5-05-g-cheng, type: glyph, l2: "承", rom: "chéng", l1: "to shoulder, to undertake (first half of chéngdān)", note: "Same sound as 成, 城 and 诚."}
+      - {id: zh5-05-g-fan2, type: glyph, l2: "凡", rom: "fán", l1: "(in fánshì) whoever, whatever; commonplace", note: "Same sound as 烦 and 繁. 平凡 (píngfán) = ordinary."}
+      - {id: zh5-05-g-hao, type: glyph, l2: "毫", rom: "háo", l1: "a fine hair; the least bit (first half of háowú)", note: "毛 (hair) at the bottom. Second tone."}
+      - {id: zh5-05-g-jian, type: glyph, l2: "鉴", rom: "jiàn", l1: "a mirror; to examine, to take as a warning (first half of jiànyú)", note: "金 (metal) at the bottom: the first mirrors were bronze. Same sound as 见, 件 and 建."}
+      - {id: zh5-05-g-yi2, type: glyph, l2: "疑", rom: "yí", l1: "to doubt, to suspect (in yíwèn, a doubt)", note: "Second tone. 怀疑 (huáiyí) = to doubt, to suspect."}
+      - {id: zh5-05-g-ren, type: glyph, l2: "任", rom: "rèn", l1: "to appoint (to a post); any (second half of zérèn)", note: "The person part 亻 and 壬 (rén). Fourth tone; 人 is second. 任何 (rènhé) = any."}
+      - {id: zh5-05-gongmin, type: vocab, l2: "公民", rom: "gōngmín", l1: "a citizen", ex: "每个公民都应该遵守法律。", ex_rom: "Měi ge gōngmín dōu yīnggāi zūnshǒu fǎlǜ.", ex_l1: "Every citizen should abide by the law."}
+      - {id: zh5-05-quanli, type: vocab, l2: "权利", rom: "quánlì", l1: "a right (that someone has)", ex: "这是法律给你的权利，谁也不能拿走。", ex_rom: "Zhè shì fǎlǜ gěi nǐ de quánlì, shéi yě bù néng ná zǒu.", ex_l1: "This is a right the law gives you: nobody can take it away."}
+      - {id: zh5-05-yiwu, type: vocab, l2: "义务", rom: "yìwù", l1: "a duty, an obligation; voluntary, unpaid", ex: "交税是每个公民的义务。", ex_rom: "Jiāo shuì shì měi ge gōngmín de yìwù.", ex_l1: "Paying tax is every citizen's duty."}
+      - {id: zh5-05-fanzui, type: vocab, l2: "犯罪", rom: "fànzuì", l1: "to commit a crime; crime", ex: "这几年这个城市的犯罪越来越少了。", ex_rom: "Zhè jǐ nián zhège chéngshì de fànzuì yuè lái yuè shǎo le.", ex_l1: "There has been less and less crime in this city in the last few years."}
+      - {id: zh5-05-fayuan, type: vocab, l2: "法院", rom: "fǎyuàn", l1: "a court of law, a law court", ex: "这件事最后由法院来判决。", ex_rom: "Zhè jiàn shì zuìhòu yóu fǎyuàn lái pànjué.", ex_l1: "In the end the court will rule on this."}
+      - {id: zh5-05-xianfa, type: vocab, l2: "宪法", rom: "xiànfǎ", l1: "the constitution (of a country)", ex: "中国现在的宪法是一九八二年通过的。", ex_rom: "Zhōngguó xiànzài de xiànfǎ shì yī jiǔ bā èr nián tōngguò de.", ex_l1: "China's present constitution was adopted in 1982."}
+      - {id: zh5-05-zhidu, type: vocab, l2: "制度", rom: "zhìdù", l1: "a system (of rules), an institution", ex: "我们公司的请假制度很严格。", ex_rom: "Wǒmen gōngsī de qǐngjià zhìdù hěn yángé.", ex_l1: "Our company's rules on time off are very strict.", note: "严格 (yángé) = strict."}
+      - {id: zh5-05-zeren, type: vocab, l2: "责任", rom: "zérèn", l1: "responsibility; blame (for something gone wrong)", ex: "这次事故的责任不在我。", ex_rom: "Zhè cì shìgù de zérèn bú zài wǒ.", ex_l1: "The accident wasn't my fault."}
+      - {id: zh5-05-chengdan, type: vocab, l2: "承担", rom: "chéngdān", l1: "to take on, to bear (a responsibility, a cost)", ex: "修车的钱由他来承担。", ex_rom: "Xiū chē de qián yóu tā lái chéngdān.", ex_l1: "He is to bear the cost of repairing the car."}
+      - {id: zh5-05-fanshi, type: vocab, l2: "凡是", rom: "fánshì", l1: "whoever, whatever, every (one that fits, without exception; with dōu)", ex: "凡是去过那儿的人，都说那儿很美。", ex_rom: "Fánshì qù guo nàr de rén, dōu shuō nàr hěn měi.", ex_l1: "Everyone who has been there says it's beautiful."}
+      - {id: zh5-05-haowu, type: vocab, l2: "毫无", rom: "háowú", l1: "without the least, not the slightest", ex: "他对这件事毫无兴趣。", ex_rom: "Tā duì zhè jiàn shì háowú xìngqù.", ex_l1: "He hasn't the slightest interest in this."}
+      - {id: zh5-05-jianyu, type: vocab, l2: "鉴于", rom: "jiànyú", l1: "in view of, given (the grounds for a decision)", ex: "鉴于天气原因，比赛改到了明天。", ex_rom: "Jiànyú tiānqì yuányīn, bǐsài gǎi dào le míngtiān.", ex_l1: "In view of the weather, the match has been moved to tomorrow."}
+      - {id: zh5-05-haowuyiwen, type: phrase, l2: "毫无疑问，他是对的。", rom: "Háowú yíwèn, tā shì duì de.", l1: "There's no doubt about it: he's right.", alt: ["毫无疑问，他说得对。", "Háowú yíwèn, tā shuō de duì.", "没有疑问，他是对的。", "Méiyǒu yíwèn, tā shì duì de."]}
+      - {id: zh5-05-renrenpingdeng, type: phrase, l2: "法律面前人人平等。", rom: "Fǎlǜ miànqián rénrén píngděng.", l1: "Everyone is equal before the law.", alt: ["在法律面前人人平等。", "Zài fǎlǜ miànqián rénrén píngděng."]}
+      - {id: zh5-05-zheshiweifade, type: phrase, l2: "这是违法的。", rom: "Zhè shì wéifǎ de.", l1: "That's against the law.", alt: ["这是犯法的。", "Zhè shì fànfǎ de.", "这样做是违法的。", "Zhèyàng zuò shì wéifǎ de."]}
+      - {id: zh5-05-c1, type: cloze, text: "___年满十八岁的公民，都有选举权。", answer: "凡是", alt: ["fánshì"], l1: "Every citizen who has reached eighteen has the right to vote.", note: "凡是 … 都: every one that fits, without exception. So says Article 34 of China's constitution, which leaves out only those deprived of political rights by law."}
+      - {id: zh5-05-c2, type: cloze, text: "这两件事___关系，你别想多了。", answer: "毫无", alt: ["háowú", "没有", "méiyǒu", "没", "méi"], l1: "The two things have nothing whatever to do with each other: don't read too much into it.", note: "毫无关系 is the formal 一点儿关系也没有; 没有 says it plainly."}
+      - {id: zh5-05-c3, type: cloze, text: "___他已经多次迟到，公司决定扣他的工资。", answer: "鉴于", alt: ["jiànyú", "由于", "yóuyú", "因为", "yīnwèi"], l1: "In view of his being late many times, the company has decided to dock his pay.", note: "鉴于 gives the grounds for a decision; 由于 and 因为 say it too, as a cause."}
+      - {id: zh5-05-c4, type: cloze, text: "每个公民都有受教育的___和义务。", answer: "权利", alt: ["quánlì"], l1: "Every citizen has the right and the duty to receive an education.", note: "So says Article 46 of China's constitution."}
+      - {id: zh5-05-c5, type: cloze, text: "他___了罪，被法院判了五年。", answer: "犯", alt: ["fàn"], l1: "He committed a crime, and the court sentenced him to five years."}
+      - {id: zh5-05-c6, type: cloze, text: "父母有___照顾自己的孩子。", answer: "责任", alt: ["zérèn", "义务", "yìwù"], l1: "Parents have a responsibility to look after their children."}
+      - {id: zh5-05-c7, type: cloze, text: "___是一个国家最高的法律。", answer: "宪法", alt: ["xiànfǎ"], l1: "The constitution is a country's highest law."}
+      - id: zh5-05-d1
+        type: dialogue
+        title: "At the lawyer's"
+        scene: "Your company has let you go without paying you anything. You see a lawyer, Ms Zhang."
+        you: B
+        lines:
+          - {who: A, l2: "您好，请坐。您有什么问题？", rom: "Nín hǎo, qǐng zuò. Nín yǒu shénme wèntí?", l1: "Hello, have a seat. What can I do for you?"}
+          - {who: B, l2: "公司突然让我走了，一分钱也没给我。", rom: "Gōngsī tūrán ràng wǒ zǒu le, yì fēn qián yě méi gěi wǒ.", l1: "My company suddenly let me go and didn't give me a penny.", alt: ["公司突然让我走了，一分钱都没给我。", "Gōngsī tūrán ràng wǒ zǒu le, yì fēn qián dōu méi gěi wǒ.", "公司突然让我走了，一分钱也没给。", "Gōngsī tūrán ràng wǒ zǒu le, yì fēn qián yě méi gěi."]}
+          - {who: A, l2: "您跟公司签合同了吗？", rom: "Nín gēn gōngsī qiān hétong le ma?", l1: "Did you sign a contract with the company?"}
+          - {who: B, l2: "签了。合同的期限是三年，现在才一年。", rom: "Qiān le. Hétong de qīxiàn shì sān nián, xiànzài cái yì nián.", l1: "I did. It runs for three years, and it's only been one.", alt: ["签了。合同是三年的，现在才一年。", "Qiān le. Hétong shì sān nián de, xiànzài cái yì nián.", "签了，合同的期限是三年，现在才一年。", "Qiān le, hétong de qīxiàn shì sān nián, xiànzài cái yì nián."]}
+          - {who: A, l2: "那公司这么做毫无道理。按照法律，他们应该赔偿您。", rom: "Nà gōngsī zhème zuò háowú dàolǐ. Ànzhào fǎlǜ, tāmen yīnggāi péicháng nín.", l1: "Then the company had no grounds at all. Under the law, they should compensate you."}
+          - {who: B, l2: "我需要准备什么证据？", rom: "Wǒ xūyào zhǔnbèi shénme zhèngjù?", l1: "What evidence do I need to get together?", alt: ["我要准备什么证据？", "Wǒ yào zhǔnbèi shénme zhèngjù?", "我需要准备哪些证据？", "Wǒ xūyào zhǔnbèi nǎxiē zhèngjù?"]}
+          - {who: A, l2: "凡是跟这件事有关系的东西，合同、邮件什么的，都带来。", rom: "Fánshì gēn zhè jiàn shì yǒu guānxi de dōngxi, hétong, yóujiàn shénme de, dōu dài lái.", l1: "Bring everything that has to do with this: the contract, emails and so on."}
+          - {who: B, l2: "如果公司不承认呢？", rom: "Rúguǒ gōngsī bù chéngrèn ne?", l1: "And if the company won't admit it?", alt: ["要是公司不承认呢？", "Yàoshi gōngsī bù chéngrèn ne?", "如果他们不承认呢？", "Rúguǒ tāmen bù chéngrèn ne?"]}
+          - {who: A, l2: "那我们就去法院起诉。鉴于您有合同，赢的可能性很大。", rom: "Nà wǒmen jiù qù fǎyuàn qǐsù. Jiànyú nín yǒu hétong, yíng de kěnéngxìng hěn dà.", l1: "Then we take them to court. Given that you have a contract, you've a good chance of winning."}
+          - {who: B, l2: "太好了。这件事就麻烦您了。", rom: "Tài hǎo le. Zhè jiàn shì jiù máfan nín le.", l1: "That's great. I'll leave it in your hands, then.", alt: ["太好了，这件事就麻烦您了。", "Tài hǎo le, zhè jiàn shì jiù máfan nín le.", "太好了。那就麻烦您了。", "Tài hǎo le. Nà jiù máfan nín le."]}
+
+  # ───────────────────────────────────────────────────────────────── 6
+  - id: zh5-06
+    title: "Technology and its ethics: not so much … as, surely not"
+    goal: "I can talk about artificial intelligence, data and privacy and the questions they raise, recast a description with 与其说 … 不如说, and push back with 难道 … 不成."
+    notes: |
+      ## 与其说 … 不如说: not so much … as
+      B2 gave you 与其 … 不如 for choosing what to do: 与其等，不如走 (rather than wait, better to walk). **与其说** A，**不如说** B chooses between two ways of describing something: A is not wrong, but B is nearer the truth. **与其说**他聪明，**不如说**他努力。 (It isn't so much that he is clever as that he works hard.)
+
+      ## 难道 … 不成: surely not?
+      难道 (B1) opens a question you can hardly believe. **不成** at the end makes it stronger and more spoken, as if to say "that can't be so": **难道**你以后都不用手机**不成**？ 难道 … 吗 asks the same more plainly; 不成 may also come without 难道: 你还想骗我**不成**？
+
+      ## Technology
+      人工智能 is artificial intelligence, and an 算法 the steps a program follows. A 机器人 (jīqìrén) is a robot. Phones and cameras 识别 (recognise) a face: you 刷脸 to pay or to get in. Your personal 信息 (data) is your 隐私; when it gets out it is 泄露 (leaked). 监控 is surveillance, or the cameras that do it. 伦理 is the ethics of a field and 道德 morality, right and wrong. To 依赖 is to rely on something too much, and to 取代 is to replace. 到处 (dàochù) is everywhere.
+    items:
+      - {id: zh5-06-g-lun, type: glyph, l2: "伦", rom: "lún", l1: "the order of human relations (first half of lúnlǐ)", note: "The person part 亻 and 仑 (lún), which gives the sound; 论 (lùn) has it too."}
+      - {id: zh5-06-g-de, type: glyph, l2: "德", rom: "dé", l1: "virtue, moral character (second half of dàodé)", note: "The 'step' part 彳 on the left and 心 (the heart) at the bottom right. Same sound as 得. 德国 (Déguó) = Germany."}
+      - {id: zh5-06-g-yin, type: glyph, l2: "隐", rom: "yǐn", l1: "hidden, out of sight (first half of yǐnsī)", note: "The 'hill' part 阝 on the left and 心 at the bottom right. Third tone, like 引 and 饮."}
+      - {id: zh5-06-g-si, type: glyph, l2: "私", rom: "sī", l1: "private, personal; selfish (second half of yǐnsī)", note: "Grain (禾) on the left and 厶 (sī). Same sound as 思 and 丝. 自私 (zìsī) = selfish."}
+      - {id: zh5-06-g-jian, type: glyph, l2: "监", rom: "jiān", l1: "to watch over, to supervise (first half of jiānkòng)", note: "皿 (a dish) at the bottom. First tone. 监狱 (jiānyù) = a prison."}
+      - {id: zh5-06-g-kong, type: glyph, l2: "控", rom: "kòng", l1: "to control; to accuse (second half of jiānkòng)", note: "The hand part 扌 and 空, which gives the sound."}
+      - {id: zh5-06-g-xie, type: glyph, l2: "泄", rom: "xiè", l1: "to leak, to let out (first half of xièlòu)", note: "The water part 氵 and 世. Same sound as 谢."}
+      - {id: zh5-06-g-lou, type: glyph, l2: "露", rom: "lòu", alt: ["lù"], l1: "to let be seen, to slip out (second half of xièlòu); read lù: dew; to lay bare", note: "Rain (雨) on top, over 路, which gives the sound lù."}
+      - {id: zh5-06-g-lai, type: glyph, l2: "赖", rom: "lài", l1: "to rely on; to deny (what you did) (second half of yīlài)", note: "束 on the left and 负 on the right. Fourth tone; 来 is second."}
+      - {id: zh5-06-g-lian, type: glyph, l2: "脸", rom: "liǎn", l1: "the face", note: "The flesh part 月 on the left. Third tone; 练 and 连 are not. 洗脸 = to wash your face."}
+      - {id: zh5-06-rengongzhineng, type: vocab, l2: "人工智能", rom: "réngōng zhìnéng", l1: "artificial intelligence, AI", ex: "人工智能已经能写文章、画画了。", ex_rom: "Réngōng zhìnéng yǐjīng néng xiě wénzhāng, huà huà le.", ex_l1: "AI can already write articles and paint pictures."}
+      - {id: zh5-06-suanfa, type: vocab, l2: "算法", rom: "suànfǎ", l1: "an algorithm", ex: "这个软件的算法知道我喜欢看什么。", ex_rom: "Zhège ruǎnjiàn de suànfǎ zhīdào wǒ xǐhuan kàn shénme.", ex_l1: "This app's algorithm knows what I like to watch."}
+      - {id: zh5-06-qudai, type: vocab, l2: "取代", rom: "qǔdài", l1: "to replace, to take the place of", ex: "很多人担心机器人会取代他们的工作。", ex_rom: "Hěn duō rén dānxīn jīqìrén huì qǔdài tāmen de gōngzuò.", ex_l1: "Many people fear that robots will take their jobs."}
+      - {id: zh5-06-xinxi, type: vocab, l2: "信息", rom: "xìnxī", l1: "information; (personal) details", ex: "网上的信息太多了，不知道哪些是真的。", ex_rom: "Wǎngshang de xìnxī tài duō le, bù zhīdào nǎxiē shì zhēn de.", ex_l1: "There's so much information online that you can't tell what's true."}
+      - {id: zh5-06-yinsi, type: vocab, l2: "隐私", rom: "yǐnsī", l1: "privacy; private matters", ex: "这是我的隐私，你别问了。", ex_rom: "Zhè shì wǒ de yǐnsī, nǐ bié wèn le.", ex_l1: "That's private: please don't ask."}
+      - {id: zh5-06-lunli, type: vocab, l2: "伦理", rom: "lúnlǐ", l1: "ethics (the rules of a field or a profession), ethical", ex: "人工智能带来了很多新的伦理问题。", ex_rom: "Réngōng zhìnéng dài lái le hěn duō xīn de lúnlǐ wèntí.", ex_l1: "AI has brought a great many new ethical questions."}
+      - {id: zh5-06-daode, type: vocab, l2: "道德", rom: "dàodé", l1: "morality, morals (right and wrong in how people behave); moral", ex: "这样做不违法，可是不道德。", ex_rom: "Zhèyàng zuò bù wéifǎ, kěshì bú dàodé.", ex_l1: "It's not against the law to do that, but it's not right."}
+      - {id: zh5-06-jiankong, type: vocab, l2: "监控", rom: "jiānkòng", l1: "to watch (by camera), to monitor; surveillance, a security camera", ex: "这条路上到处都是监控。", ex_rom: "Zhè tiáo lù shang dàochù dōu shì jiānkòng.", ex_l1: "There are security cameras all along this road."}
+      - {id: zh5-06-xielou, type: vocab, l2: "泄露", rom: "xièlòu", l1: "to leak (information, a secret)", ex: "这家公司泄露了几百万用户的信息。", ex_rom: "Zhè jiā gōngsī xièlòu le jǐ bǎi wàn yònghù de xìnxī.", ex_l1: "This company has leaked the data of several million users."}
+      - {id: zh5-06-yilai, type: vocab, l2: "依赖", rom: "yīlài", l1: "to rely on (too much), to be dependent on", ex: "现在的孩子太依赖手机了。", ex_rom: "Xiànzài de háizi tài yīlài shǒujī le.", ex_l1: "Children these days are far too dependent on their phones."}
+      - {id: zh5-06-shibie, type: vocab, l2: "识别", rom: "shíbié", l1: "to recognise, to identify (a face, a voice, a fake)", ex: "这个软件能识别出照片里的每一个人。", ex_rom: "Zhège ruǎnjiàn néng shíbié chū zhàopiàn li de měi yí ge rén.", ex_l1: "This software can pick out every person in a photo."}
+      - {id: zh5-06-shualian, type: vocab, l2: "刷脸", rom: "shuāliǎn", l1: "to scan your face (to pay or to get in)", ex: "现在在很多商店，刷脸就能付钱。", ex_rom: "Xiànzài zài hěn duō shāngdiàn, shuāliǎn jiù néng fù qián.", ex_l1: "In a lot of shops now you can pay just by scanning your face."}
+      - {id: zh5-06-yuqishuo, type: phrase, l2: "与其说他聪明，不如说他努力。", rom: "Yǔqí shuō tā cōngming, bùrú shuō tā nǔlì.", l1: "It isn't so much that he's clever as that he works hard.", alt: ["与其说他聪明，还不如说他努力。", "Yǔqí shuō tā cōngming, hái bùrú shuō tā nǔlì."]}
+      - {id: zh5-06-nandaobucheng, type: phrase, l2: "难道机器人会取代我们不成？", rom: "Nándào jīqìrén huì qǔdài wǒmen bùchéng?", l1: "Robots aren't going to replace us, surely?", alt: ["难道机器人会取代我们吗？", "Nándào jīqìrén huì qǔdài wǒmen ma?"]}
+      - {id: zh5-06-xinxixielou, type: phrase, l2: "我的个人信息被泄露了。", rom: "Wǒ de gèrén xìnxī bèi xièlòu le.", l1: "My personal data has been leaked.", alt: ["我的信息被泄露了。", "Wǒ de xìnxī bèi xièlòu le.", "我的个人信息泄露了。", "Wǒ de gèrén xìnxī xièlòu le."]}
+      - {id: zh5-06-c1, type: cloze, text: "与其说这是技术问题，___是道德问题。", answer: "不如说", alt: ["bùrú shuō", "还不如说", "hái bùrú shuō"], l1: "This isn't so much a technical question as a moral one.", note: "与其说 A，不如说 B: B is nearer the truth."}
+      - {id: zh5-06-c2, type: cloze, text: "你这么聪明，难道还要我帮你写作业___？", answer: "不成", alt: ["bùchéng", "吗", "ma"], l1: "You're so clever: surely you don't need me to do your homework for you?", note: "难道 … 不成 is stronger than 难道 … 吗."}
+      - {id: zh5-06-c3, type: cloze, text: "一个人在家里做什么，是他的___。", answer: "隐私", alt: ["yǐnsī"], l1: "What someone does at home is their private business."}
+      - {id: zh5-06-c4, type: cloze, text: "这家公司把用户的信息___给了别的公司。", answer: "泄露", alt: ["xièlòu"], l1: "The company leaked its users' data to other companies."}
+      - {id: zh5-06-c5, type: cloze, text: "现在的年轻人太___手机了，一分钟也离不开。", answer: "依赖", alt: ["yīlài"], l1: "Young people today are far too dependent on their phones: they can't be without them for a minute."}
+      - {id: zh5-06-c6, type: cloze, text: "很多简单的工作以后都会被机器人___。", answer: "取代", alt: ["qǔdài"], l1: "A lot of simple jobs will be taken over by robots one day."}
+      - {id: zh5-06-c7, type: cloze, text: "这个软件有人脸___功能，看你一眼就知道你是谁。", answer: "识别", alt: ["shíbié"], l1: "This app has face recognition: one look at you and it knows who you are.", note: "功能 (gōngnéng) = a function, a feature."}
+      - id: zh5-06-d1
+        type: dialogue
+        title: "A camera at the door"
+        scene: "Your Chinese colleague Xiao Wu is pleased with the new face-scanning entry system at your office."
+        you: B
+        lines:
+          - {who: A, l2: "你看，现在进公司不用卡了，刷脸就行。", rom: "Nǐ kàn, xiànzài jìn gōngsī bú yòng kǎ le, shuāliǎn jiù xíng.", l1: "Look: you don't need a card to get into the office now. You just scan your face."}
+          - {who: B, l2: "方便是方便，可是我的隐私怎么办？", rom: "Fāngbiàn shì fāngbiàn, kěshì wǒ de yǐnsī zěnme bàn?", l1: "It's convenient, yes, but what about my privacy?", alt: ["方便是方便，但是我的隐私怎么办？", "Fāngbiàn shì fāngbiàn, dànshì wǒ de yǐnsī zěnme bàn?", "是很方便，可是我的隐私怎么办？", "Shì hěn fāngbiàn, kěshì wǒ de yǐnsī zěnme bàn?"]}
+          - {who: A, l2: "难道你还怕公司看你的脸不成？", rom: "Nándào nǐ hái pà gōngsī kàn nǐ de liǎn bùchéng?", l1: "You're not afraid of the company seeing your face, surely?"}
+          - {who: B, l2: "我怕的是信息被泄露。", rom: "Wǒ pà de shì xìnxī bèi xièlòu.", l1: "What I'm afraid of is the data being leaked.", alt: ["我怕的是我的信息被泄露。", "Wǒ pà de shì wǒ de xìnxī bèi xièlòu.", "我担心的是信息被泄露。", "Wǒ dānxīn de shì xìnxī bèi xièlòu."]}
+          - {who: A, l2: "公司说信息很安全，只用来开门。", rom: "Gōngsī shuō xìnxī hěn ānquán, zhǐ yòng lái kāi mén.", l1: "The company says the data is safe and only used to open the door."}
+          - {who: B, l2: "可是到处都有监控，好像一直有人看着我们。", rom: "Kěshì dàochù dōu yǒu jiānkòng, hǎoxiàng yìzhí yǒu rén kàn zhe wǒmen.", l1: "But there are cameras everywhere: it's as if someone is always watching us.", alt: ["可是到处都是监控，好像一直有人看着我们。", "Kěshì dàochù dōu shì jiānkòng, hǎoxiàng yìzhí yǒu rén kàn zhe wǒmen.", "但是到处都有监控，好像一直有人看着我们。", "Dànshì dàochù dōu yǒu jiānkòng, hǎoxiàng yìzhí yǒu rén kàn zhe wǒmen."]}
+          - {who: A, l2: "与其说是监控，不如说是保护。现在小偷少多了。", rom: "Yǔqí shuō shì jiānkòng, bùrú shuō shì bǎohù. Xiànzài xiǎotōu shǎo duō le.", l1: "It's not so much surveillance as protection. There are far fewer thieves now."}
+          - {who: B, l2: "也许吧。可是这里面也有伦理问题。", rom: "Yěxǔ ba. Kěshì zhè lǐmiàn yě yǒu lúnlǐ wèntí.", l1: "Maybe. But there are ethical questions in this too.", alt: ["也许吧。但是这里面也有伦理问题。", "Yěxǔ ba. Dànshì zhè lǐmiàn yě yǒu lúnlǐ wèntí.", "也许。可是这里面也有伦理问题。", "Yěxǔ. Kěshì zhè lǐmiàn yě yǒu lúnlǐ wèntí."]}
+          - {who: A, l2: "你说得对，技术发展得太快，法律跟不上。", rom: "Nǐ shuō de duì, jìshù fāzhǎn de tài kuài, fǎlǜ gēn bu shàng.", l1: "You're right: technology moves so fast that the law can't keep up."}
+          - {who: B, l2: "所以我们不能太依赖技术。", rom: "Suǒyǐ wǒmen bù néng tài yīlài jìshù.", l1: "So we mustn't rely on technology too much.", alt: ["所以我们不应该太依赖技术。", "Suǒyǐ wǒmen bù yīnggāi tài yīlài jìshù.", "所以我们不能太依赖技术了。", "Suǒyǐ wǒmen bù néng tài yīlài jìshù le."]}
+
+  # ───────────────────────────────────────────────────────────────── 7
+  - id: zh5-07
+    title: "The media: bound to, can't help, rather too"
+    goal: "I can talk about news, rumours and public opinion online, say what follows naturally with 不免, what I couldn't help feeling with 不禁, and that something goes a bit too far with 未免."
+    notes: |
+      Three adverbs: for what follows of itself, for what comes over you, and for what goes too far.
+
+      ## 不免: bound to, can't help but
+      **不免** says that something follows naturally from the situation: 第一次上电视，他**不免**有点儿紧张。 It is close to 难免 (B2), but 难免 can also stand as an adjective (这是难免的) and says "only to be expected", while 不免 only goes before a verb or an adjective and reports what followed.
+
+      ## 不禁: cannot help (doing)
+      **不禁** says that a feeling or a reaction came of its own accord: 看到这张照片，她**不禁**哭了起来。 It is the written 忍不住 (rěnbuzhù), and is followed by a verb, often with 起来 or 了.
+
+      ## 未免: rather too
+      **未免** softens a criticism: in your view, something goes a little too far. It usually comes with 太 or 有点儿: 你这样说**未免**太过分了。 Without it the sentence sounds blunter; in speech, 也太 … 了吧 does the same job.
+
+      ## The media
+      舆论 is public opinion. For the 点击 (diǎnjī, clicks) some media write 夸张 (overblown) 标题 (biāotí, headlines). A post is 转发 (passed on) until it is everywhere; a 谣言 (a rumour) may be 虚假 (xūjiǎ, false), and in time the 真相 comes out. Good reporting is 客观, with no 偏见. A journalist can 曝光 (expose) wrongdoing. An 编辑 (biānjí) is an editor, 直播 (zhíbō) is live streaming, and a 明星 (míngxīng) is a star with millions of 粉丝 (fans). 过分 (guòfèn) is going too far, 不好说 (bù hǎo shuō) "it's hard to say", and 下结论 to jump to a conclusion. 回事 (huí shì) is a matter: 没有这回事 = there's no such thing.
+    items:
+      - {id: zh5-07-g-yu, type: glyph, l2: "舆", rom: "yú", l1: "a carriage; the public (first half of yúlùn)", note: "车 (a vehicle) in the middle: first, a carriage. Same sound as 鱼."}
+      - {id: zh5-07-g-yao, type: glyph, l2: "谣", rom: "yáo", l1: "a rumour; a ballad (first half of yáoyán)", note: "The speech part 讠. Second tone."}
+      - {id: zh5-07-g-ji, type: glyph, l2: "击", rom: "jī", l1: "to strike, to hit (second half of diǎnjī)", note: "Same sound as 机, 鸡, 激 and 积."}
+      - {id: zh5-07-g-zhuan, type: glyph, l2: "转", rom: "zhuǎn", l1: "to turn, to shift; to send on (first half of zhuǎnfā)", note: "The vehicle part 车 on the left. Third tone; read zhuàn, it is to spin round."}
+      - {id: zh5-07-g-bao, type: glyph, l2: "曝", rom: "bào", l1: "to expose, to bring to light (first half of bàoguāng)", note: "The sun part 日 and 暴 (bào), which gives the sound. Same sound as 报 and 抱."}
+      - {id: zh5-07-g-kua, type: glyph, l2: "夸", rom: "kuā", l1: "to praise; to boast (first half of kuāzhāng)", note: "大 on top. First tone. 夸他 = to praise him."}
+      - {id: zh5-07-g-fen, type: glyph, l2: "粉", rom: "fěn", l1: "powder; pink; (in fěnsī) fans", note: "Rice (米) on the left and 分, which gives the sound. Third tone."}
+      - {id: zh5-07-g-bo, type: glyph, l2: "播", rom: "bō", l1: "to sow; to broadcast (second half of zhíbō)", note: "The hand part 扌. First tone. 广播 (guǎngbō) = a broadcast."}
+      - {id: zh5-07-g-bian, type: glyph, l2: "编", rom: "biān", l1: "to weave; to edit; to invent (a story) (first half of biānjí)", note: "The silk part 纟. Same sound as 边."}
+      - {id: zh5-07-g-ji2, type: glyph, l2: "辑", rom: "jí", l1: "to compile (writings into a book) (second half of biānjí)", note: "The vehicle part 车 on the left. Same sound as 急 and 及."}
+      - {id: zh5-07-g-xu, type: glyph, l2: "虚", rom: "xū", l1: "empty, hollow; false (first half of xūjiǎ)", note: "The top of 虎 (a tiger) over 业. Same sound as 需."}
+      - {id: zh5-07-yulun, type: vocab, l2: "舆论", rom: "yúlùn", l1: "public opinion", ex: "网上的舆论对这家公司很不利。", ex_rom: "Wǎngshang de yúlùn duì zhè jiā gōngsī hěn búlì.", ex_l1: "Opinion online is running against the company.", note: "不利 (búlì) = unfavourable, against."}
+      - {id: zh5-07-yaoyan, type: vocab, l2: "谣言", rom: "yáoyán", l1: "a rumour (a false story going round)", ex: "网上虚假的消息和谣言太多了。", ex_rom: "Wǎngshang xūjiǎ de xiāoxi hé yáoyán tài duō le.", ex_l1: "There's far too much false news and rumour online."}
+      - {id: zh5-07-zhenxiang, type: vocab, l2: "真相", rom: "zhēnxiàng", l1: "the truth (of what really happened)", ex: "过了很多年，大家才知道事情的真相。", ex_rom: "Guò le hěn duō nián, dàjiā cái zhīdào shìqing de zhēnxiàng.", ex_l1: "Only after many years did people learn the truth of what happened."}
+      - {id: zh5-07-keguan, type: vocab, l2: "客观", rom: "kèguān", l1: "objective, impartial", ex: "报纸的编辑说，新闻一定要客观。", ex_rom: "Bàozhǐ de biānjí shuō, xīnwén yídìng yào kèguān.", ex_l1: "The newspaper's editor says the news must always be impartial."}
+      - {id: zh5-07-pianjian, type: vocab, l2: "偏见", rom: "piānjiàn", l1: "a prejudice, a bias", ex: "很多人对这个地方的人有偏见。", ex_rom: "Hěn duō rén duì zhège dìfang de rén yǒu piānjiàn.", ex_l1: "A lot of people are prejudiced against the people from this place."}
+      - {id: zh5-07-zhuanfa, type: vocab, l2: "转发", rom: "zhuǎnfā", l1: "to pass on, to repost, to forward (a message, a post)", ex: "这篇文章我转发给你了，你看看。", ex_rom: "Zhè piān wénzhāng wǒ zhuǎnfā gěi nǐ le, nǐ kànkan.", ex_l1: "I've forwarded you the article: have a look."}
+      - {id: zh5-07-baoguang, type: vocab, l2: "曝光", rom: "bàoguāng", l1: "to expose (wrongdoing) to the public; to come to light", ex: "这家公司骗老人的事被媒体曝光了。", ex_rom: "Zhè jiā gōngsī piàn lǎorén de shì bèi méitǐ bàoguāng le.", ex_l1: "The media have exposed the company's swindling of old people."}
+      - {id: zh5-07-kuazhang, type: vocab, l2: "夸张", rom: "kuāzhāng", l1: "to exaggerate; overblown, over the top", ex: "他说得太夸张了，哪有那么多人？", ex_rom: "Tā shuō de tài kuāzhāng le, nǎ yǒu nàme duō rén?", ex_l1: "He's exaggerating wildly: there weren't that many people!"}
+      - {id: zh5-07-fensi, type: vocab, l2: "粉丝", rom: "fěnsī", l1: "fans (of a star); glass noodles", ex: "这个歌手每天晚上直播，在网上有几百万粉丝。", ex_rom: "Zhège gēshǒu měi tiān wǎnshang zhíbō, zài wǎngshang yǒu jǐ bǎi wàn fěnsī.", ex_l1: "This singer streams live every evening and has several million fans online.", note: "From the English 'fans'. 歌手 (gēshǒu) = a singer."}
+      - {id: zh5-07-bumian, type: vocab, l2: "不免", rom: "bùmiǎn", l1: "bound to, inevitably (of what follows from the situation)", alt: ["难免", "nánmiǎn"], ex: "第一次在这么多人面前说话，他不免有点儿紧张。", ex_rom: "Dì-yī cì zài zhème duō rén miànqián shuōhuà, tā bùmiǎn yǒudiǎnr jǐnzhāng.", ex_l1: "Speaking in front of so many people for the first time, he was bound to be a bit nervous."}
+      - {id: zh5-07-bujin, type: vocab, l2: "不禁", rom: "bùjīn", l1: "cannot stop yourself (of a feeling or a reaction that comes by itself)", alt: ["忍不住", "rěnbuzhù"], ex: "看到孩子们这么高兴，我不禁也笑了。", ex_rom: "Kàndào háizimen zhème gāoxìng, wǒ bùjīn yě xiào le.", ex_l1: "Seeing the children so happy, I couldn't help smiling too.", note: "禁 is read jīn here (to bear), not jìn as in 禁止."}
+      - {id: zh5-07-weimian, type: vocab, l2: "未免", rom: "wèimiǎn", l1: "surely rather too (softening a criticism; usually before tài)", ex: "为这么一点儿小事生气，未免太不值得了。", ex_rom: "Wèi zhème yìdiǎnr xiǎo shì shēngqì, wèimiǎn tài bù zhíde le.", ex_l1: "Getting angry over such a small thing is hardly worth it."}
+      - {id: zh5-07-zheshiyaoyan, type: phrase, l2: "这是谣言，别信。", rom: "Zhè shì yáoyán, bié xìn.", l1: "It's a rumour: don't believe it.", alt: ["这是谣言，别相信。", "Zhè shì yáoyán, bié xiāngxìn.", "这是谣言，不要信。", "Zhè shì yáoyán, bú yào xìn."]}
+      - {id: zh5-07-weimiantaiguofen, type: phrase, l2: "你这么说未免太过分了。", rom: "Nǐ zhème shuō wèimiǎn tài guòfèn le.", l1: "You're going a bit too far, saying that.", alt: ["你这样说未免太过分了。", "Nǐ zhèyàng shuō wèimiǎn tài guòfèn le.", "你这么说也太过分了。", "Nǐ zhème shuō yě tài guòfèn le."]}
+      - {id: zh5-07-bujinxiaole, type: phrase, l2: "看到这儿，我不禁笑了起来。", rom: "Kàndào zhèr, wǒ bùjīn xiào le qǐlai.", l1: "When I got to this bit, I couldn't help laughing.", alt: ["看到这儿，我不禁笑了。", "Kàndào zhèr, wǒ bùjīn xiào le.", "看到这里，我不禁笑了起来。", "Kàndào zhèlǐ, wǒ bùjīn xiào le qǐlai."]}
+      - {id: zh5-07-c1, type: cloze, text: "第一次上电视，他___有点儿紧张。", answer: "不免", alt: ["bùmiǎn", "难免", "nánmiǎn"], l1: "Going on television for the first time, he was bound to be a little nervous.", note: "不免 and 难免 both fit: what naturally follows."}
+      - {id: zh5-07-c2, type: cloze, text: "听到这个好消息，她___流下了眼泪。", answer: "不禁", alt: ["bùjīn", "忍不住", "rěnbuzhù"], l1: "When she heard the good news, she couldn't hold back her tears."}
+      - {id: zh5-07-c3, type: cloze, text: "你一个人吃三碗饭，___太多了吧？", answer: "未免", alt: ["wèimiǎn", "也", "yě", "恐怕", "kǒngpà", "好像", "hǎoxiàng", "有点儿", "yǒudiǎnr", "有点", "yǒudiǎn"], l1: "Three bowls of rice all by yourself: isn't that rather a lot?", note: "未免太 … 了 softens the criticism; in speech, 也太 … 了吧, and 恐怕, 好像 or 有点儿 soften it too."}
+      - {id: zh5-07-c4, type: cloze, text: "网上的___说他要辞职，其实根本没有这回事。", answer: "谣言", alt: ["yáoyán"], l1: "There's a rumour online that he's resigning, but there's no truth in it at all."}
+      - {id: zh5-07-c5, type: cloze, text: "调查了三个月，事情终于___大白了。", answer: "真相", alt: ["zhēnxiàng"], l1: "After three months of investigation, the truth has finally come out.", note: "真相大白 = the truth comes to light."}
+      - {id: zh5-07-c6, type: cloze, text: "新闻报道应该___，不能只听一方的话。", answer: "客观", alt: ["kèguān"], l1: "News reports should be impartial: they mustn't listen to one side only."}
+      - {id: zh5-07-c7, type: cloze, text: "这条新闻一个小时就被___了十万次。", answer: "转发", alt: ["zhuǎnfā"], l1: "In a single hour the story was shared a hundred thousand times."}
+      - id: zh5-07-d1
+        type: dialogue
+        title: "A story everyone is sharing"
+        scene: "Your flatmate Xiao Gao shows you a news story that is all over the internet."
+        you: B
+        lines:
+          - {who: A, l2: "你看这条新闻，已经被转发了一百多万次！", rom: "Nǐ kàn zhè tiáo xīnwén, yǐjīng bèi zhuǎnfā le yìbǎi duō wàn cì!", l1: "Look at this story: it's been shared more than a million times!"}
+          - {who: B, l2: "说的是什么事？", rom: "Shuō de shì shénme shì?", l1: "What's it about?", alt: ["是什么事？", "Shì shénme shì?", "说的是什么？", "Shuō de shì shénme?"]}
+          - {who: A, l2: "说一个明星在饭馆吃完饭，没给钱就走了。", rom: "Shuō yí ge míngxīng zài fànguǎn chī wán fàn, méi gěi qián jiù zǒu le.", l1: "It says a star finished a meal in a restaurant and left without paying."}
+          - {who: B, l2: "是真的吗？会不会是谣言？", rom: "Shì zhēn de ma? Huì bu huì shì yáoyán?", l1: "Is it true? Could it be a rumour?", alt: ["是真的吗？会不会是假的？", "Shì zhēn de ma? Huì bu huì shì jiǎ de?", "真的吗？会不会是谣言？", "Zhēn de ma? Huì bu huì shì yáoyán?"]}
+          - {who: A, l2: "不好说。可是网上的人都在批评他。", rom: "Bù hǎo shuō. Kěshì wǎngshang de rén dōu zài pīpíng tā.", l1: "Hard to say. But everyone online is having a go at him."}
+          - {who: B, l2: "事情还没调查清楚就下结论，未免太早了吧。", rom: "Shìqing hái méi diàochá qīngchu jiù xià jiélùn, wèimiǎn tài zǎo le ba.", l1: "Making up your mind before anyone has looked into it is a bit early, isn't it?", alt: ["事情还没调查清楚就下结论，也太早了吧。", "Shìqing hái méi diàochá qīngchu jiù xià jiélùn, yě tài zǎo le ba.", "还没调查清楚就下结论，未免太早了吧。", "Hái méi diàochá qīngchu jiù xià jiélùn, wèimiǎn tài zǎo le ba."]}
+          - {who: A, l2: "你说得对。很多媒体为了点击，标题写得特别夸张。", rom: "Nǐ shuō de duì. Hěn duō méitǐ wèile diǎnjī, biāotí xiě de tèbié kuāzhāng.", l1: "You're right. A lot of the media write sensational headlines just for the clicks."}
+          - {who: B, l2: "所以看新闻要客观，不能有偏见。", rom: "Suǒyǐ kàn xīnwén yào kèguān, bù néng yǒu piānjiàn.", l1: "So you have to read the news with an open mind and no prejudice.", alt: ["所以看新闻要客观，不要有偏见。", "Suǒyǐ kàn xīnwén yào kèguān, bú yào yǒu piānjiàn.", "所以看新闻得客观，不能有偏见。", "Suǒyǐ kàn xīnwén děi kèguān, bù néng yǒu piānjiàn."]}
+          - {who: A, l2: "你看，饭馆刚发了消息：是服务员忘了，他其实付了钱。", rom: "Nǐ kàn, fànguǎn gāng fā le xiāoxi: shì fúwùyuán wàng le, tā qíshí fù le qián.", l1: "Look, the restaurant has just posted: the waiter forgot, and he did actually pay."}
+          - {who: B, l2: "真相大白了！转发的人不免有点儿不好意思吧。", rom: "Zhēnxiàng dàbái le! Zhuǎnfā de rén bùmiǎn yǒudiǎnr bù hǎoyìsi ba.", l1: "So the truth is out! Everyone who shared it must feel a little embarrassed.", alt: ["真相大白了！转发的人难免有点儿不好意思吧。", "Zhēnxiàng dàbái le! Zhuǎnfā de rén nánmiǎn yǒudiǎnr bù hǎoyìsi ba.", "真相大白了！那些转发的人不免有点儿不好意思吧。", "Zhēnxiàng dàbái le! Nàxiē zhuǎnfā de rén bùmiǎn yǒudiǎnr bù hǎoyìsi ba."]}
+
+  # ───────────────────────────────────────────────────────────────── 8
+  - id: zh5-08
+    title: "Tradition today: admittedly, even … let alone"
+    goal: "I can talk about heritage, festivals, crafts and the duties of a family, grant a point before turning with 固然 … 但, and argue from the easier case with 尚且 … 何况."
+    notes: |
+      ## 固然 … 但: admittedly …, but
+      **固然** grants a point you accept before you turn to another: 传统**固然**重要，**但是**也要跟上时代。 虽然 concedes too; 固然 says the first point stands and must be kept in mind. **固然 … 也** gives two outcomes that are both fine: 你能来**固然**好，不能来**也**没关系。
+
+      ## 尚且 … 何况: even …, let alone
+      **尚且** marks the easier case, and 何况 (unit 1) the harder one that follows from it: 大人**尚且**搬不动，**何况**孩子呢？ It is the written 都 of 连 … 都: 连大人都搬不动.
+
+      ## Tradition today
+      A 遗产 is a heritage, or an inheritance. 戏曲 is traditional opera of every kind: 京剧 and 昆曲 (Kūnqǔ) are on UNESCO's list of 非物质文化遗产 (fēi wùzhì wénhuà yíchǎn, intangible cultural heritage), and since 2024 so is the Spring Festival. At 清明节 (Qīngmíng Jié) families remember their 祖先 (ancestors). Being 孝顺 to your parents is an old virtue, and 礼仪 are the forms of good manners. A 手艺 (shǒuyì) is a craft; one that nobody learns 失传 (dies out). To 继承 is to inherit and carry on, and to 宣传 to promote. At New Year people go to a 庙会 (a temple fair) and put 春联 (chūnlián, couplets on red paper) up by the door. 精神 is the spirit of something, 纪念 (jìniàn) to remember someone with honour, 时代 (shídài) the times, and 节目 (jiémù) a programme or a show.
+    items:
+      - {id: zh5-08-g-yi, type: glyph, l2: "遗", rom: "yí", l1: "to bequeath, to leave to those who come after (first half of yíchǎn)", note: "The walking part 辶 and 贵. Same sound as 疑."}
+      - {id: zh5-08-g-miao, type: glyph, l2: "庙", rom: "miào", l1: "a temple (first half of miàohuì)", note: "Under a roof with one side (广), over 由. Same sound as 妙."}
+      - {id: zh5-08-g-zu, type: glyph, l2: "祖", rom: "zǔ", l1: "an ancestor; a grandparent (first half of zǔxiān)", note: "The altar part 礻 on the left and 且 on the right, as in 组 and 租. Third tone, like 组. 祖父 (zǔfù) = a grandfather."}
+      - {id: zh5-08-g-xiao, type: glyph, l2: "孝", rom: "xiào", l1: "devotion to your parents (first half of xiàoshùn)", note: "The top of 老 (old) over 子 (a child). To remember it: a child holding up the old. Same sound as 笑 and 校."}
+      - {id: zh5-08-g-yi2, type: glyph, l2: "仪", rom: "yí", l1: "a ceremony, a rite; bearing (second half of lǐyí)", note: "The person part 亻 and 义. Same sound as 疑 and 遗."}
+      - {id: zh5-08-g-ji, type: glyph, l2: "继", rom: "jì", l1: "to come after, to carry forward (first half of jìchéng)", note: "The silk part 纟. Same sound as 记, 纪 and 济."}
+      - {id: zh5-08-g-xuan, type: glyph, l2: "宣", rom: "xuān", l1: "to declare, to make known (first half of xuānchuán)", note: "Under a roof (宀). First tone."}
+      - {id: zh5-08-g-shang, type: glyph, l2: "尚", rom: "shàng", l1: "(written) as yet (in shàngqiě); to hold in esteem", note: "常 and 赏 are built on it. Fourth tone, like 上. 时尚 (shíshàng) = fashion, fashionable."}
+      - {id: zh5-08-g-gu, type: glyph, l2: "固", rom: "gù", l1: "fixed, unshakeable (first half of gùrán)", note: "古 inside an enclosure (囗). Same sound as 故 and 顾."}
+      - {id: zh5-08-g-qu, type: glyph, l2: "曲", rom: "qǔ", l1: "a tune, a song (second half of xìqǔ)", note: "Third tone. Read qū, it means bent."}
+      - {id: zh5-08-g-shen, type: glyph, l2: "神", rom: "shén", l1: "a god, a spirit (in jīngshén: spirit, mind)", note: "The altar part 礻 on the left and 申. Second tone. 神话 (shénhuà) = a myth."}
+      - {id: zh5-08-yichan, type: vocab, l2: "遗产", rom: "yíchǎn", l1: "a heritage; an inheritance", ex: "长城是世界文化遗产。", ex_rom: "Chángchéng shì shìjiè wénhuà yíchǎn.", ex_l1: "The Great Wall is a World Heritage Site."}
+      - {id: zh5-08-xiqu, type: vocab, l2: "戏曲", rom: "xìqǔ", l1: "traditional Chinese opera (of every kind)", ex: "中国有三百多种戏曲，京剧只是其中一种。", ex_rom: "Zhōngguó yǒu sānbǎi duō zhǒng xìqǔ, jīngjù zhǐ shì qízhōng yì zhǒng.", ex_l1: "China has over three hundred kinds of traditional opera, and Peking opera is just one of them.", note: "其中 (qízhōng) = among them."}
+      - {id: zh5-08-zuxian, type: vocab, l2: "祖先", rom: "zǔxiān", l1: "ancestors, forebears", ex: "清明节是中国人纪念祖先的节日。", ex_rom: "Qīngmíng Jié shì Zhōngguórén jìniàn zǔxiān de jiérì.", ex_l1: "Qingming is the festival when Chinese people remember their ancestors."}
+      - {id: zh5-08-xiaoshun, type: vocab, l2: "孝顺", rom: "xiàoshùn", alt: ["xiàoshun"], l1: "devoted to your parents, a good son or daughter; to treat your parents with devotion", ex: "他很孝顺，每个周末都回家陪父母。", ex_rom: "Tā hěn xiàoshùn, měi ge zhōumò dōu huí jiā péi fùmǔ.", ex_l1: "He's a good son: every weekend he goes home to spend time with his parents."}
+      - {id: zh5-08-liyi, type: vocab, l2: "礼仪", rom: "lǐyí", l1: "etiquette, ceremony", ex: "在中国，吃饭也有很多礼仪。", ex_rom: "Zài Zhōngguó, chī fàn yě yǒu hěn duō lǐyí.", ex_l1: "In China, even a meal has a good deal of etiquette."}
+      - {id: zh5-08-jicheng, type: vocab, l2: "继承", rom: "jìchéng", l1: "to inherit; to carry on (a tradition, someone's work)", ex: "他继承了父亲的公司。", ex_rom: "Tā jìchéng le fùqīn de gōngsī.", ex_l1: "He inherited his father's company."}
+      - {id: zh5-08-xuanchuan, type: vocab, l2: "宣传", rom: "xuānchuán", l1: "to promote, to publicise; publicity, propaganda", ex: "这个电影宣传得很好，大家都想去看。", ex_rom: "Zhège diànyǐng xuānchuán de hěn hǎo, dàjiā dōu xiǎng qù kàn.", ex_l1: "This film has been well publicised: everyone wants to see it."}
+      - {id: zh5-08-jingshen, type: vocab, l2: "精神", rom: "jīngshén", l1: "spirit, mind; the essence (of something)", ex: "春节的精神是一家人团圆。", ex_rom: "Chūnjié de jīngshén shì yì jiā rén tuányuán.", ex_l1: "The spirit of the Spring Festival is the family together again."}
+      - {id: zh5-08-shichuan, type: vocab, l2: "失传", rom: "shīchuán", l1: "to be lost, to die out (of a skill nobody passes on)", ex: "很多老手艺已经失传了。", ex_rom: "Hěn duō lǎo shǒuyì yǐjīng shīchuán le.", ex_l1: "A lot of old crafts have already died out."}
+      - {id: zh5-08-miaohui, type: vocab, l2: "庙会", rom: "miàohuì", l1: "a temple fair (held at festivals)", ex: "春节的时候，北京有很多庙会。", ex_rom: "Chūnjié de shíhou, Běijīng yǒu hěn duō miàohuì.", ex_l1: "At Spring Festival there are lots of temple fairs in Beijing."}
+      - {id: zh5-08-guran, type: vocab, l2: "固然", rom: "gùrán", l1: "admittedly, to be sure (granting a point before a but)", ex: "钱固然重要，但是健康更重要。", ex_rom: "Qián gùrán zhòngyào, dànshì jiànkāng gèng zhòngyào.", ex_l1: "Money matters, admittedly, but health matters more."}
+      - {id: zh5-08-shangqie, type: vocab, l2: "尚且", rom: "shàngqiě", l1: "even (written: after the easier case, with hékuàng to follow)", ex: "这个字老师尚且不认识，何况学生呢？", ex_rom: "Zhège zì lǎoshī shàngqiě bú rènshi, hékuàng xuésheng ne?", ex_l1: "Even the teacher doesn't know this character, let alone the students."}
+      - {id: zh5-08-kuaishichuanle, type: phrase, l2: "这门手艺快失传了。", rom: "Zhè mén shǒuyì kuài shīchuán le.", l1: "This craft is dying out.", alt: ["这门手艺快要失传了。", "Zhè mén shǒuyì kuàiyào shīchuán le."]}
+      - {id: zh5-08-chuantongguran, type: phrase, l2: "传统固然重要，但也要跟上时代。", rom: "Chuántǒng gùrán zhòngyào, dàn yě yào gēn shang shídài.", l1: "Tradition matters, granted, but we must keep up with the times too.", alt: ["传统固然重要，但是也要跟上时代。", "Chuántǒng gùrán zhòngyào, dànshì yě yào gēn shang shídài.", "传统固然重要，可是也要跟上时代。", "Chuántǒng gùrán zhòngyào, kěshì yě yào gēn shang shídài."]}
+      - {id: zh5-08-jichengxiaqu, type: phrase, l2: "我们要把传统文化继承下去。", rom: "Wǒmen yào bǎ chuántǒng wénhuà jìchéng xiaqu.", l1: "We must carry our traditional culture forward.", alt: ["我们应该把传统文化继承下去。", "Wǒmen yīnggāi bǎ chuántǒng wénhuà jìchéng xiaqu."]}
+      - {id: zh5-08-c1, type: cloze, text: "去大城市工作___能多赚钱，可是生活压力也大。", answer: "固然", alt: ["gùrán", "虽然", "suīrán", "尽管", "jǐnguǎn", "虽说", "suīshuō"], l1: "Working in a big city lets you earn more, admittedly, but life there is more stressful too."}
+      - {id: zh5-08-c2, type: cloze, text: "这么重的箱子，大人___搬不动，何况孩子呢？", answer: "尚且", alt: ["shàngqiě", "都", "dōu", "也", "yě"], l1: "A case this heavy is too much even for a grown-up, let alone a child.", note: "尚且 … 何况; in speech, (连)大人都 or 也 … 何况."}
+      - {id: zh5-08-c3, type: cloze, text: "这门手艺___了一百多年，最近又有人开始学了。", answer: "失传", alt: ["shīchuán"], l1: "This craft had been lost for over a hundred years, and recently people have started learning it again."}
+      - {id: zh5-08-c4, type: cloze, text: "春节的时候，很多人带着孩子去___玩儿。", answer: "庙会", alt: ["miàohuì"], l1: "At the Spring Festival a lot of people take their children to the temple fairs."}
+      - {id: zh5-08-c5, type: cloze, text: "他的孩子都很___，常常回家看他。", answer: "孝顺", alt: ["xiàoshùn"], l1: "His children are devoted to him and often come home to see him."}
+      - {id: zh5-08-c6, type: cloze, text: "这个节目的目的是___传统文化。", answer: "宣传", alt: ["xuānchuán"], l1: "The aim of the programme is to promote traditional culture.", note: "目的 (mùdì) = an aim, a purpose."}
+      - {id: zh5-08-c7, type: cloze, text: "他从父母那儿___了一套老房子。", answer: "继承", alt: ["jìchéng"], l1: "He inherited an old house from his parents."}
+      - id: zh5-08-d1
+        type: dialogue
+        title: "At a temple fair"
+        scene: "At the Spring Festival your Chinese friend Xiao Ma takes you to a temple fair in Beijing."
+        you: B
+        lines:
+          - {who: A, l2: "你看，这就是庙会，每年春节都有。", rom: "Nǐ kàn, zhè jiù shì miàohuì, měi nián Chūnjié dōu yǒu.", l1: "Look: this is the temple fair. There's one every Spring Festival."}
+          - {who: B, l2: "人真多！好多人都穿着传统的衣服。", rom: "Rén zhēn duō! Hǎo duō rén dōu chuān zhe chuántǒng de yīfu.", l1: "What crowds! Lots of people are in traditional dress.", alt: ["人真多！很多人都穿着传统的衣服。", "Rén zhēn duō! Hěn duō rén dōu chuān zhe chuántǒng de yīfu.", "人太多了！好多人都穿着传统的衣服。", "Rén tài duō le! Hǎo duō rén dōu chuān zhe chuántǒng de yīfu."]}
+          - {who: A, l2: "那边在表演京剧，我们过去看看吧。", rom: "Nàbiān zài biǎoyǎn jīngjù, wǒmen guòqu kànkan ba.", l1: "There's Peking opera on over there: let's go and have a look."}
+          - {who: B, l2: "现在的年轻人还喜欢看戏曲吗？", rom: "Xiànzài de niánqīngrén hái xǐhuan kàn xìqǔ ma?", l1: "Do young people still like traditional opera these days?", alt: ["现在年轻人还喜欢看戏曲吗？", "Xiànzài niánqīngrén hái xǐhuan kàn xìqǔ ma?", "现在的年轻人还爱看戏曲吗？", "Xiànzài de niánqīngrén hái ài kàn xìqǔ ma?"]}
+          - {who: A, l2: "喜欢的人固然少了，但是这几年又多了起来。", rom: "Xǐhuan de rén gùrán shǎo le, dànshì zhè jǐ nián yòu duō le qǐlai.", l1: "Fewer of them like it, it's true, but in the last few years the numbers have been growing again."}
+          - {who: B, l2: "那个老人在做什么？写得真好看。", rom: "Nàge lǎorén zài zuò shénme? Xiě de zhēn hǎokàn.", l1: "What's that old man doing? His writing is beautiful.", alt: ["那位老人在做什么？写得真好看。", "Nà wèi lǎorén zài zuò shénme? Xiě de zhēn hǎokàn.", "那个老人在干什么？写得真好看。", "Nàge lǎorén zài gàn shénme? Xiě de zhēn hǎokàn."]}
+          - {who: A, l2: "他在写春联。他们家几代人都做这个。", rom: "Tā zài xiě chūnlián. Tāmen jiā jǐ dài rén dōu zuò zhège.", l1: "He's writing New Year couplets. His family has done it for generations."}
+          - {who: B, l2: "这么好的手艺，可不能失传啊。", rom: "Zhème hǎo de shǒuyì, kě bù néng shīchuán a.", l1: "A craft like that really mustn't be allowed to die out.", alt: ["这么好的手艺，不能失传啊。", "Zhème hǎo de shǒuyì, bù néng shīchuán a.", "这么好的手艺，可不能失传。", "Zhème hǎo de shǒuyì, kě bù néng shīchuán."]}
+          - {who: A, l2: "是啊。书法我们中国人尚且写不好，何况外国人呢？", rom: "Shì a. Shūfǎ wǒmen Zhōngguórén shàngqiě xiě bu hǎo, hékuàng wàiguórén ne?", l1: "That's right. Even we Chinese aren't much good at calligraphy, let alone foreigners."}
+          - {who: B, l2: "我想试一试。传统文化应该继承下去。", rom: "Wǒ xiǎng shì yi shì. Chuántǒng wénhuà yīnggāi jìchéng xiaqu.", l1: "I'd like to have a go. Traditional culture ought to be carried on.", alt: ["我想试试。传统文化应该继承下去。", "Wǒ xiǎng shìshi. Chuántǒng wénhuà yīnggāi jìchéng xiaqu.", "我想试一试，传统文化应该继承下去。", "Wǒ xiǎng shì yi shì, chuántǒng wénhuà yīnggāi jìchéng xiaqu."]}
+
+  # ───────────────────────────────────────────────────────────────── 9
+  - id: zh5-09
+    title: "Public health: so that, granted that"
+    goal: "I can talk about viruses, vaccines, symptoms and treatment, give the purpose of a measure with 以便, and grant a point in speech with 虽说."
+    notes: |
+      ## 以便: so that
+      **以便** opens the second half of a sentence and gives the purpose of the first: 请提前一天预约，**以便**医生安排时间。 It is written and careful. 为了 (B1) puts the purpose first: 为了让医生安排时间，请提前预约。 以免 (B2) is the opposite: so that something does not happen. 以便 is so that something can.
+
+      ## 虽说: granted that, although
+      **虽说** is the spoken 虽然, a little more relaxed: **虽说**是小病，**也**不能不管。 The second half has 但是, 可是 or 也, as after 虽然.
+
+      ## Public health
+      公共卫生 (gōnggòng wèishēng) is public health, and 卫生 also hygiene and cleanliness. A 病毒 (a virus) can 传染 (spread from person to person). You 打疫苗 to get vaccinated, for 预防 (prevention) is better than 治疗 (cure). A doctor asks about your 症状 (symptoms). 疾病 is the formal word for 病, and a 患者 the formal word for a patient, a 病人 (bìngrén). 医疗 is medical care. 预约 (yùyuē) is to book an appointment, 效果 (xiàoguǒ) the effect something has, 力气 (lìqi) strength, and 常见 (chángjiàn) common, often seen. 开药 is to prescribe medicine.
+    items:
+      - {id: zh5-09-g-wei, type: glyph, l2: "卫", rom: "wèi", l1: "to defend, to stand guard over (first half of wèishēng)", note: "Same sound as 为 (wèi), 位 and 未. 卫生间 (wèishēngjiān) = a bathroom."}
+      - {id: zh5-09-g-yi, type: glyph, l2: "疫", rom: "yì", l1: "an epidemic, a plague (first half of yìmiáo)", note: "The sickbed part 疒. Same sound as 意 and 亦."}
+      - {id: zh5-09-g-miao, type: glyph, l2: "苗", rom: "miáo", l1: "a shoot, a seedling (second half of yìmiáo)", note: "The grass part 艹 over a field (田): shoots coming up. Second tone; 妙 and 庙 are fourth."}
+      - {id: zh5-09-g-du, type: glyph, l2: "毒", rom: "dú", l1: "poison; poisonous (second half of bìngdú)", note: "Same sound as 读 and 独. 中毒 (zhòngdú) = to be poisoned."}
+      - {id: zh5-09-g-fang, type: glyph, l2: "防", rom: "fáng", l1: "to prevent, to ward off (second half of yùfáng)", note: "The 'hill' part 阝 on the left and 方, which gives the sound. Same sound as 房."}
+      - {id: zh5-09-g-zheng, type: glyph, l2: "症", rom: "zhèng", l1: "an illness, a disorder (first half of zhèngzhuàng)", note: "The sickbed part 疒 round 正, which gives the sound. Same sound as 正 and 政."}
+      - {id: zh5-09-g-zhuang, type: glyph, l2: "状", rom: "zhuàng", l1: "a form, a condition (second half of zhèngzhuàng)", note: "犬 (a dog) on the right. Same sound as 撞 (to bump into)."}
+      - {id: zh5-09-g-ji, type: glyph, l2: "疾", rom: "jí", l1: "a disease (first half of jíbìng)", note: "The sickbed part 疒 round 矢 (shǐ, an arrow). Same sound as 急, 及 and 辑."}
+      - {id: zh5-09-g-liao, type: glyph, l2: "疗", rom: "liáo", l1: "to cure, to heal (second half of zhìliáo)", note: "The sickbed part 疒 round 了. Same sound as 聊 in 聊天."}
+      - {id: zh5-09-g-zhi, type: glyph, l2: "治", rom: "zhì", l1: "to treat (an illness); to govern, to bring under control (first half of zhìliáo)", note: "The water part 氵 on the left. To remember it: the first task of a ruler was to tame the rivers. Same sound as 制 and 置."}
+      - {id: zh5-09-g-huan, type: glyph, l2: "患", rom: "huàn", l1: "to suffer from (an illness); trouble (first half of huànzhě)", note: "串 (chuàn, a string of things) over 心 (the heart). To remember it: a heart run through with worry. Same sound as 换."}
+      - {id: zh5-09-weisheng, type: vocab, l2: "卫生", rom: "wèishēng", l1: "hygiene; hygienic, sanitary (of a place, of food)", ex: "这家饭馆不太卫生，我们换一家吧。", ex_rom: "Zhè jiā fànguǎn bú tài wèishēng, wǒmen huàn yì jiā ba.", ex_l1: "This restaurant isn't very hygienic: let's try another."}
+      - {id: zh5-09-yimiao, type: vocab, l2: "疫苗", rom: "yìmiáo", l1: "a vaccine", ex: "孩子小的时候要打很多疫苗。", ex_rom: "Háizi xiǎo de shíhou yào dǎ hěn duō yìmiáo.", ex_l1: "Children need a lot of vaccinations when they're small."}
+      - {id: zh5-09-bingdu, type: vocab, l2: "病毒", rom: "bìngdú", l1: "a virus", ex: "感冒大多是病毒引起的。", ex_rom: "Gǎnmào dàduō shì bìngdú yǐnqǐ de.", ex_l1: "Colds are mostly caused by viruses."}
+      - {id: zh5-09-chuanran, type: vocab, l2: "传染", rom: "chuánrǎn", l1: "to infect, to spread (an illness); to be catching", ex: "你感冒了，别传染给别人。", ex_rom: "Nǐ gǎnmào le, bié chuánrǎn gěi biérén.", ex_l1: "You've got a cold: don't give it to anyone else."}
+      - {id: zh5-09-yufang, type: vocab, l2: "预防", rom: "yùfáng", l1: "to prevent, to guard against (an illness, an accident); prevention", ex: "多洗手可以预防很多疾病。", ex_rom: "Duō xǐ shǒu kěyǐ yùfáng hěn duō jíbìng.", ex_l1: "Washing your hands often can prevent a lot of diseases."}
+      - {id: zh5-09-zhengzhuang, type: vocab, l2: "症状", rom: "zhèngzhuàng", l1: "a symptom", ex: "发烧和咳嗽都是感冒的症状。", ex_rom: "Fāshāo hé késou dōu shì gǎnmào de zhèngzhuàng.", ex_l1: "A temperature and a cough are both symptoms of a cold."}
+      - {id: zh5-09-jibing, type: vocab, l2: "疾病", rom: "jíbìng", l1: "disease, illness (the formal word)", ex: "吸烟会引起很多疾病。", ex_rom: "Xīyān huì yǐnqǐ hěn duō jíbìng.", ex_l1: "Smoking causes a great many diseases."}
+      - {id: zh5-09-zhiliao, type: vocab, l2: "治疗", rom: "zhìliáo", l1: "to treat (a patient, an illness); treatment", ex: "这种病发现得早，就容易治疗。", ex_rom: "Zhè zhǒng bìng fāxiàn de zǎo, jiù róngyì zhìliáo.", ex_l1: "Found early, this illness is easy to treat."}
+      - {id: zh5-09-huanzhe, type: vocab, l2: "患者", rom: "huànzhě", l1: "a patient, a sufferer (the formal word)", ex: "这家医院每天要看几千个患者。", ex_rom: "Zhè jiā yīyuàn měi tiān yào kàn jǐ qiān ge huànzhě.", ex_l1: "This hospital sees several thousand patients a day."}
+      - {id: zh5-09-yiliao, type: vocab, l2: "医疗", rom: "yīliáo", l1: "medical care, medical (services)", ex: "农村的医疗条件还比城市差。", ex_rom: "Nóngcūn de yīliáo tiáojiàn hái bǐ chéngshì chà.", ex_l1: "Medical care in the countryside is still worse than in the cities."}
+      - {id: zh5-09-yibian, type: vocab, l2: "以便", rom: "yǐbiàn", l1: "so that (something can be done) (written; it opens the second half)", ex: "请把电话号码留下，以便我们跟您联系。", ex_rom: "Qǐng bǎ diànhuà hàomǎ liú xia, yǐbiàn wǒmen gēn nín liánxì.", ex_l1: "Please leave your phone number, so that we can contact you."}
+      - {id: zh5-09-suishuo, type: vocab, l2: "虽说", rom: "suīshuō", l1: "although (the spoken suīrán, a little more relaxed)", alt: ["虽然", "suīrán"], ex: "虽说他已经七十岁了，身体还很好。", ex_rom: "Suīshuō tā yǐjīng qīshí suì le, shēntǐ hái hěn hǎo.", ex_l1: "He may be seventy, but he's still in very good health."}
+      - {id: zh5-09-yufangbizhiliao, type: phrase, l2: "预防比治疗更重要。", rom: "Yùfáng bǐ zhìliáo gèng zhòngyào.", l1: "Prevention is better than cure.", alt: ["预防比治疗重要。", "Yùfáng bǐ zhìliáo zhòngyào."]}
+      - {id: zh5-09-daguoyimiao, type: phrase, l2: "我打过疫苗了。", rom: "Wǒ dǎ guo yìmiáo le.", l1: "I've had the vaccine.", alt: ["我已经打过疫苗了。", "Wǒ yǐjīng dǎ guo yìmiáo le.", "我打了疫苗了。", "Wǒ dǎ le yìmiáo le."]}
+      - {id: zh5-09-suishuoxiaobing, type: phrase, l2: "虽说是小病，也不能不管。", rom: "Suīshuō shì xiǎo bìng, yě bù néng bù guǎn.", l1: "It may only be something minor, but you can't just ignore it.", alt: ["虽然是小病，也不能不管。", "Suīrán shì xiǎo bìng, yě bù néng bù guǎn.", "虽说是小病，可是也不能不管。", "Suīshuō shì xiǎo bìng, kěshì yě bù néng bù guǎn."]}
+      - {id: zh5-09-c1, type: cloze, text: "请提前一天预约，___医生安排时间。", answer: "以便", alt: ["yǐbiàn", "方便", "fāngbiàn"], l1: "Please book a day ahead, so that the doctor can plan the day.", note: "以便 gives the purpose in the second half (in speech, 方便 says it too); 以免 would be 'so as not to'."}
+      - {id: zh5-09-c2, type: cloze, text: "___他发烧了，可是还坚持去上班。", answer: "虽说", alt: ["suīshuō", "虽然", "suīrán", "尽管", "jǐnguǎn"], l1: "Though he's got a temperature, he still insists on going to work."}
+      - {id: zh5-09-c3, type: cloze, text: "这种病会___，所以病人要住在单独的房间。", answer: "传染", alt: ["chuánrǎn"], l1: "This illness is catching, so patients have to stay in a room of their own.", note: "单独 (dāndú) = on its own, separate."}
+      - {id: zh5-09-c4, type: cloze, text: "很多孩子小时候都打过这种___。", answer: "疫苗", alt: ["yìmiáo"], l1: "Lots of children have this vaccination when they're small."}
+      - {id: zh5-09-c5, type: cloze, text: "咳嗽、发烧是这种病最常见的___。", answer: "症状", alt: ["zhèngzhuàng"], l1: "A cough and a temperature are the commonest symptoms of this illness."}
+      - {id: zh5-09-c6, type: cloze, text: "这种新药的___效果很好。", answer: "治疗", alt: ["zhìliáo"], l1: "This new drug works very well as a treatment.", note: "效果 (xiàoguǒ) = an effect, a result."}
+      - {id: zh5-09-c7, type: cloze, text: "医院里的___越来越多，医生都忙不过来了。", answer: "患者", alt: ["huànzhě", "病人", "bìngrén"], l1: "There are more and more patients at the hospital, and the doctors can't keep up.", note: "病人 (bìngrén) says it in speech."}
+      - id: zh5-09-d1
+        type: dialogue
+        title: "A cough that won't go away"
+        scene: "You have had a cough for two weeks. A doctor at a local clinic sees you."
+        you: B
+        lines:
+          - {who: A, l2: "你哪儿不舒服？", rom: "Nǐ nǎr bù shūfu?", l1: "What seems to be the trouble?"}
+          - {who: B, l2: "我咳嗽两个星期了，虽说不发烧，可是一直不好。", rom: "Wǒ késou liǎng ge xīngqī le, suīshuō bù fāshāo, kěshì yìzhí bù hǎo.", l1: "I've had a cough for two weeks. I haven't got a temperature, but it won't go away.", alt: ["我咳嗽两个星期了，虽然不发烧，可是一直不好。", "Wǒ késou liǎng ge xīngqī le, suīrán bù fāshāo, kěshì yìzhí bù hǎo.", "我咳嗽了两个星期，虽说不发烧，可是一直不好。", "Wǒ késou le liǎng ge xīngqī, suīshuō bù fāshāo, kěshì yìzhí bù hǎo."]}
+          - {who: A, l2: "还有别的症状吗？比如头疼、没有力气？", rom: "Hái yǒu bié de zhèngzhuàng ma? Bǐrú tóuténg, méiyǒu lìqi?", l1: "Any other symptoms? Headaches, say, or no energy?"}
+          - {who: B, l2: "晚上咳得很厉害，睡不好觉。", rom: "Wǎnshang ké de hěn lìhai, shuì bu hǎo jiào.", l1: "It's bad at night: I can't sleep properly.", alt: ["晚上咳嗽得很厉害，睡不好觉。", "Wǎnshang késou de hěn lìhai, shuì bu hǎo jiào.", "晚上咳得很厉害，睡不好。", "Wǎnshang ké de hěn lìhai, shuì bu hǎo."]}
+          - {who: A, l2: "可能是病毒引起的。最近这种病毒传染得很快。", rom: "Kěnéng shì bìngdú yǐnqǐ de. Zuìjìn zhè zhǒng bìngdú chuánrǎn de hěn kuài.", l1: "It may be a virus. This one has been spreading fast lately."}
+          - {who: B, l2: "我需要吃药吗？", rom: "Wǒ xūyào chī yào ma?", l1: "Do I need to take anything?", alt: ["我要吃药吗？", "Wǒ yào chī yào ma?", "我需不需要吃药？", "Wǒ xū bu xūyào chī yào?"]}
+          - {who: A, l2: "我先给你开点儿药。你多喝水，多休息。", rom: "Wǒ xiān gěi nǐ kāi diǎnr yào. Nǐ duō hē shuǐ, duō xiūxi.", l1: "I'll give you something for it. Drink plenty of water and get lots of rest."}
+          - {who: B, l2: "我会传染给家里人吗？", rom: "Wǒ huì chuánrǎn gěi jiālǐrén ma?", l1: "Could I give it to my family?", alt: ["我会不会传染给家里人？", "Wǒ huì bu huì chuánrǎn gěi jiālǐrén?", "我会传染给家人吗？", "Wǒ huì chuánrǎn gěi jiārén ma?"]}
+          - {who: A, l2: "有可能。一个星期以后再来检查一下，以便我看看效果。", rom: "Yǒu kěnéng. Yí ge xīngqī yǐhòu zài lái jiǎnchá yíxià, yǐbiàn wǒ kànkan xiàoguǒ.", l1: "You could. Come back for a check in a week, so that I can see how it's working."}
+          - {who: B, l2: "好的，谢谢医生。下个星期我再来。", rom: "Hǎo de, xièxie yīshēng. Xià ge xīngqī wǒ zài lái.", l1: "Right. Thank you, doctor. I'll come back next week.", alt: ["好的，谢谢医生，下个星期我再来。", "Hǎo de, xièxie yīshēng, xià ge xīngqī wǒ zài lái.", "好，谢谢医生。我下个星期再来。", "Hǎo, xièxie yīshēng. Wǒ xià ge xīngqī zài lái."]}
+
+  # ───────────────────────────────────────────────────────────────── 10
+  - id: zh5-10
+    title: "The environment and policy: in the final analysis"
+    goal: "I can talk about pollution, energy, waste and green policy, use the set phrases of official writing, and say what a problem comes down to with 归根到底."
+    notes: |
+      ## 归根到底: in the final analysis
+      **归根到底** (or 归根结底, guīgēn-jiédǐ) says what a matter comes down to at its root, once the reasons have been laid out: 交通、住房、空气，**归根到底**都是人太多的问题。 In speech, 说到底. 毕竟 (B2) asks you to bear a fact in mind; 归根到底 names the root of everything that came before.
+
+      ## The words of policy
+      Official Chinese likes fixed pairs of a verb and a noun. Learn them together: 采取措施 (cǎiqǔ cuòshī, to take measures), 出台政策 (chūtái zhèngcè, to bring in a policy), 实行 (shíxíng, to put into practice), 减少排放 (to cut emissions), 节约资源 (jiéyuē, to save resources), 治理污染 (to tackle pollution).
+
+      ## The environment
+      排放 are emissions, and 废气 (fèiqì) exhaust fumes. 碳 (tàn) is carbon: a 低碳 life is a low-carbon one. 资源 are natural resources, and 能源 (B2) energy. 雾霾 is smog. 塑料 is plastic; to 回收 is to recycle, and 垃圾分类 to sort rubbish, which Shanghai made compulsory in July 2019. 植树 is planting trees, and China's Tree-Planting Day, 植树节, is on 12 March. A 树林 (shùlín) is a wood. To 治理 pollution is to bring it under control. 环保 (huánbǎo) is short for 环境保护, protecting the environment. 有害 (yǒuhài) is harmful, 居委会 (jūwěihuì) a residents' committee, and 出一份力 is to do your bit.
+    items:
+      - {id: zh5-10-g-gui, type: glyph, l2: "归", rom: "guī", l1: "to belong to; to come back home (first half of guīgēn-dàodǐ)", note: "First tone; 贵 is fourth. 归还 (guīhuán) = to give back."}
+      - {id: zh5-10-g-tan, type: glyph, l2: "碳", rom: "tàn", l1: "carbon", note: "The stone part 石 on the left and 炭 (tàn, charcoal), which gives the sound."}
+      - {id: zh5-10-g-ce, type: glyph, l2: "策", rom: "cè", l1: "a scheme, a stratagem (second half of zhèngcè)", note: "The bamboo part ⺮ on top: 策 was once also a strip of bamboo for writing on. Fourth tone."}
+      - {id: zh5-10-g-cuo, type: glyph, l2: "措", rom: "cuò", l1: "to put in order, to make arrangements (first half of cuòshī)", note: "The hand part 扌 and 昔 (xī). Same sound as 错, which has 昔 too."}
+      - {id: zh5-10-g-su, type: glyph, l2: "塑", rom: "sù", l1: "to model, to mould (in clay) (first half of sùliào)", note: "Earth (土) at the bottom: shaping clay. Same sound as 速 and 宿."}
+      - {id: zh5-10-g-lei, type: glyph, l2: "类", rom: "lèi", l1: "a kind, a category (second half of fēnlèi)", note: "米 (rice) over 大. Same sound as 累 and 泪."}
+      - {id: zh5-10-g-wu, type: glyph, l2: "雾", rom: "wù", l1: "fog, mist (first half of wùmái)", note: "Rain (雨) on top, over 务, which gives the sound. Same sound as 务, 物 and 勿."}
+      - {id: zh5-10-g-mai, type: glyph, l2: "霾", rom: "mái", l1: "haze (second half of wùmái)", note: "Rain (雨) on top: haze is weather. Second tone."}
+      - {id: zh5-10-g-zhi, type: glyph, l2: "植", rom: "zhí", l1: "to plant, to grow (first half of zhíshù)", note: "The wood part 木 and 直, which gives the sound. Same sound as 直, 值 and 职."}
+      - {id: zh5-10-g-shu, type: glyph, l2: "树", rom: "shù", l1: "a tree", note: "The wood part 木 on the left. Same sound as 术 and 述."}
+      - {id: zh5-10-zhengce, type: vocab, l2: "政策", rom: "zhèngcè", l1: "a policy", ex: "政府出台了新的环保政策。", ex_rom: "Zhèngfǔ chūtái le xīn de huánbǎo zhèngcè.", ex_l1: "The government has brought in a new environmental policy."}
+      - {id: zh5-10-cuoshi, type: vocab, l2: "措施", rom: "cuòshī", l1: "a measure, a step (taken to deal with something)", ex: "政府采取了很多措施来减少污染。", ex_rom: "Zhèngfǔ cǎiqǔ le hěn duō cuòshī lái jiǎnshǎo wūrǎn.", ex_l1: "The government has taken many steps to cut pollution."}
+      - {id: zh5-10-paifang, type: vocab, l2: "排放", rom: "páifàng", l1: "to give off, to discharge (gas, waste); emissions", ex: "车排放的废气是空气污染的原因之一。", ex_rom: "Chē páifàng de fèiqì shì kōngqì wūrǎn de yuányīn zhī yī.", ex_l1: "Exhaust from vehicles is one of the causes of air pollution."}
+      - {id: zh5-10-ziyuan, type: vocab, l2: "资源", rom: "zīyuán", l1: "resources, natural resources", ex: "水是很重要的资源，我们不能浪费。", ex_rom: "Shuǐ shì hěn zhòngyào de zīyuán, wǒmen bù néng làngfèi.", ex_l1: "Water is a precious resource: we mustn't waste it."}
+      - {id: zh5-10-suliao, type: vocab, l2: "塑料", rom: "sùliào", l1: "plastic", ex: "很多塑料东西用一次就扔了。", ex_rom: "Hěn duō sùliào dōngxi yòng yí cì jiù rēng le.", ex_l1: "A lot of plastic things are used once and thrown away."}
+      - {id: zh5-10-fenlei, type: vocab, l2: "分类", rom: "fēnlèi", l1: "to sort, to classify; sorting", ex: "上海从二零一九年开始实行垃圾分类。", ex_rom: "Shànghǎi cóng èr líng yī jiǔ nián kāishǐ shíxíng lājī fēnlèi.", ex_l1: "Shanghai began compulsory rubbish sorting in 2019."}
+      - {id: zh5-10-wumai, type: vocab, l2: "雾霾", rom: "wùmái", l1: "smog", ex: "以前北京冬天常常有雾霾，现在好多了。", ex_rom: "Yǐqián Běijīng dōngtiān chángcháng yǒu wùmái, xiànzài hǎo duō le.", ex_l1: "Beijing used to have a lot of smog in winter; it's much better now."}
+      - {id: zh5-10-zhishu, type: vocab, l2: "植树", rom: "zhíshù", l1: "to plant trees", alt: ["种树", "zhòng shù"], ex: "每年三月十二日是中国的植树节。", ex_rom: "Měi nián sān yuè shí'èr rì shì Zhōngguó de Zhíshù Jié.", ex_l1: "Every year, the twelfth of March is China's Tree-Planting Day."}
+      - {id: zh5-10-huishou, type: vocab, l2: "回收", rom: "huíshōu", l1: "to recycle, to take back (for reuse)", ex: "这些瓶子都可以回收。", ex_rom: "Zhèxiē píngzi dōu kěyǐ huíshōu.", ex_l1: "All these bottles can be recycled."}
+      - {id: zh5-10-zhili, type: vocab, l2: "治理", rom: "zhìlǐ", l1: "to bring under control (pollution, a river, disorder); to govern", ex: "这个城市的空气治理了十年，现在好多了。", ex_rom: "Zhège chéngshì de kōngqì zhìlǐ le shí nián, xiànzài hǎo duō le.", ex_l1: "This city has been tackling its air for ten years, and it's much better now."}
+      - {id: zh5-10-ditan, type: vocab, l2: "低碳", rom: "dītàn", l1: "low-carbon", ex: "骑车上班是一种低碳的生活。", ex_rom: "Qí chē shàngbān shì yì zhǒng dītàn de shēnghuó.", ex_l1: "Cycling to work is a low-carbon way of living."}
+      - {id: zh5-10-guigendaodi, type: vocab, l2: "归根到底", rom: "guīgēn-dàodǐ", l1: "in the final analysis, at root (when all the reasons are in)", alt: ["归根结底", "guīgēn-jiédǐ", "说到底", "shuō dào dǐ"], ex: "污染问题归根到底是人的问题。", ex_rom: "Wūrǎn wèntí guīgēn-dàodǐ shì rén de wèntí.", ex_l1: "In the final analysis, pollution is a human problem."}
+      - {id: zh5-10-guoditanshenghuo, type: phrase, l2: "我们应该过低碳的生活。", rom: "Wǒmen yīnggāi guò dītàn de shēnghuó.", l1: "We should live a low-carbon life.", alt: ["我们应该过低碳生活。", "Wǒmen yīnggāi guò dītàn shēnghuó."]}
+      - {id: zh5-10-haishiqiandewenti, type: phrase, l2: "归根到底，还是钱的问题。", rom: "Guīgēn-dàodǐ, hái shì qián de wèntí.", l1: "When all is said and done, it comes down to money.", alt: ["归根结底，还是钱的问题。", "Guīgēn-jiédǐ, hái shì qián de wèntí.", "说到底，还是钱的问题。", "Shuō dào dǐ, hái shì qián de wèntí."]}
+      - {id: zh5-10-bajilafenlei, type: phrase, l2: "请把垃圾分类。", rom: "Qǐng bǎ lājī fēnlèi.", l1: "Please sort your rubbish.", alt: ["请把垃圾分好类。", "Qǐng bǎ lājī fēn hǎo lèi.", "请给垃圾分类。", "Qǐng gěi lājī fēnlèi."]}
+      - {id: zh5-10-c1, type: cloze, text: "城里的很多问题___都是因为人太多。", answer: "归根到底", alt: ["guīgēn-dàodǐ", "归根结底", "guīgēn-jiédǐ", "说到底", "shuō dào dǐ", "毕竟", "bìjìng"], l1: "In the final analysis, many of the city's problems come from there being too many people.", note: "归根结底 and 说到底 say the same, and 毕竟 (after all) fits here too."}
+      - {id: zh5-10-c2, type: cloze, text: "为了孩子们的安全，学校采取了很多___。", answer: "措施", alt: ["cuòshī", "办法", "bànfǎ"], l1: "For the children's safety, the school has taken a number of measures."}
+      - {id: zh5-10-c3, type: cloze, text: "这个新___规定，每个小区都要实行垃圾分类。", answer: "政策", alt: ["zhèngcè"], l1: "Under the new policy, every housing estate has to sort its rubbish.", note: "实行 (shíxíng) = to put into practice."}
+      - {id: zh5-10-c4, type: cloze, text: "这些塑料瓶都可以___，别扔了。", answer: "回收", alt: ["huíshōu"], l1: "These plastic bottles can all be recycled: don't throw them away."}
+      - {id: zh5-10-c5, type: cloze, text: "那天的___很严重，十米以外什么都看不见。", answer: "雾霾", alt: ["wùmái"], l1: "The smog was so bad that day that you couldn't see a thing beyond ten metres."}
+      - {id: zh5-10-c6, type: cloze, text: "这个地方的水___很少，大家都要节约用水。", answer: "资源", alt: ["zīyuán"], l1: "Water is scarce here, and everyone has to use it sparingly.", note: "节约 (jiéyuē) = to save, to use sparingly."}
+      - {id: zh5-10-c7, type: cloze, text: "政府___空气污染已经十年了，现在天蓝多了。", answer: "治理", alt: ["zhìlǐ"], l1: "The government has been tackling air pollution for ten years, and the sky is much bluer now."}
+      - id: zh5-10-d1
+        type: dialogue
+        title: "The new rubbish rules"
+        scene: "On your Shanghai estate, Mrs Liu from the residents' committee explains the new rules on rubbish."
+        you: B
+        lines:
+          - {who: A, l2: "从下个月开始，小区里的垃圾都要分类。", rom: "Cóng xià ge yuè kāishǐ, xiǎoqū li de lājī dōu yào fēnlèi.", l1: "From next month, all the rubbish on the estate has to be sorted."}
+          - {who: B, l2: "怎么分？我还不太清楚。", rom: "Zěnme fēn? Wǒ hái bú tài qīngchu.", l1: "How do we sort it? I'm not quite sure yet.", alt: ["怎么分类？我还不太清楚。", "Zěnme fēnlèi? Wǒ hái bú tài qīngchu.", "怎么分？我还不清楚。", "Zěnme fēn? Wǒ hái bù qīngchu."]}
+          - {who: A, l2: "一共分四类。塑料瓶、纸和旧衣服都是可以回收的。", rom: "Yígòng fēn sì lèi. Sùliàopíng, zhǐ hé jiù yīfu dōu shì kěyǐ huíshōu de.", l1: "Four kinds in all. Plastic bottles, paper and old clothes can all be recycled."}
+          - {who: B, l2: "过期的药呢？是有害的吧？", rom: "Guòqī de yào ne? Shì yǒuhài de ba?", l1: "And out-of-date medicine? That's harmful, isn't it?", alt: ["那过期的药呢？是有害的吧？", "Nà guòqī de yào ne? Shì yǒuhài de ba?", "过期的药呢？是不是有害的？", "Guòqī de yào ne? Shì bu shì yǒuhài de?"]}
+          - {who: A, l2: "对，有害的要扔进红色的垃圾箱。", rom: "Duì, yǒuhài de yào rēng jìn hóngsè de lājīxiāng.", l1: "That's right: harmful things go in the red bin."}
+          - {who: B, l2: "这么麻烦，大家会愿意做吗？", rom: "Zhème máfan, dàjiā huì yuànyì zuò ma?", l1: "It's such a bother: will people be willing to do it?", alt: ["这么麻烦，大家愿意做吗？", "Zhème máfan, dàjiā yuànyì zuò ma?", "这么麻烦，大家会不会愿意做？", "Zhème máfan, dàjiā huì bu huì yuànyì zuò?"]}
+          - {who: A, l2: "刚开始不免有点儿麻烦，可是习惯了就好了。", rom: "Gāng kāishǐ bùmiǎn yǒudiǎnr máfan, kěshì xíguàn le jiù hǎo le.", l1: "It's bound to be a bit of a bother at first, but once you're used to it, it's fine."}
+          - {who: B, l2: "政府为什么要出台这个政策？", rom: "Zhèngfǔ wèi shénme yào chūtái zhège zhèngcè?", l1: "Why is the government bringing in this policy?", alt: ["政府为什么出台这个政策？", "Zhèngfǔ wèi shénme chūtái zhège zhèngcè?", "政府为什么要实行这个政策？", "Zhèngfǔ wèi shénme yào shíxíng zhège zhèngcè?"]}
+          - {who: A, l2: "垃圾越来越多。归根到底，是为了保护环境。", rom: "Lājī yuè lái yuè duō. Guīgēn-dàodǐ, shì wèile bǎohù huánjìng.", l1: "There's more and more rubbish. In the end, it's about protecting the environment."}
+          - {who: B, l2: "有道理。我们每个人都应该出一份力。", rom: "Yǒu dàolǐ. Wǒmen měi ge rén dōu yīnggāi chū yí fèn lì.", l1: "That makes sense. We should all do our bit.", alt: ["有道理，我们每个人都应该出一份力。", "Yǒu dàolǐ, wǒmen měi ge rén dōu yīnggāi chū yí fèn lì.", "有道理。我们每个人都要出一份力。", "Yǒu dàolǐ. Wǒmen měi ge rén dōu yào chū yí fèn lì."]}

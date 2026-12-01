@@ -1,0 +1,99 @@
+# Contrast sets for A+ Core 1 (contrast.py). Each "apart" line was checked against the members' definitions.
+course: a-plus-core1
+sets:
+  - id: ap1-cs-raid
+    title: "RAID 0, 1, 5, 6, 10"
+    apart: "0 stripes with no redundancy; 1 mirrors two drives; 5 has one drive of parity (survives one failure); 6 has two (survives two); 10 stripes mirrored pairs."
+    items: [ap1-3b-raid0, ap1-3b-raid1, ap1-3b-raid5, ap1-3b-raid6, ap1-3b-raid10]
+  - id: ap1-cs-mail
+    title: "SMTP, POP3, IMAP"
+    apart: "SMTP sends (25); POP3 downloads to one device and usually deletes from the server (110); IMAP keeps mail on the server for every device (143)."
+    items: [ap1-2a-smtp, ap1-2a-pop3, ap1-2a-imap]
+  - id: ap1-cs-dns-records
+    title: "A, AAAA, MX, CNAME, TXT records"
+    apart: "A gives an IPv4 address, AAAA an IPv6 address, MX the mail server, CNAME an alias of another name, TXT free text such as SPF."
+    items: [ap1-2b-a-record, ap1-2b-aaaa-record, ap1-2b-mx-record, ap1-2b-cname, ap1-2x-txt]
+  - id: ap1-cs-hypervisors
+    title: "Type 1 and Type 2 hypervisors"
+    apart: "Type 1 runs directly on the hardware (data-centre servers); Type 2 runs as an application on a desktop operating system."
+    items: [ap1-4a-type1, ap1-4a-type2]
+  - id: ap1-cs-virtualization
+    title: "Virtual machine, container, VDI, sandbox"
+    apart: "A VM has its own operating system; a container shares the host's kernel; VDI serves whole desktops from the data centre; a sandbox runs untrusted software in isolation."
+    items: [ap1-4a-vm, ap1-4a-container, ap1-4a-vdi, ap1-4a-sandbox]
+  - id: ap1-cs-printers
+    title: "Thermal and impact printers"
+    apart: "A thermal printer heats coated paper and uses no ink; an impact printer strikes a ribbon and can print through multipart forms."
+    items: [ap1-3c-thermal, ap1-3c-impact]
+  - id: ap1-cs-page-languages
+    title: "PCL and PostScript"
+    apart: "PCL (from HP) is fast for everyday office documents; PostScript (from Adobe) is device-independent, for graphics and publishing."
+    items: [ap1-3c-pcl, ap1-3c-postscript]
+  - id: ap1-cs-dock
+    title: "Docking station and port replicator"
+    apart: "A docking station adds functions the laptop lacks (extra video, Ethernet, bays); a port replicator only copies the ports it already has."
+    items: [ap1-1a-dock, ap1-1a-replicator]
+  - id: ap1-cs-sharing-data
+    title: "Tethering and mobile hotspot"
+    apart: "Tethering shares a phone's data with one device by USB or Bluetooth; a hotspot makes a small Wi-Fi network for several."
+    items: [ap1-1a-tethering, ap1-1a-hotspot]
+  - id: ap1-cs-sim
+    title: "SIM and eSIM"
+    apart: "A SIM is a removable card you move between phones; an eSIM is a profile downloaded into a built-in chip."
+    items: [ap1-1b-sim, ap1-1b-esim]
+  - id: ap1-cs-wifi-bands
+    title: "2.4, 5 and 6 GHz"
+    apart: "The higher the band, the less reach and the more room: 2.4 GHz reaches furthest with three channels; 5 GHz has many more; 6 GHz (Wi-Fi 6E) is widest and shortest."
+    items: [ap1-2c-24ghz, ap1-2c-5ghz, ap1-2c-6ghz]
+  - id: ap1-cs-form-factors
+    title: "ATX, microATX, Mini-ITX"
+    apart: "By size: ATX 305 x 244 mm with the most slots, microATX up to 244 x 244 mm with fewer, Mini-ITX 170 x 170 mm with usually one."
+    items: [ap1-3a-atx, ap1-3a-matx, ap1-3a-itx]
+  - id: ap1-cs-panels
+    title: "TN, IPS, VA, OLED"
+    apart: "TN is fastest and cheapest with the weakest colour; IPS has the best colour and angles; VA the deepest blacks of the LCDs; OLED pixels make their own light."
+    items: [ap1-3x-tn, ap1-3b-ips, ap1-3x-va, ap1-3b-oled]
+  - id: ap1-cs-small-connectors
+    title: "microUSB, miniUSB, USB-C, Lightning"
+    apart: "microUSB and miniUSB fit one way up (mini is the older, thicker one); USB-C is a reversible 24-pin oval; Lightning is Apple's reversible 8-pin."
+    items: [ap1-1x-microusb, ap1-1x-miniusb, ap1-1a-usbc, ap1-1a-lightning]
+  - id: ap1-cs-video
+    title: "HDMI, DisplayPort, DVI"
+    apart: "HDMI has a latchless 19-pin plug (TVs); DisplayPort has one angled corner and a latch and can chain monitors; DVI is older, with thumbscrews and usually no sound."
+    items: [ap1-3x-hdmi, ap1-3x-dp, ap1-3x-dvi]
+  - id: ap1-cs-drive-interfaces
+    title: "SATA, eSATA, SAS, mSATA"
+    apart: "SATA is the internal 7-pin interface; eSATA the same signalling outside the case; SAS the enterprise server interface; mSATA an old small SSD card shape."
+    items: [ap1-3x-sata, ap1-3x-esata, ap1-3x-sas, ap1-3x-msata]
+  - id: ap1-cs-fiber-connectors
+    title: "ST, SC, LC"
+    apart: "ST is round, pushed and twisted; SC is square and snaps in; LC is half the size of SC with a phone-plug latch (SFP modules)."
+    items: [ap1-3x-st, ap1-3x-sc, ap1-3x-lc]
+  - id: ap1-cs-firmware-passwords
+    title: "Boot password and BIOS administrator password"
+    apart: "The boot (user) password is needed to start any operating system; the administrator (supervisor) password is needed to change setup settings."
+    items: [ap1-3x-bootpw, ap1-3x-adminpw]
+  - id: ap1-cs-display-faults
+    title: "Dead pixel and burn-in"
+    apart: "A dead pixel is one dot stuck black or one colour; burn-in is a faint ghost of a long-shown static image."
+    items: [ap1-5b-dead-pixel, ap1-5b-burn-in]
+  - id: ap1-cs-network-sizes
+    title: "PAN, MAN, SAN"
+    apart: "A PAN is within arm's reach (Bluetooth), a MAN spans a city, a SAN is a dedicated network giving servers block access to disk arrays."
+    items: [ap1-2x-pan, ap1-2x-man, ap1-2x-san]
+  - id: ap1-cs-psus
+    title: "Modular and redundant power supplies"
+    apart: "Modular: detachable cables, only the ones you need; redundant: two or more units, each able to carry the whole load if one fails."
+    items: [ap1-3a-modular-psu, ap1-3a-redundant-psu]
+  - id: ap1-cs-cable-tools
+    title: "Punchdown tool, crimper, stripper, toner probe"
+    apart: "A punchdown seats wires in a jack or block; a crimper fixes a plug onto a cable end; a stripper removes the jacket; a toner finds a cable in a bundle."
+    items: [ap1-2c-punchdown, ap1-2c-crimper, ap1-2x-stripper, ap1-2c-toner]
+  - id: ap1-cs-dhcp
+    title: "Scope, reservation, exclusion, lease"
+    apart: "A scope is the range handed out; a reservation always gives one device the same address; an exclusion is never handed out; a lease is how long a client keeps its address."
+    items: [ap1-2b-scope, ap1-2b-reservation, ap1-2x-exclusion, ap1-2x-lease]
+  - id: ap1-cs-cooling
+    title: "Heat sink, liquid cooling, thermal paste"
+    apart: "A heat sink is finned metal spreading heat to the air; liquid cooling pumps it to a radiator; thermal paste fills the gaps between chip and cooler."
+    items: [ap1-3x-heatsink, ap1-3x-liquid, ap1-3a-thermal-paste]

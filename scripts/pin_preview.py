@@ -5,8 +5,9 @@
     python scripts/pin_preview.py body --html out.html  # a page where the pins can be dragged; it prints
                                                         # the pins: block to paste into packs/pictures/body.yaml
     python scripts/pin_preview.py --all                 # a PNG for every picture
+    python scripts/pin_preview.py body --next           # against a repaint waiting in static/art/next/
 
-The picture is sect_academy/static/art/pic_<id>.webp; while it is missing, a dark panel stands in,
+The picture is nereid/static/art/pic_<id>.webp; while it is missing, a dark panel stands in,
 so a layout can be checked before the painting exists. The PNG needs Pillow (pip install pillow);
 the HTML page does not. Both are written locally and never served by the app.
 """
@@ -21,7 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from sect_academy import packs  # noqa: E402
+from nereid import packs  # noqa: E402
 
 W, H = 1200, 900
 LANGS = {"es": "spanish-pictures", "fr": "french-pictures", "zh": "mandarin-pictures",
@@ -43,8 +44,12 @@ def words(picture: str, lang: str | None) -> dict[str, str]:
     return out
 
 
+NEXT = False        # --next: use a repaint waiting in static/art/next/ (not served by the app) when there is one
+
+
 def art(picture: str) -> Path:
-    return packs.ART_DIR / f"pic_{picture}.webp"
+    waiting = packs.ART_DIR / "next" / f"pic_{picture}.webp"
+    return waiting if NEXT and waiting.is_file() else packs.ART_DIR / f"pic_{picture}.webp"
 
 
 def png(picture: str, out: Path, lang: str | None) -> None:
@@ -99,7 +104,7 @@ border:2px solid #fff6dc;display:grid;place-items:center;font-weight:800;cursor:
 .p i{{position:absolute;top:30px;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;background:#000c;color:#fff6dc;padding:1px 6px;border-radius:6px;font-weight:600;font-size:12px}}
 pre{{background:#18223a;padding:10px;border-radius:8px;user-select:all}}</style>
 <h1>{title}</h1><p>Drag the pins onto the things they name, then copy the block below into
-<code>sect_academy/packs/pictures/{id}.yaml</code> (replace its <code>pins:</code>). Pin ids never change.</p>
+<code>nereid/packs/pictures/{id}.yaml</code> (replace its <code>pins:</code>). Pin ids never change.</p>
 <div id="f">{img}</div><pre id="out"></pre>
 <script>
 const PINS = {pins};
@@ -138,12 +143,15 @@ def page(picture: str, out: Path, lang: str | None) -> None:
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("picture", nargs="?", help="picture id (a file in sect_academy/packs/pictures/)")
+    ap.add_argument("picture", nargs="?", help="picture id (a file in nereid/packs/pictures/)")
     ap.add_argument("--all", action="store_true", help="a PNG for every picture")
     ap.add_argument("--lang", choices=sorted(LANGS), help="label the pins with this course's words")
     ap.add_argument("--out", help="PNG path (default pin_preview_<id>.png)")
     ap.add_argument("--html", help="write a draggable HTML page here instead of a PNG")
+    ap.add_argument("--next", action="store_true", help="use the repaint waiting in static/art/next/, if there is one")
     a = ap.parse_args(argv)
+    global NEXT
+    NEXT = a.next
     known = packs.pictures()
     ids = sorted(known) if a.all else [a.picture]
     if not ids or any(i not in known for i in ids):

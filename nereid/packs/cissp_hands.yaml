@@ -1,0 +1,1032 @@
+# ISC2 CISSP (2027 outline) - hands-on questions: ISC2's "advanced item types" (calculation, drag and drop,
+# hot spot), as far as the app can show them. Original content written against the public exam outline.
+# No real exam items, nothing paraphrased from ISC2's or any publisher's practice questions.
+# Types: table (drag into cells; calculation), match (drag and drop into pairs), lines (a text hot spot:
+# pick the lines of an exhibit). No cli: the CISSP has no command line. Ordered response is the `order`
+# item type of the teaching units. See docs/ACADEMY_CONTENT.md, "Hands-on questions".
+# Seven items per domain (docs/research/notes/blueprint_cissp.md, "Hands-on: cs-h"); each item names its
+# domain and, in a comment above it, the teaching unit whose notes hold every fact it asks:
+#   1  cs-h-01 to 07   risk arithmetic, contract clauses, control category and function, investigations,
+#                      BIA timeline, the policy framework, threat-modelling methods
+#   2  cs-h-08 to 14   NIST SP 800-88 decisions, data roles, handling rules, the asset inventory,
+#                      protection methods, scoping and tailoring, retention and legal hold
+#   3  cs-h-15 to 21   Bell-LaPadula and Biba, the models, cryptography by requirement, fire, power,
+#                      failing securely, cryptanalytic attacks
+#   4  cs-h-22 to 28   OSI layers, a firewall rule set, IPsec, segmentation, wireless and edge choices,
+#                      third-party connectivity, voice and collaboration
+#   5  cs-h-29 to 35   access-control models, an access review, assertion checks, OAuth and OpenID
+#                      Connect, a privilege log, proofing and assurance levels, biometric tuning
+#   6  cs-h-36 to 42   SOC reports, test types, code coverage, an audit finding, process data, who
+#                      audits, responsible disclosure
+#   7  cs-h-43 to 49   evidence handling, recovery sites, backup sets, DR metrics, a change history,
+#                      incident activities, kinds of evidence
+#   8  cs-h-50 to 56   weaknesses in code, flaws and fixes, SDLC methods, CMM, a pipeline, cloud
+#                      responsibility, acquired software
+# Open questions in the blueprint are left alone: no item orders the ethics canons, the DR test types or
+# the incident activities, and none names a "Star model".
+# Addresses are from the documentation ranges (RFC 5737) or private space; names from example.org.
+part_of: cissp
+units:
+  - id: cs-h
+    title: "Hands-on practice"
+    domain: "1"
+    goal: "I can work a risk, recovery or coverage calculation, fill in decision tables, pick the lines that matter out of logs, rule sets, contracts and code, and match controls, models, attacks and methods to the cases they fit."
+    notes: |
+      ISC2 says the CISSP may include, besides ordinary multiple choice, items in other formats such as **calculation**, **drag and drop** and **hot spots**. How many a sitting holds, and how they are scored, is not published. Here they are **hands-on** questions, one card each, in three forms:
+
+      - **A table**: choose a value for each empty cell (a risk worksheet, a decision per case).
+      - **Lines**: choose the lines of an exhibit the task asks for (a log, a rule set, a contract, code). The task says how many.
+      - **Match**: give each item on the left one target on the right. A target may fit more than one item, or none.
+
+      How to work them:
+
+      - **Every part must be right.** One wrong cell, one missed line or one extra line makes the answer wrong. That is stricter than the exam may be, so that passing here means something.
+      - **Find the rule the task gives you.** A policy, a requirement, an MTD or an RTO decides each part. Apply it to every row as written, not to what usually happens.
+      - **Work the numbers on paper.** SLE = AV x EF; ALE = SLE x ARO; value of a safeguard = ALE before - ALE after - its yearly cost. RTO + WRT must not exceed the MTD.
+      - **Innocent lines are there on purpose.** In a log or a design, some lines look alarming and are fine (a fire door that unlocks, an approved emergency change). The explanation says why each one is innocent.
+
+      Every fact these questions use is taught in the notes of the unit named in each explanation. After you check, every part is marked right or wrong, with what was expected beside it.
+    items:
+      # ───────────────────────── Domain 1 ─────────────────────────
+      # cs-1d Managing risk: SLE, ARO, ALE, value of a safeguard
+      - id: cs-h-01
+        type: table
+        domain: "1"
+        q: "An online retailer's order database cluster is valued at $360,000. A ransomware outage would cost 25% of that value. Such an outage has happened twice in the last ten years, and that rate is expected to continue. Immutable backups with rehearsed restores would cost $7,000 a year and would cut the loss from an outage to 5% of the value; they would not change how often outages happen. Complete the worksheet."
+        cols: [Figure, Value]
+        rows:
+          - ["Single loss expectancy (SLE) today", {ans: "$90,000", from: ["$18,000", "$72,000", "$90,000", "$270,000"]}]
+          - ["Annualised rate of occurrence (ARO)", {ans: "0.2", from: ["0.1", "0.2", "2", "5"]}]
+          - ["Annualised loss expectancy (ALE) today", {ans: "$18,000", from: ["$9,000", "$18,000", "$90,000", "$180,000"]}]
+          - ["SLE with the safeguard", {ans: "$18,000", from: ["$3,600", "$18,000", "$72,000", "$90,000"]}]
+          - ["ALE with the safeguard", {ans: "$3,600", from: ["$1,800", "$3,600", "$14,400", "$18,000"]}]
+          - ["Value of the safeguard", {ans: "$7,400", from: ["-$3,400", "$7,400", "$11,000", "$14,400"]}]
+          - ["On these figures alone, buy it?", {ans: "Buy", from: ["Buy", "Do not buy"]}]
+        why: "SLE = asset value x exposure factor = $360,000 x 0.25 = $90,000. Twice in ten years is an ARO of 2 / 10 = 0.2, so the ALE today is $90,000 x 0.2 = $18,000. The safeguard changes the exposure factor, not the rate: SLE = $360,000 x 0.05 = $18,000 and ALE = $18,000 x 0.2 = $3,600. Value of a safeguard = ALE before - ALE after - yearly cost = $18,000 - $3,600 - $7,000 = $7,400, which is positive, so on cost alone it is worth buying (cs-1d). The tempting wrong values: $14,400 forgets the safeguard's cost, $11,000 subtracts the cost from the old ALE but forgets the ALE that remains, and -$3,400 subtracts the cost from the new ALE instead of from the saving."
+
+      # cs-1c Policy, continuity requirements and people: vendor agreements
+      - id: cs-h-02
+        type: lines
+        domain: "1"
+        q: "A payroll processor's draft contract is below. The company's vendor standard requires three things before signing: (a) the company itself, or an auditor it appoints, may audit the supplier; (b) the supplier must report a breach of the company's data within a set time; (c) the contract sets specific minimum security requirements. Which THREE clauses meet those requirements?"
+        lines:
+          - "4.1 Fees are payable monthly in arrears within 30 days of invoice."
+          - "7.2 The Customer, or an auditor it appoints, may audit the Supplier's controls over Customer data on 30 days' notice."
+          - "7.3 The Supplier will use reasonable endeavours to keep Customer data safe."
+          - "7.4 The Supplier shall notify the Customer of any breach affecting Customer data within 24 hours of discovering it."
+          - "7.5 The Supplier shall encrypt Customer data at rest and in transit and limit access to named staff on least privilege, as set out in Schedule 3."
+          - "7.6 The Supplier will tell the Customer about security incidents when it considers this appropriate."
+          - "7.7 The Supplier shall provide its latest SOC 2 Type II report on request."
+          - "9.1 The Supplier may name the Customer in its published list of clients."
+        answers: [1, 3, 4]
+        pick: 3
+        why: "Line 2 gives the company itself the right to audit, which is requirement (a). Line 4 sets a deadline for breach notice, requirement (b). Line 5 names concrete, checkable controls, requirement (c) (cs-1c: security requirements, a right to audit and breach notification belong in the contract before signing). Line 3 sounds like a security requirement but is too vague to check or enforce. Line 6 is breach notice with no set time, left to the supplier's judgement. Line 7 is useful independent evidence, but it is the supplier's chosen report, not the company's own right to audit. Lines 1 and 8 are commercial terms."
+
+      # cs-1d Managing risk: control categories and functions
+      - id: cs-h-03
+        type: table
+        domain: "1"
+        q: "Each control below is in place at a logistics company. For each, choose its category and its function. Judge each control exactly as it is described."
+        cols: [Control, Category, Function]
+        rows:
+          - ["Bollards that stop vehicles reaching the data centre's loading bay",
+             {ans: "Physical", from: ["Administrative", "Technical", "Physical"]},
+             {ans: "Preventive", from: ["Directive", "Deterrent", "Preventive", "Detective", "Corrective", "Recovery", "Compensating"]}]
+          - ["Dummy cameras, which record nothing, mounted in plain sight in the car park",
+             {ans: "Physical", from: ["Administrative", "Technical", "Physical"]},
+             {ans: "Deterrent", from: ["Directive", "Deterrent", "Preventive", "Detective", "Corrective", "Recovery", "Compensating"]}]
+          - ["A rule in the security policy that staff must report a lost badge the same day",
+             {ans: "Administrative", from: ["Administrative", "Technical", "Physical"]},
+             {ans: "Directive", from: ["Directive", "Deterrent", "Preventive", "Detective", "Corrective", "Recovery", "Compensating"]}]
+          - ["File integrity monitoring that alerts when a configuration file on a server changes",
+             {ans: "Technical", from: ["Administrative", "Technical", "Physical"]},
+             {ans: "Detective", from: ["Directive", "Deterrent", "Preventive", "Detective", "Corrective", "Recovery", "Compensating"]}]
+          - ["Endpoint software that, once ransomware has been confirmed on a laptop, cuts that laptop off the network",
+             {ans: "Technical", from: ["Administrative", "Technical", "Physical"]},
+             {ans: "Corrective", from: ["Directive", "Deterrent", "Preventive", "Detective", "Corrective", "Recovery", "Compensating"]}]
+          - ["Backup software that rebuilds a server from last night's copy after an attack wiped it",
+             {ans: "Technical", from: ["Administrative", "Technical", "Physical"]},
+             {ans: "Recovery", from: ["Directive", "Deterrent", "Preventive", "Detective", "Corrective", "Recovery", "Compensating"]}]
+          - ["A plant controller that cannot enforce passwords is placed on its own segment, reachable only from one monitored jump server",
+             {ans: "Technical", from: ["Administrative", "Technical", "Physical"]},
+             {ans: "Compensating", from: ["Directive", "Deterrent", "Preventive", "Detective", "Corrective", "Recovery", "Compensating"]}]
+        why: "Category is how a control is put in place (cs-1d): administrative (policy and people), technical (systems and software) or physical. Function is what it does. Bollards physically stop a vehicle: preventive. Dummy cameras can detect nothing, so all they do is discourage: deterrent. A policy rule tells people what to do: directive. File integrity monitoring finds a change after it happened: detective. Cutting off a laptop once ransomware is confirmed limits damage after the event, like the course's example of isolating an infected host: corrective, not detective, because the detection was done before this control acts. Rebuilding from backup restores what was lost: recovery. The segment stands in for the password control the device cannot run: compensating."
+
+      # cs-1b Law, privacy and investigations: investigation types and standards of proof
+      - id: cs-h-04
+        type: table
+        domain: "1"
+        q: "For each case, choose the type of investigation and the standard of proof the decision will be held to."
+        cols: [Case, Type, Standard of proof]
+        rows:
+          - ["HR examines whether an employee broke the acceptable use policy by running a personal business on company laptops",
+             {ans: "Administrative", from: ["Administrative", "Civil", "Criminal", "Regulatory"]},
+             {ans: "The organisation's own rules", from: ["Beyond a reasonable doubt", "Preponderance of the evidence", "The organisation's own rules", "Set by the regulator's rules"]}]
+          - ["A competitor sues, claiming a former employee brought its trade secrets to the company",
+             {ans: "Civil", from: ["Administrative", "Civil", "Criminal", "Regulatory"]},
+             {ans: "Preponderance of the evidence", from: ["Beyond a reasonable doubt", "Preponderance of the evidence", "The organisation's own rules", "Set by the regulator's rules"]}]
+          - ["Prosecutors bring charges against an intruder who encrypted a hospital's systems and demanded a ransom",
+             {ans: "Criminal", from: ["Administrative", "Civil", "Criminal", "Regulatory"]},
+             {ans: "Beyond a reasonable doubt", from: ["Beyond a reasonable doubt", "Preponderance of the evidence", "The organisation's own rules", "Set by the regulator's rules"]}]
+          - ["A data protection authority examines whether a retailer met its breach-notification duty",
+             {ans: "Regulatory", from: ["Administrative", "Civil", "Criminal", "Regulatory"]},
+             {ans: "Set by the regulator's rules", from: ["Beyond a reasonable doubt", "Preponderance of the evidence", "The organisation's own rules", "Set by the regulator's rules"]}]
+          - ["A software company sues a former partner for copying its code in breach of their licence",
+             {ans: "Civil", from: ["Administrative", "Civil", "Criminal", "Regulatory"]},
+             {ans: "Preponderance of the evidence", from: ["Beyond a reasonable doubt", "Preponderance of the evidence", "The organisation's own rules", "Set by the regulator's rules"]}]
+        why: "Who brings the case decides its type (cs-1b). The organisation enforcing its own rules is administrative, held to its own standard, the lowest. One party against another (trade secrets, a licence) is civil: the preponderance of the evidence, more likely than not. The state prosecuting a crime is criminal: beyond a reasonable doubt, the highest. A government regulator enforcing its rules is regulatory, and its standard is set by those rules. Because an administrative case can turn criminal, evidence is handled to the criminal standard from the start."
+
+      # cs-1c Policy, continuity requirements and people: MTD, RTO, WRT, RPO
+      - id: cs-h-05
+        type: table
+        domain: "1"
+        q: "The business impact analysis for order intake sets a maximum tolerable downtime (MTD) of 12 hours. After the system is restored, staff need 4 hours to check data and re-enter orders (the work recovery time). The business can lose at most 1 hour of orders. Fill in the limits, then judge each recovery option against them."
+        cols: [Option, Restore time, Worst data loss, "Within the MTD?", "Meets the RPO?"]
+        rows:
+          - ["The most the plan can allow", {ans: "8 hours", from: ["4 hours", "8 hours", "12 hours", "16 hours"]}, {ans: "1 hour", from: ["15 minutes", "1 hour", "4 hours", "12 hours"]}, "—", "—"]
+          - ["A: restore from the nightly backup", "6 hours", "up to 24 hours", {ans: "Yes", from: ["Yes", "No"]}, {ans: "No", from: ["Yes", "No"]}]
+          - ["B: rebuild, then replay a replica copied every 15 minutes", "9 hours", "up to 15 minutes", {ans: "No", from: ["Yes", "No"]}, {ans: "Yes", from: ["Yes", "No"]}]
+          - ["C: fail over to a standby fed by log shipping every 30 minutes", "2 hours", "up to 30 minutes", {ans: "Yes", from: ["Yes", "No"]}, {ans: "Yes", from: ["Yes", "No"]}]
+          - ["D: restore from snapshots taken every 2 hours", "7 hours", "up to 2 hours", {ans: "Yes", from: ["Yes", "No"]}, {ans: "No", from: ["Yes", "No"]}]
+        why: "RTO + WRT must not exceed the MTD (cs-1c), so the longest RTO is 12 - 4 = 8 hours; the RPO is the 1 hour of orders the business can lose. A: 6 + 4 = 10 hours is within 12, but a nightly backup can lose a day. B: 9 + 4 = 13 hours breaks the MTD, though 15 minutes of loss meets the RPO. C: 2 + 4 = 6 hours and 30 minutes of loss meet both. D: 7 + 4 = 11 hours is within the MTD, but snapshots two hours apart can lose two hours. Choosing 12 hours as the RTO forgets the work recovery time that follows the restore."
+
+      # cs-1c Policy, continuity requirements and people: the policy framework
+      - id: cs-h-06
+        type: match
+        domain: "1"
+        q: "Sentences have been collected from a company's security documents. Match each sentence to the kind of document it belongs in."
+        pairs:
+          - ["The company protects information in proportion to the harm its loss would cause. Approved by the chief executive.", "Policy"]
+          - ["All laptops must use full-disk encryption with a 256-bit key.", "Standard"]
+          - ["Firewalls bought from now on must come from one of the two approved product families.", "Standard"]
+          - ["Every Linux web server: remote root login off, only ports 22 and 443 open, audit logging on.", "Baseline"]
+          - ["To restore a deleted mailbox: open a ticket, confirm the owner's approval, run the restore, record the result.", "Procedure"]
+          - ["Consider a passphrase of several unrelated words; it is easier to remember than a short complex password.", "Guideline"]
+        why: "A policy states management's intent at a high level and is approved by senior management. A standard sets a specific, measurable requirement that supports the policy, such as a key length or a product family. A baseline is the minimum secure configuration for one kind of system. A procedure gives the steps of a task. A guideline recommends and leaves the choice to judgement; it is the only one that is not mandatory (cs-1c). Keeping details such as products and key lengths in standards lets the policy stay stable."
+
+      # cs-1e Threat modelling, the supply chain and awareness: choosing a method
+      - id: cs-h-07
+        type: match
+        domain: "1"
+        q: "A bank's security architect is choosing threat-modelling methods for different needs. Match each need to the method that fits it best."
+        pairs:
+          - ["The privacy team must find where a loyalty app could let records be linked to one customer and identify them", "LINDDUN"]
+          - ["Forty agile teams need one approach that scales across all of them, built on visual models", "VAST"]
+          - ["The board wants a risk-centric process running from business objectives to simulated attacks and their impact", "PASTA"]
+          - ["Show every way an attacker could reach the goal 'move money out of a customer's account'", "Attack tree"]
+          - ["Threats already found must each get a comparable score, so the worst are fixed first", "DREAD"]
+          - ["Sort the threats on each flow of a data-flow diagram into categories that map onto the security properties", "STRIDE"]
+        why: "LINDDUN is for privacy threats such as linking and identifying people. VAST was built to scale across many agile teams with visual models. PASTA is the seven-stage, risk-centric process from business objectives to attack simulation and impact. An attack tree puts the attacker's goal at the root and the ways to reach it as branches. DREAD rates a threat (damage, reproducibility, exploitability, affected users, discoverability). STRIDE classifies threats, and each category breaks one property: spoofing authenticity, tampering integrity, and so on (cs-1e)."
+
+      # ───────────────────────── Domain 2 ─────────────────────────
+      # cs-2c Retention, remanence, destruction and retirement: NIST SP 800-88
+      - id: cs-h-08
+        type: table
+        domain: "2"
+        q: "Sanitise each batch by the NIST SP 800-88 decision flow taught in this course: choose the level, then a technique that achieves it and fits the medium and what happens next. No batch has a special need beyond what is written."
+        cols: [Medium, Data, What happens next, Level, Technique]
+        rows:
+          - ["Hard disks", "Low", "Reissued to staff inside the company",
+             {ans: "Clear", from: ["Clear", "Purge", "Destroy"]},
+             {ans: "Overwrite through the normal interface", from: ["Overwrite through the normal interface", "Degauss", "Built-in sanitize command or cryptographic erase", "Disintegrate, incinerate or melt"]}]
+          - ["Laptop solid-state drives", "Moderate", "Laptops sold to staff, who take them home",
+             {ans: "Purge", from: ["Clear", "Purge", "Destroy"]},
+             {ans: "Built-in sanitize command or cryptographic erase", from: ["Overwrite through the normal interface", "Degauss", "Built-in sanitize command or cryptographic erase", "Disintegrate, incinerate or melt"]}]
+          - ["Hard disks", "High", "Reused inside the company by another team",
+             {ans: "Purge", from: ["Clear", "Purge", "Destroy"]},
+             {ans: "Built-in sanitize command or cryptographic erase", from: ["Overwrite through the normal interface", "Degauss", "Built-in sanitize command or cryptographic erase", "Disintegrate, incinerate or melt"]}]
+          - ["Backup tapes", "High", "Never used again",
+             {ans: "Destroy", from: ["Clear", "Purge", "Destroy"]},
+             {ans: "Disintegrate, incinerate or melt", from: ["Overwrite through the normal interface", "Degauss", "Built-in sanitize command or cryptographic erase", "Disintegrate, incinerate or melt"]}]
+          - ["Hard disks", "Moderate", "Never used again",
+             {ans: "Destroy", from: ["Clear", "Purge", "Destroy"]},
+             {ans: "Disintegrate, incinerate or melt", from: ["Overwrite through the normal interface", "Degauss", "Built-in sanitize command or cryptographic erase", "Disintegrate, incinerate or melt"]}]
+        why: "The flow (cs-2c): media not reused are destroyed, whatever the level. Reused media with low or moderate data are cleared if they stay in the organisation's control and purged if they leave it; with high data, purged if they stay and destroyed if they leave. So: low and staying is clear, by overwriting; moderate and leaving is purge; high and staying is purge; anything never reused is destroyed, by a method dense modern media cannot survive. Degaussing does nothing to solid-state drives, and on a modern hard disk it leaves the disk unusable, so it cannot be the purge for disks that must be reused: the drive's sanitize command, or cryptographic erase for media that were always encrypted, purges and keeps them working."
+
+      # cs-2b Handling requirements and data roles
+      - id: cs-h-09
+        type: match
+        domain: "2"
+        q: "A chain of clinics sends appointment reminders by text message through an SMS company. Match each party to its data role for the reminder data."
+        pairs:
+          - ["The clinic chain, which decides that patients' phone numbers will be used for reminders and how", "Controller"]
+          - ["The SMS company, sending the reminders only on the chain's documented instructions under a contract", "Processor"]
+          - ["The head of clinical services, accountable for the appointment system, who sets its classification and approves access", "Owner"]
+          - ["The IT team that runs the appointment system's backups and access controls as the head of clinical services decided", "Custodian"]
+          - ["A receptionist who books appointments in the system and follows the handling rules", "User"]
+          - ["A patient whose phone number and appointment times are in the reminders", "Subject"]
+          - ["The SMS company, once it starts using the numbers to market its own services", "Controller"]
+        why: "The controller decides why and how personal data is processed; the processor processes it only on the controller's documented instructions. The owner is the accountable manager who classifies and approves access; the custodian does the day-to-day care the owner's decisions require; the user works with the data under the handling rules; the subject is the person the data is about (cs-2b). A processor that starts using the data for its own purposes becomes a controller for that use, which is why the SMS company appears twice."
+
+      # cs-2b Handling requirements and data roles; cs-2a (the highest level a medium holds)
+      - id: cs-h-10
+        type: table
+        domain: "2"
+        exhibit:
+          - "Handling standard (extract)"
+          - "Marking      Public: none            Internal: footer          Confidential: label on every page, file and medium"
+          - "Storage      Public: anywhere        Internal: company systems Confidential: encrypted; paper locked away"
+          - "Sending      Public: any way         Internal: company mail    Confidential: encrypted channel; media by tracked courier"
+          - "Destruction  Public: recycle         Internal: shred           Confidential: cross-cut shred or certified destruction"
+          - "A document, file or medium is handled at the highest level of anything it holds."
+        q: "The company's handling standard is shown above. For each case, choose the level that applies and whether the handling described meets the standard."
+        cols: [Case, Level that applies, "Meets the standard?"]
+        rows:
+          - ["A printed copy of the published annual report put in the paper recycling",
+             {ans: "Public", from: ["Public", "Internal", "Confidential"]}, {ans: "Yes", from: ["Yes", "No"]}]
+          - ["The staff phone list, footer marked Internal, e-mailed to a new colleague by company mail",
+             {ans: "Internal", from: ["Public", "Internal", "Confidential"]}, {ans: "Yes", from: ["Yes", "No"]}]
+          - ["A USB stick holding the public price list and one customer contract marked Confidential; the stick is labelled Confidential, encrypted, and sent by tracked courier",
+             {ans: "Confidential", from: ["Public", "Internal", "Confidential"]}, {ans: "Yes", from: ["Yes", "No"]}]
+          - ["Printed project minutes, footer marked Internal, dropped in the paper recycling",
+             {ans: "Internal", from: ["Public", "Internal", "Confidential"]}, {ans: "No", from: ["Yes", "No"]}]
+          - ["A spreadsheet of Internal sales figures with one added column of customers' Confidential discount terms, saved unencrypted on the company file share",
+             {ans: "Confidential", from: ["Public", "Internal", "Confidential"]}, {ans: "No", from: ["Yes", "No"]}]
+          - ["A printed board paper marked Confidential on every page, kept in a locked cabinet",
+             {ans: "Confidential", from: ["Public", "Internal", "Confidential"]}, {ans: "Yes", from: ["Yes", "No"]}]
+        why: "Handling rules travel with the level (cs-2b), and anything holding information of several levels takes the highest (the high-water mark, cs-2a). Public material may be recycled. Internal material may go by company mail but must be shredded, so the recycled minutes break the standard. The USB stick and the spreadsheet are Confidential because each holds one Confidential item: the stick is labelled, encrypted and couriered as required, while the spreadsheet, stored unencrypted, is not. Confidential paper locked away and labelled on every page meets the standard."
+
+      # cs-2a Classifying and owning assets; cs-2c (EOL is not EOS)
+      - id: cs-h-11
+        type: lines
+        domain: "2"
+        q: "Policy: every asset in production has a named owner and a classification, and is within the vendor's end of support (EOS) unless its owner has formally accepted the risk. The inventory export below was taken on 1 March 2027. Which THREE lines break the policy?"
+        lines:
+          - "A-101 | Payroll database server | owner: Head of HR | Confidential | in production | EOL 2026-06-30 | EOS 2029-06-30"
+          - "A-114 | Warehouse scanner fleet | owner: (none) | Internal | in production | EOL 2028-01-31 | EOS 2030-01-31"
+          - "A-120 | Domain name example.org | owner: Head of Marketing | Public | in use | EOL n/a | EOS n/a"
+          - "A-131 | Old CRM server | owner: Sales Director | Confidential | retired, awaiting sanitisation | EOL 2023-12-31 | EOS 2025-12-31"
+          - "A-142 | Building access controller | owner: Facilities Manager | Internal | in production | EOL 2024-09-30 | EOS 2026-09-30 | risk acceptance: none"
+          - "A-150 | Trained pricing model | owner: Head of Pricing | classification: (none) | in production | EOL n/a | EOS n/a"
+          - "A-163 | Finance file server | owner: Finance Director | Confidential | in production | EOL 2024-12-31 | EOS 2026-12-31 | risk accepted by Finance Director until 2027-06-30"
+          - "A-171 | Spare laptops (12) | owner: IT Service Manager | Internal | in storage | EOL 2027-05-31 | EOS 2029-05-31"
+        answers: [1, 4, 5]
+        pick: 3
+        why: "Line 2 has no owner, line 6 has no classification (a model trained on company data is an intangible asset like any other), and line 5 is in production past its EOS with no risk acceptance (cs-2a, cs-2c). Line 1 is past EOL, but in this course EOL is when the product stops being sold and developed; patches continue until EOS in 2029. Line 4 is past EOS but retired, not in production. Line 7 is past EOS with the owner's formal, dated acceptance, which the policy allows. Lines 3 and 8 are complete."
+
+      # cs-2d Data states, scoping and tailoring, protection methods
+      - id: cs-h-12
+        type: match
+        domain: "2"
+        q: "Match each requirement to the protection method that meets it."
+        pairs:
+          - ["Board papers sent to directors must stop opening after the meeting date, wherever the files have been copied", "Digital rights management (DRM)"]
+          - ["Find which unsanctioned cloud file-sharing services staff already use, from the proxy and firewall logs", "Cloud access security broker (CASB)"]
+          - ["Stop staff copying files labelled Confidential to USB sticks", "Data loss prevention (DLP) on the endpoint"]
+          - ["Find misconfigured storage and over-broad permissions across the company's cloud-native workloads, from build to runtime", "Cloud-native application protection platform (CNAPP)"]
+          - ["Let the web shop keep working while its systems hold no real card numbers, to shrink the card-data scope", "Tokenisation"]
+          - ["Keep a customer dataset encrypted from the cloud host's own administrators while an analytics job processes it", "Trusted execution environment (confidential computing)"]
+        decoys: ["Full-disk encryption"]
+        why: "DRM travels with the file and can be revoked or expire wherever the file goes. A CASB's log-based discovery lists the cloud services in use (shadow IT). Endpoint DLP controls data in use, such as copies to USB: it stops the copy itself, where DRM would let the file be copied and only keep it protected afterwards. A CNAPP brings posture management and workload protection for cloud-native applications into one platform. Tokens are worthless outside the provider's vault, so systems holding only tokens can fall outside the card-data scope. A trusted execution environment protects data in use, even from the host's administrators (cs-2d). Full-disk encryption protects a device that is lost while powered off; it meets none of these needs."
+
+      # cs-2d Data states, scoping and tailoring, protection methods
+      - id: cs-h-13
+        type: table
+        domain: "2"
+        q: "A plant's control-monitoring system is getting its security controls from a NIST baseline. Name each step recorded below. Use this course's distinction: scoping decides which baseline controls apply; tailoring adjusts the controls that do."
+        cols: [Step recorded, What it is]
+        rows:
+          - ["The system's information is rated moderate impact for confidentiality, integrity and availability, which selects the moderate baseline",
+             {ans: "Categorisation", from: ["Categorisation", "Scoping", "Tailoring", "Inherited control"]}]
+          - ["The baseline's wireless controls are set aside because the plant has no wireless network; the reason is recorded",
+             {ans: "Scoping", from: ["Categorisation", "Scoping", "Tailoring", "Inherited control"]}]
+          - ["The screen lock is set to 5 minutes instead of the baseline's 15",
+             {ans: "Tailoring", from: ["Categorisation", "Scoping", "Tailoring", "Inherited control"]}]
+          - ["A control logging every database query is added, because the risk assessment found an insider risk",
+             {ans: "Tailoring", from: ["Categorisation", "Scoping", "Tailoring", "Inherited control"]}]
+          - ["Physical access controls at the data centre are run by the colocation provider and recorded with its audit report as evidence",
+             {ans: "Inherited control", from: ["Categorisation", "Scoping", "Tailoring", "Inherited control"]}]
+          - ["The legacy application cannot lock accounts after failed sign-ins, so it accepts sign-ins only through a monitored jump server instead",
+             {ans: "Tailoring", from: ["Categorisation", "Scoping", "Tailoring", "Inherited control"]}]
+        why: "The order is categorise, select the baseline, scope, tailor, document and approve (cs-2d). Rating the impact picks the baseline: categorisation. Setting aside controls that do not apply, with the reason, is scoping. Tailoring adjusts what applies: setting a parameter (5 minutes), adding a control a risk needs, or substituting a compensating control (the jump server). A control a provider runs for you is recorded as inherited, with its audit report as evidence."
+
+      # cs-2c Retention, remanence, destruction and retirement: retention and legal hold
+      - id: cs-h-14
+        type: lines
+        domain: "2"
+        q: "The records system's disposal run of 1 March 2027 is logged below. The rule: a record is destroyed once its retention period has ended, unless a legal hold covers it. Which TWO lines show the rule broken?"
+        lines:
+          - "DISPOSED  invoices-2019        retention ended 2026-12-31   hold: none"
+          - "DISPOSED  hr-case-0441         retention ends 2028-06-30    hold: none"
+          - "KEPT      supplier-mail-2018   retention ended 2025-12-31   hold: LH-07 (Acme dispute)"
+          - "DISPOSED  payroll-2017         retention ended 2024-12-31   hold: none"
+          - "DISPOSED  contracts-acme-2016  retention ended 2023-12-31   hold: LH-07 (Acme dispute)"
+          - "KEPT      board-minutes        retention: permanent         hold: none"
+          - "DISPOSED  cctv-2027-01         retention ended 2027-02-28   hold: none"
+        answers: [1, 4]
+        pick: 2
+        why: "Line 2 destroyed a record whose retention period runs to 2028, which may break the duty that set it. Line 5 destroyed records under legal hold LH-07: a hold suspends destruction whatever the schedule says, until counsel lifts it (cs-2c). Line 3 is the hold working as it should, though the retention has ended. Lines 1, 4 and 7 were destroyed after their retention ended with no hold, and line 6 is kept permanently, as its schedule says."
+
+      # ───────────────────────── Domain 3 ─────────────────────────
+      # cs-3b Security models, evaluation and system capabilities: Bell-LaPadula and Biba
+      - id: cs-h-15
+        type: table
+        domain: "3"
+        q: "A subject at level Medium makes each request below. Decide each request under Bell-LaPadula (the simple security property and the star property, not strong star) and under Biba (its two axioms). To compare the models, one set of levels is used: under Bell-LaPadula they are clearance and classification; under Biba they are integrity levels."
+        cols: [Request, Bell-LaPadula, Biba]
+        rows:
+          - ["Read an object at Low", {ans: "Allowed", from: ["Allowed", "Refused"]}, {ans: "Refused", from: ["Allowed", "Refused"]}]
+          - ["Write to an object at Low", {ans: "Refused", from: ["Allowed", "Refused"]}, {ans: "Allowed", from: ["Allowed", "Refused"]}]
+          - ["Read an object at High", {ans: "Refused", from: ["Allowed", "Refused"]}, {ans: "Allowed", from: ["Allowed", "Refused"]}]
+          - ["Write to an object at High", {ans: "Allowed", from: ["Allowed", "Refused"]}, {ans: "Refused", from: ["Allowed", "Refused"]}]
+          - ["Read an object at Medium", {ans: "Allowed", from: ["Allowed", "Refused"]}, {ans: "Allowed", from: ["Allowed", "Refused"]}]
+          - ["Write to an object at Medium", {ans: "Allowed", from: ["Allowed", "Refused"]}, {ans: "Allowed", from: ["Allowed", "Refused"]}]
+        why: "Bell-LaPadula protects confidentiality: no read up (simple security property) and no write down (star property), so it allows reading down and writing up, which can leak nothing to a lower level. Biba protects integrity and is the mirror image: no read down (simple integrity axiom), so low-integrity data cannot corrupt the subject, and no write up (star integrity axiom), so the subject cannot corrupt better data (cs-3b). At the subject's own level both models allow reading and writing. Strong star, not in force here, would confine Bell-LaPadula's reads and writes to the subject's own level."
+
+      # cs-3b Security models, evaluation and system capabilities
+      - id: cs-h-16
+        type: match
+        domain: "3"
+        q: "Match each rule a system enforces to the security model it comes from."
+        pairs:
+          - ["An auditor who has opened one airline's files is refused the files of a rival airline the firm also audits", "Brewer-Nash (Chinese Wall)"]
+          - ["Ledger entries change only through certified programs, and the clerk who enters a payment cannot approve it", "Clark-Wilson"]
+          - ["A high-integrity control process may not take readings from an unverified, low-integrity sensor feed", "Biba"]
+          - ["Staff at a low integrity level cannot change the master price list, which is at a high integrity level", "Biba"]
+          - ["A user cleared Top Secret cannot paste text into a message to a list cleared only for Secret", "Bell-LaPadula"]
+          - ["Nothing a Top Secret job does, even the load it puts on a shared processor, may change what an Unclassified user sees", "Non-interference"]
+        why: "Brewer-Nash closes competitors' data in the same conflict class once you have seen one client's. Clark-Wilson keeps commercial integrity through well-formed transactions by certified programs and separation of duties. Biba forbids reading down (the sensor feed) and writing up (the price list). Bell-LaPadula's star property forbids writing down, from Top Secret to a Secret list. Non-interference forbids any effect a lower level can observe, which is what stops covert timing channels that the other models leave open (cs-3b)."
+
+      # cs-3d Cryptographic solutions and key management
+      - id: cs-h-17
+        type: match
+        domain: "3"
+        q: "Match each requirement to the cryptographic choice that meets it best."
+        pairs:
+          - ["Encrypt 40 TB of video archives quickly with a key the archive system already holds", "Symmetric cipher such as AES"]
+          - ["Show a court that one named officer approved a contract, which nobody else could have done", "Digital signature"]
+          - ["Two services sharing a secret key must detect changes to their messages; no proof to outsiders is needed", "Message authentication code (MAC)"]
+          - ["A small battery-powered sensor needs public-key operations with short keys", "Elliptic-curve cryptography"]
+          - ["Rotate the master key protecting petabytes of stored data without re-encrypting the data", "Envelope encryption under a key-encrypting key"]
+          - ["Records sent today must stay confidential for 25 years, though traffic may be captured now and decrypted later", "Post-quantum key establishment, used in hybrid with a classical one"]
+        decoys: ["A hash with no key"]
+        why: "Symmetric ciphers are fast, for bulk data. Only a signature, made with a private key that only the signer holds, gives non-repudiation; a MAC uses a shared secret, so it proves integrity between the two holders but not to a third party which of them wrote the message. Elliptic curves give strong public-key security with small keys. Envelope encryption wraps data keys under a key-encrypting key, so rotating the master means re-wrapping small keys. Harvest now, decrypt later threatens today's public-key exchange, so long-lived secrets need post-quantum key establishment, often in hybrid (cs-3d, cs-3c). A hash with no key detects accidental change only: an attacker who alters a message simply recomputes it."
+
+      # cs-3f Site and facility security: fire suppression
+      - id: cs-h-18
+        type: table
+        domain: "3"
+        q: "A company is choosing fire suppression for each space on its new site. Choose the system that fits each space."
+        cols: [Space, System]
+        rows:
+          - ["Open-plan offices in a heated building", {ans: "Wet pipe", from: ["Wet pipe", "Dry pipe", "Pre-action", "Deluge", "Clean agent (gaseous)"]}]
+          - ["An unheated loading dock where winter temperatures fall below freezing", {ans: "Dry pipe", from: ["Wet pipe", "Dry pipe", "Pre-action", "Deluge", "Clean agent (gaseous)"]}]
+          - ["A data hall: a sprinkler head knocked by accident must not flood the racks, but water is acceptable for a real fire", {ans: "Pre-action", from: ["Wet pipe", "Dry pipe", "Pre-action", "Deluge", "Clean agent (gaseous)"]}]
+          - ["A plant room mixing flammable solvents, where fire spreads across the whole room in seconds", {ans: "Deluge", from: ["Wet pipe", "Dry pipe", "Pre-action", "Deluge", "Clean agent (gaseous)"]}]
+          - ["A sealed archive of magnetic tapes where no water may be used at all", {ans: "Clean agent (gaseous)", from: ["Wet pipe", "Dry pipe", "Pre-action", "Deluge", "Clean agent (gaseous)"]}]
+        why: "Wet pipe keeps water in the pipes and suits ordinary heated offices. Dry pipe holds air until a head opens, so the pipes cannot freeze. Pre-action fills the pipes only after detection, and water flows only where a head has also opened: a knocked head alone releases nothing. Deluge opens every head at once for high-hazard spaces where fire spreads fast. A clean-agent system puts a fire out without water; the room's air handling shuts down so the agent stays (cs-3f)."
+
+      # cs-3f Site and facility security: power
+      - id: cs-h-19
+        type: table
+        domain: "3"
+        q: "The site's power monitor recorded the events below. Name each event, and for the two losses of power say what keeps the servers running, given a UPS that bridges about 15 minutes and a generator that takes about a minute to start."
+        cols: [Event, Name, What keeps the servers running]
+        rows:
+          - ["Voltage dips for a fraction of a second as a large motor starts", {ans: "Sag", from: ["Sag", "Brownout", "Spike", "Surge", "Fault", "Blackout"]}, "—"]
+          - ["Voltage stays low for three hours during a heat wave", {ans: "Brownout", from: ["Sag", "Brownout", "Spike", "Surge", "Fault", "Blackout"]}, "—"]
+          - ["A nearby lightning strike causes a momentary jump in voltage", {ans: "Spike", from: ["Sag", "Brownout", "Spike", "Surge", "Fault", "Blackout"]}, "—"]
+          - ["Voltage stays high for several minutes after a switching error at the substation", {ans: "Surge", from: ["Sag", "Brownout", "Spike", "Surge", "Fault", "Blackout"]}, "—"]
+          - ["Power is lost completely for one second, then returns", {ans: "Fault", from: ["Sag", "Brownout", "Spike", "Surge", "Fault", "Blackout"]}, {ans: "The UPS alone", from: ["The UPS alone", "The UPS, then the generator", "The generator alone"]}]
+          - ["Power is lost for six hours after a storm", {ans: "Blackout", from: ["Sag", "Brownout", "Spike", "Surge", "Fault", "Blackout"]}, {ans: "The UPS, then the generator", from: ["The UPS alone", "The UPS, then the generator", "The generator alone"]}]
+        why: "Momentary low voltage is a sag and prolonged low voltage a brownout; momentary high voltage is a spike and prolonged high voltage a surge; a momentary loss is a fault and a prolonged one a blackout (cs-3f). A UPS bridges seconds to minutes, so it alone covers a one-second fault. A generator carries long outages, but it needs time to start, so in a blackout the UPS carries the load until the generator takes over; the generator alone would leave the servers without power while it starts."
+
+      # cs-3a Secure design principles: fail securely
+      - id: cs-h-20
+        type: lines
+        domain: "3"
+        q: "Below are statements from the design review of a new payment service and its building. Which THREE statements break the principle of failing securely?"
+        lines:
+          - "If the authorisation service cannot be reached, the API gateway lets requests through so customers are not affected."
+          - "On a database error, the page shows the user the full SQL statement and stack trace."
+          - "If the door controller loses power, the server-room door stays locked."
+          - "The fire exit on the same corridor unlocks when power fails."
+          - "If checking a token's signature throws an exception, the code treats the token as valid."
+          - "New administrator accounts are created with no rights until a role is assigned."
+          - "When the log disk fills, the oldest logs are moved to archive storage first."
+        answers: [0, 1, 4]
+        pick: 3
+        why: "Failing securely means that on an error access is refused, secrets stay secret and the error says little (cs-3a). Lines 1 and 5 grant access when a check fails, and line 2 tells an attacker the database's structure. Line 3 is fail-secure, as it should be for a server room. Line 4 is fail-safe, which is right for a fire exit: where protecting assets and protecting people conflict, people come first. Line 6 is a secure default, and line 7 is ordinary log management."
+
+      # cs-3e Cryptanalytic and other attacks
+      - id: cs-h-21
+        type: match
+        domain: "3"
+        q: "Match each situation to the attack it describes."
+        pairs:
+          - ["An eavesdropper holds weeks of intercepted encrypted traffic and nothing else", "Ciphertext-only"]
+          - ["Every message starts with the same standard header, and the attacker holds those messages' ciphertexts", "Known-plaintext"]
+          - ["The attacker can have a smart card encrypt any messages the attacker chooses", "Chosen-plaintext"]
+          - ["The attacker submits altered ciphertexts to a server and learns from which ones it rejects", "Chosen-ciphertext"]
+          - ["The attacker measures how long a device takes to reject each guess of a PIN", "Timing attack"]
+          - ["The attacker glitches a chip's supply voltage so that it skips a signature check", "Fault injection"]
+        decoys: ["Pass the hash"]
+        why: "The cryptanalytic classes are set by what the attacker has: only ciphertext; some plaintext with its ciphertext (a standard header); the power to have chosen plaintexts encrypted; the power to have chosen ciphertexts decrypted or to see how the system reacts to them (cs-3e). Implementation attacks leave the maths alone: timing differences leak what a check compares (the fix is constant-time code), and a glitch makes hardware skip a step. Pass the hash reuses a stolen password hash to sign in; it fits none of these."
+
+      # ───────────────────────── Domain 4 ─────────────────────────
+      # cs-4a Models, addressing and protocols: what each layer lets a control see
+      - id: cs-h-22
+        type: match
+        domain: "4"
+        q: "Match each control to the OSI layer at which it works. For a filter, choose the highest layer whose information it must read to decide."
+        pairs:
+          - ["A web application firewall rule that blocks SQL keywords in a form field", "Layer 7, application"]
+          - ["A router filter that drops packets from a range of source addresses", "Layer 3, network"]
+          - ["A filter that lets only TCP port 443 through to the web server", "Layer 4, transport"]
+          - ["A switch that allows only one known hardware (MAC) address on each port", "Layer 2, data link"]
+          - ["Conduit and a locked room protecting a cable run", "Layer 1, physical"]
+          - ["IPsec protecting every packet between two hosts", "Layer 3, network"]
+        decoys: ["Layer 5, session", "Layer 6, presentation"]
+        why: "A control can judge only what it can see (cs-4a). Form fields are application data, so only a layer-7 control such as a WAF reads them. Source addresses are in the IP header, layer 3, and IPsec also works at layer 3, protecting IP packets. Ports belong to TCP and UDP, layer 4. MAC addresses are in the Ethernet frame, layer 2. Conduit protects the cable itself, layer 1. None of these controls works at the session or presentation layers."
+
+      # cs-4b Network architecture and segmentation: reading a rule set (first match wins)
+      - id: cs-h-23
+        type: lines
+        domain: "4"
+        q: "Policy: anyone may reach the web server 192.0.2.10 on TCP 443 and nothing else; only the web server may reach the database 10.20.0.5, on TCP 5432; the web server may start connections to the internet only to the update mirror 203.0.113.40 on TCP 443, and the database may start none to the internet at all; everything else is denied. The firewall reads its rules from the top and the first match wins. Which THREE rules let through traffic the policy forbids?"
+        lines:
+          - "1  ALLOW  src any            dst 192.0.2.10    tcp/443"
+          - "2  ALLOW  src any            dst 192.0.2.10    tcp/22"
+          - "3  ALLOW  src 192.0.2.10     dst 10.20.0.5     tcp/5432"
+          - "4  ALLOW  src 10.20.0.0/16   dst 10.20.0.5     tcp/5432"
+          - "5  ALLOW  src 192.0.2.10     dst 203.0.113.40  tcp/443"
+          - "6  ALLOW  src 10.20.0.5      dst any           tcp/443"
+          - "7  DENY   src any            dst any           any"
+          - "8  ALLOW  src any            dst 192.0.2.10    tcp/80"
+        answers: [1, 3, 5]
+        pick: 3
+        why: "Rule 2 opens SSH on the web server to anyone, though only HTTPS may reach it. Rule 4 lets the whole internal range reach the database, though only the web server may. Rule 6 lets the database start connections to any internet host on 443, which is the path a compromised server would use to call home; egress filtering exists to stop it (cs-4b). Rules 1, 3 and 5 are exactly what the policy allows, and rule 7 denies the rest. Rule 8 looks like a breach, but it comes after the deny-all, so no packet ever reaches it: it lets nothing through and should simply be removed."
+
+      # cs-4a Models, addressing and protocols: IPsec AH and ESP, transport and tunnel
+      - id: cs-h-24
+        type: table
+        domain: "4"
+        q: "For each requirement, choose the IPsec protocol and mode that meet it."
+        cols: [Requirement, Protocol, Mode]
+        rows:
+          - ["Two branch gateways link their office networks over the internet; traffic must be encrypted and internal addresses hidden",
+             {ans: "ESP", from: ["AH", "ESP"]}, {ans: "Tunnel", from: ["Transport", "Tunnel"]}]
+          - ["Two servers on the same data-centre network need the traffic between them encrypted; addresses need not be hidden",
+             {ans: "ESP", from: ["AH", "ESP"]}, {ans: "Transport", from: ["Transport", "Tunnel"]}]
+          - ["Two hosts with no address translation between them must prove each packet unaltered, including the unchanging fields of the IP header; confidentiality is not needed",
+             {ans: "AH", from: ["AH", "ESP"]}, {ans: "Transport", from: ["Transport", "Tunnel"]}]
+          - ["Two hosts whose traffic passes through address translation need integrity and origin checks on what they send to each other; confidentiality is not needed",
+             {ans: "ESP", from: ["AH", "ESP"]}, {ans: "Transport", from: ["Transport", "Tunnel"]}]
+        why: "ESP gives confidentiality plus integrity of what it carries; AH gives integrity and origin, including the unchanging parts of the IP header, but no confidentiality (cs-4a). Tunnel mode wraps the whole packet in a new header, which is how gateways link networks and hide internal addresses; transport mode keeps the original header, for host to host. AH breaks through address translation, which rewrites the very header fields it protects, so behind NAT the integrity has to come from ESP; ESP's encryption is optional (null encryption, RFC 4303), so it can give integrity and origin alone."
+
+      # cs-4b Network architecture and segmentation: which separation a requirement needs
+      - id: cs-h-25
+        type: match
+        domain: "4"
+        q: "A hospital campus is redesigning its network. Match each requirement to the kind of separation that meets it."
+        pairs:
+          - ["Two joining clinics both use 192.168.0.0/16 and must share the core router without their routes mixing", "Virtual routing and forwarding (VRF)"]
+          - ["The research institute and the hospital share one firewall appliance, each with its own policy and administrators", "Virtual domain"]
+          - ["Engineers must still reach switch consoles during a flood that fills every production link", "Out-of-band management network"]
+          - ["Infusion pumps may talk only to their dosing server, though other devices share their subnet", "Micro-segmentation"]
+          - ["The radiotherapy planning system must have no network connection to anything", "Air gap"]
+          - ["Visitors' Wi-Fi traffic must be kept apart from clinical traffic at layer 2 on the same switches", "VLAN"]
+        why: "VRF keeps several routing tables in one router, so overlapping address ranges stay apart. A virtual domain splits one security appliance into independent instances, each with its own policy and administrators. An out-of-band network gives management its own cables and devices, so it works when production links do not. Micro-segmentation applies policy per workload, by identity and policy rather than address range, so it works inside one subnet. An air gap is no connection at all. A VLAN separates traffic logically at layer 2 on shared switches (cs-4b)."
+
+      # cs-4c Wireless, cellular, cloud and software-defined networks
+      - id: cs-h-26
+        type: table
+        domain: "4"
+        q: "For each situation, choose the control that meets the stated need."
+        cols: [Situation, Control]
+        rows:
+          - ["Office Wi-Fi uses one shared passphrase; a captured handshake must give an attacker nothing to test passphrase guesses against offline, however strong or weak the passphrase",
+             {ans: "WPA3 personal (SAE)", from: ["WPA2 personal with a 20-character passphrase", "WPA3 personal (SAE)", "Hiding the network name", "Filtering by MAC address"]}]
+          - ["Staff Wi-Fi uses PEAP with directory passwords; an evil twin access point must not collect them",
+             {ans: "Clients validate the server's certificate", from: ["Clients validate the server's certificate", "Longer directory passwords", "Hiding the network name", "Shorter address leases"]}]
+          - ["A geostationary satellite link carries payroll data to an offshore platform",
+             {ans: "Encryption end to end that tolerates the delay", from: ["Encryption end to end that tolerates the delay", "Relying on the satellite provider's private network", "Traffic shaping on the link", "A second satellite provider"]}]
+          - ["A website sits behind a content delivery network, but attackers flood the origin's own address directly",
+             {ans: "The origin accepts traffic only from the CDN", from: ["The origin accepts traffic only from the CDN", "More edge locations in the CDN", "Longer cache lifetimes", "A second DNS provider"]}]
+          - ["A database subnet in a virtual private cloud turns out to be reachable from the internet",
+             {ans: "Remove the subnet's route to the internet gateway", from: ["Remove the subnet's route to the internet gateway", "Encrypt the database's disks", "Turn on flow records for the subnet", "Move the database to a larger instance"]}]
+        why: "WPA2's handshake can be captured and passphrase guesses tested against it offline; a long passphrase only makes the guessing slower. WPA3's SAE gives a captured exchange nothing to test guesses against. With PEAP, the password travels inside a tunnel to whoever presents a certificate, so clients must validate it. A satellite downlink can be received across its whole footprint, so the data must protect itself, with encryption that tolerates the delay. A CDN protects you only if the origin accepts traffic from the CDN alone. In a VPC you own the route tables, and one route to the internet gateway exposes a subnet (cs-4c). Hiding names, MAC filters, longer passwords, encrypted disks and flow records do not meet these needs: flow records only show what happened."
+
+      # cs-4e Secure communication channels: third-party connectivity and remote administration
+      - id: cs-h-27
+        type: lines
+        domain: "4"
+        q: "Below are statements from the design for vendor support and provider links at a data centre. Which THREE statements break the practices for remote administration and third-party connectivity?"
+        lines:
+          - "The storage vendor's engineers reach our arrays only through the jump server, and their sessions are recorded."
+          - "The backup appliance vendor's remote-access account stays enabled all year, so urgent fixes are never delayed."
+          - "Administrators reach the core switches only through the bastion host, with strong sign-in."
+          - "Failed disks go back to the vendor under warranty as they are, so replacements arrive faster."
+          - "Our two 'diverse' circuits come from different providers but run through the same duct under the street."
+          - "The demarcation point of each circuit is recorded, so it is clear where the provider's responsibility ends."
+          - "Payroll traffic over the provider's private circuit is encrypted by our own gateways."
+          - "The storage vendor's access is opened on request for a set time and logged."
+        answers: [1, 3, 4]
+        pick: 3
+        why: "Line 2: vendor access should be opened only on request, for a set time, not left standing. Line 4: a failed disk still carries your data; buy the option to keep it, or have it destroyed under your control. Line 5: circuits are diverse only if their physical paths are, and one duct is one cut away from losing both (cs-4e). The jump server with recorded sessions, the bastion host, the recorded demarcation point, encryption over a private circuit (which separates traffic but does not encrypt it) and time-limited, logged vendor access are all the practices the unit teaches."
+
+      # cs-4e Secure communication channels: voice, video and collaboration
+      - id: cs-h-28
+        type: match
+        domain: "4"
+        q: "A company is reviewing the security of its voice and video services. Match each problem to the control that most directly addresses it."
+        pairs:
+          - ["Call set-up messages travel in clear, revealing who calls whom, and can be forged", "SIP over TLS with authenticated endpoints"]
+          - ["Captured voice packets could be replayed as audio", "SRTP for the media"]
+          - ["Attackers place costly international calls through the company's phone system at night", "Dialling restricted by class of service, with alerts on unusual calls"]
+          - ["A boardroom video system answers incoming calls by itself, camera on", "Auto-answer off, the system hardened and on its own segment"]
+          - ["Uninvited people join the company-wide video meeting", "Unique meeting codes with a waiting room or authenticated attendees"]
+          - ["Calls break up whenever the data network is busy", "Voice on its own logical segment, with priority"]
+        decoys: ["Split tunnelling for remote staff"]
+        why: "SIP sets calls up and is protected by TLS with authenticated endpoints; RTP carries the media and SRTP encrypts and authenticates it. Toll fraud is stopped by restricting what each extension may dial and alerting on unusual calls. A meeting-room system is an endpoint with a camera and microphone: turn auto-answer off and manage it like any other. Unique codes and waiting rooms keep out uninvited joiners. Voice is real-time, so it gets its own segment and priority (cs-4e). Split tunnelling sends internet traffic past company controls; it solves none of these."
+
+      # ───────────────────────── Domain 5 ─────────────────────────
+      # cs-5c Authorization mechanisms
+      - id: cs-h-29
+        type: match
+        domain: "5"
+        q: "Match each access rule to the authorisation model it shows."
+        pairs:
+          - ["Owners of project folders grant colleagues access as they see fit", "Discretionary (DAC)"]
+          - ["Secret files in category ORCHID open only to users cleared Secret or above who hold ORCHID; authors cannot change that", "Mandatory (MAC)"]
+          - ["Tellers get the rights of the teller role; a teller who moves to loans gets the loan officer role instead", "Role-based (RBAC)"]
+          - ["Nobody, whatever their job, may sign in to the trading platform between 22:00 and 05:00", "Rule-based (RuBAC)"]
+          - ["Doctors may read the records of patients in their own ward, from a managed device, during their shift", "Attribute-based (ABAC)"]
+          - ["A commander may get a feed normally refused when mission need outweighs the assessed risk; the decision is recorded", "Risk-adaptable (RAdAC)"]
+        why: "In DAC the object's owner decides. In MAC the system decides from labels and clearances, categories included, and the owner cannot override it. RBAC grants by job function through roles. RuBAC applies global rules to every subject alike, such as a time window. ABAC evaluates a policy over attributes of the subject (doctor, ward), the object (the patient's ward), and the environment (device, shift). RAdAC weighs risk against operational need in real time and may grant what ordinary policy would refuse, recording the decision (cs-5c)."
+
+      # cs-5d The identity and access lifecycle: access reviews
+      - id: cs-h-30
+        type: lines
+        domain: "5"
+        q: "An access review of the finance domain on 1 March 2027 matched each account against the HR system, the authoritative source. Policy: every account traces to a current person or to a service account with a named owner; service accounts have least privilege and no interactive sign-in; movers lose their old role's access; administrators use separate admin accounts. Which THREE accounts need their access removed or reduced?"
+        lines:
+          - "jsmith      | Jane Smith  | HR: active, Finance             | groups: Finance-Users                    | last sign-in 2027-02-27"
+          - "rpatel      | Ravi Patel  | HR: left 2026-12-15             | account enabled | groups: Finance-Users  | last sign-in 2026-12-14"
+          - "svc-backup  | service     | owner: A. Chen, IT Operations   | interactive sign-in: denied | groups: Backup-Operators"
+          - "svc-report  | service     | owner: (none)                   | interactive sign-in: allowed | groups: Domain Admins"
+          - "mlee        | Min Lee     | HR: moved Finance to Sales 2026-10-01 | groups: Sales-Users, Finance-Approvers"
+          - "adm-jsmith  | Jane Smith (admin account) | HR: active        | groups: Server-Admins | used only under approved changes"
+          - "temp-audit  | external auditor | sponsor K. Ortiz, end date 2027-03-31 | groups: Ledger-Read-Only"
+          - "kdiaz       | Kim Diaz    | HR: active, on parental leave   | groups: Finance-Users                    | last sign-in 2026-09-01"
+        answers: [1, 3, 4]
+        pick: 3
+        why: "Line 2 is a leaver whose account is still enabled: disable it. Line 4 is a service account with no owner, interactive sign-in and domain-administrator rights, which breaks three rules at once. Line 5 is privilege creep: the transfer added Sales access and never removed the Finance approval right (cs-5d). Line 6 is a separate admin account, as policy asks. Line 7 is a non-employee with a sponsor and an end date not yet reached. Line 8 has not signed in for months, but HR shows a current employee on leave, so the access is still legitimate."
+
+      # cs-5b Federation, single sign-on and just-in-time access: checking an assertion
+      - id: cs-h-31
+        type: table
+        domain: "5"
+        q: "An expense application is the relying party for the company's identity provider. Five SAML assertions arrive within a minute. For each, decide whether the application should accept it and, if not, which check fails. Only the facts given differ; everything else about each assertion is correct."
+        cols: [Assertion, Decision, Check that decides]
+        rows:
+          - ["Signed with the provider's known certificate, audience the expense application, issued 20 seconds ago, used for the first time",
+             {ans: "Accept", from: ["Accept", "Reject"]},
+             {ans: "None: every check passes", from: ["Signature", "Audience", "Validity window", "One-time use", "None: every check passes"]}]
+          - ["Signed with the provider's known certificate, but its audience is the payroll application",
+             {ans: "Reject", from: ["Accept", "Reject"]},
+             {ans: "Audience", from: ["Signature", "Audience", "Validity window", "One-time use", "None: every check passes"]}]
+          - ["Audience correct, but signed with a certificate that is not in the provider's metadata",
+             {ans: "Reject", from: ["Accept", "Reject"]},
+             {ans: "Signature", from: ["Signature", "Audience", "Validity window", "One-time use", "None: every check passes"]}]
+          - ["Correctly signed and addressed, but its validity window ended 20 minutes ago",
+             {ans: "Reject", from: ["Accept", "Reject"]},
+             {ans: "Validity window", from: ["Signature", "Audience", "Validity window", "One-time use", "None: every check passes"]}]
+          - ["Correct in every way, but the application accepted an assertion with the same ID two minutes ago",
+             {ans: "Reject", from: ["Accept", "Reject"]},
+             {ans: "One-time use", from: ["Signature", "Audience", "Validity window", "One-time use", "None: every check passes"]}]
+        why: "A relying party trusts an assertion only after checking its signature against the provider's known certificate, that it is meant for this service (audience), and that it is within its validity window; one-time use and a short window stop replay (cs-5b). A signature from an unknown certificate proves nothing about the provider. An assertion meant for payroll must not open the expense application, even though the same provider signed it. An assertion seen before is a replay, however valid it looks."
+
+      # cs-5e Authentication and authorization systems at work: OAuth 2.0 and OpenID Connect
+      - id: cs-h-32
+        type: match
+        domain: "5"
+        q: "A mobile app signs users in with OpenID Connect and calls the company's orders API using the authorization code flow with PKCE. Match each description to the item it describes."
+        pairs:
+          - ["Tells the app which user signed in, when, and for which application", "ID token"]
+          - ["The orders API reads it to decide what this client may do, until it expires", "Access token"]
+          - ["Lets the app get a new access token without the user signing in again; it must be revocable", "Refresh token"]
+          - ["The short-lived value that comes back through the browser, to be exchanged for tokens", "Authorization code"]
+          - ["Sent with that exchange, so an app that intercepted the code cannot use it", "Code verifier"]
+        decoys: ["API key"]
+        why: "In the code flow with PKCE, the client sends a code challenge, a short-lived authorization code comes back through the browser, and the client exchanges it together with the code verifier for tokens; an app that stole the code lacks the verifier. The ID token tells the application who signed in; the access token tells the API what the client may do; the refresh token asks the authorization server for a new access token (cs-5e). An API key identifies a calling application, not a user, and plays no part in this flow."
+
+      # cs-5d The identity and access lifecycle: privilege escalation
+      - id: cs-h-33
+        type: lines
+        domain: "5"
+        q: "Policy for the payment servers: (a) privileged commands are run with sudo under the administrator's own account, never by signing in as root; (b) a member is added to an admin group only against an approved request; (c) every privileged command belongs to an approved change. Which THREE lines of the day's log need follow-up?"
+        lines:
+          - "09:14 sudo: alee : USER=root ; COMMAND=/usr/bin/systemctl restart nginx ; change CHG-1182 (approved)"
+          - "09:31 sshd: Accepted password for root from 10.4.4.12 port 52210"
+          - "09:40 group Server-Admins: member cwong added by alee ; request REQ-5521 (approved)"
+          - "10:02 group Server-Admins: member bdunn added by alee ; no request recorded"
+          - "10:15 sudo: alee : 1 incorrect password attempt"
+          - "10:48 sudo: cwong : USER=root ; COMMAND=/usr/sbin/useradd tempuser ; no change recorded"
+          - "11:05 sudo: cwong : USER=root ; COMMAND=/usr/bin/journalctl -u payments ; change CHG-1190 (approved)"
+        answers: [1, 3, 5]
+        pick: 3
+        why: "Line 2 is a direct root sign-in, which breaks rule (a): actions as root cannot be tied to a person. Line 4 adds an administrator with no approved request, rule (b). Line 6 is a privileged command, creating an account, under no change, rule (c). Lines 1 and 7 are sudo under the admin's own name inside approved changes, and line 3 is an approved addition (cs-5d: admin groups small, every change checked against a request, use compared with what was granted). Line 5 is one mistyped password before an approved command: everyday noise."
+
+      # cs-5a Access to assets and the authentication strategy: proofing and assurance levels
+      - id: cs-h-34
+        type: match
+        domain: "5"
+        q: "A bank is opening accounts online and federating with a partner portal. Match each step or decision to its term from NIST SP 800-63."
+        pairs:
+          - ["Of three customers named Ana Silva in the records, date of birth and address single out one", "Resolution"]
+          - ["The passport's chip signature and expiry are checked with the issuing authority", "Validation"]
+          - ["A live photo of the applicant is compared with the passport photo", "Verification"]
+          - ["A security key is registered to the newly created account", "Binding"]
+          - ["How sure must the bank be, at registration, that the account belongs to the real person named?", "Identity assurance level (IAL)"]
+          - ["How strong must each sign-in be to show it is the account's holder?", "Authenticator assurance level (AAL)"]
+          - ["How well must the assertion the partner portal receives from the bank's identity provider be protected?", "Federation assurance level (FAL)"]
+        why: "Proofing runs resolution (single out one person from the attributes given), validation (the evidence is genuine and current, checked with its source), then verification (the person present owns that evidence). Only then is an authenticator bound to the account. IAL is set at registration, AAL at each sign-in, FAL for assertions passed between systems (cs-5a)."
+
+      # cs-5a Access to assets and the authentication strategy: biometric tuning
+      - id: cs-h-35
+        type: table
+        domain: "5"
+        q: "A data centre's fingerprint readers are reviewed. Change 1: the matching threshold of the current readers is made stricter. Change 2: instead, the readers are replaced with a model whose crossover error rate is lower, and both the old and the new readers are compared at their own crossover points. For each measure, choose what happens."
+        cols: [Measure, After change 1, After change 2]
+        rows:
+          - ["False acceptance rate", {ans: "Falls", from: ["Rises", "Falls", "Unchanged"]}, {ans: "Falls", from: ["Rises", "Falls", "Unchanged"]}]
+          - ["False rejection rate", {ans: "Rises", from: ["Rises", "Falls", "Unchanged"]}, {ans: "Falls", from: ["Rises", "Falls", "Unchanged"]}]
+          - ["Type I errors (genuine users refused)", {ans: "Rises", from: ["Rises", "Falls", "Unchanged"]}, {ans: "Falls", from: ["Rises", "Falls", "Unchanged"]}]
+          - ["Type II errors (impostors accepted)", {ans: "Falls", from: ["Rises", "Falls", "Unchanged"]}, {ans: "Falls", from: ["Rises", "Falls", "Unchanged"]}]
+          - ["Crossover error rate", {ans: "Unchanged", from: ["Rises", "Falls", "Unchanged"]}, {ans: "Falls", from: ["Rises", "Falls", "Unchanged"]}]
+        why: "A stricter threshold trades one error for the other: fewer impostors accepted (false acceptance, type II) and more genuine users refused (false rejection, type I). The crossover error rate, where the two rates are equal, describes the system itself, so moving the threshold does not change it (cs-5a). A better system has a lower crossover point, and set at that point both of its error rates equal that lower value, so both fall compared with the old readers at theirs."
+
+      # ───────────────────────── Domain 6 ─────────────────────────
+      # cs-6a Assessment strategies and audits: SOC reports
+      - id: cs-h-36
+        type: table
+        domain: "6"
+        q: "For each need, choose what to ask the service provider for."
+        cols: [Need, What to ask for]
+        rows:
+          - ["Your financial auditors must rely on a payroll provider's controls over the whole of last year",
+             {ans: "SOC 1 Type II", from: ["SOC 1 Type I", "SOC 1 Type II", "SOC 2 Type I", "SOC 2 Type II", "SOC 3", "Bridge letter"]}]
+          - ["Your security team must judge, with the auditor's test detail, whether a hosting provider's security controls worked over the past year",
+             {ans: "SOC 2 Type II", from: ["SOC 1 Type I", "SOC 1 Type II", "SOC 2 Type I", "SOC 2 Type II", "SOC 3", "Bridge letter"]}]
+          - ["Marketing wants a report on the provider's security that it may share with anyone",
+             {ans: "SOC 3", from: ["SOC 1 Type I", "SOC 1 Type II", "SOC 2 Type I", "SOC 2 Type II", "SOC 3", "Bridge letter"]}]
+          - ["A provider launched three months ago; you need an auditor's view of whether its security controls are suitably designed today",
+             {ans: "SOC 2 Type I", from: ["SOC 1 Type I", "SOC 1 Type II", "SOC 2 Type I", "SOC 2 Type II", "SOC 3", "Bridge letter"]}]
+          - ["The provider's SOC 2 Type II period ended five months ago, and the next report is not yet out; you need its statement for the months since",
+             {ans: "Bridge letter", from: ["SOC 1 Type I", "SOC 1 Type II", "SOC 2 Type I", "SOC 2 Type II", "SOC 3", "Bridge letter"]}]
+        why: "SOC 1 covers controls that affect customers' financial reporting, for them and their financial auditors; SOC 2 covers the Trust Services Criteria (security always) with test detail, under restricted use; SOC 3 is the short general-use version. Type I asks whether controls are suitably designed as of one date; Type II whether they were designed and operating over a period, so 'suitably designed today' is a Type I's question, and a provider with only months of operation may have nothing else to offer. A bridge letter is the provider management's own statement for the gap after a report ends: useful, but not an auditor's assurance (cs-6a)."
+
+      # cs-6b Testing security controls: which test answers which question
+      - id: cs-h-37
+        type: match
+        domain: "6"
+        q: "Managers at an online retailer ask the questions below. Match each question to the test that answers it."
+        pairs:
+          - ["Will we know within minutes if the gift-card page breaks on a public holiday, when almost nobody visits?", "Synthetic transaction"]
+          - ["How slow are pages for real customers on their own phones and networks?", "Real user monitoring"]
+          - ["Can an outsider actually get from the web server to the payroll database?", "Penetration test"]
+          - ["Which known vulnerabilities, missing patches included, are on our 4,000 servers this week?", "Vulnerability assessment (credentialed scan)"]
+          - ["After this month's endpoint tool update, are the attacker techniques we tested last month still blocked or detected?", "Attack simulation"]
+          - ["Does the cardholder environment meet each requirement of the payment card standard our contracts impose?", "Compliance check"]
+          - ["Test cases for the new password-reset feature, written from what an attacker would try, such as reusing a link", "Misuse case testing"]
+        decoys: ["Fuzzing"]
+        why: "A synthetic transaction runs a scripted action on a schedule, users or not; real user monitoring shows what actual users experience. A penetration test shows whether and how far a weakness can be exploited; a credentialed vulnerability assessment finds known weaknesses broadly and often. An attack simulation re-runs known techniques repeatably to check controls still work. A compliance check compares settings and practices with a policy or standard; known weaknesses such as missing patches are a scan's question. Misuse cases test what an attacker would try with a feature (cs-6b). Fuzzing feeds a program unexpected input to make it fail; it answers none of these questions."
+
+      # cs-6b Testing security controls: coverage analysis
+      - id: cs-h-38
+        type: table
+        domain: "6"
+        exhibit:
+          - "1  function fee(amount, member):"
+          - "2      f = 5"
+          - "3      if amount > 100 and not member:"
+          - "4          f = 10"
+          - "5      return f"
+          - ""
+          - "T1: fee(200, false)    T2: fee(50, false)    T3: fee(200, true)"
+        q: "The function and three tests are shown above. For each set of tests, decide whether it meets statement, branch and condition coverage of the function."
+        cols: [Tests run, Statement coverage, Branch coverage, Condition coverage]
+        rows:
+          - ["T1 only", {ans: "Met", from: ["Met", "Not met"]}, {ans: "Not met", from: ["Met", "Not met"]}, {ans: "Not met", from: ["Met", "Not met"]}]
+          - ["T2 only", {ans: "Not met", from: ["Met", "Not met"]}, {ans: "Not met", from: ["Met", "Not met"]}, {ans: "Not met", from: ["Met", "Not met"]}]
+          - ["T1 and T2", {ans: "Met", from: ["Met", "Not met"]}, {ans: "Met", from: ["Met", "Not met"]}, {ans: "Not met", from: ["Met", "Not met"]}]
+          - ["T1, T2 and T3", {ans: "Met", from: ["Met", "Not met"]}, {ans: "Met", from: ["Met", "Not met"]}, {ans: "Met", from: ["Met", "Not met"]}]
+        why: "Statement coverage needs every line run; branch coverage every decision taken both ways; condition coverage every part of each decision both true and false (cs-6b). T1 makes the decision true, so every line runs, but the false branch never happens. T2 makes it false, so line 4 never runs. T1 and T2 together take both branches, but member is false in both, so 'not member' is never false. T3 (a member spending 200) makes 'amount > 100' true and 'not member' false; with T2 making 'amount > 100' false, each part has now been both true and false."
+
+      # cs-6d Analysing results and reporting: the parts of an audit finding
+      - id: cs-h-39
+        type: match
+        domain: "6"
+        q: "Sentences from one audit finding and its follow-up are below. Match each sentence to its part."
+        pairs:
+          - ["The data protection standard requires every backup tape sent offsite to be encrypted.", "Criteria"]
+          - ["Nine of the forty tapes sampled at the offsite store were not encrypted.", "Condition"]
+          - ["The second site's older tape library cannot encrypt, and no exception was ever raised for it.", "Cause"]
+          - ["Customer records on those tapes could be read by anyone who came by one, for example a tape lost in transit.", "Effect"]
+          - ["Encrypt the second site's backups in the backup software until its library is replaced.", "Recommendation"]
+          - ["Agreed. The head of infrastructure will replace the library by 30 September.", "Management response"]
+        why: "A finding has four parts (cs-6d): criteria (what should be), condition (what is), cause (why the gap exists) and effect (what it leads to). The auditor's recommendation follows, and the auditee answers with a management response: agree or dispute, the action, an owner and a date. The cause matters most for the fix: a library that cannot encrypt will keep producing unencrypted tapes, so the recommendation removes that cause rather than re-encrypting the nine tapes found."
+
+      # cs-6c Security process data: evidence that a process works
+      - id: cs-h-40
+        type: lines
+        domain: "6"
+        q: "An auditor asks for evidence that security processes work, not that activity took place. Below is the quarter's metrics pack. Which FOUR lines would you give?"
+        lines:
+          - "Backup jobs completed: 1,460 of 1,460 (100%)"
+          - "Test restore of the payroll database, 14 Feb: service back in 3 h 10 min (RTO 4 h); data to 35 min before the cut (RPO 1 h)"
+          - "Finance system recertification signed by the data owner on 3 Mar: 12 rights removed, removals confirmed in the system on 5 Mar"
+          - "Security awareness: 2,300 hours of training delivered"
+          - "Password resets handled by the service desk: 1,904"
+          - "Leavers in the quarter per the HR system: 41; accounts disabled within 1 day of the leaving date per directory logs: 41"
+          - "Disaster recovery plan version 4.2 published on the intranet"
+          - "Simulated phishing over the year: report rate up from 22% to 41%, click rate down from 14% to 6%"
+        answers: [1, 2, 5, 7]
+        pick: 4
+        why: "Evidence that a process works compares outcomes with targets, from the system of record (cs-6c). Line 2 is a test restore measured against the RTO and RPO. Line 3 is a signed management review with the decisions acted on. Line 6 reconciles HR leavers with account disabling. Line 8 shows behaviour changing over time. Line 1 counts backup jobs reported successful, which proves nothing about restoring; line 4 counts training delivered, not its effect; line 5 is activity; line 7 shows a plan exists, not that it works."
+
+      # cs-6a Assessment strategies and audits: who assesses, and independence
+      - id: cs-h-41
+        type: table
+        domain: "6"
+        q: "Using this course's reading of the three kinds of audit (decided by who starts the audit and who receives the report, not by whether the auditors are outsiders), classify each assessment and say whether the assessors are independent of the work they examine."
+        cols: [Assessment, Kind, "Independent of the work examined?"]
+        rows:
+          - ["The company's internal audit team, reporting to the board's audit committee, tests user access controls",
+             {ans: "Internal", from: ["Internal", "External", "Third-party"]}, {ans: "Yes", from: ["Yes", "No"]}]
+          - ["The company engages an outside audit firm to assess its information security controls for the board",
+             {ans: "External", from: ["Internal", "External", "Third-party"]}, {ans: "Yes", from: ["Yes", "No"]}]
+          - ["A large customer uses the right-to-audit clause in its contract and sends its own auditors",
+             {ans: "Third-party", from: ["Internal", "External", "Third-party"]}, {ans: "Yes", from: ["Yes", "No"]}]
+          - ["The data protection regulator examines the company's breach handling",
+             {ans: "Third-party", from: ["Internal", "External", "Third-party"]}, {ans: "Yes", from: ["Yes", "No"]}]
+          - ["The CISO's own team assesses the firewall rules it designed and runs",
+             {ans: "Internal", from: ["Internal", "External", "Third-party"]}, {ans: "No", from: ["Yes", "No"]}]
+        why: "Internal assessments are done by the organisation's own staff; external ones by an outside firm the organisation engages; third-party ones by auditors acting for another body, such as a customer using its right to audit or a regulator, and they answer that body's question (cs-6a). ISO 19011 would call the customer's audit second-party; the kind is decided here, as the task says, by who starts it and receives the report: the customer, not the company, so it is not external. Independence means the assessor does not judge work they designed, run or manage: internal audit that reports to the audit committee is independent of the IT controls it tests, while the CISO's team checking its own firewall rules is not, however careful it is."
+
+      # cs-6d Analysing results and reporting: responsible disclosure; cs-6b (authority to test)
+      - id: cs-h-42
+        type: lines
+        domain: "6"
+        q: "A security researcher's timeline for a flaw she found in a router's firmware is below. Which TWO steps did she get wrong?"
+        lines:
+          - "Day 0: finds the flaw while testing a router she bought for her own lab"
+          - "Day 1: to confirm it works in the field, uses the flaw on a hotel's router she found on the internet"
+          - "Day 2: reports it privately through the vendor's published vulnerability disclosure policy"
+          - "Day 5: posts working exploit code on a public forum so owners can check their own routers"
+          - "Day 35: the vendor has not replied, so she asks the national CSIRT to coordinate"
+          - "Day 70: the vendor releases fixed firmware"
+          - "Day 77: details are published in a joint advisory with the vendor, crediting her"
+        answers: [1, 3]
+        pick: 2
+        why: "Line 2 tests a system she does not own without the owner's written authority, which no good intention makes acceptable (cs-6b). Line 4 publishes a working exploit before a fix exists, which puts every owner at risk; responsible disclosure gives the vendor reasonable time and publishes when users can protect themselves (cs-6d). Testing her own device, reporting privately through the vendor's policy, turning to a national CSIRT when the vendor is silent, and publishing jointly after the fix are all the process working."
+
+      # ───────────────────────── Domain 7 ─────────────────────────
+      # cs-7a Investigations and digital forensics: sound handling
+      - id: cs-h-43
+        type: lines
+        domain: "7"
+        q: "An investigator's log from the seizure of an employee's laptop and phone is below. The case may go to court. Which THREE entries break sound evidence handling?"
+        lines:
+          - "13:58 Incident declared; laptop LT-0412 is running and connected to the network"
+          - "14:02 Screen photographed; network cable unplugged; power left on"
+          - "14:06 Memory captured to a sterile external drive; hash recorded"
+          - "14:15 Analyst opens the employee's documents folder on the live laptop to find the file faster"
+          - "14:40 Laptop shut down; disk read through a write blocker and imaged; hashes of disk and image match"
+          - "15:10 Original disk handed to the courier; custody form left unsigned because the courier was in a hurry"
+          - "15:30 Employee's phone seized, kept powered on and placed in a signal-blocking bag"
+          - "16:20 Examination started on the original disk, to save the time of making a working copy"
+        answers: [3, 5, 7]
+        pick: 3
+        why: "Line 4 changes the evidence before it is imaged: browsing a live system alters files and timestamps. Line 6 leaves a gap in the chain of custody, which lets the other side say the disk could have been changed. Line 8 works on the original; examination is done only on a verified copy (cs-7a). Photographing, isolating from the network while keeping power, capturing memory first (the most volatile), imaging through a write blocker with matching hashes, and keeping a seized phone powered in a signal-blocking bag are all sound."
+
+      # cs-7e Recovery, disaster recovery and continuity exercises: recovery sites
+      - id: cs-h-44
+        type: table
+        domain: "7"
+        exhibit:
+          - "Time to resume service with each arrangement (this company's contracts):"
+          - "  Cold site                   about 3 weeks"
+          - "  Warm site                   about 3 days"
+          - "  Hot site                    about 4 hours"
+          - "  Multiple processing sites   no interruption: the work already runs in two places"
+          - "Cost rises in the same order, cold being the cheapest."
+        q: "For each system, choose the cheapest arrangement shown above that meets its recovery time objective."
+        cols: [System, RTO, Arrangement]
+        rows:
+          - ["Historic archive search", "6 weeks", {ans: "Cold site", from: ["Cold site", "Warm site", "Hot site", "Multiple processing sites"]}]
+          - ["Monthly management reporting", "5 days", {ans: "Warm site", from: ["Cold site", "Warm site", "Hot site", "Multiple processing sites"]}]
+          - ["HR self-service", "2 weeks", {ans: "Warm site", from: ["Cold site", "Warm site", "Hot site", "Multiple processing sites"]}]
+          - ["Customer orders", "8 hours", {ans: "Hot site", from: ["Cold site", "Warm site", "Hot site", "Multiple processing sites"]}]
+          - ["Card authorisation", "no interruption at all", {ans: "Multiple processing sites", from: ["Cold site", "Warm site", "Hot site", "Multiple processing sites"]}]
+        why: "Pick the cheapest strategy that meets the objective, not the best one (cs-7e). Three weeks fits a six-week RTO, so archive search takes a cold site. Two weeks is less than the cold site's three, so HR self-service needs a warm site, as does five-day reporting. Eight hours rules out three days, so orders need a hot site. Only work already running in two places survives with no interruption at all. Buying a hot site for a two-week RTO is the gold-plating the unit warns against."
+
+      # cs-7e Recovery, disaster recovery and continuity exercises: backup types
+      - id: cs-h-45
+        type: table
+        domain: "7"
+        q: "A file server is backed up at 21:00 every night: a full backup on Saturday, and on Sunday to Friday either incrementals or differentials. It fails on Friday at 15:00, before that evening's backup. For each scheme, choose what must be restored, how many backup sets that is, and how much work is lost."
+        cols: [Scheme, Backup sets to restore, Number of sets, Work lost]
+        rows:
+          - ["Incremental on Sunday to Friday",
+             {ans: "Saturday's full, then Sunday's to Thursday's backups in order", from: ["Saturday's full only", "Saturday's full, then Thursday's backup", "Saturday's full, then Sunday's to Thursday's backups in order", "Thursday's backup only"]},
+             {ans: "6", from: ["1", "2", "5", "6"]},
+             {ans: "18 hours", from: ["None", "18 hours", "42 hours", "66 hours"]}]
+          - ["Differential on Sunday to Friday",
+             {ans: "Saturday's full, then Thursday's backup", from: ["Saturday's full only", "Saturday's full, then Thursday's backup", "Saturday's full, then Sunday's to Thursday's backups in order", "Thursday's backup only"]},
+             {ans: "2", from: ["1", "2", "5", "6"]},
+             {ans: "18 hours", from: ["None", "18 hours", "42 hours", "66 hours"]}]
+        why: "An incremental copies what changed since the last backup of any kind, so the restore needs the full and then every incremental in order: Saturday's full and the five from Sunday to Thursday, 6 sets (5 forgets the full). A differential copies what changed since the last full, so the full and the latest differential are enough: 2 sets (cs-7e). Either way the last backup ran on Thursday at 21:00, so the work done from then until the failure on Friday at 15:00, 18 hours, is lost. 42 and 66 hours would be the loss if Wednesday's or Tuesday's backup were the last one restored."
+
+      # cs-7e Recovery, disaster recovery and continuity exercises: metrics; cs-1c (MTD, RTO, RPO)
+      - id: cs-h-46
+        type: match
+        domain: "7"
+        q: "Figures from a company's recovery planning are below. Match each figure to the term for it."
+        pairs:
+          - ["The storage array has failed on average once every 4,000 hours of operation", "MTBF (mean time between failures)"]
+          - ["Over the last twelve outages, service was back on average 3 hours after it failed", "MTTR (mean time to resolve)"]
+          - ["On a normal weekday the shop takes about 1,200 orders an hour", "Baseline"]
+          - ["Payments may lose at most 15 minutes of transactions", "Recovery point objective (RPO)"]
+          - ["The business can survive 48 hours without the warehouse system, but no longer", "Maximum tolerable downtime (MTD)"]
+          - ["IT commits to having the warehouse system restored within 24 hours", "Recovery time objective (RTO)"]
+        why: "MTBF says how often something fails; MTTR, which the 2027 outline writes as mean time to resolve, how long until service is back. A baseline is normal operation, the yardstick for judging recovery and spotting trouble (cs-7e). The RPO is the data the business can lose, measured in time; the MTD is the longest a process can be down before the harm is unacceptable; the RTO is the target time to restore a system, set inside the MTD so the work recovery time still fits (cs-1c)."
+
+      # cs-7d Incidents, patches and changes: change management
+      - id: cs-h-47
+        type: lines
+        domain: "7"
+        q: "The history of change CHG-2231 and the week's other change records are below. Which TWO entries show work done outside the change process?"
+        lines:
+          - "Mon 09:10 CHG-2231 raised: upgrade the web tier's TLS library; impact assessment lists the payment API as dependent"
+          - "Tue 16:00 Change advisory board approves CHG-2231 for Thursday 22:00-23:00, with a back-out plan"
+          - "Wed 11:00 CHG-2231 tested in staging; payment API checks pass"
+          - "Wed 15:30 Engineer installs the new library on production server web-01 to get ahead of Thursday's window"
+          - "Thu 22:05 CHG-2231 installed on web-02 and web-03 in the approved window"
+          - "Thu 22:20 While logged in, the engineer also opens TCP 8080 on web-03's host firewall for a test tool; not part of CHG-2231"
+          - "Thu 22:40 Verification passes; back-out plan not needed"
+          - "Fri 09:00 CHG-2231 closed"
+          - "Sat 02:00 EMG-0098: emergency patch for an actively exploited flaw on the mail gateway; documented, reviewed at Monday's board"
+        answers: [3, 5]
+        pick: 2
+        why: "Line 4 changes production before the approved window, and line 6 makes a change that was never requested, assessed or approved: each is a security event in its own right, even if it worked (cs-7d). Raising, assessing, approving with a back-out plan, testing, installing in the window, verifying and closing are the process. Line 9 is an emergency change, which may go first because the flaw is being exploited, and is documented and reviewed afterwards: inside the process, not outside it."
+
+      # cs-7d Incidents, patches and changes: incident management activities
+      - id: cs-h-48
+        type: match
+        domain: "7"
+        q: "Actions from a web-shop compromise are below. Match each action to the incident management activity it belongs to."
+        pairs:
+          - ["Correlated alerts lead an analyst to decide that the web servers have been compromised", "Detection"]
+          - ["The incident team is called in and the incident plan is opened", "Response"]
+          - ["The compromised web servers are cut off from the payment network", "Mitigation"]
+          - ["As counsel advised, the regulator is told within the deadline the law sets", "Reporting"]
+          - ["The web servers are rebuilt from clean images and put back into service", "Recovery"]
+          - ["The vulnerable plug-in the attackers came in through is removed from every server", "Remediation"]
+          - ["A blameless review lists what to change, and each action is tracked until it is done", "Lessons learned"]
+        why: "The outline names seven activities (cs-7d): detection decides that events are an incident; response mobilises the team and the plan; mitigation limits the damage now; reporting tells management and, where law or contract demands, outsiders, as counsel and management decide; recovery returns systems to service; remediation removes the root cause so it cannot recur; lessons learned reviews and tracks actions. Rebuilding servers is recovery; removing the way in is remediation, and a server should not go back into service while that way in is still open."
+
+      # cs-7a Investigations and digital forensics: kinds of evidence and admissibility
+      - id: cs-h-49
+        type: table
+        domain: "7"
+        q: "An internal investigation into a leak of design files may lead to a court case. For each item, choose the kind of evidence and whether it meets the 'competent' test (obtained lawfully and by a reliable method)."
+        cols: [Item, Kind of evidence, "Competent?"]
+        rows:
+          - ["The laptop seized from the employee's desk under company policy, with its custody record",
+             {ans: "Real", from: ["Real", "Documentary", "Testimonial"]}, {ans: "Yes", from: ["Yes", "No"]}]
+          - ["Proxy logs, printed, with the administrator who runs the proxy ready to explain how they are produced",
+             {ans: "Documentary", from: ["Real", "Documentary", "Testimonial"]}, {ans: "Yes", from: ["Yes", "No"]}]
+          - ["The night guard's account, under oath, of who left the building at 02:00",
+             {ans: "Testimonial", from: ["Real", "Documentary", "Testimonial"]}, {ans: "Yes", from: ["Yes", "No"]}]
+          - ["The employee's signed confidentiality agreement",
+             {ans: "Documentary", from: ["Real", "Documentary", "Testimonial"]}, {ans: "Yes", from: ["Yes", "No"]}]
+          - ["Messages copied from the employee's personal webmail by a colleague who guessed the password",
+             {ans: "Documentary", from: ["Real", "Documentary", "Testimonial"]}, {ans: "No", from: ["Yes", "No"]}]
+        why: "Real evidence is a physical object; documentary evidence is written or recorded material offered for what it says, printed logs included; testimonial evidence is what a witness says under oath (cs-7a). Logs are produced in the regular course of business, which is why someone who can explain how they are made matters. Evidence must be relevant, material and competent: the webmail messages were taken without any authority, so they fail the competent test however useful they look."
+
+      # ───────────────────────── Domain 8 ─────────────────────────
+      # cs-8d Secure coding and APIs: weaknesses at source-code level
+      - id: cs-h-50
+        type: lines
+        domain: "8"
+        q: "A report-download handler is below, in neutral pseudo-code. Which THREE lines hold a source-level weakness?"
+        lines:
+          - 'STORE_KEY = "pk_live_7f3a91c2e8"'
+          - "function download_report(request):"
+          - "    user = session.current_user()"
+          - '    if not user.has_role("auditor"): return deny()'
+          - '    name = request.param("file")'
+          - '    log.info("report download by " + user.id + " session=" + session.token)'
+          - '    db.execute("INSERT INTO downloads (user_id, file) VALUES (?, ?)", [user.id, name])'
+          - '    store = storage.connect("reports", STORE_KEY)'
+          - '    return store.send_file("/srv/reports/" + name)'
+        answers: [0, 5, 8]
+        pick: 3
+        why: "Line 1 hard-codes a credential in the source, where it stays in the repository's history; secrets are fetched at run time. Line 6 writes the session token into the log, where anyone who reads the logs can take over the session. Line 9 builds a file path from user input with no canonicalising and no check that it stays inside the reports folder: path traversal (cs-8d). Line 5 only reads the input; the flaw is where it is used unchecked, in line 9. Line 4 checks authorisation on the server, line 7 uses a parameterised query, and line 8 only uses the key; the weakness is where the key is written, in line 1."
+
+      # cs-8d Secure coding and APIs: the fix that removes the cause
+      - id: cs-h-51
+        type: match
+        domain: "8"
+        q: "Match each weakness found in a code review to the fix at the source that removes its cause."
+        pairs:
+          - ["Text from a search box is pasted into a SQL statement", "Parameterised queries"]
+          - ["A customer's comment is written into the page exactly as typed", "Encoding for the output context"]
+          - ["The server fetches any address a user gives it, to build a link preview", "An allowlist of destinations"]
+          - ["A funds transfer is accepted from any site, as long as the request carries the session cookie", "An anti-forgery token, with same-site cookies"]
+          - ["The code checks a file's permissions, then opens it by name a moment later", "Check and use as one operation on the same handle"]
+          - ["Objects are rebuilt from a byte stream the client sends", "A data-only format checked against a schema"]
+          - ["Adding two quantities can wrap past the type's limit and give a small number", "Range checks, or wider or checked types"]
+        decoys: ["A web application firewall rule"]
+        why: "Each fix removes the cause in the code (cs-8d): parameterised queries keep input from being run as SQL; context encoding stops cross-site scripting; an allowlist stops server-side request forgery; an anti-forgery token stops request forgery; checking and using the same handle closes the time-of-check to time-of-use race; data-only formats stop insecure deserialisation; range checks or checked types stop integer overflow. A WAF rule can block some attacks while the code is fixed, but it is a stop-gap that leaves every one of these flaws in the code."
+
+      # cs-8a The SDLC, its methods and maturity: methods
+      - id: cs-h-52
+        type: match
+        domain: "8"
+        q: "Match each description of how a team builds software to the method it describes."
+        pairs:
+          - ["Requirements are signed off before design begins, and each phase is signed off before the next", "Waterfall"]
+          - ["Each loop starts by finding the project's biggest risk and resolving it, often with a prototype, before building", "Spiral"]
+          - ["Twelve teams are grouped in a train that plans together every ten weeks", "Scaled Agile Framework (SAFe)"]
+          - ["Security acceptance criteria are written into backlog items and into the definition of done for two-week iterations", "Agile"]
+          - ["Development and operations work as one team with automated build, test and deployment, releasing many times a day", "DevOps"]
+          - ["Every commit triggers automated code, dependency and secret scans that block the merge on a serious finding", "DevSecOps"]
+        why: "Waterfall runs phases one after another with sign-offs. Spiral builds risk analysis into every loop. SAFe scales agile across many teams grouped in trains on a fixed cadence. Agile delivers in short iterations, so security enters as backlog items with acceptance criteria and in the definition of done. DevOps joins development and operations with automation; DevSecOps adds security checks automated into the pipeline and owned by everyone (cs-8a)."
+
+      # cs-8a The SDLC, its methods and maturity: CMM levels
+      - id: cs-h-53
+        type: table
+        domain: "8"
+        q: "Five development organisations are described below. Place each at its level of the Capability Maturity Model, and choose what it must add to reach the next level."
+        cols: [Organisation, Level, To reach the next level]
+        rows:
+          - ["Every team follows one documented standard process for secure development, but nobody measures how well it works",
+             {ans: "3 Defined", from: ["1 Initial", "2 Repeatable", "3 Defined", "4 Managed", "5 Optimizing"]},
+             {ans: "Quantitative measures of the process", from: ["Basic project management, so success can be repeated", "One documented standard process for every team", "Quantitative measures of the process", "Improvements driven by those measures", "Nothing: it is the top level"]}]
+          - ["Projects succeed when a few skilled people push them through; each works in their own way",
+             {ans: "1 Initial", from: ["1 Initial", "2 Repeatable", "3 Defined", "4 Managed", "5 Optimizing"]},
+             {ans: "Basic project management, so success can be repeated", from: ["Basic project management, so success can be repeated", "One documented standard process for every team", "Quantitative measures of the process", "Improvements driven by those measures", "Nothing: it is the top level"]}]
+          - ["Defect rates and time to fix are measured against targets, and the standard process is improved continuously from those figures",
+             {ans: "5 Optimizing", from: ["1 Initial", "2 Repeatable", "3 Defined", "4 Managed", "5 Optimizing"]},
+             {ans: "Nothing: it is the top level", from: ["Basic project management, so success can be repeated", "One documented standard process for every team", "Quantitative measures of the process", "Improvements driven by those measures", "Nothing: it is the top level"]}]
+          - ["Basic project management lets each team repeat its earlier successes, but processes differ from team to team",
+             {ans: "2 Repeatable", from: ["1 Initial", "2 Repeatable", "3 Defined", "4 Managed", "5 Optimizing"]},
+             {ans: "One documented standard process for every team", from: ["Basic project management, so success can be repeated", "One documented standard process for every team", "Quantitative measures of the process", "Improvements driven by those measures", "Nothing: it is the top level"]}]
+          - ["The standard process is measured: defect rates and time to fix are tracked and kept within targets, but the figures are not yet used to change the process",
+             {ans: "4 Managed", from: ["1 Initial", "2 Repeatable", "3 Defined", "4 Managed", "5 Optimizing"]},
+             {ans: "Improvements driven by those measures", from: ["Basic project management, so success can be repeated", "One documented standard process for every team", "Quantitative measures of the process", "Improvements driven by those measures", "Nothing: it is the top level"]}]
+        why: "The CMM's levels build on each other (cs-8a): 1 Initial, ad hoc, success by individual effort; 2 Repeatable, basic project management; 3 Defined, one documented standard process across the organisation; 4 Managed, the process measured quantitatively; 5 Optimizing, continuous improvement from those measures. Each step adds the next thing: you cannot measure a process you have not defined, nor improve from measures you do not take. (CMMI calls levels 2 and 4 Managed and Quantitatively Managed.)"
+
+      # cs-8b Controls in the development ecosystem: the pipeline and the tools
+      - id: cs-h-54
+        type: lines
+        domain: "8"
+        q: "Below is the description of a team's development pipeline and tools. Which THREE statements break the practices for securing the development ecosystem?"
+        lines:
+          - "Each pipeline job gets a short-lived token that can reach only the repository it builds."
+          - "All builds run on one long-lived shared build server that keeps workspaces from earlier jobs."
+          - "Merges to the main branch need a second developer's approval on a protected branch."
+          - "The production deployment key is stored in the repository's configuration file so the pipeline can read it."
+          - "Artifacts are signed by the build system, and the signature is checked before deployment."
+          - "Developers may install any extension from the public IDE marketplace."
+          - "An SBOM is generated in the build for every release."
+          - "SAST runs on every commit, and DAST runs against the test environment."
+        answers: [1, 3, 5]
+        pick: 3
+        why: "Line 2: runners should be isolated and freshly built for each job, so one job cannot leave something behind for the next. Line 4: a secret in a repository stays in its history and is readable by everyone with access; it must be fetched at run time. Line 6: IDE extensions run with the developer's rights and can read keys and source, so allow an approved set (cs-8b). Short-lived scoped tokens, protected branches with a second approval, signed artifacts checked before deployment, an SBOM built every release and SAST plus DAST are the practices the unit teaches."
+
+      # cs-8c Assessing software and acquired software: cloud responsibility
+      - id: cs-h-55
+        type: table
+        domain: "8"
+        q: "For each duty, choose who carries it in each cloud service model: the customer or the provider."
+        cols: [Duty, IaaS, PaaS, SaaS, FaaS]
+        rows:
+          - ["Patching the operating system the code runs on",
+             {ans: "Customer", from: ["Customer", "Provider"]}, {ans: "Provider", from: ["Customer", "Provider"]},
+             {ans: "Provider", from: ["Customer", "Provider"]}, {ans: "Provider", from: ["Customer", "Provider"]}]
+          - ["The application's code and the libraries packaged with it",
+             {ans: "Customer", from: ["Customer", "Provider"]}, {ans: "Customer", from: ["Customer", "Provider"]},
+             {ans: "Provider", from: ["Customer", "Provider"]}, {ans: "Customer", from: ["Customer", "Provider"]}]
+          - ["Deciding which users may reach the organisation's data",
+             {ans: "Customer", from: ["Customer", "Provider"]}, {ans: "Customer", from: ["Customer", "Provider"]},
+             {ans: "Customer", from: ["Customer", "Provider"]}, {ans: "Customer", from: ["Customer", "Provider"]}]
+        why: "IaaS: the customer runs everything from the operating system up, patches included. PaaS: the provider runs the operating system and runtime; the customer owns its code, configuration and data. SaaS: the provider runs the application itself; the customer owns its data, users and settings. FaaS: the provider runs everything beneath the function; the customer owns the function's code, the libraries packed with it and the permissions it is given. In every model, access to the customer's data is the customer's to manage (cs-8c)."
+
+      # cs-8c Assessing software and acquired software: acquired software
+      - id: cs-h-56
+        type: match
+        domain: "8"
+        q: "A company is assessing software it buys or uses. Match each need to the measure that meets it."
+        pairs:
+          - ["The small vendor of a critical scheduling package might go out of business, leaving no one able to fix it", "Escrow of the source code"]
+          - ["An open-source library the team uses pulls in forty others that nobody chose", "Software composition analysis of the whole dependency tree"]
+          - ["A firm will build a custom portal for the company; the contract is not yet signed", "Secure development and testing duties in the contract, with security tests as an acceptance condition"]
+          - ["A provider runs the HR application; the company needs independent evidence its controls worked over the past year", "An independent audit report covering a period, such as SOC 2 Type II"]
+          - ["A COTS package comes with no source; the company must see how it behaves under attack in its own configuration", "The company's own dynamic testing of the installed product"]
+          - ["Updates for a COTS package are downloaded from the vendor's site", "Verifying the vendor's signature on each update"]
+        decoys: ["A penetration test of the provider's own data centre"]
+        why: "What you can assess depends on how the software arrives (cs-8c). Escrow protects against a COTS vendor's failure. Software composition analysis covers open source, transitive dependencies included. For custom-built software, write the duties into the contract before signing. For a managed service, rely on the contract and independent audit reports. Without source, test the running product yourself, and verify signatures on updates. A provider's own layers are covered by its attestation reports; testing its data centre is not yours to do, and it meets none of these needs."

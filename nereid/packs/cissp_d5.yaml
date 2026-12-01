@@ -1,0 +1,2148 @@
+# ISC2 CISSP (2027 outline) - Domain 5, Identity and Access Management (13.6%).
+# Original content written against ISC2's public exam outline (objectives 5.1 to 5.6). No real exam items.
+# Syllabus: docs/research/notes/blueprint_cissp.md, sections 7, 11-13.
+#   cs-5a  access to assets and the authentication strategy (5.1, 5.2 part)
+#   cs-5b  federation, single sign-on and just-in-time access (5.2 part, 5.3)
+#   cs-5c  authorization mechanisms (5.4)
+#   cs-5d  the identity and access lifecycle (5.5)
+#   cs-5e  authentication and authorization systems at work (5.6)
+#   cs-5z  best-answer practice across the domain
+# Not taught, on purpose: identities for AI agents (open question 12) and MFA as a named example
+# (the 2027 outline dropped it; factors are taught as part of the authentication strategy).
+part_of: cissp
+units:
+  - id: cs-5a
+    title: "Access to assets and the authentication strategy"
+    domain: "5"
+    goal: "I can run access to any asset as provision, control, review and revoke, and choose how people, devices and services are proofed, authenticated and kept signed in."
+    notes: |
+      ISC2 CC and Security+ taught you the mechanics: identification, factors, MFA, biometrics and their error rates, passkeys, AAA. CISSP asks who decides, how strong is strong enough, and what happens over the life of the access.
+
+      ## The access cycle (5.1)
+
+      Every asset, logical or physical, goes round the same cycle: **provision** (grant on approval), **control** (enforce it at every use), **review** (check it is still needed), **revoke** (take it away). The assets include information, systems, devices, **facilities** (doors and rooms are access too), applications, services and **identities themselves**: an account and its credentials are worth stealing, so they are inventoried, owned and protected like any other asset. A badge system and a directory that are not driven by the same joiner and leaver events will drift apart.
+
+      ## Proofing before credentials
+
+      NIST SP 800-63 splits assurance in three:
+
+      | Level | Question it answers |
+      |---|---|
+      | **IAL** (identity) | How sure are we the account belongs to the real person named? Set at registration. |
+      | **AAL** (authenticator) | How sure are we this sign-in is by the account's holder? Set at each sign-in. |
+      | **FAL** (federation) | How well is an assertion between two systems protected? (cs-5b) |
+
+      Identity proofing runs **resolution** (single out one person from the attributes given), **validation** (the evidence is genuine and current, checked with its source where possible), then **verification** (the person present is the owner of that evidence, e.g. a live face against the photo). Only then is an authenticator **bound** to the account. Choose the strength by the harm a wrongly issued account could do; account **recovery** must be as strong as enrolment, or attackers simply go through recovery.
+
+      ## People, devices and services
+
+      People authenticate with factors; **devices** with a certificate or key held in hardware (so "managed laptop" can be checked, not assumed); **services** with their own keys or short-lived tokens, never a shared static secret. Shared accounts break **accountability**: authentication can succeed and the action be permitted, yet nobody can say who did it.
+
+      ## Passwordless (FIDO, WebAuthn, passkeys)
+
+      With **WebAuthn**, the authenticator makes a key pair for one site; the site keeps only the **public key**, and the browser binds each signature to the site's **origin**. So a lookalike site gets nothing usable (phishing-resistant), and a stolen credential database holds nothing to replay or crack. A biometric or PIN only unlocks the key on the device; it is never sent to the site. A **device-bound** passkey cannot leave its hardware; a **synced** passkey is copied between the user's devices by an encrypted sync service. **FIDO2** is the FIDO Alliance's pair of standards behind this: WebAuthn between the site and the browser, and CTAP between the browser and an external authenticator such as a security key or phone. Plan for loss: register a second authenticator.
+
+      ## Biometric tuning
+
+      Making a reader stricter lowers false acceptance (type II) and raises false rejection (type I). The **crossover error rate** is where the two are equal; it describes the system and is not changed by moving the threshold.
+
+      ## Sessions
+
+      **Session management** covers the token after sign-in: an **idle** timeout and an **absolute** lifetime enforced on the server, **re-authentication** (step-up) before sensitive actions, a **new session identifier at sign-in** (against **session fixation**), and ending sessions on the server when an account is disabled: disabling the account does not, by itself, kill a token already issued.
+
+      ## Credential management systems
+
+      A **vault** holds secrets centrally, hands them out on check-out to a named person, logs it and can **rotate** the secret afterwards, so knowing an old password is worth nothing.
+    items:
+      - {id: cs-5a-access-cycle, type: concept, term: "Provision, control, review, revoke",
+         def: "The repeating cycle applied to access to any asset: grant it on approval, enforce it at every use, check from time to time that it is still needed, and remove it once it is not."}
+      - {id: cs-5a-identity-asset, type: concept, term: "Identity as an asset",
+         def: "Treating accounts, their credentials and the attributes behind them as things of value that are inventoried, given owners and protected, because whoever controls them controls everything they can reach."}
+      - {id: cs-5a-resolution, type: concept, term: "Identity resolution",
+         def: "The first proofing step: collecting just enough attributes about an applicant to single out one unique person within the population a service deals with."}
+      - {id: cs-5a-validation, type: concept, term: "Identity evidence validation",
+         def: "The proofing step that checks the documents or records an applicant presents are genuine, current and accurate, ideally by confirming them with the source that issued them."}
+      - {id: cs-5a-verification, type: concept, term: "Identity verification",
+         def: "The proofing step that confirms the person actually present is the rightful owner of the evidence already checked, for example by comparing a live face with the photograph on a document."}
+      - {id: cs-5a-ial, type: concept, term: "Identity assurance level (IAL)",
+         def: "In NIST's digital identity guidelines, the measure of how confidently an account was tied to a real person when it was registered."}
+      - {id: cs-5a-aal, type: concept, term: "Authenticator assurance level (AAL)",
+         def: "In NIST's digital identity guidelines, the measure of how confidently a sign-in shows that the claimant controls the authenticators bound to the account."}
+      - {id: cs-5a-session-mgmt, type: concept, term: "Session management",
+         def: "Governing what happens after sign-in: how the token is issued and protected, when it expires through idleness or age, when the user must prove identity again, and how it is ended on the server."}
+      - {id: cs-5a-session-fixation, type: concept, term: "Session fixation",
+         def: "An attack in which an identifier chosen by the attacker is planted in the victim's browser before sign-in, so that an application keeping the same identifier afterwards lets the attacker share the signed-in state."}
+      - {id: cs-5a-cred-vault, type: concept, term: "Credential management system (vault)",
+         def: "A central, protected store that issues secrets such as privileged passwords and keys to named people or systems on request, logs each release and can change the secret afterwards."}
+      - {id: cs-5a-webauthn, type: concept, term: "WebAuthn",
+         def: "The web standard through which a browser lets a site register and use a key pair held by an authenticator, so the site stores only a public key and every signature is bound to the site's own origin."}
+      - {id: cs-5a-device-bound, type: concept, term: "Device-bound passkey",
+         def: "A public-key sign-in credential whose private key is created inside one piece of hardware and can never be copied out of it, so losing the hardware means registering a new credential."}
+
+      - id: cs-5a-q-cycle
+        type: mcq
+        q: "A contractor's project ended in March, but his account stayed active. In June the quarterly recertification showed the account, the manager marked it for removal, and it was disabled the same day. Which step of the access cycle failed?"
+        choices: ["Provision", "Control", "Review", "Revoke"]
+        answer: 3
+        why: "Access should have been taken away when the need ended in March. The review did its job by catching the leftover account; the failure was that nothing revoked access at the end of the engagement."
+      - id: cs-5a-q-proofing
+        type: mcq
+        q: "A bank opens accounts remotely. The applicant enters name, date of birth and address; the bank reads the passport's chip and checks it with the issuer; finally the applicant records a live video that is compared with the passport photo. Which proofing step is the video?"
+        choices: ["Identity resolution", "Identity verification", "Evidence validation", "Binding an authenticator"]
+        answer: 1
+        why: "Verification confirms that the person present owns the evidence already validated. Reading and checking the passport with its issuer was validation; the video proves the passport holder is the one applying."
+      - id: cs-5a-q-ial
+        type: mcq
+        q: "A benefits portal lets anyone open an account with only a name and an email address, but requires a hardware security key at every sign-in. An auditor reports that the agency cannot be confident its accounts belong to the people they name. Which assurance is weak?"
+        choices: ["Authenticator assurance", "Federation assurance", "Identity assurance", "Session assurance"]
+        answer: 2
+        why: "Identity assurance is set at registration, and here nothing tied the account to a real person. The hardware key gives strong authenticator assurance, but it only proves that whoever registered is the one signing in."
+      - id: cs-5a-q-fixation
+        type: mcq
+        q: "A penetration tester sets a session cookie value in a victim's browser through a crafted link. After the victim signs in, the application still uses that same value, and the tester's browser is now signed in as the victim. Which fix addresses the cause?"
+        choices: ["Issue a new session identifier when authentication succeeds", "Mark the session cookie HttpOnly so scripts cannot read it", "Shorten the idle timeout to five minutes", "Require a second factor at sign-in"]
+        answer: 0
+        why: "This is session fixation: the identifier known before sign-in survives it. Replacing it at authentication makes the planted value worthless. HttpOnly stops scripts stealing a cookie, but here the attacker already knows the value; a second factor does not help because the victim completes it for the attacker."
+      - id: cs-5a-q-phish
+        type: mcq
+        q: "Staff now sign in with passkeys. A phishing campaign sends them to a lookalike domain that relays every page of the real sign-in. Users who follow the link find that no sign-in completes. Why?"
+        choices: ["The passkey signs a code that expires after thirty seconds", "The credential is scoped to the real site's domain", "The real site compares the user's fingerprint with its own stored copy", "The real site refuses connections from addresses it has not seen"]
+        answer: 1
+        why: "A WebAuthn credential is scoped to the site that registered it, and the browser binds each signature to the origin it is talking to, so the lookalike cannot obtain a usable response. Biometrics never leave the device, and a time-limited code is how one-time passwords work, which proxies can relay."
+      - id: cs-5a-q-breach
+        type: mcq
+        q: "An attacker steals the table in which a web shop stores its customers' WebAuthn credentials. What can the attacker do with it?"
+        choices: ["Replay the stored values to sign in as any customer", "Crack them offline the way password hashes are cracked", "Nothing: the table holds only public keys", "Copy the passkeys onto the attacker's own phone"]
+        answer: 2
+        why: "The server holds public keys, which verify signatures but cannot make them; the private keys stay with the customers' authenticators. That is why WebAuthn removes the shared secret that password databases leak."
+      - id: cs-5a-q-session
+        type: mcq
+        q: "A laptop was stolen while its owner was signed in to the HR portal. IT disabled the owner's directory account, which the portal signs users in against, within ten minutes, yet the portal's logs show the thief browsing salary records for another hour. What explains this?"
+        choices: ["The account was disabled in a directory the portal does not consult", "The thief must have reset the owner's password from the laptop", "The portal's idle timeout is too long", "Disabling the account did not end the session already issued"]
+        answer: 3
+        why: "The portal trusted its existing session token, which disabling the account did not revoke. Ending a session on the server, or checking account status on each request, is part of session management. The thief was active, so an idle timeout would never have fired."
+      - id: cs-5a-q-vault
+        type: mcq
+        q: "Administrators used to keep shared root passwords in a spreadsheet. The new vault releases a password only to a named administrator, logs the release and changes the password once it is checked back in. Which problem does the change after check-in MOST directly solve?"
+        choices: ["A password an administrator once saw stays usable afterwards", "Nobody can tell which administrator used the password", "Administrators could be phished for the vault's own sign-in", "The passwords were stored without encryption"]
+        answer: 0
+        why: "Rotation after check-in makes knowledge of an old password worthless. Knowing who used it comes from the named check-out and its log, not from the rotation; encryption at rest comes from the vault itself."
+      - id: cs-5a-q-accountability
+        type: mcq
+        q: "Three operators share one account, opsadmin, on a database server. The audit log shows opsadmin dropped a production table at 23:40 with the correct password and within the account's rights. What has been lost?"
+        choices: ["Authentication", "Authorization", "Confidentiality", "Accountability"]
+        answer: 3
+        why: "The password was right and the action was permitted, so authentication and authorization worked, and nothing was disclosed. Accounting recorded the action, but because three people share the identity, the action cannot be tied to one person: accountability is lost."
+      - id: cs-5a-q-device
+        type: mcq
+        q: "A company wants its HR application reachable only from laptops it manages, even when someone has a valid username and passkey. Staff work from home and from the office. Which approach achieves this?"
+        choices: ["Allow sign-ins only from the office's public address range", "Require a longer passkey PIN on company laptops", "Authenticate the laptop with a certificate in its chip", "Ask users to confirm they are on a company laptop at sign-in"]
+        answer: 2
+        why: "A device needs its own identity to be checked; a certificate in protected hardware proves the laptop is a managed one. An address range shuts out home workers and says nothing about the device, and a user's statement proves nothing."
+      - id: cs-5a-q-biometric
+        type: mcq
+        q: "A data centre tuned its fingerprint readers so that an impostor is almost never let in. Since then staff are often refused and must try several times. What has happened?"
+        choices: ["Lowering false acceptance has raised false rejection", "The crossover error rate of the readers has risen", "Type II errors now outnumber type I errors", "The false acceptance rate has risen with the new setting"]
+        answer: 0
+        why: "A stricter threshold trades fewer false acceptances (type II) for more false rejections (type I). The crossover error rate describes the reader where the two rates meet and is not changed by moving the threshold."
+
+      - id: cs-5a-b-strategy
+        type: mcq
+        best: true
+        q: "You are the security architect setting the authentication strategy. Last year's losses all came from attackers who relayed staff passwords and one-time codes through lookalike sign-in pages in real time. The budget allows one organisation-wide change this year. Which is BEST?"
+        choices:
+          - "Switch to push approvals with number matching"
+          - "Lengthen the minimum password and add phishing training"
+          - "Run monthly phishing simulations with follow-up coaching"
+          - "Move all staff to phishing-resistant passkeys"
+        answer: 3
+        why: "The losses came from relaying credentials through a proxy, and only an authenticator bound to the real site's origin defeats that, whatever the user clicks."
+        whys:
+          - "Stops approval fatigue, but a relayed sign-in still triggers a genuine prompt that the user approves."
+          - "A longer password is relayed as easily as a short one, and training lowers but never removes the clicks."
+          - "Useful for awareness, but some staff will still click, and every click still yields a working credential."
+          - "Best: origin binding means a relayed sign-in fails, which removes the attack that caused the losses."
+      - id: cs-5a-b-proofing-level
+        type: mcq
+        best: true
+        q: "A public library's online accounts hold only borrowing history and let members reserve books. The director asks you, as adviser, whether every new member should be proofed with document scanning and a live face check. Which recommendation is BEST?"
+        choices:
+          - "Remote document and face checks for new members"
+          - "Email check online; library card checked at the desk"
+          - "An in-person visit with photo ID before an account opens"
+          - "Close online accounts and offer reservations only at the desk"
+        answer: 1
+        why: "Proofing strength should match the harm a wrongly issued account could do. Here the harm is small, so light proofing online with the existing desk check is proportionate."
+        whys:
+          - "Strong, but costly and intrusive for accounts whose misuse would cause little harm."
+          - "Best: proportionate to the low impact of a false account, and the physical loan still meets a person."
+          - "Gives high assurance the service does not need and drives members away."
+          - "Removes the risk by removing the service, which the library wants to keep."
+      - id: cs-5a-b-clinical
+        type: mcq
+        best: true
+        q: "In an emergency department, clinicians share workstations. A five-minute idle lock makes them re-type passwords dozens of times a shift, and some now leave sessions open under other people's names. As security manager responsible for both patient care and accountability, what is the BEST change?"
+        choices:
+          - "Shorten the idle lock to two minutes so open sessions end sooner"
+          - "Add a disciplinary rule against using another person's session"
+          - "Badge tap to switch users in seconds"
+          - "Remove the idle lock on emergency department machines"
+        answer: 2
+        why: "Fast, individual sign-in removes the reason clinicians share sessions, keeping both speed of care and individual accountability."
+        whys:
+          - "Makes the friction worse, so sharing of open sessions will grow."
+          - "Punishes the symptom while the workflow keeps pushing staff to share."
+          - "Best: switching users becomes quicker than borrowing a session, so each action is tied to the right clinician."
+          - "Speeds care but leaves records open to anyone passing and loses accountability."
+      - id: cs-5a-b-recovery
+        type: mcq
+        best: true
+        q: "An attacker took over the finance director's account by calling the help desk, which resets passwords for anyone who gives the employee number and date of birth. The incident has been contained. As IAM lead, which change BEST addresses the cause?"
+        choices:
+          - "Make resets prove identity as strongly as enrolment did"
+          - "Train help-desk staff to recognise and refuse social engineering calls"
+          - "Log help-desk resets and have security review the log weekly"
+          - "Protect the finance director's account with a hardware key"
+        answer: 0
+        why: "The weakness was account recovery that asked for facts anyone can find. Recovery must prove identity as strongly as enrolment did, or it becomes the easiest way in."
+        whys:
+          - "Best: closes the weak recovery path for every account, not just this one."
+          - "Helps, but staff still follow a procedure that accepts public facts as proof."
+          - "Detective only: the next takeover is found a week later, not prevented."
+          - "Protects one account, yet a reset path that bypasses the key would still exist for all."
+      - id: cs-5a-b-vault
+        type: mcq
+        best: true
+        q: "An audit finds administrator and service passwords in scripts, spreadsheets and shared documents, several unchanged for years. You can fund one project this year and want the issue fixed at its root. Which is BEST?"
+        choices:
+          - "Encrypt the spreadsheets and restrict them to the administrators"
+          - "Scan file shares and code repositories for passwords each month"
+          - "Publish a policy forbidding passwords in files and scripts"
+          - "Move these credentials into a vault that issues and rotates them"
+        answer: 3
+        why: "A vault gives the secrets a protected home, releases them to named people or systems and changes them, which removes the reason they were copied into files."
+        whys:
+          - "Protects one copy, yet the passwords stay static and copied elsewhere."
+          - "Finds the problem repeatedly but does not give the secrets a safe place to live."
+          - "States the rule but gives administrators nowhere else to keep what they need."
+          - "Best: central issue, logging and rotation fix storage and staleness together."
+      - id: cs-5a-b-lost-key
+        type: mcq
+        best: true
+        q: "You own a rollout of device-bound passkeys on hardware security keys for 4,000 staff. In the pilot, people who lose a key are locked out for a day while a new one is posted. The goal is to keep sign-in phishing-resistant for everyone. What is BEST?"
+        choices:
+          - "Let the help desk reset users to a password while they wait"
+          - "Enrol a second hardware key per user"
+          - "Allow one-time codes by text message as a fallback method"
+          - "Delay the rollout until lost keys can be replaced within an hour"
+        answer: 1
+        why: "A registered backup authenticator keeps people working after a loss without opening a weaker path into the account."
+        whys:
+          - "Restores work but adds a phishable path that attackers would aim for."
+          - "Best: recovery stays inside the phishing-resistant method the goal requires."
+          - "A relayable fallback undoes the protection the keys were bought for."
+          - "Keeps all staff on passwords longer, the risk the project exists to remove."
+      - id: cs-5a-b-services
+        type: mcq
+        best: true
+        q: "Forty internal services authenticate to each other with one static key copied into each service's configuration. Compromising any one service would expose all the others. As the architect, which change is BEST?"
+        choices:
+          - "Rotate the shared key quarterly through the deployment pipeline"
+          - "Encrypt the configuration files that hold the key"
+          - "Give each service its own identity and short-lived credentials"
+          - "Accept calls only from addresses inside the services' internal network range"
+        answer: 2
+        why: "Separate identities limit one compromise to one service and let each be authorised and revoked alone; short-lived credentials shrink what a theft is worth."
+        whys:
+          - "Shortens a stolen key's life, but one theft still opens all forty services until the rotation."
+          - "Protects the files at rest, yet every running service still holds the same key."
+          - "Best: one service, one identity, so a compromise stays contained and is easy to revoke."
+          - "Adds a useful layer, but anything compromised inside the range still has the shared key."
+      - id: cs-5a-b-token
+        type: mcq
+        best: true
+        q: "Your organisation already uses passkeys. The new concern is malware on endpoints that copies session cookies after sign-in. Which measure is LEAST effective against this threat?"
+        choices:
+          - "Ask for a fresh sign-in before high-impact actions"
+          - "Raise the minimum length of the remaining passwords"
+          - "Shorten the absolute lifetime of a session"
+          - "Bind each session to the device on which the user signed in"
+        answer: 1
+        why: "A copied cookie skips sign-in entirely, so the strength of a password does nothing against it."
+        whys:
+          - "Effective: a stolen cookie alone cannot complete high-impact actions."
+          - "Least effective: the attacker never has to type a password."
+          - "Effective: a stolen session soon stops working."
+          - "Effective: a cookie replayed from another machine is refused."
+      - id: cs-5a-b-roles
+        type: mcq
+        best: true
+        q: "Access is granted through 1,400 ad hoc groups whose purpose nobody can explain. The auditors require that, from next year, each person's access can be reviewed against their job. As IAM manager, what is the BEST next step?"
+        choices:
+          - "Define roles by job function and grant access through them"
+          - "Give the existing groups named, accountable owners"
+          - "Delete groups with no recent activity to shrink the list"
+          - "Review group memberships quarterly"
+        answer: 0
+        why: "The auditors' requirement is review against jobs; roles defined from job functions make that review possible and keep new grants tidy."
+        whys:
+          - "Best: access becomes explainable by job, which is exactly what the auditors will check."
+          - "Helps accountability for each group, but still gives no view of access by job."
+          - "Cuts clutter, but the groups that remain still cannot be tied to jobs."
+          - "A heavy effort that reviews the same unexplained structure again and again."
+      - id: cs-5a-b-badges
+        type: mcq
+        best: true
+        q: "Badges are managed in a facilities system; accounts in the directory. Leavers' accounts are disabled on their last day, but their badges keep working for days. The CISO wants a fix that holds for every future leaver. Which is BEST?"
+        choices:
+          - "Reconcile the badge list against HR records weekly"
+          - "Give guards a daily list of leavers to watch for"
+          - "Collect badges at the leaver's exit interview"
+          - "Drive badge deactivation from the HR leaver event"
+        answer: 3
+        why: "Physical access is part of the same access cycle; when one event revokes both, the two can no longer drift apart."
+        whys:
+          - "Finds the gap, but up to a week late."
+          - "Depends on recognition at the door and leaves other entrances open."
+          - "Good practice, but it fails whenever the badge is not returned or the leaver leaves suddenly."
+          - "Best: one authoritative event revokes logical and physical access together, every time."
+
+      - id: cs-5a-m-webauthn
+        type: multi
+        q: "A board member asks why the new WebAuthn sign-in resists both phishing and a breach of the server's database. Choose TWO properties that explain it."
+        choices:
+          - "The user's fingerprint template is sent to the server, which matches it against the enrolled copy"
+          - "Passwords are hashed with a unique salt"
+          - "The private key stays with the user's authenticator, and the server keeps only the public key"
+          - "Each signature is bound to the origin of the site that registered the credential"
+          - "A six-digit code is generated from the current time"
+        answers: [2, 3]
+        why: "Keeping the private key on the device leaves the server nothing to leak, and origin binding means a lookalike site gets nothing usable. Time-based codes and salted hashes belong to other methods, and biometrics only unlock the key locally."
+      - id: cs-5a-m-session
+        type: multi
+        q: "A policy says web sessions must end after 15 minutes without activity and must never last longer than one working day, whatever the user does. Choose TWO controls that meet it."
+        choices:
+          - "A longer minimum password length"
+          - "An idle timeout enforced by the server"
+          - "Account lockout after five failed sign-ins"
+          - "An absolute session lifetime enforced by the server"
+          - "The HttpOnly attribute on the session cookie"
+        answers: [1, 3]
+        why: "The idle timeout covers inactivity and the absolute lifetime caps the session's age. Lockout and password length act before sign-in, and HttpOnly protects the cookie from scripts without limiting how long it lasts."
+      - id: cs-5a-m-proofing
+        type: multi
+        q: "A remote enrolment process is being designed. Choose THREE steps that belong to identity proofing rather than to authentication or authorization."
+        choices:
+          - "Asking for a one-time code at every later sign-in"
+          - "Placing the new user in the role for their job"
+          - "Ending the session after fifteen idle minutes"
+          - "Collecting enough attributes to single out one applicant"
+          - "Checking a submitted passport with the authority that issued it"
+          - "Comparing a live video of the applicant with the passport photo"
+        answers: [3, 4, 5]
+        why: "Resolution, validation and verification establish who the person is before any credential exists. Codes at sign-in are authentication, role assignment is authorization, and idle timeouts are session management."
+
+      - id: cs-5a-o-cycle
+        type: order
+        q: "Put the cycle the outline gives for managing access to an asset in order, starting when access is first granted."
+        steps: ["Provision", "Control", "Review", "Revoke"]
+        why: "Access is granted, then enforced at each use, then checked against current need, and finally removed when the need ends."
+      - id: cs-5a-o-proofing
+        type: order
+        q: "Put the steps of registering a new user under NIST's identity proofing guidance in order."
+        steps: ["Resolve the identity to one unique person", "Validate the evidence the applicant presents", "Verify that the applicant owns that evidence", "Bind an authenticator to the new account"]
+        why: "You cannot validate evidence until you know whose it should be, and checking that the applicant owns it only makes sense once it is known to be genuine. A credential is bound only after the identity is established."
+
+  - id: cs-5b
+    title: "Federation, single sign-on and just-in-time access"
+    domain: "5"
+    goal: "I can choose an on-premises, cloud or hybrid federation design, judge what a third party's identity provider can be trusted with, and use just-in-time access to keep privilege short-lived."
+    notes: |
+      Security+ taught you SSO, SAML, OAuth and OpenID Connect by name. CISSP asks what you are trusting when another system vouches for your users, and who answers for it.
+
+      ## Federation is borrowed trust
+
+      In **federated identity management**, a **relying party** (the application, called the service provider in SAML) accepts an **identity provider's** statement that a user authenticated, instead of authenticating the user itself. The trust is set up technically (metadata and signing certificates are exchanged) and should be backed by an **agreement** for what technology cannot enforce: how well the provider proofs people, how fast it disables leavers, what it must report. When a partner's provider vouches for its staff, your access ends only when **their** account ends.
+
+      **Transitive trust** is the trap: if you trust B, and B passes on C's users as its own, you trust C without having decided to.
+
+      ## SAML, OAuth, OpenID Connect
+
+      | Standard | What it answers | Token |
+      |---|---|---|
+      | SAML | Who is this user? (web SSO) | signed XML **assertion** |
+      | OAuth 2.0 | What may this client do on the user's behalf? | **access token** with scopes |
+      | OpenID Connect | Who is this user? (built on OAuth) | signed **ID token** |
+
+      A relying party trusts an assertion only after checking the **signature** against the provider's known certificate, that it is meant for **this** service (audience), and that it is within its **validity window**; a short window and one-time use stop **replay**. NIST's **FAL** grades how well assertions are protected. An OAuth access token says what may be done, not who signed in: using it as proof of sign-in is a classic mistake.
+
+      ## On-premises, cloud, hybrid (5.3)
+
+      - **On-premises**: your own federation server, backed by your own directory. Full control; you run its availability.
+      - **Cloud**: an identity service run by a provider (identity as a service). Quick for an organisation that is already all-SaaS.
+      - **Hybrid**: the on-premises directory stays the source of accounts and **directory synchronisation** copies them to a cloud identity service. Sign-in is checked either in the cloud against synchronised password verifiers (keeps working if the head office link fails) or passed back to on-premises servers (keeps verifiers at home, depends on them). A change waits for the next sync cycle.
+
+      **JIT provisioning** creates an application account the first time a valid assertion arrives; on its own it never deletes one, so leavers' accounts pile up unless something deprovisions them.
+
+      ## SSO concentrates risk
+
+      One sign-in for sixty applications means the identity provider is the key to all of them: give it the strongest authentication and closest monitoring. **Single logout** ends the provider's session and the applications' sessions; signing out of one application usually does not.
+
+      ## Just-in-time access
+
+      **Zero standing privilege**: nobody holds admin rights by default. An administrator requests elevation for a task, it is approved (or pre-approved for emergencies), granted for a short window, removed automatically, and what was done is reviewed. A phished admin account then holds ordinary rights only.
+    items:
+      - {id: cs-5b-trust, type: concept, term: "Federation trust relationship",
+         def: "The agreed and technically configured reliance between an identity provider and a service that accepts its statements, set up by exchanging metadata and signing certificates and backed by an agreement on who vouches for what."}
+      - {id: cs-5b-relying-party, type: concept, term: "Relying party",
+         def: "The application or service that accepts an identity provider's statement about a user instead of authenticating that user itself."}
+      - {id: cs-5b-assertion, type: concept, term: "SAML assertion",
+         def: "A signed XML statement from an identity provider saying that a user authenticated, when and how, and carrying attributes about the user for a service provider to act on."}
+      - {id: cs-5b-fal, type: concept, term: "Federation assurance level (FAL)",
+         def: "In NIST's digital identity guidelines, the measure of how strongly a statement passed from an identity provider to a relying party is protected against forgery, injection and theft."}
+      - {id: cs-5b-jit-prov, type: concept, term: "Just-in-time provisioning",
+         def: "Creating a user's account in an application automatically the first time the user arrives with a valid federated sign-in, using the attributes that sign-in carries."}
+      - {id: cs-5b-zsp, type: concept, term: "Zero standing privilege",
+         def: "A design in which nobody holds elevated rights by default: privilege is granted for one approved task and a short time, then removed automatically."}
+      - {id: cs-5b-hybrid, type: concept, term: "Hybrid identity",
+         def: "A design in which an on-premises directory stays the source of accounts while a cloud identity service signs users in to cloud applications, the two kept in step by synchronisation."}
+      - {id: cs-5b-sync, type: concept, term: "Directory synchronisation",
+         def: "Copying accounts, group memberships and sometimes password verifiers from one identity store to another on a cycle, so that both hold the same identities, apart from changes made since the last run."}
+      - {id: cs-5b-idaas, type: concept, term: "Identity as a service (IDaaS)",
+         def: "An identity provider run by a third party as a cloud service, offering a directory, single sign-on and authentication to cloud and on-premises applications."}
+      - {id: cs-5b-transitive, type: concept, term: "Transitive trust",
+         def: "Reliance that passes through an intermediary: when A relies on B and B vouches for C, A ends up relying on C whether or not it ever chose to."}
+
+      - id: cs-5b-q-home-idp
+        type: mcq
+        q: "A university belongs to a research federation, and its staff sign in to a partner's laboratory portal with their university credentials. A researcher who left the university in May was still using the portal in July. Where did the control fail?"
+        choices: ["The laboratory portal's password policy", "The university's leaver process", "The signature on the university's assertions", "The portal's session timeout"]
+        answer: 1
+        why: "In federation the relying party accepts the home provider's word, so access ends only when the home account ends. A session timeout could not keep a session alive from May to July, and the signatures did their job by proving the assertions came from the university."
+      - id: cs-5b-q-sync
+        type: mcq
+        q: "An administrator is dismissed and his account disabled in the on-premises directory at 09:00. The directory synchronises to the cloud identity service every three hours, next at 11:00. At 10:30 he signs in to cloud email from home. What explains it?"
+        choices: ["His cloud account copy was still enabled", "His mailbox password is held separately in the mail service", "Disabled accounts keep working until the next day", "His home network bypasses the identity service"]
+        answer: 0
+        why: "In a hybrid design a change waits for the next synchronisation, so the cloud copy stayed enabled until then. Leavers need an immediate push or a direct disable in the cloud, not the normal cycle."
+      - id: cs-5b-q-tamper
+        type: mcq
+        q: "A user of a payroll service edits the SAML response in her browser, changing her role attribute from 'employee' to 'admin', and submits it. The service provider rejects it. What allows it to?"
+        choices: ["TLS stops a browser from altering what it sends", "The service provider asks her for her password again", "The edited assertion no longer matches the provider's signature", "The assertion was encrypted with the service provider's public key"]
+        answer: 2
+        why: "The identity provider signs the assertion, so any change breaks the signature the service provider checks. TLS protects the connection, not what the user's own browser sends; encryption hides content but anyone could encrypt a forged assertion with the public key, so integrity comes from the signature."
+      - id: cs-5b-q-oauth-login
+        type: mcq
+        q: "A mobile app lets users 'sign in with' a large online provider. The app treats any valid access token it receives as proof of who the user is. A tester obtains a token issued to a different app for the same user and is signed in. What is the flaw?"
+        choices: ["The access token should have been longer", "An access token grants API rights; it does not prove sign-in", "The app should have asked the provider for a refresh token as well", "The provider should have issued a SAML assertion instead of a token"]
+        answer: 1
+        why: "An OAuth access token tells an API what a client may do, not who signed in to which app. OpenID Connect's ID token, checked for this app as its audience, is the proof of authentication. A refresh token only obtains more access tokens."
+      - id: cs-5b-q-jit-prov
+        type: mcq
+        q: "A SaaS tool creates accounts automatically the first time each employee arrives through single sign-on. A year later it holds 300 accounts for people who have left. They cannot sign in through SSO, but the tool also accepts local passwords. What is the gap?"
+        choices: ["The identity provider's assertions are not signed", "Single logout was never configured", "The users' sessions were never given an absolute lifetime", "Accounts are created automatically, but nothing removes them"]
+        answer: 3
+        why: "Just-in-time provisioning creates accounts on arrival but never deletes them; with local passwords allowed, every leftover account is a way in. Automated deprovisioning from the identity provider, or a regular clean-up, is needed."
+      - id: cs-5b-q-jit-admin
+        type: mcq
+        q: "Cloud administrators used to hold permanent global admin rights. Now they request elevation, a second admin approves, and the rights last two hours. One administrator's account is phished at night. What does the attacker get?"
+        choices: ["The account's ordinary rights, unless an elevation is approved", "Global admin, because the account is an administrator", "Nothing, because the account is locked when phished", "Global admin for two hours, the standard window"]
+        answer: 0
+        why: "With zero standing privilege the account holds no admin rights until a request is approved, so the attacker must also get past the approver. The window applies only after approval."
+      - id: cs-5b-q-transitive
+        type: mcq
+        q: "Company A federates with partner B. B also federates with supplier C, and B's identity provider passes C's users on to A under B's name. A's review finds C's staff using A's portal though A never agreed to trust C. What is this?"
+        choices: ["Just-in-time provisioning", "Single logout", "Transitive trust", "Directory synchronisation"]
+        answer: 2
+        why: "A trusts B, and B vouches for C, so A has ended up trusting C without choosing to. The federation agreement with B should say whose users B may assert."
+      - id: cs-5b-q-logout
+        type: mcq
+        q: "At a shared kiosk, a nurse clicks 'Sign out' in the rota application and walks away. The next user opens the HR application from the same portal and is signed in as the nurse. Why?"
+        choices: ["The HR application's idle timeout had not run out", "The rota application never sent the nurse's password", "The kiosk had cached the nurse's password", "Leaving one app did not end the identity provider's session"]
+        answer: 3
+        why: "Signing out of one application ends that application's session only; the identity provider's session stayed live and signed the next application in. Single logout, or ending the provider's session, is what a shared kiosk needs."
+      - id: cs-5b-q-hybrid-choice
+        type: mcq
+        q: "A ministry moving to cloud email must, by its own regulation, keep every password verifier inside its own data centres, but it still wants single sign-on with its existing accounts. Which hybrid design meets this?"
+        choices: ["Create separate cloud-only accounts with new passwords", "Pass sign-ins back to on-premises servers the cloud service trusts", "Synchronise salted password hashes to the cloud identity service for checking", "Copy the whole directory database to the cloud provider"]
+        answer: 1
+        why: "Federating, or passing authentication back, keeps verifiers on premises while the cloud service trusts the result. Synchronising hashes or copying the directory moves verifiers out; cloud-only accounts lose single sign-on with existing accounts."
+      - id: cs-5b-q-agreement
+        type: mcq
+        q: "A firm will let a staffing agency's identity provider vouch for 300 contractors. The technical trust is configured. Which point must the written agreement carry, because the configuration cannot enforce it?"
+        choices: ["That assertions are signed with the agency's certificate", "That the federation endpoints use TLS", "That the agency disables leavers within an agreed time", "That assertions expire within five minutes"]
+        answer: 2
+        why: "Signing, TLS and assertion lifetimes are set in configuration and checked by software. How fast the agency removes people who leave happens inside the agency and can only be bound by contract and audited."
+
+      - id: cs-5b-b-sso-risk
+        type: mcq
+        best: true
+        q: "Sixty applications are moving behind one identity provider. The CISO points out that whoever compromises a user's sign-in there now reaches all sixty. Which measure BEST offsets this new risk?"
+        choices:
+          - "Keep separate passwords for the five most sensitive applications"
+          - "Add a second identity provider to take over during an outage"
+          - "Shorten the identity provider's own session lifetime to one hour"
+          - "Phishing-resistant sign-in and close watch at the provider"
+        answer: 3
+        why: "The risk is compromise of the one place that signs users in; making that sign-in the strongest and best watched protects all sixty applications at once."
+        whys:
+          - "Brings back separate passwords and their reuse, and protects only five applications."
+          - "Addresses availability, while the stated risk is compromise."
+          - "Limits a hijacked session a little but does nothing to stop the sign-in being stolen."
+          - "Best: strengthens and watches the single point that now guards everything."
+      - id: cs-5b-b-partner-breach
+        type: mcq
+        best: true
+        q: "A partner announces that attackers have stolen the signing key of its identity provider and can forge assertions for any user. Your applications accept that provider's assertions. As IAM manager, what should you do FIRST?"
+        choices:
+          - "Review the last month of sign-ins from the partner's users"
+          - "Suspend trust in the partner's provider"
+          - "Notify your own users of the partner's breach"
+          - "Ask the partner to rotate the key and send new metadata"
+        answer: 1
+        why: "Forged assertions will be accepted for as long as the trust stands, so stopping it comes before investigation and repair."
+        whys:
+          - "Needed, but while you review, forged sign-ins can still succeed."
+          - "Best: containment first; no forged assertion is accepted once trust is suspended."
+          - "Communication follows containment and affects few of the people at risk."
+          - "The partner's fix, which may take days; your exposure should not wait for it."
+      - id: cs-5b-b-emergency
+        type: mcq
+        best: true
+        q: "Operations says the just-in-time approval step delays recovery during 3 a.m. outages because no approver answers. The CISO wants least privilege kept. Which change is BEST?"
+        choices:
+          - "Give on-call engineers permanent admin rights"
+          - "Keep a shared emergency account with its password in a safe"
+          - "Pre-approved on-call elevation that expires and is reviewed"
+          - "Drop the approval step from elevation requests altogether"
+        answer: 2
+        why: "Pre-approval for the on-call role removes the delay while elevation stays short-lived, individual and reviewed."
+        whys:
+          - "Ends the delay by giving up least privilege, which the CISO wants kept."
+          - "Works without approvers but loses individual accountability for what was done."
+          - "Best: fast at night, still temporary, still tied to a person and checked afterwards."
+          - "Fixes nights by weakening control for every elevation at every hour."
+      - id: cs-5b-b-all-saas
+        type: mcq
+        best: true
+        q: "A firm of 120 people has no servers of its own: every application is a SaaS product. It wants single sign-on for its thirty applications within a quarter. Which approach is BEST?"
+        choices:
+          - "Federate the apps to a cloud identity service"
+          - "Build an on-premises federation server and directory"
+          - "Set up a hybrid design with directory synchronisation to the cloud"
+          - "Issue a password manager and keep separate accounts in each application"
+        answer: 0
+        why: "With no on-premises estate, an identity service run by a provider fits the firm and its deadline."
+        whys:
+          - "Best: no infrastructure to build, and quick to connect SaaS applications."
+          - "Means building and running servers the firm deliberately does not have."
+          - "Hybrid needs an on-premises directory to synchronise from, and there is none."
+          - "Better passwords, but no single sign-on and no central control of access."
+      - id: cs-5b-b-supplier
+        type: mcq
+        best: true
+        q: "200 engineers from a supplier need a support portal. The supplier runs a mature identity provider. Your requirement is that an engineer's access ends as soon as they leave the supplier. Which is BEST?"
+        choices:
+          - "Federate with the supplier, requiring same-day leaver removal"
+          - "Create local accounts that expire after 30 days unless renewed"
+          - "Require each engineer to sign the portal's acceptable use policy"
+          - "Create local accounts and review them with the supplier each quarter"
+        answer: 0
+        why: "Only the supplier knows when an engineer leaves; federation makes its leaver process end your access, and the contract makes that process a duty."
+        whys:
+          - "Best: the party that knows about the departure is the one that ends the access."
+          - "Caps the gap at a month, which is not 'as soon as they leave'."
+          - "Sets expectations of conduct but removes nobody's access."
+          - "Leavers keep access for up to a quarter."
+      - id: cs-5b-b-replay
+        type: mcq
+        best: true
+        q: "A penetration test shows that a SAML assertion copied from a proxy log can be submitted again an hour later and is accepted. Which change MOST directly stops this?"
+        choices:
+          - "Sign assertions with the identity provider's key"
+          - "Require a second factor at the identity provider"
+          - "Short validity, and reject a reused assertion ID"
+          - "Require TLS on connections to the service provider"
+        answer: 2
+        why: "Replay works because a captured assertion stays valid and reusable; a short validity window and one-time use break that."
+        whys:
+          - "Proves origin, but a captured signed assertion is still genuine and still replayable."
+          - "Strengthens sign-in, yet the replayed assertion skips sign-in entirely."
+          - "Best: an old or already used assertion is refused."
+          - "Protects data in transit, but this copy came from a log, not the wire."
+      - id: cs-5b-b-hybrid
+        type: mcq
+        best: true
+        q: "A company's cloud sign-ins are passed back to federation servers at head office. Last month a failure of head office's internet link stopped all staff, everywhere, from reaching cloud applications. There is no rule on where password verifiers may be held. Which change BEST removes this dependency?"
+        choices:
+          - "Add another federation server at head office"
+          - "Check sign-ins in the cloud with synchronised verifiers"
+          - "Install pass-through agents at head office"
+          - "Let laptops cache cloud sessions for a week"
+        answer: 1
+        why: "Checking credentials in the cloud service removes head office from the sign-in path, and nothing forbids moving the verifiers there."
+        whys:
+          - "Adds a server behind the same failed link."
+          - "Best: sign-in no longer depends on head office's connection."
+          - "Still passes every sign-in back through head office."
+          - "Hides short outages but makes stolen sessions last a week."
+      - id: cs-5b-b-consent
+        type: mcq
+        best: true
+        q: "Employees keep granting third-party apps access to their company mailboxes through consent screens. The business wants staff to keep using useful tools. As identity owner, which is BEST?"
+        choices:
+          - "Block third-party apps from company data"
+          - "Train staff to read consent screens carefully before accepting any of them"
+          - "Review existing app grants quarterly and revoke risky ones"
+          - "Let users approve low-risk scopes; send the rest to admins"
+        answer: 3
+        why: "Preventing risky grants at the moment of consent while allowing harmless ones keeps the tools and closes the gap."
+        whys:
+          - "Removes the risk and the useful tools the business wants."
+          - "Helps, but the decision still rests with each user on each screen."
+          - "Finds bad grants long after data has been read."
+          - "Best: risky delegation needs approval; low-risk tools still work at once."
+
+      - id: cs-5b-m-checks
+        type: multi
+        q: "A developer is writing the code that accepts SAML assertions for a new service. Choose TWO checks it must make before trusting one."
+        choices:
+          - "The assertion contains the user's password hash, so the service can confirm the sign-in itself"
+          - "The user's browser presents a client certificate"
+          - "The user already has an account in the service"
+          - "The signature validates with the identity provider's certificate from its metadata"
+          - "The assertion names this service as its audience and is within its validity window"
+        answers: [3, 4]
+        why: "The signature proves who issued the assertion and that it is unchanged; audience and time prove it was meant for this service and is current. Assertions never carry passwords, client certificates are not part of SAML web sign-on, and just-in-time provisioning exists for users with no account yet."
+      - id: cs-5b-m-oauth
+        type: multi
+        q: "An architecture review compares OAuth 2.0 with OpenID Connect. Choose TWO accurate statements."
+        choices:
+          - "OAuth requires the user to give the client application their password so it can act on their behalf"
+          - "OAuth 2.0 lets a client act on a user's behalf with an access token limited by scopes"
+          - "OpenID Connect adds an ID token that tells the application who signed in"
+          - "An OAuth access token proves the user's identity to any application that receives it"
+          - "OpenID Connect replaces OAuth with XML messages"
+        answers: [1, 2]
+        why: "OAuth delegates authorization through scoped tokens, and OpenID Connect layers authentication on top with an ID token. An access token is not proof of sign-in, OpenID Connect uses JSON tokens and is built on OAuth, and OAuth exists so the client never needs the password."
+
+      - id: cs-5b-o-saml
+        type: order
+        q: "Put the steps of a SAML sign-in started at the service provider in order."
+        steps:
+          - "The user asks the service provider for a protected page"
+          - "The service provider redirects the browser to the identity provider with an authentication request"
+          - "The identity provider authenticates the user"
+          - "The identity provider sends a signed assertion back through the browser"
+          - "The service provider validates the assertion and starts a session"
+        why: "The flow starts at the application, which sends the user to the provider; the provider signs in the user and returns an assertion, which the application checks before granting a session."
+      - id: cs-5b-o-jit
+        type: order
+        q: "Put the steps of a just-in-time privileged elevation in order."
+        steps:
+          - "The administrator requests elevation for a named task"
+          - "An approver approves the request"
+          - "The system grants the role for a limited window"
+          - "The role is removed automatically when the window ends"
+          - "The actions taken while elevated are reviewed"
+        why: "Elevation exists only between approval and expiry, and the review afterwards checks that what was done matched the task approved."
+
+  - id: cs-5c
+    title: "Authorization mechanisms"
+    domain: "5"
+    goal: "I can tell the authorization models apart by who decides and on what, choose the one an organisation's needs call for, and place decision and enforcement points so no request goes unchecked."
+    notes: |
+      ISC2 CC and Security+ named DAC, MAC, RBAC, rule-based and ABAC. CISSP asks you to pick the right one for a situation and to see where the decision is made and where it is enforced.
+
+      ## The models by who decides
+
+      | Model | Who or what decides | On what | Fits |
+      |---|---|---|---|
+      | **DAC** | the object's **owner** | owner's choice (ACLs) | small, low-sensitivity, collaborative |
+      | **MAC** | the **system**, from policy | **labels** on objects, **clearances** on subjects | classified or legally mandated separation |
+      | **RBAC** | administrators, via **roles** | the subject's job function | stable jobs; review by job |
+      | **RuBAC** | global **rules** | conditions applied to everyone (time, address) | firewall-like restrictions |
+      | **ABAC** | **policies** over attributes | subject, object, action, environment | fine-grained, many combinations |
+      | **RAdAC** | a real-time judgement | **risk** weighed against **operational need** | missions where need may outweigh normal policy |
+
+      **DAC**'s weakness: anything running as the owner, including malware, can pass access on, and an owner can share with anyone. **MAC** labels sit in a **lattice**: a level plus **categories** (compartments). A subject needs a clearance at least as high **and** every category of the object; the owner cannot override it. **RBAC** breaks down in **role explosion**, when every combination of branch, product and job needs its own role; ABAC (NIST SP 800-162) expresses the combination as one policy. **RuBAC** rules apply to all subjects alike. **RAdAC** can grant access ordinary policy would refuse when the need is high enough, recording the decision.
+
+      Two more ways of deciding: **content-dependent** (what the data contains, e.g. a salary field hidden from most viewers) and **context-dependent** (the circumstances: time, place, device, earlier steps in a workflow).
+
+      ## The access control matrix
+
+      Subjects are rows, objects are columns, each cell holds rights. A column kept with the object is its **ACL**; a row kept with the subject is a **capability list**.
+
+      ## Decision and enforcement
+
+      - **Policy enforcement point (PEP)**: sits in the request's path (a gateway, proxy, application filter), asks for a decision, then allows or blocks.
+      - **Policy decision point (PDP)**: evaluates the request against policy and answers permit or deny; it does not touch the traffic.
+      - **Policy information point (PIP)**: supplies attribute values (department, device health) at decision time.
+      - **Policy administration point (PAP)**: where policies are written and managed.
+
+      A PDP protects nothing that can be reached without passing a PEP. Choose what a PEP does when the PDP is unreachable from the asset's needs: deny for most, a limited and logged allowance only where people's safety depends on access.
+    items:
+      - {id: cs-5c-matrix, type: concept, term: "Access control matrix",
+         def: "A table with subjects as rows and objects as columns, in which each cell holds the rights that subject has over that object."}
+      - {id: cs-5c-capability, type: concept, term: "Capability list",
+         def: "A record kept for one subject listing each object it may use and with which rights: one row of the access table."}
+      - {id: cs-5c-lattice, type: concept, term: "Lattice-based access control",
+         def: "A mandatory scheme in which every subject and object holds a level and a set of categories, and access is allowed only when one dominates the other on both."}
+      - {id: cs-5c-abac, type: concept, term: "Attribute-based access control (ABAC)",
+         def: "A model in which each request is judged by policies written over attributes of the subject, the object, the action and the environment, such as department, data class, time and device state."}
+      - {id: cs-5c-radac, type: concept, term: "Risk-Adaptable Access Control (RAdAC)",
+         def: "A model that decides each request by weighing a real-time estimate of security risk against the operational need for access, and may allow what normal policy would refuse when the need is great enough."}
+      - {id: cs-5c-pdp, type: concept, term: "Policy decision point (PDP)",
+         def: "The component that evaluates an access request against policy and returns permit or deny, without itself blocking or passing any traffic."}
+      - {id: cs-5c-pep, type: concept, term: "Policy enforcement point (PEP)",
+         def: "The component in the path of a request that asks for an access decision and then lets the request through or blocks it accordingly."}
+      - {id: cs-5c-pip, type: concept, term: "Policy information point (PIP)",
+         def: "A source that supplies the attribute values an access decision needs at the moment it is made, such as a user's department or a device's patch status."}
+      - {id: cs-5c-content, type: concept, term: "Content-dependent access control",
+         def: "Deciding access by what the data itself contains, such as hiding the salary field of a record, rather than only by which file or table is requested."}
+      - {id: cs-5c-context, type: concept, term: "Context-dependent access control",
+         def: "Deciding access by the circumstances of a request, such as time, location, device, or which steps of a workflow have already happened."}
+
+      - id: cs-5c-q-mac
+        type: mcq
+        q: "In a defence contractor's system, an engineer cleared to SECRET cannot open a SECRET design file because it carries the category ORCA, which she does not hold. Even the file's author cannot grant her access. Which model is in force?"
+        choices: ["Discretionary access control", "Role-based access control", "Mandatory access control", "Rule-based access control"]
+        answer: 2
+        why: "The system decides from labels and clearances, including categories, and the owner cannot override it: that is MAC. Under DAC the author could simply share the file."
+      - id: cs-5c-q-rubac
+        type: mcq
+        q: "A hospital applies one restriction to everyone, from the chief executive to the newest clerk: the payroll database refuses all connections outside 07:00-19:00 on weekdays. Which model does this restriction represent?"
+        choices: ["Rule-based access control", "Role-based access control", "Discretionary access control", "Mandatory access control"]
+        answer: 0
+        why: "A global rule applied to every subject alike, whatever their role, is rule-based access control. RBAC would grant or deny by job function."
+      - id: cs-5c-q-dac
+        type: mcq
+        q: "The owner of a project folder gives a colleague write access. The colleague adds a contractor, and later a malicious program running in the colleague's session grants access to an outside account. Which model's known weakness does this show?"
+        choices: ["Mandatory access control", "Attribute-based access control", "Rule-based access control", "Discretionary access control"]
+        answer: 3
+        why: "Under DAC whoever holds rights can pass them on, and code running as that user can do the same. MAC would stop it because users cannot change labels or grant access."
+      - id: cs-5c-q-abac
+        type: mcq
+        q: "A hospital's policy says clinicians may open a patient's record only if the patient is on their own ward, the request comes from a managed device, and they are on shift. Which model expresses this most directly?"
+        choices: ["Role-based access control", "Attribute-based access control", "Mandatory access control", "Discretionary access control"]
+        answer: 1
+        why: "The decision depends on attributes of the subject (ward, shift), the object (patient's ward) and the environment (device). RBAC could only do this with a role for every ward and shift combination."
+      - id: cs-5c-q-radac
+        type: mcq
+        q: "During a disaster response, a field medic requests a record that normal policy would refuse. The system estimates the risk as low and the operational need as high, grants access and records its reasoning. Which model is this?"
+        choices: ["Attribute-based access control", "Rule-based access control", "Risk-Adaptable Access Control", "Discretionary access control"]
+        answer: 2
+        why: "Weighing real-time risk against operational need, and allowing access policy would normally deny, is RAdAC. ABAC applies fixed policies to attributes and would simply refuse."
+      - id: cs-5c-q-pep
+        type: mcq
+        q: "An API gateway receives every call to the order service, asks a central policy service whether the call is allowed, and forwards or drops it according to the answer. What role does the gateway play?"
+        choices: ["Policy decision point", "Policy information point", "Policy administration point", "Policy enforcement point"]
+        answer: 3
+        why: "The gateway sits in the path and acts on a decision it does not make: that is enforcement. The central policy service, which evaluates the request, is the decision point."
+      - id: cs-5c-q-bypass
+        type: mcq
+        q: "A team deployed a policy decision point and a gateway that consults it for every request to the reporting database. A test shows the database also accepts direct connections from the office network. What does this mean?"
+        choices: ["Direct connections bypass the policy entirely", "The decision point is making the wrong decisions", "The gateway is acting as a decision point too", "The policies need more attributes"]
+        answer: 0
+        why: "A decision protects only what passes an enforcement point. Connections that go around the gateway are never checked, however good the policies are."
+      - id: cs-5c-q-capability
+        type: mcq
+        q: "A research operating system keeps, with each user, a list of every file that user may open and the rights on each one; the files themselves carry no permission lists. Which structure is this?"
+        choices: ["An access control list", "A capability list", "A security label", "A role definition"]
+        answer: 1
+        why: "A list held per subject naming objects and rights is a capability list, one row of the access matrix. An ACL is kept with the object, a column of the matrix."
+      - id: cs-5c-q-explosion
+        type: mcq
+        q: "A bank uses roles. To express which staff may see which products in which branches, it now has 3,000 roles for 2,500 staff, and reviews are impossible. Which model would MOST directly remove the need for these roles?"
+        choices: ["Discretionary access control", "Mandatory access control", "Attribute-based access control", "Finer-grained roles"]
+        answer: 2
+        why: "Branch, product and job are attributes; one ABAC policy can combine them instead of a role per combination. More roles would make the explosion worse."
+      - id: cs-5c-q-context
+        type: mcq
+        q: "A records system lets a clerk print a birth certificate only after a supervisor has approved it in the same case, and only from a terminal inside a registry office. Which kind of control is this?"
+        choices: ["Content-dependent access control", "Lattice-based access control", "Discretionary access control", "Context-dependent access control"]
+        answer: 3
+        why: "The decision depends on the circumstances: an earlier workflow step and the location of the terminal. Content-dependent control would look at what the certificate itself contains."
+
+      - id: cs-5c-b-startup
+        type: mcq
+        best: true
+        q: "A 40-person design studio with a flat structure keeps only low-sensitivity working files and wants project owners to share them freely with whoever they choose. It has no IAM staff. Which model is BEST?"
+        choices:
+          - "Mandatory access control with labelled files"
+          - "Discretionary access control"
+          - "Attribute-based access control with central policies"
+          - "Risk-Adaptable Access Control"
+        answer: 1
+        why: "Owner-decided sharing matches the stated need, the low sensitivity accepts its weaknesses, and it needs no specialist staff."
+        whys:
+          - "Strong, but the labelling and administration are far beyond the data's sensitivity and the studio's staff."
+          - "Best: owners decide, which is what the studio asked for, at a risk its data can bear."
+          - "Flexible, but building and running policies needs skills and effort the studio lacks."
+          - "Built for missions with real-time risk decisions, far beyond this need."
+      - id: cs-5c-b-classified
+        type: mcq
+        best: true
+        q: "A government agency's rules say that holders of classified material may never pass it to anyone without the matching clearance, whatever they intend. Insiders have shared files carelessly before. Which model BEST meets the rule?"
+        choices:
+          - "Mandatory access control"
+          - "Discretionary access control with mandatory training"
+          - "Role-based access control by job title"
+          - "Attribute-based access control on attributes users can edit"
+        answer: 0
+        why: "Only a model in which the system enforces labels and clearances, beyond the user's discretion, guarantees that intent cannot override the rule."
+        whys:
+          - "Best: users cannot change labels or grant access, so carelessness cannot breach the rule."
+          - "Training helps, but the decision still rests with users, as in the past incidents."
+          - "Roles group people by job, but a job title is not a clearance for each compartment."
+          - "If users can edit the attributes, they can sidestep the rule."
+      - id: cs-5c-b-manufacturer
+        type: mcq
+        best: true
+        q: "A manufacturer of 300 staff has 20 stable job titles that rarely change. The auditors want each person's access reviewable against their job, and the IT team is small. Which model is BEST?"
+        choices:
+          - "Attribute-based access control"
+          - "Mandatory access control"
+          - "Discretionary access control"
+          - "Role-based access control"
+        answer: 3
+        why: "Stable job functions map cleanly to roles, and roles are what the auditors will review against."
+        whys:
+          - "Could work, but the attribute and policy design is more than stable jobs need and the small team can run."
+          - "Needs labels and clearances the business does not use."
+          - "Leaves access to owners, so it cannot be reviewed against jobs."
+          - "Best: twenty roles from twenty jobs, simple to run and to review."
+      - id: cs-5c-b-legacy
+        type: mcq
+        best: true
+        q: "A zero trust programme routes access through a central policy decision point. One legacy application cannot be changed for at least a year and cannot call a policy service. Which is the BEST way to bring it under the central policy now?"
+        choices:
+          - "Log access to the application and review the logs weekly"
+          - "Leave it outside the programme until it is rewritten"
+          - "An enforcing proxy in front, other routes blocked"
+          - "Rewrite the application to call the policy service"
+        answer: 2
+        why: "Enforcement can sit outside the application: a proxy in its path asks the decision point and acts on the answer, without code changes."
+        whys:
+          - "Detective only: it shows misuse after it happens."
+          - "Accepts a year of uncontrolled access when a control is available."
+          - "Best: central policy applies today, with no change to the application."
+          - "The ideal end state, but the application cannot be changed for a year."
+      - id: cs-5c-b-payroll
+        type: mcq
+        best: true
+        q: "Two insider frauds changed payroll records late at night. Payroll work happens only between 08:00 and 18:00 on weekdays, and the business wants a preventive control in place this month. Which is BEST?"
+        choices:
+          - "Block payroll changes outside business hours"
+          - "A full move to attribute-based access control"
+          - "A morning review of the previous night's payroll changes"
+          - "Annual fraud awareness training for payroll staff"
+        answer: 0
+        why: "A time rule matches how the business works, prevents the pattern seen, and can be in place this month."
+        whys:
+          - "Best: preventive, simple, fits the business hours and the deadline."
+          - "Could express the rule, but a programme of that size will not land this month."
+          - "Detective: the fraud has happened by the time the review finds it."
+          - "Builds awareness, but does not stop a determined insider at night."
+      - id: cs-5c-b-disaster
+        type: mcq
+        best: true
+        q: "A disaster agency's field staff sometimes need data they are not normally allowed to see. Leadership accepts some risk to save lives, but every grant must be justified and recorded, and decisions cannot wait for phone calls. Which approach is BEST?"
+        choices:
+          - "Mandatory access control with exceptions approved by phone"
+          - "A shared emergency account with broad rights"
+          - "Broad permanent access for field workers"
+          - "Risk-Adaptable Access Control"
+        answer: 3
+        why: "RAdAC decides at once by weighing operational need against risk, and records each decision, which matches every stated constraint."
+        whys:
+          - "Keeps control, but phone approvals are the delay leadership rejects."
+          - "Fast, but a shared account cannot show who used it or why."
+          - "Fast, but it grants far more than is needed, all the time, with no justification."
+          - "Best: immediate, need-based and recorded."
+      - id: cs-5c-b-dac-leak
+        type: mcq
+        best: true
+        q: "Files are shared at owners' discretion. A new rule says files marked Restricted must never be shared outside their project, whatever the owner decides. Which control MOST directly enforces the rule?"
+        choices:
+          - "Train owners on the meaning of Restricted"
+          - "Labels the system enforces over owners' choices"
+          - "Review Restricted files' sharing quarterly with their owners"
+          - "Alert the data owner when a Restricted file is shared outside the project"
+        answer: 1
+        why: "The rule removes owner discretion for one class of file, which only a system-enforced, mandatory label achieves."
+        whys:
+          - "Leaves the decision with owners, which the rule forbids."
+          - "Best: the system, not the owner, decides for Restricted files."
+          - "Finds wrong sharing up to three months late."
+          - "Detects a breach of the rule after it has happened."
+      - id: cs-5c-b-abac-first
+        type: mcq
+        best: true
+        q: "You are asked to move a business unit from owner-managed permissions to attribute-based access control. What should you do FIRST?"
+        choices:
+          - "Install a policy decision point"
+          - "Agree with data owners which attributes decide access"
+          - "Translate today's permissions into policies for the decision point"
+          - "Remove the business unit's direct permissions"
+        answer: 1
+        why: "Policies are written over attributes, so you must first know which attributes matter and which system is trusted to supply each."
+        whys:
+          - "A tool with nothing to decide on until attributes and policies exist."
+          - "Best: the attributes and their owners are the foundation every later step depends on."
+          - "Copies today's ad hoc access into policies before deciding what access should depend on."
+          - "Breaks access before anything is ready to replace it."
+
+      - id: cs-5c-m-mac
+        type: multi
+        q: "A new analyst asks how access works on the agency's mandatory access control system. Choose TWO accurate statements."
+        choices:
+          - "A subject needs a high enough level and every category on the object"
+          - "The file's owner may grant access to any colleague"
+          - "Access follows from the job role assigned by HR"
+          - "A real-time risk score can override the labels when the operational need is judged high enough"
+          - "The system enforces access from labels and clearances that owners cannot change"
+        answers: [0, 4]
+        why: "MAC is system-enforced from labels, and a clearance must dominate the object's label on level and categories. Owner grants are DAC, job roles are RBAC, and risk-based override is RAdAC."
+      - id: cs-5c-m-abac
+        type: multi
+        q: "A policy author is writing ABAC rules for a document system. Choose THREE kinds of input such a policy evaluates."
+        choices:
+          - "The owner's personal decision at the moment of the request"
+          - "The position of the user's entry in the file's ACL"
+          - "Attributes of the subject, such as department or clearance"
+          - "Attributes of the resource, such as classification or project"
+          - "Conditions of the environment, such as time or device state"
+        answers: [2, 3, 4]
+        why: "ABAC policies combine subject, resource, action and environment attributes. An owner's personal choice is discretionary control, and ACL entry order is not part of an attribute policy."
+      - id: cs-5c-m-pep
+        type: multi
+        q: "In a zero trust design, which TWO tasks belong to the policy enforcement point?"
+        choices:
+          - "Evaluating the request against the written policies"
+          - "Supplying the user's department from the HR system"
+          - "Storing and versioning the policies administrators write"
+          - "Intercepting the request before it reaches the resource"
+          - "Allowing or blocking the request according to the decision received"
+        answers: [3, 4]
+        why: "The PEP stands in the path and acts on decisions. Evaluation is the PDP's job, attribute supply the PIP's, and policy management the PAP's."
+
+      - id: cs-5c-o-decision
+        type: order
+        q: "Put the steps of an attribute-based access decision in order, from the moment a user's request arrives."
+        steps:
+          - "The enforcement point intercepts the request"
+          - "The enforcement point asks the decision point for a decision"
+          - "The decision point gathers the attributes it needs from information points"
+          - "The decision point evaluates the policy and returns permit or deny"
+          - "The enforcement point allows or blocks the request"
+        why: "The request is stopped where enforcement sits, judged where policy is evaluated with current attributes, and only then let through or refused."
+
+  - id: cs-5d
+    title: "The identity and access lifecycle"
+    domain: "5"
+    goal: "I can run joiners, movers and leavers, access reviews, role definitions, privilege escalation and service accounts so that access always matches current need."
+    notes: |
+      ISC2 CC and Security+ taught joiner-mover-leaver, access reviews, privilege creep and service accounts. CISSP asks you to design the process so it holds up, and to know who owns each decision.
+
+      ## Joiners, movers, leavers
+
+      - **Joiners** get **birthright access** (what everyone of their type and site gets) automatically from HR data, then role-based packages for their job. Copying a colleague's access ("model after") spreads that colleague's excess.
+      - **Movers** (transfers) are where **privilege creep** starts: the new role's access is added and the old role's is never removed. The transfer event itself should remove old access, with a short overlap if the handover needs it.
+      - **Leavers**: access ends at the time of departure; for an **involuntary** departure, at the moment the person is told. Disable accounts, end live sessions and tokens, stop remote access and badges; then hand data to the manager; **delete** only after the retention period.
+
+      The **HR system** (or a contractor register with a sponsor and end date) should be the **authoritative source** that triggers these events; e-mails from managers are not a process.
+
+      ## Defining roles
+
+      Roles come from the business: inventory what people hold, find common sets by job (**role mining**), have **business owners** approve each role, then assign people to roles and remove their one-off grants. Watch for **toxic combinations**: two rights that let one person finish a sensitive task alone (create a supplier and pay it).
+
+      ## Access reviews
+
+      Reviews cover **users, systems and service accounts**. The reviewer is whoever understands the need: a line manager knows the person's job; a **data owner** knows what a role in their system allows. Reviews fail when reviewers approve everything (rubber-stamping) because entitlements are unreadable. Make them readable, flag risky and unused rights, act on every removal, and keep the evidence. Reconciling accounts with the authoritative source finds **orphaned accounts**.
+
+      ## Privilege escalation
+
+      - Administrator groups are small, every change to them is alerted and checked against an approved request.
+      - Admins use a **separate admin account**, never their e-mail account.
+      - **sudo** lets a named user run named commands with root's rights after proving **their own** identity, and logs each use. A rule allowing ALL commands is root by another name.
+      - **Auditing use**: compare what was done while privileged with what the privilege was granted for, and keep the logs where the admins cannot change them.
+
+      ## Service accounts
+
+      A service account (a **non-human identity**) needs a named human **owner**, the least rights its software needs, **no interactive sign-in**, credentials no person types and that rotate, and a place in every review. When the application is retired, its accounts go with it.
+    items:
+      - {id: cs-5d-recert, type: concept, term: "Access recertification",
+         def: "A periodic campaign in which managers or data owners confirm, entitlement by entitlement, that each person or account still needs its access, with removals carried out and the decisions kept as evidence."}
+      - {id: cs-5d-orphan, type: concept, term: "Orphaned account",
+         def: "An account that no longer belongs to any current person or owner, such as a leaver's account left enabled or the account of an application that has been retired."}
+      - {id: cs-5d-nhi, type: concept, term: "Non-human identity",
+         def: "An account or credential used by software rather than a person, such as a service, script or scheduled job, which needs an accountable human owner and credentials that nobody types."}
+      - {id: cs-5d-role-mining, type: concept, term: "Role mining",
+         def: "Analysing which permissions people in the same job already hold to propose candidate roles, which business owners then confirm or correct."}
+      - {id: cs-5d-birthright, type: concept, term: "Birthright access",
+         def: "The baseline access granted automatically to every new person of a given type and site from HR data, before any request, such as e-mail and the intranet."}
+      - {id: cs-5d-sudo, type: concept, term: "sudo",
+         def: "A Unix and Linux facility that lets an authorised user run specified commands with another account's rights, usually root's, after proving the user's own identity, logging each use."}
+      - {id: cs-5d-toxic, type: concept, term: "Toxic combination",
+         def: "Two or more entitlements that are harmless apart but, held by one person, let them complete a sensitive task alone, such as creating a supplier and approving payment to it."}
+
+      - id: cs-5d-q-mover
+        type: mcq
+        q: "An analyst moved from finance to marketing two years ago. An audit finds she can still approve supplier payments in the finance system, as well as using the marketing tools. Which process failure MOST likely caused this?"
+        choices: ["Her birthright access was too broad when she first joined the company", "Her transfer added new access without removing the old", "Her account was never recertified by her new marketing manager", "Her leaver process was not run"]
+        answer: 1
+        why: "Keeping old rights after a move is privilege creep, born in a transfer handled as add-only. A missed review lets it persist, but the cause is the transfer; she has not left, so the leaver process does not apply."
+      - id: cs-5d-q-retired-app
+        type: mcq
+        q: "An access review finds svc_ftp, a service account with domain administrator rights, no owner and a password unchanged for six years. The file transfer application it served was retired two years ago. Which lifecycle step was missed?"
+        choices: ["Removing the application's accounts when it was retired", "Approving the account when it was created", "Rotating the account's password each year as the policy requires", "Assigning the account to a role"]
+        answer: 0
+        why: "Decommissioning an application must deprovision its accounts; skipping that left an orphaned, highly privileged account. Rotation and ownership matter, but the account should not exist at all."
+      - id: cs-5d-q-sudo
+        type: mcq
+        q: "A developer needs to restart one web service on production servers. The sudo rule written for him allows ALL commands as root. What is the problem with this rule?"
+        choices: ["sudo hides the commands he runs from the system's logs", "He must now be told the root password to use the rule", "It lets him run any command as root", "sudo can only grant rights to the root account"]
+        answer: 2
+        why: "Allowing every command makes the account root in all but name, which breaks least privilege. sudo asks for the user's own password and logs each command; the rule should name just the restart command."
+      - id: cs-5d-q-admin-group
+        type: mcq
+        q: "The company has no just-in-time tool. An alert shows a user was added to the domain administrators group at 02:13 and removed at 02:40, with no change ticket. Which conclusion is MOST supported?"
+        choices: ["Routine maintenance that someone forgot to record", "A just-in-time elevation that expired as designed", "A false positive caused by directory synchronisation", "Unapproved privilege escalation that needs investigating"]
+        answer: 3
+        why: "Membership of an admin group gained and dropped at night, with no request, is the pattern of an attacker or insider covering tracks. With no just-in-time tool, nothing legitimate would add and remove it like this."
+      - id: cs-5d-q-toxic
+        type: mcq
+        q: "A review finds that one accounts-payable clerk can both create new suppliers and release payments to them. Each right on its own is normal for the team. What is this?"
+        choices: ["Privilege creep", "A toxic combination", "An orphaned account", "Excess birthright access"]
+        answer: 1
+        why: "Two rights that are harmless apart but let one person create a supplier and pay it form a toxic combination that breaks separation of duties. Privilege creep is leftover access from earlier jobs, which the stem does not describe."
+      - id: cs-5d-q-elevated-use
+        type: mcq
+        q: "Admin rights are granted through approved just-in-time requests. During a two-hour window approved for a disk upgrade, an administrator exported the entire customer table. Nobody noticed for a month. What gap does this show?"
+        choices: ["The request had no approval step", "The window should have been shorter", "The administrator needed a separate admin account for the work", "Nobody compared what was done with the approved task"]
+        answer: 3
+        why: "Elevation was granted correctly; the missing control is auditing its use against the purpose given. Approval did happen, and a shorter window or separate account would not reveal the export."
+      - id: cs-5d-q-leaver
+        type: mcq
+        q: "An employee was dismissed at 16:00 on a Friday. IT disabled his accounts at 09:00 on Monday. Logs show he downloaded customer files over the VPN on Saturday. What should the process have done?"
+        choices: ["Cut his access the moment he was told", "Reviewed his VPN use during the following week", "Asked him to return his laptop on Monday", "Kept his account for a 30-day handover"]
+        answer: 0
+        why: "For an involuntary departure, access ends when the person is told, or the window of resentment is a window of access. Reviewing later only finds the loss."
+      - id: cs-5d-q-admin-account
+        type: mcq
+        q: "A domain administrator opened a malicious attachment in his e-mail while signed in with the account that holds domain administrator rights. The malware ran with those rights. Which practice would have contained the damage?"
+        choices: ["A longer password on the administrator's account", "Stricter attachment filtering on the mail gateway", "A separate admin account never used for e-mail or browsing", "Locking the account after five failed sign-ins"]
+        answer: 2
+        why: "Separating privileged work from everyday work means e-mail malware runs with ordinary rights. Better filtering lowers the odds of a malicious attachment, but once one runs, it still holds domain admin."
+      - id: cs-5d-q-interactive
+        type: mcq
+        q: "The backup software's service account signed in interactively to a desktop at 23:00 from a help-desk PC. Someone clearly knew its password. Which control would have stopped that sign-in?"
+        choices: ["Denying the account interactive sign-in", "A 90-day password change cycle", "Adding it to the quarterly access review", "Monitoring it for failed sign-ins"]
+        answer: 0
+        why: "A service account only needs to run its software, so denying interactive sign-in blocks a person who learns the password. Rotation and review help, but only this one stops the sign-in itself."
+
+      - id: cs-5d-b-scope
+        type: mcq
+        best: true
+        q: "You are launching the first access review programme. There are 400 applications and capacity to review about 40 well this quarter. Which approach is BEST?"
+        choices:
+          - "The 40 that hold the most sensitive data or privileged access"
+          - "All 400 with a light, single-click certification"
+          - "The 40 applications with the most users"
+          - "The applications auditors named last year"
+        answer: 0
+        why: "With capacity for a tenth, review effort should go where wrong access does the most harm."
+        whys:
+          - "Best: limited effort goes to the highest-risk access first."
+          - "Covers everything, but invites the rubber-stamping that makes reviews worthless."
+          - "Many users does not mean high risk; a small privileged application may matter more."
+          - "Last year's audit scope is not a risk ranking."
+      - id: cs-5d-b-reviewer
+        type: mcq
+        best: true
+        q: "The finance system has 40 privileged roles, held by people across IT, finance and two contracting firms. What each role allows is understood only within finance; the holders' line managers outside finance cannot tell what the roles allow. Who is BEST placed to certify whether each holder should keep each role?"
+        choices:
+          - "The system's administrators in IT, who manage the roles"
+          - "Each holder's line manager, who knows their current job"
+          - "The finance controller who owns the system's data"
+          - "Internal audit"
+        answer: 2
+        why: "Certification needs someone who understands what the roles allow and owns the data at risk; here that is finance's data owner."
+        whys:
+          - "They know the technology but not whether the business needs each grant, and they hold access themselves."
+          - "Knows the person's job, but cannot judge roles that only finance understands."
+          - "Best: understands the roles and is accountable for the data they expose."
+          - "Should test that reviews happen, not perform them; doing so would compromise its independence."
+      - id: cs-5d-b-dismissal
+        type: mcq
+        best: true
+        q: "At 14:00, HR tells you a system administrator will be dismissed at a meeting at 15:00. As IAM manager, what should you do FIRST?"
+        choices:
+          - "Start preserving his mailbox and files in case HR needs them"
+          - "Change the shared and service passwords he knows, right now"
+          - "Ask his manager to reassign his open tickets"
+          - "Have all access cut as the meeting starts"
+        answer: 3
+        why: "The most urgent risk is his access at the moment he learns the news; cutting it then, not before, avoids tipping him off."
+        whys:
+          - "Needed for any dispute, but it is not urgent before his access is handled."
+          - "Necessary, but done before the meeting it may alert him and break services; it follows the disablement."
+          - "Operational housekeeping that can wait."
+          - "Best: the person loses access at the moment he could most want to misuse it."
+      - id: cs-5d-b-service-accounts
+        type: mcq
+        best: true
+        q: "There are 200 service accounts. Many have domain administrator rights, most have passwords that never change, and nobody knows who owns half of them. You can fund one initiative. Which is BEST?"
+        choices:
+          - "Reset the service account passwords once this month"
+          - "Owners, least privilege and automatic rotation for each"
+          - "Add service accounts to the quarterly user review"
+          - "Alert the SOC whenever a service account signs in out of hours"
+        answer: 1
+        why: "Ownership, least privilege and managed rotation fix all three findings at their root, not one symptom."
+        whys:
+          - "One reset helps today, but the new passwords will be just as static."
+          - "Best: answers ownership, excessive rights and stale credentials together."
+          - "Reviews need owners and readable rights, neither of which exists yet."
+          - "Detects some misuse, but leaves the excess rights and old passwords."
+      - id: cs-5d-b-restarts
+        type: mcq
+        best: true
+        q: "Developers share the root password to restart application services on production servers. Restarts must happen within minutes at any hour, and the operations team is two people. Which is BEST?"
+        choices:
+          - "Keep the shared root password and change it weekly"
+          - "sudo rules for just the restart commands, logged centrally"
+          - "Have the operations team perform the restarts"
+          - "Give each developer a personal account with full root rights"
+        answer: 1
+        why: "Named sudo rules give each developer just the rights the task needs, attributable and logged, without waiting for anyone."
+        whys:
+          - "Rotation does not fix shared use: nobody can tell who did what."
+          - "Best: fast, individual, limited to the task and recorded."
+          - "Least privilege, but two people cannot restart within minutes at any hour."
+          - "Gives accountability, but every developer holds unlimited power."
+      - id: cs-5d-b-creep
+        type: mcq
+        best: true
+        q: "The company has frequent internal moves, and every audit repeats the same finding: staff keep access from earlier jobs. Which change MOST reduces the chance of the finding recurring?"
+        choices:
+          - "Run access reviews monthly instead of quarterly"
+          - "Train managers to request removal of old access when people move"
+          - "Have each HR transfer remove the old role's access"
+          - "Run a clean-up project before each audit"
+        answer: 2
+        why: "The finding is born at each transfer, so removing old access at the transfer stops it arising instead of finding it later."
+        whys:
+          - "Finds creep sooner, but it still arises with every move."
+          - "Relies on managers remembering, which has already failed."
+          - "Best: fixes the cause in the process that creates the creep."
+          - "Treats the symptom before each audit; creep builds up between them."
+      - id: cs-5d-b-admin-members
+        type: mcq
+        best: true
+        q: "An auditor reports that the domain administrators group has 45 members, though the admin team believes about 12 need it. What should you do FIRST?"
+        choices:
+          - "Confirm each need; remove the rest"
+          - "Buy a privileged access management tool"
+          - "Alert on future changes to the group"
+          - "Require phishing-resistant hardware keys for the 45 members"
+        answer: 0
+        why: "The finding is excess privilege; reducing membership to those who need it addresses it directly and makes later controls cheaper."
+        whys:
+          - "Best: removes the excess the auditor found, at once."
+          - "Useful later, but it would manage 33 accounts that should not have the rights at all."
+          - "Watches future changes while today's excess stays."
+          - "Protects the accounts but leaves 33 people with rights they do not need."
+      - id: cs-5d-b-onboarding
+        type: mcq
+        best: true
+        q: "New hires wait nine days for access, so managers ask IT to copy an existing colleague's access, which spreads excess rights. The goal is fast access that matches the job. Which is BEST?"
+        choices:
+          - "Forbid copying access from other users"
+          - "Add more staff to approve requests faster"
+          - "Review copied accounts 90 days after joining"
+          - "Role packages assigned at hire"
+        answer: 3
+        why: "Packages per job give the right access on day one, removing both the delay and the copying it causes."
+        whys:
+          - "Stops the excess but brings back the nine-day wait."
+          - "Speeds approval, but each request is still assembled by hand."
+          - "Finds excess three months after it was granted."
+          - "Best: fast and matched to the job, so nobody needs to copy anyone."
+      - id: cs-5d-b-rubber-stamp
+        type: mcq
+        best: true
+        q: "In the last review, managers approved every one of 12,000 entitlements, most spending under twenty minutes on their whole list, and an audit then found dozens that should have gone. Which change MOST improves the review's quality?"
+        choices:
+          - "Hold the review twice as often"
+          - "Describe entitlements plainly and flag unused or risky ones"
+          - "Have IT certify the entitlements instead of the business managers"
+          - "Require reviewers to sign a formal statement that their review is accurate"
+        answer: 1
+        why: "Managers approve everything when they cannot tell what an entitlement is; readable descriptions and flags point their attention where it counts."
+        whys:
+          - "More of the same unreadable review produces more rubber stamps."
+          - "Best: reviewers can now understand and focus on what matters."
+          - "IT knows systems, not business need, so the decisions get worse."
+          - "Adds accountability, but reviewers still cannot tell what they are approving."
+
+      - id: cs-5d-m-leaver
+        type: multi
+        q: "A privileged administrator is being dismissed this afternoon. Choose TWO actions that must take effect at the moment he is told."
+        choices:
+          - "Wait for the exit interview before changing any access"
+          - "Remove his record from the HR system"
+          - "Disable his accounts and end his live sessions and tokens"
+          - "Deactivate his badge and his remote access"
+          - "Permanently delete his accounts, mailbox and files so nothing of his remains usable"
+        answers: [2, 3]
+        why: "Logical and physical access both end when he is told. Deletion waits for retention and handover, waiting leaves him access, and HR records are kept."
+      - id: cs-5d-m-service
+        type: multi
+        q: "A team is writing the standard for service accounts. Choose TWO practices it should require."
+        choices:
+          - "Assign a named human owner who answers for it in reviews"
+          - "Share one service account across applications to reduce clutter"
+          - "Set the password never to change and record it in the runbook"
+          - "Leave service accounts out of access reviews"
+          - "Deny interactive sign-in"
+        answers: [0, 4]
+        why: "No interactive sign-in limits misuse of a known credential, and an owner makes the account reviewable. Sharing, static recorded passwords and exclusion from reviews are the problems the standard exists to prevent."
+
+      - id: cs-5d-o-review
+        type: order
+        q: "Put the steps of an access recertification campaign in order."
+        steps:
+          - "Extract current entitlements from each system in scope"
+          - "Send each reviewer the entitlements they are responsible for"
+          - "Reviewers certify each entitlement or mark it for removal"
+          - "Remove the entitlements marked for removal"
+          - "Keep the decisions and removals as evidence"
+        why: "Reviewers can only judge what has been extracted, removals follow their decisions, and the record of both is the evidence auditors ask for."
+      - id: cs-5d-o-leaver
+        type: order
+        q: "Put the steps for an employee's accounts in order when they leave."
+        steps:
+          - "Disable the accounts and end their sessions"
+          - "Hand ownership of the person's data to their manager"
+          - "Delete the accounts once the retention period has passed"
+        why: "Access ends first; the data is then passed on while the account still exists to find it; deletion comes last, after the retention period."
+      - id: cs-5d-o-roles
+        type: order
+        q: "Put the steps of defining roles for an existing workforce in order."
+        steps:
+          - "Inventory the entitlements people currently hold"
+          - "Group common sets of entitlements by job into candidate roles"
+          - "Have business owners approve each role's content"
+          - "Assign people to roles and remove their one-off grants"
+        why: "Roles are mined from real access, confirmed by the business that owns the need, and only then used to replace individual grants."
+
+  - id: cs-5e
+    title: "Authentication and authorization systems at work"
+    domain: "5"
+    goal: "I can explain how Kerberos, RADIUS, TACACS+, Diameter, directories and OAuth-based token systems work inside, and choose and configure the right one for a need."
+    notes: |
+      CySA+ showed you Kerberos attacks and Security+ named RADIUS and TACACS+. Here you see how the systems work inside, because implementing them well depends on it.
+
+      ## Kerberos
+
+      A **key distribution center (KDC)** shares a secret key with every user and service and runs two services: the **authentication service (AS)** and the **ticket-granting service (TGS)**.
+
+      1. The client asks the AS for a **ticket-granting ticket (TGT)**, proving the user's identity with data encrypted under a key derived from the password (pre-authentication). The password itself never crosses the network.
+      2. The AS returns the TGT and a session key.
+      3. The client shows the TGT to the TGS and names a service.
+      4. The TGS returns a **service ticket** encrypted with that service's key.
+      5. The client presents it to the service, which checks it with its own key.
+
+      Keys are **symmetric**. Tickets carry timestamps, so clocks must agree within a few minutes or requests are refused. The KDC is a **single point of failure**: users keep working only while their tickets last. A service account's ticket is encrypted with a key from its password, so a weak service password can be cracked offline from a ticket any user can request; long random managed passwords and strong encryption types are the answer.
+
+      ## Network AAA protocols
+
+      | | RADIUS | TACACS+ | Diameter |
+      |---|---|---|---|
+      | Transport | UDP | TCP | TCP or SCTP |
+      | Protection | hides only the password | encrypts the whole body (weakly) | TLS, DTLS or IPsec on the channel |
+      | AAA | authentication and authorization together | each separate, per command | separate, peer to peer |
+      | Typical use | network access: VPN, Wi-Fi 802.1X | administering network devices | mobile operators' core networks |
+
+      Neither older protocol is strong on its own. TACACS+ hides the whole body, not just the password, but with an MD5-based scheme and a shared key that its own standard calls **obfuscation** rather than encryption; RADIUS hides only the password, the same way. Keep both on a protected management network, or use their TLS-protected forms where devices support them. Diameter was built to run over TLS, DTLS or IPsec.
+
+      ## Directories
+
+      A directory (reached with **LDAP**) holds accounts and attributes. An application that checks passwords by binding to the directory must do it over TLS, or passwords cross the network in clear. A **read-only replica** suits a branch with no secure room: a stolen one cannot change the directory and need not hold everyone's verifiers.
+
+      ## Smart cards and certificates
+
+      The private key lives on the card and cannot be copied off; a PIN unlocks it on the card. A stolen card alone is useless; a stolen PIN alone too.
+
+      ## OAuth and OpenID Connect at work
+
+      The **authorization code flow with PKCE**: the client sends the browser to the authorization server with a **code challenge**; the user signs in and approves the scopes; a short-lived **code** comes back through the browser; the client exchanges code plus **code verifier** for tokens; it calls the API with the **access token**. PKCE stops an app that intercepts the code from using it.
+
+      | Token | Tells whom | What |
+      |---|---|---|
+      | Access token | the API (resource server) | what this client may do (scopes) until it expires |
+      | ID token | the application | who signed in, when, for which application |
+      | Refresh token | the authorization server | "issue me a new access token"; long-lived, must be revocable |
+
+      An API must check a token's signature, issuer, **audience** (meant for this API) and expiry. Short-lived access tokens with revocable refresh tokens limit theft. Authorization of each object (is this record this user's?) must be enforced in the API itself; a gateway or the sign-in alone cannot know.
+    items:
+      - {id: cs-5e-kdc, type: concept, term: "Key distribution center (KDC)",
+         def: "In Kerberos, the trusted service that shares a secret key with every user and service and is made up of an authentication service and a ticket-granting service."}
+      - {id: cs-5e-tgt, type: concept, term: "Ticket-granting ticket (TGT)",
+         def: "The credential a Kerberos client receives after first proving its identity, presented later to obtain access to individual services without entering the password again."}
+      - {id: cs-5e-service-ticket, type: concept, term: "Kerberos service ticket",
+         def: "In Kerberos, a credential encrypted with the key of one particular server application, which the client presents to it as proof that the trusted third party has authenticated the client."}
+      - {id: cs-5e-radius, type: concept, term: "RADIUS",
+         def: "An AAA protocol carried over UDP that network access devices use to send users' credentials to a central server; it combines authentication with authorization and hides only the password."}
+      - {id: cs-5e-tacacs, type: concept, term: "TACACS+",
+         def: "An AAA protocol carried over TCP and used mainly for administering network devices; it encrypts (weakly, with a shared key) the whole message body, not only the password, and handles authentication, authorization and accounting separately, down to single commands."}
+      - {id: cs-5e-diameter, type: concept, term: "Diameter",
+         def: "An AAA protocol designed to succeed RADIUS, with reliable transport, a larger attribute space and peer-to-peer messaging, used widely inside mobile operators' networks."}
+      - {id: cs-5e-pkce, type: concept, term: "Authorization code flow with PKCE",
+         def: "A delegated-authorization flow in which the client receives a short-lived code through the browser and exchanges it directly for tokens, proving with a one-time secret that it is the client that started the request."}
+      - {id: cs-5e-access-token, type: concept, term: "Access token",
+         def: "A credential issued by an authorization server that lets a client call an API within the scopes granted until it expires, telling the API what is allowed rather than who the user is."}
+      - {id: cs-5e-id-token, type: concept, term: "ID token",
+         def: "A signed token from an OpenID provider telling an application who signed in, when and how, and for which application it was issued."}
+
+      - id: cs-5e-q-skew
+        type: mcq
+        q: "After a virtual machine was restored from an old snapshot, its clock runs 20 minutes behind the domain. Users can reach every other server, but authentication to this one now fails. What is the MOST likely cause?"
+        choices: ["The users' ticket-granting tickets have expired", "The KDC is unreachable from the restored server", "The server's clock is outside the allowed Kerberos skew", "The users' passwords were changed after the snapshot"]
+        answer: 2
+        why: "Kerberos messages carry timestamps, and a clock too far out makes them look stale or replayed. Expired TGTs or an unreachable KDC would affect access to other servers too, which works."
+      - id: cs-5e-q-cached
+        type: mcq
+        q: "A branch's WAN link fails, cutting it off from every domain controller. Users already at their desks keep opening the file server for some hours, then one by one they cannot. Why?"
+        choices: ["The file server's cache of passwords filled up", "Their existing tickets stayed valid, and new ones need the KDC", "The file server locks accounts that were idle", "The users' passwords expire when the link fails"]
+        answer: 1
+        why: "A service checks a ticket with its own key, so tickets already issued keep working until they expire; renewing them needs the KDC. This is the KDC's single-point-of-failure weakness."
+      - id: cs-5e-q-preauth
+        type: mcq
+        q: "An auditor captures the traffic of a Kerberos sign-in and finds no password anywhere in it. How did the KDC confirm the user knew the password?"
+        choices: ["The client sent a salted hash of the password, which the KDC compared with its own", "The client signed the request with a certificate issued by the domain's own CA", "The KDC sent a code to the user's phone", "The client encrypted a timestamp with a key derived from the password"]
+        answer: 3
+        why: "Kerberos pre-authentication encrypts a timestamp under the user's long-term key; the KDC decrypts it with its copy of the key, proving knowledge without the password or its hash crossing the network."
+      - id: cs-5e-q-radius
+        type: mcq
+        q: "A capture of AAA traffic between a VPN concentrator and its server shows usernames, assigned addresses and other attributes readable in clear; only the password field is hidden. The packets are UDP. Which protocol is in use?"
+        choices: ["RADIUS", "TACACS+", "Diameter", "Kerberos"]
+        answer: 0
+        why: "RADIUS runs over UDP and hides only the password attribute. TACACS+ runs over TCP and encrypts the whole body; Diameter uses reliable transport with channel security."
+      - id: cs-5e-q-tacacs
+        type: mcq
+        q: "A network team wants every command an engineer types on a router to be authorised individually against a central server, and the whole body of each AAA message hidden, not just the password. Which protocol fits?"
+        choices: ["RADIUS", "LDAP", "TACACS+", "SAML"]
+        answer: 2
+        why: "TACACS+ separates authorization from authentication, so each command can be checked, and encrypts the whole body (weakly: its standard calls it obfuscation, so it still belongs on a protected network). RADIUS bundles authorization into its accept message and hides only the password."
+      - id: cs-5e-q-diameter
+        type: mcq
+        q: "In a mobile operator's core network, subscriber authentication and usage accounting between network elements run over an AAA protocol designed as the successor to RADIUS. Which one?"
+        choices: ["TACACS+", "Diameter", "Kerberos", "OpenID Connect"]
+        answer: 1
+        why: "Diameter was designed to succeed RADIUS and is widely used inside mobile operators' networks. TACACS+ is for device administration, and Kerberos and OpenID Connect are not operator AAA protocols."
+      - id: cs-5e-q-smartcard
+        type: mcq
+        q: "Agency staff sign in by inserting a smart card and typing a PIN; the workstation then signs a challenge with a key on the card. A card is stolen from a desk. Why can the thief alone not sign in?"
+        choices: ["The card only works in the owner's own workstation", "The card's certificate is revoked automatically once it leaves the building", "The domain checks the owner's fingerprint against its records at sign-in", "The card signs only after a correct PIN and its key cannot be copied"]
+        answer: 3
+        why: "Possession of the card is one factor and the PIN another: the card refuses to sign without the PIN, and its private key never leaves it."
+      - id: cs-5e-q-pkce
+        type: mcq
+        q: "A mobile app uses the OAuth authorization code flow without PKCE. A malicious app on the same phone registers the same return address, intercepts the code and swaps it for tokens. Which change stops this?"
+        choices: ["Add PKCE, binding the code to a secret only the starting app holds", "Embed a longer, randomly generated client secret inside the app's code", "Ask for an ID token as well as the access token", "Rotate the refresh token after each use"]
+        answer: 0
+        why: "PKCE ties the code to a secret only the starting app knows, so an intercepted code is useless. A secret embedded in a mobile app can be extracted, and the other options act after the code is redeemed."
+      - id: cs-5e-q-ldap
+        type: mcq
+        q: "A legacy application checks each user's password by binding to the directory. A packet capture on the server network shows those passwords in clear. Which change fixes this with the least change to the application?"
+        choices: ["Switch the application to anonymous binds", "Raise the directory's connection timeout", "Run the directory binds over TLS", "Rewrite the application to use SAML"]
+        answer: 2
+        why: "A simple bind sends the password as given; protecting the connection with TLS hides it without changing how the application authenticates. Anonymous binds cannot check a password, and a SAML rewrite is far more change."
+      - id: cs-5e-q-audience
+        type: mcq
+        q: "The payroll API checks that each token is correctly signed by the company's authorization server and not expired. A tester presents a token issued for the calendar API and the payroll API accepts it. Which check is missing?"
+        choices: ["Issuer", "Audience", "Signature algorithm", "Expiry"]
+        answer: 1
+        why: "The audience says which API a token was issued for; without checking it, any valid token from the same server is accepted everywhere. Issuer, signature and expiry were all correct for the calendar token."
+
+      - id: cs-5e-b-device-aaa
+        type: mcq
+        best: true
+        q: "Engineers sign in to 300 switches and routers with local accounts, and leavers' accounts linger for months. The requirement is individual accountability and authorization of each command. Which is BEST?"
+        choices:
+          - "Central TACACS+ authentication tied to directory accounts"
+          - "Central RADIUS authentication tied to directory accounts"
+          - "One shared local admin account, rotated through a vault"
+          - "A quarterly review of the devices' local accounts"
+        answer: 0
+        why: "TACACS+ gives per-person sign-in from the directory, so leavers lose access with their account, and authorises each command."
+        whys:
+          - "Best: one directory account per engineer, and per-command authorization, as required."
+          - "Centralises sign-in, but cannot authorise commands one by one."
+          - "Rotation protects the password, but a shared account cannot show who did what."
+          - "Finds lingering accounts a quarter late and authorises nothing."
+      - id: cs-5e-b-delegation
+        type: mcq
+        best: true
+        q: "A partner's app needs to read your customers' orders through your API on their behalf. Today customers type their passwords for your site into the partner's app. Which is BEST?"
+        choices:
+          - "Give the partner an API key with read access to every order"
+          - "Require the partner to store customers' passwords encrypted"
+          - "Set up SAML federation between your site and the partner"
+          - "Use OAuth with customer consent to a narrow order-reading scope"
+        answer: 3
+        why: "Delegated, scoped, consented access is what OAuth exists for; the partner never sees a password and can read only what each customer allowed."
+        whys:
+          - "Ends password sharing but gives the partner every customer's orders."
+          - "Protects stored passwords, yet the partner still holds full access to each account."
+          - "Federation answers who a user is, not what a third-party app may do for them."
+          - "Best: no passwords shared, and access limited to what each customer approved."
+      - id: cs-5e-b-roasting
+        type: mcq
+        best: true
+        q: "Attackers in your sector request Kerberos service tickets for service accounts and crack them offline. Your service accounts have short, human-chosen passwords and accept a weak encryption type. Which change MOST effectively defends against this attack?"
+        choices:
+          - "Alert on bursts of service ticket requests from one account"
+          - "Shorten the lifetime of service tickets"
+          - "Long random managed passwords with strong encryption"
+          - "Deny service accounts interactive sign-in"
+        answer: 2
+        why: "Offline cracking succeeds against weak keys; long random passwords with strong encryption make the captured tickets uncrackable."
+        whys:
+          - "Detects the attack, but the tickets already taken can still be cracked."
+          - "The ticket's lifetime does not matter to an attacker cracking it offline."
+          - "Best: removes the weakness the attack depends on."
+          - "Good practice, but a cracked password still works for network access."
+      - id: cs-5e-b-tokens
+        type: mcq
+        best: true
+        q: "A banking app receives 24-hour access tokens, and the APIs do not check for revocation. Product owners insist that users stay signed in all day. Which change BEST limits how long a stolen access token is useful?"
+        choices:
+          - "Require the password again after 15 minutes"
+          - "Minutes-long access tokens with revocable refresh tokens"
+          - "Bind each token to the IP address the client had when it was issued"
+          - "Cut access tokens to 12 hours"
+        answer: 1
+        why: "Short access tokens expire quickly once stolen, while refresh tokens keep the user signed in and can be revoked."
+        whys:
+          - "Limits theft but breaks the all-day sign-in the product requires."
+          - "Best: theft window of minutes, and users stay signed in."
+          - "Mobile addresses change constantly, so real users would be cut off."
+          - "Halves the window, but a stolen token is still good for hours."
+      - id: cs-5e-b-branch
+        type: mcq
+        best: true
+        q: "Branch offices lose authentication whenever their WAN link fails. Branches have no secure server room, and their equipment has been stolen before. Which is BEST?"
+        choices:
+          - "A read-only directory replica at each branch"
+          - "A full, writable domain controller at each branch"
+          - "Longer cached sign-ins on branch laptops"
+          - "A second WAN link to each branch"
+        answer: 0
+        why: "A local replica keeps sign-in working offline, and read-only status limits the harm if a stolen one is attacked."
+        whys:
+          - "Best: local authentication, with limited exposure when equipment goes missing."
+          - "Keeps sign-in working, but a stolen writable controller exposes the whole directory."
+          - "Covers people already signed in, not new sign-ins or services."
+          - "Costly, and two links can still fail together."
+      - id: cs-5e-b-tenant
+        type: mcq
+        best: true
+        q: "A multi-tenant API serves several client apps. The firm's top requirement is that no tenant ever reads another tenant's records. Where is it MOST important to enforce that check?"
+        choices:
+          - "At the gateway, by checking the token's scopes"
+          - "At sign-in, by the identity provider"
+          - "In the client apps, by hiding other tenants' data"
+          - "In the API, on each record returned"
+        answer: 3
+        why: "Only the API knows which tenant owns each record it is about to return, so the object-level check belongs there."
+        whys:
+          - "Confirms the client may call the API, but not which records belong to whom."
+          - "Proves who the user is; it knows nothing about individual records."
+          - "A client can be bypassed by calling the API directly."
+          - "Best: the check happens where the record and its owner are both known."
+
+      - id: cs-5e-m-tacacs
+        type: multi
+        q: "A network architect compares TACACS+ with RADIUS. Choose THREE properties of TACACS+."
+        choices:
+          - "It is the protocol access points use with 802.1X for Wi-Fi clients"
+          - "It runs over TCP"
+          - "It encrypts the whole message body, not only the password"
+          - "It handles authentication, authorization and accounting separately"
+          - "It issues tickets from a key distribution center"
+        answers: [1, 2, 3]
+        why: "TACACS+ uses TCP, encrypts the body and separates the three As. Tickets are Kerberos, and Wi-Fi access points send 802.1X credentials over RADIUS."
+      - id: cs-5e-m-kerberos
+        type: multi
+        q: "A new administrator is learning Kerberos. Choose TWO accurate statements."
+        choices:
+          - "The KDC must be reached for every use of a valid service ticket"
+          - "Its tickets never expire"
+          - "It depends on clocks agreeing within a small tolerance"
+          - "Its tickets are protected with symmetric keys the KDC shares"
+          - "It sends the user's password hash to each service"
+        answers: [2, 3]
+        why: "Timestamps make Kerberos clock-sensitive, and its tickets are encrypted with shared symmetric keys. No password or hash goes to services, a service checks a ticket with its own key, and tickets expire."
+
+      - id: cs-5e-o-kerberos
+        type: order
+        q: "Put the Kerberos exchange in order, from a user's sign-in to their use of a file service."
+        steps:
+          - "The client asks the authentication service for a ticket-granting ticket"
+          - "The authentication service returns a TGT and a session key"
+          - "The client presents the TGT to the ticket-granting service, naming the file service"
+          - "The ticket-granting service returns a service ticket for the file service"
+          - "The client presents the service ticket to the file service"
+        why: "Identity is proven once to get a TGT; the TGT is then exchanged for a ticket to one service, and that ticket is shown to the service."
+      - id: cs-5e-o-oauth
+        type: order
+        q: "Put the OAuth authorization code flow with PKCE in order."
+        steps:
+          - "The client sends the browser to the authorization server with the scopes and a code challenge"
+          - "The user signs in and approves the scopes"
+          - "The authorization server returns a code to the client through the browser"
+          - "The client exchanges the code and the code verifier for an access token"
+          - "The client calls the API with the access token"
+        why: "Consent comes before a code is issued, the code is redeemed with the verifier for a token, and only then can the API be called."
+      - id: cs-5e-o-8021x
+        type: order
+        q: "A laptop plugs in to a switch port protected by 802.1X with a RADIUS server. Put the steps in order."
+        steps:
+          - "The switch asks the laptop for its identity, allowing no other traffic"
+          - "The switch relays the laptop's credentials to the RADIUS server in an access request"
+          - "The RADIUS server checks the credentials against the directory"
+          - "The RADIUS server returns an access accept"
+          - "The switch opens the port to normal traffic"
+        why: "The port stays closed while the switch relays the exchange, the server decides, and only an accept opens the port."
+
+  - id: cs-5z
+    title: "Best-answer practice: identity and access"
+    domain: "5"
+    goal: "I can choose the best identity and access decision across the whole domain when every option on offer is something a competent professional might do."
+    notes: |
+      Every choice here is a reasonable action. One fact in the stem decides between them: find it before reading the options.
+
+      **What decides in identity and access**
+
+      - **Who owns the decision.** Data owners approve access to their data and certify it; managers know people's jobs; IT carries out; audit checks. A choice that has the wrong person deciding is weaker, however careful.
+      - **The authoritative source.** HR (or a sponsored register for non-employees) should drive joining, moving and leaving. Fixes that depend on someone remembering fail again.
+      - **Root cause over symptom.** A finding that recurs at every audit is born in a process; fix that process rather than add a review that catches it later.
+      - **Preventive over detective, when the stem asks to stop something.** Reviews, alerts and log checks find what already happened.
+      - **Proportion.** Proofing, authentication and model strength should match the harm. Gold-plating a low-risk service is not BEST.
+      - **Sequence.** FIRST questions turn on order: cut access before investigating a live threat; agree attributes before buying a policy engine; reduce excess before protecting it.
+      - **When the default loses.** Where people's safety depends on access, a recorded, limited allowance can beat a flat deny.
+
+      **Usual traps:** a strong control that breaks a stated constraint (budget, "users must stay signed in", "no on-premises servers"); a shared account presented as a convenience; a fix for one account when the class is the problem.
+    items:
+      - id: cs-5z-merger
+        type: mcq
+        best: true
+        q: "Your company has acquired a firm whose 2,000 staff need three of your applications within 30 days. The acquired firm runs a mature identity provider, and full integration of the two directories is planned for next year. Which is BEST?"
+        choices:
+          - "Migrate all 2,000 accounts into your directory this month"
+          - "Create local accounts in the three applications"
+          - "Federate the three apps with their identity provider"
+          - "Wait for the directory integration next year"
+        answer: 2
+        why: "Federation gives access within the deadline using an identity provider that already manages these people, and leaves the full merger to its own plan."
+        whys:
+          - "Achievable in time only with risky haste, and duplicates next year's planned work."
+          - "Fast, but creates 6,000 accounts that nobody's leaver process will remove."
+          - "Best: quick, and each person's access still follows their home account."
+          - "Misses the 30-day business need by a year."
+      - id: cs-5z-ceo
+        type: mcq
+        best: true
+        q: "The chief executive asks to be exempted from strong sign-in, saying that typing codes from an app takes too long. She is the most targeted person in the company. As CISO, what is the BEST response?"
+        choices:
+          - "Offer a passkey on her phone, which is quicker than typing codes"
+          - "Grant the exemption and record her acceptance of the risk"
+          - "Refuse, citing the policy that applies to everyone"
+          - "Allow codes by text message, which she finds easier"
+        answer: 0
+        why: "Her objection is speed, not security; a phishing-resistant method that is faster than codes removes the objection and the risk together."
+        whys:
+          - "Best: answers her real complaint while giving stronger protection than before."
+          - "Leaves the most targeted account the weakest; accepting risk is for when no reasonable control fits."
+          - "Correct in principle but ignores a solvable complaint and invites an override from the top."
+          - "Easier for her, but weaker for the person attackers aim at most."
+      - id: cs-5z-evidence
+        type: mcq
+        best: true
+        q: "An external auditor asks you to prove that quarterly access reviews took place and were acted on. Which evidence is BEST?"
+        choices:
+          - "The approved access review policy"
+          - "E-mails from each manager saying they completed their part of the review"
+          - "A signed statement from the IAM manager confirming the reviews took place"
+          - "System records of each reviewer's decisions and the matching removals"
+        answer: 3
+        why: "Records produced by the system show both that decisions were made and that removals followed, which is what 'took place and were acted on' requires."
+        whys:
+          - "Shows the reviews were required, not that they happened."
+          - "Says the work was done, but does not show what was decided or removed."
+          - "An assertion by an interested party, the weakest form of evidence."
+          - "Best: shows each decision and its result, independently of anyone's word."
+      - id: cs-5z-pam-first
+        type: mcq
+        best: true
+        q: "A new privileged access management tool can take only part of the estate in its first phase. Which accounts should go into it FIRST?"
+        choices:
+          - "Help-desk accounts that reset user passwords"
+          - "Domain admin and cloud root accounts"
+          - "Ordinary user accounts, so coverage is complete"
+          - "Service accounts of the least critical applications"
+        answer: 1
+        why: "Accounts that control the whole environment do the most harm if compromised, so they are protected first."
+        whys:
+          - "Privileged and worth covering, but their reach is narrower than domain or cloud root."
+          - "Best: the accounts whose compromise would hand over everything."
+          - "A privileged access tool is for privileged accounts; ordinary users gain little from it."
+          - "Low impact first is the reverse of risk-based order."
+      - id: cs-5z-cloud-root
+        type: mcq
+        best: true
+        q: "Three administrators sign in to the cloud provider's root account every day to do routine work. It cannot be deleted. Which change is BEST?"
+        choices:
+          - "Root for emergencies; individual admin roles"
+          - "Add a hardware key to root and keep the daily use as it is today"
+          - "Monitor root sign-ins and have security review them weekly"
+          - "Change the root password monthly and share it securely"
+        answer: 0
+        why: "Root should not be a working account: individual roles give accountability and least privilege, and root becomes a protected emergency credential."
+        whys:
+          - "Best: routine work is attributable and limited, and root is used almost never."
+          - "Strengthens sign-in, but daily shared use of unlimited power remains."
+          - "Detects misuse a week late and changes nothing about the practice."
+          - "Rotation does not fix shared use or unlimited power for routine tasks."
+      - id: cs-5z-break-glass
+        type: mcq
+        best: true
+        q: "All administrative sign-in depends on the cloud identity provider. The board asks how administrators would regain control if that provider failed or was misconfigured. Which is BEST?"
+        choices:
+          - "An emergency account outside the provider, key in a safe, alerts on use"
+          - "A second set of everyday admin accounts with no extra conditions attached"
+          - "A shared emergency password known to the whole admin team"
+          - "A contract with the provider's support team to restore admin access within hours"
+        answer: 0
+        why: "Break-glass access must work when the normal path is down, be hard to misuse and loudly visible when used."
+        whys:
+          - "Best: independent of the failing provider, strongly protected, and every use raises an alarm."
+          - "Doubles the attack surface and still depends on the same provider."
+          - "Works in a crisis, but anyone can use it unseen at any time."
+          - "Useful, but recovery then waits on someone else's timetable."
+      - id: cs-5z-consumer
+        type: mcq
+        best: true
+        q: "A retail site suffers account takeovers from credential stuffing. Marketing says any extra step at every sign-in will cost sales. Which is BEST?"
+        choices:
+          - "Require a one-time code at every sign-in"
+          - "Show a CAPTCHA on the sign-in page"
+          - "Offer passkeys, and step up only on risky sign-ins"
+          - "Raise password complexity rules for customers"
+        answer: 2
+        why: "Passkeys remove the reused passwords that stuffing relies on, and risk-based step-up adds friction only where it is needed."
+        whys:
+          - "Stops stuffing, but adds the friction marketing has ruled out."
+          - "Slows bots a little and annoys every customer."
+          - "Best: attacks fail while most customers see no extra step."
+          - "Reused passwords that meet the rules still get stuffed."
+      - id: cs-5z-step-up
+        type: mcq
+        best: true
+        q: "A finance user's sign-in arrives from a new country on a new device. Finance staff travel often, and the payment system must stay usable for them. Which response is BEST?"
+        choices:
+          - "Block the sign-in until the user calls the help desk"
+          - "Allow it and raise an alert for review tomorrow"
+          - "Force a password reset before allowing access"
+          - "Ask for a stronger factor before allowing access"
+        answer: 3
+        why: "Adaptive step-up tests the claim at the moment of risk, keeping travelling staff working while stopping an attacker with only a password."
+        whys:
+          - "Safe, but needlessly stops travelling staff from working."
+          - "Lets an attacker in now and investigates tomorrow."
+          - "A reset assumes compromise and may itself be done by the attacker."
+          - "Best: proportionate and immediate, without blocking legitimate travel."
+      - id: cs-5z-dev-prod
+        type: mcq
+        best: true
+        q: "Developers sometimes need production data to troubleshoot. A regulator requires least privilege and a record of every access. Which is BEST?"
+        choices:
+          - "Time-limited read access per ticket, logged"
+          - "Permanent read-only access for the development team"
+          - "A nightly copy of production data in the development area"
+          - "Ask operations to run the queries on the developers' behalf"
+        answer: 0
+        why: "Access only when needed, only to what is needed, and recorded, meets both parts of the regulator's requirement."
+        whys:
+          - "Best: least privilege in time and scope, with a record of each grant."
+          - "Read-only, but standing and broad, which is not least privilege."
+          - "Spreads production data into a less protected place every night."
+          - "Least privilege, but slow, and it hides who looked at what."
+      - id: cs-5z-helpdesk
+        type: mcq
+        best: true
+        q: "The help desk is overloaded with password resets and has been tricked twice by callers posing as staff. Most staff work remotely, and every employee has a registered passkey. Which is BEST?"
+        choices:
+          - "Add a callback to the employee's desk phone before each reset"
+          - "Self-service recovery using the registered passkey"
+          - "Hire more help-desk staff and train them on social engineering"
+          - "Ask callers more personal questions before resetting"
+        answer: 1
+        why: "Recovery proved by a phishing-resistant authenticator removes both the load and the social engineering route."
+        whys:
+          - "Stronger, but still manual and slow for a remote workforce."
+          - "Best: no human to trick and no queue to wait in."
+          - "Adds capacity, but staff can still be fooled."
+          - "Personal facts can be researched; it is the weakness already exploited."
+      - id: cs-5z-hr-source
+        type: mcq
+        best: true
+        q: "Leavers' accounts take up to two weeks to disable, because IT learns of departures from managers' e-mails. Which is BEST?"
+        choices:
+          - "Remind managers each month to report leavers promptly"
+          - "Compare enabled accounts with the staff list monthly"
+          - "Let HR's leaver record trigger disablement automatically"
+          - "Disable any account unused for 30 days"
+        answer: 2
+        why: "The authoritative record of who has left should drive removal directly, rather than depending on someone remembering."
+        whys:
+          - "Depends on memory, which is the failure already seen."
+          - "Finds leftovers up to a month late."
+          - "Best: every departure HR records ends access, without anyone remembering."
+          - "Catches some leftovers but misses active misuse by a leaver."
+      - id: cs-5z-contractors
+        type: mcq
+        best: true
+        q: "Contractors are not in the HR system, so the automated leaver process never reaches them, and audits keep finding active accounts of contractors long gone. Which is BEST?"
+        choices:
+          - "A contractor register, with sponsor and end date, driving accounts"
+          - "Review contractor accounts quarterly"
+          - "Give contractor accounts a fixed 90-day expiry"
+          - "Ask project managers to e-mail IT on the day each contractor leaves"
+        answer: 0
+        why: "Contractors need an authoritative source like employees have; a sponsor and end date let the same automation remove them."
+        whys:
+          - "Best: brings contractors into the process that already works for staff."
+          - "Detective, and leaves accounts active for up to a quarter."
+          - "Caps the gap, but at up to 90 days and with constant renewals."
+          - "Depends on memory again."
+      - id: cs-5z-partner-assurance
+        type: mcq
+        best: true
+        q: "Your clinical research application accepts sign-ins from partner universities' identity providers. Your policy requires phishing-resistant authentication for this data. Some partners use passwords only. Which is BEST?"
+        choices:
+          - "Rely on a clause in each partner agreement"
+          - "Have every user sign in again locally with a passkey"
+          - "Audit each partner's authentication once a year"
+          - "Accept only assertions stating a phishing-resistant method"
+        answer: 3
+        why: "The assertion can state how the user authenticated; checking it enforces the policy at every sign-in while keeping federation."
+        whys:
+          - "States the duty but cannot stop a weak sign-in today."
+          - "Meets the policy, but discards federation and burdens every user."
+          - "Finds non-compliance once a year, long after access."
+          - "Best: enforced per sign-in, and partners that comply are unaffected."
+      - id: cs-5z-iot
+        type: mcq
+        best: true
+        q: "2,000 field sensors authenticate to the collection service with one shared key built into the firmware. One sensor was stolen and the key extracted. Which is BEST for the long term?"
+        choices:
+          - "Push new firmware with a new shared key"
+          - "Accept data only from known sensor address ranges"
+          - "Give each sensor its own certificate, revocable alone"
+          - "Encrypt the firmware image so the key is harder to read"
+        answer: 2
+        why: "A per-device identity means one stolen sensor can be revoked without touching the other 1,999."
+        whys:
+          - "Fixes today, until the next stolen sensor yields the new key."
+          - "Sensors move and addresses can be spoofed; it is no identity."
+          - "Best: one compromise, one revocation."
+          - "Raises the effort, but the same key still opens every sensor."
+      - id: cs-5z-biometric-store
+        type: mcq
+        best: true
+        q: "A factory will use fingerprints at its time clocks. The data protection officer's priority is that a breach of the company's systems must not expose anyone's biometric data. Which design is BEST?"
+        choices:
+          - "A central database of fingerprint images, encrypted at rest"
+          - "A central database of templates rather than images"
+          - "Templates stored on badges, matched in the reader"
+          - "A central database of templates, with access logged and reviewed"
+        answer: 2
+        why: "If nothing biometric is held centrally, no central breach can expose it, which is the stated priority."
+        whys:
+          - "Encryption helps, but a breach that reaches the keys exposes full images."
+          - "Smaller and less reusable than images, but still breachable centrally."
+          - "Best: there is no central biometric store to breach."
+          - "Detects access to the store, but the store still exists to breach."
+      - id: cs-5z-admin-sessions
+        type: mcq
+        best: true
+        q: "A regulator requires that you can reconstruct exactly what administrators did on payment systems. Which is BEST?"
+        choices:
+          - "Ask administrators to keep a work log"
+          - "Record admin sessions at a gateway, out of admins' reach"
+          - "Keep the payment systems' own logs for a year"
+          - "Collect screenshots from administrators' workstations every minute"
+        answer: 1
+        why: "Recording every privileged session at a point admins cannot bypass, and protecting the recordings, gives a complete and trustworthy reconstruction."
+        whys:
+          - "Relies on the honesty and memory of those being recorded."
+          - "Best: complete, independent of the admins, and protected from change."
+          - "Useful, but system logs miss much of what an admin types and can be altered by admins."
+          - "Misses what happens between captures and records far more than admin work."
+      - id: cs-5z-residency
+        type: mcq
+        best: true
+        q: "A global firm must ensure staff can open customer records only for customers in countries whose law lets them, and the rules change as laws change. Roles are already numerous. Which is BEST?"
+        choices:
+          - "Policies on staff location and customer country"
+          - "A new role for each country combination"
+          - "Record owners deciding access for each customer record"
+          - "A mandatory label per country on every record"
+        answer: 0
+        why: "Country rules are attributes of subject and object; one policy changes when a law changes, with no new roles."
+        whys:
+          - "Best: one policy follows the law, and changes are made in one place."
+          - "Adds to the role explosion the firm already has."
+          - "Leaves legal compliance to individual discretion."
+          - "Strict, but labels alone cannot express which staff locations may see which countries as laws shift."
+      - id: cs-5z-pdp-payments
+        type: mcq
+        best: true
+        q: "The payments API asks a central policy decision point before every transaction. The regulator says no payment may be made without an authorization check, and short outages are acceptable. What is the BEST behaviour for the enforcement point when the decision point is unreachable?"
+        choices:
+          - "Allow payments under a fixed amount"
+          - "Use decisions cached from the last hour"
+          - "Allow and log payments for later review"
+          - "Deny the payment until the decision point is reachable"
+        answer: 3
+        why: "The regulator forbids payments without a check and the business accepts short outages, so failing closed is the right default here."
+        whys:
+          - "Still makes payments with no check, which the regulator forbids."
+          - "Cached decisions are not a fresh check of this payment."
+          - "A later review is not an authorization check."
+          - "Best: meets the rule, at an outage cost the business has accepted."
+      - id: cs-5z-pdp-clinical
+        type: mcq
+        best: true
+        q: "A hospital's record system asks a central decision point before showing patient data. Clinicians must be able to see allergies and current medicines in an emergency, because withholding them could harm a patient. What is the BEST behaviour when the decision point is unreachable?"
+        choices:
+          - "Deny access until the decision point returns"
+          - "Emergency summary for signed-in clinicians, logged"
+          - "Show full records to anyone signed in at a hospital workstation"
+          - "Ask clinicians to phone the records office"
+        answer: 1
+        why: "Patient safety outweighs a flat deny here, so a limited, recorded allowance for clinicians gives what care needs and keeps accountability."
+        whys:
+          - "The default secure choice, but it could harm a patient, which the stem rules out."
+          - "Best: only what an emergency needs, only to clinicians, and every view recorded."
+          - "Meets the emergency, but exposes far more than needed to anyone present."
+          - "Too slow in an emergency."
+      - id: cs-5z-shadow-saas
+        type: mcq
+        best: true
+        q: "Departments bought SaaS tools with their own logins, and IT has now found them all through expense claims. Leavers keep access to them for months. Which is BEST?"
+        choices:
+          - "Ask departments to list their SaaS users quarterly"
+          - "Block SaaS tools not bought through IT"
+          - "Single sign-on for the tools, local logins off"
+          - "E-mail each tool's administrator whenever someone leaves"
+        answer: 2
+        why: "Behind single sign-on, with the tools' own logins turned off, disabling the central account ends access to every tool at once."
+        whys:
+          - "Relies on departments and leaves gaps of up to a quarter."
+          - "Stops new tools but breaks working processes."
+          - "Best: one disablement reaches every connected tool, and no local password is left to bypass it."
+          - "Depends on someone remembering and on every tool administrator acting promptly."
+      - id: cs-5z-passwords-left
+        type: mcq
+        best: true
+        q: "Most staff have enrolled passkeys, but every account still accepts a password too, and attackers now phish the password route. Which is BEST?"
+        choices:
+          - "Lengthen the minimum password"
+          - "Run another phishing awareness campaign"
+          - "Alert when an enrolled user signs in with a password"
+          - "Disable password sign-in for passkey-enrolled users"
+        answer: 3
+        why: "The attack uses the password path that is left; closing it for enrolled users removes it."
+        whys:
+          - "A longer password is phished just as easily."
+          - "Lowers the click rate but leaves the path open."
+          - "Detects the attack after the credential is used."
+          - "Best: removes the weaker path the attackers are using."
+      - id: cs-5z-owner-approval
+        type: mcq
+        best: true
+        q: "Access to the clinical trials database is approved by requesters' line managers, who approve almost every request. The database's data owner is never consulted. Which change is BEST?"
+        choices:
+          - "Train managers on the sensitivity of trial data"
+          - "Have the data owner approve requests"
+          - "Have IT check each request before granting it"
+          - "Review access to the database quarterly"
+        answer: 1
+        why: "The data owner is accountable for the data and best placed to judge who may see it; managers can confirm the job need, but the owner decides."
+        whys:
+          - "Improves judgement, but the wrong person still decides."
+          - "Best: the person accountable for the data makes the decision."
+          - "IT carries out decisions; it should not be the one making them."
+          - "Finds wrong access later rather than preventing it."
+      - id: cs-5z-appliance
+        type: mcq
+        best: true
+        q: "A storage appliance supports only one administrator account, and five engineers use it. Replacing the appliance is two years away. Which is BEST?"
+        choices:
+          - "Vault check-out by name, rotated after each use"
+          - "Share the password among the five engineers and change it monthly"
+          - "Ask engineers to write in a logbook each time they use the account"
+          - "Allow only one engineer to administer the appliance"
+        answer: 0
+        why: "Check-out to a named person with rotation after each use rebuilds individual accountability around a shared account the device forces on you."
+        whys:
+          - "Best: a compensating control that ties each use to a person until replacement."
+          - "Keeps shared, unattributed use."
+          - "Depends on honesty and is easy to skip."
+          - "Accountable, but a single person is a single point of failure."
+      - id: cs-5z-sudo-logs
+        type: mcq
+        best: true
+        q: "sudo logs on Linux servers are kept only locally, where administrators with root can edit them. The aim is to audit administrators' use of privilege. Which is BEST?"
+        choices:
+          - "Remind administrators that log tampering is a dismissal offence"
+          - "Keep the local logs on each server for a much longer period"
+          - "Stream the logs to a central store admins cannot change"
+          - "Review the local logs weekly"
+        answer: 2
+        why: "An audit trail is only trustworthy if those it records cannot alter it."
+        whys:
+          - "Deters some, but does not stop an administrator with root from editing."
+          - "Longer retention of logs that can still be edited."
+          - "Best: the record leaves the admins' reach as it is written."
+          - "Reviews logs that may already have been altered."
+      - id: cs-5z-group-alert
+        type: mcq
+        best: true
+        q: "An investigation found an attacker had added an account to an administrator group months earlier. The admin team sees the directory's change logs. Which detective control is BEST?"
+        choices:
+          - "A monthly report of admin group members sent to the admin team"
+          - "Real-time alerts on group changes, reviewed by security"
+          - "An annual review of admin group membership"
+          - "A rule that only the admin team may change the groups"
+        answer: 1
+        why: "Real-time alerts shrink the time an attacker keeps escalated rights, and reviewers outside the admin team cannot hide their own or a colleague's change."
+        whys:
+          - "Slow, and reviewed by the team whose accounts are most likely abused."
+          - "Best: immediate and independent of the people being watched."
+          - "Leaves months of access, as in the incident."
+          - "Preventive in intent, but the attacker used admin rights anyway; it detects nothing."
+      - id: cs-5z-review-cadence
+        type: mcq
+        best: true
+        q: "Your policy says access review frequency should match risk. Reviewers are overwhelmed by reviewing every system quarterly. Which is BEST?"
+        choices:
+          - "Review every system annually instead"
+          - "Review only systems that failed their last audit"
+          - "Keep the quarterly reviews and add more reviewers"
+          - "Quarterly for high-risk access, annually for the rest"
+        answer: 3
+        why: "Matching frequency to risk is what the policy asks and frees effort for the access that matters most."
+        whys:
+          - "Relieves the load, but treats domain admins like the intranet."
+          - "Audit failure is not the same as risk; sensitive systems may pass and still matter most."
+          - "Keeps the burden and ignores the policy's risk basis."
+          - "Best: effort follows risk, as the policy requires."
+      - id: cs-5z-role-drift
+        type: mcq
+        best: true
+        q: "After a reorganisation, roles still carry permissions for jobs that no longer exist, and nobody is sure who may change a role. Which is BEST?"
+        choices:
+          - "A business owner who reviews each role"
+          - "Have IT rebuild the roles from scratch to match the new structure"
+          - "Freeze role changes until the next audit"
+          - "Replace roles with direct grants to each person"
+        answer: 0
+        why: "Roles drift without owners; a business owner per role keeps its content matched to a real job over time."
+        whys:
+          - "Best: gives every role someone accountable for keeping it right."
+          - "A one-off fix by people who do not know the jobs; it drifts again."
+          - "Stops harm from changes, but the wrong permissions stay."
+          - "Loses the structure that makes access reviewable."
+      - id: cs-5z-vendor-support
+        type: mcq
+        best: true
+        q: "A vendor needs to reach a production system a few times a year to support it. Today the vendor holds a permanent VPN account with administrator rights. Which is BEST?"
+        choices:
+          - "Keep the account but require a hardware security key to sign in"
+          - "Disable the account between visits and re-enable it on the vendor's e-mail request"
+          - "Review the vendor's VPN account quarterly"
+          - "Just-in-time access per ticket, recorded, ending by itself"
+        answer: 3
+        why: "Access that exists only for an approved ticket, is recorded and ends by itself fits use a few times a year."
+        whys:
+          - "Stronger sign-in, but standing admin access remains all year."
+          - "Closer, but relies on manual steps and an e-mail anyone could forge."
+          - "Detective, and leaves the standing access in place."
+          - "Best: no standing access, every session recorded, and removal is automatic."
+      - id: cs-5z-remote-hire
+        type: mcq
+        best: true
+        q: "Hiring is fully remote. Last quarter someone other than the person interviewed collected a new hire's laptop and credentials. Which is BEST?"
+        choices:
+          - "Post credentials only to the address on the job application"
+          - "Ask new hires to confirm their identity by replying to a welcome e-mail"
+          - "Live identity check against documents before issuing credentials"
+          - "Watch new accounts closely for unusual activity in their first month"
+        answer: 2
+        why: "The failure is that nobody confirmed the person receiving credentials was the person hired; a live check at issuance, compared with the person interviewed, closes it."
+        whys:
+          - "An address on an application proves nothing about who receives the parcel."
+          - "Anyone holding the mailbox can answer."
+          - "Best: ties the credentials to the person actually hired."
+          - "Detective: an impostor is already inside."
+      - id: cs-5z-saas-minimise
+        type: mcq
+        best: true
+        q: "A SaaS vendor offers either a copy of your whole directory or SAML single sign-on with automated provisioning. Only 80 of your 5,000 staff will use the product, and your goal is to share as little personal data as possible. Which is BEST?"
+        choices:
+          - "Synchronise the whole directory to the product, as the vendor recommends"
+          - "Create the 80 accounts by hand in the product"
+          - "SAML, provisioning just the 80 with the attributes needed"
+          - "Share a spreadsheet of the 80 users each month"
+        answer: 2
+        why: "Federation with scoped provisioning sends only the users and attributes the product needs and still removes leavers automatically."
+        whys:
+          - "Sends 4,920 people's data the vendor has no use for."
+          - "Minimal data, but no single sign-on and manual leaver handling."
+          - "Best: minimum data, and access still follows the directory."
+          - "Shares data by a weak channel and updates it late."
+      - id: cs-5z-scopes
+        type: mcq
+        best: true
+        q: "A reporting integration asks for full read and write access to your CRM, though it only reads closed deals. Your goal is least privilege without blocking the project. Which is BEST?"
+        choices:
+          - "Grant the requested access and review it next quarter"
+          - "Grant a read-only scope limited to closed deals"
+          - "Refuse the integration"
+          - "Grant full read access but not write access"
+        answer: 1
+        why: "The narrowest scope that does the job meets least privilege and lets the project go ahead."
+        whys:
+          - "Gives write access nobody needs, for at least a quarter."
+          - "Best: exactly what the integration needs and nothing else."
+          - "Blocks a project the stated goal wants to keep."
+          - "Better, but still reads far more than closed deals."
+      - id: cs-5z-dc-door
+        type: mcq
+        best: true
+        q: "A data centre's doors open with a badge alone. It is unstaffed at night, and a badge lent to a friend let a stranger in. Which is BEST?"
+        choices:
+          - "Remind staff each year that badges must not be lent"
+          - "Review door logs each morning"
+          - "Require a badge plus a PIN or fingerprint at the doors"
+          - "Fit cameras at each door"
+        answer: 2
+        why: "A second factor at the door means a lent or stolen badge is not enough on its own, with no guard needed at night."
+        whys:
+          - "Already the rule, and it was broken."
+          - "Finds the entry the next morning."
+          - "Best: prevents entry by anyone holding just a badge."
+          - "Records the stranger but does not stop them."
+      - id: cs-5z-dormant
+        type: mcq
+        best: true
+        q: "There are 900 accounts that have not signed in for over 90 days. Some belong to staff on long leave who will return. Which is BEST?"
+        choices:
+          - "Delete all 900 accounts now"
+          - "Leave them, since unused accounts cause no harm"
+          - "Disable them, restorable on approval"
+          - "Change their passwords and keep them enabled"
+        answer: 2
+        why: "Disabling removes the exposure while keeping the account for returning staff, who can be restored after approval."
+        whys:
+          - "Removes the risk but destroys accounts and data people will need back."
+          - "Dormant accounts are a favourite target precisely because nobody notices their use."
+          - "Best: risk removed now, reversible for those coming back."
+          - "Reduces risk a little, but they can still be used by whoever gets the new password."
+      - id: cs-5z-admin-recovery
+        type: mcq
+        best: true
+        q: "The help desk can reset any account's password, including the domain administrators'. An attacker could therefore target the help desk to take over an admin account. Which is BEST?"
+        choices:
+          - "Train the help desk to treat calls about admin resets with extra care"
+          - "Log resets of admin accounts"
+          - "Require two help-desk agents to approve each reset"
+          - "Recover admin accounts through a separate, stronger process"
+        answer: 3
+        why: "Recovery of privileged accounts must be at least as strong as their sign-in; taking them out of the general reset path removes the route."
+        whys:
+          - "Helps, but the route still exists."
+          - "Detects a takeover after it happens."
+          - "Two agents can both be fooled by a convincing caller."
+          - "Best: the general help desk can no longer be used to seize admin rights."
+      - id: cs-5z-transfer-step-up
+        type: mcq
+        best: true
+        q: "A banking app asks for a passkey at sign-in. Fraudsters with stolen session cookies add new payees and send money. Which is BEST?"
+        choices:
+          - "Ask for the passkey again before adding a payee"
+          - "Shorten the session to ten minutes"
+          - "Limit daily transfer amounts"
+          - "E-mail the customer after each new payee"
+        answer: 0
+        why: "Re-authentication at the sensitive action means a stolen cookie alone cannot complete it."
+        whys:
+          - "Best: the high-risk action needs fresh proof the cookie cannot supply."
+          - "Shrinks the window, but ten minutes is enough to add a payee."
+          - "Limits each loss but still allows it."
+          - "Tells the customer after the money may have gone."
+      - id: cs-5z-deprov-evidence
+        type: mcq
+        best: true
+        q: "The audit committee asks whether the leaver process actually works. Which evidence is LEAST convincing?"
+        choices:
+          - "A comparison of active accounts with HR's leaver list showing no matches"
+          - "System timestamps of disablement against HR leaving dates"
+          - "A count of accounts IT disabled last quarter"
+          - "A sample of leavers traced from HR record to disabled account"
+        answer: 2
+        why: "A count of disablements says nothing about whether the right accounts went, or in time; the others tie each disablement to a real departure."
+        whys:
+          - "Convincing: tests the outcome across the whole population."
+          - "Convincing: shows each disablement was on time."
+          - "Least convincing: activity without any link to who left or when."
+          - "Convincing: traces real cases end to end."
+      - id: cs-5z-password-manager
+        type: mcq
+        best: true
+        q: "Single sign-on now covers 70% of applications. The rest cannot be federated, and staff reuse one password across them. Which is BEST for those applications?"
+        choices:
+          - "Ask staff to choose a different password for each"
+          - "An enterprise password manager for them"
+          - "Force password changes on a 60-day cycle"
+          - "Check the passwords against known breached lists"
+        answer: 1
+        why: "A managed password manager makes unique strong passwords effortless where federation is not possible."
+        whys:
+          - "Correct advice, but people reuse because remembering many passwords is hard."
+          - "Best: removes the reason for reuse."
+          - "Leads to predictable variations of the same password."
+          - "Catches known leaks, but reused passwords that have not leaked yet stay."
+      - id: cs-5z-rogue-account
+        type: mcq
+        best: true
+        q: "An administrator created an extra account for himself, outside any request, and used it after he left. Which control would have BEST caught the account?"
+        choices:
+          - "Reconciling accounts with approved requests and HR"
+          - "Training administrators on the code of conduct"
+          - "Requiring administrators to use separate admin accounts"
+          - "Longer retention of directory logs"
+        answer: 0
+        why: "An account with no approved request and no matching person is exactly what reconciliation finds."
+        whys:
+          - "Best: finds accounts that exist without a request or an owner."
+          - "Sets expectations but cannot find a hidden account."
+          - "Good practice, but it does not find extra accounts."
+          - "Keeps evidence longer, but nobody is looking for the account."

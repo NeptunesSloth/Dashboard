@@ -1,11 +1,14 @@
-# Sect Academy in a container. Progress is kept in the "academy-data" volume.
+# The study app in a container. Progress is kept in the "academy-data" volume.
+# The service and the volume keep the names they had before the app was renamed: the volume
+# holds the progress already saved, and a renamed service would leave the old container
+# running and holding the port.
 services:
   academy:
     build: .
     ports:
-      - "127.0.0.1:8200:8200"      # localhost only; set SECT_ACADEMY_TOKEN before widening this
+      - "127.0.0.1:8200:8200"      # localhost only; set NEREID_TOKEN before widening this
     environment:
-      # SECT_ACADEMY_TOKEN: "choose-a-long-token"
+      # NEREID_TOKEN: "choose-a-long-token"
       TZ: UTC
     volumes:
       - academy-data:/data

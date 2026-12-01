@@ -1,0 +1,2334 @@
+# ISC2 CISSP (2027 outline) - Domain 4, Communication and Network Security (12.8%).
+# Original content written against the public exam outline. No real exam items.
+# Syllabus: docs/research/notes/blueprint_cissp.md, section 6 (objectives 4.1-4.3) and section 13.
+#   cs-4a  models, addressing, secure, multilayer and converged protocols (4.1)
+#   cs-4b  transport architecture, metrics, flows, segmentation, edge (4.1)
+#   cs-4c  wireless, cellular, CDN, SDN, VPC, monitoring, software-defined security (4.1)
+#   cs-4d  securing network components (4.2)
+#   cs-4e  secure communication channels (4.3)
+#   cs-4z  best-answer practice over the whole domain
+# Vendor-neutral throughout: no products, no commands, no version trivia.
+part_of: cissp
+units:
+  - id: cs-4a
+    title: "Models, addressing and protocols"
+    domain: "4"
+    goal: "I can place a protocol in the OSI and TCP/IP models, say what IPv4 and IPv6 addressing and the secure protocols protect, and judge the risks of multilayer and converged protocols."
+    notes: |
+      CCNA and ISC2 CC taught you the layers, addressing and IPsec as mechanics. CISSP asks what they **imply for a design**: which layer a control must reach, what a protocol does and does not protect, and what changes when one network carries everything.
+
+      ## Models
+
+      | OSI | TCP/IP | Unit of data | Examples |
+      |---|---|---|---|
+      | 7 Application, 6 Presentation, 5 Session | Application | data | HTTP, DNS, SSH, TLS sits between 4 and 7 |
+      | 4 Transport | Transport | segment / datagram | TCP, UDP |
+      | 3 Network | Internet | packet | IP, ICMP, IPsec |
+      | 2 Data link, 1 Physical | Link (network access) | frame, bits | Ethernet, Wi-Fi |
+
+      Going down the stack each layer **encapsulates** what it was given in its own header. A control can only judge what it can see: a filter on addresses and ports (layers 3-4) cannot tell one SQL statement or one industrial command from another.
+
+      ## Addressing
+
+      - **Unicast**: one sender to one host. **Broadcast**: to every host on the segment (IPv4 only; IPv6 has none). **Multicast**: to the hosts that joined a group. **Anycast**: one address announced from several places; routing delivers to the nearest, which also spreads a flood across sites.
+      - **Dual stack**: hosts run IPv4 and IPv6 at once. IPv6 is often on by default; if firewalls and monitoring cover only IPv4, IPv6 traffic passes unseen.
+
+      ## Secure protocols
+
+      | | What it protects | Note |
+      |---|---|---|
+      | IPsec **AH** | integrity and origin of the packet, including the unchanging parts of the IP header | no confidentiality; breaks through NAT, which rewrites addresses |
+      | IPsec **ESP** | confidentiality, plus integrity of what it carries | **transport mode** keeps the original IP header; **tunnel mode** wraps the whole packet in a new one (gateway to gateway, hides internal addresses) |
+      | **TLS** | a channel between two applications | the server proves itself with a certificate; clients must check it |
+      | **SSH** | remote administration and file transfer | the host key identifies the server; a changed key must be verified out of band |
+
+      IPsec keys and algorithms are agreed by IKE as **security associations**: one-way agreements, so two-way traffic needs a pair. The peers first agree algorithms and run a Diffie-Hellman exchange to get shared keys, then authenticate each other with proofs bound to those keys; the SAs for the data are agreed once that channel exists (in IKEv1, the phase 1 and phase 2 CCNA taught you; IKEv2 sets up the first data SAs in the same exchange that authenticates the peers). Data then flows under the SAs, which are rekeyed when they expire.
+
+      Two other protocols Security+ taught you protect what a firewall cannot: **DNSSEC** signs a DNS zone, so resolvers that validate reject forged answers for it; **SPF, DKIM and DMARC** publish which servers may send a domain's mail, sign it, and tell receivers what to do with mail that fails, which protects the people who receive mail claiming to be from you.
+
+      ## Multilayer and converged protocols
+
+      A **multilayer** protocol carries one protocol stack inside another, such as an industrial protocol (Modbus, DNP3) over TCP/IP. It gains reach (it is now routable) but keeps its own weaknesses (often no authentication), and lower-layer filters see only a port. Hiding one protocol inside another can also make a covert channel.
+
+      A **converged** protocol puts traffic that once had its own network onto ordinary Ethernet/IP: **iSCSI** (storage commands over IP), **VoIP** (voice), **InfiniBand-style RDMA over Ethernet** (direct memory transfer between servers, bypassing the host's operating system), **Compute Express Link** (cache-coherent links between processors, accelerators and pooled memory). The gain is cost and simplicity; the price is shared failure and shared attack surface. Isolate such traffic, authenticate it, and remember what the host can no longer see.
+    items:
+      # concepts
+      - id: cs-4a-osi
+        type: concept
+        term: "OSI reference model"
+        def: "A seven-layer conceptual model from the International Organization for Standardization that divides network communication into functions, from the physical signal up to the application, so protocols and controls can be placed and compared."
+      - id: cs-4a-tcpip
+        type: concept
+        term: "TCP/IP model"
+        def: "The four-layer model on which the internet's protocols were built: link, internet, transport and application, with the upper three OSI layers merged into one."
+      - id: cs-4a-anycast
+        type: concept
+        term: "Anycast"
+        def: "Addressing in which the same address is announced from several locations and routing delivers each packet to the nearest of them, used for resilient DNS and for spreading floods of traffic across sites."
+      - id: cs-4a-multicast
+        type: concept
+        term: "Multicast"
+        def: "One-to-many delivery in which a sender transmits once to a group address and only the hosts that have joined the group receive the traffic."
+      - id: cs-4a-dual-stack
+        type: concept
+        term: "Dual stack"
+        def: "Running IPv4 and IPv6 side by side on the same hosts and network, which means every filter and monitor must cover both protocols or one becomes an unwatched path."
+      - id: cs-4a-ah
+        type: concept
+        term: "Authentication Header (AH)"
+        def: "The IPsec protocol that proves the origin and integrity of a packet, including the unchanging fields of its IP header, but does not encrypt anything."
+      - id: cs-4a-esp
+        type: concept
+        term: "Encapsulating Security Payload (ESP)"
+        def: "The IPsec protocol that encrypts what it carries and can also protect its integrity and resist replay, used in nearly every IPsec VPN."
+      - id: cs-4a-sa
+        type: concept
+        term: "Security association (SA)"
+        def: "A one-way agreement between two IPsec peers on the protocol, algorithms, keys and lifetime to use, so two-way traffic needs a pair of them."
+      - id: cs-4a-tunnel-mode
+        type: concept
+        term: "IPsec tunnel mode"
+        def: "The IPsec mode that wraps the entire original packet, header included, inside a new packet with its own header, typical between two gateways and able to hide internal addresses."
+      - id: cs-4a-multilayer
+        type: concept
+        term: "Multilayer protocol"
+        def: "A protocol stack carried inside another one, such as an industrial control protocol running over TCP/IP, which gains routing reach but keeps its own weaknesses and can hide a covert channel."
+      - id: cs-4a-converged
+        type: concept
+        term: "Converged protocol"
+        def: "A protocol that moves a specialised kind of traffic, once given its own network, onto ordinary Ethernet and IP, trading separate infrastructure for shared failure and attack surface."
+      - id: cs-4a-iscsi
+        type: concept
+        term: "iSCSI"
+        def: "A protocol that carries block-storage commands over TCP/IP, so servers can use disks on a storage array across an ordinary IP network instead of a dedicated storage fabric."
+      - id: cs-4a-rdma-ethernet
+        type: concept
+        term: "InfiniBand-style RDMA over Ethernet"
+        def: "Carrying remote direct memory access, first built for a dedicated high-performance fabric, over Ethernet, so one server's adapter writes straight into another's memory without the host operating system handling each packet."
+      - id: cs-4a-cxl
+        type: concept
+        term: "Compute Express Link (CXL)"
+        def: "An open interconnect built on the PCI Express physical layer that keeps memory coherent between processors, accelerators and memory expanders, so memory can be added or pooled outside the server's own board."
+      # mcq
+      - id: cs-4a-q01
+        type: mcq
+        q: "A web application firewall vendor and a network firewall vendor both offer to block a SQL injection attack seen in your web traffic. The network firewall filters on addresses, protocols and ports. Which layer must a control inspect to tell the malicious request from a normal one?"
+        choices:
+          - "Network layer, where the source address shows the attacker"
+          - "Transport layer, where the destination port shows the web service"
+          - "Application layer, where the content of the request is visible"
+          - "Session layer, where the connection between client and server is kept"
+        answer: 2
+        why: "The injected SQL is inside the HTTP request, which only a control reading application-layer content can see. The port tells you it is web traffic, not whether this request is malicious, so a layer 3-4 filter cannot decide."
+      - id: cs-4a-q02
+        type: mcq
+        q: "A company announces the address of its public DNS service from data centres on three continents. During a large flood of queries, each site carries roughly a third of the attack and service continues. Which addressing method explains this?"
+        choices:
+          - "Multicast, because one query reaches every site at once"
+          - "Anycast, because each packet is routed to the nearest of the sites announcing the address"
+          - "Broadcast, because the flood is spread to every host on the segment"
+          - "Unicast with round-robin DNS, because each answer names a different site's own address"
+        answer: 1
+        why: "With anycast the same address is announced from many places and routing sends each packet to the nearest, so a flood from around the world is split between sites. Round-robin DNS would hand out different addresses, not share one address."
+      - id: cs-4a-q03
+        type: mcq
+        q: "Two offices build an IPsec link using AH only. It worked in testing, but in production one office sits behind a provider's address translation and every packet now fails its integrity check. What is the cause?"
+        choices:
+          - "AH protects the IP header's addresses, which the translation rewrites"
+          - "AH encrypts the payload, and the translating device cannot read it"
+          - "AH needs a certificate on both ends, and the provider's device has stripped one of them"
+          - "AH runs only in tunnel mode, which address translation does not allow"
+        answer: 0
+        why: "AH's integrity check covers the unchanging fields of the IP header, including the addresses; when NAT rewrites an address the check fails. AH encrypts nothing, so it is not a matter of the device being unable to read the payload."
+      - id: cs-4a-q04
+        type: mcq
+        q: "Head office and a branch will connect over the internet. The requirement is that payloads are unreadable in transit and that an observer on the internet cannot learn the internal addresses of the hosts that talk. Which IPsec choice meets both?"
+        choices:
+          - "AH in transport mode between each pair of hosts"
+          - "ESP in transport mode between each pair of hosts"
+          - "AH in tunnel mode between the two gateways"
+          - "ESP in tunnel mode between the two gateways"
+        answer: 3
+        why: "ESP gives confidentiality, and tunnel mode wraps the whole original packet, internal addresses included, inside a new packet between the gateways. Transport-mode ESP encrypts the payload but leaves the original header and its addresses visible; AH never encrypts."
+      - id: cs-4a-q05
+        type: mcq
+        q: "A review finds that every laptop has IPv6 enabled by default, while the firewalls, the proxy and the intrusion detection sensors are configured only for IPv4. A device on the office segment has started advertising itself as an IPv6 router. What is the MOST serious consequence?"
+        choices:
+          - "IPv4 traffic will slow down noticeably because both protocols now share the same link"
+          - "Hosts may send traffic over IPv6 through a path none of the controls watch"
+          - "The laptops will lose their IPv4 addresses and drop off the network"
+          - "The proxy will reject IPv6 requests and log them as attacks"
+        answer: 1
+        why: "On a dual-stack host a rogue router advertisement can give the host an IPv6 route, and traffic sent that way bypasses IPv4-only filtering and monitoring. The IPv4 configuration keeps working, which is exactly why the gap goes unnoticed."
+      - id: cs-4a-q06
+        type: mcq
+        q: "A water utility carries an industrial control protocol over TCP/IP so that its control room can reach pumping stations over the corporate network. The protocol has no authentication, and the firewall allows the protocol's port from the control room subnet. What does this multilayer arrangement imply?"
+        choices:
+          - "Any host allowed through that port can send any command, including writes to the controllers"
+          - "TCP/IP adds authentication to the industrial protocol, so commands are now trusted"
+          - "The protocol can no longer be routed, so the stations are safe from outside networks"
+          - "The firewall can tell read commands from write commands, because it sees the protocol's port number"
+        answer: 0
+        why: "Carrying the protocol over TCP/IP gives it reach but adds no authentication, and a port rule allows every command the protocol has. Telling reads from writes needs inspection that understands the industrial protocol itself, not just its port."
+      - id: cs-4a-q07
+        type: mcq
+        q: "To save money, a team proposes running iSCSI traffic between database servers and the storage array over the same switched network as staff desktops, with no initiator authentication. What is the MOST significant weakness in this design?"
+        choices:
+          - "iSCSI cannot run over switched Ethernet, so the storage will not mount"
+          - "iSCSI encrypts the blocks it carries, so database performance will drop sharply"
+          - "Any desktop that can reach the array may connect to its disks"
+          - "Storage traffic will use multicast and flood the desktop ports"
+        answer: 2
+        why: "iSCSI is ordinary TCP/IP: whoever can reach the target can try to log in to it, and with no initiator authentication nothing stops them. That is why storage traffic is isolated and authenticated. iSCSI does not encrypt by itself."
+      - id: cs-4a-q08
+        type: mcq
+        q: "After phones were moved onto the data network, a worm outbreak saturated the office switches and every phone call dropped, including a call to emergency services. Before, voice had its own cabling. Which property of converged protocols does this show?"
+        choices:
+          - "Voice protocols carry their own encryption, which the worm broke"
+          - "Converged traffic is always routed out through the internet, and the internet link failed"
+          - "Converged networks need more bandwidth than separate ones can supply"
+          - "Voice now shares the failures and attacks of the data network it runs on"
+        answer: 3
+        why: "Convergence removes the separate voice network, so anything that disrupts the data network now disrupts voice too. That is why converged designs add separation, priority for voice and resilience; nothing here is about encryption."
+      - id: cs-4a-q09
+        type: mcq
+        q: "A research cluster moves bulk data between servers with RDMA over Ethernet. The security team relies on a host firewall and a host intrusion detection agent on each server to watch that traffic. Why is this reliance misplaced?"
+        choices:
+          - "RDMA traffic is always encrypted, so the agents see only ciphertext"
+          - "The adapters write straight into memory, bypassing the host's network stack"
+          - "RDMA works only between virtual machines on a single host, which is outside the agents' view"
+          - "Host agents can inspect only UDP, and RDMA uses TCP exclusively"
+        answer: 1
+        why: "RDMA's point is kernel bypass: the network adapter reads and writes application memory directly, so tools hooked into the host's network stack do not see those transfers. Protection has to come from isolating the fabric and controlling who can join it."
+      - id: cs-4a-q10
+        type: mcq
+        q: "A data centre plans to give several servers access to a shared pool of memory through a Compute Express Link switch, instead of fitting more memory in each server. From a security point of view, what changes?"
+        choices:
+          - "Memory now leaves each server's board, so host separation and the link need protecting"
+          - "Data held in the shared pool counts as data at rest, so the storage encryption policies apply to it"
+          - "The pool becomes part of the internet edge and needs a firewall in front of it"
+          - "Each server must run a VPN to the pool because the link uses IP addressing"
+        answer: 0
+        why: "With pooled memory, data in use travels over an external link and sits in a device shared by several hosts, so the design must keep hosts' memory apart and protect the link. The CXL specification defines link encryption and integrity for exactly this exposure. It is still memory, not storage, and the link is not an IP network."
+      - id: cs-4a-q11
+        type: mcq
+        q: "An administrator connects to a core switch over SSH and is warned that the switch's host key has changed since the last session. Nobody has told her of maintenance on the switch. What should she do?"
+        choices:
+          - "Accept the new key, since SSH will still encrypt the whole session either way"
+          - "Delete the stored key and reconnect so the warning disappears"
+          - "Check the new key's fingerprint through a separate trusted channel"
+          - "Switch to an unencrypted management protocol until the cause is known"
+        answer: 2
+        why: "A changed host key is what an adversary in the middle would produce, and also what a rebuilt switch produces. Only checking the fingerprint out of band tells them apart; accepting or deleting the key trusts an unverified server, and encryption to the wrong party protects nothing."
+      - id: cs-4a-q12
+        type: mcq
+        q: "An engineer must decide whether a new address range in a dual-stack design needs a rule for traffic sent to all hosts on a segment. For the IPv6 side of the design, how is that kind of traffic handled?"
+        choices:
+          - "IPv6 sends it to the segment's broadcast address, exactly as IPv4 does"
+          - "IPv6 sends it to the router, which copies it to the hosts it knows"
+          - "IPv6 delivers it by anycast to the nearest host on the segment"
+          - "IPv6 has no broadcast at all; such traffic goes to multicast groups instead"
+        answer: 3
+        why: "IPv6 removed broadcast entirely and uses multicast groups, such as the all-nodes group, for one-to-many traffic on a link. Rules and monitoring written around broadcast addresses therefore do not carry over to IPv6."
+      # best
+      - id: cs-4a-b01
+        type: mcq
+        best: true
+        q: "A manufacturer's legacy controllers speak an industrial protocol over TCP/IP with no authentication. The vendor cannot change the firmware and the lines must keep running. As security architect, which control BEST reduces the risk of unauthorised commands reaching the controllers?"
+        choices:
+          - "An intrusion detection sensor that alerts the operators on any unusual traffic sent to the controllers"
+          - "A protocol-aware firewall limiting senders and commands to those the line needs"
+          - "Replacing the controllers with newer models that support authenticated, signed commands"
+          - "An IPsec tunnel from the engineering workstation to each controller"
+        answer: 1
+        why: "The protocol cannot be fixed, so the best control is one that understands it and enforces who may send which commands, without touching the controllers."
+        whys:
+          - "Useful, but detective: it reports an unauthorised write after the controller has acted on it."
+          - "Best: it prevents unauthorised senders and commands at the network while the controllers stay as they are."
+          - "Solves the root cause, but the stem says the lines must keep running and the vendor cannot change them, so it is not available now."
+          - "Would need the controllers to run IPsec, which unchangeable legacy firmware does not support."
+      - id: cs-4a-b02
+        type: mcq
+        best: true
+        q: "The storage team wants iSCSI on the existing office network to avoid buying switches. The arrays hold the company's financial records, and the CFO's stated priority is that no one outside the database team can reach them. What should the security manager recommend as the BEST design?"
+        choices:
+          - "Carry iSCSI on the office network and enable logging on the arrays"
+          - "Carry iSCSI on the office network, but require authentication of each initiator that connects"
+          - "A separate storage segment with no route from the office, plus authentication of each initiator"
+          - "Replace iSCSI altogether with a dedicated Fibre Channel storage fabric for the arrays"
+        answer: 2
+        why: "Isolation stops office hosts reaching the arrays at all, and initiator authentication controls the hosts that remain; together they meet the stated priority at a modest cost."
+        whys:
+          - "Logging is detective; it records reach to the arrays rather than preventing it."
+          - "Good, but every office host can still reach the target and attack its login, which the priority forbids."
+          - "Best: no route from the office plus authentication meets the priority without a whole new fabric."
+          - "Also isolates storage, but at a cost the stem says the team is trying to avoid, when a separated IP segment achieves the same."
+      - id: cs-4a-b03
+        type: mcq
+        best: true
+        q: "The network team will turn on IPv6 routing across the company next quarter. Today the firewalls, proxy and monitoring are written for IPv4 only. Which action is MOST important to require before the switch-over?"
+        choices:
+          - "Extend firewall rules, proxy policy and monitoring to IPv6 with the same intent as for IPv4"
+          - "Disable IPv6 on the company's hosts until the network team has finished its rollout"
+          - "Train the help desk on IPv6 address formats so they can handle calls"
+          - "Buy new firewalls rated for higher throughput so they can carry both protocols at full load"
+        answer: 0
+        why: "Once IPv6 is routed, any control that sees only IPv4 leaves an open path; parity of policy and visibility is what keeps the rollout from creating one."
+        whys:
+          - "Most important: it closes the unwatched path the rollout would otherwise create."
+          - "Reasonable as a stopgap today, but it contradicts the planned rollout and does not prepare the controls for it."
+          - "Helps operations, but does nothing about traffic passing unfiltered and unseen."
+          - "Capacity may matter, but faster firewalls with IPv4-only rules still let IPv6 through unchecked."
+      - id: cs-4a-b04
+        type: mcq
+        best: true
+        q: "An audit finds 400 network devices managed by telnet and unencrypted HTTP. Some older devices may not support encrypted management. The CISO asks you to fix this without causing outages. What should you do FIRST?"
+        choices:
+          - "Disable telnet and HTTP on every one of the devices during tonight's maintenance window"
+          - "Place an intrusion detection sensor where it can watch all management sessions"
+          - "Move all management traffic onto a separate management network that users cannot reach"
+          - "Establish which devices support SSH and HTTPS, and plan the migration from that"
+        answer: 3
+        why: "The stem says some devices may not support encrypted management and outages are not acceptable, so knowing which devices can move comes before switching anything off."
+        whys:
+          - "Ends the cleartext protocols, but devices without SSH would become unmanageable, the outage the CISO ruled out."
+          - "Detective only: it watches cleartext credentials being sent rather than stopping it."
+          - "A sound later step, but it still carries credentials in clear text and does not tell you what each device supports."
+          - "First: the assessment decides which devices can be migrated safely and which need another answer."
+      - id: cs-4a-b05
+        type: mcq
+        best: true
+        q: "A research cluster uses RDMA over Ethernet because its jobs need the lowest possible latency; the business has rejected anything that slows transfers. The cluster shares switches with general servers. Which control BEST protects the RDMA traffic?"
+        choices:
+          - "Encrypt the transfers in the application before they are sent"
+          - "Put the RDMA fabric in an isolated segment that other servers cannot reach"
+          - "Install host intrusion detection on the cluster nodes to inspect transfers"
+          - "Turn off RDMA and use ordinary TCP instead, so that the host controls can see the traffic"
+        answer: 1
+        why: "RDMA bypasses the host, and the business will not accept slower transfers, so the control has to come from isolating who can reach the fabric."
+        whys:
+          - "Would protect confidentiality, but the added processing slows the transfers the business has refused to slow."
+          - "Best: it keeps other hosts off the fabric without touching transfer speed."
+          - "The agents cannot see RDMA transfers, because the adapter bypasses the host's network stack."
+          - "Restores visibility but throws away the performance the cluster exists for, which the business rejected."
+      - id: cs-4a-b06
+        type: mcq
+        best: true
+        q: "A regional office connects to head office over the internet. It must carry file sharing, voice and a legacy database protocol, none of which the applications encrypt, and the budget allows no change to the applications. Which option BEST protects all of this traffic?"
+        choices:
+          - "TLS added to each application by its developers"
+          - "A leased private line between the two offices, away from the internet"
+          - "IPsec AH between the two offices' gateways"
+          - "An IPsec ESP tunnel between the two offices' gateways"
+        answer: 3
+        why: "A gateway-to-gateway ESP tunnel encrypts every protocol between the sites without changing any application, which is exactly the constraint given."
+        whys:
+          - "Protects only applications that are changed, and the stem rules out changing them."
+          - "Keeps the traffic off the internet but does not encrypt it, and the provider's staff and equipment still carry it in clear."
+          - "Proves integrity and origin but leaves every payload readable."
+          - "Best: one tunnel encrypts all three kinds of traffic with no application changes."
+      # multi
+      - id: cs-4a-m01
+        type: multi
+        q: "A team comparing the two IPsec protocols for a site-to-site link has written down five claims. Which TWO are correct?"
+        choices:
+          - "AH encrypts the payload as well as authenticating it"
+          - "ESP can keep the payload confidential"
+          - "AH passes through address translation without any problem"
+          - "AH protects the integrity of unchanging fields of the outer IP header"
+          - "ESP in transport mode hides the original source and destination addresses"
+        answers: [1, 3]
+        why: "ESP encrypts; AH authenticates including the unchanging header fields. AH encrypts nothing, transport mode keeps the original header visible, and AH fails through NAT because the addresses it protects are rewritten."
+      - id: cs-4a-m02
+        type: multi
+        q: "An engineer writing the filtering policy for a new IPv6-only segment must list the kinds of destination address its hosts can use. Which THREE are IPv6 address types?"
+        choices:
+          - "Broadcast"
+          - "Unicast"
+          - "Anycast"
+          - "Directed broadcast"
+          - "Multicast"
+        answers: [1, 2, 4]
+        why: "IPv6 defines unicast, multicast and anycast. Broadcast, including directed broadcast to a remote subnet, exists only in IPv4; IPv6 uses multicast groups instead."
+      - id: cs-4a-m03
+        type: multi
+        q: "An architect is listing the traffic on a new data-centre Ethernet network that, a generation ago, would have needed its own separate network. Which THREE of these are converged protocols?"
+        choices:
+          - "Address Resolution Protocol"
+          - "iSCSI block storage"
+          - "A routing protocol exchanging routes between routers"
+          - "Voice over IP"
+          - "RDMA over Ethernet between cluster nodes"
+        answers: [1, 3, 4]
+
+        why: "Storage, voice and RDMA each once had a dedicated network and now ride on Ethernet and IP. ARP and routing protocols have always been part of the IP network itself, so there is nothing converged about them."
+      - id: cs-4a-m04
+        type: multi
+        q: "A plant runs an industrial protocol, which has no security of its own, over TCP/IP so that it can cross the corporate network. Which TWO risks follow from this multilayer arrangement?"
+        choices:
+          - "TCP/IP will encrypt the industrial commands, hiding them from the plant's monitoring"
+          - "The protocol becomes reachable from any routed network that the filters allow"
+          - "A filter that sees only addresses and ports cannot tell a harmless command from a harmful one"
+          - "The protocol will stop working because TCP/IP does not carry industrial traffic"
+          - "Every command will need a certificate, which the controllers cannot store"
+        answers: [1, 2]
+        why: "Running over TCP/IP widens reach, and a layer 3-4 filter sees only the port, not the command. TCP/IP adds no encryption or certificates, and it carries such protocols perfectly well."
+      # order
+      - id: cs-4a-o01
+        type: order
+        q: "A browser sends a request to a web server on another network. Put the forms the request takes in order as it moves down the sending host's stack."
+        steps:
+          - "Application data (the HTTP request)"
+          - "Transport segment (with TCP header and ports)"
+          - "Network packet (with IP header and addresses)"
+          - "Data-link frame (with Ethernet header and trailer)"
+          - "Bits on the medium"
+        why: "Each layer encapsulates what the layer above handed it: data becomes a segment, the segment a packet, the packet a frame, and the frame is sent as bits."
+      - id: cs-4a-o02
+        type: order
+        q: "Two gateways bring up an IPsec VPN for the first time. Put the stages in order."
+        steps:
+          - "The peers agree algorithms and run a Diffie-Hellman exchange to derive shared keys"
+          - "The peers prove their identities to each other with proofs bound to those keys"
+          - "Data flows protected under the security associations agreed for it"
+          - "The associations reach their lifetime and are renegotiated with fresh keys"
+        why: "Authentication is bound to keys from the Diffie-Hellman exchange, so that exchange comes first; data SAs exist only once the peers are authenticated (in IKEv1 in phase 2, in IKEv2 in the same exchange as the authentication), and rekeying comes when they expire."
+  - id: cs-4b
+    title: "Network architecture and segmentation"
+    domain: "4"
+    goal: "I can read a network's transport architecture, performance figures and traffic flows, and choose the physical, logical or micro-segmentation and edge controls a design needs."
+    notes: |
+      CCNA taught you how switches, VLANs and routing work, and ISC2 CC introduced segmentation and Zero Trust. Here the question is **which separation a requirement needs** and what each design leaves unseen.
+
+      ## Transport architecture
+
+      - **Topology** (star, mesh, ring, bus) sets where single points of failure and choke points for inspection sit.
+      - **Planes**: the **data plane** forwards traffic; the **control plane** decides where it goes (routing, spanning tree, an SDN controller); the **management plane** is how people and tools configure and watch devices (SSH, web consoles, SNMP, APIs). An attacker on the management plane owns the device, so it is the one to fence off hardest.
+      - **Switching**: **cut-through** forwards a frame as soon as it has read the destination address (lowest latency, but a corrupted frame is passed on); **store-and-forward** receives the whole frame, checks its frame check sequence and drops bad ones (more latency, which grows with frame size).
+
+      ## Performance metrics
+
+      | Metric | Means | Hurts |
+      |---|---|---|
+      | Bandwidth | the capacity a link is rated for | bulk transfers when exhausted |
+      | Throughput | what actually gets through | shows real congestion and loss |
+      | Latency | delay from one end to the other | interactive and real-time traffic |
+      | Jitter | variation in that delay | voice and video |
+      | Signal-to-noise ratio | wanted signal against background noise | errors and retransmissions, mostly on wireless and long copper |
+
+      Measure and baseline these before buying capacity: they tell you whether the problem is capacity at all.
+
+      ## Flows and segmentation
+
+      **North-south** traffic crosses the edge (in from or out to the internet); **east-west** moves between systems inside. A perimeter firewall sees only north-south, which is why lateral movement goes unseen.
+
+      | Kind | Examples | Separation by |
+      |---|---|---|
+      | Physical | **out-of-band** management network, **air gap** | separate cables and devices (in-band means sharing the production links) |
+      | Logical | VLAN, VPN, **VRF** (several routing tables on one router, so overlapping addresses stay apart), **virtual domain** (one security appliance split into independent instances, each with its own policy and administrators) | configuration on shared hardware |
+      | Micro-segmentation | policy per workload: **distributed firewalls** in each host or hypervisor, routing and IDS/IPS between workloads, Zero Trust checks on every flow | identity and policy, not address range |
+
+      Micro-segmentation often runs on an **overlay**: traffic between workloads is **encapsulated** in an outer packet between tunnel endpoints, so a physical firewall in the path sees only the tunnel; inspection must happen inside the overlay.
+
+      ## Edge networks
+
+      **Ingress** filtering controls what comes in; **egress** filtering controls what leaves, and is what stops a compromised server calling home. **Peering** connects directly to another network (a provider, a partner, an exchange): accept from a peer only the routes it is entitled to announce. A **route origin authorization** (ROA) is a signed statement from the holder of an address range naming the network (autonomous system) allowed to originate routes for it; networks that validate routes refuse announcements of that range from any other origin.
+    items:
+      - id: cs-4b-cut-through
+        type: concept
+        term: "Cut-through switching"
+        def: "A forwarding method in which a switch starts sending a frame on as soon as it has read the destination address, giving the lowest delay but passing on frames that turn out to be corrupted."
+      - id: cs-4b-store-forward
+        type: concept
+        term: "Store-and-forward switching"
+        def: "A forwarding method in which a switch receives a whole frame and checks its error-detection field before sending it on, dropping damaged frames at the cost of delay that grows with frame size."
+      - id: cs-4b-mgmt-plane
+        type: concept
+        term: "Management plane"
+        def: "The functions through which people and tools configure, monitor and maintain network devices, such as remote consoles, device APIs and monitoring protocols, as distinct from deciding routes or forwarding traffic."
+      - id: cs-4b-jitter
+        type: concept
+        term: "Jitter"
+        def: "Variation in the delay between packets of the same stream, which breaks up voice and video even when the average delay and the spare capacity look fine."
+      - id: cs-4b-snr
+        type: concept
+        term: "Signal-to-noise ratio (SNR)"
+        def: "How strong the wanted signal is compared with the background interference on a medium, which when low causes bit errors, retransmissions and slower links."
+      - id: cs-4b-east-west
+        type: concept
+        term: "East-west traffic"
+        def: "Traffic that moves between systems inside the same data centre or network, never crossing the internet edge, and so never seen by a perimeter firewall."
+      - id: cs-4b-oob
+        type: concept
+        term: "Out-of-band management"
+        def: "Reaching device consoles and management interfaces through a separate network of their own, so administration works and stays apart even when the production links are down or under attack."
+      - id: cs-4b-vrf
+        type: concept
+        term: "Virtual routing and forwarding (VRF)"
+        def: "Keeping several independent routing tables in one router, so networks with overlapping addresses can share the hardware without their traffic ever mixing."
+      - id: cs-4b-vdom
+        type: concept
+        term: "Virtual domain (security appliance)"
+        def: "One firewall or security appliance divided into separate logical instances, each with its own interfaces, policy and administrators, so several parts of an organisation share hardware but not control."
+      - id: cs-4b-dist-fw
+        type: concept
+        term: "Distributed firewall"
+        def: "Filtering enforced at each workload, in the host or its hypervisor, under one central policy, so traffic between two servers is checked even when they sit on the same segment."
+      - id: cs-4b-peering
+        type: concept
+        term: "Peering"
+        def: "Connecting an organisation's network directly to another network, such as a provider, partner or exchange point, to swap traffic without going through a transit provider."
+      - id: cs-4b-egress
+        type: concept
+        term: "Egress filtering"
+        def: "Controlling which traffic may leave a network or segment, by destination, protocol and service, so a compromised host cannot freely send data out or contact its controller."
+      # mcq
+      - id: cs-4b-q01
+        type: mcq
+        q: "A network engineer notices that frames with bad error-check values received on one port are still being sent out of other ports of the same switch, where the receiving hosts discard them. The switch is tuned for the lowest possible delay. Which switching method explains this?"
+        choices:
+          - "Store-and-forward, because it buffers frames until the link is free"
+          - "Cut-through, because it starts forwarding before the frame's error check has arrived"
+          - "Spanning tree, because a port that should be blocking has started forwarding"
+          - "Layer 3 switching, because it ignores the data-link trailer altogether"
+        answer: 1
+        why: "Cut-through starts forwarding once the destination address is read, before the frame check sequence at the end has arrived, so damaged frames go out. Store-and-forward would have checked and dropped them."
+      - id: cs-4b-q02
+        type: mcq
+        q: "Calls on a new voice service break up for a few seconds at a time. Monitoring shows the link at 30 percent utilisation and the average delay well within target, but the gap between successive voice packets swings widely. Which metric explains the problem?"
+        choices:
+          - "Bandwidth"
+          - "Throughput"
+          - "Signal-to-noise ratio"
+          - "Jitter"
+        answer: 3
+        why: "Uneven packet spacing is jitter, and real-time voice cannot absorb much of it. Capacity is not the issue at 30 percent use, and average delay is fine."
+      - id: cs-4b-q03
+        type: mcq
+        q: "A site has a link rated at 1 Gb/s to its data centre, yet file copies never move faster than about 300 Mb/s, even at night when nothing else runs. Which figure is the 300 Mb/s?"
+        choices:
+          - "Throughput"
+          - "Bandwidth"
+          - "Latency"
+          - "Jitter"
+        answer: 0
+        why: "Throughput is what actually gets through; bandwidth is the rated capacity of 1 Gb/s. The difference points at something limiting the transfer, such as delay over the path, loss or the hosts."
+      - id: cs-4b-q04
+        type: mcq
+        q: "In a workshop full of welding equipment, wireless scanners keep retransmitting and their data rates drop sharply whenever the welders are working, though the access points are close by. Which measurement would MOST directly confirm the cause?"
+        choices:
+          - "Throughput across the uplink from the access points to the core"
+          - "Jitter on the voice traffic that crosses the wireless network"
+          - "Signal-to-noise ratio on the wireless channel"
+          - "Latency from the scanners to their server"
+        answer: 2
+        why: "Electrical noise from the welders raises the noise floor, so the signal-to-noise ratio falls and errors rise. The other measurements would show the effect, not the cause."
+      - id: cs-4b-q05
+        type: mcq
+        q: "An attacker who took over one web server moved to a database server on the same segment and copied data from it. The perimeter firewall's logs show nothing unusual, and it is working correctly. Why did it see nothing?"
+        choices:
+          - "The attacker used encryption, which the perimeter firewall cannot inspect"
+          - "The traffic was east-west and never crossed the perimeter"
+          - "The perimeter firewall filters only inbound traffic, never the outbound"
+          - "The database server had a host firewall that took over the logging"
+        answer: 1
+        why: "Server-to-server traffic inside the segment does not pass the perimeter at all, so encryption is beside the point: the firewall never had the chance to look."
+      - id: cs-4b-q06
+        type: mcq
+        q: "A penetration tester on the staff Wi-Fi reaches the SSH login and the web console of the core routers. Routing and forwarding work normally. Which plane of the routers is exposed?"
+        choices:
+          - "Management plane"
+          - "Data plane"
+          - "Control plane"
+          - "User plane"
+        answer: 0
+        why: "SSH and web consoles are how devices are administered: the management plane. The control plane builds routes, and the data plane forwards traffic; neither is what the tester reached."
+      - id: cs-4b-q07
+        type: mcq
+        q: "During a traffic flood that saturated the data-centre uplinks, administrators could not log in to the routers and firewalls to apply filters, because their sessions used the same links. Which change addresses this?"
+        choices:
+          - "Moving device management to SSH instead of a web console"
+          - "Adding a host firewall to each administrator's workstation"
+          - "Raising the priority of SSH traffic on the production links"
+          - "Building an out-of-band network for device management"
+        answer: 3
+        why: "Management that shares the production links is in-band and fails with them. A separate out-of-band network keeps it reachable. Priority on the saturated links may help a little but still shares their fate."
+      - id: cs-4b-q08
+        type: mcq
+        q: "A service provider must carry two customers' networks through the same edge router. Both customers use the 10.0.0.0/8 range internally, and their traffic must never reach each other. Which feature fits?"
+        choices:
+          - "Separate VLANs on the router's switch ports"
+          - "Port security on the customer-facing interfaces"
+          - "Virtual routing and forwarding instances"
+          - "An access list between the two customers"
+        answer: 2
+        why: "VRF gives each customer its own routing table on the shared router, so overlapping addresses coexist and never mix. VLANs separate at layer 2 but the router would still hold one table with two identical routes."
+      - id: cs-4b-q09
+        type: mcq
+        q: "Three business units share one large firewall appliance. Each wants its own policy and its own administrators, and none may see or change the others' rules. Which feature meets this on the shared hardware?"
+        choices:
+          - "Virtual domains on the appliance"
+          - "Separate VLAN interfaces for each unit"
+          - "Separate rule sections with comments"
+          - "Role-based read-only accounts for auditors"
+        answer: 0
+        why: "Virtual domains split one appliance into independent instances, each with its own policy and administrators. VLAN interfaces and rule sections still sit in one policy that any firewall administrator can change."
+      - id: cs-4b-q10
+        type: mcq
+        q: "Virtual machines on different hosts talk over an overlay: each frame is wrapped in an outer packet between the hosts' tunnel endpoints. The physical firewall between the server racks now logs only traffic between those endpoints. What does this mean for inspection?"
+        choices:
+          - "The physical firewall can still filter each virtual machine's traffic by the outer packet's port"
+          - "Inspection must move into the overlay, such as a distributed firewall per host"
+          - "The overlay encrypts all traffic, so no inspection is possible anywhere"
+          - "The virtual machines must move to one host so the firewall sees them"
+        answer: 1
+        why: "Encapsulation hides the inner addresses from devices on the underlay, so policy has to be enforced where the inner traffic is visible, at the hypervisor or host. Encapsulation alone is not encryption."
+      - id: cs-4b-q11
+        type: mcq
+        q: "An investigation finds a compromised file server sent data for weeks to an internet address over port 443. File servers here never need to start connections to the internet. The firewall allows all outbound traffic. Which control was missing?"
+        choices:
+          - "Ingress filtering on the internet connection"
+          - "A web application firewall placed in front of the file server"
+          - "A load balancer in front of the file servers"
+          - "Default-deny egress filtering for the server segment"
+        answer: 3
+        why: "Egress filtering decides what may leave. With servers that never need outbound connections, denying them by default would have stopped the exfiltration. Ingress filtering and a WAF only look at what comes in."
+      - id: cs-4b-q12
+        type: mcq
+        q: "A company peers directly with a partner network at an exchange point. One day the partner's router, misconfigured, starts announcing routes for large parts of the internet, and the company's outbound traffic starts flowing through the partner. Which control would have prevented this?"
+        choices:
+          - "Encrypting all of the traffic sent across the peering link with IPsec"
+          - "Doubling the capacity of the peering link"
+          - "Filtering the peer's announcements to the ranges it may announce"
+
+          - "Blocking all inbound traffic from the peer's address space"
+        answer: 2
+        why: "Filtering the routes received from a peer to the prefixes it owns stops a leak or hijack from redirecting traffic. Encryption protects content but still sends it the wrong way."
+      # best
+      - id: cs-4b-b01
+        type: mcq
+        best: true
+        q: "After an intrusion spread from a web server to database servers on the same segment, the CISO wants lateral movement inside the data centre stopped. The servers cannot be re-addressed this year. Which control BEST meets this?"
+        choices:
+          - "Split the servers into new VLANs by role, and route all traffic between those VLANs through a firewall"
+          - "Micro-segmentation with distributed firewalls enforcing allowed flows per workload"
+          - "A next-generation firewall at the data centre's internet edge"
+          - "An intrusion detection sensor on the data centre's core switch uplink"
+        answer: 1
+        why: "Distributed firewalls enforce policy per workload without changing addresses, which is the constraint that rules out re-segmenting by VLAN."
+        whys:
+          - "Would separate roles, but moving servers to new VLANs means re-addressing them, which the stem rules out."
+          - "Best: it stops lateral movement between workloads and leaves the addressing as it is."
+          - "Sees north-south traffic only; the lateral movement never crosses the edge."
+          - "Detective, and placed on an uplink that same-segment traffic may never cross."
+      - id: cs-4b-b02
+        type: mcq
+        best: true
+        q: "Administrators must be able to reach routers and firewalls even while the production links are saturated by an attack. The budget for this has been approved. Which design BEST meets the requirement?"
+        choices:
+          - "An access list allowing management only from the administrators' subnet"
+          - "A jump server with session recording through which all management passes"
+          - "A dedicated out-of-band network to each device's management port"
+          - "Higher priority for management traffic across the production links"
+        answer: 2
+        why: "Only a separate network keeps management reachable when the production links are full; the others still ride on those links."
+        whys:
+          - "Good hygiene, but still in-band, so it fails when the links are saturated."
+          - "Controls and records who manages devices, but its traffic still crosses the saturated links."
+          - "Best: separate physical paths keep management working whatever happens to production traffic."
+          - "Helps under moderate load, but a saturating flood can still starve every class of traffic on the link."
+      - id: cs-4b-b03
+        type: mcq
+        best: true
+        q: "A safety system is kept air-gapped by regulation, with no network connection of any kind allowed. It needs vendor updates every quarter. Which approach BEST delivers the updates?"
+        choices:
+          - "Connect it to the plant network for one hour each quarter, under change control and with monitoring"
+          - "Install a one-way data diode so updates can only flow into the system"
+          - "Have the vendor's engineer install updates from their own laptop on site"
+          - "Dedicated media, checked on a scanning station, under a written transfer procedure"
+        answer: 3
+        why: "The regulation forbids any network connection, so the only compliant path is controlled media, checked before it crosses the gap."
+        whys:
+          - "Under change control, but it is a network connection, which breaks the air gap the regulation demands."
+          - "A strong one-way control, but it is still a network connection, which the regulation forbids."
+          - "Keeps the gap, but brings an unmanaged device into contact with the system with no checks on what it carries."
+          - "Best: no connection is made, and the media is controlled and checked before it reaches the system."
+      - id: cs-4b-b04
+        type: mcq
+        best: true
+        q: "A trading floor's switches use cut-through forwarding because every microsecond of delay costs money, and the business has refused any change that adds latency. Security wants visibility of traffic on that network. Which option BEST fits?"
+        choices:
+          - "A passive network tap feeding an intrusion detection sensor outside the path"
+          - "An inline intrusion prevention system on the trading uplinks"
+          - "Switching the trading switches to store-and-forward to drop bad frames"
+          - "A host-based firewall with deep inspection on the trading servers"
+        answer: 0
+        why: "A tap copies traffic to a sensor outside the forwarding path, so visibility costs no delay, which is the constraint."
+        whys:
+          - "Best: full visibility with nothing added to the trading path."
+          - "Can block as well as see, but sits in the path and adds the latency the business refused."
+          - "Adds delay on every frame, which the business refused, and gives no security visibility."
+          - "Adds processing delay on each server, the very cost the business will not accept."
+      - id: cs-4b-b05
+        type: mcq
+        best: true
+        q: "The board's stated top risk is data theft from the server estate, and investigations show attackers usually exfiltrate over ordinary web ports. Servers here only need to reach a handful of update and partner services. Which control MOST reduces this risk?"
+        choices:
+          - "Data loss prevention scanning on outbound email"
+          - "Stronger ingress filtering at the internet edge"
+          - "Default-deny egress from server segments, allowing only the named destinations"
+          - "An intrusion detection signature set covering the known exfiltration tools and their traffic"
+        answer: 2
+        why: "Servers need few destinations, so denying everything else outbound removes the path exfiltration uses, whatever the tool."
+        whys:
+          - "Covers email, but the attackers use web ports, not mail."
+          - "Controls what comes in; the risk named is what goes out."
+          - "Best: it closes the outbound path itself at little cost, given how few destinations servers need."
+          - "Detective, and blind to tools it has no signature for."
+      - id: cs-4b-b06
+        type: mcq
+        best: true
+        q: "After a merger, two networks with overlapping private address ranges must share the acquiring company's core routers within a month, while a full re-addressing project takes a year. Until then the two networks need to share the routers, not exchange traffic. Which approach is BEST for the interim?"
+        choices:
+          - "Re-address the acquired network before connecting it to the core"
+          - "Give each company's network its own VRF on the core routers"
+          - "Separate the two networks with VLANs on the core switches"
+          - "Translate every acquired address through NAT at the core"
+        answer: 1
+        why: "VRFs let the overlapping ranges coexist on the shared routers now, leaving re-addressing to the long-term project."
+        whys:
+          - "The clean end state, but it takes a year and the deadline is a month."
+          - "Best: separate routing tables handle the overlap at once on the existing hardware."
+          - "VLANs separate layer 2 only; the routers would still face two identical routes in one table."
+          - "Workable, but translation is for networks that must talk to each other, which these need not yet; wholesale NAT at the core breaks protocols and complicates logging."
+      - id: cs-4b-b07
+        type: mcq
+        best: true
+        q: "The cardholder-data environment's firewall must be administered separately from the rest of the company's rules. The assessor accepts logical separation if policy and administration are fully separate, and the budget is tight. Which option BEST meets this?"
+        choices:
+          - "Buy a separate physical firewall dedicated to the cardholder-data environment alone"
+          - "Keep one policy and add comments marking the cardholder-data rules"
+          - "Use a virtual domain on the existing appliance, with its own separate policy and administrators"
+          - "Restrict changes to the cardholder-data rules by a written instruction to the network team"
+        answer: 2
+        why: "The assessor accepts logical separation, and a virtual domain gives separate policy and administration without new hardware."
+        whys:
+          - "Fully separate, but more than the assessor requires, at a cost the budget does not allow."
+          - "Comments separate nothing: any firewall administrator can still change those rules."
+          - "Best: meets the separation the assessor accepts on hardware already owned."
+          - "An administrative control with no technical separation behind it."
+      - id: cs-4b-b08
+        type: mcq
+        best: true
+        q: "Users complain that a business application is slow across the WAN, and a manager proposes doubling the link's capacity. Nobody has measured anything yet. As the person responsible for the network, what should you do FIRST?"
+        choices:
+          - "Order the larger link now so the users get relief as quickly as possible"
+          - "Apply traffic shaping to give the application priority"
+          - "Replace the branch switches with faster models that have bigger buffers"
+          - "Measure latency, throughput and loss on the path against a baseline"
+        answer: 3
+        why: "Without measurements nobody knows whether capacity is the problem at all; measuring first decides which fix, if any, is worth paying for."
+        whys:
+          - "May be money wasted if the cause is latency or loss rather than capacity."
+          - "A reasonable fix for congestion, but it assumes a cause not yet shown."
+          - "Guesses at a cause, and the slowness is on the WAN, not in the branch."
+          - "First: the measurements show whether the problem is capacity, delay or loss, and so which fix is right."
+      - id: cs-4b-b09
+        type: mcq
+        best: true
+        q: "A company adopting Zero Trust has segmented its network into zones, but inside each zone any workload can still reach any other. Its stated goal is that a single compromised workload can reach only what its role needs. Which step BEST advances that goal?"
+        choices:
+          - "Per-workload policy that denies each workload any flow its role does not require"
+          - "Split each zone into several smaller zones, each with a firewall at its boundary"
+          - "Encrypt all traffic between the zones with IPsec tunnels"
+          - "Require strong, unique administrator passwords on the servers"
+        answer: 0
+        why: "The goal is about reach from one workload, so policy must apply to each workload's flows, not to larger zones."
+        whys:
+          - "Best: each workload reaches only what its role requires, which is the stated goal."
+          - "Shrinks the zones, but inside each smaller zone workloads still reach each other freely."
+          - "Protects traffic between zones but does not limit what a compromised workload can reach."
+          - "Hardens logons but leaves every network path open."
+
+      # multi
+      - id: cs-4b-m01
+        type: multi
+        q: "A network team must choose a switching method for a storage network where corrupted frames must never be passed on. Which TWO statements describe store-and-forward switching?"
+        choices:
+          - "It forwards a frame as soon as it has read the destination address"
+          - "It passes on frames that fail their error check"
+          - "It checks each frame's error-detection field before forwarding it"
+          - "Its forwarding delay grows with the size of the frame"
+          - "It makes forwarding decisions on IP addresses"
+        answers: [2, 3]
+        why: "Store-and-forward receives the whole frame and checks it, so delay grows with frame length. Forwarding on the destination address alone, and passing on bad frames, describe cut-through; IP addresses are layer 3, not switching method."
+      - id: cs-4b-m02
+        type: multi
+        q: "An architect is asked which separations in a proposed design are physical rather than logical. Which TWO are physical segmentation?"
+        choices:
+          - "A VLAN for the finance team"
+          - "Virtual routing and forwarding instances on the core routers"
+          - "A dedicated out-of-band network for device management"
+          - "A site-to-site VPN between two offices"
+          - "An air-gapped control system with no network connection"
+        answers: [2, 4]
+        why: "Out-of-band management and air gaps use separate cables and devices. VLANs, VRFs and VPNs all separate traffic by configuration on shared infrastructure."
+      - id: cs-4b-m03
+        type: multi
+        q: "A company is moving to a video conferencing service. The links have ample spare capacity, yet some calls are poor. Which TWO metrics most directly decide real-time call quality here?"
+        choices:
+          - "Latency"
+          - "Link bandwidth"
+          - "Jitter"
+          - "Number of VLANs on the access switches"
+          - "Size of the switch address tables"
+        answers: [0, 2]
+        why: "Real-time media suffers from delay and from variation in delay. Bandwidth is stated to be ample, and VLAN counts and address-table sizes do not set call quality."
+      # order
+      - id: cs-4b-o01
+        type: order
+        q: "A store-and-forward switch handles a frame arriving from a host. Put its steps in order."
+        steps:
+          - "Receive bits until the whole frame, trailer included, is in the buffer"
+          - "Compute the error check over the frame and compare it with the trailer's value"
+          - "Drop the frame if the two differ; otherwise release it for forwarding"
+          - "Send the frame out of the port the address table gives for its destination"
+        why: "The method is named for its order: nothing is sent until the whole frame has arrived and passed its check. A switch may look the address up while the frame is still arriving, which is why the lookup is not a step of its own here."
+      - id: cs-4b-o02
+        type: order
+        q: "Two virtual machines on different hosts talk across an overlay network. Put the path of one frame in order."
+        steps:
+          - "The source virtual machine sends an ordinary frame"
+          - "The source host's tunnel endpoint wraps it in an outer packet with the segment's identifier"
+          - "The physical network routes the outer packet between the two hosts"
+          - "The destination host's tunnel endpoint removes the outer packet"
+          - "The destination virtual machine receives the original frame"
+        why: "Encapsulation happens at the sending endpoint and is removed at the receiving one; in between, the underlay sees only the outer packet."
+  - id: cs-4c
+    title: "Wireless, cellular, cloud and software-defined networks"
+    domain: "4"
+    goal: "I can judge the security of Wi-Fi, Bluetooth, Zigbee, satellite and cellular links, of content delivery networks and virtual private clouds, and of networks run by software, and say how they are watched and managed."
+    notes: |
+      Security+ and CCNA taught you WPA2 and WPA3, EAP, evil twins and the idea of SDN. CISSP asks which of these a design should rely on, and what new things there are to protect when a network becomes software.
+
+      ## Wireless
+
+      | Technology | What matters for security |
+      |---|---|
+      | Wi-Fi personal (shared passphrase) | WPA2's four-way handshake can be captured and the passphrase guessed **offline**; WPA3's **SAE** exchange resists offline guessing and gives forward secrecy |
+      | Wi-Fi enterprise (802.1X) | each user or device authenticates to a RADIUS server through EAP. **EAP-TLS**: certificates on both sides. PEAP and EAP-TTLS: server certificate plus a password inside the tunnel, so clients **must validate the server certificate** or an evil twin collects credentials |
+      | Bluetooth | short range, pairing-based. **Bluesnarfing** steals data from a device; bluejacking only pushes unsolicited messages. Keep devices non-discoverable, pair deliberately, patch |
+      | Zigbee | low-power mesh for sensors and building systems; devices relay for each other and are too small for agents, so control sits at the **coordinator or gateway** that bridges them to IP |
+      | Satellite | a downlink covers a wide footprint that anyone with a receiver can pick up, so **encrypt end to end**; geostationary links add hundreds of milliseconds of delay |
+
+      ## Cellular
+
+      4G and 5G encrypt the radio link, but fake base stations still try to track and downgrade phones. 5G can send the subscriber's permanent identity **concealed** (encrypted) rather than in clear. **Network slicing** runs logically separate end-to-end networks for different uses on one shared 5G infrastructure.
+
+      ## Content delivery networks and virtual private clouds
+
+      A **CDN** caches content on edge servers near users; it absorbs floods across many sites and can filter requests at the edge. It only protects you if the **origin accepts traffic from the CDN alone**. A **virtual private cloud** is an isolated network in a provider's cloud; you own its subnets, route tables and filters, and a single route to the internet gateway can expose a database.
+
+      ## Software-defined networks
+
+      **SDN** moves the control plane into a **controller**: it talks to switches through **southbound** interfaces and to applications and orchestration through **northbound APIs**. Whoever controls the controller or an over-privileged API token controls the network. **SD-WAN** steers branch traffic over several links (often broadband) under central policy, so its tunnels must be encrypted. **Network functions virtualization** runs firewalls, routers and load balancers as software on shared servers, so the hypervisor becomes part of every function's security. **Software-defined security** applies the same idea to controls: policy written as code and pushed through APIs, so guardrails are applied automatically and consistently wherever networks are created.
+
+      ## Monitoring and management
+
+      **Observability** means being able to explain the network's behaviour from its outputs (metrics, logs, flow records, traces), not only to see that a device is up. **Flow records** show who talked to whom and how much, without payloads. **Traffic shaping** delays or queues lower-priority traffic to keep critical traffic within its needs. **Capacity** management trends use against limits ahead of time; **fault detection and handling** finds a failed link or device and fails over or repairs it.
+    items:
+      - id: cs-4c-sae
+        type: concept
+        term: "Simultaneous Authentication of Equals (SAE)"
+        def: "The passphrase-based key exchange of WPA3-Personal, designed so a captured exchange cannot be used to guess the passphrase offline and so each session gets fresh keys."
+      - id: cs-4c-eap-tls
+        type: concept
+        term: "EAP-TLS"
+        def: "An 802.1X authentication method in which both the client and the authentication server prove themselves with certificates, so no password is sent or stored for the network."
+      - id: cs-4c-bluesnarfing
+        type: concept
+        term: "Bluesnarfing"
+        def: "Unauthorised access to data such as contacts, messages or files on a device through its short-range wireless connection, without the owner's knowledge."
+      - id: cs-4c-zigbee
+        type: concept
+        term: "Zigbee"
+        def: "A low-power, low-rate wireless mesh protocol for sensors, lighting and building or industrial controls, in which devices relay one another's traffic to a coordinator."
+      - id: cs-4c-slicing
+        type: concept
+        term: "Network slicing"
+        def: "Running several logically separate end-to-end networks, each with its own performance and isolation, on one shared 5G infrastructure."
+      - id: cs-4c-cdn
+        type: concept
+        term: "Content delivery network (CDN)"
+        def: "A distributed set of edge servers that cache and serve a site's content close to its users, spreading load and absorbing floods before they reach the origin server."
+      - id: cs-4c-northbound
+        type: concept
+        term: "Northbound API"
+        def: "The interface through which applications and orchestration tools tell a software-defined network's controller what they want, as opposed to the interface the controller uses to program switches."
+      - id: cs-4c-sd-wan
+        type: concept
+        term: "SD-WAN"
+        def: "Wide-area networking in which a central controller steers branch traffic across several links, such as broadband, cellular and private circuits, by policy and by measured link quality."
+      - id: cs-4c-nfv
+        type: concept
+        term: "Network functions virtualization (NFV)"
+        def: "Running network functions such as routers, firewalls and load balancers as software on general-purpose servers instead of dedicated appliances."
+      - id: cs-4c-vpc
+        type: concept
+        term: "Virtual private cloud (VPC)"
+        def: "A logically isolated network inside a public cloud provider's infrastructure, whose subnets, routes and traffic filters the customer defines and is responsible for."
+      - id: cs-4c-observability
+        type: concept
+        term: "Observability"
+        def: "The ability to explain why a network or system behaves as it does from what it emits, such as metrics, logs, flow records and traces, rather than only knowing whether each part is up."
+      - id: cs-4c-shaping
+        type: concept
+        term: "Traffic shaping"
+        def: "Delaying or queuing selected traffic so that its rate stays within a set profile, keeping room on a link for traffic that matters more."
+      - id: cs-4c-sds
+        type: concept
+        term: "Software-defined security"
+        def: "Security controls expressed as policy in software and applied through APIs and automation, independent of the hardware underneath, so they follow workloads and networks as they are created and changed."
+      # mcq
+      - id: cs-4c-q01
+        type: mcq
+        q: "A tester captures the four-way handshake of a phone joining a WPA2-Personal network, then recovers the passphrase on her own computer overnight. The company moves to WPA3-Personal. What property of the new mode defeats this attack?"
+        choices:
+          - "It replaces the passphrase with a certificate on each device"
+          - "Its key exchange cannot be used to test guesses offline"
+          - "It hides the network name so the handshake cannot be found"
+          - "It sends every passphrase guess to a RADIUS server for checking"
+        answer: 1
+        why: "SAE is built so that a recorded exchange gives nothing to test guesses against offline; each guess needs a live exchange with the network. WPA3-Personal still uses a passphrase, not certificates or RADIUS."
+      - id: cs-4c-q02
+        type: mcq
+        q: "A company's wireless policy says that both the laptop and the network must prove their identity with certificates, and that no password may be used for network access. Which 802.1X method meets the policy?"
+        choices:
+          - "PEAP with an inner password exchange"
+          - "EAP-TTLS with an inner password"
+          - "EAP-TLS"
+          - "WPA3-Personal with SAE"
+        answer: 2
+        why: "EAP-TLS authenticates both sides with certificates. PEAP and EAP-TTLS use a server certificate but authenticate the user with a password inside the tunnel; WPA3-Personal uses a shared passphrase."
+      - id: cs-4c-q03
+        type: mcq
+        q: "Attackers set up an access point with the corporate network name in the car park. Laptops using PEAP connected to it and sent password exchanges that the attackers later cracked. Which configuration weakness let this happen?"
+        choices:
+          - "The laptops did not validate the authentication server's certificate"
+          - "The corporate network used WPA2 instead of WPA3 encryption"
+          - "The access points broadcast the network name in their beacons"
+          - "The RADIUS server's shared secret with the access points was weak and guessable"
+        answer: 0
+        why: "PEAP's protection rests on the client checking the server certificate; if it accepts any certificate, a fake access point can terminate the tunnel and collect the inner exchange. The real RADIUS server was never involved."
+      - id: cs-4c-q04
+        type: mcq
+        q: "At a trade fair an executive's phone, left discoverable, had its contact list and recent messages copied. The phone never showed a pairing request. What was this?"
+        choices:
+          - "Bluejacking"
+          - "An evil twin access point"
+          - "A fake cellular base station"
+          - "Bluesnarfing"
+        answer: 3
+        why: "Copying data from a device over Bluetooth without the owner's consent is bluesnarfing. Bluejacking only sends unsolicited messages and takes nothing."
+      - id: cs-4c-q05
+        type: mcq
+        q: "A smart building's light and temperature sensors use Zigbee. The devices are too small to run any security agent, and they reach the building management system through one gateway that bridges them to the IP network. Where can the security team BEST enforce control over this traffic?"
+        choices:
+          - "On each sensor, by installing a host firewall in its firmware"
+          - "At the gateway and the IP segment it connects to"
+          - "On the building management server's endpoint protection"
+          - "At the internet edge firewall of the building"
+        answer: 1
+        why: "The gateway is where Zigbee traffic meets the IP network, so filtering and segmentation there limit what the sensors can reach and what can reach them. The sensors cannot run agents, and the edge firewall never sees this internal traffic."
+      - id: cs-4c-q06
+        type: mcq
+        q: "A mining company links remote sites to head office by geostationary satellite. A consultant says the link must carry its own encryption even though the provider's network is private. Which property of satellite links MOST supports this?"
+        choices:
+          - "The long delay on the link gives an attacker time to change packets before they arrive"
+          - "Satellite links always use cleartext protocols for their management"
+          - "Anyone with a receiver inside the downlink's wide footprint can pick it up"
+          - "Satellite providers are not allowed to encrypt customer traffic"
+        answer: 2
+        why: "A satellite's downlink footprint spans a huge area, so the signal can be received by anyone suitably equipped inside it; only encryption keeps the content private. Delay is a performance issue, not an interception one."
+      - id: cs-4c-q07
+        type: mcq
+        q: "A hospital uses one private 5G network for patients' phones and for its connected infusion pumps. It wants the pumps' traffic kept logically apart from everyone else's, with guaranteed performance, on the same radio infrastructure. Which 5G feature fits?"
+        choices:
+          - "Network slicing"
+          - "Carrier aggregation"
+          - "Handover between cells"
+          - "SIM card PIN locking"
+        answer: 0
+        why: "Slicing creates separate logical end-to-end networks with their own isolation and performance on shared 5G infrastructure. The others concern capacity, mobility or the handset."
+      - id: cs-4c-q08
+        type: mcq
+        q: "A security team worries that fake base stations near its offices are tracking staff by capturing the permanent identities their phones send. Which 5G capability addresses this threat?"
+        choices:
+          - "Higher data rates that shorten the time each phone spends transmitting its data"
+          - "Network slicing that puts staff on their own logical network"
+          - "Smaller cells that limit how far a phone's signal travels"
+          - "Sending the subscriber's permanent identity concealed by encryption"
+        answer: 3
+        why: "5G can encrypt the permanent subscriber identity before sending it, so a fake base station cannot simply read it off the air. It works where the operator has turned concealment on and the phone is not pushed down to an older generation. Speed, slicing and cell size do nothing about identity capture."
+      - id: cs-4c-q09
+        type: mcq
+        q: "A retailer put its website behind a content delivery network to absorb floods. Attackers found the origin server's real address in an old DNS record and now flood it directly, and the site goes down. What is the design flaw?"
+        choices:
+          - "The CDN's edge servers cache too little of the site"
+          - "The origin answers anyone on the internet, not just the CDN"
+          - "The CDN does not encrypt the traffic it forwards on to the origin server"
+          - "The site's DNS records are cached for too long a time-to-live"
+        answer: 1
+        why: "A CDN protects only traffic that goes through it. If the origin answers anyone, attackers bypass the CDN; restricting the origin to the CDN's traffic closes that path."
+      - id: cs-4c-q10
+        type: mcq
+        q: "A data centre moves to software-defined networking: one controller cluster now programs every switch. In a threat model of the new design, which component is MOST critical to protect?"
+        choices:
+          - "The controller and its channels to the switches"
+          - "The access switches at the edge of each rack, where servers connect"
+          - "The cabling that runs between the racks and the core"
+          - "The monitoring dashboards used by the operations team"
+        answer: 0
+        why: "In SDN the controller decides how every switch forwards; whoever controls it, or the channel to the switches, controls the whole network. Individual switches are now followers."
+      - id: cs-4c-q11
+        type: mcq
+        q: "A provider replaces its hardware firewalls and load balancers with virtual network functions on shared servers. Which new dependency does this create for the security of every function?"
+        choices:
+          - "Each virtual function now needs its own dedicated physical uplink to the core"
+          - "The functions can no longer be managed remotely by anyone"
+          - "The hypervisor and its management now underpin every function"
+          - "The functions must all run the same vendor's software to interoperate"
+        answer: 2
+        why: "Virtual functions share the hypervisor; a compromise of it, or of its management, reaches every firewall and load balancer running on it. That is the cost of NFV's flexibility."
+      - id: cs-4c-q12
+        type: mcq
+        q: "In a company's virtual private cloud, a database meant to be internal was reached from the internet. Its subnet's route table sends all non-local traffic to the internet gateway, and its filter allows the database port from any address. Which change makes it internal?"
+        choices:
+          - "Encrypt the database files at rest with a key managed by the cloud provider"
+          - "Add a second internet gateway to the virtual private cloud for resilience"
+          - "Move the database to a larger instance type with more memory and storage"
+          - "A subnet with no internet route, its port filtered to the application tier"
+        answer: 3
+        why: "Removing the internet route and limiting the filter to the application tier makes the database unreachable from outside. Encryption at rest protects stored data but leaves the open path in place."
+      - id: cs-4c-q13
+        type: mcq
+        q: "An investigator needs to know which internal hosts talked to a suspicious external address over the past month, and how much data moved, but the company does not keep packet captures. Which source BEST answers this?"
+        choices:
+          - "Flow records exported by the routers and firewalls"
+          - "SNMP interface counters from the core switches"
+          - "The DHCP server's lease history for the period"
+          - "The web proxy's list of blocked categories"
+        answer: 0
+        why: "Flow records log who talked to whom, when, on which ports and how much, without payloads, which is exactly the question. Interface counters give totals per port, not per conversation."
+      # best
+      - id: cs-4c-b01
+        type: mcq
+        best: true
+        q: "A company issues every corporate laptop a device certificate through its management platform. The new wireless design's stated goal is that no shared secret or user password is used to join the network. Which option BEST meets that goal?"
+        choices:
+          - "WPA3-Personal with a long passphrase changed every quarter"
+          - "WPA3-Enterprise with PEAP and each user's directory password"
+          - "WPA3-Enterprise with EAP-TLS using the device certificates"
+          - "A captive portal where users sign in with their directory account"
+        answer: 2
+        why: "EAP-TLS uses the certificates already issued, with no shared secret or password, which is exactly the stated goal."
+        whys:
+          - "Strong for a home network, but a shared passphrase is the very thing the goal excludes."
+          - "Individual credentials, but still a user password, which the goal rules out."
+          - "Best: certificate-based mutual authentication, using certificates already deployed."
+          - "Uses passwords and authenticates after association, the weakest fit for the goal."
+      - id: cs-4c-b02
+        type: mcq
+        best: true
+        q: "A clinic will offer wireless internet access to visitors. The visitors need the internet only, and the clinic's records system must never be reachable from their devices. Which design BEST fits?"
+        choices:
+          - "A separate guest segment with internet-only access and client isolation"
+          - "The staff network, with a separate and shorter passphrase that is given out to visitors"
+          - "The staff network, with endpoint protection required on visitors' devices"
+          - "A guest network sharing the staff segment, with an intrusion detection sensor"
+        answer: 0
+        why: "A separate segment that routes only to the internet keeps visitors away from the records system by design, and client isolation stops visitors attacking each other."
+        whys:
+          - "Best: separation by design, with nothing internal reachable from guest devices."
+          - "Different passphrase, same network: visitors could still reach internal systems."
+          - "The clinic cannot enforce software on visitors' own devices, and they would still be on the staff network."
+          - "Detects misuse after the fact instead of preventing visitors reaching internal systems."
+      - id: cs-4c-b03
+        type: mcq
+        best: true
+        q: "A retailer is replacing private circuits to 200 stores with SD-WAN over ordinary broadband to cut costs. Card payment traffic will now cross the public internet. Which design decision is MOST important?"
+        choices:
+          - "Keep one private circuit at each store just for payment traffic"
+          - "Have each store's manager configure the local edge device for the site"
+          - "Ask the broadband providers to guarantee their networks are secure"
+          - "Encrypt all overlay tunnels and manage the policy centrally"
+        answer: 3
+        why: "With traffic on the public internet, encrypted tunnels under one central policy are what protect payment data at every store consistently."
+        whys:
+          - "Secure, but it keeps the cost the project exists to remove."
+          - "Two hundred locally configured devices drift apart; SD-WAN's value is central policy."
+          - "Providers carry traffic; they will not and cannot vouch for the confidentiality of what crosses the internet."
+          - "Most important: encryption protects the data in transit, and central policy keeps every store the same."
+      - id: cs-4c-b04
+        type: mcq
+        best: true
+        q: "Several automation tools, written by different teams, call a software-defined network controller's northbound API. The risk owner's concern is that one compromised tool could reconfigure the whole network. Which control MOST reduces that risk?"
+        choices:
+          - "A second controller cluster in another data centre, ready to take over on failure"
+          - "Separate API credentials per tool, each scoped to the calls that tool needs"
+          - "Encryption of the southbound channel between controller and switches"
+          - "Logging the API calls to the security monitoring platform"
+        answer: 1
+        why: "Least privilege per tool means a compromised tool can do only what it was allowed, which is the stated concern."
+        whys:
+          - "Improves availability, not what a compromised tool is allowed to do."
+          - "Best: it limits the blast radius of any one tool's compromise."
+          - "Protects the controller-to-switch link, but the threat arrives through the northbound API."
+          - "Detective: it records the damaging change rather than preventing it."
+      - id: cs-4c-b05
+        type: mcq
+        best: true
+        q: "An online retailer's board has set one network goal for the coming peak season: the public shop must stay up through large volumetric floods. The origin servers are in one data centre with one internet link. Which option BEST meets the goal?"
+        choices:
+          - "Upgrade the data centre's internet link to the largest size available"
+          - "Add an intrusion prevention system in front of the web servers"
+          - "Serve the shop via a CDN and close the origin to all other traffic"
+          - "Rate-limit connections per source address on the origin firewall"
+        answer: 2
+        why: "A volumetric flood fills the single link before any on-site control acts; spreading the load over a CDN's edge, with the origin closed to everyone else, keeps the shop up."
+        whys:
+          - "Raises the ceiling, but a large enough flood still fills one link."
+          - "Sits behind the link the flood saturates, so it never gets to act."
+          - "Best: the flood is absorbed across many edge sites and cannot bypass them to reach the origin."
+          - "Helps with a few heavy sources, but a distributed flood still fills the link first."
+      - id: cs-4c-b06
+        type: mcq
+        best: true
+        q: "Development teams create dozens of virtual private clouds a week from templates. Twice this year a database subnet was left with a route to the internet. The CISO wants this class of mistake stopped across all teams. Which approach BEST does that?"
+        choices:
+          - "Pipeline policy checks that block every database subnet given an internet route"
+          - "A monthly manual review of every route table, carried out by the network team"
+          - "A training session for all developers on secure cloud network design"
+          - "An alert to the SOC whenever a database receives any traffic from the internet"
+        answer: 0
+        why: "Software-defined guardrails applied automatically at deployment stop the error everywhere, before it exists, at the pace the teams work."
+        whys:
+          - "Best: preventive, automatic and applied to every team's deployments."
+          - "Thorough but slow: a month of exposure between reviews, and it does not scale with dozens a week."
+          - "Worth doing, but training does not reliably stop a recurring configuration error."
+          - "Detective: it fires once a database is already exposed."
+      - id: cs-4c-b07
+        type: mcq
+        best: true
+        q: "The main WAN link peaks at 85 percent and the upgrade will take three months to arrive. The business says order processing must not slow down in that time; backups and software updates can take longer. What is the BEST interim action?"
+        choices:
+          - "Compress traffic on the link until the upgrade arrives"
+          - "Shape traffic so order processing keeps its share"
+          - "Move all backups so that they run only at weekends"
+          - "Ask staff to avoid streaming video and large downloads while at work"
+        answer: 1
+        why: "Shaping protects the traffic the business named while tolerating delay in the traffic it said can wait, for as long as the upgrade takes."
+        whys:
+          - "Gains some room, but gives order processing no guarantee when the link fills."
+          - "Best: it puts the business's stated priority into the network directly."
+          - "Helps only with one kind of bulk traffic, and only at certain times."
+          - "Depends on behaviour and guarantees nothing to order processing."
+      - id: cs-4c-b08
+        type: mcq
+        best: true
+        q: "Executives need Bluetooth headsets and car kits, but a recent incident involved data copied from a discoverable phone. Which policy BEST balances the business need with the risk?"
+        choices:
+          - "Ban Bluetooth on all company phones, with headsets replaced by wired ones"
+          - "Monitor the executives' phones for unusual Bluetooth connections and pairings"
+          - "Give executives awareness training on Bluetooth risks, with nothing else changed"
+          - "Non-discoverable phones, pairing with approved devices, prompt patching"
+
+        answer: 3
+        why: "The business needs Bluetooth, so the best policy keeps it while removing what the attack relied on: discoverable devices and casual pairing."
+        whys:
+          - "Removes the risk but also the headsets and car kits the business needs."
+          - "Detective, and hard to do on phones; it does not stop the copying."
+          - "Helps, but leaves the configuration that enabled the attack unchanged."
+          - "Best: the business keeps Bluetooth, and the conditions the attack needed are removed."
+      # multi
+      - id: cs-4c-m01
+        type: multi
+        q: "An architect is explaining a software-defined network design to an audit committee. Which TWO statements about it are correct?"
+        choices:
+          - "Each switch runs its own routing protocol to choose paths independently"
+          - "Path decisions are centralised in a controller"
+          - "Northbound interfaces connect the controller to the switches"
+          - "Switches forward traffic by rules the controller installs in them"
+          - "SDN removes the need to secure a management plane"
+        answers: [1, 3]
+        why: "SDN centralises the control plane in a controller, which installs forwarding rules in the switches. Independent per-switch routing is the traditional model; the controller reaches switches through southbound interfaces; and the controller's management is more critical, not less."
+      - id: cs-4c-m02
+        type: multi
+        q: "A small office moves its passphrase-protected wireless network from WPA2-Personal to WPA3-Personal. Which TWO benefits does it gain?"
+        choices:
+          - "Captured exchanges can no longer be used to guess the passphrase offline"
+          - "Every user now authenticates with an individual certificate"
+          - "A RADIUS server now checks each connection"
+          - "A passphrase learnt later does not decrypt sessions recorded earlier"
+          - "The network name is now hidden from scanners"
+        answers: [0, 3]
+        why: "SAE resists offline dictionary attacks and gives forward secrecy. WPA3-Personal still uses one shared passphrase, with no certificates or RADIUS, and hiding the network name is not a WPA3 feature."
+      - id: cs-4c-m03
+        type: multi
+        q: "A media company asks what a content delivery network will do for the security of its public site. Which TWO benefits can a CDN provide?"
+        choices:
+          - "It removes the need to patch the origin servers"
+          - "It spreads a volumetric flood across many edge servers"
+          - "It can filter malicious requests at the edge before they reach the origin"
+          - "It encrypts the data stored on the origin's disks"
+          - "It authenticates the company's staff to internal systems"
+        answers: [1, 2]
+        why: "A CDN absorbs floods across its edge and can apply request filtering there. The origin still needs patching, and stored data and staff authentication are outside what a CDN does."
+      # order
+      - id: cs-4c-o01
+        type: order
+        q: "In a reactive software-defined network, the first packet of a new flow reaches a switch that has no rule for it. Put what happens in order."
+        steps:
+          - "The switch finds no matching rule for the packet"
+          - "The switch sends the packet's details to the controller"
+          - "The controller decides the path according to its policy"
+          - "The controller installs a forwarding rule in the switch"
+          - "The switch forwards the flow's later packets by that rule"
+        why: "In a reactive design the switch asks only when it lacks a rule; the controller decides by policy and programs the switch, which then handles the rest of the flow on its own."
+  - id: cs-4d
+    title: "Securing network components"
+    domain: "4"
+    goal: "I can keep network infrastructure running and protected: its power, support and spares, its cabling and signal quality, who may connect to it, and the security of the hosts at its ends."
+    notes: |
+      Security+ taught you 802.1X, NAC and endpoint protection as controls. CISSP adds the **operational** side: a network is only as available as its power and its support arrangements, and only as private as the cable it runs on.
+
+      ## Operating the infrastructure
+
+      - **Redundant power**: two power supplies in a device help only if they are fed from **separate circuits** (A and B feeds, separate distribution units, ideally separate UPS). A UPS bridges minutes; a **generator** covers long outages.
+      - **Warranty and support**: a warranty repairs or replaces a faulty device; a **support agreement** sets how fast (next business day, four hours on site) and covers software fixes. Match the replacement time to how long the business can be without the device. Where the vendor cannot arrive in time, keep a **configured spare on site**. A device past its end of support gets no more fixes.
+
+      ## Transmission media
+
+      | Problem | What it is | Answer |
+      |---|---|---|
+      | **Attenuation** | the signal weakens with distance (twisted-pair Ethernet: 100 m per run) | shorter runs, a switch or repeater in between, fibre |
+      | **Electromagnetic interference (EMI)**, **crosstalk** | outside noise (motors, lights, power cables) or signal leaking between pairs | shielded cable, routing away from sources, fibre (immune) |
+      | **Tapping** | copper can be tapped or its emanations read; fibre can be tapped by bending it, with little loss | physical protection: locked rooms, conduit, a **protected distribution system** for sensitive links; encrypt where you do not control the path |
+
+      ## Network access control
+
+      **NAC** decides whether a device may connect and where it lands. **Pre-admission** checks happen before access: identity (802.1X: the **supplicant** asks, the **authenticator** switch or access point relays, the **authentication server** decides) and **posture** (patches, endpoint protection running). **Post-admission** controls keep checking and limiting what an admitted device does. Devices that fail go to a **remediation** segment. Physical NAC covers switch ports and access points; **virtual** NAC applies the same checks where virtual machines and containers attach, at the virtual switch or cloud network, which physical port controls never see. Roll enforcement out in **monitor mode** first, so printers and medical devices are not locked out. Switches also check what admitted devices claim: dynamic ARP inspection (CCNA) drops address-resolution replies whose address pairing does not match what DHCP gave that port, which stops a laptop posing as the gateway.
+
+      ## Endpoint security
+
+      Hosts are the ends of every network path. **Host-based** firewalls, intrusion prevention and endpoint detection travel with a laptop when it leaves the building; devices that cannot run agents (IoT, controllers) must be protected by the network around them instead.
+    items:
+      - id: cs-4d-ab-feeds
+        type: concept
+        term: "A and B power feeds"
+        def: "Supplying each of a device's two power supplies from a separate circuit and distribution unit, so the loss of one circuit, breaker or unit does not take the device down."
+      - id: cs-4d-support-agreement
+        type: concept
+        term: "Hardware support agreement"
+        def: "A contract that sets how quickly a vendor or partner must replace failed equipment or supply fixes, such as next business day or within four hours on site, and so how long a failed device stays down."
+      - id: cs-4d-attenuation
+        type: concept
+        term: "Attenuation"
+        def: "The loss of signal strength as a signal travels along a cable or through the air, which limits how long a cable run or wireless link can be before errors appear."
+      - id: cs-4d-crosstalk
+        type: concept
+        term: "Crosstalk"
+        def: "Interference in which the signal on one wire pair or cable leaks into a neighbouring one, corrupting data, reduced by twisting pairs and by shielding."
+      - id: cs-4d-pds
+        type: concept
+        term: "Protected distribution system (PDS)"
+        def: "Cabling run inside hardened, locked or alarmed conduit and inspected regularly, so a link carrying sensitive data cannot be tapped unnoticed where it passes through less secure areas."
+      - id: cs-4d-posture
+        type: concept
+        term: "Posture assessment"
+        def: "Checking a device's security state, such as its patch level, running endpoint protection and configuration, before or while letting it on the network."
+      - id: cs-4d-post-admission
+        type: concept
+        term: "Post-admission control"
+        def: "Network access checks that continue after a device has joined, limiting what it may reach and removing or restricting it if its behaviour or state changes."
+      - id: cs-4d-hips
+        type: concept
+        term: "Host-based intrusion prevention system (HIPS)"
+        def: "Software on a single computer that watches its own processes, files and traffic and blocks actions matching attacks, protecting the host wherever it is connected."
+      # mcq
+      - id: cs-4d-q01
+        type: mcq
+        q: "A new office's furthest desks are connected by twisted-pair copper runs of about 140 metres. Those users see constant errors and slow links, while desks nearer the wiring closet are fine. What is the MOST likely cause?"
+        choices:
+          - "Crosstalk from the neighbouring cables bundled in the ceiling tray"
+          - "Attenuation over runs longer than the cable is rated for"
+          - "Jitter introduced by the access switches"
+          - "A duplex mismatch on every long run"
+        answer: 1
+        why: "Twisted-pair Ethernet is specified to 100 metres per run; beyond that the signal is too weak. That the problem tracks distance points at attenuation rather than at crosstalk, which would not care how far the desk is."
+      - id: cs-4d-q02
+        type: mcq
+        q: "A data link must run alongside heavy motors and power cables on a factory floor, where copper links have repeatedly failed with errors. Which medium BEST avoids the problem?"
+        choices:
+          - "Unshielded twisted pair of a higher category"
+          - "Coaxial cable run in the same tray"
+          - "Optical fibre"
+          - "A wireless link between the two points"
+        answer: 2
+        why: "Fibre carries light, so electromagnetic interference from motors and power cables does not affect it. Better copper reduces but does not remove the problem, and wireless in that environment suffers the same noise."
+      - id: cs-4d-q03
+        type: mcq
+        q: "An architect argues that a link between two buildings needs no physical protection because it is fibre, and fibre cannot be tapped. How should the security team respond?"
+        choices:
+          - "Agree: light cannot be intercepted without cutting the fibre"
+          - "Agree, as long as the fibre is single-mode rather than multimode"
+          - "Disagree: fibre radiates enough light to be read by a sensor from a short distance away"
+          - "Disagree: fibre can be tapped by bending it, so it still needs protecting"
+        answer: 3
+        why: "Bending fibre lets a little light escape into a tap with only a small loss, which can go unnoticed. Fibre is immune to interference and does not radiate like copper, but it is not tap-proof."
+      - id: cs-4d-q04
+        type: mcq
+        q: "A laptop connects to a wired port. The NAC system finds its endpoint protection is three months out of date and places it on a segment that can reach only the update servers until it is fixed. Which NAC functions are at work?"
+        choices:
+          - "Posture assessment and remediation"
+          - "Port mirroring and traffic shaping"
+          - "MAC address learning and flooding"
+          - "Device fingerprinting and route filtering"
+        answer: 0
+        why: "Checking the device's security state is posture assessment, and putting a failing device where it can only fix itself is remediation."
+      - id: cs-4d-q05
+        type: mcq
+        q: "An auditor plugs a laptop into a live network port in an empty meeting room and receives an address on the internal network with no further checks. Which control would MOST directly have stopped this?"
+        choices:
+          - "A network intrusion detection sensor watching the core switch's traffic"
+          - "Port-based authentication on the meeting room's switch ports"
+          - "Encryption of all traffic on the internal network"
+          - "A longer lease time on the DHCP server"
+        answer: 1
+        why: "802.1X on the port refuses an unauthenticated device before it gets onto the network. An IDS might notice the laptop later; it does not stop it connecting."
+      - id: cs-4d-q06
+        type: mcq
+        q: "Every physical switch port in a data centre requires 802.1X. Developers nonetheless start new virtual machines that join production segments on the hypervisors' virtual switches with no checks. Where must access control be applied to close this gap?"
+        choices:
+          - "On the physical uplink ports that connect each hypervisor to the network"
+          - "At the internet edge firewall"
+          - "Where the virtual machines attach: on the virtual switch or the virtual network"
+          - "In the developers' workstation build"
+        answer: 2
+        why: "Virtual machines attach to virtual switches, which physical port controls never see; the uplink is already authenticated as the hypervisor. Admission has to be checked where the virtual machines connect."
+      - id: cs-4d-q07
+        type: mcq
+        q: "The core switch at a branch has failed. Its support agreement promises a replacement on the next business day, so the branch, which can tolerate four hours without its network, will be down for a day and a half. What went wrong in planning?"
+        choices:
+          - "The switch should have been replaced when it reached its manufacturer's end of life"
+          - "The branch should have had a second internet link"
+          - "The switch's firmware should have been updated more often"
+          - "The support terms did not match the business's tolerance for downtime"
+        answer: 3
+        why: "Support levels must be chosen against the business's tolerance for downtime; next business day cannot meet a four-hour limit. The other changes do nothing for a failed core switch."
+      - id: cs-4d-q08
+        type: mcq
+        q: "A storage array has two power supplies, both plugged into the same power distribution unit in the rack. When that unit's breaker tripped, the array went down. What does this show?"
+        choices:
+          - "Both supplies shared one feed, so the second added no protection"
+          - "The array needed a third power supply before it could count as truly redundant"
+          - "The rack's UPS was too small for the array's load"
+          - "The array should have used a single larger power supply"
+        answer: 0
+        why: "Redundant supplies protect only against independent failures; fed from one unit, they fail together. Separate A and B feeds are needed. A third supply on the same unit would fail just the same."
+      # best
+      - id: cs-4d-b01
+        type: mcq
+        best: true
+        q: "Most staff now work from home and hotels, and their laptops' internet traffic goes straight out rather than through the office. The CISO wants protection that does not depend on where the laptop is. Which measure BEST meets this?"
+        choices:
+          - "A stronger next-generation firewall at the head office edge"
+          - "A network intrusion detection sensor in the data centre"
+          - "Host firewall and endpoint detection and response on every laptop"
+          - "A policy requiring staff to work only from trusted home networks, never hotels"
+        answer: 2
+        why: "Controls on the laptop itself go wherever it goes, which is exactly the requirement; network controls at the office never see this traffic."
+        whys:
+          - "Protects traffic that passes the head office, which this traffic does not."
+          - "Sees data-centre traffic only, not a laptop on hotel Wi-Fi."
+          - "Best: the protection travels with the device, independent of the network it uses."
+          - "Administrative and unenforceable from the office; hotels are not trusted networks."
+      - id: cs-4d-b02
+        type: mcq
+        best: true
+        q: "A hospital lets staff use personal phones on its wireless network. It cannot install agents on personally owned devices, and patient systems must not be reachable from them. Which approach BEST fits?"
+        choices:
+          - "Agentless NAC steering personal devices to a restricted segment"
+          - "Require staff to install the hospital's endpoint agent on their phones before connecting"
+          - "Allow personal devices on the clinical network but monitor them closely"
+          - "Ban personal devices from the wireless network entirely"
+        answer: 0
+        why: "Agentless NAC identifies and steers devices without software on them, and the restricted segment keeps patient systems out of reach, meeting both constraints."
+        whys:
+          - "Best: no agent required, and personal devices cannot reach patient systems."
+          - "The stem says agents cannot be installed on personal devices."
+          - "Detects misuse but leaves patient systems reachable, which is forbidden."
+          - "Safe, but discards the business decision to allow personal devices."
+      - id: cs-4d-b03
+        type: mcq
+        best: true
+        q: "A remote research station's core router is critical, and the business can tolerate at most six hours without it. The vendor's fastest on-site service cannot reach the station in under ten hours. Which arrangement BEST meets the requirement?"
+        choices:
+          - "A four-hour on-site support agreement with the vendor"
+          - "A next-business-day replacement agreement and good backups of the configuration"
+          - "A clustered pair of routers in the data centre at head office"
+          - "A configured spare router kept at the station, with local staff trained to swap it in"
+        answer: 3
+        why: "No support contract can beat the travel time, so only a spare already on site can restore service within six hours."
+        whys:
+          - "Sounds fast, but the stem says the vendor cannot get there in under ten hours, whatever the contract says."
+          - "Configuration backups help, but next business day is far beyond six hours."
+          - "Resilience in the wrong place: the failed router is at the station, not at head office."
+          - "Best: the spare is already there, so recovery is limited only by the swap time."
+      - id: cs-4d-b04
+        type: mcq
+        best: true
+        q: "A sensitive link between two of your floors passes through a floor leased by another tenant, where your staff cannot inspect the cabling. The data owner's concern is confidentiality. Which control BEST addresses it?"
+        choices:
+          - "Run the link inside locked conduit through the other tenant's floor"
+          - "Encrypt all traffic on the link between your two floors"
+          - "Replace the copper link with fibre"
+          - "Install a camera at each end of the cable run"
+        answer: 1
+        why: "Encryption keeps the data confidential even if the cable is tapped somewhere you cannot inspect, so the protection does not depend on the space you do not control."
+        whys:
+          - "Good physical protection, but conduit you cannot inspect can still be tampered with unnoticed."
+          - "Best: confidentiality no longer depends on the physical security of the space."
+          - "Removes emanations and interference, but fibre can still be tapped."
+          - "Watches the ends while the exposure is in the middle."
+      - id: cs-4d-b05
+        type: mcq
+        best: true
+        q: "A data centre on a single utility feed suffers outages lasting several hours a few times a year. Its UPS units carry the load for about twenty minutes. Which addition BEST keeps the network running through these outages?"
+        choices:
+          - "Larger UPS batteries that double the runtime of the current units"
+          - "Dual power supplies in the network devices"
+          - "A second power distribution unit in each rack"
+          - "A standby generator with an automatic transfer switch"
+        answer: 3
+        why: "Outages of hours need a source that runs for hours; the UPS's job is to bridge the seconds until the generator takes the load."
+        whys:
+          - "Forty minutes still falls far short of outages lasting hours."
+          - "Protects against a failed supply in a device, not against the utility failing."
+          - "Protects against a failed distribution unit, not a lost utility feed."
+          - "Best: it supplies power for as long as the outage lasts, with the UPS bridging the switch-over."
+      - id: cs-4d-b06
+        type: mcq
+        best: true
+        q: "A factory has hundreds of sensors and controllers that cannot run any security software, and some cannot even be patched. The plant manager asks how they should be protected. What is the BEST approach?"
+        choices:
+          - "Wait until the vendor releases models that can run endpoint agents"
+          - "Separate segments for them, filtered down to the flows they need"
+          - "Scan them every week with an authenticated vulnerability scanner and report the findings"
+          - "Require the operators to sign an acceptable use policy for the devices"
+        answer: 1
+        why: "When the device cannot protect itself, the network around it must: segmentation with tight filtering limits who can reach it and what it can reach."
+        whys:
+          - "Leaves the devices exposed for an unknown time."
+          - "Best: protection that does not depend on the device at all."
+          - "Finds weaknesses, some of which by the stem cannot be patched, and blocks no attack."
+          - "Administrative, and does nothing against an attacker reaching the devices over the network."
+      - id: cs-4d-b07
+        type: mcq
+        best: true
+        q: "A hospital will enforce 802.1X on all wired ports. Its clinical engineering team warns that some medical devices may not support it, and the board has said patient care must not be interrupted. What should the project do FIRST?"
+        choices:
+          - "Run NAC in monitor-only mode first, to find which devices would fail"
+          - "Enforce 802.1X everywhere at once and handle complaints as they arrive"
+          - "Exempt every port in the clinical areas from 802.1X permanently"
+          - "Ask each device vendor for a written statement on whether its products support 802.1X"
+        answer: 0
+        why: "Monitor mode shows exactly which devices would be refused without refusing them, so the rollout can plan exceptions before enforcement touches patient care."
+        whys:
+          - "First: real evidence of which devices fail, gathered without interrupting care."
+          - "Risks locking out a medical device, the interruption the board forbade."
+          - "Avoids disruption but leaves the clinical network unprotected for good."
+          - "Useful, but slow and incomplete; it does not show how devices actually behave on the network."
+      # multi
+      - id: cs-4d-m01
+        type: multi
+        q: "A cabling contractor is asked why long copper runs in a busy ceiling space suffer errors. Which TWO are physical-layer effects that degrade the signal on copper cable?"
+        choices:
+          - "Attenuation over distance"
+          - "Port security limits on the switch"
+          - "Crosstalk between neighbouring pairs"
+          - "VLAN tagging on the uplinks"
+          - "Encryption overhead on the link"
+        answers: [0, 2]
+        why: "Signal loss over distance and leakage between pairs act on the electrical signal itself. Port security, VLAN tags and encryption work at higher layers and do not weaken the signal."
+      - id: cs-4d-m02
+        type: multi
+        q: "A company is choosing what its NAC system should check before admitting a laptop to the wired network. Which TWO are pre-admission checks NAC performs?"
+        choices:
+          - "How much data the user will download during the day"
+          - "The device's identity, proven with a certificate through 802.1X"
+          - "The sensitivity labels of the files the user will open"
+          - "The device's posture, such as patch level and running endpoint protection"
+          - "The category rating of the cable plugged into the port"
+        answers: [1, 3]
+        why: "NAC checks who or what the device is and whether its security state meets policy before admission. Future downloads and file labels are matters for other controls, and NAC does not test the cable."
+      # order
+      - id: cs-4d-o01
+        type: order
+        q: "A laptop is plugged into a switch port that requires 802.1X. Put the steps of admission in order."
+        steps:
+          - "The switch allows only authentication traffic on the port"
+          - "The laptop, as supplicant, sends its credentials"
+          - "The switch relays them to the authentication server"
+          - "The authentication server decides and replies to the switch"
+          - "The switch opens the port, placing the laptop on the assigned segment"
+        why: "Until authentication succeeds the authenticator passes nothing but the exchange; it relays the supplicant's credentials, acts on the server's decision, and only then lets ordinary traffic through."
+  - id: cs-4e
+    title: "Secure communication channels"
+    domain: "4"
+    goal: "I can design secure channels for voice, video and collaboration, for remote administration and remote working, for backhaul and satellite links, and for connections to telecom providers and support vendors."
+    notes: |
+      Security+ and CCNA taught you VPNs and split tunnelling. This unit is about the **channels a business depends on** and who controls each part of them.
+
+      ## Voice, video and collaboration
+
+      | Part | Risk | Control |
+      |---|---|---|
+      | **SIP** (sets calls up) | cleartext signalling reveals who calls whom and can be forged | SIP over TLS, authenticated endpoints |
+      | **RTP** (carries the media) | captured packets can be replayed as audio | **SRTP** encrypts and authenticates the media |
+      | The phone system (PBX) | **toll fraud**: attackers place costly calls through it | restrict dialling by class of service, alert on unusual calls, strong admin access |
+      | Conferencing | uninvited joiners, recordings and shared files leaking | unique meeting codes, waiting rooms or authenticated attendees, host controls |
+      | Video meeting rooms | always-present cameras and microphones, default passwords, **auto-answer** | treat the room system as a managed endpoint: hardened, patched, auto-answer off, on its own segment |
+
+      Voice is real-time: put it on its own logical segment and give it priority, so a busy data network does not drop calls.
+
+      ## Remote access
+
+      - **Network administration** from afar goes through a **jump server** (bastion host): one hardened, monitored entry point with strong authentication and session recording, instead of direct access to every device.
+      - **Remote working**: a full-tunnel VPN sends everything through company controls; **split tunnelling** sends internet traffic straight out, past them. **Zero Trust network access** grants each user access to named applications after checking identity and device, never to the whole network.
+
+      ## Data communications
+
+      **Backhaul** carries traffic from the edge of a network (a cell site, a branch, a remote site) back to the core; it often runs over microwave, satellite or a provider's circuits and must be protected like any other link you do not control. **Satellite** links can be received across a wide footprint and add delay; encrypt end to end with something that tolerates the delay.
+
+      ## Third-party connectivity
+
+      - **Telecom providers**: a private circuit is separate, not encrypted. The **demarcation point** marks where the provider's responsibility ends and yours begins. "Diverse" circuits are only diverse if their **physical paths** are.
+      - **Hardware support vendors**: remote access only on request, for a set time, through the jump server, monitored and recorded, under contract. Failed disks that go back under warranty carry your data: buy the option to keep the drive, or have it destroyed under your control.
+    items:
+      - id: cs-4e-sip
+        type: concept
+        term: "Session Initiation Protocol (SIP)"
+        def: "The signalling protocol that sets up, changes and ends voice and video calls over IP, carrying who is calling whom but not the media itself."
+      - id: cs-4e-srtp
+        type: concept
+        term: "Secure Real-time Transport Protocol (SRTP)"
+        def: "The protected form of the protocol that carries call audio and video, adding encryption, message authentication and replay protection to the media stream."
+      - id: cs-4e-toll-fraud
+        type: concept
+        term: "Toll fraud"
+        def: "Abuse of an organisation's phone system by outsiders to place calls, often to premium or international numbers, for which the organisation is billed."
+      - id: cs-4e-jump-server
+        type: concept
+        term: "Jump server"
+        def: "A hardened, closely monitored host that administrators must connect to first, and from which alone they may reach the systems they manage, giving one controlled and recorded entry point."
+      - id: cs-4e-ztna
+        type: concept
+        term: "Zero Trust network access (ZTNA)"
+        def: "Remote access that connects a user only to the specific applications they are allowed, after checking identity and device state for each request, instead of placing them on the internal network."
+      - id: cs-4e-backhaul
+        type: concept
+        term: "Backhaul"
+        def: "The link that carries traffic from the edge of a network, such as a cell site or remote office, back to the core network, often over microwave, satellite or a provider's circuit."
+      - id: cs-4e-demarc
+        type: concept
+        term: "Demarcation point"
+        def: "The physical point where a telecom provider's network and responsibility end and the customer's begin, deciding who must fix and protect each side of a circuit."
+      # mcq
+      - id: cs-4e-q01
+        type: mcq
+        q: "A packet capture on a company's voice network shows who called whom in readable text, and the call audio can be played back from the captured packets. The company wants both protected. Which combination does it need?"
+        choices:
+          - "SIP over TLS for the signalling and SRTP for the media"
+          - "A separate voice VLAN with priority for voice traffic"
+          - "IPsec AH between the phones and the call server"
+          - "SRTP for the media, leaving signalling as it is"
+        answer: 0
+        why: "Signalling and media are separate streams: TLS protects the SIP signalling and SRTP encrypts the media. A voice VLAN separates traffic but encrypts nothing, and AH gives no confidentiality."
+      - id: cs-4e-q02
+        type: mcq
+        q: "A boardroom video system has a camera and microphone that are always connected, still uses its default admin password, and answers incoming calls automatically. An outsider dialled in during a board meeting and listened unnoticed. Which setting MOST directly allowed the eavesdropping?"
+        choices:
+          - "The default admin password on the system"
+          - "The system's always-on network connection"
+          - "Automatic answering of incoming calls"
+          - "The lack of encryption on the video stream"
+        answer: 2
+        why: "Auto-answer let any caller connect to the room's camera and microphone with no one accepting the call. The default password is a serious weakness, but the caller did not need to log in to do this."
+      - id: cs-4e-q03
+        type: mcq
+        q: "A company uses the same meeting link for its weekly all-staff video call, and the link has been posted on a public forum. Strangers have joined and recorded parts of meetings. Which control BEST prevents this?"
+        choices:
+          - "Encrypting the meeting's media streams"
+          - "Asking staff not to share the meeting link outside the company again"
+          - "Recording every meeting so that any intrusion can be reviewed later"
+          - "Unique codes per meeting, plus a waiting room or attendee sign-in"
+        answer: 3
+        why: "Fresh codes stop an old link working, and admitting or authenticating attendees stops strangers joining. Encrypting the media does not help, since the stranger is a legitimate participant of the meeting."
+      - id: cs-4e-q04
+        type: mcq
+        q: "Twenty administrators manage hundreds of servers from home through the VPN, each connecting directly to whatever server they need. The auditor cannot tell who did what on which server. Which change BEST addresses the finding?"
+        choices:
+          - "A longer VPN password for each administrator"
+          - "All administration through a jump server that records sessions"
+          - "A separate VPN profile for each team of administrators, with its own address pool"
+          - "Disabling remote administration outside business hours"
+        answer: 1
+        why: "A single monitored entry point with session recording ties every action to an administrator. Password length and time limits do not create an audit trail."
+      - id: cs-4e-q05
+        type: mcq
+        q: "A remote employee's laptop, connected to the corporate VPN, downloaded malware from a website that the company's web proxy blocks. The proxy logs show no request from that laptop. What is the MOST likely explanation?"
+        choices:
+          - "Split tunnelling sent its internet traffic straight out"
+          - "The proxy's category database was out of date and missed the site"
+          - "The VPN encrypts traffic so the proxy could not read it"
+          - "The laptop's host firewall was disabled"
+        answer: 0
+        why: "With split tunnelling only corporate traffic crosses the VPN; internet browsing goes straight from the home connection and never reaches the proxy, which is why it logged nothing. An outdated database would still have logged the request."
+      - id: cs-4e-q06
+        type: mcq
+        q: "A mobile operator's cell sites send their traffic to the core network over microwave links. An assessment finds those links unencrypted, and one runs past a building the operator does not control. Which part of the network is this?"
+        choices:
+          - "The radio access link to subscribers' phones"
+          - "The operator's peering connections"
+          - "The core network's control plane"
+          - "The backhaul"
+        answer: 3
+        why: "The link from cell sites back to the core is backhaul. It carries all of a site's traffic over a path the operator may not control, so it needs its own protection."
+      - id: cs-4e-q07
+        type: mcq
+        q: "A storage vendor needs remote access to the company's array to diagnose faults under the support contract. Today the vendor has a permanent VPN account that is always enabled. Which change BEST reduces the risk while keeping support possible?"
+        choices:
+          - "Delete the vendor's account and refuse remote support"
+          - "Access enabled per request for a set time, through the jump server, monitored"
+          - "Give the vendor a stronger password and make sure it is rotated every year"
+          - "Restrict the account to the vendor's source address range"
+        answer: 1
+        why: "Access that exists only when approved and is watched while in use removes the standing exposure and still allows support. A stronger password or address limit leaves a permanent door open."
+      - id: cs-4e-q08
+        type: mcq
+        q: "A company moves sensitive traffic between offices from the internet onto a provider's private circuit service, and stops encrypting it because the circuit is 'private'. What is wrong with this reasoning?"
+        choices:
+          - "Private circuits cannot carry encrypted traffic"
+          - "Private circuits are slower, so encryption should be removed to keep them fast"
+          - "A private circuit is kept apart from other customers, not encrypted"
+          - "Private circuits are quietly routed over the public internet by the provider"
+        answer: 2
+        why: "Private circuits separate traffic logically on the provider's shared network; they do not encrypt it, and the provider's staff and equipment can still see it. Encryption still matters."
+      # best
+      - id: cs-4e-b01
+        type: mcq
+        best: true
+        q: "A financial regulator requires that client calls taken by the company's advisers be protected against interception on the company network. Calls already run on a separate voice VLAN. What should the company implement to BEST meet the requirement?"
+        choices:
+          - "A second voice VLAN, used only by the advisers' phones"
+          - "Priority queuing for voice traffic on the switches"
+          - "SRTP for the call media and SIP over TLS for the signalling"
+          - "An intrusion detection sensor on the voice VLAN"
+        answer: 2
+        why: "The requirement is about interception, so the media and signalling must be encrypted; separation and priority already exist and do not stop someone on the path from listening."
+        whys:
+          - "More separation, but traffic on any VLAN can still be captured by someone with access to it."
+          - "Improves call quality, not confidentiality."
+          - "Best: encryption protects the calls even if the traffic is captured."
+          - "Might notice an attacker, but does not protect the calls."
+      - id: cs-4e-b02
+        type: mcq
+        best: true
+        q: "A company's phone system was used one weekend to place thousands of calls to premium international numbers. The company never makes international calls. Which control BEST prevents a repeat?"
+        choices:
+          - "Block international and premium-rate dialling in the phone system's calling permissions"
+          - "Review the phone bill each month and query any unusual charges with the carrier"
+          - "Change the phone system's administrator password"
+          - "Monitor the phone system for calls placed outside business hours"
+        answer: 0
+        why: "If the business never calls abroad, removing that ability stops the fraud whatever route the attacker uses into the phone system."
+        whys:
+          - "Best: the costly calls cannot be placed at all, matching how the business actually uses the phones."
+          - "Detective, and a month late: the bill arrives after the money is lost."
+          - "Worth doing, but the attacker may have come in another way, such as a weak voicemail PIN or extension."
+          - "Detects the next attack quickly but does not prevent the calls."
+      - id: cs-4e-b03
+        type: mcq
+        best: true
+        q: "A company's VPN gateway is overloaded by remote staff, and an audit found contractors can reach the whole internal network once connected. The CISO's goal is that each user reaches only the applications their role needs. Which approach BEST meets the goal?"
+        choices:
+          - "Upgrade the VPN gateway to a larger model"
+          - "Add firewall rules restricting the contractors' VPN address pool"
+          - "Enable split tunnelling to reduce load on the gateway"
+          - "Zero Trust network access, per application, by role"
+        answer: 3
+        why: "ZTNA connects users to named applications rather than to the network, which is the stated goal, and it also takes load off the gateway."
+        whys:
+          - "Fixes the load, but users still reach the whole network once connected."
+          - "Narrows one group's access, but stays network-level and leaves employees as before."
+          - "Reduces load by sending internet traffic past company controls, and does not limit internal access at all."
+          - "Best: per-application access for every user, which is the CISO's goal."
+      - id: cs-4e-b04
+        type: mcq
+        best: true
+        q: "A managed service provider will administer your firewalls remotely. Your security policy requires that every privileged action by a third party be attributable to a named person and reviewable afterwards. Which arrangement BEST meets the policy?"
+        choices:
+          - "One shared provider account with a long, frequently changed password"
+          - "Named accounts per engineer, via your jump server, sessions recorded"
+          - "A site-to-site VPN from the provider's office straight into your management network"
+          - "A contract clause making the provider liable for any damage it causes"
+        answer: 1
+        why: "Named accounts tie each action to a person, and recording through the jump server makes it reviewable, the two things the policy demands."
+        whys:
+          - "Strong password, but a shared account cannot show which person did what."
+          - "Best: individual accountability plus a reviewable record of every session."
+          - "Gives the provider network access, not attribution or review."
+          - "Useful for recovering losses, but it does not make actions attributable or reviewable."
+      - id: cs-4e-b05
+        type: mcq
+        best: true
+        q: "A remote site will reach head office over a satellite service. The provider says its network is secure, but the site's data is confidential and the company's policy is that it alone holds the keys protecting its data. Which option BEST meets the policy?"
+        choices:
+          - "Rely on the satellite provider's link-layer encryption"
+          - "Buy a dedicated satellite channel not shared with other customers"
+          - "A company-keyed encrypted tunnel to head office, tuned for the delay"
+          - "Send the most sensitive data by courier on encrypted media instead of the link"
+        answer: 2
+        why: "Only encryption the company controls end to end satisfies a policy that it alone holds the keys; tuning for satellite delay keeps the tunnel usable."
+        whys:
+          - "The provider holds those keys, which the policy rules out."
+          - "Separates traffic from other customers but still sends it unencrypted across a wide footprint."
+          - "Best: confidentiality under the company's own keys, whatever the provider does."
+          - "Secure but impractical for routine traffic, and it avoids rather than secures the link."
+      - id: cs-4e-b06
+        type: mcq
+        best: true
+        q: "The company will buy video systems for forty meeting rooms; procurement opens next month. Past room systems shipped with default passwords and auto-answer enabled. As security manager, what should you do FIRST?"
+        choices:
+          - "Write security requirements into the procurement itself"
+          - "Plan a penetration test of all forty room systems once they are installed"
+          - "Put the new systems on a separate network segment after installation"
+          - "Brief staff on the privacy risks of meeting room cameras"
+        answer: 0
+        why: "Requirements set before buying decide what can be bought; everything else fixes or detects problems that the purchase could have avoided."
+        whys:
+          - "First: security is built into what is bought, while it is still cheap to demand."
+          - "Valuable later, but it finds weaknesses only after the systems are installed."
+          - "A good control for later, but it does not shape what is bought."
+          - "Useful awareness, but it does not change how the systems are chosen or configured."
+      - id: cs-4e-b07
+        type: mcq
+        best: true
+        q: "A data centre ordered two internet circuits from different providers for resilience. A road crew cut one duct and both circuits failed, because both ran through it. When ordering replacements, what is MOST important to require?"
+        choices:
+          - "Circuits from two further providers, so that four separate circuits are in use"
+          - "A shorter repair time in each provider's service agreement"
+          - "Higher capacity on each circuit so one can carry all the traffic"
+          - "Verified, physically separate routes and building entry points"
+        answer: 3
+        why: "The failure was shared physical path, so the requirement must be verified path diversity; more providers on the same route fail together just the same."
+        whys:
+          - "More providers do not help if their cables share the same duct."
+          - "Speeds repair, but both circuits still fail together."
+          - "Needed for one circuit to cope alone, but not if both are cut at once."
+          - "Most important: it removes the shared point of failure that caused the outage."
+      - id: cs-4e-b08
+        type: mcq
+        best: true
+        q: "Under warranty, a vendor replaces failed disks only if the failed ones are returned. The disks hold unencrypted personal data, and a failed disk often cannot be wiped. The data protection officer must approve the arrangement. Which option is BEST?"
+        choices:
+          - "Return the disks, since the vendor's contract promises to wipe them"
+          - "Encrypt new disks from now on and keep returning the failed ones as today"
+          - "Buy the keep-your-drive option and destroy failed disks in-house"
+
+          - "Ask the vendor to sign a confidentiality agreement before each return"
+        answer: 2
+        why: "Keeping and destroying the disks means personal data never leaves the company's control, which is what the data protection officer must be satisfied of."
+        whys:
+          - "Relies on the vendor wiping a disk that may not respond, with no evidence it happened."
+          - "Good for the future, but the disks already failing hold unencrypted personal data."
+          - "Best: the data never leaves, and destruction is verified by the company itself."
+          - "A promise, not a control: the data still leaves the company's custody."
+      # multi
+      - id: cs-4e-m01
+        type: multi
+        q: "An organisation is redesigning how administrators reach production servers from home. Which TWO measures improve the security of this remote administration?"
+        choices:
+          - "Routing all administration through a hardened jump server"
+          - "Opening remote desktop directly to the internet for speed"
+          - "Recording administrative sessions for later review"
+          - "Sharing one administrator account among the team"
+          - "Enabling split tunnelling on administrators' VPN connections"
+        answers: [0, 2]
+        why: "A jump server gives one controlled entry point and session recording makes actions reviewable. Direct internet exposure, shared accounts and split tunnelling all weaken control or accountability."
+      - id: cs-4e-m02
+        type: multi
+        q: "An attacker gained control of a company's internet phone system through a weak administrator password. Which TWO harms could the attacker cause through the phone system itself?"
+        choices:
+          - "Placing costly calls billed to the company"
+          - "Copying files from staff phones over Bluetooth"
+          - "Cracking the office Wi-Fi passphrase offline"
+          - "Intercepting or redirecting calls"
+          - "Tapping the fibre between buildings"
+        answers: [0, 3]
+        why: "Control of the phone system allows toll fraud and listening to or rerouting calls. Bluetooth theft, Wi-Fi cracking and fibre taps are other attacks needing other access."
+      # order
+      - id: cs-4e-o01
+        type: order
+        q: "A hardware vendor needs remote access to diagnose a fault on a storage array. Put the steps of a controlled support session in order."
+        steps:
+          - "The vendor's request is raised and approved by the system owner"
+          - "Access is enabled for a limited time through the jump server"
+          - "The session is monitored and recorded while the vendor works"
+          - "Access is disabled when the work ends or the time expires"
+          - "The recording and logs are reviewed against the approved work"
+        why: "Access must be approved before it exists, exist only while in use, be watched during use, be removed afterwards, and finally be checked against what was approved."
+  - id: cs-4z
+    title: "Best-answer practice: communication and network security"
+    domain: "4"
+    goal: "I can choose the best network design or decision when every option on offer is sound, from the constraint the question states."
+    notes: |
+      Every choice here is something a competent network or security professional might do. One fact in the stem decides between them: find it before you read the choices.
+
+      **The constraints that decide Domain 4 questions**
+
+      - **What must be protected, and against what.** Confidentiality calls for encryption you control; availability calls for separate paths and power; reach calls for segmentation and filtering. A control that answers a different property is the classic distractor.
+      - **Who controls the path.** A provider's private circuit, a satellite footprint, a shared floor: if you do not control it, protect the data itself.
+      - **What cannot change.** Legacy devices, no agents, no added latency, no new hardware, no re-addressing: each rules out an otherwise good answer and points at the network around the device.
+      - **Where the control can see.** A perimeter sees north-south only; a port filter sees ports, not commands; host tools do not see RDMA or traffic that never reaches the host.
+      - **The qualifier.** FIRST is about sequence: know the flows before you deny them, assess before you switch off. But when data is leaving right now, containing it comes first. LEAST asks for the option that does least for the stated goal.
+      - **Scope.** Prefer the control that fixes the whole class (a pipeline check, a policy per workload) over one that fixes one host.
+
+      **Controls these questions use, as a reminder** (DNSSEC and mail authentication: Security+ and cs-4a; ARP inspection: CCNA and cs-4d; route origin authorization: cs-4b)
+
+      | Control | What it does |
+      |---|---|
+      | DNSSEC | signs a DNS zone, so resolvers that validate reject forged answers for it |
+      | SPF, DKIM, DMARC | publish which servers may send for a domain, sign its mail, and tell receivers to reject mail that fails (protects the people who receive mail claiming to be from you) |
+      | Route origin authorization | a signed statement of which network may originate routes for your address ranges, so networks that validate routes refuse announcements from any other origin |
+      | Switch checks on address resolution | drop address-resolution replies whose address pairing does not match what DHCP gave that port, so a host cannot pose as the gateway |
+      | Data diode | a link that physically carries data one way only |
+      | Provider flow logs | the cloud network's own record of who connected to whom, on which port and when, with no agent |
+
+      **Usual traps:** encryption offered for an availability problem; more bandwidth for a latency or jitter problem; monitoring offered where prevention is asked; a contract clause offered where a technical control is needed; the ideal answer the stem has already ruled out.
+    items:
+      - id: cs-4z-b01
+        type: mcq
+        best: true
+        q: "A regulator requires that all internet traffic from devices handling client data pass through the company's inspection controls, wherever staff are working. Staff use company laptops at home and in hotels. Which remote-access design BEST meets the requirement?"
+        choices:
+          - "An always-on, full-tunnel VPN carrying all of the laptops' traffic"
+          - "A VPN with split tunnelling, so only internal traffic uses the company's network"
+          - "Endpoint detection and response on every laptop, reporting to the company's security team"
+          - "A policy that staff connect to the VPN whenever they handle client data"
+        answer: 0
+        why: "Only a tunnel that is always on and carries everything puts every connection through the inspection the regulator requires, with no reliance on the user."
+        whys:
+          - "Best: every connection, at all times, passes through the required controls."
+          - "Sends internet traffic straight out, past the inspection the regulator demands."
+          - "Valuable, but it is not the company's network inspection, which is what the requirement names."
+          - "Relies on users remembering; traffic outside the VPN escapes inspection."
+      - id: cs-4z-b02
+        type: mcq
+        best: true
+        q: "A review of how network devices are managed proposes four improvements. The goal is to reduce the risk that an attacker on the user network takes control of a device. Which measure does the LEAST to reduce that risk?"
+        choices:
+          - "Moving device management onto a separate out-of-band network that users cannot reach"
+          - "Switching monitoring to a protocol version with authentication and encryption"
+          - "Allowing management connections only from a hardened administration subnet"
+          - "Longer community strings, still sent in clear by the same protocol version"
+        answer: 3
+        why: "A longer community string still crosses the network in clear, so anyone who can capture traffic reads it; the other three remove the attacker's path or protect the exchange."
+        whys:
+          - "Removes management from the user network altogether, a large reduction."
+          - "Protects the monitoring exchange itself with authentication and encryption."
+          - "Stops user-network hosts from even reaching the management interfaces."
+          - "Least: the secret still travels in clear and can be captured and reused."
+      - id: cs-4z-b03
+        type: mcq
+        best: true
+        q: "The business wants an acquired company's network joined to the corporate network next week. Nothing is known about the acquired network's security: no inventory, no diagrams, no recent assessment. As security manager, what should you do FIRST?"
+        choices:
+          - "Join the networks fully next week and monitor the new segment closely for trouble"
+          - "Re-address the acquired network to fit the corporate scheme"
+          - "Assess the acquired network, then agree the connection's terms and controls before joining"
+          - "Install intrusion detection on the link between the two networks"
+        answer: 2
+        why: "Connecting an unknown network imports its risk; an assessment and agreed interconnection controls must come before the link, however urgent the date."
+        whys:
+          - "Exposes the corporate network to whatever the unknown network holds, and only watches for trouble."
+          - "An operational step that does nothing about the unknown security state."
+          - "First: you cannot decide how, or whether, to connect without knowing what you are connecting."
+          - "Detective, and it presumes the connection is acceptable before anyone knows."
+      - id: cs-4z-b04
+        type: mcq
+        best: true
+        q: "A warehouse's handheld scanners support only WPA2-Personal, while company policy requires enterprise authentication on wireless networks. Replacement scanners are budgeted for in two years. Which interim measure BEST reduces the risk?"
+        choices:
+          - "Grant a policy exception and change nothing else until the scanners are replaced in two years"
+          - "A segmented scanner network reaching only inventory, with a long rotated passphrase"
+          - "Hide the network name so that outsiders cannot find the scanners' network"
+          - "Replace the scanners now with models that support enterprise authentication"
+        answer: 1
+        why: "When the required control is impossible, a compensating control limits the harm: a guessed passphrase gives access to nothing but the inventory system."
+        whys:
+          - "Accepts the risk without reducing it."
+          - "Best: a compensating control that keeps the scanners working and contains any compromise."
+          - "A hidden network name is still revealed by connecting devices, so it adds little."
+          - "Meets the policy, but the stem says replacement is budgeted for two years away."
+      - id: cs-4z-b05
+        type: mcq
+        best: true
+        q: "Customers report being sent to a fake copy of the company's website, and the investigation shows forged answers for the company's domain being planted in internet resolvers' caches. The company runs its own authoritative DNS. Which measure BEST protects customers whose resolvers validate answers?"
+        choices:
+          - "Sign the company's DNS zone with DNSSEC"
+          - "Shorten the time-to-live of the company's DNS records"
+          - "Add more authoritative DNS servers in other regions"
+          - "Move the company's DNS to encrypted transport between its own servers"
+        answer: 0
+        why: "Signing the zone lets validating resolvers detect and reject forged answers, which is exactly the attack described."
+        whys:
+          - "Best: forged answers fail validation at the customers' resolvers."
+          - "Limits how long a forged entry lasts, but does not stop it being accepted."
+          - "Improves availability, not the authenticity of answers."
+          - "Protects one hop between the company's servers, not the answers that resolvers cache."
+      - id: cs-4z-b06
+        type: mcq
+        best: true
+        q: "Criminals are sending emails to the company's customers that appear to come from the company's exact domain, asking them to pay invoices into new accounts. The company wants receiving mail systems to reject such messages. Which action BEST achieves this?"
+        choices:
+          - "Train the company's own staff to recognise invoice fraud and report it"
+          - "Publish SPF, DKIM and DMARC records with a reject policy"
+          - "Tighten the inbound spam filter on the company's mail gateway"
+          - "Require TLS on all mail the company sends"
+        answer: 1
+        why: "Published SPF, DKIM and a DMARC reject policy tell receiving systems to refuse mail that falsely uses the domain, which protects the customers who are the targets."
+        whys:
+          - "Useful, but the targets are customers, not staff."
+          - "Best: receiving systems can identify and reject mail that falsely claims the domain."
+          - "Filters mail coming in to the company, not forged mail sent to customers."
+          - "Protects genuine mail in transit, but does nothing to forged mail sent by someone else."
+      - id: cs-4z-b07
+        type: mcq
+        best: true
+        q: "On an office segment, an attacker's laptop answers address-resolution requests for the default gateway and intercepts other users' traffic. Addresses on the segment are assigned by DHCP. Which control BEST prevents this on the switches?"
+        choices:
+          - "Switch checks that drop resolution replies not matching DHCP bindings"
+          - "Static address-resolution entries for the gateway on every user's computer"
+          - "Encrypt all traffic between users and the internet"
+          - "An intrusion detection sensor that alerts on duplicate gateway addresses"
+        answer: 0
+        why: "Checking replies against the DHCP bindings stops forged gateway answers at the switch for every host, without touching the computers."
+        whys:
+          - "Best: forged replies are dropped at the switch for the whole segment."
+          - "Works, but unmanageable on every computer and broken whenever the gateway changes."
+          - "Protects content but leaves the attacker in the path, able to block or study the traffic."
+          - "Detective: it reports the interception rather than preventing it."
+      - id: cs-4z-b08
+        type: mcq
+        best: true
+        q: "A logistics partner needs to exchange order files with two of your servers every hour. The partner's security is unknown to you, and your policy is that a third party reaches only what it needs. Which connection BEST fits?"
+        choices:
+          - "VPN accounts for the partner's staff, giving them access to the internal network"
+          - "An internet-facing file server for the partner, protected only by TLS"
+          - "A filtered link to the two servers alone, under an interconnection agreement"
+          - "Rely on the partner's firewall to restrict what its systems reach"
+        answer: 2
+        why: "The interconnection is limited to what the partner needs and governed by an agreement, so the unknown partner cannot reach anything else."
+        whys:
+          - "Gives far more than the two servers the partner needs."
+          - "Encrypts the transfer, but leaves a server open to the whole internet with nothing to limit who connects."
+          - "Best: least access, enforced on your side, with the terms written down."
+          - "Hands your control to a party whose security you do not know."
+      - id: cs-4z-b09
+        type: mcq
+        best: true
+        q: "An on-call network engineer asks you, the security manager, to allow SSH to the firewalls directly from the internet so problems can be fixed quickly at night. The engineers already have a VPN that reaches the management network. What is the BEST response?"
+        choices:
+          - "Decline, and make sure the existing VPN path works reliably at night"
+          - "Allow SSH from the internet, but only with key-based authentication for each engineer"
+          - "Allow SSH from the internet but log every session"
+          - "Allow SSH from the internet, limited to the engineers' home addresses"
+        answer: 0
+        why: "A secure path already exists; exposing firewall management to the internet adds risk for a convenience the VPN can provide."
+        whys:
+          - "Best: keeps management off the internet and solves the real need, reliable access at night."
+          - "Stronger authentication, but the management interface is still exposed to the whole internet."
+          - "Detective only, on an interface that should not be exposed at all."
+          - "Home addresses change and are not controlled by the company, and it is still internet exposure."
+      - id: cs-4z-b10
+        type: mcq
+        best: true
+        q: "A regulation requires that staff can make emergency calls even during a power failure. The company's phones are IP phones powered over the network from the access switches. Which measure BEST meets the requirement?"
+        choices:
+          - "Encrypt call signalling and media between phones and the call server"
+          - "Give voice traffic the highest priority on the switches"
+          - "UPS and generator power for the access switches, call server and gateway"
+          - "Tell staff to use their personal mobile phones whenever they need to make an emergency call"
+        answer: 2
+        why: "The phones draw power from the switches, so keeping the switches and call path powered is what keeps emergency calling working when the mains fails."
+        whys:
+          - "Protects confidentiality, but the requirement is availability during power loss."
+          - "Helps calls during congestion, not when the power is off."
+          - "Best: the whole call path stays powered through a failure."
+          - "Relies on personal devices the company does not control, and may not satisfy the regulation."
+      - id: cs-4z-b11
+        type: mcq
+        best: true
+        q: "The CISO has approved micro-segmentation for the data centre. No one has documented which applications talk to which, and the operations manager has warned that a broken dependency would stop production. What should the project do FIRST?"
+        choices:
+          - "Write default-deny rules for every workload and open flows as complaints come in"
+          - "Buy a distributed firewall product for all hypervisors"
+          - "Discover and map every application flow in use, then write policy from them"
+          - "Put each server in its own VLAN to force traffic through the core firewall"
+        answer: 2
+        why: "Policy that allows only needed flows can be written only once those flows are known; with undocumented dependencies, discovery has to come first."
+        whys:
+          - "Would break the undocumented dependencies, the outage operations warned about."
+          - "May be needed, but buying a tool does not tell you what rules to write."
+          - "First: the flow map is what safe policy is written from."
+          - "A heavy redesign that still needs the flow map, and re-addresses every server."
+      - id: cs-4z-b12
+        type: mcq
+        best: true
+        q: "Network changes are now pushed by scripts through the SDN controller's API, and they no longer go through change management. Last month a script error took a production segment offline. Which measure BEST restores control without giving up automation?"
+        choices:
+          - "Forbid scripts entirely and return to making manual changes on each device"
+          - "Limit the scripts' API tokens to read-only access"
+          - "Log every API call to the SIEM and have the network team review the log each week"
+          - "Policy as versioned code, reviewed, tested and approved before it is applied"
+        answer: 3
+        why: "Putting the code through review, test and approval brings change management to the automation itself, so errors are caught before they reach production."
+        whys:
+          - "Restores control by throwing away the automation the business chose."
+          - "Stops the errors only by stopping the scripts from making any change at all."
+          - "Detective and a week late: the outage has already happened."
+          - "Best: change management applied to the code that makes the changes."
+      - id: cs-4z-b13
+        type: mcq
+        best: true
+        q: "A remote pumping station needs a backup link for its control traffic, which stops working if delay goes above about 150 milliseconds. The only satellite service available there is geostationary, and a cellular network covers the site. Which backup BEST fits?"
+        choices:
+          - "A dial-up modem link kept for emergencies"
+          - "A geostationary satellite link with an encrypted tunnel to the control centre"
+          - "A second wired circuit from the same provider along the same route"
+          - "A cellular data link carrying an encrypted tunnel back to the control centre"
+        answer: 3
+        why: "Geostationary delay alone is far above the limit, and a second circuit on the same route fails with the first, so encrypted cellular is the backup that meets the stated constraint."
+        whys:
+          - "Far too slow, and increasingly unsupported, for continuous control traffic."
+          - "Its round-trip delay of hundreds of milliseconds breaks the control traffic."
+          - "Shares the failure points of the main circuit, so it is not a real backup."
+          - "Best: independent of the main circuit, within the delay limit, and encrypted."
+      - id: cs-4z-b14
+        type: mcq
+        best: true
+        q: "A building's lighting and climate sensors use Zigbee, and their gateway has been connected directly to the corporate user network so facilities staff can reach its dashboard. Which change is MOST important?"
+        choices:
+          - "Its own segment for the gateway, with dashboard access limited to facilities staff"
+          - "Replace all the Zigbee sensors with wired ones connected to the building network"
+          - "Change the gateway's admin password every month"
+          - "Ask the vendor for an independent security certification of the gateway"
+        answer: 0
+        why: "A gateway that cannot run agents sitting on the user network is a bridge for attackers both ways; segmenting it with narrow access removes that bridge while keeping the dashboard usable."
+        whys:
+          - "Most important: it cuts the path between the building systems and the user network."
+          - "Costly and does nothing about the gateway's place on the user network."
+          - "Helps with one weakness, but the gateway stays reachable by every user device."
+          - "Useful assurance, but it changes nothing about how the gateway is connected."
+      - id: cs-4z-b15
+        type: mcq
+        best: true
+        q: "Database replication between two data centres crosses a provider's circuit and must be encrypted. The database supports TLS for replication natively, and the network team cannot change the WAN routers this year. Only this one flow needs protecting. Which option is BEST?"
+        choices:
+          - "An IPsec tunnel between the WAN routers of the two data centres"
+          - "Encryption of the database files at rest in both data centres"
+          - "Enable TLS for the replication connection in the database"
+          - "A private circuit from a second provider for the replication traffic"
+        answer: 2
+        why: "The database can protect its own flow today; the router-based option is ruled out by the stated constraint, and only one flow needs it."
+        whys:
+          - "Would protect everything, but the stem says the routers cannot be changed this year."
+          - "Protects stored data, not the data crossing the circuit."
+          - "Best: protects exactly the flow that needs it, using what the database already supports."
+          - "A second private circuit separates traffic but does not encrypt it."
+      - id: cs-4z-b16
+        type: mcq
+        best: true
+        q: "Flow analysis shows some workstations sending IPv6 traffic wrapped inside IPv4 to public relay servers, passing the firewall, which allows the outer IPv4 packets and never inspects the IPv6 inside. The company has no approved use for such tunnelling. Which control is BEST?"
+        choices:
+          - "Inspect the IPv6 inside the tunnels with an extra sensor"
+          - "Turn on IPv6 everywhere so tunnelling is no longer needed"
+          - "Add the relay servers' addresses to a monitoring watch list"
+          - "Block IPv6-in-IPv4 tunnelling protocols at egress"
+        answer: 3
+        why: "The tunnelling has no business use and hides traffic from the firewall, so the right step is to block it at the point where it leaves."
+        whys:
+          - "Recovers visibility, but keeps an unapproved path open and only watches it."
+          - "A large change that does not by itself stop hosts tunnelling past controls."
+          - "Detective, and new relays appear easily."
+          - "Best: removes an unapproved path that bypasses the firewall's inspection."
+      - id: cs-4z-b17
+        type: mcq
+        best: true
+        q: "Nearly all traffic leaving the company is now encrypted, so its network intrusion detection sees little. The employee representatives have formally refused any decryption of staff traffic, and the CISO has accepted that. Which approach BEST keeps detection effective?"
+        choices:
+          - "Decrypt traffic at the proxy, but only for executives and only during working hours"
+          - "Endpoint detection plus analysis of flows and connection metadata"
+          - "Block all encrypted traffic to sites not on an allowlist"
+          - "Buy a faster intrusion detection sensor for the internet link"
+        answer: 1
+        why: "With decryption ruled out, detection must move to where content is visible (the host) and to what encryption leaves visible (flows and metadata)."
+        whys:
+          - "Still decryption of staff traffic, which has been refused."
+          - "Best: effective detection without decrypting anything, within the accepted constraint."
+          - "Very disruptive, and still blind to malicious traffic to allowed sites."
+          - "A faster sensor still cannot see inside encrypted traffic."
+      - id: cs-4z-b18
+        type: mcq
+        best: true
+        q: "The business impact analysis says the plant's production line cannot tolerate more than a few minutes of network outage. Its single core switch has a four-hour on-site support agreement. Which change BEST addresses the gap?"
+        choices:
+          - "Upgrade the support agreement to the fastest available response"
+          - "A redundant pair of core switches with automatic failover"
+          - "A configured spare core switch on a shelf in the plant"
+          - "Monitoring that alerts the network team the moment the core switch fails"
+        answer: 1
+        why: "Only automatic failover restores service within minutes; every other option needs a person to act after the failure."
+        whys:
+          - "Even the fastest on-site response takes far longer than a few minutes."
+          - "Best: the second switch takes over automatically, within the tolerance."
+          - "Faster than waiting for the vendor, but a manual swap still takes longer than minutes."
+          - "Detects the failure quickly but does not restore service."
+      - id: cs-4z-b19
+        type: mcq
+        best: true
+        q: "A company is connecting its data centre to its virtual private cloud. Its security policy says this traffic must not cross the public internet, and the cloud provider offers dedicated private connections at its partner sites. Which option BEST meets the policy?"
+        choices:
+          - "A site-to-site IPsec VPN across the internet to the virtual private cloud network"
+          - "TLS on every application that talks between the two sites"
+          - "Exposing the cloud workloads on public addresses with strict filters"
+          - "A dedicated private connection to the provider, encrypted over it"
+        answer: 3
+        why: "Encryption over the internet is still crossing the internet; the policy is met only by a private connection, and encrypting over it adds confidentiality."
+        whys:
+          - "Well protected, but it crosses the public internet, which the policy forbids."
+          - "Protects content, but the traffic still crosses the internet."
+          - "Puts workloads on the internet, the opposite of the policy."
+          - "Best: off the internet as the policy demands, and still encrypted."
+      - id: cs-4z-b20
+        type: mcq
+        best: true
+        q: "A controller vendor needs remote access to a plant's control network for monthly maintenance. The plant's risk owner has ruled that no outside party may ever have a persistent path into the control network. Which design BEST complies?"
+        choices:
+          - "A permanent VPN from the vendor's office to the control network, with firewall logging"
+          - "A modem attached to the controller, switched on by phone when the vendor calls"
+          - "Vendor engineers given accounts on the control network's domain"
+          - "Vendor access ending at a jump host in an industrial DMZ, enabled per session and recorded"
+        answer: 3
+        why: "Ending vendor access in a DMZ, enabled only for an approved session, means there is never a standing path into the control network."
+        whys:
+          - "Permanent by design, which the risk owner ruled out."
+          - "An uncontrolled back door straight into the controller, with no monitoring."
+          - "Accounts inside the control network create the persistent presence that is forbidden."
+          - "Best: no standing path, and every session is controlled and recorded."
+      - id: cs-4z-b21
+        type: mcq
+        best: true
+        q: "The board holds its meetings on a cloud conferencing service. After a provider breach elsewhere in the industry, the board has decided that the conferencing provider itself must not be able to access its meeting content. Which measure BEST meets that decision?"
+        choices:
+          - "Disable cloud recording and record meetings locally instead"
+          - "Require unique meeting codes and a waiting room for every board meeting"
+          - "End-to-end encryption mode, with keys held on the participants' devices"
+          - "Add a contract clause forbidding the provider from accessing meeting content"
+        answer: 2
+        why: "End-to-end encryption with participant-held keys means the provider handles the media without being able to read it, which is the board's requirement."
+        whys:
+          - "Removes stored recordings from the provider, but live media still passes through it readable."
+          - "Keeps strangers out, but the provider can still access the media it relays."
+          - "Best: the provider technically cannot read the content."
+          - "A promise, not a technical barrier; the provider could still access the content."
+      - id: cs-4z-b22
+        type: mcq
+        best: true
+        q: "The office Wi-Fi already uses WPA3-Enterprise with certificates. Staff report people in cars outside attempting to connect, and the concern is reconnaissance and connection attempts from the car park. Which measure BEST reduces exposure to the car park?"
+        choices:
+          - "Hide the network name from the access points' beacons so it is harder to find"
+          - "Reshape coverage with access point placement, power and antennas"
+          - "Filter connections by device hardware address"
+          - "Move to a stronger encryption setting"
+        answer: 1
+        why: "Authentication is already strong; the remaining exposure is the signal itself reaching the car park, so shaping coverage is what reduces it."
+        whys:
+          - "The name is still revealed by connecting devices, and the signal still reaches the car park."
+          - "Best: less signal outside means less to capture and probe from the car park."
+          - "Addresses are easily copied, and enterprise authentication already decides who joins."
+          - "Encryption is already strong; it does not stop the signal reaching outsiders."
+      - id: cs-4z-b23
+        type: mcq
+        best: true
+        q: "A network engineer wants to switch off the intrusion prevention rules protecting an internet-facing payment service because users complain of slow responses. You are the security manager, and the payment service's owner has not been consulted. What is the BEST course?"
+        choices:
+          - "Approve it, since the engineer knows the network best"
+          - "Assess the risk with the service owner, through change management"
+          - "Refuse it outright and close the complaint"
+          - "Let the engineer switch the rules off for a week to see whether the speed improves"
+        answer: 1
+        why: "Removing protection from a payment service is a risk decision for its owner, made through change control; tuning may fix the speed without losing the protection."
+        whys:
+          - "Skips the owner who must accept the risk, and the change process."
+          - "Best: the owner decides on the risk, through the process, with a less drastic option considered."
+          - "Ignores a real performance problem the business may need solved."
+          - "An uncontrolled trial that leaves the payment service unprotected for a week."
+      - id: cs-4z-b24
+        type: mcq
+        best: true
+        q: "Another network once announced the company's address ranges by mistake, and for hours part of the internet sent the company's traffic there. The company wants other networks to be able to reject such false announcements in future. Which measure BEST achieves this?"
+        choices:
+          - "Announce more specific address ranges whenever a hijack is noticed by the team"
+          - "Buy more capacity on the company's internet links"
+          - "Agree an escalation contact with each upstream provider"
+          - "Publish signed route origin authorizations for its address ranges"
+        answer: 3
+        why: "Signed origin authorizations let networks that validate routes reject announcements of the company's ranges from anyone else, before traffic is diverted."
+        whys:
+          - "A reactive workaround once harm is under way, not a way for others to reject false routes."
+          - "Capacity has nothing to do with where other networks send traffic."
+          - "Speeds the response, but traffic is still diverted until someone acts."
+          - "Best: other networks can check and refuse false origins automatically."
+      - id: cs-4z-b25
+        type: mcq
+        best: true
+        q: "Hundreds of field sensors use the public cellular network and are each reachable on a public address, and scans against them have started. The sensors only ever talk to the company's collection servers. Which change BEST reduces the exposure?"
+        choices:
+          - "Use the provider's private network service, so the sensors lose their public addresses"
+          - "Change the sensors' default passwords"
+          - "Scan the sensors' public addresses every month and report any open ports to the owners"
+          - "Move the collection servers to a different data centre"
+        answer: 0
+        why: "Taking the sensors off the internet entirely removes the scanning exposure and matches how they are actually used."
+        whys:
+          - "Best: the sensors become unreachable from the internet and talk only to the company."
+          - "Necessary, but the sensors stay exposed to every other attack on their public addresses."
+          - "Shows the exposure; it does not remove it."
+          - "Changes nothing about the sensors' own exposure."
+      - id: cs-4z-b26
+        type: mcq
+        best: true
+        q: "Inside a virtual private cloud, only the payment application's workloads may connect to the payment database. Four measures are proposed. Which is LEAST effective at enforcing that rule?"
+        choices:
+          - "Filtering on the database that allows only the payment workloads' group"
+          - "A subnet filter that allows the database port only from the payment subnet"
+          - "A naming convention that labels payment workloads clearly in the console"
+          - "A distributed firewall policy allowing only payment workloads to reach the database"
+        answer: 2
+        why: "A naming convention documents intent but enforces nothing; the other three each block connections from anything else."
+        whys:
+          - "Enforces the rule at the database by workload group."
+          - "Enforces the rule at the subnet boundary."
+          - "Least: a label blocks no connection at all."
+          - "Enforces the rule per workload."
+      - id: cs-4z-b27
+        type: mcq
+        best: true
+        q: "A plant's control network must send its process data to the business historian on the corporate network, and the plant's safety case requires that nothing at all can flow back into the control network. Which design BEST satisfies both?"
+        choices:
+          - "A firewall allowing only outbound connections from the control network"
+          - "A VPN from the historian into the control network to collect the data"
+          - "A one-way data diode carrying the data out to the historian"
+          - "Staff copying the data out on removable media each day"
+        answer: 2
+        why: "A data diode physically allows traffic in one direction only, so the data leaves and nothing can come back, the guarantee the safety case asks for."
+        whys:
+          - "Outbound connections still carry replies back in, and a rule can be changed."
+          - "Opens a path into the control network, the opposite of the requirement."
+          - "Best: physical one-way flow, guaranteed by design."
+          - "Keeps the network separate but carries media back and forth and loses timeliness."
+      - id: cs-4z-b28
+        type: mcq
+        best: true
+        q: "A supplier portal will be used by many small partners on their own unmanaged computers, and they cannot be asked to install any client software. The data exchanged is confidential. Which way of protecting the connection is BEST?"
+        choices:
+          - "An IPsec remote-access VPN, with a client installed for each partner's users"
+          - "HTTPS with a strong TLS configuration and partner authentication"
+          - "A site-to-site VPN with each partner's office"
+          - "A dedicated private circuit to each partner"
+        answer: 1
+        why: "Every partner already has a browser, so TLS protects the connection with nothing to install, which is the stated constraint."
+        whys:
+          - "Needs a client installed, which the stem rules out."
+          - "Best: confidentiality with nothing to install."
+          - "Small partners on unmanaged computers rarely have gateways to build tunnels with."
+          - "Expensive for many small partners, and separates traffic without encrypting it."
+      - id: cs-4z-b29
+        type: mcq
+        best: true
+        q: "Monitoring shows customer records being sent right now from a database server to an unknown internet address. You lead network security and have authority to change egress rules in an emergency. What should you do FIRST?"
+        choices:
+          - "Block the destination and the server's outbound traffic at egress"
+          - "Capture full packets of the transfer so that the investigation has the evidence"
+          - "Call a meeting of the incident response team to agree a plan"
+          - "Scan the database server for malware"
+        answer: 0
+        why: "While records are leaving, every minute adds to the breach; stopping the flow comes first, and evidence and analysis follow."
+        whys:
+          - "First: containment stops the loss while it is happening."
+          - "Useful evidence, but customer records keep leaving while you collect it."
+          - "Needed soon, but the data keeps flowing while the meeting is arranged."
+          - "Part of the investigation, not the step that stops the loss."
+      - id: cs-4z-b30
+        type: mcq
+        best: true
+        q: "A new out-of-band management network reaches the console of every router, switch and firewall. The risk owner points out that an attacker on it would control the whole estate. Which measure MOST reduces that risk?"
+        choices:
+          - "Connect the out-of-band network to the user network so administrators can reach it easily"
+          - "A single way in: hardened, strongly authenticated jump hosts"
+          - "Use the same administrator password on every console for consistency"
+          - "Document the out-of-band network in the network diagrams"
+        answer: 1
+        why: "The network is valuable precisely because it reaches everything, so the entry to it must be narrow, hardened and authenticated."
+        whys:
+          - "Defeats the separation the network exists to provide."
+          - "Most: one controlled, authenticated way in and no other paths."
+          - "One stolen password would then open every device."
+          - "Good practice, but it does nothing to stop an attacker reaching the network."
+      - id: cs-4z-b31
+        type: mcq
+        best: true
+        q: "The SOC cannot see which workloads talk to which inside the company's virtual private clouds. There is no budget for agents, and the immediate need is a record of who connected to whom, on which port and when. Which source BEST meets the need?"
+        choices:
+          - "Enable the provider's network flow logs and send them on to the SIEM"
+          - "Ask each application team for a diagram of its flows"
+          - "Install full packet capture appliances in each of the cloud networks"
+          - "Deploy endpoint agents on every workload"
+        answer: 0
+        why: "Provider flow logs record connections by source, destination, port and time without agents, which is exactly what was asked within the budget."
+        whys:
+          - "Best: the requested record, with no agents and little cost."
+          - "Shows intended flows, not what actually happens."
+          - "More detail than needed, at a cost the budget does not cover."
+          - "Ruled out: there is no budget for agents."
+      - id: cs-4z-b32
+        type: mcq
+        best: true
+        q: "Your WAN provider reports that an intruder in its core network may have mirrored customer traffic for some weeks. Your sites use its private circuit service without encryption. Which long-term change BEST protects your traffic?"
+        choices:
+          - "Move to another WAN provider that has a better published security record"
+
+          - "Require the provider to report breaches within 24 hours"
+          - "Ask the provider for its next independent security audit report"
+          - "Encrypt all traffic between your own sites across the provider's network"
+
+        answer: 3
+        why: "Encrypting across the provider means its network can be compromised again without your traffic being readable, whichever provider you use."
+        whys:
+          - "The next provider's network can be breached too, and your traffic would still be in clear."
+          - "Faster notice, but traffic would still be readable during the breach."
+          - "Assurance about the provider, not protection of your data."
+          - "Best: confidentiality no longer depends on the provider's security."

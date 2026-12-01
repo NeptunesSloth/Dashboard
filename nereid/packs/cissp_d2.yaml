@@ -1,0 +1,1987 @@
+# ISC2 CISSP (2027 outline) - Domain 2, Asset Security (12%).
+# Original content written against the public exam outline. No real exam items.
+# Syllabus: docs/research/notes/blueprint_cissp.md, sections 4 and 13.
+#   cs-2a  classifying and owning information and assets (2.1, 2.3)
+#   cs-2b  handling requirements and data roles (2.2; 2.4 policy, roles, collection, location)
+#   cs-2c  retention, remanence, destruction and retirement (2.4 the rest; 2.5)
+#   cs-2d  data states, scoping and tailoring, protection methods (2.6)
+#   cs-2z  best-answer practice across the domain
+part_of: cissp
+units:
+  - id: cs-2a
+    title: "Classifying and owning information and assets"
+    domain: "2"
+    goal: "I can say who classifies information, on what grounds, what level an asset takes, and why an inventory with owners comes first."
+    notes: |
+      ISC2 CC and Security+ taught you to label data and that an owner and a custodian exist. CISSP asks **who decides**, on what grounds, and what follows from the label.
+
+      **Classification** sorts information by the harm its disclosure, alteration or loss would do, so protection is proportional: strong controls where the harm is great, light ones where it is small. The usual criteria: value to the organisation, sensitivity, criticality to the mission, legal and contractual duties, and age (sensitivity often fades). **The owner classifies**: the senior business manager accountable for the information. Security writes the policy and advises; the custodian (usually IT) applies the controls the label calls for. An owner can delegate tasks, such as approving access requests, but never the accountability.
+
+      | US government level | Harm from unauthorised disclosure |
+      |---|---|
+      | Top Secret | exceptionally grave damage to national security |
+      | Secret | serious damage |
+      | Confidential | damage |
+
+      Reading classified information needs a clearance at that level **and** a need to know for the work. Companies choose their own labels (for example Confidential, Internal, Public). Keep few levels, each tied to handling rules and explained with examples. Over-classifying costs money and teaches staff to ignore labels.
+
+      **Aggregation**: facts harmless one by one can be sensitive together, so a compilation is classified on its own merits, not by its inputs. **Declassification** (or downgrading): the owner lowers a label through a set procedure once the harm has passed.
+
+      **Assets** take the level of the most sensitive information they store or process (the high-water mark). US federal systems are **categorised** under FIPS 199: low, moderate or high impact for each of confidentiality, integrity and availability; the highest of the three is the overall level that picks the control baseline (FIPS 200).
+
+      **Inventory**: you cannot protect what you have not listed. It covers **tangible** assets (hardware, media, buildings) and **intangible** ones (data, software licences, intellectual property, domain names, models trained on company data), each with an owner, location, classification and status. **Provisioning securely**: an asset is recorded and owned from the moment it arrives, built from an approved baseline before use, and access to information is approved by its owner on need to know. **Asset management** is the whole cycle: request, acquire, record, deploy, maintain, retire.
+    items:
+      # -- concepts --
+      - {id: cs-2a-data-classification, type: concept, term: "Data classification",
+         def: "Sorting information into sensitivity levels by the harm its disclosure, alteration or loss would cause, so that each level gets protection in proportion to that harm."}
+      - {id: cs-2a-asset-classification, type: concept, term: "Asset classification",
+         def: "Giving a device, system or storage medium a protection level, normally the level of the most sensitive information it stores or processes."}
+      - {id: cs-2a-top-secret, type: concept, term: "Top Secret",
+         def: "The highest US government classification level, for information whose unauthorized disclosure could reasonably be expected to cause exceptionally grave damage to national security."}
+      - {id: cs-2a-secret, type: concept, term: "Secret",
+         def: "The middle US government classification level, for information whose unauthorized disclosure could reasonably be expected to cause serious damage to national security."}
+      - {id: cs-2a-confidential-gov, type: concept, term: "Confidential (US government level)",
+         def: "The lowest US government classification level, for information whose unauthorized disclosure could reasonably be expected to cause damage to national security."}
+      - {id: cs-2a-commercial-scheme, type: concept, term: "Commercial classification scheme",
+         def: "A set of sensitivity labels a company chooses for itself, such as Internal and Public, with no law fixing their names or their number."}
+      - {id: cs-2a-aggregation, type: concept, term: "Aggregation",
+         def: "The problem that pieces of information harmless on their own can, once collected together, reveal something more sensitive than any one of them."}
+      - {id: cs-2a-categorization, type: concept, term: "Security categorization (FIPS 199)",
+         def: "Rating a US federal information system low, moderate or high for the impact that a loss of confidentiality, of integrity and of availability would have."}
+      - {id: cs-2a-owner, type: concept, term: "Information owner",
+         def: "The senior business manager accountable for a set of information, who decides its level and who may use it, and who stays answerable for it even when tasks are delegated."}
+      - {id: cs-2a-tangible, type: concept, term: "Tangible asset",
+         def: "An asset with a physical form, such as a server, a laptop, a backup tape or a building, that can be counted, tagged and located."}
+      - {id: cs-2a-intangible, type: concept, term: "Intangible asset",
+         def: "An asset with value but no physical form, such as data, intellectual property, software licences, domain names or reputation."}
+      - {id: cs-2a-inventory, type: concept, term: "Asset inventory",
+         def: "The authoritative record of an organization's assets, giving for each its owner, location, classification and status, kept current as assets arrive, move and leave."}
+      - {id: cs-2a-asset-management, type: concept, term: "Asset management",
+         def: "The discipline that governs each asset through its whole life: request, acquisition, recording, deployment, maintenance and retirement."}
+      # -- scenario questions --
+      - id: cs-2a-q01
+        type: mcq
+        q: "A database administrator is building a table that will hold staff salaries and disciplinary records for the HR department. She asks the security team which classification to give it. The company's policy follows the usual split of roles. Who should decide the classification?"
+        choices:
+          - "The database administrator, who will look after the table"
+          - "The chief information security officer, who wrote the classification policy"
+          - "The HR director, who is accountable for the HR records"
+          - "The internal auditor, who will later test the controls"
+        answer: 2
+        why: "The information owner classifies: here the HR director, the senior manager accountable for HR records. The administrator is the custodian who applies the controls that follow from the level, and the CISO writes the policy and advises but does not own the data."
+      - id: cs-2a-q02
+        type: mcq
+        q: "A marketing intern builds one spreadsheet from public sources: the names of the company's engineers, the site where each works and the conferences where each has spoken. Every source is classified Public. The security team rates the spreadsheet Confidential. Which concept explains the higher rating?"
+        choices:
+          - "Aggregation"
+          - "Declassification"
+          - "The high-water mark"
+          - "Data minimization"
+        answer: 0
+        why: "Combining harmless facts produced a target list worth more to an attacker than any one source: aggregation. The high-water mark gives a whole the highest level among its parts, which here is Public, so it cannot explain the rise."
+      - id: cs-2a-q03
+        type: mcq
+        q: "One virtual server hosts the company's public product pages and, in a separate database, a table of customer contracts classified Confidential. The asset register asks for a single classification for the server. What should it record?"
+        choices:
+          - "Public, because most of the content on the server is public"
+          - "Confidential, the level of the most sensitive data on it"
+          - "Internal, as a compromise between the two levels on it"
+          - "No level, because only information is classified, not servers"
+        answer: 1
+        why: "An asset takes the level of the most sensitive information it stores or processes: an intruder on the server reaches the contracts whatever share of the disk they fill. Classifying by majority or by compromise leaves the contracts under-protected."
+      - id: cs-2a-q04
+        type: mcq
+        q: "A US federal agency rates a payments system's potential impact as moderate for confidentiality, high for integrity and low for availability. Under FIPS 199 and FIPS 200, which overall impact level selects the system's control baseline?"
+        choices:
+          - "Moderate, the middle of the three ratings"
+          - "Low, because availability is rated lowest"
+          - "None: each objective keeps a separate baseline of its own"
+          - "High, the highest of the three ratings"
+        answer: 3
+        why: "The overall level is the high-water mark of the three ratings, here high, and that level picks the baseline. Averaging to moderate would leave the integrity risk under-protected."
+      - id: cs-2a-q05
+        type: mcq
+        q: "Plans for a new product were classified Confidential by the head of product. The product was announced this morning and the same plans now appear on the company's public website. What should happen to the classification of the internal copies of those plans?"
+        choices:
+          - "The head of product lowers it through the declassification procedure"
+          - "They stay Confidential for good, since a level once given should never be lowered"
+          - "The IT custodian relabels them Public as soon as the news appears online"
+          - "They are destroyed, because the information is now in the public's hands"
+        answer: 0
+        why: "When the harm a level guards against has passed, the owner lowers it through the defined procedure, and handling costs fall with it. The custodian applies labels but has no authority to change them, and destroying records the company still needs is a retention question, not a classification one."
+      - id: cs-2a-q06
+        type: mcq
+        q: "An inventory project has listed every laptop, server, network device and backup tape, each with an owner and a location. The CISO says that a whole class of assets is still missing. Which addition belongs to that missing class?"
+        choices:
+          - "The spare hard drives and USB keys kept in the locked store room"
+          - "The leased printers and copiers on the office floors"
+          - "The paper personnel files held in the basement archive room"
+          - "The company's trademarks, domain names and software licences"
+        answer: 3
+        why: "Everything listed so far is tangible. Trademarks, domain names and licences are intangible assets: they have value and owners, can be lost or stolen, and belong in the inventory. The drives, printers and paper files are all more tangible assets."
+      - id: cs-2a-q07
+        type: mcq
+        q: "A network discovery scan finds 40 working devices that appear in no record of the asset inventory. Each was paid for from a department's own budget. What does this MOST likely show?"
+        choices:
+          - "The inventory database has lost those 40 records through corruption"
+          - "Departments are buying and deploying devices outside the asset process"
+          - "The scan is counting the virtual interfaces of known hosts as devices"
+          - "The devices were retired on paper but never disconnected"
+        answer: 1
+        why: "Bought on a department's budget and absent from every record, they entered without passing procurement and provisioning, where the inventory entry is made. Corruption or a miscount would not explain department purchases, and retired devices would still have records marked retired."
+      - id: cs-2a-q08
+        type: mcq
+        q: "To save time, 300 new laptops were shipped from the vendor straight to employees' homes, none of them tagged or recorded first. Six months later the company cannot say which laptops hold customer data or who has each one. Which provisioning step, skipped at the start, would have prevented this?"
+        choices:
+          - "Imaging each laptop with the hardened corporate baseline before use"
+          - "Enabling full-disk encryption before the laptops left the vendor"
+          - "Recording each laptop and the person holding it in the inventory"
+          - "Having users accept the acceptable use policy at their first logon"
+        answer: 2
+        why: "Knowing what exists and who holds it is exactly what the inventory entry made at provisioning gives. A hardened image and encryption protect each laptop, but they leave the company unable to say where its devices are."
+      - id: cs-2a-q09
+        type: mcq
+        q: "A small clinic's appointment records would fetch nothing on the open market and give competitors no advantage. The clinic still classifies them at its highest level. Which classification criterion MOST likely drives that decision?"
+        choices:
+          - "The legal duty to protect the patients' health information"
+          - "The commercial value of the records to the clinic itself"
+          - "The age of the records, since recent data is more sensitive"
+          - "The number of staff who need to read the records each day"
+        answer: 0
+        why: "Classification weighs legal and regulatory duties as well as value, and health information carries privacy obligations whatever its market price. The stem rules out commercial value, and neither age nor the number of readers raises a level."
+      - id: cs-2a-q10
+        type: mcq
+        q: "The finance director owns the general ledger data. She delegates the daily approval of access requests to a finance team lead, and IT runs the database. An audit finds a contractor with write access he did not need. Who is accountable for access to the ledger data?"
+        choices:
+          - "The finance team lead, who approved the request"
+          - "The database administrator, who granted the permission"
+          - "The CISO, who owns the access control policy"
+          - "The finance director, who owns the ledger data"
+        answer: 3
+        why: "An owner may delegate tasks such as approving requests, but accountability stays with the owner. The team lead is responsible for the approval it gave and the administrator for carrying it out, yet neither became accountable for the data."
+      - id: cs-2a-q11
+        type: mcq
+        q: "A company's new policy labels every document Confidential by default, to be safe. A year later, staff email Confidential files to personal accounts and print them freely. What is the MOST likely cause?"
+        choices:
+          - "Confidential is too low a level for most of the company's documents"
+          - "A label on everything no longer tells staff which files matter"
+          - "The policy lacks a clause forbidding staff to email files to themselves"
+          - "Staff were never told which encryption tool protects Confidential files"
+        answer: 1
+        why: "Over-classification drains a label of meaning and makes its handling rules look pointless, so they are ignored. A new clause or tool would not help while staff cannot tell sensitive files from routine ones."
+      - id: cs-2a-q12
+        type: mcq
+        q: "An analyst holds a Top Secret clearance. She asks to read a Secret report about a programme she does not work on, out of professional interest. What should the answer be?"
+        choices:
+          - "Grant it, since her clearance is above the report's level"
+          - "Grant it once she signs a nondisclosure agreement for it"
+          - "Refuse it: she has the clearance but has no need to know"
+          - "Refuse it until her clearance is renewed at Secret level"
+        answer: 2
+        why: "Access to classified information needs both a clearance at or above its level and a need to know for the work. Her clearance is enough; the missing need to know is what bars her, and a nondisclosure agreement does not create one."
+      # -- best answer --
+      - id: cs-2a-b01
+        type: mcq
+        best: true
+        q: "Senior management approved a three-level classification policy last week. No owners have been named and nothing has been labelled yet. As the security manager, what should you do FIRST?"
+        choices:
+          - "Buy a tool that applies labels to documents automatically"
+          - "Label every file Confidential until it is reviewed"
+          - "Train all staff on the handling rules for each of the levels"
+          - "Identify the main information assets and name an owner for each"
+        answer: 3
+        why: "Owners make the classification decisions, so nothing else can proceed until each body of information has one."
+        whys:
+          - "Useful later, but a tool needs owners' decisions about what each level covers before it can label anything."
+          - "Over-classifies everything and empties the label of meaning; it is no substitute for owners' decisions."
+          - "Needed, but staff can act on handling rules only once information carries levels."
+          - "Best: owners classify, so naming them for the main information assets is what everything else waits on."
+      - id: cs-2a-b02
+        type: mcq
+        best: true
+        q: "An earlier classification scheme with seven levels was ignored because staff could not tell the levels apart. Under the new scheme staff will label their own documents. As the security manager advising the policy committee, which design is BEST?"
+        choices:
+          - "Three or four levels, each with plain examples and its own handling rules"
+          - "The US government's levels, since they are well known and well tested"
+          - "The same seven levels, with a mandatory yearly course on telling them apart"
+          - "A single level for all internal documents, with Public for everything else"
+        answer: 0
+        why: "The old scheme failed because its levels could not be told apart; a few distinct levels, each meaning something in practice, removes that cause."
+        whys:
+          - "Best: few levels that staff can tell apart, each tied to what they must do, fixes the cause of the failure."
+          - "Familiar, but those levels measure harm to national security and fit a company's information poorly."
+          - "Training cannot make seven levels distinct when their differences are unclear; the cause remains."
+          - "Easy to apply, but it stops the scheme protecting the most sensitive information more strongly than routine files."
+      - id: cs-2a-b03
+        type: mcq
+        best: true
+        q: "The head of sales asks the security team to classify the sales department's data, saying security knows best. Policy names her as the owner of that data. As the security manager, what is the BEST response?"
+        choices:
+          - "Classify the data yourself, as your team knows the threats best"
+          - "Help her apply the policy's criteria and have her approve the levels"
+          - "Ask the IT team that runs the sales systems to pick the levels"
+          - "Give all sales data the top level until she has time to review it"
+        answer: 1
+        why: "The owner stays accountable and makes the decision, with security's expertise applied to the criteria."
+        whys:
+          - "Security advises, but classifying for the owner moves a business decision away from the person accountable for it."
+          - "Best: the owner decides and stays accountable, and security's knowledge goes into how the criteria are applied."
+          - "IT is the custodian: it applies controls to the levels, it does not decide them."
+          - "Over-protects at a cost and only postpones the decision that the owner must make."
+      - id: cs-2a-b04
+        type: mcq
+        best: true
+        q: "The asset inventory was rebuilt by a manual count last year and is already 20% wrong. Management wants a record that changes when an asset arrives, moves or leaves, not months later. Which measure BEST meets that goal?"
+        choices:
+          - "Repeat the full manual count every quarter instead of yearly"
+          - "Run an automated discovery scan each week and chase unknown devices"
+          - "Make the inventory update a step of all procurement, provisioning and disposal"
+          - "Have each employee confirm the devices assigned to them every month"
+        answer: 2
+        why: "When the record is updated as a step of the processes that change the asset, it changes when the asset does, which is the stated goal."
+        whys:
+          - "More frequent, but still a snapshot that starts going stale the day after the count."
+          - "A good detective check, but it finds changes after they happen and sees only devices on the network."
+          - "Best: the record changes inside the very process that changes the asset, which is the goal stated."
+          - "Adds a check, but relies on staff and covers only assigned devices, not stock, media or software."
+      - id: cs-2a-b05
+        type: mcq
+        best: true
+        q: "An audit finds 80% of documents labelled Confidential, and the cost of encrypting, logging and couriering them is rising fast. Owners say they chose the top level to be safe. As the security manager, which action BEST addresses the cause?"
+        choices:
+          - "Buy more encryption licences so that the handling rules can be met"
+          - "Lower every Confidential label to Internal and let owners raise them again"
+          - "Relax the handling rules for Confidential to bring the cost down"
+          - "Rewrite the criteria with examples and have owners review their labels"
+        answer: 3
+        why: "The cause is owners lacking clear criteria; fixing that and having them reclassify cuts cost without under-protecting what is truly sensitive."
+        whys:
+          - "Pays for the symptom; the over-classification and its cost remain."
+          - "Fast, but security overrides owners' decisions and leaves truly sensitive files under-protected for a time."
+          - "Weakens protection for the files that do deserve the level."
+          - "Best: it fixes the cause, unclear criteria, and leaves the decisions with the owners."
+      - id: cs-2a-b06
+        type: mcq
+        best: true
+        q: "Five hundred new laptops are delivered to the loading dock this morning. They will wait in a storeroom that several teams can enter while, over the next two weeks, they are imaged with the hardened baseline and issued to staff. What should happen FIRST?"
+        choices:
+          - "Tag each laptop and record it in the inventory as received"
+          - "Image each laptop with the approved, hardened corporate baseline"
+          - "Turn on full-disk encryption on each laptop before anything else"
+          - "Assign each laptop to the member of staff who will receive it"
+        answer: 0
+        why: "An asset must be on record from the moment the organization takes it in; an unrecorded laptop can vanish from the dock without trace."
+        whys:
+          - "Best: from receipt on, every laptop is accounted for, so a loss at any later stage is noticed."
+          - "Needed before issue, but an untracked laptop can go missing before or during imaging."
+          - "Protects data later; a new laptop holds no company data yet, while the loss of an unrecorded one would go unnoticed."
+          - "Happens at issue, after the laptop has been recorded and built."
+      - id: cs-2a-b07
+        type: mcq
+        best: true
+        q: "A report joins sales figures owned by the sales director, rated Internal, with salary data owned by the HR director, rated Confidential. The analyst who built it asks how to label it before it is shared. Which approach is BEST?"
+        choices:
+          - "Split it into two reports, one per owner, each with its source's level"
+          - "Label it Confidential now and have both owners confirm the level"
+          - "Let the analyst who created the report choose the level for it"
+          - "Send it to the CISO to classify on behalf of both of the owners"
+        answer: 1
+        why: "The report at once carries the level of its most sensitive input, and the accountable owners confirm whether the combination needs more."
+        whys:
+          - "Workable, but it destroys the combined view the business asked for and avoids the question of how to protect it."
+          - "Best: protected at once at its highest input's level, with the decision left to the owners who are accountable."
+          - "The analyst is a user, not an owner, and has no authority to set levels."
+          - "Security advises; owners decide classification."
+      - id: cs-2a-b08
+        type: mcq
+        best: true
+        q: "A project manager asks the security team to give a new contractor read access to the whole engineering share, to save time later. The engineering director owns the share. What is the BEST response?"
+        choices:
+          - "Grant read access to the whole share, since reading changes nothing"
+          - "Grant access to the whole share for 30 days and review it after that"
+          - "Ask the engineering director to approve only the folders the work needs"
+          - "Refuse until the contractor has completed security awareness training"
+        answer: 2
+        why: "Access to information is provisioned by its owner's approval, scoped to need to know."
+        whys:
+          - "Read access still discloses everything on the share; it breaks need to know."
+          - "Limits the time, not the scope: for 30 days the contractor can read everything."
+          - "Best: the owner approves, and the scope follows what the work needs."
+          - "Worth requiring, but training does not settle what the contractor should be able to see."
+      # -- choose several --
+      - id: cs-2a-m01
+        type: multi
+        q: "A policy committee is listing the factors owners must weigh when they choose an item's classification level. Which THREE belong on the list?"
+        choices:
+          - "The harm that unauthorized disclosure would cause"
+          - "Legal and contractual duties attached to the information"
+          - "The value of the information to the organization"
+          - "The file format the information is stored in"
+          - "The department whose server happens to hold it"
+          - "The size of the file or database"
+        answers: [0, 1, 2]
+        why: "Harm, legal duties and value decide how much protection information needs. Format, location of storage and size say nothing about how much damage its loss would do."
+      - id: cs-2a-m02
+        type: multi
+        q: "An insurer asks a firm to list its intangible assets for a cyber insurance policy. Choose TWO that belong on that list."
+        choices:
+          - "The customer records held in the CRM system"
+          - "The patents on the firm's core product"
+          - "The server racks in the data centre"
+          - "The backup tapes in the offsite vault"
+          - "The company's fleet of delivery vans"
+        answers: [0, 1]
+        why: "Data and patents have value without physical form. Racks, tapes and vans are tangible, even when the tapes carry data: the medium is tangible, the information on it is not."
+      - id: cs-2a-m03
+        type: multi
+        q: "A new HR system goes live. The HR director owns its data and the IT operations team runs it. Choose TWO duties that belong to the owner rather than the custodian."
+        choices:
+          - "Deciding the data's classification level"
+          - "Approving who may have access to the data"
+          - "Running the nightly backups"
+          - "Applying patches to the database server"
+          - "Configuring the encryption the policy requires"
+        answers: [0, 1]
+        why: "The owner decides the level and who may use the data; the custodian carries out the technical work those decisions call for: backups, patches and the required encryption."
+      # -- order --
+      - id: cs-2a-o01
+        type: order
+        q: "Put the US government classification levels in order, from the one that guards against the greatest harm to the one that guards against the least."
+        steps:
+          - "Top Secret"
+          - "Secret"
+          - "Confidential"
+        why: "Top Secret guards against exceptionally grave damage to national security, Secret against serious damage, Confidential against damage."
+      - id: cs-2a-o02
+        type: order
+        q: "A company is starting to classify its information under a newly approved policy. Put these steps in order."
+        steps:
+          - "Identify the information assets and name an owner for each"
+          - "Each owner assigns a level using the policy's criteria"
+          - "Label the information and apply the handling rules for its level"
+          - "Review each level on schedule and change it when the harm changes"
+        why: "Owners decide levels, so they must be named first; labels and handling follow the decision; review keeps levels current as sensitivity fades."
+
+  - id: cs-2b
+    title: "Handling requirements and data roles"
+    domain: "2"
+    goal: "I can set handling rules for each level, place encryption where it protects, and say what each data role must do, what may be collected and where data may live."
+    notes: |
+      Security+ taught encryption at rest and in transit and named the data roles. CISSP asks what each role must do, and what the handling rules for a level require.
+
+      **Handling requirements** are the rules that travel with a classification level: how information is marked, stored, sent, copied and destroyed. A good standard writes them as a matrix, one row per activity:
+
+      | | Public | Internal | Confidential |
+      |---|---|---|---|
+      | Marking | none | footer | label on every page, file and medium |
+      | Storage | anywhere | company systems | encrypted; locked away on paper |
+      | Sending | any way | company mail | encrypted channel; tracked courier for media |
+      | Destruction | recycle | shred | cross-cut shred or certified destruction |
+
+      **Physical** handling: labels on media, locked storage, a clean desk, sealed tamper-evident packaging and a custody log signed at every hand-over. **Digital**: labels in headers, footers and metadata, encryption, controlled copies. **At rest**, full-disk encryption protects a lost or stolen device while it is powered off, not data on a running system, where the key is in memory and the disk reads as plain text to anyone logged in; field, file or column encryption with separately held keys protects data even from people who can reach the disk, such as administrators. **In transit**, TLS or a VPN protects the path only: the far end receives plain text and must protect it itself. Secure media destruction is part of handling too (unit cs-2c gives the methods).
+
+      **Data roles** (GDPR names the controller, processor and subject):
+      - **Owner**: accountable; classifies; approves access.
+      - **Controller**: decides why and how personal data is processed, and answers for it.
+      - **Processor**: processes personal data for a controller, only on its documented instructions, under a contract; it needs the controller's prior written authorisation (specific or general) to bring in another processor.
+      - **Custodian**: day-to-day care: backups and the controls the owner's decisions require.
+      - **User**: works with the data and follows the handling rules.
+      - **Subject**: the living person the personal data is about.
+
+      A processor that starts using data for its own purposes becomes a controller for that use.
+
+      **The data lifecycle** is managed phase by phase. The Cloud Security Alliance's version has six: **create, store, use, share, archive, destroy**, with controls chosen for each (classify at creation, encrypt in storage, DLP on use and sharing, retention on the archive, sanitisation at the end).
+
+      **Data management policy**: senior management's statement of how data is owned, classified, kept accurate, retained and disposed of, and by whom.
+
+      **Collection**: collect only what a stated purpose needs (**data minimisation**) and use it only for that purpose (**purpose limitation**): what you never collect cannot leak. **Location**: where data is stored and processed decides whose laws reach it (**data sovereignty**); some laws require that certain data stay in the country (**data localisation**). Know where every copy, backup and replica sits.
+    items:
+      # -- concepts --
+      - {id: cs-2b-handling, type: concept, term: "Handling requirements",
+         def: "The rules attached to a classification level that say how information at that level is marked, stored, transmitted, copied and destroyed."}
+      - {id: cs-2b-tamper-evident, type: concept, term: "Tamper-evident seal",
+         def: "A seal on a container or device that cannot be removed or broken without leaving visible signs, so a recipient can tell whether media were opened on the way."}
+      - {id: cs-2b-fde, type: concept, term: "Full-disk encryption",
+         def: "Encryption of an entire storage device, which protects everything on it while the device is powered off but not once it has been unlocked and is running."}
+      - {id: cs-2b-field-encryption, type: concept, term: "Field-level encryption",
+         def: "Encrypting individual columns or values inside a database or file, so that people who can reach the storage, such as administrators, see only ciphertext."}
+      - {id: cs-2b-controller, type: concept, term: "Data controller",
+         def: "Under GDPR, the organization that decides why and how personal data is processed, and answers for that processing."}
+      - {id: cs-2b-processor, type: concept, term: "Data processor",
+         def: "Under GDPR, a party that processes personal data on another organization's behalf, only on that organization's documented instructions."}
+      - {id: cs-2b-custodian, type: concept, term: "Data custodian",
+         def: "The role that looks after data day to day, running backups and operating the controls that the owner's decisions require."}
+      - {id: cs-2b-user, type: concept, term: "Data user",
+         def: "Anyone who works with data in the course of the job and must follow the handling rules for its level."}
+      - {id: cs-2b-subject, type: concept, term: "Data subject",
+         def: "The identified or identifiable living person whom personal data is about."}
+      - {id: cs-2b-data-policy, type: concept, term: "Data management policy",
+         def: "The senior-management statement of how an organization's data is owned, classified, kept accurate, retained and disposed of, and who does each."}
+      - {id: cs-2b-minimization, type: concept, term: "Data minimization",
+         def: "Collecting and keeping only the personal data that a stated purpose actually needs."}
+      - {id: cs-2b-sovereignty, type: concept, term: "Data sovereignty",
+         def: "The principle that data is subject to the laws of the country where it is stored or processed."}
+      - {id: cs-2b-localization, type: concept, term: "Data localization",
+         def: "A legal requirement that certain data be stored, or processed, inside the borders of a given country."}
+      # -- scenario questions --
+      - id: cs-2b-q01
+        type: mcq
+        q: "A laptop with full-disk encryption is stolen from a hotel room while switched off. On another encrypted laptop, malware copies files while the user is logged in. Which statement about the two events is correct?"
+        choices:
+          - "Full-disk encryption protects the data in both cases, as both disks are encrypted"
+          - "It protects the stolen one, not files that malware reads on an unlocked laptop"
+          - "It protects neither, because forensic tools read encrypted disks directly"
+          - "It protects only the malware case, because encryption works while a system runs"
+        answer: 1
+        why: "Full-disk encryption guards data at rest on a device that is powered off. Once the user unlocks it, the operating system decrypts for any process running as that user, malware included."
+      - id: cs-2b-q02
+        type: mcq
+        q: "A bank wants its database administrators to run and tune the customer database without being able to read customers' national identity numbers. Which control meets this requirement?"
+        choices:
+          - "Full-disk encryption on the database server's volumes"
+          - "Transparent encryption of the whole database by the database engine"
+          - "TLS on the connections between the application and database"
+          - "Column encryption with keys held outside the administrators' reach"
+        answer: 3
+        why: "Disk and transparent database encryption decrypt for anyone the system lets in, administrators included, and TLS covers only the path. Encrypting the column with keys the administrators cannot use keeps those values unreadable to them."
+      - id: cs-2b-q03
+        type: mcq
+        q: "A company sends Confidential reports to a partner through a web portal over TLS. The partner then stores them unencrypted on a shared drive. Which statement is correct?"
+        choices:
+          - "TLS keeps the reports encrypted on the partner's drive as well"
+          - "The reports were exposed in transit, because TLS protects only the session keys"
+          - "TLS covered the journey; on the partner's drive they need other protection"
+          - "The stored reports are safe because they were signed while in transit"
+        answer: 2
+        why: "TLS protects data in transit and ends at the receiving system, which gets plain text. Protecting the reports at rest is a separate control the partner must apply, for example under the sharing agreement."
+      - id: cs-2b-q04
+        type: mcq
+        q: "A retailer hires a payroll company to calculate and pay its staff's wages. The retailer decides which data is used and why; the payroll company works only on the retailer's instructions. Under GDPR, what is the payroll company?"
+        choices:
+          - "A processor"
+          - "A controller"
+          - "A joint controller"
+          - "A data subject"
+        answer: 0
+        why: "It processes personal data on the retailer's behalf and on its instructions, so it is a processor. A controller, alone or jointly, decides the purposes and means, which here the retailer alone does."
+      - id: cs-2b-q05
+        type: mcq
+        q: "A marketing agency processes a client's customer list to send the client's newsletters. The agency then also uses the list to sell advertising to the same people for its own business. For that second use, what has the agency become?"
+        choices:
+          - "Still a processor, because the data came from the client"
+          - "A data custodian acting on behalf of the client"
+          - "A controller, since it now decides the purpose itself"
+          - "A sub-processor, since it works on the client's data"
+        answer: 2
+        why: "Whoever decides the purposes and means of processing is a controller for it. Using the list for its own ends, outside the client's instructions, makes the agency a controller for that use, and in breach of its contract with the client."
+      - id: cs-2b-q06
+        type: mcq
+        q: "A cloud provider processes personal data for a European customer, which is the controller. The provider wants to move part of the work to another company. Under GDPR, what must be in place before it does?"
+        choices:
+          - "The consent of every data subject affected"
+          - "A notice to the supervisory authority describing the change"
+          - "Nothing, since a processor answers for its own suppliers"
+          - "The customer's prior written authorization, specific or general"
+        answer: 3
+        why: "A processor may not engage another processor without the controller's prior written authorization; under a general one it must tell the controller of changes so it can object. Subjects' consent and a notice to the authority are not the mechanism."
+      - id: cs-2b-q07
+        type: mcq
+        q: "A hospital receptionist looks up patient records to book appointments. The records describe the patients and their visits. Which roles do the receptionist and the patients hold?"
+        choices:
+          - "Receptionist: custodian; patients: owners"
+          - "Receptionist: user; patients: subjects"
+          - "Receptionist: processor; patients: controllers"
+          - "Receptionist: subject; patients: users"
+        answer: 1
+        why: "The receptionist uses the data to do the job, so is a data user; the patients are the people the data is about, the data subjects. Custodians look after systems and backups, and processors are separate organizations acting for a controller."
+      - id: cs-2b-q08
+        type: mcq
+        q: "The owner of a product database has classified it Confidential. The policy says Confidential data needs daily encrypted backups kept offsite. Which role carries out those backups?"
+        choices:
+          - "The custodian"
+          - "The owner"
+          - "The controller"
+          - "The data user"
+        answer: 0
+        why: "The owner's decision sets the requirement; the custodian does the day-to-day work that meets it, such as running and checking backups."
+      - id: cs-2b-q09
+        type: mcq
+        q: "A fitness app's sign-up form asks for full name, date of birth, home address, national identity number and email. The app needs only an email address and an age band to work. Which principle does the form breach?"
+        choices:
+          - "Data sovereignty"
+          - "Data remanence"
+          - "Data minimization"
+          - "Data localization"
+        answer: 2
+        why: "Collecting more than the stated purpose needs breaches data minimization; data that was never collected cannot leak. Sovereignty and localization concern where data lives, not how much is taken."
+      - id: cs-2b-q10
+        type: mcq
+        q: "Customers' phone numbers were collected only to send delivery updates. The sales team now wants to use them for cold calls about new products. Which principle does the new use run against?"
+        choices:
+          - "Data minimization"
+          - "Storage limitation"
+          - "Accuracy"
+          - "Purpose limitation"
+        answer: 3
+        why: "Data collected for one stated purpose may not simply be reused for another, incompatible one: purpose limitation. Minimization concerns how much is collected, which is unchanged here."
+      - id: cs-2b-q11
+        type: mcq
+        q: "A European company stores its customer backups with a provider whose data centres are in another country. A court in that country orders the provider to hand over data stored there. Which concept explains why that court can reach the backups?"
+        choices:
+          - "Data sovereignty"
+          - "Data minimization"
+          - "Purpose limitation"
+          - "Data remanence"
+        answer: 0
+        why: "Data is subject to the laws of the country where it is stored, so that country's courts can reach it. This is why the location of every copy, backups included, is part of the data lifecycle."
+      - id: cs-2b-q12
+        type: mcq
+        q: "A country's law requires that its citizens' financial records be stored on servers inside the country. A bank planning to move everything to one overseas cloud region asks what this requirement is called."
+        choices:
+          - "Data sovereignty"
+          - "Data localization"
+          - "Transborder data flow"
+          - "Data minimization"
+        answer: 1
+        why: "A legal rule that data must stay inside a country is data localization. Sovereignty is the broader principle that data is under the laws of where it sits; it does not by itself forbid moving it."
+      - id: cs-2b-q13
+        type: mcq
+        q: "Backup tapes labelled Confidential go to an offsite vault every week. The handling rules require that tampering on the way be detectable and that every hand-over be recorded. Which pair of controls meets both requirements?"
+        choices:
+          - "Encrypting the tapes and fitting the courier's van with a GPS tracker"
+          - "A locked carry case, with the courier holding the only key to it"
+          - "Tamper-evident seals and a log signed at each hand-over"
+          - "Two members of staff in the van and a camera at the loading dock"
+        answer: 2
+        why: "Seals show whether the container was opened, and a log signed at each hand-over records who held the tapes. Encryption and tracking protect and locate them, but neither reveals tampering or records custody."
+      # -- best answer --
+      - id: cs-2b-b01
+        type: mcq
+        best: true
+        q: "A company has three classification levels, yet staff keep asking how they may email, print or store each kind of document. As the security manager, what is the BEST way to answer once for everyone?"
+        choices:
+          - "Run a briefing in each department on what each of the levels means"
+          - "Add a reminder of the three levels and their meanings to email footers"
+          - "Publish a handling standard: one rule per level for each activity"
+          - "Have each owner answer their own staff's handling questions directly"
+        answer: 2
+        why: "Staff know the levels; what they lack is the rule for each activity. A handling standard written as a matrix answers every such question in one place."
+        whys:
+          - "Explains the levels, which staff already know, but not what to do with each one."
+          - "A reminder of meanings does not tell anyone how to email or print a document."
+          - "Best: it states, once and for everyone, what each level requires for each activity."
+          - "Owners decide levels, but answering one by one gives uneven answers and does not scale."
+      - id: cs-2b-b02
+        type: mcq
+        best: true
+        q: "Sales staff carry Confidential price lists on laptops when they travel, and two laptops were lost last quarter. The laptops already need a password at logon. Which control BEST protects the price lists if a laptop is lost while switched off?"
+        choices:
+          - "Full-disk encryption with authentication before the system starts"
+          - "A remote-wipe agent that erases the laptop when it next connects"
+          - "A cable lock for staff to use in hotel rooms and at trade shows"
+          - "A rule to carry price lists on paper instead of laptops"
+        answer: 0
+        why: "A logon password does not stop someone reading the disk in another machine; full-disk encryption makes the data unreadable at rest without the key."
+        whys:
+          - "Best: the disk is unreadable without the key, whatever the finder does with it."
+          - "Depends on the thief connecting the laptop; one who removes the disk is unaffected."
+          - "Deters casual theft but protects nothing once the laptop is taken."
+          - "Paper is lost as easily and has no protection at all."
+      - id: cs-2b-b03
+        type: mcq
+        best: true
+        q: "Two offices exchange Confidential design files over the internet every day. The CISO's goal is that nobody on the networks between them can read or alter the files, with no extra steps for staff. Which control BEST fits?"
+        choices:
+          - "Encrypt each file with a password before sending it"
+          - "Send the files on encrypted USB drives by courier"
+          - "A secure file-transfer service that staff log in to"
+          - "A site-to-site IPsec VPN between the two offices"
+        answer: 3
+        why: "A site-to-site VPN protects everything that crosses the path between the offices, in confidentiality and integrity, without staff doing anything."
+        whys:
+          - "Protects the files, but adds a step and a password to share for every file."
+          - "Protects them, but is slow and adds handling, the opposite of the goal."
+          - "Protects the transfer, but staff must log in and upload: an extra step."
+          - "Best: transparent to staff, and it covers every file crossing the path."
+      - id: cs-2b-b04
+        type: mcq
+        best: true
+        q: "A company is about to contract with a cloud provider that will store its customers' personal data. The data protection officer asks which term matters MOST for the company's duties as controller under GDPR. As the security manager, what do you advise?"
+        choices:
+          - "A guaranteed availability of 99.99% for the storage service"
+          - "That the provider acts only on the company's documented instructions"
+          - "That the provider holds a recognised security certification"
+          - "The right to see the provider's yearly penetration test summary"
+        answer: 1
+        why: "GDPR requires the controller-processor contract to bind the processor to the controller's documented instructions; the other terms are good practice but not what the law demands."
+        whys:
+          - "Matters to the business, but availability is not the controller's legal duty here."
+          - "Best: it is the term GDPR itself requires in a processor contract."
+          - "Good assurance, but a certification is not what the law requires of the contract."
+          - "Useful evidence, but optional; the instruction term is mandatory."
+      - id: cs-2b-b05
+        type: mcq
+        best: true
+        q: "A marketing team's new survey asks customers for date of birth, income and health conditions in case they prove useful later. The privacy notice promises that only needed data is collected. As the security manager, what is the BEST recommendation?"
+        choices:
+          - "Collect all of it, but encrypt the health and income answers"
+          - "Collect all of it, but delete whatever is unused after a year"
+          - "Collect only the fields the survey's stated purpose needs"
+          - "Collect all of it, but restrict access to the marketing team"
+        answer: 2
+        why: "Data minimization removes the risk at its source and keeps the promise made to customers."
+        whys:
+          - "Protects the data, but still collects what the notice promised not to."
+          - "Limits how long it is kept, but the collection itself breaks the promise."
+          - "Best: what is never collected cannot leak, and the notice is honoured."
+          - "Narrows access, but the excess data is still collected and held."
+      - id: cs-2b-b06
+        type: mcq
+        best: true
+        q: "A company is choosing where a cloud provider will store its customer data. Its main legal duty is that the personal data of its home country's citizens stay in that country. As the security manager, which contract requirement is MOST important?"
+        choices:
+          - "Encryption of all stored data with keys the company manages"
+          - "Replication to a second region for disaster recovery"
+          - "The right to audit the provider's data centres each year"
+          - "All storage, backups and replicas inside the country"
+        answer: 3
+        why: "The stated duty concerns location, so the contract must pin every copy, backups and replicas included, inside the country."
+        whys:
+          - "Good protection, but encryption alone does not meet a duty to keep the data in the country."
+          - "Good for availability, but a second region abroad would itself break the duty."
+          - "Helps verify, but does not itself keep the data in the country."
+          - "Best: it meets the localization duty for every copy, not just the primary."
+      - id: cs-2b-b07
+        type: mcq
+        best: true
+        q: "Confidential reports are printed on a shared printer and often sit uncollected for hours. The handling standard says Confidential paper must never be left unattended. Which control BEST enforces this rule?"
+        choices:
+          - "Pull printing: a job prints only when its sender badges in"
+          - "A poster beside the printer reminding staff of the rule"
+          - "A guard who collects uncollected prints at the end of each day"
+          - "Moving the printer into a room with a badge-controlled door"
+        answer: 0
+        why: "With pull printing no page exists until the person who sent it stands at the printer, so nothing is left unattended."
+        whys:
+          - "Best: prints appear only when their owner is present, which is exactly the rule."
+          - "Awareness only; it does not stop prints being left."
+          - "Corrective: prints still sit unattended for hours first."
+          - "Narrows who can reach the printer, but prints still lie unattended among them."
+      - id: cs-2b-b08
+        type: mcq
+        best: true
+        q: "The daily encrypted backups that the owner's classification requires failed for a week, and the custodian team did not notice. The backup has since been rerun successfully. Which action BEST prevents a failure going unnoticed again?"
+        choices:
+          - "Remind the custodians of their backup duties in writing"
+          - "Alert on failed backups and report results to the owner"
+          - "Replace the backup software with a different product"
+          - "Have the owner take over running the backups directly"
+        answer: 1
+        why: "The gap is detection: an alert surfaces failures at once, and regular reports let the owner see that the control the classification requires is working."
+        whys:
+          - "Awareness does not create detection; the next silent failure would still be missed."
+          - "Best: failures surface at once and the owner can see that the control works."
+          - "Any product can fail silently; the missing piece is monitoring."
+          - "Moves work to the wrong role; owners decide, custodians operate."
+      - id: cs-2b-b09
+        type: mcq
+        best: true
+        q: "Staff copy Confidential customer lists to personal cloud storage so they can work from home. The handling standard forbids it, and staff say the company's tools make remote work too hard. As the security manager, which response BEST addresses the cause?"
+        choices:
+          - "Send staff a written reminder of the handling standard"
+          - "Block every personal cloud storage site at the web proxy"
+          - "Give staff an approved remote option, then block personal storage"
+          - "Discipline each member of staff found copying the customer lists out"
+        answer: 2
+        why: "The cause is a business need the approved tools do not meet. Meeting it removes the reason to break the rule, and the block then enforces it."
+        whys:
+          - "Staff already know the rule; the need that drives them remains."
+          - "Enforces the rule, but leaves the need unmet, so staff look for another way round."
+          - "Best: it removes the cause and then closes the route."
+          - "Punishes the symptom without meeting the need behind it."
+      # -- choose several --
+      - id: cs-2b-m01
+        type: multi
+        q: "A courier will move Confidential hard drives between two data centres. Which TWO controls give the receiving site evidence of who held the drives and whether their packaging was opened?"
+        choices:
+          - "Tamper-evident seals with numbers recorded before dispatch"
+          - "A custody form signed at every hand-over"
+          - "Encrypting the drives before they leave"
+          - "Using a bonded, insured courier firm"
+          - "Shipping on weekdays only"
+        answers: [0, 1]
+        why: "Recorded seals show whether the package was opened, and the signed custody form shows who held it. Encryption protects the contents, and bonding gives compensation, but neither provides that evidence."
+      - id: cs-2b-m02
+        type: multi
+        q: "A clothing retailer uses a cloud email service to send order confirmations to its customers. The service acts only on the retailer's instructions. Under GDPR, choose TWO correct statements."
+        choices:
+          - "The retailer is the controller"
+          - "The email service is a processor"
+          - "The customers are processors"
+          - "The email service owns the customer list"
+          - "The retailer is a data subject"
+        answers: [0, 1]
+        why: "The retailer decides why and how the data is used, so it is the controller; the service acts on its instructions, so it is a processor. The customers are the data subjects."
+      - id: cs-2b-m03
+        type: multi
+        q: "A company relies on full-disk encryption to protect the data on its laptops. Choose TWO situations in which that encryption does NOT protect the data."
+        choices:
+          - "A laptop is stolen while powered off"
+          - "Malware runs under the logged-in user's account"
+          - "A user emails a file to the wrong recipient"
+          - "A laptop's disk is removed and read in another machine"
+          - "A laptop is lost in a taxi while shut down"
+        answers: [1, 2]
+        why: "On a running, unlocked laptop the disk is decrypted for the user's processes, malware included, and a file sent by email leaves the disk entirely. The other three are data at rest on a device that is off, which is exactly what it protects."
+      # -- order --
+      - id: cs-2b-o01
+        type: order
+        q: "The Cloud Security Alliance's data security lifecycle has six phases. Put them in order."
+        steps:
+          - "Create"
+          - "Store"
+          - "Use"
+          - "Share"
+          - "Archive"
+          - "Destroy"
+        why: "Data is created, committed to storage, used, shared with others, moved to long-term archive, and finally destroyed. Controls are chosen for each phase."
+      - id: cs-2b-o02
+        type: order
+        q: "Confidential backup tapes are leaving for the offsite vault. Put the hand-over steps in order."
+        steps:
+          - "Record the tapes' serial numbers in the custody log"
+          - "Seal the tapes in a tamper-evident container and note the seal number"
+          - "The courier signs the log and takes the container"
+          - "The vault checks the seal and serials, then signs the log"
+        why: "Serials must be recorded while the tapes can still be seen, the seal number noted when the container is closed, and each hand-over signed in turn so custody is unbroken."
+
+  - id: cs-2c
+    title: "Retention, remanence, destruction and retirement"
+    domain: "2"
+    goal: "I can keep data as long as required and no longer, choose a sanitization method for each medium and fate, and retire an asset past end of support safely."
+    notes: |
+      ISC2 CC and Security+ taught that deleting is not erasing and that degaussing and shredding exist. CISSP asks which method suits which medium, and when data or an asset may go.
+
+      **Maintenance**: while data is kept, keep it accurate, keep its level current, test that backups restore, and keep it readable: the formats, software and **keys of encrypted archives must last as long as the data**.
+
+      **Retention**: a retention schedule sets, for each type of record, how long it is kept, why (law, regulation, contract, business need) and what happens at the end. Too short breaks a duty; too long means paying to protect data you must also search and produce in litigation, and losing it in a breach (GDPR calls the limit *storage limitation*). A **legal hold** suspends destruction of anything that may be relevant to expected or current litigation or an investigation, whatever the schedule says, until counsel lifts it.
+
+      **Remanence** is data left behind after deletion: a deleted file's blocks, a quick-formatted disk, sectors a hard disk has retired and remapped, the spare cells a solid-state drive (SSD) hides by wear levelling.
+
+      **NIST SP 800-88** (Revision 2, September 2025, which replaced Revision 1 of 2014), in rising strength:
+
+      | Method | Defeats | Examples |
+      |---|---|---|
+      | Clear | simple recovery with ordinary tools | overwriting through the normal interface |
+      | Purge | laboratory recovery; the medium is not destroyed | a drive's built-in sanitize command, cryptographic erase, degaussing |
+      | Destroy | laboratory recovery; the medium can never be used again | disintegrating, incinerating, melting; shredding and pulverising only for the lowest categories, as modern dense media can survive them |
+
+      Choose by the data's confidentiality and the medium's fate (NIST's decision flow): media **not reused** are destroyed. Media reused with **low or moderate** data are cleared if they stay in the organisation's control and purged if they leave it; with **high** data, purged if they stay and destroyed if they leave. A stated need (a leased disk returned intact, a donated PC that must work) can make purge the right answer where the flow would destroy. Then **verify** the result and **document** it (a certificate of sanitisation, or of destruction from a vendor).
+
+      By medium: **degaussing** is a purge for magnetic media (hard disks, tapes) only when the degausser is strong enough for the medium, and it leaves a modern hard disk unusable; it does nothing to SSDs, flash or optical discs. Overwriting an SSD can miss cells hidden by wear levelling: use its sanitize command, cryptographic erase, or destroy it. **Cryptographic erase** destroys every copy of the key of media that were always encrypted; it is the practical method in the cloud, where you cannot reach the disks. Paper: cross-cut shredding, pulping or burning.
+
+      **End of life and end of support (2.5).** Vendors use the terms loosely, and the app's CC and Security+ courses use EOL for the date patches stop; the 2027 outline names both, and CISSP material, like the Network+ course, sets them apart. Here **EOL** is when a product stops being sold and developed, and **EOS** when patches and support stop: after EOS every new flaw stays open. Options: replace or upgrade, buy extended support, isolate with compensating controls, or have the owner formally accept the remaining risk. An **asset management policy** sets refresh cycles, how long assets are kept and how they are retired: archive what the schedule still needs, revoke the asset's accounts, certificates and keys, sanitise, dispose, close the inventory record.
+    items:
+      # -- concepts --
+      - {id: cs-2c-maintenance, type: concept, term: "Data maintenance",
+         def: "Keeping retained data accurate, correctly classified, recoverable and readable for as long as it is kept, including the software and keys needed to read it."}
+      - {id: cs-2c-schedule, type: concept, term: "Retention schedule",
+         def: "A list setting, for each type of record, how long it is kept, the reason for that period and what happens to the records when it ends."}
+      - {id: cs-2c-legal-hold, type: concept, term: "Legal hold",
+         def: "An instruction that suspends the scheduled deletion of information that may be relevant to expected or current litigation or an investigation, until it is lifted."}
+      - {id: cs-2c-remanence, type: concept, term: "Data remanence",
+         def: "Information that stays recoverable on a medium after it has been deleted, formatted or overwritten in the usual way."}
+      - {id: cs-2c-clear, type: concept, term: "Clear (media sanitization)",
+         def: "Sanitizing with ordinary read and write commands, such as overwriting every user-addressable location, so that simple, non-invasive recovery tools find nothing."}
+      - {id: cs-2c-purge, type: concept, term: "Purge (media sanitization)",
+         def: "Sanitizing so that even state-of-the-art laboratory techniques cannot recover the data, without physically destroying the medium, for example with a drive's built-in sanitize command."}
+      - {id: cs-2c-destroy, type: concept, term: "Destroy (media sanitization)",
+         def: "Sanitizing by disintegrating, incinerating, melting, pulverizing or shredding, so that laboratory recovery is infeasible and the medium can never store data again."}
+      - {id: cs-2c-crypto-erase, type: concept, term: "Cryptographic erase",
+         def: "Sanitizing media whose contents were always encrypted by securely destroying every copy of the encryption key, leaving only unreadable ciphertext."}
+      - {id: cs-2c-eol, type: concept, term: "End of life (EOL)",
+         def: "In the sense that sets it apart from end of support: the point at which a vendor stops selling and developing a product, though fixes may continue for a time."}
+      - {id: cs-2c-eos, type: concept, term: "End of support (EOS)",
+         def: "The vendor's announced date after which a product gets no further patches, updates or technical help, so newly found flaws stay open."}
+      - {id: cs-2c-retirement, type: concept, term: "Asset retirement",
+         def: "Taking an asset out of service under a controlled process: keeping the data still required, revoking its access, sanitizing its media, disposing of it and closing its record."}
+      - {id: cs-2c-asset-policy, type: concept, term: "Asset management policy",
+         def: "The senior-management rules for an asset's whole life: how assets are acquired, recorded, refreshed, kept and retired."}
+      # -- scenario questions --
+      - id: cs-2c-q01
+        type: mcq
+        q: "A company overwrote its old solid-state drives once with zeros, using the operating system, before selling them. A buyer recovered fragments of customer data. What MOST likely explains this?"
+        choices:
+          - "One pass was too few; three passes of random data would have removed it"
+          - "Wear levelling and spare cells left data where the overwrite could not reach"
+          - "Overwriting with zeros leaves a magnetic trace that laboratory tools can read"
+          - "The operating system cached the files and rewrote them after the overwrite"
+        answer: 1
+        why: "An SSD maps writes to whichever cells its controller chooses and keeps spare cells out of the operating system's sight, so an overwrite through the normal interface can miss old data. More passes do not fix that, and SSDs store charge, not magnetism."
+      - id: cs-2c-q02
+        type: mcq
+        q: "A technician plans to degauss a box of retired solid-state drives before they go to a recycler. The drives held Confidential data. What will the result be?"
+        choices:
+          - "The drives will be purged and safe to release"
+          - "The drives will be destroyed and unusable"
+          - "The drives will be cleared but still need overwriting"
+          - "The data on the drives will be unaffected"
+        answer: 3
+        why: "Degaussing scrambles magnetic domains; an SSD stores data as electrical charge in flash cells, which a magnetic field does not erase. The drives need their sanitize command, cryptographic erase or physical destruction."
+      - id: cs-2c-q03
+        type: mcq
+        q: "A company is leaving a cloud storage service. It cannot reach the provider's disks, and its data was encrypted from the start with keys held only in the company's own key management service. Which sanitization method is available to it and effective?"
+        choices:
+          - "Cryptographic erase by destroying every copy of its keys"
+          - "Degaussing of the provider's disks under the contract"
+          - "Overwriting each stored object with zeros before deleting it"
+          - "Physical shredding of every disk that ever held its data"
+        answer: 0
+        why: "With every copy of the keys destroyed, whatever ciphertext remains on the provider's media, replicas and snapshots included, is unreadable. Overwriting objects through the service does not reach replicas or the physical media, and the provider's disks are shared with other customers."
+      - id: cs-2c-q04
+        type: mcq
+        q: "A team wants to rely on cryptographic erase for laptops returned at the end of a lease. The laptops held Confidential data. Which condition must hold for the method to be effective?"
+        choices:
+          - "The drives must be magnetic, not solid-state"
+          - "The laptops must be overwritten once beforehand as well"
+          - "Everything was always encrypted and no other key copy exists"
+          - "The laptops must be powered on and joined to the network"
+        answer: 2
+        why: "Destroying the key protects only data that was encrypted with it from the start, and only if no backup or escrowed copy of the key survives. The method works on SSDs as well as hard disks."
+      - id: cs-2c-q05
+        type: mcq
+        q: "Hard drives from finance workstations, holding data of moderate sensitivity, will be reimaged and reissued inside the company to staff in another department. Under NIST SP 800-88, which level of sanitization is normally enough?"
+        choices:
+          - "Destroy"
+          - "Clear"
+          - "Purge"
+          - "None, since the drives stay inside the company"
+        answer: 1
+        why: "For moderately sensitive data on media that are reused and stay in the organization's control, clear is the usual choice. Purge is for media leaving that control or for highly sensitive data, and destroy is for media that will not be reused at all."
+      - id: cs-2c-q06
+        type: mcq
+        q: "Hard disks that held customer data rated moderate for confidentiality will be sold to a refurbisher. They leave the company's control, and they must stay usable. Under NIST SP 800-88, which level of sanitization fits?"
+        choices:
+          - "Clear"
+          - "Destroy"
+          - "A quick format"
+          - "Purge"
+        answer: 3
+        why: "Reused media with moderate data that leave the organization's control need a method that defeats laboratory recovery while the medium survives: purge. Clear is for reuse inside the organization, destroy ends the medium's use, and a quick format removes nothing."
+      - id: cs-2c-q07
+        type: mcq
+        q: "Email older than three years is deleted automatically under the retention schedule. Legal counsel tells IT that a former employee is suing over a decision made two years ago, and the related email would be deleted next year. What must happen to that email?"
+        choices:
+          - "A legal hold suspends its deletion until counsel lifts it"
+          - "It is deleted on schedule, since the schedule is company policy"
+          - "It is moved to an encrypted archive, and deletion continues for the rest"
+          - "It is printed for counsel and the electronic copies are deleted"
+        answer: 0
+        why: "A legal hold overrides the retention schedule for anything that may be relevant, until it is lifted. Deleting relevant records once litigation is expected can amount to destroying evidence; printing them alters the evidence's form and loses its metadata."
+      - id: cs-2c-q08
+        type: mcq
+        q: "A company keeps every customer record forever, though its schedule requires seven years. In a lawsuit it had to search and produce twenty years of records, and a breach then exposed customers who had left long ago. Which practice would have reduced both costs?"
+        choices:
+          - "Data minimization at the time of collection"
+          - "Encryption of the customer records at rest"
+          - "Disposal at the end of the retention period"
+          - "A legal hold on all of the customer records"
+        answer: 2
+        why: "Records disposed of on schedule can neither be demanded in discovery nor stolen. Minimization limits what is collected, not how long it stays, and encryption would not have reduced the cost of searching and producing them."
+      - id: cs-2c-q09
+        type: mcq
+        q: "Archived contracts must be kept for ten years, encrypted. The key management system rotates keys every year and deletes each old key two years after rotation, without re-encrypting the archive. What is the risk?"
+        choices:
+          - "The archive will keep the contracts past the end of their retention period"
+          - "Yearly rotation will weaken the strength of the encryption over time"
+          - "Anyone will be able to read the contracts once the old keys are gone"
+          - "Older contracts become unreadable long before their ten years end"
+        answer: 3
+        why: "Keys must be kept as long as the data they protect. Deleting a key while data encrypted under it must still be kept turns the archive into unreadable ciphertext, which in effect destroys the records early."
+      - id: cs-2c-q10
+        type: mcq
+        q: "A firewall model reaches its vendor's end-of-support date next month. It works well and has no known flaws today. What changes after that date?"
+        choices:
+          - "It stops passing traffic until its support is renewed"
+          - "Newly found flaws in it will no longer be fixed by the vendor"
+          - "Its current firmware becomes vulnerable to known attacks"
+          - "The vendor stops selling it, though fixes continue for a time"
+        answer: 1
+        why: "After end of support the vendor issues no more patches, so any flaw found later stays open. Stopping sales while fixes continue describes end of life in the sense that separates it from end of support."
+      - id: cs-2c-q11
+        type: mcq
+        q: "A retired file server was sanitized and sent for recycling. Weeks later, its service account is still logging in to other servers, now from an unknown address. Which retirement step was missed?"
+        choices:
+          - "Verifying that the sanitization had worked"
+          - "Archiving the data the schedule still required"
+          - "Revoking its accounts, certificates and keys"
+          - "Closing the server's record in the asset inventory on the same day"
+        answer: 2
+        why: "Retiring an asset includes revoking the identities and credentials it used; otherwise they live on elsewhere for anyone who has them. Sanitization of its own disks does nothing about credentials accepted by other servers."
+      - id: cs-2c-q12
+        type: mcq
+        q: "A hard disk was overwritten in full with an approved clear tool, which reported success. A laboratory still recovered a few records from the disk. Where were they MOST likely found?"
+        choices:
+          - "In bad sectors the disk had remapped out of the tool's reach"
+          - "In a magnetic trace left beneath each overwritten bit"
+          - "In the partition table, which an overwrite leaves alone"
+          - "In a swap file the system keeps on another disk"
+        answer: 0
+        why: "A hard disk retires failing sectors and remaps them; the normal interface can no longer address them, so an overwrite through it misses whatever they held. Recovery of overwritten data from magnetic traces is not practical on modern disks."
+      # -- best answer --
+      - id: cs-2c-b01
+        type: mcq
+        best: true
+        q: "A production server runs an operating system that reached end of support last month. The application cannot move to a newer system for nine months, and the owner will not accept the risk without mitigation. As the security manager, which action is BEST for those nine months?"
+        choices:
+          - "Replace the server now, accepting the outage of the application it runs"
+          - "Raise the monitoring of the server to the highest alert level"
+          - "Segment it, allow only needed traffic, add compensating controls"
+          - "Ask the owner to sign a formal acceptance of the remaining risk"
+        answer: 2
+        why: "With patching impossible and replacement nine months away, isolation and compensating controls reduce the exposure, which is what the owner asked for."
+        whys:
+          - "Removes the risk, but the stem says the application cannot move for nine months."
+          - "Detects attacks sooner, but does not reduce the exposure of unpatched flaws."
+          - "Best: it cuts the reachable attack surface while patches are unavailable."
+          - "The owner has already said no to accepting the risk without mitigation."
+      - id: cs-2c-b02
+        type: mcq
+        best: true
+        q: "Failed hard disks that held the company's most sensitive research data are to be disposed of. They will not be reused, they were encrypted with keys the company still holds, and the owner wants the strongest assurance that nothing can ever be recovered. Which method is BEST?"
+        choices:
+          - "Have a certified service disintegrate or melt them, with a certificate"
+          - "Degauss them in-house with an approved degausser and log each disk"
+          - "Overwrite each disk with an approved clear tool and verify every result"
+          - "Cryptographically erase them by destroying their encryption keys"
+        answer: 0
+        why: "With no reuse needed and the strongest assurance demanded, destruction is the fitting level, by a technique that still works on dense modern disks, and a certificate documents it."
+        whys:
+          - "Best: destroy is the strongest level, reuse is not needed, and disintegration or melting leaves nothing a laboratory can read."
+          - "Purge-level at best, and only if the degausser is strong enough for the disks; weaker than destruction for the most sensitive data."
+          - "Clear is the weakest level, and failed disks may not accept a full overwrite."
+          - "Purge-level and quick, but relies on no copy of the key surviving anywhere; destruction removes that doubt."
+      - id: cs-2c-b03
+        type: mcq
+        best: true
+        q: "Legal counsel tells you, the security manager, that the company expects to be sued over a product defect. Next week automated deletion will remove the product's test records under the retention schedule. What should you do FIRST?"
+        choices:
+          - "Brief the whole engineering department about the lawsuit it expects"
+          - "Put the relevant records under a legal hold"
+          - "Copy the test records to an encrypted archive held by legal"
+          - "Review whether the retention period for test records is too short"
+        answer: 1
+        why: "Once litigation is expected, relevant records must be preserved; stopping the scheduled deletion comes before anything else."
+        whys:
+          - "Staff may need telling, but the automated deletion would still run."
+          - "Best: the hold stops every scheduled deletion of relevant records."
+          - "Saves one copy, but deletion of the originals and of other relevant records goes on."
+          - "A fair question for later; the deletion next week is the urgent risk."
+      - id: cs-2c-b04
+        type: mcq
+        best: true
+        q: "Leased laptops go back to the lessor next month, and the lease charges heavily for any device not returned intact. The laptops held Confidential data on solid-state drives that were encrypted from the first day, with keys held only in the company's key service. Which sanitization is BEST?"
+        choices:
+          - "Shred the drives and pay the lease penalty for each laptop"
+          - "Keep the drives and buy replacement drives to return instead"
+          - "Overwrite each of the drives three times through the operating system"
+          - "Cryptographically erase them, then verify and record it"
+        answer: 3
+        why: "The drives were always encrypted with keys the company controls, so destroying the keys purges them and leaves the laptops intact for return."
+        whys:
+          - "Secure, but the penalty is avoidable when a purge method fits."
+          - "Secure, but costs more than needed when a purge method fits."
+          - "Unreliable on solid-state drives, whose spare cells overwrites can miss."
+          - "Best: purge-level assurance, laptops returned intact, result documented."
+      - id: cs-2c-b05
+        type: mcq
+        best: true
+        q: "Call-centre recordings are kept forever, though the law requires one year and the business uses them for at most six months. Storage costs are rising, and some recordings contain card numbers read out by callers. As the security manager, which action BEST reduces the risk?"
+        choices:
+          - "Have the owner set a one-year period and delete older recordings"
+          - "Encrypt the stored recordings with keys held in a key vault"
+          - "Move recordings older than a year to cheaper archive storage"
+          - "Restrict access to the old recordings to supervisors and auditors only"
+        answer: 0
+        why: "Recordings past the required period carry risk and cost with no benefit; a retention period set by the owner, and deletion after it, removes them."
+        whys:
+          - "Best: data that no longer exists cannot be stolen or demanded, and the legal duty is still met."
+          - "Protects the recordings, but keeps years of data that should not exist at all."
+          - "Lowers cost but keeps all the risk of the old recordings."
+          - "Narrows exposure but keeps data with no reason to exist."
+      - id: cs-2c-b06
+        type: mcq
+        best: true
+        q: "Engineering drawings must be kept for 30 years. They are in a proprietary format whose only viewer runs on a system that reaches end of support next year. Which action BEST keeps the drawings usable for the whole retention period?"
+        choices:
+          - "Keep one old workstation running the viewer, off the network"
+          - "Convert them to an open, documented format and verify the copies"
+          - "Print the drawings and keep the paper in a fireproof safe"
+          - "Buy extended support for the viewer's operating system"
+        answer: 1
+        why: "Maintenance means keeping data readable for as long as it is kept; an open, documented format does not depend on one product surviving 30 years."
+        whys:
+          - "Hardware and software fail long before 30 years; this delays the problem."
+          - "Best: readable without the vendor, checked for fidelity, lasting the full period."
+          - "Loses the digital drawings' use, and paper degrades too."
+          - "Buys a few years, not thirty."
+      - id: cs-2c-b07
+        type: mcq
+        best: true
+        q: "A school is donating 200 working PCs to a charity. Their hard disks held pupils' records, and the school wants the disks to stay usable for the charity. Which sanitization is BEST?"
+        choices:
+          - "Clear them with a single overwrite pass from a bootable tool"
+          - "Destroy the disks and donate the PCs without any disks"
+          - "Purge with the disks' sanitize command, verified"
+          - "Reinstall the operating system over the existing one"
+        answer: 2
+        why: "The disks leave the school's control holding personal data and must stay usable, which points to purge, verified."
+        whys:
+          - "Clear defeats simple recovery only; it is the usual level for media that stay in the organization."
+          - "Secure, but defeats the stated aim of donating usable disks."
+          - "Best: defeats laboratory recovery, including remapped sectors, and keeps the disks usable."
+          - "Leaves most old data recoverable; it is not sanitization."
+      - id: cs-2c-b08
+        type: mcq
+        best: true
+        q: "A regulator asks for records from a system retired last year. The data was archived, but no one can read it, because the encryption keys were revoked together with the system. As the security manager, which change to the asset management policy BEST prevents a repeat?"
+        choices:
+          - "Keep each retired system running for a year after its retirement"
+          - "Stop encrypting archives so that a lost key cannot block access"
+          - "Forbid retiring any system that still holds regulated records"
+          - "Keep archive keys in key management for the full retention period"
+        answer: 3
+        why: "Retirement must separate the keys that protect retained data from the system's own credentials, and keep those keys as long as the data."
+        whys:
+          - "Costly, and a year is shorter than most retention periods."
+          - "Trades the availability problem for a confidentiality one."
+          - "Freezes old systems in service, with the end-of-support risk that brings."
+          - "Best: the archive stays readable for exactly as long as it must be kept."
+      # -- choose several --
+      - id: cs-2c-m01
+        type: multi
+        q: "A company's solid-state drives will be resold, so they must stay usable, while laboratory recovery of their data must be infeasible. They were encrypted from the start with keys the company alone holds. Choose TWO suitable methods."
+        choices:
+          - "The drives' built-in sanitize command"
+          - "Cryptographic erase by destroying the keys"
+          - "Degaussing the drives"
+          - "A single overwrite pass through the operating system"
+          - "Shredding the drives"
+          - "Deleting the partitions and reformatting"
+        answers: [0, 1]
+        why: "Both are purge methods for solid-state drives and leave them usable. Degaussing does not affect flash, an overwrite through the operating system can miss hidden cells, shredding prevents resale, and reformatting removes nothing."
+      - id: cs-2c-m02
+        type: multi
+        q: "A records manager is drafting the retention schedule's entry for supplier invoices. Choose THREE things the entry must state."
+        choices:
+          - "How long the invoices are kept"
+          - "The legal, contractual or business reason for that period"
+          - "What happens to the invoices when the period ends"
+          - "The names of the staff who created the invoices"
+          - "The brand of storage system that holds them"
+          - "The average file size of an invoice"
+        answers: [0, 1, 2]
+        why: "A schedule entry states the period, the reason for it and the disposition at the end. Who created the records, the storage product and the file size do not decide how long they are kept."
+      - id: cs-2c-m03
+        type: multi
+        q: "A medical device runs an operating system past end of support, and it cannot be upgraded until next year. Choose TWO measures that reduce the risk until then."
+        choices:
+          - "Isolate it on its own network segment with tightly limited traffic"
+          - "Buy extended security updates if the vendor offers them"
+          - "Rely on the vendor's regular patches released after the end date"
+          - "Move it to the guest wireless network to keep it apart from servers"
+          - "Raise the device's classification to the highest level"
+        answers: [0, 1]
+        why: "Segmentation shrinks who can reach the flaws, and paid extended updates close some of them. No regular patches come after end of support, a guest network exposes the device to untrusted users and the internet, and a higher label changes no control by itself."
+      # -- order --
+      - id: cs-2c-o01
+        type: order
+        q: "Put NIST SP 800-88's media sanitization levels in order of strength, weakest first."
+        steps:
+          - "Clear"
+          - "Purge"
+          - "Destroy"
+        why: "Clear defeats simple recovery; purge defeats laboratory recovery while leaving the medium intact; destroy defeats laboratory recovery and ends the medium's use."
+      - id: cs-2c-o02
+        type: order
+        q: "A batch of disks that held Confidential data is to be sanitized under NIST SP 800-88. Put the steps in order."
+        steps:
+          - "Establish the data's confidentiality and where the disks will go next"
+          - "Choose clear, purge or destroy for that combination"
+          - "Sanitize the disks with the chosen method"
+          - "Verify that the sanitization worked"
+          - "Record it in a certificate of sanitization"
+        why: "The method follows from the data and the media's fate; you can only verify once it is done, and the certificate records the verified result."
+      - id: cs-2c-o03
+        type: order
+        q: "A server that holds records still under retention is being retired. Put the steps in order."
+        steps:
+          - "Archive the data the retention schedule still requires"
+          - "Take the server out of service and revoke its accounts, certificates and keys"
+          - "Sanitize its storage media"
+          - "Release the hardware for disposal and close its inventory record"
+        why: "Data must be saved while the server can still read it; access is cut before the media are wiped; the record is closed only when the hardware has gone."
+
+  - id: cs-2d
+    title: "Data states, scoping and tailoring, protection methods"
+    domain: "2"
+    goal: "I can match controls to the state data is in, fit a control baseline by scoping and tailoring, and choose among DRM, DLP, CASB and CNAPP."
+    notes: |
+      Security+ taught the three data states, DLP and tokenisation; CySA+ added the CASB. CISSP asks which control fits which state, and how an organisation chooses and fits a set of controls.
+
+      **Data states** and typical controls:
+
+      | State | Where | Controls |
+      |---|---|---|
+      | At rest | disks, databases, backups, cloud storage | encryption, access control, DLP discovery |
+      | In transit | networks between systems | TLS, VPN, IPsec, network DLP |
+      | In use | memory and processors while it is worked on | access control, endpoint DLP, memory protection, trusted execution environments (confidential computing) |
+
+      Data in use is the hardest to protect: to compute on data, a system normally holds it in plain form. Encrypting card data inside the card reader, before software sees it, keeps it out of a terminal's memory altogether.
+
+      **Standards and controls selection** starts from obligations: laws and contracts name some (PCI DSS for payment cards, by contract with the card brands; HIPAA for US health data). A framework such as NIST SP 800-53 or ISO/IEC 27001 supplies a catalogue of controls. A **baseline** is a ready minimum set for a class of system: NIST's low, moderate and high baselines, or a secure configuration such as a CIS Benchmark.
+
+      **Scoping** sets aside baseline controls that do not apply (no wireless, no wireless controls), with the reason recorded. **Tailoring** adjusts the rest: set parameters (lock after 5 minutes, not 15), add controls a risk needs, or substitute a compensating control. NIST counts scoping as one of the tailoring activities, and CISSP material often says so too; when a question sets the two side by side, scoping decides which controls apply and tailoring adjusts those that do. Order: categorise, select the baseline, scope, tailor, document and have it approved. Controls a provider runs for you are recorded as inherited, with its audit report as evidence.
+
+      **Protection methods**:
+      - **DRM** (enterprise use is often called IRM): protection that travels with the file: who may open, print, copy or forward it, until when, and it can be revoked later. It cannot stop a photo of the screen.
+      - **DLP**: finds and stops sensitive content: network DLP (in transit), endpoint DLP (in use: USB, print, clipboard), storage DLP (discovery at rest). It cannot inspect what it cannot decrypt.
+      - **CASB**: between users and cloud services. Log-based discovery lists the services in use (shadow IT); API mode scans data already stored in sanctioned services; proxy mode inspects traffic in line, and a reverse proxy can cover unmanaged devices.
+      - **CNAPP**: one platform for cloud-native applications from build to runtime: posture management (CSPM: misconfigurations), workload protection, and related checks such as entitlements and infrastructure-as-code scanning.
+
+      **Tokenisation** keeps card numbers in a provider's vault, so systems holding only tokens can fall outside the card-data scope; **encrypted** card data you can decrypt stays in scope. **Pseudonymised** data (identifiers replaced by codes that extra, separately held information can link back) is still personal data under GDPR; **anonymised** data, from which no one can be identified by any reasonably likely means, is not.
+    items:
+      # -- concepts --
+      - {id: cs-2d-in-use, type: concept, term: "Data in use",
+         def: "Information loaded in memory and being processed, where it is normally in plain form so that the processor can work on it."}
+      - {id: cs-2d-tee, type: concept, term: "Trusted execution environment",
+         def: "An isolated, hardware-protected area of a processor in which code and data are kept from the rest of the system, its operating system included, while they are processed."}
+      - {id: cs-2d-baseline, type: concept, term: "Control baseline",
+         def: "A predefined minimum set of controls or configuration settings for a class of system, used as the starting point for protecting it."}
+      - {id: cs-2d-scoping, type: concept, term: "Scoping",
+         def: "Deciding which controls of a baseline apply to a particular system, and setting aside, with a recorded reason, those that do not."}
+      - {id: cs-2d-tailoring, type: concept, term: "Tailoring",
+         def: "Adjusting the applicable controls of a baseline to an organization's needs, for example by setting parameter values, adding controls or substituting compensating ones."}
+      - {id: cs-2d-standards-selection, type: concept, term: "Standards and controls selection",
+         def: "Choosing the frameworks, regulations, benchmarks and controls an organization will follow, driven by its legal, contractual and business obligations."}
+      - {id: cs-2d-drm, type: concept, term: "Digital rights management (DRM)",
+         def: "Protection bound to a file that enforces, wherever the file goes, who may open, copy, print or forward it and for how long, and lets the sender revoke those rights later."}
+      - {id: cs-2d-dlp, type: concept, term: "Data loss prevention (DLP)",
+         def: "Tools that recognize sensitive content in storage, on endpoints and in network traffic, and block, alert on or encrypt it according to policy."}
+      - {id: cs-2d-casb, type: concept, term: "Cloud access security broker (CASB)",
+         def: "A policy enforcement point between an organization's users and cloud services that reveals which services are used and applies data and access rules to them."}
+      - {id: cs-2d-cnapp, type: concept, term: "Cloud-native application protection platform (CNAPP)",
+         def: "A single platform that protects cloud-native applications from build to runtime by combining configuration posture checks, workload protection and related checks such as entitlements."}
+      - {id: cs-2d-cspm, type: concept, term: "Cloud security posture management (CSPM)",
+         def: "Continuous checking of cloud accounts' configuration against policy and benchmarks to find misconfigurations, such as storage left open to the internet."}
+      - {id: cs-2d-pseudonymization, type: concept, term: "Pseudonymization",
+         def: "Replacing identifiers in personal data with codes, so that the data can be linked back to a person only with additional information held separately."}
+      - {id: cs-2d-anonymization, type: concept, term: "Anonymization",
+         def: "Altering personal data so that no one can be identified from it by any reasonably likely means, which takes it outside GDPR."}
+      # -- scenario questions --
+      - id: cs-2d-q01
+        type: mcq
+        q: "A payroll application decrypts salary records into memory to calculate tax, then writes the results back encrypted. The threat being assessed is an attacker with a memory-dumping tool on the server. Which data state does that threat target?"
+        choices:
+          - "At rest"
+          - "In transit"
+          - "In use"
+          - "In archive"
+        answer: 2
+        why: "Records being processed in memory are data in use, and there they are in plain form. Encryption at rest and in transit, both already in place here, do not protect them at that moment."
+      - id: cs-2d-q02
+        type: mcq
+        q: "Network DLP at the internet gateway has never flagged an upload, although staff are known to send customer files to personal webmail over HTTPS. The DLP's rules for customer data are correct. What MOST likely explains this?"
+        choices:
+          - "It cannot read HTTPS traffic that is not decrypted for inspection"
+          - "Webmail uploads count as data at rest, which network DLP ignores"
+          - "The customer files are pseudonymized automatically before they leave"
+          - "Network DLP inspects only traffic passing between internal hosts"
+        answer: 0
+        why: "DLP can match content only where it can read it; encrypted sessions that are not decrypted for inspection pass unread. Data crossing the gateway is in transit, and gateway DLP exists to inspect outbound traffic."
+      - id: cs-2d-q03
+        type: mcq
+        q: "Staff copy design files from their laptops to USB drives and also print them on home printers. The company wants one kind of DLP that can see and stop both actions. Which placement fits?"
+        choices:
+          - "Network DLP at the internet gateway"
+          - "Storage DLP scanning the file servers"
+          - "DLP built into the email gateway"
+          - "Endpoint DLP agents on the laptops"
+        answer: 3
+        why: "Copying to USB and printing happen on the laptop, often off the network, so only an agent there sees them. Network and email DLP see traffic, and storage DLP sees files at rest on servers."
+      - id: cs-2d-q04
+        type: mcq
+        q: "A law firm sends a Confidential draft to opposing counsel. It wants to be able to stop the draft being opened once the negotiation ends, even on the recipients' own computers. Which control provides this?"
+        choices:
+          - "Data loss prevention"
+          - "Digital rights management"
+          - "Transport encryption with TLS"
+          - "A cloud access security broker"
+        answer: 1
+        why: "Rights bound to the file, checked each time it is opened, let the sender revoke them later wherever the copy is. DLP and a CASB act inside the sender's own environment, and TLS protects only the journey."
+      - id: cs-2d-q05
+        type: mcq
+        q: "A studio protects preview films with DRM that blocks copying, screen recording and playback after a deadline. A preview still appears online, filmed with a phone pointed at a screen. What does this show?"
+        choices:
+          - "The studio's DRM signing keys were stolen from its licence server"
+          - "The playback deadline was set too far after the preview date"
+          - "DRM cannot control what happens once content is shown to a person"
+          - "The film left the studio in transit before DRM was applied"
+        answer: 2
+        why: "Once content is displayed to a person, it can be captured by a camera outside any software control. Stolen keys or a late deadline would yield a clean digital copy, not a phone recording of a screen."
+      - id: cs-2d-q06
+        type: mcq
+        q: "A company wants to find Confidential files already stored in its sanctioned cloud file-sharing service and remove public links to them. Users reach the service from any device. Which CASB mode suits this task?"
+        choices:
+          - "API mode, connecting directly to the cloud service"
+          - "Forward proxy mode on the company's managed devices"
+          - "Reverse proxy mode placed in front of the service"
+          - "Discovery mode reading firewall and proxy logs"
+        answer: 0
+        why: "The files are already at rest in a sanctioned service; through the service's API the CASB can scan them and change sharing settings whatever device uploaded them. Proxies see only traffic as it passes, and log discovery shows which services are used, not what they hold."
+      - id: cs-2d-q07
+        type: mcq
+        q: "The security team suspects that staff use dozens of unapproved cloud services, but nobody knows which. It wants a list first, without changing anything for users. Which CASB function fits?"
+        choices:
+          - "Inline blocking of uploads to unknown services"
+          - "Encryption of files before they are uploaded"
+          - "Scanning stored files through each service's API"
+          - "Discovery from firewall and proxy logs"
+        answer: 3
+        why: "Analysing existing logs lists the services in use and how much data goes to each, with no change for users. API scanning needs an account in a service already known and sanctioned, and inline blocking changes what users experience."
+      - id: cs-2d-q08
+        type: mcq
+        q: "A company runs containers and serverless functions with two cloud providers. Separate tools check misconfigurations, scan workloads and review permissions, and their findings are never brought together. Which product class is designed to combine these?"
+        choices:
+          - "CASB"
+          - "CNAPP"
+          - "SIEM"
+          - "DLP"
+        answer: 1
+        why: "A CNAPP joins posture management, workload protection and entitlement checks for cloud-native applications in one platform. A CASB governs users' use of cloud services, and a SIEM collects events but does not itself scan configurations or workloads."
+      - id: cs-2d-q09
+        type: mcq
+        q: "A storage bucket holding Confidential exports was readable by anyone on the internet for months. No workload was attacked; the setting was simply wrong. Which CNAPP capability is aimed at this kind of finding?"
+        choices:
+          - "Workload protection"
+          - "Runtime threat detection"
+          - "Posture management"
+          - "Container image scanning"
+        answer: 2
+        why: "Posture management checks cloud configuration against policy and flags settings such as public storage. Workload protection, runtime detection and image scanning look at what runs, not at how the account is configured."
+      - id: cs-2d-q10
+        type: mcq
+        q: "A company adopts a control baseline for its warehouse systems. The warehouse has no wireless networks of any kind, so the security team marks the baseline's wireless controls not applicable and records why. Which term names this step most precisely?"
+        choices:
+          - "Scoping"
+          - "Tailoring"
+          - "Supplementation"
+          - "Categorization"
+        answer: 0
+        why: "Setting aside baseline controls that do not apply to the system, with the reason recorded, is scoping. NIST treats scoping as one tailoring activity, but the precise name is scoping; tailoring in the narrow sense adjusts the controls that do apply."
+      - id: cs-2d-q11
+        type: mcq
+        q: "A baseline says screens lock after 15 minutes of inactivity. The trading floor's risk assessment calls for 5, so the security team sets 5 minutes there and records the reason. What is this step called?"
+        choices:
+          - "Scoping"
+          - "Categorization"
+          - "Standards selection"
+          - "Tailoring"
+        answer: 3
+        why: "Changing a parameter of a control that applies, to fit the organization's risk, is tailoring. Scoping decides whether a control applies at all, which is not in question here."
+      - id: cs-2d-q12
+        type: mcq
+        q: "A software company in Europe starts taking card payments directly on its own website. Its standards selection must now take in a new obligation. Which standard does that activity bring in, through the company's contracts?"
+        choices:
+          - "ISO/IEC 27001"
+          - "PCI DSS"
+          - "NIST SP 800-53"
+          - "HIPAA"
+        answer: 1
+        why: "Accepting payment cards brings PCI DSS, an industry standard imposed through contracts with the card brands and acquiring bank. ISO/IEC 27001 is voluntary, NIST SP 800-53 is the US federal catalogue, and HIPAA covers US health information."
+      - id: cs-2d-q13
+        type: mcq
+        q: "A research team replaces patients' names with codes and keeps the table linking codes to names on a separate server. The team says the data set is therefore no longer personal data under GDPR. Is that correct?"
+        choices:
+          - "Yes: once names are removed, GDPR no longer applies"
+          - "Yes, provided the codes are random rather than sequential"
+          - "No: the codes can be linked back, so it stays personal data"
+          - "No: GDPR covers only data that includes identity numbers"
+        answer: 2
+        why: "Data that additional, separately held information can link back to a person is pseudonymized, and pseudonymized data is still personal data. Only anonymized data, which no one can re-identify by reasonably likely means, falls outside GDPR."
+      - id: cs-2d-q14
+        type: mcq
+        q: "An online shop replaces the card numbers in its order database with tokens. Only a payment provider's vault can map the tokens back to card numbers. What is the main compliance effect?"
+        choices:
+          - "The order database must now also be encrypted at rest"
+          - "The tokens count as card data and need the same protection"
+          - "The shop must follow HIPAA as well as PCI DSS"
+          - "Systems holding only tokens can leave the card-data scope"
+        answer: 3
+        why: "Tokens are not card numbers, and the shop cannot turn them back, so systems that hold only tokens can fall outside the card-data compliance scope. Encrypted card numbers that the shop could decrypt would have stayed in scope."
+      # -- best answer --
+      - id: cs-2d-b01
+        type: mcq
+        best: true
+        q: "Management has approved buying DLP to stop customer data leaving by email and the web. The data has never been classified, and nobody knows where customer data is stored. What should the security manager do FIRST?"
+        choices:
+          - "Classify the data with its owners and find where it is stored"
+          - "Deploy network DLP in blocking mode at the internet gateway at once"
+          - "Deploy endpoint DLP agents on all laptops in monitoring mode"
+          - "Write the DLP rules from the vendor's default rule templates"
+        answer: 0
+        why: "DLP enforces a policy about known, classified data; without knowing what customer data is and where it lives, its rules have nothing reliable to match."
+        whys:
+          - "Best: classification and discovery give DLP its rules and its targets."
+          - "Blocking on unknown data either misses it or stops legitimate business."
+          - "Gathers some data, but still with no definition of what to look for."
+          - "Generic templates miss the company's own data and flood analysts with noise."
+      - id: cs-2d-b02
+        type: mcq
+        best: true
+        q: "Staff reach the company's sanctioned cloud CRM from personal phones the company does not manage. The goal is to stop Confidential records being downloaded onto those phones while keeping access from them. Which control is BEST?"
+        choices:
+          - "A CASB in API mode scanning the records already stored in the CRM"
+          - "A CASB reverse proxy that blocks downloads to unmanaged devices"
+          - "Endpoint DLP agents installed on every member of staff's phone"
+          - "Blocking every personal device from reaching the CRM at all"
+        answer: 1
+        why: "A reverse proxy sits in front of the sanctioned service, needs nothing on the phone, and can allow browsing while refusing downloads to unmanaged devices."
+        whys:
+          - "Sees data at rest in the CRM but cannot stop a download as it happens."
+          - "Best: acts in line, needs no agent, and keeps access while blocking downloads."
+          - "Agents cannot be required on phones the company does not manage."
+          - "Stops the risk but breaks the stated need for access from the phones."
+      - id: cs-2d-b03
+        type: mcq
+        best: true
+        q: "A pharmaceutical company sends trial results to three partner firms as files. It must be able to withdraw a partner's access to files already sent if that partnership ends. Which control BEST meets this?"
+        choices:
+          - "Encrypt each file and send its password by a separate channel"
+          - "Send the files only by TLS-protected managed file transfer"
+          - "Apply DRM with rights that can be revoked for each partner"
+          - "Have each partner sign a nondisclosure agreement in advance"
+        answer: 2
+        why: "Only rights bound to the file and checked when it is opened can be withdrawn after the file has been delivered."
+        whys:
+          - "Protects the files, but a partner that has the password keeps access for good."
+          - "Protects only the transfer; once delivered, the files are the partner's."
+          - "Best: access can be revoked per partner, even for copies already sent."
+          - "Gives a legal remedy, but no technical way to withdraw access."
+      - id: cs-2d-b04
+        type: mcq
+        best: true
+        q: "A company wants to analyse sensitive genetic data on a public cloud. Its stated concern is that the provider's administrators could read the data while it is being processed; encryption at rest and in transit are already in place. Which measure BEST addresses that concern?"
+        choices:
+          - "Customer-managed keys for storage encryption"
+          - "Mutual TLS between the analysis services"
+          - "A contract clause forbidding provider administrators any access"
+          - "Processing inside hardware trusted execution environments"
+        answer: 3
+        why: "The concern is data in use. A trusted execution environment keeps data protected from the host, its administrators included, while it is processed."
+        whys:
+          - "Strengthens protection at rest, which is not the stated concern."
+          - "Strengthens protection in transit, which is already covered."
+          - "A legal deterrent; it does not technically stop access during processing."
+          - "Best: it protects data in use, where the stated concern lies."
+      - id: cs-2d-b05
+        type: mcq
+        best: true
+        q: "An auditor finds that 30 baseline controls were dropped from a system with no record of why. The engineers say each one was not applicable. As the security manager, what is the BEST response?"
+        choices:
+          - "Have each exclusion justified, approved by the owner and recorded"
+          - "Reinstate all 30 controls at once until each one is reviewed"
+          - "Accept the engineers' explanation and close the audit finding now"
+          - "Move the system to a stricter baseline that leaves less room"
+        answer: 0
+        why: "Scoping is legitimate only when each exclusion has a recorded reason and the system owner has approved the result."
+        whys:
+          - "Best: legitimate exclusions stand on the record, and any that are not legitimate come back."
+          - "Safe, but may impose controls that truly do not apply, at real cost."
+          - "Leaves the finding unresolved: the gap is the missing record and approval."
+          - "Does not fix the missing records and adds controls without analysis."
+      - id: cs-2d-b06
+        type: mcq
+        best: true
+        q: "A US healthcare provider that also takes card payments is choosing the standards its security programme will follow. As the security manager, which is the BEST starting point?"
+        choices:
+          - "Adopt ISO/IEC 27001 throughout and then seek certification against it"
+          - "List its legal and contractual duties first, then pick frameworks"
+          - "Adopt the NIST SP 800-53 high baseline for every system it runs"
+          - "Apply the CIS Benchmarks to every server and workstation"
+        answer: 1
+        why: "Obligations such as HIPAA and PCI DSS are not optional; choosing frameworks that meet them comes after knowing what they are."
+        whys:
+          - "A sound framework, but chosen before the obligations it must meet are known."
+          - "Best: the duties decide which standards and controls are required."
+          - "Probably over-engineered, and chosen without reference to the obligations."
+          - "Good configuration baselines, but they cover systems, not the whole programme."
+      - id: cs-2d-b07
+        type: mcq
+        best: true
+        q: "A new email DLP rule in blocking mode has stopped hundreds of legitimate invoices, and finance threatens to have DLP removed. Customer data must stay protected. What should the security manager do FIRST?"
+        choices:
+          - "Remove the rule entirely until the finance year-end has closed"
+          - "Exempt everyone in the finance department from the rule for now"
+          - "Put the rule in monitor mode and tune it on the blocked mail"
+          - "Keep blocking, and ask finance to send its invoices by post"
+        answer: 2
+        why: "Monitor mode stops the business harm at once while the rule keeps reporting, and the blocked samples show how to tune it."
+        whys:
+          - "Ends the harm but also all visibility of customer data leaving."
+          - "Leaves the department most likely to send customer data uncovered."
+          - "Best: business restored, visibility kept, and the evidence to fix the rule is at hand."
+          - "Protects data but imposes a costly workaround on the business."
+      - id: cs-2d-b08
+        type: mcq
+        best: true
+        q: "A retailer wants analysts to study buying patterns. The analysts never need to know who a customer is, and the privacy team wants the data set to fall outside GDPR if that is possible. Which approach BEST meets that goal?"
+        choices:
+          - "Pseudonymize customer IDs and hold the key in a separate vault"
+          - "Encrypt the data set and give the analysts the decryption key"
+          - "Mask customer names in the analysts' reporting tool only"
+          - "Anonymize it so that no customer can be re-identified"
+        answer: 3
+        why: "Only data from which no one can be re-identified by reasonably likely means falls outside GDPR; analysts who never need identities lose nothing."
+        whys:
+          - "Reduces risk, but pseudonymized data is still personal data."
+          - "Analysts with the key see everything, so it remains personal data."
+          - "Hides names on screen while the full data set stays personal data."
+          - "Best: meets the stated goal, provided re-identification is genuinely not reasonably likely."
+      - id: cs-2d-b09
+        type: mcq
+        best: true
+        q: "A company's cloud estate is growing fast, and its three cloud security tools report thousands of separate findings that nobody can rank. The CISO's goal is to see which misconfiguration, on which workload, with which permissions, creates the most risk. Which step BEST meets that goal?"
+        choices:
+          - "Move to a CNAPP correlating all posture, workload and permission risk"
+          - "Hire more analysts to work through each tool's findings in turn"
+          - "Forward every finding from the three tools to the SIEM for alerts"
+          - "Order every team to fix all high findings within thirty days"
+        answer: 0
+        why: "The goal is a combined view across posture, workload and permissions, which is what a CNAPP is built to give."
+        whys:
+          - "Best: one platform that links the three kinds of finding and ranks the risk."
+          - "Adds capacity but not the combined view; findings stay separate."
+          - "Centralizes the findings without understanding how they combine."
+          - "Acts on severity per tool, not on the combined risk the CISO wants to see."
+      # -- choose several --
+      - id: cs-2d-m01
+        type: multi
+        q: "A bank processes customer records in memory on shared servers in a provider's data centre. Choose TWO controls that protect the records while they are being processed."
+        choices:
+          - "Processing inside a trusted execution environment"
+          - "Strict memory protection and process isolation on the host"
+          - "TLS between the bank and the provider"
+          - "Full-disk encryption of the servers"
+          - "Encrypted backups kept offsite"
+        answers: [0, 1]
+        why: "Records being processed are data in use, which hardware isolation and memory protection address. TLS covers data in transit, and disk and backup encryption cover data at rest."
+      - id: cs-2d-m02
+        type: multi
+        q: "In the CISSP sense, scoping decides which baseline controls apply and tailoring adjusts those that do. A team is fitting a moderate baseline to a new system. Choose TWO actions that are tailoring."
+        choices:
+          - "Setting the minimum password length parameter to 14 characters"
+          - "Adding a compensating control where a baseline control cannot be met"
+          - "Marking mobile-device controls not applicable, as the system has no mobile access"
+          - "Setting aside wireless controls because the site has no wireless network"
+          - "Selecting the moderate baseline from the system's categorization"
+        answers: [0, 1]
+        why: "Setting a parameter and substituting a compensating control adjust controls that apply: tailoring. Setting aside controls that do not apply is scoping, and choosing the baseline comes before both."
+      - id: cs-2d-m03
+        type: multi
+        q: "A firm sends a DRM-protected document to a client. Choose THREE things the DRM can enforce after the document has been sent."
+        choices:
+          - "Who may open it"
+          - "Whether it may be printed"
+          - "A date after which it no longer opens"
+          - "That no one photographs the screen"
+          - "That the client's disk is encrypted"
+          - "That the client's email is scanned for malware"
+        answers: [0, 1, 2]
+        why: "DRM rights travel with the file: who may open it, what they may do with it, and until when. It cannot stop a camera pointed at a screen, and it does not control the client's disk or mail systems."
+      - id: cs-2d-m04
+        type: multi
+        q: "A company's only DLP is a network DLP at the internet gateway, which does not decrypt traffic. Choose TWO ways of losing data that it will miss."
+        choices:
+          - "Files copied to a USB drive"
+          - "An HTTPS upload of a customer list"
+          - "Card numbers in a plain-text email sent through the gateway"
+          - "A customer list uploaded by unencrypted FTP"
+          - "Card numbers posted in a plain HTTP web form"
+        answers: [0, 1]
+        why: "A USB copy never crosses the network, and an HTTPS upload that is not decrypted cannot be read. Plain-text email, FTP and HTTP all pass through the gateway readable."
+      # -- order --
+      - id: cs-2d-o01
+        type: order
+        q: "A security team is fitting a control baseline to a new system. Put the steps in order."
+        steps:
+          - "Categorize the system by the impact of a loss"
+          - "Select the baseline that matches that impact"
+          - "Scope out the controls that do not apply"
+          - "Tailor the controls that remain"
+          - "Document the decisions and have them approved"
+        why: "The impact level picks the baseline; scoping decides which of its controls apply before tailoring adjusts them; the result is recorded and approved last."
+
+  - id: cs-2z
+    title: "Best-answer practice: asset security"
+    domain: "2"
+    goal: "I can pick the best classification, handling, retention, sanitization or data-protection decision when every option on offer is reasonable."
+    notes: |
+      Every option here is something a competent professional might do; one fact in the stem decides between them. Find it before you read the options. In asset security, look for:
+
+      - **Who decides.** The owner classifies, approves access and accepts risk; security advises and writes policy; the custodian carries out. An answer that moves an owner's decision to IT or to security is weaker, however capable they are. A risk owner cannot accept away a legal duty.
+      - **The data's fate.** Staying in your control or leaving it; reused or not; magnetic or flash; in the cloud where you cannot reach the disk.
+      - **The state and the threat.** At rest, in transit, in use: the control must sit where the stated threat is. Encryption that covers another state is a trap.
+      - **Duties that override routine.** A legal hold beats the retention schedule; a location law beats a cheaper region.
+      - **First things first.** Know what you have and who owns it before classifying; classify before buying DLP; record an asset before you deploy it; stop what is irreversible before you discuss it.
+
+      **Usual traps**: the strongest method when the stem asks for reuse or low cost; a tool where the gap is an owner's decision; a policy reminder where the policy exists and the gap is enforcement; keeping data "just in case".
+    items:
+      - id: cs-2z-b01
+        type: mcq
+        best: true
+        q: "You are the new CISO of a company that has just been acquired. The board wants DLP running in six weeks. There is no asset inventory and no data owners have ever been named. What should you do FIRST?"
+        choices:
+          - "Inventory the information assets and have owners named"
+          - "Select a DLP vendor now so that the six-week deadline is met"
+          - "Write DLP rules for card numbers and national identity numbers"
+          - "Train staff on the parent company's data handling rules"
+        answer: 0
+        why: "DLP protects known, classified data; with no inventory and no owners there is nothing defined to protect, so that comes first."
+        whys:
+          - "Best: assets and owners are what classification, and then DLP, depend on."
+          - "Meets the date, but a tool bought before the data is understood is configured blind."
+          - "Catches two obvious patterns but misses everything the business owns that is not a number format."
+          - "Useful, but the rules refer to levels that this company's data does not carry yet."
+      - id: cs-2z-b02
+        type: mcq
+        best: true
+        q: "As the security manager, you find that the custodian team keeps backups of a Confidential database for five years, while the owner's retention decision is one year. No legal hold applies. What is the BEST action?"
+        choices:
+          - "Delete the backups older than one year yourself, straight away"
+          - "Raise it with the owner and align the backups to that decision"
+          - "Leave it alone, since keeping more backups helps recovery"
+          - "Encrypt the older backups with a separate key and keep them"
+        answer: 1
+        why: "Backups are copies of the data and fall under the owner's retention decision; the owner should confirm, and the custodians then bring backups into line."
+        whys:
+          - "Right outcome, wrong role: security deleting data acts without the owner."
+          - "Best: the owner's decision governs every copy, and the custodians carry it out."
+          - "Keeps four years of data the owner decided should not exist."
+          - "Protects the excess copies instead of removing them."
+      - id: cs-2z-b03
+        type: mcq
+        best: true
+        q: "Laptops with solid-state drives from the merger team will be reissued to another department, which must not see the merger data, the company's most sensitive. The laptops are to be reissued with their own drives, and the drives were never encrypted. Which method is MOST appropriate?"
+        choices:
+          - "Overwrite each drive once through the operating system"
+          - "Destroy the drives and fit new ones before reissue"
+          - "Run each drive's built-in sanitize command and verify it"
+          - "Reinstall the operating system over the existing one"
+        answer: 2
+        why: "Highly sensitive data on media being reused inside the company calls for purge; on an SSD that never had encryption, the built-in sanitize command is the purge method."
+        whys:
+          - "Clear-level only, and an overwrite through the operating system can miss an SSD's hidden cells."
+          - "Secure, but the drives were to be reused; purge meets the need without that cost."
+          - "Best: purge-level on flash, keeps the laptops usable, and is verified."
+          - "Leaves the old data recoverable; it is not sanitization at all."
+      - id: cs-2z-b04
+        type: mcq
+        best: true
+        q: "Card numbers appear in a call centre's recordings. The goal set by management is to shrink the PCI DSS scope as far as possible. Which measure is LEAST effective toward that goal?"
+        choices:
+          - "Pause recording while callers give their card details"
+          - "Let callers key card numbers on the phone keypad into the payment provider's system"
+          - "Replace stored card numbers with tokens from the payment provider"
+          - "Encrypt the recordings that contain card numbers"
+        answer: 3
+        why: "Encrypted card data that the company can decrypt stays in scope, so encryption protects it without shrinking the scope; the other three keep card numbers out of the company's systems."
+        whys:
+          - "Effective: card numbers never reach the recordings."
+          - "Effective: card numbers bypass the call centre's systems entirely."
+          - "Effective: stored tokens are not card data."
+          - "Least effective: it protects the data, but encrypted card data the company can decrypt is still in scope."
+      - id: cs-2z-b05
+        type: mcq
+        best: true
+        q: "By law, a company must keep its customers' personal data inside its home country. A cloud provider offers a cheaper deal that stores data in the country but sends support logs containing customer records abroad. As the security manager, what is the BEST recommendation?"
+        choices:
+          - "Require all logs to stay in the country too, or pick another provider"
+          - "Accept the deal, since the main data set stays inside the country"
+          - "Accept it, but encrypt the support logs before they leave"
+          - "Have the data owner formally accept the risk of the overseas logs"
+        answer: 0
+        why: "The duty covers the customers' personal data wherever it appears, logs included; the contract must keep every copy in the country."
+        whys:
+          - "Best: meets the legal duty for every copy of the data."
+          - "The logs hold customer records, so the duty is still broken."
+          - "Encryption alone does not meet a duty to keep the data in the country."
+          - "An owner can accept business risk, not a breach of law."
+      - id: cs-2z-b06
+        type: mcq
+        best: true
+        q: "A file server is being retired, and the destruction contractor is due within the hour to collect its disks. Legal counsel has just placed a hold on a project whose files are on that server. What should the security manager do FIRST?"
+        choices:
+          - "Let the shredding go ahead, as the files are on backup tapes"
+          - "Halt the disposal until the held data is preserved"
+          - "Ask counsel whether the existing backups would satisfy the hold"
+          - "Copy the project folder to an encrypted drive for legal"
+        answer: 1
+        why: "Destruction is irreversible and minutes away; stopping it comes before deciding how best to preserve the held data."
+        whys:
+          - "Assumes the backups are complete and acceptable, and destroys the originals on that assumption."
+          - "Best: nothing irreversible happens until the hold is satisfied."
+          - "The right question, but the contractor may take the disks before counsel can answer."
+          - "Preserves one folder, perhaps without the metadata and related files the hold covers."
+      - id: cs-2z-b07
+        type: mcq
+        best: true
+        q: "A business-critical application runs on a database past end of support. Replacing it would cost more than the business unit's yearly budget. Compensating controls are in place, and some residual risk remains. As the security manager, what is the BEST next step?"
+        choices:
+          - "Accept the residual risk yourself, since you understand it best"
+          - "Shut the application down until a replacement can be funded"
+          - "Put the residual risk to the owner for a recorded decision"
+          - "Add the database to the weekly vulnerability scanning schedule"
+        answer: 2
+        why: "Accepting residual risk is the owner's decision; security's job is to make the risk clear so the decision is informed and recorded."
+        whys:
+          - "Security advises; it does not accept risk on the owner's behalf."
+          - "Stops a critical business process when controls already reduce the risk."
+          - "Best: the accountable owner decides, with the facts, on the record."
+          - "Useful monitoring, but it leaves the acceptance decision unmade."
+      - id: cs-2z-b08
+        type: mcq
+        best: true
+        q: "Attackers have been reading card data from the memory of a payment application on compromised point-of-sale terminals, before it is encrypted for sending. Network traffic is already encrypted end to end. Which control would MOST directly reduce this risk?"
+        choices:
+          - "Stronger TLS cipher suites on the terminals' connections"
+          - "Network DLP inspecting each store's outbound traffic"
+          - "Full-disk encryption on each terminal's local storage drive"
+          - "Encryption inside the card reader so software never sees clear data"
+        answer: 3
+        why: "The attack targets data in use in the terminal's memory; encrypting in the reader means the card data never exists there in clear."
+        whys:
+          - "Strengthens transit protection, which is not where the data is stolen."
+          - "Inspects the network, where the stolen data may also be hidden or encrypted."
+          - "Protects data at rest, not data in memory."
+          - "Best: it removes clear card data from the place the attack reads."
+      - id: cs-2z-b09
+        type: mcq
+        best: true
+        q: "A data science team trained a model on support transcripts classified Confidential. Tests show the model can repeat fragments of its training text, and the team wants to publish its weights for research. The transcripts' owner has not been consulted. What should the security manager do FIRST?"
+        choices:
+          - "Hold the weights at Confidential until the transcripts' owner decides"
+          - "Publish them with a filter on outputs that repeat training text"
+          - "Retrain the model on synthetic transcripts and publish that instead"
+          - "Publish them under a licence that forbids extracting training data"
+        answer: 0
+        why: "A model that can reproduce Confidential data carries that data, so it takes at least the same level, and releasing it is the owner's decision."
+        whys:
+          - "Best: protected at once, with the release decision left to the accountable owner."
+          - "A filter on the published weights can be removed by anyone who downloads them."
+          - "A sound alternative, but it is a decision for after the owner has been consulted."
+          - "A licence does not stop extraction; it only gives a legal remedy afterwards."
+      - id: cs-2z-b10
+        type: mcq
+        best: true
+        q: "A design firm's main worry is that clients forward its drawings to competitors after receiving them. The firm already runs DLP on its own network. Which addition BEST addresses the stated worry?"
+        choices:
+          - "Stricter DLP rules for drawings at the firm's own email gateway"
+          - "DRM rights on the drawings that limit and revoke forwarding"
+          - "Enforced TLS on the email the firm sends to its clients"
+          - "A contract clause that forbids clients to forward the drawings"
+        answer: 1
+        why: "The worry is what happens on the client's side after delivery; only protection bound to the file works there."
+        whys:
+          - "Acts on the firm's network, before the drawings reach the client."
+          - "Best: enforces the limits wherever the drawings go, and can be revoked."
+          - "Protects the journey only."
+          - "A legal remedy after the fact, not a technical control."
+      - id: cs-2z-b11
+        type: mcq
+        best: true
+        q: "The company's main web domain nearly lapsed because the registrar's renewal reminders went to a former employee's mailbox. As the security manager, what is the BEST long-term fix?"
+        choices:
+          - "Renew the domain now for the longest term the registrar allows"
+          - "Turn on automatic renewal with the card on file"
+          - "Inventory domains with a named owner and a shared role contact"
+          - "Register look-alike domains so that the brand is protected too"
+        answer: 2
+        why: "The cause is an intangible asset with no owner and a contact tied to one person; inventory and ownership fix it for every domain."
+        whys:
+          - "Postpones the same problem by some years."
+          - "Fails silently when the card expires, and still nobody owns the domain."
+          - "Best: every domain has an accountable owner and a contact that outlives staff changes."
+          - "Useful brand protection, but it does not address why renewal nearly failed."
+      - id: cs-2z-b12
+        type: mcq
+        best: true
+        q: "A hospital must move 2,000 boxes of paper patient records to a new archive across town over two weeks. The handling standard demands that the loss of any box be detected the same day. Which measure BEST meets that requirement?"
+        choices:
+          - "Hire a bonded, insured moving company for the whole job"
+          - "Seal each van and have security staff escort it across town"
+          - "Keep an encrypted index of each box's contents and location"
+          - "Barcode every box, reconcile scans at loading and arrival"
+        answer: 3
+        why: "Same-day detection needs a count of every box at both ends each day; reconciled scans give exactly that."
+        whys:
+          - "Compensates for loss, but does not detect it."
+          - "Reduces theft on the road, but would not show a box missing at either end."
+          - "Records what exists, but nothing checks it against what arrived."
+          - "Best: any box scanned out and not in is known the same day."
+      - id: cs-2z-b13
+        type: mcq
+        best: true
+        q: "Two years after a merger, the classification labels of both former companies are still in use side by side, and staff misread each other's levels. As the security manager, what is the BEST step?"
+        choices:
+          - "Get one scheme approved and have owners map old labels to it"
+          - "Train all staff to read both of the former companies' schemes"
+          - "Let each former company's division keep its own scheme"
+          - "Label everything Confidential until a new scheme is settled"
+        answer: 0
+        why: "Two schemes guarantee misreading; one approved scheme, with owners deciding how old labels map, removes the cause."
+        whys:
+          - "Best: one scheme, approved by management, with owners making the mapping decisions."
+          - "Possible, but it keeps the source of confusion alive."
+          - "Keeps the misreading at every boundary between divisions."
+          - "Over-classifies everything and empties the label of meaning."
+      - id: cs-2z-b14
+        type: mcq
+        best: true
+        q: "Finance reports that staff have been uploading spreadsheets to several unapproved cloud services. The company has just bought a CASB. What should the security manager do FIRST with it?"
+        choices:
+          - "Block every unapproved cloud service at the proxy straight away"
+          - "Discover which services are in use, and by how many staff"
+          - "Scan the approved services' stored files through their APIs"
+          - "Encrypt every file that staff upload to any cloud service"
+        answer: 1
+        why: "Nobody yet knows which services are in use; discovery gives the facts on which blocking or sanctioning decisions rest."
+        whys:
+          - "May break real business processes no one has identified yet."
+          - "Best: the facts first, then decide which services to sanction or block."
+          - "Looks at the approved services, not the unapproved ones in question."
+          - "Protects uploads but leaves unknown services in use and ungoverned."
+      - id: cs-2z-b15
+        type: mcq
+        best: true
+        q: "About 8% of a credit union's member addresses are out of date, so statements showing account details go to old addresses. As the security manager, which action BEST addresses the risk to the members' data?"
+        choices:
+          - "Send statements in tamper-evident envelopes"
+          - "Move all members to online statements from the next quarter on"
+          - "Have the owner set up regular address checks and easy updates"
+          - "Shred every statement that is returned as undeliverable"
+        answer: 2
+        why: "The cause is inaccurate data; maintaining its accuracy stops statements going to the wrong people."
+        whys:
+          - "Shows tampering, but the statement still reaches the wrong person."
+          - "A big change that some members may not accept, and online accounts still need correct contact details."
+          - "Best: fixes the cause, the accuracy of the data, under the owner."
+          - "Handles only the statements that come back, not those that are opened."
+      - id: cs-2z-b16
+        type: mcq
+        best: true
+        q: "Engineers keep copying source code to USB drives. A policy forbids it, every engineer has signed it, and the copying continues. As the security manager, which control is BEST now?"
+        choices:
+          - "Repeat the policy training and have engineers sign it again"
+          - "Have managers spot-check their engineers' desks for drives"
+          - "Buy laptops without USB ports at the next hardware refresh"
+          - "Endpoint DLP that blocks copying source code to removable media"
+        answer: 3
+        why: "The policy exists and is known; the gap is enforcement, so a technical control at the point of copying is what is missing."
+        whys:
+          - "The engineers already know the rule; repeating it changes little."
+          - "Detective, occasional and easy to avoid."
+          - "Slow, and it also removes legitimate uses of the ports."
+          - "Best: enforces the existing policy where the copying happens."
+      - id: cs-2z-b17
+        type: mcq
+        best: true
+        q: "A system moves entirely to a provider's platform service. The baseline's physical and environmental controls are now run by the provider, which supplies an independent audit report covering them. As the security manager, what is the BEST treatment of those controls?"
+        choices:
+          - "Record them as inherited, citing the provider's audit report"
+          - "Keep testing them yourself each year at the provider's sites"
+          - "Remove them from the system's control set with no further note"
+          - "Add a compensating control of your own for each of them"
+        answer: 0
+        why: "The controls still apply, but someone else runs them; recording them as inherited, with the provider's evidence, keeps the control set complete and honest."
+        whys:
+          - "Best: the controls stay on record, with evidence of who meets them."
+          - "Providers rarely allow it, and the audit report already gives that assurance."
+          - "Loses track of controls the system still depends on."
+          - "Duplicates controls that are already met."
+      - id: cs-2z-b18
+        type: mcq
+        best: true
+        q: "A firm protects all 40 of its file shares to the same high standard, at great cost. Only 4 hold Confidential data. Management wants to cut cost without raising the risk to the sensitive data. Which action BEST achieves this?"
+        choices:
+          - "Lower the standard on all 40 shares to a moderate level"
+          - "Keep high protection on the 4 and the lower level on the rest"
+          - "Move all 40 shares to a cheaper cloud service with the same rules"
+          - "Keep the standard as it is and negotiate a lower supplier price"
+        answer: 1
+        why: "Classification exists to make protection proportional: strong where the harm is great, lighter elsewhere."
+        whys:
+          - "Cuts cost but raises the risk to the Confidential data."
+          - "Best: cost falls on 36 shares while the sensitive 4 keep their protection."
+          - "May save money, but keeps over-protecting 36 shares and adds a migration."
+          - "Saves a little, but leaves the over-protection in place."
+      - id: cs-2z-b19
+        type: mcq
+        best: true
+        q: "Your company runs payroll for client firms in the EU, acting only on their instructions, so under GDPR it is their processor. You find that an engineer's error exposed one client's employee records for a day, and the exposure is now closed. As the security manager at your company, what should happen FIRST?"
+        choices:
+          - "Notify the affected employees directly about the exposure"
+          - "Notify the supervisory authority as the organization responsible"
+          - "Notify the client, which is the controller, without undue delay"
+          - "Wait until the forensic report is complete before telling anyone"
+        answer: 2
+        why: "As a processor, your duty is to tell the controller without undue delay; the controller then decides on notifying the authority and the employees."
+        whys:
+          - "That is the controller's decision, not the processor's."
+          - "The controller notifies the authority; the processor informs the controller."
+          - "Best: the processor's first duty is to tell the controller promptly."
+          - "Delay breaks the duty to inform without undue delay."
+      - id: cs-2z-b20
+        type: mcq
+        best: true
+        q: "A legacy HR system will be switched off at the end of the month. The retention schedule requires its records for six more years. What should the security manager make sure happens FIRST?"
+        choices:
+          - "Sanitize the system's disks with an approved purge method"
+          - "Revoke the system's accounts, certificates and keys"
+          - "Close the system's record in the asset inventory"
+          - "Archive its records in a readable form for six years"
+        answer: 3
+        why: "Records still under retention must be saved, in a form that stays readable, while the system can still read them."
+        whys:
+          - "Irreversible; done first, it destroys records the company must keep."
+          - "Needed, but cutting access first may block the export of the records."
+          - "Comes last, once the hardware has gone."
+          - "Best: everything after this step destroys the ability to get the records out."
+      - id: cs-2z-b21
+        type: mcq
+        best: true
+        q: "A company will sell used hard disks that held Confidential data to a refurbisher, which resells them as working drives. Which method is LEAST suitable?"
+        choices:
+          - "Degaussing the disks"
+          - "Sending them to a certified vendor that purges and certifies each disk"
+          - "The disks' built-in sanitize command"
+          - "Cryptographic erase, as they were always encrypted"
+        answer: 0
+        why: "Degaussing leaves a modern hard disk unusable, which defeats the sale; the other methods keep the disks working."
+        whys:
+          - "Least suitable: it leaves a modern disk unusable, so there is nothing to sell, and a degausser too weak for the disk may not even purge it."
+          - "Purge-level by a vendor, with a certificate, and the disks keep working."
+          - "Purge-level and keeps the disks working."
+          - "Purge-level and keeps the disks working, provided no copy of the key survives."
+      - id: cs-2z-b22
+        type: mcq
+        best: true
+        q: "A city is designing a parking app. Planners want to store every driver's full movement history for future analysis, but the app needs only the current parking session to work. As the security architect advising the project, what is the BEST recommendation?"
+        choices:
+          - "Store the full history encrypted, with tightly restricted access"
+          - "Keep only what each session needs and delete it when it ends"
+          - "Store the full history, but pseudonymize the drivers' IDs"
+          - "Store the history only for drivers who give their consent"
+        answer: 1
+        why: "Data minimization: movement histories that are never kept cannot be breached, subpoenaed or misused."
+        whys:
+          - "Protects data that should not be collected at all."
+          - "Best: collects only what the stated purpose needs."
+          - "Movement histories re-identify people easily; it is still personal data."
+          - "Consent does not justify collecting what the app does not need."
+      - id: cs-2z-b23
+        type: mcq
+        best: true
+        q: "A company is moving its archive to a cloud object store and may leave that provider in a few years. When it leaves, it wants to be sure that no readable copy remains on the provider's media. Which decision made NOW BEST supports that?"
+        choices:
+          - "A contract term that the provider shreds its disks when we leave"
+          - "Choosing a provider with its data centres in our country"
+          - "Encrypting everything with keys the company alone controls"
+          - "Keeping a full local copy of the archive alongside the cloud one"
+        answer: 2
+        why: "Cryptographic erase works only if every object was encrypted from the start with keys the company controls; deciding that now makes a clean exit possible."
+        whys:
+          - "Shared disks make it unlikely, and the company could not verify it."
+          - "Settles which laws apply, not whether copies remain."
+          - "Best: destroying the keys at exit leaves only unreadable ciphertext."
+          - "Helps leave the provider, but does nothing about copies left behind."
+      - id: cs-2z-b24
+        type: mcq
+        best: true
+        q: "Staff often email Confidential contracts to clients, and some clients' mail servers cannot accept encrypted connections. The handling standard requires Confidential data to be encrypted in transit outside the company. Which measure BEST meets the standard without stopping the business?"
+        choices:
+          - "Forbid emailing contracts to clients without TLS-capable servers"
+          - "Use TLS where offered and post paper copies to everyone else"
+          - "Require every client to upgrade its mail server to accept TLS"
+          - "Deliver through a secure portal that clients reach over HTTPS"
+        answer: 3
+        why: "A portal encrypts the delivery for every client regardless of its mail server, so the standard is met and the work continues."
+        whys:
+          - "Meets the standard by stopping part of the business."
+          - "Meets it, but slowly and with a second handling regime for paper."
+          - "Outside the company's control, and slow."
+          - "Best: encrypted delivery for every client with no dependency on their servers."
+      - id: cs-2z-b25
+        type: mcq
+        best: true
+        q: "Three times this year, systems reached end of support before anyone had planned their replacement. As the security manager, which change BEST prevents this?"
+        choices:
+          - "Track every support date in the inventory and plan replacements early"
+          - "Buy extended support for each system whenever a date passes"
+          - "Scan every month for software that is already past end of support"
+          - "Ask every vendor to send end-of-support notices to security"
+        answer: 0
+        why: "When support dates sit in the inventory and the asset policy requires a replacement plan ahead of them, the date can no longer arrive unseen."
+        whys:
+          - "Best: the dates are known in advance and planning is built into asset management."
+          - "Reacts after the date, at a cost, every time."
+          - "Finds systems once they are already past the date."
+          - "Depends on vendors, and on notices reaching the right person."
+      - id: cs-2z-b26
+        type: mcq
+        best: true
+        q: "A company in a country with strict employee-privacy law wants endpoint DLP. The works council will approve only monitoring that is proportionate and limited to company data. Which deployment is BEST?"
+        choices:
+          - "Record all endpoint activity, with access limited to two reviewers"
+          - "Rules that match labelled company data and log only those events"
+          - "Network DLP that keeps a full copy of all outbound traffic"
+          - "No DLP at all, relying on awareness training and the policy"
+        answer: 1
+        why: "The constraint is proportionality: rules scoped to company data, logging only matches, protect the data while collecting little about staff."
+        whys:
+          - "Collects far more about staff than the purpose needs."
+          - "Best: protects company data and meets the stated limit."
+          - "Captures everyone's traffic, private matters included."
+          - "Meets the limit but gives up the protection the company wants."
+      - id: cs-2z-b27
+        type: mcq
+        best: true
+        q: "Your company wants to give a marketing analytics firm its full customer database to build customer segments. The firm needs only purchase history and postcode. As the security manager, what is the BEST advice?"
+        choices:
+          - "Send the full database under a contract with strong penalties"
+          - "Send the full database, encrypted, with the key sent separately"
+          - "Share only the fields needed, under a processor contract"
+          - "Give the firm's analysts read access to query the database"
+        answer: 2
+        why: "Minimization: a processor gets only what the purpose needs, under the contract the law requires."
+        whys:
+          - "Penalties come after a breach; the excess data is still exposed."
+          - "Protects the journey, but the firm then holds everything."
+          - "Best: the firm gets what it needs and nothing more, under the right contract."
+          - "Gives access to everything in the database."
+      - id: cs-2z-b28
+        type: mcq
+        best: true
+        q: "Confidential board papers keep leaking. Board members read them on their own personal tablets, and the chair insists that any control must also work offline on a plane. As the security manager, which control is BEST?"
+        choices:
+          - "A virtual desktop that shows the papers but stores none on tablets"
+          - "Endpoint DLP agents installed on each board member's tablet"
+          - "A board portal that shows the papers only while online"
+          - "DRM with expiring offline rights and reader watermarks"
+        answer: 3
+        why: "DRM can grant offline rights that expire, and watermarks naming the reader deter leaks and trace them, all without managing the tablets."
+        whys:
+          - "Needs a connection, which the chair has ruled out."
+          - "Agents cannot be required on personal devices the company does not manage."
+          - "Fails the offline requirement."
+          - "Best: works offline, limits use, and makes any leak traceable to its reader."

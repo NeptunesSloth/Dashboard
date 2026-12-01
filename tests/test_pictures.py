@@ -5,8 +5,8 @@ import textwrap
 import pytest
 from fastapi.testclient import TestClient
 
-from sect_academy import engine, fsrs, packs, state
-from sect_academy.app import app
+from nereid import engine, fsrs, packs, state
+from nereid.app import app
 
 T0 = 1_800_000_000.0
 
@@ -36,7 +36,6 @@ LANG = textwrap.dedent("""
     kind: language
     language: Spanish
     lang: es-ES
-    hall: tongues_south
     blurb: Pictures.
     units:
       - id: pc-01
@@ -74,7 +73,6 @@ CJK = textwrap.dedent("""
     kind: language
     language: Mandarin
     lang: zh-CN
-    hall: tongues_west
     blurb: Pictures.
     units:
       - id: cj-01
@@ -102,7 +100,7 @@ CJK = textwrap.dedent("""
 
 
 @pytest.fixture(autouse=True)
-def academy(tmp_path, monkeypatch):
+def art_dir(tmp_path, monkeypatch):
     (tmp_path / "pictures").mkdir()
     (tmp_path / "pictures" / "tbody.yaml").write_text(PIC, encoding="utf-8")
     (tmp_path / "pictures" / "tsky.yaml").write_text(PIC2, encoding="utf-8")
@@ -112,7 +110,7 @@ def academy(tmp_path, monkeypatch):
     art.mkdir()
     (art / "pic_tbody.webp").write_bytes(b"RIFF....WEBP")          # the body is painted; the sky is not
     (art / "pic_tsky.webp").write_bytes(b"RIFF....WEBP")
-    monkeypatch.setenv("SECT_ACADEMY_FILE", ":memory:")
+    monkeypatch.setenv("NEREID_FILE", ":memory:")
     monkeypatch.setattr(packs, "PACK_DIR", tmp_path)
     monkeypatch.setattr(packs, "ART_DIR", art)
     packs.load_all(force=True)
@@ -174,7 +172,7 @@ def test_bad_pictures_and_picture_items_are_refused():
         assert bit in errs, bit
 
     def pack(items, kind="language"):
-        p = {"id": "bad-pics", "title": "t", "blurb": "b", "hall": "h", "kind": kind, "language": "L", "lang": "fr-FR",
+        p = {"id": "bad-pics", "title": "t", "blurb": "b", "kind": kind, "language": "L", "lang": "fr-FR",
              "units": [{"id": "u1", "title": "t", "goal": "g", "notes": "n", "items": items}]}
         if kind == "cert":
             p["exam"] = {"name": "n", "code": "c", "questions": 1, "minutes": 1, "pass_pct": 80,
@@ -198,8 +196,8 @@ def test_bad_pictures_and_picture_items_are_refused():
 
 
 # ---------------------------------------------------------------- painting missing
-def test_a_lesson_waits_for_its_painting(academy):
-    (academy / "pic_tsky.webp").unlink()
+def test_a_lesson_waits_for_its_painting(art_dir):
+    (art_dir / "pic_tsky.webp").unlink()
     _reload()
     p = packs.get("picish")
     assert [u["id"] for u in p["units"]] == ["pc-01"]
@@ -209,7 +207,7 @@ def test_a_lesson_waits_for_its_painting(academy):
     me = next(c for c in stats if c["id"] == "picish")
     assert me["total"] == 6 and me["soon"][0]["title"] == "Picture: the sky"
     # a course with nothing painted has no units, cannot be placement-tested, and nothing asks for an image
-    (academy / "pic_tbody.webp").unlink()
+    (art_dir / "pic_tbody.webp").unlink()
     _reload()
     assert packs.get("picish")["units"] == [] and len(packs.get("picish")["soon"]) == 2
     engine.enroll("picish")
@@ -242,8 +240,10 @@ def _session():
 def test_new_pins_are_one_drag_exercise_but_each_pin_is_its_own_card():
     s = _session()
     modes = [e["mode"] for e in s["exercises"]]
-    assert modes == ["intro", "pic_drag"]                                # one picture intro, one exercise
-    intro, drag = s["exercises"]
+    assert modes[:2] == ["intro", "pic_drag"]                            # one picture intro, one exercise
+    # then each new pin once more, tapped on the picture: practice, never scheduled
+    assert modes[2:] == ["pic_tap"] * 6 and all(e.get("echo") for e in s["exercises"][2:])
+    intro, drag = s["exercises"][:2]
     assert intro["card"]["type"] == "picture" and len(intro["card"]["pins"]) == 6
     assert drag["picture"] == {"id": "tbody", "src": "/art/pic_tbody.webp", "title": "The test body"}
     assert [p["item"] for p in drag["pins"]] == [f"pc-body-{q}" for q in ("head", "arm", "hand", "knee", "foot", "back")]
@@ -256,20 +256,20 @@ def test_new_pins_are_one_drag_exercise_but_each_pin_is_its_own_card():
     placements[2]["answer"] = "el brazo"
     res = engine.answer_picture(placements, session=s["session"], now=T0 + 60)
     assert res["ok"] and (res["right"], res["total"]) == (4, 6) and not res["correct"]
-    assert res["rewards"]["insight"] == 4                                # paid per pin, like any item
+    assert all(r["next_days"] is not None for r in res["pins"])           # every pin scheduled, like any item
     assert [r["correct"] for r in res["pins"]] == [True, False, False, True, True, True]
     assert res["pins"][1]["expected"] == "el brazo" and res["pins"][1]["explain"]["pin"]["n"] == 2
     cards = state.get()["cards"]
     assert all(cards[p["item"]]["reps"] == 1 for p in drag["pins"])
     assert cards["pc-body-arm"]["lapses"] == 0 and cards["pc-body-arm"]["due"] < cards["pc-body-head"]["due"]
     assert set(state.get()["mistakes"]) == {"pc-body-arm", "pc-body-hand"}
-    # the same answers again (a retry, or a replay) schedule and pay nothing
+    # the same answers again (a retry, or a replay) schedule nothing
     before = {k: dict(v) for k, v in cards.items()}
     again = engine.answer_picture(placements, session=s["session"], now=T0 + 120)
-    assert again["ok"] and again["rewards"]["insight"] == 0 and state.get()["cards"] == before
-    # a pin this session did not issue is graded, never scheduled or paid
+    assert again["ok"] and all(r["next_days"] is None for r in again["pins"]) and state.get()["cards"] == before
+    # a pin this session did not issue is graded, never scheduled
     other = engine.answer_picture([{"item": "pc-sky-sun", "answer": "el sol"}], session=s["session"], now=T0 + 130)
-    assert other["ok"] and other["correct"] and other["rewards"]["qi"] == 0 and "pc-sky-sun" not in state.get()["cards"]
+    assert other["ok"] and other["correct"] and other["pins"][0]["next_days"] is None and "pc-sky-sun" not in state.get()["cards"]
     assert engine._day(state.get(), T0)["answers"] == 6
     fin = engine.finish_session(session=s["session"], now=T0 + 200)
     assert fin["ok"]
@@ -342,12 +342,12 @@ def test_tap_the_word_names_a_pin_by_number_only():
     for q in ("head", "arm", "hand", "knee", "foot", "back"):
         _met(f"pc-body-{q}", 1)
     s = engine.build_session("picish", now=T0)
-    taps = [e for e in s["exercises"] if e["mode"] == "pic_tap"]
+    taps = [e for e in s["exercises"] if e["mode"] == "pic_tap" and not e.get("echo")]
     assert len(taps) == 6 and all(e["picture"]["src"] == "/art/pic_tbody.webp" for e in taps)
     knee = next(e for e in taps if e["item"] == "pc-body-knee")
     r = engine.answer("pc-body-knee", "pic_tap", "4", session=s["session"], now=T0 + 5)
-    assert r["correct"] and r["explain"]["pin"] == {"n": 4, "x": 45.0, "y": 75.0} and r["rewards"]["qi"] > 0
-    assert engine.answer("pc-body-knee", "pic_tap", "4", session=s["session"], now=T0 + 6)["rewards"] == {}
+    assert r["correct"] and r["explain"]["pin"] == {"n": 4, "x": 45.0, "y": 75.0} and "next_days" in r
+    assert engine.answer("pc-body-knee", "pic_tap", "4", session=s["session"], now=T0 + 6)
     assert knee["say"] == "la rodilla"
 
 
@@ -375,7 +375,7 @@ def test_typed_pins_light_one_pin_and_grade_like_any_typed_answer():
     assert engine.check(ja, "type_l2", "taiyo")["flag"] == "tone"        # a missing macron is a slip, as in the courses
     ko = packs.item_index()["ja-body-snow"]
     assert engine.check(ko, "type_l2", "눈")["correct"] and engine.check(ko, "type_l2", "nun")["correct"]
-    # trials, placement and the mistakes session ask a pin typed, with its picture
+    # tests, placement and the mistakes session ask a pin typed, with its picture
     assert engine._typed_mode(it, __import__("random").Random(1)) == "type_l2"
     engine.enroll("picish")
     pl = engine.placement_start("picish")

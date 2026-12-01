@@ -1,0 +1,1792 @@
+# ISC2 CISSP (2027 outline) - Domain 7, Security Operations (objectives 7.1-7.15).
+# Original content written against the public exam outline. No real exam items.
+# Syllabus: docs/research/notes/blueprint_cissp.md (section 9, unit plan in section 13).
+#   cs-7a  investigations and digital forensics (7.1)
+#   cs-7b  logging, monitoring, detection and prevention (7.2, 7.7)
+#   cs-7c  configuration, privilege and resource protection (7.3-7.5)
+#   cs-7d  incidents, patches and changes (7.6, 7.8, 7.9)
+#   cs-7e  recovery, disaster recovery and continuity exercises (7.10-7.13)
+#   cs-7f  physical security and personnel safety (7.14, 7.15)
+#   cs-7z  best-answer practice across the domain
+# Open questions kept clear of (blueprint section 14): no order or match item on DR test types (6) or on
+# the incident-management steps (7); MTTR is taught only as the 2027 outline writes it (5).
+part_of: cissp
+units:
+  # ───────────────────────────── 7.1 ─────────────────────────────
+  - id: cs-7a
+    title: "Investigations and digital forensics"
+    domain: "7"
+    goal: "I can collect, handle and document digital evidence so that it will stand up, and say where each kind of artifact is found."
+    notes: |
+      Security+ and CySA+ taught you chain of custody, order of volatility, legal hold and how to image a disk. CISSP asks what makes evidence **count**, how an investigation is run and written up, and where the evidence lives. Which kind of investigation it is (criminal, civil, administrative, regulatory) is Domain 1.
+
+      ## Will it be accepted?
+
+      Evidence is **admissible** when it is **relevant** (it tends to prove or disprove a fact in the case), **material** (that fact matters to what is being decided) and **competent** (it was obtained lawfully and by a reliable method). Evidence taken without authority fails the last test however useful it looks.
+
+      | Kind of evidence | What it is |
+      |---|---|
+      | Real | A physical object: the seized drive, the phone |
+      | Documentary | Written or recorded material, including printed logs, offered for what it says |
+      | Testimonial | What a witness says under oath |
+
+      - **Best evidence rule**: the original is preferred to a copy. For digital data an image with matching hashes, or an accurate printout, is generally accepted in its place.
+      - **Hearsay rule**: a statement made out of court, offered to prove it is true, is generally excluded. Records produced in the regular course of business, such as system logs, are commonly admitted as an exception when someone can explain how they are made.
+      - **Locard's exchange principle**: contact leaves traces both ways. An intruder's machine holds traces of the victim, and the victim holds traces of it.
+
+      ## Sound handling
+
+      NIST SP 800-86 names four phases: **collection, examination, analysis, reporting**. Collect the most volatile first (RFC 3227: registers and cache, memory, temporary file systems, disk, remote logs, archives): pulling the plug loses memory, and with it running processes, connections and sometimes the only copy of an encryption key. Document the item, read it through a **write blocker**, take a **forensic image**, prove it identical by hash, and work only on a copy. Every hand-over is signed in the chain of custody; a gap lets the other side say the evidence could have been changed.
+
+      ## Where the artifacts are
+
+      | Source | Examples |
+      |---|---|
+      | Data | Files, metadata, deleted remnants |
+      | Computer | Memory, configuration, local logs, browser history |
+      | Network | Flow records, firewall, proxy and DNS logs, packet captures |
+      | Mobile device | Messages, call logs, location history, app data |
+
+      A seized phone goes into a signal-blocking bag and stays powered: a remote wipe arrives over the air, and switching it off may lock it again.
+
+      ## Technique and documentation
+
+      Interview witnesses privately with a note-taker and open questions, and never show them the theory first. Build a **timeline** on one clock. Keep **contemporaneous notes** (what, when, with which tool, by whom). The report keeps facts apart from opinion. Take legal counsel's lead before evidence is shown to a suspect.
+    items:
+      - {id: cs-7a-admissible, type: concept, term: "Admissible evidence",
+         def: "Evidence a court or tribunal will accept: it bears on a fact in the case, that fact matters to the issue being decided, and it was obtained lawfully by a reliable method."}
+      - {id: cs-7a-best-evidence, type: concept, term: "Best evidence rule",
+         def: "The rule that the original of a document should be produced to prove what it says, a copy being accepted only when the original is unavailable or the copy is shown to be accurate."}
+      - {id: cs-7a-hearsay, type: concept, term: "Hearsay rule",
+         def: "The rule that generally keeps out a statement made outside the proceeding when it is offered to prove that what it says is true, because the person who made it cannot be cross-examined."}
+      - {id: cs-7a-real-evidence, type: concept, term: "Real evidence",
+         def: "A physical object brought before a court, such as a seized hard drive, phone or access badge, which can itself be examined."}
+      - {id: cs-7a-documentary, type: concept, term: "Documentary evidence",
+         def: "Written or recorded material, including printouts of computer records and logs, offered to prove what it contains."}
+      - {id: cs-7a-testimonial, type: concept, term: "Testimonial evidence",
+         def: "What a witness states under oath, from their own knowledge or, for an expert witness, as a professional opinion."}
+      - {id: cs-7a-locard, type: concept, term: "Locard's exchange principle",
+         def: "The forensic idea that whenever two things come into contact each leaves traces on the other, so an intruder both leaves evidence behind and carries some away."}
+      - {id: cs-7a-write-blocker, type: concept, term: "Write blocker",
+         def: "A hardware or software device placed between a storage medium and an examiner's computer that lets data be read but stops any write from reaching the medium."}
+      - {id: cs-7a-forensic-image, type: concept, term: "Forensic image",
+         def: "A bit-for-bit copy of a whole storage medium, unallocated space and slack included, with a hash recorded so it can be shown identical to the source."}
+      - {id: cs-7a-timeline, type: concept, term: "Timeline analysis",
+         def: "Putting events from file timestamps, logs and other artifacts in order on a single clock, to reconstruct what happened, in what sequence and by whom."}
+
+      - {id: cs-7a-hearsay-q, type: mcq,
+         q: "In a fraud case, a security analyst is to testify about who made a series of payment transfers. She did not see the transfers or the records herself; she will repeat what a colleague told her about them. Which objection is the other side MOST likely to raise against that part of her testimony?",
+         choices: ["That it breaks the best evidence rule", "That it fails the test of materiality", "That the chain of custody was broken", "That it is hearsay"],
+         answer: 3,
+         why: "She would be repeating an out-of-court statement to prove it is true, and the colleague who made it cannot be cross-examined: that is hearsay. The best evidence rule concerns originals and copies of documents, and no document is being offered here."}
+      - {id: cs-7a-image-instead, type: mcq,
+         q: "A company offers a forensic image of a laptop drive in a civil case. The original drive was returned to service and has since been wiped. The other side objects that the original is not available. Which record MOST directly supports using the image in its place?",
+         choices: ["Matching hashes of the drive at acquisition and of the image", "The examiner's professional certifications and many years of experience", "A statement that the drive was protected by full-disk encryption", "The creation date and time stored in the image file's own metadata"],
+         answer: 0,
+         why: "Matching hashes show the image is a bit-for-bit copy of the original, which is what lets a copy stand in for it under the best evidence rule. The examiner's experience supports testimony in general but proves nothing about this copy."}
+      - {id: cs-7a-locard-q, type: mcq,
+         q: "An intruder used an employee's workstation to reach a file server. Investigators examine both machines, expecting to find the server's share names cached on the workstation and the workstation's name in the server's logs. Which principle are they relying on?",
+         choices: ["Order of volatility", "The best evidence rule", "Locard's exchange principle", "Defence in depth"],
+         answer: 2,
+         why: "Locard's principle says contact leaves traces in both directions, so each machine holds evidence of the other. Order of volatility decides what to collect first, not where traces will be."}
+      - {id: cs-7a-phone, type: mcq,
+         q: "A suspect's company phone is seized switched on and unlocked. The mobile device management console shows that the suspect could still send it a remote wipe command from another device. What should the examiner do to preserve it?",
+         choices: ["Switch it off at once so its contents cannot change", "Remove the SIM card and leave it on the evidence bench", "Connect it to the office Wi-Fi so a backup can be taken", "Put it in a signal-blocking bag and keep it on charge"],
+         answer: 3,
+         why: "Blocking every radio stops a wipe arriving over the air, and keeping it powered keeps its memory, and the keys that unlock its data, intact. Removing the SIM still leaves Wi-Fi and Bluetooth open, and switching it off may lock the data behind encryption."}
+      - {id: cs-7a-network-artifact, type: mcq,
+         q: "A laptop's disk was wiped before it could be seized. Investigators still need to know whether it sent large amounts of data to an outside address on the night of 3 March. Which artifact is MOST likely to answer this?",
+         choices: ["The laptop's swap file", "The laptop's browser cache and download history", "Flow records and firewall logs from the network edge", "The asset register entry recording the laptop's owner and location"],
+         answer: 2,
+         why: "Network artifacts are kept on other systems, so they survive the wipe and show which addresses the laptop talked to and how much it sent. The swap file and browser cache were on the wiped disk."}
+      - {id: cs-7a-hash-mismatch, type: mcq,
+         q: "An examiner images a seized drive through a write blocker. The hash of the finished image does not match the hash recorded for the source drive. What does this mean?",
+         choices: ["The image is not proven identical and cannot be relied on as a copy", "The write blocker must have written to and altered the source drive", "The hash algorithm is unsuitable for forensic work", "The drive held encrypted data, which always changes the hash"],
+         answer: 0,
+         why: "Matching hashes are the proof that a copy is identical; without them the image is not proven, and the examiner must find out why and image again. The mismatch says the two differ, not that the source was the one that changed."}
+      - {id: cs-7a-memory-first, type: mcq,
+         q: "A server running an attacker's tool is still powered on and already isolated from the network. Its disk is fully encrypted, and the key is held only in memory while it runs. Which step protects the evidence MOST?",
+         choices: ["Pull the power cord at once so that nothing more on it changes", "Capture a memory image before the server is powered off", "Shut it down cleanly, then image the disk", "Run the antivirus scanner first so that the attacker's tool is identified"],
+         answer: 1,
+         why: "Memory is the most volatile source and here it also holds the disk key and the running tool; once power is lost both are gone and the disk may be unreadable. A clean shutdown loses memory just as pulling the plug does."}
+      - {id: cs-7a-custody-gap, type: mcq,
+         q: "An evidence bag holding a seized drive was left overnight in an unlocked office, and nobody signed for it during that time. What is the MAIN effect on the case?",
+         choices: ["The drive's contents are now hearsay", "The drive must be imaged again before anyone analyses it", "The drive's data can no longer be read with a write blocker", "Its integrity can be challenged, as nobody can show who held it"],
+         answer: 3,
+         why: "A chain of custody shows who held the evidence at every moment; a gap lets the other side argue it could have been tampered with. Imaging it again does not close the gap, because the question is what happened while it was unaccounted for."}
+      - {id: cs-7a-competent, type: mcq,
+         q: "A manager copied messages from an employee's personal phone without the employee's consent or any legal authority, then gave them to investigators. Which test of admissibility are the messages MOST likely to fail?",
+         choices: ["Competence", "Relevance", "Materiality", "Status as testimonial evidence"],
+         answer: 0,
+         why: "Competent evidence is obtained lawfully and by a reliable method; evidence taken without authority fails that test however relevant and material it is."}
+
+      - id: cs-7a-b-legal-hold
+        type: mcq
+        best: true
+        q: "Legal counsel tells you, as security manager, that a former supplier is likely to sue. The mail system deletes messages after 90 days, and messages about the supplier from 80 days ago are about to go. What should you do FIRST?"
+        choices:
+          - "Image every mailbox in the company today"
+          - "Email all staff asking them not to delete anything about the supplier"
+          - "Place a legal hold that suspends deletion for the people counsel names"
+          - "Export the supplier messages to a shared folder for counsel to review"
+        answer: 2
+        why: "Once litigation is reasonably expected, the duty is to stop relevant records being destroyed, and the automatic purge is what will destroy them in ten days."
+        whys:
+          - "Preserves the mail, but collects far more than the case needs, at cost and with privacy exposure, when a targeted hold does the job."
+          - "A useful reminder, but it does nothing about the automatic purge, which deletes the messages whatever staff do."
+          - "Best: it stops the system destroying the relevant mail, scoped to the people counsel identifies."
+          - "Review comes later; a copy on a share has no preserved metadata and the originals would still be purged."
+      - id: cs-7a-b-cloud-snapshot
+        type: mcq
+        best: true
+        q: "A compromised virtual machine in a public cloud belongs to an auto-scaling group that will replace it within the hour. Management wants to know how the attacker got in. Which action is BEST to take FIRST?"
+        choices:
+          - "Capture the instance's memory and snapshot its disk before it is replaced"
+          - "Open a support case asking the provider for its infrastructure logs"
+          - "Terminate the instance and redeploy the service from a clean image"
+          - "Copy all the application logs from the instance across to the SOC"
+        answer: 0
+        why: "The instance and everything on it will be gone within the hour, so preserving it whole comes before anything that can wait."
+        whys:
+          - "Best: it preserves the most volatile and complete evidence before the platform destroys it."
+          - "Worth doing, but the provider's logs are kept on its side and will still be there after the instance is replaced."
+          - "Restores a clean service, but destroys the evidence management wants examined."
+          - "Saves part of the evidence, but misses memory, disk artifacts and anything the attacker did outside those logs."
+      - id: cs-7a-b-before-confront
+        type: mcq
+        best: true
+        q: "HR plans to call an employee in from leave this afternoon to confront her over suspected theft of customer lists, and wants you there. Your logs show large copies to a USB drive last week. She has been on leave since yesterday with no remote access, and nothing has been preserved yet. What is BEST to do before the meeting?"
+        choices:
+          - "Attend and put the USB copy logs to her in the meeting"
+          - "Disable the employee's account before she comes in"
+          - "Ask the employee's manager what the employee has been working on"
+          - "Preserve the evidence and agree the approach with counsel"
+        answer: 3
+        why: "No more data can leave while the employee is on leave, so the priority is evidence that will stand up and a confrontation that does not spoil it."
+        whys:
+          - "Shows the evidence before it is preserved or reviewed by counsel, and lets the employee prepare an explanation or destroy copies."
+          - "Sensible before the employee returns, but there is no access to stop today and it does nothing to preserve the evidence."
+          - "Gathers context, but widens knowledge of the case before the evidence is secured."
+          - "Best: secured evidence and counsel's guidance protect both the case and the employee's rights."
+      - id: cs-7a-b-notes
+        type: mcq
+        best: true
+        q: "One of your investigators will probably be called to give evidence about a case many months from now, by which time memories will have faded. Which practice BEST supports that testimony?"
+        choices:
+          - "A complete final report written up carefully when the case closes"
+          - "Contemporaneous notes of each action: time, tool and person"
+          - "Screenshots of the most important findings"
+          - "Keeping the evidence images on encrypted, access-controlled storage"
+        answer: 1
+        why: "Notes made at the time of each step are what a witness relies on to say exactly what was done, when and how."
+        whys:
+          - "Needed, but written from memory at the end; it summarises findings rather than recording each step as it happened."
+          - "Best: a record made as the work is done is the strongest support for later testimony."
+          - "Illustrate findings, but do not show how they were reached or what else was done."
+          - "Protects the evidence itself, but does not help the witness recall and explain the work."
+      - id: cs-7a-b-prosecution
+        type: mcq
+        best: true
+        q: "Senior management has decided to seek a criminal prosecution of an outside attacker who stole design files. The affected systems are already contained. As incident lead, what is MOST important while the team collects evidence now?"
+        choices:
+          - "Restoring the affected servers to normal service as quickly as possible"
+          - "Patching the vulnerability the attacker used to get into the network"
+          - "Following forensically sound methods with a documented chain of custody"
+          - "Notifying the customers whose data the attacker may have viewed"
+        answer: 2
+        why: "The stated goal is prosecution, and only evidence collected soundly and accounted for at every hand-over will be usable for it."
+        whys:
+          - "Matters for the business, but restoring first can overwrite the evidence management wants to use."
+          - "Must happen, but the systems are contained; patching before collection can alter the evidence."
+          - "Best: it is what makes the evidence admissible, which the chosen goal depends on."
+          - "May be a duty, decided with counsel, but it is not what makes this evidence collection succeed."
+      - id: cs-7a-b-interview
+        type: mcq
+        best: true
+        q: "You need an account from a system administrator who is a witness, not a suspect, about what was changed on the night of an incident. You want his own recollection, untainted by what others think happened. Which approach is BEST?"
+        choices:
+          - "Send him the questions by email so there is a written record of answers"
+          - "Hold a group session with the whole operations team"
+          - "Give him the draft incident timeline first so he can correct it"
+          - "Interview him privately with a note-taker, using open questions"
+        answer: 3
+        why: "A private interview with open questions draws out his own memory, and the note-taker records it as given."
+        whys:
+          - "Leaves a record, but gives him time to shape answers and no chance to follow up on what he says."
+          - "Efficient, but others' accounts will blend into his and no one recollection stays separate."
+          - "Shows him the investigators' theory, which can shape what he remembers."
+          - "Best: it keeps his account his own and documents it as he gives it."
+
+      - {id: cs-7a-m-admissible, type: multi,
+         q: "Counsel asks whether a set of server logs will be accepted at a hearing. In the terms this unit uses, which THREE qualities must evidence have to be admissible? (Choose THREE.)",
+         choices: ["Relevant", "Encrypted", "Material", "Collected by law enforcement", "Competent", "Signed by the system owner"],
+         answers: [0, 2, 4],
+         why: "Admissible evidence is relevant, material and competent. Encryption, a signature or collection by police are not conditions of admissibility; private organisations collect admissible evidence all the time."}
+      - {id: cs-7a-m-integrity, type: multi,
+         q: "An examiner will later have to show that a disk image is identical to the seized drive and that the drive was not changed by the work. Which TWO steps do MOST to show this? (Choose TWO.)",
+         choices: ["Compress the image to save storage", "Acquire the drive through a write blocker", "Analyse the original drive directly to save time", "Record the hashes of the drive and the image and show they match", "Defragment the drive before imaging it"],
+         answers: [1, 3],
+         why: "The write blocker shows nothing was written to the source, and matching hashes show the image is identical. Working on the original or defragmenting it changes the evidence."}
+
+      - {id: cs-7a-o-volatility, type: order,
+         q: "A responder is collecting evidence from a running server and follows the order of volatility in RFC 3227. Put these sources in collection order, most volatile first.",
+         steps: ["Processor registers and cache", "Main memory, including running processes and network connections", "Temporary file systems", "The server's hard disk", "Archived backup media"],
+         why: "Collect what disappears fastest first: registers and cache change in nanoseconds, memory is lost at power-off, temporary files are cleared soon, the disk persists, and archives change least of all."}
+      - {id: cs-7a-o-phases, type: order,
+         q: "A forensic team follows the four phases of NIST SP 800-86 on a seized laptop. Put the phases in order.",
+         steps: ["Collection", "Examination", "Analysis", "Reporting"],
+         why: "Data is first collected soundly, then examined to extract what is relevant, then analysed to draw conclusions, and finally the findings are reported."}
+      - {id: cs-7a-o-acquire, type: order,
+         q: "An examiner receives a seized drive. Put the acquisition steps in order.",
+         steps: ["Record the drive's condition, labels and serial number", "Connect it through a write blocker", "Create a bit-for-bit image", "Confirm the image's hash matches the source's", "Examine a working copy of the image"],
+         why: "The item is documented as received, protected from writes before it is read, copied, proven identical, and only then examined, on a copy so the original stays untouched."}
+
+  # ───────────────────────────── 7.2, 7.7 ─────────────────────────────
+  - id: cs-7b
+    title: "Logging, monitoring, detection and prevention"
+    domain: "7"
+    goal: "I can decide which monitoring, detection and prevention tools to run, keep them useful, and say who stays accountable when a third party runs them."
+    notes: |
+      CySA+ taught you to work these tools: SIEM queries, SOAR playbooks, UEBA alerts, EDR, sandboxes. CISSP asks the manager's questions: which tool for which risk, how to keep it accurate, and who answers for it.
+
+      ## Logging and monitoring (7.2)
+
+      - **IDS** watches a copy of the traffic and alerts; an **IPS** sits inline and blocks, so its failure or a false positive stops legitimate traffic.
+      - **SIEM** collects events, normalises them into common fields, correlates across sources and raises alerts. Logs must be central, on synchronised clocks, and protected from the administrators of the systems they describe.
+      - **SOAR** runs playbooks: enrichment and routine steps automatically, with a human approval step wherever a wrong action would hurt the business.
+      - **Continuous monitoring and tuning**: a rule nobody trusts is worse than none. Tune noisy rules from evidence (which rules fire, which ever mattered) rather than switching them off or hiring more people to read them.
+      - **Egress monitoring**: what *leaves* (uploads, mail, DNS). DLP inspects content; encrypted traffic can only be inspected where it is decrypted, and only where law and policy allow.
+      - **Threat intelligence**: feeds give indicators to match; **hunting** starts from a hypothesis and searches for what no alert caught.
+      - **UEBA** learns each account's normal and flags departures, which catches valid credentials used badly.
+
+      ## Detection and prevention (7.7)
+
+      | Measure | The CISSP point |
+      |---|---|
+      | Network firewall, NGFW, WAF | A WAF understands web requests; a network firewall does not |
+      | Allowlist / denylist | Allowlisting suits fixed-purpose systems; denylists only stop the known |
+      | DDoS scrubbing | Upstream: an appliance behind a saturated link cannot help |
+      | MSSP | Runs the tools; **accountability for the risk stays with you** |
+      | Sandboxing | Detonates unknown files; some malware waits or checks for a sandbox |
+      | Honeypot, honeynet | Isolated, approved by legal and management first; let intruders find it (enticement), never induce a crime (entrapment) |
+      | Anti-malware, EDR, XDR | Signatures, then endpoint behaviour, then correlation across email, identity, network and cloud |
+      | ML- and AI-based tools | Learn a baseline; prove them in detect-only mode before they block, and keep a human reviewing |
+    items:
+      - {id: cs-7b-soar, type: concept, term: "Security orchestration, automation and response (SOAR)",
+         def: "A platform that links security tools through scripted playbooks, so routine triage, enrichment and response steps run automatically, with human approval at the points chosen."}
+      - {id: cs-7b-ueba, type: concept, term: "User and entity behaviour analytics (UEBA)",
+         def: "Analytics that learn the normal behaviour of each user, host and service account and flag departures from it, such as unusual hours, volumes or destinations."}
+      - {id: cs-7b-egress, type: concept, term: "Egress monitoring",
+         def: "Watching and controlling what leaves an organisation's network, such as uploads, mail attachments and outbound DNS, to catch data theft and command-and-control traffic."}
+      - {id: cs-7b-hunting, type: concept, term: "Threat hunting",
+         def: "A proactive search through an organisation's data, starting from a hypothesis about attacker behaviour, for intrusions that existing alerts have missed."}
+      - {id: cs-7b-scrubbing, type: concept, term: "DDoS scrubbing service",
+         def: "A provider that diverts an organisation's inbound traffic through its own large network during a flood, filters out the attack traffic and forwards only the clean traffic."}
+      - {id: cs-7b-mssp, type: concept, term: "Managed security service provider (MSSP)",
+         def: "An outside company contracted to monitor and operate an organisation's security tools and alerts, often around the clock, under a service agreement."}
+      - {id: cs-7b-honeynet, type: concept, term: "Honeynet",
+         def: "A network of decoy systems with no production purpose, built to attract and observe attackers, so that any traffic reaching it is suspect."}
+
+      - {id: cs-7b-dlp-egress, type: mcq,
+         q: "An engineer who has resigned is uploading design files to a personal cloud storage account from his work laptop over the web. The organisation wants to catch this kind of transfer as it happens. Which control is designed for it?",
+         choices: ["Data loss prevention inspecting outbound web traffic", "A web application firewall in front of the public website", "An intrusion prevention system on the inbound internet link", "Antivirus scanning of files written to the laptop"],
+         answer: 0,
+         why: "This is egress: sensitive content leaving the network. DLP on outbound traffic inspects content and can alert or block. A WAF protects the organisation's own web application from inbound requests."}
+      - {id: cs-7b-enticement, type: mcq,
+         q: "The security team places a decoy server, not advertised anywhere, on an internal segment where only an intruder who is already inside would find it, and records everything done to it. How is this practice usually described?",
+         choices: ["Entrapment, because the server lures the attacker into committing a crime", "Pretexting, because the server pretends to be real", "Enticement, because it only offers a chance to someone already acting", "Sinkholing, because it redirects attacker traffic to a controlled host"],
+         answer: 2,
+         why: "Enticement offers an opportunity to someone already committing the act and is generally acceptable; entrapment induces someone to commit a crime they would not otherwise commit, which is not. Sinkholing redirects traffic for known malicious names, which is not what this server does."}
+      - {id: cs-7b-ips-inline, type: mcq,
+         q: "After a firmware update, a detection device on the internet link failed and all traffic through it stopped until it was bypassed. Before the update the same device had been dropping packets that matched attack signatures. What kind of device is it?",
+         choices: ["A network intrusion detection system on a mirror port", "An intrusion prevention system placed inline", "A SIEM collector", "A flow record exporter"],
+         answer: 1,
+         why: "Only an inline device can drop packets, and because traffic flows through it, its failure stops the traffic unless it fails open. An IDS on a mirror port sees a copy, so its failure cannot stop anything."}
+      - {id: cs-7b-allowlist, type: mcq,
+         q: "A hospital's self-service check-in kiosks run one application and a handful of system programs, and malware has reached them through staff plugging in USB drives. Which approach controls what can run on them MOST tightly?",
+         choices: ["A denylist of known malicious programs", "Signature-based anti-malware with daily updates", "A host firewall blocking all inbound connections", "Allowlisting the kiosk's approved programs"],
+         answer: 3,
+         why: "A fixed-purpose system has a short, known list of software, so allowing only that list stops anything else from running, known or not. A denylist and signatures stop only what has already been identified as bad."}
+      - {id: cs-7b-waf, type: mcq,
+         q: "Attackers are sending crafted SQL fragments in the form fields of a public web application. The network firewall in front of it allows HTTPS from anywhere, as it must. Which control can inspect and block these requests?",
+         choices: ["A web application firewall", "A stricter network firewall rule on port 443", "A DDoS scrubbing service", "A honeypot beside the web server"],
+         answer: 0,
+         why: "A WAF parses web requests and can recognise injection in form fields. The network firewall can only allow or deny port 443 as a whole, which would take the site offline."}
+      - {id: cs-7b-sandbox-evasion, type: mcq,
+         q: "A mail gateway sandbox runs each attachment for three minutes and has passed a file that later encrypted a user's documents. Analysis shows the file waits ten minutes before doing anything. What limitation does this show?",
+         choices: ["Sandboxes cannot open compressed attachments", "Sandboxing replaces the need for endpoint protection", "Malware can evade a sandbox by waiting or detecting it", "The sandbox must have been infected by the file"],
+         answer: 2,
+         why: "A sandbox observes only what the file does while it watches; delays and environment checks let malware look harmless there. That is why endpoint protection stays as a further layer."}
+      - {id: cs-7b-mssp-accountable, type: mcq,
+         q: "A retailer contracts an MSSP to monitor its systems around the clock. Months later a breach goes undetected because the MSSP misread an alert, and a regulator investigates. Who is accountable to the regulator for the retailer's security?",
+         choices: ["The MSSP, because the monitoring was delegated to it by contract", "The retailer, as accountability cannot be contracted away", "The individual MSSP analyst who misread the alert that night", "Nobody alone, because the contract shared the duty between the two firms"],
+         answer: 1,
+         why: "An organisation can outsource the work but not the accountability for its risk. The contract may give the retailer a claim against the MSSP, but the regulator holds the retailer answerable."}
+      - {id: cs-7b-ueba-q, type: mcq,
+         q: "A finance clerk's valid account, signing in with the right password from her usual laptop, downloads forty times her normal volume of reports at three in the morning. No signature or rule matches. Which capability is MOST likely to flag it?",
+         choices: ["Signature-based intrusion detection", "A web application firewall", "A network denylist", "User and entity behaviour analytics"],
+         answer: 3,
+         why: "UEBA compares activity with each account's own normal pattern, so unusual hours and volume stand out even when every credential is valid. Signature tools look for known bad patterns, and there is none here."}
+      - {id: cs-7b-hunt-q, type: mcq,
+         q: "No alert has fired, but analysts suspect attackers would use scheduled tasks for persistence. They search every host's scheduled tasks for entries created outside the change process. What are they doing?",
+         choices: ["Threat hunting", "Vulnerability scanning", "Tuning the SIEM", "Penetration testing"],
+         answer: 0,
+         why: "Hunting starts from a hypothesis about attacker behaviour and looks for evidence of it without waiting for an alert. A vulnerability scan looks for weaknesses, not for signs of an attacker already present."}
+      - {id: cs-7b-intel-feed, type: mcq,
+         q: "A sector sharing group sends members a daily feed of the IP addresses and file hashes seen in recent attacks on the sector. Attackers move to new infrastructure within days. How should the SOC use the feed?",
+         choices: ["Add every address to the firewall's block list, permanently", "Match it in the SIEM against new and recent logs, aging entries out", "Have analysts read it when writing the monthly threat report", "Use it instead of threat hunting, as it lists what attackers use"],
+         answer: 1,
+         why: "Indicators are worth most matched automatically against what is happening and has just happened, and they are aged out because they go stale. Permanent blocks pile up addresses attackers have abandoned, which may later belong to legitimate services; hunting looks for what no indicator lists."}
+      - {id: cs-7b-ngfw, type: mcq,
+         q: "Staff use an approved file-sharing service and an unapproved one. Both run over HTTPS on port 443 to many changing addresses, and the current firewall filters only by address and port. Which device can allow the one and block the other?",
+         choices: ["A stateful firewall with stricter rules for port 443", "A web application firewall in front of the web servers", "A next-generation firewall with application control", "An intrusion detection system on a mirror port"],
+         answer: 2,
+         why: "A next-generation firewall recognises the application inside the traffic, so it can tell two services apart on the same port. A stateful firewall still sees only addresses and ports; a WAF protects the organisation's own web applications from inbound requests; an IDS on a mirror port cannot block."}
+
+      - id: cs-7b-b-alert-fatigue
+        type: mcq
+        best: true
+        q: "The SOC receives about 4,000 alerts a day and analysts have started closing them unread. A review shows two thirds come from three rules that have never once led to a real incident. Which action is BEST?"
+        choices:
+          - "Hire two more analysts so that the whole queue is worked through each day"
+          - "Tune or rescope the three noisy rules using what the review found"
+          - "Have the SOAR platform close all low-severity alerts automatically"
+          - "Raise the threshold on every rule in the SIEM"
+        answer: 1
+        why: "The review pinpoints the cause: three rules produce most of the noise and none of the value. Fixing them restores trust in the queue without hiding anything else."
+        whys:
+          - "Adds capacity, but leaves analysts reading thousands of alerts that never matter."
+          - "Best: it removes the noise at its source, which the review has identified."
+          - "Cuts the queue, but low severity is not the same as worthless, and real signals would be closed unseen."
+          - "Too broad: it weakens rules that are working to quieten three that are not."
+      - id: cs-7b-b-soar
+        type: mcq
+        best: true
+        q: "Each reported phishing email takes an analyst thirty minutes of look-ups and copying before any decision is made. Management wants that time cut, but insists a person decides before any account is disabled. Which approach BEST meets both aims?"
+        choices:
+          - "A SOAR playbook that does the look-ups, with analyst approval before any account action"
+          - "A SOAR playbook that does the look-ups and disables any account that clicked, with no human step"
+          - "A written checklist so analysts work through the look-ups in the same order"
+          - "A stronger mail filter that quarantines more phishing before delivery"
+        answer: 0
+        why: "Automating the look-ups removes the thirty minutes, and the approval step keeps the decision with a person, as management requires."
+        whys:
+          - "Best: automation does the routine work and the person keeps the decision."
+          - "Fastest, but it breaks the stated requirement that a person decides first."
+          - "Makes the work consistent, but it still takes about as long."
+          - "Worth having, but each report that still arrives takes the same thirty minutes."
+      - id: cs-7b-b-ddos
+        type: mcq
+        best: true
+        q: "A company's online shop is hit by floods far larger than the capacity of its internet links, so the links fill before traffic reaches anything the company owns. Which measure BEST keeps the shop reachable?"
+        choices:
+          - "A more powerful firewall at the network edge"
+          - "Rate limiting on the web servers"
+          - "A larger link from the same carrier"
+          - "An upstream DDoS scrubbing service"
+        answer: 3
+        why: "When the link itself is full, the attack has to be absorbed before it reaches the link; a scrubbing provider does that on its own network."
+        whys:
+          - "Cannot help: the link is saturated before traffic reaches the firewall."
+          - "Protects the servers, but the floods still fill the link first."
+          - "Raises the ceiling a little, but the floods are far larger than any affordable link."
+          - "Best: it filters the flood upstream and forwards only clean traffic."
+      - id: cs-7b-b-ml-tool
+        type: mcq
+        best: true
+        q: "A new machine-learning tool promises to spot anomalous network traffic and block it automatically. The network carries production control traffic for a factory, where a wrong block halts a line. What is BEST to do before letting it block?"
+        choices:
+          - "Enable blocking at once, because the vendor reports a high detection rate"
+          - "Run it in detect-only mode and measure its false positives on this network"
+          - "Train the operators to restart the line quickly if it is blocked"
+          - "Limit it to blocking only traffic from outside the factory"
+        answer: 1
+        why: "A learning tool's errors in this environment are unknown until measured, and here a false positive stops production; detect-only mode shows its accuracy with no risk."
+        whys:
+          - "The vendor's figure was not measured on this network, and an error stops a line."
+          - "Best: it proves the tool on this traffic before it can do harm."
+          - "Accepts outages instead of preventing them."
+          - "Reduces the exposure, but nothing yet shows the tool is accurate even for that traffic."
+      - id: cs-7b-b-xdr
+        type: mcq
+        best: true
+        q: "Endpoint, email and identity tools each have their own console. Two recent attacks went from a phishing email to a stolen sign-in to an infected laptop, and each tool saw only its own part. The SOC has no staff to write correlation rules. Which investment BEST addresses this?"
+        choices:
+          - "Extending endpoint detection and response from laptops to the servers as well"
+          - "A daily review of each console by a different analyst"
+          - "An extended detection and response platform across the three sources"
+          - "Longer retention for the endpoint tool's data so that attacks can be traced back"
+        answer: 2
+        why: "The gap is that no tool joins the stages of one attack; XDR correlates endpoint, email and identity data into single incidents without hand-written rules."
+        whys:
+          - "Widens endpoint coverage, but still sees only one stage of the attack."
+          - "Spreads attention, but no single analyst sees the attack end to end."
+          - "Best: it links the stages of the attack, which is the gap, with no rule-writing needed."
+          - "Keeps more history, but does not connect the sources."
+      - id: cs-7b-b-egress-tls
+        type: mcq
+        best: true
+        q: "DLP is blind to most uploads because they are encrypted. Legal has approved inspection of outbound web traffic except to banking and health sites, which must never be decrypted. Which approach BEST closes the gap within that approval?"
+        choices:
+          - "Block all uploads to internet sites until DLP can see them"
+          - "Rely on endpoint DLP alone and leave network traffic uninspected"
+          - "Inspect only unencrypted traffic, as now, and log encrypted destinations"
+          - "Decrypt outbound web traffic for DLP, exempting banking and health"
+        answer: 3
+        why: "It restores DLP's view of encrypted uploads and keeps exactly to the limits legal set."
+        whys:
+          - "Stops the loss, but stops the business's legitimate uploads too."
+          - "Helps, but only on managed devices with the agent, and the network gap stays."
+          - "Leaves the gap the question is about."
+          - "Best: it inspects what legal allowed and exempts what it forbade."
+      - id: cs-7b-b-honeynet-first
+        type: mcq
+        best: true
+        q: "Your team proposes a honeynet on the edge of the corporate network to learn how attackers operate. Nothing has been built yet. What should happen FIRST?"
+        choices:
+          - "Choose decoy systems that look convincingly like the real production servers"
+          - "Get legal and management approval for its purpose and operation"
+          - "Place it in the DMZ right next to the public web servers it imitates"
+          - "Set up full packet capture and alerting for it"
+        answer: 1
+        why: "A honeynet invites attack on purpose and records people's actions, so its purpose, isolation and legal limits must be approved before anything is built."
+        whys:
+          - "Part of the design, but it comes after the decision to run one at all."
+          - "Best: approval sets the purpose, legal limits and risk acceptance everything else depends on."
+          - "A placement decision, and one that risks attackers using it to reach production; it needs the approval first."
+          - "Needed for it to be useful, but monitoring an unapproved decoy is still unapproved."
+      - id: cs-7b-b-log-tamper
+        type: mcq
+        best: true
+        q: "In two incidents the attacker gained administrator rights and cleared the local logs on the hosts involved before leaving. Which change BEST ensures the next investigation has the events?"
+        choices:
+          - "Increase the size of each host's local logs"
+          - "Alert the SOC whenever a host's local log is cleared"
+          - "Forward events as they happen to a central, protected store"
+          - "Back up each host's local logs to tape nightly"
+        answer: 2
+        why: "Events that have already left the host, to a store its administrators cannot change, survive an attacker who controls the host."
+        whys:
+          - "Keeps more history, but an administrator can still clear it."
+          - "Tells you it happened, but the events are still lost."
+          - "Best: once the host administrators cannot alter the store, the record is out of the attacker's reach as soon as it is written."
+          - "Saves yesterday's events, but not today's, which are the ones cleared."
+
+      - {id: cs-7b-m-egress, type: multi,
+         q: "An organisation wants to notice confidential files leaving its network. Which TWO are egress monitoring controls? (Choose TWO.)",
+         choices: ["DLP rules on the outbound mail gateway", "A web application firewall in front of the customer portal", "Review of proxy logs for large uploads to new destinations", "Spam filtering of inbound mail", "Multi-factor authentication on the VPN"],
+         answers: [0, 2],
+         why: "Outbound mail DLP and proxy upload review watch what leaves. The WAF, spam filter and VPN sign-in all concern what comes in."}
+      - {id: cs-7b-m-signatures, type: multi,
+         q: "An organisation relies on signature-based anti-malware alone. Which TWO weaknesses does that leave? (Choose TWO.)",
+         choices: ["It misses malware nobody has seen before", "It must be online to detect anything at all", "It may miss malware that changes its code with each copy", "It cannot quarantine a file once it has detected it", "It needs a sandbox to work at all"],
+         answers: [0, 2],
+         why: "Signatures match what is already known, so new and self-changing malware gets past them; that is the gap behaviour-based EDR fills. Signature tools work offline from their last update, quarantine what they detect and need no sandbox."}
+      - {id: cs-7b-m-mssp-keep, type: multi,
+         q: "A bank hands its 24-hour security monitoring to an MSSP. Which TWO remain with the bank? (Choose TWO.)",
+         choices: ["Watching the consoles overnight", "Accountability for the bank's security risk", "Staffing the analyst shifts", "Deciding whether an incident must be reported to the regulator", "Maintaining the MSSP's own monitoring platform"],
+         answers: [1, 3],
+         why: "Accountability and legal duties such as regulatory reporting stay with the bank. Watching consoles, staffing shifts and running the platform are the services it bought."}
+
+      - {id: cs-7b-o-siem, type: order,
+         q: "Put the stages of turning raw events into an analyst's alert in a SIEM in order.",
+         steps: ["Collect events from the sources", "Parse and normalise them into common fields", "Correlate events across sources against rules", "Raise an alert to an analyst"],
+         why: "Events must arrive before they can be parsed, and must share common fields before events from different sources can be correlated; only a correlation match produces the alert."}
+
+  # ───────────────────────────── 7.3, 7.4, 7.5 ─────────────────────────────
+  - id: cs-7c
+    title: "Configuration, privilege and resource protection"
+    domain: "7"
+    goal: "I can keep systems on an approved configuration, run privileged access safely, and protect media and data in every state."
+    notes: |
+      Security+ taught you baselines, least privilege and job rotation; CC taught dual control. CISSP asks how operations keep them true day after day.
+
+      ## Configuration management (7.3)
+
+      **Provision** every system from an approved **baseline**, ideally a hardened **golden image** or a template held as code. **Automate** the build and the checks: scan for **drift** (any difference from the baseline), then fix it or record an approved exception. A fix made by hand on one server must go back into the image or template, or the next build brings the old problem back.
+
+      ## Foundational operations concepts (7.4)
+
+      - **Defence in depth**: independent layers, so one failure is caught by the next.
+      - **Need to know** narrows **least privilege**: a clearance says what you *may* see; need to know says what your current task *requires*.
+      - **Separation of duties**: no one person can complete a sensitive task alone, such as creating a supplier and paying it, or changing code and approving its release.
+      - **Privileged account management**: named accounts, no shared passwords; a vault that checks credentials out and rotates them; just-in-time grants; **session monitoring**; a **privileged access workstation** for administration only.
+      - **Job rotation** and **mandatory vacation**: someone else does the work for a while, so concealed fraud comes to light. Where nobody can cover the role, an independent review of the work is the fallback.
+
+      ## Resource protection (7.5)
+
+      | Topic | What operations does |
+      |---|---|
+      | Media management | Inventory, labels by classification, a check-in and check-out log, rotation such as grandfather-father-son, a controlled storage room |
+      | Archiving | Keep the archive readable for its whole retention: media format and the decryption keys must last as long as the data |
+      | Encryption | Encrypt media that leaves the site; keep the keys apart from it |
+      | Disposal and reuse | Sanitise to the data's classification before reuse or release (methods are Domain 2) |
+
+      **Data states**: at rest (encrypt storage), in transit (encrypt the channel), **in use** (being processed in memory). In use is the hardest: a trusted execution environment (confidential computing) keeps data encrypted from the host's own administrators while it is processed.
+    items:
+      - {id: cs-7c-baseline, type: concept, term: "Configuration baseline",
+         def: "The documented, approved set of settings and software for a type of system, against which every built system is checked and every change is measured."}
+      - {id: cs-7c-drift, type: concept, term: "Configuration drift",
+         def: "The gradual divergence of running systems from their approved settings through manual fixes, ad hoc changes and missed updates."}
+      - {id: cs-7c-golden-image, type: concept, term: "Golden image",
+         def: "A hardened, approved master copy of an operating system and its software, from which new servers or desktops are built so that each starts identical."}
+      - {id: cs-7c-paw, type: concept, term: "Privileged access workstation",
+         def: "A dedicated, hardened computer used only for administrative tasks, with no email or general web browsing, so administrator credentials are never exposed on an everyday machine."}
+      - {id: cs-7c-session-monitoring, type: concept, term: "Privileged session monitoring",
+         def: "Recording and watching what administrators do during sessions on critical systems, so each privileged action can be reviewed and tied to a person."}
+      - {id: cs-7c-gfs, type: concept, term: "Grandfather-father-son rotation",
+         def: "A backup media scheme that keeps daily, weekly and monthly sets, reusing the daily ones soonest and the monthly ones last, giving many restore points from a limited number of media."}
+
+      - {id: cs-7c-drift-q, type: mcq,
+         q: "A configuration scan finds that one web server has a debugging module enabled that is not in the approved build. An administrator turned it on by hand during an outage last month and never turned it off. What is this an example of?",
+         choices: ["Configuration drift", "Privilege creep", "A zero-day vulnerability", "An emergency change"],
+         answer: 0,
+         why: "A running system that no longer matches its approved baseline has drifted. It might have started as an emergency change, but what the scan finds now is the drift that change left behind."}
+      - {id: cs-7c-rotation-why, type: mcq,
+         q: "After reviewing the internal controls over cash, an auditor recommends that the staff who reconcile the company's bank accounts swap duties every six months. Which risk does this MAINLY address?",
+         choices: ["Loss of knowledge if the one person who knows the work leaves", "Fraud hidden by one person over a long time", "Errors caused by staff fatigue after long periods on the same work", "Weak or shared passwords on the online banking system"],
+         answer: 1,
+         why: "Job rotation puts a new person on the work, who is likely to notice irregularities the previous holder concealed. Cross-training is a side benefit, not the control's main purpose."}
+      - {id: cs-7c-defence-depth, type: mcq,
+         q: "A malicious attachment passed the mail gateway's filter, but the endpoint agent on the user's laptop blocked it when it tried to run. Which principle does this illustrate?",
+         choices: ["Separation of duties", "Need to know", "Defence in depth", "Fail secure"],
+         answer: 2,
+         why: "Independent layers meant the failure of one control was caught by the next. Fail secure describes how a single control behaves when it breaks, which is not what happened here."}
+      - {id: cs-7c-need-to-know, type: mcq,
+         q: "An analyst holds a clearance at the highest level the agency uses. She asks for the files of a case run by another team, on which she is not working. Access is refused. Which principle is being applied?",
+         choices: ["Separation of duties", "Need to know", "Job rotation", "Two-person integrity"],
+         answer: 1,
+         why: "Her clearance says she may see material at that level; need to know limits her to what her current work requires, and this case is not her work."}
+      - {id: cs-7c-in-use, type: mcq,
+         q: "A database is encrypted on disk and every connection to it uses TLS. A memory dump taken from the database server still shows customer records in plain text. In which state was the data exposed?",
+         choices: ["At rest", "In transit", "In archive", "In use"],
+         answer: 3,
+         why: "Data being processed sits decrypted in memory, which is the in-use state. Disk encryption and TLS protect only the at-rest and in-transit states."}
+      - {id: cs-7c-tape-keys, type: mcq,
+         q: "Backup tapes are encrypted before a courier takes them to the offsite store. To make restores easier, the key is printed on a sheet kept in each tape box. What is the problem?",
+         choices: ["Anyone holding a box can read the tapes", "Tapes cannot be encrypted and still be restored", "The tapes are now protected only while sealed in their boxes", "The key should be emailed to the store instead"],
+         answer: 0,
+         why: "Encryption protects lost or stolen media only while the key is kept apart from it; a key in the box gives the data to whoever has the box."}
+      - {id: cs-7c-template, type: mcq,
+         q: "Engineers keep changing firewall rules in a cloud console, and the changes vanish whenever the deployment pipeline next runs from its templates. What does this show?",
+         choices: ["The cloud provider is reverting changes it considers unsafe", "The firewall's logging is misconfigured", "The engineers lack permission to make the changes", "The template is the baseline; changes made outside it are overwritten"],
+         answer: 3,
+         why: "When systems are built automatically from templates, the template is the authoritative configuration; a change must go into it, through its review, or the next run replaces it."}
+
+      - id: cs-7c-b-shared-admin
+        type: mcq
+        best: true
+        q: "Six administrators share one domain administrator password kept in a spreadsheet. After a damaging change, nobody can say which of them made it. Which control BEST fixes the problem the incident exposed?"
+        choices:
+          - "Rotate the shared password monthly"
+          - "Move the spreadsheet into an encrypted folder that only the six administrators can open"
+          - "Give each administrator a named account, checked out from a vault that logs use"
+          - "Require two of the six administrators to be present for every change to the domain"
+        answer: 2
+        why: "The incident exposed missing accountability; named accounts with logged check-out tie every privileged action to one person."
+        whys:
+          - "Limits how long a leaked password works, but it is still shared and actions are still anonymous."
+          - "Protects the password better, but six people still use one identity."
+          - "Best: each action is attributable, and the vault controls and records use."
+          - "Adds oversight, but halves capacity and still leaves the account itself shared."
+      - id: cs-7c-b-paw
+        type: mcq
+        best: true
+        q: "Domain administrators read email and browse the web on the same laptops they use to manage the domain. A red-team test stole an administrator's credentials through a phishing page. Which change BEST reduces this exposure?"
+        choices:
+          - "Dedicated workstations used only for administration"
+          - "More frequent phishing training for administrators"
+          - "A stricter web filter on the administrators' laptops"
+          - "Shorter lifetimes for administrator sessions"
+        answer: 0
+        why: "Keeping administration on machines that never touch email or the web removes the path by which the credentials were stolen."
+        whys:
+          - "Best: administrator credentials never meet the risky activity at all."
+          - "Lowers the odds of a click, but one mistake still exposes domain credentials."
+          - "Blocks some pages, but email and other sites still reach the same machine."
+          - "Limits the window, but a stolen session or password is still usable within it."
+      - id: cs-7c-b-sole-operator
+        type: mcq
+        best: true
+        q: "One payments officer is the only person who can run the supplier payment system, and no one can be trained to cover her for at least a year. Management wants any concealed fraud by her detected. Which control is BEST for now?"
+        choices:
+          - "Require her to take two consecutive weeks of leave each year"
+          - "Rotate her into another role twice a year"
+          - "Log each action she takes in the payment system"
+          - "Have an independent reviewer in finance reconcile her payments monthly"
+        answer: 3
+        why: "With nobody able to do her work, rotation and mandatory vacation cannot reveal anything; an independent review of what she does can."
+        whys:
+          - "Normally strong, but with no one doing the work in her absence, nothing would surface."
+          - "Impossible for now, as the stem says no one else can run the system."
+          - "Records what she does, but only helps if someone independent reviews it."
+          - "Best: an independent check of her output is the detective control that works with one operator."
+      - id: cs-7c-b-golden-image
+        type: mcq
+        best: true
+        q: "Three hundred servers were built by hand over several years, and scans find each differs from the security standard in its own way. Management wants new servers to start compliant and stay that way. Which approach BEST meets this?"
+        choices:
+          - "Build all new servers from a hardened golden image, enforced automatically"
+          - "Scan the servers monthly and send owners their findings"
+          - "Publish the security standard on the intranet and retrain the whole build team"
+          - "Have a second administrator check each new build against a checklist"
+        answer: 0
+        why: "An approved image makes every new server start identical, and automated enforcement keeps it there, which is both halves of the stated goal."
+        whys:
+          - "Best: it fixes the build at the source and keeps systems on it automatically."
+          - "Detects drift, but relies on owners to fix each server by hand."
+          - "Informs people, but hand builds will still vary."
+          - "Catches some errors at build time, but does nothing to keep servers compliant afterwards."
+      - id: cs-7c-b-courier
+        type: mcq
+        best: true
+        q: "Backup tapes holding customer records go to an offsite store by a third-party courier, and a tape went missing in transit last year. Which measure BEST protects the data if it happens again?"
+        choices:
+          - "Changing to a specialist courier with a better record of safe deliveries"
+          - "Encrypting the tapes and holding the keys apart"
+          - "Sending a member of staff with each shipment"
+          - "Sealing each box with a numbered tamper-evident seal"
+        answer: 1
+        why: "Losses in transit will happen again whoever carries the tapes; encryption with separate keys makes a lost tape unreadable."
+        whys:
+          - "May reduce losses, but a lost tape would still expose the data."
+          - "Best: the data stays protected whoever ends up with the tape."
+          - "Adds custody, but costs a lot and a tape can still be lost or stolen."
+          - "Shows tampering afterwards, but does not protect the data on a lost tape."
+      - id: cs-7c-b-in-use-cloud
+        type: mcq
+        best: true
+        q: "A research group will process sensitive genetic data on a public cloud provider's servers. Its funder requires that even the provider's own administrators cannot read the data while it is being processed. Which control BEST meets this requirement?"
+        choices:
+          - "Encryption at rest with keys that the research group generates and manages itself"
+          - "TLS on each connection to the processing servers"
+          - "A contract clause forbidding the provider's staff to access the data"
+          - "Processing inside a hardware trusted execution environment"
+        answer: 3
+        why: "The requirement is about data in use; a trusted execution environment keeps it encrypted in memory and shut off from the host and its administrators while it is processed."
+        whys:
+          - "Protects data on disk, but it is decrypted in memory to be processed."
+          - "Protects data on the wire, but not once it arrives and is processed."
+          - "A useful legal control, but it does not stop an administrator technically."
+          - "Best: it is the one option that protects data while it is being processed."
+      - id: cs-7c-b-helpdesk-rights
+        type: mcq
+        best: true
+        q: "Help desk staff were made domain administrators years ago so they could reset users' passwords, which is still their only administrative task. Which change BEST applies least privilege?"
+        choices:
+          - "Delegate just the password-reset right and remove domain administrator membership"
+          - "Keep the membership but review the help desk's actions monthly"
+          - "Require the help desk to use separate administrator accounts"
+          - "Move password resets to a self-service portal and keep the membership for emergencies"
+        answer: 0
+        why: "Least privilege means rights that match the task; delegating just the reset right gives exactly that and removes the rest."
+        whys:
+          - "Best: the rights now match the one task they perform."
+          - "Detects misuse later, but the excess rights remain."
+          - "Separates daily and privileged use, but the privileged accounts are still far too powerful."
+          - "Reduces resets, but keeps unneeded domain rights in place."
+
+      - {id: cs-7c-m-sod-pipeline, type: multi,
+         q: "A company wants to make sure no single developer can put unreviewed code into production on their own. Which TWO controls enforce separation of duties in its release pipeline? (Choose TWO.)",
+         choices: ["A developer cannot approve their own change", "Developers must use long passphrases", "Deployment to production runs under a role developers do not hold", "Every commit is logged with the developer's name", "Developers review their own code before merging"],
+         answers: [0, 2],
+         why: "Requiring another person's approval and keeping deployment rights in a separate role mean no one can carry a change from code to production alone. Logging records what happened but prevents nothing, and self-review is not separation."}
+      - {id: cs-7c-m-media, type: multi,
+         q: "A review of the backup tape library is under way. Which TWO practices are part of sound media management? (Choose TWO.)",
+         choices: ["Labelling each tape with the classification of the data on it", "Storing the decryption keys in the same safe as the tapes", "A check-in and check-out log for every tape that leaves the library", "Reusing tapes for lower-classified data without sanitising them", "Keeping the library in an unlocked room for quick access"],
+         answers: [0, 2],
+         why: "Labels tell handlers how to treat a tape and the log accounts for every movement. Keys beside the tapes, unsanitised reuse and an open room each defeat the protection."}
+
+      - {id: cs-7c-o-config, type: order,
+         q: "A team sets up configuration management for a new server fleet. Put the activities in order.",
+         steps: ["Define and approve the baseline", "Build the servers from the baseline", "Scan the servers for drift from the baseline", "Fix the drift or record an approved exception"],
+         why: "There is nothing to build from or measure against until the baseline is approved; drift can only be found after systems exist, and is then corrected or formally accepted."}
+
+  # ───────────────────────────── 7.6, 7.8, 7.9 ─────────────────────────────
+  - id: cs-7d
+    title: "Incidents, patches and changes"
+    domain: "7"
+    goal: "I can manage an incident from detection to lessons learned and run patch, vulnerability and change management so security and service both hold."
+    notes: |
+      CySA+ took you through incident handling hands-on, and Security+ through change approval. CISSP looks at the same work from the seat of the person who owns the process.
+
+      ## Incident management (7.6)
+
+      The outline names seven activities:
+
+      | Activity | What it means |
+      |---|---|
+      | Detection | Noticing events and deciding whether one is an incident (an adverse event that threatens security), not just an event |
+      | Response | Mobilising the team and the plan |
+      | Mitigation | Limiting the damage now: isolating hosts, blocking access |
+      | Reporting | Telling management, and outsiders where law or contract demands it; legal counsel and management decide what goes outside |
+      | Recovery | Returning systems to service |
+      | Remediation | Removing the root cause so it cannot recur |
+      | Lessons learned | Reviewing what happened and tracking the actions to completion, without blame |
+
+      Treat them as work that overlaps rather than a fixed list of steps. The logic still holds: limit the damage while it is happening, and do not return a system to service while the way in is still open. People's safety always comes before systems.
+
+      ## Patch and vulnerability management (7.8)
+
+      Know what you have (an inventory), find the weaknesses, **prioritise by risk** (being exploited now, exposed to the internet, how critical the asset is), test, deploy in stages, and verify with a rescan. When no patch exists or one cannot be applied, use a **compensating control** (segmentation, a filtering rule) and record the accepted risk. An actively exploited flaw on an exposed system justifies an emergency change.
+
+      ## Change management (7.9)
+
+      Request, impact assessment (including what depends on the system), approval by the change advisory board, test, implement in a window with a **back-out plan**, verify, close. An **emergency change** may go first, but is documented and reviewed afterwards. Routine low-risk changes can be **pre-approved as standard changes** so the board's time goes to the risky ones. A change made outside the process is a security event in its own right, even if it worked.
+    items:
+      - {id: cs-7d-mitigation, type: concept, term: "Incident mitigation",
+         def: "Actions taken during an incident to limit its damage and spread, such as isolating hosts or blocking an attacker's access, before the root cause is fixed."}
+      - {id: cs-7d-remediation, type: concept, term: "Incident remediation",
+         def: "Removing the underlying cause of an incident, such as the exploited flaw or the weak process, so that it cannot happen again the same way."}
+      - {id: cs-7d-emergency-change, type: concept, term: "Emergency change",
+         def: "A change made at once to restore service or close an urgent risk, ahead of normal approval, then documented and reviewed afterwards."}
+      - {id: cs-7d-backout, type: concept, term: "Back-out plan",
+         def: "The documented steps, prepared before a change is made, for returning the system to its previous working state if the change fails."}
+      - {id: cs-7d-cab, type: concept, term: "Change advisory board (CAB)",
+         def: "The group of business, operations and security representatives that reviews proposed changes for risk and impact and approves, defers or rejects them."}
+
+      - {id: cs-7d-mitig-vs-remed, type: mcq,
+         q: "During an incident, the team blocks the attacker's address at the firewall within minutes. A week later, the vulnerable plugin the attacker used is removed from every web server. How are the two actions best classified?",
+         choices: ["Both are remediation", "The block is detection; the removal is recovery", "The block is mitigation; the removal is remediation", "The block is recovery; the removal is lessons learned"],
+         answer: 2,
+         why: "Blocking the address limits the damage now, which is mitigation; removing the plugin removes the cause so it cannot recur, which is remediation. The attacker could return from another address until the plugin is gone."}
+      - {id: cs-7d-who-reports, type: mcq,
+         q: "An incident has exposed customers' personal data. An analyst asks whether she should email the data protection regulator, as the law requires notification within a set time. Who should make the decision to notify outside parties?",
+         choices: ["Legal counsel and management, under the incident plan", "The analyst, because she found the breach and knows the facts best", "The vendor of the system that was breached, under its support contract", "The IT help desk manager, who logs the incident tickets"],
+         answer: 0,
+         why: "External reporting carries legal consequences, so it is decided by those accountable for them, with counsel, under the incident plan. The analyst's job is to give them accurate facts quickly."}
+      - {id: cs-7d-unauthorised-change, type: mcq,
+         q: "An engineer changed a production firewall rule at night without a change request. The change worked and fixed a customer's problem. What is the CISSP view of this?",
+         choices: ["It is acceptable, because the result was good", "It counts as an emergency change and so needs nothing more done", "It is a matter for the engineer's manager, not for security", "It is an unauthorised change, handled as a security event"],
+         answer: 3,
+         why: "Change control exists because unreviewed changes are a risk whatever their outcome; a change outside the process is investigated, and if it is kept, it is put through the process. An emergency change is still recorded and reviewed."}
+      - {id: cs-7d-emergency-after, type: mcq,
+         q: "The order system was down and an engineer applied a configuration fix immediately under the emergency change procedure. Service is back. What must still happen?",
+         choices: ["Nothing; emergency changes are exempt from change control", "It is documented and reviewed by the change board afterwards", "The change is reversed until the change board can meet and approve it", "The engineer is disciplined for skipping approval"],
+         answer: 1,
+         why: "An emergency change only reorders the steps: it is recorded and reviewed afterwards, including whether the fix should stay. Reversing a working fix would bring the outage back."}
+      - {id: cs-7d-patch-test, type: mcq,
+         q: "A monthly operating system patch was pushed to every production server at once and stopped the main billing application from starting. Which step of patch management was MOST clearly skipped?",
+         choices: ["Inventory of assets", "Testing before deployment", "Prioritising by risk", "Verifying with a rescan"],
+         answer: 1,
+         why: "Testing on representative non-production systems, then deploying in stages, finds a patch that breaks an application before it reaches everything. A rescan only confirms the patch is installed."}
+      - {id: cs-7d-no-patch, type: mcq,
+         q: "A serious flaw is announced in a building-management controller. The vendor has no patch and will not have one for months, and the controller cannot be replaced this year. What is the appropriate response?",
+         choices: ["Wait for the patch, since nothing can be done until it exists", "Disconnect the controller from the network for good", "Isolate it on its own segment and record the risk", "Mark the finding as a false positive"],
+         answer: 2,
+         why: "When the fix cannot be applied, a compensating control (here, isolation) reduces the risk, and the remaining risk is formally accepted by its owner. Permanent disconnection would stop the building systems it runs."}
+      - {id: cs-7d-lessons, type: mcq,
+         q: "After a major incident is closed, the team meets to review it. One manager wants the meeting to establish who was to blame. What is the purpose of a lessons-learned review?",
+         choices: ["To decide what disciplinary action to take against those at fault", "To calculate the full cost of the incident for the insurers' claim", "To prepare the public statement about what happened and why", "To improve controls and processes, tracking the actions"],
+         answer: 3,
+         why: "The review exists to make the next incident less likely or less damaging; blame makes people hide what went wrong, which defeats it. Costs and statements are handled elsewhere."}
+      - {id: cs-7d-event-incident, type: mcq,
+         q: "Monitoring records four things today. Which one should be treated as a security incident rather than just an event?",
+         choices: ["A user mistyped her password once", "A scheduled vulnerability scan ran against the servers as planned", "Malware ran on a payroll server and called an unknown address", "A security patch was installed on a server during its approved window"],
+         answer: 2,
+         why: "An incident is an event that harms or threatens security; malware executing and calling out does. The others are normal, expected events."}
+
+      - id: cs-7d-b-contain
+        type: mcq
+        best: true
+        q: "You confirm that an attacker on a file server is copying engineering drawings to an outside address right now. What should the incident team do FIRST?"
+        choices:
+          - "Image the server's disk first so it can be analysed later"
+          - "Rebuild the server from a clean image"
+          - "Isolate the server or cut the attacker's connection"
+          - "Notify the customers whose drawings are on the server"
+        answer: 2
+        why: "The damage is happening now; limiting it comes before everything that can wait a few minutes."
+        whys:
+          - "Important, but every minute spent imaging first is more data leaving."
+          - "Ends the attack, but destroys the evidence and skips understanding how it happened."
+          - "Best: it stops the ongoing loss straight away."
+          - "May be required later, but notice depends on what was actually taken, and the loss is still going on."
+      - id: cs-7d-b-exploited
+        type: mcq
+        best: true
+        q: "A flaw in the company's internet-facing VPN appliance is being actively exploited around the world, and the vendor has just released a fix. The normal patch cycle tests for 30 days. Which course is BEST?"
+        choices:
+          - "Patch in the next normal cycle after 30 days of testing"
+          - "Raise an emergency change, test briefly, and patch now"
+          - "Watch the VPN logs closely until the normal cycle comes round"
+          - "Turn off the VPN until the 30-day testing is complete"
+        answer: 1
+        why: "Active exploitation of an exposed system makes 30 days of exposure the greater risk; the emergency change process exists for exactly this, keeping a brief test and a record."
+        whys:
+          - "Thorough, but leaves an exposed, actively exploited flaw open for a month."
+          - "Best: the risk justifies speed, and the change is still controlled and recorded."
+          - "Might detect an attack, but does not prevent one."
+          - "Removes the exposure, but cuts off remote access for a month when a quick test would do."
+      - id: cs-7d-b-device
+        type: mcq
+        best: true
+        q: "Imaging scanners in a hospital run an old operating system with known flaws. The device maker forbids patches, since any change voids the device's certification, and replacement is three years away. Which action BEST reduces the risk?"
+        choices:
+          - "Patch them anyway, since closing known security flaws comes first"
+          - "Scan them weekly and report the findings to the clinical device owners"
+          - "Install antivirus software on each of the hospital's imaging scanners"
+          - "Isolate them on a segment reaching only the systems they need"
+        answer: 3
+        why: "The flaws cannot be fixed on the device, so the risk has to be reduced around it; isolation shrinks who can reach them."
+        whys:
+          - "Breaks the device's certification, which the stem rules out."
+          - "Keeps measuring a risk that nobody can fix on the device."
+          - "Also changes the device, which the maker forbids."
+          - "Best: a compensating control that leaves the device untouched and cuts its exposure."
+      - id: cs-7d-b-no-backout
+        type: mcq
+        best: true
+        q: "As the security member of the change board, you review a request to upgrade the core customer database next weekend. The request has a test report and an impact assessment but no back-out plan. What is BEST to do?"
+        choices:
+          - "Send it back for a back-out plan before approval"
+          - "Approve it, as the test report shows it works"
+          - "Approve it with the condition that the database is backed up first"
+          - "Reject the upgrade outright"
+        answer: 0
+        why: "A change to a core system without a way back risks a prolonged outage if anything unexpected happens; the request is incomplete until it has one."
+        whys:
+          - "Best: the request becomes complete and can then be approved on its merits."
+          - "Tests reduce the risk of failure but do not remove it, and there is no planned way back."
+          - "A backup helps, but restoring is not a tested plan with steps and timings."
+          - "Too strong: nothing is wrong with the upgrade itself, only with the request."
+      - id: cs-7d-b-prioritise
+        type: mcq
+        best: true
+        q: "A scan reports 2,000 vulnerabilities across the estate. The team can fix about 100 this month. Which way of choosing the 100 is BEST?"
+        choices:
+          - "The 100 with the highest severity scores from the scanner"
+          - "The 100 that have been open the longest"
+          - "The 100 being exploited, on exposed or critical assets"
+          - "The 100 that can be fixed most quickly"
+        answer: 2
+        why: "Risk combines likelihood and impact: exploitation in the wild drives likelihood, and exposure and asset criticality drive impact."
+        whys:
+          - "Severity alone ignores whether the flaw is exploited and what the asset is worth."
+          - "Age says nothing about risk."
+          - "Best: it spends the limited effort where the risk is greatest."
+          - "Gives a good count, but not much reduction in risk."
+      - id: cs-7d-b-restore
+        type: mcq
+        best: true
+        q: "An attacker reached a web server through an unknown route and has been removed. The business wants the server back online today, but how the attacker got in is still not known. What is BEST?"
+        choices:
+          - "Bring it back now and have the SOC monitor it closely"
+          - "Keep it offline until the way in is found and closed"
+          - "Restore it from last night's backup and bring it back"
+          - "Bring it back today behind a web application firewall"
+        answer: 1
+        why: "Returning a system while the way in is still open invites the same attacker straight back; recovery follows remediation."
+        whys:
+          - "Restores service, but the attacker can return the same way."
+          - "Best: the outage lasts longer, but the server returns without the open door; a holding page can keep a presence meanwhile."
+          - "The backup still has the unknown flaw, and may predate the intrusion or not."
+          - "Helps only if the route was a web attack, which nobody yet knows."
+      - id: cs-7d-b-recurring
+        type: mcq
+        best: true
+        q: "The same kind of payroll-diversion fraud by email has succeeded three times this year. Each time the incident was handled well, then closed. Which step BEST stops it recurring?"
+        choices:
+          - "A lessons-learned review that fixes the root cause, with tracked actions"
+          - "A faster, more detailed response playbook for handling the next case"
+          - "A warning email to staff after each case"
+          - "Buying cyber insurance against payroll fraud"
+        answer: 0
+        why: "Repeated incidents mean the cause is never fixed; a review that identifies it and tracks its fix is what closes the loop."
+        whys:
+          - "Best: it fixes the reason the fraud keeps working."
+          - "Handles the next case faster, but expects it to happen."
+          - "Raises awareness briefly but has already failed twice."
+          - "Transfers part of the cost, but the fraud continues."
+      - id: cs-7d-b-pipeline
+        type: mcq
+        best: true
+        q: "Developers deploy straight to production several times a day with no review, and a bad change caused an outage. The business values the speed and refuses a weekly approval meeting. Which control BEST balances both?"
+        choices:
+          - "Route every change through the weekly change advisory board meeting"
+          - "Release each change to a small share of users first and watch for errors"
+          - "Record each deployment in a log for the operations team to review later"
+          - "An automated pipeline with peer approval, tests and rollback"
+        answer: 3
+        why: "Approval and testing built into the pipeline give control at the pace the business requires, and rollback limits the damage of a bad change."
+        whys:
+          - "Gives control, but the business has refused it."
+          - "Limits how many users a bad change hits, but adds no review or test before it ships."
+          - "Detects afterwards; it would not have stopped the outage."
+          - "Best: review, testing and a way back, without slowing delivery."
+
+      - {id: cs-7d-m-request, type: multi,
+         q: "A request to change a production payment gateway is in front of the change board. Which TWO must it contain before it can be approved? (Choose TWO.)",
+         choices: ["An assessment of the change's impact, including dependent systems", "The post-implementation lessons-learned report", "A back-out plan", "Sign-off from every employee who uses the gateway", "The vendor's guarantee that the change cannot fail"],
+         answers: [0, 2],
+         why: "The board needs to know what the change could affect and how it will be undone if it fails. A lessons-learned report comes after the change; universal sign-off and guarantees are neither possible nor required."}
+      - {id: cs-7d-m-incidents, type: multi,
+         q: "The help desk logs five reports in one morning. Which TWO should be handled as security incidents? (Choose TWO.)",
+         choices: ["A user locked out after three mistyped passwords", "A lost laptop holding unencrypted customer records", "A server rebooted in its approved maintenance window", "Ransomware notes found on a shared drive", "A user asking for access to a new application"],
+         answers: [1, 3],
+         why: "Exposure of customer data and ransomware both threaten confidentiality or availability. A lock-out, a planned reboot and an access request are normal events."}
+
+      - {id: cs-7d-o-patch, type: order,
+         q: "Put the steps of handling a newly released patch in order.",
+         steps: ["Identify which assets the patch applies to", "Assess its urgency from the risk it addresses", "Test it on representative non-production systems", "Deploy it in stages to production", "Verify that it is installed and working"],
+         why: "You cannot judge urgency without knowing which assets are affected, test before you deploy, deploy in stages to limit a bad patch, and confirm the result at the end."}
+      - {id: cs-7d-o-change, type: order,
+         q: "Put the stages of a normal change in order.",
+         steps: ["Submit a change request", "Assess the change's impact and risk", "Obtain approval from the change board", "Implement it in the approved window", "Verify the result and close the request"],
+         why: "A change is described, assessed, approved, then made, and only verified and closed once it is in place."}
+      - {id: cs-7d-o-vuln, type: order,
+         q: "Put one cycle of vulnerability management in order.",
+         steps: ["Discover and inventory the assets", "Scan them for vulnerabilities", "Prioritise the findings by risk", "Remediate or mitigate the priority findings", "Rescan to confirm the fixes"],
+         why: "What is not inventoried is not scanned; findings must be ranked before effort is spent, and the rescan proves the fixes before the next cycle."}
+
+  # ───────────────────────────── 7.10-7.13 ─────────────────────────────
+  - id: cs-7e
+    title: "Recovery, disaster recovery and continuity exercises"
+    domain: "7"
+    goal: "I can choose backups and recovery sites that meet a stated objective, run the disaster recovery process, and choose a test that fits its purpose."
+    notes: |
+      Security+ and CC taught you RTO, RPO, hot, warm and cold sites, backup types and tabletop exercises. CISSP asks you to pick the cheapest strategy that meets the objective, run the recovery, and prove the plan works.
+
+      ## Recovery strategies (7.10)
+
+      - **Backups**: a full backup copies everything; an incremental copies what changed since the last backup of any kind (restore the full, then every incremental in order); a differential copies what changed since the last full (restore the full and the latest differential). Keep copies onsite (fast), offsite or in the cloud (survive the site), **immutable** (cannot be changed or deleted until a retention date, even by an administrator) and **encrypted** (keys stored apart, and available after a disaster).
+      - **Sites**, slowest and cheapest first: **cold** (space, power, cooling; no equipment), **warm** (equipment and links, data restored on arrival), **hot** (current systems and data, hours or less), **multiple processing sites** (work already runs in more than one place). The outline names **resource capacity agreements** without defining them; this course reads the term as any pre-arranged right to another party's capacity in a disaster (a hosting provider, a service bureau, or the classic reciprocal agreement between two organisations, which is hard to enforce). What such an agreement must pin down is how much capacity, how soon and for how long.
+      - **Resilience**: **high availability** keeps a service up with brief failover; **fault tolerance** carries on through a component failure with no interruption; **QoS** reserves capacity for what matters most when links are degraded.
+
+      ## The disaster recovery process (7.11)
+
+      Response; **personnel** (safety first, named alternates for every role); **communications** (methods that work when phones and email do not, priorities: staff safety, then the recovery teams, then customers, regulators and the press through a spokesperson); **assessment** of damage before deciding what to restore; **restoration** by business priority, and when returning to the repaired primary site, the **least critical** work first, so a fault there does not hit what matters most; training and awareness; lessons learned. **Metrics**: a **baseline** of normal operation; **MTBF**, mean time between failures (how often); **MTTR**, which the 2027 outline writes as mean time to resolve (how long until service is back; Security+ called it mean time to repair).
+
+      ## Testing the plan (7.12) and exercises (7.13)
+
+      | Test | What happens |
+      |---|---|
+      | Read-through / tabletop | People read the plan or talk through a scenario at a table; nothing is touched |
+      | Walkthrough | Teams step through their parts of the plan in more detail |
+      | Simulation | A scenario is played out with response actions, short of moving production |
+      | Parallel | Recovery systems at the alternate site process real work while the primary carries on |
+      | Full interruption | The primary is shut down and work moves to the recovery site: the most realistic and the most risky |
+
+      Study guides draw the line between tabletop and walkthrough differently; this course does not ask you to tell those two apart. Test the call lists and the internal and external communications too. In a business continuity exercise, security takes part: it checks that access control, logging and data protection still hold in the recovery arrangements.
+    items:
+      - {id: cs-7e-cold-site, type: concept, term: "Cold site",
+         def: "A recovery location with space, power, cooling and connectivity to the building, but no computing equipment installed, so recovery there takes days to weeks."}
+      - {id: cs-7e-warm-site, type: concept, term: "Warm site",
+         def: "A recovery location with equipment and network links already in place but no current data, so systems must be loaded and data restored before work resumes."}
+      - {id: cs-7e-hot-site, type: concept, term: "Hot site",
+         def: "A recovery location with systems and data kept current, ready to take over the work within hours or less."}
+      - {id: cs-7e-capacity-agreement, type: concept, term: "Resource capacity agreement",
+         def: "A pre-arranged right to use another party's processing capacity, space or equipment in a disaster, such as an arrangement between two organisations to host each other."}
+      - {id: cs-7e-immutable, type: concept, term: "Immutable backup",
+         def: "A backup copy that cannot be changed or deleted by anyone, administrators included, until its retention period ends."}
+      - {id: cs-7e-mtbf, type: concept, term: "Mean time between failures (MTBF)",
+         def: "The average time a system or component runs before it fails, a measure of how often failures can be expected."}
+      - {id: cs-7e-mttr, type: concept, term: "Mean time to resolve (MTTR)",
+         def: "The average time from a failure until normal service is restored, the measure of how long each outage lasts."}
+      - {id: cs-7e-parallel, type: concept, term: "Parallel test",
+         def: "A recovery test in which the alternate systems are brought up and process real work while the primary systems keep running normally."}
+      - {id: cs-7e-full-interruption, type: concept, term: "Full interruption test",
+         def: "A recovery test in which the primary systems are actually shut down and operations move to the recovery site."}
+      - {id: cs-7e-read-through, type: concept, term: "Read-through or tabletop test",
+         def: "A recovery test in which participants review the plan or talk through a scenario together, with no systems touched."}
+
+      - {id: cs-7e-differential, type: mcq,
+         q: "A server is backed up in full every Sunday, with a backup each weekday night. The team wants any restore during the week to need no more than two backup sets. Which kind of weekday backup gives that?",
+         choices: ["Differential", "Incremental", "Hourly transaction-log backup", "Incremental, kept for 30 days"],
+         answer: 0,
+         why: "A differential holds everything changed since the last full, so a restore needs only the full and the latest differential. Incrementals each hold one day's changes, so Thursday's restore would need the full and four incrementals."}
+      - {id: cs-7e-immutable-q, type: mcq,
+         q: "Attackers with stolen backup-administrator credentials deleted every backup before encrypting the servers. Which property would have kept a set of backups beyond their reach?",
+         choices: ["Encryption of the backups", "Daily rather than weekly full backups", "Immutability until a set retention date", "Compression of the backup files"],
+         answer: 2,
+         why: "An immutable copy cannot be deleted or changed before its date, even with administrator credentials. Encryption keeps backups secret but does nothing to stop their deletion."}
+      - {id: cs-7e-key-lost, type: mcq,
+         q: "A fire destroyed the server room. The offsite backups are intact and encrypted, but the only copy of the decryption key was stored on a server in that room. What is the result?",
+         choices: ["The backups can be restored once the backup software is reinstalled", "The vendor can recover the key from the backup headers", "The backups cannot be restored", "Only the most recent backup is affected"],
+         answer: 2,
+         why: "Without the key, encrypted backups are unreadable; keys must be stored apart from both the data and the systems they protect, and be available after a disaster."}
+      - {id: cs-7e-ft-vs-ha, type: mcq,
+         q: "A disk in a mirrored pair fails and the server carries on serving users with no interruption at all. The redundant power supply in another server works the same way. Which capability do these show?",
+         choices: ["Fault tolerance", "Quality of service", "A warm site", "A resource capacity agreement"],
+         answer: 0,
+         why: "Fault tolerance means a component can fail without interrupting service. High availability, by contrast, often accepts a brief failover; quality of service concerns how capacity is shared."}
+      - {id: cs-7e-ha, type: mcq,
+         q: "A web service runs on a two-server cluster. When the active server fails, the other takes over within about thirty seconds, and users who were mid-session have to sign in again. Which term BEST describes this design?",
+         choices: ["Fault tolerance", "A hot site", "High availability", "Quality of service"],
+         answer: 2,
+         why: "The service comes back quickly after a brief failover, which is high availability. Fault tolerance would carry on with no interruption at all; a hot site is a separate recovery location, not a cluster."}
+      - {id: cs-7e-dr-training, type: mcq,
+         q: "A recovery plan names teams and their roles. In the first test, most people named in it did not know they were on a team, and nobody could find the current copy. Which part of the disaster recovery process had been neglected?",
+         choices: ["Training and awareness", "Assessment", "Restoration", "Lessons learned"],
+         answer: 0,
+         why: "People named in a plan have to know their role and where the plan is, which is what training and awareness provide. Lessons learned follows a test or a real event; this test is where the gap was found."}
+      - {id: cs-7e-qos, type: mcq,
+         q: "During a disaster the company's links are cut to a tenth of their capacity. The plan says emergency voice calls and the order system must keep working while bulk file copies may slow down. Which mechanism puts this into effect?",
+         choices: ["Fault tolerance", "Quality of service", "Load balancing", "A hot site"],
+         answer: 1,
+         why: "Quality of service gives priority to the traffic that matters when capacity is short. Load balancing spreads work across resources but does not rank it."}
+      - {id: cs-7e-rto-site, type: mcq,
+         q: "A trading system's recovery time objective is two hours, and the data must be current when it comes back. Which recovery site can meet this?",
+         choices: ["A cold site", "A warm site", "A mobile site delivered after the disaster", "A hot site"],
+         answer: 3,
+         why: "Only a hot site keeps systems and data current and ready within hours. A warm site needs systems loaded and data restored first, which takes longer than two hours."}
+      - {id: cs-7e-parallel-q, type: mcq,
+         q: "In a recovery test, the alternate data centre processes the day's real transactions alongside the primary, which keeps serving customers, and the two sets of results are compared. Which test is this?",
+         choices: ["Full interruption", "Simulation", "Parallel", "Read-through"],
+         answer: 2,
+         why: "Real work at the alternate site while the primary carries on is a parallel test. In a full interruption the primary is shut down; a simulation stops short of processing production work."}
+      - {id: cs-7e-mttr-weak, type: mcq,
+         q: "The order system fails about once a year, far less often than the industry norm, but each failure takes two days to put right. Which metric shows the weakness?",
+         choices: ["Mean time to resolve", "Mean time between failures", "Recovery point objective", "Annualised rate of occurrence"],
+         answer: 0,
+         why: "The failures are rare, so MTBF is good; the problem is the length of each outage, which is what MTTR measures."}
+      - {id: cs-7e-baseline, type: mcq,
+         q: "After systems are restored at the recovery site, managers ask whether performance is back to normal. Nobody can say, because nobody recorded what normal looked like. What was missing?",
+         choices: ["A performance baseline", "A recovery point objective", "A back-out plan", "A business impact analysis"],
+         answer: 0,
+         why: "A baseline of normal operation is the yardstick against which recovery is judged. An RPO sets how much data may be lost, not what normal performance looks like."}
+      - {id: cs-7e-spokesperson, type: mcq,
+         q: "During a disaster a reporter phones a network engineer at the recovery site asking how long customers will be without service. The plan names a spokesperson and pre-approved statements. What should the engineer do?",
+         choices: ["Give an honest estimate, as transparency builds trust", "Refer the reporter to the named spokesperson", "Say nothing at all to the reporter and end the call", "Read out the latest internal status update from the recovery team"],
+         answer: 1,
+         why: "External communication in a disaster goes through the designated spokesperson so the organisation speaks with one accurate voice. Internal updates are not written for the public and may be wrong or sensitive."}
+
+      - id: cs-7e-b-site-choice
+        type: mcq
+        best: true
+        q: "A business impact analysis gives the warehouse system a maximum tolerable downtime of two days. The budget is tight and the board wants the cheapest option that will reliably meet it. Which recovery site is BEST?"
+        choices:
+          - "A cold site"
+          - "A hot site"
+          - "A warm site"
+          - "Two active processing sites"
+        answer: 2
+        why: "A warm site can be running within the two days at much less than a hot site costs, which is exactly the board's constraint."
+        whys:
+          - "Cheapest, but getting equipment delivered, installed and loaded usually takes longer than two days."
+          - "Meets the time easily, but costs far more than the requirement needs."
+          - "Best: it meets two days at the lowest cost that reliably does."
+          - "The most resilient, and the most expensive; well beyond the requirement."
+      - id: cs-7e-b-test-choice
+        type: mcq
+        best: true
+        q: "The recovery plan for the claims system has never been tested on its systems. Management wants proof that the alternate site can process real claims, but production must not be interrupted. Which test is BEST?"
+        choices:
+          - "A full interruption test"
+          - "A parallel test"
+          - "A read-through"
+          - "A simulation"
+        answer: 1
+        why: "Only a parallel test proves the alternate site handles real work while production carries on uninterrupted."
+        whys:
+          - "The most realistic, but it shuts down production, which is ruled out."
+          - "Best: real claims are processed at the alternate site and production is untouched."
+          - "Checks the document, but proves nothing about the site's systems."
+          - "Rehearses the response, but stops short of processing real work."
+      - id: cs-7e-b-fire-people
+        type: mcq
+        best: true
+        q: "A fire breaks out in the building that holds your data centre during working hours. Staff from several teams are in the building. As the senior manager on site, what is your FIRST priority?"
+        choices:
+          - "Declare a disaster and start fail-over to the recovery site"
+          - "Make sure everyone is evacuated and accounted for"
+          - "Shut down the servers in an orderly way to protect data"
+          - "Brief the communications team on a statement for customers"
+        answer: 1
+        why: "People's safety comes before any system; everything else can wait until everyone is out and accounted for."
+        whys:
+          - "Needed soon, but comes after making sure people are safe."
+          - "Best: life safety is always the first priority."
+          - "Protects equipment, at the risk of keeping someone in a burning building."
+          - "Matters later, once people are safe and the situation is known."
+      - id: cs-7e-b-ransomware-backups
+        type: mcq
+        best: true
+        q: "Ransomware encrypted the file servers this morning. Investigators find the attackers first got in eleven days ago, and immutable nightly backups go back thirty days. The business wants its files back soon without letting the attackers back in. Which restore approach is BEST?"
+        choices:
+          - "Restore last night's backup, since it loses the least data"
+          - "Restore from before the intrusion, then add later files once checked"
+          - "Restore the thirty-day-old backup, the oldest one there is"
+          - "Restore last night's backup to an isolated network and scan it first"
+        answer: 1
+        why: "Every backup from the last eleven days may hold what the attackers planted; a point before the intrusion is known clean, and later data files can be checked and brought forward."
+        whys:
+          - "Loses the least data, but probably restores whatever the attackers left in the eleven days."
+          - "Best: a known-clean starting point, with the later work recovered after checking."
+          - "Clean, but throws away nineteen more days of work than an earlier clean point needs."
+          - "Better than restoring it straight away, but a scan finds known malware, not every change eleven days of access can make."
+      - id: cs-7e-b-return-primary
+        type: mcq
+        best: true
+        q: "After a flood, operations have run at the recovery site for three weeks. The primary site has been repaired and is ready. Which approach to moving back is BEST?"
+        choices:
+          - "Move everything back over one weekend to end the recovery costs"
+          - "Move the most critical systems back first, as they matter most"
+          - "Stay at the recovery site until the contract runs out"
+          - "Move the least critical work back first, then the rest once it proves sound"
+        answer: 3
+        why: "The repaired site is untested; moving the least critical work first means a remaining fault there hits what matters least, while critical work stays safe at the recovery site."
+        whys:
+          - "Quick and cheap, but puts all the work at risk on an unproven site."
+          - "Exposes the most important work to any fault left in the repaired site."
+          - "Delays the return for no reason, and the recovery site may not be meant for long use."
+          - "Best: the primary site is proven with work that can bear a failure."
+      - id: cs-7e-b-bc-exercise
+        type: mcq
+        best: true
+        q: "The business continuity team invites you, as security manager, to a full-day exercise in which staff will work from the alternate office using recovery systems. What is the BEST way for security to take part?"
+        choices:
+          - "Decline, as continuity is the business's responsibility"
+          - "Review the exercise report afterwards"
+          - "Take part, testing access control, logging and data protection in recovery"
+          - "Send a junior analyst to observe and take notes"
+        answer: 2
+        why: "Recovery arrangements are where controls tend to be bypassed under pressure; testing them in the exercise finds the gaps while it is safe to."
+        whys:
+          - "Misses the chance to test security where it is weakest."
+          - "Learns about gaps only after the chance to see them has passed."
+          - "Best: it tests the security of the recovery arrangements while they are being exercised."
+          - "Better than nothing, but observing is not testing the controls."
+      - id: cs-7e-b-sat-phone
+        type: mcq
+        best: true
+        q: "An earthquake has cut phone and internet to a regional office. You have a satellite phone with limited minutes, and four staff at that office have not yet been accounted for. Which call should come FIRST?"
+        choices:
+          - "To key customers, to say that their orders will be delayed for some days"
+          - "To the local emergency services, about the four missing staff"
+          - "To the regulator, to report the outage within its deadline"
+          - "To the recovery team, to start moving the office's systems elsewhere"
+        answer: 1
+        why: "Communications have priorities, and the safety of people comes first; the other calls can follow once the staff are found."
+        whys:
+          - "Matters to the business, but not before people's safety."
+          - "Best: accounting for staff is the first priority of disaster communications."
+          - "May be a duty with a deadline, but it is not more urgent than missing people."
+          - "Starts the recovery, which can wait until people are safe."
+      - id: cs-7e-b-test-gap
+        type: mcq
+        best: true
+        q: "A recovery test of the payments system took nine hours against a recovery time objective of four. The test log shows long waits for approvals and for a missing set of credentials. What is BEST to do next?"
+        choices:
+          - "Buy a hot site, since the current one is clearly too slow"
+          - "Raise the recovery time objective to nine hours"
+          - "Repeat the same test next month to see if it is faster"
+          - "Fix the causes in the log, update the plan and retest"
+        answer: 3
+        why: "The log names the causes, process waits and missing credentials, which can be fixed in the plan; the retest then shows whether four hours is met."
+        whys:
+          - "Expensive, and the log shows the delay was not the site's hardware."
+          - "Changes the business requirement to fit the failure, which is not security's call."
+          - "Without changes the result will be the same."
+          - "Best: it fixes the identified causes and proves the fix."
+
+      - {id: cs-7e-m-ransom-proof, type: multi,
+         q: "An attacker who already has the domain administrator password is a stated threat to your backups. Which TWO features help backups survive that attacker? (Choose TWO.)",
+         choices: ["Immutable storage with a retention lock", "Encryption of the backup files", "A copy kept offline, disconnected from the network", "Backups written to a share on a domain-joined server", "Daily full backups instead of incrementals"],
+         answers: [0, 2],
+         why: "An immutable copy cannot be deleted before its date and an offline copy cannot be reached at all. Encryption, a domain-joined share and more full backups all remain deletable by the domain administrator."}
+      - {id: cs-7e-m-metrics, type: multi,
+         q: "The board wants two figures on the core platform: how often it fails, and how long each failure lasts. Which TWO metrics give these? (Choose TWO.)",
+         choices: ["Mean time between failures", "Annualised loss expectancy", "Mean time to resolve", "Single loss expectancy", "Exposure factor"],
+         answers: [0, 2],
+         why: "MTBF measures how often failures come and MTTR how long service takes to come back. ALE, SLE and exposure factor are risk-cost measures, not reliability figures."}
+      - {id: cs-7e-m-agreement, type: multi,
+         q: "A company is signing an agreement to use another firm's data centre capacity in a disaster. Which THREE should the agreement state? (Choose THREE.)",
+         choices: ["How much capacity is guaranteed", "How soon the capacity is available after a disaster is declared", "How long the company may use it", "The company's internal staff call tree", "The other firm's employee training records", "The company's own list of approved software suppliers"],
+         answers: [0, 1, 2],
+         why: "The agreement must bind the other party to the amount, the speed and the duration of what it provides. The call tree and the supplier list are the company's own business, and the other firm's training records are not what the deal is about."}
+
+      - {id: cs-7e-o-incremental, type: order,
+         q: "A server has a full backup from Sunday and incremental backups from Monday, Tuesday and Wednesday nights. It fails on Thursday morning. Put the restore steps in order.",
+         steps: ["Restore Sunday's full backup", "Apply Monday's incremental", "Apply Tuesday's incremental", "Apply Wednesday's incremental"],
+         why: "Each incremental holds only the changes since the backup before it, so they must be applied on top of the full in the order they were taken."}
+      - {id: cs-7e-o-sites, type: order,
+         q: "Put these recovery arrangements in order from the longest time to resume work to the shortest.",
+         steps: ["Cold site", "Warm site", "Hot site", "Work already running at multiple processing sites"],
+         why: "A cold site needs equipment installed, a warm site needs data loaded, a hot site needs only a switch-over, and work already spread across sites carries on with no move at all."}
+      - {id: cs-7e-o-restore-mtd, type: order,
+         q: "After a disaster, four independent systems must be restored, none depending on another. Using the maximum tolerable downtime from the business impact analysis, put them in restoration order.",
+         steps: ["Card payment processing (4 hours)", "Customer email (1 day)", "HR records (1 week)", "Archive search (30 days)"],
+         why: "With no dependencies between them, the system that can tolerate the shortest outage is restored first."}
+
+  # ───────────────────────────── 7.14, 7.15 ─────────────────────────────
+  - id: cs-7f
+    title: "Physical security and personnel safety"
+    domain: "7"
+    goal: "I can run external and internal physical controls and protect people at work, while travelling and in an emergency."
+    notes: |
+      Security+ taught you badges, tailgating and cameras; site and facility design, fire suppression and power are Domain 3. Here the question is how operations runs physical security day to day, and how it keeps people safe. **People's safety comes before property and data, always.**
+
+      ## External and internal controls (7.14)
+
+      | External | Internal |
+      |---|---|
+      | Fences, gates, bollards against vehicles | Badge readers and zones |
+      | Lighting, signs | Access control vestibules, turnstiles |
+      | CCTV, intrusion detection along the fence line | Anti-passback, visitor escort and logs |
+      | Guards and patrols | Locks, alarms, server-room controls |
+
+      Controls deter, delay, detect and support the response. A camera records and deters; it does not stop anyone. When a policy exists and people still break it (holding doors out of courtesy, say), the gap is enforcement, and a technical control such as a vestibule or turnstile is the answer, not a fourth reminder.
+
+      ## Personnel safety and security (7.15)
+
+      - **Travel**: brief staff on the destination; carry a **clean device** with only what the trip needs where devices may be searched or seized; report a loss at once so access can be revoked and the device wiped; on return, wipe or examine the device before it reconnects.
+      - **Training and awareness**: the procedures people must follow (evacuation, duress, reporting) are trained and rehearsed.
+      - **Emergency management**: an **occupant emergency plan** says how to evacuate, where to assemble, how everyone is accounted for, and when to **shelter in place** instead (an outdoor hazard such as a chemical release). Lone and remote workers check in, with escalation when a check-in is missed.
+      - **Duress**: a **duress code** or silent alarm lets someone forced to act signal for help while appearing to comply. Staff are told to comply and stay safe; signal only when it can be done unnoticed.
+    items:
+      - {id: cs-7f-duress-code, type: concept, term: "Duress code",
+         def: "A pre-arranged word, number or action that a person forced to act against their will uses to raise a silent alert while appearing to cooperate."}
+      - {id: cs-7f-clean-device, type: concept, term: "Clean travel device",
+         def: "A laptop or phone issued for a trip with only the data and access it needs, checked or wiped on return, so that a search, seizure or compromise abroad exposes little."}
+      - {id: cs-7f-oep, type: concept, term: "Occupant emergency plan",
+         def: "The documented procedure for protecting the people in a building in an emergency: alarms, evacuation routes, assembly points, accounting for everyone and the roles of wardens."}
+      - {id: cs-7f-shelter, type: concept, term: "Shelter in place",
+         def: "The emergency instruction to stay inside, close windows and doors and move to a safe interior area, used when the danger is outside the building."}
+      - {id: cs-7f-anti-passback, type: concept, term: "Anti-passback",
+         def: "An access control rule that refuses a badge used to enter an area again until it has been used to leave, so that one badge cannot be handed back to let in a second person."}
+      - {id: cs-7f-escort, type: concept, term: "Visitor escort",
+         def: "The requirement that a visitor in a controlled area stays in the company of an authorised member of staff, with arrival and departure logged."}
+
+      - {id: cs-7f-duress-q, type: mcq,
+         q: "Armed robbers force a bank's night supervisor to open the vault door. She enters an alternate code that opens the door normally but sends a silent alert to the monitoring centre. What has she used?",
+         choices: ["Anti-passback", "Two-person integrity", "A duress code", "A tamper alarm"],
+         answer: 2,
+         why: "A duress code works normally from the robbers' point of view while silently signalling for help, which keeps her safe and raises the alarm. A tamper alarm responds to someone interfering with a device."}
+      - {id: cs-7f-travel, type: mcq,
+         q: "Engineers come back from a trip on which their clean travel laptops were taken out of their sight for an hour during a border inspection. What should happen before the laptops are used on the corporate network again?",
+         choices: ["Wipe and reimage them, or have them examined, first", "A quick antivirus scan once they are back on the network", "A change of each laptop's local administrator password", "Nothing, since they held only what the trip needed"],
+         answer: 0,
+         why: "A device out of its owner's control may have been tampered with, so it is wiped or examined before it touches the corporate network. A scan once connected is too late and finds only known malware; carrying little data limited what could be read, not what could be installed."}
+      - {id: cs-7f-external, type: mcq,
+         q: "Cameras cover a large staff car park, but after dark their footage is too dim to identify anyone, and several cars have been broken into at night. Which external control MOST improves both deterrence and what the cameras record?",
+         choices: ["A higher fence around the whole site", "Even lighting across the car park", "A guard at the building's reception desk", "Anti-passback on the staff entrance"],
+         answer: 1,
+         why: "Light deters people who do not want to be seen and gives the cameras usable images. A fence delays entry to the site but does nothing for the cameras; the reception guard and anti-passback work inside the building."}
+      - {id: cs-7f-passback-q, type: mcq,
+         q: "The access system rejects an employee's badge at the main door, although her badge is valid. The log shows the same badge was used to enter twenty minutes earlier, with no exit recorded since. Which feature caused the rejection?",
+         choices: ["A time-of-day restriction", "A duress code", "Two-factor authentication", "Anti-passback"],
+         answer: 3,
+         why: "Anti-passback refuses a second entry before an exit is recorded, which stops a badge being passed back to let someone else in."}
+      - {id: cs-7f-shelter-q, type: mcq,
+         q: "A tanker overturns outside an office and releases a toxic gas cloud. The building is not affected inside. What instruction should staff be given?",
+         choices: ["Evacuate everyone to the usual outdoor assembly point", "Leave by car as quickly as possible", "Shelter in place with doors and windows closed", "Carry on as normal"],
+         answer: 2,
+         why: "When the danger is outside, staying in is safer than walking into it; evacuating would lead people into the gas."}
+      - {id: cs-7f-cctv, type: mcq,
+         q: "Cameras recorded a laptop being taken from a meeting room, and the recording identified the thief a day later. Which control function did the cameras serve in this event?",
+         choices: ["Preventive", "Detective", "Corrective", "Directive"],
+         answer: 1,
+         why: "The cameras did not stop the theft; they recorded it so it could be discovered and attributed, which is detection. Their visible presence may also deter, but that failed here."}
+
+      - id: cs-7f-b-gas-discharge
+        type: mcq
+        best: true
+        q: "A fire alarm sounds in the server room, which is protected by a gaseous suppression system that will discharge after a short delay. A technician is working in the room. What must happen FIRST?"
+        choices:
+          - "Hold the discharge so the servers can be shut down cleanly"
+          - "Get the technician out of the room before the gas discharges"
+          - "Fight the fire with a hand extinguisher to save the equipment"
+          - "Fail the room's services over to the recovery data centre"
+        answer: 1
+        why: "A person's life comes before the equipment; the technician must be out before the gas discharges."
+        whys:
+          - "Protects data, but delays fire suppression and does not address the person in the room."
+          - "Best: life safety comes first, and the system can then do its work."
+          - "Risky for the person fighting it, and suppression is already on its way."
+          - "Protects service, which can wait until the person is safe."
+      - id: cs-7f-b-border
+        type: mcq
+        best: true
+        q: "An executive travels to a country whose authorities can lawfully require travellers to unlock devices at the border. She needs email and a few documents on the trip. Which measure BEST protects the company's data?"
+        choices:
+          - "Full-disk encryption on her usual laptop"
+          - "A VPN for all connections while abroad"
+          - "Keeping the laptop with her at all times"
+          - "A clean laptop holding only what the trip needs"
+        answer: 3
+        why: "If she can be required to unlock the device, what matters is what is on it; a clean device limits that to the trip's needs."
+        whys:
+          - "Protects a lost laptop, but not one she is required to unlock."
+          - "Protects data in transit, not what is stored on the device."
+          - "Prevents theft, but not an official demand to unlock."
+          - "Best: anything examined holds only what the trip needs."
+      - id: cs-7f-b-tailgate
+        type: mcq
+        best: true
+        q: "Staff keep holding the main door open for people behind them, out of courtesy, though the policy forbids it and the topic has been in awareness training three times this year. Which step is BEST now?"
+        choices:
+          - "Repeat the awareness training with new and more memorable material"
+          - "Install a turnstile or access control vestibule at the entrance"
+          - "Add a camera over the door to record who holds it open"
+          - "Discipline the next person caught holding the door open for someone"
+        answer: 1
+        why: "The policy and training are in place and have not changed behaviour; the gap is enforcement, so a control that admits one person per badge is the step that works."
+        whys:
+          - "Has been tried three times without effect."
+          - "Best: it enforces one person per badge regardless of courtesy."
+          - "Records the problem, but does not stop it."
+          - "Punishes after the fact and may harm the culture, without stopping tailgating."
+      - id: cs-7f-b-vehicle
+        type: mcq
+        best: true
+        q: "A threat assessment concludes that the main risk to a government office is a vehicle driven into the glass entrance hall. Which control BEST addresses that threat?"
+        choices:
+          - "Bollards and planters in front of the entrance"
+          - "A guard at the reception desk"
+          - "CCTV covering the approach road"
+          - "Shatter-resistant film on the entrance glass"
+        answer: 0
+        why: "The stated threat is a vehicle; a physical barrier stops it before it reaches the building."
+        whys:
+          - "Best: it physically stops a vehicle short of the building."
+          - "Cannot stop a moving vehicle."
+          - "Records the approach, but stops nothing."
+          - "Reduces flying glass, but the vehicle still enters."
+      - id: cs-7f-b-lone-worker
+        type: mcq
+        best: true
+        q: "Field engineers work alone at remote substations, often out of sight for hours. The company wants to know quickly when one may be hurt or in danger. Which measure is BEST?"
+        choices:
+          - "GPS tracking of the engineers' vans, shown on a map at the depot"
+          - "A first-aid kit in each van"
+          - "Scheduled check-ins, escalated when one is missed"
+          - "An annual safety refresher"
+        answer: 2
+        why: "A missed check-in that sets off a defined escalation is what turns silence into a timely alert."
+        whys:
+          - "Shows where the van is, not whether the engineer is safe."
+          - "Helps once help arrives, but tells nobody there is a problem."
+          - "Best: silence is noticed and acted on within a set time."
+          - "Improves knowledge, but does nothing to raise the alarm."
+      - id: cs-7f-b-contractors
+        type: mcq
+        best: true
+        q: "Contractors need a full day in the data hall to install racks near cages that hold other customers' equipment. They have signed non-disclosure agreements. Which control BEST protects the other customers' equipment?"
+        choices:
+          - "Temporary badges that open every door in the hall"
+          - "Cameras covering the data hall"
+          - "A briefing on the hall's rules before they start"
+          - "A staff escort throughout, with arrival and departure logged"
+        answer: 3
+        why: "An escort keeps an authorised person with the contractors the whole time, which prevents access to cages they have no business near."
+        whys:
+          - "Gives access far beyond the task."
+          - "Records what happens, but does not prevent it."
+          - "Tells them the rules, but nothing enforces them."
+          - "Best: their access is supervised throughout and recorded."
+
+      - {id: cs-7f-m-external, type: multi,
+         q: "A data centre is reviewing the security of its outside. Which TWO are external controls? (Choose TWO.)",
+         choices: ["Perimeter fencing with intrusion detection", "Badge readers on each data hall", "Locks on the rack doors", "Lighting along the fence line and car park", "Motion sensors inside the tape store"],
+         answers: [0, 3],
+         why: "Fencing and outdoor lighting work on the site's outside. Badge readers, rack locks and the tape store's sensors operate inside the building."}
+
+      - {id: cs-7f-o-evacuate, type: order,
+         q: "A fire alarm sounds in an office. Following the occupant emergency plan, put the steps in order.",
+         steps: ["Leave by the nearest safe exit route", "Go to the assigned assembly point", "Account for everyone against the roll", "Report anyone missing to the emergency services"],
+         why: "People leave first, gather where they can be counted, are counted, and only then can anyone missing be reported to those who will search."}
+
+  # ───────────────────────────── best-answer practice ─────────────────────────────
+  - id: cs-7z
+    title: "Best-answer practice: security operations"
+    domain: "7"
+    goal: "I can pick the best operational decision when every option on offer is a reasonable one."
+    notes: |
+      Every choice here is something a competent security professional might do. One fact in the stem decides between them: find it before you read the options.
+
+      **What decides in Domain 7**
+
+      - **People first.** If anyone is in danger, protecting them is FIRST, whatever else is burning.
+      - **Stop the damage, then fix the cause.** Limit what is happening now; do not return a system to service while the way in is still open.
+      - **Evidence before tidying up.** If the case may go to court or the system is about to disappear, preserve first.
+      - **The stated requirement.** RTO, budget, "must not interrupt production", "a person must decide": the best answer meets it at the lowest cost, not the most.
+      - **Who decides.** The risk owner, legal counsel or the change board decides; security advises and gives them facts.
+      - **Root cause and the whole class.** Fix the baseline, the process or the rule, not just the one host.
+
+      **Usual traps:** the most technical answer when the stem asks for a process; an option that is right but answers a different problem; gold-plating (a hot site for a two-day MTD).
+    items:
+      - id: cs-7z-b-covert-image
+        type: mcq
+        best: true
+        q: "Evidence suggests an engineer is passing designs to a competitor. Legal counsel has approved an investigation under the company's monitoring policy, and he does not yet know he is suspected. Which step is BEST taken FIRST?"
+        choices:
+          - "Interview the engineer first so that he can give his side of the story"
+          - "Revoke his access to the design repository straight away"
+          - "Discreetly image his laptop and preserve his account's logs"
+          - "Tell his manager so that the manager can keep a close watch on him"
+        answer: 2
+        why: "While he is unaware, his devices and logs can be preserved intact; any visible move first risks him destroying evidence."
+        whys:
+          - "Needed eventually, but it alerts him before anything is preserved."
+          - "Stops further loss, but tells him he is suspected and may prompt him to destroy evidence."
+          - "Best: it secures the evidence before anything warns him."
+          - "Widens knowledge of the case without securing anything."
+      - id: cs-7z-b-siem-sources
+        type: mcq
+        best: true
+        q: "A new SIEM can take only a few sources in its first month. The goal set for that month is to detect stolen accounts being used. Which sources are BEST to connect first?"
+        choices:
+          - "Identity provider and domain controller sign-in logs"
+          - "Access logs from the public web servers"
+          - "Deny logs from the internet firewalls"
+          - "Scan reports from the laptops' and servers' antivirus agents"
+        answer: 0
+        why: "Use of a stolen account shows first and most clearly in sign-in records, which is what the month's goal is about."
+        whys:
+          - "Best: sign-in records show who used which account, from where and when."
+          - "Useful for web attacks, but show little about account use."
+          - "Show blocked traffic, not misuse of a valid account."
+          - "Show malware, not sign-ins."
+      - id: cs-7z-b-noisy-rule
+        type: mcq
+        best: true
+        q: "An analyst wants to disable an intrusion detection rule because it fires hundreds of times a day. Every alert comes from one backup server's legitimate traffic, but the rule also covers the payment servers. What is BEST?"
+        choices:
+          - "Disable the rule, since nearly all of its alerts are noise"
+          - "Leave it as it is and ask analysts to ignore the backup server's alerts"
+          - "Exclude the backup server's traffic and keep the rule"
+          - "Lower the rule's severity so its alerts sort to the bottom"
+        answer: 2
+        why: "The noise has one known source; excluding just that keeps the rule's protection where it matters."
+        whys:
+          - "Removes the noise and the payment servers' protection with it."
+          - "Leaves the noise and trains analysts to ignore alerts."
+          - "Best: it removes the noise and keeps the protection."
+          - "Hides the noise and any real payment-server alerts along with it."
+      - id: cs-7z-b-mssp-why
+        type: mcq
+        best: true
+        q: "A regulator requires a mid-sized insurer to monitor its systems around the clock. The insurer has three security staff, all on day shifts, and cannot hire more this year. Which option BEST meets the requirement?"
+        choices:
+          - "Put the three staff on rotating night shifts"
+          - "Contract an MSSP for 24-hour monitoring with agreed escalation"
+          - "Set the SIEM to email or text its alerts to the three staff overnight"
+          - "Monitor during working hours and review the night's logs each morning"
+        answer: 1
+        why: "An MSSP supplies round-the-clock coverage the insurer cannot staff, and agreed escalation keeps the insurer's own decisions in its hands."
+        whys:
+          - "Three people cannot cover all hours without burning out or leaving gaps."
+          - "Best: it meets the requirement within the staffing constraint."
+          - "Alerts sent to sleeping staff are not monitoring."
+          - "Reviewing next morning does not meet a round-the-clock requirement."
+      - id: cs-7z-b-ot-allowlist
+        type: mcq
+        best: true
+        q: "Application allowlisting protects a chemical plant's engineering workstations. Site policy says nothing runs on them unless the plant has approved that exact program. A contractor must install a vendor update to one control program next week, delivered on removable media. Which approach is BEST?"
+        choices:
+          - "Switch allowlisting to audit-only mode for the day of the update"
+          - "Trust every program signed by the control system's vendor from now on"
+          - "Check the update's hash with the vendor, then allow that file by change"
+          - "Scan the media at a separate scanning station before it is plugged in"
+        answer: 2
+        why: "The policy asks for approval of the exact program; verifying the file and adding just that file, under change control, keeps the allowlist strict and lets the update run."
+        whys:
+          - "Lets the update install, but leaves the workstations open to anything else on the media that day."
+          - "Easier to maintain, but approves programs the plant has never looked at, which the policy forbids."
+          - "Best: the exact, verified file is approved and recorded, and nothing else may run."
+          - "Worth doing as well, but it finds only known malware and does not approve the update to run."
+      - id: cs-7z-b-hotfix-baseline
+        type: mcq
+        best: true
+        q: "During an outage, administrators fixed a setting by hand on 20 web servers that are rebuilt automatically from a template every week. Service is restored. What is the BEST next step?"
+        choices:
+          - "Put the fix into the template through the change process"
+          - "Document the manual fix in the incident record"
+          - "Stop the weekly rebuilds until further notice"
+          - "Check the 20 servers each week to confirm the fix is still there"
+        answer: 0
+        why: "The template is the baseline; until the fix is in it, the next rebuild brings the outage back on all 20 servers."
+        whys:
+          - "Best: it fixes the source the servers are built from."
+          - "Needed, but the next rebuild still undoes the fix."
+          - "Stops the fix being lost by also stopping the automation that keeps servers clean."
+          - "Watches for the problem the template will cause instead of removing it."
+      - id: cs-7z-b-dba-logs
+        type: mcq
+        best: true
+        q: "An audit finds that database administrators can alter and delete the database's own audit logs. Management's concern is that misuse by an administrator could be hidden. Which change BEST addresses this?"
+        choices:
+          - "Have a manager review the audit logs weekly"
+          - "Train the administrators in the logging policy"
+          - "Send the logs to a store a separate team runs"
+          - "Reduce the number of database administrators"
+        answer: 2
+        why: "Separation of duties means the people whose actions are logged must not control the log; a separate, protected store achieves that."
+        whys:
+          - "Reviews logs that the administrators may already have altered."
+          - "Explains the rule but leaves them able to break it."
+          - "Best: the logs are out of reach of the people they record."
+          - "Fewer people with the power, but those left can still hide misuse."
+      - id: cs-7z-b-vendor-access
+        type: mcq
+        best: true
+        q: "A software vendor needs administrator access to a finance server for about two hours each month to apply updates. Today it has a permanent account with a password that never changes. Which approach is BEST?"
+        choices:
+          - "Keep the vendor's account but change its password every quarter and after each visit"
+          - "Grant just-in-time access via the privileged access system, recorded, then removed"
+          - "Give the vendor a dedicated VPN with multi-factor authentication to reach the account"
+          - "Have the vendor send the updates for the company's own staff to install"
+        answer: 1
+        why: "Access that exists only for the session, recorded and removed afterwards, gives the vendor what the task needs and no standing access."
+        whys:
+          - "Still standing access, with a password that stays valid between changes."
+          - "Best: no standing access, and every action is recorded."
+          - "Protects the connection, but the account keeps permanent rights."
+          - "Removes vendor access, but the staff may lack the vendor's knowledge of the product; the stem says the vendor needs the access."
+      - id: cs-7z-b-archive-keys
+        type: mcq
+        best: true
+        q: "Tax records must be kept for ten years and are archived encrypted. An audit finds that the keys for a four-year-old archive were destroyed under a three-year key rotation policy. Which change is BEST?"
+        choices:
+          - "Stop encrypting archives and rely on the store's physical security"
+          - "Rotate keys less often across the whole organisation"
+          - "Copy the archives to fresh media yearly to keep them readable"
+          - "Retain each archive's keys, apart, for as long as the archive"
+        answer: 3
+        why: "An archive is only readable while its key exists; key retention must match data retention, without loosening rotation for live systems."
+        whys:
+          - "Makes the archives readable, and readable by anyone who gets them."
+          - "Weakens protection everywhere to fix a problem with archives."
+          - "Keeps the media readable, but the data on it still cannot be decrypted."
+          - "Best: retired keys are kept for exactly as long as the data needs them."
+      - id: cs-7z-b-printer-drives
+        type: mcq
+        best: true
+        q: "Thirty leased multifunction printers are being returned to the leasing company. Each holds an internal drive with copies of scanned contracts. The lease allows the company to keep or sanitise the drives. Which action is BEST?"
+        choices:
+          - "Remove or sanitise the drives before the printers leave"
+          - "Ask the leasing company to wipe the drives on arrival"
+          - "Delete the scan history through each printer's menu"
+          - "Return the printers as they are, since the lease covers confidentiality"
+        answer: 0
+        why: "The company keeps control of its data only until the devices leave; sanitising or keeping the drives first, as the lease permits, removes the exposure."
+        whys:
+          - "Best: the data never leaves the company's control."
+          - "Trusts a third party with data that need not leave at all."
+          - "Deleting through a menu may leave recoverable data."
+          - "A contract gives a remedy after a leak, not protection from one."
+      - id: cs-7z-b-owner-decides
+        type: mcq
+        best: true
+        q: "A compromised web shop is still taking orders. The incident response policy gives the business owner the final say on taking production systems offline, and she refuses because of lost sales. As security manager, what is BEST?"
+        choices:
+          - "Take the shop offline anyway, since stopping an active compromise must come first"
+          - "Accept her decision and keep monitoring the shop closely"
+          - "Explain the risk, offer containment that keeps it trading, and escalate"
+          - "Escalate straight to the CEO without speaking to her first"
+        answer: 2
+        why: "The policy makes her the decision-maker; security's job is to make sure she decides with the risk understood, offer options, and escalate a serious acceptance."
+        whys:
+          - "Overrides the authority the policy gives her."
+          - "Respects her authority, but she has not been shown the risk or offered any way to contain it."
+          - "Best: she decides with full information, and partial containment may meet both aims."
+          - "Goes over her head before she has had the full picture or any options."
+      - id: cs-7z-b-counsel-facts
+        type: mcq
+        best: true
+        q: "A breach of customer records may have to be reported to the regulator within 72 hours. Legal counsel is leading the decision and asks the security team what it can do now. Which contribution is BEST?"
+        choices:
+          - "Draft the notification to the regulator for counsel to send"
+          - "Give counsel the confirmed facts as soon as they are known"
+          - "Contact the affected customers directly"
+          - "Hold all information until the investigation is complete"
+        answer: 1
+        why: "Counsel decides and drafts; the deadline means they need accurate facts (what data, how many people, when and how) as soon as they are known, which only the security team can give."
+        whys:
+          - "Counsel owns the notification; security drafting it duplicates their work."
+          - "Best: it gives the decision-maker what they need, within the deadline."
+          - "Customer notice is decided by counsel and management, not by security alone."
+          - "Risks missing the legal deadline."
+      - id: cs-7z-b-where-used
+        type: mcq
+        best: true
+        q: "A critical flaw is announced in a widely used open-source logging library, and attacks have begun. Nobody knows which of the company's 400 applications include it. What should be done FIRST?"
+        choices:
+          - "Find which systems include the library, from software inventories and scans"
+          - "Block all outbound traffic from application servers"
+          - "Patch every application in alphabetical order"
+          - "Ask each of the application owners to confirm in writing that their application is safe"
+        answer: 0
+        why: "You cannot fix or protect what you have not found; knowing where the library is lets the effort go to the exposed systems first."
+        whys:
+          - "Best: it tells the team where to act, most exposed first."
+          - "May reduce one form of exploitation, but breaks many services blindly."
+          - "Slow and blind to which systems are actually exposed."
+          - "Relies on owners who may not know what libraries they use."
+      - id: cs-7z-b-false-positive
+        type: mcq
+        best: true
+        q: "A scan reports a critical vulnerability on a server, and the server's owner says it is a false positive and asks for an exception. What is BEST?"
+        choices:
+          - "Grant the exception, since the owner knows the server best"
+          - "Refuse the exception and require the patch"
+          - "Escalate the disagreement to the CISO to decide"
+          - "Verify the finding against the installed version"
+        answer: 3
+        why: "Whether an exception is needed depends on whether the finding is real; a quick check settles that with evidence."
+        whys:
+          - "Accepts a claim without evidence."
+          - "May force needless work on a server that is not affected."
+          - "Escalates a question that a check can answer."
+          - "Best: the decision rests on evidence rather than on opinion."
+      - id: cs-7z-b-dependency
+        type: mcq
+        best: true
+        q: "An approved change to a directory server worked as planned but broke the payroll system, which depended on it. Nobody had known about the dependency. What is the BEST improvement to the process?"
+        choices:
+          - "Require the change board to approve every directory change twice, a week apart"
+          - "Record dependencies between systems and check them in every impact assessment"
+          - "Ban changes to the directory server"
+          - "Test every change against every other system in the company before it is approved"
+        answer: 1
+        why: "The failure was an unknown dependency; recording dependencies and checking them during impact assessment is what would have revealed it."
+        whys:
+          - "More approval without more information catches nothing."
+          - "Best: the missing information becomes part of every assessment."
+          - "Stops needed changes."
+          - "Impossible to do for every change, and still guided by no knowledge of what depends on what."
+      - id: cs-7z-b-standard-change
+        type: mcq
+        best: true
+        q: "Half the change board's agenda each week is routine, low-risk work such as adding users to a printer queue, and risky changes get rushed. Which step BEST helps the board?"
+        choices:
+          - "Hold the change board twice a week instead of once"
+          - "Let the routine changes skip the process entirely"
+          - "Approve the routine changes in a batch at the start of each meeting"
+          - "Pre-approve the routine work as standard changes"
+        answer: 3
+        why: "Pre-approving routine changes as standard changes keeps them controlled by a fixed procedure while freeing the board's time for the risky ones."
+        whys:
+          - "Doubles the meeting time instead of removing the routine work."
+          - "Removes all control and record of them."
+          - "Still spends board time on them, and batches are rubber-stamped."
+          - "Best: control is kept and the board's attention goes to what is risky."
+      - id: cs-7z-b-rpo-replication
+        type: mcq
+        best: true
+        q: "The order database has a recovery point objective of 15 minutes, but it is backed up once a night. Which change BEST meets the objective?"
+        choices:
+          - "Run the backup twice a day instead of once each night"
+          - "Replicate its changes continuously to a second site"
+          - "Move the nightly backups to an offsite store each morning"
+          - "Use immutable storage for the nightly backups from now on"
+        answer: 1
+        why: "Losing at most 15 minutes of data needs copies at least that often; continuous replication provides it."
+        whys:
+          - "Still loses up to twelve hours of orders."
+          - "Best: the second copy is never more than moments behind."
+          - "Protects the backups, not how recent they are."
+          - "Protects the backups from deletion, not how recent they are."
+      - id: cs-7z-b-second-provider
+        type: mcq
+        best: true
+        q: "All backups go to one cloud provider. The board sets a requirement that the failure of any single provider must not lose the company's data. Which change BEST meets it?"
+        choices:
+          - "Turn on the provider's replication between two of its regions, far apart"
+          - "Encrypt the backups with keys the company holds"
+          - "Keep a further copy with a second provider or on the company's own media"
+          - "Make the backups immutable with the current provider"
+        answer: 2
+        why: "The requirement is independence from any one provider; only a copy outside that provider meets it."
+        whys:
+          - "Protects against a regional outage, but not against the provider itself failing."
+          - "Protects confidentiality, not availability."
+          - "Best: a copy survives whatever happens to either provider."
+          - "Protects against deletion, but still depends on one provider."
+      - id: cs-7z-b-alternates
+        type: mcq
+        best: true
+        q: "In a recovery test, the network recovery lead was on leave and nobody else knew the steps, which added six hours. Which improvement is BEST?"
+        choices:
+          - "Name and train an alternate for every recovery role"
+          - "Forbid recovery leads from taking leave at the same time as tests"
+          - "Write the network recovery steps in much more detail"
+          - "Hire a second network recovery lead to share the role"
+        answer: 0
+        why: "Disasters do not wait for the right person to be available; trained alternates for every role remove that single point of failure across the plan."
+        whys:
+          - "Best: it fixes the gap for this role and every other."
+          - "Hides the problem in tests; a real disaster can still come during leave."
+          - "Helps an alternate, but someone still has to be named and trained to use it."
+          - "Fixes one role at a high cost, and the other roles keep the same gap."
+      - id: cs-7z-b-assess-first
+        type: mcq
+        best: true
+        q: "A storm has damaged the primary data centre. Operations are running at the recovery site. Facilities staff say the building may be safe to enter tomorrow. Before any restoration work there, what should come FIRST?"
+        choices:
+          - "Order replacement equipment for the whole data hall"
+          - "Restore the most critical systems at the primary site"
+          - "Assess the damage and confirm the site is safe"
+          - "Announce a date for returning to the primary site"
+        answer: 2
+        why: "Nothing can be planned or ordered sensibly until the damage is known, and nobody works in the building until it is confirmed safe."
+        whys:
+          - "Might buy the wrong things, or far too much, before the damage is known."
+          - "Puts critical systems into a site not yet assessed."
+          - "Best: safety and the extent of damage decide everything after it."
+          - "Commits to a date nobody can yet support."
+      - id: cs-7z-b-read-through
+        type: mcq
+        best: true
+        q: "The recovery plan was just rewritten after a reorganisation. Its owners want to check that the named people, phone numbers and steps are right. Each team can give one hour, and nothing in production may be touched. Which test is BEST?"
+        choices:
+          - "A parallel test"
+          - "A read-through with each team"
+          - "A full interruption test"
+          - "A simulation of the loss of the main site"
+        answer: 1
+        why: "The aim is to check the document itself within an hour and without touching systems, which is what a read-through does."
+        whys:
+          - "Runs recovery systems, which is more than an hour's work and more than the aim."
+          - "Best: it checks the people, numbers and steps within the hour."
+          - "Shuts down production, which is ruled out."
+          - "Rehearses a response, taking more time than allowed and testing more than the document."
+      - id: cs-7z-b-exercise-finding
+        type: mcq
+        best: true
+        q: "In a continuity exercise, staff at the alternate office could not reach corporate email, so they began sending customer files from personal accounts. As the security participant, what is BEST?"
+        choices:
+          - "Halt the exercise until corporate email is working again"
+          - "Report the staff involved for breaking the email policy"
+          - "Ignore it, since it was only an exercise"
+          - "Record a finding so the plan gets a secure channel"
+        answer: 3
+        why: "The exercise has found a real gap: the plan leaves people without a secure channel, so they improvise. Fixing the plan prevents it in a real event."
+        whys:
+          - "Loses the rest of the exercise's lessons."
+          - "Blames people for a gap in the plan."
+          - "The same thing would happen in a real disaster."
+          - "Best: it fixes the cause the exercise exposed."
+      - id: cs-7z-b-fence-line
+        type: mcq
+        best: true
+        q: "A data centre's fence is two kilometres long. The guard budget is fixed and allows one patrol an hour. Management wants intruders at the fence detected while they are still there. Which addition is BEST?"
+        choices:
+          - "Taller fencing with anti-climb toppings along the whole line"
+          - "More signs warning of prosecution"
+          - "Monitored fence-line intrusion detection and cameras"
+          - "A second guard patrol each hour"
+        answer: 2
+        why: "Sensors and cameras watched from the control room detect an intruder at the fence at any moment, which hourly patrols cannot."
+        whys:
+          - "Delays an intruder, but nobody may be there to notice."
+          - "Deters some, detects nobody."
+          - "Best: detection in real time without more guards."
+          - "Breaks the fixed guard budget."
+      - id: cs-7z-b-stolen-laptop
+        type: mcq
+        best: true
+        q: "An employee on a business trip finds her laptop stolen from her hotel room. She is unharmed. The laptop holds customer data and stays signed in to company systems. What should she do FIRST?"
+        choices:
+          - "Report the theft to the hotel's management and security staff"
+          - "Report it at once to the company's security contact"
+          - "Report it to the local police to get a crime reference"
+          - "Change her passwords from the hotel's business centre"
+        answer: 1
+        why: "Every minute the laptop's access and data remain live is exposure; the company's security contact can revoke access and wipe the device, which the others cannot."
+        whys:
+          - "Useful later, but the hotel cannot protect the company's data."
+          - "Best: it starts revocation and the remote wipe straight away."
+          - "Needed for insurance, but does nothing for the data."
+          - "Covers her passwords only, and a shared public computer is a risk of its own."

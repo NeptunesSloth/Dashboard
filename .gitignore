@@ -15,9 +15,13 @@ htmlcov/
 # never commit secrets or personal progress
 .env
 .env.*
+nereid_state.json*
 academy_state.json*
 
 # working folders
 research_notes/
 reports/
 .claude/
+
+# the download built by scripts/build_release.py (and the wheels it fetched)
+dist/

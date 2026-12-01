@@ -2,6 +2,8 @@
 (``l2``, ``ex``, dialogue lines, filled-in clozes), tokenised the way the reader tokenises a page.
 
     python scripts/lexicon_hit_rate.py fr ko     # share of word tokens with a non-weak hit, and the commonest misses
+
+The rate is also given per level of the course (A1 … C1; add-ons such as the conversations under their own name).
 """
 from __future__ import annotations
 
@@ -11,14 +13,21 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from sect_academy import lexicon, packs  # noqa: E402
+from nereid import lexicon, packs  # noqa: E402
 
 
-def sentences(lang: str) -> list[str]:
+def level_of(p: dict) -> str:
+    return str(p.get("level") or p.get("addon") or "")
+
+
+def sentences(lang: str, level: str | None = None) -> list[str]:
+    """Every sentence of the language's courses; with ``level``, only those of that level ("C1") or add-on ("talk")."""
     name = lexicon.LANGS[lang].split()[0]          # "French", "Korean", "Mandarin", ...
     out: list[str] = []
     for p in packs.load_all().values():
         if p.get("kind") != "language" or p.get("personal") or not str(p.get("language", "")).startswith(name):
+            continue
+        if level is not None and level_of(p) != level:
             continue
         for u in p["units"]:
             for it in u["items"]:
@@ -63,6 +72,12 @@ def main(argv: list[str]) -> None:
         rate, n, misses = hit_rate(lang, texts)
         print(f"{lang}: {len(texts)} sentences, {n} word tokens, hit rate {rate:.1%}, {len(misses)} distinct misses")
         print("   ", ", ".join(f"{w} ({c})" for w, c in misses.most_common(40)))
+        name = lexicon.LANGS[lang].split()[0]
+        levels = sorted({level_of(p) for p in packs.load_all().values() if p.get("kind") == "language"
+                         and not p.get("personal") and str(p.get("language", "")).startswith(name)} - {""},
+                        key=lambda v: (not v[:1].isupper(), v))
+        by = [(lv, hit_rate(lang, sentences(lang, lv))[0]) for lv in levels]
+        print("    by level:", ", ".join(f"{lv} {r:.1%}" for lv, r in by))
 
 
 if __name__ == "__main__":

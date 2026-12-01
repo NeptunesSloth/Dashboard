@@ -1,0 +1,103 @@
+# Contrast sets for CySA+ (contrast.py). Each "apart" line was checked against the members' definitions.
+course: cysa-plus
+sets:
+  - id: cy-cs-scan-types
+    title: "Credentialed, agent-based, passive and mapping scans"
+    apart: "A credentialed scan logs in from outside; an agent-based scan runs on each asset; a passive scan only watches traffic; a mapping scan finds what is live and how it connects."
+    items: [cy-2a-credentialed-scan, cy-2a-agent-based-scan, cy-2a-passive-scanning, cy-2x-mapping-scan]
+  - id: cy-cs-scoring
+    title: "CVSS, EPSS, KEV"
+    apart: "CVSS rates how severe a flaw is (0 to 10); EPSS gives the chance it will be exploited in 30 days; KEV lists flaws already exploited."
+    items: [cy-2c-cvss, cy-2c-epss, cy-2x-kev]
+  - id: cy-cs-false-results
+    title: "False positive and false negative"
+    apart: "A false positive reports a weakness that is not there; a false negative misses one that is."
+    items: [cy-2c-false-positive, cy-2c-false-negative]
+  - id: cy-cs-app-testing
+    title: "SAST, DAST, SCA, SBOM"
+    apart: "SAST reads the code without running it; DAST probes the running application from outside; SCA checks third-party components; an SBOM is the list of components itself."
+    items: [cy-2d-sast, cy-2d-dast, cy-2d-sca, cy-2d-sbom]
+  - id: cy-cs-models
+    title: "Kill Chain, Diamond Model, ATT&CK"
+    apart: "The Kill Chain is seven linear stages; the Diamond Model links adversary, capability, infrastructure and victim; ATT&CK is a matrix of goals and methods."
+    items: [cy-3a-kill-chain, cy-3a-diamond-model, cy-3a-attack]
+  - id: cy-cs-ttp
+    title: "Tactic, technique, procedure"
+    apart: "The tactic is the why (the goal), the technique the how (the method), the procedure exactly how one group did it."
+    items: [cy-3a-tactic, cy-3x-technique, cy-3x-procedure]
+  - id: cy-cs-contain-eradicate
+    title: "Containment and eradication"
+    apart: "Containment stops the spread (isolate hosts, disable accounts); eradication removes the intruder's presence and closes the way in."
+    items: [cy-3b-containment, cy-3b-eradication]
+  - id: cy-cs-exercises
+    title: "Tabletop and simulation exercises"
+    apart: "A tabletop talks through a scenario without touching systems; a simulation responds with real tools to a staged attack."
+    items: [cy-3b-tabletop, cy-3b-simulation]
+  - id: cy-cs-ir-documents
+    title: "IR plan, playbook, runbook"
+    apart: "The plan sets the overall approach (authority, roles, escalation); a playbook handles one type of incident; a runbook is one technical task step by step."
+    items: [cy-3b-ir-plan, cy-3b-playbook, cy-1y-runbook]
+  - id: cy-cs-mean-times
+    title: "Mean time to detect, respond, remediate, close"
+    apart: "From the activity starting to noticing it (detect); from noticing to containing (respond); from identifying to the fix in place (remediate); from opening a case to signing it off (close)."
+    items: [cy-4c-mttd, cy-4c-mtt-respond, cy-4c-mtt-remediate, cy-4c-mtt-close]
+  - id: cy-cs-detection-platforms
+    title: "EDR, XDR, UEBA, SOAR"
+    apart: "EDR is an agent on each computer; XDR correlates endpoints with email, identity, network and cloud; UEBA flags deviations from a learned baseline; SOAR runs response workflows across tools."
+    items: [cy-1x-edr, cy-1x-xdr, cy-1c-ueba, cy-1d-soar]
+  - id: cy-cs-identity
+    title: "SAML, OAuth 2.0, OIDC, Kerberos"
+    apart: "SAML sends signed XML statements for web sign-on; OAuth grants delegated access with tokens; OIDC adds an ID token; Kerberos uses tickets from a key distribution center."
+    items: [cy-1x-saml, cy-1x-oauth, cy-1x-oidc, cy-1x-kerberos]
+  - id: cy-cs-file-inclusion
+    title: "LFI and RFI"
+    apart: "LFI loads a file already on the server; RFI fetches and runs one from an address the attacker controls."
+    items: [cy-2x-lfi, cy-2x-rfi]
+  - id: cy-cs-intel-sources
+    title: "OSINT and closed-source intelligence"
+    apart: "OSINT comes from public sources; closed-source intelligence from paid subscriptions, private research or members-only communities."
+    items: [cy-1y-osint, cy-1y-closed-source]
+  - id: cy-cs-cvss-metrics
+    title: "CVSS base metrics"
+    apart: "AV: how close the attacker must be; AC: conditions outside their control; PR: access already held; UI: someone else must act; S: impact beyond the vulnerable component."
+    items: [cy-2x-attack-vector, cy-2x-attack-complexity, cy-2x-privileges-required, cy-2x-user-interaction, cy-2x-scope]
+  - id: cy-cs-ics
+    title: "SCADA and PLC"
+    apart: "SCADA gathers readings and sends commands across a wide area from a control room; a PLC is one industrial computer running control logic on site."
+    items: [cy-1x-scada, cy-1x-plc]
+  - id: cy-cs-analysis-tools
+    title: "Zeek, YARA, CyberChef"
+    apart: "Zeek turns traffic into per-protocol logs; YARA matches files or memory against rules; CyberChef decodes obfuscated data step by step."
+    items: [cy-1c-zeek, cy-1c-yara, cy-1c-cyberchef]
+  - id: cy-cs-offensive-tools
+    title: "Nessus, Nikto, Metasploit, Maltego"
+    apart: "Nessus scans networks for vulnerabilities; Nikto scans web servers; Metasploit confirms a weakness can be exploited; Maltego graphs relationships in open sources."
+    items: [cy-2x-nessus, cy-2b-nikto, cy-2b-metasploit, cy-2b-maltego]
+  - id: cy-cs-evidence
+    title: "Chain of custody, legal hold, order of volatility"
+    apart: "Chain of custody records who held the evidence; a legal hold stops deletion for litigation; order of volatility collects what disappears soonest first."
+    items: [cy-3c-chain-of-custody, cy-3c-legal-hold, cy-3x-order-of-volatility]
+  - id: cy-cs-iso
+    title: "ISO/IEC 27001 and 27002"
+    apart: "27001 sets the requirements for an ISMS and can be certified against; 27002 is the catalogue of controls with guidance, not certified against."
+    items: [cy-2x-iso-27001, cy-2x-iso-27002]
+  - id: cy-cs-dlp-casb
+    title: "DLP and CASB"
+    apart: "DLP inspects data for sensitive content wherever it is; a CASB sits between users and cloud services and controls which apps and what data."
+    items: [cy-1x-dlp, cy-1x-casb]
+  - id: cy-cs-iac-scanners
+    title: "Trivy and Checkov"
+    apart: "Trivy scans container images, file systems and repositories for vulnerabilities and secrets; Checkov checks infrastructure-as-code templates before deployment."
+    items: [cy-2b-trivy, cy-2b-checkov]
+  - id: cy-cs-log-work
+    title: "Log correlation and log enrichment"
+    apart: "Correlation links records from different sources into one activity; enrichment adds context a record did not carry."
+    items: [cy-3x-log-correlation, cy-3x-log-enrichment]
+  - id: cy-cs-service-targets
+    title: "SLA, SLO, KPI"
+    apart: "An SLA is a formal commitment to another party; an SLO is an internal measurable target; a KPI is a metric chosen to show progress towards a goal."
+    items: [cy-4x-sla, cy-2d-slo, cy-4x-kpi]
+  - id: cy-cs-risk
+    title: "Inherent and residual risk"
+    apart: "Inherent risk is before any safeguard; residual risk is what is left after them."
+    items: [cy-2d-inherent-risk, cy-2d-residual-risk]

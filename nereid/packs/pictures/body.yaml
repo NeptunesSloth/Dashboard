@@ -1,0 +1,23 @@
+# A shared picture: the same pins serve every language (see docs/ACADEMY_CONTENT.md,
+# "Picture lessons"). x and y are percent of the 1200x900 painting, from the top left.
+# These are best guesses for the composition in docs/ART_PIPELINE.md "Round 3"; once the
+# painting exists, check them with:  python scripts/pin_preview.py body
+# Never rename a pin id: <item id>-<pin id> is the key of saved progress.
+id: body
+title: "The body"
+brief: "Anatomy chart: front view on the left (centre x=28), back view on the right (centre x=74), standing, arms held a little away from the sides."
+pins:
+  - {id: head, x: 28.5, y: 11, en: head}
+  - {id: neck, x: 28.5, y: 21, en: neck}
+  - {id: shoulder, x: 66.5, y: 26.5, en: shoulder}
+  - {id: arm, x: 20.5, y: 32, en: arm}
+  - {id: elbow, x: 38.5, y: 41.5, en: elbow}
+  - {id: hand, x: 14.5, y: 54, en: hand}
+  - {id: finger, x: 43, y: 57.5, en: finger}
+  - {id: chest, x: 28.5, y: 31, en: chest}
+  - {id: stomach, x: 28.5, y: 39, en: stomach}
+  - {id: back, x: 74, y: 33, en: back}
+  - {id: leg, x: 24.5, y: 66, en: leg}
+  - {id: knee, x: 32.5, y: 70, en: knee}
+  - {id: foot, x: 23.5, y: 91, en: foot}
+  - {id: toe, x: 33.5, y: 93, en: toe}

@@ -1,0 +1,692 @@
+# The starter shelf: public-domain stories, essays and famous poems shipped with the app, so the
+# Read tab has something to open on day one, at every level from A2 to C1. Read-only; never copied into the user's books folder.
+# See README.md for the rules every entry must meet (checked by tests/test_shelf.py).
+#
+# Each text is nereid/shelf/<lang>/<slug>.txt (UTF-8, the work only: no archive header,
+# licence block or footer). Its id in the app is shelf:<lang>:<slug>.
+# Fields: title, author, died (year), published (year of first publication), first_published_in,
+# level (a judgement, CEFR-style: "B1" or an upward range "A2–B1"; each language lists its texts easiest
+# first, and the shelf keeps that order), source (the page the text was taken from), public_domain (why).
+# The rule: the author died before 1955 and the work was first published before 1931. An entry
+# outside it must argue its case in pd_exception (two texts do: ごん狐 and 메밀꽃 필 무렵).
+
+licence: >
+  Every text and poem here is in the public domain. Our additions (the English lines of the poems,
+  the readings, this manifest) are released under the same terms as the rest of the app.
+  The texts were taken from Wikisource and Aozora Bunko transcriptions; we credit the work, its
+  author and the source page, and claim nothing in the texts themselves.
+
+texts:
+  # --- Spanish
+  - slug: quiroga-la-tortuga-gigante
+    lang: es
+    title: La tortuga gigante
+    author: Horacio Quiroga
+    died: 1937
+    published: 1918
+    first_published_in: "Cuentos de la selva para los niños (Buenos Aires, 1918)"
+    level: A2–B1
+    source: https://es.wikisource.org/wiki/La_tortuga_gigante
+    public_domain: "Author died 1937, more than 80 years ago: public domain in Uruguay, Argentina, Spain, the EU and every country with a term of life + 80 or less. First published 1918, before 1931, so public domain in the US."
+  - slug: quiroga-la-abeja-haragana
+    lang: es
+    title: La abeja haragana
+    author: Horacio Quiroga
+    died: 1937
+    published: 1918
+    first_published_in: "Cuentos de la selva para los niños (Buenos Aires, 1918)"
+    level: A2–B1
+    source: https://es.wikisource.org/wiki/La_abeja_haragana
+    public_domain: "Author died 1937, more than 80 years ago: public domain in every country with a term of life + 80 or less. First published 1918, before 1931, so public domain in the US."
+  - slug: quiroga-las-medias-de-los-flamencos
+    lang: es
+    title: Las medias de los flamencos
+    author: Horacio Quiroga
+    died: 1937
+    published: 1918
+    first_published_in: "Cuentos de la selva para los niños (Buenos Aires, 1918)"
+    level: A2–B1
+    note: "One slip of the transcription (tięnen) is put right (tienen)."
+    source: https://es.wikisource.org/wiki/Las_medias_de_los_flamencos
+    public_domain: "Author died 1937, more than 80 years ago: public domain in every country with a term of life + 80 or less. First published 1918, before 1931, so public domain in the US."
+  - slug: quiroga-el-loro-pelado
+    lang: es
+    title: El loro pelado
+    author: Horacio Quiroga
+    died: 1937
+    published: 1918
+    first_published_in: "Cuentos de la selva para los niños (Buenos Aires, 1918)"
+    level: A2–B1
+    note: "The first letter, a picture in the scan, is written out (Había). The monosyllables the 1918 edition still accents (fué, vió, dió) are written as today; the parrot's syllables Bu-en dí-a keep their accent."
+    source: https://es.wikisource.org/wiki/El_loro_pelado
+    public_domain: "Author died 1937, more than 80 years ago: public domain in Uruguay, Argentina, Spain, the EU and every country with a term of life + 80 or less. First published 1918, before 1931, so public domain in the US."
+  - slug: samaniego-fabulas
+    lang: es
+    title: Fábulas (La lechera y otras tres)
+    author: Félix María Samaniego
+    died: 1801
+    published: 1781
+    first_published_in: "Fábulas en verso castellano (Valencia, 1781–1784)"
+    level: B1
+    note: "Four verse fables: La lechera, Los dos amigos y el oso, El ratón de la corte y el del campo, La zorra y la cigüeña. The last two come from an 1882 edition; its spelling (the preposition á, Raton, fué) is brought up to date. In La lechera, four slips of the online copy are put right from the standard text (sí, me rodeen, cómo, su cantarillo)."
+    source: https://es.wikisource.org/wiki/F%C3%A1bulas_de_Samaniego
+    public_domain: "Author died 1801; first published 1781–1784. Public domain everywhere."
+  - slug: marti-bebe-y-el-senor-don-pomposo
+    lang: es
+    title: Bebé y el señor don Pomposo
+    author: José Martí
+    died: 1895
+    published: 1889
+    first_published_in: "La Edad de Oro (New York, 1889), the children's monthly Martí wrote alone"
+    level: B1
+    source: https://es.wikisource.org/wiki/Beb%C3%A9_y_el_se%C3%B1or_don_Pomposo
+    public_domain: "Author died 1895; first published 1889. Public domain everywhere."
+  - slug: marti-la-muneca-negra
+    lang: es
+    title: La muñeca negra
+    author: José Martí
+    died: 1895
+    published: 1889
+    first_published_in: "La Edad de Oro (New York, 1889)"
+    level: B1
+    source: https://es.wikisource.org/wiki/La_mu%C3%B1eca_negra
+    public_domain: "Author died 1895; first published 1889. Public domain everywhere."
+  - slug: quiroga-el-almohadon-de-pluma
+    lang: es
+    title: El almohadón de pluma
+    author: Horacio Quiroga
+    died: 1937
+    published: 1907
+    first_published_in: "Caras y Caretas no. 458 (Buenos Aires, 13 July 1907), as El almohadón de plumas; Cuentos de amor de locura y de muerte (Buenos Aires, 1917); text of the 1918 edition"
+    level: B2
+    note: "The monosyllables the 1918 edition still accents (fué, dió) are written as today, and one slip of the transcription (şu) is put right (su)."
+    source: https://es.wikisource.org/wiki/El_almohad%C3%B3n_de_pluma
+    public_domain: "Author died 1937, more than 80 years ago: public domain in Uruguay, Argentina, Spain, the EU and every country with a term of life + 80 or less. First published 1907, before 1931, so public domain in the US."
+  - slug: becquer-el-rayo-de-luna
+    lang: es
+    title: El rayo de luna
+    author: Gustavo Adolfo Bécquer
+    died: 1870
+    published: 1862
+    first_published_in: "El Contemporáneo (Madrid), in two parts, 12 and 13 February 1862"
+    level: B2
+    source: https://es.wikisource.org/wiki/El_rayo_de_luna
+    public_domain: "Author died 1870; first published 1862. Public domain everywhere."
+  - slug: clarin-adios-cordera
+    lang: es
+    title: ¡Adiós, Cordera!
+    author: Leopoldo Alas «Clarín»
+    died: 1901
+    published: 1892
+    first_published_in: "El Liberal (Madrid, 27 July 1892); El Señor y lo demás, son cuentos (Madrid, 1893); text of the 1919 edition"
+    level: B2
+    note: "The monosyllables the 1919 edition still accents (fué, vió, dió) are written as today. Antón and the children speak some Asturian (prao, neños, xatu)."
+    source: https://es.wikisource.org/wiki/%C2%A1Adi%C3%B3s,_Cordera!
+    public_domain: "Author died 1901; first published 1892. Public domain everywhere."
+  - slug: dario-el-rey-burgues
+    lang: es
+    title: El rey burgués
+    author: Rubén Darío
+    died: 1916
+    published: 1887
+    first_published_in: "La Época (Santiago de Chile, 4 November 1887); Azul... (Valparaíso, 1888); text of the 1917 edition"
+    level: B2–C1
+    note: "The opening ¡A, a picture in that edition, is written out (¡Amigo!); the verse caption printed under an illustration is left out."
+    source: https://es.wikisource.org/wiki/El_rey_burgu%C3%A9s
+    public_domain: "Author died 1916; first published 1887. Public domain everywhere."
+  - slug: larra-vuelva-usted-manana
+    lang: es
+    title: Vuelva usted mañana
+    author: Mariano José de Larra
+    died: 1837
+    published: 1833
+    first_published_in: "El Pobrecito Hablador (Madrid, 14 January 1833)"
+    level: C1
+    note: "Fifteen note marks ([1] … [15]) whose notes the transcription does not carry are left out; the words in square brackets are the source's."
+    source: https://es.wikisource.org/wiki/Vuelva_usted_ma%C3%B1ana
+    public_domain: "Author died 1837; first published 1833. Public domain everywhere."
+  # --- French
+  - slug: perrault-le-petit-chaperon-rouge
+    lang: fr
+    title: Le Petit Chaperon rouge
+    author: Charles Perrault
+    died: 1703
+    published: 1697
+    first_published_in: "Histoires ou contes du temps passé (Paris, 1697); text of the 1902 edition"
+    level: A2–B1
+    source: https://fr.wikisource.org/wiki/Contes_de_Perrault_(%C3%A9d._1902)/Le_petit_Chaperon_rouge
+    public_domain: "Author died 1703; first published 1697. Public domain everywhere."
+  - slug: segur-les-malheurs-de-sophie
+    lang: fr
+    title: Les Malheurs de Sophie (I–IV)
+    author: Comtesse de Ségur
+    died: 1874
+    published: 1858
+    first_published_in: "Les Malheurs de Sophie (Paris, Hachette, Bibliothèque rose, 1858); text of the 1929 Hachette edition"
+    level: A2–B1
+    note: "The first four chapters (source pages /1 to /4): La poupée de cire, L’enterrement, La chaux, Les petits poissons. The speakers’ names, printed in small capitals, are written with a capital letter (Sophie., La bonne.); the captions of the edition’s four pictures are left out, and the eight sentences its pictures cut in two are joined."
+    source: https://fr.wikisource.org/wiki/Les_Malheurs_de_Sophie/1
+    public_domain: "Author died 1874; first published 1858. Public domain everywhere."
+  - slug: daudet-la-chevre-de-monsieur-seguin
+    lang: fr
+    title: La Chèvre de M. Seguin
+    author: Alphonse Daudet
+    died: 1897
+    published: 1866
+    first_published_in: "L’Événement (1866); Lettres de mon moulin (Paris, 1869)"
+    level: B1
+    source: https://fr.wikisource.org/wiki/Lettres_de_mon_moulin/La_ch%C3%A8vre_de_monsieur_Seguin
+    public_domain: "Author died 1897; first published 1866. Public domain everywhere."
+  - slug: daudet-la-derniere-classe
+    lang: fr
+    title: La Dernière Classe
+    author: Alphonse Daudet
+    died: 1897
+    published: 1872
+    first_published_in: "L’Événement (Paris, 13 May 1872); Contes du lundi (Paris, Lemerre, 1873); text of the 1880 Lemerre edition"
+    level: B1
+    source: https://fr.wikisource.org/wiki/Les_Contes_du_lundi/La_Derni%C3%A8re_classe
+    public_domain: "Author died 1897; first published 1872. Public domain everywhere."
+  - slug: maupassant-aux-champs
+    lang: fr
+    title: Aux champs
+    author: Guy de Maupassant
+    died: 1893
+    published: 1882
+    first_published_in: "Le Gaulois (31 October 1882); Contes de la bécasse (Paris, 1883); text of the Havard edition, 1894"
+    level: B1
+    source: https://fr.wikisource.org/wiki/Contes_de_la_b%C3%A9casse_(Havard,_1894)/Aux_champs
+    public_domain: "Author died 1893; first published 1882. Public domain everywhere."
+  - slug: maupassant-la-parure
+    lang: fr
+    title: La Parure
+    author: Guy de Maupassant
+    died: 1893
+    published: 1884
+    first_published_in: "Le Gaulois (17 February 1884); Contes du jour et de la nuit (Paris, 1885)"
+    level: B1–B2
+    source: https://fr.wikisource.org/wiki/Contes_du_jour_et_de_la_nuit_(%C3%A9d._Flammarion,_1885)/La_Parure
+    public_domain: "Author died 1893; first published 1884. Public domain everywhere."
+  - slug: maupassant-la-ficelle
+    lang: fr
+    title: La Ficelle
+    author: Guy de Maupassant
+    died: 1893
+    published: 1883
+    first_published_in: "Le Gaulois (25 November 1883); Miss Harriet (Paris, 1884); text of the Conard edition, 1910"
+    level: B1–B2
+    note: "The edition's closing line on where the story first appeared is left out."
+    source: https://fr.wikisource.org/wiki/Miss_Harriet_(recueil)/%C3%89dition_Conard,_1910/La_Ficelle
+    public_domain: "Author died 1893; first published 1883. Public domain everywhere."
+  - slug: zola-l-attaque-du-moulin
+    lang: fr
+    title: L’Attaque du moulin
+    author: Émile Zola
+    died: 1902
+    published: 1880
+    first_published_in: "Les Soirées de Médan (Paris, Charpentier, 1880)"
+    level: B2–C1
+    source: https://fr.wikisource.org/wiki/Les_Soir%C3%A9es_de_M%C3%A9dan/L%E2%80%99Attaque_du_moulin
+    public_domain: "Author died 1902; first published 1880. Public domain everywhere."
+  - slug: flaubert-un-coeur-simple
+    lang: fr
+    title: Un cœur simple
+    author: Gustave Flaubert
+    died: 1880
+    published: 1877
+    first_published_in: "Trois Contes (Paris, Charpentier, 1877)"
+    level: C1
+    source: https://fr.wikisource.org/wiki/Trois_Contes_(Flaubert)/Un_C%C5%93ur_simple
+    public_domain: "Author died 1880; first published 1877. Public domain everywhere."
+  - slug: hugo-claude-gueux
+    lang: fr
+    title: Claude Gueux
+    author: Victor Hugo
+    died: 1885
+    published: 1834
+    first_published_in: "La Revue de Paris (6 July 1834); text of the Œuvres complètes (Imprimerie nationale)"
+    level: C1
+    source: https://fr.wikisource.org/wiki/Claude_Gueux
+    public_domain: "Author died 1885; first published 1834. Public domain everywhere."
+  # --- Chinese (simplified, as zh.wikisource's own zh-hans conversion gives it; a variant it leaves, such as
+  # 著 for the particle 着, is written as mainland simplified editions print it, and the note says so)
+  - slug: xu-dishan-luo-hua-sheng
+    lang: zh
+    title: 落花生
+    author: 许地山 (Xu Dishan)
+    died: 1941
+    published: 1922
+    first_published_in: "《小说月报》 vol. 13 no. 8 (10 August 1922), signed 落华生; 《空山灵雨》 (1925)"
+    level: A2–B1
+    note: "The author writes 底 where later usage has 的 (花生底好处); it is kept as he wrote it."
+    source: https://zh.wikisource.org/wiki/落花生
+    public_domain: "Author died 1941: public domain in China and Taiwan (life + 50) since 1992 and in every life + 70 or life + 80 country. First published 1922, before 1931, so public domain in the US."
+  - slug: luxun-yi-jian-xiao-shi
+    lang: zh
+    title: 一件小事
+    author: 鲁迅 (Lu Xun)
+    died: 1936
+    published: 1919
+    first_published_in: "《晨报·周年纪念增刊》 (1 December 1919); 《呐喊》 (1923)"
+    level: B1
+    note: "著 as the particle (带著, 吹著) is written 着, as mainland simplified editions print it."
+    source: https://zh.wikisource.org/wiki/一件小事
+    public_domain: "Author died 1936: public domain in China and Taiwan (life + 50) since 1987 and in every life + 70 or life + 80 country. First published 1919, before 1931, so public domain in the US."
+  - slug: zhu-ziqing-bei-ying
+    lang: zh
+    title: 背影
+    author: 朱自清 (Zhu Ziqing)
+    died: 1948
+    published: 1925
+    first_published_in: "《文学周报》 no. 200 (November 1925)"
+    level: B1
+    note: "馀 is written 余, as mainland simplified editions print it."
+    source: https://zh.wikisource.org/wiki/背影
+    public_domain: "Author died 1948: public domain in China (life + 50) since 1999 and in every life + 70 country since 2019. First published 1925, before 1931, so public domain in the US."
+  - slug: zhu-ziqing-cong-cong
+    lang: zh
+    title: 匆匆
+    author: 朱自清 (Zhu Ziqing)
+    died: 1948
+    published: 1922
+    first_published_in: "《时事新报·文学旬刊》 (11 April 1922); 《踪迹》 (1924)"
+    level: B1
+    note: "Text of 《踪迹》, ending with its date (三 二八, 28 March). 賸 is written 剩 and 澘澘 潸潸, as mainland simplified editions print them."
+    source: https://zh.wikisource.org/wiki/匆匆
+    public_domain: "Author died 1948: public domain in China (life + 50) since 1999 and in every life + 70 country since 2019. First published 1922, before 1931, so public domain in the US."
+  - slug: luxun-feng-zheng
+    lang: zh
+    title: 风筝
+    author: 鲁迅 (Lu Xun)
+    died: 1936
+    published: 1925
+    first_published_in: "《语丝》 no. 12 (2 February 1925); 《野草》 (1927)"
+    level: B1
+    note: "偸 is written 偷, as mainland simplified editions print it."
+    source: https://zh.wikisource.org/wiki/風箏
+    public_domain: "Author died 1936: public domain in China and Taiwan since 1987 and in every life + 70 or life + 80 country. First published 1925, before 1931, so public domain in the US."
+  - slug: luxun-tu-he-mao
+    lang: zh
+    title: 兔和猫
+    author: 鲁迅 (Lu Xun)
+    died: 1936
+    published: 1922
+    first_published_in: "《晨报副刊》 (10 October 1922); 《呐喊》 (1923)"
+    level: B1
+    note: "餧 is written 喂, as mainland simplified editions print it; the rare 䜿 (䜿起耳朵) is kept."
+    source: https://zh.wikisource.org/wiki/兔和貓
+    public_domain: "Author died 1936: public domain in China and Taiwan since 1987 and in every life + 70 or life + 80 country. First published 1922, before 1931, so public domain in the US."
+  - slug: luxun-cong-baicaoyuan-dao-sanwei-shuwu
+    lang: zh
+    title: 从百草园到三味书屋
+    author: 鲁迅 (Lu Xun)
+    died: 1936
+    published: 1926
+    first_published_in: "《莽原》 vol. 1 no. 19 (10 October 1926); 《朝花夕拾》 (1928)"
+    level: B1–B2
+    note: "著 as the particle (挂著, 睡不著) is written 着, and 繋 系, as mainland simplified editions print them."
+    source: https://zh.wikisource.org/wiki/從百草園到三味書屋
+    public_domain: "Author died 1936: public domain in China and Taiwan since 1987 and in every life + 70 or life + 80 country. First published 1926, before 1931, so public domain in the US."
+  - slug: luxun-kong-yi-ji
+    lang: zh
+    title: 孔乙己
+    author: 鲁迅 (Lu Xun)
+    died: 1936
+    published: 1919
+    first_published_in: "《新青年》 vol. 6 no. 4 (April 1919); 《呐喊》 (1923)"
+    level: B2
+    note: "偸 is written 偷 and 儍 傻, as mainland simplified editions print them."
+    source: https://zh.wikisource.org/wiki/孔乙己
+    public_domain: "Author died 1936: public domain in China and Taiwan since 1987 and in every life + 70 or life + 80 country. First published 1919, before 1931, so public domain in the US."
+  - slug: luxun-gu-xiang
+    lang: zh
+    title: 故乡
+    author: 鲁迅 (Lu Xun)
+    died: 1936
+    published: 1921
+    first_published_in: "《新青年》 vol. 9 no. 1 (May 1921); 《呐喊》 (1923)"
+    level: B2
+    note: "馀 is written 余 and 偸 偷, as mainland simplified editions print them."
+    source: https://zh.wikisource.org/wiki/故鄉
+    public_domain: "Author died 1936: public domain in China and Taiwan since 1987 and in every life + 70 or life + 80 country. First published 1921, before 1931, so public domain in the US."
+  - slug: luxun-she-xi
+    lang: zh
+    title: 社戏
+    author: 鲁迅 (Lu Xun)
+    died: 1936
+    published: 1922
+    first_published_in: "《小说月报》 vol. 13 no. 12 (December 1922); 《呐喊》 (1923)"
+    level: B2
+    note: "偸 is written 偷, 賸 剩 and 馀 余, as mainland simplified editions print them."
+    source: https://zh.wikisource.org/wiki/社戲
+    public_domain: "Author died 1936: public domain in China and Taiwan since 1987 and in every life + 70 or life + 80 country. First published 1922, before 1931, so public domain in the US."
+  - slug: zhu-ziqing-he-tang-yue-se
+    lang: zh
+    title: 荷塘月色
+    author: 朱自清 (Zhu Ziqing)
+    died: 1948
+    published: 1927
+    first_published_in: "《小说月报》 vol. 18 no. 7 (10 July 1927); 《背影》 (1928)"
+    level: B2
+    note: "Text of 《背影》 (开明书店, 1928). The lines it quotes from 梁元帝《采莲赋》 and 《西洲曲》 are classical Chinese. 馀 is written 余, as mainland simplified editions print it."
+    source: https://zh.wikisource.org/wiki/荷塘月色
+    public_domain: "Author died 1948: public domain in China (life + 50) since 1999 and in every life + 70 country since 2019. First published 1927, before 1931, so public domain in the US."
+  - slug: luxun-teng-ye-xian-sheng
+    lang: zh
+    title: 藤野先生
+    author: 鲁迅 (Lu Xun)
+    died: 1936
+    published: 1926
+    first_published_in: "《莽原》 vol. 1 no. 23 (10 December 1926); 《朝花夕拾》 (1928)"
+    level: B2
+    note: "著 as the particle (戴著, 接著) is written 着 (著作 stays), 仿彿 (a half-converted 彷彿) 仿佛 and 馀 余, as mainland simplified editions print them."
+    source: https://zh.wikisource.org/wiki/藤野先生
+    public_domain: "Author died 1936: public domain in China and Taiwan since 1987 and in every life + 70 or life + 80 country. First published 1926, before 1931, so public domain in the US."
+  - slug: luxun-zhu-fu
+    lang: zh
+    title: 祝福
+    author: 鲁迅 (Lu Xun)
+    died: 1936
+    published: 1924
+    first_published_in: "《东方杂志》 vol. 21 no. 6 (25 March 1924); 《彷徨》 (1926)"
+    level: B2–C1
+    note: "著 as the particle (接著, 带著) is written 着, as mainland simplified editions print it."
+    source: https://zh.wikisource.org/wiki/祝福
+    public_domain: "Author died 1936: public domain in China and Taiwan since 1987 and in every life + 70 or life + 80 country. First published 1924, before 1931, so public domain in the US."
+  - slug: luxun-a-q-zheng-zhuan
+    lang: zh
+    title: 阿Q正传
+    author: 鲁迅 (Lu Xun)
+    died: 1936
+    published: 1921
+    first_published_in: "《晨报副刊》, in parts, 4 December 1921 – 12 February 1922; 《呐喊》 (1923)"
+    level: C1
+    note: "Text of 《鲁迅全集》 (1948). 偸 is written 偷, 馀 余, 矇眬 蒙眬 and 宣德𬬻 宣德炉, as mainland simplified editions print them."
+    source: https://zh.wikisource.org/wiki/阿Q正傳
+    public_domain: "Author died 1936: public domain in China and Taiwan since 1987 and in every life + 70 or life + 80 country. First published 1921–1922, before 1931, so public domain in the US."
+  # --- Japanese (Aozora Bunko, 新字新仮名 editions; ruby readings removed)
+  - slug: miyazawa-chumon-no-oi-ryoriten
+    lang: ja
+    title: 注文の多い料理店
+    author: 宮沢賢治 (Miyazawa Kenji)
+    died: 1933
+    published: 1924
+    first_published_in: "「イーハトヴ童話　注文の多い料理店」 (杜陵出版部・東京光原社, 1 December 1924)"
+    level: A2–B1
+    source: https://www.aozora.gr.jp/cards/000081/card43754.html
+    public_domain: "Author died 1933; first published 1924. Public domain in Japan (Aozora Bunko lists it as out of copyright), in the US and in every country with a term of life + 80 or less; a longer term (Mexico, life + 100) may differ."
+  - slug: miyazawa-donguri-to-yamaneko
+    lang: ja
+    title: どんぐりと山猫
+    author: 宮沢賢治 (Miyazawa Kenji)
+    died: 1933
+    published: 1924
+    first_published_in: "「イーハトヴ童話　注文の多い料理店」 (杜陵出版部・東京光原社, 1 December 1924)"
+    level: A2–B1
+    source: https://www.aozora.gr.jp/cards/000081/card43752.html
+    public_domain: "Author died 1933; first published 1924. Public domain in Japan (Aozora Bunko lists it as out of copyright), in the US and in every country with a term of life + 80 or less; a longer term (Mexico, life + 100) may differ."
+  - slug: arishima-hitofusa-no-budo
+    lang: ja
+    title: 一房の葡萄
+    author: 有島武郎 (Arishima Takeo)
+    died: 1923
+    published: 1920
+    first_published_in: "「赤い鳥」 August 1920"
+    level: A2–B1
+    note: "Aozora's one 外字 (「言＋墟のつくり」, 譃, an old form of 嘘, in 嘘つき) is written 嘘, as modern editions print it."
+    source: https://www.aozora.gr.jp/cards/000025/card211.html
+    public_domain: "Author died 1923; first published 1920. Public domain everywhere (Aozora Bunko lists it as out of copyright)."
+  - slug: niimi-gongitsune
+    lang: ja
+    title: ごん狐
+    author: 新美南吉 (Niimi Nankichi)
+    died: 1943
+    published: 1932
+    first_published_in: "「赤い鳥」 復刊第3巻第1号 (January 1932); 「花のき村と盗人たち」 (帝国教育出版部, 1943)"
+    level: A2–B1
+    source: https://www.aozora.gr.jp/cards/000121/card628.html
+    public_domain: "Author died 1943: public domain in Japan since 1 January 1994 (life + 50, the term until 2018; the 2018 change to life + 70 revived nothing), and in every life + 70 or life + 80 country. Aozora Bunko lists it as out of copyright."
+    pd_exception: "First published January 1932, after the 1931 line. It was already out of copyright in Japan on 1 January 1996 (the author died in 1943 and Japan's term was then life + 50, ending 31 December 1993), so the URAA restored no US copyright, and it was never registered or renewed in the US: public domain in the US too, the same case as 宮沢賢治「雨ニモマケズ」 on this shelf."
+  - slug: akutagawa-kumo-no-ito
+    lang: ja
+    title: 蜘蛛の糸
+    author: 芥川龍之介 (Akutagawa Ryūnosuke)
+    died: 1927
+    published: 1918
+    first_published_in: "「赤い鳥」 July 1918"
+    level: B1
+    note: "The one 外字 (犍, in 犍陀多) is written as the Unicode character."
+    source: https://www.aozora.gr.jp/cards/000879/card92.html
+    public_domain: "Author died 1927; first published 1918. Public domain in Japan (Aozora Bunko lists it as out of copyright), in the US and in every country with a term of life + 80 or less; a longer term (Mexico, life + 100) may differ."
+  - slug: akutagawa-torokko
+    lang: ja
+    title: トロッコ
+    author: 芥川龍之介 (Akutagawa Ryūnosuke)
+    died: 1927
+    published: 1922
+    first_published_in: "「大観」 March 1922"
+    level: B1
+    note: "Aozora's 外字 「均のつくり」 (匀, Akutagawa's form of にお(い)) is written 匂, as modern editions print it."
+    source: https://www.aozora.gr.jp/cards/000879/card43016.html
+    public_domain: "Author died 1927; first published 1922. Public domain in Japan (Aozora Bunko lists it as out of copyright), in the US and in every country with a term of life + 80 or less; a longer term (Mexico, life + 100) may differ."
+  - slug: miyazawa-yamanashi
+    lang: ja
+    title: やまなし
+    author: 宮沢賢治 (Miyazawa Kenji)
+    died: 1933
+    published: 1923
+    first_published_in: "「岩手毎日新聞」 8 April 1923"
+    level: B1
+    source: https://www.aozora.gr.jp/cards/000081/card46605.html
+    public_domain: "Author died 1933; first published 1923. Public domain in Japan (Aozora Bunko lists it as out of copyright), in the US and in every country with a term of life + 80 or less; a longer term (Mexico, life + 100) may differ."
+  - slug: akutagawa-toshishun
+    lang: ja
+    title: 杜子春
+    author: 芥川龍之介 (Akutagawa Ryūnosuke)
+    died: 1927
+    published: 1920
+    first_published_in: "「赤い鳥」 July 1920"
+    level: B1
+    source: https://www.aozora.gr.jp/cards/000879/card43015.html
+    public_domain: "Author died 1927; first published 1920. Public domain in Japan (Aozora Bunko lists it as out of copyright), in the US and in every country with a term of life + 80 or less; a longer term (Mexico, life + 100) may differ."
+  - slug: akutagawa-mikan
+    lang: ja
+    title: 蜜柑
+    author: 芥川龍之介 (Akutagawa Ryūnosuke)
+    died: 1927
+    published: 1919
+    first_published_in: "「新潮」 May 1919"
+    level: B1–B2
+    source: https://www.aozora.gr.jp/cards/000879/card43017.html
+    public_domain: "Author died 1927; first published 1919. Public domain in Japan (Aozora Bunko lists it as out of copyright), in the US and in every country with a term of life + 80 or less; a longer term (Mexico, life + 100) may differ."
+  - slug: mori-takasebune
+    lang: ja
+    title: 高瀬舟
+    author: 森鴎外 (Mori Ōgai)
+    died: 1922
+    published: 1916
+    first_published_in: "「中央公論」 第31年第1号 (1 January 1916)"
+    level: B2
+    source: https://www.aozora.gr.jp/cards/000129/card45245.html
+    public_domain: "Author died 1922; first published 1916. Public domain everywhere (Aozora Bunko lists it as out of copyright)."
+  - slug: natsume-yume-juya
+    lang: ja
+    title: 夢十夜
+    author: 夏目漱石 (Natsume Sōseki)
+    died: 1916
+    published: 1908
+    first_published_in: "「東京朝日新聞」, 25 July – 5 August 1908"
+    level: B2–C1
+    note: "Aozora's 外字 are written as the Unicode characters: 「目＋爭」 as 睜 (twice, 眼を睜る) and 「楫のつくり＋戈」 as 戢."
+    source: https://www.aozora.gr.jp/cards/000148/card799.html
+    public_domain: "Author died 1916; first published 1908. Public domain everywhere (Aozora Bunko lists it as out of copyright)."
+  - slug: kajii-remon
+    lang: ja
+    title: 檸檬
+    author: 梶井基次郎 (Kajii Motojirō)
+    died: 1932
+    published: 1925
+    first_published_in: "「青空」 創刊号 (青空社, January 1925)"
+    level: B2–C1
+    note: "Aozora's one 外字 (「さんずい＋闊」, JIS 2-79-45, U+24103 𤄃, in 濶歩) is written 濶, its common form."
+    source: https://www.aozora.gr.jp/cards/000074/card424.html
+    public_domain: "Author died 1932; first published 1925. Public domain in Japan (Aozora Bunko lists it as out of copyright), in the US and in every country with a term of life + 80 or less; a longer term (Mexico, life + 100) may differ."
+  - slug: natsume-watakushi-no-kojin-shugi
+    lang: ja
+    title: 私の個人主義
+    author: 夏目漱石 (Natsume Sōseki)
+    died: 1916
+    published: 1915
+    first_published_in: "A lecture at the 学習院輔仁会, 25 November 1914; first printed in 『現代文集』 (実業之世界社, 12 March 1915), then in 「輔仁会雑誌」 no. 95 (22 March 1915) as 「輔仁会に於ける講演」"
+    level: C1
+    source: https://www.aozora.gr.jp/cards/000148/card772.html
+    public_domain: "Author died 1916; first published 1915. Public domain everywhere (Aozora Bunko lists it as out of copyright)."
+  # --- Korean
+  - slug: bang-jeonghwan-geumdokki
+    lang: ko
+    title: 금도끼
+    author: 방정환 (Bang Jeong-hwan)
+    died: 1931
+    published: 1924
+    first_published_in: "「어린이」 February 1924"
+    level: A2
+    source: https://ko.wikisource.org/wiki/금도끼
+    public_domain: "Author died 1931; first published 1924. Public domain in Korea, in the US and in every country with a term of life + 80 or less; a longer term (Mexico, life + 100) may differ."
+  - slug: bang-jeonghwan-horangi-hyeongnim
+    lang: ko
+    title: 호랑이 형님
+    author: 방정환 (Bang Jeong-hwan)
+    died: 1931
+    published: 1926
+    first_published_in: "「어린이」 January 1926"
+    level: A2–B1
+    source: https://ko.wikisource.org/wiki/호랑이_형님
+    public_domain: "Author died 1931; first published 1926. Public domain in Korea, in the US and in every country with a term of life + 80 or less; a longer term (Mexico, life + 100) may differ."
+  - slug: bang-jeonghwan-sigoljwi-seoul-gugyeong
+    lang: ko
+    title: 시골쥐 서울 구경
+    author: 방정환 (Bang Jeong-hwan)
+    died: 1931
+    published: 1926
+    first_published_in: "「어린이」 October 1926"
+    level: A2–B1
+    source: https://ko.wikisource.org/wiki/시골쥐_서울_구경
+    public_domain: "Author died 1931; first published 1926. Public domain in Korea, in the US and in every country with a term of life + 80 or less; a longer term (Mexico, life + 100) may differ."
+  - slug: bang-jeonghwan-sawol-geumeumnal-bam
+    lang: ko
+    title: 4월 그믐날 밤
+    author: 방정환 (Bang Jeong-hwan)
+    died: 1931
+    published: 1924
+    first_published_in: "「어린이」 vol. 2 no. 5 (May 1924)"
+    level: A2–B1
+    source: https://ko.wikisource.org/wiki/4월_그믐날_밤
+    public_domain: "Author died 1931; first published 1924. Public domain in Korea, in the US and in every country with a term of life + 80 or less; a longer term (Mexico, life + 100) may differ."
+  - slug: bang-jeonghwan-mannyeon-syeocheu
+    lang: ko
+    title: 만년 셔츠
+    author: 방정환 (Bang Jeong-hwan)
+    died: 1931
+    published: 1927
+    first_published_in: "「어린이」 March 1927"
+    level: B1
+    source: https://ko.wikisource.org/wiki/만년_셔츠
+    public_domain: "Author died 1931; first published 1927. Public domain in Korea, in the US and in every country with a term of life + 80 or less; a longer term (Mexico, life + 100) may differ."
+  - slug: hyeon-jingeon-b-sagam-gwa-reobeureteo
+    lang: ko
+    title: B사감과 러브레터
+    author: 현진건 (Hyeon Jin-geon)
+    died: 1943
+    published: 1925
+    first_published_in: "「조선문단」 no. 5 (February 1925)"
+    level: B1–B2
+    note: "The source's section ornaments are written * * *."
+    source: https://ko.wikisource.org/wiki/B사감과_러브레터
+    public_domain: "Author died 1943, more than 80 years ago: public domain in Korea and every life + 70 or life + 80 country. First published 1925, before 1931, so public domain in the US."
+  - slug: hyeon-jingeon-unsu-joeun-nal
+    lang: ko
+    title: 운수 좋은 날
+    author: 현진건 (Hyeon Jin-geon)
+    died: 1943
+    published: 1924
+    first_published_in: "「개벽」 June 1924"
+    level: B2
+    source: https://ko.wikisource.org/wiki/운수_좋은_날
+    public_domain: "Author died 1943, more than 80 years ago: public domain in Korea and every life + 70 or life + 80 country. First published 1924, before 1931, so public domain in the US."
+  - slug: hyeon-jingeon-gohyang
+    lang: ko
+    title: 고향
+    author: 현진건 (Hyeon Jin-geon)
+    died: 1943
+    published: 1926
+    first_published_in: "「조선일보」 (January 1926) as 「그의 얼굴」; 『조선의 얼굴』 (글벗집, March 1926) as 「고향」"
+    level: B2
+    note: "The man on the train speaks his Gyeongsang dialect (있는기오, 같더마)."
+    source: https://ko.wikisource.org/wiki/고향_(현진건)
+    public_domain: "Author died 1943, more than 80 years ago: public domain in Korea and every life + 70 or life + 80 country. First published 1926, before 1931, so public domain in the US."
+  - slug: kim-dongin-gamja
+    lang: ko
+    title: 감자
+    author: 김동인 (Kim Dong-in)
+    died: 1951
+    published: 1925
+    first_published_in: "「조선문단」 January 1925"
+    level: B2
+    note: "The source's section ornaments are written * * *."
+    source: https://ko.wikisource.org/wiki/감자
+    public_domain: "Author died 1951: public domain in Korea (under the 1957 Act's life + 30 it fell out of copyright at the end of 1981, and no later extension revived it) and in every life + 70 country since 2022. First published 1925, before 1931, so public domain in the US."
+  - slug: hyeon-jingeon-binche
+    lang: ko
+    title: 빈처
+    author: 현진건 (Hyeon Jin-geon)
+    died: 1943
+    published: 1921
+    first_published_in: "「개벽」 January 1921"
+    level: B2
+    note: "The source's section ornaments are written * * *."
+    source: https://ko.wikisource.org/wiki/빈처
+    public_domain: "Author died 1943, more than 80 years ago: public domain in Korea and every life + 70 or life + 80 country. First published 1921, before 1931, so public domain in the US."
+  - slug: choe-seohae-talchulgi
+    lang: ko
+    title: 탈출기
+    author: 최서해 (Choe Seo-hae)
+    died: 1932
+    published: 1925
+    first_published_in: "「조선문단」 no. 6 (March 1925)"
+    level: B2–C1
+    note: "A dash the transcription writes ―--- is printed ――."
+    source: https://ko.wikisource.org/wiki/탈출기
+    public_domain: "Author died 1932; first published 1925. Public domain in Korea, in the US and in every country with a term of life + 80 or less; a longer term (Mexico, life + 100) may differ."
+  - slug: kim-dongin-baettaragi
+    lang: ko
+    title: 배따라기
+    author: 김동인 (Kim Dong-in)
+    died: 1951
+    published: 1921
+    first_published_in: "「창조」 no. 9 (June 1921)"
+    level: B2–C1
+    note: "The source's section ornaments are written * * *; the boatman's song keeps its lines."
+    source: https://ko.wikisource.org/wiki/배따라기
+    public_domain: "Author died 1951: public domain in Korea (under the 1957 Act's life + 30 it fell out of copyright at the end of 1981, and no later extension revived it) and in every life + 70 country since 2022. First published 1921, before 1931, so public domain in the US."
+  - slug: lee-hyoseok-memilkkot-pil-muryeop
+    lang: ko
+    title: 메밀꽃 필 무렵
+    author: 이효석 (Lee Hyo-seok)
+    died: 1942
+    published: 1936
+    first_published_in: "「조광」 October 1936, as 「모밀꽃 필 무렵」"
+    level: C1
+    note: "The title is spelled as today (모밀 in 1936); the text is the modern-spelling transcription."
+    source: https://ko.wikisource.org/wiki/메밀꽃_필_무렵
+    public_domain: "Author died 1942: public domain in Korea (life + 30 under the 1957 Act, ended 1972; the 1987 and 2011 extensions revived nothing) and in every life + 70 or life + 80 country."
+    pd_exception: "First published 1936, after the 1931 line. It was already out of copyright in Korea on 1 January 1996 (the author died in 1942; the 1957 Act's term of life + 30 ended in 1972, and the 1987 Act's life + 50 did not revive expired works), so the URAA restored no US copyright, and it was never registered in the US: public domain in the US too, the same case as 윤동주「서시」 on this shelf."
+
+# Poems: one file per language, each poem with the same fields as a text plus its lines
+# ([original, English] or, for zh/ja/ko, [original, reading, English]). The English lines and the
+# readings are ours, written for this shelf; no published translation was used.
+poems:
+  es: es/poems.yaml
+  fr: fr/poems.yaml
+  zh: zh/poems.yaml
+  ja: ja/poems.yaml
+  ko: ko/poems.yaml

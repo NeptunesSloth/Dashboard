@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{APP}}</title>
+  <meta name="theme-color" content="#f1dfc6">
+  <meta name="color-scheme" content="light dark">
+  <script src="/look.js"></script>
+  <link rel="icon" href="/icon.svg">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to content</a>
+  <nav id="nav" aria-label="Primary"></nav>
+  <div id="notice" class="notice" role="alert" hidden></div>
+  <main id="view" tabindex="-1"><p class="loading">Loading…</p></main>
+  <div id="sheet" class="sheet" hidden></div>
+  <div id="toasts" aria-live="polite"></div>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

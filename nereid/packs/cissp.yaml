@@ -1,0 +1,346 @@
+# ISC2 CISSP - foundations course, written against the exam outline that takes effect on
+# 15 April 2027 (published by ISC2; read in full, see the syllabus file). Domain 1 carries its
+# 2027 name and every weight is the 2027 one.
+# Original content written against the public outline. No real exam items, nothing paraphrased
+# from ISC2's or any publisher's practice questions.
+# Syllabus: docs/research/notes/blueprint_cissp.md (objectives 1.1-8.5, what the learner already
+# has from ISC2 CC, Security+, CySA+, CCNA and Network+, how a best-answer question is decided,
+# the unit plan, and the open questions authors must not guess at).
+# This file: the header and cs-0 "Reading a CISSP question" (best-answer items drawn from all
+# eight domains). The domain units live in cissp_d1.yaml ... cissp_d8.yaml.
+id: cissp
+title: "CISSP (2027 outline) — Foundations"
+kind: cert
+blurb: "All eight domains of the CISSP outline in force from 15 April 2027, judged from the seat of a senior security adviser. You can sit the exam now; the title follows five years of full-time work in two or more of the domains (you are an Associate of ISC2 until then). A relevant degree, or a credential on ISC2's list such as Security+, CySA+ or CCNA, waives one of the five years; ISC2 CC is not on that list (as of late 2026)."
+exam:
+  name: "ISC2 CISSP"
+  code: "CISSP (2027 outline)"
+  questions: 25
+  minutes: 30
+  pass_pct: 85
+  full: {questions: 150, minutes: 180}
+  domains:
+    - {id: "1", title: "Security Governance and Risk Management", weight: 13.6}
+    - {id: "2", title: "Asset Security", weight: 12}
+    - {id: "3", title: "Security Architecture and Engineering", weight: 12.8}
+    - {id: "4", title: "Communication and Network Security", weight: 12.8}
+    - {id: "5", title: "Identity and Access Management (IAM)", weight: 13.6}
+    - {id: "6", title: "Security Assessment and Testing", weight: 11.2}
+    - {id: "7", title: "Security Operations", weight: 12.8}
+    - {id: "8", title: "Software Development Security", weight: 11.2}
+
+units:
+  # ───────────────────────── Reading the questions ─────────────────────────
+  - id: cs-0
+    title: "Reading a CISSP question"
+    domain: "1"
+    goal: "I can pick the best of four sound actions by finding my role, the stem's deciding constraint and its qualifier before I read the options."
+    notes: |
+      ## The question behind the question
+
+      Security+, CySA+ and ISC2 CC taught you to pick the right control. CISSP asks more: often all four answers are things a competent professional might do, and you pick the one a **senior security adviser** would recommend to the organisation, given exactly what the stem says. ISC2's own advice is only to give the best response "based on the information presented". The routine below is what instructors teach, and it must become quick: the exam never lets you go back to an item once it is answered.
+
+      **The exam itself**, as ISC2 described it in late 2026 (check its exam page before you book, since format, length and fees can change): adaptive, 100 to 150 items in at most three hours; it stops once it is sure you are above or below the pass mark, a scaled 700 of 1000 (not a share of items right), and shows pass or fail only.
+
+      ## The routine
+
+      1. **Find your seat.** You advise management. You inform, recommend and make sure the decision is on record; the owner of the asset or the risk decides.
+      2. **Find the constraint.** One fact in the stem decides: who owns the decision, the organisation's stated goal or worst risk, a deadline or budget, a legal duty, what has already been done, a person in danger.
+      3. **Read the qualifier.** It changes the question:
+
+      | Qualifier | What it asks for |
+      |---|---|
+      | BEST | the option that meets the stated constraint most fully |
+      | FIRST | the next step in sequence: the others may all be right later |
+      | MOST | the largest effect on the named goal or risk |
+      | LEAST | the option that does least for the named need, though it may be good practice in general |
+
+      4. **Answer before you look.** Say your own answer, then find the option that matches it.
+      5. **Test every option against the constraint**, not against "is this a good idea?": they are all good ideas.
+
+      ## What instructors agree on
+
+      - **Risk and the organisation's goal decide**, not technical neatness.
+      - **People's safety first**: equipment and data can be restored, people cannot.
+      - **Process before a tool**: authorise, assess and plan before acting. It is not a slogan: when the policy already says the right thing and the gap is enforcement, the technical control wins; when a person is in danger, act at once.
+      - **Root cause over symptom**; prevention over detection when the stem asks to stop something.
+
+      ## What is disputed
+
+      "Pick the most complete answer" divides instructors: some say the broadest true option wins, others warn that the most complete answer often ignores the stem's constraint. This course lets a broader answer win only when the stem makes the whole outcome the goal ("no system is left unpatched like this again"); when it asks about this flaw before this release, the narrow fix wins.
+
+      ## A worked example
+
+      *A hospital's imaging system runs an operating system its maker no longer supports, the vendor will not certify an upgrade, and clinicians need it every day. What is BEST?* Seat: adviser. Constraint: it cannot be patched or removed and must stay available. Your answer before the options: isolate it so only the imaging traffic reaches it, and have its owner formally accept what risk remains. That beats "upgrade the operating system" (the vendor will not support it) and "replace the system" (it is needed now).
+    items:
+      # Domain 1: who decides; the organisation's stated priority
+      - id: cs-0-owner-accepts
+        type: mcq
+        best: true
+        q: "You are the security adviser to a retail company. A scan of an online ordering service due to launch next week finds a flaw that the developers need about two months to fix. Company policy says a risk of this rating may be accepted only by the executive who owns the service. What is the BEST thing for you to do?"
+        choices:
+          - "Hold the launch until the developers have fixed the flaw"
+          - "Put the risk and the ways to treat it to the owning executive, and record her decision"
+          - "Have operations add a rule that blocks the flaw's known exploit, then let the launch go ahead"
+          - "Take the flaw to the board's risk committee and ask it to rule on the launch"
+        answer: 1
+        why: "The constraint is who may accept the risk. The adviser makes sure the owner decides knowing the risk and the options, and that the decision is on record; holding the launch, a blocking rule and escalation are options to put before her, not to choose for her."
+        whys:
+          - "An option the executive may well choose, but the policy makes it her business decision, not the adviser's."
+          - "Best: the policy names who decides; your part is an informed decision by the owner, kept on record."
+          - "A useful compensating control to offer as one of the options, but putting it in and launching on your own authority skips the person who must accept the risk."
+          - "Escalating past the owner fits when she will not decide or the risk is beyond her authority; the policy gives this rating to her."
+      - id: cs-0-ransomware-goal
+        type: mcq
+        best: true
+        q: "A food manufacturer's board has said that a stopped production line is the loss it can least afford: a day's stoppage costs more than any data leak it has modelled. A ransomware risk assessment proposes four measures, and this year's budget covers one. Which measure MOST directly serves the board's stated priority?"
+        choices:
+          - "A cyber insurance policy that pays recovery costs and lost income after an attack"
+          - "Data loss prevention on the file servers that hold the recipes and product designs"
+          - "Immutable backups of the line's control servers, with restores tested each quarter"
+          - "A phishing-awareness programme for all office staff, with simulated phishing every month"
+        answer: 2
+        why: "The board has named the line's availability as its priority. Only backups that an attacker cannot change, and that are known to restore, bring the line back; insurance pays, DLP protects secrets, and awareness lowers the odds of one way in."
+        whys:
+          - "Transfers part of the financial loss, but money after the event does not restart the line, and the stoppage itself is what the board fears."
+          - "Protects the confidentiality of the files, which the board ranks below the stoppage."
+          - "Best: backups that cannot be altered or deleted, with restores proven, shorten the stoppage however the ransomware got in."
+          - "Lowers the chance of one common way in, but does nothing once the line's servers are encrypted."
+
+      # Domain 2: the owner classifies; a legal hold comes before the retention schedule
+      - id: cs-0-classify-owner
+        type: mcq
+        best: true
+        q: "A research team has gathered a new set of customer interview recordings, and the IT team that will store them asks the security office which classification label to apply. The data governance policy says the owner of an information asset assigns its classification, and the head of research is the named owner. What is the BEST response?"
+        choices:
+          - "Apply the highest label for now, so the recordings are over-protected rather than under-protected"
+          - "Have the security office pick the label from the definitions in the classification policy"
+          - "Let the IT team choose the label, since it will apply and run the controls"
+          - "Ask the head of research to classify them, with the security office advising"
+        answer: 3
+        why: "The policy gives the decision to the owner, who knows the data's value and use. The security office advises on the definitions; IT, the custodian, applies the controls the label calls for."
+        whys:
+          - "A reasonable stopgap while the decision is made, but over-protection has a cost and the label must still be set by the owner."
+          - "The security office knows the definitions, but the policy gives the decision to the owner."
+          - "IT is the custodian: it applies the controls the label calls for, but it does not set the label."
+          - "Best: the owner classifies, as the policy says, and the security office's part is to advise."
+      - id: cs-0-legal-hold
+        type: mcq
+        best: true
+        q: "An operations team is about to destroy the drives of a retired archive server. The retention schedule says customer records older than seven years must be destroyed, and most of the records on these drives are. Last month the legal department placed a hold on all records about a customer who is suing the company. What should the operations manager do FIRST?"
+        choices:
+          - "Check with legal which records the hold covers, and preserve them first"
+          - "Choose a destruction method suited to each type of media in the server"
+          - "Record each drive's serial number so that a certificate of destruction can be issued for it"
+          - "Ask the records manager to add legal holds to the wording of the retention schedule"
+        answer: 0
+        why: "A legal hold overrides the retention schedule, and destroying held records cannot be undone. They are secured first; the method, the records of destruction and the schedule's wording all come after."
+        whys:
+          - "Best: the hold is a legal duty that outranks the schedule, and destruction is irreversible, so the held records are preserved before anything else."
+          - "Needed when destruction goes ahead, but the method comes after deciding what may be destroyed at all."
+          - "Good evidence that destruction was done, but it does nothing to stop held records being destroyed."
+          - "A sensible improvement later; the hold binds the company now, whatever the schedule says."
+
+      # Domain 3: security from the requirements; people's safety first
+      - id: cs-0-requirements-phase
+        type: mcq
+        best: true
+        q: "A new claims-handling system is in its requirements phase, and its sponsor has said she wants the least rework once it is built. The security architect has limited time to give it now. Where will that time MOST reduce later rework?"
+        choices:
+          - "Writing the security requirements with the stakeholders and tracing each into the design"
+          - "Booking a penetration test of the finished system before it goes live"
+          - "Choosing a web application firewall to sit in front of the system in production"
+          - "Planning peer reviews of the code for the development phase"
+        answer: 0
+        why: "A requirement set now shapes the design at the cheapest point to change it. A test at the end finds flaws at the dearest point, a firewall works around design gaps, and code review cannot catch a need nobody wrote down."
+        whys:
+          - "Best: security written into the requirements and traced into the design is built in once, not rebuilt later."
+          - "Valuable assurance, but flaws found in the finished system are the most expensive to fix: the very rework the sponsor wants to avoid."
+          - "Adds protection in operation but leaves design weaknesses in place: it works around rework rather than preventing it."
+          - "Catches coding errors earlier than a test would, but not a security need that was never written down, which is the costliest gap."
+      - id: cs-0-fire-alarm
+        type: mcq
+        best: true
+        q: "A systems administrator is alone in the server room when the fire alarm sounds and the gas suppression system begins its countdown to discharge. She can see no smoke, and she phones you, the security manager, to ask what to do. What should she do FIRST?"
+        choices:
+          - "Shut the servers down cleanly so their data is not damaged"
+          - "Press the hold switch to pause the discharge while she looks for a fire"
+          - "Call the facilities desk to find out whether it is a false alarm"
+          - "Leave the room at once and let the fire team find the cause"
+        answer: 3
+        why: "People's safety comes first. Every other choice keeps her in a room where a fire or the discharge may harm her; servers and data can be recovered, and a false alarm costs only time."
+        whys:
+          - "Protects the data, but equipment and data can be restored and she cannot."
+          - "Keeps her in the room; finding out whether there is a fire is the fire team's job, not hers alone in that room."
+          - "Gets useful information, but she waits in the room while she gets it."
+          - "Best: her life comes before the equipment, and leaving loses nothing that cannot be recovered."
+
+      # Domain 4: cut the path without touching what may not be touched; access only when allowed
+      - id: cs-0-plant-segment
+        type: mcq
+        best: true
+        q: "A factory's production controllers share one flat network with the office PCs. The controllers' vendor forbids installing any software on them, and the plant may stop only at its two planned shutdowns a year. The risk the board fears most is office malware reaching the controllers. Which measure BEST addresses it?"
+        choices:
+          - "Endpoint detection agents on each controller, to stop malware at the point where it would land"
+          - "A firewall between office and plant networks allowing only the flows the plant needs"
+          - "Patching the controllers' firmware every month as the vendor releases fixes"
+          - "Passive monitoring of plant traffic, to raise an alert when malware appears there"
+        answer: 1
+        why: "Separating the networks removes the path the board fears, needs no software on the controllers, and can be cut over at a planned shutdown once the flows are mapped. Agents are forbidden, monthly patching needs stops the plant cannot have, and monitoring only detects."
+        whys:
+          - "Would act on the controllers themselves, but the vendor forbids any software on them."
+          - "Best: it cuts the path from the office, leaves the controllers untouched, and fits a planned shutdown."
+          - "Monthly patching needs stops the plant cannot have, and it fixes known flaws only, leaving the path from the office open."
+          - "Shows malware once it is on the plant network but does not keep it out: detective, where the fear calls for prevention."
+      - id: cs-0-vendor-access
+        type: mcq
+        best: true
+        q: "A storage vendor supports your array from engineers 600 km away and must be able to start a fix within four hours of a fault. The contract allows the vendor into your network only during support windows you approve. Which way of connecting the vendor BEST meets both conditions?"
+        choices:
+          - "A standing site-to-site VPN from the vendor's office, so a fix starts at once"
+          - "An engineer on site for every fault, with no remote connection at all"
+          - "Remote access through a jump host, opened for each approved window and recorded"
+          - "A personal VPN account for each vendor engineer, with a strong password"
+        answer: 2
+        why: "The path exists only when a window is approved, every session passes one controlled and recorded point, and it can be opened within minutes. A standing tunnel or standing accounts allow entry outside the windows; a site visit cannot be relied on within four hours."
+        whys:
+          - "Meets the four hours easily, but a standing tunnel lets the vendor in outside the approved windows, against the contract."
+          - "Removes the network path, but engineers 600 km away cannot be relied on to start within four hours."
+          - "Best: access exists only inside an approved window, passes one recorded point, and opens fast enough for the four hours."
+          - "Ties access to named people, but the accounts work at any time, so nothing but trust keeps the vendor to the windows."
+
+      # Domain 5: the policy is right, the gap is enforcement; privilege only when needed
+      - id: cs-0-leavers-automate
+        type: mcq
+        best: true
+        q: "An audit finds 40 active accounts belonging to people who have left the company, although the access policy already requires accounts to be disabled on a leaver's last day. HR e-mails a leavers list once a week, and the service desk disables the accounts by hand. Which action BEST closes the gap?"
+        choices:
+          - "Rewrite the access policy so the duties of managers and HR are clearer"
+          - "Brief all managers that leavers must be reported to the service desk at once"
+          - "Disable accounts automatically from the HR system's record of each last day"
+          - "Review every account against the HR staff list once a quarter"
+        answer: 2
+        why: "Here the policy answer loses: the rule already says the right thing, and the gap is carrying it out. Driving deprovisioning from the HR record removes the weekly delay and the manual step where accounts are missed."
+        whys:
+          - "The policy is already right; the failure is in carrying it out, which more words will not fix."
+          - "May help a little, but the weekly e-mail and the manual step remain, and that is where accounts are missed."
+          - "Best: the gap is enforcement, and tying deprovisioning to the HR record removes both the delay and the hand step."
+          - "A good detective control that would have found these accounts, but up to three months late, rather than closing the gap."
+      - id: cs-0-jit-admin
+        type: mcq
+        best: true
+        q: "The CIO has set a target that production incidents are fixed within an hour, and the developers on call say that waiting for the operations team slows them down. They ask for permanent administrator rights on production. Standing privileged access is the risk the security office most wants to reduce. What is the BEST response?"
+        choices:
+          - "Grant on-call developers admin rights per incident, time-limited, approved and logged"
+          - "Grant the on-call developers permanent admin rights, with every action logged and reviewed"
+          - "Keep every production change with the operations team, as now"
+          - "Create one shared emergency admin account whose password on-call developers can look up"
+        answer: 0
+        why: "Just-in-time elevation meets the CIO's target and leaves no standing privilege between incidents. Permanent rights create the very risk named, keeping things as they are misses the business goal, and a shared account loses accountability."
+        whys:
+          - "Best: rights exist only while an incident needs them, so the target is met and no privilege stands between incidents."
+          - "Meets the target and adds accountability, but creates exactly the standing privilege the security office wants to reduce."
+          - "Keeps privilege tight, but the CIO's target is being missed, and the business goal is part of the constraint."
+          - "Fast, but a shared account hides who did what and stays powerful between incidents."
+
+      # Domain 6: independence is the requirement; authorisation before any test
+      - id: cs-0-audit-independence
+        type: mcq
+        best: true
+        q: "The board's audit committee wants assurance that the controls protecting card payments work, and it must be able to rely on the result without any doubt about the assessor's independence. The internal audit team reports to the CIO, who runs the payment systems. Which approach BEST meets the committee's need?"
+        choices:
+          - "An assessment by the internal audit team, with its report sent to the CIO"
+          - "A self-assessment by the security team that designed the controls"
+          - "Automated compliance scans every month, with the results sent to the committee"
+          - "An assessment by an outside firm hired by, and reporting to, the committee"
+        answer: 3
+        why: "The constraint is independence. An outside assessor hired by and reporting to the committee answers to no one who runs the systems; internal audit here reports to the CIO, and the designers would be judging their own work."
+        whys:
+          - "Internal audit knows the systems, but here it reports to the person who runs them: the doubt the committee wants removed."
+          - "Well informed and cheap, but the people who built the controls are the least independent judges of them."
+          - "Useful ongoing evidence of settings, but a scan does not show that every control works, and no independent assessor stands behind it."
+          - "Best: an assessor outside the organisation, chosen by and answering to the committee, is independent of those who run the systems."
+      - id: cs-0-pentest-authorise
+        type: mcq
+        best: true
+        q: "A business unit asks the security team to run a penetration test tomorrow against its customer portal, which a hosting provider runs on its behalf. The portal has never been tested before. What should the security team do FIRST?"
+        choices:
+          - "Scan the portal today to find the targets worth testing"
+          - "Get the owner's written approval of scope and rules, within the hosting terms"
+          - "Back up the portal so it can be restored if the test breaks something"
+          - "Tell the security operations centre so the test is not handled as a real attack"
+        answer: 1
+        why: "Nothing is tested before it is authorised: testing a system without its owner's written permission can be unauthorised access, and the hosting provider's terms may limit what is allowed. The backup and the notice follow once scope and dates are agreed."
+        whys:
+          - "A scan is itself a test of the portal, and nothing may be tested before it is authorised."
+          - "Best: written approval of what is in scope, how and when, within what the host allows, comes before every other step."
+          - "A sensible precaution, made once the scope and dates are agreed."
+          - "Needed before the test starts, but it follows agreeing what will be tested and when."
+
+      # Domain 7: a person in danger comes first; the goal covers every system
+      - id: cs-0-duress-traveller
+        type: mcq
+        best: true
+        q: "An employee on a business trip phones the security desk: border officers are holding her and demand that she unlock her company laptop, and she is frightened. The laptop's disk is encrypted and its data is backed up. What is the BEST instruction to give her?"
+        choices:
+          - "Do what the officers ask, then report it so the laptop and her accounts are treated as exposed"
+          - "Refuse politely, explaining that company policy forbids sharing the laptop's contents"
+          - "Stay on the line while the security desk wipes the laptop remotely"
+          - "Ask to speak to the company's lawyer before unlocking anything"
+        answer: 0
+        why: "Her safety comes first. The laptop can be replaced and its credentials revoked, and the company deals with the exposure afterwards; every other choice protects the data at a possible cost to her."
+        whys:
+          - "Best: a person in danger outranks the data, and the exposure is handled afterwards by revoking and replacing."
+          - "Protects the data, but may raise the risk to her, and no policy outweighs her safety."
+          - "Protects the data, but wiping a device the officers are holding may look like destroying evidence and make her position worse."
+          - "Legal advice can come later; making it a condition of complying may keep her held longer and raise the risk to her."
+      - id: cs-0-patch-process
+        type: mcq
+        best: true
+        q: "Attackers got in through an internet-facing server that had missed a critical patch for five months. The review finds that no one was responsible for patching servers built by project teams, and the CISO says the goal is that no internet-facing system is left unpatched this way again. Which action BEST meets that goal?"
+        choices:
+          - "Patch the breached server and check it for any other missing updates"
+          - "Add an intrusion prevention signature for the exploit that was used"
+          - "Retrain the project team that built the server on the patching policy"
+          - "Give each server a named owner and patch from that inventory"
+        answer: 3
+        why: "The CISO's goal covers every internet-facing system, so the answer must remove the cause across all of them: servers that sit outside the patch process because no one owns them. Here the broader answer wins because the stem makes the whole outcome the goal."
+        whys:
+          - "Needed at once, but it fixes one server, and the cause, servers that no one is responsible for, remains."
+          - "Blocks this one exploit, not the next flaw on the next unowned server."
+          - "Helps that team, but the gap was that no one owned servers built by any project team."
+          - "Best: ownership and an inventory bring every server into the patch process, which is the outcome the CISO asked for."
+
+      # Domain 8: the stem asks about this release; LEAST for a stated need
+      - id: cs-0-sql-two-days
+        type: mcq
+        best: true
+        q: "A web application must be released in two days. Testing found one SQL injection flaw in its search form, and the developers can fix that form with a parameterised query in a day. The release manager asks what to do about this flaw before the release. What is the BEST answer?"
+        choices:
+          - "Adopt a secure coding standard and train every developer on it before the release"
+          - "Fix the form with a parameterised query and retest it before release"
+          - "Add static analysis to the build pipeline and release once the build passes it"
+          - "Release on time behind a web application firewall rule that guards the form"
+        answer: 1
+        why: "The question is about this flaw before this release, and the real fix fits the time available. The broader answers are good for later releases but do not fix this form in two days; the firewall rule is for when the code cannot be fixed in time."
+        whys:
+          - "The right long-term answer to how the flaw arose, but it cannot be done in two days and does not by itself fix this form."
+          - "Best: the stem asks about this flaw before this release, and the root-cause fix fits the time."
+          - "Helps catch flaws in later builds, but this flaw is already known, and the tool does nothing to fix it."
+          - "A compensating control for when the code cannot be fixed in time; here it can, so the flaw should not ship."
+      - id: cs-0-sbom-least
+        type: mcq
+        best: true
+        q: "When a flaw is announced in a widely used open-source library, the company must be able to say within hours which of its products ship that library, and in which version. Every measure below is good practice. Which does the LEAST to meet that need?"
+        choices:
+          - "Producing a software bill of materials with every release"
+          - "Running software composition analysis on every build"
+          - "Signing every release with the company's code-signing key"
+          - "Keeping every product's list of components in one searchable store"
+        answer: 2
+        why: "A code signature proves who released the software and that it has not been changed since; it says nothing about which components are inside. The other three record or find the components and their versions, which is the need stated."
+        whys:
+          - "Lists each release's components and their versions: the very question asked."
+          - "Identifies the open-source components and versions in each build, so the answer is on record."
+          - "Least: a signature proves origin and integrity but tells you nothing about what the software contains."
+          - "Puts every product's component list where one search answers the question, which is what 'within hours' needs."

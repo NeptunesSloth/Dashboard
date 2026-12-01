@@ -1,4 +1,4 @@
-"""Build the reader's Mandarin and Japanese dictionaries (``sect_academy/dict/zh/`` and ``dict/ja/``).
+"""Build the reader's Mandarin and Japanese dictionaries (``nereid/dict/zh/`` and ``dict/ja/``).
 
     python scripts/build_dict_zh_ja.py                 # download both sources, build both files
     python scripts/build_dict_zh_ja.py --only zh       # or just one
@@ -39,7 +39,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "sect_academy" / "dict"
+OUT = ROOT / "nereid" / "dict"
 CEDICT_URL = "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz"
 JMDICT_URL = "http://ftp.edrdg.org/pub/Nihongo/JMdict_e.gz"
 # Word frequencies only (one number per CEDICT headword): jieba's dictionary, MIT licence, (c) 2013 Sun Junyi.

@@ -5,8 +5,8 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
-from sect_academy import engine, packs, reader, state
-from sect_academy.app import app
+from nereid import engine, packs, reader, state
+from nereid.app import app
 
 client = TestClient(app)
 BOOK = "Había una vez un pueblo junto al mar. " * 20
@@ -14,8 +14,8 @@ BOOK = "Había una vez un pueblo junto al mar. " * 20
 
 @pytest.fixture(autouse=True)
 def fresh(monkeypatch):
-    monkeypatch.setenv("SECT_ACADEMY_FILE", ":memory:")
-    monkeypatch.delenv("SECT_ACADEMY_TOKEN", raising=False)
+    monkeypatch.setenv("NEREID_FILE", ":memory:")
+    monkeypatch.delenv("NEREID_TOKEN", raising=False)
     state.reset_for_tests()
     reader.reset_for_tests()
     packs.load_all(force=True)
@@ -136,14 +136,14 @@ def test_personal_cloze_over_http_is_scheduled_only_when_issued():
     ex = next(e for e in s["exercises"] if e["item"] == a)
     assert ex["mode"] == "cloze_type" and ex["prompt"] == "El gato ___ la puerta."
     r = client.post("/api/answer", json={"session": s["session"], "item": a, "mode": "cloze_type", "answer": "rascaba"}).json()
-    assert r["correct"] and r["rewards"] and r["expected"] == "rascaba"
+    assert r["correct"] and "next_days" in r and r["expected"] == "rascaba"
     assert state.get()["cards"][a]["reps"] == 4
     again = client.post("/api/answer", json={"session": s["session"], "item": a, "mode": "cloze_type", "answer": "rascaba"}).json()
-    assert again["rewards"] == {} and state.get()["cards"][a]["reps"] == 4  # only the first answer counts
+    assert "next_days" not in again and state.get()["cards"][a]["reps"] == 4  # only the first answer counts
     _post("es", "perro", "dog", "perro", "Mi perro come.")                    # saved after the session was issued
     c = reader.my_item_id("es", "perro")
     r = client.post("/api/answer", json={"session": s["session"], "item": c, "mode": "cloze_type", "answer": "perro"}).json()
-    assert r["correct"] and r["rewards"] == {} and c not in state.get()["cards"]
+    assert r["correct"] and "next_days" not in r and c not in state.get()["cards"]
     wrong = client.post("/api/answer", json={"session": s["session"], "item": c, "mode": "cloze_type", "answer": "gato"}).json()
     assert not wrong["correct"] and c not in state.get()["cards"]
 
@@ -157,7 +157,7 @@ def test_rename_a_book(tmp_path, monkeypatch):
     assert client.put("/api/books/ABCDEFABCDEF/title", json={"title": "y"}).status_code == 404
     r = client.put(f"/api/books/{b['id']}/title", json={"title": "z"}, headers={"origin": "https://evil.example"})
     assert r.status_code == 403
-    monkeypatch.setenv("SECT_ACADEMY_FILE", str(tmp_path / "s.json"))
+    monkeypatch.setenv("NEREID_FILE", str(tmp_path / "s.json"))
     state.reset_for_tests()
     d = client.post("/api/books", json={"title": "Uno", "text": BOOK}).json()["book"]
     assert client.put(f"/api/books/{d['id']}/title", json={"title": "Dos"}).json()["ok"]

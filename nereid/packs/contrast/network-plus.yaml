@@ -1,0 +1,111 @@
+# Contrast sets for Network+ (contrast.py). Each "apart" line was checked against the members' definitions.
+course: network-plus
+sets:
+  - id: np-cs-pdus
+    title: "Segment, packet, frame"
+    apart: "The layer and the address in its header: a segment (Layer 4, ports), a packet (Layer 3, IP addresses), a frame (Layer 2, hardware addresses and a trailer)."
+    items: [np-1a-segment, np-1a-packet, np-1a-frame]
+  - id: np-cs-tcp-udp
+    title: "TCP and UDP"
+    apart: "TCP opens with a handshake and acknowledges and resends; UDP has none of these, so it suits voice and video."
+    items: [np-1b-tcp, np-1b-udp]
+  - id: np-cs-ssh-telnet
+    title: "SSH and Telnet"
+    apart: "Both give a remote command line; SSH (TCP 22) is encrypted, Telnet (TCP 23) sends everything, passwords too, in cleartext."
+    items: [np-1b-ssh, np-1b-telnet]
+  - id: np-cs-aaa-protocols
+    title: "RADIUS and TACACS+"
+    apart: "RADIUS runs over UDP and encrypts only the password (Wi-Fi and VPN logins); TACACS+ runs over TCP 49, encrypts everything and separates the three As (device admin logins)."
+    items: [np-4-radius, np-4-tacacs]
+  - id: np-cs-routing-protocols
+    title: "OSPF, EIGRP, BGP"
+    apart: "OSPF is link-state with cost and areas; EIGRP is advanced distance-vector with a ready backup path; BGP is path-vector between autonomous systems."
+    items: [np-2-ospf, np-2c-eigrp, np-2-bgp]
+  - id: np-cs-nas-san
+    title: "NAS and SAN"
+    apart: "A NAS shares files over the ordinary LAN (SMB, NFS); a SAN is its own network presenting raw blocks that servers treat as local disks."
+    items: [np-1c-nas, np-1c-san]
+  - id: np-cs-fiber
+    title: "Single-mode and multimode fiber"
+    apart: "Single-mode has a narrow core and one laser path for kilometres; multimode has a wide core, many paths and cheap optics for a few hundred metres."
+    items: [np-2-smf, np-1c-mmf]
+  - id: np-cs-signal-problems
+    title: "Attenuation, crosstalk, EMI"
+    apart: "Attenuation is the signal weakening with distance; crosstalk is a pair bleeding into its neighbour in the same cable; EMI comes from outside sources such as motors."
+    items: [np-5b-attenuation, np-5b-crosstalk, np-5b-emi]
+  - id: np-cs-frame-errors
+    title: "Runts, giants, CRC errors"
+    apart: "A runt is under 64 bytes, a giant is over the configured maximum, a CRC error is a frame of any size that failed its checksum."
+    items: [np-5b-runt, np-5b-giant, np-5b-crc]
+  - id: np-cs-performance
+    title: "Latency, jitter, packet loss"
+    apart: "Latency is how long a packet takes, jitter is how much that time varies, packet loss is the share that never arrives."
+    items: [np-5b-latency, np-5b-jitter, np-5c-packet-loss]
+  - id: np-cs-ap-types
+    title: "Autonomous and lightweight access points"
+    apart: "An autonomous AP holds its own configuration; a lightweight AP gets its configuration from a wireless LAN controller."
+    items: [np-2c-autonomous-ap, np-2c-lightweight-ap]
+  - id: np-cs-wiring-closets
+    title: "MDF and IDF"
+    apart: "The MDF is the building's central wiring point where the provider's circuits arrive; an IDF is a closet serving one floor, tied back to the MDF."
+    items: [np-2c-mdf, np-2c-idf]
+  - id: np-cs-diagrams
+    title: "Physical, logical and rack diagrams"
+    apart: "Where devices sit and how they are cabled (physical), how data flows by subnet and VLAN (logical), which device fills each unit of a cabinet (rack)."
+    items: [np-3c-physical-diagram, np-3c-logical-diagram, np-3c-rack-diagram]
+  - id: np-cs-dhcp-ranges
+    title: "Scope, reservation, exclusion"
+    apart: "A scope is the range a server may lease; a reservation always gives one client the same address; an exclusion is addresses in the range never handed out."
+    items: [np-3c-dhcp-scope, np-3c-dhcp-reservation, np-3c-dhcp-exclusion]
+  - id: np-cs-dns-security
+    title: "DNSSEC, DoH, DoT"
+    apart: "DNSSEC signs records but does not hide the query; DoH hides queries in web traffic on 443; DoT encrypts them on its own port, 853."
+    items: [np-3c-dnssec, np-3c-doh, np-3c-dot]
+  - id: np-cs-redundancy
+    title: "Active-active and active-passive"
+    apart: "Active-active: every node carries traffic all the time; active-passive: one carries it while the other waits to take over."
+    items: [np-3c-active-active, np-3c-active-passive]
+  - id: np-cs-eol-eos
+    title: "End of life and end of support"
+    apart: "End of life: no longer made or sold, fixes may continue; end of support: no more patches or help at all."
+    items: [np-3c-eol, np-3c-eos]
+  - id: np-cs-redirection-attacks
+    title: "DNS poisoning, DNS spoofing, ARP poisoning"
+    apart: "DNS poisoning plants a false record in a resolver's cache; DNS spoofing races a forged reply to the client; ARP poisoning ties the gateway's IP to the attacker's MAC on the LAN."
+    items: [np-4c-dns-poisoning, np-4c-dns-spoofing, np-4-arp-poisoning]
+  - id: np-cs-rogue-evil-twin
+    title: "Rogue access point and evil twin"
+    apart: "A rogue AP is plugged into the wired network without permission; an evil twin is an attacker's AP copying a legitimate network's name."
+    items: [np-4c-rogue-ap, np-4-evil-twin]
+  - id: np-cs-risk-terms
+    title: "Risk, threat, vulnerability, exploit"
+    apart: "A vulnerability is the weakness, a threat is who or what could act on it, an exploit is the technique that does, and risk is likelihood combined with damage."
+    items: [np-4c-risk, np-4c-threat, np-4c-vulnerability, np-4c-exploit]
+  - id: np-cs-troubleshooting-approaches
+    title: "Bottom-up, top-down, divide and conquer"
+    apart: "Where you start in the OSI model: at the cabling (bottom-up), at the user's application (top-down), or in the middle (divide and conquer)."
+    items: [np-5c-bottom-up, np-5c-top-down, np-5c-divide]
+  - id: np-cs-stp-roles
+    title: "Root bridge, root port, designated port, blocking"
+    apart: "The root bridge is the one reference switch; a root port is a switch's best path to it; a designated port is a segment's best path to it; a blocking port forwards nothing."
+    items: [np-5c-root-bridge, np-5c-root-port, np-5c-designated-port, np-5c-blocking]
+  - id: np-cs-ipsec-tunnels
+    title: "AH, ESP, IKE, GRE"
+    apart: "AH authenticates without encrypting, ESP encrypts the payload, IKE negotiates the keys first, GRE tunnels with no encryption of its own."
+    items: [np-1c-ah, np-1c-esp, np-1c-ike, np-1c-gre]
+  - id: np-cs-wireless-names
+    title: "SSID, ESSID, BSSID"
+    apart: "The SSID is the network's name; an ESSID is one name served by several APs for roaming; a BSSID is the MAC address of one AP radio."
+    items: [np-2-ssid, np-2c-essid, np-2c-bssid]
+  - id: np-cs-cable-tools
+    title: "Toner probe, TDR, cable tester, visual fault locator"
+    apart: "A toner finds one cable among many; a TDR times a pulse to the break; a cable tester checks each wire's pin map; a VFL lights up breaks in fiber."
+    items: [np-5b-toner, np-5b-tdr, np-5c-cable-tester, np-5c-vfl]
+  - id: np-cs-designs
+    title: "Spine-and-leaf, three-tier, collapsed core"
+    apart: "Spine-and-leaf: every access switch links to every spine (data centre); three-tier: access, distribution, core; collapsed core: distribution and core merged."
+    items: [np-1c-spineleaf, np-1c-threetier, np-1c-collapsed]
+  - id: np-cs-nat
+    title: "Static NAT and PAT"
+    apart: "Static NAT maps one inside address to one outside address; PAT puts a whole LAN behind one address, told apart by port numbers."
+    items: [np-2c-static-nat, np-2-pat]

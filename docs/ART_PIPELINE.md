@@ -1,4 +1,4 @@
-# Art pipeline: repainting the art with ComfyUI on the owner's PC
+# Art pipeline: painting the picture lessons and the Home pictures with ComfyUI on the owner's PC
 
 A brief for a Claude Code session running **on the owner's Windows PC**, next to
 ComfyUI Desktop. The cloud session that wrote this cannot reach the PC, so this
@@ -19,8 +19,8 @@ session does the generating; the owner chooses between variants.
 ## Getting set up
 
 1. Clone the repo into the work folder and check out branch
-   `claude/brave-volta-6tsola` (`git clone`, then `git checkout`). The current art
-   is in `sect_academy/static/art/`.
+   `claude/brave-volta-6tsola` (`git clone`, then `git checkout`). The pictures
+   are in `nereid/static/art/` (`pic_<id>.webp`).
 2. ComfyUI must be open. Find its local API: try `GET http://127.0.0.1:8000/system_stats`
    (Desktop's default), else port 8188. Everything stays on this machine.
 3. Get the exact workflow in **API format**: ask the owner to open the
@@ -34,235 +34,245 @@ session does the generating; the owner chooses between variants.
    (`POST /prompt`), waits on `/history/<id>`, and downloads the result (`/view`).
    Run jobs one at a time (8 GB card).
 
-## The look
+## What is painted
 
-Keep the **lantern-night painterly pixel-art** of the current set (look at it
-first): warm gold paper lanterns, deep indigo and blue shadows, red lacquered
-pillars, grey stone floors, high three-quarter view, dense small detail. The owner
-asked for it **richer and more detailed**, same palette. Never bright, flat or
-vector (the owner rejected that look).
+The **picture lessons** (`pic_<id>.webp`, below) and, optionally, the **two Home
+pictures** (`home_day.webp`, `home_night.webp`: their own section at the end, with
+their own prompts). Everything else in the app is drawn by its own code. (Earlier
+rounds of this brief painted a game that has since been removed; they are in git
+history.)
 
-Start every prompt with:
+Z-Image-Turbo uses cfg 1 and ignores a negative prompt, so keep the "no text"
+words in the positive prompt. Make **3 variants** of each picture (different
+seeds), save them as `variants/<name>_<n>.png`, and build a contact sheet so the
+owner can pick.
 
-> detailed painterly pixel-art, xianxia cultivation sect, night, warm gold paper
-> lanterns, deep indigo shadows, red lacquered pillars, rich fine detail,
+## This round: repaint the ten lesson pictures in the app's new look
 
-and end with:
+**Why.** The ten paintings in `nereid/static/art/` were made for a game the
+owner has scrapped, in its style: pixel art at dusk, paper lanterns, red lacquer
+pillars, scrolls, topknots. The app now has a different look, "Clay" by day and
+"Neptune" by night: warm sand, cream, terracotta, saffron, sage and plum; round,
+soft, modelled forms; no pixels. The old paintings clash with it and carry the
+theme that was removed. This round repaints all ten. **Compositions stay as in the
+table below** (the words and the pin ids do not change); the style and the setting
+change.
 
-> no text, no writing, no characters, no letters, no signs, no watermark
+### Where the round stands
 
-The first test drew fake Chinese characters on scrolls and signs; ask for blank
-scrolls or ink landscape paintings instead. Z-Image-Turbo uses cfg 1 and ignores a
-negative prompt, so keep the "no text" words in the positive prompt.
+All ten repaints are live with their rings set, and `static/art/next/` is empty.
+The first tries of two pictures were sent back and repainted: the classroom showed
+one writing tool where the lesson names a pen and a pencil, and nothing in the town
+read as the shop. Both are lessons for any later picture: **every named thing must
+be there, whole and unmistakable**, or the picture is not delivered.
 
-## The jobs
+A faint watermark appeared in the bottom-right corner of one picture (the house); it
+was painted out here. Check the corners of each variant before choosing it.
 
-Make **3 variants** of each (different seeds), save them as
-`variants/<name>_<n>.png`, and build one contact sheet per batch so the owner can
-pick (show it to them; ask which number to keep, or to re-roll).
+### The look
 
-### Repaints (use the current picture as the reference)
+Start every lesson picture's prompt with:
 
-`denoise` is how much changes: lower keeps the layout, higher repaints more.
+> soft gouache illustration, modelled clay-like forms with gentle shading, rich fine detail, warm late-morning daylight from the upper left, soft umber cast shadows, no outlines, no pixel grid, limited palette of warm sand, cream, terracotta red, saffron yellow, sage green and plum purple,
 
-| File | Size (final) | Generate at | denoise | Subject (what the current picture shows) |
-|---|---|---|---|---|
-| `hq` | 1620x971 | 1616x976 | 0.40-0.45 | cut-away of the sect: five lantern-lit floors of rooms, side by side |
-| `bg_hall` | 1152x768 | 1152x768 | 0.55 | open hall of pillars looking out on misty peaks, a glowing blue array circle on the floor |
-| `bg_leader` | 1152x768 | 1152x768 | 0.55 | throne hall: dragon banners, a dais and throne, dark blue carpet |
-| `bg_map` | 1152x768 | 1152x768 | 0.55 | daytime mountain peaks above clouds, temples and waterfalls, rope bridges, a violet crystal |
-| `bg_mission` | 1152x768 | 1152x768 | 0.55 | mission hall: map table on a red carpet, notice boards, weapon racks, sect banners |
-| `bg_pill` | 1152x768 | 1152x768 | 0.55 | alchemy room: bronze cauldron with steam, herb shelves, potion bottles |
-| `bg_seclusion` | 1152x768 | 1152x768 | 0.55 | cave of blue crystals, a waterfall, a round stone meditation platform in water |
-| `bg_technique` | 1152x768 | 1152x768 | 0.55 | technique hall: training mat, scroll shelves, training dummies (keep the mat and scrolls blank) |
-| `bg_treasure` | 1152x768 | 1152x768 | 0.55 | treasure vault: jade statues, a glowing sword, chests of jewels, red carpet |
-| `p_leader` | 192x192 | 1024x1024 | 0.6 | chibi portrait bust, young sect master with a gold crown ornament, holding a gold staff |
-| `p_elder` | 192x192 | 1024x1024 | 0.6 | chibi portrait bust, kind old elder with white hair and long white beard |
-| `p_disciple`, `p_analyst`, `p_architect`, `p_engineer`, `p_researcher`, `p_trader` | 192x192 | 1024x1024 | 0.65 | chibi portrait busts of disciples on a dark background with gold sparkles |
+and end it with:
 
-For portraits, upscale the 192px original to 1024 before using it as the
-reference. The six disciple faces are nearly identical today; make them clearly
-different people (men and women, different ages, hair, robes and colours) while
-keeping the chibi style, face centred, head and shoulders, dark background.
+> no text, no writing, no letters, no numbers, no signs, no watermark
 
-**`hq` must keep its layout.** The game places clickable rooms over it at fixed
-percentages (`SITES` and `VAULT` in `sect_academy/static/art.js`). After
-generating, draw those rectangles over each variant (scale the percentages to the
-image size) and show the owner; reject any variant where a room has moved out of
-its box. Lower the denoise if they drift.
-
-**Do `hq` room by room.** A whole-picture repaint (tried once, reverted) kept the
-boxes but lost what each room is: Buddha shrines in the storehouse and dormitory,
-a cauldron in training, the market no longer a market. Instead crop each box from
-the original, repaint each crop on its own at denoise about 0.5 with a
-room-specific prompt, and paste it back into the same box, keeping the original
-between the boxes (floors, beams):
-
-| Box | Prompt subject |
-|---|---|
-| dormitory | disciples' sleeping quarters: rows of sleeping mats and folded bedding, small chests |
-| main_hall | sect main hall: a golden seated patriarch statue on a dais, incense |
-| fields | spirit rice terraces and a blossoming spirit tree under the eaves |
-| market | trade post: market stalls with goods, hanging banners, merchants' counters |
-| storehouse | storehouse: sacks of rice, crates, barrels and stacked lumber |
-| library | scripture library: tall shelves of scrolls, a glowing blue array on the reading table |
-| ward | healing ward: beds with patients, herb cabinets, a physician's table |
-| alchemy | alchemy room: bronze pill furnace, shelves of bottles and herbs |
-| training | training yard: wooden dummies, weapon racks, a sparring circle |
-| vault | treasure vault: round vault door, jade guardian statues, treasure chests |
-| spirit_vein | spirit vein: a great blue spirit crystal over a glowing pool, carved steps |
-| meditation | meditation hall: round moon window, meditation cushions, violet qi flames |
-
-Show the owner 2 versions of the whole assembled painting, with the boxes drawn
-over them, before pushing.
-
-### New result scenes (no reference; text to image)
-
-The game shows these on result cards; until they exist it borrows a backdrop.
-Generate at 1152x768.
-
-| File | Subject |
-|---|---|
-| `scene_raid` | the sect's outer gate at night under attack by a beast tide: huge shadowy spirit wolves and a horned boar with glowing eyes surging up the stone steps, disciples in robes on the wall with swords and glowing talismans, a blue formation barrier cracking |
-| `scene_tournament` | the Hundred Sects Tournament: a great stone arena on a mountain, two cultivators clashing in the centre in bursts of qi, crowds of sects under coloured banners, lanterns |
-| `scene_festival` | a lantern festival in the sect courtyard: hundreds of floating paper lanterns, disciples celebrating, food stalls, fireworks over the peaks |
-| `scene_funeral` | a quiet funeral at dusk: a white-draped bier, incense smoke, mourning disciples in white, white paper lanterns, falling petals |
-| `scene_tribulation` | a heavenly tribulation: a lone cultivator on a peak beneath a vortex of black clouds, purple-white lightning striking down |
-| `scene_realm` | entering a secret realm: a glowing rift in a cliff opening onto an ancient ruined palace with floating islands and strange plants |
-| `scene_breakthrough` | a cultivator in seclusion breaking through: seated cross-legged in a cave, a pillar of golden qi rising, the air rippling |
-
-## Delivering
-
-For each chosen picture: crop/resize to the final size with Pillow
-(`ImageOps.fit(img, size, Image.LANCZOS)`) and save as WebP, quality about 82
-(backdrops should land around 150-250 KB, portraits 10-20 KB), straight into
-`sect_academy/static/art/` with the exact filename above. Keep the PNG originals
-in the work folder, not in the repo.
-
-Then commit to `claude/brave-volta-6tsola` ("Art: repaint <names>") and push. If
-Python and the requirements are installed, run `python -m pytest -q` first. Commit
-in batches (backdrops, portraits, hq, scenes) so a bad batch is easy to revert.
-The cloud session will pull, check sizes and the room layout, and run the
-offline smoke test.
-
-## Round 2: more faces and scenes for the new threats
-
-### Extra disciple faces
-
-Any `sect_academy/static/art/p_<name>.webp` beyond the six originals is used
-automatically (lower-case letters, digits and `_` only; not `leader` or
-`elder`). Make **10**, chibi busts in the same style as the repainted
-portraits (1024x1024 from a portrait reference at denoise ~0.7, final 192x192
-WebP), each clearly a different person, with a prop for flavour:
-
-| File | Who |
-|---|---|
-| `p_swordswoman` | young woman, high ponytail, sword over the shoulder |
-| `p_monk` | shaven-headed young monk, prayer beads |
-| `p_herbalist` | older woman, grey bun, basket of herbs |
-| `p_scholar` | thin young man, scroll and brush, ink-stained fingers |
-| `p_hunter` | rugged young man, fur collar, bow |
-| `p_noble` | haughty young noblewoman, jade hairpin, folding fan |
-| `p_farmer` | sun-tanned boy, straw hat, rice sheaf |
-| `p_twin` | cheerful girl with two short braids, spinning top |
-| `p_veteran` | middle-aged man, scar across the brow, spear |
-| `p_mystic` | pale young woman, white hair, glowing talisman |
-
-Existing disciples may get a different face once these land (faces are picked
-from a hash of the disciple), which is fine.
-
-### Scenes for the new events
-
-Same rules as the first scenes (1152x768, a backdrop as style reference at
-denoise ~0.85, no text, trim the corner stamp):
-
-| File | Subject |
-|---|---|
-| `scene_sickness` | a plague ward at night: disciples on sickbeds, a physician with a lantern, herb smoke, pale green light |
-| `scene_blight` | rice terraces withered grey and black under a sickly moon, a disciple kneeling in dead stalks |
-| `scene_infiltrator` | a masked figure in black robes slipping through the sect at night, a dagger glinting, a disciple turning to look |
-| `scene_theft` | raiders fleeing over the wall with sacks of rice and spirit stones, an open storehouse door, lanterns overturned |
-| `scene_festival_spring` | Lantern Festival: paper lanterns released over the peaks, disciples guessing riddles at stalls |
-| `scene_festival_moon` | Mid-Autumn: a huge full moon, mooncakes and tea on a terrace, disciples admiring the moon |
-| `scene_festival_ghost` | Ghost Festival: river lanterns floating on dark water, offerings, incense, a gentle eerie mist |
-| `scene_festival_winter` | Winter solstice: snow on the eaves, disciples sharing dumplings around a brazier |
-
-The game picks these up once the matching event kinds exist (the cloud session
-wires them); until then they are simply unused.
-
-### Read tab backdrop
-
-| File | Size | Subject |
-|---|---|---|
-| `bg_library` | 1152x768 | a scripture pavilion at night: tall shelves of scrolls and bound books, a low reading desk with an open book and a single lantern, a window onto misty peaks; calm, quiet, plenty of dark empty space in the centre for text |
-
-Use `bg_mission` as the style reference at denoise ~0.85. The cloud session wires
-it into the Read shelf once the file exists.
-
-## Round 3: picture lessons
-
-The language courses now have **picture lessons**: the learner drags words onto
-numbered pins on a painting, taps the pin a word names, or types the word for a lit
-pin. Ten paintings serve all five languages (the same picture and pin positions for
-Spanish, French, Mandarin, Japanese and Korean). Until a painting exists its lesson
-is held back and shown as "Picture coming soon", so each one can land on its own.
+- **The palette** (the app's own): sand `#f1dfc6`, cream `#fff6e6`, terracotta
+  `#bd4b26`, saffron `#edb03a`, sage `#2a7468`, plum `#5b2f4b`, dark brown
+  `#3a2318`. Other colours are fine where a thing needs them (a red apple, a green
+  traffic light, skin, a blue sky), but the picture as a whole should sit in this
+  family.
+- **Nothing from the old theme**: no paper lanterns, scrolls, lacquer pillars,
+  curved tiled roofs, robes, topknots, incense, dusk or night (the right third of
+  `pic_sky` is the one night scene). People wear plain modern clothes; rooms and
+  streets are ordinary and modern.
+- **Daylight, mid-tones.** Each painting is shown in both palettes: in a cream mat
+  on a sand page by day, in a deep-blue mat on a near-black page by night. Avoid
+  pure white grounds (they glare at night) and very dark pictures (they sink).
+- **Not** flat vector art, not a photo, not 3D-render gloss, not pixel art.
 
 ### What every picture needs
 
-- **File**: `sect_academy/static/art/pic_<id>.webp`, **1200x900** (4:3). Generate at
-  1216x912 (or the nearest size the model likes, 4:3) and fit to 1200x900.
-- **Readable at phone size.** The picture is shown about 360 px wide on a phone.
-  Every labelled thing must be **large, clearly visible and separated** from its
-  neighbours (no two labelled things touching), drawn plainly from the front or
-  a gentle three-quarter view, with nothing overlapping it.
-- **Clean and uncluttered**: a plain, dark, softly lit background (deep indigo,
-  a faint lantern glow), few extra props. Leave a little empty space round each
-  labelled thing so a numbered pin and its label can sit on it.
-- **No text of any kind**: no labels, letters, numbers, arrows, lines, signs, or
-  writing on scrolls, boards, books or shop fronts (the app draws the pins and
-  labels itself). The blackboard is blank or holds a simple drawing.
-- **The same look** as the rest of `static/art`: lantern-night painterly
-  pixel-art, warm gold lanterns, deep indigo shadows, rich fine detail. Not
-  bright, flat or vector. Modern everyday objects (a fridge, a bus stop, a
-  traffic light) are fine: draw them in the same painterly style, softly lit at
-  night, as if in a xianxia town at dusk.
+- **Size**: **1200x900** (4:3). Generate at 1216x912 (or the nearest 4:3 size the
+  model likes) and fit to 1200x900.
+- **Every named thing large, whole and apart.** The app no longer draws pins or
+  labels on the painting: it puts a small hollow ring (16 px) on the exact spot and
+  runs a thin line out to a number beside the picture. So nothing needs empty space
+  for a label, but each named thing must be big enough that a ring sits clearly on
+  it and not on its neighbour, drawn plainly from the front or a gentle
+  three-quarter view, with nothing overlapping it.
+- **Clean and uncluttered**: few extra props. The charts (`pic_body`,
+  `pic_skeleton`, `pic_face`, `pic_clothes`) stand on one flat, even ground with a
+  soft contact shadow and nothing else: no room, no furniture, no frame.
+- **No text of any kind**: no labels, letters, numbers, arrows, lines or signs, and
+  no writing on boards, books, shop fronts or packaging. The blackboard is blank or
+  holds a simple drawing.
+- **One set, one look**: the ten must look like one hand painted them.
 
-Start each prompt with the usual opening line, then the subject from the table,
-then: *clean uncluttered composition, plain dark background, every object large
-and clearly separated, centred, educational picture-dictionary illustration*, and
-end with the usual *no text, no writing, no letters, no signs, no watermark*. Make
-3 variants each and a contact sheet, as before.
+After the opening line put the subject from the table, then: *clean uncluttered
+composition, every object large and clearly separated, educational
+picture-dictionary illustration*, then the closing line.
 
 ### The ten pictures
 
-| File | Subject and composition (the pins assume this layout) |
+| File | Subject and composition (the pin order assumes this layout) |
 |---|---|
-| `pic_body` | **A cultivator's anatomy chart**: an old unrolled paper scroll on a dark table, showing one young cultivator twice, standing, barefoot, in plain short trousers and bare-chested: on the left from the **front** (centred about a third of the way across), on the right from the **back** (about two thirds across). Arms held a little away from the sides, fingers slightly spread, feet a little apart. Head at the top of the scroll, feet near the bottom; the figures fill the height. |
-| `pic_skeleton` | **The same anatomy scroll, the skeleton**: one human skeleton, front view, standing, centred, arms a little away from the sides, filling the height. Clear, friendly, not scary (no gore, no horror lighting); the skull, collarbones, breastbone, ribs, spine below the ribs, pelvis, thighbones, kneecaps and shinbones clearly drawn. |
-| `pic_face` | **A close front portrait** of a young cultivator, the head filling the frame from the top of the hair (tied in a topknot) to the chin, ears visible, both eyes and eyebrows clear, mouth open wide as if saying "aah" so the upper teeth and the tongue show. Plain dark background. |
-| `pic_house` | **A cut-away of a two-storey house**, the front wall removed like a doll's house, centred-left (about 15-75% across). Pitched roof with a chimney on the right of the roof. Upstairs: a **bedroom** on the left (a bed), a **window** in the middle wall, a **bathroom** on the right (a bathtub). Downstairs: a **living room** on the left (a sofa), the **stairs** rising in the middle, the front **door** at the bottom middle, a **kitchen** on the right (a stove and counter). A small **garden** with flowers and a tree outside on the right. |
-| `pic_kitchen` | **A kitchen from the front**: along the back wall a tall **fridge** on the far left, a **stove** with a pot, a **sink** under a small window. In the front half, a wooden **table** laid for one: a white **plate** in the middle, a **fork** to its left, a **knife** to its right, a **spoon** lying across the top of the plate, a **cup** further right; a **chair** at the table's left end. The cutlery large enough to see. |
-| `pic_clothes` | **Two people standing side by side**, full length, facing us, dressed for a cold evening. Left (about 30% across): a **hat**, a **scarf**, an open **jacket** over a **shirt**, a **belt**, long **trousers**, **shoes**. Right (about 68% across): **gloves** on hands held a little out, a knee-length **skirt**, long **socks** visible above the shoes. Plain dark background. |
-| `pic_town` | **A town street at lantern-lit dusk**, seen from a little above. Along the back, five buildings, each obvious **without any writing**: a **bank** (stone columns, a big gold coin emblem), a **hospital** (a red cross symbol), a **school** (a bell tower, a small playground), a **station** (a train at a platform under a canopy), a **shop** (an awning, goods in the window). On the left a **restaurant** (tables outside, steaming bowls); on the right a **park** (trees, a bench, a pond). In front, a road with a striped **crosswalk** in the middle, a **traffic light** on the left of it, a **bus stop** shelter with a waiting bus on the right. |
+| `pic_body` | **A plain anatomy chart on a flat ground** (no room, no scroll): one young man shown twice, standing, barefoot, short hair, in plain dark shorts, bare-chested: on the left from the **front** (centred about a third of the way across), on the right from the **back** (about two thirds across). Arms held a little away from the sides, fingers slightly spread, feet a little apart. Heads near the top, feet near the bottom; the figures fill the height. |
+| `pic_skeleton` | **The same chart, the skeleton**: one human skeleton on the same flat ground, front view, standing, centred, arms a little away from the sides, filling the height. Clear and friendly, not scary (no gore, no horror lighting); the skull, collarbones, breastbone, ribs, spine below the ribs, pelvis, thighbones, kneecaps and shinbones clearly drawn. |
+| `pic_face` | **A close front portrait** of a young person with short hair, so the forehead and both ears are clear; the head fills the frame from the top of the hair to the chin; both eyes and eyebrows clear; mouth open wide as if saying "aah" so the upper teeth and the tongue show. Flat ground. |
+| `pic_house` | **A cut-away of an ordinary two-storey house**, the front wall removed like a doll's house, centred-left (about 15-75% across). Pitched roof with a chimney on the right of the roof. Upstairs: a **bedroom** on the left (a bed), a **window** in the middle wall, a **bathroom** on the right (a bathtub). Downstairs: a **living room** on the left (a sofa), the **stairs** rising in the middle, the front **door** at the bottom middle, a **kitchen** on the right (a stove and counter). A small **garden** with flowers and a tree outside on the right. |
+| `pic_kitchen` | **A modern kitchen from the front, in daylight**: along the back wall a tall **fridge** on the far left, a **stove** with a pot, a **sink** under a small window. In the front half, a wooden **table** laid for one: a white **plate** in the middle, a **fork** to its left, a **knife** to its right, a **spoon** lying across the top of the plate, a **cup** further right; a **chair** at the table's left end. The cutlery large enough to see. |
+| `pic_clothes` | **Two people standing side by side** on a flat ground, full length, facing us, dressed for a cold day. Left (about 30% across): a **hat**, a **scarf**, an open **jacket** over a **shirt**, a **belt**, long **trousers**, **shoes**. Right (about 68% across): **gloves** on hands held a little out, a knee-length **skirt**, long **socks** visible above the shoes. |
+| `pic_town` | **A small-town street on a clear morning**, seen from a little above. Along the back, five buildings, each obvious **without any writing**: a **bank** (stone columns, a big gold coin emblem), a **hospital** (a red cross symbol), a **school** (a bell tower, a small playground), a **station** (a train at a platform under a canopy), a **shop** (an awning, goods in the window). On the left a **restaurant** (tables outside, steaming bowls); on the right a **park** (trees, a bench, a pond). In front, a road with a striped **crosswalk** in the middle, a **traffic light** on the left of it, a **bus stop** shelter with a waiting bus on the right. |
 | `pic_classroom` | **A classroom seen from the back**: on the far wall a large blank **blackboard**, a round wall **clock** up on the right, the **teacher** standing beside the board on the left, a tall **window** on the right wall. In front, a **student** sitting at a desk (right of centre), and an empty **desk** in the front left holding an open **book**, a **pen** and a **pencil** laid apart; a school **bag** on the floor at the far left. |
 | `pic_meal` | **A long table of food seen from above** at a slight angle, ten dishes in three loose rows with space between: top row a loaf of **bread**, a bowl of white **rice**, a whole cooked **fish** on a plate, a plate of sliced roast **meat**; middle row two boiled **eggs** in a dish, a red **apple**, a basket of green **vegetables**, a bowl of **soup**; bottom row a glass jug of **water** (left of centre) and a teapot with a cup of **tea** (right of centre). |
-| `pic_sky` | **One wide landscape whose sky changes from left to right**: on the left a bright **sun** and a white **cloud** over green hills with a **rainbow**; in the middle a dark storm cloud with falling **rain**, a bolt of **lightning**, and trees bent by the **wind** with leaves blowing; on the right a night sky with **stars** and a crescent **moon** over snowy pines, **snow** falling. Painterly, soft transitions; keep each part clear. |
+| `pic_sky` | **One wide landscape whose sky changes from left to right**: on the left a bright **sun** and a white **cloud** over green hills with a **rainbow**; in the middle a dark storm cloud with falling **rain**, a bolt of **lightning**, and trees bent by the **wind** with leaves blowing; on the right a night sky with **stars** and a crescent **moon** over snowy pines, **snow** falling. Soft transitions; keep each part clear. |
 
-### After painting: placing the pins
+### Step 1: a style test, and the owner's verdict (do this before the other nine)
 
-The pin positions are **best guesses for the compositions above**, in
-`sect_academy/packs/pictures/<id>.yaml` (`x`, `y` in percent of the picture from
-the top-left). Do not try to make the painting fit the pins exactly; paint the
-best picture, deliver it, and the **cloud session sets the pin coordinates by
-looking at the image**. To check them:
+The look above is untested on this model, and the owner judges pictures by eye
+("W" or "L"). Paint three things first, 3 variants each:
+
+1. `pic_body` on a **flat warm-sand ground** (add *on a flat warm sand ground, #e9d3b0*).
+2. `pic_body` on a **flat deep sage-green ground** (add *on a flat deep sage-green ground, #2a7468*).
+3. `pic_kitchen`.
+
+Show them the way the app frames them, by day and by night:
 
 ```bash
-python scripts/pin_preview.py body              # pin_preview_body.png: the painting, a 10% grid and the pins
+python scripts/art_frame_preview.py variants/body_sand_1.png variants/body_sage_1.png variants/kitchen_1.png --out style_test.png
+```
+
+and put `style_test.png` beside `nereid/static/art/pic_body.webp` (the old
+look) for the owner. Ask for two answers: **W or L on the look**, and **sand or
+sage** for the charts' ground. If the look is an L, stop: change nothing in the
+repo, and write down what the owner said was wrong so the cloud session can revise
+the opening line. If the model will not hold the look (pixels, outlines, lanterns
+creeping back), say so plainly and show the closest result rather than forcing it.
+
+### Step 2: the other pictures
+
+With a W, paint all ten in that look, the four charts on the chosen ground. Three
+variants each and a contact sheet (or `art_frame_preview.py` with every variant);
+the owner picks one per picture. Check each chosen picture against its row of the
+table: every named thing present, whole, apart from its neighbours, and where the
+row says it is (left/right, top/bottom). A picture missing a named thing is not
+delivered, however good it looks.
+
+### Delivering a repaint: into `next/`, never over the live picture
+
+A repaint changes where things are, and the pin positions in
+`nereid/packs/pictures/<id>.yaml` belong to the old painting. A new painting
+dropped straight over the old one would show every ring on the wrong spot. So:
+
+- Fit each chosen picture to 1200x900 with Pillow
+  (`ImageOps.fit(img, (1200, 900), Image.LANCZOS)`), save as WebP, quality about 82
+  (around 150-250 KB), as **`nereid/static/art/next/pic_<id>.webp`**. The app
+  does not serve that folder, so the lesson keeps its old picture and old pins.
+- Do **not** touch `nereid/static/art/pic_<id>.webp` or the pin files.
+- Keep the PNG originals in the work folder, not in the repo.
+- Commit to `claude/brave-volta-6tsola` as "Art: repaint candidate <ids>" and push.
+  Pictures can arrive a few at a time.
+
+The **cloud session** then, for each picture: looks at it, sets the pin
+coordinates against it, moves it from `next/` into place and commits the painting
+and its pins together, so the live lesson is right at every commit.
+
+### Placing the pins (the cloud session's step)
+
+The pin positions are in `nereid/packs/pictures/<id>.yaml` (`x`, `y` in
+percent of the picture from the top-left): the exact spot the ring sits on.
+
+```bash
+python scripts/pin_preview.py body              # pin_preview_body.png: the live painting, a 10% grid and the pins
+python scripts/pin_preview.py body --next       # the same against the repaint waiting in static/art/next/
 python scripts/pin_preview.py body --lang ja    # labelled with a course's words
 python scripts/pin_preview.py body --html pins.html   # drag the pins; copy the printed pins: block back
 python scripts/pin_preview.py --all             # every picture
 ```
 
 Pin ids never change (they are the keys of the learner's progress); only `x` and
-`y` move. Commit each delivered painting as "Art: picture <id>"; the lesson opens
-on the next start of the app.
+`y` move. A lesson whose `pic_<id>.webp` is missing is held back and shown as
+"Picture coming soon".
+
+## Home pictures
+
+**Status: both are painted and in place (30 November 2026):** `nereid/static/art/home_day.webp` (1680x1520,
+ground `#bd4b26`) and `nereid/static/art/home_night.webp` (2800x2360). The prompts and the delivery steps
+below are kept for a repaint: 3 variants of each, shown pasted onto a screenshot of Home, the chosen pair
+committed under those two names.
+
+Home shows one picture per palette. The app draws both itself as stand-ins
+(`nereid/static/draw.js`: a flat vector still life by day, Neptune by night),
+and the two do not match each other. The owner may paint either or both. A painted
+one simply takes the drawn one's place: **dropping the file in is the whole step**
+(no code change, no restart: reload the page). Delete the file and the drawn one is
+back. With neither file the app is exactly as before.
+
+| File | Paint at | Shown at | Where it sits on the page |
+|---|---|---|---|
+| `nereid/static/art/home_day.webp` | **1680x1520** | about 420x380 | By day ("Clay"), inside the terracotta block at the top of Home ("Today"), in its lower right corner, to the right of the day's numbers and the Start button. The block is the flat colour `#bd4b26` (`--hero` in `main.css`). |
+| `nereid/static/art/home_night.webp` | **2800x2360** | about 700x590 | By night ("Neptune"), behind the page at its top right corner; the day's numbers stand to its left on open sky, and the streak band crosses under its lower edge. The page there is the flat colour `#050920` (`--bg` by night). |
+
+The names are exact: the app serves these two and the `pic_*.webp` files, nothing
+else in the folder. On a narrow window the pictures are shown smaller, and on a
+phone not at all.
+
+### What both need
+
+- **Use the prompts below as they are written**, not the lesson pictures' opening
+  line (the day still life is close to it; Neptune is not). Z-Image-Turbo ignores a
+  negative prompt, so the "no text…" words stay in the prompt.
+- **The ground is one exact flat colour, edge to edge**, so the picture has no
+  visible edge on the page: `#bd4b26` by day, `#050920` by night (both checked
+  against the tokens in `main.css`; if a token is ever changed, repaint or
+  re-level to the new value). After generating, read the four corners with Pillow.
+  If the model drifted, level the ground to the exact hex (flood-fill from the
+  corners with a small tolerance, or paint the ground over) before saving.
+- **Keep the edges clear.** The app fades the picture out at its edges, so that a
+  ground a shade off never shows as a box: by day about a tenth of the width and
+  height on every side; by night the left sixth and the bottom seventh (the top
+  and right edges are the corner of the page and are not faded). Nothing that
+  matters may sit in those bands.
+- **No text of any kind**, as everywhere.
+
+### Day: the still life
+
+- **The top card stays blank.** The drawn still life has the mark of today's first
+  course written on its top card by the app (あ, ñ, Se…). A painting carries no
+  text, and the app writes nothing on a painted picture: paint the top card
+  completely blank and leave it blank.
+- The picture is shown small (420x380) beside large white numerals: clear shapes
+  and a calm ground matter more than fine detail in the corners.
+
+> Painterly still life in soft gouache with modelled clay-like forms, rich fine detail, late-morning sunlight from the upper left, warm umber cast shadows, no outlines, no pixel grid. On a flat terracotta-red ground (#bd4b26, the same colour fills the whole background so the picture has no visible edge): a small plum-purple ceramic pot (#5b2f4b) with three broad sage-green leaves, a cream stoneware cup of coffee with two wisps of steam, and a loose stack of three cream flashcards, the top card completely blank and tilted toward the viewer. Behind them a large saffron-yellow disc (#edb03a) like a low sun or a paper lamp. Palette limited to sand, cream, terracotta, saffron, sage and plum. Objects grouped in the lower right, a soft contact shadow under them, nothing cropped. No text, no letters, no people, no animals.
+
+(The plum `#5b2f4b` is the streak band's colour and the saffron `#edb03a` the
+second course card's, so the picture belongs to the page.)
+
+### Night: Neptune
+
+- **The composition is fixed by the page**: the planet fills the top right and
+  runs off both of those edges; the lower left of the picture is empty space, where
+  the page's own text and stars show beside it. As a guide, the drawn stand-in has
+  the planet's centre about 80% across and 11% down the frame with a radius of 63%
+  of the frame's width: its limb leaves the top edge about 500 px from the left
+  and meets the right edge about 1930 px down (of 2800x2360).
+- **No stars and no glow in the picture.** The page draws its own stars around
+  it, and switches its own sky glow off behind a painted picture.
+- The three blues in the prompt are the drawn planet's own.
+
+> Detailed painterly, deep indigo shadows, rich fine detail: the planet Neptune seen close, a huge sphere whose centre lies beyond the top right corner of the picture, so only its lower left part is in frame and its limb sweeps from the top edge down to the right edge. Cold sunlight from the upper left. The lit side in layered blues (#6ea4ff, #2c52cf, #1b2f8c) with long brush strokes following the curved cloud bands, a few thin white cirrus streaks, one dark oval storm. A soft terminator falling to near-black indigo at the lower right, and a thin pale-blue rim of atmosphere on the lit edge. Background flat deep space #050920 with no stars and no nebula. No text, no spacecraft, no rings, no moons.
+
+### Delivering the Home pictures
+
+Make 3 variants of each and a contact sheet, as for the lessons; it helps the
+owner to see each variant pasted onto a screenshot of Home (or onto a flat
+`#bd4b26` / `#050920` card of the right size) rather than alone. For the chosen
+one: fit to the exact size above (`ImageOps.fit(img, size, Image.LANCZOS)`), level
+the ground, and save as WebP, quality about 88 (roughly 150-400 KB by day,
+300-800 KB by night), with the exact filename, into `nereid/static/art/`.
+Commit as "Art: Home picture day" / "Art: Home picture night" and push. The tests
+and the offline smoke test pass with either picture, both, or neither.
