@@ -197,7 +197,7 @@ def review(test_id: str) -> dict:
         if "qs" not in t:
             # kept as a summary: its score and domains, and the questions it missed that are still owed (the
             # missed-questions bank keeps each with the time of the test it was missed in)
-            owed = [m for m in engine.mistakes(t["course"], limit=5000)["items"] if abs(m["ts"] - t["ts"]) < 1e-3]
+            owed = [m for m in engine.mistakes(t["course"], limit=5000, studied=False)["items"] if abs(m["ts"] - t["ts"]) < 1e-3]
             older = sum(1 for x in st["tests"] if x["ts"] > t["ts"]) >= DETAIL_KEEP
             return {**head, "detail": False, "older": older, "missed": owed}
         seed = int(t.get("seed") or 0)

@@ -485,3 +485,22 @@ def test_no_question_or_conversation_on_any_course_is_found_or_shown_by_what_it_
                 if row["item"] == it["id"]:
                     assert not row["met"] and set(row["show"]) <= {"q", "title", "scene"}, row
     assert checked > 60
+
+
+def test_the_mistakes_are_one_set_on_home_tests_progress_and_in_their_session(small):
+    """QA N3: after Stop studying, Progress counted and listed the course's mistakes that Home did not count and the
+    session never asked, so the list never emptied. One set everywhere: the courses being studied. A course stopped
+    keeps its mistakes in the save, and they are back when it is studied again."""
+    engine.enroll("testish-a1", True)
+    engine.enroll("testcert", True)
+    st = state.get()
+    for iid in ("t-01-a", "t-01-b", "c-1-k0"):
+        st["cards"][iid] = _card(5, due=T0 + 5 * DAY)
+        engine._miss(st, iid, "zzz", T0)
+    engine.enroll("testish-a1", False)
+    counts = (engine.overview(now=T0)["mistakes"], engine.mistakes()["count"],
+              len(engine.build_special("mistakes", now=T0)["exercises"]))
+    assert counts == (1, 1, 1) and [r["item"] for r in engine.mistakes()["items"]] == ["c-1-k0"]
+    assert set(st["mistakes"]) == {"t-01-a", "t-01-b", "c-1-k0"}           # kept in the save
+    engine.enroll("testish-a1", True)
+    assert engine.overview(now=T0)["mistakes"] == engine.mistakes()["count"] == 3

@@ -1574,16 +1574,21 @@ def _unmiss(st: dict, iid: str) -> None:
             m.pop(iid, None)
 
 
-def mistakes(course: str | None = None, limit: int = 40) -> dict:
-    """What you have got wrong and not yet put right, worst first."""
+def mistakes(course: str | None = None, limit: int = 40, studied: bool = True) -> dict:
+    """What you have got wrong and not yet put right, worst first: of the courses being studied (``studied``), the
+    same set Home counts and the mistakes session asks. A course stopped keeps its mistakes in the save, and they are
+    back if it is studied again (a finished test's review reads its own course's with ``studied=False``)."""
     index = packs.item_index()
     with state.LOCK:
         st = state.get()
         rows = []
         aside = _aside(st)
+        enrolled = set(_enrolled(st)) if studied else None
         for iid, m in st.get("mistakes", {}).items():
             it = index.get(iid)
             if not it or (course and it["pack"] != course) or iid in aside:      # (set aside: not owed until it is brought back)
+                continue
+            if enrolled is not None and it["pack"] not in enrolled:
                 continue
             pack = packs.get(it["pack"])
             rows.append({"item": iid, "course": pack["title"], "n": m["n"], "ts": m["ts"], "given": m["given"],
