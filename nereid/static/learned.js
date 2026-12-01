@@ -26,7 +26,7 @@ const QUESTIONS = new Set(['mcq', 'multi', 'order', 'table', 'lines', 'match', '
 
 /* ================================ search ================================ */
 export const findHtml = (q, esc) => `<form class="panel find" role="search" id="find" aria-label="Search your courses">
-    <label for="find-q" class="find-l"><b>Search your courses</b> <span class="dim small">a word or sentence, a meaning, a term, words of a question, an item id. Press / to come here from any page.</span></label>
+    <label for="find-q" class="find-l"><b>Search your courses</b> <span class="dim small">a word or sentence, a meaning, a term, words of a question, an item id. Press / to come here (not while typing, nor on Read, Play or Help).</span></label>
     <input type="text" id="find-q" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="80" value="${esc(q || '')}" aria-describedby="find-say">
     <p class="dim small find-say" id="find-say" aria-live="polite"></p></form>
   <div id="find-out"></div>`;

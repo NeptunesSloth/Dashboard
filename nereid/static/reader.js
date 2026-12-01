@@ -1055,7 +1055,7 @@ async function renderWords() {
   C.view.querySelectorAll('[data-say]').forEach((b) => { b.onclick = () => speak(b.dataset.say, wordsLang); });
   C.view.querySelectorAll('[data-del]').forEach((b) => {
     b.onclick = async () => {
-      if (!confirm(`Delete “${b.dataset.del}” from My words? If you save it again later, its progress comes back.`)) return;
+      if (!confirm(`Delete “${b.dataset.del}” from My words? Its card and its progress go with it; saved again later, it starts fresh.`)) return;
       const res = await C.api(`/api/words?lang=${encodeURIComponent(wordsLang)}&w=${encodeURIComponent(b.dataset.del)}`, undefined, 'DELETE');
       if (res.ok === false) C.toast(res.error); else { cache.clear(); renderWords(); }
     };

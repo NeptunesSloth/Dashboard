@@ -41,7 +41,7 @@ def test_voices_js_keeps_local_voices_only_and_names_the_windows_setting():
     assert ".filter((v) => v && v.localService === true)" in js          # the list itself holds local voices only
     assert "localService !== false" not in js                           # "unknown" is not "local"
     assert js.count("getVoices") == 1 and js.count("new SpeechSynthesisUtterance") == 1
-    assert "Settings → Time & language → Language & region → add the language → Speech" in js
+    assert "Settings → Time & language → Language & region → Add a language, with “Text-to-speech” ticked" in js
 
 
 # ---------------------------------------------------------------------------

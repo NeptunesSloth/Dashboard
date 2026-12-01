@@ -285,6 +285,8 @@ async function go(path, push = true) {
   view.focus({ preventScroll: true }); window.scrollTo(0, 0);
 }
 document.addEventListener('click', (e) => {
+  const skip = e.target.closest('a.skip');      // (a plain #view link would move the address, and the page would be drawn again)
+  if (skip) { e.preventDefault(); const v = document.getElementById('view'); if (v) { v.setAttribute('tabindex', '-1'); v.focus(); } return; }
   const a = e.target.closest('a[data-link]'); if (!a) return;
   e.preventDefault(); go(a.getAttribute('href'));
 });

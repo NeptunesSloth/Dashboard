@@ -11,7 +11,7 @@
 const synth = window.speechSynthesis || null;
 const SPEECH = { es: 'es-ES', fr: 'fr-FR', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR', en: 'en-GB', pt: 'pt-PT', it: 'it-IT', de: 'de-DE' };
 const NAMES = { es: 'Spanish', fr: 'French', zh: 'Mandarin Chinese', ja: 'Japanese', ko: 'Korean', en: 'English', pt: 'Portuguese', it: 'Italian', de: 'German' };
-export const WINDOWS_HINT = 'On Windows: Settings → Time & language → Language & region → add the language → Speech.';
+export const WINDOWS_HINT = 'On Windows: Settings → Time & language → Language & region → Add a language, with “Text-to-speech” ticked.';
 
 let voices = [];          // local voices only: nothing else ever leaves this module
 let settled = false;      // the browser has told us its voices (they arrive late in Chromium)
