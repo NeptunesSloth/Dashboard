@@ -132,6 +132,8 @@ def _quota(st: dict, now: float, *keys: str) -> int:
     """Today's new-item allowance for a course or track (the setting plus any 'learn more')."""
     extra = st.get("extra_new", {}).get(day_of(st, now), {})
     from . import pace          # per course (pace.py): its own number, else the setting; none in its final week
+    if pace.final_on(st, keys[0], day_of(st, now)):
+        return 0                # the final week promises no new items: not even asked for ("learn more")
     return pace.per_day(st, day_of(st, now), keys[0]) + sum(int(extra.get(k, 0)) for k in keys)
 
 
@@ -1547,6 +1549,9 @@ def _asked_halves(st: dict, now: float, course: str) -> int:
     today"), in halves of a place (as ``_fit`` counts an allowance)."""
     t = track_for(course)
     keys, used = ((t["id"], *t["stages"]), t["stages"]) if t else ((course,), (course,))
+    from . import pace
+    if pace.final_on(st, keys[0], day_of(st, now)):
+        return 0                # the final week: none, even asked for
     extra = st.get("extra_new", {}).get(day_of(st, now), {})
     return max(0, 2 * sum(int(extra.get(k, 0)) for k in keys) - _used_halves(st, now, *used))
 
@@ -2078,6 +2083,10 @@ def learn_more(course: str, n: int = 5, now: float | None = None) -> dict:
     with state.LOCK:
         st = state.get()
         day = day_of(st, now)
+        from . import pace
+        if pace.final_on(st, course, day):
+            return {"ok": False, "error": "The final week before your exam is on for this course: no new items until "
+                                          "the exam. To learn more, turn the final week off on Tests."}
         st["extra_new"] = {day: st.get("extra_new", {}).get(day, {})}      # drop older days
         cur = st["extra_new"][day].get(course, 0)
         st["extra_new"][day][course] = min(cur + int(min(max(n, 1), 20)), 40)
@@ -2765,9 +2774,12 @@ def overview(now: float | None = None, voices: list[str] | None = None) -> dict:
         changed = migrate_tracks(st) or day_of(st, now) not in st["days"]
         all_courses = [course_stats(st, p, now, heard) for p in packs.load_all().values()]
         mine = [c for c in all_courses if c["enrolled"]]
+        from . import pace
         for c in mine:            # the units a placement test can reach (the offer says it, from the server's own count)
             if not packs.track_of(c["id"])[0]:
                 c["place_units"] = _placement_units({"stages": [c["id"]]})
+                if pace.final_on(st, c["id"], day_of(st, now)):
+                    c["final"] = True           # its exam's final week: no new items, "Learn 5 more" not offered
         events = []
         d = _day(st, now)
         off = clock.view(st, now)                          # the date reads wrong (clock.py): Home says so
@@ -2775,7 +2787,6 @@ def overview(now: float | None = None, voices: list[str] | None = None) -> dict:
             was = json.dumps(streak.get(st), sort_keys=True)
             events += streak.credit_rest_day(st, now)      # nothing scheduled: the day counts
             changed = changed or json.dumps(streak.get(st), sort_keys=True) != was    # (a credit says nothing when no day was missed)
-        from . import pace
         index, enrolled = packs.item_index(), set(_enrolled(st))
         held = big_backlog(st, now, sum(c["due"] for c in mine))
         if held:                 # new items wait for the reviews: only what the learner asked for today is on offer

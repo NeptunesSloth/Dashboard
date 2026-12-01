@@ -561,7 +561,9 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   finished test keeps `qs` ([item, mode, answer, right, secs, flagged]) and `seed` for the newest `DETAIL_KEEP`; the
   review (`/tests?review=<id>`) shows the stored verdict, never a new one. A full mock may be forward only (chosen at
   its start). `engine._quota` reads `pace.per_day` (a track id or a pack id; add-ons keep the global number); the
-  final week (offered in the last 7 days, never forced) gives no new items and, on the day before the exam and the day
+  final week (offered in the last 7 days, never forced) gives no new items, not even asked for ("Learn 5 more today" is
+  not offered and `learn_more` refuses: the way back is to turn the final week off; with a pace of 0 and no final week
+  "Learn more" stays the learner's override) and, on the day before the exam and the day
   itself, asks at most `LIGHT_REVIEWS` of that course's reviews in the WHOLE DAY (`pace.light`: the cap less the
   course's cards answered today, applied in `engine._due_cards`, so every session, `due_left` and the backlog rule follow;
   `pace.light_left` caps the course's `due` in `course_stats`, so Home and the Library count only what will be asked;

@@ -1473,7 +1473,8 @@ function renderLibrary(params) {
   const study = (o, n, name = '') => (spent(o, n) ? practise(o) : `<a class="btn primary" href="/study?course=${encodeURIComponent(o.id)}" data-link>Study${name ? ` ${esc(name)}` : ''} <span class="num">${num(n)}</span></a>`);
   const learned = (o) => (allLearned(o) ? `<p class="small note-line all-learned">${LEARNED}</p>` : '');
   // what else can be done with a course being studied: more today, the placement test, stopping
-  const manage = (o, placed) => `${o.seen < o.total ? `<button class="btn" data-more="${esc(o.id)}">Learn 5 more today</button>` : ''}
+  const manage = (o, placed) => `${o.final ? '<p class="small note-line">The final week before your exam is on: no new items until the exam, only reviews and practice. To learn more, turn the final week off on Tests.</p>'
+    : o.seen < o.total ? `<button class="btn" data-more="${esc(o.id)}">Learn 5 more today</button>` : ''}
         ${o.seen < o.total ? `<button class="btn" data-place="${esc(o.id)}">${placed ? 'Retake the placement test' : 'Placement test'}</button>` : ''}
         ${contrastEntry(OV, o.id, esc, num)}
         <button class="btn quiet" data-drop="${esc(o.id)}">Stop studying</button>`;

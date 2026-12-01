@@ -258,6 +258,14 @@ def test_the_final_week_is_offered_not_forced_and_lightens_the_last_day():
     assert engine._quota(st, T0, CERT) == st["settings"]["new_per_day"]       # offered, not on
     pace.set_pace(CERT, {"final": True}, T0)
     assert engine._quota(st, T0, CERT) == 0 and engine.course_stats(st, packs.get(CERT), T0)["new_left"] == 0
+    # QA FORM-2: "Learn 5 more today" is not offered in the final week, and no new item comes even if asked
+    r = engine.learn_more(CERT, 5, now=T0)
+    assert r["ok"] is False and "turn the final week off on Tests" in r["error"]
+    st["extra_new"] = {engine.day_of(st, T0): {CERT: 5}}                       # asked before the week was turned on
+    assert engine._quota(st, T0, CERT) == 0 and engine._asked_halves(st, T0, CERT) == 0
+    assert engine.build_session(CERT, now=T0).get("new", 0) == 0
+    assert next(c for c in engine.overview(now=T0)["courses"] if c["id"] == CERT).get("final") is True
+    st["extra_new"] = {}
     row = next(x for x in pace.view(T0)["courses"] if x["key"] == CERT)
     assert row["final"] and row["per_day"] == st["settings"]["new_per_day"] and "final week is on" in row["line"]
     # reviews go on: forty due cards, a whole session of them
