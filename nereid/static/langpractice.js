@@ -13,7 +13,7 @@
 // Speech goes through voices.js alone (voices on this device only); nothing listens.
 // Every string goes through esc() before innerHTML; numbers through num().
 
-import { hasSpeech, voiceFor, voicesKnown, onVoices, speakLine, hush, langName, WINDOWS_HINT } from '/voices.js';
+import { hasSpeech, voiceFor, voicesKnown, onVoices, speakLine, hush, langName, WINDOWS_HINT, viewNow, here, whenLeft } from '/voices.js';
 import { gapFor } from '/listening.js';
 
 // (no macrons for Japanese: rōmaji is typed as the kana are written, gakkou, and a macron would not be accepted)
@@ -251,8 +251,10 @@ async function byEar(lang, language, dir, size, ctx) {
   const $ = (sel) => view.querySelector(sel);
   const plan = earPlan(dir, !!voiceFor(lang), !!voiceFor('en'));
   if (!plan.ok) { toast(`No ${language} voice on this device.`); return; }
+  const v = viewNow();                                                    // the view the run was asked from (voices.js)
   const list = await api('/api/ear/run', { lang, size, dir });            // the one request of the run
   if (!list || list.ok === false) { toast((list && list.error) || 'The run could not be started.'); return; }
+  if (!here(v)) return;                                                   // left while it was asked for
   const items = list.items || [];
   document.body.classList.add('in-session');
   const still = stillMotion();
@@ -275,9 +277,13 @@ async function byEar(lang, language, dir, size, ctx) {
       <div class="row ls-ctl"><button class="btn" id="lp-again">Replay</button><button class="btn" id="lp-slow" aria-pressed="false">Slower</button><button class="btn" id="lp-pause">Pause</button></div>
       <div class="row lp-rate" role="group" aria-label="Your own mark, for the list at the end (optional)"><button class="btn" id="lp-had" aria-pressed="false"><kbd>1</kbd> Had it</button><button class="btn" id="lp-not" aria-pressed="false"><kbd>2</kbd> Not yet</button></div>
       <p class="small dim lp-keys">Space pauses. The marks are optional, are not sent anywhere and only make the list at the end. Nothing is scheduled.</p></div></div>`;
-  const box = () => $('#lp-ear');
+  // this run's own page: its timers and its voice go on only while this very node is shown in this view, so a run
+  // left in a silence never wakes inside a newer run's page (the same id), and two runs never overlap
+  const mineBox = $('#lp-ear');
+  const box = () => (here(v) && $('#lp-ear') === mineBox ? mineBox : null);
   const quiet = () => { clearTimeout(sh.timer); clearInterval(sh.tick); sh.timer = null; sh.tick = null; };
   const stopVoice = () => { if (sh.stop) { sh.stop(); sh.stop = null; } };
+  whenLeft(() => { sh.run += 1; quiet(); stopVoice(); });                 // the page left: the run ends where it stood
   const bar = () => {
     const el = $('#lp-gapbar'); if (!el) { clearInterval(sh.tick); return; }
     const left = sh.phase !== 'gap' ? (sh.phase === 'cue' ? sh.gap || 1 : 0) : sh.paused ? sh.left : Math.max(0, sh.ends - performance.now());
@@ -304,6 +310,7 @@ async function byEar(lang, language, dir, size, ctx) {
   };
   const readMs = (text) => Math.min(6000, Math.max(1500, 1200 + 45 * String(text || '').length));
   async function say(text, l) {                       // one utterance; resolves 'end', 'stopped' or 'error'
+    if (!box()) return 'stopped';
     const [done, stop] = speakLine(text, { voice: voiceFor(l), pitch: 1 }, { rate: rate() });
     sh.stop = stop; const how = await done; sh.stop = null; return how;
   }

@@ -149,6 +149,23 @@ export function sample(lang, second = false) {
 /** Stop whatever is being spoken. */
 export function hush() { try { if (synth) synth.cancel(); } catch (_) { /* nothing to stop */ } }
 
+/* The view token: the one way a page says "this view is over". main.js's go() calls leaveView() on every route change:
+ * the token moves on, every stop registered with whenLeft() is called once, and speech is hushed. A loop that speaks
+ * (a conversation and its follow-ups, say it with them, review by ear) takes viewNow() when it starts and, after every
+ * wait (a line said, a pause, a silence), goes on only while here(token): nothing is said, and no timer of it runs on,
+ * once its page has been left. hush() alone stops only an utterance being said, not the pause before the next. */
+let viewToken = 0;
+const leaving = new Set();
+export const viewNow = () => viewToken;
+export const here = (token) => token === viewToken;
+export function whenLeft(stop) { leaving.add(stop); return () => leaving.delete(stop); }
+export function leaveView() {
+  viewToken += 1;
+  const stops = [...leaving]; leaving.clear();
+  stops.forEach((stop) => { try { stop(); } catch (_) { /* a page already gone */ } });
+  hush();
+}
+
 /** The voice and pitch for each speaker of a conversation ({A: {voice, pitch}, ...}): two speakers get two
  *  different local voices when the language has two (the learner's two choices, if they made any); with one
  *  voice the pitch is shifted instead. */

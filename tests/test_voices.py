@@ -182,3 +182,66 @@ def test_the_picker_is_in_settings_and_the_choice_lives_in_voices_js():
     assert "none installed" in shell and "WINDOWS_HINT" in shell                      # no local voice: the message and the steps stay
     for name in ("main.js", "reader.js", "listening.js"):                              # nobody else keeps or reads the choice
         assert "nereid.voices" not in (STATIC / name).read_text(encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------
+# the view token: leaving a page stops every loop that speaks, in a pause too (QA RP-1, RP-2)
+# ---------------------------------------------------------------------------
+VIEW = r"""
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// a loop as listening.js plays a conversation: a line, a pause, the next line, checking the view after each wait
+async function conversation(lines, pause) {
+  const v = m.viewNow(); let stopped = false;
+  m.whenLeft(() => { stopped = true; });
+  for (let k = 0; k < lines.length; k += 1) {
+    const [done] = m.speakLine(lines[k], { voice: m.voiceFor('es'), pitch: 1 });
+    await done;
+    if (!m.here(v)) return 'stopped';
+    await sleep(pause);
+    if (!m.here(v) || stopped) return 'stopped';
+  }
+  return 'end';
+}
+const run = conversation(['uno', 'dos', 'tres'], 60);
+await sleep(20);                          // the first line said; the learner leaves during the pause
+const before = spoken.length;
+m.leaveView();
+const how = await run;
+await sleep(150);
+out.view = { how, before, after: spoken.length, said: spoken.map((u) => u.text) };
+// a stop registered for the view is called once on leaving, never again; one taken back is not called
+let calls = 0; let other = 0;
+m.whenLeft(() => { calls += 1; });
+const off = m.whenLeft(() => { other += 1; }); off();
+const t0 = m.viewNow(); m.leaveView(); m.leaveView();
+out.stops = { calls, other, moved: m.viewNow() - t0, here: m.here(t0), now: m.here(m.viewNow()) };
+console.log(JSON.stringify(out));
+process.exit(0);
+"""
+
+
+def test_leaving_a_view_stops_a_loop_in_its_pause_and_calls_its_stops_once():
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        script = Path(d) / "view.mjs"
+        script.write_text(DEVICE + VIEW, encoding="utf-8")
+        run = subprocess.run([node, str(script), str(STATIC / "voices.js")], capture_output=True, text=True, timeout=60)
+    assert run.returncode == 0, run.stderr[-2000:]
+    res = json.loads(run.stdout)
+    assert res["view"] == {"how": "stopped", "before": 1, "after": 1, "said": ["uno"]}
+    assert res["stops"] == {"calls": 1, "other": 0, "moved": 2, "here": False, "now": True}
+
+
+def test_every_speaking_loop_checks_the_view_and_go_ends_it():
+    main = (STATIC / "main.js").read_text(encoding="utf-8")
+    assert "leaveView();" in main and "hush();" not in main          # go(): the view is over, not just the utterance
+    ls = (STATIC / "listening.js").read_text(encoding="utf-8")
+    assert "const v = viewNow();" in ls and "whenLeft(" in ls
+    assert "if (mine !== st.token || !here(v)) return 'stopped';         // left during the pause" in ls      # play(), pauses()
+    assert "const box = () => (here(v) ? $('#ls-sh') : null);" in ls                                         # say it with them
+    lp = (STATIC / "langpractice.js").read_text(encoding="utf-8")
+    assert "const box = () => (here(v) && $('#lp-ear') === mineBox ? mineBox : null);" in lp                # review by ear
+    assert "whenLeft(() => { sh.run += 1; quiet(); stopVoice(); });" in lp

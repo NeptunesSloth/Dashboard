@@ -7,7 +7,7 @@ import { renderRead, wordTokens, lookupWord, closeLookup, wordKeys, KEYS_HINT } 
 import { figure, label as pinLabel, introHtml as pictureIntro, labelAll, dragExercise, tapExercise } from '/pictures.js';
 import { writeExercise } from '/handwriting.js';
 import { HANDS, handsHtml, bindHands, ready as handsReady, markedHtml, verdictHtml } from '/hands.js';
-import { hasSpeech, voiceFor, speak as say, noVoiceOnce, voiceNote, onVoices, voicesKnown, spokenLangs, hush, WINDOWS_HINT, voiceChoices, chooseVoice, sample as hearVoice } from '/voices.js';
+import { hasSpeech, voiceFor, speak as say, noVoiceOnce, voiceNote, onVoices, voicesKnown, spokenLangs, leaveView, WINDOWS_HINT, voiceChoices, chooseVoice, sample as hearVoice } from '/voices.js';
 import { listenExercise, noVoiceHtml } from '/listening.js';
 import { renderPlay, PLAY_ICON } from '/games.js';
 import { timesHtml, fullStart, renderReview, paceLine, examHtml, bindExam, drawPace } from '/tests.js';
@@ -228,7 +228,7 @@ async function go(path, push = true) {
   }
   leaveGuard = null; keyHandler = null;
   document.body.classList.remove('in-session');
-  hush();                                    // a conversation being played stops when the page is left
+  leaveView();                               // this view is over (voices.js): nothing it started speaks or runs on
   closeSheet();
   if (push && path !== location.pathname + location.search) history.pushState({}, '', path);
   herePath = path;

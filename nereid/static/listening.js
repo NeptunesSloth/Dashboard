@@ -10,7 +10,7 @@
 // No voice for the language: the reading version (the text shown, the same questions, nothing scheduled).
 // Every string goes through esc() before innerHTML; numbers through num().
 
-import { hasSpeech, voiceFor, voicesKnown, onVoices, cast, speakLine, hush, langName, WINDOWS_HINT } from '/voices.js';
+import { hasSpeech, voiceFor, voicesKnown, onVoices, cast, speakLine, hush, langName, WINDOWS_HINT, viewNow, here, whenLeft } from '/voices.js';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
@@ -48,6 +48,8 @@ export function listenExercise(ex, ctx) {
   ctx.setKeys(null);
   const show = (html) => { ctx.shell(html); window.scrollTo(0, 0); };      // each step starts at the top of the page
   const leave = () => { st.token += 1; if (st.stop) st.stop(); if (st.quit) st.quit(); hush(); ctx.closeLookup(); };
+  const v = viewNow();                       // this view (voices.js): leaving it stops every loop below, pauses included
+  whenLeft(() => { st.token += 1; if (st.stop) st.stop(); if (st.quit) st.quit(); });
   const head = (step) => `<p class="ask">${st.reading ? 'Reading version' : 'Listening'} · ${esc(step)}${st.reading ? ' <span class="tag">not counted as listening</span>' : ''}</p>`;
   const title = () => `<h2 class="ls-title">${esc(ex.title)}</h2>${ex.scene ? `<p class="ls-scene">${esc(ex.scene)}</p>` : ''}`;
   const rate = () => Math.max(0.5, num(ex.rate || 0.9) - 0.15 * st.slow);
@@ -78,10 +80,10 @@ export function listenExercise(ex, ctx) {
       const [done, stop] = speakLine(ln.say, parts[ln.who], { rate: rate() });
       st.stop = stop;
       how = await done;
-      if (mine !== st.token || !$('#ls-play')) return 'stopped';      // a newer play, or the page has moved on
+      if (mine !== st.token || !here(v) || !$('#ls-play')) return 'stopped';      // a newer play, or the page has moved on
       if (how !== 'end') break;
       if (k < idx.length - 1) await sleep(pause == null ? num(ex.pause) : pause);
-      if (mine !== st.token) return 'stopped';
+      if (mine !== st.token || !here(v)) return 'stopped';         // left during the pause: the next line is not said
     }
     st.stop = null; light(null);
     return how;
@@ -361,7 +363,7 @@ export function listenExercise(ex, ctx) {
       <div class="bar ls-gapbar" aria-hidden="true"><i id="ls-gapbar" style="width:100%"></i></div>
       <div class="row ls-ctl"><button class="btn" id="ls-again">Replay this line</button><button class="btn" id="ls-slow" aria-pressed="${st.slow > 0}">Slower</button><button class="btn" id="ls-pause">Pause</button></div></div>
       <div class="foot"><button class="btn primary big" id="ls-stop">Stop and go back to the text</button></div>`);
-    const box = () => $('#ls-sh');
+    const box = () => (here(v) ? $('#ls-sh') : null);
     const bar = () => {
       const el = $('#ls-gapbar'); if (!el) { clearInterval(sh.tick); return; }
       const left = sh.phase !== 'gap' ? (sh.phase === 'end' ? 0 : sh.gap || 1) : sh.paused ? sh.left : Math.max(0, sh.ends - performance.now());
@@ -490,6 +492,7 @@ export function listenExercise(ex, ctx) {
   }
   const playLine = (ln) => async () => {
     const parts = cast(lang, ex.speakers); st.token += 1; if (st.stop) st.stop();
+    if (!here(v)) return;
     const [done, stop] = speakLine(ln.say, parts[ln.who], { rate: rate() }); st.stop = stop;
     if ((await done) === 'error') ctx.toast('The voice stopped.');
   };
