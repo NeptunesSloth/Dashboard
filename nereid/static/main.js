@@ -1165,7 +1165,7 @@ function runSession(s) {
     const accents = typed && !tile ? (ACCENTS[(lang || '').slice(0, 2)] || []) : [];
     const input = tile ? tile.html : typed ? `<div class="typed"><input type="text" id="s-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${esc(lang)}" aria-label="Your answer" enterkeyhint="done">
         ${accents.length ? `<div class="accents">${accents.map((a) => `<button type="button" data-acc="${a}" tabindex="-1">${a}</button>`).join('')}</div>` : ''}</div>`
-      : `<div class="opts">${ex.choices.map((c, i) => { const k = (ex.choices_k || {})[c]; return `<button class="opt" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(k || c)}${yomi(k, c)}</span></button>`; }).join('')}</div>`;
+      : `<div class="opts"${ex.contrast ? ` data-contrast="${ex.mode === 'glyph_pick' ? 'glyph' : 'set'}"${ex.mode === 'choose_term' ? '' : ` lang="${esc(lang)}"`}` : ''}>${ex.choices.map((c, i) => { const k = (ex.choices_k || {})[c]; return `<button class="opt" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(k || c)}${yomi(k, c)}</span></button>`; }).join('')}</div>`;
     shell(`<p class="ask">${esc(ex.ask || '')}${tag(ex)}</p>${top}${input}
       <div class="foot" id="s-foot">${typed ? `<div class="row"><button type="button" class="btn quiet" id="s-idk">I don't know</button><button class="btn primary big grow" id="s-check">Check</button></div>` : ''}</div>`);
     bindSay();

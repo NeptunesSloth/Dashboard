@@ -899,6 +899,8 @@ def main(argv: list[str]) -> int:
             bad += bool(cerrs)
             if not cerrs:
                 print(f"ok   contrast/: {len(contrast.sets())} contrast sets")
+                for w in contrast.warnings():           # doubts for whoever checks the sets, never a failure
+                    print("warn", w)
     return 1 if bad else 0
 
 

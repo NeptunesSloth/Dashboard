@@ -15,13 +15,13 @@ export function contrastCard(c, lang, esc) {
     const at = key ? full.toLowerCase().indexOf(key.toLowerCase()) : -1;
     return at < 0 ? full : `${full.slice(0, at)}<b class="cs-key">${full.slice(at, at + key.length)}</b>${full.slice(at + key.length)}`;
   };
-  const member = (m) => `<div class="cs-m"><div class="cs-a"${tongue}>${m.key ? sentence(m) : esc(m.a)}</div>
+  const member = (m) => `<div class="cs-m"><div class="cs-a${m.glyph ? ' cs-glyph' : ''}"${tongue}>${m.key ? sentence(m) : esc(m.a)}</div>
     ${m.kana ? `<div class="yomi" lang="ja">${esc(m.kana)}</div>` : ''}${m.rom ? `<div class="rom">${esc(m.rom)}</div>` : ''}
     ${m.b ? `<div class="cs-b">${esc(m.b)}</div>` : ''}</div>`;
-  const more = Number(c.more) > 0 ? `<p class="dim small">${Number(c.more)} more in this set ${Number(c.more) === 1 ? 'is' : 'are'} left out: not met yet, set aside, or due for review today.</p>` : '';
+  const more = Number(c.more) > 0 ? `<p class="dim small">${Number(c.more)} more in this set ${Number(c.more) === 1 ? 'is' : 'are'} left out: not met yet, set aside, or due for review today. What tells the whole set apart is shown once all of it can be asked.</p>` : '';
   return `<p class="ask">Side by side</p>
     <div class="introcard cs-card"><span class="newtag">Contrast set</span><h2>${esc(c.title)}</h2>
-      <p class="cs-apart"><b>What tells them apart:</b> ${esc(c.apart)}</p>
+      ${c.apart ? `<p class="cs-apart"><b>What tells them apart:</b> ${esc(c.apart)}</p>` : ''}
       <div class="cs-cols" data-n="${Math.min(5, (c.members || []).length)}">${(c.members || []).map(member).join('')}</div>${more}</div>
     <div class="foot"><button class="btn primary big" id="s-next">Continue</button></div>`;
 }
@@ -44,7 +44,7 @@ export async function contrastLines(ctx, cid, uid) {
     sets.forEach((s) => {
       const p = document.createElement('span');
       p.className = 'cs-line small';
-      p.innerHTML = `Often confused with ${(s.with || []).map((w) => `<i>${esc(w)}</i>`).join(', ')}. <a href="${esc(study(r.course, s.set))}" data-link aria-label="Compare: ${esc(s.title)}">Compare them</a>`;
+      p.innerHTML = `Often confused with ${(s.with || []).map((w) => `<i>${esc(w)}</i>`).join(', ')}.${s.ready ? ` <a href="${esc(study(r.course, s.set))}" data-link aria-label="Compare: ${esc(s.title)}">Compare them</a>` : ''}`;
       cell.append(p);
     });
   });

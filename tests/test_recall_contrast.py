@@ -175,7 +175,10 @@ def test_practice_asks_only_met_members_with_the_other_members_as_options(small)
         assert e["mode"] == "choose_term" and sorted(e["choices"]) == ["Detective control", "Preventive control"]
     card = s["exercises"][-1]
     assert card["mode"] == "intro" and card["card"]["type"] == "contrast" and card["card"]["more"] == 1
-    assert card["card"]["apart"] == "Stops it, notices it, or repairs after it."
+    assert card["card"]["apart"] == ""                        # the line names the member not met: it waits
+    _meet("tc-1-cor")
+    full = contrast.session("tcert", now=T0)["exercises"][-1]["card"]
+    assert full["more"] == 0 and full["apart"] == "Stops it, notices it, or repairs after it."
     assert state.get()["sessions"][s["session"]]["practice"] is True
 
 
@@ -237,6 +240,7 @@ def test_unit_lines_and_the_switch(small):
     lines = contrast.unit_lines("tcert", "tc-1")
     assert lines["course"] == "tcert"
     assert lines["items"]["tc-1-prev"][0]["with"] == ["Detective control", "Corrective control"]
+    assert lines["items"]["tc-1-prev"][0]["ready"] is False         # nothing met: no "Compare them" link
     assert "tc-1-det2" not in lines["items"]
     assert client.get("/api/contrast/unit?course=tcert&unit=tc-1").json()["items"]
     assert client.put("/api/recall/switches", json={"contrast": False}).json()["on"] == {"recall": True, "contrast": False}
@@ -290,20 +294,29 @@ def test_marking_keeps_only_the_day_and_the_count(small):
     assert last == {"days": 12, "had": 1, "of": 3}
 
 
+def after_q1(before) -> bool:
+    return state.get()["cards"]["tc-1-q1"] == before["tc-1-q1"]          # a question item never comes forward
+
+
 def test_bring_forward_moves_only_the_due_date_of_met_cards_not_set_aside(small):
     st = _meet("tc-1-prev", "tc-1-det", "tc-1-cor")
     st["cards"]["tc-1-cor"]["due"] = T0 - 3600               # already due today: stays
     st["aside"]["tc-1-det"] = {"ts": T0, "note": ""}          # set aside: not touched
+    st["cards"]["tc-1-q1"] = _card(15.0, due=T0 + 10 * DAY, last=T0 - 5 * DAY)      # a question: not a key point
     before = copy.deepcopy(st["cards"])
-    res = recall.forward("tcert", "tc-1", ["tc-1-prev", "tc-1-det", "tc-1-cor", "tc-1-det2", "tl-1-a"], now=T0)
-    assert res == {"ok": True, "moved": 1, "held": False}
+    assert recall.forward("tcert", "tc-1", ["tc-1-prev"], now=T0)["ok"] is False      # a course not being studied
+    assert state.get()["cards"] == before
+    engine.enroll("tcert")
+    res = recall.forward("tcert", "tc-1", ["tc-1-prev", "tc-1-det", "tc-1-cor", "tc-1-det2", "tc-1-q1", "tl-1-a"], now=T0)
+    assert res == {"ok": True, "moved": 1, "kept": 0, "held": False}
+    assert after_q1(before)
     after = state.get()["cards"]
     assert after["tc-1-prev"]["due"] == T0
     assert {k: v for k, v in after["tc-1-prev"].items() if k != "due"} == {k: v for k, v in before["tc-1-prev"].items() if k != "due"}
     assert after["tc-1-det"] == before["tc-1-det"] and after["tc-1-cor"] == before["tc-1-cor"]
     assert "tc-1-det2" not in after                           # never met: never introduced
+    assert recall.forward("tcert", "tc-1", ["tc-1-prev"], now=T0 + 60)["moved"] == 0      # a second press: nothing new
     # the card is in today's reviews, and its early review is an ordinary one, from the real gap since the last
-    engine.enroll("tcert")
     s = engine.build_session("tcert", now=T0 + 60)
     assert "tc-1-prev" in engine.issued_items(s["exercises"])
     ex = next(e for e in s["exercises"] if e["item"] == "tc-1-prev" and e["mode"] != "intro")
@@ -318,7 +331,7 @@ def test_nothing_is_moved_while_the_date_reads_wrong(small, monkeypatch):
     st = _meet("tc-1-prev")
     st["clock"]["newest"] = T0 + 40 * DAY                    # answers were scheduled at a later date than now
     before = copy.deepcopy(st["cards"])
-    assert recall.forward("tcert", "tc-1", ["tc-1-prev"], now=T0) == {"ok": True, "moved": 0, "held": True}
+    assert recall.forward("tcert", "tc-1", ["tc-1-prev"], now=T0) == {"ok": True, "moved": 0, "kept": 0, "held": True}
     assert state.get()["cards"] == before
     assert recall.points("tcert", "tc-1", now=T0)["held"]
 
@@ -351,3 +364,116 @@ def test_an_old_save_loads_unchanged_with_an_empty_record():
     assert state.sanitize(blob)["recall"] == recall.blank()
     assert {k: v for k, v in state.sanitize(blob).items() if k != "recall"} == {k: v for k, v in st.items() if k != "recall"} | \
         {"created": state.sanitize(blob)["created"]}
+
+
+# ------------------------------------------------------------------ found in review
+def test_bring_forward_never_makes_a_large_backlog(small, monkeypatch):
+    """One press brings at most the unit's points forward, and never past the line of a large backlog
+    (engine.big_backlog), which would hold every course's new items back."""
+    engine.enroll("tcert")
+    _meet("tc-1-prev", "tc-1-det", "tc-1-cor")
+    monkeypatch.setattr(engine, "BACKLOG_SESSIONS", 0.1)          # the line: 0.1 x 20 = 2 reviews for one course
+    res = recall.forward("tcert", "tc-1", ["tc-1-prev", "tc-1-det", "tc-1-cor"], now=T0)
+    assert res == {"ok": True, "moved": 2, "kept": 1, "held": False}
+    assert engine.big_backlog(state.get(), T0) is None
+    assert sum(1 for c in state.get()["cards"].values() if c["due"] == T0) == 2
+
+
+def test_unit_lines_name_only_what_the_page_shows_or_was_met(small):
+    sets = textwrap.dedent("""
+        course: tcert
+        sets:
+          - id: tc-cs-other
+            title: Across units
+            apart: One stops, one stands in.
+            items: [tc-1-prev, tc-2-comp]
+    """)
+    more = ("  - id: tc-2\n    title: More\n    goal: I can.\n    domain: '1'\n    notes: n\n    items:\n"
+            "      - {id: tc-2-comp, type: concept, term: Compensating control, def: Stands in for a control that cannot be used.}\n"
+            "      - {id: tc-2-a, type: concept, term: Alpha, def: First letter.}\n"
+            "      - {id: tc-2-b, type: concept, term: Beta, def: Second letter.}\n"
+            "      - {id: tc-2-c, type: concept, term: Gamma, def: Third letter.}\n")
+    (small / "cert.yaml").write_text(CERT + more, encoding="utf-8")
+    (small / "contrast" / "tcert.yaml").write_text(sets, encoding="utf-8")
+    packs.load_all(force=True)
+    assert contrast.problems() == []
+    assert contrast.unit_lines("tcert", "tc-1", now=T0)["items"] == {}         # the other member is not met: unnamed
+    _meet("tc-2-comp")
+    line = contrast.unit_lines("tcert", "tc-1", now=T0)["items"]["tc-1-prev"][0]
+    assert line["with"] == ["Compensating control"] and line["ready"] is False   # one member met: no link
+    _meet("tc-1-prev")
+    assert contrast.unit_lines("tcert", "tc-1", now=T0)["items"]["tc-1-prev"][0]["ready"] is True
+
+
+def test_the_sets_are_not_read_again_when_my_words_change(small):
+    first = contrast.sets()
+    packs._index = None                       # what a saved word does (packs._refresh_personal): a new item index
+    packs.item_index()
+    assert contrast.sets() is first           # the course files are the same: the sets are not read and checked again
+    packs.load_all(force=True)                # the course files read again: so are the sets
+    assert contrast.sets() is not first and contrast.sets() == first
+
+
+def test_a_set_the_checks_cannot_read_is_skipped_not_a_crash(small, monkeypatch):
+    def boom(it, other):
+        raise KeyError("x")
+    monkeypatch.setattr(contrast, "_wrong_ok", boom)
+    packs.load_all(force=True)
+    assert contrast.sets() == {} and "could not be checked" in "\n".join(contrast.problems())
+    _meet("tc-1-prev", "tc-1-det")
+    assert recall.view()["contrast"] == {}
+
+
+def test_every_shipped_set_has_one_right_option_per_question_by_the_grader():
+    """Every question of every shipped set, as practice builds it, graded by engine.check: exactly one option right."""
+    packs.load_all(force=True)
+    state.reset_for_tests()
+    st = state.get()
+    index = packs.item_index()
+    for s in contrast.sets().values():
+        for i in s["items"]:
+            st["cards"][i] = _card(15.0, due=T0 + 10 * DAY, last=T0 - 5 * DAY)
+    for s in contrast.sets().values():
+        r = contrast.session("", s["id"], now=T0)
+        assert r["ok"], s["id"]
+        for ex in r["exercises"]:
+            if ex["mode"] == "intro":
+                continue
+            right = [c for c in ex["choices"] if engine.check(index[ex["item"]], ex["mode"], c)["correct"]]
+            assert len(right) == 1, (s["id"], ex["item"], ex["choices"])
+    state.reset_for_tests()
+
+
+def test_undo_in_a_contrast_run_puts_the_practice_answer_back(small):
+    st = _meet("tc-1-prev", "tc-1-det")
+    st["mistakes"]["tc-1-prev"] = {"n": 2, "ts": T0 - DAY, "given": "x"}
+    cards = copy.deepcopy(st["cards"])
+    s = client.post("/api/contrast/session", json={"course": "tcert"}).json()
+    ex = next(e for e in s["exercises"] if e["item"] == "tc-1-prev")
+    r = client.post("/api/answer", json={"item": "tc-1-prev", "mode": ex["mode"], "answer": "Preventive control",
+                                         "session": s["session"]}).json()
+    assert r["correct"] and state.get()["mistakes"]["tc-1-prev"]["n"] == 1
+    assert client.post("/api/undo", json={"session": s["session"]}).json()["ok"]
+    assert state.get()["mistakes"]["tc-1-prev"]["n"] == 2 and state.get()["cards"] == cards
+
+
+def test_a_hint_naming_the_answers_class_is_taken_off_in_a_set():
+    assert contrast._HINT.sub("", "I read a book. (object particle)").strip() == "I read a book."
+    assert contrast._HINT.sub("", "Do you know where it is? (formal)") == "Do you know where it is? (formal)"
+    packs.load_all(force=True)
+    state.reset_for_tests()
+    st = state.get()
+    s = next(x for x in contrast.sets().values() if x["id"] == "ko-cs-eul-reul")
+    for i in s["items"]:
+        st["cards"][i] = _card(15.0, due=T0 + 10 * DAY, last=T0 - 5 * DAY)
+    exs = [e for e in contrast.session("", s["id"], now=T0)["exercises"] if e["mode"] != "intro"]
+    assert exs and all("particle" not in e.get("sub", "") for e in exs)
+    state.reset_for_tests()
+
+
+def test_look_alike_characters_are_drawn_large():
+    packs.load_all(force=True)
+    it = next(i for i in packs.item_index().values() if i["type"] == "glyph")
+    assert contrast._side(it)["glyph"] is True
+    css = (Path(__file__).parent.parent / "nereid" / "static" / "main.css").read_text(encoding="utf-8")
+    assert '.opts[data-contrast="glyph"] .opt span' in css and ".cs-a.cs-glyph" in css

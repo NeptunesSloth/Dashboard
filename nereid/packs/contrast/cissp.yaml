@@ -3,7 +3,7 @@ course: cissp
 sets:
   - id: cs-cs-sanitization
     title: "Clear, purge, destroy, cryptographic erase"
-    apart: "Clear defeats simple tools with ordinary writes; purge defeats laboratory recovery and the medium stays usable; destroy leaves no usable medium; crypto erase destroys the keys of always-encrypted media."
+    apart: "Clear defeats simple tools with ordinary writes; purge defeats laboratory recovery and the medium stays usable; destroy leaves no usable medium; cryptographic erase is one way to purge, for media that were always encrypted."
     items: [cs-2c-clear, cs-2c-purge, cs-2c-destroy, cs-2c-crypto-erase]
   - id: cs-cs-ip
     title: "Patent, copyright, trademark, trade secret"
@@ -35,7 +35,7 @@ sets:
     items: [cs-6a-type1, cs-6a-type2]
   - id: cs-cs-audits
     title: "Internal, external, third-party audits"
-    apart: "Internal: your own staff; external: an outside firm you start and pay; third-party: started by another body, such as a regulator or customer, which sets the scope."
+    apart: "In the usual CISSP reading: internal is your own staff; external is an outside firm you start and pay; third-party is started by another body, such as a regulator or customer, which sets the scope."
     items: [cs-6a-internal-audit, cs-6a-external-audit, cs-6a-third-party-audit]
   - id: cs-cs-evidence-kinds
     title: "Real, documentary, testimonial evidence"
@@ -131,7 +131,7 @@ sets:
     items: [cs-5c-matrix, cs-5c-capability]
   - id: cs-cs-implementation-attacks
     title: "Side-channel, timing, fault injection"
-    apart: "A side channel measures physical effects such as power or radiation; a timing attack reads differences in processing time; fault injection disturbs the device on purpose to make it fail."
+    apart: "All three attack the device, not the maths: a side-channel attack measures physical effects such as power or radiation; a timing attack is the side channel of processing time; fault injection disturbs the device on purpose to make it fail."
     items: [cs-3e-side-channel, cs-3e-timing, cs-3e-fault-injection]
   - id: cs-cs-control-types
     title: "Deterrent, directive, compensating, recovery"

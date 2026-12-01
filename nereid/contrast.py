@@ -52,6 +52,7 @@ RUN_SETS = 3                     # sets in one practice run of a course
 _SET_ID = re.compile(r"^[a-z0-9][a-z0-9\-]{2,63}$")
 # the one form the members of a set are asked in, by item type: the options are then the other members' answers
 FORMS = {"concept": "choose_term", "vocab": "choose_l2", "phrase": "choose_l2", "cloze": "cloze_choose", "glyph": "glyph_pick"}
+_HINT = re.compile(r"\s*\((?:[^()]*\s)?(?:particle|marker)s?\)", re.I)    # "(object particle)": in a set, a giveaway
 _lock = threading.Lock()
 _cache: tuple | None = None      # (key, sets by id, problems)
 
@@ -91,7 +92,11 @@ def _options(it: dict, members: list[dict]) -> list[str]:
 
 
 def _wrong_ok(it: dict, other: dict) -> bool:
-    """Is ``other``'s answer, offered as an option on ``it``'s question, really wrong?"""
+    """Is ``other``'s answer, offered as an option on ``it``'s question, really wrong?
+
+    A concept's options are terms, and no grader can tell whether one term is a kind of another (a member whose
+    definition the other member's term also fits): that stays a human check when a set is authored
+    (docs/ACADEMY_CONTENT.md, "Contrast sets"). Only the same term twice is refused here."""
     want = engine._norm(_truth(it))
     if engine._norm(_truth(other)) == want:
         return it["type"] == "cloze"       # two sentences with one answer: the option is shown once
@@ -154,18 +159,10 @@ def _read_all() -> tuple[dict[str, dict], list[str]]:
                     bad.append(f"{iid}: belongs to {_course_of(it)}, not {course}")
                 else:
                     members.append(it)
-            if not bad and members:
-                if len({FORMS[m["type"]] for m in members}) > 1:
-                    bad.append("members must be asked in one form (concepts, words and phrases, gapped sentences or characters)")
-                elif len({engine._norm(_prompt(m)) for m in members}) < len(members):
-                    bad.append("two members ask the same thing")
-                else:
-                    for m in members:
-                        if len(_options(m, members)) < 2:
-                            bad.append(f"{m['id']}: its question would have one option")
-                        for o in members:
-                            if o is not m and not _wrong_ok(m, o):
-                                bad.append(f"{m['id']}: {o['id']}'s answer is also accepted for it")
+            try:
+                bad += _member_problems(members) if not bad and members else []
+            except Exception as e:  # noqa: BLE001 (a set the checks cannot read is skipped, never a crash of the app)
+                bad.append(f"could not be checked: {e!r}")
             if bad:
                 errs += [f"{at} ({sid}): {b}" for b in bad]
                 continue
@@ -173,12 +170,32 @@ def _read_all() -> tuple[dict[str, dict], list[str]]:
     return sets, errs
 
 
+def _member_problems(members: list[dict]) -> list[str]:
+    """What is wrong with a set's members as one set (empty: nothing)."""
+    if len({FORMS[m["type"]] for m in members}) > 1:
+        return ["members must be asked in one form (concepts, words and phrases, gapped sentences or characters)"]
+    if len({engine._norm(_prompt(m)) for m in members}) < len(members):
+        return ["two members ask the same thing"]
+    bad: list[str] = []
+    for m in members:
+        if len(_options(m, members)) < 2:
+            bad.append(f"{m['id']}: its question would have one option")
+        for o in members:
+            if o is not m and not _wrong_ok(m, o):
+                bad.append(f"{m['id']}: {o['id']}'s answer is also accepted for it")
+    return bad
+
+
 def _load() -> tuple[dict[str, dict], list[str]]:
+    """The sets, read once per load of the course files. The key holds the course files' table itself (compared by
+    identity, so a freed table's id cannot be taken for a new one), and the learner's own "My words" course, which
+    changes as words are saved, does not make the files be read and checked again (no set can name its items)."""
     global _cache
-    key = (id(packs.item_index()), str(_dir()))
+    packs.load_all()
+    files = packs._files
     with _lock:
-        if _cache is None or _cache[0] != key:
-            _cache = (key, *_read_all())
+        if _cache is None or _cache[0][0] is not files or _cache[0][1] != str(_dir()):
+            _cache = ((files, str(_dir())), *_read_all())
         return _cache[1], _cache[2]
 
 
@@ -200,6 +217,33 @@ def course_key(course: str) -> str:
 def of_course(course: str) -> list[dict]:
     key = course_key(course)
     return [s for s in sets().values() if s["course"] == key]
+
+
+_PERSON = re.compile(r"(1st|2nd|3rd) person (singular|plural)")
+
+
+def warnings() -> list[str]:
+    """Doubts, never failures (``python -m nereid.packs`` prints them as ``warn``): a Spanish or French gapped
+    sentence whose answer is the only option in its person and number, so the grammar of person alone settles the
+    question and not what the set contrasts (es / son / está / están). Read from the dictionary's conjugation
+    tables, so this runs only in the validator (the dictionaries are not loaded for it in the app)."""
+    from . import lexicon
+    index = packs.item_index()
+    out = []
+    for s in sets().values():
+        its = [index[i] for i in s["items"]]
+        if its[0]["type"] != "cloze" or s["course"] not in ("spanish", "french"):
+            continue
+        mod = lexicon.get("es" if s["course"] == "spanish" else "fr")
+        per = {}
+        for it in its:
+            gram = (mod.lookup(it["answer"].split()[-1], {}) or {}).get("gram") or ""
+            per[it["answer"]] = {" ".join(m) for m in _PERSON.findall(gram)}
+        for a, pa in per.items():
+            if pa and all(not (pa & pb) for b, pb in per.items() if b != a and pb):
+                out.append(f"contrast set {s['id']}: {a!r} is the only {'/'.join(sorted(pa))} form among the options, "
+                           "so person and number alone can settle its question")
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -256,13 +300,18 @@ def _side(it: dict) -> dict:
     if t == "cloze":
         return {"a": engine.fill_cloze(it), "b": it.get("l1", ""), "key": it["answer"]}
     out = {"a": it.get("l2_k") or it["l2"], "b": it.get("l1", ""), "rom": it.get("rom", "")}
+    if t == "glyph":
+        out["glyph"] = True                       # a character: drawn large, so look-alikes can be told apart
     if it.get("l2_k"):
         out["kana"] = it["l2"]
     return out
 
 
-def unit_lines(course: str, unit_id: str) -> dict:
-    """For a unit's page: each member of a set in this unit, with the set(s) it belongs to and the others in them."""
+def unit_lines(course: str, unit_id: str, now: float | None = None) -> dict:
+    """For a unit's page: each member of a set in this unit, with the set(s) it belongs to and the others in them.
+    An other member is named only when the page shows it anyway (it is in this unit) or the learner has met it, and
+    ``ready`` says whether the set can be practised now (two members ready: ``_ready``)."""
+    now = now or time.time()
     index = packs.item_index()
     pack = packs.get(course)
     unit = next((u for u in (pack or {}).get("units", []) if u["id"] == unit_id), None)
@@ -270,11 +319,17 @@ def unit_lines(course: str, unit_id: str) -> dict:
         return {"ok": False, "error": "unknown unit"}
     here = {it["id"] for it in unit["items"]}
     out: dict[str, list[dict]] = {}
-    for s in of_course(course):
-        for iid in s["items"]:
-            if iid in here:
-                out.setdefault(iid, []).append({"set": s["id"], "title": s["title"],
-                                                "with": [_label(index[o]) for o in s["items"] if o != iid]})
+    with state.LOCK:
+        st = state.get()
+        for s in of_course(course):
+            ready = len(_ready(st, s, now)) >= MIN
+            for iid in s["items"]:
+                if iid not in here:
+                    continue
+                named = [_label(index[o]) for o in s["items"]
+                         if o != iid and (o in here or (st["cards"].get(o) or {}).get("reps"))]
+                if named:
+                    out.setdefault(iid, []).append({"set": s["id"], "title": s["title"], "with": named, "ready": ready})
     return {"ok": True, "course": course_key(course), "items": out}
 
 
@@ -293,13 +348,18 @@ def _exercises(st: dict, s: dict, ids: list[str], seed: int) -> list[dict]:
         kanji = {m["l2"]: m["l2_k"] for m in members if m.get("l2_k") and m["l2"] in opts}
         if kanji and it["type"] in ("vocab", "phrase"):
             ex["choices_k"] = kanji
+        if ex.get("sub"):                         # a hint naming the answer's class would settle the question
+            ex["sub"] = _HINT.sub("", ex["sub"]).strip()
         ex["contrast"] = s["id"]
         exs.append(ex)
     rng.shuffle(exs)
     first = members[0]
     pack = packs.get(first["pack"])
-    shown = {"type": "contrast", "title": s["title"], "apart": s["apart"], "members": [_side(m) for m in members],
-             "more": len(s["items"]) - len(members)}
+    more = len(s["items"]) - len(members)
+    # The line that tells the set apart names every member: with one not met (or set aside, or due), it would show
+    # what has not been met, so it waits until the whole set is asked; the members asked are still side by side.
+    shown = {"type": "contrast", "title": s["title"], "apart": "" if more else s["apart"],
+             "members": [_side(m) for m in members], "more": more}
     exs.append({"item": f"contrast:{s['id']}", "course": pack["id"], "mode": "intro", "type": "contrast",
                 "unit": "", "lang": pack.get("lang", ""), "card": shown})
     return exs

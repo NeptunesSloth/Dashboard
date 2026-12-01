@@ -61,6 +61,8 @@ nereid/
                 (ja/: KanjiVG, CC BY-SA 3.0; zh/: Make Me a Hanzi, Arphic Public
                 License, ARPHICPL.TXT kept unaltered beside it)
   engine.py     enrolment, sessions, server-side grading, placement, tests (mock exams); APP_NAME
+  recall.py     unit recall from a blank page (state["recall"]: per unit the day and points ticked; the two switches)
+  contrast.py   contrast sets: packs/contrast/<course>.yaml, their checks, the practice run (kind=contrast)
   aside.py      cards the learner has set aside (state["aside"]): setting aside, bringing back, the list and its
                 plain-text copy, the sanitiser; what a session may ask is decided in engine.py (engine._aside)
   hands.py      the hands-on questions of the cert courses (table, lines, match, cli): validation, what the page
@@ -121,6 +123,7 @@ tests/          test_engine.py, test_learner.py, test_tracks.py, test_drills_lan
                 test_audit_fixes.py (what an audit found the app telling a lone learner wrong: checkpoint names, the
                 memory tick, placement's early stop, the backlog, the next review, "I don't know"),
                 test_aside.py (cards set aside: never issued or counted, brought back as they were, the record, the routes),
+                test_recall_contrast.py (recall from a blank page, bringing cards forward; contrast sets and their practice),
                 smoke_browser.py
 sect_academy.py the old start command (python -m sect_academy): says the new one on stderr, runs nereid
 docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture lessons, the two Home pictures), research
@@ -548,3 +551,20 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   quarter of the weak and secure pools is held back each day (`games._held`).
   The Play page and the rounds use the shared components (panel, btn, opts, verdict, the session frame); the
   "play" block at the end of `main.css` adds layout and each game's icon block, through the tokens (a test refuses a hard-coded colour there).
+- **Recall from a blank page** (`recall.py`, `static/recall.js`; `tests/test_recall_contrast.py`): offered on a unit's page
+  once `SHARE` (80%) of its cards are met and it has `MIN_POINTS` key points (cards met of `POINT_TYPES`; a
+  certificate unit's note headings and bold terms too; `POINTS_MAX` 30, a sample seeded by unit and day). What is
+  written never leaves the page (no request, no storage: a reload clears it, and the page says so); the ticks are
+  the learner's own and nothing else reads them; `state["recall"]` keeps per unit {ts, had, of} (`CAP` units) and
+  `off` (the switches "recall", "contrast", in Settings). "Bring the ones I missed forward" (`forward`) moves the
+  `due` of the unit's own key points only: met, not set aside, not due today, not reviewed today, in a course being
+  studied, at most `POINTS_MAX` a press, never past the large-backlog line (`engine.big_backlog`; `kept` counts the
+  rest), nothing while the clock reads wrong. The early review is an ordinary FSRS one from the real gap.
+- **Contrast sets** (`contrast.py`, `static/contrast.js`; authoring in docs/ACADEMY_CONTENT.md): `packs/contrast/
+  <course>.yaml`, checked by `python -m nereid.packs` (failures; `warn` lines are doubts, never failures). A practice
+  session (`/study?kind=contrast&course=…(&set=…)`, `POST /api/contrast/session`): only members met, not set aside,
+  not due today unreviewed (`games._eligible`); the options are the other members' answers; then a side-by-side
+  card (the `apart` line only when every member is asked; look-alike characters drawn large). Nothing scheduled,
+  misses not logged; `state["games"]["confusions"]` is read to order the sets, never written. "Often confused with"
+  on a unit's page names only members on that page or met, and links only a set ready. The sets are read once per
+  load of the course files (`_load`), not again when My words changes; `ov["aids"]` costs about 2 ms.

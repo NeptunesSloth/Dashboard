@@ -59,11 +59,11 @@ sets:
     items: [ap2-2y-shoulder, ap2-2y-tailgate, ap2-2y-dumpster, ap2-2y-impersonate]
   - id: ap2-cs-malware
     title: "Virus, trojan, rootkit, fileless, boot sector virus"
-    apart: "A virus spreads through files people run; a trojan poses as a wanted program; a rootkit hides itself; fileless malware lives in memory; a boot sector virus loads before the OS."
+    apart: "A virus spreads through files people run, and a boot sector virus is the kind that sits in the disk's start-up area and loads before the OS; a trojan poses as a wanted program; a rootkit hides itself; fileless malware lives in memory."
     items: [ap2-2x-virus, ap2-2b-trojan, ap2-2b-rootkit, ap2-2b-fileless, ap2-2x-bootsector]
   - id: ap2-cs-watching-malware
     title: "Spyware, keylogger, cryptominer, stalkerware"
-    apart: "Spyware gathers activity for a third party; a keylogger records keystrokes; a cryptominer uses your processor; stalkerware is planted by someone to follow one person."
+    apart: "Spyware is the general name for software that secretly reports on you; a keylogger is the kind that records keystrokes, stalkerware the kind someone plants to follow one person; a cryptominer watches nothing: it uses your processor."
     items: [ap2-2x-spyware, ap2-2b-keylogger, ap2-2x-miner, ap2-2x-stalker]
   - id: ap2-cs-detection
     title: "EDR, MDR, XDR"

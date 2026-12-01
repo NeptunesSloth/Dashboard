@@ -178,8 +178,9 @@ def points(course: str, unit_id: str, now: float | None = None) -> dict:
         if len(items) > room:
             keep = set(random.Random(f"{_key(pack, unit)}:{engine.day_of(st, now)}").sample(range(len(items)), room))
             items = [p for i, p in enumerate(items) if i in keep]
+        studied = pack["id"] in engine._enrolled(st)      # a course not being studied: its cards would not come up
         for p in items:
-            p["forward"] = _forwardable(st, p["item"], now)
+            p["forward"] = studied and _forwardable(st, p["item"], now)
         return {"ok": True, "title": unit["title"], "goal": unit.get("goal", ""), "lang": pack.get("lang", ""),
                 "kind": pack.get("kind", ""), "points": items + notes, "total": total,
                 "held": bool(clock.wrong(st, now))}
@@ -208,22 +209,31 @@ def mark(course: str, unit_id: str, shown: list[str], had: list[str], now: float
 
 
 def forward(course: str, unit_id: str, item_ids: list[str], now: float | None = None) -> dict:
-    """Step 3, the learner's choice: these cards of the unit come forward to today's reviews (their due date only)."""
+    """Step 3, the learner's choice: these cards of the unit come forward to today's reviews (their due date only).
+
+    Bounded, so one press cannot bury the learner: only the unit's own key points (cards met, of a point type), at
+    most ``POINTS_MAX`` a press, only in a course being studied (else they would not come up), and never past the
+    line of a large backlog (``engine.big_backlog``: that would hold every course's new items back), so ``kept``
+    counts the points left as they were for that reason."""
     now = now or time.time()
     pack, unit = _unit(course, unit_id)
-    here = {it["id"] for it in unit["items"]}
+    here = {it["id"] for it in unit["items"] if it["type"] in POINT_TYPES}
     with state.LOCK:
         st = state.get()
         if clock.wrong(st, now):
-            return {"ok": True, "moved": 0, "held": True}
-        moved = 0
-        for iid in dict.fromkeys(item_ids):
-            if iid in here and _forwardable(st, iid, now):
-                st["cards"][iid]["due"] = now          # only the date: s, d, reps, lapses, last stay as they are
-                moved += 1
+            return {"ok": True, "moved": 0, "kept": 0, "held": True}
+        enrolled = engine._enrolled(st)
+        if pack["id"] not in enrolled:
+            return {"ok": False, "error": "This course is not being studied, so its cards cannot come forward."}
+        want = [i for i in dict.fromkeys(item_ids) if i in here and _forwardable(st, i, now)][:POINTS_MAX]
+        limit = engine.big_backlog(st, now, due=1 << 30)["limit"]      # (asked with a count past any line: its line)
+        room = max(0, int(limit) - len(engine._due_cards(st, enrolled, now)))
+        for iid in want[:room]:
+            st["cards"][iid]["due"] = now          # only the date: s, d, reps, lapses, last stay as they are
+        moved = min(len(want), room)
         if moved:
             state.save()
-        return {"ok": True, "moved": moved, "held": False}
+        return {"ok": True, "moved": moved, "kept": len(want) - moved, "held": False}
 
 
 def set_off(patch: dict) -> dict:

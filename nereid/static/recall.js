@@ -32,7 +32,7 @@ export async function renderRecall(ctx, cid, uid) {
     <div class="rc-grid" id="rc-grid">
       <section class="panel rc-write" aria-labelledby="rc-h">
         <h2 id="rc-h"><label for="rc-text">Write everything you remember from this unit, in any order. Nothing is checked.</label></h2>
-        <p class="dim small" id="rc-d">Typing is optional: you can also say it aloud, or write on paper. What you type stays on this page: it is not saved and not sent anywhere.</p>
+        <p class="dim small" id="rc-d">Typing is optional: you can also say it aloud, or write on paper. What you type stays on this page: it is not saved and not sent anywhere, so leaving or reloading the page clears it.</p>
         <textarea id="rc-text" class="in" rows="14" spellcheck="false" aria-describedby="rc-d"></textarea>
         <div class="row"><button type="button" class="btn primary" id="rc-done">I am done: show the key points</button></div>
       </section>
@@ -45,7 +45,7 @@ export async function renderRecall(ctx, cid, uid) {
     if (!p || p.ok === false) { toast((p && p.error) || 'The key points could not be loaded.'); return; }
     text.readOnly = true;
     view.querySelector('.rc-write h2').innerHTML = '<label for="rc-text">What you wrote</label>';
-    view.querySelector('#rc-d').textContent = 'It stays here until you leave this page, and is not saved.';
+    view.querySelector('#rc-d').textContent = 'It stays here until you leave or reload this page, and is not saved.';
     view.querySelector('#rc-done').remove();
     view.querySelector('#rc-grid').classList.add('two');
     drawPoints(p);
@@ -88,7 +88,8 @@ export async function renderRecall(ctx, cid, uid) {
         e.target.disabled = true;
         const f = await api('/api/recall/forward', { course: cid, unit: uid, items: can.map((x) => x.item) });
         if (!f || f.ok === false) { e.target.disabled = false; toast((f && f.error) || 'Nothing was moved.'); return; }
-        next.innerHTML = `${head}<p>${f.held ? 'This device\'s date looks wrong, so nothing was moved.' : `${num(f.moved)} card${num(f.moved) === 1 ? '' : 's'} will come up in today's reviews.`}</p>
+        const kept = num(f.kept) > 0 ? ` ${num(f.kept)} stayed as they were: so many reviews are due already that more would hold back new items in every course.` : '';
+        next.innerHTML = `${head}<p>${f.held ? 'This device\'s date looks wrong, so nothing was moved.' : `${num(f.moved)} card${num(f.moved) === 1 ? '' : 's'} will come up in today's reviews, so Home's count of reviews today rises by as many.${kept}`}</p>
           <div class="row"><a class="btn primary" href="/study" data-link>Study now</a><a class="btn" href="${esc(back)}" data-link>Back to the unit</a></div>`;
         if (ctx.refresh) ctx.refresh();
       };

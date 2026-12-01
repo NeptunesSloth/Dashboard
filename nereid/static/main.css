@@ -1275,3 +1275,6 @@ textarea.in[readonly] { min-height: 12rem; }
 .cs-key { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .cs-line { display: block; margin-top: 5px; color: var(--dim); }
 .cs-line i { font-style: normal; color: var(--ink); }
+/* a set of look-alike characters (己 / 已): drawn large in the options and side by side, so the strokes can be told apart */
+.opts[data-contrast="glyph"] .opt span { font-size: 2.6rem; line-height: 1.15; }
+.cs-a.cs-glyph { font-size: 3.4rem; font-weight: 400; line-height: 1.2; }

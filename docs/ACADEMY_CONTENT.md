@@ -538,3 +538,27 @@ answer to each issued pin counts). Met once: **tap the place** the word names.
 After that: **type the word** for a lit pin (the ordinary typed answer: accents,
 articles and CJK romanisation graded exactly as in `type_l2`). Tests, placement
 and the mistakes session ask pins typed.
+
+## Contrast sets (`packs/contrast/<course>.yaml`)
+
+A few items that are easy to mix up, asked back to back with the other members' answers as the only options, then
+shown side by side with one line saying what tells them apart (`contrast.py`; practice only, nothing is scheduled).
+The file names a course (a certificate's pack id or a language's track id) and its `sets`: each an `id`, a `title`
+(up to 80 characters), an `apart` line (one line, up to 240) and 2 to 5 `items` of that course, all asked in one
+form (concepts, words and phrases, gapped sentences, or characters). A set only names item ids; it never changes an item.
+
+`python -m nereid.packs` refuses an unknown id, a member of another course, mixed forms, two members that ask the
+same thing, and an option the grader would accept for another member's question. What it cannot check, and the
+person writing or checking a set must:
+
+- Only things genuinely confusable go together (mixing plain word lists hurts learning); never a vocabulary shuffle.
+- Every question must be forced by its own sentence or definition: with the other members as the options, exactly
+  one fits. A concept that is a kind of another (a member whose definition the other's term also fits) is not caught
+  by the validator: leave it out, or say so in the line.
+- The `apart` line must separate ALL members, not just two, and say it when one member is a kind of another.
+  It is shown only when every member can be asked (it names them all).
+- A gapped sentence's English must not name the answer's class: a "(subject particle)" hint is taken off in a set,
+  but write the English so it is not needed.
+- Options should differ only in what the set contrasts: the validator warns (`warn`, never a failure) when a Spanish
+  or French answer is the only one in its person and number, so grammar of person alone settles it.
+- A line about look-alike characters (己 / 已) is checked against the stroke data (`nereid/strokes/`), not memory.
