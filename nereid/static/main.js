@@ -1584,7 +1584,7 @@ async function renderUnit(cid, uid, keep) {
   };
   view.innerHTML = `<p class="crumb"><a href="/library" data-link>Library</a></p><h1>${esc(u.title)}</h1><p class="dim lede">${esc(u.goal)}</p>
     <section class="panel">${md(u.notes)}</section>
-    <section class="panel"><h2>Items</h2><p class="dim small"><span class="dot"></span>new <span class="dot learning"></span>learning <span class="dot mastered"></span>mastered. The percentage is the chance you would recall it right now. A card that looks wrong can be set aside: it is not asked, and not counted, until you bring it back.</p>
+    <section class="panel"><h2>Items</h2><p class="dim small"><span class="dot"></span>new <span class="dot learning"></span>learning <span class="dot known"></span>known: right in three or more sessions <span class="dot mastered"></span>mastered. The percentage is the chance you would recall it right now. A card that looks wrong can be set aside: it is not asked, and not counted, until you bring it back.</p>
       <div class="scroll-x"><table class="items">${u.items.map(row).join('')}</table></div></section>`;
   view.querySelectorAll('[data-say]').forEach((b) => { b.onclick = () => speak(b.dataset.say, lang); });
   unitRecall(learnedCtx(), cid, uid); contrastLines(learnedCtx(), cid, uid);      // the recall line, "often confused with" (recall.js, contrast.js)

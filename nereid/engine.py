@@ -366,11 +366,24 @@ def set_settings(patch: dict) -> dict:
         return dict(clean)
 
 
+def card_state(card: dict | None) -> str:
+    """A card's state, one word for it on every page (a unit's items, search): new (not met), learning, known (right
+    in three or more sessions, standing.LEARNED's "right in three or more sessions"), mastered (stability of
+    MATURE_DAYS or more). A card a placement test skipped is learning until it has been asked in study."""
+    if not card or not card.get("reps"):
+        return "new"
+    if card.get("placed"):
+        return "learning"
+    if card["s"] >= MATURE_DAYS:
+        return "mastered"
+    return "known" if _rung(card) >= 3 else "learning"
+
+
 def _card_view(card: dict | None, now: float) -> dict:
     if not card or not card.get("reps"):
         return {"state": "new", "strength": 0}
     r = fsrs.retrievability(max(0.0, (now - card["last"]) / fsrs.DAY), card["s"])
-    return {"state": "mastered" if card["s"] >= MATURE_DAYS else "learning",
+    return {"state": card_state(card),
             "strength": round(r * 100), "due": card["due"], "stability": round(card["s"], 1),
             "lapses": card.get("lapses", 0)}
 

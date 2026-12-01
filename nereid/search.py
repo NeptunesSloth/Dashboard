@@ -184,16 +184,9 @@ def _state(st: dict, iid: str, now: float) -> dict:
     if iid in engine._aside(st):
         return {"state": "aside"}
     c = st["cards"].get(iid)
-    if not c or not c.get("reps"):
+    s = engine.card_state(c)                 # the same word as the card's unit page (engine.card_state)
+    if s == "new":
         return {"state": "new"}
-    if c.get("placed"):
-        s = "learning"                       # marked known by a placement test, not yet asked in study
-    elif c["s"] >= engine.MATURE_DAYS:
-        s = "mastered"
-    elif engine._rung(c) >= 3:
-        s = "known"                          # right in three or more sessions (standing.LEARNED)
-    else:
-        s = "learning"
     days = engine.days_since(st, now, c["due"]) if c["due"] > now else 0
     return {"state": s, "due_days": days}
 

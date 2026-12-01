@@ -504,3 +504,23 @@ def test_the_mistakes_are_one_set_on_home_tests_progress_and_in_their_session(sm
     assert set(st["mistakes"]) == {"t-01-a", "t-01-b", "c-1-k0"}           # kept in the save
     engine.enroll("testish-a1", True)
     assert engine.overview(now=T0)["mistakes"] == engine.mistakes()["count"] == 3
+
+
+def test_a_search_result_and_its_unit_page_say_the_same_state_from_one_function(small):
+    """QA N4: search said Known, the unit page it opens said learning, and the page's key had no known at all."""
+    engine.enroll("testish-a1", True)
+    st = state.get()
+    cards = {"t-01-a": _card(5, due=T0 + 5 * DAY, ok=3), "t-01-b": _card(5, due=T0 + 5 * DAY, ok=1),
+             "t-01-c": _card(engine.MATURE_DAYS + 1, due=T0 + 40 * DAY, ok=5),
+             "t-01-d": {**_card(5, due=T0 + 5 * DAY, ok=3), "placed": True}}
+    st["cards"].update(cards)
+    want = {"t-01-a": "known", "t-01-b": "learning", "t-01-c": "mastered", "t-01-d": "learning", "t-01-e": "new"}
+    unit = {it["id"]: it["state"] for it in engine.unit_detail("testish-a1", "t-01", now=T0)["items"]}
+    for iid, s in want.items():
+        assert unit[iid] == s == engine.card_state(st["cards"].get(iid)), iid
+        assert search._state(st, iid, T0)["state"] == s, iid
+    page = (STATIC / "main.js").read_text(encoding="utf-8")
+    key = re.search(r'<h2>Items</h2><p class="dim small">(.*?)</p>', page).group(1)
+    for s in ("new", "learning", "known", "mastered"):
+        assert f'class="dot{" " + s if s != "new" else ""}"></span>{s}' in key, s
+    assert "set aside" in key
