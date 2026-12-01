@@ -686,7 +686,7 @@ def test_a_session_gone_with_a_restart_leaves_the_listening_page():
     js = (static / "listening.js").read_text(encoding="utf-8")
     assert "ctx.toast(res.error)" not in js and "ctx.toast(r.error)" not in js and js.count("fail(r") >= 6
     assert "/has expired/.test(error || '') && ctx.expired) ctx.expired()" in js
-    assert "expired: () => { leaveGuard = null; go('/'); }" in (static / "main.js").read_text(encoding="utf-8")
+    assert "expired: gone," in (static / "main.js").read_text(encoding="utf-8")       # the one panel of a lost session (runSession)
     _spanish()
     s, ex = _conversation()
     state.get()["sessions"].clear()                                    # what a restart leaves

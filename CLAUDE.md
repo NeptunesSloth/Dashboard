@@ -174,7 +174,10 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   all of them or the run begins again; a holiday day is frozen) and `n` / `grace` / `best` / `last_day` in the dict
   are its result, so a day marked late gives what it gave in time. Messages compare the walk before and after
   ("given back" only when a spent rest day came back). A day with nothing scheduled counts by
-  itself (`credit_rest_day`, from the overview); holiday mode (`POST /api/holiday`)
+  itself (`credit_rest_day`, from the overview). A session lost to a restart (sessions live in memory) still counts
+  its day once it had `MIN_SESSION_ANSWERS` answers: the day record keeps `most` (the most one session answered) and
+  Home marks such a day when no open session answered on it (`engine._count_lost_sessions`, `streak.count_day`); the
+  page shows one panel for it, never a toast per Check (`gone` / `refused` in `runSession`). Holiday mode (`POST /api/holiday`)
   freezes it and studying ends it (only an answer given after it was turned on, `holiday_at`; it ends on the day the
   answer is counted, its session's close when that is later, so the days Home showed as holiday stay frozen); a last study day more than `AHEAD_MAX` (2) days after today was marked under a wrong date, and the streak goes on from today (`_restart`, also `clock.confirm`). `tests/test_streak.py` holds late = on time = a day-by-day reading of the rules. `streak.view` casts every number and gives the week as the page draws it
   (`week.marks`: seven booleans, Monday first; `week.today`).
@@ -451,9 +454,11 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   PDF by vendored pdf.js loaded on demand, `isEvalSupported: false`, same-origin
   worker, so the CSP needed no change; `fileText` goes by a file's first bytes, not its name: an EPUB or a PDF is
   read as one, a zip that is not an EPUB, a MOBI/AZW, an RTF or an old Office file is refused saying what it is and
-  to save it as plain text or EPUB first; a text file is decoded by its byte-order mark or UTF-16's zero bytes
-  (`sniffEncoding`), else UTF-8, else the language's old encodings, and refused when it does not read as text
-  (`looksLikeText`); pdf.js's own errors are said in plain words; nothing refused is stored), stored in `<state file>.books/`
+  to save it as plain text or EPUB first; a text file is decoded by its byte-order mark (UTF-32 by hand) or UTF-16's
+  zero bytes (`sniffEncoding`), else UTF-8, else the language's old encodings when one reads as the language
+  (`readsAs`), else UTF-16 with no mark either way round under the same test (Chinese, Japanese and Korean have few
+  zero bytes), else the old encodings as before; refused when it does not read as text (`looksLikeText`), a text
+  file with "Save it as UTF-8", never "save it as plain text"; pdf.js's own errors are said in plain words; nothing refused is stored), stored in `<state file>.books/`
   (`<id>.txt` + `<id>.json`; ids are 12 hex, checked before any path is built;
   capped at 200 books / 64 MB; `:memory:` keeps them in a dict). Only reading
   positions (`book_pos`: the END of the page last open, so shelf and pager
