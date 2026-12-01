@@ -187,6 +187,10 @@ def test_a_different_line_is_never_a_mistake_and_mine_means_the_same_is_kept_as_
     assert lp.answer(r2["run"], 0, "", now=T0)["skipped"] is True
     assert lp.mine(r2["run"], 0)["ok"] is False and lp.mine(r2["run"], 5)["ok"] is False
     assert lp.answer(r2["run"], 0, "x", now=T0)["ok"] is False          # a line is answered once, in order
+    # after a restart (runs live in memory) the run has expired, as the answer route says (QA P2R-7)
+    lp._open.clear()
+    res = lp.mine(r["run"], 0)
+    assert res["ok"] is False and "expired" in res["error"]
 
 
 def test_putting_back_leaves_everything_else_byte_identical_through_the_routes():

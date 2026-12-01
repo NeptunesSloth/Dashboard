@@ -360,7 +360,9 @@ def mine(rid: str, k: int, now: float | None = None) -> dict:
     a line they typed (an empty answer means nothing); it changes only the count kept for the conversation."""
     now = now or time.time()
     run = _open.get(str(rid))
-    r = run and run["res"].get(k)
+    if not run:
+        return {"ok": False, "error": "This run has expired (the app was restarted, or it was left too long). Start it again."}
+    r = run["res"].get(k)
     if not r:
         return {"ok": False, "error": "That line has not been answered in this run."}
     if r["same"] or not r["typed"]:

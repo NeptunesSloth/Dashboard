@@ -234,7 +234,7 @@ async function putBack(id, ctx) {
     if ($('#lp-mine')) $('#lp-mine').onclick = async () => {
       const b = $('#lp-mine'); b.disabled = true;
       const r = await api('/api/putback/same', { run: run.run, k: res.k });
-      if (!r || r.ok === false) { b.disabled = false; toast((r && r.error) || 'That could not be kept.'); return; }
+      if (!r || r.ok === false) { b.disabled = false; toast((r && r.error) || 'That could not be kept.'); if (/expired/.test((r && r.error) || '')) leave(); return; }
       mine += 1;
       b.closest('.lp-mine').innerHTML = '<span>Marked: yours means the same (your judgement).</span>';
       $('#lp-next').focus();
