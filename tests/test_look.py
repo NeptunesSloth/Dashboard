@@ -176,3 +176,25 @@ def test_the_night_course_cards_are_of_one_weight():
     lums = [_lum(NIGHT[k]) for k in ("--card-a", "--card-b", "--card-c")]
     assert max(lums) < .2, [round(v, 3) for v in lums]
     assert _contrast(NIGHT["--card-b"], NIGHT["--card-a"]) < 1.6          # the first two sit side by side as equals
+
+
+def test_every_page_script_parses_as_the_module_it_is_loaded_as(tmp_path):
+    """`node --check file.js` reads a .js file as a plain script first and can pass a file the browser refuses (a merge
+    once left a stray `: ...` line in main.js: the page stayed on "Loading…"). The page loads these as modules, so each
+    is checked as one (a .mjs copy)."""
+    import shutil
+    import subprocess
+
+    import pytest
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    static = Path(__file__).resolve().parent.parent / "nereid" / "static"
+    bad = []
+    for f in sorted(static.glob("*.js")):
+        copy = tmp_path / (f.stem + ".mjs")
+        copy.write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
+        run = subprocess.run([node, "--check", str(copy)], capture_output=True, text=True, timeout=60)
+        if run.returncode:
+            bad.append(f"{f.name}: {run.stderr.strip().splitlines()[-1] if run.stderr.strip() else 'failed'}")
+    assert not bad, bad

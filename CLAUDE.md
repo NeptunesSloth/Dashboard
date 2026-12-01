@@ -36,7 +36,9 @@ python -m nereid & python tests/smoke_browser.py   # browser smoke (CI gate)
 python scripts/build_release.py     # the Windows download: dist/Nereid-<date>-windows.zip, with its own Python (python.org's embeddable package: BUNDLED + its SHA-256 in the script, fetched at build time, never run; built from requirements.txt alone, which pins every run-time package, the transitive ones too, and the build stops on one that is not pinned; test packages live in requirements-dev.txt; packages installed into python/site-packages; an installed Python + wheels/ is the fallback; start files and the offline checklist: release/; tests/test_release.py, which also holds CI's Python matrix to PYTHONS)
 ```
 
-`node --check nereid/static/<file>.js` catches JS syntax errors. The
+`node --check` on a `.mjs` COPY of `nereid/static/<file>.js` catches JS syntax errors (the page loads these as
+modules; on the `.js` file itself Node tries it as a plain script and can pass what the browser refuses:
+`tests/test_look.py` checks every one the right way). The
 smoke test drives the real app with every non-local request blocked and fails
 if anything tries to leave the app — that is how "fully offline" is enforced.
 
