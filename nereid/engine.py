@@ -2016,6 +2016,8 @@ def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: boo
             ats = rec.setdefault("ats", [])
             if not ats or day_of(st, ats[-1]) != day_of(st, now):
                 ats.append(now)
+            if not rec["practice"]:      # the most one session had answered: a day it reached the count is marked
+                d["most"] = max(d.get("most", 0), rec["n"])    # even if the session is lost to a restart (overview)
         clock.touch(st, now)
         state.save()
         return out
@@ -2762,6 +2764,18 @@ def _next_days(st: dict, mine: list[dict], now: float) -> int | None:
     return days_since(st, now, min(due)) if due else None
 
 
+def _count_lost_sessions(st: dict, now: float) -> list[dict]:
+    """A session that reached ``MIN_SESSION_ANSWERS`` and was lost before it was closed (the app was restarted:
+    sessions live in memory) counts its day all the same, from the day record (``most``). A day an open session
+    answered on waits for that session to be closed."""
+    first = (_dt.date.fromisoformat(day_of(st, now)) - _dt.timedelta(days=streak.WINDOW - 1)).isoformat()
+    marked = set(streak.get(st)["days"])
+    open_days = {day_of(st, t) for r in st.get("sessions", {}).values() if not r["done"] for t in r.get("ats", [])}
+    return [e for k, d in sorted(st["days"].items())
+            if k >= first and d.get("most", 0) >= MIN_SESSION_ANSWERS and k not in marked and k not in open_days
+            for e in streak.count_day(st, k, now)]
+
+
 def overview(now: float | None = None, voices: list[str] | None = None) -> dict:
     """``voices``: the languages this device has a local voice for (None: not said). A listening add-on
     whose language has none shows nothing due or new (``silent``): it is not issued as listening."""
@@ -2783,10 +2797,12 @@ def overview(now: float | None = None, voices: list[str] | None = None) -> dict:
         events = []
         d = _day(st, now)
         off = clock.view(st, now)                          # the date reads wrong (clock.py): Home says so
+        was = json.dumps(streak.get(st), sort_keys=True)
+        if not off:
+            events += _count_lost_sessions(st, now)
         if mine and d["answers"] == 0 and not off and not any(c["due"] or c["new_left"] for c in mine):
-            was = json.dumps(streak.get(st), sort_keys=True)
             events += streak.credit_rest_day(st, now)      # nothing scheduled: the day counts
-            changed = changed or json.dumps(streak.get(st), sort_keys=True) != was    # (a credit says nothing when no day was missed)
+        changed = changed or json.dumps(streak.get(st), sort_keys=True) != was    # (a credit says nothing when no day was missed)
         index, enrolled = packs.item_index(), set(_enrolled(st))
         held = big_backlog(st, now, sum(c["due"] for c in mine))
         if held:                 # new items wait for the reviews: only what the learner asked for today is on offer

@@ -855,6 +855,27 @@ function runSession(s) {
     if (!confirm(unsaved ? 'Leave this session? Your progress is not being saved right now (the notice at the top says why): keep the app open until a save works.' : 'Leave this session? Your answers so far are saved.')) return false;
     await finish(true); return true;
   };
+  // The session is gone (the app was restarted: sessions live in memory): one plain panel in place of the question,
+  // never a toast on every Check. The answers given before it are saved, and its day is counted (engine.overview).
+  const here = location.pathname + location.search;
+  const gone = () => {
+    st.finished = true; leaveGuard = null; keyHandler = null;
+    view.innerHTML = `<div class="session summary"><h1>This session ended</h1>
+      <p class="dim">${esc(appName())} was restarted, so this session ended. Your answers before that are saved.</p>
+      <div class="foot row"><button class="btn primary big" id="s-new">Start a new session</button><button class="btn big" id="s-home">Home</button></div></div>`;
+    $('#s-new').onclick = () => go(here.startsWith('/study') ? here : '/study');
+    $('#s-home').onclick = () => go('/');
+    $('#s-new').focus();
+  };
+  // An answer refused: the session gone (above), or the card gone (a word deleted from My words while this session
+  // was open: skipped quietly). Anything else is said in a toast. True when the session cannot go on with this card.
+  const refused = (res, ex) => {
+    const e = String((res && res.error) || '');
+    if (/has expired/.test(e)) { gone(); return true; }
+    if (e === 'unknown item' && ex) { dropCard(ex.item); if (ex.mode !== 'intro') total -= 1; next(); return true; }
+    toast(e || 'That answer could not be checked.');
+    return false;
+  };
   let cur = null;               // the exercise on the page: the top line says which course and unit it is from
   const where = () => {
     const c = cur && OV.courses.find((x) => x.id === cur.course); if (!c) return '';
@@ -879,6 +900,7 @@ function runSession(s) {
     let res = await api('/api/session/finish', body);
     if (res.ok === false) res = await api('/api/session/finish', body);      // one retry on a dropped connection
     if (silent) return res;
+    if (res.ok === false && /has expired/.test(res.error || '')) { gone(); return res; }   // nothing to try again
     if (res.ok === false) {
       leaveGuard = null;
       view.innerHTML = `<div class="session summary"><h1>${unsaved ? 'Your answers are not saved yet' : 'Your answers are saved'}</h1>
@@ -1012,7 +1034,7 @@ function runSession(s) {
       }
       locked = true;
       const res = await api('/api/answer', { session: s.session, item: ex.item, mode: ex.mode, answer: given, retry: !!ex.retry, ...(sure && sure.get() !== null ? { sure: sure.get() } : {}) });
-      if (res.ok === false) { locked = false; toast(res.error); return; }
+      if (res.ok === false) { locked = false; refused(res, ex); return; }
       if (!ex.retry) {
         st.first += 1; st.correct += res.correct ? 1 : 0;
       }
@@ -1041,7 +1063,7 @@ function runSession(s) {
       if (missing) { toast(missing); return; }
       locked = true;
       const res = await api('/api/answer', { session: s.session, item: ex.item, mode: ex.mode, answer: given, retry: !!ex.retry });
-      if (res.ok === false) { locked = false; toast(res.error); return; }
+      if (res.ok === false) { locked = false; refused(res, ex); return; }
       if (!ex.retry) { st.first += 1; st.correct += res.correct ? 1 : 0; }
       if (res.correct) st.done += 1; else queue.splice(Math.min(3, queue.length), 0, { ...ex, retry: true });     // it comes back until it is right
       const box = view.querySelector('.hx'); if (box) box.outerHTML = markedHtml(ex, res);
@@ -1126,7 +1148,7 @@ function runSession(s) {
     };
     const finishDialogue = async () => {
       const res = await api('/api/answer', { session: s.session, item: ex.item, mode: ex.mode, answer: given, retry: !!ex.retry });
-      if (res.ok === false) { toast(res.error); return; }
+      if (res.ok === false) { refused(res, ex); return; }
       if (!ex.retry) {
         st.first += 1; st.correct += res.correct ? 1 : 0;
       }
@@ -1152,7 +1174,7 @@ function runSession(s) {
       return dragExercise(ex, { ...ctx,
         submit: async (placements) => {
           const res = await api('/api/answer/picture', { session: s.session, pins: placements, retry: !!ex.retry });
-          if (res.ok === false) toast(res.error);
+          if (res.ok === false) refused(res, ex);
           return res;
         },
         done: (res) => {
@@ -1179,7 +1201,7 @@ function runSession(s) {
     return tapExercise(ex, { ...ctx,
       submit: async (given) => {
         const res = await api('/api/answer', { session: s.session, item: ex.item, mode: ex.mode, answer: given, retry: !!ex.retry });
-        if (res.ok === false) { toast(res.error); return res; }
+        if (res.ok === false) { refused(res, ex); return res; }
         if (!ex.retry && !ex.echo) tally(res, 1, res.correct ? 1 : 0);
         if (!res.correct && !ex.retry && !ex.echo) dropEcho(ex.item);
         if (res.correct) st.done += 1; else queue.splice(Math.min(3, queue.length), 0, { ...ex, retry: true });
@@ -1193,7 +1215,7 @@ function runSession(s) {
     listenExercise(ex, { view, shell, api, toast, next, audioOn, questionHtml, bindQuestion, session: s.session,
       aside: { html: asideHtml, bind: (leave) => bindAside(view.querySelector('.aside'), [{ item: ex.item }], (card) => { leave(); dropCard(card.item); next(); }) },
       setKeys: (fn) => { keyHandler = fn; },
-      expired: () => { leaveGuard = null; go('/'); },          // the server was restarted: the session is gone, to Home
+      expired: gone,                                           // the server was restarted: the session is gone
       tally: (ok) => { st.first += 1; st.correct += ok ? 1 : 0; st.done += 1; },
       accents: (lang) => ACCENTS[String(lang || '').slice(0, 2)] || [],
       words: (text, lang) => wordTokens(readCtx, text, String(lang).slice(0, 2)),
@@ -1208,7 +1230,7 @@ function runSession(s) {
         const res = await api(body.self ? '/api/answer' : '/api/answer/write', body.self
           ? { session: s.session, item: ex.item, mode: 'glyph_self', answer: body.verdict === 'right' ? 'right' : 'wrong', retry: !!ex.retry }
           : { session: s.session, item: ex.item, chars: body.chars, assisted: !!body.assisted, retry: !!ex.retry });
-        if (res.ok === false) { toast(res.error); return res; }
+        if (res.ok === false) { refused(res, ex); return res; }
         if (!ex.retry) tally(res, 1, res.correct ? 1 : 0);
         if (res.correct) st.done += 1; else queue.splice(Math.min(3, queue.length), 0, { ...ex, retry: true });
         feedback(ex, res, '');
@@ -1243,7 +1265,7 @@ function runSession(s) {
     const submit = async (given, btn, skipped) => {
       if (locked) return; locked = true;
       const res = await api('/api/answer', { session: s.session, item: ex.item, mode: ex.mode, answer: given, retry: !!ex.retry, claim: !!ex.claim, ...(sure && sure.get() !== null ? { sure: sure.get() } : {}) });
-      if (res.ok === false) { locked = false; toast(res.error); return; }
+      if (res.ok === false) { locked = false; refused(res, ex); return; }
       if (!ex.retry && !ex.echo) {
         st.first += 1; st.correct += res.correct ? 1 : 0;
         if (!res.correct) dropEcho(ex.item);

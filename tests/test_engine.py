@@ -737,6 +737,38 @@ def test_a_session_answered_on_three_days_marks_each_and_a_holiday_ends_only_aft
     assert not st["streak"]["holiday"] and st["streak"]["grace"] == streak.GRACE_MAX and st["streak"]["n"] == 6
 
 
+def test_a_session_lost_to_a_restart_counts_its_day_once_it_reached_the_count():
+    """QA P3-4: a session's record lives in memory; the app restarted mid-session could never close it, so its
+    answers (scheduled and saved) never counted the day. The day record keeps the most one session answered."""
+    base = _streak_base()                                    # day 0 marked
+    st = state.get()
+    engine.enroll("testcert")
+    engine.set_settings({"new_per_day": 30})
+    at, need = base + DAY + 3600, engine.MIN_SESSION_ANSWERS
+    day = engine.day_of(st, at)
+    b = engine.build_session(now=at + 60)
+    exs = _real(b)
+    assert len(exs) >= need
+    for e in exs[:need]:
+        engine.answer(e["item"], e["mode"], _truth(e), session=b["session"], now=at + 120)
+    assert st["days"][day]["most"] == need and st["days"][day]["answers"] >= need
+    engine.overview(now=at + 180)
+    assert day not in st["streak"]["days"]                   # its session is still open: closing it counts the day
+    st["days"][day]["most"], kept = need - 1, st["sessions"].copy()
+    st["sessions"].clear()                                   # restarted, one short of the count: not counted
+    engine.overview(now=at + 190)
+    assert day not in st["streak"]["days"]
+    st["days"][day]["most"] = need
+    st["sessions"].update(kept)
+    expired = engine.answer(exs[0]["item"], exs[0]["mode"], _truth(exs[0]), session="gone", now=at + 200)
+    assert expired == {"ok": False, "error": "This session has expired. Start a new one."}
+    st["sessions"].clear()                                   # restarted
+    ov = engine.overview(now=at + 240)
+    assert day in st["streak"]["days"] and st["streak"]["n"] == 2 and ov["streak"]["studied_today"]
+    assert engine.overview(now=at + 300)["events"] == []     # once
+    assert state.sanitize(copy.deepcopy(st))["days"][day]["most"] == need
+
+
 def test_the_streak_facts_are_sanitised_and_old_streaks_load_as_their_summary():
     from nereid import streak
     old = {"n": 3, "best": 5, "last_day": "2027-01-02", "grace": 1, "holiday": False, "holiday_on": "",
