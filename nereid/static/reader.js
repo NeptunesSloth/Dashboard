@@ -487,13 +487,19 @@ function bindSize() { C.view.querySelectorAll('[data-size]').forEach((b) => { b.
 // break or a tab is a space (a phrase is found across a line break), everything from U+2E80 on (CJK, kana, Hangul,
 // full-width forms) is kept as written (a dakuten is part of its kana: が is not か). A book whose accents are written
 // as separate marks (e + U+0301, as some PDFs give them) is folded without the marks, with a map back (foldBook).
+// What a keyboard types one way and a book prints another folds together too, one unit for one: the apostrophes
+// (’ ‘ ʼ ‛ as '), the double quotes (“ ” „ ‟ « » as "), and the hyphens inside a word (‐ ‑ ‒ – as -): l'homme finds
+// l’homme. (The long dash — of dialogue stays as it is.)
 const MAX_HITS = 2000, LIST_HITS = 100;
 const MARKS = /[\u0300-\u036f\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff\ufe20-\ufe2f]/, MARKS_ALL = new RegExp(MARKS.source, 'g');
+const TYPED = { '\u2019': "'", '\u2018': "'", '\u02bc': "'", '\u201b': "'", '\u201c': '"', '\u201d': '"', '\u201e': '"', '\u201f': '"',
+  '\u00ab': '"', '\u00bb': '"', '\u2010': '-', '\u2011': '-', '\u2012': '-', '\u2013': '-' };
 const foldMemo = new Map();
 function foldChar(c) {
   const code = c.charCodeAt(0);
   if (code < 128) return code < 32 ? ' ' : c.toLowerCase();
   if (code === 0xa0) return ' ';
+  if (TYPED[c]) return TYPED[c];
   let f = foldMemo.get(c);
   if (f === undefined) {
     f = c.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();

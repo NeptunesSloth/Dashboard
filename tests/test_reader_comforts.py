@@ -251,3 +251,40 @@ def test_the_work_is_done_outside_the_saves_lock(monkeypatch):
     monkeypatch.setattr(listening, "known_by", _never)          # (the gate's own, under the lock, is never asked)
     got = client.get(f"/api/shelf/known/{STORY}").json()
     assert got["fresh"] and len(free) == 2 and all(free), free
+
+
+# ---------------------------------------------------------------------------
+# search in a book: what the keyboard types finds what the book prints (QA RP-3)
+# ---------------------------------------------------------------------------
+FOLD_RUN = r"""
+const src = (await import('node:fs')).readFileSync(process.argv[2], 'utf8');
+const a = src.indexOf('const MAX_HITS'), b = src.indexOf('/** A few words either side');
+const m = await import('data:text/javascript;charset=utf-8,' + encodeURIComponent(src.slice(a, b)));
+const book = "Le loup l’appelait. C‘est « vrai ». Il m’a dit: “Viens”. Ce n‑est pas porte‐monnaie – ni rock’n’roll — fin.";
+const out = {};
+for (const q of ["l'appelait", 'l’appelait', "c'est", "m'a", '"viens"', '“viens”', '"vrai"', 'porte-monnaie', "n-est", "rock'n'roll", '- ni rock', 'fin', '—'])
+  out[q] = m.findIn(m.foldText(book), q).at.length;
+out.same = m.foldText(book).length === book.length;
+out.decomposed = m.findIn(m.foldBook("l’été"), "l'ete").at.length;
+console.log(JSON.stringify(out));
+"""
+
+
+def test_book_search_folds_apostrophes_quotes_and_hyphens_one_unit_for_one():
+    import shutil
+    import subprocess
+    import tempfile
+    from pathlib import Path
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    with tempfile.TemporaryDirectory() as d:
+        script = Path(d) / "fold.mjs"
+        script.write_text(FOLD_RUN, encoding="utf-8")
+        run = subprocess.run([node, str(script), str(Path(__file__).resolve().parent.parent / "nereid" / "static" / "reader.js")],
+                             capture_output=True, text=True, timeout=60)
+    assert run.returncode == 0, run.stderr[-2000:]
+    out = json.loads(run.stdout)
+    assert out.pop("same") is True                                   # an offset in the fold is still an offset in the book
+    assert out == {"l'appelait": 1, "l’appelait": 1, "c'est": 1, "m'a": 1, '"viens"': 1, '“viens”': 1, '"vrai"': 0,
+                   'porte-monnaie': 1, "n-est": 1, "rock'n'roll": 1, '- ni rock': 1, 'fin': 1, '—': 1, "decomposed": 1}
