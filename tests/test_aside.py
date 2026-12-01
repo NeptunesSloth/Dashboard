@@ -454,6 +454,13 @@ def test_placement_never_asks_it_and_never_marks_it_known(small):
         aside.put(it["id"], now=T0)
     p = engine.placement_start("testish-a1", now=T0)
     assert p["ok"] and {packs.item_index()[q["item"]]["unit"] for q in p["questions"]} == {"t-02"}
+    # ... and it is not a unit of the counter, nor a jump in it (QA T4: "29/30 units known", all answered right)
+    n_units = len(packs.get("testish-a1")["units"])
+    assert (p["step"], p["units"]) == (1, n_units - 1)
+    r = engine.placement_answer(p["placement"], [_truth(q) for q in p["questions"]], now=T0)
+    while not r["done"]:
+        r = engine.placement_answer(p["placement"], [_truth(q) for q in r["questions"]], now=T0, unit=r["unit"])
+    assert r["passed_units"] == r["units"] == n_units - 1
 
 
 def test_a_unit_left_with_one_card_is_passed_by_it(small):

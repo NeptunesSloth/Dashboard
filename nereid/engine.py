@@ -2428,13 +2428,14 @@ def _placement_top_up(pl: dict, right: int, proven: set[str]) -> list[dict]:
 def _placement_units(pl: dict) -> int:
     """How many units the test can ask about, over the whole walk: never a unit placement has nothing to ask of (hands-on
     questions only), and in a course that is not a track no further than its question cap reaches (60 questions at
-    two a unit are 30 units, however many the course has). The counter and the result count against this."""
-    n = 0
+    two a unit are 30 units, however many the course has), nor one whose every card is set aside (it is passed over,
+    ``_placement_skip``). The counter and the result count against this."""
+    n, skip = 0, _aside(state.get())
     for cid in pl["stages"]:
         pack = packs.get(cid)
         per, cap, asked = PLACEMENT_PER_UNIT[pack["kind"]], _stage_cap(pack), 0
         for u in pack["units"]:
-            pool = len(_placement_pool(pack, u))
+            pool = len(_placement_pool(pack, u, skip))
             if pool and asked < cap:
                 n += 1
                 asked += min(per, pool)
@@ -2445,7 +2446,8 @@ def _placement_where(pl: dict) -> dict:
     """Where the test is: the unit counter over the whole walk (``step`` of ``units``: the units it can ask about),
     and the stage's level. ``unit`` names the block (a double tap sends the same one twice): it is not for show."""
     pack = packs.get(pl["stages"][pl["si"]])
-    asks = lambda p, units: sum(1 for u in units if _placement_pool(p, u))      # noqa: E731
+    skip = _aside(state.get())                    # (a unit set aside whole is not asked, so not counted: _placement_units)
+    asks = lambda p, units: sum(1 for u in units if _placement_pool(p, u, skip))      # noqa: E731
     before = sum(asks(packs.get(c), packs.get(c)["units"]) for c in pl["stages"][:pl["si"]]) + asks(pack, pack["units"][:pl["su"]])
     return {"unit": pl["unit"], "step": before + 1, "units": _placement_units(pl),
             "unit_title": pack["units"][pl["su"]]["title"], "stage": pack["id"],
