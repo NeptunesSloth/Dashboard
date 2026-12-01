@@ -3,6 +3,7 @@ review by ear. Both are practice only: what they may keep is state["putback"] an
 import json
 import shutil
 import subprocess
+import time
 from pathlib import Path
 
 import pytest
@@ -317,6 +318,10 @@ const m = await import('data:text/javascript;charset=utf-8,' + encodeURIComponen
 const out = {};
 for (const dir of ['say', 'hear']) for (const l2 of [true, false]) for (const en of [true, false]) out[`${dir}-${l2}-${en}`] = m.earPlan(dir, l2, en);
 out.ms = [m.saidMs('la casa', 'es'), m.saidMs('いえ', 'ja'), m.saidMs('', 'es'), m.saidMs('la casa', 'es', 0.7)];
+out.gap = { word: ['gato', '况且', 'じゅく', '강아지'].map((w, i) => m.earGap(w, ['es', 'zh', 'ja', 'ko'][i], 'say')),
+  meaning: m.earGap('to eat', 'en', 'hear'), slow: m.earGap('gato', 'es', 'say', 0.7),
+  long: m.earGap('我不知道他现在在哪儿，不是在图书馆就是在教室。', 'zh', 'say'), short: m.earGap('我不知道。', 'zh', 'say'),
+  huge: m.earGap('x'.repeat(2000), 'es', 'say'), floor: m.EAR_FLOOR };
 console.log(JSON.stringify(out));
 """
 
@@ -339,3 +344,116 @@ def test_the_english_voice_decides_whether_the_meaning_is_spoken_or_shown(tmp_pa
     assert out["hear-true-false"] == {"ok": True, "cue": "speak", "answer": "show", "shown": True}
     es, ja, empty, slow = out["ms"]
     assert 600 < es < 1500 and ja > 300 and empty == 300 and slow > es
+    g = out["gap"]
+    assert g["floor"] == {"say": 3000, "hear": 2500}
+    assert all(x >= 3000 for x in g["word"]) and g["meaning"] >= 2500       # one word: a real chance to recall it
+    assert g["slow"] > g["word"][0]                                          # Slower lengthens the silence too
+    assert g["long"] > g["short"] + 2000 and g["huge"] <= 15000              # a long sentence a proportionate one
+
+
+# ---------------------------------------------------------------------------
+# found in review
+# ---------------------------------------------------------------------------
+def test_korean_interjections_and_names_are_not_counted_and_two_korean_words_make_a_line():
+    # Hangul is taken apart (NFD) when the words are made plain: the interjections must be compared the same way
+    it = {"lines": [{"who": "A", "name": "지은", "l2": "네, 감사합니다.", "l1": "Yes, thank you."},
+                    {"who": "B", "name": "톰", "l2": "아, 지은 씨!", "l1": "Oh, Jieun!"},
+                    {"who": "A", "name": "지은", "l2": "누나는 학생이에요?", "l1": "Is your sister a student?"},
+                    {"who": "B", "name": "톰", "l2": "괜찮아요.", "l1": "That's all right."}]}
+    assert [i for i in range(4) if lp.askable(it, i, "ko")] == [2]
+    assert lp.askable({"lines": [{"who": "A", "l2": "Hoy trabajo.", "l1": "I'm working today."}]}, 0, "es") is False
+
+
+def _fmt(d: dict) -> tuple[str, str]:
+    f = lambda xs: " ".join(x["t"] if x["k"] == "same" else f"[{x['k']}:{x['t']}]" for x in xs)      # noqa: E731
+    return f(d["yours"]), f(d["orig"])
+
+
+def test_the_comparison_is_aligned_spacing_free_and_marks_a_slip_as_near():
+    ln = {"l2": "Yo quiero un café.", "l1": "I'd like a coffee."}
+    d = lp.diff("Quiero un café con leche", ln, "es")              # a word left out at the start, two put in at the end
+    assert _fmt(d) == ("Quiero un café [diff:con] [diff:leche]", "[diff:Yo] quiero un café.")
+    ln, lang = _line("est-01-vecina", 0)
+    d = lp.diff("Hola! Tu eres del terceero, verdad?", ln, lang)   # an accent and one letter: graded the same
+    assert [x["k"] for x in d["yours"]] == ["same", "accent", "same", "same", "slip", "same"]
+    ln, lang = _line("ko-talk-01-class", 0)
+    d = lp.diff("안녕하세요?저는지민이에요.이름이뭐예요?", ln, lang)   # Korean typed without spaces: graded the same
+    assert d["differ"] == 0 and engine.check_typed("안녕하세요?저는지민이에요.이름이뭐예요?", [ln["l2"]])["correct"]
+    d = lp.diff("안녕하세요 저는 지민이예요 이름이 뭐예요", ln, lang)   # a different ending is a different word, not a slip
+    assert [x["k"] for x in d["orig"]] == ["same", "same", "diff", "same", "same"]
+
+
+def test_the_meaning_spoken_by_ear_is_its_first_sense_without_the_notes():
+    assert lp.spoken_meaning("to eat (formal); meal", True) == "to eat"
+    assert lp.spoken_meaning("a review, a rating; to rate, to judge", True) == "a review"
+    assert lp.spoken_meaning("(future) path / career plans (after school)", True) == "path"
+    assert lp.spoken_meaning("there is / to have (things; polite ～ます form)", True) == "there is"
+    assert lp.spoken_meaning("Nonsense! / Rubbish!", False) == "Nonsense!"
+    assert lp.spoken_meaning("It was raining heavily, so the match was cancelled. (a sign)", False) == \
+        "It was raining heavily, so the match was cancelled."                  # a sentence keeps its commas
+    assert lp.spoken_meaning("(a)", True) == "(a)"                              # never nothing to say
+    _ear_seed()
+    for x in lp.ear_run("es", 40, now=T0, seed=4)["items"]:
+        assert x["l1_say"] and "(" not in x["l1_say"] and " / " not in x["l1_say"] and x["l1"]
+
+
+def _probe(item_id: str) -> str:
+    r = client.post("/api/putback/start", json={"item": item_id})
+    assert r.status_code == 200 and r.json()["ok"] is False
+    return r.text
+
+
+def test_no_route_gives_away_a_conversation_not_studied_or_not_free():
+    st = _enrol("spanish-a1", "spanish-talk", "spanish-listen")
+    talk, heard = _convs("spanish-talk"), _convs("spanish-listen")
+    cards = st["cards"]
+    cards[heard[0]["id"]] = _card(1.0, reps=1, ok=0)                         # heard, its questions not yet right
+    now = time.time()                                                          # the routes run at the real time
+    cards[heard[1]["id"]] = _card(5.0, reps=2, ok=1, due=now - 3600, last=now - 4 * DAY)  # understood, due today
+    cards[talk[1]["id"]] = _card(5.0)
+    st["aside"][talk[1]["id"]] = {"ts": T0, "note": ""}
+    for it in (heard[0], heard[1], heard[2], talk[0], talk[1]):               # heard[2], talk[0]: never met
+        body = _probe(it["id"])
+        for ln in it["lines"]:
+            assert ln["l1"] not in body and ln["l2"] not in body
+    listed = client.get("/api/putback").text + client.get(f"/api/putback?unit={heard[0]['unit']}").text
+    assert all(ln["l1"] not in listed for it in heard[:3] for ln in it["lines"])
+    assert client.post("/api/putback/answer", json={"run": "0" * 16, "k": 0, "answer": "x"}).json()["ok"] is False
+    # a run in flight never sends the line it asks, nor any line after it
+    cards[talk[2]["id"]] = _card(5.0)
+    r = client.post("/api/putback/start", json={"item": talk[2]["id"]}).json()
+    i = r["step"]["i"]
+    later = json.dumps(r, ensure_ascii=False)
+    assert all(ln["l2"] not in later for ln in talk[2]["lines"][i:] if len(ln["l2"]) > 6)
+
+
+def test_both_kinds_leave_a_studied_state_byte_identical_but_for_the_record(tmp_path):
+    st = _enrol("spanish-a1", "spanish-talk")
+    es = [it for u in packs.get("spanish-a1")["units"] for it in u["items"] if it["type"] in ("vocab", "phrase")]
+    for it in es[:30]:
+        st["cards"][it["id"]] = _card(lp.EAR_MIN_S + 5)
+    for it in es[30:34]:                                                      # today's reviews, through the real answer path
+        st["cards"][it["id"]] = _card(6.0, due=T0 - 3600, last=T0 - 6 * DAY)
+    engine.answer(es[30]["id"], "type_l2", es[30]["l2"])
+    engine.answer(es[31]["id"], "type_l2", "zzzz")                          # a mistake, the games' miss log
+    engine.answer(es[32]["id"], "type_l2", es[0]["l2"])                     # a mix-up
+    st["streak"]["holiday"] = False
+    talk = _convs("spanish-talk")[0]
+    st["cards"][talk["id"]] = _card(5.0)
+    assert st["mistakes"] and st["days"] and st["games"] and st["tally"]["all"]
+    before = _without("putback")
+    assert client.get("/api/putback").json()["items"] and client.get("/api/ear").json()["ok"]
+    for d in ("say", "hear"):
+        assert client.post("/api/ear/run", json={"lang": "es", "size": 10, "dir": d}).json()["ok"]
+    r = client.post("/api/putback/start", json={"item": talk["id"]}).json()
+    k, step = 0, r["step"]
+    while True:
+        given = ["", "algo distinto", talk["lines"][step["i"]]["l2"]][k % 3]
+        res = client.post("/api/putback/answer", json={"run": r["run"], "k": k, "answer": given}).json()
+        if k % 3 == 1:
+            assert client.post("/api/putback/same", json={"run": r["run"], "k": k}).json()["ok"]
+        if res.get("finished"):
+            break
+        k, step = k + 1, res["next"]
+    assert _without("putback") == before
+    assert set(state.get()["putback"]) == {talk["id"]}

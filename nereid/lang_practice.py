@@ -14,7 +14,7 @@ say "Mine means the same" (their own judgement: the app cannot check meaning).
   the day it was introduced), not one only marked known by a placement test (``placed``); a listening
   conversation once understood (``ok`` >= 1: the rule ``listening.exercise`` uses for "understood"). Never one
   set aside, and never one due today and not yet reviewed (``games._eligible``, the games' own rule).
-* **Asked**: every line of at least ``MIN_WORDS`` different words, not counting interjections and the speakers'
+* **Asked**: every line of at least ``MIN_WORDS`` different words (Korean: two, ``MIN_WORDS_BY``), not counting interjections and the speakers'
   names (counted on the romanisation in Chinese and Japanese, whose script has no spaces).
 * **Practice only**: no card is made or moved, no mistake logged, nothing counted toward the day or the streak.
   The one thing kept is ``state["putback"]``: conversation id -> {ts, n, same, mine} (when it was last put back
@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import difflib
 import random
+import re
 import time
 import uuid
 
@@ -42,6 +43,7 @@ from . import engine, games, packs, state
 
 CAP = 2000                    # conversations remembered in state["putback"] (the courses hold about 1,100)
 MIN_WORDS = 3                 # a line of fewer different words (or names, or interjections) is not asked
+MIN_WORDS_BY = {"ko": 2}      # ... but a Korean word carries its particles and endings: two make a sentence
 OPEN_MAX = 16                 # runs in flight
 OPEN_HOURS = 12               # a run left this long is let go
 CONV = ("dialogue", "listening")
@@ -133,8 +135,8 @@ def askable(it: dict, i: int, lang: str) -> bool:
     if not str(ln.get("l1", "")).strip() or not str(ln.get("l2", "")).strip():
         return False
     names = {w for x in it["lines"] for w in _plain(str(x.get("name", ""))).split()}
-    skip = _INTERJ.get(lang, set()) | names
-    return len({w for w in _words(ln, lang) if w not in skip}) >= MIN_WORDS
+    skip = {_plain(w) for w in _INTERJ.get(lang, ())} | names       # compared as the words are (Hangul taken apart)
+    return len({w for w in _words(ln, lang) if w not in skip}) >= MIN_WORDS_BY.get(lang, MIN_WORDS)
 
 
 def _asked(it: dict, lang: str) -> list[int]:
@@ -263,8 +265,9 @@ def _tokens(text: str, by_char: bool) -> list[tuple[str, str, str]]:
 
 
 def diff(given: str, ln: dict, lang: str) -> dict:
-    """The typed line and the original, word by word: each word "same", "accent" (the same but for an accent or
-    tone mark) or "diff" (not in the other). Compared with the form of the line it is closest to, in the same
+    """The typed line and the original, word by word, aligned (a word put in or left out shifts nothing): each word
+    "same", "accent" (the same but for an accent or tone mark), "slip" (one letter off) or "diff" (not in the
+    other). Compared with the form of the line it is closest to, in the same
     writing (script against script, romanisation against romanisation)."""
     typed_script = engine.is_script(given)
     forms = [(t, w) for t, w in _forms(ln) if engine.is_script(t) == typed_script] or [(ln["l2"], "line")]
@@ -282,14 +285,25 @@ def diff(given: str, ln: dict, lang: str) -> dict:
         sm = difflib.SequenceMatcher(None, [x[2] for x in a], [x[2] for x in b], autojunk=False)
         match = sum(blk.size for blk in sm.get_matching_blocks())
         if best is None or match > best[0]:
-            best = (match, a, b, sm, text, what)
-    _, a, b, sm, text, what = best
+            best = (match, a, b, sm, text, what, by_char)
+    _, a, b, sm, text, what, by_char = best
     yours = [{"t": x[0], "k": "diff"} for x in a]
     orig = [{"t": x[0], "k": "diff"} for x in b]
-    for blk in sm.get_matching_blocks():
-        for n in range(blk.size):
-            k = "same" if a[blk.a + n][1] == b[blk.b + n][1] else "accent"
-            yours[blk.a + n]["k"] = orig[blk.b + n]["k"] = k
+    if len(a) != len(b) and a and "".join(x[2] for x in a) == "".join(x[2] for x in b):
+        # the same letters, only spaced otherwise (Korean spacing, pinyin run together): not a different word
+        whole = "same" if "".join(x[1] for x in a) == "".join(x[1] for x in b) else "accent"
+        for x in yours + orig:
+            x["k"] = whole
+    else:
+        for tag, i1, i2, j1, j2 in sm.get_opcodes():
+            if tag == "equal":
+                for n in range(i2 - i1):
+                    k = "same" if a[i1 + n][1] == b[j1 + n][1] else "accent"
+                    yours[i1 + n]["k"] = orig[j1 + n]["k"] = k
+            elif tag == "replace" and i2 - i1 == j2 - j1:
+                for n in range(i2 - i1):          # one letter off, a slip the grading forgives (not in CJK), is near
+                    if not engine.is_script(text) and lang not in ("zh", "ja", "ko") and min(len(a[i1 + n][2]), len(b[j1 + n][2])) >= 4 and engine._edit1(a[i1 + n][2], b[j1 + n][2]):
+                        yours[i1 + n]["k"] = orig[j1 + n]["k"] = "slip"
     return {"yours": yours, "orig": orig, "vs": what, "text": text,
             "differ": sum(1 for x in orig if x["k"] != "same") + sum(1 for x in yours if x["k"] == "diff")}
 
@@ -311,26 +325,26 @@ def _keep(st: dict, run: dict, it: dict, now: float) -> None:
 def answer(rid: str, k: int, given, now: float | None = None) -> dict:
     """Grade one line put back. ``given`` "" is "Show the original": not the same, nothing typed to compare."""
     now = now or time.time()
-    run = _open.get(str(rid))
-    if not run:
-        return {"ok": False, "error": "This run has expired. Start it again from Play."}
-    it = packs.item_index().get(run["item"])
-    if not it or k != run["at"] or run["done"]:
-        return {"ok": False, "error": "That line has already been answered."}
-    given = given[:400] if isinstance(given, str) else ""
-    lang = _lang(packs.get(it["pack"]))
-    i = run["asked"][k]
-    ln = it["lines"][i]
-    accepted = [t for t, _ in _forms(ln)]
-    res = engine.check_typed(given, accepted) if given.strip() else {"correct": False, "flag": None}
-    out = {"ok": True, "k": k, "i": i, "same": bool(res["correct"]), "flag": res.get("flag") if res["correct"] else None,
-           "skipped": not given.strip(), "original": _seen(it, i)}
-    if given.strip():
-        out["diff"] = diff(given, ln, lang)
-    run["res"][k] = {"same": out["same"], "mine": False, "typed": bool(given.strip())}
-    run["at"] += 1
-    run["ts"] = now
-    with state.LOCK:
+    with state.LOCK:                  # one answer at a time: a line sent twice is graded once
+        run = _open.get(str(rid))
+        if not run:
+            return {"ok": False, "error": "This run has expired (the app was restarted, or it was left too long). Start it again."}
+        it = packs.item_index().get(run["item"])
+        if not it or k != run["at"] or run["done"]:
+            return {"ok": False, "error": "That line has already been answered."}
+        given = given[:400] if isinstance(given, str) else ""
+        lang = _lang(packs.get(it["pack"]))
+        i = run["asked"][k]
+        ln = it["lines"][i]
+        accepted = [t for t, _ in _forms(ln)]
+        res = engine.check_typed(given, accepted) if given.strip() else {"correct": False, "flag": None}
+        out = {"ok": True, "k": k, "i": i, "same": bool(res["correct"]), "flag": res.get("flag") if res["correct"] else None,
+               "skipped": not given.strip(), "original": _seen(it, i)}
+        if given.strip():
+            out["diff"] = diff(given, ln, lang)
+        run["res"][k] = {"same": out["same"], "mine": False, "typed": bool(given.strip())}
+        run["at"] += 1
+        run["ts"] = now
         st = state.get()
         if run["at"] >= len(run["asked"]):
             run["done"] = True
@@ -363,6 +377,21 @@ def mine(rid: str, k: int, now: float | None = None) -> dict:
 # ---------------------------------------------------------------------------
 # Review by ear: the list, given once
 # ---------------------------------------------------------------------------
+def spoken_meaning(l1: str, word: bool) -> str:
+    """The English meaning as it is SPOKEN in a run by ear: the notes in brackets left out ("(informal)", "(a
+    sign)", "(said by a male)") and only the first of the meanings ("nonsense / rubbish" -> "nonsense"; for a word,
+    "a review, a rating; to rate" -> "a review"). Heard aloud, the rest is noise; the whole meaning is shown on the
+    page and in the list at the end. A sentence keeps its commas: they are its grammar, not a list of senses."""
+    text = re.sub(r"\s*[(\[][^()\[\]]*[)\]]", "", str(l1 or ""))
+    text = re.sub(r"\s*[(\[][^()\[\]]*[)\]]", "", text)        # one level of brackets inside another
+    for sep in ((" / ", ";", ", ") if word else (" / ", ";")):
+        first = text.split(sep)[0].strip()
+        if first:
+            text = first
+    text = re.sub(r"\s+", " ", text).strip(" ,;:/")
+    return text or str(l1 or "").strip()
+
+
 def _ear_item(it: dict) -> dict | None:
     """What is said and shown for one item, or None when it has nothing to hear: {l2 (spoken), shown, rom, l1}."""
     l1 = str(it.get("l1", "")).strip()
@@ -378,6 +407,7 @@ def _ear_item(it: dict) -> dict | None:
         return None
     if it.get("l2_k"):
         out["kana"] = said
+    out["l1_say"] = spoken_meaning(l1, it["type"] in ("vocab", "pin"))
     return out
 
 

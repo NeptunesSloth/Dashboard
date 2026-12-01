@@ -16,8 +16,9 @@
 import { hasSpeech, voiceFor, voicesKnown, onVoices, speakLine, hush, langName, WINDOWS_HINT } from '/voices.js';
 import { gapFor } from '/listening.js';
 
+// (no macrons for Japanese: rōmaji is typed as the kana are written, gakkou, and a macron would not be accepted)
 const ACCENTS = { fr: 'é è ê à ç ù â î ô û ë ï œ'.split(' '), es: 'á é í ó ú ñ ü ¿ ¡'.split(' '),
-  zh: 'ā á ǎ à ē é ě è ī í ǐ ì ō ó ǒ ò ū ú ǔ ù ǖ ǘ ǚ ǜ'.split(' '), ja: 'ā ī ū ē ō'.split(' ') };
+  zh: 'ā á ǎ à ē é ě è ī í ǐ ì ō ó ǒ ò ū ú ǔ ù ǖ ǘ ǚ ǜ'.split(' ') };
 const SIZES = [10, 20, 40];
 const PREFS_KEY = 'nereid.langpractice';
 const prefs = () => { try { const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'); return p && typeof p === 'object' ? p : {}; } catch (_) { return {}; } };
@@ -45,6 +46,16 @@ export function saidMs(text, lang, rate = 0.9) {
   return Math.round(chars * per / Math.max(0.4, rate)) + 300;
 }
 
+/** The silence after a cue, in ms: gapFor (listening.js) of how long the answer takes to say, and never less than
+ *  a real chance to recall it: 3 s when the answer is to be said aloud in the language ('say'), 2.5 s when it is
+ *  the meaning to think of ('hear'), plus a second to find the words before saying them. Slower lengthens it all. */
+export const EAR_FLOOR = { say: 3000, hear: 2500 };
+export function earGap(answer, lang, dir, rate = 0.9) {
+  const slow = 0.9 / Math.max(0.4, rate);
+  const said = gapFor(saidMs(answer, lang, rate)) + (dir === 'say' ? 1000 : 0);
+  return Math.round(Math.min(15000 * slow, Math.max((EAR_FLOOR[dir] || EAR_FLOOR.say) * slow, said)));
+}
+
 const lastLine = (last, num) => {
   if (!last) return 'Not put back yet.';
   const d = num(last.days);
@@ -52,6 +63,7 @@ const lastLine = (last, num) => {
   const more = num(last.mine) ? `, ${num(last.mine)} more you judged to mean the same` : '';
   return `Put back ${when}: ${num(last.same)} of ${num(last.n)} lines the same as the original${more}.`;
 };
+const whenLine = (last, num) => { const d = num(last.days); return `put back ${d === 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`}`; };
 const into = (language) => (language ? `Put it back into ${language}` : 'Put it back');
 
 /* ============================== the hooks main.js calls ============================== */
@@ -72,14 +84,13 @@ export async function playPanels(ctx) {
   const [pb, ear] = await Promise.all([api('/api/putback'), api('/api/ear')]);
   if (!host.isConnected) return;
   const box = document.createElement('div'); box.className = 'lp-play';
-  const foot = host.querySelector('.play-foot');
-  host.insertBefore(box, foot || null);
+  host.appendChild(box);            // after the games and their note (what is held back from the games today)
   const p = prefs();
   const convs = (pb && pb.items) || [];
   const langs = (pb && pb.languages) || [];
   const one = langs.length === 1 ? langs[0].language : '';
   const pbCtl = convs.length
-    ? `<label class="g-field"><span>Conversation (the one put back longest ago first)</span><select id="lp-conv">${convs.map((c) => `<option value="${esc(c.id)}">${esc(c.title)}${one ? '' : ` (${esc(c.language)})`} · ${c.last ? esc(lastLine(c.last, num).replace(/\.$/, '')) : 'not put back yet'}</option>`).join('')}</select></label>
+    ? `<label class="g-field"><span>Conversation (the one put back longest ago first)</span><select id="lp-conv">${convs.map((c) => `<option value="${esc(c.id)}">${esc(c.title)}${one ? '' : ` (${esc(c.language)})`} · ${esc(c.last ? whenLine(c.last, num) : 'not put back yet')}</option>`).join('')}</select></label>
        <button class="btn primary" id="lp-go">Begin</button>`
     : '<button class="btn" disabled aria-describedby="why-putback">Nothing to put back yet</button>';
   const pbText = convs.length ? `${num(convs.length)} ${convs.length === 1 ? 'conversation' : 'conversations'} you have studied. You see each line in English, with the lines before it as you heard them, and type the original.`
@@ -94,7 +105,7 @@ export async function playPanels(ctx) {
       <div class="g-ctl">${pbCtl}</div></section>
     <section class="panel game lp" aria-labelledby="gh-ear"><span class="g-ico">${ICONS.ear}</span>
       <div class="g-text"><h2 id="gh-ear">Review by ear</h2>
-        <p>Words and sentences you know well, spoken, with nothing to read: hear the cue, say the answer aloud in the silence, then hear it. For time away from the screen. It is practice, and no replacement for your reviews: nothing is marked or scheduled.</p>
+        <p>Words and sentences you know well, spoken, so you need not look: hear the cue, say the answer aloud in the silence, then hear it. For time away from the screen. It is practice, and no replacement for your reviews: nothing is marked or scheduled.</p>
         <p class="small ${earLangs.length ? 'dim' : 'g-why'}" id="lp-ear-why">${earLangs.length ? '' : esc(`Nothing known well yet. An item joins when its memory strength reaches ${num(ear && ear.min_s)} days.`)}</p>
         <div id="lp-ear-voice"></div></div>
       <div class="g-ctl">${earLangs.length ? `
@@ -162,7 +173,7 @@ async function putBack(id, ctx) {
   const lang = run.lang;
   let step = run.step; let same = 0; let mine = 0;
   const lineHtml = (l) => `<div class="lp-line"><span class="lp-who">${esc(l.who)}</span><div><span lang="${esc(lang)}">${esc(l.l2_k || l.l2)}</span>${l.l2_k ? `<span class="yomi" lang="ja">${esc(l.l2)}</span>` : ''}${l.rom ? `<span class="rom">${esc(l.rom)}</span>` : ''}</div></div>`;
-  const toks = (list) => (list || []).map((x) => (x.k === 'same' ? `<span class="lp-w">${esc(x.t)}</span>` : `<span class="lp-w ${x.k === 'accent' ? 'acc' : 'dif'}">${esc(x.t)}</span>`)).join(' ');
+  const toks = (list) => (list || []).map((x) => (x.k === 'same' ? `<span class="lp-w">${esc(x.t)}</span>` : `<span class="lp-w ${x.k === 'accent' || x.k === 'slip' ? 'acc' : 'dif'}">${esc(x.t)}</span>`)).join(' ');
 
   const end = (s) => {
     ctx.setKeys(null); document.body.classList.remove('in-session');
@@ -214,7 +225,7 @@ async function putBack(id, ctx) {
     const vs = d && d.vs === 'rom' ? 'The original, romanised' : d && d.vs === 'alt' ? 'The nearest form the course accepts' : 'The original';
     const cmp = d ? `<div class="lp-cmp"><div class="lp-row"><span class="small dim">Yours</span><p lang="${esc(lang)}">${toks(d.yours)}</p></div>
         <div class="lp-row"><span class="small dim">${esc(vs)}</span><p lang="${esc(lang)}">${toks(d.orig)}</p></div>
-        <p class="small dim lp-key">${num(d.differ) ? `Underlined with dashes: not in the other line. With dots: the same word with another accent or tone mark. ${num(d.differ)} ${num(d.differ) === 1 ? 'word differs' : 'words differ'}.` : 'Word for word the same.'}</p></div>` : '';
+        <p class="small dim lp-key">${num(d.differ) ? `Underlined with dashes: not in the other line. With dots: the same word but for an accent, a tone mark or one letter. ${num(d.differ)} ${num(d.differ) === 1 ? 'word differs' : 'words differ'}.` : 'Word for word the same.'}</p></div>` : '';
     const orig = `<div class="lp-orig"><div class="ans" lang="${esc(lang)}">${esc(o.l2_k || o.l2)}</div>${o.l2_k ? `<span class="yomi" lang="ja">${esc(o.l2)}</span>` : ''}${o.rom ? `<div class="rom">${esc(o.rom)}</div>` : ''}<p class="small dim">${esc(o.l1)}</p></div>`;
     const canMine = !res.same && !res.skipped;
     $('#lp-foot').innerHTML = `<div class="verdict ${res.same ? 'ok' : 'lp-diff'}" role="status"><div class="grow"><h3>${esc(title)}</h3>${slip ? `<p class="small">${esc(slip)}</p>` : ''}${orig}${cmp}
@@ -247,8 +258,9 @@ async function byEar(lang, language, dir, size, ctx) {
   const still = stillMotion();
   const sh = { i: 0, phase: 'cue', paused: false, run: 0, slow: false, timer: null, tick: null, ends: 0, left: 0, gap: 0, stop: null, rated: {} };
   const rate = () => (sh.slow ? 0.7 : 0.9);
-  const cueText = (it) => (dir === 'hear' ? it.say : it.l1);
-  const ansText = (it) => (dir === 'hear' ? it.l1 : it.say);
+  const meaning = (it) => it.l1_say || it.l1;                 // spoken: the first meaning, without the notes
+  const cueText = (it) => (dir === 'hear' ? it.say : meaning(it));
+  const ansText = (it) => (dir === 'hear' ? meaning(it) : it.say);
   const cueLang = dir === 'hear' ? lang : 'en';
   const ansLang = dir === 'hear' ? 'en' : lang;
   const ask = dir === 'hear' ? `Hear the ${language}, think of the meaning` : `Hear the meaning, say it in ${language}`;
@@ -280,9 +292,10 @@ async function byEar(lang, language, dir, size, ctx) {
     const at = `${sh.i + 1} of ${items.length}`;
     $('#lp-status').textContent = sh.phase === 'end' ? 'That was every item.' : sh.paused ? `${at}: paused.`
       : sh.phase === 'cue' ? `${at}: listen.` : sh.phase === 'gap' ? (dir === 'hear' ? `${at}: think of the meaning.` : `${at}: your turn. Say it aloud.`) : `${at}: the answer.`;
-    // text only where a voice is missing: the meaning, as the cue or the answer
-    const showCue = plan.cue === 'show' && ['cue', 'gap', 'answer', 'rest'].includes(sh.phase);
-    const showAns = plan.answer === 'show' && ['answer', 'rest'].includes(sh.phase);
+    // the whole meaning as text, for a glance (only its first sense is spoken), once it has been said: as the cue
+    // from the start, as the answer once the answer is due; the only text where there is no English voice
+    const showCue = dir !== 'hear' && ['cue', 'gap', 'answer', 'rest'].includes(sh.phase);
+    const showAns = dir === 'hear' && ['answer', 'rest'].includes(sh.phase);
     $('#lp-shown').innerHTML = sh.phase === 'end' ? '' : (showCue || showAns) ? `<p>${esc(it.l1 || '')}</p>` : '';
     $('#lp-pause').textContent = sh.paused ? 'Continue' : 'Pause';
     const r = sh.rated[sh.i];
@@ -300,7 +313,7 @@ async function byEar(lang, language, dir, size, ctx) {
     if (i >= items.length) return finish();
     sh.i = i; sh.phase = 'cue'; sh.paused = false;
     const it = items[i];
-    sh.gap = gapFor(saidMs(ansText(it), ansLang === 'en' ? 'en' : lang, rate()));
+    sh.gap = earGap(ansText(it), ansLang === 'en' ? 'en' : lang, dir, rate());
     paint();
     if (plan.cue === 'speak') {
       const how = await say(cueText(it), cueLang);
