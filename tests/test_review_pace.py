@@ -403,3 +403,42 @@ def test_a_test_not_passed_is_called_that_everywhere():
         assert "'Failed'" not in f.read_text(encoding="utf-8"), f.name
     main = (static / "main.js").read_text(encoding="utf-8")
     assert "${h.passed ? 'Passed' : 'Not passed'}" in main and "${last.passed ? 'Passed' : 'Not passed'}" in main
+
+
+def test_a_test_left_by_a_reload_is_offered_back_while_it_is_in_time():
+    """From the tests hunter's notes: a reload lost a test with no way back, though a forward-only mock's answers
+    were on the server. The Tests page now offers to continue it (the same questions, from the next in turn, with
+    the time it has left); an ordinary mock is said to have been left unmarked. Nothing here writes."""
+    from pathlib import Path
+    engine.enroll(CERT)
+    t = engine.start_test(CERT, full=True, now=T0, forward=True)
+    for i in range(3):
+        assert mock.step(t["test"], i, _truth(t["questions"][i]), 5)["ok"]
+    later = T0 + 600
+    before = json.dumps(state.get(), sort_keys=True)
+    left = engine.test_info(CERT, now=later)["left"]
+    assert [(x["test"], x["forward"], x["answered"], x["total"]) for x in left] == [(t["test"], True, 3, len(t["questions"]))]
+    assert left[0]["secs_left"] == t["minutes"] * 60 - 600
+    r = engine.resume_test(t["test"], now=later)
+    assert r["ok"] and r["from"] == 3 and r["forward"] and r["name"] == t["name"] and r["secs_left"] == left[0]["secs_left"]
+    assert [(q["item"], q["mode"], q.get("choices"), q.get("steps")) for q in r["questions"]] == \
+        [(q["item"], q["mode"], q.get("choices"), q.get("steps")) for q in t["questions"]]
+    assert json.dumps(state.get(), sort_keys=True) == before
+    assert client.post("/api/test/resume", json={"test": "nothere"}).json()["ok"] is False
+    # it goes on from there and is marked on every answer given, before and after the reload
+    for i in range(3, 5):
+        assert mock.step(t["test"], i, _truth(t["questions"][i]), 5)["ok"]
+    res = engine.submit_test(t["test"], [], now=later + 60)
+    plain_qs = sum(1 for q in t["questions"][:5] if q["mode"] not in engine.HANDS_TYPES)    # (_truth leaves a hands-on blank)
+    assert res["ok"] and res["right"] == plain_qs
+    assert engine.test_info(CERT, now=later + 60)["left"] == []
+    # out of time, it is not offered; an ordinary mock is said, never continued
+    t2 = engine.start_test(CERT, full=True, now=T0, forward=True)
+    assert engine.test_info(CERT, now=T0 + t2["minutes"] * 60 + 1)["left"] == []
+    assert engine.resume_test(t2["test"], now=T0 + t2["minutes"] * 60 + 1)["ok"] is False
+    plain = engine.start_test(CERT, now=later)
+    row = engine.test_info(CERT, now=later + 5)["left"][0]
+    assert row["test"] == plain["test"] and row["forward"] is False
+    assert engine.resume_test(plain["test"], now=later + 5)["ok"] is False
+    main = (Path(__file__).resolve().parent.parent / "nereid" / "static" / "main.js").read_text(encoding="utf-8")
+    assert "Continue the test you left" in main and "It was not marked, and nothing was recorded." in main

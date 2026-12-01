@@ -1620,6 +1620,17 @@ async function renderUnit(cid, uid, keep) {
 }
 
 /* ================= tests (mock exams, checkpoints) and drills ================= */
+// A test left by a reload or a closed tab, while its time runs (engine._left_open): a forward-only mock can be
+// continued (its answers are on the server); an ordinary one's answers were only on the page, so it says so.
+const leftHtml = (left) => {
+  const l = (left || [])[0];
+  if (!l) return '';
+  const mins = Math.max(1, Math.round(num(l.secs_left) / 60));
+  return l.forward
+    ? `<p class="small left-test">You left a test unfinished: ${num(l.answered)} of ${num(l.total)} answered, about ${num(mins)} minute${mins === 1 ? '' : 's'} left. <button class="btn" data-left="${esc(l.test)}">Continue the test you left</button></p>`
+    : '<p class="dim small left-test">A test you started here was left unfinished. It was not marked, and nothing was recorded.</p>';
+};
+
 async function renderTests(params) {
   // tests.js: a finished test read again (?review=<test id>)
   if (params && params.get('review')) { renderReview(params.get('review'), { api, esc, num, view, HANDS, markedHtml }); return; }
@@ -1649,7 +1660,7 @@ async function renderTests(params) {
       <div class="rw-line"><span class="rw-ring">${ring(c.seen, c.mastered, c.total, { glyph: markOf(c.lang, shortName(c)), lang: c.lang, label: false })}</span>
         <div class="rw-name"><h3>${esc(t.name)}</h3>
           <p class="dim small">${num(t.questions)} questions, ${num(t.minutes)} minutes, ${num(t.pass_pct)}% to pass</p>
-          ${t.need ? `<p class="dim small">${esc(t.need)}</p>` : ''}${paceLine(paceOf(c.id), { esc })}
+          ${t.need ? `<p class="dim small">${esc(t.need)}</p>` : ''}${leftHtml(t.left)}${paceLine(paceOf(c.id), { esc })}
           ${rd || last || t.best != null ? `<p class="small rw-ready">${!rd ? '' : rd.ready ? '<span class="tag good">Ready for the real exam</span>' : `<span class="rw-pips"><span class="pips" aria-hidden="true">${rd.checks.map((x) => `<i class="${x.ok ? 'on' : ''}"></i>`).join('')}</span><span class="dim">${num(ticked)} of ${num(rd.checks.length)} ticked for the real exam</span></span>`}
             ${last ? `<span class="rw-last"><span class="tag ${last.passed ? 'good' : 'bad'}">${last.passed ? 'Passed' : 'Not passed'} ${num(last.pct)}%</span> <span class="dim">${ago(num(last.ts)) === 'now' ? 'just now' : `${ago(num(last.ts))} ago`}</span></span>` : ''}
             ${t.best != null ? `<span class="dim rw-last">Your best: ${num(t.best)}%</span>` : ''}</p>` : ''}</div>
@@ -1681,6 +1692,7 @@ async function renderTests(params) {
   if (OV.mistakes) view.insertAdjacentHTML('beforeend', `<section class="panel"><h2>Missed questions</h2><p class="dim small">${num(OV.mistakes)} question${num(OV.mistakes) === 1 ? '' : 's'} you got wrong, in sessions or tests, and have not yet put right.</p>
     <a class="btn primary" href="/study?kind=mistakes" data-link>Work through them</a></section>`);
   view.querySelectorAll('[data-test]').forEach((b) => { b.onclick = () => startTest(b.dataset.test, false); });
+  view.querySelectorAll('[data-left]').forEach((b) => { b.onclick = () => startTest('', true, true, b.dataset.left); });
   // a full mock: how it runs is chosen first (tests.js)
   view.querySelectorAll('[data-full]').forEach((b) => { b.onclick = () => { const r = rows.find((x) => x.c.id === b.dataset.full);
     fullStart(r.t, { esc, num, view, start: (fwd) => startTest(b.dataset.full, true, fwd) }); }; });
@@ -1788,15 +1800,17 @@ async function runDrill(kind, opts) {
 // there (the server takes it once, in turn: mock.py), so there is no Back, no list of questions and no flag. An
 // ordinary mock goes back freely and flags for review; the flagged ones are listed before it is handed in. The
 // seconds each question is on screen are counted for the result and the review.
-async function startTest(course, full, forward = false) {
-  const t = await api('/api/test/start', { course, full: !!full, forward: !!forward });
-  if (t.ok === false) { toast(t.error); return; }
+// ``left``: a forward-only mock left by a reload (POST /api/test/resume): it goes on from the next question in turn,
+// with the time it has left; the answers before it are on the server and stay as they were given.
+async function startTest(course, full, forward = false, left = null) {
+  const t = left ? await api('/api/test/resume', { test: left }) : await api('/api/test/start', { course, full: !!full, forward: !!forward });
+  if (t.ok === false) { toast(t.error); if (left) renderTests(); return; }
   document.body.classList.add('in-session');
-  const qs = t.questions; const answers = qs.map(() => null); const flagged = new Set(); let cur = 0; let over = false; let sending = false;
+  const qs = t.questions; const answers = qs.map(() => null); const flagged = new Set(); let cur = Math.min(num(t.from), qs.length - 1); let over = false; let sending = false;
   const fwd = !!t.forward; const spent = qs.map(() => 0); let shownAt = Date.now();
   // (shownAt is null while no question is on screen: the list before handing in)
   const clockOff = () => { if (shownAt != null) spent[cur] += Math.max(0, Date.now() - shownAt) / 1000; shownAt = Date.now(); };
-  const deadline = Date.now() + num(t.minutes) * 60000;
+  const deadline = Date.now() + (t.secs_left != null ? num(t.secs_left) * 1000 : num(t.minutes) * 60000);
   let timer = null;
   leaveGuard = async () => {
     if (over) return true;
@@ -1910,6 +1924,7 @@ async function startTest(course, full, forward = false) {
       <div class="row center"><a class="btn" href="/tests" data-link>Back to tests</a><a class="btn primary" href="/" data-link>Home</a></div></div>`;
     window.scrollTo(0, 0); refresh();
   };
+  if (num(t.from) >= qs.length) { submit(); return; }      // continued with every answer already given: hand it in
   draw();
   window.scrollTo(0, 0);        // the Tests page may have been scrolled: the test starts at its top, the clock in view
 }

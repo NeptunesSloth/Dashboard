@@ -2207,7 +2207,50 @@ def test_info(course: str, now: float | None = None) -> dict:
         return {"ok": True, "course": course, "name": name, "questions": n, "minutes": minutes,
                 "pass_pct": pass_pct, "ready": ready, "need": need, "history": history, "full": full,
                 "readiness": ready_for_exam, "best": max((t["pct"] for t in history), default=None), "weak": weak[:3],
-                "hands": hands_n}
+                "hands": hands_n, "left": _left_open(st, course, now)}
+
+
+def _left_open(st: dict, course: str, now: float) -> list[dict]:
+    """The tests of a course left unfinished (a reload, a closed tab) and still in time, newest first. A forward-only
+    mock's answers are on the server (``mock.step``), so it can be continued from the next question
+    (``resume_test``); an ordinary mock's answers were only on the page, so it is just said not to have been marked."""
+    out = []
+    for tid, t in st.get("open_tests", {}).items():
+        left = t["started"] + t["minutes"] * 60 - now
+        if t.get("course") == course and left > 0:
+            out.append({"test": tid, "forward": bool(t.get("forward")), "full": bool(t.get("full")),
+                        "answered": len(t.get("got") or []), "total": len(t["items"]), "secs_left": int(left),
+                        "started": t["started"]})
+    return sorted(out, key=lambda x: -x["started"])
+
+
+def resume_test(test_id: str, now: float | None = None) -> dict:
+    """Continue a forward-only mock left by a reload: its questions as they were asked (the same seed), from the next
+    one in turn, with the time it has left. Its answers so far are on the server and stay as they were given."""
+    now = now or time.time()
+    with state.LOCK:
+        st = state.get()
+        t = st.get("open_tests", {}).get(test_id)
+        if not t:
+            return {"ok": False, "error": "That test is no longer open."}
+        if not t.get("forward"):
+            return {"ok": False, "error": "Only a forward-only test can be continued: this one's answers were not kept."}
+        left = t["started"] + t["minutes"] * 60 - now
+        if left <= 0:
+            return {"ok": False, "error": "That test's time has run out."}
+        pack = packs.get(t["course"])
+        index = packs.item_index()
+        if not pack or any(iid not in index for iid, _ in t["items"]):
+            return {"ok": False, "error": "That test's course has changed."}
+        qs = []
+        for i, (iid, mode) in enumerate(t["items"]):
+            ex = build_exercise(index[iid], mode, pack, t["seed"])
+            ex["n"] = i
+            qs.append(ex)
+        name = test_info(t["course"], now).get("name", "")
+    return {"ok": True, "test": test_id, "name": name + (" (full length)" if t.get("full") else ""),
+            "minutes": t["minutes"], "pass_pct": t["pass_pct"], "questions": qs, "full": bool(t.get("full")),
+            "forward": True, "from": len(t.get("got") or []), "secs_left": int(left)}
 
 
 def start_test(course: str, full: bool = False, now: float | None = None, forward: bool = False) -> dict:

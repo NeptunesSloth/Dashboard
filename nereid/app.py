@@ -594,6 +594,12 @@ def test_abandon(body: IdIn):
     return engine.abandon_test(body.test or body.trial)
 
 
+@app.post("/api/test/resume", dependencies=API)
+def test_resume(body: IdIn):
+    """A forward-only mock left by a reload, continued from the next question (engine.resume_test). Writes nothing."""
+    return engine.resume_test(body.test or body.trial)
+
+
 # The review of a finished test, the forward-only mock's answers one by one (mock.py), and the pace per course,
 # the exam dates and the final week (pace.py).
 class StepIn(BaseModel):
