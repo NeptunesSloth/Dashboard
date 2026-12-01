@@ -613,3 +613,38 @@ def test_script_languages_accept_the_script_or_its_romanisation(tmp_path, monkey
 def test_a_glyph_needs_its_reading_and_only_lives_in_language_packs():
     bad = packs.validate_pack(__import__("yaml").safe_load(SCRIPT.replace('rom: "nǐ", l1: "you"', 'l1: "you"')), "x.yaml")
     assert any("glyph needs" in e for e in bad)
+
+
+def test_a_session_counts_for_the_days_its_answers_were_given_not_when_continue_is_pressed():
+    """QA S2 / Y1: studied the day before; today's session is answered at 23:50 and Continue on its last card is
+    pressed at 00:02. The day the answers were given is marked (no rest day spent, the streak goes on), its day
+    record holds the session, and the new day is not "done": it has nothing in it."""
+    from nereid import streak
+    engine.enroll("testish-a1")
+    base = T0 - (T0 % DAY)                                   # a UTC midnight (the learner's zone is UTC here)
+    st = state.get()
+    with state.LOCK:
+        streak.mark_study_day(st, base - DAY + 12 * 3600)
+    s = engine.build_session(now=base + DAY - 900)
+    late = base + DAY - 600                                  # 23:50
+    for e in s["exercises"]:
+        if e["mode"] != "intro" and not e.get("echo"):
+            engine.answer(e["item"], e["mode"], _truth(e), session=s["session"], now=late)
+    f = engine.finish_session(session=s["session"], now=base + DAY + 120, secs=300)       # 00:02
+    day, nxt = engine.day_of(st, late), engine.day_of(st, base + DAY + 120)
+    assert f["counted"] and f["events"] == [] and f["streak"] == 2
+    assert st["streak"]["grace"] == streak.GRACE_MAX and st["streak"]["last_day"] == day
+    assert st["days"][day]["sessions"] == 1 and st["days"][day]["secs"] == 300
+    assert nxt not in st["days"] or st["days"][nxt]["sessions"] == 0
+    assert not engine.overview(now=base + DAY + 180)["streak"]["studied_today"]
+    # a session begun before midnight and answered on both sides of it: both days are marked
+    s = engine.build_session("testish-a1", now=base + 2 * DAY - 300)
+    exs = [e for e in s["exercises"] if e["mode"] != "intro" and not e.get("echo")]
+    assert len(exs) >= 2
+    engine.answer(exs[0]["item"], exs[0]["mode"], _truth(exs[0]), session=s["session"], now=base + 2 * DAY - 60)
+    for e in exs[1:]:
+        engine.answer(e["item"], e["mode"], _truth(e), session=s["session"], now=base + 2 * DAY + 60)
+    f = engine.finish_session(session=s["session"], now=base + 2 * DAY + 90)
+    assert f["counted"] and f["events"] == [] and f["streak"] == 4             # D-1, D, D+1 (23:59) and D+2 (00:01)
+    assert st["streak"]["grace"] == streak.GRACE_MAX
+    assert st["days"][engine.day_of(st, base + 2 * DAY - 60)]["sessions"] == 1   # counted once, on its first day
