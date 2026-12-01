@@ -161,9 +161,11 @@ async function pdfText(buf, progress) {
 function legacyEncoding(lang) {
   return { ja: ['shift_jis', 'euc-jp'], zh: ['gb18030', 'big5'], ko: ['euc-kr'], fr: ['windows-1252'], es: ['windows-1252'] }[lang] || [];
 }
-/** UTF-16 (Notepad's "Unicode") by its byte-order mark, or without one by its zero bytes (every other byte of
- *  Latin text); UTF-8 by its mark. '' when the bytes say nothing. */
+/** UTF-32 and UTF-16 (Notepad's "Unicode") by their byte-order marks, UTF-16 without one by its zero bytes (every
+ *  other byte of Latin text); UTF-8 by its mark. '' when the bytes say nothing. */
 function sniffEncoding(u8) {
+  if (u8[0] === 0xFF && u8[1] === 0xFE && u8[2] === 0 && u8[3] === 0) return 'utf-32le';
+  if (u8[0] === 0 && u8[1] === 0 && u8[2] === 0xFE && u8[3] === 0xFF) return 'utf-32be';
   if (u8[0] === 0xFF && u8[1] === 0xFE) return 'utf-16le';
   if (u8[0] === 0xFE && u8[1] === 0xFF) return 'utf-16be';
   if (u8[0] === 0xEF && u8[1] === 0xBB && u8[2] === 0xBF) return 'utf-8';
@@ -188,15 +190,51 @@ function looksLikeText(s) {
   const bad = (s.match(/[�\x00-\x08\x0B\x0E-\x1F\x7F-\x9F]/g) || []).length;
   return bad <= Math.max(2, s.length * 0.005);
 }
+/** UTF-32 after its mark, by hand (TextDecoder has none); a code point that cannot be is a replacement character. */
+function utf32(buf, le) {
+  const v = new DataView(buf); const parts = []; let cps = [];
+  for (let i = 4; i + 3 < buf.byteLength; i += 4) {
+    const c = v.getUint32(i, le);
+    cps.push(c > 0x10FFFF || (c >= 0xD800 && c <= 0xDFFF) ? 0xFFFD : c);
+    if (cps.length === 4096) { parts.push(String.fromCodePoint(...cps)); cps = []; }
+  }
+  return parts.join('') + String.fromCodePoint(...cps);
+}
+/** The script a language is written in (Korean text may hold hanja). */
+const SCRIPTS = { ja: /[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}ー]/u, zh: /\p{sc=Han}/u, ko: /[\p{sc=Hangul}\p{sc=Han}]/u,
+  fr: /\p{sc=Latin}/u, es: /\p{sc=Latin}/u };
+/** Decoded text that reads as the language (any of them when it is not known): nine letters in ten of its script
+ *  (Japanese with its kana: UTF-16 read the wrong way round can come out as kanji alone), and no private-use,
+ *  unassigned or control characters. */
+function readsAs(s, lang) {
+  const t = s.replace(/\s/g, '');
+  if (!t || (t.match(/[\p{Co}\p{Cn}\p{Cc}�]/gu) || []).length > t.length * 0.002) return false;
+  const letters = t.match(/\p{L}/gu) || [];
+  if (letters.length < t.length * 0.6) return false;
+  const share = (re) => letters.filter((c) => re.test(c)).length / letters.length;
+  if (lang === 'ja' && share(/[\p{sc=Hiragana}\p{sc=Katakana}]/u) < 0.1) return false;
+  return (SCRIPTS[lang] ? [SCRIPTS[lang]] : Object.values(SCRIPTS)).some((re) => share(re) >= 0.9);
+}
 async function decodeText(f, lang) {
   const buf = await f.arrayBuffer();
   const sniffed = sniffEncoding(new Uint8Array(buf, 0, Math.min(buf.byteLength, 4096)));
+  if (sniffed.startsWith('utf-32')) return utf32(buf, sniffed === 'utf-32le');
   if (sniffed) return new TextDecoder(sniffed).decode(buf);          // (the mark itself is dropped)
-  try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch (_) { /* not UTF-8: try the language's own */ }
-  const encs = legacyEncoding(lang);
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch (_) { /* not UTF-8: the language's own, or UTF-16 */ }
+  const encs = legacyEncoding(lang), legacy = [];
   for (const enc of encs) {
-    try { return new TextDecoder(enc, { fatal: true }).decode(buf); } catch (_) { /* not this one (or this browser lacks it) */ }
+    try { legacy.push(new TextDecoder(enc, { fatal: true }).decode(buf)); } catch (_) { /* not this one (or this browser lacks it) */ }
   }
+  const clean = legacy.find((s) => readsAs(s, lang));
+  if (clean) return clean;
+  // UTF-16 with no mark: Chinese, Japanese or Korean text has a zero byte only in its spaces and line ends (none at all
+  // in a text with neither), too few for sniffEncoding. Tried both ways, kept when it reads as the language.
+  if (buf.byteLength % 2 === 0) {
+    for (const enc of ['utf-16le', 'utf-16be']) {
+      try { const s = new TextDecoder(enc, { fatal: true }).decode(buf); if (readsAs(s, lang)) return s; } catch (_) { /* a lone surrogate */ }
+    }
+  }
+  if (legacy.length) return legacy[0];
   if (encs.length) { try { return new TextDecoder(encs[0]).decode(buf); } catch (_) { /* this browser lacks it */ } }
   return new TextDecoder().decode(buf);
 }
@@ -239,7 +277,11 @@ async function fileText(f, progress, lang = '') {
   else if (notText(u8)) throw new Error(notText(u8));
   else {
     const raw = (await decodeText(f, lang)).replace(/\r/g, '');
-    if (!looksLikeText(raw)) throw new Error(`That file does not read as text. ${READS}: if it is a document, save it as plain text or EPUB first, then add that.`);
+    if (!looksLikeText(raw)) {        // a text file is plain text already: what it needs is to be saved as UTF-8
+      throw new Error(/\.(txt|text|md|markdown|html?)$/i.test(f.name)
+        ? 'Nereid could not tell how this text is encoded. Save it as UTF-8 (in Notepad: Save as, Encoding: UTF-8) and import it again.'
+        : `That file does not read as text. ${READS}: if it is a document, save it as plain text or EPUB first, then add that.`);
+    }
     text = raw;
     if (/\.html?$/i.test(f.name)) {
       const doc = new DOMParser().parseFromString(raw, 'text/html');

@@ -288,3 +288,60 @@ def test_book_search_folds_apostrophes_quotes_and_hyphens_one_unit_for_one():
     assert out.pop("same") is True                                   # an offset in the fold is still an offset in the book
     assert out == {"l'appelait": 1, "l’appelait": 1, "c'est": 1, "m'a": 1, '"viens"': 1, '“viens”': 1, '"vrai"': 0,
                    'porte-monnaie': 1, "n-est": 1, "rock'n'roll": 1, '- ni rock': 1, 'fin': 1, '—': 1, "decomposed": 1}
+
+
+# ---------------------------------------------------------------------------
+# a text file in any encoding a computer saves (QA P3-5): UTF-16 with no mark, UTF-32, and the legacy ones
+# ---------------------------------------------------------------------------
+DECODE_RUN = r"""
+const fs = await import('node:fs');
+const src = fs.readFileSync(process.argv[2], 'utf8');
+const code = src.slice(src.indexOf('function legacyEncoding'), src.indexOf('/** Without a Project Gutenberg'));
+const m = new Function(code + '; return { decodeText, looksLikeText };')();
+const out = {};
+for (const [name, [b64, lang, want]] of Object.entries(JSON.parse(fs.readFileSync(process.argv[3], 'utf8')))) {
+  const buf = Buffer.from(b64, 'base64');
+  const f = { arrayBuffer: async () => buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.length) };
+  const t = await m.decodeText(f, lang);
+  out[name] = t === want && m.looksLikeText(t);
+}
+console.log(JSON.stringify(out));
+"""
+
+
+def test_a_text_file_is_read_in_the_encoding_it_was_saved_in():
+    import base64
+    import shutil
+    import subprocess
+    import tempfile
+    from pathlib import Path
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    zh = "我们今天去北京看朋友。他住在一个很大的城市里，那里有很多人和很多车。" * 40       # no space, no line end: no zero byte
+    ja = "わたしはきのうともだちとこうえんへいきました。そこでおべんとうをたべました。" * 40
+    ko = "저는 어제 친구와 공원에 갔어요.\n거기서 도시락을 먹었어요.\n" * 40
+    fr = "L'été dernier, nous sommes allés à la mer. C'était très agréable.\n" * 40
+    sjis = "吾輩は猫である。名前はまだ無い。\r\nどこで生れたかとんと見当がつかぬ。\r\n" * 40                      # no ASCII but line ends
+    cases = {
+        "utf16le zh": (zh.encode("utf-16-le"), "zh", zh), "utf16be zh": (zh.encode("utf-16-be"), "zh", zh),
+        "utf16le ja": (ja.encode("utf-16-le"), "ja", ja), "utf16be ja": (ja.encode("utf-16-be"), "ja", ja),
+        "utf16le ko": (ko.encode("utf-16-le"), "ko", ko), "utf16le zh, language not given": (zh.encode("utf-16-le"), "", zh),
+        "utf16le fr": (fr.encode("utf-16-le"), "fr", fr),
+        "utf32le mark": (b"\xff\xfe\x00\x00" + zh.encode("utf-32-le"), "zh", zh),
+        "utf32be mark": (b"\x00\x00\xfe\xff" + ko.encode("utf-32-be"), "ko", ko),
+        "shift_jis": (sjis.encode("shift_jis"), "ja", sjis), "euc-kr": (ko.encode("euc_kr"), "ko", ko),
+        "gb18030": (zh.encode("gb18030"), "zh", zh), "windows-1252": (fr.encode("cp1252"), "fr", fr),
+        "utf-8": (ja.encode("utf-8"), "ja", ja),
+    }
+    with tempfile.TemporaryDirectory() as d:
+        script, data = Path(d) / "decode.mjs", Path(d) / "cases.json"
+        script.write_text(DECODE_RUN, encoding="utf-8")
+        data.write_text(json.dumps({k: [base64.b64encode(b).decode(), lang, want] for k, (b, lang, want) in cases.items()}), encoding="utf-8")
+        run = subprocess.run([node, str(script), str(Path(__file__).resolve().parent.parent / "nereid" / "static" / "reader.js"), str(data)],
+                             capture_output=True, text=True, timeout=60)
+    assert run.returncode == 0, run.stderr[-2000:]
+    out = json.loads(run.stdout)
+    assert out == {k: True for k in cases}, [k for k, v in out.items() if not v]
+    page = (Path(__file__).resolve().parent.parent / "nereid" / "static" / "reader.js").read_text(encoding="utf-8")
+    assert "could not tell how this text is encoded. Save it as UTF-8 (in Notepad: Save as, Encoding: UTF-8)" in page
