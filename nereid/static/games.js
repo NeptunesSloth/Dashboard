@@ -14,7 +14,7 @@ const GAME_ICON = {
   flash: G('<path d="M2.5 12c2.400-4 5.600-6 9.5-6s7.100 2 9.5 6c-2.400 4-5.600 6-9.5 6s-7.100-2-9.5-6z" fill="currentColor" stroke="none" opacity=".2"/><path d="M2.5 12c2.400-4 5.600-6 9.5-6s7.100 2 9.5 6c-2.400 4-5.600 6-9.5 6s-7.100-2-9.5-6z"/><circle cx="12" cy="12" r="2.800"/>'),
 };
 const ACCENTS = { fr: 'é è ê à ç ù â î ô û ë ï œ'.split(' '), es: 'á é í ó ú ñ ü ¿ ¡'.split(' '),
-  zh: 'ā á ǎ à ē é ě è ī í ǐ ì ō ó ǒ ò ū ú ǔ ù ǖ ǘ ǚ ǜ'.split(' '), ja: 'ā ī ū ē ō'.split(' ') };
+  zh: 'ā á ǎ à ē é ě è ī í ǐ ì ō ó ǒ ò ū ú ǔ ù ǖ ǘ ǚ ǜ'.split(' ') };   // (none for Japanese: a macron is not an accepted answer)
 const PREFS_KEY = 'play.prefs';
 const prefs = () => { try { const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'); return p && typeof p === 'object' ? p : {}; } catch (_) { return {}; } };
 const savePrefs = (patch) => { try { localStorage.setItem(PREFS_KEY, JSON.stringify({ ...prefs(), ...patch })); } catch (_) { /* private mode: the choice lasts for this visit only */ } };
