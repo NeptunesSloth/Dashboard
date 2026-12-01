@@ -10,10 +10,12 @@ Three things the learner may set per course, each optional (``state["pace"]``: c
   before the date (``MARGIN_DAYS``), and whether the present pace gets there, and when.
 * ``final``: the final week, chosen by the learner in the last ``FINAL_DAYS`` days before the date (offered,
   never forced): no new items for that course, only reviews and practice of its weakest exam domains; on the
-  last day before the exam, a session asks at most ``LIGHT_REVIEWS`` of its reviews.
+  last day before the exam and on the exam day, at most ``LIGHT_REVIEWS`` of its reviews are asked in the whole day
+  (``light``, applied where the due cards are listed, ``engine._due_cards``); Home and the Library count only those
+  (``light_left`` in ``engine.course_stats``), and Home says why (``light_view``).
 
 The page decides none of this: ``per_day`` is read by ``engine._quota`` (the day's allowance) and by
-``engine._more_to_meet``; ``light`` by ``engine.build_session``. This file keeps the record, the sanitiser the state
+``engine._more_to_meet``; ``light`` by ``engine._due_cards``. This file keeps the record, the sanitiser the state
 runs on load, the view, and the weak-domain practice session.
 """
 from __future__ import annotations
@@ -28,7 +30,7 @@ from . import clock, fsrs, packs, state
 
 MARGIN_DAYS = 14          # everything met this many days before the exam: the last two weeks are for review
 FINAL_DAYS = 7            # the final week can be chosen from this many days before the exam
-LIGHT_REVIEWS = 10        # the last day before the exam: a session asks at most this many of the course's reviews
+LIGHT_REVIEWS = 10        # the last day before the exam and the exam day: at most this many of the course's reviews a day
 WEAK_DOMAINS = 2          # weak-domain practice draws on this many of the weakest domains
 PER_DAY_MAX = 40          # as settings.new_per_day
 CAP = 100                 # entries kept: a hand-edited file cannot grow the record without bound
@@ -104,20 +106,55 @@ def key_of(pack_id: str) -> str:
     return t["id"] if t and role == "stage" else pack_id
 
 
+def _lit(st: dict, today: str) -> set[str]:
+    """The courses on a light day: the final week on, and the exam tomorrow or today."""
+    return {k for k in _rec(st) if final_on(st, k, today) and (days_left(st, k, today) or 0) <= 1}
+
+
+def _reviewed_today(st: dict, key: str, today: str) -> int:
+    """The course's cards answered at a review today (in the final week no new card is met, so every card of the
+    course last answered today was a review)."""
+    from . import engine
+    ids = {it["id"] for p in packs.load_all().values() if key_of(p["id"]) == key
+           for u in p.get("units", []) for it in u["items"]}
+    return sum(1 for iid, c in st["cards"].items() if iid in ids and c.get("reps") and engine.day_of(st, c["last"]) == today)
+
+
+def light_left(st: dict, key: str, today: str) -> int | None:
+    """On a light day, how many of the course's reviews may still be asked today (LIGHT_REVIEWS a DAY, whatever
+    the number of sessions); None on any other day (and always with no exam plan)."""
+    if key not in _lit(st, today):
+        return None
+    return max(0, LIGHT_REVIEWS - _reviewed_today(st, key, today))
+
+
 def light(st: dict, due: list, today: str) -> list:
-    """The due reviews a session may ask: on the last day before an exam with the final week on (or on the day
-    itself), at most LIGHT_REVIEWS of that course's; the rest keep their dates and are not touched."""
-    lit = {k for k in _rec(st) if final_on(st, k, today) and (days_left(st, k, today) or 0) <= 1}
+    """The due reviews that may be asked today: on the last day before an exam with the final week on (or on the
+    day itself), at most LIGHT_REVIEWS of that course's in the whole day; the rest keep their dates and are not
+    touched. With no course on a light day, ``due`` itself (the same list)."""
+    lit = _lit(st, today)
     if not lit:
         return due
+    room = {k: light_left(st, k, today) for k in lit}
     out, n = [], {}
     for it, card in due:
         k = key_of(it["pack"])
         if k in lit:
             n[k] = n.get(k, 0) + 1
-            if n[k] > LIGHT_REVIEWS:
+            if n[k] > room[k]:
                 continue
         out.append((it, card))
+    return out
+
+
+def light_view(st: dict, today: str) -> list[dict]:
+    """What Home says on a light day: per course, its name, whether the exam is today, and the reviews left."""
+    out = []
+    for k in sorted(_lit(st, today)):
+        pack = packs.get(k)
+        if pack:
+            out.append({"course": k, "name": (pack.get("exam") or {}).get("name") or str(pack["title"]).split(" — ")[0],
+                        "today": days_left(st, k, today) == 0, "light": LIGHT_REVIEWS, "left": light_left(st, k, today)})
     return out
 
 

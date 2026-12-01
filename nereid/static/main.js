@@ -443,6 +443,8 @@ const nextNote = (n) => (n == null ? 'Nothing is scheduled.' : num(n) <= 1 ? 'No
   : `Nothing more is due until ${esc(dayAhead(n))}, in ${num(n)} days.`);
 // A large backlog (engine.big_backlog), in one sentence: while new items wait, and how many sessions of the learner's own
 // size the reviews are. Nothing is said about why there are so many.
+// An exam's light day (pace.py): that course's reviews today are capped, and Home's count holds only those.
+const lightNote = (ls) => (ls || []).map((l) => `<p class="hero-note light-note">Your ${esc(l.name)} exam is ${l.today ? 'today' : 'tomorrow'}: ${num(l.light)} reviews today, the rest wait until after.</p>`).join('');
 const backlogNote = (bl) => `New items wait while more than ${num(bl.limit)} reviews are due: the ${num(bl.due)} due now are about ${num(bl.sessions)} sessions of ${num(bl.size)}.`;
 // A course with nothing left to introduce: every item has been met, and only its reviews go on. Said in one plain
 // sentence where the course is shown; nothing more is offered of it that does not exist (no "Study 0", no "Learn more").
@@ -482,11 +484,11 @@ function todayPanel(date) {
     // A large backlog (the learner has been away): new items wait, so no count of them is shown unless some were asked for.
     const bl = t.backlog;
     head = g.studied_today ? 'More, if you like' : 'Today';
-    sub = `<div class="counts"><span class="count"><b class="num">${t.due}</b><span>to review</span></span>${bl && !t.new_left ? '' : `<span class="count new"><b class="num">${t.new_left}</b><span>${newWord(t.new_left, t.new_chars)}</span></span>`}</div>${t.new_chars ? `<p class="hero-note">${newNote(t.new_left, t.new_chars)}</p>` : ''}${bl ? `<p class="hero-note" id="backlog-note">${backlogNote(bl)}</p>` : ''}`;
+    sub = `<div class="counts"><span class="count"><b class="num">${num(t.due)}</b><span>to review</span></span>${bl && !t.new_left ? '' : `<span class="count new"><b class="num">${t.new_left}</b><span>${newWord(t.new_left, t.new_chars)}</span></span>`}</div>${t.new_chars ? `<p class="hero-note">${newNote(t.new_left, t.new_chars)}</p>` : ''}${bl ? `<p class="hero-note" id="backlog-note">${backlogNote(bl)}</p>` : ''}${lightNote(t.light)}`;
     btn = `<a class="btn primary big" href="/study" data-link data-enter>${g.studied_today ? 'Keep studying' : 'Start studying'}<span class="kbd">Enter</span></a>`;
   } else {
     head = g.studied_today ? 'Done for today' : 'Nothing is due today';
-    sub = `<p>${nextNote(t.next_days)} Read something, or practise your weakest items.</p>`;
+    sub = `<p>${nextNote(t.next_days)} Read something, or practise your weakest items.</p>${lightNote(t.light)}`;
     btn = '<a class="btn primary big" href="/study?practice=1" data-link>Practise weak items</a>';
   }
   const extras = [OV.mistakes ? `<a href="/study?kind=mistakes" data-link>Put right ${num(OV.mistakes)} mistake${num(OV.mistakes) === 1 ? '' : 's'}</a>` : '',

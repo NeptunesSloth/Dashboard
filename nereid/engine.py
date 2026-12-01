@@ -444,6 +444,10 @@ def course_stats(st: dict, pack: dict, now: float, voices: set[str] | None = Non
         got, _, new_chars = _fit(st, pack, max(0, 2 * _quota(st, now, pack["id"]) - _used_halves(st, now, pack["id"])),
                                  hold["open"] if hold else None)
         new_left = len(got)
+    from . import pace                 # an exam's light day: only the reviews that day will still ask (pace.light)
+    cap = pace.light_left(st, pace.key_of(pack["id"]), day_of(st, now)) if st.get("pace") else None
+    if cap is not None:
+        due = min(due, cap)
     silent = bool(pack.get("addon") == "listen" and voices is not None and listening.stem(pack) not in voices)
     if silent:                     # no voice on this device for the language: nothing is issued as listening
         due = new_left = 0
@@ -1481,7 +1485,8 @@ def _due_cards(st: dict, course_ids: list[str], now: float) -> list[tuple[dict, 
                 if c and c.get("reps") and c["due"] <= eod and it["id"] not in aside:      # (set aside: not due, whatever its date)
                     out.append((it, c))
     out.sort(key=lambda p: p[1]["due"])
-    return out
+    from . import pace      # the last day before an exam in its final week, and the exam day: a light day for that course
+    return pace.light(st, out, day_of(st, now))
 
 
 BACKLOG_SESSIONS = 10     # more reviews due than this many sessions hold, at the learner's session size: a large backlog
@@ -1735,8 +1740,7 @@ def build_session(course: str | None = None, size: int | None = None, now: float
         size = int(min(max(int(size or st["settings"]["session_size"]), 5), 60))
         due = _listen_due(_due_cards(st, ids, now), voices)
         backlog = len(due)
-        from . import pace      # the last day before an exam in its final week: a light session for that course
-        reviews = pace.light(st, due, day_of(st, now))[:size]
+        reviews = due[:size]    # (on an exam's light day, _due_cards already holds only what that day may ask)
         # Review debt comes first: when the backlog is deep, hold new material back. Deep is this session's own
         # queue (more than two sessions of it) or a large backlog over everything studied (``big_backlog``: the
         # learner has been away). What the learner asked for today ("Learn more today") is offered all the same.
@@ -2679,6 +2683,7 @@ def overview(now: float | None = None, voices: list[str] | None = None) -> dict:
             was = json.dumps(streak.get(st), sort_keys=True)
             events += streak.credit_rest_day(st, now)      # nothing scheduled: the day counts
             changed = changed or json.dumps(streak.get(st), sort_keys=True) != was    # (a credit says nothing when no day was missed)
+        from . import pace
         index, enrolled = packs.item_index(), set(_enrolled(st))
         held = big_backlog(st, now, sum(c["due"] for c in mine))
         if held:                 # new items wait for the reviews: only what the learner asked for today is on offer
@@ -2696,7 +2701,9 @@ def overview(now: float | None = None, voices: list[str] | None = None) -> dict:
                       "new_chars": sum(c["new_chars"] for c in mine),
                       "answers": d["answers"], "correct": d["correct"], "sessions": d["sessions"],
                       "new": d["new"], "reviews": d["reviews"], "day": day_of(st, now),
-                      "backlog": held, "next_days": _next_days(st, mine, now)},
+                      "backlog": held, "next_days": _next_days(st, mine, now),
+                      # an exam's light day (pace.py): the courses whose reviews today are capped, for Home's line
+                      "light": [v for v in pace.light_view(st, day_of(st, now)) if v["course"] in enrolled]},
             "settings": dict(st["settings"]),
             "placements": {k: dict(v) for k, v in st.get("placements", {}).items()},
             "mistakes": sum(1 for iid in st.get("mistakes", {}) if iid in index and index[iid]["pack"] in enrolled

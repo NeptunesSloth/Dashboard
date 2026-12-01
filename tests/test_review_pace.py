@@ -266,14 +266,34 @@ def test_the_final_week_is_offered_not_forced_and_lightens_the_last_day():
         st["cards"][it["id"]] = fsrs.review(fsrs.new_card(), 3, T0 - 30 * DAY)
     s = engine.build_session(CERT, now=T0)
     assert s["new"] == 0 and s["reviews"] == st["settings"]["session_size"]
-    # the last day before the exam: a light session
+    # the last day before the exam: a light DAY (QA T2 / N1: it was each session, and Home counted all 40)
     dates = {it["id"]: st["cards"][it["id"]]["due"] for it in items}
-    s = engine.build_session(CERT, now=T0 + 4 * DAY)
-    assert s["reviews"] == pace.LIGHT_REVIEWS and s["due_total"] == 40
+    eve = T0 + 4 * DAY
+    ov = engine.overview(now=eve)
+    assert ov["today"]["due"] == pace.LIGHT_REVIEWS
+    assert next(c for c in ov["courses"] if c["id"] == CERT)["due"] == pace.LIGHT_REVIEWS
+    assert ov["today"]["light"] == [{"course": CERT, "name": packs.get(CERT)["exam"]["name"], "today": False,
+                                     "light": pace.LIGHT_REVIEWS, "left": pace.LIGHT_REVIEWS}]
+    s = engine.build_session(CERT, now=eve)
+    assert s["reviews"] == pace.LIGHT_REVIEWS and s["due_total"] == pace.LIGHT_REVIEWS
+    for e in s["exercises"][:4]:
+        engine.answer(e["item"], e["mode"], _truth(e), session=s["session"], now=eve + 60)
+    engine.finish_session(session=s["session"], now=eve + 120)
+    assert engine.overview(now=eve + 180)["today"]["due"] == pace.LIGHT_REVIEWS - 4       # what is left of the day's ten
+    s = engine.build_session(CERT, now=eve + 240)                                        # a second session that day
+    assert s["reviews"] == pace.LIGHT_REVIEWS - 4
+    for e in s["exercises"]:
+        engine.answer(e["item"], e["mode"], _truth(e), session=s["session"], now=eve + 300)
+    engine.finish_session(session=s["session"], now=eve + 360)
+    assert engine.overview(now=eve + 400)["today"]["due"] == 0
+    assert not engine.build_session(CERT, now=eve + 500).get("exercises")                # no eleventh review that day
     # the ones held back keep their dates, and are asked again once the exam is past
-    assert {i: st["cards"][i]["due"] for i in dates} == dates
+    assert sum(1 for i in dates if st["cards"][i]["due"] == dates[i]) == 40 - pace.LIGHT_REVIEWS
+    # the exam day is light too, with its own ten
+    assert engine.overview(now=T0 + 5 * DAY)["today"]["light"][0]["today"] is True
+    assert engine.build_session(CERT, now=T0 + 5 * DAY)["reviews"] == pace.LIGHT_REVIEWS
     s = engine.build_session(CERT, now=T0 + 6 * DAY)
-    assert s["reviews"] == st["settings"]["session_size"]
+    assert s["reviews"] == st["settings"]["session_size"] and engine.overview(now=T0 + 6 * DAY)["today"]["light"] == []
     # after the exam the course is as it was
     assert engine._quota(st, T0 + 6 * DAY, CERT) == st["settings"]["new_per_day"]
     # a new date: the final week is chosen again when it comes
@@ -313,3 +333,48 @@ def test_a_save_from_before_loads_unchanged():
     junk = state.sanitize({**raw, "pace": {CERT: {"per_day": "9", "exam": "2027-02-30", "final": True},
                                            "x" * 80: {"per_day": 3}, "ok": {"per_day": 50, "exam": "2027-02-01", "final": 1}}})
     assert junk["pace"] == {"ok": {"per_day": 40, "exam": "2027-02-01"}}
+
+
+def test_with_no_exam_plan_every_count_and_session_is_as_before(monkeypatch):
+    """The light day's rule (pace.light, applied in engine._due_cards and engine.course_stats) changes nothing
+    without an exam plan: a seeded fortnight of sessions, overviews and course lines is the same, byte for byte,
+    as with the rule taken out."""
+    import hashlib
+    import random
+
+    def run(neutral: bool) -> str:
+        state.reset_for_tests()
+        if neutral:
+            monkeypatch.setattr(pace, "light", lambda st, due, today: due)
+            monkeypatch.setattr(pace, "light_left", lambda st, key, today: None)
+            monkeypatch.setattr(pace, "light_view", lambda st, today: [])
+        for c in (CERT, "spanish"):
+            engine.enroll(c)
+        rnd, log = random.Random(7), []
+        for day in range(14):
+            now = T0 + day * DAY
+            ov = engine.overview(now=now)
+            log.append((ov["today"], [(c["id"], c["due"], c["new_left"], c["seen"]) for c in ov["courses"]]))
+            s = engine.build_session(now=now)
+            log.append([(e["item"], e["mode"]) for e in s.get("exercises", [])])
+            for k, e in enumerate(s.get("exercises", [])):
+                if e["mode"] in ("intro", "pic_drag", "listening"):
+                    continue
+                r = engine.answer(e["item"], e["mode"], _truth(e) if rnd.random() < 0.8 else "nope",
+                                  session=s["session"], now=now + k)
+                log.append(r.get("next_days"))
+            log.append(engine.finish_session(session=s["session"], now=now + 3000).get("due_left"))
+        monkeypatch.undo()
+        return hashlib.sha256(json.dumps([log, state.get()["cards"]], sort_keys=True, default=str).encode()).hexdigest()
+
+    assert run(False) == run(True)
+
+
+def test_home_and_the_tests_page_say_the_light_day_as_it_is():
+    from pathlib import Path
+    static = Path(__file__).resolve().parent.parent / "nereid" / "static"
+    main = (static / "main.js").read_text(encoding="utf-8")
+    assert "exam is ${l.today ? 'today' : 'tomorrow'}: ${num(l.light)} reviews today, the rest wait until after." in main
+    assert main.count("${lightNote(t.light)}") == 2
+    tests_js = (static / "tests.js").read_text(encoding="utf-8")
+    assert "reviews are asked in the whole day" in tests_js and "each session asks at most" not in tests_js
