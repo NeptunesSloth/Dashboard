@@ -1,7 +1,8 @@
 """Undo the last answer (undo.py): answer + undo leaves the state exactly as it was before the answer, for every
 exercise form; the same exercise can then be answered again as a first answer. One level, once per item per
 session, never for tests, placement, the games or a listening conversation, never after the session closed, a newer
-one opened, a restore, or the card set aside; and while the date reads wrong it still works (nothing was scheduled)."""
+one opened, a restore, or the card set aside; never offered on an answer that changed nothing (a "once more", a
+second look, a practice or held answer that wrote nothing), so the card's one undo of the day is not spent on it."""
 import copy
 import json
 import time
@@ -168,7 +169,10 @@ def test_a_review_and_a_practice_answer():
     state.get()["mistakes"] = {it["id"]: {"n": 1, "ts": now - 3 * DAY, "given": "x"}}
     for given in ("zzz", it["l2"]):
         _round(it["id"], lambda sid, g=given: _answer(sid, it["id"], "type_l2", g))
-        _round(it["id"], lambda sid, g=given: _answer(sid, it["id"], "type_l2", g), practice=True)
+    # practice: a right answer takes the card off the mistakes (undone); a wrong one writes nothing (not offered)
+    _round(it["id"], lambda sid: _answer(sid, it["id"], "type_l2", it["l2"]), practice=True)
+    sid = _issue([it["id"]], True)
+    assert "undo" not in _answer(sid, it["id"], "type_l2", "zzz") and _undo(sid)[0] == 409
 
 
 # ---------------------------------------------------------------- what is put back
@@ -211,23 +215,28 @@ def test_a_new_characters_half_place_is_given_back():
     _same_as(before)
 
 
-def test_an_echo_and_a_repeat_after_a_miss():
+def test_an_echo_and_a_repeat_after_a_miss_change_nothing_so_offer_no_undo():
+    """A second look and a "once more" repeat are practice: they put nothing anywhere, so undo is not offered on
+    them, and the card's one undo of the day is not spent (its next scheduled answer can still be undone)."""
     it = _first("vocab")
     sid = _issue([it["id"]])
     _answer(sid, it["id"], "choose_l1", engine._truth(it, "choose_l1"))         # the first look, scheduled
     mid = _dump()
     echo = _answer(sid, it["id"], "type_l2", "zzz")                              # the second look: practice
-    assert echo["undo"] is True and "next_days" not in echo
-    assert _undo(sid)[0] == 200
-    _same_as(mid)
+    assert "undo" not in echo and "next_days" not in echo
+    assert _undo(sid)[0] == 409
+    assert _dump() == mid and not undo._used
     other = _first("vocab", lambda x: x["id"] != it["id"])
     sid = _issue([other["id"]])
     _answer(sid, other["id"], "type_l2", "zzz")
     mid = _dump()
     again = _answer(sid, other["id"], "type_l2", other["l2"], retry=True)
-    assert again["undo"] is True
+    assert "undo" not in again
+    assert _undo(sid)[0] == 409
+    assert _dump() == mid and not undo._used and engine.stats()["undos"] == 0
+    sid = _issue([other["id"]])                                                   # its undo of the day is still there
+    assert _answer(sid, other["id"], "type_l2", "zzz")["undo"] is True
     assert _undo(sid)[0] == 200
-    _same_as(mid)
 
 
 # ---------------------------------------------------------------- the rules
@@ -241,11 +250,10 @@ def test_once_per_item_per_session_and_one_level():
     assert "undo" not in res and _undo(sid)[0] == 409       # that item, once per session
     _answer(sid, b["id"], "type_l2", "zzz")
     mid = _dump()
-    res = _answer(sid, b["id"], "type_l2", b["l2"], retry=True)
-    assert res["undo"] is True
-    assert _undo(sid)[0] == 200                              # the last answer only ...
-    _same_as(mid)
-    assert _undo(sid)[0] == 409                              # ... never the one before it
+    res = _answer(sid, b["id"], "type_l2", b["l2"], retry=True)  # the "once more": changes nothing, no undo
+    assert "undo" not in res
+    assert _undo(sid)[0] == 409                              # the last answer only, never the one before it
+    assert _dump() == mid
 
 
 def test_forgotten_when_the_session_closes_or_a_newer_one_opens_or_on_a_restore():
@@ -254,12 +262,14 @@ def test_forgotten_when_the_session_closes_or_a_newer_one_opens_or_on_a_restore(
     _answer(sid, it["id"], "type_l2", "zzz")
     engine.finish_session(session=sid)
     after = _dump()
-    assert _undo(sid)[0] == 409
+    code, res = _undo(sid)
+    assert code == 409 and "has ended" in res["detail"]
     assert _dump() == after
     sid = _issue([it["id"]])
     _answer(sid, it["id"], "type_l2", "zzz")
     _issue([it["id"]])                                       # a new session
-    assert _undo(sid)[0] == 409
+    code, res = _undo(sid)
+    assert code == 409 and res["detail"] == "Another session was started after this one, so this answer stays as it is."
     sid = _issue([it["id"]])
     _answer(sid, it["id"], "type_l2", "zzz")
     assert state.import_(json.loads(_dump()))
@@ -321,16 +331,22 @@ def test_tests_placement_games_and_listening_have_nothing_to_undo():
     assert code == 400
 
 
-def test_while_the_date_reads_wrong_undo_still_works(monkeypatch):
+def test_while_the_date_reads_wrong_an_answer_changes_nothing_so_offers_no_undo(monkeypatch):
     monkeypatch.setattr(clock, "ENABLED", True)
     it = _first("vocab")
     st = state.get()
     st["clock"] = {**clock.blank(), "newest": time.time() + 30 * DAY, "last": time.time() + 30 * DAY}
     assert clock.wrong(st, time.time()) == "behind"
     sid = _issue([it["id"]])
+    res = _answer(sid, it["id"], "type_l2", it["l2"])
+    assert res["held"] and "undo" not in res and it["id"] not in st["cards"]
+    assert _undo(sid)[0] == 409 and not undo._used
+    # a held answer that did write something (a right one takes the card off the mistakes) can still be undone
+    st["mistakes"] = {it["id"]: {"n": 1, "ts": time.time(), "given": "x"}}
+    sid = _issue([it["id"]])
     before = _dump()
     res = _answer(sid, it["id"], "type_l2", it["l2"])
-    assert res["held"] and res["undo"] is True and it["id"] not in st["cards"]
+    assert res["held"] and res["undo"] is True
     assert _undo(sid)[0] == 200
     _same_as(before)
 
@@ -464,6 +480,12 @@ def test_a_studied_state_is_put_back_byte_for_byte_and_scheduled_as_if_never_und
         for ex in s["exercises"]:
             if ex["mode"] in ("intro", "listening"):
                 continue
+            if ex.get("echo"):                  # a second look: practice, it changes nothing, so no undo is offered
+                before = json.dumps(state.get(), sort_keys=True)
+                assert "undo" not in undo.answered(sid, *_send(sid, ex, False), now), ex
+                assert json.dumps(state.get(), sort_keys=True) == before
+                forms.add("echo")
+                continue
             for ok in (False, True):
                 live = state.get()
                 before = json.dumps(live, sort_keys=True)
@@ -491,7 +513,7 @@ def test_a_studied_state_is_put_back_byte_for_byte_and_scheduled_as_if_never_und
             now += 5
         engine.finish_session(session=sid, now=now)
         now += 5
-    assert {"choose_l1", "type_l2", "mcq", "pic_tap"} <= forms, forms
+    assert {"choose_l1", "mcq", "echo"} <= forms, forms      # (type_l2, pic_tap: every form, above; here as echoes)
 
 
 def test_once_per_card_a_day_even_in_a_new_session():

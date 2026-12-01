@@ -118,8 +118,12 @@ def answered(session, items: list[str], run, now: float | None = None) -> dict:
             # only what the answer changed is put back, and only that has to be as the answer left it
             changed = {k: (before[k], hashlib.sha1(after[k]).digest() if after[k] is not None else None)
                        for k in before if before[k] != after[k]}
-            _last = {"sid": session, "items": list(items), "day": day, "now": now, "st": st, "changed": changed}
-            res["undo"] = True
+            # an answer that changed nothing but the session's own record (a "once more" repeat, a second look, a
+            # practice answer that wrote nothing) has nothing to take back: undo is not offered, and the card's one
+            # undo of the day is not spent on it
+            if any(k != ("sessions", session) for k in changed):
+                _last = {"sid": session, "items": list(items), "day": day, "now": now, "st": st, "changed": changed}
+                res["undo"] = True
         return res
 
 
@@ -133,8 +137,10 @@ def undo(session: str) -> dict:
             return {"ok": False, "error": "There is no answer to undo."}
         sid, items, changed = session, last["items"], last["changed"]
         rec = (st.get("sessions") or {}).get(sid)
-        if not rec or rec.get("done") or _newest(st) != sid:
+        if not rec or rec.get("done"):
             return {"ok": False, "error": "This session has ended, so its answers stay as they are."}
+        if _newest(st) != sid:
+            return {"ok": False, "error": "Another session was started after this one, so this answer stays as it is."}
         aside = engine._aside(st)
         if any(i in aside for i in items):
             return {"ok": False, "error": "That card has been set aside, so its answer stays as it was."}
