@@ -205,6 +205,38 @@ def test_one_session_moves_the_mark_once(small):
     assert marks["c-1-q1"]["left"] == 1
 
 
+def test_the_lists_button_practises_exactly_the_marked_cards_and_practice_never_takes_one_off(small):
+    """QA S3: the list's link led to the mistakes session, which had dropped the card after one right review ("No
+    mistakes are waiting"). It is a practice of exactly the cards on the list now; only right answers at reviews take
+    one off, as the page says."""
+    engine.enroll("testcert")
+    _answer("c-1-q1", False, sure=True, now=T0)
+    _answer("c-1-q2", False, sure=True, now=T0 + 1)
+    _answer("c-1-q3", False, now=T0 + 2)                        # a plain miss: on the mistakes, not on this list
+    _answer("c-1-q1", True, now=T0 + DAY)                       # one right review: off the mistakes, still listed
+    marks = state.get()["prompts"]["sure_wrong"]
+    assert marks["c-1-q1"]["left"] == 1 and "c-1-q1" not in state.get()["mistakes"]
+    s = engine.build_special("sure", now=T0 + DAY + 60)
+    assert s["ok"] and s["practice"] and {e["item"] for e in s["exercises"]} == {"c-1-q1", "c-1-q2"}
+    before = copy.deepcopy(state.get()["cards"])
+    for e in s["exercises"]:
+        it = packs.item_index()[e["item"]]
+        assert engine.answer(e["item"], e["mode"], _truth(it, e["mode"]), session=s["session"], now=T0 + DAY + 90)["correct"]
+    assert marks["c-1-q1"]["left"] == 1 and marks["c-1-q2"]["left"] == 2 and state.get()["cards"] == before
+    # a card set aside, or of a course stopped, is neither listed nor asked (its mark is kept)
+    aside.put("c-1-q2")
+    assert {e["item"] for e in engine.build_special("sure", now=T0 + DAY + 120)["exercises"]} == {"c-1-q1"}
+    engine.enroll("testcert", False)
+    assert prompts.view()["sure_wrong"] == [] and not engine.build_special("sure", now=T0 + DAY + 180)["ok"]
+    assert "c-1-q1" in marks
+    engine.enroll("testcert")
+    assert [r["item"] for r in prompts.view()["sure_wrong"]] == ["c-1-q1"]
+    js = (STATIC / "prompts.js").read_text(encoding="utf-8")
+    assert 'href="/study?kind=sure"' in js and "kind=mistakes" not in js
+    assert "after two right answers at its reviews" in js
+    assert "'sure'" in (STATIC / "main.js").read_text(encoding="utf-8")
+
+
 def test_multi_order_and_best_answer_take_the_tap(small):
     engine.enroll("testcert")
     for iid in ("c-1-multi", "c-1-order", "c-1-best"):

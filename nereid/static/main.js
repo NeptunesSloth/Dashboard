@@ -748,7 +748,7 @@ async function renderStudy(params) {
   const practice = params && params.get('practice') === '1';
   const course = (params && params.get('course')) || '';
   view.innerHTML = '<p class="loading">Preparing your session…</p>';
-  const kind = params && ['mistakes', 'listen', 'read', 'weak', 'contrast'].includes(params.get('kind')) ? params.get('kind') : '';
+  const kind = params && ['mistakes', 'sure', 'listen', 'read', 'weak', 'contrast'].includes(params.get('kind')) ? params.get('kind') : '';
   const s = kind === 'contrast' ? await contrastSession(api, course, params.get('set'))      // a contrast set's practice (contrast.js)
     : await api('/api/session', { course, practice, kind, voices: heardLangs() });
   if (!s.exercises || !s.exercises.length) {

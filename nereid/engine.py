@@ -1629,6 +1629,17 @@ def build_special(kind: str, course: str | None = None, now: float | None = None
                     picked.append((it, hard))
                 if len(picked) >= 15:
                     break
+        elif kind == "sure":
+            # the "Sure, but wrong" list on Progress (prompts.py), exactly: practice only, so nothing here takes a
+            # card off that list (only two right answers at its reviews do)
+            from . import prompts
+            marks = prompts._rec(st)["sure_wrong"]
+            for iid in sorted(marks, key=lambda k: -marks[k]["ts"]):
+                it = index.get(iid)
+                if it and it["pack"] in ids and iid not in aside:
+                    picked.append((it, _mode_for(it, st["cards"].get(iid), packs.get(it["pack"]))))
+                if len(picked) >= 30:                # the 30 the list shows
+                    break
         elif kind == "listen":
             pool = [(c, index[iid]) for iid, c in st["cards"].items() if iid in index and c.get("reps") and index[iid]["pack"] in ids
                     and iid not in aside
@@ -1650,7 +1661,9 @@ def build_special(kind: str, course: str | None = None, now: float | None = None
             st["sessions"][sid]["kind"] = kind
         state.save()
         return {"ok": bool(exs), "exercises": exs, "notes": [], "practice": True, "kind": kind, "courses": ids, "session": sid,
-                "error": None if exs else ("No mistakes are waiting. Well done." if kind == "mistakes" else "Learn some words first; listening practice draws on what you know.")}
+                "error": None if exs else ("No mistakes are waiting." if kind == "mistakes"
+                                           else "None of the cards on that list is in a course you are studying." if kind == "sure"
+                                           else "Learn some words first; listening practice draws on what you know.")}
 
 
 def _build_reading(st: dict, course: str | None, seed: int, now: float) -> dict:

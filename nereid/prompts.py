@@ -12,7 +12,8 @@
     not known;
   - wrong + sure is a confident error: graded Again like any miss (no interval is invented), and the card is put
     on a list, ``state["prompts"]["sure_wrong"]``: item id -> {ts, left, sid}. The mistakes list and "Practise
-    weak items" put these first, and Progress lists them. ``left`` is how many later sessions must still answer
+    weak items" put these first, and Progress lists them (the courses being studied), with "Practise these"
+    (``engine.build_special("sure")``: exactly those cards, practice only). ``left`` is how many later sessions must still answer
     it right (``LEFT``, 2), ``sid`` the session that last moved it (one session moves it once). A right answer in
     a later session takes one off (not a guess: a right "not sure" leaves it as it is), a miss starts it again.
 
@@ -101,7 +102,7 @@ def eligible(it: dict) -> bool:
 # ---------------------------------------------------------------------------
 GUESS = "You were not sure, so this counts as a guess: it comes back sooner than a sure right answer would."
 SURE_MISS = ("You were sure of this one. It stays on your list of sure, but wrong answers, under Progress, "
-             "until you get it right in two later sessions.")
+             "until you get it right at two later reviews (practice does not count).")
 
 
 def regrade(st: dict, it: dict, correct: bool, sure, grade: int, session: str | None, now: float) -> tuple[int, str]:
@@ -256,10 +257,11 @@ def view(now: float | None = None) -> dict:
         st = state.get()
         rec = _rec(st)
         aside = engine._aside(st)
-        rows = []
+        studied = set(engine._course_ids(st, None))       # as its practice (engine.build_special "sure"): a course
+        rows = []                                          # stopped keeps its marks, shown again if studied again
         for iid, m in sorted(rec["sure_wrong"].items(), key=lambda kv: -kv[1]["ts"]):
             it = index.get(iid)
-            if not it or iid in aside:
+            if not it or iid in aside or it["pack"] not in studied:
                 continue
             rows.append({"item": iid, "course": (packs.get(it["pack"]) or {}).get("title", ""), "prompt": it.get("q", ""),
                          "expected": engine.check(it, it["type"], None)["expected"], "left": m["left"], "ts": m["ts"]})

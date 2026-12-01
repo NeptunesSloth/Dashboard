@@ -147,8 +147,8 @@ export async function drawSureList(el, { api }) {
   if (r.ok === false || !rows.length) { el.hidden = true; return; }
   el.hidden = false;
   el.innerHTML = `<h2 id="sw-h">Sure, but wrong <span class="tag">${NUM(rows.length)}</span></h2>
-    <p class="dim small">Questions you marked Sure and got wrong. These are the ones to look at again: they come first in your mistakes and in Practise weak items, and leave this list once you get them right in two later sessions.</p>
+    <p class="dim small">Questions you marked Sure and got wrong. These are the ones to look at again: they come first in Practise weak items. One comes off this list after two right answers at its reviews; practising them does not count toward that.</p>
     <ul class="list">${rows.slice(0, 30).map((x) => `<li><b>${ESC(x.prompt)}</b> <span class="dim small">${ESC(x.course)}</span>
-      <div class="small"><span class="dim">Answer:</span> <span class="is">${ESC(x.expected)}</span> <span class="dim">· right in ${NUM(x.left)} more session${NUM(x.left) === 1 ? '' : 's'} to leave this list</span></div></li>`).join('')}</ul>
-    <a class="btn" href="/study?kind=mistakes" data-link>Work through your mistakes</a>`;
+      <div class="small"><span class="dim">Answer:</span> <span class="is">${ESC(x.expected)}</span> <span class="dim">· ${NUM(x.left)} more right answer${NUM(x.left) === 1 ? '' : 's'} at its reviews to leave this list</span></div></li>`).join('')}</ul>
+    <a class="btn" href="/study?kind=sure" data-link>Practise these</a>`;
 }
