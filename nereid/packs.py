@@ -890,6 +890,17 @@ def main(argv: list[str]) -> int:
             if not cov:
                 n = sum(1 for p in load_all().values() if p.get("addon") == "listen" for u in p["units"] for _ in u["items"])
                 print(f"ok   listening: {n} conversations keep the known-word rule (98% at A1, 95% from A2)")
+        if not bad:                                # the contrast sets name items, so they are checked last (contrast.py)
+            from . import contrast
+            load_all(force=True)                   # (the courses of this PACK_DIR, not ones loaded before)
+            cerrs = contrast.problems()
+            for e in cerrs:
+                print("FAIL", e)
+            bad += bool(cerrs)
+            if not cerrs:
+                print(f"ok   contrast/: {len(contrast.sets())} contrast sets")
+                for w in contrast.warnings():           # doubts for whoever checks the sets, never a failure
+                    print("warn", w)
     return 1 if bad else 0
 
 

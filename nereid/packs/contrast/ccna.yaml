@@ -1,0 +1,111 @@
+# Contrast sets for CCNA (contrast.py). Each "apart" line was checked against the members' definitions.
+course: ccna
+sets:
+  - id: cn-cs-ipv6-addresses
+    title: "Global unicast, unique local, link-local, anycast"
+    apart: "GUA is public (2000::/3); ULA is private (fc00::/7); link-local is automatic and stays on the segment (fe80::/10); anycast is no range of its own: one unicast address put on several devices."
+    items: [cn-1c-gua, cn-1c-ula, cn-1c-lla, cn-1c-anycast]
+  - id: cn-cs-stp-protection
+    title: "PortFast, BPDU guard, root guard, loop guard, BPDU filter"
+    apart: "PortFast skips the wait on host ports; BPDU guard err-disables on any BPDU; root guard refuses a superior BPDU; loop guard blocks when BPDUs stop; BPDU filter stops sending them."
+    items: [cn-2b-portfast, cn-2b-bpduguard, cn-2b-rootguard, cn-2x-loopguard, cn-2x-bpdufilter]
+  - id: cn-cs-etherchannel
+    title: "LACP and PAgP"
+    apart: "LACP is the IEEE standard with active and passive modes; PAgP is Cisco's own, with desirable and auto."
+    items: [cn-2b-lacp, cn-2x-pagp]
+  - id: cn-cs-fhrp
+    title: "HSRP, VRRP, GLBP"
+    apart: "HSRP is Cisco's active and standby with preemption off; VRRP is the open standard, master and backups, preemption on; GLBP is Cisco's and load-balances with several virtual MACs."
+    items: [cn-3d-hsrp, cn-3d-vrrp, cn-3d-glbp]
+  - id: cn-cs-nat-addresses
+    title: "Inside local, inside global, outside local, outside global"
+    apart: "Inside or outside is whose host it is; local or global is which side of the router sees that address (local: the private side; global: the public side)."
+    items: [cn-4a-inside-local, cn-4a-inside-global, cn-4x-outside-local, cn-4x-outside-global]
+  - id: cn-cs-acl-types
+    title: "Standard and extended ACLs"
+    apart: "A standard ACL matches the source address only and goes near the destination; an extended ACL matches protocol, addresses and ports and goes near the source."
+    items: [cn-5b-standard, cn-5b-extended]
+  - id: cn-cs-acl-apply
+    title: "ip access-group and access-class"
+    apart: "ip access-group applies a list to traffic through an interface; access-class applies a standard list to the vty lines."
+    items: [cn-5b-access-group, cn-5b-access-class]
+  - id: cn-cs-switch-security
+    title: "DHCP snooping, DAI, port security, RA guard, storm control"
+    apart: "Snooping drops DHCP server messages on untrusted ports; DAI checks ARP against its table; port security limits MACs; RA guard drops IPv6 router adverts from hosts; storm control caps flooding."
+    items: [cn-5c-snooping, cn-5c-dai, cn-5c-port-security, cn-v2d-raguard, cn-v2d-storm]
+  - id: cn-cs-snmp-notifications
+    title: "SNMP trap and inform"
+    apart: "A trap is sent once and never acknowledged; an inform must be acknowledged and is sent again if it is not."
+    items: [cn-4b-trap, cn-4x-inform]
+  - id: cn-cs-planes
+    title: "Control, data and management planes"
+    apart: "The control plane decides the paths; the data plane moves each packet; the management plane is how people and tools configure and watch the device."
+    items: [cn-6a-control-plane, cn-6a-data-plane, cn-6x-mgmt-plane]
+  - id: cn-cs-apis
+    title: "Northbound and southbound APIs"
+    apart: "Northbound faces up to applications and scripts (usually REST); southbound faces down to the devices (NETCONF, RESTCONF, OpenFlow)."
+    items: [cn-6a-northbound, cn-6x-southbound]
+  - id: cn-cs-underlay-overlay
+    title: "Underlay and overlay"
+    apart: "The underlay is the physical network giving IP reachability; the overlay is the virtual tunnels built on top of it."
+    items: [cn-6a-underlay, cn-6a-overlay]
+  - id: cn-cs-ipv6-assignment
+    title: "SLAAC, stateless DHCPv6, stateful DHCPv6"
+    apart: "SLAAC: the host builds its own address, no server; stateless DHCPv6 (O flag): own address, options from a server; stateful DHCPv6 (M flag): the server assigns and records it."
+    items: [cn-1x-slaac, cn-1x-stateless-dhcpv6, cn-1x-stateful-dhcpv6]
+  - id: cn-cs-route-kinds
+    title: "Local, connected, host and floating static routes"
+    apart: "L is the router's own address, a /32 host route it makes itself; C is the subnet of an up interface; a host route is any /32 entry, such as a static one; a floating static waits behind a higher distance."
+    items: [cn-3a-local, cn-3a-connected, cn-3b-host-route, cn-3b-floating]
+  - id: cn-cs-ospf-route-codes
+    title: "O IA, O E1, O E2"
+    apart: "O IA is from another area of the same domain; O E1 is external with the internal cost added; O E2 is external with its metric fixed (the default)."
+    items: [cn-3x-oia, cn-3x-oe1, cn-3x-oe2]
+  - id: cn-cs-ospf-roles
+    title: "DR, BDR, DROTHER"
+    apart: "The DR receives updates and refloods them; the BDR is fully adjacent too and takes over; a DROTHER is full only with those two and 2-Way with the rest."
+    items: [cn-3d-dr, cn-3x-bdr, cn-3d-drother]
+  - id: cn-cs-ospf-groups
+    title: "224.0.0.5 and 224.0.0.6"
+    apart: "224.0.0.5 is every OSPF router (hellos, and the DR's floods); 224.0.0.6 is only the DR and BDR (where the others send updates)."
+    items: [cn-3x-allspf, cn-3x-alldr]
+  - id: cn-cs-ap-modes
+    title: "Autonomous AP, local mode, FlexConnect, bridge mode"
+    apart: "Autonomous: managed one by one; local mode: tunnels all traffic to the controller; FlexConnect: switches locally and survives a WAN loss; bridge mode: links networks over the air."
+    items: [cn-2c-autonomous, cn-2c-local-mode, cn-2c-flexconnect, cn-2x-bridge-mode]
+  - id: cn-cs-ipsec-modes
+    title: "IPsec tunnel and transport modes"
+    apart: "Tunnel mode protects the whole packet and adds a new outer header; transport mode keeps the original header and protects only the payload."
+    items: [cn-5x-tunnel-mode, cn-v2d-transport]
+  - id: cn-cs-vpns
+    title: "Site-to-site and remote-access VPNs"
+    apart: "Site-to-site is a permanent tunnel between two gateways for whole networks; remote access connects one user's device on demand with client software or a browser."
+    items: [cn-5a-site-to-site, cn-5x-remote-access]
+  - id: cn-cs-interface-errors
+    title: "Runt, giant, CRC error, late collision"
+    apart: "A runt is under 64 bytes; a giant over the maximum; a CRC error fails its check; a late collision comes after the first 64 bytes, usually a duplex mismatch."
+    items: [cn-1x-runt, cn-1x-giant, cn-1x-crc, cn-1a-late-collision]
+  - id: cn-cs-qos-marks
+    title: "CoS and DSCP"
+    apart: "CoS is 3 bits in the 802.1Q tag, so only on tagged links (voice 5); DSCP is 6 bits in the IP header (voice EF, 46)."
+    items: [cn-4x-cos, cn-4b-dscp]
+  - id: cn-cs-json
+    title: "JSON object and array"
+    apart: "An object is unordered key and value pairs in curly braces; an array is an ordered list in square brackets."
+    items: [cn-6b-object, cn-6b-array]
+  - id: cn-cs-password-commands
+    title: "enable secret and service password-encryption"
+    apart: "enable secret stores the privileged EXEC password as a hash; service password-encryption only applies weak, reversible type 7 to clear-text passwords."
+    items: [cn-5a-enable-secret, cn-5a-password-encryption]
+  - id: cn-cs-dns-records
+    title: "MX, CNAME, NS, PTR"
+    apart: "MX names the mail host; CNAME makes an alias; NS names the authoritative servers of a zone; PTR maps an address back to a name."
+    items: [cn-v2d-mx, cn-v2d-cname, cn-v2d-ns, cn-v2d-ptr]
+  - id: cn-cs-api-auth
+    title: "Basic authentication, API key, OAuth 2.0"
+    apart: "Basic sends username and password (Base64, not encrypted) every time; an API key identifies a program; OAuth issues a limited token so the app never holds the password."
+    items: [cn-6x-basic-auth, cn-6x-api-key, cn-6x-oauth]
+  - id: cn-cs-campus-layers
+    title: "Distribution and core layers"
+    apart: "The distribution layer aggregates access switches, routes between VLANs and applies policy; the core only moves traffic between blocks fast, with little policy."
+    items: [cn-1x-distribution, cn-1x-core]

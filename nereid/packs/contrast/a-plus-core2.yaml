@@ -1,0 +1,107 @@
+# Contrast sets for A+ Core 2 (contrast.py). Each "apart" line was checked against the members' definitions.
+course: a-plus-core2
+sets:
+  - id: ap2-cs-filesystems
+    title: "NTFS, FAT32, exFAT, APFS, ext4"
+    apart: "NTFS is Windows' default with permissions; FAT32 is read everywhere but no file of 4 GB; exFAT is for flash media on Windows and macOS; APFS is Apple's; ext4 is Linux's."
+    items: [ap2-1a-ntfs, ap2-1a-fat32, ap2-1a-exfat, ap2-1a-apfs, ap2-1a-ext4]
+  - id: ap2-cs-partition-styles
+    title: "GPT and MBR"
+    apart: "GPT goes with UEFI, past 2 TB and up to 128 partitions in Windows; MBR goes with BIOS, four primary partitions and 2 TB at most."
+    items: [ap2-1a-gpt, ap2-1a-mbr]
+  - id: ap2-cs-monitors
+    title: "Task Manager, Performance Monitor, Resource Monitor, Event Viewer"
+    apart: "Task Manager ends programs and shows live use; Performance Monitor logs counters over time; Resource Monitor shows each process's files, network and disk now; Event Viewer shows the logs."
+    items: [ap2-1b-taskmgr, ap2-1b-perfmon, ap2-1b-resmon, ap2-1b-eventvwr]
+  - id: ap2-cs-chkdsk-sfc
+    title: "chkdsk and sfc"
+    apart: "chkdsk checks a volume's filesystem and bad sectors; sfc checks and replaces protected operating system files."
+    items: [ap2-1c-chkdsk, ap2-1c-sfc]
+  - id: ap2-cs-encryption
+    title: "BitLocker, BitLocker To Go, EFS"
+    apart: "BitLocker encrypts a whole fixed volume; To Go encrypts a removable drive; EFS encrypts chosen files for one user account."
+    items: [ap2-2c-bitlocker, ap2-2c-togo, ap2-2c-efs]
+  - id: ap2-cs-permissions
+    title: "NTFS and share permissions"
+    apart: "NTFS permissions apply however the file is reached; share permissions apply only across the network."
+    items: [ap2-2c-ntfsperm, ap2-2c-shareperm]
+  - id: ap2-cs-recovery-tools
+    title: "Safe Mode, WinRE, System Restore, Startup Repair"
+    apart: "Safe Mode starts with minimal drivers; WinRE is the repair menu when Windows will not start; System Restore goes back to a saved point; Startup Repair fixes boot files."
+    items: [ap2-3a-safemode, ap2-3a-winre, ap2-3a-sysrestore, ap2-3a-startuprepair]
+  - id: ap2-cs-jailbreak-root
+    title: "Jailbreaking and rooting"
+    apart: "Jailbreaking removes Apple's restrictions on an iPhone or iPad; rooting gains superuser control of an Android device."
+    items: [ap2-3b-jailbreak, ap2-3b-rooting]
+  - id: ap2-cs-backups
+    title: "Incremental, differential, synthetic full"
+    apart: "Incremental copies changes since the last backup of any kind; differential since the last full; a synthetic full is assembled by the server from a full and its incrementals."
+    items: [ap2-4a-incremental, ap2-4a-differential, ap2-4a-synthetic]
+  - id: ap2-cs-power
+    title: "UPS and surge suppressor"
+    apart: "A UPS keeps equipment running on battery for a while; a surge suppressor only diverts over-voltage and gives no power in an outage."
+    items: [ap2-4b-ups, ap2-4b-surge]
+  - id: ap2-cs-remote-access
+    title: "RDP, VNC, SSH"
+    apart: "RDP controls a Windows desktop (3389); VNC shares a screen on any platform (5900); SSH gives an encrypted command line (22)."
+    items: [ap2-4c-rdp, ap2-4c-vnc, ap2-4c-ssh]
+  - id: ap2-cs-password-attacks
+    title: "Brute-force and dictionary attacks"
+    apart: "Brute force tries every combination; a dictionary attack tries a list of common and leaked passwords."
+    items: [ap2-2y-brute, ap2-2y-dict]
+  - id: ap2-cs-dos
+    title: "DoS and DDoS"
+    apart: "A DoS comes from one source; a DDoS from many machines at once, so blocking one address does not stop it."
+    items: [ap2-2y-dos, ap2-2y-ddos]
+  - id: ap2-cs-physical-social
+    title: "Shoulder surfing, tailgating, dumpster diving, impersonation"
+    apart: "Watching what is typed; following someone through a door; searching what was thrown away; posing as someone with a reason to be let in."
+    items: [ap2-2y-shoulder, ap2-2y-tailgate, ap2-2y-dumpster, ap2-2y-impersonate]
+  - id: ap2-cs-malware
+    title: "Virus, trojan, rootkit, fileless, boot sector virus"
+    apart: "A virus spreads through files people run, and a boot sector virus is the kind that sits in the disk's start-up area and loads before the OS; a trojan poses as a wanted program; a rootkit hides itself; fileless malware lives in memory."
+    items: [ap2-2x-virus, ap2-2b-trojan, ap2-2b-rootkit, ap2-2b-fileless, ap2-2x-bootsector]
+  - id: ap2-cs-watching-malware
+    title: "Spyware, keylogger, cryptominer, stalkerware"
+    apart: "Spyware is the general name for software that secretly reports on you; a keylogger is the kind that records keystrokes, stalkerware the kind someone plants to follow one person; a cryptominer watches nothing: it uses your processor."
+    items: [ap2-2x-spyware, ap2-2b-keylogger, ap2-2x-miner, ap2-2x-stalker]
+  - id: ap2-cs-detection
+    title: "EDR, MDR, XDR"
+    apart: "EDR is agent software on each computer; MDR is an outside team watching for you; XDR correlates endpoints, network, email, cloud and identity."
+    items: [ap2-2x-edr, ap2-2x-mdr, ap2-2x-xdr]
+  - id: ap2-cs-disposal
+    title: "Degaussing, standard format, low-level format, drilling"
+    apart: "Degaussing scrambles magnetic media for good; a standard format leaves the old data recoverable; a low-level format utility zeroes every sector and the drive stays usable; drilling destroys the platters."
+    items: [ap2-2d-degauss, ap2-2d-stdformat, ap2-2y-lowlevel, ap2-2y-drilling]
+  - id: ap2-cs-installs
+    title: "Clean install, repair installation, in-place upgrade"
+    apart: "A clean install erases everything first; a repair installation reinstalls the same version keeping everything; an in-place upgrade installs a newer version keeping everything."
+    items: [ap2-1x-clean, ap2-1x-repair, ap2-1a-inplace]
+  - id: ap2-cs-account-files
+    title: "/etc/passwd and /etc/shadow"
+    apart: "/etc/passwd is readable by all and lists the accounts; /etc/shadow is root-only and holds the password hashes."
+    items: [ap2-1y-passwd, ap2-1d-shadow]
+  - id: ap2-cs-sudo-su
+    title: "sudo and su"
+    apart: "sudo runs one command as root with your own password; su starts a shell as another user with that user's password."
+    items: [ap2-1d-sudo, ap2-1y-su]
+  - id: ap2-cs-chmod-chown
+    title: "chmod and chown"
+    apart: "chmod changes the read, write and execute bits; chown changes who owns the file."
+    items: [ap2-1d-chmod, ap2-1y-chown]
+  - id: ap2-cs-power-states
+    title: "Fast startup, hibernate, standby"
+    apart: "Fast startup saves the kernel at shutdown for a quicker start; hibernate writes the whole session to disk and powers off; standby keeps the session in memory on low power."
+    items: [ap2-1x-fastboot, ap2-1x-hibernate, ap2-1x-standby]
+  - id: ap2-cs-web-attacks
+    title: "SQL injection and cross-site scripting"
+    apart: "SQL injection makes the back-end database run commands; XSS makes script run in other visitors' browsers."
+    items: [ap2-2y-sqli, ap2-2y-xss]
+  - id: ap2-cs-evidence
+    title: "Chain of custody and order of volatility"
+    apart: "Chain of custody records who held the evidence and when; order of volatility says to collect the most short-lived sources first."
+    items: [ap2-4b-custody, ap2-4b-volatility]
+  - id: ap2-cs-linux-files
+    title: "/etc/hosts, /etc/resolv.conf, /etc/fstab"
+    apart: "hosts maps names to addresses locally; resolv.conf lists the DNS servers; fstab lists the filesystems to mount at boot."
+    items: [ap2-1y-hosts, ap2-1y-resolv, ap2-1y-fstab]

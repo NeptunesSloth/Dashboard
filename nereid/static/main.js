@@ -15,6 +15,8 @@ import { findHtml, bindFind, drawStanding } from '/learned.js';
 import { offersSure, sureHtml, bindSure, saidHtml, foldHtml, bindFold, runPre, drawPromptSettings, drawSureList } from '/prompts.js';
 import { tablesPanel } from '/tables.js';        // tables from memory and the acronym lists (Tests page, Drills)
 import { offerUndo } from '/undo.js';
+import { unitRecall, renderRecall, drawSwitches } from '/recall.js';      // unit recall from a blank page (recall.py)
+import { contrastSession, contrastCard, contrastEntry, contrastLines } from '/contrast.js';      // contrast sets (contrast.py)
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -736,8 +738,9 @@ async function renderStudy(params) {
   const practice = params && params.get('practice') === '1';
   const course = (params && params.get('course')) || '';
   view.innerHTML = '<p class="loading">Preparing your session…</p>';
-  const kind = params && ['mistakes', 'listen', 'read', 'weak'].includes(params.get('kind')) ? params.get('kind') : '';
-  const s = await api('/api/session', { course, practice, kind, voices: heardLangs() });
+  const kind = params && ['mistakes', 'listen', 'read', 'weak', 'contrast'].includes(params.get('kind')) ? params.get('kind') : '';
+  const s = kind === 'contrast' ? await contrastSession(api, course, params.get('set'))      // a contrast set's practice (contrast.js)
+    : await api('/api/session', { course, practice, kind, voices: heardLangs() });
   if (!s.exercises || !s.exercises.length) {
     const t = OV.today;
     const quiet = OV.courses.find((c) => c.id === course && c.addon === 'listen' && c.enrolled && c.silent);
@@ -890,6 +893,7 @@ function runSession(s) {
 
   function intro(ex) {
     const c = ex.card; const lang = ex.lang;
+    if (c.type === 'contrast') { shell(contrastCard(c, lang, esc)); $('#s-next').onclick = next; $('#s-next').focus(); return; }      // a set side by side (contrast.js)
     if (c.type === 'picture') {
       // A picture's new words, all on the picture at once.
       shell(`<p class="ask">A new picture. Read each word on it aloud, then put them back yourself.</p>
@@ -1171,6 +1175,7 @@ function runSession(s) {
         ${accents.length ? `<div class="accents">${accents.map((a) => `<button type="button" data-acc="${a}" tabindex="-1">${a}</button>`).join('')}</div>` : ''}</div>`
       : `<div class="opts">${ex.choices.map((c, i) => { const k = (ex.choices_k || {})[c]; return `<button class="opt" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(k || c)}${yomi(k, c)}</span></button>`; }).join('')}</div>`;
     const sureOn = !typed && !tile && offersSure(s, ex, (OV.courses.find((c) => c.id === ex.course) || {}).kind);      // (prompts.js)
+      : `<div class="opts"${ex.contrast ? ` data-contrast="${ex.mode === 'glyph_pick' ? 'glyph' : 'set'}"${ex.mode === 'choose_term' ? '' : ` lang="${esc(lang)}"`}` : ''}>${ex.choices.map((c, i) => { const k = (ex.choices_k || {})[c]; return `<button class="opt" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(k || c)}${yomi(k, c)}</span></button>`; }).join('')}</div>`;
     shell(`<p class="ask">${esc(ex.ask || '')}${tag(ex)}</p>${top}${input}
       <div class="foot" id="s-foot">${typed ? `<div class="row"><button type="button" class="btn quiet" id="s-idk">I don't know</button><button class="btn primary big grow" id="s-check">Check</button></div>` : sureOn ? sureHtml(ex.mode) : ''}</div>`);
     const sure = sureOn ? bindSure($('#s-foot')) : null;
@@ -1384,7 +1389,7 @@ function bindRows() {
 /* ================= library ================= */
 function renderLibrary(params) {
   const cid = params && params.get('course'); const uid = params && params.get('unit');
-  if (cid && uid) return renderUnit(cid, uid);
+  if (cid && uid) return params.get('recall') ? renderRecall(learnedCtx(), cid, uid) : renderUnit(cid, uid);      // (recall.js)
   const findQ = (params && params.get('q')) || '';         // search (learned.js): the query is kept in the address
   const others = OV.courses.filter((c) => !c.track);
   const mine = others.filter((c) => c.enrolled), rest = others.filter((c) => !c.enrolled);
@@ -1422,6 +1427,7 @@ function renderLibrary(params) {
   // what else can be done with a course being studied: more today, the placement test, stopping
   const manage = (o, placed) => `${o.seen < o.total ? `<button class="btn" data-more="${esc(o.id)}">Learn 5 more today</button>` : ''}
         ${o.seen < o.total ? `<button class="btn" data-place="${esc(o.id)}">${placed ? 'Retake the placement test' : 'Placement test'}</button>` : ''}
+        ${contrastEntry(OV, o.id, esc, num)}
         <button class="btn quiet" data-drop="${esc(o.id)}">Stop studying</button>`;
   // a certificate's name in two parts: "A+ Core 2" and "220-1202"
   const named = (c) => { const m = /^(.*?)\s*\(([^)]+)\)$/.exec(shortName(c)); return m ? [m[1], m[2]] : [shortName(c), '']; };
@@ -1570,6 +1576,7 @@ async function renderUnit(cid, uid, keep) {
     <section class="panel"><h2>Items</h2><p class="dim small"><span class="dot"></span>new <span class="dot learning"></span>learning <span class="dot mastered"></span>mastered. The percentage is the chance you would recall it right now. A card that looks wrong can be set aside: it is not asked, and not counted, until you bring it back.</p>
       <div class="scroll-x"><table class="items">${u.items.map(row).join('')}</table></div></section>`;
   view.querySelectorAll('[data-say]').forEach((b) => { b.onclick = () => speak(b.dataset.say, lang); });
+  unitRecall(learnedCtx(), cid, uid); contrastLines(learnedCtx(), cid, uid);      // the recall line, "often confused with" (recall.js, contrast.js)
   // drawn again with the server's answer, in the same place, the focus on the card's own control
   const again = async (item) => { await refresh(); await renderUnit(cid, uid, { y: window.scrollY, item }); };
   view.querySelectorAll('[data-aside]').forEach((b) => { b.onclick = () => {
@@ -1951,6 +1958,7 @@ async function renderProgress(params) {
       <div class="setting"><div class="grow">${named('set-hand', 'Handwriting')}<span id="set-hand-d">Known characters are sometimes asked written, stroke by stroke, on a writing pad. Turn it off if you only type.</span></div>
         <input type="checkbox" id="set-hand" aria-describedby="set-hand-d" ${set.handwriting !== false ? 'checked' : ''}></div>
       <div id="prompt-set"></div>
+      <div id="aids-set"></div>
       <div class="setting"><div class="grow"><b>Look</b><span>Clay by day, Neptune by night. Auto follows this device's light or dark setting. Your choice is remembered on this device only.</span></div>
         <div class="tabs seg" role="group" aria-label="Look" id="set-look">${[['auto', 'Auto'], ['day', 'Day'], ['night', 'Night']].map(([k, v]) => `<button type="button" data-pick="${k}" aria-pressed="${(window.studyLook ? window.studyLook.pref() : 'auto') === k}">${v}</button>`).join('')}</div></div>
       <div class="setting"><div class="grow"><b>Holiday mode</b><span>Freezes your study streak until you return. Studying ends it.</span></div>
@@ -1966,6 +1974,7 @@ async function renderProgress(params) {
   drawAside(params && params.get('show') === 'aside');      // (a course's "3 set aside" in the Library leads here)
   drawSureList($('#sure-panel'), { api });                  // sure, but wrong (prompts.js)
   drawPromptSettings($('#prompt-set'), { api, toast });     // the three prompts' switches (prompts.js)
+  drawSwitches($('#aids-set'), learnedCtx());               // recall from a blank page, contrast sets: on or off (recall.js)
   api('/api/mistakes').then((m) => {
     const el = $('#mistakes-panel'); if (!el || m.ok === false || !m.count) return;
     el.hidden = false;

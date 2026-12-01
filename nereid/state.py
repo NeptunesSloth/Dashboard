@@ -172,6 +172,7 @@ def blank() -> dict:
         "tally": {"since": "", "days": {}, "all": {}},   # reviews answered / right per course and day (standing.py): the pass rate on Progress
         "prompts": {"on": {"sure": True, "why": "auto", "pre": True}, "sure_wrong": {}, "pre": {}},   # prompts.py: the switches, sure but wrong, pre-questions offered
         "tables": {"clean": {}, "acr": {}},   # tables written from memory, acronym lists (tables.py): practice only, never scheduled
+        "recall": {"units": {}, "off": []},              # recall.py: per unit the last blank-page recall (day, points ticked); the switches
     }
 
 
@@ -328,6 +329,8 @@ def sanitize(data: dict) -> dict:
     st["prompts"] = prompts.sanitize(data.get("prompts"))
     from . import tables             # local import, as above
     st["tables"] = tables.sanitize(data.get("tables"))
+    from . import recall             # local import, as above
+    st["recall"] = recall.sanitize(data.get("recall"))
     return st
 
 
