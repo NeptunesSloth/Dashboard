@@ -642,7 +642,10 @@ function offerPlacement(ids) {
   }
   for (const c of OV.courses) {
     if (!ids.includes(c.id) || c.track || !c.units.length) continue;
-    rows.push({ id: c.id, title: c.title, p: placed[c.id], sub: `${num(c.units.length)} units`, cert: c.kind !== 'language' });
+    // what the test can reach is the server's own count (engine._placement_units: a cap of questions, no hands-on unit)
+    const reach = c.place_units == null ? c.units.length : num(c.place_units);
+    rows.push({ id: c.id, title: c.title, p: placed[c.id], cert: c.kind !== 'language',
+      sub: reach < c.units.length ? `${num(c.units.length)} units. The test reaches the first ${num(reach)}; the rest you then learn in order.` : `${num(c.units.length)} units` });
   }
   const line = (r) => {
     if (!r.p) return `<span class="dim small">${esc(r.sub)}</span>`;
@@ -652,7 +655,7 @@ function offerPlacement(ids) {
   const todo = rows.filter((r) => !r.p);
   // what the test does, said for the kinds of course on this page (a language is a ladder; a certificate is not)
   const how = `${rows.some((r) => r.lang) ? ' A language test stops at your level: the first two units in a row that you do not pass.' : ''}${rows.some((r) => r.cert)
-    ? ` A certificate test stops after ${num(PLACEMENT.blank)} units in a row with nothing right; once you pass a unit, it asks about every unit, ${num(PLACEMENT.cap)} questions at most.` : ''}`;
+    ? ` A certificate test stops after ${num(PLACEMENT.blank)} units in a row with nothing right; once you pass a unit, it goes on through the units in order, ${num(PLACEMENT.cap)} questions at most, so it may stop before the end of a long course.` : ''}`;
   view.innerHTML = `<div class="found"><h1>${todo.length ? 'Find your level' : 'Your levels are set'}</h1>
     <p class="dim">A placement test asks two or three questions about each unit, in order.${how} Press “I don't know” rather than guess. The items of a unit you pass are skipped in study (they come back as reviews, so a lucky guess is caught). You can test again later from the Library.</p>
     ${rows.map((r) => `<div class="place-row ${r.p ? 'done' : 'test'}"><span class="grow"><b>${esc(r.title)}</b><br>${line(r)}</span>

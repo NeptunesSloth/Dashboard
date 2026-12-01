@@ -2760,6 +2760,9 @@ def overview(now: float | None = None, voices: list[str] | None = None) -> dict:
         changed = migrate_tracks(st) or day_of(st, now) not in st["days"]
         all_courses = [course_stats(st, p, now, heard) for p in packs.load_all().values()]
         mine = [c for c in all_courses if c["enrolled"]]
+        for c in mine:            # the units a placement test can reach (the offer says it, from the server's own count)
+            if not packs.track_of(c["id"])[0]:
+                c["place_units"] = _placement_units({"stages": [c["id"]]})
         events = []
         d = _day(st, now)
         off = clock.view(st, now)                          # the date reads wrong (clock.py): Home says so

@@ -318,3 +318,16 @@ def test_a_mistakes_right_answer_is_text_for_every_kind_of_item(real):
         pub = engine._public_item(it)
         if t in ("mcq", "multi", "order", *engine.HANDS_TYPES):
             assert "answer" not in pub and pub["correct"] == want
+
+
+def test_the_placement_offer_says_how_far_the_test_reaches(real):
+    """QA P2P-4: the offer said "50 units" and "it asks about every unit" of a course whose test reaches 30. The offer
+    is given the server's own count (place_units), the one the test's counter uses."""
+    for cid in ("security-plus", "ccna", "cissp"):
+        engine.enroll(cid)
+        row = next(c for c in engine.overview(now=T0)["courses"] if c["id"] == cid)
+        assert row["place_units"] == engine.placement_start(cid, now=T0)["units"] < len(row["units"])
+    assert all("place_units" not in c for c in engine.overview(now=T0)["courses"] if c["id"].startswith("spanish"))
+    src = (STATIC / "main.js").read_text(encoding="utf-8")
+    assert "The test reaches the first ${num(reach)}; the rest you then learn in order." in src
+    assert "it asks about every unit" not in src
