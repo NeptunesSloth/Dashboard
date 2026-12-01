@@ -1345,6 +1345,51 @@ def main() -> int:
         assert geo[0]["crossed"] == 0, f"two callout lines on one side cross: {geo}"
         assert all(g["onPlace"] and g["ring"] <= 20 and g["reach"] <= g["ring"] for g in geo), f"a ring or its line is off its place: {geo}"
 
+        # 5b) every Delete in Read really deletes, as the server's own lists say (the helper once sent these as GETs).
+        def words_es() -> list:
+            return [w["word"] for w in pg.request.get(BASE + "/api/words?lang=es").json()["words"]]
+
+        def mine_es(word: str) -> bool:
+            r = pg.request.get(BASE + "/api/dict", params={"lang": "es", "w": word}).json()
+            return any(s.get("src") == "mine" for s in r.get("senses") or [])
+
+        def save_gato() -> None:
+            pg.goto(BASE + "/read?tab=dict", wait_until="load", timeout=25000)
+            pg.fill("#dq", "gato")
+            pg.locator(".dict-row", has_text="gato").first.click()
+            pg.wait_for_selector(".lookup [data-save]", timeout=10000)
+            pg.click(".lookup [data-save] button[type=submit]")
+            pg.wait_for_selector(".lookup [data-unsave]", timeout=10000)
+            assert "gato" in words_es(), "saving gato did not save it"
+
+        save_gato()                                            # the lookup card's Remove
+        pg.click(".lookup [data-unsave]")
+        pg.wait_for_selector(".lookup [data-save]", timeout=10000)
+        assert "gato" not in words_es(), "Remove in the lookup card left gato saved"
+        save_gato()                                            # My words' Delete (with its confirm)
+        pg.goto(BASE + "/read?tab=words", wait_until="load", timeout=25000)
+        pg.click("[data-del='gato']")
+        pg.wait_for_function("!document.querySelector(\"[data-del='gato']\")", timeout=10000)
+        assert "gato" not in words_es(), "Delete in My words left gato saved"
+        pg.goto(BASE + "/read?tab=dict", wait_until="load", timeout=25000)    # your own dictionary entry
+        pg.fill("#da-w", "zorpito")
+        pg.fill("#da-m", "a made-up word")
+        pg.click("#da button[type=submit]")
+        pg.locator(".dict-row", has_text="zorpito").first.click()
+        pg.wait_for_selector(".lookup [data-unmine]", timeout=10000)
+        assert mine_es("zorpito"), "adding zorpito did not add it"
+        pg.click(".lookup [data-unmine]")
+        pg.wait_for_selector(".lookup .lk-only", timeout=10000)
+        assert not mine_es("zorpito"), "Delete my meaning left zorpito in the dictionary"
+        before = pg.request.get(BASE + "/api/books").json()["books"]  # a book from the shelf (with its confirm)
+        assert before, "no imported book to delete"
+        gone = before[0]["id"]
+        pg.goto(BASE + "/read", wait_until="load", timeout=25000)
+        pg.click(f"[data-del='{gone}']")
+        pg.wait_for_function(f"!document.querySelector(\"[data-del='{gone}']\")", timeout=10000)
+        after = [b["id"] for b in pg.request.get(BASE + "/api/books").json()["books"]]
+        assert gone not in after and len(after) == len(before) - 1, "Delete on the shelf left the book there"
+
         # 7) phone width, by day (the palette follows the system setting: Clay when it is light)
         m = b.new_context(viewport={"width": 390, "height": 800}, color_scheme="light")
         m.route("**/*", gate)
