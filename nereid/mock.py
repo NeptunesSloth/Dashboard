@@ -188,7 +188,8 @@ def review(test_id: str) -> dict:
         if not pack:
             return {"ok": False, "error": "That test's course is not here any more."}
         titles = {str(d["id"]): d["title"] for d in (pack.get("exam") or {}).get("domains", [])}
-        head = {"ok": True, "id": t["id"], "course": t["course"], "name": str(pack["title"]).split(" — ")[0],
+        name = engine._checkpoint_name(pack) if pack["kind"] == "language" else str(pack["title"]).split(" — ")[0]
+        head = {"ok": True, "id": t["id"], "course": t["course"], "name": name,      # a checkpoint in full ("Spanish A1")
                 "ts": t["ts"], "day": engine.day_of(st, t["ts"]), "pct": t["pct"], "right": t["right"],
                 "total": t["total"], "passed": t["passed"], "full": t["full"], "overtime": t["overtime"],
                 "pass_pct": (pack.get("exam") or {}).get("pass_pct", 80) if pack["kind"] == "cert" else 80,

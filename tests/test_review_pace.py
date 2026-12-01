@@ -378,3 +378,18 @@ def test_home_and_the_tests_page_say_the_light_day_as_it_is():
     assert main.count("${lightNote(t.light)}") == 2
     tests_js = (static / "tests.js").read_text(encoding="utf-8")
     assert "reviews are asked in the whole day" in tests_js and "each session asks at most" not in tests_js
+
+
+def test_a_language_checkpoints_review_is_headed_with_its_full_name():
+    """QA T3: the review said "Spanish" for "Spanish A1 checkpoint test" (CLAUDE.md: named in full)."""
+    engine.enroll("spanish")
+    st = state.get()
+    for it in [it for u in packs.get("spanish-a1")["units"] for it in u["items"]][:25]:
+        c = fsrs.review(fsrs.new_card(), fsrs.GOOD, T0 - DAY)
+        c["seen"] = c["last"]
+        st["cards"][it["id"]] = c
+    t = engine.start_test("spanish-a1", now=T0)
+    res = engine.submit_test(t["test"], [""] * len(t["questions"]), now=T0 + 60)
+    assert mock.review(res["id"])["name"] == "Spanish A1" == engine._checkpoint_name(packs.get("spanish-a1"))
+    _, cert = _take()
+    assert mock.review(cert["id"])["name"] == str(packs.get(CERT)["title"]).split(" — ")[0]
