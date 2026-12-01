@@ -737,6 +737,18 @@ def test_a_session_answered_on_three_days_marks_each_and_a_holiday_ends_only_aft
     assert not st["streak"]["holiday"] and st["streak"]["grace"] == streak.GRACE_MAX and st["streak"]["n"] == 6
 
 
+def test_a_unit_page_sends_a_question_s_answer_only_once_it_is_met():
+    """QA p3 note: /api/unit carried the right answer of every question; only the page hid it until it was met."""
+    engine.enroll("testcert")
+    unit = next(u for u in packs.get("testcert")["units"] if any(it["type"] == "mcq" for it in u["items"]))
+    q = next(it for it in unit["items"] if it["type"] == "mcq")
+    row = next(r for r in engine.unit_detail("testcert", unit["id"], now=T0)["items"] if r["id"] == q["id"])
+    assert row["state"] == "new" and "correct" not in row and "why" not in row and row["q"] == q["q"]
+    assert engine.answer(q["id"], "mcq", q["choices"][q["answer"]], now=T0)["correct"]
+    row = next(r for r in engine.unit_detail("testcert", unit["id"], now=T0 + 60)["items"] if r["id"] == q["id"])
+    assert row["state"] != "new" and row["correct"] == engine.expected_text(q) and row.get("why") == q.get("why")
+
+
 def test_a_session_lost_to_a_restart_counts_its_day_once_it_reached_the_count():
     """QA P3-4: a session's record lives in memory; the app restarted mid-session could never close it, so its
     answers (scheduled and saved) never counted the day. The day record keeps the most one session answered."""

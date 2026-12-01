@@ -575,7 +575,11 @@ def unit_detail(course: str, unit_id: str, now: float | None = None) -> dict:
             if it["type"] == "listening":            # a conversation's words stay unread until it has been heard
                 items.append({**listening.public(it, v["state"] != "new"), **v})
                 continue
-            items.append({**_public_item(it), **v})
+            pub = _public_item(it)
+            if "correct" in pub and v["state"] == "new":     # a question not met yet: its answer is not sent (as search)
+                pub.pop("correct")
+                pub.pop("why", None)
+            items.append({**pub, **v})
     return {"ok": True, "id": unit["id"], "title": unit["title"], "goal": unit.get("goal", ""),
             "notes": unit.get("notes", ""), "items": items, "lang": pack.get("lang", "")}
 
@@ -586,7 +590,7 @@ def _public_item(it: dict) -> dict:
     out = {k: it[k] for k in keys if k in it and it[k] not in ("", None, [])}
     if it["type"] in ("mcq", "multi", "order", *hands.TYPES):
         out.pop("answer", None)                       # (an mcq's is the index of its right choice: never shown)
-        out["correct"] = expected_text(it)            # (the page shows it only once the question has been met)
+        out["correct"] = expected_text(it)            # (sent and shown only once the question has been met: unit_detail)
     if it["type"] == "cloze":
         out["full"] = fill_cloze(it)
     if it["type"] == "pin":
