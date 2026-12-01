@@ -1957,6 +1957,11 @@ def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: boo
             # The date reads wrong (clock.py): the answer is checked like a practice one, and nothing is
             # scheduled against that date. Home says what to check.
             practice, out["held"] = True, True
+        if (not retry and not practice and session is not None and (card or {}).get("reps")
+                and float(card.get("last", 0)) > float(rec.get("started", now))):
+            # scheduled by another session (another tab) since this one was built: a card is reviewed once a moment,
+            # never twice; this answer is practice
+            practice, out["elsewhere"] = True, True
         if not retry:
             if res["correct"]:
                 _unmiss(st, item_id)

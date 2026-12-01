@@ -611,3 +611,33 @@ def test_a_sure_miss_is_undone_exactly_and_the_settings_changed_since_are_kept()
     assert _undo(sid)[0] == 200
     rec = state.get()["prompts"]
     assert rec["sure_wrong"] == {} and rec["on"]["why"] == "never" and rec["pre"] == {"x/y": "skipped"}
+
+
+def test_a_card_answered_in_two_tabs_is_reviewed_once():
+    """QA FORM-3: two sessions (two tabs) built before either answers both issue the same due card; it was reviewed
+    twice a minute apart (reps and its rung climbed twice). The second answer, from the session opened before the
+    first was given, is practice: said so, never scheduled; undo stays exact either way."""
+    it = _first("mcq")
+    st = state.get()
+    t0 = time.time()
+    st["cards"][it["id"]] = engine.fsrs.review(engine.fsrs.new_card(), 3, t0 - 10 * DAY)
+    a, b = _issue([it["id"]], now=t0 - 60), _issue([it["id"]], now=t0 - 50)           # tab A, then tab B
+    ra = _answer(a, it["id"], "mcq", _right(it, "mcq"))
+    once = copy.deepcopy(st["cards"][it["id"]])
+    assert "next_days" in ra and not ra.get("elsewhere")
+    rb = _answer(b, it["id"], "mcq", _right(it, "mcq"))
+    assert rb["correct"] and rb.get("elsewhere") is True and "next_days" not in rb
+    assert st["cards"][it["id"]] == once and rb.get("undo") is not True                # nothing changed: no undo
+    rw = _answer(b, it["id"], "mcq", _wrong("mcq"))                                     # (a repeat: a retry)
+    assert "next_days" not in rw and st["cards"][it["id"]] == once
+    # a wrong second answer from the other tab: practice too, no lapse on a card just answered right
+    c, d = _issue([it["id"]], now=time.time() - 40), _issue([it["id"]], now=time.time() - 30)
+    undo._used.clear()
+    _answer(c, it["id"], "mcq", _right(it, "mcq"))
+    twice = copy.deepcopy(st["cards"][it["id"]])
+    rd = _answer(d, it["id"], "mcq", _wrong("mcq"))
+    assert rd.get("elsewhere") is True and st["cards"][it["id"]] == twice and twice["lapses"] == once["lapses"]
+    # a session opened after the review schedules as ever
+    e = _issue([it["id"]], now=time.time() + 1)
+    re_ = _answer(e, it["id"], "mcq", _right(it, "mcq"))
+    assert not re_.get("elsewhere")

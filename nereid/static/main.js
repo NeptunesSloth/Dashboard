@@ -776,6 +776,8 @@ function bindQuestion(q, value, onChange) {
 const ACCENTS = { fr: 'é è ê à ç ù â î ô û ë ï œ'.split(' '), es: 'á é í ó ú ñ ü ¿ ¡'.split(' '),
   zh: 'ā á ǎ à ē é ě è ī í ǐ ì ō ó ǒ ò ū ú ǔ ù ǖ ǘ ǚ ǜ'.split(' ') };   // (none for Japanese: rōmaji is typed as the kana are written, gakkou, and a macron is not accepted)
 const TYPED = new Set(['type_l2', 'listen', 'cloze_type', 'build_l2', 'glyph_type']);
+// a card reviewed in another session (another tab) since this one opened: this answer is practice (engine.answer)
+const ELSEWHERE = 'Already reviewed in another session since this one began: practice only, its schedule does not change.';
 const TILES = new Set(['build_l2']);
 // A question answered by typing: the typed modes, and one line of a conversation asked on its own (placement, tests).
 const isTyped = (m) => TYPED.has(m) || /^line:\d+$/.test(String(m));
@@ -1034,7 +1036,7 @@ function runSession(s) {
       if (!ex.retry) { st.first += 1; st.correct += res.correct ? 1 : 0; }
       if (res.correct) st.done += 1; else queue.splice(Math.min(3, queue.length), 0, { ...ex, retry: true });     // it comes back until it is right
       const box = view.querySelector('.hx'); if (box) box.outerHTML = markedHtml(ex, res);
-      const when = !ex.retry && !s.practice && res.next_days != null ? (num(res.next_days) <= 0 ? 'It returns later in this session.' : `Next review in ${num(res.next_days)} day${num(res.next_days) === 1 ? '' : 's'}.`) : '';
+      const when = res.elsewhere ? ELSEWHERE : !ex.retry && !s.practice && res.next_days != null ? (num(res.next_days) <= 0 ? 'It returns later in this session.' : `Next review in ${num(res.next_days)} day${num(res.next_days) === 1 ? '' : 's'}.`) : '';
       $('#s-foot').innerHTML = `<div class="verdict ${res.correct ? 'ok' : 'no'}" role="status"><div class="grow">${verdictHtml(ex, res)}${when ? `<p class="dim small">${when}</p>` : ''}</div></div>
         <button class="btn primary big" id="s-next">Continue</button>${asideHtml()}`;
       const b = $('#s-next'); b.onclick = next; b.focus();
@@ -1277,7 +1279,7 @@ function runSession(s) {
     const flag = res.flag === 'tone' ? (zh ? 'Right — but mind the tones.' : 'Right — but mind the long vowels.') : res.flag === 'accent' ? 'Right — mind the accents.' : res.flag === 'typo' ? 'Right — with a small slip.' : 'Correct';
     // the right letters with no tone (or no long vowel): say so, instead of a bare "Not quite"
     const miss = skipped ? 'The answer' : res.flag === 'no_tone' ? (zh ? 'The right letters, but the tone is missing' : 'Nearly: the long vowel is missing') : 'Not quite';
-    const when = ex.echo && !ex.retry ? 'A second look at something new. Practice only: its schedule does not change.' : !ex.retry && !s.practice && res.next_days != null ? (num(res.next_days) <= 0 ? 'It returns later in this session.' : `Next review in ${num(res.next_days)} day${num(res.next_days) === 1 ? '' : 's'}.`) : '';
+    const when = ex.echo && !ex.retry ? 'A second look at something new. Practice only: its schedule does not change.' : res.elsewhere ? ELSEWHERE : !ex.retry && !s.practice && res.next_days != null ? (num(res.next_days) <= 0 ? 'It returns later in this session.' : `Next review in ${num(res.next_days)} day${num(res.next_days) === 1 ? '' : 's'}.`) : '';
     let detail;
     const fold = !!(res.fold && x.why);       // prompts.js: "Why?" before the reason
     const whys = () => {

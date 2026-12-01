@@ -188,7 +188,8 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   as any wrong one, the answer shown.
 - **Grading and scheduling are server-side.** The server records what each
   session issued; only an issued item's first answer is scheduled (an answer that was scheduled
-  carries `next_days`; one that was not does not).
+  carries `next_days`; one that was not does not), and never a card scheduled by another session since this one was
+  built (two tabs: `elsewhere`, practice, said in the verdict).
 - **A large backlog** (`engine.big_backlog`: more reviews due over everything studied than `BACKLOG_SESSIONS`
   sessions at the learner's size for each course studied, a language with its add-ons counting once, as after a long break): every session and the overview hold new items back but
   what "Learn more today" asked for (`_asked_halves`; the one place in `build_session` is its `deep` / `fit`), and
