@@ -897,3 +897,14 @@ def test_the_days_on_record_stay_bounded_and_old_saves_load_with_all_of_them():
     # a year of days is nowhere near the bound: all of them load
     year = dict(list(days.items())[:366])
     assert len(state.sanitize({"cards": {}, "days": year})["days"]) == 366
+
+
+def test_the_check_the_date_note_counts_the_days_between_the_dates_it_names():
+    """QA P2P-3: "today is 1 December, but your last answers are dated 5 December, 3 days later": whole 24-hour
+    spans were counted. The note counts calendar days in the learner's zone, the two dates it names."""
+    st = state.get()
+    now = dt.datetime(2026, 12, 1, 20, 0, tzinfo=dt.timezone.utc).timestamp()       # the device says 1 December, 8 pm
+    then = dt.datetime(2026, 12, 5, 9, 0, tzinfo=dt.timezone.utc).timestamp()       # answers given on 5 December, 9 am
+    st["clock"] = {"newest": then, "last": then, "ok": 0.0, "ok_at": 0.0}
+    v = clock.view(st, now)
+    assert (v["state"], v["today"], v["then"], v["days"]) == ("behind", "2026-12-01", "2026-12-05", 4)

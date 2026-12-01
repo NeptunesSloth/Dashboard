@@ -100,7 +100,9 @@ def view(st: dict, now: float) -> dict | None:
     ref = c["newest"] if state == "behind" else max(c["last"], c["ok_at"] if c["ok_at"] <= now + BEHIND_SLACK else 0.0)
     cards = st.get("cards") or {}
     later = sum(1 for card in cards.values() if _t(card.get("last")) - now > BEHIND_SLACK) if state == "behind" else 0
-    return {"state": state, "days": int(abs(now - ref) // 86400), "today": _day(st, now), "then": _day(st, ref), "cards": later}
+    today, then = _day(st, now), _day(st, ref)            # the days between the two dates named, in the learner's zone
+    days = abs((_dt.date.fromisoformat(then) - _dt.date.fromisoformat(today)).days) if today and then else int(abs(now - ref) // 86400)
+    return {"state": state, "days": days, "today": today, "then": then, "cards": later}
 
 
 def confirm(st: dict, now: float) -> dict:
