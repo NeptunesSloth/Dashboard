@@ -219,7 +219,7 @@ def test_search_on_every_course_that_ships_is_fast_and_small(real):
     """22,000 items: the index is built once (lazily), takes under 30 MB, and a query is answered in under 50 ms."""
     st = state.get()
     st["settings"]["courses"] = list(packs.load_all())
-    search._built["key"] = None
+    search._built["key"] = search._built["files"] = None
     tracemalloc.start()
     search._index()
     size = tracemalloc.get_traced_memory()[0]
@@ -584,3 +584,30 @@ def test_one_word_one_meaning_and_one_grouping_on_every_panel(real):
     js = (STATIC / "learned.js").read_text(encoding="utf-8")
     assert "cards known: right in three or more sessions · ${num(c.met).toLocaleString('en')} learned" in js
     assert '<th scope="col">Learned</th><th scope="col">Known: right in 3+ sessions</th>' in js and "Items met" not in js
+
+
+def test_a_year_of_cards_and_a_word_saved_to_my_words_keep_a_search_in_tens_of_milliseconds(real):
+    """Measured on a year-old state: a search after a word was saved to My words took about a second, because the
+    whole index (22,000 items) was built again for the one new personal course. Only the personal rows are rebuilt
+    now. 15,000 cards and My words in two languages; a word saved between searches; every search under 100 ms."""
+    from nereid import reader
+    st = state.get()
+    st["settings"]["courses"] = list(packs.load_all())
+    now = time.time()
+    for iid in list(packs.item_index())[:15000]:
+        st["cards"][iid] = _card(5.0, due=now + DAY, reps=3, ok=3, last=now - DAY)
+    for w in ("maison", "chat"):
+        assert reader.save_word("fr", w, "a word")["ok"]
+    assert reader.save_word("es", "perro", "dog")["ok"]
+    st["settings"]["courses"] = list(packs.load_all())                 # (My words in French and Spanish too)
+    search.search("hola")                                              # the first search builds the index (once)
+    took = []
+    for k, (word, q) in enumerate((("chien", "chien"), ("voiture", "port 443"), ("pomme", "pomme"), ("arbre", "the"))):
+        assert reader.save_word("fr", word, "a word")["ok"]                # a new personal course: a new item index
+        t = time.perf_counter()
+        r = search.search(q)
+        took.append(time.perf_counter() - t)
+        assert r["ok"] and r["total"] > 0, q
+    assert max(took) < 0.1, took
+    assert any(x["item"].startswith("my-fr-") for x in search.search("pomme")["items"])
+    assert len(search._index()) == len(packs.item_index())

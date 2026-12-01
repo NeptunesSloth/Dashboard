@@ -13,8 +13,8 @@ met (its choices, its key, its explanation), and never against a listening conve
 * **A conversation's lines** (a ``dialogue``: its unit's page shows its title and scene) are searched only once the
   conversation has been met, so a query cannot confirm a line that is still to be learned.
 * **Index**: built once, on the first search, from the course files (and the "My words" courses): a list of
-  (item id, course, a folded text). Built again only when the courses are reloaded (``packs.item_index`` is a new
-  object then). 22,000 items: built in about a second, about 14 MB, a query in a few milliseconds
+  (item id, course, a folded text). The course files' rows are built again only when the files are reloaded; a word
+  saved to My words rebuilds the personal rows alone. 22,000 items: built in about a second, about 14 MB, a query in a few milliseconds
   (``tests/test_search_stats.py`` holds the time and the size).
 * Nothing is written: a search reads the courses and the cards, and leaves the device in no way.
 """
@@ -84,29 +84,36 @@ def _head(it: dict) -> list[str]:
 
 
 _lock = threading.Lock()
-_built: dict = {"key": None, "rows": []}
+_built: dict = {"key": None, "rows": [], "files": None, "file_rows": []}
+
+
+def _row(iid: str, it: dict) -> tuple:
+    hay = _SEP.join(f for f in (fold(x) for x in _fields(it)) if f)
+    names = _head(it)
+    whole = tuple(dict.fromkeys(f for f in (fold(x) for x in names) if f))
+    # each word of a short name (up to three words) alone too ("la casa": casa, "Port security": port), so a
+    # word is ranked by its own name before a longer word that only starts with it ("casarse") and before a
+    # sentence it appears in
+    split = [[w for w in _NAME_WORD.split(str(x)) if w] for x in names]
+    parts = tuple(dict.fromkeys(f for ws in split if len(ws) <= 3 for f in map(fold, ws) if f and f not in whole))
+    once = _SEP.join(f for f in (fold(x) for x in _lines(it)) if f)
+    return (iid, it["pack"], hay, (whole, parts), once)
 
 
 def _index() -> list[tuple]:
-    """[(item id, pack id, folded text, folded names, folded text shown once met)], in course order. Rebuilt when
-    the courses are reloaded."""
+    """[(item id, pack id, folded text, folded names, folded text shown once met)], in course order. The rows of the
+    course files are built once and kept while the files are the same (``packs._files``); a word saved to My words
+    (a new personal course, so a new ``packs.item_index``) rebuilds only the personal rows, a few milliseconds,
+    where it once rebuilt all 22,000 (about a second, on the next search after every word saved)."""
     idx = packs.item_index()
     with _lock:
         if _built["key"] is not idx:
-            rows = []
-            for iid, it in idx.items():
-                hay = _SEP.join(f for f in (fold(x) for x in _fields(it)) if f)
-                names = _head(it)
-                whole = tuple(dict.fromkeys(f for f in (fold(x) for x in names) if f))
-                # each word of a short name (up to three words) alone too ("la casa": casa, "Port security": port), so a
-                # word is ranked by its own name before a longer word that only starts with it ("casarse") and before a
-                # sentence it appears in
-                split = [[w for w in _NAME_WORD.split(str(x)) if w] for x in names]
-                parts = tuple(dict.fromkeys(f for ws in split if len(ws) <= 3 for f in map(fold, ws) if f and f not in whole))
-                heads = (whole, parts)
-                once = _SEP.join(f for f in (fold(x) for x in _lines(it)) if f)
-                rows.append((iid, it["pack"], hay, heads, once))
-            _built["key"], _built["rows"] = idx, rows
+            files = packs._files or {}
+            if _built["files"] is not files:
+                _built["file_rows"] = [_row(iid, it) for iid, it in idx.items() if it["pack"] in files]
+                _built["files"] = files
+            mine = [_row(iid, it) for iid, it in idx.items() if it["pack"] not in files]
+            _built["key"], _built["rows"] = idx, _built["file_rows"] + mine
         return _built["rows"]
 
 
