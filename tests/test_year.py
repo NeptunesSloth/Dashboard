@@ -310,6 +310,39 @@ def test_a_write_refused_for_a_moment_is_tried_again(tmp_path, monkeypatch):
     assert json.loads(f.read_text(encoding="utf-8"))["settings"]["courses"] == ["yearish-a1", "yearcert"]      # nothing was lost
 
 
+def test_a_save_file_marked_read_only_is_not_waited_for_and_the_notice_names_the_file(tmp_path, monkeypatch):
+    """QA Y4 (Windows): a save file with Read-only ticked refused every rename; each answer waited through the retries
+    (0.77 s under the lock) and the notice said to check the folder. A read-only file is now given up at once, and the
+    notice names the file and says it is marked read-only; a refusal that clears (a scanner) is still waited for."""
+    import stat as _stat
+    f = _on_disk(tmp_path, monkeypatch)
+    engine.enroll("yearish-a1")
+    assert f.exists() and state.take_error() == ""
+    monkeypatch.setattr(state, "_RETRY", (0.3, 0.3, 0.3))
+    calls, real = [], os.replace
+
+    def refused(src, dst):
+        calls.append(dst)
+        raise PermissionError(13, "Access is denied")
+    monkeypatch.setattr(os, "replace", refused)
+    os.chmod(f, _stat.S_IRUSR | _stat.S_IRGRP | _stat.S_IROTH)             # the file itself read-only
+    try:
+        t0 = time.perf_counter()
+        engine.enroll("yearcert")
+        took = time.perf_counter() - t0
+    finally:
+        os.chmod(f, _stat.S_IRUSR | _stat.S_IWUSR)
+    err = state.take_error()
+    assert len(calls) == 1 and took < 0.25, (calls, took)
+    assert state.unsaved() and str(f) in err and "is marked read-only" in err and "folder" not in err
+    assert not Path(f"{f}.tmp").exists()
+    # writable again: the next save goes through and clears the notice
+    monkeypatch.setattr(os, "replace", real)
+    engine.set_settings({"session_size": 12})
+    assert not state.unsaved() and state.take_error() == ""
+    assert json.loads(f.read_text(encoding="utf-8"))["settings"]["courses"] == ["yearish-a1", "yearcert"]
+
+
 # ---------------------------------------------------------------------------
 # a restore
 # ---------------------------------------------------------------------------

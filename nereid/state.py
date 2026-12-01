@@ -41,6 +41,7 @@ import math
 import os
 import re
 import shutil
+import stat
 import threading
 import time
 from pathlib import Path
@@ -376,6 +377,21 @@ def _read(p: Path):
     return _load(p)[:2]
 
 
+class ReadOnlyFile(PermissionError):
+    """The file to be replaced is itself marked read-only: waiting will not change that (``_atomic_write``)."""
+
+
+def _read_only(target: Path) -> bool:
+    """Is the file there and marked read-only (Windows' Read-only box: its attribute; elsewhere: no write bit)?"""
+    try:
+        s = os.stat(target)
+    except OSError:
+        return False
+    if getattr(s, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_READONLY", 0):
+        return True
+    return not s.st_mode & stat.S_IWUSR
+
+
 def _atomic_write(target: Path, data: str | bytes) -> None:
     tmp = target.with_name(target.name + ".tmp")
     payload = data.encode("utf-8") if isinstance(data, str) else data
@@ -389,7 +405,13 @@ def _atomic_write(target: Path, data: str | bytes) -> None:
                 os.fsync(f.fileno())
             os.replace(tmp, target)
             return
-        except PermissionError as e:           # held by another program for a moment (see _RETRY)
+        except PermissionError as e:           # held by another program for a moment (see _RETRY) ...
+            if _read_only(target):             # ... unless the file is marked read-only: that does not clear, so no wait
+                try:
+                    os.remove(tmp)
+                except OSError:
+                    pass
+                raise ReadOnlyFile(f"{target} is marked read-only") from e
             refused = e
     raise refused
 
@@ -638,6 +660,11 @@ def save() -> None:
             _rev = max(0, _rev) + 1
             _atomic_write(target, json.dumps({**_state, "rev": _rev}, ensure_ascii=False))
             save_error = ""
+        except ReadOnlyFile:
+            save_error = (f"Progress could not be saved: the save file {os.path.abspath(p)} is marked read-only. In "
+                          "its Properties, clear Read-only. Keep the app open: everything since the last save is "
+                          "still here, and the next save that works keeps all of it.")
+            log.error("nereid: %s", save_error)
         except Exception as e:  # noqa: BLE001 — never let a disk error break a study session
             save_error = (f"Progress could not be saved ({e}). Free some disk space, or check that this folder can be "
                           f"written to: {os.path.dirname(os.path.abspath(p))}. Keep the app open: everything since the "
