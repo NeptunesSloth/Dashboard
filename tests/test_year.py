@@ -572,6 +572,9 @@ def test_a_clock_that_is_behind_is_said_and_nothing_is_scheduled_against_it(back
     t = engine.start_test("yearcert", now=Clock.now)
     res = engine.submit_test(t["test"], ["wrong"] * len(t["questions"]), now=Clock.now + 60)
     assert res["ok"] and "no review was moved" in res["events"][0]["text"]
+    assert res["held"] is True                               # the result page says it (QA T1: it said "back in your review queue")
+    page = (Path(__file__).resolve().parent.parent / "nereid" / "static" / "main.js").read_text(encoding="utf-8")
+    assert ": res.held ? `You need ${num(res.pass_pct)}% to pass. What you missed is listed below. The date on this device looks wrong, so no review was moved" in page
     assert _cards() == cards and st["streak"] == streak_was
     assert all(k.startswith("yc-") for k in st["mistakes"])  # (what a test got wrong is still listed to put right; no card moved)
     assert not [d for d in set(st["days"]) - days_was if st["days"][d]["answers"] or st["days"][d]["sessions"]]

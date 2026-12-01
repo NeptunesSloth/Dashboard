@@ -1893,7 +1893,8 @@ async function startTest(course, full, forward = false) {
     // (no toast here: the page below says the result, and a toast sat on its heading)
     const misses = res.review.filter((r) => !r.correct);
     view.innerHTML = `<div class="summary result"><h1>${res.passed ? 'You passed' : 'Not passed this time'}</h1>
-      <p class="dim">${res.passed ? 'A pass at this level is a good sign for the real thing.' : res.overtime ? 'The time ran out before you finished.' : `You need ${num(res.pass_pct)}% to pass. What you missed is listed below, and the ones you have studied are back in your review queue.`}</p>
+      <p class="dim">${res.passed ? 'A pass at this level is a good sign for the real thing.' : res.overtime ? 'The time ran out before you finished.' : res.held ? `You need ${num(res.pass_pct)}% to pass. What you missed is listed below. The date on this device looks wrong, so no review was moved; Home says what to check.`
+        : `You need ${num(res.pass_pct)}% to pass. What you missed is listed below, and the ones you have studied are back in your review queue.`}</p>
       <div class="gains"><div><b class="num">${num(res.pct)}%</b><span>score</span></div><div><b class="num">${num(res.right)}/${num(res.total)}</b><span>correct</span></div><div><b class="num">${num(res.pass_pct)}%</b><span>pass mark</span></div></div>
       <div class="row center"><a class="btn primary" id="t-review" href="/tests?review=${encodeURIComponent(res.id)}" data-link>Review every question</a></div>
       ${res.domains.length > 1 ? `<section class="panel left"><h2>By domain</h2>${res.domains.map((d) => `<div class="meter"><div class="row small"><span class="grow">${esc(d.title)}</span><b class="num">${num(d.pct)}%</b></div>

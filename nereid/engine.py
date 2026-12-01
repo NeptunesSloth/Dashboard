@@ -2327,7 +2327,7 @@ def submit_test(test_id: str, answers: list, now: float | None = None, secs: lis
                               else "What you missed is back in your review queue.")}]
         state.save()
         return {"ok": True, **summary, "domains": sorted(domains, key=lambda d: d["id"]),
-                "review": review, "pass_pct": test["pass_pct"], "events": events,
+                "review": review, "pass_pct": test["pass_pct"], "events": events, "held": held,
                 "times": mock.times(kept, titles), "forward": bool(test.get("forward"))}
 
 
