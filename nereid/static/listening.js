@@ -238,7 +238,7 @@ export function listenExercise(ex, ctx) {
       $('#s-check').onclick = () => { const given = read(); if (!given || given.length !== q.steps.length) { ctx.toast('Place every step first.'); return; } submit(given, null); };
     } else {
       view.querySelectorAll('.opt').forEach((o) => { o.onclick = () => submit(q.options[num(o.dataset.i)], o); });
-      ctx.setKeys((e) => { if (!locked && /^[1-4]$/.test(e.key)) { const o = view.querySelector(`.opt[data-i="${num(e.key) - 1}"]`); if (o) o.click(); } });
+      ctx.setKeys((e) => { if (!locked && /^[1-9]$/.test(e.key)) { const o = view.querySelector(`.opt[data-i="${num(e.key) - 1}"]`); if (o) o.click(); } });
     }
   }
   function nextStep(q) {

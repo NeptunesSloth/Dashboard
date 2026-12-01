@@ -491,3 +491,14 @@ def test_a_recall_in_a_course_not_studied_says_so_and_offers_nothing_to_bring_fo
     js = (Path(__file__).resolve().parent.parent / "nereid" / "static" / "recall.js").read_text(encoding="utf-8")
     i, j = js.index("if (p.studied === false)"), js.index("if (!can.length)")
     assert i < j and "You are not studying this course now, so none of its cards is brought forward" in js
+
+
+def test_every_option_with_a_key_can_be_picked_by_it():
+    """QA FORM-1: a five-member contrast set showed the key 5, and only 1-4 were read. Options are read by their
+    number up to nine (a set has at most contrast.MAX members, a choice question four)."""
+    static = Path(__file__).resolve().parent.parent / "nereid" / "static"
+    assert contrast.MAX <= 9
+    for name in ("main.js", "listening.js", "prompts.js"):
+        js = (static / name).read_text(encoding="utf-8")
+        assert "[1-4]" not in js, name
+    assert (static / "main.js").read_text(encoding="utf-8").count("/^[1-9]$/.test(e.key)") >= 3

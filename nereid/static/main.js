@@ -1262,7 +1262,7 @@ function runSession(s) {
       view.querySelectorAll('.opt').forEach((o) => { o.onclick = () => submit(ex.choices[+o.dataset.i], o); });
     }
     keyHandler = (e) => {
-      if (!typed && !locked && /^[1-4]$/.test(e.key)) { const o = view.querySelector(`.opt[data-i="${+e.key - 1}"]`); if (o) o.click(); }
+      if (!typed && !locked && /^[1-9]$/.test(e.key)) { const o = view.querySelector(`.opt[data-i="${+e.key - 1}"]`); if (o) o.click(); }
       else if (sure && !locked) sure.key(e);
     };
   }
@@ -1883,7 +1883,7 @@ async function startTest(course, full, forward = false, left = null) {
     if (fwd) {
       if ($('#t-next')) $('#t-next').onclick = () => onward(false);
       if ($('#t-done')) $('#t-done').onclick = () => onward(true);
-      keyHandler = (e) => { if (!typed && !listq && /^[1-4]$/.test(e.key)) { const o = view.querySelector(`.opt[data-i="${+e.key - 1}"]`); if (o) o.click(); } };
+      keyHandler = (e) => { if (!typed && !listq && /^[1-9]$/.test(e.key)) { const o = view.querySelector(`.opt[data-i="${+e.key - 1}"]`); if (o) o.click(); } };
       return;
     }
     view.querySelectorAll('[data-q]').forEach((b) => { b.onclick = () => move(+b.dataset.q); });
@@ -1894,7 +1894,7 @@ async function startTest(course, full, forward = false, left = null) {
     if ($('#t-next')) $('#t-next').onclick = () => move(cur + 1);
     if ($('#t-done')) $('#t-done').onclick = () => { keep(); clockOff();
       if (!flagged.size && answers.every((a) => a)) submit(); else handIn(); };
-    keyHandler = (e) => { if (!typed && !listq && /^[1-4]$/.test(e.key)) { const o = view.querySelector(`.opt[data-i="${+e.key - 1}"]`); if (o) o.click(); } };
+    keyHandler = (e) => { if (!typed && !listq && /^[1-9]$/.test(e.key)) { const o = view.querySelector(`.opt[data-i="${+e.key - 1}"]`); if (o) o.click(); } };
   };
   // Before an ordinary mock is handed in: the questions flagged for review and those not answered, each a step away.
   const clip = (x, n) => (x.length <= n ? x : `${x.slice(0, n).replace(/\s+\S*$/, '')}…`);      // a long question, cut at a word
