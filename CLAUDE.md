@@ -555,7 +555,8 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   itself, asks at most `LIGHT_REVIEWS` of that course's reviews in the WHOLE DAY (`pace.light`: the cap less the
   course's cards answered today, applied in `engine._due_cards`, so every session, `due_left` and the backlog rule follow;
   `pace.light_left` caps the course's `due` in `course_stats`, so Home and the Library count only what will be asked;
-  Home says why, `today.light`). The rest keep their dates. With no exam plan nothing changes (a seeded fortnight
+  Home says why, `today.light`). The rest keep their dates and are still due: once the day's ten are done Home's next
+  review is tomorrow (`_next_days`: the exam day's ten, or the day after it). With no exam plan nothing changes (a seeded fortnight
   hashes the same with the rule taken out). A test left by a reload: `test_info.left` lists the course's open tests in
   time; a forward-only one is continued (`POST /api/test/resume`: the same questions, from the next in turn, with its
   time left), an ordinary one is said to be unmarked. A forward-only mock is marked on its steps plus the answer to the question on screen at hand-in (the

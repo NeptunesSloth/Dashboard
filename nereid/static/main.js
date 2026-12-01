@@ -472,7 +472,7 @@ const nextNote = (n) => (n == null ? 'Nothing is scheduled.' : num(n) <= 1 ? 'No
 // A large backlog (engine.big_backlog), in one sentence: while new items wait, and how many sessions of the learner's own
 // size the reviews are. Nothing is said about why there are so many.
 // An exam's light day (pace.py): that course's reviews today are capped, and Home's count holds only those.
-const lightNote = (ls) => (ls || []).map((l) => `<p class="hero-note light-note">Your ${esc(l.name)} exam is ${l.today ? 'today' : 'tomorrow'}: ${num(l.light)} reviews today, the rest wait until after.</p>`).join('');
+const lightNote = (ls) => (ls || []).map((l) => `<p class="hero-note light-note">Your ${esc(l.name)} exam is ${l.today ? 'today' : 'tomorrow'}: ${num(l.light)} reviews today${l.today ? '' : ` and ${num(l.light)} on the exam day`}, the rest wait until after it.</p>`).join('');
 const backlogNote = (bl) => `New items wait while more than ${num(bl.limit)} reviews are due: the ${num(bl.due)} due now are about ${num(bl.sessions)} sessions of ${num(bl.size)}.`;
 // A course with nothing left to introduce: every item has been met, and only its reviews go on. Said in one plain
 // sentence where the course is shown; nothing more is offered of it that does not exist (no "Study 0", no "Learn more").

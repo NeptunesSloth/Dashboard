@@ -1486,7 +1486,7 @@ def answer_picture(placements, *, session: str | None = None, retry: bool = Fals
 # ---------------------------------------------------------------------------
 # sessions
 # ---------------------------------------------------------------------------
-def _due_cards(st: dict, course_ids: list[str], now: float) -> list[tuple[dict, dict]]:
+def _due_cards(st: dict, course_ids: list[str], now: float, light: bool = True) -> list[tuple[dict, dict]]:
     eod = end_of_day(st, now)
     aside = _aside(st)
     out = []
@@ -1499,7 +1499,7 @@ def _due_cards(st: dict, course_ids: list[str], now: float) -> list[tuple[dict, 
                     out.append((it, c))
     out.sort(key=lambda p: p[1]["due"])
     from . import pace      # the last day before an exam in its final week, and the exam day: a light day for that course
-    return pace.light(st, out, day_of(st, now))
+    return pace.light(st, out, day_of(st, now)) if light else out
 
 
 BACKLOG_SESSIONS = 10     # more reviews due than this many sessions hold, at the learner's session size: a large backlog
@@ -2723,6 +2723,9 @@ def _next_days(st: dict, mine: list[dict], now: float) -> int | None:
         return 1
     eod, index = end_of_day(st, now), packs.item_index()
     ids = {c["id"] for c in mine if not c["silent"]}
+    from . import pace
+    if pace._lit(st, day_of(st, now)) and len(_due_cards(st, sorted(ids), now)) < len(_due_cards(st, sorted(ids), now, light=False)):
+        return 1        # an exam's light day held reviews back: they are asked tomorrow (the exam day, or the day after it)
     due = [card["due"] for iid, card in st["cards"].items()
            if card.get("reps") and card["due"] > eod and (index.get(iid) or {}).get("pack") in ids]
     return days_since(st, now, min(due)) if due else None

@@ -286,12 +286,20 @@ def test_the_final_week_is_offered_not_forced_and_lightens_the_last_day():
         engine.answer(e["item"], e["mode"], _truth(e), session=s["session"], now=eve + 300)
     engine.finish_session(session=s["session"], now=eve + 360)
     assert engine.overview(now=eve + 400)["today"]["due"] == 0
+    assert engine.overview(now=eve + 400)["today"]["next_days"] == 1        # QA P2F-2: the held ones come tomorrow
     assert not engine.build_session(CERT, now=eve + 500).get("exercises")                # no eleventh review that day
     # the ones held back keep their dates, and are asked again once the exam is past
     assert sum(1 for i in dates if st["cards"][i]["due"] == dates[i]) == 40 - pace.LIGHT_REVIEWS
     # the exam day is light too, with its own ten
     assert engine.overview(now=T0 + 5 * DAY)["today"]["light"][0]["today"] is True
-    assert engine.build_session(CERT, now=T0 + 5 * DAY)["reviews"] == pace.LIGHT_REVIEWS
+    s = engine.build_session(CERT, now=T0 + 5 * DAY)
+    assert s["reviews"] == pace.LIGHT_REVIEWS
+    for e in s["exercises"]:
+        engine.answer(e["item"], e["mode"], _truth(e), session=s["session"], now=T0 + 5 * DAY + 60)
+    engine.finish_session(session=s["session"], now=T0 + 5 * DAY + 120)
+    ov = engine.overview(now=T0 + 5 * DAY + 180)
+    assert ov["today"]["due"] == 0 and ov["today"]["next_days"] == 1           # the rest: the day after the exam
+    assert engine.overview(now=T0 + 6 * DAY)["today"]["due"] == 40 - 2 * pace.LIGHT_REVIEWS
     s = engine.build_session(CERT, now=T0 + 6 * DAY)
     assert s["reviews"] == st["settings"]["session_size"] and engine.overview(now=T0 + 6 * DAY)["today"]["light"] == []
     # after the exam the course is as it was
@@ -374,7 +382,8 @@ def test_home_and_the_tests_page_say_the_light_day_as_it_is():
     from pathlib import Path
     static = Path(__file__).resolve().parent.parent / "nereid" / "static"
     main = (static / "main.js").read_text(encoding="utf-8")
-    assert "exam is ${l.today ? 'today' : 'tomorrow'}: ${num(l.light)} reviews today, the rest wait until after." in main
+    assert ("exam is ${l.today ? 'today' : 'tomorrow'}: ${num(l.light)} reviews today${l.today ? '' : ` and "
+            "${num(l.light)} on the exam day`}, the rest wait until after it." in main)
     assert main.count("${lightNote(t.light)}") == 2
     tests_js = (static / "tests.js").read_text(encoding="utf-8")
     assert "reviews are asked in the whole day" in tests_js and "each session asks at most" not in tests_js
