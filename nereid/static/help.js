@@ -203,7 +203,7 @@ function page(app, ov) {
 
   ${sec('help-finding', 'Finding things', `
     <p><b>Search</b>: at the top of the ${nm('Library')}, ${nm('Search your courses')} finds any item by word, meaning, term or words of a question. Press / on Home, the Library, Tests or Progress to go straight there.</p>
-    <p><b>The Library</b> lists your courses, then ${nm('More courses')}. A course’s units are listed under it; open one to see its page. There you also find ${nm('Learn 5 more today')}, ${nm('Placement test')} and ${nm('Stop studying')} (your progress is kept, and you can start again any time).</p>
+    <p><b>The Library</b> lists your courses, then ${nm('More courses')}. A course’s units are listed under it; open one to see its page. If you know a unit already, ${nm('Test out of this unit')} on its page asks a few questions with nothing shown first: pass, and its new cards are skipped (each comes back once for a check); it can be any unit, in any order. There you also find ${nm('Learn 5 more today')}, ${nm('Placement test')} and ${nm('Stop studying')} (your progress is kept, and you can start again any time).</p>
     <p><b>A unit’s page</b> has the unit’s notes and every item in it. A dot shows each one: new, learning, known or mastered. The percentage is the chance you would recall it right now.</p>
     <p><b>Progress</b> counts in three words, each meaning one thing everywhere:</p>
     <ul class="help-list">

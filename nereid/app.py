@@ -308,6 +308,7 @@ class IdIn(BaseModel):
     course: str = ""
     placement: str = ""
     unit: int = -1
+    only: str = ""             # a unit's id: test out of that unit alone (its page)
     answers: list[str | list[str] | None] = []
 
 
@@ -571,7 +572,7 @@ def talk_open(body: TalkOpenIn):
 
 @app.post("/api/placement/start", dependencies=API)
 def placement_start(body: IdIn):
-    return engine.placement_start(body.course)
+    return engine.placement_start(body.course, unit=body.only[:64] or None)
 
 
 @app.post("/api/placement/answer", dependencies=API)

@@ -553,7 +553,7 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   a new test starts at the first unit of the current stage not yet done, so one cut off by the cap carries on),
   saved under the track id. A certificate's test samples every unit, but stops after `PLACEMENT_BLANK` units in a
   row with nothing right while none has been known (`early`; the page states the rule from `PLACEMENT` in
-  `main.js`, which a test compares); its counter counts only the units the test can reach (`_placement_units`). The UI deals in
+  `main.js`, which a test compares); its counter counts only the units the test can reach (`_placement_units`). **Testing out of one unit** ("Test out of this unit" on a unit's page: `placement_start(course, unit=…)`, `_test_out_start`, `only`): the same questions and marks for that unit alone, in any order; `PLACEMENT_ONE_UNIT` questions (6 language, 5 certificate), passed on all right or all but one of a language unit's; it never writes the course's placement record. The UI deals in
   `OV.tracks` (library card with a level strip, "French · A2" in today/progress).
 - **How a language is taught** (`tests/test_learner.py` pins each): a new item is met, chosen, then comes
   back once later in the same session one form up (`engine._echo_mode`: typed, built from tiles for a

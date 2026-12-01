@@ -2441,6 +2441,7 @@ PLACEMENT_PER_UNIT = {"language": 3, "cert": 2}
 PLACEMENT_MAX_QUESTIONS = 60          # per course, and per stage of a track (a longer stage of a track gets enough to finish it)
 PLACEMENT_TRACK_MAX = 150             # over a whole track (it walks on into the next stage) ...
 PLACEMENT_TRACK_MORE = 60             # ... and this many more for each stage of the walk tested out of from first unit to last
+PLACEMENT_ONE_UNIT = {"language": 6, "cert": 5}   # testing out of ONE unit (its page): more questions than a walk asks of a unit
 PLACEMENT_RUN = 6                     # right answers in a row after which a language unit is asked two first, not three
 # A certificate test stops when this many units in a row drew a blank (not one right answer: the same six answers in
 # a row as PLACEMENT_RUN) and no unit has been known so far. Once a unit is known the test goes on to sample every
@@ -2496,7 +2497,8 @@ def _placement_block(st: dict, pl: dict) -> list[dict]:
     unit = pack["units"][pl["su"]]
     rng = random.Random(f"{pl['seed']}:{unit['id']}")
     pool = _placement_pool(pack, unit, _aside(st))
-    picks = rng.sample(pool, min(PLACEMENT_PER_UNIT[pack["kind"]], len(pool)))
+    per = (PLACEMENT_ONE_UNIT if pl.get("only") else PLACEMENT_PER_UNIT)[pack["kind"]]
+    picks = rng.sample(pool, min(per, len(pool)))
     block = []
     for it in picks:
         if it["type"] in ("cloze", "vocab", "phrase", "dialogue", "pin", "glyph"):
@@ -2508,7 +2510,7 @@ def _placement_block(st: dict, pl: dict) -> list[dict]:
         ex = build_exercise(it, mode, pack, pl["seed"])
         block.append(ex)
     pl.pop("spare", None)
-    if pack["kind"] == "language" and pl.get("run", 0) >= PLACEMENT_RUN and len(block) > 2:
+    if pack["kind"] == "language" and pl.get("run", 0) >= PLACEMENT_RUN and len(block) > 2 and not pl.get("only"):
         pl["spare"] = [(ex["item"], ex["mode"]) for ex in block[2:]]
         block = block[:2]
     pl["block"] = [(ex["item"], ex["mode"]) for ex in block]
@@ -2548,12 +2550,12 @@ def _placement_where(pl: dict) -> dict:
     skip = _aside(state.get())                    # (a unit set aside whole is not asked, so not counted: _placement_units)
     asks = lambda p, units: sum(1 for u in units if _placement_pool(p, u, skip))      # noqa: E731
     before = sum(asks(packs.get(c), packs.get(c)["units"]) for c in pl["stages"][:pl["si"]]) + asks(pack, pack["units"][:pl["su"]])
-    return {"unit": pl["unit"], "step": before + 1, "units": _placement_units(pl),
+    return {"unit": pl["unit"], "step": 1 if pl.get("only") else before + 1, "units": 1 if pl.get("only") else _placement_units(pl),
             "unit_title": pack["units"][pl["su"]]["title"], "stage": pack["id"],
             "level": pack.get("level", "") if track_for(pack["id"]) else ""}
 
 
-def placement_start(course: str, now: float | None = None) -> dict:
+def placement_start(course: str, now: float | None = None, unit: str | None = None) -> dict:
     """One placement test per course; for a track (a track id or any of its stages) one test for the
     whole track: it starts at the current stage and walks on into the next stage only when every
     unit of the stage before was tested out of."""
@@ -2568,6 +2570,8 @@ def placement_start(course: str, now: float | None = None) -> dict:
         st = state.get()
         if clock.wrong(st, now):               # a placement test dates the cards it makes: not against a date that reads wrong
             return {"ok": False, "error": "This device's date looks wrong. Home says what to check; then take the placement test."}
+        if unit:
+            return _test_out_start(st, course, unit, now)
         if t:
             walk = [c for c in t["stages"] if (packs.get(c) or {}).get("units")]
             cur = track_state(st, t, now)["current"]
@@ -2597,6 +2601,36 @@ def placement_start(course: str, now: float | None = None) -> dict:
         state.save()
         return {"ok": True, "placement": pid, **_placement_where(pl), "questions": block,
                 "kind": packs.get(stages[0])["kind"], "course": key}
+
+
+def _test_out_start(st: dict, course: str, unit: str, now: float) -> dict:
+    """Testing out of ONE unit, from its page: the placement test's own questions and marks, for that unit alone, in
+    any order (unit 12 before unit 9 is done). It asks more than a walk does of a unit (``PLACEMENT_ONE_UNIT``) and
+    passes on all right, or all but one of a language unit's; the skipped cards come back for a check like any other."""
+    t = track_for(course)
+    for cid in ([course] if packs.get(course) else []) + (list(t["stages"]) if t else []):
+        pack = packs.get(cid) or {}
+        su = next((i for i, u in enumerate(pack.get("units", [])) if u["id"] == unit), None)
+        if su is not None:
+            break
+    else:
+        return {"ok": False, "error": "unknown unit"}
+    aside = _aside(st)
+    todo = [it for it in pack["units"][su]["items"] if it["id"] not in aside and not (st["cards"].get(it["id"]) or {}).get("reps")
+            and it["type"] not in HANDS_TYPES]
+    if not _placement_pool(pack, pack["units"][su], aside) or not todo:
+        return {"ok": False, "error": "This unit has nothing left to test out of."}
+    opens = st.setdefault("open_placements", {})
+    for old in sorted(opens, key=lambda k: opens[k]["started"])[:-2]:
+        opens.pop(old, None)
+    pid = uuid.uuid4().hex[:12]
+    pl = {"course": course, "stages": [pack["id"]], "si": 0, "su": su, "started": now, "seed": random.randrange(1 << 30),
+          "unit": su, "fails": 0, "passed": [], "asked": 0, "right": 0, "stage_asked": 0, "stage_passed": 0, "only": True}
+    opens[pid] = pl
+    block = _placement_block(st, pl)
+    state.save()
+    return {"ok": True, "placement": pid, **_placement_where(pl), "questions": block, "kind": pack["kind"],
+            "course": course, "only": True}
 
 
 def _mark_known(st: dict, pack: dict, unit: dict, proven: set[str], now: float) -> int:
@@ -2685,6 +2719,8 @@ def placement_answer(placement_id: str, answers: list, now: float | None = None,
         pl.pop("spare", None)
         # (a language unit left with fewer than two cards, the rest set aside, is passed by all it can ask)
         passed = n > 0 and right >= ((2 if top else min(2, n)) if lang else n)
+        if pl.get("only"):                          # one unit, from its page: all right, or all but one of a language unit's
+            passed = n > 0 and right >= (n - 1 if lang and n >= 3 else n)
         placed = 0
         if passed:
             pl["passed"].append(cur_unit["id"])
@@ -2695,6 +2731,11 @@ def placement_answer(placement_id: str, answers: list, now: float | None = None,
             pl["fails"] += 1
         pl["blank"] = 0 if right else pl.get("blank", 0) + 1      # units in a row with not one right answer
         pl["placed"] = pl.get("placed", 0) + placed
+        if pl.get("only"):                          # one unit: that is the whole test (the course's own placement record stays)
+            st["open_placements"].pop(placement_id, None)
+            state.save()
+            return {"ok": True, "done": True, "only": True, "feedback": feedback, "passed_unit": passed, "placed": placed,
+                    "asked": pl["asked"], "right": pl["right"], "unit_title": cur_unit["title"], "course": pl["course"]}
         pl["unit"] += 1
         pl["su"] += 1
         _placement_skip(pl, _aside(st))
