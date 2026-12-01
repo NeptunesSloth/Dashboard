@@ -53,8 +53,8 @@ function matchHtml(q, value) {
     return `<li><button type="button" class="hx-left ${i === 0 ? 'on' : ''}" data-l="${i}" aria-pressed="${i === 0}">
       <span class="hx-lt">${esc(l)}</span><span class="hx-slot ${v ? 'set' : ''}" data-slot="${i}">${v ? esc(v) : 'Choose…'}</span></button></li>`;
   }).join('')}</ol>
-    <div class="hx-side"><p class="dim small hx-help">Choose an item on the left, then its match here. With the keyboard: the number of a match.</p>
-    <div class="hx-targets" role="group" aria-label="Matches">${q.targets.map((t, k) => `<button type="button" class="hx-t" data-t="${k}"><kbd>${k + 1}</kbd><span>${esc(t)}</span></button>`).join('')}</div></div></div>`;
+    <div class="hx-side"><p class="dim small hx-help">Choose an item on the left, then its match here. With the keyboard: the number of a match${q.targets.length >= 10 ? ' (0 for the tenth)' : ''}.</p>
+    <div class="hx-targets" role="group" aria-label="Matches">${q.targets.map((t, k) => `<button type="button" class="hx-t" data-t="${k}"><kbd>${k < 9 ? k + 1 : k === 9 ? 0 : ''}</kbd><span>${esc(t)}</span></button>`).join('')}</div></div></div>`;
 }
 
 function cliHtml(q, value) {
@@ -111,10 +111,13 @@ export function bindHands(q, root, value, onChange, opts = {}) {
     box.querySelectorAll('[data-l]').forEach((b) => { b.onclick = () => { at = num(b.dataset.l); paint(); }; });
     box.querySelectorAll('[data-t]').forEach((b) => { b.onclick = () => give(num(b.dataset.t)); });
     box.addEventListener('keydown', (e) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || !/^[1-9]$/.test(e.key)) return;
-      if (num(e.key) <= q.targets.length) { e.preventDefault(); give(num(e.key) - 1); }
+      if (e.metaKey || e.ctrlKey || e.altKey || !/^[0-9]$/.test(e.key)) return;
+      const k = e.key === '0' ? 9 : num(e.key) - 1;                 // one key a match: 0 is the tenth
+      if (k < q.targets.length) { e.preventDefault(); give(k); }
     });
     paint();
+    // the number keys are read inside the box: start there, so they work at once (as on a choice question)
+    const first = box.querySelector('[data-l="0"]'); if (first && !value) first.focus({ preventScroll: true });
     return read;
   }
   if (q.mode === 'cli') {

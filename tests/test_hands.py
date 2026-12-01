@@ -358,3 +358,21 @@ def test_the_hands_on_items_that_ship_are_sound(monkeypatch):
         t = engine.start_test(pid, full=True)
         assert t["ok"] and t["questions"][0]["mode"] in engine.HANDS_TYPES
         engine.abandon_test(t["test"])
+
+
+def test_every_match_target_has_one_key_and_the_keys_work_at_once():
+    """QA FORM-5: a match with ten targets showed the key 10, and typing 1 then 0 placed the first; the number keys
+    did nothing until Tab reached the box. A match has at most 10 targets (the validator); the tenth is key 0, read as
+    one press, and the focus starts on the first item so the keys the help names work at once."""
+    from pathlib import Path
+
+    from nereid import hands
+    js = (Path(__file__).resolve().parent.parent / "nereid" / "static" / "hands.js").read_text(encoding="utf-8")
+    assert "<kbd>${k < 9 ? k + 1 : k === 9 ? 0 : ''}</kbd>" in js and "(0 for the tenth)" in js
+    assert "/^[0-9]$/.test(e.key)" in js and "const k = e.key === '0' ? 9 : num(e.key) - 1;" in js
+    assert "first.focus({ preventScroll: true })" in js
+    for n, ok in ((10, True), (11, False)):
+        it = {"pairs": [[f"left {i}", f"right {i}"] for i in range(8)], "decoys": [f"decoy {i}" for i in range(n - 8)]}
+        errs = []
+        hands._check_match(it, "x-h-01", errs.append)
+        assert (not any("at most 10 targets" in e for e in errs)) is ok, (n, errs)
