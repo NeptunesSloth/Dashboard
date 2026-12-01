@@ -1,0 +1,44 @@
+# What the app teaches where CompTIA's printed entry is plainly a misprint of a term with one established form.
+#
+# The .tsv files stay exactly as printed (they are the record of the source); nothing in them is ever edited to
+# correct it. Here, per list and keyed by the PRINTED acronym: `full` is the spelled-out form taught instead of the
+# printed one, `acronym` the acronym taught instead of the printed one, and `source` where the established form is
+# defined. The app shows the taught form as the answer, accepts the printed form too, and says in one line
+# "CompTIA's list prints: …" so the entry is recognised on the objectives.
+#
+# Only certain corrections belong here. A print that is CompTIA's own choice among accepted forms (DNS "Service",
+# LC "Local Connector", SPICE's two meanings) is not a misprint: it stays as printed, with the other form accepted
+# and a note, in index.yaml. An acronym corrected in one list is taught the same way in every list that has it
+# (tests/test_tables_acronyms.py holds that).
+security-plus:
+  PDF: {full: "Portable Document Format", source: "ISO 32000 (Document management, Portable document format)"}
+  SAML: {full: "Security Assertion Markup Language", source: "OASIS, Security Assertion Markup Language (SAML) V2.0"}
+network-plus:
+  TACAS+: {acronym: "TACACS+", source: "RFC 8907, The Terminal Access Controller Access-Control System Plus (TACACS+) Protocol; this document's objectives write TACACS+"}
+  WAP: {full: "Wireless Access Point", source: "the same document's hardware list, \"Wireless access point (WAP)\"; IEEE 802.11 (access point)"}
+  IGP: {full: "Interior Gateway Protocol", source: "RFC 1930 and RFC 4271 (interior gateway protocol)"}
+  VTP: {full: "VLAN Trunking Protocol", source: "Cisco, VLAN Trunking Protocol (VTP)"}
+  NIC: {full: "Network Interface Card", source: "the singular, as the Security+ and A+ lists print it"}
+  PCI DSS: {full: "Payment Card Industry Data Security Standard", source: "PCI Security Standards Council, PCI Data Security Standard; the CySA+ list prints it so"}
+a-plus-core1:
+  CAC: {full: "Common Access Card", source: "US Department of Defense, Common Access Card (the smart card ID)"}
+  HDMI: {full: "High-Definition Multimedia Interface", source: "HDMI Licensing Administrator, High-Definition Multimedia Interface"}
+  IMAP: {full: "Internet Message Access Protocol", source: "RFC 9051, Internet Message Access Protocol (IMAP) Version 4rev2"}
+  NAT: {full: "Network Address Translation", source: "RFC 3022, Traditional IP Network Address Translator; the Core 2 list prints it so"}
+  RADIUS: {full: "Remote Authentication Dial-in User Service", source: "RFC 2865, Remote Authentication Dial In User Service (RADIUS); the Network+ list prints it so"}
+  SAML: {full: "Security Assertion Markup Language", source: "OASIS, Security Assertion Markup Language (SAML) V2.0"}
+  VNC: {full: "Virtual Network Computing", source: "AT&T Laboratories Cambridge / RealVNC, Virtual Network Computing; the Security+ and Network+ lists print it so"}
+  WISP: {full: "Wireless Internet Service Provider", source: "the same document's objectives (internet connection types), \"Wireless internet service provider (WISP)\""}
+  XXS: {acronym: "XSS", source: "OWASP, Cross Site Scripting (XSS); the Core 2 list prints XSS"}
+a-plus-core2:
+  CAC: {full: "Common Access Card", source: "US Department of Defense, Common Access Card (the smart card ID)"}
+  HDMI: {full: "High-Definition Multimedia Interface", source: "HDMI Licensing Administrator, High-Definition Multimedia Interface"}
+  IMAP: {full: "Internet Message Access Protocol", source: "RFC 9051, Internet Message Access Protocol (IMAP) Version 4rev2"}
+  RADIUS: {full: "Remote Authentication Dial-in User Service", source: "RFC 2865, Remote Authentication Dial In User Service (RADIUS); the Network+ list prints it so"}
+  SAML: {full: "Security Assertion Markup Language", source: "OASIS, Security Assertion Markup Language (SAML) V2.0"}
+  VNC: {full: "Virtual Network Computing", source: "AT&T Laboratories Cambridge / RealVNC, Virtual Network Computing; the Security+ and Network+ lists print it so"}
+  WISP: {full: "Wireless Internet Service Provider", source: "the Core 1 objectives (internet connection types), \"Wireless internet service provider (WISP)\""}
+cysa-plus:
+  ASN: {full: "Autonomous System Number", source: "RFC 1930, Guidelines for creation, selection, and registration of an Autonomous System (AS)"}
+  EPSS: {full: "Exploit Prediction Scoring System", source: "FIRST, Exploit Prediction Scoring System (EPSS)"}
+  DKIM: {full: "DomainKeys Identified Mail", source: "RFC 6376, DomainKeys Identified Mail (DKIM) Signatures; the Security+ and A+ lists print it so"}

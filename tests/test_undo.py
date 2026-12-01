@@ -473,6 +473,8 @@ def test_a_studied_state_is_put_back_byte_for_byte_and_scheduled_as_if_never_und
                 assert undo.undo(sid)["ok"]
                 for d in live["days"].values():
                     d.pop("undos", None)
+                for k in [k for k, d in live["days"].items() if not any(d.values()) and k not in json.loads(before)["days"]]:
+                    del live["days"][k]         # (the first answer of a new day: its record stays, to hold the count of undos)
                 assert json.dumps(live, sort_keys=True) == before, ex
                 undo._used.clear()
                 again = undo.answered(sid, items, _send(sid, ex, not ok)[1], now + 1)

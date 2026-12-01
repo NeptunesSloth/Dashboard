@@ -1,0 +1,61 @@
+# CompTIA's acronym lists, one file per exam (<course id>.tsv: acronym, a tab, the spelled-out form, as printed).
+# Source documents and how they were transcribed: README.md beside this file. Nothing here is ours but the notes.
+#
+# notes: entries KEPT AS PRINTED where the print is CompTIA's own choice among accepted forms (or another real
+# meaning of the acronym). `also` lists spelled-out forms accepted besides the printed one, `also_acr` acronym
+# spellings accepted besides the printed one, `note` is shown with the answer. A note never changes what is shown
+# as the answer. Misprints with one established form are not here: corrections.yaml says what is taught instead.
+security-plus:
+  title: "Security+ acronyms"
+  exam: "CompTIA Security+"
+  code: "SY0-801"
+  doc: "CompTIA Security+ SY0-801 V8 Certification Exam Objectives, Exam Objectives Document Version 2.0 (Copyright 2025)"
+  notes:
+    PIR: {also: ["Post-incident Review"], note: "Also written Post-incident Review."}
+    CI/CD: {also: ["Continuous Integration and Continuous Delivery"], note: "The CD is also read as Continuous Delivery."}
+network-plus:
+  title: "Network+ acronyms"
+  exam: "CompTIA Network+"
+  code: "N10-009"
+  doc: "CompTIA Network+ N10-009 V9 Certification Exam Objectives, Exam Objectives Document Version 6.0 (Copyright 2023, printed 11563-Dec2024)"
+  notes:
+    LC: {also: ["Lucent Connector"], note: "This document's objectives also say Local connector; the connector was made by Lucent, and the A+ lists print Lucent Connector."}
+    SFTP: {also: ["SSH File Transfer Protocol"], note: "The protocol's own name is SSH File Transfer Protocol."}
+    SDN: {also: ["Software-defined Networking"], note: "Also written Software-defined Networking, as the CySA+ list prints it."}
+    BCP: {also: ["Business Continuity Plan"]}
+    MAC: {also: ["Medium Access Control"], note: "IEEE 802 writes Medium Access Control."}
+a-plus-core1:
+  title: "A+ Core 1 acronyms"
+  exam: "CompTIA A+ Core 1"
+  code: "220-1201"
+  doc: "CompTIA A+ Core 1 (220-1201) V15 Certification Exam Objectives, Exam Objectives Document Version 4.0 (Copyright 2024, printed 11273-May2024)"
+  notes:
+    OTP: {also: ["One-time Password", "One-time Passcode"]}
+    NAS: {also: ["Network-attached Storage"], note: "A Network Access Server is a RADIUS client; NAS also means Network-attached Storage, as the Network+ list prints it."}
+    SPICE: {also: ["Simple Protocol for Independent Computing Environments"], note: "The Core 2 list prints the other SPICE, the remote display protocol: Simple Protocol for Independent Computing Environments."}
+    SFTP: {also: ["SSH File Transfer Protocol"], note: "The protocol's own name is SSH File Transfer Protocol."}
+a-plus-core2:
+  title: "A+ Core 2 acronyms"
+  exam: "CompTIA A+ Core 2"
+  code: "220-1202"
+  doc: "CompTIA A+ Core 2 (220-1202) V15 Certification Exam Objectives, Exam Objectives Document Version 4.0 (Copyright 2024, printed 11273-May2024)"
+  notes:
+    OTP: {also: ["One-time Password", "One-time Passcode"]}
+    NAS: {also: ["Network-attached Storage"], note: "A Network Access Server is a RADIUS client; NAS also means Network-attached Storage, as the Network+ list prints it."}
+    SFTP: {also: ["SSH File Transfer Protocol"], note: "The protocol's own name is SSH File Transfer Protocol."}
+cysa-plus:
+  title: "CySA+ acronyms"
+  exam: "CompTIA CySA+"
+  code: "CS0-004"
+  doc: "CompTIA CySA+ CS0-004 V4 Certification Exam Objectives, Exam Objectives Document Version 2.0 (Copyright 2025)"
+  notes:
+    DNS: {also: ["Domain Name System"], note: "The other CompTIA lists and RFC 1034 write Domain Name System."}
+    EPSS: {also: ["Exploitability Prediction Scoring System"]}
+    BAS: {also: ["Breach and Attack Simulation"], note: "Also written Breach and Attack Simulation."}
+    CSIRT: {also: ["Computer Security Incident Response Team"], note: "Also Computer Security Incident Response Team (RFC 2350)."}
+    UEBA: {also: ["User and Entity Behavior Analytics"], note: "Also User and Entity Behavior Analytics."}
+    OpenUBA: {also: ["Open User and Entity Behavior Analytics"], note: "This document's objectives write Open User and Entity Behavior Analytics."}
+    OWASP: {also: ["Open Worldwide Application Security Project"], note: "Since 2023 the project's own name is Open Worldwide Application Security Project."}
+    SDN: {also: ["Software-defined Network"]}
+    YAML: {also: ["YAML Ain't Markup Language"], note: "Its own name today is YAML Ain't Markup Language; it began as Yet Another Markup Language."}
+    YARA: {also: ["YARA: Another Recursive Acronym", "Yet Another Ridiculous Acronym"]}

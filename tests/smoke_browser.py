@@ -364,6 +364,62 @@ def prompts_smoke(pg) -> None:
     # new unit, switched off: those steps open sessions of new certificate units and expect the notes first.
     pg.evaluate("""() => fetch('/api/prompts', { method: 'PUT', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ pre: false }) })""")
+def tables_smoke(pg, errors) -> None:
+    """The subnet chart /24 to /30 from a blank grid: one wrong cell (marked with a cross and what it should be), then
+    the whole table again, clean. Then one round of the Security+ acronyms with one miss, which comes back at the end."""
+    chart = [[f"255.255.255.{256 - 2 ** (32 - p)}" if p > 24 else "255.255.255.0", str(2 ** (32 - p)), str(2 ** (32 - p)), str(2 ** (32 - p) - 2)]
+             for p in range(24, 31)]
+    pg.goto(BASE + "/tests", wait_until="load", timeout=25000)
+    pg.wait_for_selector("#tb-subnet", timeout=10000)
+    pg.click("#tb-subnet")
+    pg.wait_for_selector("#tb-go", timeout=5000)
+    assert not pg.is_checked("#tb-clock"), "the clock is on before it was asked for"
+    pg.click("#tb-go")
+
+    # checking with empty cells asks once, in the page (no dialog): the note says how many would be marked wrong
+    pg.wait_for_selector(".tb-in", timeout=5000)
+    pg.click("#tb-check")
+    assert "28 cells are still empty" in pg.inner_text("#tb-empty") and pg.inner_text("#tb-check") == "Check it as it is"
+    assert not pg.query_selector(".tb-verdict")
+
+    def fill(wrong: bool) -> None:
+        pg.wait_for_selector(".tb-in", timeout=5000)
+        assert pg.locator(".tb-in").count() == 28 and not pg.query_selector("#tb-time")
+        for r, row in enumerate(chart):
+            for c, v in enumerate(row):
+                pg.fill(f".tb-in[data-r='{r}'][data-c='{c + 1}']", "1" if wrong and (r, c) == (2, 1) else v)
+        pg.click("#tb-check")
+    fill(True)
+    pg.wait_for_selector(".tb-verdict.no", timeout=5000)
+    assert pg.locator(".hx-blank.no .hx-mk.no").count() == 1 and pg.locator(".hx-blank.ok .hx-mk.ok").count() == 27
+    assert "should be 64" in pg.inner_text(".hx-blank.no") and "27 of 28" in pg.inner_text(".tb-verdict")
+    pg.click("#tb-again")
+    fill(False)
+    pg.wait_for_selector(".tb-verdict.ok", timeout=5000)
+    assert "Clean, in 2 tries" in pg.inner_text(".tb-verdict")
+    # one acronym round: the third answer wrong; it comes back once at the end, then the round is done
+    rows = dict(ln.split("\t") for ln in (Path(__file__).parent.parent / "nereid" / "acronyms" / "security-plus.tsv").read_text(encoding="utf-8").splitlines() if ln)
+    pg.goto(BASE + "/tests", wait_until="load", timeout=25000)
+    pg.wait_for_selector("[data-acr='security-plus']", timeout=10000)
+    pg.click("[data-acr='security-plus']")
+    pg.wait_for_selector("#tb-go", timeout=5000)
+    pg.click("#tb-go")
+    pg.wait_for_selector("#ac-in:not([disabled])", timeout=5000)
+    seen = 0
+    for _ in range(30):
+        acr = pg.inner_text(".ex > .prompt").strip()
+        pg.fill("#ac-in", "no idea" if seen == 2 else rows[acr])
+        pg.press("#ac-in", "Enter")
+        pg.wait_for_selector(".verdict", timeout=5000)
+        assert pg.query_selector(".verdict.no" if seen == 2 else ".verdict.ok"), f"acronym {acr} graded wrongly"
+        seen += 1
+        pg.click("#ac-next")
+        pg.wait_for_selector("#ac-in:not([disabled]), .summary", timeout=5000)
+        if pg.query_selector(".summary"):
+            break
+    assert seen == 21, f"a round of 20 with one miss is 21 questions, not {seen}"
+    assert "19 of 20" in pg.inner_text(".summary h1")
+    assert not [e for e in errors if "tables" in e], errors
 
 
 def main() -> int:
@@ -1074,6 +1130,8 @@ def main() -> int:
         #     tick or a cross and words; the terminal's prompt follows the mode. Then by night a mock that opens with
         #     one, and its review with the parts marked.
         hands_smoke(pg, errors)
+        # 6g) tables from memory and an acronym list (tables.js): the /24 chart with one wrong cell, then clean; one round
+        tables_smoke(pg, errors)
 
         # 6b) picture lessons: only a small ring sits on the paint, on the exact place. Each number is in the margin
         #     beside the painting, and its line ends on its ring, so what a number points to is never covered.
@@ -1190,7 +1248,7 @@ def main() -> int:
     assert not remote, f"the app spoke with a voice that is not on the device: {remote[:5]}"
     assert len({name for name, _ in spoken}) >= 2, f"expected speech in the course and in the reader: {spoken[:5]}"
     assert not errors, f"JS errors: {errors[:5]}"
-    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), reader comforts (text size, search in a 500,000-character book, My words as a file, the known share of a starter text), library, tests, drills, progress, settings and holiday mode, search (the / key, a result opened in its unit) and the numbers on Progress, an answer undone and given again, a card set aside in a session and brought back (the list, the Library count, its unit's page), a listening conversation with its say-it step, its gaps to fill and its whole line, the voice picker, hands-on questions (a table, a log, a match and a terminal in a study session by day, a mock opening with one by night, every part marked), phone, a picture lesson's callouts, both palettes and the Look setting, a painted Home picture)")
+    print("smoke OK (offline: no request left the app, only local voices spoke; setup, home, study, read (dictionary, PDF, EPUB, EUC-KR Korean, windows-1252 French, Shift_JIS Japanese, GB18030 Chinese), reader comforts (text size, search in a 500,000-character book, My words as a file, the known share of a starter text), library, tests, drills, progress, settings and holiday mode, search (the / key, a result opened in its unit) and the numbers on Progress, an answer undone and given again, a card set aside in a session and brought back (the list, the Library count, its unit's page), a listening conversation with its say-it step, its gaps to fill and its whole line, the voice picker, hands-on questions (a table, a log, a match and a terminal in a study session by day, a mock opening with one by night, every part marked), the subnet chart written from memory (a wrong cell marked, then clean) and an acronym round, phone, a picture lesson's callouts, both palettes and the Look setting, a painted Home picture)")
     return 0
 
 

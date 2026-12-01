@@ -171,6 +171,7 @@ def blank() -> dict:
         "pace": {},                   # course -> {per_day, exam, final}: a pace per course, an exam date (pace.py)
         "tally": {"since": "", "days": {}, "all": {}},   # reviews answered / right per course and day (standing.py): the pass rate on Progress
         "prompts": {"on": {"sure": True, "why": "auto", "pre": True}, "sure_wrong": {}, "pre": {}},   # prompts.py: the switches, sure but wrong, pre-questions offered
+        "tables": {"clean": {}, "acr": {}},   # tables written from memory, acronym lists (tables.py): practice only, never scheduled
     }
 
 
@@ -325,6 +326,8 @@ def sanitize(data: dict) -> dict:
     st["tally"] = standing.sanitize(data.get("tally"))
     from . import prompts            # local import, as above
     st["prompts"] = prompts.sanitize(data.get("prompts"))
+    from . import tables             # local import, as above
+    st["tables"] = tables.sanitize(data.get("tables"))
     return st
 
 

@@ -745,6 +745,17 @@ from . import shelf_known  # noqa: E402
 app.include_router(shelf_known.api, dependencies=API)
 
 
+# tables written from memory and the official acronym lists (tables.py; the page's side: tables.js), behind the same token guard
+from . import tables  # noqa: E402
+
+app.include_router(tables.api, dependencies=API)
+
+
+@app.get("/tables.js")
+def tables_js():
+    return _file("tables.js", "text/javascript")
+
+
 @app.get("/api/stats", dependencies=API)
 def stats(days: int = Query(default=60, ge=7, le=365)):
     return engine.stats(days)

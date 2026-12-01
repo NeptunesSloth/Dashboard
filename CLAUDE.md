@@ -69,6 +69,10 @@ nereid/
   listening.py  the Listening add-on: what a word counts as per language (coverage, used by the validator,
                 the checker and the run-time gate), the draw of questions, grading a conversation, the follow-ups
                 (which words of a line are blanked, grading them), the routes' logic
+  tables.py     tables written from memory (subnet charts, powers of two, a course's port table: drills.PORTS limited
+                to what its items teach, TAUGHT) and CompTIA's acronym lists; practice only (state["tables"])
+  acronyms/     CompTIA's acronym lists, one .tsv per exam AS PRINTED; corrections.yaml (misprints taught in their
+                established form, each with its source) and index.yaml (titles; notes for prints kept); README there
   streak.py     the study streak: rest days in reserve, holiday mode (state["streak"])
   mock.py       a finished test kept whole for its review (newest 20; older keep the summary), the forward-only
                 mock (answers taken one by one: /api/test/step), flags and seconds per question
@@ -548,3 +552,12 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   quarter of the weak and secure pools is held back each day (`games._held`).
   The Play page and the rounds use the shared components (panel, btn, opts, verdict, the session frame); the
   "play" block at the end of `main.css` adds layout and each game's icon block, through the tokens (a test refuses a hard-coded colour there).
+- **Tables from memory and the acronym lists** (`tables.py`, `static/tables.js`, on the Tests page's drills;
+  `tests/test_tables_acronyms.py`): a blank grid graded cell by cell on the server, again until clean; acronym rounds
+  of 20 both ways. Nothing is scheduled: `state["tables"]` keeps per table the last clean day and tries, per list the
+  place and the misses. The lists come from the five CompTIA objectives PDFs (`acronyms/README.md`). **The .tsv
+  files stay exactly as printed**; a plain misprint is corrected in `corrections.yaml` (taught form + source; the
+  print accepted and named "CompTIA's list prints: …"; one acronym taught the same in every list), a print that is
+  CompTIA's own choice stays, with the other form accepted, in `index.yaml` notes. One slip is forgiven only inside a
+  word of 8+ letters and never when the slip makes a word of the lists or the cert courses (`_slip`, `_vocab`).
+  Transports: `drills.BOTH_TOO` (389, 443, 3389) take TCP or Both.

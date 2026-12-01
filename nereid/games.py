@@ -536,7 +536,8 @@ def _port_q(r: random.Random, weights: dict[str, int]) -> dict:
                 "why": f"Port {port} ({proto}) is {name}.", "port": port, "ask": "Type the service"}
     both = proto == "TCP and UDP"
     return {"q": f"Does {name} (port {port}) use TCP, UDP or both?",
-            "a": ["both", "tcp and udp", "udp and tcp", "tcp/udp", "tcp udp", "tcp & udp"] if both else [proto.lower()],
+            "a": ["both", "tcp and udp", "udp and tcp", "tcp/udp", "tcp udp", "tcp & udp"] if both
+            else [proto.lower(), *(["both", "tcp and udp", "udp and tcp", "tcp/udp", "tcp udp", "tcp & udp"] if port in drills.BOTH_TOO else [])],
             "show": "Both (TCP and UDP)" if both else proto, "why": f"{name}: port {port} ({proto}).", "port": port,
             "ask": "Type TCP, UDP or both"}
 
