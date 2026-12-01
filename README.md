@@ -108,7 +108,7 @@ you still have it.
    Nereid makes by itself are on the same disk as your progress, so they are lost with it. (In Nereid, Progress
    has "Download backup" under Settings: it saves your progress as one file, without your books.)
    Nereid also keeps dated copies of your progress by itself, in the `nereid_state.json.backups` folder beside
-   it: one for each of the last 7 days, 8 weeks and 12 months. If your progress file is ever damaged or
+   it: one for each of the last 7 days, 8 weeks and 12 months in which Nereid was used. If your progress file is ever damaged or
    missing, Nereid starts from the newest of them. That folder is on the same disk too, so it goes to the USB
    stick with the rest of the Nereid folder.
 6. Keep two spares on the USB stick. The zip you unzipped: unzipping it again repairs anything in the Nereid
@@ -195,7 +195,7 @@ and Swearing & slang are optional add-ons of a language, switched on in the Libr
   list until you answer it right, and one tap starts a session of just those.
 - **Undo**: "Undo this answer" under a verdict takes back a slip of the hand, once a card a day.
 - **Set a card aside**: a card you think is wrong is not asked or counted until you bring it back.
-- **Search** (the Library, or / on any page): every item of your courses, by word, meaning, term or id.
+- **Search** (the Library, or / on any page but Read and Play, and not while a session, a test or a typing box is open): every item of your courses, by word, meaning, term or id.
 - **Recall from a blank page** (a unit's page): write what you remember, then tick the unit's key points.
 - **Contrast sets**: items that are easy to mix up, asked back to back.
 - **Listening practice** (languages): hear a word or phrase you already know,

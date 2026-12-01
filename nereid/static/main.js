@@ -647,14 +647,14 @@ function offerPlacement(ids) {
   const line = (r) => {
     if (!r.p) return `<span class="dim small">${esc(r.sub)}</span>`;
     const where = r.p.level ? `, you start at ${esc(r.lang)} ${esc(r.p.level)}` : '';
-    return `<span class="dim small">Tested: ${num(r.p.right)}/${num(r.p.asked)} right, ${num(r.p.passed_units)} unit${num(r.p.passed_units) === 1 ? '' : 's'} known${where}</span>`;
+    return `<span class="dim small">Tested: ${num(r.p.right)}/${num(r.p.asked)} right, ${num(r.p.passed_units)} unit${num(r.p.passed_units) === 1 ? '' : 's'} passed${where}</span>`;
   };
   const todo = rows.filter((r) => !r.p);
   // what the test does, said for the kinds of course on this page (a language is a ladder; a certificate is not)
-  const how = `${rows.some((r) => r.lang) ? ' A language test stops at your level: the first two units in a row that you do not know.' : ''}${rows.some((r) => r.cert)
-    ? ` A certificate test stops after ${num(PLACEMENT.blank)} units in a row with nothing right; once you know a unit, it asks about every unit, ${num(PLACEMENT.cap)} questions at most.` : ''}`;
+  const how = `${rows.some((r) => r.lang) ? ' A language test stops at your level: the first two units in a row that you do not pass.' : ''}${rows.some((r) => r.cert)
+    ? ` A certificate test stops after ${num(PLACEMENT.blank)} units in a row with nothing right; once you pass a unit, it asks about every unit, ${num(PLACEMENT.cap)} questions at most.` : ''}`;
   view.innerHTML = `<div class="found"><h1>${todo.length ? 'Find your level' : 'Your levels are set'}</h1>
-    <p class="dim">A placement test asks two or three questions about each unit, in order.${how} Press “I don't know” rather than guess. Units you already know are skipped (they come back as reviews, so a lucky guess is caught). You can test again later from the Library.</p>
+    <p class="dim">A placement test asks two or three questions about each unit, in order.${how} Press “I don't know” rather than guess. The items of a unit you pass are skipped in study (they come back as reviews, so a lucky guess is caught). You can test again later from the Library.</p>
     ${rows.map((r) => `<div class="place-row ${r.p ? 'done' : 'test'}"><span class="grow"><b>${esc(r.title)}</b><br>${line(r)}</span>
       ${r.p ? '<span class="tag">Done</span>' : `<button class="btn primary" data-place="${esc(r.id)}">Take the test</button>`}</div>`).join('')}
     <div class="foot"><button class="btn ${todo.length ? '' : 'primary'} big" id="pl-skip">${todo.length ? 'Skip the tests and start from the beginning' : 'Continue'}</button></div></div>`;
@@ -694,7 +694,7 @@ async function runPlacement(course, done) {
         await refresh();
         view.innerHTML = `<div class="session summary"><h1>${res.passed_units ? 'Your level is found' : 'You start at the beginning'}</h1>
           <p class="dim">${esc(title)}${num(res.early) ? `. The test stopped early: nothing right in ${num(res.early)} units in a row.` : ''}</p>
-          <div class="gains"><div><b class="num">${num(res.passed_units)}/${num(res.units)}</b><span>units known</span></div><div><b class="num">${num(res.placed)}</b><span>items skipped</span></div>
+          <div class="gains"><div><b class="num">${num(res.passed_units)}/${num(res.units)}</b><span>units passed</span></div><div><b class="num">${num(res.placed)}</b><span>items skipped</span></div>
             <div><b class="num">${num(res.right)}/${num(res.asked)}</b><span>answered right</span></div></div>
           <p>${res.start_at ? `You will start at <b>${res.level ? `${esc(title)} ${esc(res.level)}: ` : ''}${esc(res.start_at)}</b>.` : 'You tested out of the whole course. It will come back as reviews.'}
             ${res.placed ? ' The items you skipped return for a quick check over the next two weeks.' : ''}</p>

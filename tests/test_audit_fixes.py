@@ -186,6 +186,10 @@ def test_the_placement_page_says_the_rule_the_server_keeps():
     m = re.search(r"const PLACEMENT = \{ blank: (\d+), cap: (\d+) \};", src)
     assert m and (int(m[1]), int(m[2])) == (engine.PLACEMENT_BLANK, engine.PLACEMENT_MAX_QUESTIONS)
     assert "stops when it finds your level" not in src
+    # QA P2F-6: "known" is right in three or more sessions; placement passes units and skips their items
+    start, end = src.index("const PLACEMENT = "), src.index("units passed")
+    assert "known" not in src[start:end + 200] and "know a unit" not in src
+    assert "marked known" not in (STATIC / "learned.js").read_text(encoding="utf-8")
 
 
 # ---------------------------------------------------------------- 10: a large backlog

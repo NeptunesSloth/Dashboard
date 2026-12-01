@@ -695,7 +695,7 @@ def test_the_checklist_in_the_zip_is_the_readme_section_and_says_only_what_is_so
     assert "Set this card aside" in page and "Cards set aside" in page and '"Set this card aside"' in text
     assert "<h2>Check the date</h2>" in page and "The date is right" in page and '"Check the date"' in text
     assert 'BACKUPS_SUFFIX = ".backups"' in state
-    assert "KEEP_DAILY, KEEP_WEEKLY, KEEP_MONTHLY = 7, 8, 12" in state and "last 7 days, 8 weeks and 12 months" in text
+    assert "KEEP_DAILY, KEEP_WEEKLY, KEEP_MONTHLY = 7, 8, 12" in state and "last 7 days, 8 weeks and 12 months in which Nereid was used" in text
     assert "nereid_state.json.backups folder" in text and "goes to the USB stick" in text
 
 

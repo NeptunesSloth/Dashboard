@@ -119,7 +119,6 @@ START_FILES = {
     "start.sh": ("start.sh", False, True),
     "launch.py": ("launch.py", False, False),
 }
-# A line of a start file that begins with this is a note for whoever edits it next: it is left out of the zip.
 
 SKIP_DIRS = {"__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".git", "node_modules"}
 SKIP_SUFFIXES = (".pyc", ".pyo", ".tmp", ".swp", "~", ".orig", ".rej")

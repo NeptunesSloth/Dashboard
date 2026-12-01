@@ -146,7 +146,7 @@ export async function drawStanding(el, ctx) {
       ${ctx.rowBody(key, `<h3 class="st-h">By unit</h3>${units(c)}`)}</div>`;
   };
   el.innerHTML = `<h2 id="st-h">Reviews and time</h2>
-    <p class="dim small">A review is a card answered again after it was met; right means right the first time it was asked in that session. A card a placement test marked known counts that test as one of its sessions once it has been asked in study. Your recall target is ${target}% (Settings). ${s.since ? `Reviews per course are counted from ${esc(longDay(s.since))}.` : 'Reviews per course are counted from the next one you answer.'} Under 20 answers a share is given as a count.</p>
+    <p class="dim small">A review is a card answered again after it was met; right means right the first time it was asked in that session. A card skipped by a placement test (its unit passed) counts that test as one of its sessions once it has been asked in study. Your recall target is ${target}% (Settings). ${s.since ? `Reviews per course are counted from ${esc(longDay(s.since))}.` : 'Reviews per course are counted from the next one you answer.'} Under 20 answers a share is given as a count.</p>
     <div class="st-time">
       <p><b class="num">${esc(mins(today.min, num))}</b> <span class="dim">today</span> · <b class="num">${esc(mins(week.min, num))}</b> <span class="dim">this week</span></p>
       <div class="scroll-x"><table class="items st-weeks"><caption class="dim small">Minutes in finished sessions, by week (Monday to Sunday)</caption><tbody>
