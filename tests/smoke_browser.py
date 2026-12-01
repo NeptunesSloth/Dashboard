@@ -509,7 +509,7 @@ def main() -> int:
 
         # 2) the home page: today's work, the courses, the streak; the nav names every section in plain words
         nav = [t.strip() for t in pg.locator("#nav a .lbl").all_inner_texts()]
-        assert nav == ["Home", "Study", "Read", "Library", "Tests", "Play", "Progress"], nav
+        assert nav == ["Home", "Study", "Read", "Library", "Tests", "Play", "Progress", "Help"], nav
         assert pg.query_selector(".course-row") and pg.query_selector(".facts"), "the home page lost its courses or its streak"
         shown = pg.inner_text("body").lower()
         for word in ("sect", "disciple", "cultivat", " qi", "realm", "elder"):
@@ -747,6 +747,21 @@ def main() -> int:
         pg.wait_for_selector("#standing-panel .st-time", timeout=10000)
         st_text = pg.inner_text("#standing-panel")
         assert "Reviews right, 30 days" in st_text and "right in three or more sessions" in st_text and "this week" in st_text, st_text
+
+        # 4b) Help (help.js): opened from its link, the contents go to a section, Back returns; "/" stays the browser's
+        pg.click("#view .foot-note a[href='/help']")
+        pg.wait_for_selector("#help-top", timeout=10000)
+        pg.click(".help-toc a[href='#help-backups']")
+        pg.wait_for_function("() => document.activeElement && document.activeElement.id === 'help-backups-h'", timeout=5000)
+        assert pg.url.endswith("/help#help-backups") and pg.evaluate("window.scrollY") > 200, pg.url
+        assert "nereid_state.json" in pg.inner_text("#help-backups")
+        pg.keyboard.press("/")
+        assert pg.url.endswith("/help#help-backups"), "/ left the help page"
+        pg.go_back()
+        pg.wait_for_selector("#help-top", timeout=10000)
+        assert pg.url.endswith("/help") and pg.evaluate("window.scrollY") < 50, pg.url
+        pg.go_back()
+        pg.wait_for_selector("#standing-panel", timeout=10000)                    # back where it was opened from
 
         # 4b) Play: the five games are listed; a port run (always there) starts, grades a typed answer and stops
         pg.goto(BASE + "/play", wait_until="load", timeout=25000)

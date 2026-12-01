@@ -114,6 +114,7 @@ nereid/
                 handwriting.js (writing pad, live stroke hints, demo, self-check),
                 voices.js (speech: local voices only, and the learner's choice among them; every other file speaks through it),
                 listening.js (a conversation heard before it is read: player, questions, transcript, the say-it step, follow-ups),
+                help.js (the help page, /help: the learner's manual, drawn even with the program stopped),
                 draw.js (everything drawn inline: the icons, the sloth mark, a course's ring, the week's
                 pebbles / moons, the Home still life and the Neptune canvas), art/pic_*.webp (the picture
                 lessons' paintings; plus home_day.webp / home_night.webp, the two painted Home pictures: delete
@@ -206,6 +207,10 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   or wrong-date answer that wrote nothing), so it never spends the card's undo of the day; a newer session opened
   since has its own refusal ("Another session was started after this one…").
 - **Don't hand-tune FSRS constants.**
+- **Help** (`static/help.js`, `/help`; the nav's last line on the rail, the Progress foot, setup, the "not running" page and
+  the saving notice link to it): plain words for the learner. Every button or page name it quotes goes through `nm()` and every
+  number through `N`; `tests/test_help.py` finds each name word for word in the app and compares each number with its
+  constant, so renaming a button or changing a rule breaks the test until the help says it too. "/" does not leave it.
 - **Escape every string** with `esc()` before `innerHTML`; `main.js` passes
   every number it prints through `num()`.
 - **The look** (`main.css`; `tests/test_look.py` and the smoke test hold it): ONE set of components in

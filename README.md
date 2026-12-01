@@ -127,6 +127,8 @@ you still have it.
 
 After this, nothing in Nereid needs the internet.
 
+Nereid has its own help page: Help, in the menu (and on the Progress page). It says what each part does and what to do when something goes wrong.
+
 ## What is in it
 
 **Courses** (about 22,000 items, all original, each independently re-checked)
@@ -195,7 +197,7 @@ and Swearing & slang are optional add-ons of a language, switched on in the Libr
   list until you answer it right, and one tap starts a session of just those.
 - **Undo**: "Undo this answer" under a verdict takes back a slip of the hand, once a card a day.
 - **Set a card aside**: a card you think is wrong is not asked or counted until you bring it back.
-- **Search** (the Library, or / on any page but Read and Play, and not while a session, a test or a typing box is open): every item of your courses, by word, meaning, term or id.
+- **Search** (the Library, or / on any page but Read, Play and Help, and not while a session, a test or a typing box is open): every item of your courses, by word, meaning, term or id.
 - **Recall from a blank page** (a unit's page): write what you remember, then tick the unit's key points.
 - **Contrast sets**: items that are easy to mix up, asked back to back.
 - **Listening practice** (languages): hear a word or phrase you already know,

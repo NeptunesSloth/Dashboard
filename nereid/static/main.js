@@ -18,6 +18,7 @@ import { playStart, playPanels, unitPractice } from '/langpractice.js';
 import { offerUndo } from '/undo.js';
 import { unitRecall, renderRecall, drawSwitches } from '/recall.js';      // unit recall from a blank page (recall.py)
 import { contrastSession, contrastCard, contrastEntry, contrastLines } from '/contrast.js';      // contrast sets (contrast.py)
+import { renderHelp } from '/help.js';          // the help page, /help
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -65,7 +66,7 @@ function drawNotice() {
   const el = $('#notice'); if (!el) return;
   el.hidden = !noticeText; el.className = `notice${unsaved ? ' bad' : ''}`;
   el.innerHTML = noticeText ? `<p><b>${unsaved ? 'Your progress is not being saved.' : 'About your saved progress.'}</b> ${esc(noticeText)}</p>
-    ${unsaved ? '' : '<button type="button" class="btn" id="notice-ok">I have read this</button>'}` : '';
+    ${unsaved ? '<p class="small"><a href="/help#help-unsaved" data-link>What to do: Help</a></p>' : '<button type="button" class="btn" id="notice-ok">I have read this</button>'}` : '';
   const ok = $('#notice-ok');
   if (ok) ok.onclick = async () => { const r = await api('/api/problem/seen', {}); if (r.ok !== false) setNotice(r.problem, r.unsaved); };
 }
@@ -263,6 +264,8 @@ async function go(path, push = true) {
   herePath = path;
   const url = new URL(path, location.origin);
   await refresh();
+  // the help reads even when the program has stopped, and before a course is chosen: that is when it is wanted
+  if (url.pathname === '/help') { document.body.classList.remove('setup'); renderHelp({ view, app: appName, ov: () => OV }); return; }
   if (!OV || (lastFail && lastFail.gone)) {
     // Nothing came back: the program is not running, which is said in place of the page asked for (it could only show
     // what was true before it stopped). Anything else the server said, such as a missing token, is said as it is.
@@ -271,6 +274,7 @@ async function go(path, push = true) {
       : `<div class="panel stopped"><h2>${esc(name)} is not running</h2>
       <p>${esc(name)} is a program on this computer, and this page only shows it. The program has stopped: its black window was closed, or the computer was restarted.</p>
       <p>To start it again, ${esc(howToStart())} and wait for its black window to open. Then press Try again.</p>
+      <p><a href="/help#help-stopped" data-link>Help</a> opens even while it is stopped.</p>
       <p class="dim">${unsaved ? 'Saving had stopped working before it stopped (the notice above said so): what was done after that was not saved. Your answers before then are.' : 'Your answers up to then are saved.'}</p>
       <button class="btn primary" id="retry">Try again</button></div>`;
     $('#retry').onclick = () => go(path, false); return;
@@ -290,6 +294,8 @@ window.addEventListener('popstate', () => go(location.pathname + location.search
 ICON.play = PLAY_ICON;
 ROUTES['/play'] = (params) => renderPlay(params, { api, esc, num, toast, view, go: (p) => go(p), setKeys: (fn) => { keyHandler = fn; } });
 NAV.splice(NAV.length - 1, 0, ['/play', 'play', 'Play']);
+ROUTES['/help'] = () => {};      // (drawn by go() itself: help.js)
+NAV.push(['/help', 'help', 'Help']);
 
 /* ---------------- language practice (langpractice.js): put a conversation back, review by ear; this is its whole hook
    (with one line in renderUnit): two entries on Play under the games, a run at /play?putback=<id> ---------------- */
@@ -305,7 +311,7 @@ ROUTES['/play'] = ((games) => async (params) => {
 const learnedCtx = () => ({ api, esc, num, toast, view, go: (p) => go(p), ov: () => OV, refresh, courseLabel, asideForm, rowToggle, rowBody, bindRows });
 // "/" outside a session, a test, a typing box, the reader and the games (their keys are their own): the Library's search box
 document.addEventListener('keydown', async (e) => {
-  if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || leaveGuard || !OV || !OV.onboarded || ['/read', '/play'].includes(location.pathname)) return;
+  if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || leaveGuard || !OV || !OV.onboarded || ['/read', '/play', '/help'].includes(location.pathname)) return;
   if (document.body.classList.contains('in-session') || e.target.closest('input, textarea, select, [contenteditable]')) return;
   e.preventDefault();
   if (!$('#find-q')) await go('/library');
@@ -351,6 +357,7 @@ function renderSetup() {
       <p id="f-err" class="err" role="alert"></p>
       <button class="btn primary big" id="f-go">Begin</button></div>
     <p class="setup-restore small dim">Studied with ${esc(appName())} before? <label class="linkish" tabindex="0" role="button" id="f-restore-l">Restore a backup<input type="file" id="f-restore" accept="application/json,.json" hidden></label></p>
+    <p class="setup-restore small dim">How it all works: <a href="/help" data-link>Help</a>.</p>
   </div>`;
 
   const root = view.querySelector('.setup-page');
@@ -2032,7 +2039,7 @@ async function renderProgress(params) {
       <div class="setting"><div class="grow"><b>Backup</b>${backupLines()}</div>
         <button class="btn" id="set-exp">Download backup</button><label class="btn">Restore<input type="file" id="set-imp" accept="application/json,.json" hidden></label></div>
     </section>
-    <p class="dim small foot-note">Everything runs on this device: no account, no internet, nothing sent anywhere.</p>`;
+    <p class="dim small foot-note">Everything runs on this device: no account, no internet, nothing sent anywhere. How everything works, and what to do when something goes wrong: <a href="/help" data-link>Help</a>.</p>`;
   const save = async (patch) => { const r = await api('/api/settings', patch, 'PUT'); if (r.ok === false) toast(r.error); else { Object.assign(OV.settings, r); toast('Saved.'); } };
   drawVoices();
   drawPace($('#pace-rows'), { api, esc, num, toast });      // new items a day per course (tests.js)

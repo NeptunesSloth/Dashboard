@@ -1343,3 +1343,23 @@ textarea.in[readonly] { min-height: 12rem; }
 /* a set of look-alike characters (己 / 已): drawn large in the options and side by side, so the strokes can be told apart */
 .opts[data-contrast="glyph"] .opt span { font-size: 2.6rem; line-height: 1.15; }
 .cs-a.cs-glyph { font-size: 3.4rem; font-weight: 400; line-height: 1.2; }
+
+/* ---- help (help.js): one page of sections, the shared panel and its type; tokens only ---- */
+.help h3 { margin: 22px 0 6px; font-size: 1.12rem; }
+.help h2, .help h3, .help h1 { scroll-margin-top: 18px; }
+.help h2:focus, .help h3:focus, .help h1:focus { outline: none; }
+.help h2:focus-visible, .help h3:focus-visible, .help h1:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 6px; }
+.help-sec p, .help-sec li { max-width: 68ch; line-height: 1.55; }
+.help-list { padding-left: 1.3em; margin: 6px 0 12px; }
+.help-list li + li { margin-top: 4px; }
+.help-toc h2 { font-size: 1.2rem; margin-bottom: 8px; }
+.help-toc > ol { margin: 0; padding-left: 1.4em; columns: 2 280px; column-gap: 36px; }
+.help-toc li { break-inside: avoid; margin: 5px 0; }
+.help-toc ol ol { padding-left: 1.2em; margin: 4px 0 8px; font-size: .94rem; }
+.help-up { margin: 18px 0 0; font-size: .92rem; }
+.help .folder { font-family: var(--mono); font-size: .9em; overflow-wrap: anywhere; }
+/* Help in the nav: the last line of the rail, quiet; on a phone's bar it gives way (Progress links to it) */
+#nav a[href="/help"] { display: none; }
+@media (min-width: 900px) {
+  #nav a[href="/help"] { display: flex; margin-top: auto; font-size: .96rem; font-weight: 600; }
+}

@@ -1,9 +1,9 @@
 // Service worker: keeps the app shell available offline.
 // Network-first, so an updated server is picked up at once; the cache is only
 // the fallback. API calls are never cached (they are your live progress).
-const CACHE = 'nereid-shell-v27';      // a new name: activate drops every other cache, so an older shell is replaced
-const SHELL = ['/', '/look.js', '/main.js', '/draw.js', '/reader.js', '/pictures.js', '/hands.js', '/handwriting.js', '/voices.js', '/listening.js', '/games.js', '/tests.js', '/learned.js', '/prompts.js', '/undo.js', '/tables.js', '/recall.js', '/contrast.js', '/langpractice.js', '/main.css', '/icon.svg', '/manifest.webmanifest'];
-const PAGES = ['/', '/study', '/read', '/library', '/tests', '/trials', '/play', '/progress'];
+const CACHE = 'nereid-shell-v28';      // a new name: activate drops every other cache, so an older shell is replaced
+const SHELL = ['/', '/look.js', '/main.js', '/draw.js', '/reader.js', '/pictures.js', '/hands.js', '/handwriting.js', '/voices.js', '/listening.js', '/games.js', '/tests.js', '/learned.js', '/prompts.js', '/undo.js', '/tables.js', '/recall.js', '/contrast.js', '/langpractice.js', '/help.js', '/main.css', '/icon.svg', '/manifest.webmanifest'];
+const PAGES = ['/', '/study', '/read', '/library', '/tests', '/trials', '/play', '/progress', '/help'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

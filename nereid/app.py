@@ -96,6 +96,7 @@ def _file(name: str, media: str | None = None) -> FileResponse:
 @app.get("/tests")
 @app.get("/trials")          # the page's address before the rename: old bookmarks still open it
 @app.get("/progress")
+@app.get("/help")
 def page():
     # The one page. Its title carries the app's name, which lives in one place (engine.APP_NAME).
     html = (STATIC / "index.html").read_text(encoding="utf-8").replace("{{APP}}", engine.APP_NAME)
@@ -132,6 +133,11 @@ def vendor(name: str):
 @app.get("/tests.js")
 def tests_js():
     return _file("tests.js", "text/javascript")
+
+
+@app.get("/help.js")       # the help page (static/help.js)
+def help_js():
+    return _file("help.js", "text/javascript")
 
 
 @app.get("/hands.js")
