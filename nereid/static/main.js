@@ -1472,7 +1472,7 @@ function renderLibrary(params) {
     const curIdx = t.stages.findIndex((x) => x.current);
     const strip = `<ol class="stages" aria-label="Levels">${t.stages.map((x) => {
       const cls = t.enrolled && x.current ? 'now' : x.pct >= 100 ? 'done' : '';
-      return `<li class="stage ${cls}" ${t.enrolled && x.current ? 'aria-current="step"' : ''} title="${esc(x.title)}: ${num(x.seen)} of ${num(x.total)} met">
+      return `<li class="stage ${cls}" ${t.enrolled && x.current ? 'aria-current="step"' : ''} title="${esc(x.title)}: ${num(x.seen)} of ${num(x.total)} learned">
         <b>${esc(x.level)}</b><span class="bar thin"><i style="width:${num(x.pct)}%"></i></span><span class="pct num">${num(x.pct)}%</span></li>`;
     }).join('')}</ol>`;
     const cur = curIdx >= 0 ? t.stages[curIdx] : null;

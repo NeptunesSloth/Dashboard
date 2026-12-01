@@ -131,15 +131,20 @@ def unnote(st: dict, pack_id: str, day: str, right: bool) -> None:
 # the view
 # ---------------------------------------------------------------------------
 def _groups(st: dict) -> list[dict]:
-    """The courses as the learner knows them: a language (its levels and add-ons) is one, a certificate is one."""
+    """The courses as the Courses panel above them shows them (main.js studyLines): a language's levels are one (its
+    number is the levels only), each add-on taken is its own line, a certificate is one. So the two panels give a
+    language the same number of cards learned, and the same count set aside, as Home and the Library."""
     out, seen = [], set()
     for pid in engine._enrolled(st):
-        t, _ = packs.track_of(pid)
-        if t:
+        t, role = packs.track_of(pid)
+        if t and role == "addon":
+            out.append({"id": pid, "title": f"{t['language']} · {str(packs.get(pid)['title']).split(' — ')[-1]}",
+                        "kind": "language", "packs": [pid], "lang": t.get("lang", "")})
+        elif t:
             if t["id"] in seen:
                 continue
             seen.add(t["id"])
-            mine = [p for p in [*t["stages"], *t["addons"]] if p in st["settings"]["courses"] and packs.get(p)]
+            mine = [p for p in t["stages"] if p in st["settings"]["courses"] and packs.get(p)]
             out.append({"id": t["id"], "title": t["language"], "kind": "language", "packs": mine, "lang": t.get("lang", "")})
         else:
             p = packs.get(pid)

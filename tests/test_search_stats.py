@@ -549,3 +549,38 @@ def test_homes_days_marked_and_progress_days_with_study_time_say_what_each_count
 def dt_weekday(t: float) -> int:
     import datetime
     return datetime.datetime.fromtimestamp(t, datetime.timezone.utc).weekday()
+
+
+def test_one_word_one_meaning_and_one_grouping_on_every_panel(real):
+    """QA N2: Progress gave Spanish "32 learned" in its Courses panel (the levels) and "63 met" in Reviews and time
+    (levels and add-ons summed), with "1 set aside" against "3"; the top tile counted every course ever met. Now:
+    learned = met (has a card), known = right in three or more sessions; a language's levels are one line and each
+    add-on its own, on every panel; the top tiles are the courses being studied."""
+    engine.enroll("spanish")
+    engine.enroll("spanish-pictures")
+    engine.enroll("security-plus")
+    st = state.get()
+    es = [it for u in packs.get("spanish-a1")["units"][:2] for it in u["items"]]
+    pics = [it for u in packs.get("spanish-pictures")["units"][:1] for it in u["items"]]
+    for i, it in enumerate(es[:12] + pics[:5]):
+        st["cards"][it["id"]] = _card(5.0, due=T0 + DAY, reps=3, ok=3 if i % 2 else 1)
+    st["aside"][es[20]["id"]] = {"ts": T0, "note": ""}
+    st["aside"][pics[7]["id"]] = {"ts": T0, "note": ""}
+    st["aside"][pics[8]["id"]] = {"ts": T0, "note": ""}
+    sec = packs.get("security-plus")["units"][0]["items"][0]
+    st["cards"][sec["id"]] = _card(5.0, due=T0 + DAY, reps=3, ok=3)
+    ov = engine.overview(now=T0)
+    groups = {c["id"]: c for c in standing.view(now=T0)["courses"]}
+    t = next(x for x in ov["tracks"] if x["id"] == "spanish")
+    p = next(c for c in ov["courses"] if c["id"] == "spanish-pictures")
+    assert (groups["spanish"]["met"], groups["spanish"]["total"], groups["spanish"]["aside"]) == (t["seen"], t["total"], t["aside"]) == (12, t["total"], 1)
+    assert (groups["spanish-pictures"]["met"], groups["spanish-pictures"]["total"], groups["spanish-pictures"]["aside"]) == (p["seen"], p["total"], p["aside"]) == (5, p["total"], 2)
+    assert groups["spanish-pictures"]["title"].startswith("Spanish · ")
+    assert groups["spanish"]["learned"] == 6 and groups["spanish-pictures"]["learned"] == 2          # known: right in 3+
+    # the top tile is the Courses panel summed; a course stopped is in neither, and its cards are kept
+    assert engine.stats(now=T0)["cards"] == 12 + 5 + 1
+    engine.enroll("security-plus", False)
+    assert engine.stats(now=T0)["cards"] == 12 + 5 and sec["id"] in st["cards"]
+    js = (STATIC / "learned.js").read_text(encoding="utf-8")
+    assert "cards known: right in three or more sessions · ${num(c.met).toLocaleString('en')} learned" in js
+    assert '<th scope="col">Learned</th><th scope="col">Known: right in 3+ sessions</th>' in js and "Items met" not in js

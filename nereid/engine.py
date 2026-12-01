@@ -2809,6 +2809,9 @@ def stats(days: int = 60, now: float | None = None) -> dict:
         forecast = [0] * 14
         aside = _aside(st)
         live = [c for iid, c in st["cards"].items() if c.get("reps") and iid not in aside]      # a card set aside is in no count
+        index, studied = packs.item_index(), set(_enrolled(st))
+        mine = [c for iid, c in st["cards"].items() if c.get("reps") and iid not in aside
+                and (index.get(iid) or {}).get("pack") in studied]
         for c in live:
             idx = max(0, int((c["due"] - eod) // 86400) + 1) if c["due"] > eod else 0
             if idx < 14:
@@ -2819,5 +2822,7 @@ def stats(days: int = 60, now: float | None = None) -> dict:
                 "answers": tot_a, "active_days": sum(1 for x in out if x["answers"]),
                 "undos": sum(x["undos"] for x in out),
                 "minutes": round(sum(x["secs"] for x in out) / 60),
-                "cards": len(live), "mastered": sum(1 for c in live if c["s"] >= MATURE_DAYS),
+                # the top tiles: the cards learned (met) and mastered in the courses being studied, the sum of the
+                # Courses panel's lines (a course stopped keeps its cards, and they count again if it is studied again)
+                "cards": len(mine), "mastered": sum(1 for c in mine if c["s"] >= MATURE_DAYS),
                 "aside": sum(1 for iid in aside if iid in packs.item_index())}

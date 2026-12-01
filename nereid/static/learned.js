@@ -125,20 +125,20 @@ export async function drawStanding(el, ctx) {
   // a course: its pass rate, its cards right in three or more sessions; Details: per unit, and a certificate's domains
   const domains = (c) => (c.domains && c.domains.length ? `<h3 class="st-h">Exam domains, weakest first</h3>
       <p class="dim small">Every answer: in study (each card’s first answer of a session, a new card’s first answer too; a placement test’s mark counts as one) and in tests.</p>
-      <div class="scroll-x"><table class="items st-dom"><thead><tr><th scope="col">Domain</th><th scope="col">Weight</th><th scope="col">Items met</th><th scope="col">Answered right</th><th scope="col"><span class="sr">Open</span></th></tr></thead><tbody>
+      <div class="scroll-x"><table class="items st-dom"><thead><tr><th scope="col">Domain</th><th scope="col">Weight</th><th scope="col">Items learned</th><th scope="col">Answered right</th><th scope="col"><span class="sr">Open</span></th></tr></thead><tbody>
       ${c.domains.map((d) => { const n = num(d.n) + num(d.test_n), r = num(d.right) + num(d.test_right);
         return `<tr><td>${esc(d.title)}</td><td class="num">${num(d.weight)}%</td><td class="num">${num(d.met)} of ${num(d.items)}</td>
           <td class="num">${n ? esc(share(r, n, num)) : '<span class="dim">no answers yet</span>'}${num(d.test_n) ? `<span class="dim small st-split">study ${esc(share(d.right, d.n, num) || 'none')}, tests ${esc(share(d.test_right, d.test_n, num))}</span>` : ''}</td>
           <td>${d.unit ? `<a class="linkish" href="/library?course=${encodeURIComponent(c.packs[0])}&unit=${encodeURIComponent(d.unit.id)}" data-link aria-label="Open ${esc(d.unit.title)}">Open ${esc(d.unit.title)}</a>` : ''}</td></tr>`; }).join('')}
       </tbody></table></div>` : '');
-  const units = (c) => `<div class="scroll-x"><table class="items st-units"><thead><tr><th scope="col">Unit</th><th scope="col">Cards</th><th scope="col">Met</th><th scope="col">Right in 3+ sessions</th></tr></thead><tbody>
+  const units = (c) => `<div class="scroll-x"><table class="items st-units"><thead><tr><th scope="col">Unit</th><th scope="col">Cards</th><th scope="col">Learned</th><th scope="col">Known: right in 3+ sessions</th></tr></thead><tbody>
       ${c.units.map((u) => `<tr><td>${u.level ? `<span class="dim">${esc(u.level)}</span> ` : ''}<a href="/library?course=${encodeURIComponent(u.course)}&unit=${encodeURIComponent(u.id)}" data-link>${esc(u.title)}</a></td>
         <td class="num">${num(u.total)}</td><td class="num">${num(u.met)}</td><td class="num">${num(u.learned)}</td></tr>`).join('')}</tbody></table></div>`;
   const line = (c) => {
     const key = `st-${c.id}`;
     return `<div class="rw st-course"><div class="rw-line">
       <div class="rw-name"><h3>${esc(c.title)}</h3>
-        <p class="small">${num(c.learned).toLocaleString('en')} of ${num(c.total).toLocaleString('en')} cards right in three or more sessions · ${num(c.met).toLocaleString('en')} met${num(c.aside) ? ` · ${num(c.aside)} set aside` : ''}</p></div>
+        <p class="small">${num(c.learned).toLocaleString('en')} of ${num(c.total).toLocaleString('en')} cards known: right in three or more sessions · ${num(c.met).toLocaleString('en')} learned${num(c.aside) ? ` · ${num(c.aside)} set aside` : ''}</p></div>
       <div class="rw-stat"><span>Reviews right, 30 days: <b class="num">${esc(rate(c.d30))}</b>${vsTarget(c.d30)}</span>
         <span class="dim small">All recorded: ${esc(rate(c.all))}</span></div>
       <div class="rw-acts">${c.practice ? `<a class="btn" href="/study?practice=1&course=${encodeURIComponent(c.id)}" data-link>Practise weak items</a>` : ''}${ctx.rowToggle(key, `${c.title}: by unit`)}</div></div>
