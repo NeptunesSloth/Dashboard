@@ -1339,6 +1339,18 @@ def main() -> int:
         mp.wait_for_selector(".home .today", timeout=10000)
         assert mp.is_visible("#nav a[href='/tests']"), "the phone nav is missing"
         assert mp.get_attribute("html", "data-look") == "day", "a light system setting did not give the day palette"
+        # 7b) a laptop's browser not maximised: Home never scrolls sideways, by day or by night (QA P2P-2)
+        for scheme in ("light", "dark"):
+            for w in (1100, 1024):
+                nc = b.new_context(viewport={"width": w, "height": 900}, color_scheme=scheme)
+                nc.route("**/*", gate)
+                npg = nc.new_page()
+                npg.on("pageerror", lambda e: errors.append(f"pageerror(narrow): {e}"))
+                npg.goto(BASE + "/", wait_until="load", timeout=25000)
+                npg.wait_for_selector(".home .today", timeout=10000)
+                sw = npg.evaluate("() => document.documentElement.scrollWidth")
+                assert sw <= w + 1, f"Home at {w} wide ({scheme}) scrolls sideways: {sw} px"
+                nc.close()
 
         # 8) by night: a dark system setting gives Neptune (drawn once into a canvas with nothing fetched, or the
         #    owner's painting if static/art holds one); the Look choice in Settings overrides the system setting and

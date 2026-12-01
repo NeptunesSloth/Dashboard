@@ -334,8 +334,11 @@ body:has(.home .sky img.neptune.on) { background-size: auto, 0 0; }
 /* the courses: what has work today as cards (three at most, each its own size and colour), the rest as a ledger */
 .course-list { list-style: none; margin: 0; padding: 0; }
 .cards { display: grid; gap: 26px; align-items: start; }
-.cards.k3 { grid-template-columns: 1.1fr 1.2fr 1.02fr; } .cards.k2 { grid-template-columns: 1.25fr 1fr; }
+.cards.k3 { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1.02fr); } .cards.k2 { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
 .cards.k3 > :nth-child(1) { margin-top: 16px; } .cards.k3 > :nth-child(3) { margin-top: 30px; } .cards.k2 > :nth-child(2) { margin-top: 26px; }
+@media (max-width: 1319.98px) {      /* three cards side by side need the room: two, then the third under them */
+  .cards.k3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .cards.k3 > :nth-child(3) { grid-column: 1 / -1; margin-top: 0; }
+}
 .cards a, .cards .cc-box { display: block; padding: 26px 30px 26px; border-radius: 40px; text-decoration: none; background: var(--block); color: var(--block-ink); --ring-two: var(--block-two);
   box-shadow: inset 0 3px 0 rgba(255, 255, 255, .3), inset 0 -10px 16px rgba(0, 0, 0, .07), 0 8px 0 var(--block-edge), 0 22px 28px -8px var(--shade); }
 .cards a:active { transform: translateY(6px); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .3), 0 2px 0 var(--block-edge); }
@@ -366,11 +369,11 @@ body:has(.home .sky img.neptune.on) { background-size: auto, 0 0; }
 .lg-name a { color: inherit; text-decoration: none; } .lg-name a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .ledger .lg-d, .ledger .lg-n { font: var(--display-w) 1.3rem/1 var(--display); min-width: 3.2em; font-variant-numeric: tabular-nums lining-nums; }
 .ledger .lg-d { color: var(--ink); } .ledger .lg-n { color: var(--accent-text); } .lg-n small { font: 600 .78rem var(--sans); color: var(--dim); }
-.ledger tr.rest .lg-name { color: var(--dim); } .lg-done { font-style: italic; }
+.ledger tr.rest .lg-name { color: var(--dim); } .lg-done { font-style: italic; } .ledger td.lg-done { white-space: normal; }      /* a long note wraps: the table never runs past the page */
 @media (max-width: 1099.98px) {
   .home .sky { width: 46vw; opacity: .85; }
   .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); min-height: 0; }
-  .cards.k3 { grid-template-columns: 1fr 1fr; } .cards.k3 > :nth-child(3) { grid-column: 1 / -1; margin-top: 0; }
+  .cards.k3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .cards.k3 > :nth-child(3) { grid-column: 1 / -1; margin-top: 0; }
   .streak { grid-template-columns: auto minmax(0, 1fr); } .facts { grid-column: 1 / -1; justify-content: flex-start; }
 }
 @media (max-width: 699.98px) {
