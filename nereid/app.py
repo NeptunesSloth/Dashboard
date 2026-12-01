@@ -823,7 +823,7 @@ async def import_(request: Request, empty: int = Query(default=0)):
         have = len(state.get()["cards"])
         if have and not state._clean_cards(body["cards"]):
             raise HTTPException(409, {"empty": True, "have": have,
-                                      "message": f"That backup holds no progress at all, and you have {have} items learned here."})
+                                      "message": f"That backup holds no progress at all, and you have {have} item{'' if have == 1 else 's'} learned here."})
     # The blob is coerced to safe shapes and test-driven before it replaces anything.
     if not state.import_(body, probe=engine.overview):
         if state.restore_error:                   # no copy of what is here could be made first: nothing was replaced

@@ -61,7 +61,7 @@ const lastLine = (last, num) => {
   const d = num(last.days);
   const when = d === 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`;
   const more = num(last.mine) ? `, ${num(last.mine)} more you judged to mean the same` : '';
-  return `Put back ${when}: ${num(last.same)} of ${num(last.n)} lines the same as the original${more}.`;
+  return `Put back ${when}: ${num(last.same)} of ${num(last.n)} line${num(last.n) === 1 ? '' : 's'} the same as the original${more}.`;
 };
 const whenLine = (last, num) => { const d = num(last.days); return `put back ${d === 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`}`; };
 const into = (language) => (language ? `Put it back into ${language}` : 'Put it back');

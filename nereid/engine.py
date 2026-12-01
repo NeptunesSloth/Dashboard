@@ -2227,7 +2227,7 @@ def test_info(course: str, now: float | None = None) -> dict:
                        if (st["cards"].get(it["id"]) or {}).get("reps") and it["id"] not in aside)
             n = 20
             ready = seen >= 20
-            need = "" if ready else f"Learn {20 - seen} more items to unlock the checkpoint test."
+            need = "" if ready else f"Learn {20 - seen} more item{'' if 20 - seen == 1 else 's'} to unlock the checkpoint test."
             minutes, pass_pct = 10, 80
             name = f"{_checkpoint_name(pack)} checkpoint test"
         from . import mock      # (the history lines: a test's summary, and whether it opens as a review: mock.py)

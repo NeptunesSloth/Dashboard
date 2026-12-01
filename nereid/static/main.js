@@ -2077,7 +2077,7 @@ async function restoreFrom(f) {
   if (has && !confirm('Replace all current progress with this backup? What you have now is kept first, beside the automatic copies.')) return;
   let r = await api('/api/import', data);
   if (r.ok === false && r.error && r.error.empty) {
-    if (!confirm(`That backup holds no progress at all. Replace the ${num(r.error.have)} items you have learned here with nothing?`)) return;
+    if (!confirm(`That backup holds no progress at all. Replace the ${num(r.error.have)} item${num(r.error.have) === 1 ? '' : 's'} you have learned here with nothing?`)) return;
     r = await api('/api/import?empty=1', data);
   }
   if (r.ok === false) { toast(typeof r.error === 'string' ? r.error : 'That file could not be restored.'); return; }

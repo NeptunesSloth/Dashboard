@@ -331,3 +331,21 @@ def test_the_placement_offer_says_how_far_the_test_reaches(real):
     src = (STATIC / "main.js").read_text(encoding="utf-8")
     assert "The test reaches the first ${num(reach)}; the rest you then learn in order." in src
     assert "it asks about every unit" not in src
+
+
+def test_counts_of_one_are_said_in_the_singular(real):
+    """QA P2P-6: "Learn 1 more items to unlock the checkpoint test." Each count built into a sentence follows the
+    plural rule: the checkpoint's need, the import's refusal, a log's lines, a put-back's lines."""
+    engine.enroll("spanish-a1")
+    st = state.get()
+    items = [it for u in packs.get("spanish-a1")["units"] for it in u["items"]]
+    for k, it in enumerate(items[:19]):
+        st["cards"][it["id"]] = {"s": 5.0, "d": 5.0, "due": T0 + 9 * 86400, "last": T0, "reps": 1, "lapses": 0, "seen": T0}
+    assert engine.test_info("spanish-a1", now=T0)["need"] == "Learn 1 more item to unlock the checkpoint test."
+    st["cards"].pop(items[0]["id"])
+    assert engine.test_info("spanish-a1", now=T0)["need"] == "Learn 2 more items to unlock the checkpoint test."
+    app_src = (pathlib.Path(engine.__file__).parent / "app.py").read_text(encoding="utf-8")
+    assert "you have {have} items learned" not in app_src
+    for name, bad in (("hands.js", "${num(want)} lines found"), ("langpractice.js", "${num(last.n)} lines the same"),
+                      ("main.js", "${num(r.error.have)} items you have")):
+        assert bad not in (STATIC / name).read_text(encoding="utf-8"), name

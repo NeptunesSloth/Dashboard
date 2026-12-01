@@ -214,7 +214,7 @@ export function verdictHtml(q, res) {
   let head;
   if (q.mode === 'lines') {
     const want = parts.filter((p) => p.want).length; const found = parts.filter((p) => p.want && p.picked).length; const extra = parts.filter((p) => p.picked && !p.want).length;
-    head = res.correct ? `All ${num(want)} lines found` : `${num(found)} of ${num(want)} lines found${extra ? `, ${num(extra)} chosen that ${extra === 1 ? 'is' : 'are'} not` : ''}`;
+    head = res.correct ? `All ${num(want)} line${num(want) === 1 ? '' : 's'} found` : `${num(found)} of ${num(want)} line${num(want) === 1 ? '' : 's'} found${extra ? `, ${num(extra)} chosen that ${extra === 1 ? 'is' : 'are'} not` : ''}`;
   } else if (q.mode === 'cli') {
     const extra = (res.typed || []).filter((t) => ['extra', 'mode', 'order'].includes(t.status)).length;
     head = res.correct ? `All ${num(parts.length)} commands right` : `${num(right)} of ${num(parts.length)} commands right${extra ? `; ${num(extra)} line${extra === 1 ? '' : 's'} wrong` : ''}`;
