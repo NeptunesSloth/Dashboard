@@ -199,12 +199,15 @@ def _str(v, default="", limit=200) -> str:
     return v[:limit] if isinstance(v, str) else default
 
 
+MAX_COURSES = 400      # every course file that ships (a language is many: its levels and add-ons) and My words, with room
+
+
 def clean_settings(raw) -> dict:
     s = blank_settings()
     if not isinstance(raw, dict):
         return s
     if isinstance(raw.get("courses"), list):
-        s["courses"] = list(dict.fromkeys(_str(c, "", 64) for c in raw["courses"] if isinstance(c, str) and c))[:50]
+        s["courses"] = list(dict.fromkeys(_str(c, "", 64) for c in raw["courses"] if isinstance(c, str) and c))[:MAX_COURSES]
     s["new_per_day"] = _int(raw.get("new_per_day"), 8, 0, 40)
     s["session_size"] = _int(raw.get("session_size"), 20, 5, 60)
     s["retention"] = float(_num(raw.get("retention"), 0.9, 0.8, 0.95))

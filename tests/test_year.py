@@ -910,3 +910,12 @@ def test_the_check_the_date_note_counts_the_days_between_the_dates_it_names():
     st["clock"] = {"newest": then, "last": then, "ok": 0.0, "ok_at": 0.0}
     v = clock.view(st, now)
     assert (v["state"], v["today"], v["then"], v["days"]) == ("behind", "2026-12-01", "2026-12-05", 4)
+
+
+def test_studying_every_course_that_ships_survives_a_save_and_a_load():
+    """The save once kept 50 course files; a language is many files (levels, add-ons), and all that ships is more."""
+    from nereid import packs
+    ids = list(packs.load_all())
+    assert len(ids) < state.MAX_COURSES // 2
+    kept = state.sanitize({"settings": {"courses": ids}})["settings"]["courses"]
+    assert kept == ids

@@ -341,7 +341,7 @@ def overview(tz: int | None = Query(default=None), voices: str | None = Query(de
 @app.post("/api/setup", dependencies=API)
 def setup(body: SetupIn):
     """First run: enrol in what was picked. (Older pages also sent names and options; they are ignored.)"""
-    for c in body.courses[:60]:
+    for c in body.courses[:state.MAX_COURSES]:
         engine.enroll(c[:64], True)
     return engine.overview()
 
