@@ -227,7 +227,8 @@ def test_the_lists_button_practises_exactly_the_marked_cards_and_practice_never_
     aside.put("c-1-q2")
     assert {e["item"] for e in engine.build_special("sure", now=T0 + DAY + 120)["exercises"]} == {"c-1-q1"}
     engine.enroll("testcert", False)
-    assert prompts.view()["sure_wrong"] == [] and not engine.build_special("sure", now=T0 + DAY + 180)["ok"]
+    s = engine.build_special("sure", now=T0 + DAY + 180)
+    assert prompts.view()["sure_wrong"] == [] and not s["ok"] and "course you are studying" in s["error"]
     assert "c-1-q1" in marks
     engine.enroll("testcert")
     assert [r["item"] for r in prompts.view()["sure_wrong"]] == ["c-1-q1"]
@@ -235,6 +236,10 @@ def test_the_lists_button_practises_exactly_the_marked_cards_and_practice_never_
     assert 'href="/study?kind=sure"' in js and "kind=mistakes" not in js
     assert "after two right answers at its reviews" in js
     assert "'sure'" in (STATIC / "main.js").read_text(encoding="utf-8")
+    # an empty list is said to be empty, not out of the courses (QA FORM-4)
+    marks.clear()
+    s = engine.build_special("sure", now=T0 + DAY + 240)
+    assert not s["ok"] and s["exercises"] == [] and s["error"].startswith("No card is on that list now.")
 
 
 def test_multi_order_and_best_answer_take_the_tap(small):

@@ -1657,6 +1657,10 @@ def build_special(kind: str, course: str | None = None, now: float | None = None
             # card off that list (only two right answers at its reviews do)
             from . import prompts
             marks = prompts._rec(st)["sure_wrong"]
+            if not marks:
+                return {"ok": False, "exercises": [], "notes": [], "practice": True, "kind": kind, "courses": ids, "session": "",
+                        "error": "No card is on that list now. A card goes on it when you were sure of an answer and it "
+                                 "was wrong, and leaves it after two right answers at its reviews."}
             for iid in sorted(marks, key=lambda k: -marks[k]["ts"]):
                 it = index.get(iid)
                 if it and it["pack"] in ids and iid not in aside:
