@@ -2812,11 +2812,11 @@ def stats(days: int = 60, now: float | None = None) -> dict:
         eod = end_of_day(st, now)
         forecast = [0] * 14
         aside = _aside(st)
-        live = [c for iid, c in st["cards"].items() if c.get("reps") and iid not in aside]      # a card set aside is in no count
         index, studied = packs.item_index(), set(_enrolled(st))
+        # the cards of the courses being studied, none set aside: Home's set (a stopped course, a deleted word: none)
         mine = [c for iid, c in st["cards"].items() if c.get("reps") and iid not in aside
                 and (index.get(iid) or {}).get("pack") in studied]
-        for c in live:
+        for c in mine:
             idx = max(0, int((c["due"] - eod) // 86400) + 1) if c["due"] > eod else 0
             if idx < 14:
                 forecast[idx] += 1
@@ -2826,6 +2826,11 @@ def stats(days: int = 60, now: float | None = None) -> dict:
                 "answers": tot_a, "active_days": sum(1 for x in out if x["answers"]),
                 "undos": sum(x["undos"] for x in out),
                 "minutes": round(sum(x["secs"] for x in out) / 60),
+                # Progress's time tile: every day record kept (three years), and the last 7 days; a studied day on
+                # Progress is a day with study time
+                "minutes_all": round(sum(d.get("secs", 0) for d in st["days"].values()) / 60),
+                "study_days_all": sum(1 for d in st["days"].values() if d.get("secs", 0) > 0),
+                "minutes_week": round(sum(st["days"].get(day_of(st, now - i * 86400), {}).get("secs", 0) for i in range(7)) / 60),
                 # the top tiles: the cards learned (met) and mastered in the courses being studied, the sum of the
                 # Courses panel's lines (a course stopped keeps its cards, and they count again if it is studied again)
                 "cards": len(mine), "mastered": sum(1 for c in mine if c["s"] >= MATURE_DAYS),

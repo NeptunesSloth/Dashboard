@@ -396,7 +396,11 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   from `engine.card_state`. A language's levels are one line and each add-on its own on every panel (`standing._groups`
   as the Courses panel), so learned and set-aside counts agree. **The mistakes** are one set everywhere (Home, Tests,
   Progress, `engine.mistakes`, the session): the courses being studied; a course stopped keeps its mistakes in the
-  save. "Sure, but wrong" (`prompts.py`) links to a practice of exactly its cards (`build_special("sure")`); a card
+  save. So are Progress's "Reviews coming due" (`engine.stats` forecast) and the games' pools (`games._pools`): the
+  courses being studied (a My words course once chosen), nothing set aside. A saved word deleted takes its card, its
+  mistakes, its sure-but-wrong mark and its games' log with it (`reader.delete_word`): saved again, it starts fresh.
+  Progress's time tile is all the day records kept, on the days with study time (Progress's one meaning of a
+  studied day), and the last 7 days. "Sure, but wrong" (`prompts.py`) links to a practice of exactly its cards (`build_special("sure")`); a card
   leaves the list after two right answers at its reviews, never by practice. Home's week is "days marked" (the
   pebbles, credited days too); Progress's is "days with study time".
 - **State safety** (`state.py`; `tests/test_year.py`): atomic fsynced writes (on Windows a write refused for a

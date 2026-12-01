@@ -284,12 +284,12 @@ def _pools(st: dict, now: float) -> dict:
     index = packs.item_index()
     cards = st["cards"]
     today = engine.day_of(st, now)
-    enrolled = set(engine._enrolled(st)) | {pid for pid, p in packs.load_all().items() if p.get("personal")}
+    enrolled = set(engine._enrolled(st))                          # the courses being studied (a My words course too, once chosen)
     aside = engine._aside(st)                                     # cards set aside: in no pool, and no one's wrong option
     missed = []                                                   # today's misses, oldest first
     for iid, m in sorted(g["missed"].items(), key=lambda kv: kv[1]["ts"]):
         it = index.get(iid)
-        if (it and it["type"] not in NOT_PLAYED and iid not in aside and engine.day_of(st, m["ts"]) == today
+        if (it and it["pack"] in enrolled and it["type"] not in NOT_PLAYED and iid not in aside and engine.day_of(st, m["ts"]) == today
                 and (cards.get(iid) or {}).get("reps")):
             missed.append({"it": it, "won": bool(m.get("won"))})
     partners: dict[str, dict[str, int]] = {}                      # the confusion list, read both ways

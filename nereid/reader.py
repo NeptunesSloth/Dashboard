@@ -252,9 +252,21 @@ def delete_word(lang, word) -> dict:
         words = (st.get("words") or {}).get(lang) or {}
         key = lexicon.norm_word(lang, word)
         gone = words.pop(key, None) is not None
-        if gone and isinstance(st.get("aside"), dict):
-            # a saved word set aside goes from that list with it (the load drops it anyway): saved again, it is studied
-            st["aside"].pop(my_item_id(lang, key), None)
+        if gone:
+            # deleted on purpose: its card goes with it, and its mistakes, its place in the set-aside list, sure but
+            # wrong and the games' log, so it is counted and asked nowhere; saved again, it starts fresh
+            iid = my_item_id(lang, key)
+            for part in (st.get("cards"), st.get("mistakes"), st.get("aside"), (st.get("prompts") or {}).get("sure_wrong")):
+                if isinstance(part, dict):
+                    part.pop(iid, None)
+            g = st.get("games")
+            if isinstance(g, dict):
+                for k in ("missed", "weak", "confusions"):
+                    if isinstance(g.get(k), dict):
+                        g[k].pop(iid, None)
+                for row in (g.get("confusions") or {}).values():
+                    if isinstance(row, dict):
+                        row.pop(iid, None)
         _rev[0] += 1
         state.save()
     return {"ok": True, "deleted": gone}

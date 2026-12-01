@@ -479,3 +479,27 @@ def test_the_api_keeps_the_token_guard(monkeypatch):
     assert client.post("/api/games/start", json={"game": "subnet"}).status_code == 401
     assert client.get("/api/games", headers={"x-nereid-token": "s3cret"}).status_code == 200
     assert client.get("/play").status_code == 200
+
+
+def test_the_games_play_only_the_courses_being_studied():
+    """QA P2R-4: Rematch and Near misses played today's misses of a stopped course, and a My words course fed the
+    games while not being studied. The games read the courses being studied, like everything else."""
+    from nereid import reader
+    ids = seed()
+    st = state.get()
+    sec = [i for i in ids["missed"] if packs.item_index()[i]["pack"] == "security-plus"]
+    assert sec
+    st["settings"]["courses"] = [c for c in st["settings"]["courses"] if c != "security-plus"]     # stopped
+    assert reader.save_word("es", "perro", "dog")["ok"]                                         # My words, not chosen
+    st["cards"][reader.my_item_id("es", "perro")] = {"s": 60.0, "d": 5.0, "due": T0 + 30 * DAY, "last": T0 - 30 * DAY,
+                                                      "reps": 4, "lapses": 0, "seen": T0 - 60 * DAY, "ok": 4}
+    before = json.dumps({k: v for k, v in st.items() if k != "games"}, sort_keys=True, default=str)
+    p = games._pools(st, T0)
+    every = ([m["it"]["id"] for m in p["missed"]] + [it["id"] for k in ("missed_near", "weak", "tangled") for it in p[k]]
+             + [it["id"] for _, it in p["secure"]] + [it["id"] for it, _ in p["sentences"]] + p["held"])
+    assert not set(every) & set(sec), "a stopped course is played"
+    assert not any(i.startswith("my-") for i in every), "a My words course not being studied is played"
+    for g in ("rematch", "near"):
+        rd = games.start(g, {}, now=T0, seed=1)
+        assert not {q["item"] for q in games._open[rd["round"]]["qs"]} & set(sec) if rd.get("ok") else True
+    assert json.dumps({k: v for k, v in st.items() if k != "games"}, sort_keys=True, default=str) == before

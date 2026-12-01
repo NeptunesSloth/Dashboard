@@ -1991,8 +1991,8 @@ async function renderProgress(params) {
     <div class="stats">
       <div class="stat"><b class="num">${s.cards}</b><span>items learned</span></div>
       <div class="stat"><b class="num">${s.mastered}</b><span>mastered (3+ weeks stable)</span></div>
-      <div class="stat"><b class="num">${s.accuracy == null ? '–' : `${s.accuracy}%`}</b><span>first-try accuracy</span></div>
-      <div class="stat"><b class="num">${s.minutes}</b><span>minutes studied over ${s.active_days} day${s.active_days === 1 ? '' : 's'}</span></div>
+      <div class="stat"><b class="num">${s.accuracy == null ? '–' : `${s.accuracy}%`}</b><span>first-try accuracy in the last 17 weeks</span></div>
+      <div class="stat"><b class="num">${num(s.minutes_all)}</b><span>minutes studied in all, on ${num(s.study_days_all)} day${num(s.study_days_all) === 1 ? '' : 's'} with study time; ${num(s.minutes_week)} in the last 7 days</span></div>
     </div>
     <section class="panel"><h2>The last 17 weeks</h2><p class="dim small">Each square is a day. Stronger means more answers. Best streak: ${num(g.best)} day${num(g.best) === 1 ? '' : 's'}.${num(s.undos) > 0 ? ` Answers you took back with Undo: ${num(s.undos)}.` : ''}</p><div class="heat">${heat}</div></section>
     <section class="panel"><h2>Reviews coming due</h2><p class="dim small">How many items your memory will need you to revisit over the next two weeks.</p>

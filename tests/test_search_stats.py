@@ -611,3 +611,44 @@ def test_a_year_of_cards_and_a_word_saved_to_my_words_keep_a_search_in_tens_of_m
     assert max(took) < 0.1, took
     assert any(x["item"].startswith("my-fr-") for x in search.search("pomme")["items"])
     assert len(search._index()) == len(packs.item_index())
+
+
+def test_reviews_coming_due_count_what_home_counts_and_a_deleted_word_leaves_nothing(real):
+    """QA P2R-3: Progress's forecast counted a stopped course's cards and a deleted saved word's card: its Today bar
+    showed reviews Home never asks. A deleted word's card goes with it (mistakes, games too); saved again, the word
+    starts fresh."""
+    from nereid import reader
+    st = state.get()
+    now = time.time()
+    st["settings"]["courses"] = ["spanish-a1", "french-a1"]
+    engine.migrate_tracks(st)
+    for it in [it for u in packs.get("french-a1")["units"] for it in u["items"]][:5]:      # five French reviews overdue
+        st["cards"][it["id"]] = _card(5.0, due=now - 2 * DAY, reps=3, ok=3, last=now - 7 * DAY)
+    assert reader.save_word("es", "perro", "dog", ctx="El perro come.")["ok"]
+    st["settings"]["courses"].append(reader.pack_id("es"))
+    iid = reader.my_item_id("es", "perro")
+    st["cards"][iid] = _card(3.0, due=now - DAY, reps=2, ok=2, last=now - 4 * DAY)
+    st["mistakes"][iid] = {"n": 1, "ts": now, "given": "cat"}
+    st["games"] = {"missed": {iid: {"ts": now, "given": "cat", "won": 0.0}}, "confusions": {"x": {iid: 1}}}
+    assert engine.stats(119, now=now)["forecast"][0] == engine.overview(now=now)["today"]["due"] == 6
+    reader.delete_word("es", "perro")
+    assert iid not in st["cards"] and iid not in st["mistakes"] and iid not in st["games"]["missed"]
+    assert st["games"]["confusions"]["x"] == {}
+    st["settings"]["courses"] = [c for c in st["settings"]["courses"] if not c.startswith("french")]   # French stopped
+    assert engine.stats(119, now=now)["forecast"][0] == engine.overview(now=now)["today"]["due"] == 0
+    assert reader.save_word("es", "perro", "dog")["ok"] and iid not in st["cards"]          # saved again: a new word
+    assert reader.list_words("es")["words"][0]["state"] == engine._card_view(None, now)["state"]
+
+
+def test_the_time_tile_counts_every_day_kept_and_says_so(real):
+    """QA P2R-5: "N minutes studied over M days" counted 17 weeks and any day with an answer. Now: all the minutes
+    kept, on the days with study time (Progress's one meaning of a studied day), and the last 7 days."""
+    st = state.get()
+    for i in range(200):
+        st["days"][engine.day_of(st, T0 - i * DAY)] = {"answers": 30, "correct": 25, "secs": 1200, "sessions": 1}
+    st["days"][engine.day_of(st, T0 - DAY)] = {"answers": 12, "correct": 9, "secs": 0}      # answered, never finished
+    s = engine.stats(119, now=T0)
+    assert s["minutes_all"] == 199 * 20 and s["study_days_all"] == 199 and s["minutes_week"] == 6 * 20
+    main = (STATIC / "main.js").read_text(encoding="utf-8")
+    assert "minutes studied in all, on ${num(s.study_days_all)} day" in main
+    assert "with study time; ${num(s.minutes_week)} in the last 7 days" in main and "minutes studied over" not in main
