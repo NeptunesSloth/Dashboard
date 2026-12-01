@@ -124,6 +124,7 @@ tests/          test_engine.py, test_learner.py, test_tracks.py, test_drills_lan
                 test_reader_words.py, test_lexicon_fr_ko.py, test_handwriting.py, test_pictures.py, test_content_checks.py,
                 test_kanji_lines.py, test_voices.py, test_shelf.py, test_listening.py, test_games.py, test_look.py,
                 test_old_saves.py (a save from the game days loads, studies and saves clean; data/old_save_with_colony.json),
+                test_streak.py (the streak from its facts: late = on time = the rules read day by day, holidays included),
                 test_lexicon_zh_ja.py, lexicon_quality.py (zh/ja hit rate and word boundaries on the courses),
                 test_hands.py, test_cli.py (hands-on questions; the IOS reader), test_old_names.py (every name from before
                 the rename that is still read: settings, start command, save file, routes, header, browser keys),
@@ -164,12 +165,18 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   nothing enrolled the nav is hidden and every route shows setup.
 - **Streak** (`streak.py`): a counted session marks every day its scheduled answers were given (the session
   record's `ats`: the first answer of each day; answered at 23:50 and closed at 00:02, it is the day before; the
-  session and its time go on the first day's record), not the moment it is closed; a day marked late (a later day was
-  marked first: another session, Home's credit) is put in its place and the run redone from there (`log`: the last
-  `LOG_KEEP` changes, each with the run before it), so rest days spent for it come back; 2 rest days in
-  reserve (one earned back every 7 days); a day with nothing scheduled counts by
+  session and its time go on the first day's record), not the moment it is closed. **The streak is a function of
+  facts**: `days` (the days marked, a credited day too; the last `WINDOW` (60) days), `away` (holidays ended:
+  `[first day, day back]`) and the one going on (`holiday_on`, `holiday_at`), and `base` (the run as it stood before
+  the window: `n`, `grace`, `best`, `last`, `missed`; a save from before the facts, or the game's `colony`, loads as
+  this summary). Marking a day, on time or late, a holiday on or off, a credit only add a fact; `_walk` reads them in
+  date order (2 rest days in reserve, one earned back every 7 days; the days missed are paid at the next study day,
+  all of them or the run begins again; a holiday day is frozen) and `n` / `grace` / `best` / `last_day` in the dict
+  are its result, so a day marked late gives what it gave in time. Messages compare the walk before and after
+  ("given back" only when a spent rest day came back). A day with nothing scheduled counts by
   itself (`credit_rest_day`, from the overview); holiday mode (`POST /api/holiday`)
-  freezes it and studying ends it (only an answer given after it was turned on, `holiday_at`); a last study day more than `AHEAD_MAX` (2) days after today was marked under a wrong date, and the streak goes on from today. `streak.view` casts every number and gives the week as the page draws it
+  freezes it and studying ends it (only an answer given after it was turned on, `holiday_at`; it ends on the day the
+  answer is counted, its session's close when that is later, so the days Home showed as holiday stay frozen); a last study day more than `AHEAD_MAX` (2) days after today was marked under a wrong date, and the streak goes on from today (`_restart`, also `clock.confirm`). `tests/test_streak.py` holds late = on time = a day-by-day reading of the rules. `streak.view` casts every number and gives the week as the page draws it
   (`week.marks`: seven booleans, Monday first; `week.today`).
 - **Old saves must keep loading.** `state.sanitize` drops unknown keys, so a save
   with a `colony` block and `sect_*` settings loads with all study data; the one

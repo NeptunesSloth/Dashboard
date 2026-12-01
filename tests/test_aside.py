@@ -322,7 +322,7 @@ def test_nothing_scheduled_but_a_card_set_aside_still_counts_the_day(small):
     for it in _items("testish-a1"):
         st["cards"][it["id"]] = _card(30.0, due=T0 + 20 * DAY, last=T0 - DAY)
     st["cards"]["t-01-a"]["due"] = T0 + DAY                                            # the one card due tomorrow
-    st["streak"].update(n=3, best=3, last_day=engine.day_of(st, T0))
+    st["streak"] = {"n": 3, "best": 3, "last_day": engine.day_of(st, T0)}               # a streak saved as its summary
     assert aside.put("t-01-a", now=T0)["ok"]
     ov = engine.overview(now=T0 + DAY)
     assert ov["today"]["due"] == 0 and ov["streak"]["streak"] == 4 and ov["streak"]["studied_today"]
@@ -333,7 +333,7 @@ def test_nothing_scheduled_but_a_card_set_aside_still_counts_the_day(small):
     for it in _items("testish-a1"):
         st["cards"][it["id"]] = _card(30.0, due=T0 + 20 * DAY, last=T0 - DAY)
     st["cards"]["t-01-a"]["due"] = T0 + DAY
-    st["streak"].update(n=3, best=3, last_day=engine.day_of(st, T0))
+    st["streak"] = {"n": 3, "best": 3, "last_day": engine.day_of(st, T0)}               # a streak saved as its summary
     ov = engine.overview(now=T0 + DAY)
     assert ov["today"]["due"] == 1 and ov["streak"]["streak"] == 3 and not ov["streak"]["studied_today"]
 

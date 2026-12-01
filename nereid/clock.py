@@ -112,11 +112,6 @@ def confirm(st: dict, now: float) -> dict:
     was = wrong(st, now)
     c = get(st)
     c["ok"], c["ok_at"] = c["newest"], float(now)
-    s = streak.get(st)
-    day = _day(st, now)
-    if was == "behind" and day and s["last_day"] > day:
-        s["last_day"] = (_dt.date.fromisoformat(day) - _dt.timedelta(days=1)).isoformat()
-        s["week"], s["log"] = {"id": "", "days": []}, []
-        if s["holiday_on"] > day:
-            s["holiday_on"], s["holiday_at"] = day, min(s.get("holiday_at", 0.0), float(now))
+    if was == "behind" and _day(st, now):
+        streak.go_on_from_today(st, now)
     return {"ok": True, "was": was}

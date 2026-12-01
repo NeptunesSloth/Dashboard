@@ -700,17 +700,19 @@ def test_a_study_day_marked_far_ahead_does_not_stop_the_streak_counting():
     four sessions after the year-ahead one left the streak at 1, today not studied, no week marked."""
     _days_of_study(3)                                                      # Monday to Wednesday
     st = state.get()
-    n = st["streak"]["n"]
-    st["streak"]["last_day"] = "2028-03-02"
+    ahead = dt.datetime(2028, 3, 2, 12, tzinfo=dt.timezone.utc).timestamp()
+    streak.mark_study_day(st, ahead, Clock.now)                            # marked under a date a year out
+    assert st["streak"]["last_day"] == "2028-03-02" and st["streak"]["n"] == 1
     Clock.now += DAY                                                       # Thursday
     assert engine.overview(now=Clock.now)["clock"] is None
-    assert _study()["finish"]["counted"] and st["streak"]["n"] == n + 1 and st["streak"]["last_day"] == "2027-03-04"
+    assert _study()["finish"]["counted"] and st["streak"]["n"] == 2 and st["streak"]["last_day"] == "2027-03-04"
     view = engine.overview(now=Clock.now)["streak"]
-    assert view["studied_today"] and view["streak"] == n + 1 and view["week"]["marks"][:4] == [True] * 4
+    assert view["studied_today"] and view["streak"] == 2 and view["week"]["marks"][:4] == [True] * 4
     # a day or two ahead is a time zone, not a wrong date: left as it is
     Clock.now += DAY                                                       # Friday
-    st["streak"]["last_day"] = "2027-03-07"
-    assert _study()["finish"]["counted"] and st["streak"]["n"] == n + 1 and st["streak"]["last_day"] == "2027-03-07"
+    streak.mark_study_day(st, dt.datetime(2027, 3, 7, 12, tzinfo=dt.timezone.utc).timestamp())
+    assert _study()["finish"]["counted"] and st["streak"]["last_day"] == "2027-03-07"
+    assert st["streak"]["days"][-3:] == ["2027-03-04", "2027-03-05", "2027-03-07"]
 
 
 @pytest.mark.parametrize("first, days", [(dt.datetime(2026, 12, 28, 19, 0, tzinfo=dt.timezone.utc), 9),      # the turn of the year

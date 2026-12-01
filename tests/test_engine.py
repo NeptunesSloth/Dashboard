@@ -737,15 +737,21 @@ def test_a_session_answered_on_three_days_marks_each_and_a_holiday_ends_only_aft
     assert not st["streak"]["holiday"] and st["streak"]["grace"] == streak.GRACE_MAX and st["streak"]["n"] == 6
 
 
-def test_the_streak_log_is_sanitised_and_old_streaks_load_unchanged():
+def test_the_streak_facts_are_sanitised_and_old_streaks_load_as_their_summary():
     from nereid import streak
     old = {"n": 3, "best": 5, "last_day": "2027-01-02", "grace": 1, "holiday": False, "holiday_on": "",
-           "week": {"id": "2026-W53", "days": ["2027-01-02"]}}
-    s = streak.sanitize(old)
-    assert s["log"] == [] and s["holiday_at"] == 0.0 and {k: s[k] for k in old} == old
-    bad = dict(old, log=[1, {"k": "x", "day": "2027-01-01", "prev": {}}, {"k": "d", "day": "nope", "prev": {}},
-                         {"k": "h", "day": "2027-01-02", "prev": {"n": 1e999}},
-                         {"k": "d", "day": "2027-01-02", "prev": {"n": "2", "grace": 9, "last_day": "2027-01-01"}}])
-    assert streak.sanitize(bad)["log"] == [{"k": "d", "day": "2027-01-02",
-                                            "prev": {"n": 0, "best": 0, "grace": 2, "last_day": "2027-01-01"}}]
-    assert len(streak.sanitize(dict(old, log=[{"k": "d", "day": "2027-01-02", "prev": {}}] * 99))["log"]) == streak.LOG_KEEP
+           "week": {"id": "2026-W53", "days": ["2027-01-02"]},
+           "log": [{"k": "d", "day": "2027-01-02", "prev": {"n": 2, "best": 5, "grace": 1, "last_day": "2027-01-01"}}]}
+    s = streak.sanitize(old)                     # a save from before the facts were kept (the last version's log too)
+    assert (s["n"], s["best"], s["grace"], s["last_day"]) == (3, 5, 1, "2027-01-02") and "log" not in s
+    assert s["base"] == {"day": "2027-01-02", "last": "2027-01-02", "n": 3, "grace": 1, "best": 5, "missed": 0}
+    assert s["days"] == ["2027-01-02"] and s["away"] == [] and streak.sanitize(s) == s
+    bad = {"base": {"day": "nope", "last": "2027-01-01", "n": 1e999, "grace": 9, "best": "2", "missed": -3},
+           "days": [1, "2027-01-03", "x", None] + ["2027-02-01"] * 999,
+           "away": [1, ["2027-01-05"], ["2027-01-09", "2027-01-06"], ["2027-01-04", "2027-01-05"], {"a": 1}]}
+    s = streak.sanitize(bad)
+    assert s["base"] == {"day": "2027-01-01", "last": "2027-01-01", "n": 0, "grace": 2, "best": 0, "missed": 0}
+    assert s["days"] == ["2027-02-01"] and s["away"] == [["2027-01-04", "2027-01-05"]]
+    assert s["n"] == 1 and s["last_day"] == "2027-02-01"           # 30 days missed, 2 rest days: a new run
+    many = streak.sanitize({"base": {}, "days": [f"2027-{m:02d}-{d:02d}" for m in range(1, 13) for d in range(1, 29)]})
+    assert len(many["days"]) == 2 * streak.WINDOW

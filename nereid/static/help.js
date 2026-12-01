@@ -16,7 +16,7 @@ const nmp = (start, rest) => `<b class="help-name">${ESC(start)} ${rest}</b>`;
 // Every number the help states, each the twin of a constant on the server (tests/test_help.py compares them).
 export const N = {
   grace: 2,              // streak.GRACE_MAX: rest days in reserve
-  graceEvery: 7,         // one rest day earned back every this many days in a row (streak._advance)
+  graceEvery: 7,         // one rest day earned back every this many days in a row (streak._walk)
   counts: 8,             // engine.MIN_SESSION_ANSWERS: answers that make a session count for the streak
   backlog: 10,           // engine.BACKLOG_SESSIONS
   more: 5,               // "Learn 5 more today" (main.js)
