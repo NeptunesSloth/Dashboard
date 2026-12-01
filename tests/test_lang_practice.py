@@ -312,7 +312,7 @@ def test_the_page_is_served_cached_and_speaks_only_through_voices_js():
 EAR_RULES = r"""
 const src = (await import('node:fs')).readFileSync(process.argv[2], 'utf8');
 const stub = 'data:text/javascript;charset=utf-8,' + encodeURIComponent(
-  "export const hasSpeech=()=>true,voiceFor=()=>null,voicesKnown=()=>true,onVoices=()=>()=>{},speakLine=()=>[Promise.resolve(1),()=>{}],hush=()=>{},langName=()=>String(),WINDOWS_HINT=String();");
+  "export const hasSpeech=()=>true,voiceFor=()=>null,voicesKnown=()=>true,onVoices=()=>()=>{},speakLine=()=>[Promise.resolve(1),()=>{}],hush=()=>{},langName=()=>String(),WINDOWS_HINT=String(),viewNow=()=>0,here=()=>true,whenLeft=()=>()=>{};");
 const gap = 'data:text/javascript;charset=utf-8,' + encodeURIComponent("export const gapFor=(ms)=>Math.round(Math.min(15000,Math.max(1200,ms*1.1+300)));");
 const m = await import('data:text/javascript;charset=utf-8,' + encodeURIComponent(src.replace("'/voices.js'", `'${stub}'`).replace("'/listening.js'", `'${gap}'`)));
 const out = {};
