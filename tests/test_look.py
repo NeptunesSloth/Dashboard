@@ -198,3 +198,12 @@ def test_every_page_script_parses_as_the_module_it_is_loaded_as(tmp_path):
         if run.returncode:
             bad.append(f"{f.name}: {run.stderr.strip().splitlines()[-1] if run.stderr.strip() else 'failed'}")
     assert not bad, bad
+
+
+def test_home_text_is_not_faded_below_its_ratio():
+    """QA P2P-5: an exam code on a course card, the level beside a language and the hero's date were faded with
+    opacity (.78, .9), which took the card's ink under 4.5:1. Text on Home takes its token's colour as it is: the
+    ratio the tokens were checked for (test_text_is_readable_in_both_palettes) is the one the learner reads."""
+    for sel in (".hero .date", ".cc-top h3 small", ".cc-nums .cc-done"):
+        rule = re.search(re.escape(sel) + r" \{([^}]*)\}", CSS)
+        assert rule and "opacity" not in rule[1], sel
