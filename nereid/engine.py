@@ -1985,9 +1985,10 @@ def answer(item_id: str, mode: str, given, *, retry: bool = False, practice: boo
             from . import standing           # the review pass rate per course, on Progress (standing.py)
             standing.note(st, it["pack"], day_of(st, now), bool(res["correct"]))
         out["next_days"] = max(0, round((new_card["due"] - now) / fsrs.DAY))
-        if session is not None:              # its first and last scheduled answers: the days it counts for (finish_session)
-            rec.setdefault("at0", now)
-            rec["at"] = now
+        if session is not None:              # the first scheduled answer of each day: the days it counts for (finish_session)
+            ats = rec.setdefault("ats", [])
+            if not ats or day_of(st, ats[-1]) != day_of(st, now):
+                ats.append(now)
         clock.touch(st, now)
         state.save()
         return out
@@ -2011,10 +2012,10 @@ def finish_session(answers: int = 0, correct: int = 0, secs: int = 0, practice: 
                 return {"ok": True, "counted": False, "already": True, "events": [],
                         "due_left": len(_due_cards(st, _enrolled(st), now)), "streak": streak.get(st)["n"]}
             rec["done"] = True
-            if isinstance(rec.get("at"), (int, float)):
+            if rec.get("ats"):
                 # answered at 23:50, Continue pressed at 00:02: the session and its time go to the day of its first
                 # answer, and the streak marks each day its answers were given (the day records hold them there)
-                when = sorted({min(float(rec.get("at0", rec["at"])), now), min(float(rec["at"]), now)})
+                when = sorted(min(float(t), now) for t in rec["ats"])
         d = _day(st, when[0])
         if session is not None:
             answers, correct, practice = rec["n"], rec["c"], bool(rec["practice"])
@@ -2033,7 +2034,7 @@ def finish_session(answers: int = 0, correct: int = 0, secs: int = 0, practice: 
         counted = (not practice) and not held and (answers >= MIN_SESSION_ANSWERS or complete or all_done)
         if counted:
             d["sessions"] += 1
-        events = [e for t in when for e in streak.mark_study_day(st, t)] if counted else []
+        events = [e for t in when for e in streak.mark_study_day(st, t, now)] if counted else []
         if held:
             events = [{"kind": "info", "text": "The date on this device looks wrong, so nothing in this session was "
                                                "rescheduled and the day was not counted. Home says what to check."}]

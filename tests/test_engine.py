@@ -1,4 +1,5 @@
 """Content packs, the FSRS scheduler and the study engine (on small fixture packs)."""
+import copy
 import shutil
 import textwrap
 
@@ -648,3 +649,103 @@ def test_a_session_counts_for_the_days_its_answers_were_given_not_when_continue_
     assert f["counted"] and f["events"] == [] and f["streak"] == 4             # D-1, D, D+1 (23:59) and D+2 (00:01)
     assert st["streak"]["grace"] == streak.GRACE_MAX
     assert st["days"][engine.day_of(st, base + 2 * DAY - 60)]["sessions"] == 1   # counted once, on its first day
+
+
+def _real(s):
+    return [e for e in s["exercises"] if e["mode"] != "intro" and not e.get("echo")]
+
+
+def _streak_base():
+    from nereid import streak
+    engine.enroll("testish-a1")
+    base = T0 - (T0 % DAY)                                   # a UTC midnight (the learner's zone is UTC here)
+    with state.LOCK:
+        streak.mark_study_day(state.get(), base + 12 * 3600)          # studied on day 0
+    return base
+
+
+def test_a_day_marked_late_is_put_in_its_place_and_its_rest_day_given_back():
+    """QA P2F-1: a session answered at 23:50 on day 1 is closed only after day 2 was marked (another session done
+    and closed after midnight): day 1 still counts, no rest day is spent, the run is 3 days."""
+    from nereid import streak
+    base = _streak_base()
+    st = state.get()
+    a = engine.build_session(now=base + 2 * DAY - 900)
+    for e in _real(a):
+        engine.answer(e["item"], e["mode"], _truth(e), session=a["session"], now=base + 2 * DAY - 600)
+    b = engine.build_session(now=base + 2 * DAY + 600)
+    for e in _real(b):
+        engine.answer(e["item"], e["mode"], _truth(e), session=b["session"], now=base + 2 * DAY + 610)
+    fb = engine.finish_session(session=b["session"], now=base + 2 * DAY + 620)
+    assert st["streak"]["grace"] == streak.GRACE_MAX - 1                   # day 1 looks missed, for now
+    fa = engine.finish_session(session=a["session"], now=base + 2 * DAY + 1200)
+    assert fb["counted"] and fa["counted"]
+    assert st["streak"]["grace"] == streak.GRACE_MAX and st["streak"]["n"] == 3 and st["streak"]["best"] == 3
+    assert "given back" in fa["events"][0]["text"]
+    assert st["streak"]["last_day"] == engine.day_of(st, base + 2 * DAY)
+    # marking it again changes nothing
+    was = dict(st["streak"])
+    with state.LOCK:
+        assert streak.mark_study_day(st, base + 2 * DAY - 600) == []
+    assert st["streak"] == was
+
+
+def test_home_credit_next_morning_before_the_old_session_is_closed():
+    """QA P2F-1 (Home's credit): nothing due on the morning of day 2 credits it; the session answered on day 1 is
+    closed later: day 1 counts, the rest day spent for it comes back."""
+    from nereid import streak
+    base = _streak_base()
+    st = state.get()
+    a = engine.build_session(now=base + 2 * DAY - 900)
+    for e in _real(a):
+        engine.answer(e["item"], e["mode"], _truth(e), session=a["session"], now=base + 2 * DAY - 600)
+    with state.LOCK:
+        streak.credit_rest_day(st, base + 2 * DAY + 8 * 3600)
+    assert st["streak"]["grace"] == streak.GRACE_MAX - 1
+    fa = engine.finish_session(session=a["session"], now=base + 2 * DAY + 9 * 3600)
+    assert fa["counted"] and st["streak"]["grace"] == streak.GRACE_MAX and st["streak"]["n"] == 3
+
+
+def test_a_session_answered_on_three_days_marks_each_and_a_holiday_ends_only_after_it_began():
+    """QA P2F-4 / P2F-3: answers on days 1, 2 and 3 mark all three; a holiday turned on (day 2) while a session from
+    day 1 was open is not ended by that session's day-1 answers."""
+    from nereid import streak
+    base = _streak_base()
+    st = state.get()
+    s = engine.build_session(now=base + DAY + 22 * 3600)
+    exs = _real(s)
+    assert len(exs) >= 3
+    times = [base + DAY + 23 * 3600, base + 2 * DAY + 12 * 3600] + [base + 3 * DAY + 1800] * (len(exs) - 2)
+    for e, t in zip(exs, times):
+        engine.answer(e["item"], e["mode"], _truth(e), session=s["session"], now=t)
+    f = engine.finish_session(session=s["session"], now=base + 3 * DAY + 1860)
+    assert f["counted"] and st["streak"]["grace"] == streak.GRACE_MAX and st["streak"]["n"] == 4
+    # holiday: one answer on day 4, holiday on from day 5, the rest answered on day 7 and the session closed
+    s = engine.build_session(now=base + 4 * DAY + 22 * 3600)
+    exs = _real(s)
+    engine.answer(exs[0]["item"], exs[0]["mode"], _truth(exs[0]), session=s["session"], now=base + 4 * DAY + 23 * 3600)
+    with state.LOCK:
+        streak.set_holiday(st, True, base + 5 * DAY + 10 * 3600)
+        held = copy.deepcopy(st["streak"])
+        assert streak.mark_study_day(st, base + 4 * DAY + 23 * 3600, base + 7 * DAY) == []    # day 4 alone: still on
+        assert st["streak"]["holiday"] and st["streak"]["n"] == 5
+        st["streak"] = held
+    for e in exs[1:]:
+        engine.answer(e["item"], e["mode"], _truth(e), session=s["session"], now=base + 7 * DAY + 10 * 3600)
+    f = engine.finish_session(session=s["session"], now=base + 7 * DAY + 10 * 3600 + 60)
+    assert f["counted"] and [e["text"] for e in f["events"]] == ["You studied, so your holiday is over. Your streak was kept."]
+    assert not st["streak"]["holiday"] and st["streak"]["grace"] == streak.GRACE_MAX and st["streak"]["n"] == 6
+
+
+def test_the_streak_log_is_sanitised_and_old_streaks_load_unchanged():
+    from nereid import streak
+    old = {"n": 3, "best": 5, "last_day": "2027-01-02", "grace": 1, "holiday": False, "holiday_on": "",
+           "week": {"id": "2026-W53", "days": ["2027-01-02"]}}
+    s = streak.sanitize(old)
+    assert s["log"] == [] and s["holiday_at"] == 0.0 and {k: s[k] for k in old} == old
+    bad = dict(old, log=[1, {"k": "x", "day": "2027-01-01", "prev": {}}, {"k": "d", "day": "nope", "prev": {}},
+                         {"k": "h", "day": "2027-01-02", "prev": {"n": 1e999}},
+                         {"k": "d", "day": "2027-01-02", "prev": {"n": "2", "grace": 9, "last_day": "2027-01-01"}}])
+    assert streak.sanitize(bad)["log"] == [{"k": "d", "day": "2027-01-02",
+                                            "prev": {"n": 0, "best": 0, "grace": 2, "last_day": "2027-01-01"}}]
+    assert len(streak.sanitize(dict(old, log=[{"k": "d", "day": "2027-01-02", "prev": {}}] * 99))["log"]) == streak.LOG_KEEP

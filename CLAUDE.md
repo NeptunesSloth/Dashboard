@@ -161,12 +161,14 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   certificate chips), then Begin (`POST /api/setup` with the ids) and the
   placement offer. `overview.onboarded` is simply "enrolled in something"; with
   nothing enrolled the nav is hidden and every route shows setup.
-- **Streak** (`streak.py`): a counted session marks the days its answers were given (the session record's first and
-  last scheduled answers, `at0` / `at`: answered at 23:50 and closed at 00:02, it is the day before; the session and
-  its time go on the first day's record), not the moment it is closed; 2 rest days in
+- **Streak** (`streak.py`): a counted session marks every day its scheduled answers were given (the session
+  record's `ats`: the first answer of each day; answered at 23:50 and closed at 00:02, it is the day before; the
+  session and its time go on the first day's record), not the moment it is closed; a day marked late (a later day was
+  marked first: another session, Home's credit) is put in its place and the run redone from there (`log`: the last
+  `LOG_KEEP` changes, each with the run before it), so rest days spent for it come back; 2 rest days in
   reserve (one earned back every 7 days); a day with nothing scheduled counts by
   itself (`credit_rest_day`, from the overview); holiday mode (`POST /api/holiday`)
-  freezes it and studying ends it; a last study day more than `AHEAD_MAX` (2) days after today was marked under a wrong date, and the streak goes on from today. `streak.view` casts every number and gives the week as the page draws it
+  freezes it and studying ends it (only an answer given after it was turned on, `holiday_at`); a last study day more than `AHEAD_MAX` (2) days after today was marked under a wrong date, and the streak goes on from today. `streak.view` casts every number and gives the week as the page draws it
   (`week.marks`: seven booleans, Monday first; `week.today`).
 - **Old saves must keep loading.** `state.sanitize` drops unknown keys, so a save
   with a `colony` block and `sect_*` settings loads with all study data; the one
