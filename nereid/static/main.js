@@ -231,6 +231,7 @@ const localDay = () => { const d = new Date(); return `${d.getFullYear()}-${d.ge
 const FRESH_ROUTES = new Set(['/', '/library', '/tests', '/trials', '/progress']);
 function busyHere() {
   if (leaveGuard || document.body.classList.contains('in-session')) return true;
+  if (view.querySelector('.summary:not(.empty)')) return true;      // a result (a drill's, a test's, a placement's) is not a list
   const a = document.activeElement;
   if (a && view.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
   if (view.querySelector('.aside.open, .rc-list') || ($('#sheet') && !$('#sheet').hidden)) return true;         // a note, a recall being marked, a sheet

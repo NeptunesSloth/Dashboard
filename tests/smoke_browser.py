@@ -1405,6 +1405,27 @@ def main() -> int:
         hp.evaluate(wake)
         hp.wait_for_timeout(600)
         assert len(asked) == n1 and hp.input_value(box) == "hola", "a search being typed was thrown away by a refresh"
+        # a drill's result on /tests is a result, not the list: it is never drawn over (QA P2F-5)
+        hp.goto(BASE + "/tests", wait_until="load", timeout=25000)
+        hp.wait_for_selector('[data-drill="ports"]', timeout=10000)
+        hp.click('[data-drill="ports"]')
+        for _ in range(40):
+            hp.wait_for_selector("#d-in, .opt:not([disabled]), #d-again", timeout=10000)
+            if hp.query_selector("#d-again"):
+                break
+            if hp.query_selector("#d-in"):
+                hp.fill("#d-in", "1")
+                hp.click("#d-check")
+            else:
+                hp.click(".opt >> nth=0")
+            hp.wait_for_selector("#d-next", timeout=10000)
+            hp.click("#d-next")
+        hp.wait_for_timeout(600)                 # (the result's own refresh)
+        n2 = len(asked)
+        hp.clock.fast_forward("08:00:00")
+        hp.evaluate(wake)
+        hp.wait_for_timeout(600)
+        assert hp.query_selector("#d-again") and len(asked) == n2, "a drill's result was drawn over by a refresh"
         hc.close()
         b.close()
 
