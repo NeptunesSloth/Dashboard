@@ -43,6 +43,13 @@ def test_every_kind_of_cell_is_graded_as_written():
     num = {"kind": "number", "want": "65534"}
     assert g(num, "65534") and g(num, "65,534") and g(num, "65 534") and g(num, " 65.534 ")
     assert not g(num, "65535") and not g(num, "") and not g(num, "6553４x") and not g(num, "2^16-2")
+    # a grouping mark only where a thousands group begins (the tests hunter: "6.4" was taken for 64)
+    n64, k = {"kind": "number", "want": "64"}, {"kind": "number", "want": "1024"}
+    assert g(n64, "64") and g(n64, "６４") and not g(n64, "6.4") and not g(n64, "6,4") and not g(n64, "6 4")
+    assert all(g(k, x) for x in ("1024", "1,024", "1 024", "1.024", "1'024", "1’024", "1\u00a0024", "1\u202f024", "1_024"))
+    assert not any(g(k, x) for x in ("1,0,24", "10,24", "1.02.4", "1,024.", ",1024", "1, 024"))
+    big = {"kind": "number", "want": "16777214"}
+    assert g(big, "16,777,214") and g(big, "16.777.214") and not g(big, "16,777.214") and not g(big, "1677,7214")
     mask = {"kind": "mask", "want": "255.255.255.192"}
     assert g(mask, "255.255.255.192") and g(mask, " 255.255.255.192 ")
     assert not g(mask, "/26") and not g(mask, "26") and not g(mask, "255.255.255.128") and not g(mask, "255.255.255")

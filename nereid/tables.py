@@ -185,12 +185,20 @@ def _ports_table(course: str, way: str, block: int) -> dict | None:
 # ---------------------------------------------------------------------------
 # grading a cell
 # ---------------------------------------------------------------------------
-_GROUPING = re.compile(r"[\s,.'’_  ]")
+# A number is plain digits, or digits in thousands groups: one to three, then groups of exactly three, all split by
+# the same one mark (a comma, a dot, a space, an apostrophe or an underscore): "1,024", "1 024", "1.024", "65.534".
+# A mark anywhere else is not a grouping: "6.4" is not 64, nor "1,0,24" 1024.
+_GROUPED = re.compile(r"\d{1,3}(?:([,.'_ ])\d{3})(?:\1\d{3})*")
 
 
 def _digits(given: str) -> int | None:
-    got = _GROUPING.sub("", unicodedata.normalize("NFKC", given))
-    return int(got) if got.isascii() and got.isdigit() and len(got) <= 12 else None
+    got = re.sub(r"\s", " ", unicodedata.normalize("NFKC", given).strip()).replace("’", "'")     # (a no-break or thin space is a space)
+    if not got.isascii():
+        return None
+    if not got.isdigit() and not _GROUPED.fullmatch(got):
+        return None
+    got = re.sub(r"\D", "", got)
+    return int(got) if len(got) <= 12 else None
 
 
 def _svc(s: str) -> str:
@@ -198,7 +206,7 @@ def _svc(s: str) -> str:
 
 
 def grade_cell(cell: dict, given) -> bool:
-    """One typed cell. A number: digits, with or without thousands separators. A mask: dotted decimal, exactly (a
+    """One typed cell. A number: digits, with or without thousands separators in their own places (``_GROUPED``). A mask: dotted decimal, exactly (a
     mask cell asks for the mask, so /26 is not it). A prefix: 26 or /26. A transport: TCP, UDP, or Both (also
     "TCP and UDP", "TCP/UDP"). A service: any of its spellings (``games._port_forms``: "SSH" or "SFTP" for 22),
     case and spacing aside."""
