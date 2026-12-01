@@ -345,3 +345,26 @@ def test_a_text_file_is_read_in_the_encoding_it_was_saved_in():
     assert out == {k: True for k in cases}, [k for k, v in out.items() if not v]
     page = (Path(__file__).resolve().parent.parent / "nereid" / "static" / "reader.js").read_text(encoding="utf-8")
     assert "could not tell how this text is encoded. Save it as UTF-8 (in Notepad: Save as, Encoding: UTF-8)" in page
+
+
+def test_a_meaning_is_never_cut_inside_its_brackets():
+    """The lookup card cuts a sense into meanings at "; ". An example in brackets holds one too ("of, from (le livre de
+    Paul = Paul's book; de Paris = from Paris)"): cut there, the card showed half a bracket and saved half a meaning."""
+    import json
+    import re
+    import shutil
+    import subprocess
+    from pathlib import Path
+
+    node = shutil.which("node")
+    if not node:
+        import pytest
+        pytest.skip("node is not installed")
+    js = (Path(__file__).resolve().parent.parent / "nereid" / "static" / "reader.js").read_text(encoding="utf-8")
+    fn = re.search(r"export const glosses = \(s\) => \{.*?\n\};\n", js, re.S).group(0).replace("export ", "")
+    texts = ["of, from (le livre de Paul = Paul's book; de Paris = from Paris); some, any (after a negative: pas de pain = no bread)",
+             "to scratch; to get drunk", "languor", "a [b; c] d; e"]
+    out = subprocess.run([node, "-e", fn + f"\nconsole.log(JSON.stringify({json.dumps(texts)}.map((t) => glosses({{ text: t }}))))"],
+                         capture_output=True, text=True, timeout=30, check=True).stdout
+    assert json.loads(out) == [["of, from (le livre de Paul = Paul's book; de Paris = from Paris)", "some, any (after a negative: pas de pain = no bread)"],
+                               ["to scratch", "to get drunk"], ["languor"], ["a [b; c] d", "e"]]

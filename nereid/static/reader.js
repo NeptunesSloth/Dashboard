@@ -398,7 +398,17 @@ function cardEl() {
   return el;
 }
 /** Every meaning on the card, one gloss each ("to scratch", "to get drunk"…): the one picked is the one saved. */
-const glosses = (s) => String(s.text).split('; ').map((g) => g.trim()).filter(Boolean);
+export const glosses = (s) => {            // cut at "; ", but never inside brackets: "of, from (le livre de Paul = Paul's book; de Paris = from Paris)" is one meaning
+  const out = []; let cur = '', depth = 0;
+  const t = String(s.text);
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (c === '(' || c === '[') depth++; else if ((c === ')' || c === ']') && depth) depth--;
+    if (c === ';' && t[i + 1] === ' ' && !depth) { out.push(cur); cur = ''; i++; } else cur += c;
+  }
+  out.push(cur);
+  return out.map((g) => g.trim()).filter(Boolean);
+};
 function firstMeaning(r) {
   const s = (r.senses || [])[0]; if (!s) return '';
   return (glosses(s)[0] || '').slice(0, 200);
@@ -436,11 +446,12 @@ async function showCard(word, lang, ctx = '', around = null, tapped = null) {
   const many = (r.senses || []).filter((s) => s.read).length > 1;
   const pick = firstMeaning(r);
   let gi = 0;                                   // each gloss is a button: tap the meaning used here, and that one is saved
-  const gl = (g) => `<button type="button" class="gl${gi++ === 0 ? ' on' : ''}" data-g="${esc(g)}" aria-pressed="${gi === 1}">${esc(g)}</button>`;
+  // (the ";" between two meanings is inside the first one's button, so it can never start a line by itself)
+  const gl = (g, i, all) => `<button type="button" class="gl${gi++ === 0 ? ' on' : ''}" data-g="${esc(g)}" aria-pressed="${gi === 1}">${esc(g)}${i < all.length - 1 ? '<span class="dim" aria-hidden="true">;</span>' : ''}</button>`;
   const sense = (s) => {
     const parts = glosses(s);
     const sr = many && s.read ? `<b lang="${L}" class="lk-sr">${esc(s.read)}</b>${s.rom && s.rom !== s.read ? ` <i class="dim">${esc(s.rom)}</i>` : ''} ` : '';
-    return `<li><span class="tag ${s.src === 'mine' ? 'on' : ''}">${esc(SRC[s.src] || s.src)}</span> ${sr}${parts.slice(0, 6).map(gl).join('<span class="dim">; </span>')}${s.src === 'mine' ? ` <button class="btn quiet small" data-unmine="${esc(r.lemma)}">Delete my meaning</button>` : ''}</li>`;
+    return `<li><span class="tag ${s.src === 'mine' ? 'on' : ''}">${esc(SRC[s.src] || s.src)}</span> ${sr}${parts.slice(0, 6).map(gl).join(' ')}${s.src === 'mine' ? ` <button class="btn quiet small" data-unmine="${esc(r.lemma)}">Delete my meaning</button>` : ''}</li>`;
   };
   const all = r.senses || [];
   const shown = all.slice(0, 2).map(sense).join('');
