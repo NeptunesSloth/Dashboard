@@ -38,6 +38,8 @@ export function noVoiceHtml(lang, language) {
  */
 export function listenExercise(ex, ctx) {
   const { view, api } = ctx;
+  // a refusal is said; a session gone with a restart of the server leaves to Home (as games and put-back do)
+  const fail = (error) => { ctx.toast(error); if (/has expired/.test(error || '') && ctx.expired) ctx.expired(); };
   const $ = (sel) => view.querySelector(sel);
   const lang = ex.lang;
   const qs = ex.questions || [];
@@ -116,7 +118,7 @@ export function listenExercise(ex, ctx) {
   }
   async function toReading() {
     const r = await api('/api/listen/read', body());
-    if (r.ok === false) { ctx.toast(r.error); return; }
+    if (r.ok === false) { fail(r.error); return; }
     st.reading = true; st.text = r.text;
     readingStage();
   }
@@ -213,7 +215,7 @@ export function listenExercise(ex, ctx) {
       const held = [...view.querySelectorAll('.opt'), $('#s-check')].filter(Boolean);
       held.forEach((o) => { o.disabled = true; });
       const res = await api('/api/listen/answer', body({ n: q.n, answer: given }));
-      if (res.ok === false) { locked = false; held.forEach((o) => { o.disabled = false; }); ctx.toast(res.error); return; }
+      if (res.ok === false) { locked = false; held.forEach((o) => { o.disabled = false; }); fail(res.error); return; }
       st.answers[q.n] = !!res.correct;
       if (res.result) st.result = res.result;
       view.querySelectorAll('.opt').forEach((o) => {
@@ -274,7 +276,7 @@ export function listenExercise(ex, ctx) {
   async function reveal() {
     if (st.opened) return true;
     const r = await api('/api/listen/reveal', body());
-    if (r.ok === false) { ctx.toast(r.error); return false; }
+    if (r.ok === false) { fail(r.error); return false; }
     leave();
     st.opened = r; return true;
   }
@@ -437,7 +439,7 @@ export function listenExercise(ex, ctx) {
       const all = [...view.querySelectorAll('[data-hard]')];      // one tap: held while it is on its way
       all.forEach((o) => { o.disabled = true; });
       const r = await api('/api/listen/hard', body({ what: b.dataset.hard }));
-      if (r.ok === false) { all.forEach((o) => { o.disabled = false; }); ctx.toast(r.error); return; }
+      if (r.ok === false) { all.forEach((o) => { o.disabled = false; }); fail(r.error); return; }
       if (r.follow === 'none') return ctx.next();
       if (r.follow === 'dictation') return apart(r.gaps || [], r.dictation || []);
       if (r.follow === 'pauses') return pauses();
@@ -538,7 +540,7 @@ export function listenExercise(ex, ctx) {
         held.forEach((o) => { o.disabled = true; });
         const typed = boxes.map((b) => b.value);
         const res = await api('/api/listen/gaps', body({ n: g.line, answer: typed }));
-        if (res.ok === false) { locked = false; held.forEach((o) => { o.disabled = false; }); ctx.toast(res.error); return; }
+        if (res.ok === false) { locked = false; held.forEach((o) => { o.disabled = false; }); fail(res.error); return; }
         const marks = res.gaps || [];
         boxes.forEach((b, j) => {
           const m = marks[j] || {}; const ok = !!m.correct;
@@ -591,7 +593,7 @@ export function listenExercise(ex, ctx) {
         const held = [inp, $('#s-check'), $('#ls-skip')].filter(Boolean);      // held while the answer is on its way
         held.forEach((o) => { o.disabled = true; });
         const res = await api('/api/listen/dictation', body({ n: d.line, answer: inp.value }));
-        if (res.ok === false) { locked = false; held.forEach((o) => { o.disabled = false; }); ctx.toast(res.error); return; }
+        if (res.ok === false) { locked = false; held.forEach((o) => { o.disabled = false; }); fail(res.error); return; }
         inp.disabled = true;
         $('#s-foot').innerHTML = `<div class="verdict ${res.correct ? 'ok' : 'no'}" role="status"><div class="grow"><h3>${res.correct ? (res.flag ? 'Right, with a small slip' : 'Correct') : 'Not quite'}</h3>
           <div class="ans" lang="${esc(lang)}">${esc(res.l2_k || res.l2)}</div>${res.l2_k ? `<div class="yomi" lang="ja">${esc(res.l2)}</div>` : ''}${res.rom ? `<div class="rom">${esc(res.rom)}</div>` : ''}

@@ -307,7 +307,7 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   words (`listening.ready`; "Start anyway" lifts the hold, never the gate); `NEW_PER_DAY` (2) new a day and
   one new a session (`PER_SESSION`). The first hearing is at 0.8 (A1) / 0.9 (A2) / 1.0 from B1 (`RATE` names
   only the slowed levels) with the scene; once
-  understood (Good) it returns at 1.0 with the title only; "too fast" lowers the next ones a step
+  understood (Good) it returns at 1.0 with the title only; "too fast" lowers the next first hearings a step
   (`state["listen"]`: last draw, slow steps, reasons). **Voices**: `voices.js` only; one utterance per line
   (`speakLine`), two local voices when the language has two, else a pitch shift (`cast`); Mandarin never
   takes a Cantonese voice. The page reports the languages it can speak (`voices` on `/api/session` and

@@ -1179,6 +1179,7 @@ function runSession(s) {
     listenExercise(ex, { view, shell, api, toast, next, audioOn, questionHtml, bindQuestion, session: s.session,
       aside: { html: asideHtml, bind: (leave) => bindAside(view.querySelector('.aside'), [{ item: ex.item }], (card) => { leave(); dropCard(card.item); next(); }) },
       setKeys: (fn) => { keyHandler = fn; },
+      expired: () => { leaveGuard = null; go('/'); },          // the server was restarted: the session is gone, to Home
       tally: (ok) => { st.first += 1; st.correct += ok ? 1 : 0; st.done += 1; },
       accents: (lang) => ACCENTS[String(lang || '').slice(0, 2)] || [],
       words: (text, lang) => wordTokens(readCtx, text, String(lang).slice(0, 2)),

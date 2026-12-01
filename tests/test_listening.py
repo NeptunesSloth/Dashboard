@@ -667,6 +667,31 @@ def test_what_made_it_hard_chooses_the_follow_up():
     assert listening.hard(s3["session"], ex3["item"], "nothing")["follow"] == "none"
     assert state.get()["listen"]["slow"]["spanish-listen"] == 0
     assert {listening.hard(s3["session"], ex3["item"], w)["follow"] for w in ("words", "thread")} == {"lookup", "pauses"}
+    # "too fast" slows first hearings only: a conversation once understood returns at full speed (CLAUDE.md)
+    st = state.get()
+    st["listen"]["slow"]["spanish-listen"] = 2
+    it = packs.item_index()[ex3["item"]]
+    first, again = {}, {}
+    st["cards"][it["id"]]["ok"] = 0
+    listening.exercise(first, it, packs.get(it["pack"]))
+    st["cards"][it["id"]]["ok"] = 1
+    listening.exercise(again, it, packs.get(it["pack"]))
+    assert first["rate"] < listening.RATE.get(first["level"], 1.0) and again["rate"] == 1.0
+
+
+def test_a_session_gone_with_a_restart_leaves_the_listening_page():
+    """Suspected in QA p2-read: after a restart the server says the session has expired, and the page only said so,
+    again at every tap. Every refusal goes through ``fail``, which leaves to Home on an expired session."""
+    static = Path(__file__).resolve().parent.parent / "nereid" / "static"
+    js = (static / "listening.js").read_text(encoding="utf-8")
+    assert "ctx.toast(res.error)" not in js and "ctx.toast(r.error)" not in js and js.count("fail(r") >= 6
+    assert "/has expired/.test(error || '') && ctx.expired) ctx.expired()" in js
+    assert "expired: () => { leaveGuard = null; go('/'); }" in (static / "main.js").read_text(encoding="utf-8")
+    _spanish()
+    s, ex = _conversation()
+    state.get()["sessions"].clear()                                    # what a restart leaves
+    r = client.post("/api/listen/answer", json={"session": s["session"], "item": ex["item"], "n": 0, "answer": "x"})
+    assert r.status_code == 400 and "has expired" in r.json()["detail"]          # the page reads it as {ok: false, error}
 
 
 def test_dictation_takes_the_script_or_its_romanisation():

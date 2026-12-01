@@ -833,7 +833,7 @@ def exercise(ex: dict, it: dict, pack: dict, seed: int = 0, reading: bool = Fals
     level = str(unit.get("level", ""))
     understood = int(card.get("ok", 0)) >= 1            # passed once: full speed, no scene support
     slow = int(block["slow"].get(pack["id"], 0))
-    rate = (1.0 if understood else RATE.get(level, 1.0)) - 0.1 * slow
+    rate = 1.0 if understood else RATE.get(level, 1.0) - 0.1 * slow     # "too fast" slows first hearings only
     speakers = list(dict.fromkeys(ln["who"] for ln in it["lines"]))
     ex.update(title=it["title"], level=level, first=not card.get("reps"), qids=qids,
               rate=round(max(0.5, rate), 2), pause=PAUSE.get(level, 300), speakers=speakers,
