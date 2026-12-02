@@ -477,7 +477,7 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   Starter shelf (`shelf/`, README): A2 to C1 per language, easiest first, each with evidence and a shown `level`.
   The Dictionary, My words, the import picker and the shelf start on the first language studied that has a lookup
   (`studyLang`); a language with none says "no lookup", never "coming". The words of a page or a transcript are
-  one tab stop (`wordKeys`: the arrows move between words, Enter looks one up).
+  one tab stop (`wordKeys`: the arrows move between words, Enter looks one up). A sentence typed into the Dictionary is shown word by word (`reader.sentence`, `/api/dict/sentence`: each word, its lemma, its first meaning): never called a translation, there is no translator; English → language takes one word or phrase.
 - **Dictionary licence**: `dict/es/`, `dict/fr/` and `dict/ko/` are CC BY-SA 4.0
   (English Wiktionary via kaikki.org). Keep the credit lines (`CREDIT` in each
   module) shown with results, and keep each `dict/<lang>/README.md`. Rebuild
@@ -553,7 +553,7 @@ docs/           ACADEMY_CONTENT.md, the design spec, ART_PIPELINE.md (picture le
   a new test starts at the first unit of the current stage not yet done, so one cut off by the cap carries on),
   saved under the track id. A certificate's test samples every unit, but stops after `PLACEMENT_BLANK` units in a
   row with nothing right while none has been known (`early`; the page states the rule from `PLACEMENT` in
-  `main.js`, which a test compares); its counter counts only the units the test can reach (`_placement_units`). The UI deals in
+  `main.js`, which a test compares); its counter counts only the units the test can reach (`_placement_units`). **Testing out of one unit** ("Test out of this unit" on a unit's page: `placement_start(course, unit=…)`, `_test_out_start`, `only`): the same questions and marks for that unit alone, in any order; `PLACEMENT_ONE_UNIT` questions (6 language, 5 certificate), passed on all right or all but one of a language unit's; it never writes the course's placement record. The UI deals in
   `OV.tracks` (library card with a level strip, "French · A2" in today/progress).
 - **How a language is taught** (`tests/test_learner.py` pins each): a new item is met, chosen, then comes
   back once later in the same session one form up (`engine._echo_mode`: typed, built from tiles for a

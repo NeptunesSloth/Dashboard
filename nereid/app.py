@@ -308,6 +308,7 @@ class IdIn(BaseModel):
     course: str = ""
     placement: str = ""
     unit: int = -1
+    only: str = ""             # a unit's id: test out of that unit alone (its page)
     answers: list[str | list[str] | None] = []
 
 
@@ -571,7 +572,7 @@ def talk_open(body: TalkOpenIn):
 
 @app.post("/api/placement/start", dependencies=API)
 def placement_start(body: IdIn):
-    return engine.placement_start(body.course)
+    return engine.placement_start(body.course, unit=body.only[:64] or None)
 
 
 @app.post("/api/placement/answer", dependencies=API)
@@ -876,6 +877,12 @@ def dict_lookup(w: str = Query(default="", max_length=200), lang: str = LangQ,
 @app.get("/api/dict/search", dependencies=API)
 def dict_search(q: str = Query(default="", max_length=200), dir: str = "from", lang: str = LangQ):
     return reader.search(lang, q, "en" if dir == "en" else "from")
+
+
+@app.get("/api/dict/sentence", dependencies=API)
+def dict_sentence(q: str = Query(default="", max_length=300), lang: str = LangQ):
+    """A sentence typed into the dictionary: its words one by one, each with its first meaning (not a translation)."""
+    return reader.sentence(lang, q)
 
 
 @app.post("/api/dict/segment", dependencies=API)

@@ -361,3 +361,17 @@ def test_the_page_api_helper_sends_delete_without_a_body():
               " await api('/d', {x: 1}, 'PUT'); console.log(JSON.stringify(sent)); })();")
     out = subprocess.run([node, "-e", script], capture_output=True, text=True, timeout=30, check=True).stdout
     assert json.loads(out) == [["/a", "DELETE", False], ["/b", "GET", False], ["/c", "POST", True], ["/d", "PUT", True]]
+
+
+def test_a_sentence_in_the_dictionary_is_given_word_by_word():
+    """Not a translation: each word, the form it comes from, its first meaning. A single word gives nothing (the
+    search answers that), and a language with no lookup gives nothing either."""
+    es = reader.sentence("es", "El gato come pescado.")["words"]
+    assert [w["t"] for w in es] == ["El", "gato", "come", "pescado"] and all(w["found"] and w["en"] for w in es)
+    assert es[2]["lemma"] == "comer" and "eat" in es[2]["en"] and "present" in es[2]["gram"]
+    ja = reader.sentence("ja", "猫は魚を食べます。")["words"]                    # no spaces: cut by the dictionary
+    assert [w["t"] for w in ja] == ["猫", "は", "魚", "を", "食べます"] and ja[-1]["lemma"] == "食べる"
+    assert reader.sentence("es", "gato")["words"] == []
+    assert reader.sentence("xx", "one two three") == {"ok": True, "available": False, "words": []}
+    long = reader.sentence("es", " ".join(["gato"] * 60))
+    assert len(long["words"]) == reader.SENTENCE_WORDS and long["more"]
