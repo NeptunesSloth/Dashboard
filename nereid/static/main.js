@@ -927,6 +927,11 @@ function runSession(s) {
     leaveGuard = null;
     const acc = st.first ? Math.round(100 * st.correct / st.first) : 0;
     const events = [...st.events, ...((res && res.events) || [])];
+    // the course of this session that still has something new to learn (none after practice, or with reviews still waiting)
+    const last = [...s.exercises].reverse().find((e) => e.course);
+    const lc = last && !s.practice && s.kind !== 'read' && !(res && res.due_left > 0) ? OV.courses.find((c) => c.id === last.course) : null;
+    const whole = lc && ((lc.track && trackOf(lc.track)) || lc);            // a language's levels are one course: its next level counts
+    const moreOf = lc && !lc.final && num(whole.seen) < num(whole.total) ? lc.id : '';
     view.innerHTML = `<div class="session summary"><h1>${s.kind === 'read' ? 'Read, not heard' : s.practice ? 'Practice complete' : 'Session complete'}</h1>
       ${res && res.problem ? `<p class="notice bad" role="alert"><b>This session is not saved yet.</b> ${esc(res.problem)}</p>` : ''}
       <p class="dim">${acc >= 90 ? 'Clean recall.' : acc >= 70 ? 'Solid work. The misses will come back until they stick.' : 'A hard session is where memory is built. The misses come back until they stick.'}</p>
@@ -936,7 +941,14 @@ function runSession(s) {
       ${events.length ? `<ul class="list panel">${events.map((e) => `<li>${esc(e.text)}</li>`).join('')}</ul>` : ''}
       <div class="foot"><div class="row">
         ${res && res.due_left > 0 && !s.practice ? '<a class="btn grow" href="/study" data-link>Keep going</a>' : ''}
+        ${moreOf ? '<button type="button" class="btn grow" id="s-more">Learn 5 more now</button>' : ''}
         <a class="btn primary grow" href="/" data-link>Home</a></div></div></div>`;
+    // today's allowance is a pace, not a wall: another five new items of this course, and straight into them
+    if (moreOf) $('#s-more').onclick = async () => {
+      const r = await api('/api/learn-more', { course: moreOf, n: 5 });
+      if (r.ok === false) { toast(r.error); return; }
+      go(`/study?course=${encodeURIComponent(moreOf)}`);
+    };
     // a session that counted: the week, with today's mark now filled
     refresh().then(() => {
       const el = $('#s-week'); if (!el || !OV || !res || res.counted === false || !res.streak || s.practice) return;
