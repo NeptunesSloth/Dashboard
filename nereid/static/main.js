@@ -927,9 +927,9 @@ function runSession(s) {
     leaveGuard = null;
     const acc = st.first ? Math.round(100 * st.correct / st.first) : 0;
     const events = [...st.events, ...((res && res.events) || [])];
-    // the course of this session that still has something new to learn (none after practice, or with reviews still waiting)
+    // the course of this session that still has something new to learn (none after practice)
     const last = [...s.exercises].reverse().find((e) => e.course);
-    const lc = last && !s.practice && s.kind !== 'read' && !(res && res.due_left > 0) ? OV.courses.find((c) => c.id === last.course) : null;
+    const lc = last && !s.practice && s.kind !== 'read' ? OV.courses.find((c) => c.id === last.course) : null;
     const whole = lc && ((lc.track && trackOf(lc.track)) || lc);            // a language's levels are one course: its next level counts
     const moreOf = lc && !lc.final && num(whole.seen) < num(whole.total) ? lc.id : '';
     view.innerHTML = `<div class="session summary"><h1>${s.kind === 'read' ? 'Read, not heard' : s.practice ? 'Practice complete' : 'Session complete'}</h1>
