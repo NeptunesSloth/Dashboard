@@ -76,7 +76,7 @@ units:
 
       - id: cs-6a-q01
         type: mcq
-        q: "A company pays its staff through an outside payroll provider. The company's financial-statement auditor wants independent assurance that the provider's controls affecting payroll figures worked throughout the financial year. Which report should the company obtain from the provider?"
+        q: "A company pays its staff through an outside payroll provider. The company's financial-statement auditor wants independent assurance that the provider's controls affecting payroll figures worked throughout the financial year. Which of the following reports should the company obtain from the provider?"
         choices:
           - "A SOC 1 Type II report"
           - "A SOC 2 Type I report"
@@ -86,7 +86,7 @@ units:
         why: "Controls that feed a customer's financial statements are the subject of SOC 1, and only a Type II covers operation over the year. A SOC 2 Type II tests security-type criteria, not controls over financial reporting, so it does not answer the financial auditor's question."
       - id: cs-6a-q02
         type: mcq
-        q: "A hosting company has just received a clean SOC 2 Type II report. Its marketing team wants to put an assurance report on the public website for any prospect to download, without an NDA. Which report fits that use?"
+        q: "A hosting company has just received a clean SOC 2 Type II report. Its marketing team wants to put an assurance report on the public website for any prospect to download, without an NDA. Which of the following reports fits that use?"
         choices:
           - "The SOC 2 Type II report itself"
           - "A SOC 1 Type I report"
@@ -96,7 +96,7 @@ units:
         why: "A SOC 3 is the general-use report on the same Trust Services Criteria, written to be published. The SOC 2 report is restricted use: it holds test detail meant for specified users who understand the service, and is usually shared only under an NDA."
       - id: cs-6a-q03
         type: mcq
-        q: "Procurement receives a vendor's SOC 2 Type I report dated 30 June and asks whether it shows the vendor's access controls worked during the past year. What is the correct answer?"
+        q: "Procurement receives a vendor's SOC 2 Type I report dated 30 June and asks whether it shows the vendor's access controls worked during the past year. Which of the following is the correct answer?"
         choices:
           - "Yes, because the auditor tested a sample of access changes from each month up to 30 June"
           - "No, because it gives an opinion on design as of one date, not on operation over a period"
@@ -106,7 +106,7 @@ units:
         why: "A Type I report says whether controls were suitably designed and in place on one date; operating effectiveness over time is what a Type II adds. The subject matter (security, not financial reporting) is set by SOC 2, not by the type."
       - id: cs-6a-q04
         type: mcq
-        q: "In a mid-sized firm, the internal audit team reports to the CIO. This year it is asked to audit the IT change-management and access controls, which the CIO's own department designed and runs. What is the main weakness of this arrangement?"
+        q: "In a mid-sized firm, the internal audit team reports to the CIO. This year it is asked to audit the IT change-management and access controls, which the CIO's own department designed and runs. What is the MAIN weakness of this arrangement?"
         choices:
           - "The auditors may lack the technical skill to test IT controls"
           - "The audit scope is too narrow to cover the change and access controls of the whole IT department"
@@ -116,7 +116,7 @@ units:
         why: "Auditors who report to the owner of the controls cannot criticise them freely; internal audit should report to the audit committee. Skill and scope may be fine; the reporting line is the flaw the stem describes."
       - id: cs-6a-q05
         type: mcq
-        q: "A national banking regulator sends its own examiners to review a bank's information security controls. The regulator decides the scope and the examiners report to the regulator. Which kind of audit is this?"
+        q: "A national banking regulator sends its own examiners to review a bank's information security controls. The regulator decides the scope and the examiners report to the regulator. Which of the following kinds of audit is this?"
         choices:
           - "Internal audit"
           - "External audit commissioned by the bank"
@@ -126,7 +126,7 @@ units:
         why: "The audit is started by another body, for that body, with scope it sets: a third-party audit. An external audit is one the bank itself engages an outside firm to perform. ISO 19011 also counts a regulator's audit as third-party, so both readings agree here."
       - id: cs-6a-q06
         type: mcq
-        q: "A software-as-a-service provider's SOC 2 Type II report says it uses the carve-out method for the cloud platform it runs on. A customer's risk analyst reads this. What does it mean for the customer?"
+        q: "A software-as-a-service provider's SOC 2 Type II report says it uses the carve-out method for the cloud platform it runs on. A customer's risk analyst reads this. Which of the following does it mean for the customer?"
         choices:
           - "Those controls were not tested; get the platform provider's report"
           - "The platform provider's controls were tested by the same auditor and are included in the opinion"
@@ -136,7 +136,7 @@ units:
         why: "Carve-out leaves the subservice provider's controls outside the examination; the customer covers them with that provider's own attestation. The inclusive method is the one that brings them into scope, and a customer normally cannot test a platform provider itself. Carve-out is an accepted method, so the report stands."
       - id: cs-6a-q07
         type: mcq
-        q: "A provider's SOC 2 report lists a complementary user entity control: customers must remove their own leavers from the provider's admin portal. The customer's internal audit finds several leavers still active in that portal. What follows?"
+        q: "A provider's SOC 2 report lists a complementary user entity control: customers must remove their own leavers from the provider's admin portal. The customer's internal audit finds several leavers still active in that portal. Which of the following follows?"
         choices:
           - "The provider failed its own access control and must be asked for a corrective action plan"
           - "The SOC 2 auditor should have caught the problem and must reissue the report"
@@ -146,7 +146,7 @@ units:
         why: "A complementary user entity control is the customer's duty; when it is not done, the provider's clean opinion does not cover that gap. The provider did nothing wrong, so a corrective plan from it misplaces the fault."
       - id: cs-6a-q08
         type: mcq
-        q: "A company runs its order system on virtual machines it rents from a public infrastructure-as-a-service provider. The provider's policy lets tenants test their own resources. Which of these may the company's testers examine on its own authority?"
+        q: "A company runs its order system on virtual machines it rents from a public infrastructure-as-a-service provider. The provider's policy lets tenants test their own resources. Which of the following may the company's testers examine on its own authority?"
         choices:
           - "The provider's hypervisor layer that hosts the company's virtual machines"
           - "The operating systems and applications on its own virtual machines"
@@ -156,7 +156,7 @@ units:
         why: "In infrastructure as a service, the tenant is responsible for, and may test, the guest operating system and what runs on it. The hypervisor and the buildings are the provider's layers, assured through its attestation reports, not the tenant's tests."
       - id: cs-6a-q09
         type: mcq
-        q: "A company tests its on-premises network each spring and its cloud estate each autumn, using different firms. An intruder entered through the identity federation trust that links the two, which neither firm's scope included. What does this show about the assessment strategy?"
+        q: "A company tests its on-premises network each spring and its cloud estate each autumn, using different firms. An intruder entered through the identity federation trust that links the two, which neither firm's scope included. Which of the following does this show about the assessment strategy?"
         choices:
           - "The tests of the cloud estate were too infrequent for how fast it changes"
           - "The firms lacked independence from the company"
@@ -166,7 +166,7 @@ units:
         why: "A hybrid estate needs the seams between locations in scope; two separate programmes left the federation trust untested. More frequent or more secretive tests of the same scopes would still have missed it."
       - id: cs-6a-q10
         type: mcq
-        q: "An auditor must confirm that every change to production in the past year was approved before it went live. The change system holds 4,800 changes, and the audit has five days. How does an auditor normally proceed?"
+        q: "An auditor must confirm that every change to production in the past year was approved before it went live. The change system holds 4,800 changes, and the audit has five days. Which of the following describes how an auditor normally proceeds?"
         choices:
           - "Read the change policy and the workflow's approval settings, and accept them as evidence that approvals happened"
           - "Ask the change manager to confirm in writing that all changes were approved"
@@ -178,7 +178,7 @@ units:
       - id: cs-6a-b01
         type: mcq
         best: true
-        q: "You are the new CISO of a retailer. A regulator requires an annual independent assessment of the card-payment environment, and the board wants an assessment programme designed within your budget. What should you do FIRST?"
+        q: "A new CISO joins a retailer. A regulator requires an annual independent assessment of the card-payment environment, and the board wants an assessment program designed within the CISO's budget. What should the CISO do FIRST?"
         choices:
           - "Hire a penetration testing firm to test the card-payment network this quarter"
           - "Set objectives and scope from the law, contracts and risks"
@@ -194,7 +194,7 @@ units:
       - id: cs-6a-b02
         type: mcq
         best: true
-        q: "The board's audit committee wants assurance on the security programme that it can rely on independently of management. Internal audit is small and reports to the CFO, who also oversees the security budget. Which arrangement BEST meets the committee's need?"
+        q: "The board's audit committee wants assurance on the security program that it can rely on independently of management. Internal audit is small and reports to the CFO, who also oversees the security budget. Which of the following arrangements BEST meets the committee's need?"
         choices:
           - "An annual self-assessment by the CISO, presented to the committee"
           - "An internal audit review, with the report sent to the committee as well as the CFO"
@@ -210,7 +210,7 @@ units:
       - id: cs-6a-b03
         type: mcq
         best: true
-        q: "Your company stores customer records with a SaaS provider. The contract has no right-to-audit clause and the provider refuses on-site visits. You must give management assurance that the provider's security controls work. Which source BEST provides that?"
+        q: "An organization stores customer records with a SaaS provider. The contract has no right-to-audit clause and the provider refuses on-site visits. The security manager must give management assurance that the provider's security controls work. Which of the following sources BEST provides that?"
         choices:
           - "Its current SOC 2 Type II report, read with its exceptions and user controls"
           - "A detailed security questionnaire completed and signed by the provider's security team"
@@ -226,7 +226,7 @@ units:
       - id: cs-6a-b04
         type: mcq
         best: true
-        q: "Your company must sign a contract with a vendor this month. The vendor's latest SOC 2 Type II period ended nine months ago, and the next report is due in three months. Which step BEST covers the gap so the decision can be made now?"
+        q: "An organization must sign a contract with a vendor this month. The vendor's latest SOC 2 Type II period ended nine months ago, and the next report is due in three months. Which of the following steps BEST covers the gap so the decision can be made now?"
         choices:
           - "Rely on the existing report as it stands"
           - "Insist on a new Type II report before signing"
@@ -242,7 +242,7 @@ units:
       - id: cs-6a-b05
         type: mcq
         best: true
-        q: "Your organisation will have its first ISO/IEC 27001 certification audit in six months. Management wants to find and fix gaps early and at low cost; the findings are for its own use only. Which assessment BEST fits?"
+        q: "An organization will have its first ISO/IEC 27001 certification audit in six months. Management wants to find and fix gaps early and at low cost; the findings are for its own use only. Which of the following assessments BEST fits?"
         choices:
           - "An unknown-environment penetration test of the network perimeter"
           - "Waiting for the certification audit and fixing whatever it finds"
@@ -258,7 +258,7 @@ units:
       - id: cs-6a-b06
         type: mcq
         best: true
-        q: "As security architect you must test a new serverless application in a public cloud before launch. The provider lets tenants test their own functions without notice, but not the shared platform beneath them. Management wants evidence that the application resists abuse. Which approach is BEST?"
+        q: "A security architect must test a new serverless application in a public cloud before launch. The provider lets tenants test their own functions without notice, but not the shared platform beneath them. Management wants evidence that the application resists abuse. Which of the following approaches is BEST?"
         choices:
           - "Rely on the provider's SOC 2 Type II report for the security of the whole application"
           - "Test your own functions and settings, and use the provider's report for the platform"
@@ -274,7 +274,7 @@ units:
       - id: cs-6a-b07
         type: mcq
         best: true
-        q: "The audit committee asks you, the head of internal audit, how it can tell whether the security assessment programme itself is effective. Every planned assessment was completed last year. Which measure BEST answers the question?"
+        q: "The audit committee asks the head of internal audit how it can tell whether the security assessment program itself is effective. Every planned assessment was completed last year. Which of the following measures BEST answers the question?"
         choices:
           - "The number of assessments completed against the number planned"
           - "Cost per assessment compared with peer organisations"
@@ -290,7 +290,7 @@ units:
       - id: cs-6a-b08
         type: mcq
         best: true
-        q: "As head of internal audit, you find that the auditor assigned to review the access-request process is the person who designed it eight months ago, before moving to audit. The review starts next week. What is the BEST action?"
+        q: "The head of internal audit finds that the auditor assigned to review the access-request process is the person who designed it eight months ago, before moving to audit. The review starts next week. What is the BEST action for the head of internal audit to take?"
         choices:
           - "Give the review to another auditor"
           - "Let the auditor proceed and have a senior auditor check the working papers"
@@ -306,7 +306,7 @@ units:
       - id: cs-6a-b09
         type: mcq
         best: true
-        q: "You run security at a SaaS provider. Large customers keep sending long questionnaires and asking for detailed, independent evidence that security and availability controls worked over time. Which report should you commission to BEST answer them?"
+        q: "A security manager runs security at a SaaS provider. Large customers keep sending long questionnaires and asking for detailed, independent evidence that security and availability controls worked over time. Which of the following reports should the security manager commission to BEST answer them?"
         choices:
           - "A SOC 3 report"
           - "A SOC 1 Type II report"
@@ -322,7 +322,7 @@ units:
 
       - id: cs-6a-m01
         type: multi
-        q: "A customer's analyst summarises what a SOC 2 Type II report gives. Which TWO statements are correct? (Choose TWO.)"
+        q: "A customer's analyst summarizes what a SOC 2 Type II report gives. Which of the following statements are correct? (Choose two.)"
         choices:
           - "It gives an opinion on whether controls operated effectively over a period"
           - "It is intended for general use and may be posted publicly"
@@ -333,7 +333,7 @@ units:
         why: "A Type II covers operation over a period, and security (the common criteria) is in every SOC 2. It is restricted use (SOC 3 is the public one), it is issued by an independent CPA firm, and financial reporting is the subject of SOC 1."
       - id: cs-6a-m02
         type: multi
-        q: "A company plans to test its workloads in a public infrastructure-as-a-service cloud. Which TWO factors limit what it may test there? (Choose TWO.)"
+        q: "A company plans to test its workloads in a public infrastructure-as-a-service cloud. Which of the following factors limit what it may test there? (Choose two.)"
         choices:
           - "The provider's published policy on customer security testing"
           - "The classification of the data the company stores there"
@@ -344,7 +344,7 @@ units:
         why: "The shared responsibility model says which layers are the company's, and the provider's testing policy says how they may be tested. Data classification and the guest operating system shape what to test, not what is allowed; the audit charter governs internal audit, not the provider's estate."
       - id: cs-6a-m03
         type: multi
-        q: "An audit team is preparing for an engagement under ISO 19011. Which THREE must be settled before evidence is gathered? (Choose THREE.)"
+        q: "An audit team is preparing for an engagement under ISO 19011. Which of the following must be settled before evidence is gathered? (Choose three.)"
         choices:
           - "The audit objectives"
           - "The audit findings"
@@ -367,7 +367,7 @@ units:
         why: "Fieldwork needs a plan, and a plan needs the objectives, scope and criteria. Findings come from evidence, and follow-up checks that the actions taken on them are complete."
       - id: cs-6a-o02
         type: order
-        q: "Put the steps of a control assessment, as NIST SP 800-53A organises them, in order."
+        q: "Put the steps of a control assessment, as NIST SP 800-53A organizes them, in order."
         steps:
           - "Prepare for the assessment"
           - "Develop the assessment plan"
@@ -446,7 +446,7 @@ units:
 
       - id: cs-6b-q01
         type: mcq
-        q: "A quarterly scan lists 40 medium and high findings on the internet-facing systems. The board asks a narrower question: could an outside attacker actually reach the customer database through any of them? Which test answers that?"
+        q: "A quarterly scan lists 40 medium and high findings on the internet-facing systems. The board asks a narrower question: could an outside attacker actually reach the customer database through any of them? Which of the following tests answers that?"
         choices:
           - "A credentialed vulnerability scan of the same systems"
           - "A penetration test"
@@ -456,7 +456,7 @@ units:
         why: "Only a penetration test tries to exploit findings and chain them toward a target. A credentialed scan finds more weaknesses but still does not show that any of them leads to the database."
       - id: cs-6b-q02
         type: mcq
-        q: "An online shop's login page failed at 3 a.m. and nobody noticed until customers complained at 8 a.m. Traffic overnight is close to zero. Which monitoring would have caught the failure within minutes?"
+        q: "An online shop's login page failed at 3 a.m. and nobody noticed until customers complained at 8 a.m. Traffic overnight is close to zero. Which of the following monitoring methods would have caught the failure within minutes?"
         choices:
           - "Real user monitoring of the login page and its response times"
           - "A daily review of the web server's error and access logs"
@@ -466,7 +466,7 @@ units:
         why: "A synthetic transaction runs whether or not anyone is shopping, so it fails as soon as the page does. Real user monitoring needs real users, and there were none at 3 a.m."
       - id: cs-6b-q16
         type: mcq
-        q: "Before a database server went live, the team recorded its normal processor load, query times and traffic over two weeks. Months later, overnight load three times that level was flagged, and a cryptominer was found. What had the team created before go-live?"
+        q: "Before a database server went live, the team recorded its normal processor load, query times and traffic over two weeks. Months later, overnight load three times that level was flagged, and a cryptominer was found. Which of the following had the team created before go-live?"
         choices:
           - "A performance benchmark"
           - "A synthetic transaction"
@@ -476,7 +476,7 @@ units:
         why: "A recorded normal level is a benchmark: later readings are compared with it, so drift such as a miner's load stands out. Synthetic transactions and real user monitoring show whether the service works for a scripted or a real user; neither is a reference to compare against."
       - id: cs-6b-q04
         type: mcq
-        q: "A team must test a parser for a vendor's undocumented file format. It has no specification, but it holds thousands of real files in that format. Which test technique suits these conditions?"
+        q: "A team must test a parser for a vendor's undocumented file format. It has no specification, but it holds thousands of real files in that format. Which of the following test techniques suits these conditions?"
         choices:
           - "Generation fuzzing"
           - "Fagan inspection"
@@ -486,7 +486,7 @@ units:
         why: "Mutation fuzzing alters real samples and needs no model of the format, which is exactly what the team has and lacks. Generation fuzzing needs a model of the format to build input from."
       - id: cs-6b-q05
         type: mcq
-        q: "A network service checks a checksum on every message and silently drops any that fail. Randomly flipping bytes in captured messages has found nothing, because almost every altered message is dropped. The protocol specification is available. Which change is MOST likely to reach the service's deeper code?"
+        q: "A network service checks a checksum on every message and silently drops any that fail. Randomly flipping bytes in captured messages has found nothing, because almost every altered message is dropped. The protocol specification is available. Which of the following changes is MOST likely to reach the service's deeper code?"
         choices:
           - "Keep the same random alterations but run them for a week instead of a day"
           - "Switch to generation fuzzing"
@@ -506,7 +506,7 @@ units:
         why: "Coverage is use cases tested divided by use cases in total: 180 / 240 = 0.75, or 75%. Dividing the other way gives 133%, which cannot be a coverage figure."
       - id: cs-6b-q07
         type: mcq
-        q: "A function contains: if (user.isAdmin) { grantAll() } with no else. Every test calls it with an administrator, so every line runs. Which coverage measure shows that the code has not been fully tested?"
+        q: "A function contains: if (user.isAdmin) { grantAll() } with no else. Every test calls it with an administrator, so every line runs. Which of the following coverage measures shows that the code has not been fully tested?"
         choices:
           - "Statement coverage"
           - "Function coverage"
@@ -516,7 +516,7 @@ units:
         why: "The decision has never gone the false way, so branch coverage is incomplete even though every statement ran. Statement and function coverage are both already complete."
       - id: cs-6b-q08
         type: mcq
-        q: "A test suite for the decision if (a or b) uses two cases: a true (b is then never evaluated), and a and b both false. The decision has gone both ways. Which coverage measure is still not met?"
+        q: "A test suite for the decision if (a or b) uses two cases: a true (b is then never evaluated), and a and b both false. The decision has gone both ways. Which of the following coverage measures is still not met?"
         choices:
           - "Branch coverage"
           - "Statement coverage"
@@ -526,7 +526,7 @@ units:
         why: "Condition coverage needs each part of the decision to be both true and false; b has only been false. Branch coverage is met because the whole decision has been true and false."
       - id: cs-6b-q09
         type: mcq
-        q: "For a new password-reset feature, a tester writes cases such as: request a reset for someone else's account, use the same link twice, and change the token in the link. What kind of testing is this?"
+        q: "For a new password-reset feature, a tester writes cases such as: request a reset for someone else's account, use the same link twice, and change the token in the link. Which of the following kinds of testing is this?"
         choices:
           - "Misuse case testing"
           - "Use case testing"
@@ -536,7 +536,7 @@ units:
         why: "The cases come from how an attacker would abuse the feature, which is misuse case testing. Use case tests check that the feature does what a legitimate user needs."
       - id: cs-6b-q10
         type: mcq
-        q: "A mobile banking app blocks transfers above a limit on the phone. A tester bypasses the app and sends requests straight to the server's endpoint with a larger amount and another customer's account number, and both succeed. Which kind of test found the flaw?"
+        q: "A mobile banking app blocks transfers above a limit on the phone. A tester bypasses the app and sends requests straight to the server's endpoint with a larger amount and another customer's account number, and both succeed. Which of the following kinds of test found the flaw?"
         choices:
           - "User interface testing"
           - "Network interface testing"
@@ -546,7 +546,7 @@ units:
         why: "Calling the programming interface directly, outside the client, is API testing, and it shows the server trusts checks made only in the app. Testing through the app's screens would never send the oversized request."
       - id: cs-6b-q11
         type: mcq
-        q: "Each month, the server administrators review the log of privileged commands on the servers they manage and sign the review off. What is the main weakness of this arrangement?"
+        q: "Each month, the server administrators review the log of privileged commands on the servers they manage and sign the review off. What is the MAIN weakness of this arrangement?"
         choices:
           - "The people reviewing the actions are the people who performed them"
           - "A monthly review is too frequent to be sustained"
@@ -556,7 +556,7 @@ units:
         why: "Log review is a check on the people logged; administrators reviewing their own actions breaks separation of duties. Frequency and sign-off are not the flaw the stem shows."
       - id: cs-6b-q12
         type: mcq
-        q: "A security team wants to confirm every week, and after each major change, that the endpoint and network defences at all 30 sites still detect a set of known attacker techniques. Which approach fits?"
+        q: "A security team wants to confirm every week, and after each major change, that the endpoint and network defenses at all 30 sites still detect a set of known attacker techniques. Which of the following approaches fits?"
         choices:
           - "An annual penetration test of a sample of the sites, rotated each year"
           - "A weekly credentialed vulnerability scan of every site"
@@ -566,7 +566,7 @@ units:
         why: "Attack simulation repeats known techniques automatically and shows whether each control detected them, at a scale and frequency people cannot match. A vulnerability scan finds weaknesses; it does not test detection."
       - id: cs-6b-q13
         type: mcq
-        q: "An automated compliance check compares 300 servers with the organisation's hardening baseline and reports pass or fail per setting. Which question can its report NOT answer?"
+        q: "An automated compliance check compares 300 servers with the organization's hardening baseline and reports pass or fail per setting. Which of the following questions can its report NOT answer?"
         choices:
           - "Which servers do not have the required password settings"
           - "Whether a failed setting could actually be exploited by an attacker"
@@ -576,7 +576,7 @@ units:
         why: "A compliance check measures conformance, not exploitability; that needs a penetration test. The other questions are exactly what a per-setting pass/fail report gives."
       - id: cs-6b-q14
         type: mcq
-        q: "A tester given only the company's name spends four of a five-day engagement on reconnaissance and has one day left for the internal applications. What trade-off of this kind of test does this show?"
+        q: "A tester given only the company's name spends four of a five-day engagement on reconnaissance and has one day left for the internal applications. Which of the following trade-offs of this kind of test does this show?"
         choices:
           - "A known-environment test is realistic but leaves the tester little time for depth"
           - "A partially known test exposes the tester to legal risk"
@@ -586,7 +586,7 @@ units:
         why: "Starting from nothing imitates an outside attacker, but time goes on discovery rather than on testing the applications. A known-environment test gives the tester the information up front, so the time buys depth."
       - id: cs-6b-q15
         type: mcq
-        q: "During an authorised penetration test, the tester finds tools and logs on a server showing that a real intruder has been there for weeks. What do sound rules of engagement require at this point?"
+        q: "During an authorized penetration test, the tester finds tools and logs on a server showing that a real intruder has been there for weeks. Which of the following do sound rules of engagement require at this point?"
         choices:
           - "Continue the test and describe the intrusion in the final report"
           - "Remove the intruder's tools so the test results are not affected"
@@ -598,7 +598,7 @@ units:
       - id: cs-6b-b01
         type: mcq
         best: true
-        q: "As security manager, you approve an internal team's request to penetration test the payroll system, which a partner company hosts in its own data centre. What should happen FIRST?"
+        q: "A security manager approves an internal team's request to penetration test the payroll system, which a partner company hosts in its own data center. What should happen FIRST?"
         choices:
           - "Agree the rules of engagement with the test team"
           - "Tell the security operations centre about the test so its alerts are not escalated"
@@ -614,7 +614,7 @@ units:
       - id: cs-6b-b02
         type: mcq
         best: true
-        q: "The CIO has budget for one assessment this quarter across 2,000 servers. The question is which servers are missing security patches. Which assessment BEST answers it?"
+        q: "The CIO has budget for one assessment this quarter across 2,000 servers. The question is which servers are missing security patches. Which of the following assessments BEST answers it?"
         choices:
           - "A credentialed vulnerability scan of all 2,000 servers"
           - "A penetration test of the twenty most critical servers"
@@ -630,7 +630,7 @@ units:
       - id: cs-6b-b10
         type: mcq
         best: true
-        q: "Management wants as complete a list as possible of exploitable flaws in a new internal web application before launch. The testing firm has five days, and the application is reachable only by staff, so imitating an outsider's reconnaissance adds nothing. Which arrangement is BEST?"
+        q: "Management wants as complete a list as possible of exploitable flaws in a new internal web application before launch. The testing firm has five days, and the application is reachable only by staff, so imitating an outsider's reconnaissance adds nothing. Which of the following arrangements is BEST?"
         choices:
           - "An unknown-environment test that starts from the company's name only"
           - "A partially known test from a single standard user account"
@@ -646,7 +646,7 @@ units:
       - id: cs-6b-b04
         type: mcq
         best: true
-        q: "A regulator requires a documented, formal human review of the code for a payment calculation module, with defects recorded, fixed and checked. The team is small and the module is short. Which review BEST meets the requirement?"
+        q: "A regulator requires a documented, formal human review of the code for a payment calculation module, with defects recorded, fixed and checked. The team is small and the module is short. Which of the following reviews BEST meets the requirement?"
         choices:
           - "An automated static analysis scan of the module"
           - "A Fagan inspection of the module"
@@ -662,7 +662,7 @@ units:
       - id: cs-6b-b05
         type: mcq
         best: true
-        q: "A product owner wants testing of a new money-transfer feature to reflect how fraudsters would try to abuse it, before launch next month. Which testing BEST meets this goal?"
+        q: "A product owner wants testing of a new money-transfer feature to reflect how fraudsters would try to abuse it, before launch next month. Which of the following types of testing BEST meets this goal?"
         choices:
           - "Unit tests for each documented use case"
           - "A load test at twice the expected traffic on the transfer service"
@@ -678,7 +678,7 @@ units:
       - id: cs-6b-b06
         type: mcq
         best: true
-        q: "QA reports 95% statement coverage for the authorisation module. You worry that the paths that deny access have never been exercised. Which step BEST addresses your concern?"
+        q: "QA reports 95% statement coverage for the authorization module. A security manager is concerned that the paths that deny access have never been exercised. Which of the following steps BEST addresses this concern?"
         choices:
           - "Measure branch coverage of the module and test the untaken branches"
           - "Raise statement coverage for the module to 100%"
@@ -694,7 +694,7 @@ units:
       - id: cs-6b-b07
         type: mcq
         best: true
-        q: "A bank will open a new programming interface to partner firms next month. Its mobile app already checks amounts and account ownership on the phone. Which test is MOST important before go-live?"
+        q: "A bank will open a new programming interface to partner firms next month. Its mobile app already checks amounts and account ownership on the phone. Which of the following tests is MOST important before go-live?"
         choices:
           - "Full user interface testing of the mobile app's transfer and payment screens"
           - "A network vulnerability scan of the interface's hosts"
@@ -726,7 +726,7 @@ units:
       - id: cs-6b-b09
         type: mcq
         best: true
-        q: "A company has two analysts and millions of log events a day. Audit requires that privileged actions be reviewed by someone other than the administrators. Which approach BEST meets the requirement?"
+        q: "A company has two analysts and millions of log events a day. Audit requires that privileged actions be reviewed by someone other than the administrators. Which of the following approaches BEST meets the requirement?"
         choices:
           - "Have the analysts read all privileged-action logs each day"
           - "Centralise logs and alert analysts to defined privileged events for review"
@@ -742,7 +742,7 @@ units:
 
       - id: cs-6b-m01
         type: multi
-        q: "An operations manager weighs synthetic transactions against real user monitoring. Which TWO are advantages of synthetic transactions? (Choose TWO.)"
+        q: "An operations manager weighs synthetic transactions against real user monitoring. Which of the following are advantages of synthetic transactions? (Choose two.)"
         choices:
           - "They work when no real users are on the system"
           - "They show the conditions on each customer's own device"
@@ -753,7 +753,7 @@ units:
         why: "Scripted, scheduled transactions run with no users present and give comparable results over time. Real devices and real paths are what real user monitoring shows, and synthetic transactions need scripts."
       - id: cs-6b-m02
         type: multi
-        q: "A security manager drafts the rules of engagement for a penetration test. Which THREE belong in them? (Choose THREE.)"
+        q: "A security manager drafts the rules of engagement for a penetration test. Which of the following belong in them? (Choose three.)"
         choices:
           - "The systems and addresses in and out of scope"
           - "The vulnerabilities the testers are expected to find"
@@ -765,7 +765,7 @@ units:
         why: "Scope, timing and emergency contacts define what testers may do. Expected findings, ratings and remediation budgets come after testing, not in its terms."
       - id: cs-6b-m03
         type: multi
-        q: "A team lists its quality activities for a release. Which TWO are static testing? (Choose TWO.)"
+        q: "A team lists its quality activities for a release. Which of the following are static testing? (Choose two.)"
         choices:
           - "A Fagan inspection of the new module"
           - "Fuzzing the file upload feature"
@@ -776,7 +776,7 @@ units:
         why: "An inspection and a source scan examine code without running it. Fuzzing, dynamic scanning and synthetic transactions all exercise the running system."
       - id: cs-6b-m04
         type: multi
-        q: "A tester plans tests for a new order-tracking programming interface. Which TWO are tests of that interface? (Choose TWO.)"
+        q: "A tester plans tests for a new order-tracking programming interface. Which of the following are tests of that interface? (Choose two.)"
         choices:
           - "Requesting an order with an id that belongs to another customer"
           - "Checking that the web form rejects a 300-character name typed into it"
@@ -853,7 +853,7 @@ units:
 
       - id: cs-6c-q01
         type: mcq
-        q: "For a year, backup reports showed every nightly job as successful. When a database had to be restored after a failure, the restore failed because the key that encrypted the backups had been lost. Which data had the organisation never collected?"
+        q: "For a year, backup reports showed every nightly job as successful. When a database had to be restored after a failure, the restore failed because the key that encrypted the backups had been lost. Which of the following data had the organization never collected?"
         choices:
           - "Backup job completion rates"
           - "The size of each night's backup"
@@ -863,7 +863,7 @@ units:
         why: "Only a test restore proves a backup can be recovered, key and all. A successful job means data was written, not that it can be read back."
       - id: cs-6c-q02
         type: mcq
-        q: "From its risk appetite, a risk committee sets thresholds on the number of internet-facing systems with known exploitable flaws: green below 3, red above 5. A red reading must be escalated to the risk owner. What is this measure?"
+        q: "From its risk appetite, a risk committee sets thresholds on the number of internet-facing systems with known exploitable flaws: green below 3, red above 5. A red reading must be escalated to the risk owner. Which of the following is this measure?"
         choices:
           - "A key risk indicator"
           - "A key performance indicator"
@@ -873,7 +873,7 @@ units:
         why: "It measures exposure against thresholds drawn from risk appetite and triggers escalation: a key risk indicator. It looks forward at exposure, so it is not a lagging count of harm already done."
       - id: cs-6c-q03
         type: mcq
-        q: "A CISO wants one indicator on the board report that warns of trouble before any harm is done. Which of these is a leading indicator?"
+        q: "A CISO wants one indicator on the board report that warns of trouble before any harm is done. Which of the following is a leading indicator?"
         choices:
           - "The number of security incidents recorded in the last quarter, by severity"
           - "Hours of unplanned downtime last month"
@@ -883,7 +883,7 @@ units:
         why: "Unsupported systems signal future exposure before anything has happened. The others count harm that has already occurred, which makes them lagging."
       - id: cs-6c-q04
         type: mcq
-        q: "A monthly account report shows 37 enabled accounts belonging to people who left the company more than 30 days ago. What does this data MOST directly show?"
+        q: "A monthly account report shows 37 enabled accounts belonging to people who left the company more than 30 days ago. Which of the following does this data MOST directly show?"
         choices:
           - "The password policy is too weak"
           - "The process that disables leavers' accounts is not working"
@@ -893,7 +893,7 @@ units:
         why: "Enabled accounts of leavers are the direct sign of a failing deprovisioning process. The data does not show any misuse yet; that needs log review."
       - id: cs-6c-q05
         type: mcq
-        q: "An auditor asks for evidence that last quarter's access recertification for the finance system took place. The team provides an export of all finance accounts taken on the last day of the quarter. What is missing?"
+        q: "An auditor asks for evidence that last quarter's access recertification for the finance system took place. The team provides an export of all finance accounts taken on the last day of the quarter. Which of the following is missing?"
         choices:
           - "A record of each manager's review, the decisions taken and when"
           - "A second export of the accounts taken at the start of the quarter"
@@ -903,7 +903,7 @@ units:
         why: "Recertification is a management review and approval; the evidence is the reviewers' signed decisions. An export shows what access existed, not that anyone reviewed it."
       - id: cs-6c-q06
         type: mcq
-        q: "The awareness team reports 99% completion of the annual data-handling course. Incident reviews in the same period show staff still emailing customer files to personal addresses. What does this data show?"
+        q: "The awareness team reports 99% completion of the annual data-handling course. Incident reviews in the same period show staff still emailing customer files to personal addresses. Which of the following does this data show?"
         choices:
           - "The completion data must be wrong"
           - "Completion measures activity, not whether behaviour changed"
@@ -913,7 +913,7 @@ units:
         why: "Completion shows people took the course, not that they act differently; outcome measures are needed beside it. Nothing suggests the incidents came only from the 1%."
       - id: cs-6c-q07
         type: mcq
-        q: "A disaster recovery test for the order system had targets of RTO 4 hours and RPO 4 hours. The system was running again after 3 hours, but the restored data was 26 hours old. What does the test data show?"
+        q: "A disaster recovery test for the order system had targets of RTO 4 hours and RPO 4 hours. The system was running again after 3 hours, but the restored data was 26 hours old. Which of the following does the test data show?"
         choices:
           - "The RTO was missed and the RPO was met"
           - "Both targets were met"
@@ -923,7 +923,7 @@ units:
         why: "Service returned in 3 of the 4 hours allowed (RTO met), but 26 hours of data were lost against 4 allowed (RPO missed). RTO is about time to recover, RPO about how much data may be lost."
       - id: cs-6c-q08
         type: mcq
-        q: "An auditor sorts the evidence for the security programme into technical and administrative process data. Which item is administrative?"
+        q: "An auditor sorts the evidence for the security program into technical and administrative process data. Which of the following items is administrative?"
         choices:
           - "Signed management review minutes"
           - "Firewall rule-change events from the management console"
@@ -935,7 +935,7 @@ units:
       - id: cs-6c-b01
         type: mcq
         best: true
-        q: "As CISO you report quarterly to the board, which has set a low appetite for risk from unpatched internet-facing systems. Which measure BEST shows the board whether that risk is within its appetite?"
+        q: "A CISO reports quarterly to the board, which has set a low appetite for risk from unpatched internet-facing systems. Which of the following measures BEST shows the board whether that risk is within its appetite?"
         choices:
           - "The number of patches deployed on internet-facing systems last quarter, by month"
           - "Overdue critical flaws, against appetite thresholds"
@@ -951,7 +951,7 @@ units:
       - id: cs-6c-b02
         type: mcq
         best: true
-        q: "Operations reports a 99.9% backup success rate. Management asks you for assurance that the critical systems can actually be recovered within their targets. Which evidence BEST provides it?"
+        q: "Operations reports a 99.9% backup success rate. Management asks the security manager for assurance that the critical systems can actually be recovered within their targets. Which of the following evidence BEST provides it?"
         choices:
           - "The backup job logs for the last twelve months, showing every failure and rerun"
           - "Checksums verified on the backup media"
@@ -967,7 +967,7 @@ units:
       - id: cs-6c-b03
         type: mcq
         best: true
-        q: "The executive team asks whether the awareness programme is changing how staff handle sensitive data. Which data BEST answers that question?"
+        q: "The executive team asks whether the awareness program is changing how staff handle sensitive data. Which of the following data BEST answers that question?"
         choices:
           - "Trends in data-handling policy breaches before and after the programme"
           - "The course completion rate by department, compared with the target"
@@ -983,7 +983,7 @@ units:
       - id: cs-6c-b04
         type: mcq
         best: true
-        q: "With one day before an audit, you must find out how many leavers still have enabled accounts. Which data source BEST answers this?"
+        q: "With one day before an audit, a security manager must find out how many leavers still have enabled accounts. Which of the following data sources BEST answers this?"
         choices:
           - "A directory report of all accounts with no logon in the last 90 days"
           - "Interviews with department managers"
@@ -999,7 +999,7 @@ units:
       - id: cs-6c-b05
         type: mcq
         best: true
-        q: "As a new CISO, you are asked to build a security metrics programme for the executive team. What should you do FIRST?"
+        q: "A new CISO is asked to build a security metrics program for the executive team. What should the CISO do FIRST?"
         choices:
           - "Buy a dashboard tool that collects data automatically"
           - "Collect every available log and report for a year to establish a full baseline"
@@ -1015,7 +1015,7 @@ units:
       - id: cs-6c-b06
         type: mcq
         best: true
-        q: "A disaster recovery test of the core banking system has just ended. Management will decide from your report whether the recovery capability is adequate. Which data is MOST important to include?"
+        q: "A disaster recovery test of the core banking system has just ended. Management will decide from the security manager's report whether the recovery capability is adequate. Which of the following data is MOST important to include?"
         choices:
           - "The list of staff who took part"
           - "Actual recovery time and data loss measured against the RTO and RPO"
@@ -1063,7 +1063,7 @@ units:
 
       - id: cs-6c-m01
         type: multi
-        q: "Management wants to know whether the leaver process is working. Which TWO measures BEST show it? (Choose TWO.)"
+        q: "Management wants to know whether the leaver process is working. Which of the following measures BEST show it? (Choose two.)"
         choices:
           - "Enabled accounts belonging to people who have left"
           - "Number of password resets per month"
@@ -1074,7 +1074,7 @@ units:
         why: "Leavers' accounts still enabled, and how long disabling takes, measure the leaver process directly. Resets, failed logons and uptime describe other things."
       - id: cs-6c-m02
         type: multi
-        q: "An auditor asks for evidence of management review and approval in the security programme. Which TWO items provide it? (Choose TWO.)"
+        q: "An auditor asks for evidence of management review and approval in the security program. Which of the following items provide it? (Choose two.)"
         choices:
           - "An access recertification signed by each line manager, with the decisions recorded"
           - "Firewall logs for the last quarter"
@@ -1085,7 +1085,7 @@ units:
         why: "A signed recertification and an approved exception both show a manager reviewing and deciding. Logs, scan output and schedules are technical data with no approval in them."
       - id: cs-6c-m03
         type: multi
-        q: "A CISO reviews proposed security metrics. Which THREE qualities make a metric useful? (Choose THREE.)"
+        q: "A CISO reviews proposed security metrics. Which of the following qualities make a metric useful? (Choose three.)"
         choices:
           - "It is tied to a goal or a decision someone must make"
           - "It is measured the same way each period"
@@ -1150,7 +1150,7 @@ units:
 
       - id: cs-6d-q01
         type: mcq
-        q: "A scanner rates a flaw critical on an isolated lab server holding no real data, and rates another flaw medium on the internet-facing card-payment server. The team can fix one this week. Which should it fix first, and why?"
+        q: "A scanner rates a flaw critical on an isolated lab server holding no real data, and rates another flaw medium on the internet-facing card-payment server. The team can fix one this week. Which of the following should it fix FIRST, and why?"
         choices:
           - "The lab server, because the scanner's critical rating outranks medium"
           - "The lab server, because a critical flaw must be fixed within a week whatever the system holds"
@@ -1160,7 +1160,7 @@ units:
         why: "Risk in context, not the tool's severity alone, sets the order: an exposed server holding card data outweighs an isolated lab host. Waiting for a penetration test delays a fix the context already justifies."
       - id: cs-6d-q02
         type: mcq
-        q: "An audit finding reads: policy requires quarterly access reviews; only two of four were done; the reviewer left in March and no one was named in her place; leavers kept access for months. Which part of the finding is 'the reviewer left and no one was named'?"
+        q: "An audit finding reads: policy requires quarterly access reviews; only two of four were done; the reviewer left in March and no one was named in her place; leavers kept access for months. Which of the following parts of the finding is 'the reviewer left and no one was named'?"
         choices:
           - "Cause"
           - "Condition"
@@ -1180,7 +1180,7 @@ units:
         why: "Accepting a risk belongs to the owner accountable for it. The requester has an interest, the analyst has no authority to accept business risk, and the auditor must stay independent."
       - id: cs-6d-q04
         type: mcq
-        q: "An auditor finds a security exception approved five years ago by a director who has since left. It has never been reviewed, and the system it covers has changed twice. Which element was missing from the exception?"
+        q: "An auditor finds a security exception approved five years ago by a director who has since left. It has never been reviewed, and the system it covers has changed twice. Which of the following elements was missing from the exception?"
         choices:
           - "A description of the original finding"
           - "A technical description of the system"
@@ -1190,7 +1190,7 @@ units:
         why: "Without an expiry date nothing forced the exception to be looked at again as people and systems changed. It had a signature; what it lacked was a time limit."
       - id: cs-6d-q05
         type: mcq
-        q: "During an assessment, your tester finds a serious flaw in a commercial product your company uses, one with many other customers. What is the responsible next step?"
+        q: "During an assessment, an organization's tester finds a serious flaw in a commercial product the organization uses, one with many other customers. What is the responsible next step?"
         choices:
           - "Publish an advisory now so other customers can protect themselves"
           - "Report it privately to the vendor through its security contact"
@@ -1200,7 +1200,7 @@ units:
         why: "Reporting privately to the vendor lets it build a fix before attackers learn of the flaw. Publishing first arms attackers before users can defend themselves."
       - id: cs-6d-q06
         type: mcq
-        q: "A remediation ticket for a finding was closed as 'fixed' by the server team. The next quarterly scan shows the same weakness on the same server. Which step of the remediation process was skipped?"
+        q: "A remediation ticket for a finding was closed as 'fixed' by the server team. The next quarterly scan shows the same weakness on the same server. Which of the following steps of the remediation process was skipped?"
         choices:
           - "Assigning a named owner to the finding first"
           - "Rating the finding's risk"
@@ -1210,7 +1210,7 @@ units:
         why: "A finding should be closed only after a retest shows the fix worked. The ticket had an owner, the team that closed it."
       - id: cs-6d-q07
         type: mcq
-        q: "A provider's SOC 2 Type II report notes an exception: in 3 of 25 sampled terminations, access was removed later than the provider's own deadline. How should a customer read this?"
+        q: "A provider's SOC 2 Type II report notes an exception: in 3 of 25 sampled terminations, access was removed later than the provider's own deadline. Which of the following describes how a customer should read this?"
         choices:
           - "The report is invalid and should be disregarded"
           - "The control did not always operate in the period; weigh the effect and ask about the fix"
@@ -1222,7 +1222,7 @@ units:
       - id: cs-6d-b01
         type: mcq
         best: true
-        q: "A vulnerability programme has 1,200 open findings, and the team can fix about 100 a month. As security manager, which approach to remediation is BEST?"
+        q: "A vulnerability program has 1,200 open findings, and the team can fix about 100 a month. Which of the following is the BEST approach to remediation for the security manager to adopt?"
         choices:
           - "Rank by exploitability, exposure and asset value; set deadlines by tier"
           - "Fix the oldest findings first"
@@ -1238,7 +1238,7 @@ units:
       - id: cs-6d-b02
         type: mcq
         best: true
-        q: "A business unit must keep a legacy application that cannot be patched for six months, until a funded upgrade arrives. The application supports daily revenue. As security manager, what is the BEST course?"
+        q: "A business unit must keep a legacy application that cannot be patched for six months, until a funded upgrade arrives. The application supports daily revenue. What is the BEST course of action for the security manager?"
         choices:
           - "Shut the application down until the funded upgrade is in place in six months"
           - "Grant a formal exception expiring at the upgrade, with isolation, approved by the risk owner"
@@ -1254,7 +1254,7 @@ units:
       - id: cs-6d-b03
         type: mcq
         best: true
-        q: "As product security manager at a software vendor, you receive an email from an outside researcher describing a flaw in your product and proposing public disclosure in 90 days. What should you do FIRST?"
+        q: "A product security manager at a software vendor receives an email from an outside researcher describing a flaw in the vendor's product and proposing public disclosure in 90 days. What should the product security manager do FIRST?"
         choices:
           - "Acknowledge the report and begin verifying the flaw"
           - "Tell all customers about the reported flaw straight away"
@@ -1270,7 +1270,7 @@ units:
       - id: cs-6d-b04
         type: mcq
         best: true
-        q: "An external audit reports twelve findings. The board asks you, as CISO, for management's response before its next meeting. What is the BEST response to prepare?"
+        q: "An external audit reports twelve findings. The board asks the CISO for management's response before its next meeting. What is the BEST response to prepare?"
         choices:
           - "Assign all twelve findings to IT operations to fix before the next board meeting"
           - "Commission another auditor to confirm the findings first"
@@ -1286,7 +1286,7 @@ units:
       - id: cs-6d-b05
         type: mcq
         best: true
-        q: "You must present the results of a penetration test to the CFO, who will decide on funding for fixes. Which report content is BEST for this audience?"
+        q: "A security manager must present the results of a penetration test to the CFO, who will decide on funding for fixes. Which of the following report content is BEST for this audience?"
         choices:
           - "The full technical report with every finding, its evidence and the fix"
           - "A count of findings by severity, with the trend since the last test"
@@ -1302,7 +1302,7 @@ units:
       - id: cs-6d-b06
         type: mcq
         best: true
-        q: "There are 140 open security exceptions, many past their expiry dates. As the risk manager, what is the BEST way to bring them under control?"
+        q: "There are 140 open security exceptions, many past their expiry dates. What is the BEST way for the risk manager to bring them under control?"
         choices:
           - "Extend all of them by one year and review them again at that point"
           - "Review each expired one with its risk owner: renew, remediate or close"
@@ -1318,7 +1318,7 @@ units:
       - id: cs-6d-b07
         type: mcq
         best: true
-        q: "A software supplier says it has fixed the flaws your penetration test found in its application. Before you close the findings, which evidence is BEST?"
+        q: "A software supplier says it has fixed the flaws an organization's penetration test found in its application. Before the organization closes the findings, which of the following evidence is BEST?"
         choices:
           - "The supplier's written statement that the flaws are fixed"
           - "The release notes of the supplier's patch"
@@ -1334,7 +1334,7 @@ units:
       - id: cs-6d-b08
         type: mcq
         best: true
-        q: "Your team reported a serious flaw to a software vendor 60 days ago. The vendor has not replied to repeated messages, and many organisations use the product. What is the BEST next step?"
+        q: "An organization's security team reported a serious flaw to a software vendor 60 days ago. The vendor has not replied to repeated messages, and many organizations use the product. What is the BEST next step?"
         choices:
           - "Publish full technical details now so that users can defend themselves"
           - "Keep waiting until the vendor replies"
@@ -1350,7 +1350,7 @@ units:
 
       - id: cs-6d-m01
         type: multi
-        q: "A risk manager designs the template for security exceptions. Which THREE elements must every exception record contain? (Choose THREE.)"
+        q: "A risk manager designs the template for security exceptions. Which of the following elements must every exception record contain? (Choose three.)"
         choices:
           - "An expiry or review date"
           - "Approval by the analyst who found the issue"
@@ -1362,7 +1362,7 @@ units:
         why: "An exception is a recorded, time-limited acceptance by the accountable owner, with its reason and compensating controls. The analyst cannot accept business risk, an exploit is not needed, and an exception exists because some risk remains."
       - id: cs-6d-m02
         type: multi
-        q: "A security team writes its procedure for flaws it finds in other companies' products. Which TWO steps belong in a responsible disclosure procedure? (Choose TWO.)"
+        q: "A security team writes its procedure for flaws it finds in other companies' products. Which of the following steps belong in a responsible disclosure procedure? (Choose two.)"
         choices:
           - "Report the flaw privately to the vendor first"
           - "Publish full details at once so users can protect themselves"
@@ -1403,7 +1403,7 @@ units:
       - id: cs-6z-b01
         type: mcq
         best: true
-        q: "Your company has acquired a smaller firm, and its network is to be joined to yours in three months. Little is known about its security. As CISO, what should you do FIRST?"
+        q: "An organization has acquired a smaller firm, and the firm's network is to be joined to the organization's in three months. Little is known about the firm's security. What should the CISO do FIRST?"
         choices:
           - "Join the networks and then scan the acquired systems"
           - "Order a penetration test of the acquired network before any connection is made"
@@ -1419,7 +1419,7 @@ units:
       - id: cs-6z-b02
         type: mcq
         best: true
-        q: "This year's budget allows one independent test. Two recent incidents abused the identity federation between the on-premises directory and the cloud services. Which scope is MOST valuable for the test?"
+        q: "This year's budget allows one independent test. Two recent incidents abused the identity federation between the on-premises directory and the cloud services. Which of the following scopes is MOST valuable for the test?"
         choices:
           - "The identity federation and the trust paths between on-premises and the cloud"
           - "The on-premises network perimeter"
@@ -1435,7 +1435,7 @@ units:
       - id: cs-6z-b03
         type: mcq
         best: true
-        q: "Every system in the assessment calendar is assessed once a year, from the public web shop to the internal canteen menu site. The web shop changes weekly. Which change to the calendar is BEST?"
+        q: "Every system in the assessment calendar is assessed once a year, from the public web shop to the internal canteen menu site. The web shop changes weekly. Which of the following changes to the calendar is BEST?"
         choices:
           - "Assess every system twice a year"
           - "Keep the calendar and add a penetration test of the web shop"
@@ -1451,7 +1451,7 @@ units:
       - id: cs-6z-b04
         type: mcq
         best: true
-        q: "For three years, every planned assessment passed. Then customer data was stolen from a SaaS application a department had bought itself, which was in no inventory. As head of security assurance, what is the BEST improvement?"
+        q: "For three years, every planned assessment passed. Then customer data was stolen from a SaaS application a department had bought itself, which was in no inventory. What is the BEST improvement for the head of security assurance to make?"
         choices:
           - "Run the same assessments more often"
           - "Scope assessments from a full asset inventory, SaaS included, and check coverage"
@@ -1467,7 +1467,7 @@ units:
       - id: cs-6z-b05
         type: mcq
         best: true
-        q: "Before renewing a contract with a SaaS provider, you weigh four sources of assurance about whether its controls actually operate. Which gives the LEAST assurance about operating effectiveness?"
+        q: "Before renewing a contract with a SaaS provider, a security manager weighs four sources of assurance about whether its controls actually operate. Which of the following gives the LEAST assurance about operating effectiveness?"
         choices:
           - "A SOC 2 Type II report covering the past year"
           - "The provider's own security questionnaire"
@@ -1483,7 +1483,7 @@ units:
       - id: cs-6z-b06
         type: mcq
         best: true
-        q: "A development team ships to production every week. Security wants common coding flaws caught before release without slowing delivery. Which approach is BEST?"
+        q: "A development team ships to production every week. Security wants common coding flaws caught before release without slowing delivery. Which of the following approaches is BEST?"
         choices:
           - "An annual penetration test of the application"
           - "A Fagan inspection of every change"
@@ -1499,7 +1499,7 @@ units:
       - id: cs-6z-b07
         type: mcq
         best: true
-        q: "A new image-processing component, written in a language without memory safety, will parse files uploaded from the internet. Plenty of sample images are available. Which test is BEST for finding crash-causing input bugs before launch?"
+        q: "A new image-processing component, written in a language without memory safety, will parse files uploaded from the internet. Plenty of sample images are available. Which of the following tests is BEST for finding crash-causing input bugs before launch?"
         choices:
           - "Mutation fuzzing of the parser, seeded with the sample images"
           - "Measuring statement coverage of the existing unit tests"
@@ -1515,7 +1515,7 @@ units:
       - id: cs-6z-b08
         type: mcq
         best: true
-        q: "Management wants to know what a member of staff with ordinary access could do if their laptop were taken over. The test window is three days. Which test BEST answers the question?"
+        q: "Management wants to know what a member of staff with ordinary access could do if their laptop were taken over. The test window is three days. Which of the following tests BEST answers the question?"
         choices:
           - "An unknown-environment test starting from the internet"
           - "A known-environment test with full source code, diagrams and administrator accounts"
@@ -1531,7 +1531,7 @@ units:
       - id: cs-6z-b09
         type: mcq
         best: true
-        q: "A global SaaS company receives complaints of slow pages from customers in one region. Every check run from headquarters is fast. Which data is BEST for diagnosing the complaints?"
+        q: "A global SaaS company receives complaints of slow pages from customers in one region. Every check run from headquarters is fast. Which of the following data is BEST for diagnosing the complaints?"
         choices:
           - "More synthetic transactions run from headquarters"
           - "Real user monitoring data from the affected region"
@@ -1547,7 +1547,7 @@ units:
       - id: cs-6z-b10
         type: mcq
         best: true
-        q: "A regulator requires a retailer to show that all 500 of its payment terminals carry the required security configuration, and to keep showing it each quarter. Which approach BEST meets the requirement?"
+        q: "A regulator requires a retailer to show that all 500 of its payment terminals carry the required security configuration, and to keep showing it each quarter. Which of the following approaches BEST meets the requirement?"
         choices:
           - "A penetration test of a sample of terminals"
           - "Manual inspection of a tenth of the terminals each quarter, rotating the sample"
@@ -1563,7 +1563,7 @@ units:
       - id: cs-6z-b11
         type: mcq
         best: true
-        q: "A legacy order system gets two changes next week: a programming interface that partners will call over the internet, and a nightly file import from one partner over a private leased line. Its administration screens and database listener, both internal, are unchanged. Testing time is short. Which interface should be tested FIRST?"
+        q: "A legacy order system gets two changes next week: a programming interface that partners will call over the internet, and a nightly file import from one partner over a private leased line. Its administration screens and database listener, both internal, are unchanged. Testing time is short. Which of the following interfaces should be tested FIRST?"
         choices:
           - "The partners' interface"
           - "The internal administration screens"
@@ -1579,7 +1579,7 @@ units:
       - id: cs-6z-b12
         type: mcq
         best: true
-        q: "After an incident, investigators find that the intruder edited the logs on the compromised server to hide their actions. Which change BEST prevents this next time?"
+        q: "After an incident, investigators find that the intruder edited the logs on the compromised server to hide their actions. Which of the following changes BEST prevents this next time?"
         choices:
           - "Keep logs on each server for longer"
           - "Review each server's logs daily"
@@ -1595,7 +1595,7 @@ units:
       - id: cs-6z-b13
         type: mcq
         best: true
-        q: "A key risk indicator, privileged accounts not reviewed in 90 days, has crossed the red threshold the risk committee set. As CISO, which response BEST fits the purpose of the indicator?"
+        q: "A key risk indicator, privileged accounts not reviewed in 90 days, has crossed the red threshold the risk committee set. Which of the following responses by the CISO BEST fits the purpose of the indicator?"
         choices:
           - "Report it to the risk owner with its cause and a proposed action"
           - "Disable every unreviewed privileged account at once until each one is reviewed"
@@ -1611,7 +1611,7 @@ units:
       - id: cs-6z-b14
         type: mcq
         best: true
-        q: "Six months ago the main system moved to a new data centre. The disaster recovery plan was last tested, successfully, a year ago, before the move. The board asks for assurance that recovery still meets current targets. Which evidence is BEST?"
+        q: "Six months ago the main system moved to a new data center. The disaster recovery plan was last tested, successfully, a year ago, before the move. The board asks for assurance that recovery still meets current targets. Which of the following evidence is BEST?"
         choices:
           - "Last year's successful test report"
           - "A review confirming that the plan document was updated after the move to the new site"
@@ -1627,7 +1627,7 @@ units:
       - id: cs-6z-b15
         type: mcq
         best: true
-        q: "The patching team compiles its monthly KPI by hand, and it always shows the target met. Yet each quarter the scanner finds patches missing for months. As CISO, what is the BEST change?"
+        q: "The patching team compiles its monthly KPI by hand, and it always shows the target met. Yet each quarter the scanner finds patches missing for months. What is the BEST change for the CISO to make?"
         choices:
           - "Ask the team to explain the difference each month"
           - "Have a second member of the patching team check the figures before each report"
@@ -1643,7 +1643,7 @@ units:
       - id: cs-6z-b16
         type: mcq
         best: true
-        q: "Account data show that contractors keep access for 45 days on average after their contracts end, because sponsors forget to tell IT. As IAM manager, which change BEST fixes the cause?"
+        q: "Account data show that contractors keep access for 45 days on average after their contracts end, because sponsors forget to tell IT. Which of the following changes by the IAM manager BEST fixes the cause?"
         choices:
           - "Send security a monthly report of contractor accounts"
           - "Make each contractor account expire at contract end, renewable by the sponsor"
@@ -1659,7 +1659,7 @@ units:
       - id: cs-6z-b17
         type: mcq
         best: true
-        q: "An auditor finds that the executive committee receives a quarterly security report, but nothing records what it decided. As CISO, what is the BEST response?"
+        q: "An auditor finds that the executive committee receives a quarterly security report, but nothing records what it decided. What is the BEST response from the CISO?"
         choices:
           - "Add a signature box to the report for the chair"
           - "Minute each review with its decisions, owners and actions, and track them"
@@ -1675,7 +1675,7 @@ units:
       - id: cs-6z-b18
         type: mcq
         best: true
-        q: "The head of IT operations wants one KPI for how well the patching process meets its target of deploying critical patches within 14 days. Which measure is BEST?"
+        q: "The head of IT operations wants one KPI for how well the patching process meets its target of deploying critical patches within 14 days. Which of the following measures is BEST?"
         choices:
           - "The number of patches deployed each month across all servers and workstations"
           - "The number of servers and workstations under patch management"
@@ -1691,7 +1691,7 @@ units:
       - id: cs-6z-b19
         type: mcq
         best: true
-        q: "As IT manager, you receive a draft audit finding that backups are unencrypted. In fact the storage system encrypts them, which the auditor did not examine. What is the BEST action?"
+        q: "An IT manager receives a draft audit finding that backups are unencrypted. In fact the storage system encrypts them, which the auditor did not examine. What is the BEST action for the IT manager to take?"
         choices:
           - "Give the auditor evidence of the storage encryption before the report is final"
           - "Accept the finding to avoid a dispute"
@@ -1707,7 +1707,7 @@ units:
       - id: cs-6z-b20
         type: mcq
         best: true
-        q: "Fixing a low-risk finding on an internal reporting server would cost more than the yearly loss it could cause. The system's owner agrees it should not be fixed for now. As security manager, what is the BEST action?"
+        q: "Fixing a low-risk finding on an internal reporting server would cost more than the yearly loss it could cause. The system's owner agrees it should not be fixed for now. What is the BEST action for the security manager to take?"
         choices:
           - "Fix it anyway, because the policy sets a deadline for each finding"
           - "Keep the finding open and remind the owner at each deadline"
@@ -1723,7 +1723,7 @@ units:
       - id: cs-6z-b21
         type: mcq
         best: true
-        q: "During a penetration test, the testers recovered the clear-text passwords of several service accounts, and the draft report lists them. As security manager, what is the BEST handling?"
+        q: "During a penetration test, the testers recovered the clear-text passwords of several service accounts, and the draft report lists them. What is the BEST handling by the security manager?"
         choices:
           - "Send the report as it is to the IT team so they can fix the accounts"
           - "Remove the finding so the passwords are not recorded anywhere"
@@ -1739,7 +1739,7 @@ units:
       - id: cs-6z-b22
         type: mcq
         best: true
-        q: "A vendor privately tells your company, under embargo, of a flaw in its product, with a workaround now and a patch in ten days. Peers at other companies ask you whether you know of any issues with the product. As CISO, what is the BEST action?"
+        q: "A vendor privately tells an organization, under embargo, of a flaw in its product, with a workaround now and a patch in ten days. Peers at other companies ask the organization's CISO about any known issues with the product. What is the BEST action for the CISO to take?"
         choices:
           - "Share the details with the peers in confidence so they can protect themselves too"
           - "Apply the workaround and keep the embargo until the vendor's release"
@@ -1755,7 +1755,7 @@ units:
       - id: cs-6z-b23
         type: mcq
         best: true
-        q: "Researchers keep posting flaws in your company's website publicly, saying they could find no one to report them to. As CISO, what is the BEST first remedy?"
+        q: "Researchers keep posting flaws in an organization's website publicly, saying they could find no one to report them to. What is the BEST first remedy for the CISO?"
         choices:
           - "Publish a disclosure policy with a reporting contact and good-faith terms"
           - "Launch a paid bug bounty programme"
@@ -1771,7 +1771,7 @@ units:
       - id: cs-6z-b24
         type: mcq
         best: true
-        q: "Forty per cent of high-risk findings miss their remediation deadline. Analysis shows they are assigned to a shared team mailbox that no one person owns. What is the BEST change?"
+        q: "Forty percent of high-risk findings miss their remediation deadline. Analysis shows they are assigned to a shared team mailbox that no one person owns. What is the BEST change?"
         choices:
           - "Shorten the remediation deadlines"
           - "Scan more often to track the findings"
@@ -1787,7 +1787,7 @@ units:
       - id: cs-6z-b25
         type: mcq
         best: true
-        q: "An external auditor asks for access to the production customer database to test the access controls on customer records. As CISO, what is the BEST response?"
+        q: "An external auditor asks for access to the production customer database to test the access controls on customer records. What is the BEST response from the CISO?"
         choices:
           - "Refuse, because the database holds personal data"
           - "Give the auditor an administrator account for the duration"
@@ -1803,7 +1803,7 @@ units:
       - id: cs-6z-b26
         type: mcq
         best: true
-        q: "Two weeks before a certification audit, you discover that a required weekly log review was not done for the past three months because the reviewer was on leave. As CISO, what is the BEST action?"
+        q: "Two weeks before a certification audit, a CISO discovers that a required weekly log review was not done for the past three months because the reviewer was on leave. What is the BEST action for the CISO to take?"
         choices:
           - "Ask for the audit to be postponed until three full months of reviews exist to show"
           - "Disclose the lapse, its cause and the corrective action to the auditor"
@@ -1819,7 +1819,7 @@ units:
       - id: cs-6z-b27
         type: mcq
         best: true
-        q: "For ten years one firm has audited your company's security controls. The same firm's consulting arm also designed several of those controls and helps run them. As chair of the audit committee, what is the BEST action?"
+        q: "For ten years one firm has audited an organization's security controls. The same firm's consulting arm also designed several of those controls and helps run them. What is the BEST action for the chair of the audit committee?"
         choices:
           - "Use another firm for one of the roles"
           - "Keep the firm in both roles, but ask it to use separate teams"
@@ -1835,7 +1835,7 @@ units:
       - id: cs-6z-b28
         type: mcq
         best: true
-        q: "A large customer's contract gives it the right to audit your company. It now asks for an on-site audit. You have a current SOC 2 Type II report covering the services it buys. As security manager, what is the BEST first response?"
+        q: "A large customer's contract gives it the right to audit an organization. It now asks for an on-site audit. The organization has a current SOC 2 Type II report covering the services the customer buys. What is the BEST first response from the security manager?"
         choices:
           - "Refuse, since the SOC 2 report is sufficient"
           - "Schedule a full on-site audit of all services for next week as requested"
@@ -1851,7 +1851,7 @@ units:
       - id: cs-6z-b29
         type: mcq
         best: true
-        q: "As an auditor, you test a sample of 25 of 600 terminations in the year and find two in which access was removed late. What is the BEST next step?"
+        q: "An auditor tests a sample of 25 of 600 terminations in the year and finds two in which access was removed late. What is the BEST next step?"
         choices:
           - "Report the control as failed and close the test"
           - "Find the nature and cause of the two exceptions before concluding"
@@ -1867,7 +1867,7 @@ units:
       - id: cs-6z-b30
         type: mcq
         best: true
-        q: "Your company runs its ERP as a service from a cloud provider. Your internal auditor wants to inspect the physical security of the provider's data centres. The provider does not admit customers. As CISO, what is the BEST approach?"
+        q: "An organization runs its ERP as a service from a cloud provider. The organization's internal auditor wants to inspect the physical security of the provider's data centers. The provider does not admit customers. What is the BEST approach for the CISO?"
         choices:
           - "Press the provider to allow your auditor a visit under the contract's general terms"
           - "Leave physical security out of the audit"
@@ -1883,7 +1883,7 @@ units:
       - id: cs-6z-b31
         type: mcq
         best: true
-        q: "Internal audit has a significant finding on the security programme, and the CISO disputes it, but the evidence the CISO offered at the closing meeting does not change the facts. As head of internal audit, what is the BEST course?"
+        q: "Internal audit has a significant finding on the security program, and the CISO disputes it, but the evidence the CISO offered at the closing meeting does not change the facts. What is the BEST course of action for the head of internal audit?"
         choices:
           - "Report the finding to the audit committee with the CISO's response attached"
           - "Have an external firm re-perform the test before the finding is reported"
@@ -1899,7 +1899,7 @@ units:
       - id: cs-6z-b32
         type: mcq
         best: true
-        q: "Annual audits keep finding control failures that had gone unnoticed for months. The board wants assurance on the key controls between audits. Which is BEST?"
+        q: "Annual audits keep finding control failures that had gone unnoticed for months. The board wants assurance on the key controls between audits. Which of the following is BEST?"
         choices:
           - "Move to audits twice a year"
           - "Ask control owners for an annual self-assessment"
