@@ -22,7 +22,7 @@ units:
       - id: cy-1b2-b01
         type: mcq
         best: true
-        q: "An investigation shows an intruder was in the network for 200 days, but the SIEM keeps only 30 days of searchable logs and the budget cannot fund a year of hot storage. Which change BEST lets future investigations reach back a year?"
+        q: "An investigation shows an intruder was in the network for 200 days, but the SIEM keeps only 30 days of searchable logs and the budget cannot fund a year of hot storage. Which of the following changes BEST lets future investigations reach back a year?"
         choices:
           - "Extend hot, searchable retention in the SIEM to 365 days for every source"
           - "Increase the local event log size on every server and workstation"
@@ -38,7 +38,7 @@ units:
       - id: cy-1b2-b02
         type: mcq
         best: true
-        q: "Stolen credentials were used to log on to several servers, but the domain controllers are set to audit failed logons only, so the SIEM cannot show where the account went. Which change BEST closes this gap for the next investigation?"
+        q: "Stolen credentials were used to log on to several servers, but the domain controllers are set to audit failed logons only, so the SIEM cannot show where the account went. Which of the following changes BEST closes this gap for the next investigation?"
         choices:
           - "Audit successful logons as well and forward those events to the SIEM"
           - "Double the size of the Security event log on each domain controller"
@@ -54,7 +54,7 @@ units:
       - id: cy-1b2-b03
         type: mcq
         best: true
-        q: "A scan of a new Linux web server image shows 14 listening services; the application needs two. The image will be the template for 60 servers. Which hardening step BEST reduces the attack surface?"
+        q: "A scan of a new Linux web server image shows 14 listening services; the application needs two. The image will be the template for 60 servers. Which of the following hardening steps BEST reduces the attack surface?"
         choices:
           - "Enable the host firewall and allow inbound traffic only to the two needed ports"
           - "Install a host intrusion detection agent that alerts on changes to the services"
@@ -70,7 +70,7 @@ units:
       - id: cy-1b2-b04
         type: mcq
         best: true
-        q: "Database passwords and API keys sit in plain text in an infrastructure-as-code repository. The requirement is that no secret is stored in the repository and that keys can be rotated without redeploying code. Which approach BEST meets it?"
+        q: "Database passwords and API keys sit in plain text in an infrastructure-as-code repository. The requirement is that no secret is stored in the repository and that keys can be rotated without redeploying code. Which of the following approaches BEST meets it?"
         choices:
           - "Encrypt the secrets file and commit the encrypted copy to the repository"
           - "Have workloads fetch secrets at run time from a secrets vault"
@@ -86,7 +86,7 @@ units:
       - id: cy-1b2-b05
         type: mcq
         best: true
-        q: "Contractors on their own laptops need one internal web application. They must get no network-level reach to anything else, and the application must not be published to the internet. The company already subscribes to a SASE service. Which is the BEST way to give access?"
+        q: "Contractors on their own laptops need one internal web application. They must get no network-level reach to anything else, and the application must not be published to the internet. The company already subscribes to a SASE service. Which of the following is the BEST way to give access?"
         choices:
           - "A full-tunnel VPN account with firewall rules limiting each contractor"
           - "A virtual desktop inside the network from which they open the application"
@@ -102,7 +102,7 @@ units:
       - id: cy-1b2-b06
         type: mcq
         best: true
-        q: "An intruder took the backup service account's password from the memory of the backup server. The account is a domain administrator because that was the quickest way to make backups work. Which change MOST reduces the damage a repeat of this theft could do?"
+        q: "An intruder took the backup service account's password from the memory of the backup server. The account is a domain administrator because that was the quickest way to make backups work. Which of the following changes MOST reduces the damage a repeat of this theft could do?"
         choices:
           - "Give the account only the rights that backup jobs need"
           - "Rotate the account's password automatically every 30 days"
@@ -118,7 +118,7 @@ units:
       - id: cy-1b2-b07
         type: mcq
         best: true
-        q: "EDR on a Windows HMI that operators use to run a live chemical process reports malware calling out to an internet address. The plant manager states that losing the HMI without warning could create a safety hazard. Which is the BEST immediate containment?"
+        q: "EDR on a Windows HMI that operators use to run a live chemical process reports malware calling out to an internet address. The plant manager states that losing the HMI without warning could create a safety hazard. Which of the following is the BEST immediate containment?"
         choices:
           - "Isolate the HMI from the network through the EDR console"
           - "Shut the HMI down and rebuild it from the vendor's image"
@@ -134,7 +134,7 @@ units:
       - id: cy-1b2-b08
         type: mcq
         best: true
-        q: "Staff are uploading customer lists to personal cloud storage accounts. The company's own sanctioned cloud storage tenant must keep working. Which control BEST prevents the leak?"
+        q: "Staff are uploading customer lists to personal cloud storage accounts. The company's own sanctioned cloud storage tenant must keep working. Which of the following controls BEST prevents the leak?"
         choices:
           - "Block every cloud storage site at the web proxy"
           - "A CASB policy that blocks uploads to unsanctioned tenants"
@@ -150,7 +150,7 @@ units:
       - id: cy-1b2-b09
         type: mcq
         best: true
-        q: "Sales laptops hold customer contracts. The risk to address is a laptop that is stolen while powered off and never connects to a network again. Which control BEST protects the data?"
+        q: "Sales laptops hold customer contracts. The risk to address is a laptop that is stolen while powered off and never connects to a network again. Which of the following controls BEST protects the data?"
         choices:
           - "Full-disk encryption with pre-boot authentication"
           - "A remote wipe command issued from the MDM console"
@@ -166,7 +166,7 @@ units:
       - id: cy-1b2-b10
         type: mcq
         best: true
-        q: "An employee who read company email on a personal phone enrolled in MDM is leaving today. Company data must be removed from the phone, and policy forbids touching personal data on employee-owned devices. Which action BEST meets both requirements?"
+        q: "An employee who read company email on a personal phone enrolled in MDM is leaving today. Company data must be removed from the phone, and policy forbids touching personal data on employee-owned devices. Which of the following actions BEST meets both requirements?"
         choices:
           - "Send a full factory-reset wipe to the phone from the MDM console"
           - "Disable the user's account and let the mail app stop synchronising"
@@ -182,7 +182,7 @@ units:
       - id: cy-1b2-b11
         type: mcq
         best: true
-        q: "A DNS log shows one workstation sending about 4,000 queries an hour, all TXT lookups for names like `a9f3k2...x7.cdn-sync.example`, each with a different 50-character label under the same domain, and all of them are answered. Which explanation does the evidence BEST support?"
+        q: "A DNS log shows one workstation sending about 4,000 queries an hour, all TXT lookups for names like `a9f3k2...x7.cdn-sync.example`, each with a different 50-character label under the same domain, and all of them are answered. Which of the following explanations does the evidence BEST support?"
         choices:
           - "Malware using a domain generation algorithm to find its controller"
           - "A misconfigured application retrying a failed lookup in a loop"
@@ -198,7 +198,7 @@ units:
       - id: cy-1b2-b12
         type: mcq
         best: true
-        q: "An alert reports 'impossible travel': a user signed in from London at 09:00 and from Singapore at 09:20, both with MFA passed. The company recently moved remote users to a cloud proxy with exit points in several countries. What should the analyst do FIRST?"
+        q: "An alert reports 'impossible travel': a user signed in from London at 09:00 and from Singapore at 09:20, both with MFA passed. The company recently moved remote users to a cloud proxy with exit points in several countries. Which of the following should the analyst do FIRST?"
         choices:
           - "Disable the account until the user can be reached by phone"
           - "Check whether the Singapore address is one of the proxy's exit points"
@@ -214,7 +214,7 @@ units:
       - id: cy-1b2-b13
         type: mcq
         best: true
-        q: "A mailbox audit confirms that an intruder signed in to a user's cloud email from abroad with a stolen session token and created a rule forwarding invoices to an outside address. Which action should come FIRST?"
+        q: "A mailbox audit confirms that an intruder signed in to a user's cloud email from abroad with a stolen session token and created a rule forwarding invoices to an outside address. Which of the following actions should come FIRST?"
         choices:
           - "Revoke the account's active sessions and reset its credentials"
           - "Delete the forwarding rule from the user's mailbox"
@@ -230,7 +230,7 @@ units:
       - id: cy-1b2-b14
         type: mcq
         best: true
-        q: "At 02:00 EDR records `powershell.exe -enc ...` started by the software-deployment agent on 300 workstations within one minute. No change notice reached the SOC. What should the analyst do FIRST?"
+        q: "At 02:00 EDR records `powershell.exe -enc ...` started by the software-deployment agent on 300 workstations within one minute. No change notice reached the SOC. Which of the following should the analyst do FIRST?"
         choices:
           - "Isolate all 300 workstations from the network through EDR"
           - "Push a policy that blocks encoded PowerShell on workstations"
@@ -246,7 +246,7 @@ units:
       - id: cy-1b2-b15
         type: mcq
         best: true
-        q: "Switch logs show a new MAC address with a consumer wireless-router vendor prefix on a meeting-room port, and several unknown clients now appear behind it. Policy forbids unauthorized network devices. Which action BEST contains the risk right away?"
+        q: "Switch logs show a new MAC address with a consumer wireless-router vendor prefix on a meeting-room port, and several unknown clients now appear behind it. Policy forbids unauthorized network devices. Which of the following actions BEST contains the risk right away?"
         choices:
           - "Send a technician to find and unplug the device"
           - "Add the device's MAC address to the switch's deny list"
@@ -262,7 +262,7 @@ units:
       - id: cy-1b2-b16
         type: mcq
         best: true
-        q: "A web log shows these requests from one address, with status and response size: `/item?id=7'` 500 312; `/item?id=7 UNION SELECT null--` 500 318; `/item?id=7 UNION SELECT user,pass FROM users--` 200 48211. A normal item page is about 2,100 bytes. Which conclusion does the evidence BEST support?"
+        q: "A web log shows these requests from one address, with status and response size: `/item?id=7'` 500 312; `/item?id=7 UNION SELECT null--` 500 318; `/item?id=7 UNION SELECT user,pass FROM users--` 200 48211. A normal item page is about 2,100 bytes. Which of the following conclusions does the evidence BEST support?"
         choices:
           - "A scanner probed for SQL injection and every attempt failed"
           - "SQL injection succeeded and account data was probably returned"
@@ -278,7 +278,7 @@ units:
       - id: cy-1b2-b17
         type: mcq
         best: true
-        q: "A cloud virtual machine is found mining cryptocurrency for an intruder. The team must cut the intruder off now and keep evidence, including what is in memory, for the investigation. Which response is BEST?"
+        q: "A cloud virtual machine is found mining cryptocurrency for an intruder. The team must cut the intruder off now and keep evidence, including what is in memory, for the investigation. Which of the following responses is BEST?"
         choices:
           - "Apply a security group that blocks all traffic, then snapshot the disk"
           - "Terminate the instance and deploy a replacement from the template"
@@ -294,7 +294,7 @@ units:
       - id: cy-1b2-b18
         type: mcq
         best: true
-        q: "Accounts payable nearly paid a fraudster who emailed new bank details from a lookalike of a supplier's domain. The lookalike domain had valid SPF and DKIM of its own. Which control BEST prevents this type of fraud from succeeding?"
+        q: "Accounts payable nearly paid a fraudster who emailed new bank details from a lookalike of a supplier's domain. The lookalike domain had valid SPF and DKIM of its own. Which of the following controls BEST prevents this type of fraud from succeeding?"
         choices:
           - "Enforce a DMARC reject policy on the company's own domain"
           - "Tag every message from outside the company with a warning banner"
@@ -310,7 +310,7 @@ units:
       - id: cy-1b2-b19
         type: mcq
         best: true
-        q: "An unknown executable is recovered from a server during what looks like a targeted intrusion. Its hash has no results on public services, the file may embed company data, and the team needs to know what it does when run. Which step is BEST?"
+        q: "An unknown executable is recovered from a server during what looks like a targeted intrusion. Its hash has no results on public services, the file may embed company data, and the team needs to know what it does when run. Which of the following steps is BEST?"
         choices:
           - "Upload the file to a public multi-engine scanning service"
           - "Run the strings utility and read the embedded text"
@@ -326,7 +326,7 @@ units:
       - id: cy-1b2-b20
         type: mcq
         best: true
-        q: "A community threat-intelligence pulse lists 500 IP addresses and domains for an active campaign. The source is rated medium confidence and some of the addresses belong to shared hosting providers. Which use of the indicators is BEST?"
+        q: "A community threat-intelligence pulse lists 500 IP addresses and domains for an active campaign. The source is rated medium confidence and some of the addresses belong to shared hosting providers. Which of the following uses of the indicators is BEST?"
         choices:
           - "Block all 500 at the perimeter firewall straight away"
           - "Load them into the SIEM to alert on and search past logs"
@@ -342,7 +342,7 @@ units:
       - id: cy-1b2-b21
         type: mcq
         best: true
-        q: "Malware is confirmed on one server. Analysis shows the group recompiles it for each victim host, so every copy has a different hash and its own controller address, but all copies share the same embedded configuration strings. Which is the BEST way to find the other infected hosts?"
+        q: "Malware is confirmed on one server. Analysis shows the group recompiles it for each victim host, so every copy has a different hash and its own controller address, but all copies share the same embedded configuration strings. Which of the following is the BEST way to find the other infected hosts?"
         choices:
           - "Sweep endpoints with a YARA rule built on the shared strings"
           - "Search EDR telemetry for the hash of the recovered sample"
@@ -358,7 +358,7 @@ units:
       - id: cy-1b2-b22
         type: mcq
         best: true
-        q: "A 'repeated failed logon' rule fires 5,000 times a day for one service account. The cause is an old scheduled task on a single server that still uses the account's previous password. Which response is BEST?"
+        q: "A 'repeated failed logon' rule fires 5,000 times a day for one service account. The cause is an old scheduled task on a single server that still uses the account's previous password. Which of the following responses is BEST?"
         choices:
           - "Exclude that service account from the rule"
           - "Raise the rule's threshold above 5,000 failures a day"
@@ -374,7 +374,7 @@ units:
       - id: cy-1b2-b23
         type: mcq
         best: true
-        q: "A two-person team can act on only one piece of intelligence this week. Which should it act on FIRST?"
+        q: "A two-person team can act on only one piece of intelligence this week. Which of the following should the team act on FIRST?"
         choices:
           - "A vendor blog about a group that targets a different industry"
           - "A list of controller addresses first seen fourteen months ago"
@@ -390,7 +390,7 @@ units:
       - id: cy-1b2-b24
         type: mcq
         best: true
-        q: "An ATT&CK heat map of the SOC's detections shows dense coverage of initial access and almost none of lateral movement. Every intrusion reported in the company's sector this year spread through remote services after the first foothold. Where should detection engineering effort go FIRST?"
+        q: "A MITRE ATT&CK heat map of the SOC's detections shows dense coverage of initial access and almost none of lateral movement. Every intrusion reported in the company's sector this year spread through remote services after the first foothold. To which of the following should detection engineering effort go FIRST?"
         choices:
           - "Deepening the initial-access detections that already work well"
           - "Lateral-movement techniques seen in the sector's intrusions"
@@ -406,7 +406,7 @@ units:
       - id: cy-1b2-b25
         type: mcq
         best: true
-        q: "An engineer who has resigned to join a competitor copies 40 times his usual volume of design files in his last week, using only access he legitimately holds. The files carry no classification labels. Which tool is MOST likely to flag this?"
+        q: "An engineer who has resigned to join a competitor copies 40 times his usual volume of design files in his last week, using only access he legitimately holds. The files carry no classification labels. Which of the following tools is MOST likely to flag this?"
         choices:
           - "UEBA comparing his activity with his own baseline"
           - "A DLP rule matching labelled or keyword-tagged documents"
@@ -422,7 +422,7 @@ units:
       - id: cy-1b2-b26
         type: mcq
         best: true
-        q: "A three-person SOC wants early warning of an intruder moving inside the network, with almost no false positives and little extra triage work. Which addition BEST fits?"
+        q: "A three-person SOC wants early warning of an intruder moving inside the network, with almost no false positives and little extra triage work. Which of the following additions BEST fits?"
         choices:
           - "Lower thresholds on the existing SIEM lateral-movement rules"
           - "Full packet capture on the links between server VLANs"
@@ -438,7 +438,7 @@ units:
       - id: cy-1b2-b27
         type: mcq
         best: true
-        q: "A SOAR playbook isolates any host that raises a high-severity EDR alert. Last week a false positive isolated the production database server for an hour. Fast automatic isolation of workstations has stopped two real infections. Which change is BEST?"
+        q: "A SOAR playbook isolates any host that raises a high-severity EDR alert. Last week a false positive isolated the production database server for an hour. Fast automatic isolation of workstations has stopped two real infections. Which of the following changes is BEST?"
         choices:
           - "Turn the automatic isolation step off for every host"
           - "Exclude all servers from every automated response action"
@@ -454,7 +454,7 @@ units:
       - id: cy-1b2-b28
         type: mcq
         best: true
-        q: "The same ransomware-precursor alert was handled three different ways by three shifts, and one shift skipped containment. Management wants every shift to handle it the same way whoever is on duty. Which measure BEST achieves this?"
+        q: "The same ransomware-precursor alert was handled three different ways by three shifts, and one shift skipped containment. Management wants every shift to handle it the same way whoever is on duty. Which of the following measures BEST achieves this?"
         choices:
           - "Put a senior analyst on call to advise whichever shift is working"
           - "Write a playbook with the required steps and decision points"
@@ -470,7 +470,7 @@ units:
       - id: cy-1b2-b29
         type: mcq
         best: true
-        q: "The SIEM must receive security alerts from a SaaS application within seconds. The vendor offers webhooks, a rate-limited REST API, emailed alerts and a daily CSV export. Which integration BEST meets the requirement?"
+        q: "The SIEM must receive security alerts from a SaaS application within seconds. The vendor offers webhooks, a rate-limited REST API, emailed alerts and a daily CSV export. Which of the following integrations BEST meets the requirement?"
         choices:
           - "Register a webhook that pushes each alert to the SIEM"
           - "Poll the REST API on a schedule the rate limit allows"
@@ -486,7 +486,7 @@ units:
       - id: cy-1b2-b30
         type: mcq
         best: true
-        q: "An AI assistant summarises 2 GB of logs for an incident report and states that 'no lateral movement occurred'. The report will go to the regulator. What is the BEST way to handle that statement?"
+        q: "An AI assistant summarizes 2 GB of logs for an incident report and states that 'no lateral movement occurred'. The report will go to the regulator. Which of the following is the BEST way to handle that statement?"
         choices:
           - "Ask the assistant to state how confident it is in the finding"
           - "Mark the report as produced with AI assistance"
@@ -502,7 +502,7 @@ units:
       - id: cy-1b2-b31
         type: mcq
         best: true
-        q: "Analysts have been pasting alert data that contains customer details into a public AI chatbot because it speeds up triage. Leadership wants to keep the time saving and stop the data exposure. Which measure is BEST?"
+        q: "Analysts have been pasting alert data that contains customer details into a public AI chatbot because it speeds up triage. Leadership wants to keep the time saving and stop the data exposure. Which of the following measures is BEST?"
         choices:
           - "Ban all AI tools on SOC workstations and block them at the proxy"
           - "Train analysts to redact customer details by hand before pasting"
@@ -518,7 +518,7 @@ units:
       - id: cy-1b2-b32
         type: mcq
         best: true
-        q: "Alerts reach analysts showing only IP addresses. Each analyst spends about ten minutes per alert finding the asset's owner, role and criticality in other systems. Which improvement is BEST?"
+        q: "Alerts reach analysts showing only IP addresses. Each analyst spends about ten minutes per alert finding the asset's owner, role and criticality in other systems. Which of the following improvements is BEST?"
         choices:
           - "Publish a wiki page listing where each detail can be looked up"
           - "Enrich alerts automatically from the asset inventory"
@@ -552,7 +552,7 @@ units:
       - id: cy-2b2-b01
         type: mcq
         best: true
-        q: "The vulnerability scanner's target list holds 400 hosts. DHCP and switch records for the same subnets show about 520 active devices. What should the vulnerability team do FIRST?"
+        q: "The vulnerability scanner's target list holds 400 hosts. DHCP and switch records for the same subnets show about 520 active devices. Which of the following should the vulnerability team do FIRST?"
         choices:
           - "Switch the 400 known hosts to deeper credentialed scans this week"
           - "Run a discovery scan and reconcile it with the inventory"
@@ -568,7 +568,7 @@ units:
       - id: cy-2b2-b02
         type: mcq
         best: true
-        q: "Credentialed scans run with a domain administrator account whose password is typed into the scanner's settings. Auditors want the depth of credentialed scanning kept and the risk of that credential reduced. Which change is BEST?"
+        q: "Credentialed scans run with a domain administrator account whose password is typed into the scanner's settings. Auditors want the depth of credentialed scanning kept and the risk of that credential reduced. Which of the following changes is BEST?"
         choices:
           - "Switch to non-credentialed scans so no password is needed"
           - "Keep the account and alert on every logon it makes"
@@ -584,7 +584,7 @@ units:
       - id: cy-2b2-b03
         type: mcq
         best: true
-        q: "An auto-scaling group launches cloud instances that live for about two hours, so the weekly network scan almost never sees them. Which method BEST finds vulnerabilities in these workloads?"
+        q: "An auto-scaling group launches cloud instances that live for about two hours, so the weekly network scan almost never sees them. Which of the following methods BEST finds vulnerabilities in these workloads?"
         choices:
           - "Scan the machine image in the build pipeline before release"
           - "Run the network scan daily instead of weekly"
@@ -600,7 +600,7 @@ units:
       - id: cy-2b2-b04
         type: mcq
         best: true
-        q: "A CIS benchmark scan shows the same 60 failed settings on all 300 Linux servers, which are built from one template and managed by a configuration management tool. Which remediation is BEST?"
+        q: "A CIS benchmark scan shows the same 60 failed settings on all 300 Linux servers, which are built from one template and managed by a configuration management tool. Which of the following is the BEST remediation?"
         choices:
           - "Raise a ticket per server for administrators to fix the settings"
           - "Record an exception covering all 60 settings on all servers"
@@ -616,7 +616,7 @@ units:
       - id: cy-2b2-b05
         type: mcq
         best: true
-        q: "An external Nmap scan of a company address returns `3306/tcp open mysql MySQL 8.0.36`. Only the application server in the same subnet should ever connect to the database. Which fix BEST addresses the finding?"
+        q: "An external Nmap scan of a company address returns `3306/tcp open mysql MySQL 8.0.36`. Only the application server in the same subnet should ever connect to the database. Which of the following fixes BEST addresses the finding?"
         choices:
           - "Set long random passwords on every database account and disable remote root"
           - "Move the database listener to a non-standard port"
@@ -632,7 +632,7 @@ units:
       - id: cy-2b2-b06
         type: mcq
         best: true
-        q: "A Nikto scan of a public web server lists: a missing X-Frame-Options header; a server banner that reveals the version; an outdated JavaScript library; and directory indexing on /backup/ showing `db_2026-10.sql`. Which finding should be dealt with FIRST?"
+        q: "A Nikto scan of a public web server lists: a missing X-Frame-Options header; a server banner that reveals the version; an outdated JavaScript library; and directory indexing on /backup/ showing `db_2026-10.sql`. Which of the following findings should be dealt with FIRST?"
         choices:
           - "The browsable /backup/ directory"
           - "The missing X-Frame-Options header"
@@ -648,7 +648,7 @@ units:
       - id: cy-2b2-b07
         type: mcq
         best: true
-        q: "A penetration tester exploits a CVE published three months ago on a server that last week's credentialed scan reported as clean. The scan log shows successful authentication and a plugin set last updated five months ago. Which corrective action is BEST?"
+        q: "A penetration tester exploits a CVE published three months ago on a server that last week's credentialed scan reported as clean. The scan log shows successful authentication and a plugin set last updated five months ago. Which of the following corrective actions is BEST?"
         choices:
           - "Add a second scanning product to cross-check results"
           - "Commission penetration tests quarterly instead of yearly"
@@ -664,7 +664,7 @@ units:
       - id: cy-2b2-b08
         type: mcq
         best: true
-        q: "A Prowler run on the company's cloud account reports: the root user has no MFA; 30 security groups are unused; a bucket of public website images allows public read; a read-only reporting user's access key is 120 days old. Which finding should be fixed FIRST?"
+        q: "A Prowler run on the company's cloud account reports: the root user has no MFA; 30 security groups are unused; a bucket of public website images allows public read; a read-only reporting user's access key is 120 days old. Which of the following findings should be fixed FIRST?"
         choices:
           - "The 30 unused security groups"
           - "The root user without MFA"
@@ -680,7 +680,7 @@ units:
       - id: cy-2b2-b09
         type: mcq
         best: true
-        q: "Storage buckets keep being created without encryption because of an error repeated in Terraform modules. The team wants such misconfigurations stopped before they ever reach the cloud account. Which control BEST does this?"
+        q: "Storage buckets keep being created without encryption because of an error repeated in Terraform modules. The team wants such misconfigurations stopped before they ever reach the cloud account. Which of the following controls BEST does this?"
         choices:
           - "A weekly Prowler scan of the live account with tickets for findings"
           - "A cloud-provider alert whenever an unencrypted bucket appears"
@@ -696,7 +696,7 @@ units:
       - id: cy-2b2-b10
         type: mcq
         best: true
-        q: "Detection engineers change EDR and SIEM rules every week. They need to confirm after each change that chosen ATT&CK techniques are still detected, without waiting for a real attack. Which approach is BEST?"
+        q: "Detection engineers change EDR and SIEM rules every week. They need to confirm after each change that chosen MITRE ATT&CK techniques are still detected, without waiting for a real attack. Which of the following approaches is BEST?"
         choices:
           - "An annual penetration test by an outside firm"
           - "Scheduled Atomic Red Team tests for those techniques"
@@ -712,7 +712,7 @@ units:
       - id: cy-2b2-b11
         type: mcq
         best: true
-        q: "A critical finding on a manufacturing server cannot be patched until the line's planned shutdown in five months. The owner asks the vulnerability team what to do with the finding. Which handling is BEST?"
+        q: "A critical finding on a manufacturing server cannot be patched until the line's planned shutdown in five months. The owner asks the vulnerability team what to do with the finding. Which of the following is the BEST handling?"
         choices:
           - "A dated exception with compensating controls and owner sign-off"
           - "Leave the ticket open and let it show as overdue in every monthly report"
@@ -728,7 +728,7 @@ units:
       - id: cy-2b2-b12
         type: mcq
         best: true
-        q: "A kernel flaw was patched on a Linux server yesterday; the package manager shows the fixed kernel package installed. Today's credentialed rescan still reports the flaw, and `uptime` shows 212 days. What is the MOST likely explanation?"
+        q: "A kernel flaw was patched on a Linux server yesterday; the package manager shows the fixed kernel package installed. Today's credentialed rescan still reports the flaw, and `uptime` shows 212 days. Which of the following is the MOST likely explanation?"
         choices:
           - "The scanner is reporting a false positive from a cached result"
           - "The patch failed to install and the package database is wrong"
@@ -744,7 +744,7 @@ units:
       - id: cy-2b2-b13
         type: mcq
         best: true
-        q: "External discovery finds a forgotten campaign subdomain pointing at a five-year-old CMS with critical flaws. Marketing confirms the site has had no purpose since the campaign ended. Which action is BEST?"
+        q: "External discovery finds a forgotten campaign subdomain pointing at a five-year-old CMS with critical flaws. Marketing confirms the site has had no purpose since the campaign ended. Which of the following actions is BEST?"
         choices:
           - "Decommission the site and remove its DNS record"
           - "Upgrade the CMS and its plug-ins to current versions"
@@ -760,7 +760,7 @@ units:
       - id: cy-2b2-b14
         type: mcq
         best: true
-        q: "Every release of an in-house application for the last year has had new SQL injection findings in the DAST scan; each is fixed, and more appear in the next release. Which measure BEST addresses the cause?"
+        q: "Every release of an in-house application for the last year has had new SQL injection findings in the DAST scan; each is fixed, and more appear in the next release. Which of the following measures BEST addresses the cause?"
         choices:
           - "A web application firewall with a rule set tuned for SQL injection"
           - "A penetration test of every release before it goes live"
@@ -776,7 +776,7 @@ units:
       - id: cy-2b2-b15
         type: mcq
         best: true
-        q: "A scanner correctly reports a vulnerable library version on a server. The flaw can only be reached through a module that is disabled in this server's configuration. How should the analyst BEST record the finding?"
+        q: "A scanner correctly reports a vulnerable library version on a server. The flaw can only be reached through a module that is disabled in this server's configuration. Which of the following is the BEST way for the analyst to record the finding?"
         choices:
           - "As a false positive, suppressed in future scans"
           - "As a true positive at lower priority, noting the disabled module"
@@ -792,7 +792,7 @@ units:
       - id: cy-2b2-b16
         type: mcq
         best: true
-        q: "After an unapproved firewall rule exposed a database, the audit committee asks specifically for a DETECTIVE control over firewall changes. Which control BEST meets that request?"
+        q: "After an unapproved firewall rule exposed a database, the audit committee asks specifically for a DETECTIVE control over firewall changes. Which of the following controls BEST meets that request?"
         choices:
           - "Change approval by a second engineer before any rule is applied"
           - "Removing rule-editing rights from all but two administrators"
@@ -808,7 +808,7 @@ units:
       - id: cy-2b2-b17
         type: mcq
         best: true
-        q: "After controls, a risk to an internal wiki scores 4 against a stated appetite of 8. A further control would cost more each year than the largest loss expected. Which treatment is BEST?"
+        q: "After controls, a risk to an internal wiki scores 4 against a stated appetite of 8. A further control would cost more each year than the largest loss expected. Which of the following treatments is BEST?"
         choices:
           - "Buy the further control to bring the score down again"
           - "Transfer the remaining risk with a cyber-insurance policy"
@@ -824,7 +824,7 @@ units:
       - id: cy-2b2-b18
         type: mcq
         best: true
-        q: "Policy sets a 7-day target for critical flaws on internet-facing systems, and leadership confirms the target reflects its risk appetite. The team keeps missing it because patches go out only in a monthly cycle. Which change is BEST?"
+        q: "Policy sets a 7-day target for critical flaws on internet-facing systems, and leadership confirms the target reflects its risk appetite. The team keeps missing it because patches go out only in a monthly cycle. Which of the following changes is BEST?"
         choices:
           - "Extend the target to 30 days to match the patch cycle"
           - "Report each missed target to the risk committee"
@@ -840,7 +840,7 @@ units:
       - id: cy-2b2-b19
         type: mcq
         best: true
-        q: "Developers want security flaws flagged on every commit, before the application can even be built and run. Which testing method BEST fits?"
+        q: "Developers want security flaws flagged on every commit, before the application can even be built and run. Which of the following testing methods BEST fits?"
         choices:
           - "DAST against the staging site"
           - "SAST in the commit pipeline"
@@ -856,7 +856,7 @@ units:
       - id: cy-2b2-b20
         type: mcq
         best: true
-        q: "A build pulled a malicious version of an open-source package hours after it was published under a hijacked maintainer account. The team wants to PREVENT builds from picking up unvetted new versions. Which control is BEST?"
+        q: "A build pulled a malicious version of an open-source package hours after it was published under a hijacked maintainer account. The team wants to PREVENT builds from picking up unvetted new versions. Which of the following controls is BEST?"
         choices:
           - "Pin dependency hashes and use a vetted internal mirror"
           - "Run an SCA scan of every application's dependencies each week"
@@ -872,7 +872,7 @@ units:
       - id: cy-2b2-b21
         type: mcq
         best: true
-        q: "A SaaS vendor will process customer personal data. The vendor does not allow customers to test its platform, and procurement needs independent assurance of its controls before signing. Which evidence is BEST?"
+        q: "A SaaS vendor will process customer personal data. The vendor does not allow customers to test its platform, and procurement needs independent assurance of its controls before signing. Which of the following is the BEST evidence?"
         choices:
           - "The vendor's completed security questionnaire"
           - "References from two of the vendor's existing customers"
@@ -888,7 +888,7 @@ units:
       - id: cy-2b2-b22
         type: mcq
         best: true
-        q: "A CISO wants to measure how mature the company's software security practices are across eight development teams and build a multi-year improvement roadmap. Which approach BEST fits?"
+        q: "A CISO wants to measure how mature the company's software security practices are across eight development teams and build a multi-year improvement roadmap. Which of the following approaches BEST fits?"
         choices:
           - "An OWASP SAMM assessment of each team"
           - "A penetration test of each team's main application"
@@ -904,7 +904,7 @@ units:
       - id: cy-2b2-b23
         type: mcq
         best: true
-        q: "Central scans of 10,000 hosts in 200 branches saturate the thin WAN links during the day, and backups use the links every night and at weekends. Weekly coverage of every host is still required. Which design is BEST?"
+        q: "Central scans of 10,000 hosts in 200 branches saturate the thin WAN links during the day, and backups use the links every night and at weekends. Weekly coverage of every host is still required. Which of the following designs is BEST?"
         choices:
           - "Throttle the central scanner until the links cope"
           - "Scan a 10% sample of branch hosts each week"
@@ -920,7 +920,7 @@ units:
       - id: cy-2b2-b24
         type: mcq
         best: true
-        q: "A deserialization flaw in a customer portal needs a code change that will take six weeks. The portal must stay online and the flaw is reachable from the internet. Which interim measure is BEST?"
+        q: "A deserialization flaw in a customer portal needs a code change that will take six weeks. The portal must stay online and the flaw is reachable from the internet. Which of the following interim measures is BEST?"
         choices:
           - "Extra logging on the vulnerable endpoint, sent to the SIEM"
           - "A WAF rule blocking the exploit pattern on that endpoint"
@@ -936,7 +936,7 @@ units:
       - id: cy-2b2-b25
         type: mcq
         best: true
-        q: "A patch for an actively exploited flaw must go to 500 servers. The last urgent patch, pushed everywhere at once, caused an outage. Which deployment approach is BEST?"
+        q: "A patch for an actively exploited flaw must go to 500 servers. The last urgent patch, pushed everywhere at once, caused an outage. Which of the following deployment approaches is BEST?"
         choices:
           - "Deploy to all 500 servers tonight to close the exposure"
           - "Patch a small pilot group first, then roll out in waves"
@@ -970,7 +970,7 @@ units:
       - id: cy-3b2-b01
         type: mcq
         best: true
-        q: "An intruder who entered through a phishing email three days ago is now compressing design files into archives on a file server and has begun uploading them to an outside address. Which action is the BEST immediate response?"
+        q: "An intruder who entered through a phishing email three days ago is now compressing design files into archives on a file server and has begun uploading them to an outside address. Which of the following is the BEST immediate response?"
         choices:
           - "Reset the password of the user who was phished"
           - "Patch the flaw the intruder used to gain administrator rights"
@@ -986,7 +986,7 @@ units:
       - id: cy-3b2-b02
         type: mcq
         best: true
-        q: "Responders find that an intruder created a scheduled task for persistence. Intelligence names the likely group. The team wants a structured list of other persistence methods this group is known to use, so it can hunt for them. Which resource is BEST?"
+        q: "Incident responders find that an intruder created a scheduled task for persistence. Intelligence names the likely group. The team wants a structured list of other persistence methods this group is known to use, so it can hunt for them. Which of the following resources is BEST?"
         choices:
           - "The Cyber Kill Chain's installation stage"
           - "MITRE ATT&CK's entry for the group"
@@ -1002,7 +1002,7 @@ units:
       - id: cy-3b2-b03
         type: mcq
         best: true
-        q: "Last year's tabletop showed that managers know the plan. The incident lead now wants proof that responders can actually isolate hosts and restore systems with the real tools under time pressure. Which exercise is BEST?"
+        q: "Last year's tabletop showed that managers know the plan. The incident lead now wants proof that responders can actually isolate hosts and restore systems with the real tools under time pressure. Which of the following exercises is BEST?"
         choices:
           - "A hands-on simulation in a test environment"
           - "A second tabletop with a harder scenario"
@@ -1018,7 +1018,7 @@ units:
       - id: cy-3b2-b04
         type: mcq
         best: true
-        q: "During a peak sales day a web shell is found on one of six identical web servers behind a load balancer. The business will not accept taking the site down. Which containment is BEST?"
+        q: "During a peak sales day a web shell is found on one of six identical web servers behind a load balancer. The business will not accept taking the site down. Which of the following is the BEST containment?"
         choices:
           - "Block the attacker's source address at the perimeter firewall"
           - "Take the site offline until all six servers have been checked"
@@ -1034,7 +1034,7 @@ units:
       - id: cy-3b2-b05
         type: mcq
         best: true
-        q: "A worm is spreading between workstations over SMB: 40 of 600 are infected and the number is rising every few minutes. Workstations never need to accept SMB connections from each other. Which containment is BEST?"
+        q: "A worm is spreading between workstations over SMB: 40 of 600 are infected and the number is rising every few minutes. Workstations never need to accept SMB connections from each other. Which of the following is the BEST containment?"
         choices:
           - "Block inbound SMB on all workstations by host firewall policy"
           - "Isolate each infected workstation through EDR as soon as it is found"
@@ -1050,7 +1050,7 @@ units:
       - id: cy-3b2-b06
         type: mcq
         best: true
-        q: "HR asks an analyst to collect a named employee's mailbox and browsing history for a misconduct case that may end in dismissal and a tribunal. What should the analyst do FIRST?"
+        q: "HR asks an analyst to collect a named employee's mailbox and browsing history for a misconduct case that may end in dismissal and a tribunal. Which of the following should the analyst do FIRST?"
         choices:
           - "Export the mailbox before the employee can delete anything"
           - "Hash and store the browsing logs for the last 90 days"
@@ -1066,7 +1066,7 @@ units:
       - id: cy-3b2-b07
         type: mcq
         best: true
-        q: "An intruder held domain administrator rights for three weeks before being contained. Twelve servers show signs of access. System backups are taken weekly and kept for a month. Which eradication approach for those servers is BEST?"
+        q: "An intruder held domain administrator rights for three weeks before being contained. Twelve servers show signs of access. System backups are taken weekly and kept for a month. Which of the following eradication approaches for those servers is BEST?"
         choices:
           - "Remove the malicious files and tasks that the investigation identified"
           - "Rebuild from trusted media, then restore data that has been checked"
@@ -1082,7 +1082,7 @@ units:
       - id: cy-3b2-b08
         type: mcq
         best: true
-        q: "After a ransomware attack every server must be restored. The order website earns the most revenue, and it, payroll and the file shares all authenticate against the directory service. Which should be restored FIRST?"
+        q: "After a ransomware attack every server must be restored. The order website earns the most revenue, and it, payroll and the file shares all authenticate against the directory service. Which of the following should be restored FIRST?"
         choices:
           - "The public order website"
           - "The payroll system"
@@ -1098,7 +1098,7 @@ units:
       - id: cy-3b2-b09
         type: mcq
         best: true
-        q: "A rebuilt server is ready to leave isolation. The intruder got in through an unpatched remote-access service and a reused local administrator password. Which check is MOST important before it is reconnected?"
+        q: "A rebuilt server is ready to leave isolation. The intruder got in through an unpatched remote-access service and a reused local administrator password. Which of the following checks is MOST important before it is reconnected?"
         choices:
           - "The asset inventory shows the new build date"
           - "Users have been told when service will resume"
@@ -1114,7 +1114,7 @@ units:
       - id: cy-3b2-b10
         type: mcq
         best: true
-        q: "An intruder logged in to the VPN with a password phished from one user. The root cause analysis names single-factor VPN login as the root cause. Which corrective action BEST addresses it?"
+        q: "An intruder logged in to the VPN with a password phished from one user. The root cause analysis names single-factor VPN login as the root cause. Which of the following corrective actions BEST addresses it?"
         choices:
           - "Require MFA for every VPN login"
           - "Retrain the user who entered the password"
@@ -1130,7 +1130,7 @@ units:
       - id: cy-3b2-b11
         type: mcq
         best: true
-        q: "An analyst is setting the severity of a confirmed intrusion on one server. Which finding does MOST to raise it?"
+        q: "An analyst is setting the severity of a confirmed intrusion on one server. Which of the following findings does the MOST to raise it?"
         choices:
           - "The malware belongs to a family seen in many organizations"
           - "The intruder connected from an address in another country"
@@ -1146,7 +1146,7 @@ units:
       - id: cy-3b2-b12
         type: mcq
         best: true
-        q: "An alert on host B on the 9th started the investigation. Analysis since has found the same malware on host A with a file creation time of the 3rd. The team needs the initial access vector. Which step is BEST next?"
+        q: "An alert on host B on the 9th started the investigation. Analysis since has found the same malware on host A with a file creation time of the 3rd. The team needs the initial access vector. Which of the following is the BEST next step?"
         choices:
           - "Take a deeper forensic image of host B, where the first alert fired"
           - "Review host A's email, proxy and logon records around the 3rd"
@@ -1162,7 +1162,7 @@ units:
       - id: cy-3b2-b13
         type: mcq
         best: true
-        q: "A user reports that a laptop is slow and showed one pop-up. No security tool has alerted. What should the analyst do FIRST?"
+        q: "A user reports that a laptop is slow and showed one pop-up. No security tool has alerted. Which of the following should the analyst do FIRST?"
         choices:
           - "Isolate the laptop from the network through EDR"
           - "Check the laptop's EDR telemetry for signs of compromise"
@@ -1178,7 +1178,7 @@ units:
       - id: cy-3b2-b14
         type: mcq
         best: true
-        q: "In the last incident the IT director and the security manager gave responders conflicting instructions, and containment was delayed by an hour. Which preparation step BEST prevents a repeat?"
+        q: "In the last incident the IT director and the security manager gave responders conflicting instructions, and containment was delayed by an hour. Which of the following preparation steps BEST prevents a repeat?"
         choices:
           - "A shared chat channel for everyone involved in an incident"
           - "A tabletop exercise for the two managers"
@@ -1194,7 +1194,7 @@ units:
       - id: cy-3b2-b15
         type: mcq
         best: true
-        q: "A suspected state-backed group is confirmed on three servers, and evidence suggests more footholds not yet found. There is no sign of data theft or damage in progress, and the incident lead has approved a short delay. Which approach to containment is BEST?"
+        q: "A suspected state-backed group is confirmed on three servers, and evidence suggests more footholds not yet found. There is no sign of data theft or damage in progress, and the incident lead has approved a short delay. Which of the following approaches to containment is BEST?"
         choices:
           - "Finish scoping quickly, then contain every foothold at once"
           - "Isolate the three known servers immediately"
@@ -1210,7 +1210,7 @@ units:
       - id: cy-3b2-b16
         type: mcq
         best: true
-        q: "A compromised payroll server must be back in service by tomorrow, and counsel says a prosecution is likely, so the evidence must be preserved intact. Which course of action BEST satisfies both?"
+        q: "A compromised payroll server must be back in service by tomorrow, and counsel says a prosecution is likely, so the evidence must be preserved intact. Which of the following courses of action BEST satisfies both?"
         choices:
           - "Reimage the server tonight after copying its log files"
           - "Keep payroll offline until the forensic work is finished"
@@ -1226,7 +1226,7 @@ units:
       - id: cy-3b2-b17
         type: mcq
         best: true
-        q: "Malware on an unknown number of workstations finds its controller by resolving one domain; the address behind the domain changes every few hours. Which action BEST contains the malware and reveals which hosts are infected?"
+        q: "Malware on an unknown number of workstations finds its controller by resolving one domain; the address behind the domain changes every few hours. Which of the following actions BEST contains the malware and reveals which hosts are infected?"
         choices:
           - "Block the controller's current address at the firewall"
           - "Isolate the four workstations identified so far"
@@ -1242,7 +1242,7 @@ units:
       - id: cy-3b2-b18
         type: mcq
         best: true
-        q: "A credential-harvesting email reached 30 mailboxes; four users have clicked so far, and their passwords are already being reset. Which action BEST stops more users from being caught?"
+        q: "A credential-harvesting email reached 30 mailboxes; four users have clicked so far, and their passwords are already being reset. Which of the following actions BEST stops more users from being caught?"
         choices:
           - "Remove the message from all 30 mailboxes"
           - "Send all staff a warning describing the email"
@@ -1258,7 +1258,7 @@ units:
       - id: cy-3b2-b19
         type: mcq
         best: true
-        q: "A credential-dumping tool ran in memory on one server, leaving no file on disk. Three administrators had logged on to that server in the previous week. Which step tells the team MOST about how far the intrusion has spread?"
+        q: "A credential-dumping tool ran in memory on one server, leaving no file on disk. Three administrators had logged on to that server in the previous week. Which of the following steps tells the team the MOST about how far the intrusion has spread?"
         choices:
           - "Search every endpoint for the tool's file hash"
           - "Take a full disk image of the server"
@@ -1274,7 +1274,7 @@ units:
       - id: cy-3b2-b20
         type: mcq
         best: true
-        q: "A critical alert fired at 02:00 and sat in a shared mailbox until staff arrived at 08:00. The SOC has no night shift and no budget for one. Which corrective action is BEST?"
+        q: "A critical alert fired at 02:00 and sat in a shared mailbox until staff arrived at 08:00. The SOC has no night shift and no budget for one. Which of the following corrective actions is BEST?"
         choices:
           - "A dashboard showing unread critical alerts"
           - "On-call paging with escalation if unacknowledged"
@@ -1290,7 +1290,7 @@ units:
       - id: cy-3b2-b21
         type: mcq
         best: true
-        q: "Forensics shows the intruder copied the Active Directory database (ntds.dit) from a domain controller. Three accounts are known to have been used by the intruder. Which credential action BEST completes eradication?"
+        q: "Forensics shows the intruder copied the Active Directory database (ntds.dit) from a domain controller. Three accounts are known to have been used by the intruder. Which of the following credential actions BEST completes eradication?"
         choices:
           - "Reset all account passwords and the krbtgt key twice"
           - "Reset the passwords of the three accounts known to have been used"
@@ -1306,7 +1306,7 @@ units:
       - id: cy-3b2-b22
         type: mcq
         best: true
-        q: "A new SOC has time to write one playbook this month, and management wants the largest immediate cut in handling time and mistakes. Over the past year 70% of its confirmed incidents were credential phishing; it has had no ransomware and no insider cases. Which playbook should be written FIRST?"
+        q: "A new SOC has time to write one playbook this month, and management wants the largest immediate cut in handling time and mistakes. Over the past year 70% of its confirmed incidents were credential phishing; it has had no ransomware and no insider cases. Which of the following playbooks should be written FIRST?"
         choices:
           - "Ransomware on file servers"
           - "Insider theft of company data"
@@ -1322,7 +1322,7 @@ units:
       - id: cy-3b2-b23
         type: mcq
         best: true
-        q: "An investigation into a slow, quiet intrusion will take weeks. The firewall keeps seven days of logs and overwrites the oldest; nothing forwards them elsewhere. What should the team do FIRST with those logs?"
+        q: "An investigation into a slow, quiet intrusion will take weeks. The firewall keeps seven days of logs and overwrites the oldest; nothing forwards them elsewhere. Which of the following should the team do FIRST with those logs?"
         choices:
           - "Begin searching them on the firewall for the known indicators"
           - "Raise a change request to forward them to the SIEM"
@@ -1356,7 +1356,7 @@ units:
       - id: cy-4b2-b01
         type: mcq
         best: true
-        q: "Server administrators must act on this month's scan, which produced 9,000 findings across 400 hosts. Which report BEST serves them?"
+        q: "Server administrators must act on this month's scan, which produced 9,000 findings across 400 hosts. Which of the following reports BEST serves them?"
         choices:
           - "A one-page summary of risk trends by business unit"
           - "The complete raw scanner export in a spreadsheet"
@@ -1372,7 +1372,7 @@ units:
       - id: cy-4b2-b02
         type: mcq
         best: true
-        q: "The board has five minutes for an update on an incident that is still being handled. Which content should the executive summary lead with to serve the board BEST?"
+        q: "The board has five minutes for an update on an incident that is still being handled. Which of the following should the executive summary lead with to serve the board BEST?"
         choices:
           - "Business impact, current status and decisions needed"
           - "A minute-by-minute timeline of the intruder's actions"
@@ -1388,7 +1388,7 @@ units:
       - id: cy-4b2-b03
         type: mcq
         best: true
-        q: "A system owner asks the vulnerability analyst to close a high-severity finding because 'that server is low risk'. Policy says deviations from remediation deadlines need the risk owner's approval. What is the analyst's BEST response?"
+        q: "A system owner asks the vulnerability analyst to close a high-severity finding because 'that server is low risk'. Policy says deviations from remediation deadlines need the risk owner's approval. Which of the following is the analyst's BEST response?"
         choices:
           - "Close the finding, since the owner knows the system best"
           - "Lower the finding's severity to reflect the owner's view"
@@ -1404,7 +1404,7 @@ units:
       - id: cy-4b2-b04
         type: mcq
         best: true
-        q: "A risk scorecard ranks business units by their number of open critical findings. The largest unit, with 4,000 assets, always ranks worst; a unit with 50 assets always looks best. Which change makes the comparison MOST meaningful?"
+        q: "A risk scorecard ranks business units by their number of open critical findings. The largest unit, with 4,000 assets, always ranks worst; a unit with 50 assets always looks best. Which of the following changes makes the comparison MOST meaningful?"
         choices:
           - "Show each unit's count for the last six months"
           - "Report overdue criticals per 100 assets for each unit"
@@ -1420,7 +1420,7 @@ units:
       - id: cy-4b2-b05
         type: mcq
         best: true
-        q: "The board asks one question: is the time the company stays exposed to critical flaws getting shorter? Which metric BEST answers it?"
+        q: "The board asks one question: is the time the company stays exposed to critical flaws getting shorter? Which of the following metrics BEST answers it?"
         choices:
           - "Number of critical findings discovered each month"
           - "Number of patches deployed each month"
@@ -1436,7 +1436,7 @@ units:
       - id: cy-4b2-b06
         type: mcq
         best: true
-        q: "An external auditor is assessing compliance with a standard that requires quarterly internal scans of the cardholder data environment. Which report BEST serves the auditor?"
+        q: "An external auditor is assessing compliance with a standard that requires quarterly internal scans of the cardholder data environment. Which of the following reports BEST serves the auditor?"
         choices:
           - "All open findings sorted by CVSS score"
           - "Dated scan evidence mapped to each requirement"
@@ -1452,7 +1452,7 @@ units:
       - id: cy-4b2-b07
         type: mcq
         best: true
-        q: "Analysts confirm that customer personal data was taken. A regulation that applies to the company requires the regulator to be told within 72 hours of discovery and allows details to follow later. Forensics will need three weeks. Which approach is BEST?"
+        q: "Analysts confirm that customer personal data was taken. A regulation that applies to the company requires the regulator to be told within 72 hours of discovery and allows details to follow later. Forensics will need three weeks. Which of the following approaches is BEST?"
         choices:
           - "Notify within 72 hours with known facts, then update"
           - "Notify once forensics has established the full facts"
@@ -1468,7 +1468,7 @@ units:
       - id: cy-4b2-b08
         type: mcq
         best: true
-        q: "An analyst on night shift finds an extortion note demanding payment not to publish stolen data. The communication plan names the incident manager and legal counsel as the people who decide on outside contact. What should the analyst do FIRST?"
+        q: "An analyst on night shift finds an extortion note demanding payment not to publish stolen data. The communication plan names the incident manager and legal counsel as the people who decide on outside contact. Which of the following should the analyst do FIRST?"
         choices:
           - "Report the crime to the national cybercrime unit at once"
           - "Reply to the sender to gain time for the investigation"
@@ -1484,7 +1484,7 @@ units:
       - id: cy-4b2-b09
         type: mcq
         best: true
-        q: "An intrusion is confirmed and still under investigation; whether customer data was taken is not yet known. A customer statement must go out today. Which statement is BEST?"
+        q: "An intrusion is confirmed and still under investigation; whether customer data was taken is not yet known. A customer statement must go out today. Which of the following statements is BEST?"
         choices:
           - "One that reassures customers that no data was taken"
           - "One with confirmed facts, advice and a next update time"
@@ -1500,7 +1500,7 @@ units:
       - id: cy-4b2-b10
         type: mcq
         best: true
-        q: "An investigation into possible data theft by a current employee has begun, and the plan treats insider cases as need-to-know. Updates must be shared. Which distribution is BEST?"
+        q: "An investigation into possible data theft by a current employee has begun, and the plan treats insider cases as need-to-know. Updates must be shared. Which of the following distributions is BEST?"
         choices:
           - "The whole SOC, so every shift can watch the employee's activity"
           - "All IT administrators, so they preserve relevant logs"
@@ -1516,7 +1516,7 @@ units:
       - id: cy-4b2-b11
         type: mcq
         best: true
-        q: "An incident is mid-containment when the day shift ends. Which handover BEST lets the night shift continue without losing ground?"
+        q: "An incident is mid-containment when the day shift ends. Which of the following handovers BEST lets the night shift continue without losing ground?"
         choices:
           - "A written status and open actions, walked through live"
           - "A verbal summary at the desk before leaving"
@@ -1532,7 +1532,7 @@ units:
       - id: cy-4b2-b12
         type: mcq
         best: true
-        q: "After-action reports from the last three incidents each recommended network segmentation; none was implemented, and the fourth incident spread the same way. Which change BEST ensures recommendations are acted on?"
+        q: "After-action reports from the last three incidents each recommended network segmentation; none was implemented, and the fourth incident spread the same way. Which of the following changes BEST ensures recommendations are acted on?"
         choices:
           - "Circulate each report to more senior managers"
           - "Hold the lessons-learned meeting sooner after each incident"
@@ -1548,7 +1548,7 @@ units:
       - id: cy-4b2-b13
         type: mcq
         best: true
-        q: "Twenty new SIEM rules tripled alert volume last month. The SOC manager must decide which of the new rules are worth keeping. Which metric BEST informs that decision?"
+        q: "Twenty new SIEM rules tripled alert volume last month. The SOC manager must decide which of the new rules are worth keeping. Which of the following metrics BEST informs that decision?"
         choices:
           - "Total alert volume per day"
           - "Mean time to close alerts"
@@ -1564,7 +1564,7 @@ units:
       - id: cy-4b2-b14
         type: mcq
         best: true
-        q: "At 03:00 an analyst finds signs that an intruder may have reached the payment database, but cannot tell whether the plan's criteria for a major incident are met. The plan gives the on-call incident manager the authority to declare. What should the analyst do FIRST?"
+        q: "At 03:00 an analyst finds signs that an intruder may have reached the payment database, but cannot tell whether the plan's criteria for a major incident are met. The plan gives the on-call incident manager the authority to declare. Which of the following should the analyst do FIRST?"
         choices:
           - "Call the on-call incident manager with the facts so far"
           - "Keep investigating alone until the evidence is conclusive"
@@ -1580,7 +1580,7 @@ units:
       - id: cy-4b2-b15
         type: mcq
         best: true
-        q: "While testing its own integration, a company finds that a partner's API returns other customers' records. The contract names a security contact at the partner. Which action is BEST?"
+        q: "While testing its own integration, a company finds that a partner's API returns other customers' records. The contract names a security contact at the partner. Which of the following actions is BEST?"
         choices:
           - "Disconnect the integration until the partner fixes the flaw"
           - "Publish an advisory so other customers can protect themselves"
