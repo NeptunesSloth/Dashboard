@@ -302,7 +302,7 @@ units:
         why: "Run as administrator raises a UAC prompt where the technician types admin credentials, elevating that one program without changing the user's account. A temporary Administrators membership breaks the policy and is easily forgotten."
       - id: ap2-2x-q12
         type: mcq
-        q: "On a shared family PC, a user set the Hidden attribute on a folder of tax returns and believes the others can no longer open it. Which of the following should the technician tell the user?"
+        q: "On a shared family PC, a user set the Hidden attribute on a folder of tax returns and believes the others can no longer open it. Which of the following should the technician tell her?"
         choices:
           - "Hidden folders are encrypted automatically with EFS for her account"
           - "Hidden folders can be opened only by administrators"
@@ -336,13 +336,13 @@ units:
         choices:
           - "A home folder on the file server"
           - "A logon script"
-          - "BitLocker-To-Go"
+          - "BitLocker To Go"
           - "Folder redirection"
         answer: 3
         why: "Folder redirection moves Documents and Desktop to a server share while they look unchanged to the user. A home folder gives a mapped drive, but users would have to remember to save to it."
       - id: ap2-2x-q16
         type: mcq
-        q: "After a breakup, a user finds that a former partner knows where the user has been and quotes the user's private texts. The former partner had the user's unlocked phone for an evening last month. Which of the following types of malware is MOST likely?"
+        q: "After a breakup, a user finds that her former partner knows where she has been and quotes her private texts. He had her unlocked phone for an evening last month. Which of the following types of malware is MOST likely?"
         choices:
           - "Ransomware"
           - "Stalkerware"
@@ -807,7 +807,7 @@ units:
         why: "Constant heavy processor use by a disguised process is the signature of a cryptominer. Spyware and keyloggers aim to stay light so they go unnoticed while they collect data."
       - id: ap2-2z2-q03
         type: mcq
-        q: "After installing a free PDF converter, a user has a new browser toolbar, a changed home page and a 'PC Optimizer' that nags for payment. The installer's 'Express' option had pre-checked boxes the user did not read. Which of the following describes how these extras should be classed and handled?"
+        q: "After installing a free PDF converter, a user has a new browser toolbar, a changed home page and a 'PC Optimizer' that nags for payment. The installer's 'Express' option had pre-checked boxes the user did not read. Which of the following describes these extras and how they should be handled?"
         choices:
           - "A rootkit; reimage the PC immediately"
           - "Potentially unwanted programs; uninstall them and reset the browser"
@@ -1011,7 +1011,7 @@ units:
           - "Removes the attack surface entirely at no cost."
       - id: ap2-2z2-q21
         type: mcq
-        q: "A user signed in to a personal browser profile and sync on a shared library PC, then signed out of the PC. The next user found the first user's saved passwords offered on an email site. Which of the following should the technician do on the shared PC?"
+        q: "A user signed in to her personal browser profile and sync on a shared library PC, then signed out of the PC. The next user found her saved passwords offered on an email site. Which of the following should the technician do on the shared PC?"
         choices:
           - "Pause sync in her profile and clear the browser cache"
           - "Turn on the pop-up blocker"
@@ -1031,7 +1031,7 @@ units:
         why: "An unknown local proxy on one PC means software on that PC is routing and intercepting its traffic, which explains both slowness and certificate warnings. An expired bank certificate would warn on every PC, not just this one."
       - id: ap2-2z2-q23
         type: mcq
-        q: "A user reaches an online bank, and the browser warns that the certificate was issued to a different name. The user is on hotel Wi-Fi and in a hurry to pay a bill. Which of the following should the user do?"
+        q: "A user reaches her online bank, and the browser warns that the certificate was issued to a different name. She is on hotel Wi-Fi and in a hurry to pay a bill. Which of the following should she do?"
         best: true
         choices:
           - "Accept the warning just this once, because the address bar looks right"

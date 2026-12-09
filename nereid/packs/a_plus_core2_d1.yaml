@@ -58,7 +58,7 @@ units:
       - id: ap2-1x-q02
         type: mcq
         q: "A technician formats a new data volume on a Windows file server as ReFS and then tries to encrypt individual folders on it with EFS. Which of the following describes what happens?"
-        choices: ["The folders are encrypted just as they are on NTFS", "Windows first converts the volume to NTFS silently", "EFS is unavailable because ReFS lacks it", "BitLocker-To-Go encrypts the folders instead"]
+        choices: ["The folders are encrypted just as they are on NTFS", "Windows first converts the volume to NTFS silently", "EFS is unavailable because ReFS lacks it", "BitLocker To Go encrypts the folders instead"]
         answer: 2
         why: "ReFS omits several NTFS features, including EFS file encryption, so the option is unavailable; BitLocker can still encrypt the whole volume. Windows never converts a ReFS volume to NTFS in place."
 
@@ -468,7 +468,7 @@ units:
         def: "The hidden folder inside a Mac user's home folder that holds that user's preferences, caches and application support files."
       - id: ap2-1y-q01
         type: mcq
-        q: "A Mac user dragged a video app to the Trash and emptied it, but reinstalling it brings back the user's old broken settings. Which of the following locations MOST likely stores those settings?"
+        q: "A Mac user dragged a video app to the Trash and emptied it, but reinstalling it brings back the user's old broken settings. In which of the following locations are those settings MOST likely stored?"
         choices: ["/System/Library", "/Applications", "~/Library", "/Users/Shared"]
         answer: 2
         why: "Per-user preferences and application support files live in the hidden ~/Library folder and survive deleting the .app. /System is the protected operating system, which apps do not write their settings into."
@@ -1000,7 +1000,7 @@ units:
         why: "Folder backup (Known Folder Move) redirects those folders into the synced cloud folder, so every file in them is kept in the cloud. Files On-Demand only saves local space; it does not decide which folders are protected."
       - id: ap2-1z2-q16
         type: mcq
-        q: "A new hire can sign in to the company's cloud portal with a synced directory account but sees 'You don't have a licence' when opening the mail and office apps. Which of the following should the administrator do?"
+        q: "A new hire can sign in to the company's cloud portal with her synced directory account but sees 'You don't have a licence' when opening the mail and office apps. Which of the following should the administrator do?"
         choices: ["Assign her a licence in the admin centre", "Reset her password in the directory", "Force identity synchronisation to run again now", "Join her PC to the on-premises domain"]
         answer: 0
         why: "She authenticates fine, so identity sync worked; what is missing is a licence, which is what enables the mailbox and apps. Resetting the password fixes sign-in failures, which she does not have."
@@ -1138,7 +1138,7 @@ units:
         why: "The Proxy page in Settings takes the proxy address and port and can skip the proxy for local (intranet) addresses. Firewall rules allow or block traffic but cannot forward it to a proxy."
       - id: ap2-1z2-m03
         type: multi
-        q: "A user's Windows 11 laptop must stay usable after a flight with no charger, picking up exactly where the user left off with zero battery drain in the bag. Which of the following statements are correct? (Choose two.)"
+        q: "A user's Windows 11 laptop must stay usable after a flight with no charger, picking up exactly where she left off with zero battery drain in her bag. Which of the following statements are correct? (Choose two.)"
         choices:
           - "Hibernate saves the session to disk and powers off"
           - "Sleep keeps the session in RAM and still draws a little power"
