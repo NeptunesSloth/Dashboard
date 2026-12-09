@@ -26,7 +26,7 @@ units:
 
       - id: cn-4x-q01
         type: mcq
-        q: "'show ip nat translations' lists 'tcp 203.0.113.5:51000  10.0.0.10:51000  198.51.100.7:443  198.51.100.7:443', with the columns in their default order. What does the last column hold?"
+        q: "Refer to the exhibit. 'show ip nat translations' lists 'tcp 203.0.113.5:51000  10.0.0.10:51000  198.51.100.7:443  198.51.100.7:443', with the columns in their default order. What does the last column hold?"
         choices:
           - "The outside global address: the server's real address on the internet"
           - "The outside local address: the server as inside hosts address it"
@@ -36,7 +36,7 @@ units:
         why: "The columns are inside global, inside local, outside local, outside global. The last is the outside global address, the far host's real address. It equals the outside local address here only because no destination translation is configured."
       - id: cn-4x-q02
         type: mcq
-        q: "R1 has 'access-list 1 permit 10.1.0.0 0.0.0.255' and 'ip nat inside source list 1 interface GigabitEthernet0/1 overload'. Both LAN interfaces carry 'ip nat inside' and Gi0/1 carries 'ip nat outside'. Hosts in 10.1.0.0/24 browse the internet; hosts in 10.1.1.0/24 cannot, and no translation ever appears for them. Which change to the ACL line fixes it?"
+        q: "R1 has 'access-list 1 permit 10.1.0.0 0.0.0.255' and 'ip nat inside source list 1 interface GigabitEthernet0/1 overload'. Both LAN interfaces carry 'ip nat inside' and Gi0/1 carries 'ip nat outside'. Hosts in 10.1.0.0/24 browse the internet; hosts in 10.1.1.0/24 cannot, and no translation ever appears for them. Which change to the ACL line resolves the issue?"
         choices:
           - "Change the wildcard mask to 0.0.0.254"
           - "Change the wildcard mask to 0.0.1.255"
@@ -46,7 +46,7 @@ units:
         why: "Hosts the list does not match are forwarded untranslated, with private source addresses the internet cannot answer. 0.0.1.255 lets the last bit of the third octet vary, so the line covers 10.1.0.0 to 10.1.1.255. 0.0.2.255 would match third octets 0 and 2, not 1."
       - id: cn-4x-q03
         type: mcq
-        q: "'show ip nat statistics' on R1 includes 'Total active translations: 6 (0 static, 6 dynamic; 0 extended)' and, for the pool, 'total addresses 6, allocated 6 (100%), misses 21'. Thirty inside hosts need internet access at the same time and no more public addresses can be obtained. Which change BEST solves this?"
+        q: "Refer to the exhibit. 'show ip nat statistics' on R1 includes 'Total active translations: 6 (0 static, 6 dynamic; 0 extended)' and, for the pool, 'total addresses 6, allocated 6 (100%), misses 21'. Thirty inside hosts need internet access at the same time and no more public addresses can be obtained. Which change BEST solves this?"
         choices:
           - "Run 'clear ip nat translation *' from a script every few minutes"
           - "Add a static translation for each of the remaining twenty-four hosts"
@@ -56,7 +56,7 @@ units:
         why: "The pool is fully allocated and the misses counter shows hosts being refused. 'overload' turns the pool into PAT, so many hosts share each address by port. Static entries would each need a public address that does not exist, and the ACL already matches the hosts."
       - id: cn-4x-q04
         type: mcq
-        q: "An engineer tries to change the address range of a NAT pool and IOS answers '%Pool POOL in use, cannot redefine'. What must be done FIRST?"
+        q: "Refer to the exhibit. An engineer tries to change the address range of a NAT pool, and IOS returns '%Pool POOL in use, cannot redefine'. What must be done FIRST?"
         choices:
           - "Remove 'ip nat inside' and 'ip nat outside' from every interface"
           - "Save the configuration and reload the router"
@@ -76,13 +76,13 @@ units:
         why: "The command gives the inside local address and port first, then the inside global address and port. Outside clients connect to the global pair, 203.0.113.10 port 8443, and the router rewrites it to 10.1.1.10 port 443. Port 443 on the public address is not translated by this entry."
       - id: cn-4x-q12
         type: mcq
-        q: "An engineer runs 'nslookup 192.0.2.25' and the resolver answers with the name mail.example.com. Which DNS record type supplied that answer?"
+        q: "An engineer runs 'nslookup 192.0.2.25', and the resolver returns the name mail.example.com. Which DNS record type supplied that answer?"
         choices: ["A", "MX", "CNAME", "PTR"]
         answer: 3
         why: "A PTR record maps an address back to a name; it is what a reverse lookup reads. An A record goes the other way, from name to IPv4 address, and an MX record names the mail server for a domain."
       - id: cn-4x-q13
         type: mcq
-        q: "An engineer mistypes a command at the privileged prompt. The router prints 'Translating \"shwo\"...domain server (255.255.255.255)' and hangs for many seconds. The router never needs to resolve names. Which global command stops this?"
+        q: "Refer to the exhibit. An engineer mistypes a command at the privileged prompt. The router prints 'Translating \"shwo\"...domain server (255.255.255.255)' and hangs for many seconds. The router never needs to resolve names. Which global command stops this?"
         choices:
           - "no ip domain lookup"
           - "ip name-server 255.255.255.255"
@@ -113,7 +113,7 @@ units:
 
       - id: cn-4x-o01
         type: order
-        q: "A PC with an empty cache looks up www.example.com through its configured recursive resolver, whose cache is also empty. Put the events in order."
+        q: "A PC with an empty cache looks up www.example.com through its configured recursive resolver, whose cache is also empty. Place the events in the correct order."
         steps:
           - "The PC sends the query to its configured resolver"
           - "The resolver asks a root server, which refers it to the .com servers"
@@ -176,7 +176,7 @@ units:
 
       - id: cn-5x-q02
         type: mcq
-        q: "On a user's PC, 'arp -a' shows the default gateway 10.1.10.1 mapped to a MAC address that belongs to another user's laptop in the same VLAN. Traffic still flows. Which attack is under way, and which switch feature is designed to stop it?"
+        q: "On a user's PC, 'arp -a' shows the default gateway 10.1.10.1 mapped to a MAC address that belongs to another user's laptop in the same VLAN. Traffic still flows. Which attack is in progress, and which switch feature is designed to stop it?"
         choices:
           - "A rogue DHCP server; DHCP snooping"
           - "ARP poisoning; dynamic ARP inspection"
@@ -186,7 +186,7 @@ units:
         why: "A forged ARP reply has tied the gateway's IP address to the attacker's MAC, so traffic passes through the laptop: a man-in-the-middle. Dynamic ARP inspection drops ARP messages whose pairing is not in the snooping binding table. A rogue DHCP server would hand out a wrong gateway address, not a wrong MAC for the right one."
       - id: cn-5x-q06
         type: mcq
-        q: "A configuration contains 'enable secret 9 $9$nhEm...', 'username admin secret 5 $1$mERr...' and, under 'line con 0', 'password 7 0822455D0A16'. If the file leaks, which credential can be recovered almost instantly with a freely available tool?"
+        q: "Refer to the exhibit. A configuration contains 'enable secret 9 $9$nhEm...', 'username admin secret 5 $1$mERr...' and, under 'line con 0', 'password 7 0822455D0A16'. If the file leaks, which credential can be recovered almost instantly with a freely available tool?"
         choices:
           - "The enable secret"
           - "The console line password"
@@ -196,7 +196,7 @@ units:
         why: "Type 7 is a reversible encoding produced by 'service password-encryption', and decoders for it are everywhere. Type 5 (MD5) and type 9 (scrypt) are one-way hashes that must be guessed by brute force, type 9 being far the slower to attack."
       - id: cn-5x-q07
         type: mcq
-        q: "Policy requires that the local account on a router be stored with the scrypt algorithm. Which command does this?"
+        q: "Policy requires that the local account on a router be stored with the scrypt algorithm. Which command meets the requirement?"
         choices:
           - "username admin algorithm-type md5 secret Str0ngPass"
           - "username admin algorithm-type sha256 secret Str0ngPass"
@@ -246,7 +246,7 @@ units:
         why: "ESP encrypts, and a new outer header with the original header hidden inside means the whole packet was encapsulated: tunnel mode. In transport mode the original IP header would stay visible, and AH would leave the payload readable."
       - id: cn-5x-q12
         type: mcq
-        q: "Contractors must reach one internal web application from hotel and home PCs on which nothing may be installed. Which VPN type fits BEST?"
+        q: "Contractors must reach one internal web application from hotel and home PCs on which nothing may be installed. Which VPN type BEST meets the requirement?"
         choices:
           - "Site-to-site IPsec VPN"
           - "GRE over IPsec"
@@ -256,7 +256,7 @@ units:
         why: "A clientless TLS VPN needs only a browser and suits access to a few web applications from unmanaged machines. An IPsec client must be installed, and site-to-site designs join whole networks through gateways rather than single users."
       - id: cn-5x-q13
         type: mcq
-        q: "'show access-lists' shows: 'Extended IP access list WEB' / '10 permit tcp any host 10.0.0.5 eq www' / '20 deny ip any any'. HTTPS to the same server must also be allowed, without removing the list from the interface. Which input does it?"
+        q: "Refer to the exhibit. 'show access-lists' shows: 'Extended IP access list WEB' / '10 permit tcp any host 10.0.0.5 eq www' / '20 deny ip any any'. HTTPS to the same server must also be allowed, without removing the list from the interface. Which commands meet the requirement?"
         choices:
           - "'ip access-list extended WEB', then '15 permit tcp any host 10.0.0.5 eq 443'"
           - "'ip access-list extended WEB', then 'permit tcp any host 10.0.0.5 eq 443'"
@@ -286,7 +286,7 @@ units:
         why: "An outbound ACL filters only traffic passing through the router. Packets that the router originates are not checked against it, so R1's own echo requests leave, and the replies meet no inbound list on Gi0/1."
       - id: cn-5x-q16
         type: mcq
-        q: "Hosts in 10.1.1.0/24 are on R1 Gi0/0. The path to the server LAN 10.3.3.0/24 is R1, R2, R3, and the servers are on R3 Gi0/0. A standard ACL, 'deny 10.1.1.0 0.0.0.255' then 'permit any', must stop those hosts reaching the servers and nothing else. Where should it be applied?"
+        q: "Hosts in 10.1.1.0/24 are on R1 Gi0/0. The path to the server LAN 10.3.3.0/24 is R1, R2, R3, and the servers are on R3 Gi0/0. A standard ACL, 'deny 10.1.1.0 0.0.0.255' then 'permit any', must stop those hosts reaching the servers and nothing else. Where should the ACL be applied?"
         choices:
           - "Inbound on R1 Gi0/0"
           - "Outbound on R1's link towards R2"
@@ -296,7 +296,7 @@ units:
         why: "A standard ACL sees only the source address, so anywhere near the source it would cut those hosts off from every destination. Outbound on the server-facing interface it affects only traffic going to the servers. Inbound on R3 Gi0/0 would test packets coming from the servers, whose source is 10.3.3.0/24."
       - id: cn-5x-q17
         type: mcq
-        q: "Which entry lets clients in 192.168.10.0/24 send DNS queries to the resolver 10.0.0.53?"
+        q: "Which entry permits clients in 192.168.10.0/24 to send DNS queries to the resolver 10.0.0.53?"
         choices:
           - "permit udp 192.168.10.0 0.0.0.255 host 10.0.0.53 eq 53"
           - "permit udp 192.168.10.0 0.0.0.255 eq 53 host 10.0.0.53"
@@ -306,7 +306,7 @@ units:
         why: "The clients are the source, the resolver is the destination, and 53 is the port the resolver listens on, so 'eq 53' follows the destination. Written after the source it would test the client's source port, and port 67 is the DHCP server port."
       - id: cn-5x-q18
         type: mcq
-        q: "Access ports use port security in shutdown mode. Each violation leaves a port err-disabled until the help desk enters 'shutdown' and 'no shutdown'. Which global command makes such ports come back by themselves after the recovery interval, 300 seconds by default?"
+        q: "Access ports use port security in shutdown mode. Each violation leaves a port err-disabled until the help desk enters 'shutdown' and 'no shutdown'. Which global command causes such ports to recover automatically after the recovery interval, 300 seconds by default?"
         choices:
           - "switchport port-security aging time 5"
           - "errdisable recovery cause psecure-violation"
@@ -316,7 +316,7 @@ units:
         why: "'errdisable recovery cause psecure-violation' re-enables ports disabled by a port-security violation once 'errdisable recovery interval' has passed. Aging controls how long a learned address stays secure; it does not revive a disabled port."
       - id: cn-5x-q19
         type: mcq
-        q: "An untrusted access port has 'ip dhcp snooping limit rate 15'. The port goes down, and 'show interfaces status err-disabled' gives the reason 'dhcp-rate-limit'. What happened?"
+        q: "Refer to the exhibit. An untrusted access port has 'ip dhcp snooping limit rate 15'. The port goes down, and 'show interfaces status err-disabled' gives the reason 'dhcp-rate-limit'. What happened?"
         choices:
           - "A DHCP Offer from a rogue server arrived on the untrusted port"
           - "The DHCP lease of the host on the port expired"
@@ -326,7 +326,7 @@ units:
         why: "The limit is in DHCP packets per second; exceeding it err-disables the port, which is the defence against a host flooding requests to exhaust the pool. A server message on an untrusted port is simply dropped and does not disable the port."
       - id: cn-5x-q20
         type: mcq
-        q: "DHCP snooping is enabled on an access switch and the uplink is trusted. The next hop is an IOS router acting as DHCP relay. Clients now get no address, and the router's debug shows their Discovers discarded because they carry relay information (option 82) with a gateway address of 0.0.0.0. Snooping must stay active. Which command on the access switch fixes this?"
+        q: "DHCP snooping is enabled on an access switch and the uplink is trusted. The next hop is an IOS router acting as DHCP relay. Clients now get no address, and the router's debug shows their Discovers discarded because they carry relay information (option 82) with a gateway address of 0.0.0.0. DHCP snooping must stay active. Which command on the access switch resolves the issue?"
         choices:
           - "ip dhcp snooping trust, on every client port"
           - "no ip dhcp snooping vlan 10"
@@ -346,13 +346,13 @@ units:
         why: "Inspection validates ARP against the snooping binding table, and a host that never used DHCP has no entry. The remedy is an ARP ACL that lists the printer's IP and MAC pairing, or trusting that port. Snooping itself filters DHCP messages only, not ordinary frames."
       - id: cn-5x-m02
         type: multi
-        q: "Which THREE IOS password types store a one-way hash, rather than clear text or a reversible encoding?"
+        q: "Which three IOS password types store a one-way hash, rather than clear text or a reversible encoding? (Choose three.)"
         choices: ["Type 0", "Type 5", "Type 7", "Type 8", "Type 9"]
         answers: [1, 3, 4]
         why: "Type 5 is an MD5 hash, type 8 is PBKDF2 with SHA-256 and type 9 is scrypt. Type 0 is clear text and type 7 is the reversible encoding applied by 'service password-encryption'."
       - id: cn-5x-o01
         type: order
-        q: "Put the life of a site-to-site IPsec tunnel in order."
+        q: "Place the stages in the life of a site-to-site IPsec tunnel in the correct order."
         steps:
           - "Traffic that the policy marks as interesting reaches the gateway"
           - "IKE phase 1: the peers authenticate each other and build a secure channel"
@@ -362,7 +362,7 @@ units:
         why: "Interesting traffic triggers the negotiation. Phase 1 must protect the channel before phase 2 can agree the IPsec security associations inside it, and data can flow only once those exist."
       - id: cn-2x-m03
         type: multi
-        q: "A router's web interface must be reachable only over an encrypted session. Which TWO global commands achieve that? (Choose TWO.)"
+        q: "A router's web interface must be reachable only over an encrypted session. Which two global commands meet the requirement? (Choose two.)"
         choices:
           - "ip http server"
           - "no ip http server"
@@ -396,7 +396,7 @@ units:
     items:
       - id: cn-5y-q01
         type: mcq
-        q: "This list is applied inbound on a LAN interface: 'access-list 105 deny tcp 10.1.1.0 0.0.0.127 any eq 23' / 'access-list 105 permit tcp 10.1.1.0 0.0.0.255 any'. Host 10.1.1.130 opens a Telnet session to 10.9.9.9. What happens to its first packet?"
+        q: "Refer to the exhibit. This list is applied inbound on a LAN interface: 'access-list 105 deny tcp 10.1.1.0 0.0.0.127 any eq 23' / 'access-list 105 permit tcp 10.1.1.0 0.0.0.255 any'. Host 10.1.1.130 opens a Telnet session to 10.9.9.9. What happens to its first packet?"
         choices:
           - "It is permitted by the second line"
           - "It is denied by the first line"
@@ -406,13 +406,13 @@ units:
         why: "A wildcard of 0.0.0.127 covers 10.1.1.0 to 10.1.1.127, and .130 lies outside it, so the first line does not match. The second line matches any TCP from 10.1.1.0 to 10.1.1.255 and permits the packet."
       - id: cn-5y-q02
         type: mcq
-        q: "A standard list reads 'access-list 15 deny 192.168.5.64 0.0.0.63' / 'access-list 15 permit 192.168.5.0 0.0.0.255'. Which source address is denied?"
+        q: "Refer to the exhibit. A standard list reads 'access-list 15 deny 192.168.5.64 0.0.0.63' / 'access-list 15 permit 192.168.5.0 0.0.0.255'. Which source address is denied?"
         choices: ["192.168.5.63", "192.168.5.100", "192.168.5.128", "192.168.5.200"]
         answer: 1
         why: "192.168.5.64 with wildcard 0.0.0.63 covers .64 to .127, which includes .100. The addresses .63, .128 and .200 fall outside that block and are permitted by the second line."
       - id: cn-5y-q03
         type: mcq
-        q: "Which of these TCP packets matches 'access-list 101 permit tcp 192.168.1.0 0.0.0.255 eq 80 any'?"
+        q: "Which TCP packet matches 'access-list 101 permit tcp 192.168.1.0 0.0.0.255 eq 80 any'?"
         choices:
           - "From 192.168.1.10 port 51000 to 10.0.0.5 port 80"
           - "From 10.0.0.5 port 80 to 192.168.1.10 port 51000"
@@ -422,7 +422,7 @@ units:
         why: "'eq 80' is written directly after the source, so it tests the source port: the line matches traffic sent from port 80 on a host in 192.168.1.0/24, such as a web server's replies. A client's request has a random high source port and does not match."
       - id: cn-5y-q04
         type: mcq
-        q: "R1's internet-facing interface Gi0/1 has this list applied inbound: '10 permit tcp any host 203.0.113.10 eq 443' / '20 deny ip any any'. NAT is working, yet inside users can no longer browse any website. Why?"
+        q: "Refer to the exhibit. R1's internet-facing interface Gi0/1 has this list applied inbound: '10 permit tcp any host 203.0.113.10 eq 443' / '20 deny ip any any'. NAT is working, yet inside users can no longer browse any website. Why?"
         choices:
           - "Line 10 uses 'host', which is not valid for a destination"
           - "An inbound list on Gi0/1 filters the users' outgoing requests"
@@ -432,7 +432,7 @@ units:
         why: "The users' requests leave through Gi0/1 and are not checked by an inbound list. The replies arrive on Gi0/1 from source port 443 or 80 towards a high destination port on the PAT address, which line 10 does not describe, so line 20 drops them."
       - id: cn-5y-q05
         type: mcq
-        q: "A named list reads: '10 permit ip 10.2.0.0 0.0.255.255 any' / '20 deny ip host 10.2.3.4 any' / '30 permit ip any any'. It is meant to block host 10.2.3.4, but that host still reaches everything. Which entry, typed in the list's configuration mode, makes the block work?"
+        q: "Refer to the exhibit. A named list reads: '10 permit ip 10.2.0.0 0.0.255.255 any' / '20 deny ip host 10.2.3.4 any' / '30 permit ip any any'. It is meant to block host 10.2.3.4, but that host still reaches everything. Which entry, typed in the list's configuration mode, makes the block work?"
         choices:
           - "5 deny ip host 10.2.3.4 any"
           - "25 deny ip host 10.2.3.4 any"
@@ -442,7 +442,7 @@ units:
         why: "10.2.3.4 is inside 10.2.0.0/16, so line 10 permits it before the deny on line 20 is read. The deny has to come before line 10, and sequence number 5 puts it there. Numbers 15, 25 and 40 all place it after the permit."
       - id: cn-5y-q06
         type: mcq
-        q: "One ACL entry must match every address from 10.4.0.0 to 10.7.255.255 and nothing else. Which address and wildcard mask do that?"
+        q: "One ACL entry must match every address from 10.4.0.0 to 10.7.255.255 and nothing else. Which address and wildcard mask meet the requirement?"
         choices:
           - "10.4.0.0 0.4.255.255"
           - "10.4.0.0 0.3.255.255"
@@ -458,7 +458,7 @@ units:
         why: "254 is 11111110 in binary, so every bit of the third octet is ignored except the last, which must be 0 as in the address given. The entry therefore matches even third octets only: 18 matches, 7 and 33 do not, and 192.169 fails on the second octet."
       - id: cn-5y-q08
         type: mcq
-        q: "A list has exactly two entries: '10 permit tcp any 10.5.5.0 0.0.0.255 range 20 21' / '20 permit tcp any 10.5.5.0 0.0.0.255 gt 1023'. A TCP packet arrives for 10.5.5.9, destination port 22. What happens?"
+        q: "Refer to the exhibit. A list has exactly two entries: '10 permit tcp any 10.5.5.0 0.0.0.255 range 20 21' / '20 permit tcp any 10.5.5.0 0.0.0.255 gt 1023'. A TCP packet arrives for 10.5.5.9, destination port 22. What happens to the packet?"
         choices:
           - "It is permitted by line 10"
           - "It is permitted by line 20"
@@ -468,7 +468,7 @@ units:
         why: "'range 20 21' matches ports 20 and 21 only, and 'gt 1023' matches 1024 and above. Port 22 matches neither entry, so the packet reaches the end of the list and is dropped."
       - id: cn-5y-q09
         type: mcq
-        q: "The list '10 deny icmp any any' / '20 permit ip any any' is applied inbound on the LAN interface Gi0/0, whose address is 10.1.1.1. Which test from a LAN host still succeeds?"
+        q: "Refer to the exhibit. The list '10 deny icmp any any' / '20 permit ip any any' is applied inbound on the LAN interface Gi0/0, whose address is 10.1.1.1. Which test from a LAN host still succeeds?"
         choices:
           - "Opening https://198.51.100.7"
           - "ping 198.51.100.7"
@@ -478,7 +478,7 @@ units:
         why: "HTTPS is TCP, which line 20 permits. Every ICMP packet arriving on Gi0/0 is dropped by line 10, including echo requests addressed to the router's own interface and the echo requests that Windows tracert sends."
       - id: cn-5y-q10
         type: mcq
-        q: "After 'ip access-group 120 in' is applied to Gi0/1, the OSPF neighbour on that link goes down when its dead timer expires. ACL 120 is: 'permit tcp any any' / 'permit udp any any' / 'permit icmp any any'. What is the cause?"
+        q: "Refer to the exhibit. After 'ip access-group 120 in' is applied to Gi0/1, the OSPF neighbor on that link goes down when its dead timer expires. ACL 120 is: 'permit tcp any any' / 'permit udp any any' / 'permit icmp any any'. What is the cause?"
         choices:
           - "OSPF hellos are multicast, and an ACL can never permit multicast"
           - "OSPF is IP protocol 89, so the implicit deny drops it"
@@ -504,7 +504,7 @@ units:
         why: "A wildcard of 0.0.0.15 covers 10.10.10.0 to 10.10.10.15, which includes .14. The addresses .16 and .31 are in the next block and 10.10.11.5 is in another subnet, so the implicit deny refuses them."
       - id: cn-5y-q13
         type: mcq
-        q: "Users are on Gi0/0. 'show access-lists 150' shows '10 deny tcp any any eq 443' with no matches and '20 permit ip any any (2310 matches)', and HTTPS still works. 'show ip interface Gi0/0' says 'Outgoing access list is 150' and 'Inbound access list is not set'. What is the fix?"
+        q: "Refer to the exhibit. Users are on Gi0/0. 'show access-lists 150' shows '10 deny tcp any any eq 443' with no matches and '20 permit ip any any (2310 matches)', and HTTPS still works. 'show ip interface Gi0/0' says 'Outgoing access list is 150' and 'Inbound access list is not set'. Which action resolves the issue?"
         choices:
           - "Apply it with 'ip access-group 150 in'"
           - "Change line 10 to 'deny udp any any eq 443'"
@@ -544,7 +544,7 @@ units:
         why: "A /28 is 255.255.255.240, giving wildcard 0.0.0.15; a /22 is 255.255.252.0, giving 0.0.3.255. SSH is the destination port, so 'eq 22' comes last. 0.0.0.31 would admit a /27, and 0.0.4.255 is not the inverse of any /22 mask."
       - id: cn-5y-q17
         type: mcq
-        q: "A router logs '%SEC-6-IPACCESSLOGDP: list 140 denied icmp 192.168.1.10 -> 10.0.0.53 (8/0), 1 packet'. What does the message show?"
+        q: "Refer to the exhibit. A router logs '%SEC-6-IPACCESSLOGDP: list 140 denied icmp 192.168.1.10 -> 10.0.0.53 (8/0), 1 packet'. What does this message indicate?"
         choices:
           - "An echo request from 192.168.1.10 hit a deny entry with 'log'"
           - "An echo reply sent by 10.0.0.53 was dropped by list 140 on its way back"
@@ -554,7 +554,7 @@ units:
         why: "The arrow runs from source to destination, and (8/0) is the ICMP type and code: type 8 is an echo request. Such messages come only from entries that carry the 'log' keyword; the implicit deny logs nothing, and ICMP has no ports."
       - id: cn-5y-q18
         type: mcq
-        q: "R1 has Gi0/0 (10.1.1.0/24), Gi0/1 (10.1.2.0/24) and Gi0/2 (WAN). The list 'deny ip 10.1.1.0 0.0.0.255 10.1.2.0 0.0.0.255' / 'permit ip any any' is applied outbound on Gi0/2. Can 10.1.1.20 reach 10.1.2.20?"
+        q: "Refer to the exhibit. R1 has Gi0/0 (10.1.1.0/24), Gi0/1 (10.1.2.0/24) and Gi0/2 (WAN). The list 'deny ip 10.1.1.0 0.0.0.255 10.1.2.0 0.0.0.255' / 'permit ip any any' is applied outbound on Gi0/2. Can 10.1.1.20 reach 10.1.2.20?"
         choices:
           - "No, because the first line of the list denies exactly that traffic"
           - "Yes, because that traffic never leaves through Gi0/2"
@@ -564,7 +564,7 @@ units:
         why: "The packet enters Gi0/0 and leaves Gi0/1. A list applied outbound on Gi0/2 examines only packets leaving through Gi0/2, so it never sees this traffic in either direction. To block it, apply the list inbound on Gi0/0 or outbound on Gi0/1."
       - id: cn-5y-q19
         type: mcq
-        q: "'show port-security interface Gi0/4' shows 'Port Status: Secure-up', 'Violation Mode: Restrict', 'Maximum MAC Addresses: 2', 'Total MAC Addresses: 2' and 'Security Violation Count: 37'. A phone and a PC are attached, and the user has added a small switch with a laptop. What is the effect?"
+        q: "Refer to the exhibit. 'show port-security interface Gi0/4' shows 'Port Status: Secure-up', 'Violation Mode: Restrict', 'Maximum MAC Addresses: 2', 'Total MAC Addresses: 2' and 'Security Violation Count: 37'. A phone and a PC are attached, and the user has added a small switch with a laptop. What is the effect?"
         choices:
           - "The port is err-disabled, so none of the three devices works"
           - "All three devices work, and the counter only records them"
@@ -584,7 +584,7 @@ units:
         why: "Inspection checks every ARP message on an untrusted port against the snooping binding table or an ARP ACL. With neither in place nothing can be validated, so all ARP from the access ports is discarded and the hosts lose connectivity."
       - id: cn-5y-q21
         type: mcq
-        q: "The snooping binding table holds '00:11:22:33:44:55  10.1.10.50  VLAN 10  Gi0/5'. An ARP reply claiming that 10.1.10.50 is at 00:AA:BB:CC:DD:EE arrives on Gi0/24, which has 'ip arp inspection trust'. What does the switch do?"
+        q: "Refer to the exhibit. The snooping binding table holds '00:11:22:33:44:55  10.1.10.50  VLAN 10  Gi0/5'. An ARP reply claiming that 10.1.10.50 is at 00:AA:BB:CC:DD:EE arrives on Gi0/24, which has 'ip arp inspection trust'. What does the switch do with the reply?"
         choices:
           - "Forwards it without checking, because the port is trusted"
           - "Drops it, because the pairing is not in the binding table"
@@ -615,7 +615,7 @@ units:
 
       - id: cn-5y-m01
         type: multi
-        q: "A named list reads: '10 permit tcp 10.20.0.0 0.0.7.255 host 10.99.1.10 eq 22' / '20 deny ip 10.20.0.0 0.0.15.255 10.99.0.0 0.0.255.255' / '30 permit ip any any'. Which TWO packets are permitted?"
+        q: "Refer to the exhibit. A named list reads: '10 permit tcp 10.20.0.0 0.0.7.255 host 10.99.1.10 eq 22' / '20 deny ip 10.20.0.0 0.0.15.255 10.99.0.0 0.0.255.255' / '30 permit ip any any'. Which two packets are permitted? (Choose two.)"
         choices:
           - "10.20.5.5 to 10.99.1.10, TCP port 22"
           - "10.20.5.5 to 10.99.1.10, TCP port 443"
@@ -626,7 +626,7 @@ units:
         why: "Line 10 covers sources 10.20.0.0 to 10.20.7.255 for SSH to the one host, so the first packet is permitted. Line 20 denies sources 10.20.0.0 to 10.20.15.255 towards 10.99.0.0/16, which catches the second, third and fifth. 10.20.16.1 is outside both ranges and falls through to line 30."
       - id: cn-5y-m02
         type: multi
-        q: "A TCP packet goes from 172.16.5.9 to 10.0.0.1, destination port 443. Which TWO entries would each match it?"
+        q: "A TCP packet goes from 172.16.5.9 to 10.0.0.1, destination port 443. Which two entries would each match it? (Choose two.)"
         choices:
           - "permit tcp 172.16.0.0 0.0.3.255 any eq 443"
           - "permit tcp 172.16.4.0 0.0.3.255 any eq 443"
@@ -637,7 +637,7 @@ units:
         why: "172.16.4.0 with 0.0.3.255 covers 172.16.4.0 to 172.16.7.255, which includes the source. 'ip' includes TCP, and 10.0.0.0 with 0.0.0.3 covers 10.0.0.0 to 10.0.0.3, which includes the destination. 172.16.0.0 0.0.3.255 stops at 172.16.3.255, 172.16.5.0 0.0.0.7 stops at 172.16.5.7, and the UDP entry names the wrong protocol."
       - id: cn-5y-m03
         type: multi
-        q: "An attacker's tool floods DHCP Discovers from one access port, each frame carrying a new forged source MAC address, to exhaust the address pool. Which TWO access-port features directly limit this attack?"
+        q: "An attacker's tool floods DHCP Discovers from one access port, each frame carrying a new forged source MAC address, to exhaust the address pool. Which two access-port features directly limit this attack? (Choose two.)"
         choices:
           - "Port security with a low maximum"
           - "BPDU guard"
@@ -648,7 +648,7 @@ units:
         why: "Port security caps the number of source MAC addresses the port will accept, and 'ip dhcp snooping limit rate' err-disables a port that sends DHCP packets too fast. BPDU guard, root guard and PortFast are spanning-tree features."
       - id: cn-5y-m04
         type: multi
-        q: "Which TWO statements about the IPsec Authentication Header (AH) are true?"
+        q: "Which two statements about the IPsec Authentication Header (AH) are true? (Choose two.)"
         choices:
           - "It is IP protocol number 51"
           - "It negotiates keys on UDP port 500"
@@ -660,7 +660,7 @@ units:
 
       - id: cn-5y-o02
         type: order
-        q: "A packet crosses a router that has an inbound ACL on the arriving interface and an outbound ACL on the exit interface. Put the events in order."
+        q: "A packet crosses a router that has an inbound ACL on the arriving interface and an outbound ACL on the exit interface. Place the events in the correct order."
         steps:
           - "The packet arrives and is compared with the inbound list, line by line"
           - "The first matching line permits it, and the rest of that list is ignored"
@@ -670,7 +670,7 @@ units:
         why: "An inbound list is checked before routing, so a denied packet costs no lookup. An outbound list can be checked only after routing has chosen the exit interface."
       - id: cn-5y-o03
         type: order
-        q: "A port-security violation has err-disabled an access port. Put the recovery in order."
+        q: "A port-security violation has err-disabled an access port. Place the recovery steps in the correct order."
         steps:
           - "Confirm the cause with 'show port-security interface'"
           - "Remove the unauthorised device"
@@ -782,7 +782,7 @@ units:
         why: "Whatever is typed into a public service is disclosed to a third party and may be stored or reused. Secrets and topology details should be removed first, or an approved private tool used. A chatbot has no connection to the router through which to change it."
       - id: cn-6x-m02
         type: multi
-        q: "Which TWO are characteristics of a controller-based network, compared with a traditional one?"
+        q: "Which two characteristics describe a controller-based network, compared with a traditional one? (Choose two.)"
         choices:
           - "Each device is configured separately through its own CLI"
           - "Policy and visibility for the whole network come from one central point"
@@ -793,7 +793,7 @@ units:
         why: "A controller gives one place from which to see and set policy for the whole network, and exposes a northbound API to software. The devices still forward traffic themselves, and an overlay always needs a physical underlay to run across."
       - id: cn-6x-o02
         type: order
-        q: "Put the stages of an intent-based change through a controller in order."
+        q: "Place the stages of an intent-based change through a controller in the correct order."
         steps:
           - "An engineer or application states the intent through the GUI or the northbound API"
           - "The controller translates the intent into device-level configuration"
