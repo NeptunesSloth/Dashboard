@@ -54,7 +54,7 @@ units:
       # ---- Windows symptoms ----
       - id: ap2-3x-q01
         type: mcq
-        q: "A three-year-old PC now takes six minutes to become usable after sign-in. Task Manager's Startup tab shows fourteen enabled items, nine rated 'High' impact. Disk health is good. What is the BEST first fix?"
+        q: "A user reports that a three-year-old PC now takes six minutes to become usable after sign-in. Task Manager's Startup tab shows fourteen enabled items, nine rated 'High' impact. Disk health is good. Which of the following is the BEST first fix?"
         choices:
           - "Disable the startup items that are not needed"
           - "Run chkdsk /r on the system drive to repair bad sectors"
@@ -64,7 +64,7 @@ units:
         why: "Degraded performance right after sign-in, with many high-impact startup items, points to startup load; disabling the unneeded ones is quick and safe. The disk is healthy, so chkdsk is not indicated, and reimaging is far too destructive for a first step."
       - id: ap2-3x-q02
         type: mcq
-        q: "A PC shows 'Your computer is low on memory' each afternoon. Task Manager shows one reporting application rising from 400 MB at 9 a.m. to 9 GB by 3 p.m.; closing and reopening it brings it back to 400 MB. What is the MOST likely cause and fix?"
+        q: "A PC shows 'Your computer is low on memory' each afternoon. Task Manager shows one reporting application rising from 400 MB at 9 a.m. to 9 GB by 3 p.m.; closing and reopening it brings it back to 400 MB. Which of the following is the MOST likely cause and fix?"
         choices:
           - "Too little physical RAM for the workload; install more memory"
           - "The application has a memory leak; update or patch it"
@@ -74,7 +74,7 @@ units:
         why: "Memory use that climbs steadily and resets when the program restarts is the signature of a memory leak, fixed by a vendor update. More RAM would only delay the warning, because the leak keeps growing."
       - id: ap2-3x-q03
         type: mcq
-        q: "After a power cut, a Windows PC stops at a black screen reporting that the boot configuration data file is missing required information. The drive is detected in the firmware. Which command, run from the recovery environment's command prompt, BEST addresses it?"
+        q: "After a power outage, a Windows PC stops at a black screen reporting that the boot configuration data file is missing required information. The drive is detected in the firmware. Which of the following commands, run from the recovery environment's command prompt, BEST addresses it?"
         choices:
           - "sfc /scannow"
           - "chkdsk /f"
@@ -84,7 +84,7 @@ units:
         why: "The error names the boot configuration data, and bootrec /rebuildbcd rebuilds that store. sfc repairs Windows system files and cannot help before Windows has loaded its boot manager correctly."
       - id: ap2-3x-q04
         type: mcq
-        q: "A technician cloned an old drive to a new GPT-partitioned SSD. The PC now reports no bootable device. The firmware shows the SSD, but its boot mode is set to Legacy/CSM. What should be done?"
+        q: "A technician cloned an old drive to a new GPT-partitioned SSD. The PC now reports no bootable device. The firmware shows the SSD, but its boot mode is set to Legacy/CSM. Which of the following should the technician do?"
         choices:
           - "Convert the SSD to FAT32"
           - "Replace the SSD under warranty"
@@ -94,7 +94,7 @@ units:
         why: "Windows boots from a GPT system disk only through UEFI, so legacy mode finds nothing to start. The drive is detected, so it has not failed, and sfc cannot run until Windows boots."
       - id: ap2-3x-q05
         type: mcq
-        q: "A desktop switches off at random, even when idle overnight with its case cool and fans clean. Event Viewer shows Kernel-Power event 41 each time, meaning the system restarted without shutting down cleanly. What is the MOST likely cause?"
+        q: "A desktop switches off at random, even when idle overnight with its case cool and fans clean. Event Viewer shows Kernel-Power event 41 each time, meaning the system restarted without shutting down cleanly. Which of the following is MOST likely the cause?"
         choices:
           - "A failing power supply"
           - "A corrupt user profile"
@@ -104,7 +104,7 @@ units:
         why: "Sudden power loss at idle, with temperatures ruled out, points to the power supply or the power feeding it. Software problems such as a full drive or a leak cause errors or slowness, not an instant power-off."
       - id: ap2-3x-q06
         type: mcq
-        q: "After the password of the account used by a backup service was changed, the service no longer starts and logs 'The service did not start due to a logon failure'. What is the fix?"
+        q: "After the password of the account used by a backup service was changed, the service no longer starts and logs 'The service did not start due to a logon failure'. Which of the following is the fix?"
         choices:
           - "Change the service's startup type from Automatic to Manual"
           - "Enter the new password on the service's Log On tab"
@@ -114,7 +114,7 @@ units:
         why: "The service still holds the old password for its logon account; updating it on the Log On tab in the Services console lets it authenticate and start. Changing the startup type does nothing about the failed logon."
       - id: ap2-3x-q07
         type: mcq
-        q: "Since last night's Windows feature update, one accounting application closes the moment it opens, for every user on every updated PC. Other applications are fine. What is the BEST next step?"
+        q: "Since last night's Windows feature update, one accounting application closes the moment it opens, for every user on every updated PC. Other applications are fine. Which of the following is the BEST next step?"
         choices:
           - "Rebuild each user's profile"
           - "Replace the RAM in the affected PCs"
@@ -124,7 +124,7 @@ units:
         why: "One application failing on every updated PC, for all users, suggests an incompatibility with the new Windows build, which a vendor update or repair fixes. A profile problem would affect one user, and a hardware fault would not appear on every PC at once."
       - id: ap2-3x-q08
         type: mcq
-        q: "Since two RAM modules were added, a PC freezes or shows a blue screen several times a day, each time with a different stop code. Which step should come FIRST?"
+        q: "Since two RAM modules were added, a PC freezes or shows a blue screen several times a day, each time with a different stop code. Which of the following steps should come FIRST?"
         choices:
           - "Reinstall the graphics driver from the vendor"
           - "Roll back the last Windows update"
@@ -134,7 +134,7 @@ units:
         why: "System instability that began with new RAM and produces varied stop codes points to memory, which is tested directly. A single bad driver usually gives the same stop code each time."
       - id: ap2-3x-q09
         type: mcq
-        q: "sfc /scannow reports that it found corrupt system files but was unable to fix some of them. What should the technician run next?"
+        q: "A technician runs sfc /scannow, which reports that it found corrupt system files but was unable to fix some of them. Which of the following should the technician run NEXT?"
         choices:
           - "DISM /Online /Cleanup-Image /RestoreHealth, then sfc again"
           - "chkdsk /f on the system drive, then restart and run sfc again"
@@ -144,7 +144,7 @@ units:
         why: "sfc repairs files from the Windows component store; if that store is itself damaged, DISM repairs it so that a second sfc run can succeed. bootrec and chkdsk fix boot records and the filesystem, not the component store."
       - id: ap2-3x-q10
         type: mcq
-        q: "A PC shows 'No bootable device'. In the firmware setup the internal drive is not listed at all, although it was there last week. What is the MOST likely cause?"
+        q: "A PC shows 'No bootable device'. In the firmware setup the internal drive is not listed at all, although it was there last week. Which of the following is MOST likely the cause?"
         choices:
           - "Damaged boot configuration data on the system partition"
           - "A loose or failed drive cable, or a failed drive"
@@ -154,7 +154,7 @@ units:
         why: "If the firmware cannot see the drive, the problem is below Windows: the cable, the port or the drive itself. Boot data problems only matter once the drive is detected."
       - id: ap2-3x-q11
         type: mcq
-        q: "A user signs in and sees 'You've been signed in with a temporary profile', and none of their desktop files appear. Other users sign in normally. What is the MOST likely cause?"
+        q: "A user signs in and sees 'You've been signed in with a temporary profile', and none of the user's desktop files appear. Other users sign in normally. Which of the following is MOST likely the cause?"
         choices:
           - "The disk is full"
           - "The user's mapped network drives are disconnected"
@@ -164,7 +164,7 @@ units:
         why: "Windows falls back to a temporary profile when it cannot load the user's own, usually because it is damaged; the fix is to repair the profile or create a new one and copy the data across. Other users signing in normally rules out a PC-wide cause."
       - id: ap2-3x-q12
         type: mcq
-        q: "Each Monday, after the office power is switched off for the weekend, a PC's clock reads the wrong date and its firmware settings are back to defaults. What is the fix?"
+        q: "Each Monday, after the office power is switched off for the weekend, a PC's clock reads the wrong date and its firmware settings are back to defaults. Which of the following is the fix?"
         choices:
           - "Enable a time-sync schedule in Task Scheduler"
           - "Change the time zone"
@@ -174,7 +174,7 @@ units:
         why: "The CMOS battery keeps the real-time clock and firmware settings when there is no mains power; losing both at once means it is flat. Time synchronisation corrects the clock after boot but would not explain the lost firmware settings."
       - id: ap2-3x-q13
         type: mcq
-        q: "After last night's quality update, a laptop shows a blue screen during every start and never reaches the sign-in screen. Automatic Repair opens the recovery environment. Which option is the BEST first choice?"
+        q: "After last night's quality update, a laptop shows a blue screen during every start and never reaches the sign-in screen. Automatic Repair opens the recovery environment. Which of the following options is the BEST first choice?"
         choices:
           - "Uninstall Updates, removing the latest quality update"
           - "Reset this PC, removing everything"
@@ -186,7 +186,7 @@ units:
       # ---- Mobile OS and application ----
       - id: ap2-3x-q14
         type: mcq
-        q: "Right after a phone updated to a new major OS version, one older banking app shows its logo and immediately closes. Other apps work. What should be done FIRST?"
+        q: "A user reports that just after a phone updated to a new major OS version, one older banking app shows its logo and immediately closes. Other apps work. Which of the following should the technician do FIRST?"
         choices:
           - "Factory reset the phone and restore from backup"
           - "Update the app from the official store"
@@ -196,7 +196,7 @@ units:
         why: "An app failing to launch right after an OS upgrade is usually incompatible until its developer releases an update. A factory reset destroys data and would not make an outdated app compatible."
       - id: ap2-3x-q15
         type: mcq
-        q: "An Android photo app crashes every time its gallery view is opened, after months of normal use. Force stopping and restarting the phone did not help. What is the next least destructive step?"
+        q: "An Android photo app crashes every time its gallery view is opened, after months of normal use. Force stopping the app and restarting the phone did not help. Which of the following is the LEAST destructive step to try NEXT?"
         choices:
           - "Factory reset the device and restore from cloud backup"
           - "Root the phone to repair the app's files"
@@ -206,7 +206,7 @@ units:
         why: "A damaged cache often makes one view crash, and clearing it removes only temporary data. Reinstalling or resetting come later; rooting creates security problems and fixes nothing."
       - id: ap2-3x-q16
         type: mcq
-        q: "An app update fails with the store message 'Requires iOS 17 or later'. The phone runs iOS 15 and Settings offers no newer version. What is the cause?"
+        q: "An app update fails with the store message 'Requires iOS 17 or later'. The phone runs iOS 15, and Settings offers no newer version. Which of the following is the cause?"
         choices:
           - "The store account is locked by too many failed sign-ins"
           - "Storage is full"
@@ -216,7 +216,7 @@ units:
         why: "If the device cannot be updated to the required OS, its hardware is no longer supported, and the app version cannot be installed; the fix is a newer device or an older compatible app version. Full storage gives a space message, not an OS requirement."
       - id: ap2-3x-q17
         type: mcq
-        q: "On a company-managed phone, a user cannot install a game from the public store; the install is blocked with a message naming the organisation. Personal phones install it. What is the cause?"
+        q: "On a company-managed phone, a user cannot install a game from the public store; the install is blocked with a message naming the organization. Personal phones install it. Which of the following is the cause?"
         choices:
           - "The MDM policy restricts which apps may be installed"
           - "The phone has been rooted and the store is refusing to serve it"
@@ -226,7 +226,7 @@ units:
         why: "A block that names the organisation comes from mobile device management, which can allow or deny apps. This is working as intended; the user requests the app through the company's process."
       - id: ap2-3x-q18
         type: mcq
-        q: "A phone left on a car dashboard in summer becomes very slow to respond and dims its screen. It works normally indoors an hour later. What is the cause?"
+        q: "A user reports that a phone left on a car dashboard in summer becomes very slow to respond and dims its screen. It works normally indoors an hour later. Which of the following is the cause?"
         choices:
           - "Malware running in the background and using the processor"
           - "The phone is throttling itself because it is too hot"
@@ -236,7 +236,7 @@ units:
         why: "Phones reduce processor speed and screen brightness to protect themselves when hot, and recover once cool. Malware or full storage would not clear up just because the phone cooled down."
       - id: ap2-3x-q19
         type: mcq
-        q: "Personal iPhones show an iOS update released last week, but none of the company-managed iPhones are offering it. What is the MOST likely reason?"
+        q: "Personal iPhones show an iOS update released last week, but none of the company-managed iPhones are offering it. Which of the following is the MOST likely reason?"
         choices:
           - "The managed phones do not have enough free storage for it"
           - "Apple has withdrawn the update"
@@ -246,7 +246,7 @@ units:
         why: "MDM can hold back OS updates on managed devices so IT can test them first. Apple withdrawing the update would affect personal phones too."
       - id: ap2-3x-q20
         type: mcq
-        q: "A two-year-old phone now lasts half a day. No app shows unusual background use, and Battery settings report maximum capacity of 71%. What is the fix?"
+        q: "A user reports that a two-year-old phone now lasts half a day. No app shows unusual background use, and Battery settings report maximum capacity of 71%. Which of the following is the fix?"
         choices:
           - "Clear every app's cache"
           - "Turn off rotation lock"
@@ -256,7 +256,7 @@ units:
         why: "A worn battery holds far less charge, and with no app to blame the fix is a replacement. Third-party 'saver' apps are a common route for adware and do nothing for a worn cell."
       - id: ap2-3x-q21
         type: mcq
-        q: "An older phone restarts by itself, usually when the battery is below about 30% and a demanding app is open. It never happens on the charger. What is the MOST likely cause?"
+        q: "A user reports that an older phone restarts by itself, usually when the battery is below about 30% and a demanding app is open. It never happens on the charger. Which of the following is MOST likely the cause?"
         choices:
           - "A worn battery that cannot supply peak current"
           - "A malicious app that restarts the phone to hide itself"
@@ -266,7 +266,7 @@ units:
         why: "A degraded battery's voltage collapses under heavy load, especially when partly discharged, and the phone resets; on the charger the supply is steady. A malicious app would not stop misbehaving just because the phone was plugged in."
       - id: ap2-3x-q22
         type: mcq
-        q: "A user's wireless headset pairs with their new phone but drops straight away, and it auto-connects to their laptop in the same room. What is the BEST fix?"
+        q: "A user's wireless headset pairs with the user's new phone but drops immediately, and it auto-connects to the user's laptop in the same room. Which of the following is the BEST fix?"
         choices:
           - "Turn on NFC"
           - "Remove the laptop pairing, then re-pair the phone"
@@ -276,7 +276,7 @@ units:
         why: "Many headsets keep only one active connection and grab the last paired device; removing the laptop link and re-pairing fixes the contention. A network-settings reset is a heavier step aimed at a problem nobody has found yet."
       - id: ap2-3x-q23
         type: mcq
-        q: "Since the office Wi-Fi password was changed, a phone shows 'Incorrect password' for the office network even though the user typed the new one at the prompt that morning. Laptops connect. What should be done?"
+        q: "Since the office Wi-Fi password was changed, a phone shows 'Incorrect password' for the office network even though the user typed the new one at the prompt that morning. Laptops connect. Which of the following should be done?"
         choices:
           - "Turn on airplane mode"
           - "Replace the Wi-Fi access point"
@@ -286,7 +286,7 @@ units:
         why: "A saved network entry can keep retrying old credentials; forgetting it clears them so the phone joins cleanly. The access point works, as the laptops show."
       - id: ap2-3x-q24
         type: mcq
-        q: "Tap-to-pay worked until a user fitted a new case with a metal plate for a magnetic car mount. NFC is still switched on. What is the MOST likely cause?"
+        q: "A user reports that tap-to-pay worked until the user fitted a new case with a metal plate for a magnetic car mount. NFC is still switched on. Which of the following is MOST likely the cause?"
         choices:
           - "The phone needs a new SIM card"
           - "The payment app's stored card has expired and needs re-adding"
@@ -296,7 +296,7 @@ units:
         why: "NFC works over a few centimetres and metal between the antenna and the terminal blocks it; removing the case is the quick test. Nothing else changed, so the app and SIM are unlikely culprits, and a phone magnet does not erase a card held in a wallet app."
       - id: ap2-3x-q25
         type: mcq
-        q: "A dropped phone no longer rotates its screen in any app, including the video player. Rotation lock is confirmed off and a restart did not help. What is the MOST likely cause?"
+        q: "A dropped phone no longer rotates its screen in any app, including the video player. Rotation lock is confirmed off, and a restart did not help. Which of the following is MOST likely the cause?"
         choices:
           - "The motion sensor (accelerometer) is damaged"
           - "The video player only supports portrait orientation"
@@ -308,7 +308,7 @@ units:
       # ---- Mobile security ----
       - id: ap2-3x-q26
         type: mcq
-        q: "An Android user tries to install an app file sent in a chat and sees 'For your security, your phone is not allowed to install unknown apps from this source'. What is the correct response?"
+        q: "An Android user tries to install an app file sent in a chat and sees 'For your security, your phone is not allowed to install unknown apps from this source'. Which of the following is the correct response?"
         choices:
           - "Allow the chat app to install unknown apps, then install it"
           - "Get the app from the official store, or not at all"
@@ -318,7 +318,7 @@ units:
         why: "The block is a protection against unvetted apps from unofficial sources. Granting the chat app permission to install packages removes that protection for every file it receives."
       - id: ap2-3x-q27
         type: mcq
-        q: "A manager's phone is found with developer options turned on and USB debugging enabled. The manager does not write apps and does not remember changing anything. What should the technician do?"
+        q: "A manager's phone is found with developer options turned on and USB debugging enabled. The manager does not write apps and does not remember changing anything. Which of the following should the technician do?"
         choices:
           - "Leave it on, since developer options make the phone faster"
           - "Enable unknown sources too"
@@ -328,7 +328,7 @@ units:
         why: "USB debugging lets a connected computer install apps and read data, so it should be off on an ordinary user's phone, and the device should be checked for anything installed through it. Resetting without looking loses the evidence of what happened."
       - id: ap2-3x-q28
         type: mcq
-        q: "A user's banking and work apps refuse to open on a second-hand phone, reporting that the device failed an integrity or security check. What is the MOST likely cause?"
+        q: "A user reports that banking and work apps refuse to open on a secondhand phone, reporting that the device failed an integrity or security check. Which of the following is MOST likely the cause?"
         choices:
           - "The battery is worn"
           - "The SIM card is from a carrier the banking app does not support"
@@ -338,7 +338,7 @@ units:
         why: "Banking and managed apps check for rooted or jailbroken systems and refuse to run on them. Restoring the official firmware removes the modification."
       - id: ap2-3x-q29
         type: mcq
-        q: "A user installed a messaging app called 'ChatSafe Plus' from a link; its icon is a near-copy of a popular messenger, and it immediately requested permission to read SMS and contacts. What is this?"
+        q: "A user installed a messaging app called 'ChatSafe Plus' from a link; its icon is a near-copy of a popular messenger, and it immediately requested permission to read SMS and contacts. Which of the following is this?"
         choices:
           - "A spoofed application"
           - "A sandboxed application"
@@ -348,7 +348,7 @@ units:
         why: "An app that imitates a well-known one and asks for sensitive permissions it should not need is application spoofing. The user should uninstall it and change any credentials it could have captured."
       - id: ap2-3x-q30
         type: mcq
-        q: "A carrier sends a phone a 'You have used 90% of your data' notice on the 8th of the month. The data usage screen shows a wallpaper app used 6 GB in the background. What should be done?"
+        q: "A carrier sends a phone a 'You have used 90% of your data' notice on the 8th of the month. The data usage screen shows a wallpaper app used 6 GB in the background. Which of the following should be done?"
         choices:
           - "Move the user to a larger data plan from the carrier"
           - "Uninstall the wallpaper app and scan the phone"
@@ -358,7 +358,7 @@ units:
         why: "A wallpaper app has no reason to move gigabytes in the background, so it is likely exfiltrating data or serving hidden ads. A larger plan pays for the malware instead of removing it."
       - id: ap2-3x-q31
         type: mcq
-        q: "Full-screen adverts appear over an Android phone's home screen and over other apps, even when the browser is closed. What is the MOST likely cause?"
+        q: "A user reports that full-screen ads appear over an Android phone's home screen and over other apps, even when the browser is closed. Which of the following is MOST likely the cause?"
         choices:
           - "A web page left open in a browser tab, still loading adverts"
           - "The carrier's network"
@@ -368,7 +368,7 @@ units:
         why: "Ads over the home screen with the browser closed come from an installed app using the 'display over other apps' permission. Uninstall the recently installed app responsible; safe mode can help find it."
       - id: ap2-3x-q32
         type: mcq
-        q: "While browsing, a phone shows a flashing page: 'Your phone is infected with 5 viruses! Install CleanerPro now'. What should the user do?"
+        q: "While a user is browsing, a phone shows a flashing page: 'Your phone is infected with 5 viruses! Install CleanerPro now'. Which of the following should the user do?"
         choices:
           - "Install CleanerPro to remove the viruses"
           - "Call the phone number on the page"
@@ -378,7 +378,7 @@ units:
         why: "A web page cannot scan a phone; this is a fake security warning designed to push malware. Closing it is enough unless something was installed, so a factory reset is unnecessary."
       - id: ap2-3x-q33
         type: mcq
-        q: "Several of a user's contacts receive texts containing a link 'from' the user, which the user never sent. Sent messages show nothing. What is the MOST likely explanation?"
+        q: "Several of a user's contacts receive texts containing a link 'from' the user, which the user never sent. Sent messages show nothing. Which of the following is the MOST likely explanation?"
         choices:
           - "A malicious app on the phone is sending messages"
           - "The carrier's network is resending old messages to the contacts"
@@ -388,7 +388,7 @@ units:
         why: "Messages sent without the user's action are unexpected application behaviour caused by malware with SMS permission. Remove the app, scan, and warn the contacts not to click the link."
       - id: ap2-3x-q34
         type: mcq
-        q: "A user's personal photos appear on a site, and the cloud account that backs up their phone shows a sign-in from another country last week. What should be done FIRST?"
+        q: "A user's personal photos appear on a site, and the cloud account that backs up the user's phone shows a sign-in from another country last week. Which of the following should be done FIRST?"
         choices:
           - "Delete the photos from the phone"
           - "Change the cloud password and turn on MFA"
@@ -398,7 +398,7 @@ units:
         why: "The leak came through the compromised cloud account, so locking the attacker out of it stops further loss. Deleting the phone's copies does nothing to the copies the attacker can still reach."
       - id: ap2-3x-q35
         type: mcq
-        q: "Since installing a free 'video downloader', some sites on a phone load and others fail. Settings now shows a VPN configuration the user did not create. What is the fix?"
+        q: "A user reports that since installing a free 'video downloader', some sites on a phone load and others fail. Settings now shows a VPN configuration the user did not create. Which of the following is the fix?"
         choices:
           - "Reset the home router to factory settings"
           - "Change the Wi-Fi channel to avoid interference"
@@ -410,7 +410,7 @@ units:
       # ---- PC security ----
       - id: ap2-3x-q36
         type: mcq
-        q: "After malware was removed from a PC, no website will load, but ping to a public IP address works. Internet Options shows a proxy server of 127.0.0.1:8080 that nobody configured. What is the fix?"
+        q: "After malware was removed from a PC, no website will load, but ping to a public IP address works. Internet Options shows a proxy server of 127.0.0.1:8080 that nobody configured. Which of the following is the fix?"
         choices:
           - "Replace the network card"
           - "Release and renew the DHCP lease with ipconfig"
@@ -420,7 +420,7 @@ units:
         why: "The malware pointed web traffic at a local proxy that no longer exists, so browsing fails while raw IP traffic works. Renewing the lease does not change proxy settings."
       - id: ap2-3x-q37
         type: mcq
-        q: "A full-screen browser window shows a red 'Windows Defender Alert' with a phone number and says the PC will be locked unless the user calls support. What is this?"
+        q: "A full-screen browser window shows a red 'Windows Defender Alert' with a phone number and says the PC will be locked unless the user calls support. Which of the following is this?"
         choices:
           - "A tech-support scam page"
           - "A real Defender detection"
@@ -430,7 +430,7 @@ units:
         why: "Genuine Windows Security alerts appear as system notifications and never ask the user to phone a number. Close the browser (with Task Manager if needed) and never call."
       - id: ap2-3x-q38
         type: mcq
-        q: "A PC shows constant pop-ups from 'PC Shield Pro', which nobody installed, listing hundreds of threats and asking for payment. Windows Security shows no detections. What is this?"
+        q: "A PC shows constant pop-ups from 'PC Shield Pro', which nobody installed, listing hundreds of threats and asking for payment. Windows Security shows no detections. Which of the following is this?"
         choices:
           - "A licence reminder"
           - "Rogue security software giving false antivirus alerts"
@@ -440,7 +440,7 @@ units:
         why: "Unrequested security software that invents threats and demands payment is rogue antivirus, itself malware. Remove it with the malware-removal procedure, not by paying."
       - id: ap2-3x-q39
         type: mcq
-        q: "On a home PC with no domain, Task Manager will not open ('Task Manager has been disabled by your administrator') and Windows Security will not start. What is the MOST likely cause and next step?"
+        q: "On a home PC with no domain, Task Manager will not open ('Task Manager has been disabled by your administrator'), and Windows Security will not start. Which of the following is the MOST likely cause and next step?"
         choices:
           - "A Group Policy from the domain; run gpupdate /force to refresh"
           - "Low memory; close applications"
@@ -450,7 +450,7 @@ units:
         why: "A home PC has no domain policy, so a disabled Task Manager plus a blocked security tool means malware altered system settings to protect itself. Scan from outside its control, such as an offline or Safe Mode scan."
       - id: ap2-3x-q40
         type: mcq
-        q: "On a USB drive used at a print shop, every folder now appears as a shortcut, and the real folders are missing in File Explorer. Disk space used has not changed. What is the MOST likely cause?"
+        q: "On a USB drive used at a print shop, every folder now appears as a shortcut, and the real folders are missing in File Explorer. Disk space used has not changed. Which of the following is MOST likely the cause?"
         choices:
           - "The drive is failing"
           - "The files were encrypted by ransomware and renamed"
@@ -460,7 +460,7 @@ units:
         why: "Unchanged space with the originals invisible means the data is still there, hidden; this 'shortcut' malware sets the hidden attribute and plants shortcuts that run itself. Scan the drive, then unhide the folders; do not open the shortcuts."
       - id: ap2-3x-q41
         type: mcq
-        q: "Windows Update has failed for weeks, Windows Security will not open, and the browser cannot reach antivirus vendors' websites while other sites load. What is the BEST next step?"
+        q: "Windows Update has failed for weeks, Windows Security will not open, and the browser cannot reach antivirus vendors' websites while other sites load. Which of the following is the BEST next step?"
         choices:
           - "Run an offline scan from bootable anti-malware media"
           - "Reset the Windows Update components and retry the updates"
@@ -470,7 +470,7 @@ units:
         why: "Blocked updates, a disabled security tool and blocked security websites together point to malware defending itself, which is best scanned when it is not running. Resetting update components treats one symptom and leaves the malware in place."
       - id: ap2-3x-q42
         type: mcq
-        q: "Advert notifications from a 'news' site pop up in the corner of the Windows desktop even when the browser is minimised. The user clicked 'Allow' on a prompt last week. What is the fix?"
+        q: "A user reports that ad notifications from a 'news' site pop up in the corner of the Windows desktop even when the browser is minimized. The user clicked 'Allow' on a prompt last week. Which of the following is the fix?"
         choices:
           - "Reinstall Windows"
           - "Revoke the site's notification permission"
@@ -480,7 +480,7 @@ units:
         why: "Allowing site notifications lets that site push messages through the OS notification area; revoking the permission stops them. Nothing was installed, so a reinstall is unnecessary."
       - id: ap2-3x-q43
         type: mcq
-        q: "A browser's home page and search engine keep changing to an unfamiliar search site, and searches open sponsored pages. A newly installed 'coupon' extension appears in the toolbar. What should be done?"
+        q: "A browser's home page and search engine keep changing to an unfamiliar search site, and searches open sponsored pages. A newly installed 'coupon' extension appears in the toolbar. Which of the following should be done?"
         choices:
           - "Clear the browser cache, cookies and browsing history"
           - "Change the DNS server"
@@ -490,7 +490,7 @@ units:
         why: "A browser hijacker extension changes the home page and search provider and redirects searches; removing it and resetting the settings undoes the changes. Clearing the cache leaves the extension running."
       - id: ap2-3x-q44
         type: mcq
-        q: "On one PC, every HTTPS site opens with no warning, but the certificate details of every site, including the bank's, name the same issuer: 'SafeWeb Inspection Root'. The company runs no inspection proxy, and the clock is correct. What is the MOST likely cause?"
+        q: "On one PC, every HTTPS site opens with no warning, but the certificate details of every site, including the bank's, name the same issuer: 'SafeWeb Inspection Root'. The company runs no inspection proxy, and the clock is correct. Which of the following is MOST likely the cause?"
         choices:
           - "The browser's certificate cache is out of date"
           - "Every one of those sites now uses the same certificate authority"
@@ -528,7 +528,7 @@ units:
     items:
       - id: ap2-3y-q01
         type: mcq
-        q: "A user docks a laptop with a webcam, a headset, a keyboard, a mouse and a USB network adapter all on one USB 3 hub, and Windows reports 'Not enough USB controller resources'. A colleague suggests a powered hub. What is the BEST fix?"
+        q: "A user docks a laptop with a webcam, a headset, a keyboard, a mouse and a USB network adapter all on one USB 3 hub, and Windows reports 'Not enough USB controller resources'. A colleague suggests a powered hub. Which of the following is the BEST fix?"
         choices:
           - "Replace the hub with a powered hub that has its own supply"
           - "Lower the screen resolution"
@@ -538,7 +538,7 @@ units:
         why: "The message is about the controller running out of endpoints, not power, so spreading devices across another controller fixes it. A powered hub supplies more current but leaves every device on the same controller."
       - id: ap2-3y-q02
         type: mcq
-        q: "An Android phone says 'Connected, no internet' on every Wi-Fi network and on mobile data, while other phones on the same networks work. Settings shows Private DNS set to a hostname the user does not recognise. What is the MOST likely cause?"
+        q: "An Android phone says 'Connected, no internet' on every Wi-Fi network and on mobile data, while other phones on the same networks work. Settings shows Private DNS set to a hostname the user does not recognize. Which of the following is MOST likely the cause?"
         choices:
           - "The phone's Wi-Fi radio has failed"
           - "Private DNS points to an unusable server"
@@ -548,7 +548,7 @@ units:
         why: "A bad Private DNS host breaks name resolution on every connection, Wi-Fi and cellular alike, which a failed Wi-Fi radio would not do. Set Private DNS back to automatic and find out who changed it."
       - id: ap2-3y-q03
         type: mcq
-        q: "A phone is slow to respond and warm. Storage is 92% full. Battery settings show an app named 'System Helper', installed last week, using 55% of the battery with the screen off. What is the MOST likely cause?"
+        q: "A user reports that a phone is slow to respond and warm. Storage is 92% full. Battery settings show an app named 'System Helper', installed last week, using 55% of the battery with the screen off. Which of the following is MOST likely the cause?"
         choices:
           - "Nearly full storage"
           - "Thermal throttling because the phone is in a hot room"
@@ -558,7 +558,7 @@ units:
         why: "Full storage could make a phone sluggish, but it does not burn battery with the screen off; an unknown recent app doing heavy background work does, and may be mining or exfiltrating data. Remove it and scan."
       - id: ap2-3y-q04
         type: mcq
-        q: "A PC's browser becomes sluggish and the fans roar whenever one free sports-streaming site is open, even when the video is paused. The browser's own task manager shows that one tab at 85% CPU. What is the MOST likely cause?"
+        q: "A PC's browser becomes sluggish and the fans roar whenever one free sports-streaming site is open, even when the video is paused. The browser's own task manager shows that one tab at 85% CPU. Which of the following is MOST likely the cause?"
         choices:
           - "A cryptomining script running in that page"
           - "Too many browser extensions loading on every page"
@@ -568,7 +568,7 @@ units:
         why: "High CPU from one tab with a paused video, gone when the tab closes, points to an in-browser miner. Extensions would slow every tab, not one site; close the tab and block the site or its scripts."
       - id: ap2-3y-q05
         type: mcq
-        q: "A PC shows a blue screen three or four times a week. Every dump names the same stop code and the same file, a network adapter vendor's .sys driver, updated a week ago. Memory tests pass. What is the BEST fix?"
+        q: "A PC shows a blue screen three or four times a week. Every dump names the same stop code and the same file, a network adapter vendor's .sys driver, updated a week ago. Memory tests pass. Which of the following is the BEST fix?"
         choices:
           - "Replace the RAM"
           - "Reimage the PC from the company's standard image"
@@ -578,7 +578,7 @@ units:
         why: "A repeated stop naming one driver file, which recently changed, identifies that driver; rolling it back or getting a fixed version is the targeted fix. Passing memory tests and a consistent stop code argue against RAM, and a new card would still load the same faulty driver."
       - id: ap2-3y-q06
         type: mcq
-        q: "A laptop shows a blue screen with DRIVER_POWER_STATE_FAILURE, but only when it wakes from sleep. It runs all day without trouble if sleep is disabled. What is the MOST likely cause?"
+        q: "A laptop shows a blue screen with DRIVER_POWER_STATE_FAILURE, but only when it wakes from sleep. It runs all day without trouble if sleep is disabled. Which of the following is MOST likely the cause?"
         choices:
           - "Failing RAM"
           - "A driver that mishandles sleep and wake"
@@ -588,7 +588,7 @@ units:
         why: "The stop code names a driver power-state problem and the trigger is the sleep and wake transition, so the cause is a driver; update the drivers, starting with chipset, graphics, storage and network. Bad RAM would crash during normal running too."
       - id: ap2-3y-q07
         type: mcq
-        q: "A PC has grown very slow. Task Manager shows the disk at 100% active time while transferring under 1 MB/s; CPU and memory are low. A disk-health tool reports a rising count of reallocated sectors. What should be done FIRST?"
+        q: "A PC has grown very slow. Task Manager shows the disk at 100% active time while transferring under 1 MB/s; CPU and memory are low. A disk-health tool reports a rising count of reallocated sectors. Which of the following should the technician do FIRST?"
         choices:
           - "Disable startup applications"
           - "Defragment the drive"
@@ -598,7 +598,7 @@ units:
         why: "A busy but slow disk with growing reallocated sectors is failing, so protecting the data comes first; then replace the drive. Disk-intensive repairs such as chkdsk /r or defragmenting stress a dying disk and could destroy the data before it is saved."
       - id: ap2-3y-q08
         type: mcq
-        q: "A laptop powers off suddenly when its battery gauge reads about 30%, even under light use. On mains power it never happens, and its temperatures are normal. What is the MOST likely cause?"
+        q: "A laptop powers off suddenly when its battery gauge reads about 30%, even under light use. On mains power it never happens, and its temperatures are normal. Which of the following is MOST likely the cause?"
         choices:
           - "Overheating"
           - "A memory leak"
@@ -608,7 +608,7 @@ units:
         why: "Shutdowns that happen only on battery, at a charge level that should be ample, mean the battery cannot hold voltage. Overheating is ruled out by normal temperatures and by the fact that mains power stops it."
       - id: ap2-3y-q09
         type: mcq
-        q: "A design application crashes at launch for one user. An administrator signing in to the same PC opens it without trouble, and reinstalling it did not help the user. What is the BEST next step?"
+        q: "A design application crashes at launch for one user. An administrator signing in to the same PC opens it without trouble, and reinstalling it did not help the user. Which of the following is the BEST next step?"
         choices:
           - "Reset the app's settings in that user's profile"
           - "Reimage the PC"
@@ -618,7 +618,7 @@ units:
         why: "The program works for another account on the same hardware, so the fault lives in the user's own settings; resetting the app's per-user data, or rebuilding the profile if that fails, targets it. Hardware and a reinstall are ruled out by the facts given."
       - id: ap2-3y-q10
         type: mcq
-        q: "A PC with 16 GB of RAM shows low memory warnings. Task Manager lists all 16 GB as installed and reports memory 'In use' 6 GB, but 'Committed' 15.8 / 16 GB. What is the MOST likely cause?"
+        q: "A PC with 16 GB of RAM shows low memory warnings. Task Manager lists all 16 GB as installed and reports memory 'In use' 6 GB, but 'Committed' 15.8 / 16 GB. Which of the following is MOST likely the cause?"
         choices:
           - "A failed RAM module, so Windows can only use part of the 16 GB"
           - "The page file has been disabled or made very small"
@@ -628,7 +628,7 @@ units:
         why: "The commit limit is RAM plus page file; a limit equal to RAM means there is effectively no page file, so commitments run out while physical memory is still free. A failed module would shrink the installed total, which still shows 16 GB. Set the page file back to system-managed size."
       - id: ap2-3y-q11
         type: mcq
-        q: "After a firmware update reset all settings, a PC shows a blue screen with INACCESSIBLE_BOOT_DEVICE on every start. Nothing in Windows changed. What is the MOST likely cause?"
+        q: "After a firmware update reset all settings, a PC shows a blue screen with INACCESSIBLE_BOOT_DEVICE on every start. Nothing in Windows changed. Which of the following is MOST likely the cause?"
         choices:
           - "The boot drive failed during the firmware update"
           - "A Windows update is corrupt"
@@ -638,7 +638,7 @@ units:
         why: "Changing the SATA mode swaps the driver Windows needs to reach its own disk, causing this exact stop code. Restore the previous mode; the disk itself is fine, as it worked moments before the reset."
       - id: ap2-3y-q12
         type: mcq
-        q: "A user's PC clock is always exactly one hour ahead of everyone else's, even right after it synchronises with the time server. What is the MOST likely cause?"
+        q: "A user reports that a PC's clock is always exactly one hour ahead of everyone else's, even right after it synchronizes with the time server. Which of the following is MOST likely the cause?"
         choices:
           - "A flat CMOS battery"
           - "The time server cannot be reached through the firewall"
@@ -648,7 +648,7 @@ units:
         why: "An exact one-hour offset that survives a successful sync comes from the time zone setting, since sync sets UTC and the zone sets local time. A flat battery causes drift or a reset to a default date, not a tidy hour."
       - id: ap2-3y-q13
         type: mcq
-        q: "A domain user's sign-in takes eight minutes when working from home over the VPN, but under one minute in the office on the same laptop. The profile is 9 GB and roaming. What is the MOST likely cause?"
+        q: "A domain user's sign-in takes eight minutes when working from home over the VPN, but under one minute in the office on the same laptop. The profile is 9 GB and roaming. Which of the following is MOST likely the cause?"
         choices:
           - "The roaming profile copies over the slow VPN"
           - "The user's profile is corrupt and loads slowly"
@@ -658,7 +658,7 @@ units:
         why: "The same laptop and profile are fast in the office, so the slow link is the difference; a large roaming profile copied over the VPN takes minutes. Folder redirection or a smaller profile fixes it, whereas a corrupt profile would be slow everywhere."
       - id: ap2-3y-q14
         type: mcq
-        q: "A phone has 30 GB free, but an app will not install. The store page shows 'Your device isn't compatible with this version'. What is the cause?"
+        q: "A phone has 30 GB free, but an app will not install. The store page shows 'Your device isn't compatible with this version'. Which of the following is the cause?"
         choices:
           - "Not enough free storage to unpack the app"
           - "The app does not support this device"
@@ -668,7 +668,7 @@ units:
         why: "The store is saying the app's requirements exclude this device. With 30 GB free, storage is ruled out, and airplane mode would stop the store loading at all."
       - id: ap2-3y-q15
         type: mcq
-        q: "A phone's battery drains noticeably faster since a delivery app was installed, and the location icon is shown almost all day. Battery health is 96%. What is the BEST fix?"
+        q: "A user reports that a phone's battery drains noticeably faster since a delivery app was installed, and the location icon is shown almost all day. Battery health is 96%. Which of the following is the BEST fix?"
         choices:
           - "Replace the battery"
           - "Turn on rotation lock"
@@ -678,7 +678,7 @@ units:
         why: "The battery is healthy, and constant location use by one app explains the drain; limiting its location permission stops it. A reset is out of proportion when a single setting is the cause."
       - id: ap2-3y-q16
         type: mcq
-        q: "An office's Wi-Fi uses MAC address filtering. A technician added the hardware MAC address from the About screen of a user's new phone to the allow-list, but the phone still cannot join; laptops on the list connect. The access point's log shows each of the phone's attempts refused by the MAC filter. What is the MOST likely cause?"
+        q: "An office's Wi-Fi uses MAC address filtering. A technician added the hardware MAC address from the About screen of a user's new phone to the allow list, but the phone still cannot join; laptops on the list connect. The access point's log shows each of the phone's attempts refused by the MAC filter. Which of the following is MOST likely the cause?"
         choices:
           - "The access point is overloaded"
           - "The Wi-Fi password was typed with the wrong case"
@@ -688,7 +688,7 @@ units:
         why: "Modern phones present a randomised address per network, so the hardware address on the allow-list is not the one being sent; turn off the private address for that network. A wrong password or an overloaded access point would not be logged as a MAC-filter refusal."
       - id: ap2-3y-q17
         type: mcq
-        q: "A user's company email stops syncing on their iPhone, and the MDM console marks the device non-compliant with the reason 'compromised device'. The user admits installing a tool to customise the home screen. What must happen?"
+        q: "A user's company email stops syncing on the user's iPhone, and the MDM console marks the device noncompliant with the reason 'compromised device'. The user admits installing a tool to customize the home screen. Which of the following must happen?"
         choices:
           - "Restore iOS to remove the jailbreak, then re-enrol"
           - "Ask the MDM administrator to exempt the device from the rule"
@@ -698,7 +698,7 @@ units:
         why: "MDM blocks jailbroken devices because the OS protections are gone; restoring the official iOS removes the jailbreak. Reinstalling the mail app leaves the device still non-compliant."
       - id: ap2-3y-q18
         type: mcq
-        q: "After copying their Documents folder from an old PC's drive, a user gets 'Access denied' on every copied file. The files are not renamed, other users' files open fine, and the folder's owner shows an unknown account ID. What is the MOST likely cause?"
+        q: "After copying a Documents folder from an old PC's drive, a user gets 'Access denied' on every copied file. The files are not renamed, other users' files open fine, and the folder's owner shows an unknown account ID. Which of the following is MOST likely the cause?"
         choices:
           - "Ransomware has encrypted the files without renaming them"
           - "The files' NTFS owner is the old PC's account"
@@ -708,7 +708,7 @@ units:
         why: "Unrenamed files whose owner is an unresolved account ID carry permissions from the old system; taking ownership and granting the user access fixes it. Ransomware renames or alters file contents and leaves a ransom note, and the old PC cannot lock files on a drive it is no longer attached to."
       - id: ap2-3y-q19
         type: mcq
-        q: "On one PC, search results in Chrome open unrelated shopping sites. The same searches in Edge on that PC behave normally. Where is the fault MOST likely to be?"
+        q: "On one PC, search results in Chrome open unrelated shopping sites. The same searches in Edge on that PC behave normally. Which of the following is MOST likely the location of the fault?"
         choices:
           - "A malicious redirect entry in the PC's hosts file"
           - "The DNS server"
@@ -718,7 +718,7 @@ units:
         why: "The hosts file, DNS and router affect every browser on the PC, but Edge is fine, so the cause lives inside Chrome. Remove unknown extensions and reset Chrome's settings."
       - id: ap2-3y-q20
         type: mcq
-        q: "Users who type 'intranet' into the browser get a certificate warning on the company intranet, but users who type 'intranet.corp.example.com' do not. Clocks are correct. What is the cause?"
+        q: "Users who type 'intranet' into the browser get a certificate warning on the company intranet, but users who type 'intranet.corp.example.com' do not. Clocks are correct. Which of the following is the cause?"
         choices:
           - "The certificate has expired"
           - "The browser is infected"
@@ -728,7 +728,7 @@ units:
         why: "The certificate lists the full name, so the short name fails the name check. An expired or untrusted certificate would warn for both names."
       - id: ap2-3y-q21
         type: mcq
-        q: "Windows Update fails with error 0x80070070. Windows Security runs and is up to date, and the browser reaches every site. What should be done?"
+        q: "Windows Update fails with error 0x80070070. Windows Security runs and is up to date, and the browser reaches every site. Which of the following should be done?"
         choices:
           - "Free up space on the system drive"
           - "Run an offline malware scan from boot media"
@@ -738,7 +738,7 @@ units:
         why: "0x80070070 means there is not enough disk space for the update. Malware is unlikely because the security tool and browsing both work normally."
       - id: ap2-3y-q22
         type: mcq
-        q: "After malware was removed, a PC gets a valid IP address and can ping its gateway, but no application can open any internet connection, even by IP address. The proxy settings are empty. What is the BEST next step?"
+        q: "After malware was removed, a PC gets a valid IP address and can ping its gateway, but no application can open any internet connection, even by IP address. The proxy settings are empty. Which of the following is the BEST next step?"
         choices:
           - "Replace the network card"
           - "Reset the Winsock catalog with netsh winsock reset"
@@ -748,7 +748,7 @@ units:
         why: "Some malware hooks the Windows networking stack, and removing it can leave the Winsock catalog broken, so applications cannot open sockets. Flushing DNS or editing hosts cannot help, because connections by IP address fail too."
       - id: ap2-3y-q23
         type: mcq
-        q: "After a child borrowed a phone, it shows crosshair lines and coordinates wherever the screen is touched, and animations are gone. There are no new apps, ads or data use. What is the MOST likely cause?"
+        q: "After a child borrowed a phone, it shows crosshair lines and coordinates wherever the screen is touched, and animations are gone. There are no new apps, ads or data use. Which of the following is MOST likely the cause?"
         choices:
           - "Malware that is controlling the touchscreen remotely"
           - "A failing digitizer"
@@ -758,7 +758,7 @@ units:
         why: "Pointer location and animation scale are developer options, easily switched on by tapping the build number. With no new apps, ads or data use, malware is unlikely; turn the developer options off."
       - id: ap2-3y-q24
         type: mcq
-        q: "On a new PC, a user's 200 GB of files was copied in yesterday. Today the PC feels slow and Task Manager shows the search indexer using a lot of CPU and disk. There are no other symptoms. What is the BEST action?"
+        q: "On a new PC, a user's 200 GB of files was copied in yesterday. Today the PC feels slow, and Task Manager shows the search indexer using a lot of CPU and disk. There are no other symptoms. Which of the following is the BEST action?"
         choices:
           - "Reimage the PC"
           - "Run an offline malware scan"
@@ -768,7 +768,7 @@ units:
         why: "Windows indexes newly added files, which briefly loads the CPU and disk after a large copy; it settles once done. With a known cause and no other symptoms, malware and hardware explanations do not fit."
       - id: ap2-3y-q25
         type: mcq
-        q: "The Print Spooler service starts, then stops within seconds, every time. A print job shows in the queue with 0 bytes and cannot be cancelled. What should be done?"
+        q: "The Print Spooler service starts, then stops within seconds, every time. A print job shows in the queue with 0 bytes and cannot be canceled. Which of the following should be done?"
         choices:
           - "Stop the spooler, clear its spool folder, restart it"
           - "Reinstall the printer driver and restart the computer"
@@ -779,7 +779,7 @@ units:
 
       - id: ap2-3y-m01
         type: multi
-        q: "Full-screen adverts appear over an Android phone's home screen, and the browser is closed. Which TWO actions MOST directly deal with the cause? (Choose TWO.)"
+        q: "A user reports that full-screen ads appear over an Android phone's home screen, and the browser is closed. Which of the following actions MOST directly deal with the cause? (Choose two.)"
         choices:
           - "Revoke the 'display over other apps' permission from the app responsible"
           - "Clear the browser cache"
@@ -791,7 +791,7 @@ units:
         why: "The ads come from an installed app drawing over others, so removing its permission or the app itself deals with the cause. The browser is closed, so its cache plays no part, and the other settings are unrelated."
       - id: ap2-3y-m02
         type: multi
-        q: "A Windows PC fails to start after a driver update and opens the recovery environment. Which TWO tools in that environment could get it working again without removing personal files? (Choose TWO.)"
+        q: "A Windows PC fails to start after a driver update and opens the recovery environment. Which of the following tools in that environment could get it working again without removing personal files? (Choose two.)"
         choices:
           - "Task Manager's Startup tab"
           - "System Restore"
@@ -802,7 +802,7 @@ units:
         why: "System Restore can return the drivers to an earlier point, and Safe Mode loads basic drivers so the new one can be rolled back; neither touches personal files. Task Manager, Disk Cleanup and Reliability Monitor are tools that run inside a working Windows, not recovery-environment options."
       - id: ap2-3y-m03
         type: multi
-        q: "A user installed a spoofed banking app and typed their bank password into it. Which TWO actions should be taken right away? (Choose TWO.)"
+        q: "A user installed a spoofed banking app and typed the bank password into it. Which of the following actions should be taken right away? (Choose two.)"
         choices:
           - "Clear the spoofed app's cache and keep using it"
           - "Uninstall the spoofed app"
@@ -813,7 +813,7 @@ units:
         why: "The fake app must go, and the captured password must be changed from a device the attacker does not control. Forum files are another unofficial source, and developer mode adds risk."
       - id: ap2-3y-m04
         type: multi
-        q: "Which THREE symptoms together are consistent with stalkerware on a phone? (Choose THREE.)"
+        q: "Which of the following symptoms together are consistent with stalkerware on a phone? (Choose three.)"
         choices:
           - "Faster battery drain with no change in use"
           - "High data use while the screen is off"
@@ -825,7 +825,7 @@ units:
         why: "Stalkerware runs constantly, uploads what it collects and needs powerful permissions to watch other apps. Rotation lock, normal pending updates and a metal case each have an innocent, explained cause."
       - id: ap2-3y-m05
         type: multi
-        q: "Which TWO pieces of information are MOST useful when diagnosing a PC that shows a blue screen several times a day? (Choose TWO.)"
+        q: "Which of the following pieces of information are MOST useful when diagnosing a PC that shows a blue screen several times a day? (Choose two.)"
         choices:
           - "The stop code and any driver file named with it"
           - "The desktop wallpaper resolution"
@@ -836,7 +836,7 @@ units:
         why: "The stop code points at the failing component, and the change history (for example in Reliability Monitor) shows what triggered it. The remaining choices have no bearing on a stop error."
       - id: ap2-3y-m06
         type: multi
-        q: "Windows Update fails on a PC that is otherwise healthy, with no sign of malware. Which TWO are reasonable steps? (Choose TWO.)"
+        q: "Windows Update fails on a PC that is otherwise healthy, with no sign of malware. Which of the following are reasonable steps? (Choose two.)"
         choices:
           - "Disable Windows Defender Firewall"
           - "Run the Windows Update troubleshooter"
@@ -848,7 +848,7 @@ units:
 
       - id: ap2-3y-o01
         type: order
-        q: "A mobile app keeps crashing. Put these fixes in the order a technician should try them, least disruptive first."
+        q: "A mobile app keeps crashing. Put the following fixes in the order a technician should try them, least disruptive first."
         steps:
           - "Force stop the app and reopen it"
           - "Restart the device"
@@ -858,7 +858,7 @@ units:
         why: "Each step costs more than the one before: a restart clears more than a force stop, clearing cache loses only temporary data, a reinstall loses the app's data, and a reset erases everything."
       - id: ap2-3y-o02
         type: order
-        q: "A home PC shows browser redirection and fake alerts. Put these steps of the malware-removal procedure in order."
+        q: "A home PC shows browser redirection and fake alerts. Put the following steps of the malware removal procedure in order."
         steps:
           - "Investigate and verify the malware symptoms"
           - "Quarantine the PC from the network"
@@ -869,7 +869,7 @@ units:
         why: "Confirm it is malware, isolate it so it cannot spread, disable System Restore so infected restore points are not kept, then remediate with up-to-date definitions. Restore points are re-created only once the system is clean."
       - id: ap2-3y-o03
         type: order
-        q: "A Windows PC will not start. Put these actions in order from least to most destructive."
+        q: "A Windows PC will not start. Put the following actions in order from least to most destructive."
         steps:
           - "Remove external media and check the boot order"
           - "Run Startup Repair"
@@ -985,7 +985,7 @@ units:
 
       - id: ap2-4x-q01
         type: mcq
-        q: "Which ticket progress note is written BEST?"
+        q: "Which of the following ticket progress notes is written BEST?"
         choices:
           - "Fixed it - it was the usual Outlook thing again, all good now."
           - "User says PC is broken again. Had a look around and it seems OK now???"
@@ -995,7 +995,7 @@ units:
         why: "A good note says what was wrong, what was done and the result, clearly enough for anyone to follow. The others are vague and would force the next technician to start again."
       - id: ap2-4x-q02
         type: mcq
-        q: "Two tickets arrive at once: the CEO's desktop wallpaper has reset, and the 40-person sales floor cannot print invoices. How should severity be set?"
+        q: "Two tickets arrive at once: the CEO's desktop wallpaper has reset, and the 40-person sales floor cannot print invoices. Which of the following describes how severity should be set?"
         choices:
           - "Both equal, since each ticket reports a fault"
           - "The CEO's ticket higher, because of rank"
@@ -1005,7 +1005,7 @@ units:
         why: "Severity reflects business impact: forty people unable to invoice outweighs a cosmetic setting. Rank and arrival order do not decide severity."
       - id: ap2-4x-q03
         type: mcq
-        q: "A laptop's screen fails. Before ordering a paid repair, where should the technician check whether the laptop is still under warranty?"
+        q: "A laptop's screen fails. Before ordering a paid repair, the technician needs to know whether the laptop is still under warranty. Which of the following should the technician check?"
         choices:
           - "The asset's inventory record, found by its asset tag"
           - "The knowledge base article for that model of laptop screen"
@@ -1015,7 +1015,7 @@ units:
         why: "Asset management records hold each device's purchase date, warranty and assigned user, linked through its tag. The knowledge base holds fixes, not contract details."
       - id: ap2-4x-q04
         type: mcq
-        q: "The IT department promises the HR department a four-hour response for payroll faults. What kind of agreement is this?"
+        q: "The IT department promises the HR department a four-hour response for payroll faults. Which of the following kinds of agreement is this?"
         choices:
           - "An external SLA"
           - "An internal SLA"
@@ -1025,7 +1025,7 @@ units:
         why: "An SLA between two parts of the same organisation is internal; an external SLA is with an outside provider or customer. An NDA covers confidentiality, not service targets."
       - id: ap2-4x-q05
         type: mcq
-        q: "Three weeks after an employee left, their account is used to sign in to the VPN. Which process was MOST likely missed?"
+        q: "Three weeks after an employee left, the employee's account is used to sign in to the VPN. Which of the following processes was MOST likely missed?"
         choices:
           - "The new-user onboarding checklist"
           - "The backup rotation"
@@ -1035,7 +1035,7 @@ units:
         why: "Disabling accounts and access when someone leaves is the job of the off-boarding checklist. Onboarding sets accounts up; it does not take them away."
       - id: ap2-4x-q06
         type: mcq
-        q: "Each technician installs a lab's custom statistics package a slightly different way, and the installs behave differently. What document would fix this?"
+        q: "Each technician installs a lab's custom statistics package a slightly different way, and the installs behave differently. Which of the following documents would fix this?"
         choices:
           - "An incident report for each failed install"
           - "A service-level agreement"
@@ -1045,7 +1045,7 @@ units:
         why: "An SOP sets out the exact steps so the task is done the same way every time. An incident report records an event after it happens."
       - id: ap2-4x-q07
         type: mcq
-        q: "A change request states: 'Upgrade firmware on the 12 access switches on floor 3 only; core switches excluded.' Which part of the request is this?"
+        q: "A change request states: 'Upgrade firmware on the 12 access switches on floor 3 only; core switches excluded.' Which of the following parts of the request is this?"
         choices:
           - "The scope of the change"
           - "The purpose of the change"
@@ -1055,7 +1055,7 @@ units:
         why: "Scope sets the boundaries: which systems are and are not included. The purpose would say why the upgrade is needed."
       - id: ap2-4x-q08
         type: mcq
-        q: "Before a firewall rule change is implemented, a second engineer reads the exact commands and confirms they match the approved request. What is this step?"
+        q: "Before a firewall rule change is implemented, a second engineer reads the exact commands and confirms they match the approved request. Which of the following is this step?"
         choices:
           - "End-user acceptance"
           - "Peer review"
@@ -1065,7 +1065,7 @@ units:
         why: "Peer review is a colleague checking the work before it goes live. End-user acceptance comes after implementation and is done by the users."
       - id: ap2-4x-q09
         type: mcq
-        q: "During a retailer's December change freeze, marketing asks for a new colour scheme on the internal staff portal. What should happen?"
+        q: "During a retailer's December change freeze, marketing asks for a new color scheme on the internal staff portal. Which of the following should happen?"
         choices:
           - "Implement it now as a standard change"
           - "Raise it as an emergency change"
@@ -1075,7 +1075,7 @@ units:
         why: "A cosmetic change is not urgent, so it waits until the freeze ends. Emergency changes are for urgent risks such as an active exploit or an outage."
       - id: ap2-4x-q10
         type: mcq
-        q: "A user wants yesterday's version of a spreadsheet back, but also wants to keep the edits made to it this morning. How should the restore be done?"
+        q: "A user wants yesterday's version of a spreadsheet back, but also wants to keep the edits made to it this morning. Which of the following describes how the restore should be done?"
         choices:
           - "Overwrite the current file in place"
           - "Restore the full volume"
@@ -1085,7 +1085,7 @@ units:
         why: "Restoring to a different folder leaves today's file untouched so both versions are available. An in-place restore overwrites this morning's edits."
       - id: ap2-4x-q11
         type: mcq
-        q: "Backups report 'success' every night, but nobody has ever restored from them. What is the BEST practice?"
+        q: "Backups report 'success' every night, but nobody has ever restored from them. Which of the following is the BEST practice?"
         choices:
           - "Perform test restores on a regular schedule"
           - "Run the backups twice a night"
@@ -1095,7 +1095,7 @@ units:
         why: "Only a test restore proves the data can actually be recovered, and testing on a schedule catches problems before they matter. A second run on the same untested job proves nothing more."
       - id: ap2-4x-q12
         type: mcq
-        q: "A fire destroys a small office's server room, along with the backup NAS on the shelf beside the server. What was missing from the backup plan?"
+        q: "A fire destroys a small office's server room, along with the backup NAS on the shelf beside the server. Which of the following was missing from the backup plan?"
         choices:
           - "Incremental backups"
           - "An offsite copy"
@@ -1105,7 +1105,7 @@ units:
         why: "Keeping one copy offsite protects against a disaster that destroys the whole site. The backup type does not matter if every copy burns."
       - id: ap2-4x-m01
         type: multi
-        q: "A user phones the help desk. Which TWO details must the new ticket record so that anyone can pick it up? (Choose TWO.)"
+        q: "A user calls the help desk. Which of the following details must the new ticket record so that anyone can pick it up? (Choose two.)"
         choices:
           - "The user's name and contact details"
           - "The user's account password, to save time later"
@@ -1116,7 +1116,7 @@ units:
         why: "A ticket needs user information and device information, plus a clear description, category and severity. Passwords must never be recorded, and personal opinions or unrelated HR data do not belong in a ticket."
       - id: ap2-4x-q14
         type: mcq
-        q: "A technician wants to plug a workstation into an old two-slot outlet by breaking off the power cord's ground pin. Why must this not be done?"
+        q: "A technician wants to plug a workstation into an old two-slot outlet by breaking off the power cord's ground pin. Which of the following explains why this must NOT be done?"
         choices:
           - "It voids the operating system licence"
           - "It makes the PC run more slowly"
@@ -1126,7 +1126,7 @@ units:
         why: "Equipment grounding gives fault current a safe path; without it a live chassis could shock someone. The right fix is a properly grounded outlet."
       - id: ap2-4x-q15
         type: mcq
-        q: "Smoke and small flames come from the power supply of a PC under a desk. Which extinguisher is appropriate once the power is cut, if it is safe to do so?"
+        q: "Smoke and small flames come from the power supply of a PC under a desk. Which of the following extinguishers is appropriate once the power is cut, if it is safe to do so?"
         choices:
           - "A CO2 extinguisher rated for electrical fires"
           - "A water extinguisher"
@@ -1136,7 +1136,7 @@ units:
         why: "Carbon dioxide does not conduct electricity and leaves no residue, so it suits electrical fires. Water and water-based foam conduct and risk electric shock."
       - id: ap2-4x-q16
         type: mcq
-        q: "A company's internal procedure says technicians may lift up to 35 kg alone, but the local government safety regulation sets a lower limit. Which applies?"
+        q: "A company's internal procedure says technicians may lift up to 35 kg alone, but the local government safety regulation sets a lower limit. Which of the following applies?"
         choices:
           - "The company procedure, because it is more specific"
           - "The government regulation"
@@ -1146,7 +1146,7 @@ units:
         why: "Compliance with government regulation is required; a company policy can be stricter than the law but never weaker."
       - id: ap2-4x-q17
         type: mcq
-        q: "In winter, with the heating on, an office's humidity has fallen to 15% and technicians are getting static shocks from equipment. What is the risk, and the remedy?"
+        q: "In winter, with the heating on, an office's humidity has fallen to 15%, and technicians are getting static shocks from equipment. Which of the following describes the risk and the remedy?"
         choices:
           - "Condensation; add dehumidifiers"
           - "Overheating; add fans"
@@ -1156,7 +1156,7 @@ units:
         why: "Dry air lets static build up, raising the risk of ESD damage; raising humidity to a moderate level helps. Condensation is the danger of air that is too humid."
       - id: ap2-4x-q18
         type: mcq
-        q: "When cleaning dust out of a PC with compressed air, why should each fan be held still?"
+        q: "A technician is cleaning dust out of a PC with compressed air and holds each fan still. Which of the following is the reason for holding each fan still?"
         choices:
           - "To keep dust on the blades"
           - "To stop the fan's lights flashing"
@@ -1166,7 +1166,7 @@ units:
         why: "Air blown through a free fan can over-spin it, damaging its bearings and back-feeding a current into the board. Hold each fan, and wear goggles and a mask against the dust."
       - id: ap2-4x-q19
         type: mcq
-        q: "A laptop battery has swollen so much that the case is bulging. How should it be handled?"
+        q: "A laptop battery has swollen so much that the case is bulging. Which of the following describes how it should be handled?"
         choices:
           - "Take it to an approved battery recycler"
           - "Press it flat and reinstall it"
@@ -1176,7 +1176,7 @@ units:
         why: "A swollen lithium-ion battery can catch fire if pierced or crushed; it is removed gently and recycled through a proper hazardous-waste route, as its safety sheet directs."
       - id: ap2-4x-q20
         type: mcq
-        q: "A company bought training videos that play on one laptop, but on a second laptop the player says the device limit has been reached. What is enforcing this?"
+        q: "A company bought training videos that play on one laptop, but on a second laptop the player says the device limit has been reached. Which of the following is enforcing this?"
         choices:
           - "The EULA the company accepted"
           - "Digital rights management"
@@ -1186,7 +1186,7 @@ units:
         why: "DRM technically enforces usage limits such as the number of devices. A EULA states the terms but does not itself stop playback."
       - id: ap2-4x-q21
         type: mcq
-        q: "A spreadsheet of staff passport numbers is found on an open file share. How should these numbers be classed?"
+        q: "A spreadsheet of staff passport numbers is found on an open file share. Which of the following describes how these numbers should be classed?"
         choices:
           - "Protected health information, as HR holds it"
           - "Payment card data"
@@ -1196,7 +1196,7 @@ units:
         why: "Passport numbers are government-issued identifiers and regulated personal data, so the share must be locked down and the exposure reported under policy. They are not health or card data."
       - id: ap2-4x-q22
         type: mcq
-        q: "A technician is booked to work in the boardroom during an executive meeting. The usual dress code for the server room is jeans and a company T-shirt. What is appropriate?"
+        q: "A technician is booked to work in the boardroom during an executive meeting. The usual dress code for the server room is jeans and a company T-shirt. Which of the following is appropriate?"
         choices:
           - "The usual jeans and company T-shirt, as on any job"
           - "Whatever is most comfortable"
@@ -1206,7 +1206,7 @@ units:
         why: "Attire should match the environment; an executive meeting calls for a more formal standard than the server room."
       - id: ap2-4x-q23
         type: mcq
-        q: "A customer introduces herself as Dr. Amara Osei, head of radiology. How should the technician address her?"
+        q: "A customer introduces herself as Dr. Amara Osei, head of radiology. Which of the following describes how the technician should address her?"
         choices:
           - "As Dr. Osei, unless she asks otherwise"
           - "By her first name straight away, to seem friendly"
@@ -1216,7 +1216,7 @@ units:
         why: "Using a person's professional title shows respect and cultural sensitivity; switch to a first name only when invited."
       - id: ap2-4x-q24
         type: mcq
-        q: "While a customer is explaining a problem, the technician's personal phone rings. What should the technician do?"
+        q: "While a customer is explaining a problem, the technician's personal phone rings. Which of the following should the technician do?"
         choices:
           - "Answer it quickly, since it may be an emergency"
           - "Let it go to voicemail and keep listening"
@@ -1226,7 +1226,7 @@ units:
         why: "Personal calls and texts are distractions that tell the customer they are not the priority. Return the call later."
       - id: ap2-4x-q25
         type: mcq
-        q: "A user asks why their PC is slow and mentions it was 'just like the finance director's last week'. What should the technician avoid?"
+        q: "A user asks why the user's PC is slow and mentions it was 'just like the finance director's last week'. Which of the following should the technician avoid?"
         choices:
           - "Explaining the cause in plain language"
           - "Setting a time for follow-up"
@@ -1236,7 +1236,7 @@ units:
         why: "Discretion means not discussing other customers' problems or data. The other choices are good practice."
       - id: ap2-4x-q26
         type: mcq
-        q: "Which task is a typical, appropriate use of a logon script?"
+        q: "Which of the following is a typical, appropriate use of a log-in script?"
         choices:
           - "Disabling the antivirus on every PC"
           - "Deleting users' Documents folders weekly"
@@ -1246,7 +1246,7 @@ units:
         why: "Remapping network drives at sign-in is a standard scripting use case. The other choices weaken security or destroy data."
       - id: ap2-4x-q27
         type: mcq
-        q: "A script that writes a log entry in a loop has no exit condition. Within an hour the PC's disk is full and applications crash. What scripting risk does this show?"
+        q: "A script that writes a log entry in a loop has no exit condition. Within an hour the PC's disk is full and applications crash. Which of the following scripting risks does this show?"
         choices:
           - "Mishandled resources causing a system crash"
           - "Malware introduced by the script's log files"
@@ -1256,7 +1256,7 @@ units:
         why: "A runaway loop consumes disk or memory until the system fails; this is the 'mishandled resources' risk. Nothing malicious was introduced."
       - id: ap2-4x-q28
         type: mcq
-        q: "A caller claiming to be from 'Microsoft Support' asks a user to install a screen-sharing tool so they can fix a virus. What is the main security concern with this third-party remote access tool?"
+        q: "A caller claiming to be from 'Microsoft Support' asks a user to install a screen-sharing tool so the caller can fix a virus. Which of the following is the MAIN security concern with this third-party remote access tool?"
         choices:
           - "It uses too much bandwidth on the office connection"
           - "It gives an unverified outsider control of the PC"
@@ -1266,7 +1266,7 @@ units:
         why: "Screen-sharing tools hand control to whoever is on the other end, and here that person is unverified and unsolicited. Hang up and report it."
       - id: ap2-4x-q29
         type: mcq
-        q: "An employee submits a report written entirely by an AI chatbot as their own analysis, against company policy. Which AI concern does this MOST directly raise?"
+        q: "An employee submits a report written entirely by an AI chatbot as the employee's own analysis, against company policy. Which of the following AI concerns does this MOST directly raise?"
         choices:
           - "Hallucination of false facts in the report"
           - "Bias"
@@ -1276,7 +1276,7 @@ units:
         why: "Presenting generated work as one's own is plagiarism, and the policy sets what use is appropriate. Hallucination concerns false content, which the stem does not mention."
       - id: ap2-4x-q30
         type: mcq
-        q: "A writing assistant built into the company's office suite offers to summarise documents. Before staff use it on confidential files, what must be confirmed?"
+        q: "A writing assistant built into the company's office suite offers to summarize documents. Which of the following must be confirmed before staff members use it on confidential files?"
         choices:
           - "That it uses the company's colour scheme"
           - "That it works offline"
@@ -1288,7 +1288,7 @@ units:
       # ── 220-1202 coverage added in the second check ──
       - id: ap2-4x-q31
         type: mcq
-        q: "Before approving a change to a database server, the change board asks which business applications and other servers depend on it. Which record should hold that answer?"
+        q: "Before approving a change to a database server, the change board asks which business applications and other servers depend on it. Which of the following records should hold that answer?"
         choices:
           - "The asset tag on the server"
           - "The configuration management database"
@@ -1298,7 +1298,7 @@ units:
         why: "A CMDB records configuration items and the relationships between them, so it shows what depends on the server. An asset tag identifies the device, a warranty covers repairs, and the knowledge base holds fixes for known problems."
       - id: ap2-4x-q32
         type: mcq
-        q: "A department head wants twenty laptops bought this week on a personal credit card and then 'handed to IT to sort out'. Which asset-management process does this bypass?"
+        q: "A department head wants twenty laptops bought this week on a personal credit card and then 'handed to IT to sort out'. Which of the following asset management processes does this bypass?"
         choices:
           - "The change freeze calendar"
           - "The backup rotation schedule"
@@ -1308,7 +1308,7 @@ units:
         why: "Procurement is the managed start of an asset's life: an approved request, purchase from approved suppliers, then tagging and recording before deployment, through to maintenance and disposal. Buying outside it leaves devices untracked, unlicensed or unsupported. A change freeze, a backup rotation and incident reports belong to change management, backups and incident response, not to acquiring assets."
       - id: ap2-4x-q33
         type: mcq
-        q: "A technician discovered that a shared folder of customer records had been open to every employee for a month, and has fixed the permissions. Which document should now be written for management?"
+        q: "A technician discovered that a shared folder of customer records had been open to every employee for a month, and has fixed the permissions. Which of the following documents should now be written for management?"
         choices:
           - "A standard operating procedure"
           - "A service-level agreement"
@@ -1318,7 +1318,7 @@ units:
         why: "An incident report records what happened, when it was found, what was exposed, what was done and what follows, so management can decide on notification and prevention. An SOP describes a routine task; it does not record a specific event."
       - id: ap2-4x-q34
         type: mcq
-        q: "A photographer keeps her archive on her laptop and on a USB disk that travels in the same bag. Which change brings her backups in line with the 3-2-1 rule?"
+        q: "A photographer keeps her archive on her laptop and on a USB disk that travels in the same bag. Which of the following changes brings her backups in line with the 3-2-1 backup rule?"
         choices:
           - "Add a third copy kept offsite, such as in cloud storage"
           - "Buy a larger USB disk for the same bag"
@@ -1328,7 +1328,7 @@ units:
         why: "3-2-1 means three copies, on two kinds of media, with one offsite. Her two copies travel together, so one stolen bag loses both; a third copy offsite meets the rule. More copies on the same laptop or disk add nothing against theft or fire."
       - id: ap2-4x-q35
         type: mcq
-        q: "An office is clearing a cupboard of dead monitors, keyboards and old phones whose data has already been wiped. How should they be disposed of?"
+        q: "An office is clearing a cupboard of dead monitors, keyboards and old phones whose data has already been wiped. Which of the following is the proper way to dispose of them?"
         choices:
           - "In the office's general waste skip"
           - "Through a certified e-waste recycler"
@@ -1338,7 +1338,7 @@ units:
         why: "Electronics contain lead, mercury and other hazardous materials, and regulations in most places require them to go to an approved e-waste recycler rather than to landfill. The product's safety documentation and the local authority's rules say how each item is handled."
       - id: ap2-4x-q36
         type: mcq
-        q: "A technician has not seen a fault before and is unsure of its cause. The customer asks, 'Can you fix this?' Which reply BEST shows a positive attitude and confidence while staying honest?"
+        q: "A technician has not seen a fault before and is unsure of its cause. The customer asks, 'Can you fix this?' Which of the following replies BEST shows a positive attitude and confidence while staying honest?"
         choices:
           - "'No idea, I've never seen this one before.'"
           - "'This model is junk; you should have bought another.'"
@@ -1348,7 +1348,7 @@ units:
         why: "Projecting confidence means committing to a process and keeping the customer informed, without promising an answer you do not yet have. Admitting defeat undermines trust, criticising the customer's purchase is unprofessional, and naming a cause before diagnosis sets a false expectation."
       - id: ap2-4x-q37
         type: mcq
-        q: "A user received an email attachment named 'invoice.pdf.js'. On a Windows PC with default settings, what happens if it is double-clicked?"
+        q: "A user received an email attachment named 'invoice.pdf.js'. On a Windows PC with default settings, which of the following happens if it is double-clicked?"
         choices:
           - "Adobe Reader opens it as a document"
           - "The browser shows it safely as a web page"
@@ -1358,7 +1358,7 @@ units:
         why: "On Windows a .js file is a JavaScript (JScript) script that Windows Script Host runs when it is opened, so it can download and start malware with the user's rights. That is why mail filters block script attachments, and why some companies associate .js and .vbs files with Notepad."
       - id: ap2-4x-q38
         type: mcq
-        q: "An old logon script, map.vbs, must now also run on the company's new Linux and macOS workstations. Why will it not work there as it is?"
+        q: "An old log-in script, map.vbs, must now also run on the company's new Linux and macOS workstations. Which of the following explains why it will NOT work there as it is?"
         choices:
           - "VBScript runs only under Windows Script Host on Windows"
           - "The .vbs extension is blocked by every firewall"
@@ -1368,7 +1368,7 @@ units:
         why: "A .vbs file is VBScript, interpreted by Windows Script Host, which exists only on Windows. It has to be rewritten, for example as a .sh shell script or a cross-platform .py script; renaming the file changes nothing about the language inside it."
       - id: ap2-4x-m02
         type: multi
-        q: "Which THREE of these are typical jobs for a scheduled script on staff workstations? Choose THREE."
+        q: "Which of the following are typical jobs for a scheduled script on staff workstations? (Choose three.)"
         choices:
           - "Copying users' documents to the file server each night"
           - "Collecting each PC's serial number and free disk space into a report"
@@ -1380,7 +1380,7 @@ units:
         why: "Automated backups, gathering information and initiating updates (with restarts) are standard scripting use cases. Approving changes and deciding who gets admin rights are human decisions, and replacing hardware is physical work."
       - id: ap2-4x-q39
         type: mcq
-        q: "An IT team of two must push the same software, settings and patches to 150 office PCs, and see each PC's installed software from one console, without connecting to each desktop. Which kind of tool is designed for this?"
+        q: "An IT team of two must push the same software, settings and patches to 150 office PCs, and see each PC's installed software from one console, without connecting to each desktop. Which of the following kinds of tools is designed for this?"
         choices:
           - "Screen-sharing software"
           - "Desktop management software"
@@ -1390,7 +1390,7 @@ units:
         why: "Desktop (endpoint) management software keeps an inventory of every managed PC and deploys software, settings and patches to groups of them centrally. Screen-sharing and remote desktop tools work on one machine at a time, and a VPN only provides the encrypted connection."
       - id: ap2-4x-q40
         type: mcq
-        q: "The help desk wants an AI assistant whose answers come only from the company's own knowledge-base articles, not from whatever it learned on the public internet. Which consideration is this about?"
+        q: "The help desk wants an AI assistant whose answers come only from the company's own knowledge base articles, not from whatever it learned on the public internet. Which of the following considerations is this about?"
         choices:
           - "The AI's response speed"
           - "The AI's plagiarism checker"
@@ -1428,7 +1428,7 @@ units:
     items:
       - id: ap2-4y-q01
         type: mcq
-        q: "A branch office has a slow WAN link to the backup server. The company wants a fresh full backup every week without reading all 2 TB from the branch again. Which backup approach fits?"
+        q: "A branch office has a slow WAN link to the backup server. The company wants a fresh full backup every week without reading all 2 TB from the branch again. Which of the following backup approaches fits?"
         choices:
           - "A weekly full backup copied across the WAN link"
           - "Daily differentials only"
@@ -1438,7 +1438,7 @@ units:
         why: "A synthetic full is assembled on the backup server from the last full and later incrementals, so the source is not read again. A differential still depends on an old full and grows each day."
       - id: ap2-4y-q02
         type: mcq
-        q: "A file server is backed up once a night at 22:00. It fails at 16:00 the next day. At most, how many hours of changes could be lost?"
+        q: "A file server is backed up once a night at 22:00. It fails at 16:00 the next day. Which of the following is the maximum number of hours of changes that could be lost?"
         choices:
           - "6"
           - "16"
@@ -1448,7 +1448,7 @@ units:
         why: "From 22:00 to 16:00 the next day is 18 hours, and anything changed in that time exists only on the failed server."
       - id: ap2-4y-q03
         type: mcq
-        q: "A grandfather-father-son scheme keeps 6 daily, 4 weekly and 12 monthly sets. A user needs a file, which had existed for years, that was deleted 7 weeks ago. Which set should be used?"
+        q: "A grandfather-father-son scheme keeps 6 daily, 4 weekly and 12 monthly sets. A user needs a file, which had existed for years, that was deleted 7 weeks ago. Which of the following sets should be used?"
         choices:
           - "A monthly set from before the deletion"
           - "The oldest weekly set still in the rotation"
@@ -1458,7 +1458,7 @@ units:
         why: "Weekly sets reach back only four weeks and dailies six days, so only a monthly set predates the deletion. Twelve monthly sets cover the past year."
       - id: ap2-4y-q04
         type: mcq
-        q: "Replacing failed desk switches is a pre-approved standard change. This week the faulty switch is the core switch that links every floor. How should the replacement be handled?"
+        q: "Replacing failed desk switches is a pre-approved standard change. This week the faulty switch is the core switch that links every floor. Which of the following describes how the replacement should be handled?"
         choices:
           - "As a standard change, since switch swaps are pre-approved"
           - "As a normal change, assessed and approved"
@@ -1468,7 +1468,7 @@ units:
         why: "A standard change covers only the routine, low-risk task it was approved for; the core switch carries far greater impact and needs individual review. Like-for-like work still needs a record."
       - id: ap2-4y-q05
         type: mcq
-        q: "During a year-end change freeze, attackers begin actively exploiting a flaw in the company's internet-facing VPN, and the vendor has released a patch. What is correct?"
+        q: "During a year-end change freeze, attackers begin actively exploiting a flaw in the company's internet-facing VPN, and the vendor has released a patch. Which of the following is correct?"
         choices:
           - "Wait until the freeze ends"
           - "Patch it with no record"
@@ -1478,7 +1478,7 @@ units:
         why: "A freeze stops routine changes, not urgent risk responses; the emergency change route lets the fix go in now with paperwork completed afterwards. Waiting leaves an active exploit open."
       - id: ap2-4y-q06
         type: mcq
-        q: "After a new invoicing client is deployed, the change stays open until the accounts team confirms they can run a full month-end close with it. Which step is this?"
+        q: "After a new invoicing client is deployed, the change stays open until the accounts team confirms they can run a full month-end close with it. Which of the following steps is this?"
         choices:
           - "Peer review by a colleague"
           - "Risk analysis"
@@ -1488,7 +1488,7 @@ units:
         why: "End-user acceptance is the users confirming after implementation that the change meets their needs. Peer review is a technical check before implementation."
       - id: ap2-4y-q07
         type: mcq
-        q: "A change request for a database upgrade must say exactly how the old version will be reinstated, step by step, if the upgrade fails. Which part of the request is this?"
+        q: "A change request for a database upgrade must say exactly how the old version will be reinstated, step by step, if the upgrade fails. Which of the following parts of the request is this?"
         choices:
           - "The rollback plan"
           - "The backup plan"
@@ -1498,7 +1498,7 @@ units:
         why: "The rollback plan documents the steps to return to the previous state. The backup plan secures a copy of the data first; it does not by itself say how to revert."
       - id: ap2-4y-q08
         type: mcq
-        q: "A technician finds a spreadsheet of full card numbers with expiry dates saved on a shared drive that every employee can open. What should the technician do?"
+        q: "A technician finds a spreadsheet of full card numbers with expiration dates saved on a shared drive that every employee can open. Which of the following should the technician do?"
         choices:
           - "Delete the file at once so nobody else can open it"
           - "Restrict access if allowed and report it"
@@ -1508,7 +1508,7 @@ units:
         why: "Payment card data is regulated, and exposure must be reported so the organisation can respond as its obligations require. Deleting it destroys evidence of the exposure, and emailing it spreads the data further."
       - id: ap2-4y-q09
         type: mcq
-        q: "A seized hard drive was logged into evidence, then left unlogged on a desk overnight before being imaged. Its hash still matches. What is the problem?"
+        q: "A seized hard drive was logged into evidence, then left unlogged on a desk overnight before being imaged. Its hash still matches. Which of the following is the problem?"
         choices:
           - "None, because the hash matches"
           - "The drive must be degaussed"
@@ -1518,7 +1518,7 @@ units:
         why: "Chain of custody requires a continuous record of who held the evidence; an unrecorded gap lets its handling be challenged even if it is intact. The hash shows integrity, not custody."
       - id: ap2-4y-q10
         type: mcq
-        q: "A design suite stops opening on every PC the month after finance stopped paying the yearly fee. A different tool, bought outright in 2019, still works. Which licence types are these?"
+        q: "A design suite stops opening on every PC the month after finance stopped paying the yearly fee. A different tool, bought outright in 2019, still works. Which of the following license types are these?"
         choices:
           - "Both perpetual"
           - "Open-source and perpetual"
@@ -1528,7 +1528,7 @@ units:
         why: "A subscription licence stops working when payments stop; a perpetual licence, bought once, keeps working for that version. Neither is open-source."
       - id: ap2-4y-q11
         type: mcq
-        q: "A developer wants to include an open-source library in a product the company sells. What must be checked FIRST?"
+        q: "A developer wants to include an open-source library in a product the company sells. Which of the following must be checked FIRST?"
         choices:
           - "The library's licence terms"
           - "The library's download count"
@@ -1538,7 +1538,7 @@ units:
         why: "Open-source licences differ: some allow almost any use, others require that derived works distributed to others share their source. The licence governs what the company may do."
       - id: ap2-4y-q12
         type: mcq
-        q: "Two companies exploring a merger will each share confidential financial records with the other. Which agreement fits?"
+        q: "Two companies exploring a merger will each share confidential financial records with the other. Which of the following agreements fits?"
         choices:
           - "A one-way NDA"
           - "A mutual NDA"
@@ -1548,7 +1548,7 @@ units:
         why: "When both sides disclose confidential information, a mutual NDA binds each to protect the other's. A one-way NDA protects only the party disclosing."
       - id: ap2-4y-q13
         type: mcq
-        q: "A user calls and says only 'the internet is broken'. Which question should the technician ask FIRST to narrow the scope?"
+        q: "A user calls and says only 'the internet is broken'. Which of the following questions should the technician ask FIRST to narrow the scope?"
         choices:
           - "Have you tried restarting your router and your PC?"
           - "Is your cable plugged in?"
@@ -1558,7 +1558,7 @@ units:
         why: "An open-ended question lets the user describe the actual symptom, which may not be the internet at all. Yes-or-no questions assume the cause before it is known."
       - id: ap2-4y-q14
         type: mcq
-        q: "An MSP supports 300 Windows PCs across 20 small clients and needs patch-status alerts, scripted fixes and remote control from one console. Which tool fits BEST?"
+        q: "An MSP supports 300 Windows PCs across 20 small clients and needs patch-status alerts, scripted fixes and remote control from one console. Which of the following tools fits BEST?"
         choices:
           - "RDP to each PC"
           - "A site-to-site VPN"
@@ -1568,7 +1568,7 @@ units:
         why: "RMM places an agent on every device for monitoring, alerts, patching and remote control at scale. RDP reaches one desktop at a time and offers no monitoring."
       - id: ap2-4y-q15
         type: mcq
-        q: "An administrator runs Enter-PSSession to work in PowerShell on a remote Windows server using its default configuration. Which service carries the session?"
+        q: "A systems administrator runs Enter-PSSession to work in PowerShell on a remote Windows server using its default configuration. Which of the following services carries the session?"
         choices:
           - "WinRM"
           - "Remote Desktop Protocol"
@@ -1578,7 +1578,7 @@ units:
         why: "PowerShell remoting uses Windows Remote Management by default, on ports 5985 and 5986. RDP and VNC carry graphical desktops."
       - id: ap2-4y-q16
         type: mcq
-        q: "A contractor offers to send confidential drawings with a plain FTP file-transfer tool. What is the security concern, and the better option?"
+        q: "A contractor offers to send confidential drawings with a plain FTP file transfer tool. Which of the following describes the security concern and the better option?"
         choices:
           - "FTP is too slow for large drawings; use email instead"
           - "Data and logins travel unencrypted; use SFTP"
@@ -1588,7 +1588,7 @@ units:
         why: "FTP sends usernames, passwords and data in clear text, so anyone on the path can read them; SFTP or FTPS encrypt the transfer. Email is not a secure alternative for confidential files."
       - id: ap2-4y-q17
         type: mcq
-        q: "An AI tool built into the help desk system drafts a fix that cites a registry setting nobody can find documented anywhere. What should the technician do?"
+        q: "An AI tool built into the help desk system drafts a fix that cites a registry setting nobody can find documented anywhere. Which of the following should the technician do?"
         choices:
           - "Apply it, since the company approved the tool for support work"
           - "Send it to the user to try"
@@ -1598,7 +1598,7 @@ units:
         why: "AI output can be confidently wrong, so a fact that cannot be confirmed must be checked before acting on it. Company approval of the tool does not make each answer accurate."
       - id: ap2-4y-q18
         type: mcq
-        q: "A company wants staff to use AI to analyse customer records, but its rules forbid sending customer data outside the organisation. Which approach fits?"
+        q: "A company wants staff members to use AI to analyze customer records, but its rules forbid sending customer data outside the organization. Which of the following approaches fits?"
         choices:
           - "A free public chatbot with a warning banner"
           - "A public chatbot, after removing names only"
@@ -1608,7 +1608,7 @@ units:
         why: "A private model keeps prompts and data within the company's control. A public service would send the records outside, which the policy forbids however carefully names are stripped."
       - id: ap2-4y-q19
         type: mcq
-        q: "To reach a new hot-desk, network and power cables have been laid loose across a busy walkway. What is the BEST fix?"
+        q: "To reach a new hot desk, network and power cables have been laid loose across a busy walkway. Which of the following is the BEST fix?"
         choices:
           - "Reroute them along the wall or under a cable cover"
           - "Put a wet-floor style warning sign beside them"
@@ -1618,7 +1618,7 @@ units:
         why: "Good cable management removes the trip hazard itself by routing cables out of the walkway or protecting them under a proper cover. A sign or tape still leaves something to trip on and wears out quickly."
       - id: ap2-4y-q20
         type: mcq
-        q: "A technician helps a customer over a videoconference and shares their screen to show a setting. Another customer's open ticket, with their name and phone number, is visible on the technician's desktop. What should the technician do in future?"
+        q: "A technician helps a customer over a videoconference and shares the technician's screen to show a setting. Another customer's open ticket, with that customer's name and phone number, is visible on the technician's desktop. Which of the following should the technician do in the future?"
         choices:
           - "Turn off the camera during every session"
           - "Share only the one app window being shown"
@@ -1629,7 +1629,7 @@ units:
 
       - id: ap2-4y-m01
         type: multi
-        q: "Which THREE of these are regulated data types that need special handling? (Choose THREE.)"
+        q: "Which of the following are regulated data types that need special handling? (Choose three.)"
         choices:
           - "A customer's full card number and expiry date"
           - "The company's published price list"
@@ -1640,7 +1640,7 @@ units:
         why: "Card data, government-issued identifiers and health records are all regulated. A public price list and a published phone number are already public."
       - id: ap2-4y-m02
         type: multi
-        q: "A small business must let staff use RDP to reach office PCs from home. Which TWO measures BEST reduce the risk? (Choose TWO.)"
+        q: "A small business must let staff members use RDP to reach office PCs from home. Which of the following measures BEST reduce the risk? (Choose two.)"
         choices:
           - "Forward TCP 3389 from the internet to each PC"
           - "Require a VPN connection before RDP is reachable"
@@ -1651,7 +1651,7 @@ units:
         why: "Keeping RDP behind a VPN hides it from the internet, and MFA stops stolen passwords alone getting in. Forwarding 3389 exposes it to scanning, and the other choices make password attacks easier."
       - id: ap2-4y-m03
         type: multi
-        q: "Which TWO tasks belong on an off-boarding checklist? (Choose TWO.)"
+        q: "Which of the following tasks belong on an off-boarding checklist? (Choose two.)"
         choices:
           - "Disable the user's accounts and revoke remote access"
           - "Order a new laptop"
@@ -1662,7 +1662,7 @@ units:
         why: "Leaving means removing access and recovering company equipment. Ordering hardware, creating a mailbox and enrolling in training are onboarding tasks."
       - id: ap2-4y-m04
         type: multi
-        q: "A change request form arrives with only the purpose and scope filled in, and the board returns it as incomplete. Which TWO of these items belong on the form? (Choose TWO.)"
+        q: "A change request form arrives with only the purpose and scope filled in, and the change board returns it as incomplete. Which of the following items belong on the form? (Choose two.)"
         choices:
           - "The staff member responsible for carrying out the change"
           - "The administrator passwords needed for the change"
@@ -1674,7 +1674,7 @@ units:
 
       - id: ap2-4y-o01
         type: order
-        q: "A technician repairing a PC finds what appears to be prohibited content. Put these first-response steps in order."
+        q: "A technician repairing a PC finds what appears to be prohibited content. Put the following first-response steps in order."
         steps:
           - "Identify the material as possibly prohibited and stop work"
           - "Report it through the proper channel, such as management"
@@ -1683,7 +1683,7 @@ units:
         why: "The response starts by recognising the content, then reporting it, then preserving the evidence; documentation and custody records follow every handover."
       - id: ap2-4y-o02
         type: order
-        q: "Put these steps for replacing a RAM module in a desktop PC in a safe order."
+        q: "A technician is replacing a RAM module in a desktop PC. Put the following steps in a safe order."
         steps:
           - "Shut down the operating system"
           - "Unplug the power cord"
@@ -1693,7 +1693,7 @@ units:
         why: "Power must be off and disconnected before the case is touched, the technician is grounded before handling parts, and a removed part goes straight into antistatic storage before the new one is fitted."
       - id: ap2-4y-o03
         type: order
-        q: "An upset customer calls about a repeated fault. Put these steps in the order a technician should take them."
+        q: "An upset customer calls about a repeated fault. Put the following steps in the order a technician should take them."
         steps:
           - "Listen without interrupting"
           - "Restate the problem and ask questions to confirm it"
