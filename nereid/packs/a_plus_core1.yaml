@@ -86,7 +86,7 @@ units:
 
       - id: ap1-1a-q01
         type: mcq
-        q: "A technician replaces a cracked laptop screen. Afterwards the display works, but Wi-Fi shows only one bar next to the access point. What is the MOST likely cause?"
+        q: "A technician replaces a cracked laptop screen. Afterward, the display works, but Wi-Fi shows only one bar next to the access point. Which of the following is the MOST likely cause?"
         choices:
           - "The wireless card driver was removed during the repair"
           - "The antenna leads were not reconnected to the card"
@@ -96,19 +96,19 @@ units:
         why: "Laptop Wi-Fi antennas run up beside the screen in the lid, and their thin leads must be clipped back onto the wireless card after display work. Hardware work does not uninstall a driver, and a missing driver would give no Wi-Fi at all rather than a weak signal."
       - id: ap1-1a-q02
         type: mcq
-        q: "A laptop with a removable memory cover needs more RAM. Which module form factor should the technician order?"
+        q: "A laptop with a removable memory cover needs more RAM. Which of the following module form factors should the technician order?"
         choices: ["DIMM", "M.2", "mSATA", "SODIMM"]
         answer: 3
         why: "Laptops use the short SODIMM form factor. A DIMM is the full-length desktop module and will not fit; M.2 and mSATA are storage form factors, not memory."
       - id: ap1-1a-q03
         type: mcq
-        q: "A user wants to connect a laptop at her desk with a single cable and gain two extra monitor outputs and a wired Ethernet port that the laptop itself does not have. What should be supplied?"
+        q: "A user wants to connect a laptop at her desk with a single cable and gain two extra monitor outputs and a wired Ethernet port that the laptop itself does not have. Which of the following should be supplied?"
         choices: ["A docking station", "A port replicator", "A USB hub", "A KVM switch"]
         answer: 0
         why: "A docking station adds functions beyond the laptop's own ports, such as extra video outputs and Ethernet, through one connection. A port replicator only repeats ports the laptop already has, so it cannot add the missing ones."
       - id: ap1-1a-q04
         type: mcq
-        q: "A technician is about to replace the keyboard on a laptop with an internal battery. What should be done FIRST?"
+        q: "A technician is about to replace the keyboard on a laptop with an internal battery. Which of the following should the technician do FIRST?"
         choices:
           - "Remove the display bezel to reach the keyboard screws"
           - "Update the firmware so the new keyboard is recognised"
@@ -118,7 +118,7 @@ units:
         why: "All power must be removed before touching internal parts: unplug the charger and disconnect the internal battery from the board. Pulling ribbon cables with the battery still connected can short the board."
       - id: ap1-1a-q05
         type: mcq
-        q: "A three-year-old laptop shows 100% charge but runs for only 20 minutes on battery. The operating system's battery report shows a full-charge capacity far below the design capacity. What is the BEST fix?"
+        q: "A three-year-old laptop shows 100% charge but runs for only 20 minutes on battery. The operating system's battery report shows a full-charge capacity far below the design capacity. Which of the following is the BEST solution?"
         choices:
           - "Replace the AC adapter"
           - "Reinstall the operating system"
@@ -128,7 +128,7 @@ units:
         why: "A full-charge capacity far below design capacity means the cells have worn out, and only a new battery restores the run time. The adapter is fine, because the battery does reach 100% of what it can still hold."
       - id: ap1-1a-m01
         type: multi
-        q: "Which TWO of these are wireless ways to connect an accessory to a mobile device?"
+        q: "Which of the following are wireless methods of connecting an accessory to a mobile device? (Choose two.)"
         choices: ["Lightning", "Bluetooth", "microUSB", "NFC", "USB-C"]
         answers: [1, 3]
         why: "Bluetooth and NFC are radio technologies. Lightning, microUSB and USB-C are all physical connectors that need a cable or plug."
@@ -198,7 +198,7 @@ units:
 
       - id: ap1-1b-o01
         type: order
-        q: "Put the steps of the standard Bluetooth pairing sequence for a new headset and a phone in order. (The headset drops out of pairing mode after a short time-out, so it is made discoverable only once the phone is ready to search.)"
+        q: "Place the steps of the standard Bluetooth pairing sequence for a new headset and a phone in the correct order. (The headset drops out of pairing mode after a short time-out, so it is made discoverable only once the phone is ready to search.)"
         steps:
           - "Enable Bluetooth on the phone"
           - "Put the headset into pairing mode"
@@ -208,7 +208,7 @@ units:
         why: "The phone's radio is switched on first so that the headset's short pairing window is not wasted; the accessory must be discoverable before it appears in the list, and the PIN is only requested once a device has been chosen. Testing comes last."
       - id: ap1-1b-q01
         type: mcq
-        q: "A user has Bluetooth turned on, but a brand-new wireless keyboard never appears in the phone's list of available devices. What is the MOST likely reason?"
+        q: "A user has Bluetooth turned on, but a brand-new wireless keyboard never appears in the phone's list of available devices. Which of the following is the MOST likely reason?"
         choices:
           - "The keyboard has not been put into pairing mode"
           - "The phone needs a SIM card before it can pair"
@@ -218,13 +218,13 @@ units:
         why: "An accessory only advertises itself to new devices while it is in pairing (discoverable) mode. A wrong PIN cannot be the cause yet, because the PIN is only requested after the device has been found and selected."
       - id: ap1-1b-q02
         type: mcq
-        q: "A company wants every phone that receives work email to have a screen lock and encryption, and wants to erase a phone remotely if it is lost. Which solution provides this?"
+        q: "A company wants every phone that receives work email to have a screen lock and encryption, and wants to erase a phone remotely if it is lost. Which of the following solutions provides this?"
         choices: ["A VPN client", "A cloud storage app", "Mobile device management", "A mobile hotspot"]
         answer: 2
         why: "MDM enrols devices, enforces policies such as screen lock and encryption, and can send a remote wipe. A VPN protects traffic in transit but cannot enforce device settings or erase a lost phone."
       - id: ap1-1b-q03
         type: mcq
-        q: "An employee who used a personal phone for work under a BYOD policy leaves the company. What is the BEST action for the MDM administrator?"
+        q: "An employee who used a personal phone for work under a BYOD policy leaves the company. Which of the following is the BEST action for the MDM administrator to take?"
         choices:
           - "Factory-reset the whole phone remotely from the MDM"
           - "Ask the carrier to disable the phone's SIM card"
@@ -234,13 +234,13 @@ units:
         why: "On a personally owned device the company should remove just its own apps and data (a selective or corporate wipe). A full factory reset would also destroy the owner's personal photos and apps, which the company has no right to erase."
       - id: ap1-1b-q04
         type: mcq
-        q: "A traveller wants to add a local carrier's data plan to a phone while abroad, without visiting a shop or swapping any card. Which feature makes this possible?"
+        q: "A user who is traveling abroad wants to add a local carrier's data plan to a phone without visiting a shop or swapping any card. Which of the following features makes this possible?"
         choices: ["NFC", "eSIM", "Tethering", "Airplane mode"]
         answer: 1
         why: "An eSIM is a carrier profile downloaded into the phone, often by scanning a QR code, so no physical card is needed. Tethering shares a connection the phone already has; it does not create a new subscription."
       - id: ap1-1b-q05
         type: mcq
-        q: "A phone's map app is accurate to a few metres on the street, but inside an underground car park it shows the user somewhere within a circle hundreds of metres wide. Why?"
+        q: "A phone's map app is accurate to a few meters on the street, but inside an underground parking garage it shows the user somewhere within a circle hundreds of meters wide. Which of the following explains this?"
         choices:
           - "The map app's cached maps are out of date"
           - "Bluetooth is interfering with the location receiver"
@@ -250,7 +250,7 @@ units:
         why: "GPS needs a view of the sky. Underground, the phone falls back on cellular location, which is far less precise. A data cap would slow the loading of map tiles but would not change how accurately the position is found."
       - id: ap1-1b-q06
         type: mcq
-        q: "A user's phone backs up every photo to cloud storage, and the monthly cellular allowance is used up within a week. What is the BEST change?"
+        q: "A user's phone backs up every photo to cloud storage, and the monthly cellular allowance is used up within a week. Which of the following is the BEST change?"
         choices:
           - "Set the backup to synchronise over Wi-Fi only"
           - "Turn off location services for the camera app"
@@ -260,7 +260,7 @@ units:
         why: "Photo uploads are large; restricting them to Wi-Fi keeps the backup while protecting the data cap. Location and Bluetooth use almost no cellular data, so turning them off would change nothing."
       - id: ap1-1b-q07
         type: mcq
-        q: "After a flight, a user reports that the phone has no cellular service, no Wi-Fi and no Bluetooth. What should be checked FIRST?"
+        q: "A user reports that after a flight, the phone has no cellular service, no Wi-Fi, and no Bluetooth. Which of the following should be checked FIRST?"
         choices:
           - "Whether the SIM card has failed"
           - "Whether the carrier has an outage"
@@ -346,31 +346,31 @@ units:
 
       - id: ap1-2a-q01
         type: mcq
-        q: "A small business has put an online shop on its own web server, and customers must reach it over an encrypted connection. Which port must the firewall allow in?"
+        q: "A small business hosts an online shop on its own web server, and customers must reach it over an encrypted connection. Which of the following ports must the firewall allow inbound?"
         choices: ["80", "443", "445", "3389"]
         answer: 1
         why: "Encrypted web traffic is HTTPS on port 443. Port 80 is plain HTTP, which would carry customers' details in cleartext."
       - id: ap1-2a-q02
         type: mcq
-        q: "A user reads mail on a phone, a laptop and a tablet, and wants read status and folders to match on all three. Which protocol and port should the mail apps use to receive mail?"
+        q: "A user reads mail on a phone, a laptop, and a tablet and wants read status and folders to match on all three. Which of the following protocols and ports should the mail apps use to receive mail?"
         choices: ["POP3 on 110", "SMTP on 25", "IMAP on 143", "LDAP on 389"]
         answer: 2
         why: "IMAP keeps mail and folders on the server, so every device sees the same mailbox. POP3 normally downloads messages to one device and removes them from the server, which is exactly what this user does not want."
       - id: ap1-2a-q03
         type: mcq
-        q: "A technician cannot open a remote desktop session to a Windows PC at a branch office, although the PC answers pings. Which port should be checked on the branch firewall?"
+        q: "A technician cannot open a remote desktop session to a Windows PC at a branch office, although the PC answers pings. Which of the following ports should be checked on the branch firewall?"
         choices: ["3389", "22", "23", "389"]
         answer: 0
         why: "Remote Desktop Protocol listens on port 3389. Port 22 is SSH, which gives a command line rather than the Windows desktop."
       - id: ap1-2a-q04
         type: mcq
-        q: "Users in one office can no longer open shared folders on a Windows file server in another office after a firewall change, but they can still browse the web. Which port was MOST likely blocked?"
+        q: "After a firewall change, users in one office can no longer open shared folders on a Windows file server in another office, but they can still browse the web. Which of the following ports was MOST likely blocked?"
         choices: ["21", "53", "143", "445"]
         answer: 3
         why: "Windows file sharing uses SMB on TCP 445. Port 21 is FTP, a different way of moving files that mapped Windows shares do not use."
       - id: ap1-2a-m01
         type: multi
-        q: "A security review flags protocols that send logins across the network unencrypted. Which TWO of these protocols does that describe?"
+        q: "A security review flags protocols that send logins across the network unencrypted. Which of the following protocols does this describe? (Choose two.)"
         choices: ["SSH", "Telnet", "HTTPS", "FTP", "RDP"]
         answers: [1, 3]
         why: "Telnet and FTP were designed without encryption, so user names and passwords can be read by anyone capturing the traffic. SSH, HTTPS and RDP all encrypt the session."
@@ -451,12 +451,12 @@ units:
 
       - id: ap1-2b-o01
         type: order
-        q: "Put the four messages by which a client obtains an address from a DHCP server in order."
+        q: "Place the four messages by which a client obtains an address from a DHCP server in the correct order."
         steps: ["Discover", "Offer", "Request", "Acknowledge"]
         why: "The client broadcasts a Discover, a server answers with an Offer, the client formally Requests the offered address, and the server confirms with an Acknowledge. The initials spell DORA."
       - id: ap1-2b-q01
         type: mcq
-        q: "A network printer must keep the same IP address so that PCs can always find it, but the administrator wants all addressing managed in one place. What should be configured?"
+        q: "A network printer must keep the same IP address so that PCs can always find it, but the administrator wants all addressing managed in one place. Which of the following should be configured?"
         choices:
           - "A shorter lease time on the printer's scope"
           - "A DHCP reservation for the printer's MAC address"
@@ -466,25 +466,25 @@ units:
         why: "A reservation makes the DHCP server always give that device the same address, while keeping management central. A shorter lease only makes clients renew more often; it does not guarantee the same address."
       - id: ap1-2b-q02
         type: mcq
-        q: "A PC with a static address can reach the file server and printer in its own office but nothing on the internet, by name or by IP address. Other PCs are fine. Which setting is MOST likely wrong?"
+        q: "A PC with a static address can reach the file server and printer in its own office but nothing on the internet, by name or by IP address. Other PCs are not affected. Which of the following settings is MOST likely incorrect?"
         choices: ["DNS server", "MAC address", "Default gateway", "Host name"]
         answer: 2
         why: "Reaching local hosts but nothing beyond them means traffic is not getting to the router: the default gateway is missing or wrong. A bad DNS server would break names only, and here remote IP addresses fail too."
       - id: ap1-2b-q03
         type: mcq
-        q: "A technician is checking which devices on a list have private IPv4 addresses. Which address is private?"
+        q: "A technician is checking which devices on a list have private IPv4 addresses. Which of the following addresses is private?"
         choices: ["172.40.1.1", "8.8.4.4", "193.168.1.1", "192.168.44.10"]
         answer: 3
         why: "The private ranges are 10.0.0.0/8, 172.16.0.0 to 172.31.255.255, and 192.168.0.0/16. 172.40.1.1 is outside the 172.16-172.31 block and 193.168.1.1 is not 192.168, so both are public."
       - id: ap1-2b-q04
         type: mcq
-        q: "A company moves its email to a new hosting provider. Web browsing to the company site still works, but incoming mail is still delivered to the old server. Which DNS record must be updated?"
+        q: "A company moves its email to a new hosting provider. Web browsing to the company site still works, but incoming mail is still delivered to the old server. Which of the following DNS records must be updated?"
         choices: ["MX", "A", "CNAME", "AAAA"]
         answer: 0
         why: "Sending servers look up the domain's MX record to find where to deliver mail. The A record points the website's name at an address and is clearly still correct."
       - id: ap1-2b-q05
         type: mcq
-        q: "A laptop set to obtain an address automatically shows 169.254.77.3 and cannot reach anything beyond its own switch. What does this tell the technician?"
+        q: "A laptop that is set to obtain an address automatically shows 169.254.77.3 and cannot reach anything beyond its own switch. Which of the following does this indicate?"
         choices:
           - "The DNS server is down or unreachable from the laptop"
           - "The laptop got no answer from a DHCP server"
@@ -575,13 +575,13 @@ units:
 
       - id: ap1-2c-q01
         type: mcq
-        q: "A Wi-Fi analyzer in a North American office shows strong neighbouring 2.4GHz networks on channels 1 and 6. Which channel should the new access point use on that band?"
+        q: "A Wi-Fi analyzer in a North American office shows strong neighboring 2.4GHz networks on channels 1 and 6. Which of the following channels should the new access point use on that band?"
         choices: ["3", "4", "11", "8"]
         answer: 2
         why: "On 2.4GHz only channels 1, 6 and 11 do not overlap one another. With 1 and 6 in use, 11 is the clear one; channels 3, 4 and 8 would overlap the neighbours and suffer interference from both sides."
       - id: ap1-2c-q02
         type: mcq
-        q: "An access point is to be mounted on a warehouse ceiling where there is a network cable but no electrical outlet, and the existing switch is a basic non-PoE model. What is the simplest way to power the access point?"
+        q: "An access point is to be mounted on a warehouse ceiling where there is a network cable but no electrical outlet, and the existing switch is a basic non-PoE model. Which of the following is the simplest way to power the access point?"
         choices:
           - "Add a PoE injector on the existing cable run"
           - "Replace the copper cable with a fiber run"
@@ -591,19 +591,19 @@ units:
         why: "A PoE injector adds power to the existing Ethernet run, so no outlet is needed at the ceiling. Fiber carries light and cannot deliver power at all."
       - id: ap1-2c-q03
         type: mcq
-        q: "In a wiring closet, forty unlabelled cables arrive at a patch panel. A technician must find which one runs to a wall jack in office 12. Which tool should be used?"
+        q: "In a wiring closet, forty unlabeled cables arrive at a patch panel. A technician must find which one runs to a wall jack in office 12. Which of the following tools should the technician use?"
         choices: ["Crimper", "Cable tester", "Loopback plug", "Toner probe"]
         answer: 3
         why: "A toner probe puts a tone on the cable at the wall jack and the wand finds that cable among the bundle. A cable tester checks the wiring of a cable once you already know both of its ends."
       - id: ap1-2c-q04
         type: mcq
-        q: "A technician has pulled new cable through a wall and must terminate it onto a keystone wall jack. Which tool is needed?"
+        q: "A technician has pulled new cable through a wall and must terminate it onto a keystone wall jack. Which of the following tools does the technician need?"
         choices: ["Crimper", "Punchdown tool", "Toner probe", "Network tap"]
         answer: 1
         why: "Jacks and patch panels are terminated by punching each wire into a slot with a punchdown tool. A crimper is for fitting RJ45 plugs onto the end of a patch cord, not for jacks."
       - id: ap1-2c-q05
         type: mcq
-        q: "A farm has no cable, DSL or fiber service. It can see a local provider's tower on a nearby hill, and the owner needs low delay for video calls. Geostationary satellite service is also available. Which connection type is the BEST choice?"
+        q: "A farm has no cable, DSL, or fiber service. It can see a local provider's tower on a nearby hill, and the owner needs low latency for video calls. Geostationary satellite service is also available. Which of the following connection types is the BEST choice?"
         choices: ["A geostationary satellite service", "Dial-up over the phone line", "A fixed wireless (WISP) link", "A personal area network"]
         answer: 2
         why: "A WISP link to a tower in line of sight has low latency, which suits video calls. A geostationary satellite adds around half a second of delay because of the distance the signal travels."
@@ -688,7 +688,7 @@ units:
 
       - id: ap1-3a-q01
         type: mcq
-        q: "A technician tries to fit DDR4 memory from an old PC into a new motherboard that takes DDR5. The modules will not seat. Why?"
+        q: "A technician tries to fit DDR4 memory from an old PC into a new motherboard that takes DDR5. The modules will not seat. Which of the following explains this?"
         choices:
           - "The new board accepts only ECC modules"
           - "The modules must be installed in pairs"
@@ -698,7 +698,7 @@ units:
         why: "Each DDR generation is keyed with its notch in a different place so that the wrong type cannot be inserted; DDR4 and DDR5 also differ electrically. No firmware update can make a board accept a different generation."
       - id: ap1-3a-q02
         type: mcq
-        q: "A user installs a hypervisor on a desktop PC, but it reports that hardware virtualization is not available. The CPU is a recent model that supports it. What should the technician do?"
+        q: "A user installs a hypervisor on a desktop PC, but it reports that hardware virtualization is not available. The CPU is a recent model that supports it. Which of the following should the technician do?"
         choices:
           - "Enable virtualization support in the BIOS/UEFI settings"
           - "Install a second video card"
@@ -708,7 +708,7 @@ units:
         why: "CPU virtualization extensions (Intel VT-x or AMD-V) are often switched off in firmware by default and must be enabled there. Secure Boot controls which boot loaders may start and has nothing to do with these extensions."
       - id: ap1-3a-q03
         type: mcq
-        q: "A desktop PC with a manual voltage selector on its power supply is shipped from a 120V country to an office in a 230V country. What must be done before it is plugged in?"
+        q: "A desktop PC with a manual voltage selector on its power supply is shipped from a 120V country to an office in a 230V country. Which of the following must be done before the PC is plugged in?"
         choices:
           - "Remove the CMOS battery for the journey"
           - "Swap in a modular power supply first"
@@ -718,7 +718,7 @@ units:
         why: "A supply left at the 115V setting and fed 230V will be damaged the moment it is powered. Many modern supplies switch automatically, but one with a manual selector must be set to match the local mains."
       - id: ap1-3a-q04
         type: mcq
-        q: "A user buys a laptop with an ARM processor and finds that an older program, released only for x64 processors, runs slowly. What is the MOST likely explanation?"
+        q: "A user buys a laptop with an ARM processor and finds that an older program, released only for x64 processors, runs slowly. Which of the following is the MOST likely explanation?"
         choices:
           - "The laptop needs ECC memory for older programs"
           - "It runs through emulation, as it was not built for ARM"
@@ -809,13 +809,13 @@ units:
 
       - id: ap1-3b-q01
         type: mcq
-        q: "A small server has four 4TB drives configured as RAID 5. About how much usable capacity does the array provide?"
+        q: "A small server has four 4TB drives configured as RAID 5. Which of the following is the approximate usable capacity of the array?"
         choices: ["16TB", "12TB", "8TB", "4TB"]
         answer: 1
         why: "RAID 5 uses the equivalent of one drive for parity, so four 4TB drives give 3 x 4 = 12TB. 8TB is what the same four drives would give in RAID 6 or RAID 10."
       - id: ap1-3b-q02
         type: mcq
-        q: "A motherboard manual states that its M.2 slot supports PCIe (NVMe) drives only. A technician installs an M.2 SATA SSD and the drive is not detected. What is the reason?"
+        q: "A motherboard manual states that its M.2 slot supports PCIe (NVMe) drives only. A technician installs an M.2 SATA SSD, and the drive is not detected. Which of the following is the reason?"
         choices:
           - "M.2 drives need a separate SATA power cable"
           - "The drive must first be formatted in another PC"
@@ -825,13 +825,13 @@ units:
         why: "M.2 is only the physical form factor; a drive on it speaks either SATA or NVMe, and the slot must support the one the drive uses. An unformatted drive would still be detected by the firmware."
       - id: ap1-3b-q03
         type: mcq
-        q: "A design studio needs 10 Gbps Ethernet over copper runs of up to 90 metres. What is the minimum cable category that supports this?"
+        q: "A design studio needs 10 Gbps Ethernet over copper runs of up to 90 meters. Which of the following is the minimum cable category that supports this?"
         choices: ["Cat 6a", "Cat 5", "Cat 5e", "Cat 6"]
         answer: 0
         why: "Cat 6a carries 10 Gbps for the full 100 metres. Cat 6 supports 10 Gbps only to about 55 metres, so it falls short on a 90-metre run."
       - id: ap1-3b-m01
         type: multi
-        q: "Which TWO of these connectors are used on fiber-optic cable?"
+        q: "Which of the following connectors are used on fiber-optic cable? (Choose two.)"
         choices: ["RJ45", "LC", "F-type", "SC", "RJ11", "DB9"]
         answers: [1, 3]
         why: "LC and SC (along with ST) are fiber connectors. RJ45 and RJ11 terminate twisted-pair copper, F-type terminates coaxial cable, and DB9 is a serial connector."
@@ -899,13 +899,13 @@ units:
 
       - id: ap1-3c-q01
         type: mcq
-        q: "A freight office must print on three-part carbonless forms so that every copy is marked in one pass. Which printer type is required?"
+        q: "A freight office must print on three-part carbonless forms so that every copy is marked in one pass. Which of the following printer types is required?"
         choices: ["Impact", "Laser", "Inkjet", "Thermal"]
         answer: 0
         why: "Only an impact printer physically strikes the paper, and that pressure is what marks the lower copies of a multipart form. Laser, inkjet and thermal printers mark the top sheet only."
       - id: ap1-3c-q02
         type: mcq
-        q: "A departmental laser printer displays 'Perform printer maintenance' after 200,000 pages. Print quality is still acceptable. What should the technician do?"
+        q: "A departmental laser printer displays 'Perform printer maintenance' after 200,000 pages. Print quality is still acceptable. Which of the following should the technician do?"
         choices:
           - "Replace the toner cartridge and leave the rest"
           - "Update the printer driver on the print server"
@@ -915,7 +915,7 @@ units:
         why: "The message is triggered by the page count and calls for the maker's maintenance kit; the counter must then be reset or the message returns. A new toner cartridge does not renew the fuser and rollers that the kit replaces."
       - id: ap1-3c-q03
         type: mcq
-        q: "An inkjet printer that has stood unused for two months now prints with thin horizontal gaps across text and pictures. The cartridges are half full. What should be tried FIRST?"
+        q: "An inkjet printer that has been unused for two months now prints with thin horizontal gaps across text and pictures. The cartridges are half full. Which of the following should be tried FIRST?"
         choices:
           - "Replace the pickup roller"
           - "Run the printhead cleaning cycle"
@@ -925,13 +925,13 @@ units:
         why: "Ink dries in the nozzles of an idle inkjet, leaving gaps; the built-in cleaning cycle clears them. Replacing half-full cartridges is costly and should wait until cleaning has been tried."
       - id: ap1-3c-q04
         type: mcq
-        q: "Staff in a human-resources office send confidential letters to a shared hallway printer and worry that other people will pick the pages up first. Which feature BEST addresses this?"
+        q: "Staff in a human resources office send confidential letters to a shared hallway printer and are concerned that other people will pick the pages up first. Which of the following features BEST addresses this concern?"
         choices: ["Duplex printing for every letter", "A printer share from the HR manager's PC", "Secured print released at the device", "An automatic document feeder on the printer"]
         answer: 2
         why: "A secured print job waits until its owner authenticates at the device with a PIN or badge, so pages come out only while the owner is standing there. Duplexing and sharing change how pages are printed, not who can collect them."
       - id: ap1-3c-q05
         type: mcq
-        q: "After a cashier fits a new roll, a thermal receipt printer feeds paper normally but every receipt is completely blank. What is the MOST likely cause?"
+        q: "After a cashier installs a new roll, a thermal receipt printer feeds paper normally, but every receipt is completely blank. Which of the following is the MOST likely cause?"
         choices:
           - "The ink ribbon has run out and needs replacing"
           - "The toner is too low to darken the paper"
@@ -1004,7 +1004,7 @@ units:
 
       - id: ap1-4a-q01
         type: mcq
-        q: "A student wants to practise Linux commands on a Windows laptop without repartitioning the disk or changing how the laptop starts. What should be installed?"
+        q: "A student wants to practice Linux commands on a Windows laptop without repartitioning the disk or changing how the laptop starts. Which of the following should be installed?"
         choices:
           - "A Type 1 hypervisor"
           - "A Type 2 hypervisor"
@@ -1014,7 +1014,7 @@ units:
         why: "A Type 2 hypervisor installs like any Windows program and runs Linux in a window. A Type 1 hypervisor would replace Windows as the software that the laptop boots."
       - id: ap1-4a-q02
         type: mcq
-        q: "A company is replacing twelve ageing physical servers with guests on three powerful hosts in its server room. Which software should be installed on the hosts for the best performance?"
+        q: "A company is replacing twelve aging physical servers with guests on three powerful hosts in its server room. Which of the following should be installed on the hosts for the BEST performance?"
         choices:
           - "A Type 2 hypervisor on a desktop operating system"
           - "An application virtualization client"
@@ -1024,7 +1024,7 @@ units:
         why: "A Type 1 hypervisor runs directly on the hardware, so no host operating system takes a share of the resources: the standard choice for server consolidation. A Type 2 hypervisor adds the overhead of a full desktop operating system underneath."
       - id: ap1-4a-q03
         type: mcq
-        q: "A help-desk technician receives a suspicious program from a user and wants to see what it does when run. What is the SAFEST way?"
+        q: "A help desk technician receives a suspicious program from a user and wants to see what it does when it runs. Which of the following is the SAFEST way to do this?"
         choices:
           - "Run it in an isolated sandbox VM with no network access"
           - "Run it on the technician's own PC with antivirus enabled"
@@ -1034,7 +1034,7 @@ units:
         why: "An isolated VM lets the program run where it can reach nothing of value and can simply be deleted afterwards. Antivirus on a real PC may miss new malware, and that PC is attached to the company network."
       - id: ap1-4a-q04
         type: mcq
-        q: "A host PC has 16GB of RAM. A user starts three virtual machines, each assigned 8GB, and everything, including the host, becomes extremely slow. What is the cause?"
+        q: "A host PC has 16GB of RAM. A user starts three virtual machines, each assigned 8GB, and everything, including the host, becomes extremely slow. Which of the following is the cause?"
         choices:
           - "The guests need Secure Boot enabled in their settings"
           - "The virtual switch is misconfigured for three guests"
@@ -1044,7 +1044,7 @@ units:
         why: "Three guests at 8GB ask for 24GB, more than the 16GB installed and with nothing left for the host, so the system swaps to disk constantly. A network misconfiguration would affect connectivity, not overall speed."
       - id: ap1-4a-q05
         type: mcq
-        q: "A factory depends on a control program that runs only on an operating system no longer sold or supported, and the old PC it runs on is failing. What is the BEST way to keep the program in use?"
+        q: "A factory depends on a control program that runs only on an operating system that is no longer sold or supported, and the old PC it runs on is failing. Which of the following is the BEST way to keep the program in use?"
         choices:
           - "Install the program directly on the newest operating system"
           - "Move the program to a SaaS provider"
@@ -1054,7 +1054,7 @@ units:
         why: "A VM can run the legacy operating system on modern, reliable hardware and can be kept isolated from the network. A used PC of the same age is just as likely to fail soon."
       - id: ap1-4a-q06
         type: mcq
-        q: "A developer needs twenty isolated copies of a small web service on one server and wants each to start in seconds and use as little memory as possible. Which technology fits BEST?"
+        q: "A developer needs twenty isolated copies of a small web service on one server and wants each to start in seconds and use as little memory as possible. Which of the following technologies is the BEST fit?"
         choices: ["Containers", "Full virtual machines", "VDI", "A Type 2 hypervisor"]
         answer: 0
         why: "Containers share the host's kernel, so each carries only the application and its dependencies and starts almost at once. Twenty full virtual machines would each need their own operating system, memory and boot time."
@@ -1135,25 +1135,25 @@ units:
 
       - id: ap1-4b-q01
         type: mcq
-        q: "A ten-person firm pays a monthly fee per user for email and office applications that everyone uses through a web browser. Nothing is installed or maintained locally. Which cloud model is this?"
+        q: "A ten-person firm pays a monthly fee per user for email and office applications that everyone uses through a web browser. Nothing is installed or maintained locally. Which of the following cloud models is this?"
         choices: ["IaaS", "PaaS", "Private cloud", "SaaS"]
         answer: 3
         why: "A finished application run entirely by the provider and used by subscription is software as a service. With IaaS the firm would be renting virtual servers and installing and patching the mail software itself."
       - id: ap1-4b-q02
         type: mcq
-        q: "An administrator rents four virtual servers from a provider, chooses their CPU and disk sizes, then installs and patches the operating system on each. Which service model is being used?"
+        q: "An administrator rents four virtual servers from a provider, chooses their CPU and disk sizes, and then installs and patches the operating system on each. Which of the following service models is being used?"
         choices: ["SaaS", "IaaS", "PaaS", "Community cloud"]
         answer: 1
         why: "Renting virtual hardware and managing the operating system yourself is infrastructure as a service. Under PaaS the provider would supply and patch the operating system, leaving only the code to deploy."
       - id: ap1-4b-q03
         type: mcq
-        q: "A clinic keeps patient records on its own servers for compliance, but runs its public website and overflow computing with a large provider, with the two linked together. Which deployment model is this?"
+        q: "A clinic keeps patient records on its own servers for compliance but runs its public website and overflow computing with a large provider, with the two linked together. Which of the following deployment models is this?"
         choices: ["Hybrid cloud", "Public cloud", "Private cloud", "Community cloud"]
         answer: 0
         why: "Using private infrastructure and a public provider together is a hybrid cloud. A community cloud would be one shared environment used jointly by several similar organisations."
       - id: ap1-4b-q04
         type: mcq
-        q: "A company stores video archives with a cloud provider. Its bill is far higher than expected in a month when staff downloaded most of the archive to edit it locally. Which charge explains this?"
+        q: "A company stores video archives with a cloud provider. Its bill is far higher than expected in a month when staff downloaded most of the archive to edit it locally. Which of the following charges explains this?"
         choices: ["Ingress fees", "Multitenancy fees", "Egress fees", "Elasticity fees"]
         answer: 2
         why: "Data leaving the provider's network is egress, and metered plans commonly charge for it per gigabyte. Ingress is data going in, which providers generally do not charge for."
@@ -1224,13 +1224,13 @@ units:
 
       - id: ap1-5a-q01
         type: mcq
-        q: "Each morning a desktop PC shows the wrong date and time and reports that its firmware settings were reset to defaults. Once started, it runs normally all day. What should be replaced?"
+        q: "Each morning, a desktop PC shows an inaccurate system date and time and reports that its firmware settings were reset to defaults. Once started, it runs normally all day. Which of the following should be replaced?"
         choices: ["The power supply", "The CMOS battery", "The RAM", "The system drive"]
         answer: 1
         why: "The coin cell keeps the clock and firmware settings alive while the PC is off; when it is flat they are lost overnight. A failing power supply would cause trouble while the PC is running, not only after it has been off."
       - id: ap1-5a-q02
         type: mcq
-        q: "Straight after a memory upgrade, a PC powers on and its fans spin, but the screen stays blank and the speaker gives a repeating pattern of beeps. What should the technician do FIRST?"
+        q: "Immediately after a memory upgrade, a PC powers on and its fans spin, but the screen stays blank and the speaker gives a repeating pattern of beeps. Which of the following should the technician do FIRST?"
         choices:
           - "Reinstall the operating system"
           - "Replace the monitor"
@@ -1240,7 +1240,7 @@ units:
         why: "Beeps with a blank screen mean POST has failed, and the only thing that changed was the memory: a module is not fully seated or is incompatible. The operating system has not even begun to load, so reinstalling it cannot help."
       - id: ap1-5a-q03
         type: mcq
-        q: "A dusty five-year-old PC works for light tasks but shuts itself off a few minutes into video rendering, with the fans at full speed beforehand. What is the MOST likely cause?"
+        q: "A dusty five-year-old PC works for light tasks but shuts itself off a few minutes into video rendering, with the fans at full speed beforehand. Which of the following is the MOST likely cause?"
         choices:
           - "The CPU is overheating"
           - "The system drive is failing"
@@ -1250,7 +1250,7 @@ units:
         why: "Shutdowns under heavy load with fans racing are the CPU's thermal protection at work: clean out the dust, check the fan and renew the thermal paste. A failing drive causes read errors and slowness rather than load-related power-offs."
       - id: ap1-5a-q04
         type: mcq
-        q: "A user reports that a desktop's hard drive has started to make a rhythmic clicking sound and files are slow to open. What should the technician do FIRST?"
+        q: "A user reports that a desktop's hard drive has started to make a rhythmic clicking sound and files are slow to open. Which of the following should the technician do FIRST?"
         choices:
           - "Defragment the drive"
           - "Update the firmware of the motherboard"
@@ -1260,7 +1260,7 @@ units:
         why: "Clicking means the drive's mechanism is failing and it may stop at any moment, so the data must be copied off before anything else. Defragmenting or formatting would work the dying drive even harder."
       - id: ap1-5a-q05
         type: mcq
-        q: "After a technician adds a second drive for extra storage, a PC shows 'Bootable device not found'. The original drive is still connected and appears in the firmware setup screen. What is the MOST likely cause?"
+        q: "After a technician adds a second drive for extra storage, a PC shows 'Bootable device not found'. The original drive is still connected and appears in the firmware setup screen. Which of the following is the MOST likely cause?"
         choices:
           - "The original drive failed while the PC was open"
           - "The boot order now starts with the new drive"
@@ -1270,7 +1270,7 @@ units:
         why: "Adding a drive can change the boot sequence so that the firmware tries the blank drive first; correcting the boot order fixes it. The original drive is detected, so a failure of that drive is unlikely."
       - id: ap1-5a-q06
         type: mcq
-        q: "A file server with four disks in RAID 5 sounds an alarm; one disk has an amber LED and the controller reports the array as degraded. Users can still open their files. What should be done?"
+        q: "A file server with four disks in RAID 5 sounds an alarm; one disk has an amber LED, and the controller reports the array as degraded. Users can still open their files. Which of the following should be done?"
         choices:
           - "Delete the array and restore everything from backup"
           - "Power the server off until a new server arrives"
@@ -1280,7 +1280,7 @@ units:
         why: "RAID 5 survives one failed disk; replacing it and rebuilding restores protection with no data loss. Waiting is dangerous, because a second failure while degraded would destroy the array."
       - id: ap1-5a-q07
         type: mcq
-        q: "A desktop PC is completely dead: no lights, no fans and no sound when the power button is pressed. What should be checked FIRST?"
+        q: "A desktop PC is completely dead: no lights, no fans, and no sound when the power button is pressed. Which of the following should be checked FIRST?"
         choices:
           - "The outlet, power cable and PSU switch"
           - "Whether the RAM modules are seated"
@@ -1290,7 +1290,7 @@ units:
         why: "Question the obvious first: a dead outlet, a loose cable or a rear switch left off is common and takes seconds to check. Faulty RAM or a wrong boot order would still leave the fans and lights working."
       - id: ap1-5a-q08
         type: mcq
-        q: "While a PC is running, a user notices a burning smell coming from the case. What is the correct immediate action?"
+        q: "While a PC is running, a user notices a burning smell coming from the case. Which of the following is the correct immediate action?"
         choices:
           - "Run a hardware diagnostic program"
           - "Open the case and look for the source while it runs"
@@ -1363,7 +1363,7 @@ units:
 
       - id: ap1-5b-q01
         type: mcq
-        q: "A user replaces the DisplayPort cable between a PC and its monitor with an HDMI cable, plugged into the monitor's HDMI 2 socket. The monitor powers on but shows 'No signal'. The PC is running. What is the MOST likely cause?"
+        q: "A user replaces the DisplayPort cable between a PC and its monitor with an HDMI cable, plugged into the monitor's HDMI 2 port. The monitor powers on but shows 'No signal'. The PC is running. Which of the following is the MOST likely cause?"
         choices:
           - "The graphics card has failed since the swap"
           - "The monitor's panel has too many dead pixels"
@@ -1373,7 +1373,7 @@ units:
         why: "A monitor shows only the input it is set to; after the cable is changed, the source must be switched to HDMI 2 (or set to automatic). A failed video card is far less likely than a setting nobody changed."
       - id: ap1-5b-q02
         type: mcq
-        q: "A ceiling projector in a meeting room turns itself off about twenty minutes into every presentation and will switch back on only after a wait. What should be checked FIRST?"
+        q: "A ceiling projector in a meeting room turns itself off about twenty minutes into every presentation and will switch back on only after a wait. Which of the following should be checked FIRST?"
         choices:
           - "The projector's air filter and vents"
           - "The laptop's screen resolution"
@@ -1383,7 +1383,7 @@ units:
         why: "Shutting down after a period of use and recovering after a rest is thermal protection; a clogged filter or blocked vent is the usual cause. A faulty cable would cause signal loss, not a power-off followed by a cool-down."
       - id: ap1-5b-q03
         type: mcq
-        q: "An older monitor connected by VGA suddenly shows everything with a strong pink tint. When the cable is wiggled, the colours briefly return to normal. What is the MOST likely cause?"
+        q: "An older monitor connected by VGA suddenly shows everything with a strong pink tint. When the cable is wiggled, the colors briefly return to normal. Which of the following is the MOST likely cause?"
         choices:
           - "Display burn-in on the panel"
           - "A loose plug or bent pin on the VGA cable"
@@ -1393,7 +1393,7 @@ units:
         why: "A VGA cable carries red, green and blue on separate pins; losing one through a loose plug or bent pin tints the whole picture, and movement restoring it confirms the diagnosis. A wrong input source would give no picture at all."
       - id: ap1-5b-q04
         type: mcq
-        q: "Text on a new 2560 x 1440 LCD monitor looks soft and slightly blurred. The operating system is set to 1920 x 1080. What should the technician do?"
+        q: "Text on a new 2560 x 1440 LCD monitor looks soft and slightly blurred. The operating system is set to 1920 x 1080. Which of the following should the technician do?"
         choices:
           - "Replace the video cable"
           - "Lower the refresh rate"
@@ -1403,7 +1403,7 @@ units:
         why: "An LCD is sharpest only at its native resolution; at any other setting the image has to be scaled across the fixed pixels, which blurs text. The cable is delivering a stable picture, so it is not at fault."
       - id: ap1-5b-q05
         type: mcq
-        q: "A user brings in a phone whose back cover has lifted because the battery inside is bulging. What should the technician do?"
+        q: "A user brings in a phone whose back cover has lifted because the battery inside is swollen. Which of the following should the technician do?"
         choices:
           - "Press the cover back down and tape it shut"
           - "Fully charge the phone to test the battery"
@@ -1413,13 +1413,13 @@ units:
         why: "A swollen lithium-ion battery can catch fire: it must not be charged, pressed or punctured, only removed carefully and disposed of through proper recycling. Charging it adds energy to a cell that is already failing."
       - id: ap1-5b-q06
         type: mcq
-        q: "After a drop, a tablet's picture is perfect and the glass is not cracked, but touches are ignored across the lower third of the screen. Which component has MOST likely failed?"
+        q: "After a drop, a tablet's picture is perfect and the glass is not cracked, but touches are ignored across the lower third of the screen. Which of the following components has MOST likely failed?"
         choices: ["The battery", "The digitizer", "The backlight", "The wireless card"]
         answer: 1
         why: "The digitizer is the layer that senses touch; a dead zone with a normal picture points straight to it. A backlight fault would make the image dim or dark but would not affect touch."
       - id: ap1-5b-q07
         type: mcq
-        q: "A phone charges only while its cable is held at a certain angle. The same cable and charger work perfectly with other phones. What should be done FIRST?"
+        q: "A phone charges only while its cable is held at a certain angle. The same cable and charger work perfectly with other phones. Which of the following should be done FIRST?"
         choices:
           - "Inspect and carefully clean the charging port"
           - "Replace the battery, which may be worn"
@@ -1429,7 +1429,7 @@ units:
         why: "A known-good cable that makes contact only at an angle points to the port: packed pocket lint or a worn connector. The battery does accept charge when contact is made, so it is not the first suspect."
       - id: ap1-5b-q08
         type: mcq
-        q: "A user drops a phone into a sink full of water and pulls it out still switched on. What should be done FIRST?"
+        q: "A user drops a phone into a sink full of water and pulls it out still switched on. Which of the following should be done FIRST?"
         choices:
           - "Plug it into a charger to check that it still charges"
           - "Dry it with a hair dryer on high heat"
@@ -1439,7 +1439,7 @@ units:
         why: "Water does most of its damage by shorting powered circuits, so removing power comes first; the phone can then be dried and inspected. Connecting a charger pushes current through wet contacts and makes a short far more likely."
       - id: ap1-5b-q09
         type: mcq
-        q: "A user cannot install a new app on a phone: the download starts and then fails each time. Photos and videos fill the device, and the operating system is up to date. What is the MOST likely cause?"
+        q: "A user cannot install a new app on a phone: the download starts and then fails each time. Photos and videos fill the device, and the operating system is up to date. Which of the following is the MOST likely cause?"
         choices:
           - "The digitizer is faulty"
           - "The storage is full"
@@ -1449,7 +1449,7 @@ units:
         why: "Installing an app needs free space; a phone packed with photos and video has none. Moving media to cloud storage or removing unused apps solves it. Battery health affects run time, not whether an app can be installed."
       - id: ap1-5b-m01
         type: multi
-        q: "A projector shows a correctly sized, sharp image that is much dimmer than it used to be. Which TWO of these are likely causes?"
+        q: "A projector shows a correctly sized, sharp image that is much dimmer than it used to be. Which of the following are likely causes? (Choose two.)"
         choices:
           - "The lamp is near the end of its life"
           - "The wrong input source is selected"
@@ -1525,13 +1525,13 @@ units:
 
       - id: ap1-5c-q01
         type: mcq
-        q: "Office phone calls over VoIP sound choppy and robotic. Repeated pings to the provider return 12 ms, 140 ms, 20 ms, 165 ms and 15 ms with no loss. Which problem do these results show?"
+        q: "Office phone calls over VoIP sound choppy and robotic. Repeated pings to the provider return 12 ms, 140 ms, 20 ms, 165 ms, and 15 ms with no loss. Which of the following problems do these results show?"
         choices: ["Port flapping", "Authentication failure", "DNS failure", "Jitter"]
         answer: 3
         why: "Delay that swings widely from packet to packet is jitter, and real-time audio cannot hide it. Port flapping would show as the link dropping and packets being lost, not as varying delay with every ping answered."
       - id: ap1-5c-q02
         type: mcq
-        q: "Laptops in a break room lose their 2.4GHz Wi-Fi connection for a minute or two around lunchtime every day, and work well otherwise. What is the MOST likely cause?"
+        q: "Laptops in a break room lose their 2.4GHz Wi-Fi connection for a minute or two around lunchtime every day and work well otherwise. Which of the following is the MOST likely cause?"
         choices:
           - "The DHCP scope is exhausted"
           - "The Wi-Fi passphrase was changed"
@@ -1541,7 +1541,7 @@ units:
         why: "Microwave ovens radiate in the 2.4GHz band and drown out nearby Wi-Fi while they run. Moving the clients to 5GHz avoids the problem. An exhausted scope would stop new devices from getting addresses, not drop existing ones for a minute."
       - id: ap1-5c-q03
         type: mcq
-        q: "A managed switch logs one port going down and coming up every few seconds. The desktop PC on that port keeps losing its connection. What should the technician try FIRST?"
+        q: "A managed switch logs one port going down and coming up every few seconds. The desktop PC on that port keeps losing its connection. Which of the following should the technician try FIRST?"
         choices:
           - "Swap in a known-good patch cable"
           - "Replace the whole switch with a new one"
@@ -1551,7 +1551,7 @@ units:
         why: "A flapping port is most often a damaged cable or poor connector, and swapping the cable is the quickest and cheapest test. Replacing the whole switch is not justified while its other ports work normally."
       - id: ap1-5c-q04
         type: mcq
-        q: "A PC can ping its default gateway and can ping 8.8.8.8, but the browser cannot open any website by name. What is the MOST likely cause?"
+        q: "A PC can ping its default gateway and can ping 8.8.8.8, but the browser cannot open any website by name. Which of the following is the MOST likely cause?"
         choices:
           - "A faulty network cable"
           - "A DNS problem"
@@ -1561,13 +1561,13 @@ units:
         why: "Successful pings to a public IP address prove that the cable, addressing and gateway all work; only name resolution is failing. A missing gateway would have prevented the ping to 8.8.8.8."
       - id: ap1-5c-q05
         type: mcq
-        q: "Pages from a laser printer look normal, but the toner smears when rubbed and comes off on the fingers. Which component is MOST likely at fault?"
+        q: "Pages from a laser printer look normal, but the toner smears when rubbed and comes off on the fingers. Which of the following components is MOST likely at fault?"
         choices: ["The pickup roller", "The toner cartridge", "The print spooler", "The fuser"]
         answer: 3
         why: "The fuser melts toner into the paper; when it is not hot enough the toner just sits on the surface. A fault in the toner cartridge would change how much toner reaches the page, not whether it sticks."
       - id: ap1-5c-q06
         type: mcq
-        q: "Every page from a laser printer has a thin black vertical line in the same position, on prints from every PC. What is the MOST likely cause?"
+        q: "Every page from a laser printer has a thin black vertical line in the same position, on prints from every PC. Which of the following is the MOST likely cause?"
         choices:
           - "A corrupt printer driver"
           - "The wrong paper size in the tray"
@@ -1577,7 +1577,7 @@ units:
         why: "A mark in the same place on every page comes from a damaged part the paper passes each time; a scratch on the drum attracts toner along its length. A driver fault would not appear identically from every PC."
       - id: ap1-5c-q07
         type: mcq
-        q: "Nobody can print to a shared office printer. The queue on the print server shows fifteen waiting jobs, and the first one, marked 'Error', cannot be deleted. The printer itself is online and idle. What should be done?"
+        q: "Nobody can print to a shared office printer. The queue on the print server shows fifteen waiting jobs, and the first one, marked 'Error', cannot be deleted. The printer itself is online and idle. Which of the following should be done?"
         choices:
           - "Restart the spooler and clear the queue"
           - "Replace the toner cartridge in the printer"
@@ -1587,13 +1587,13 @@ units:
         why: "One stuck job is blocking all those behind it; restarting the spooler releases the queue so that the bad job can be removed. The printer is online and idle, so its hardware and cabling are working."
       - id: ap1-5c-q08
         type: mcq
-        q: "A laser printer regularly pulls two or three sheets through at once. The paper is the correct type, freshly opened and dry. Which part is MOST likely worn?"
+        q: "A laser printer regularly pulls two or three sheets through at once. The paper is the correct type, freshly opened, and dry. Which of the following parts is MOST likely worn?"
         choices: ["The fuser", "The separation pad", "The imaging drum", "The duplex unit"]
         answer: 1
         why: "The separation pad holds back the sheets under the top one; when it wears smooth, several feed together. The fuser comes after the paper has been picked up and has no part in separating sheets."
       - id: ap1-5c-q09
         type: mcq
-        q: "After a new printer is added, a user's documents print as page after page of random symbols. The printer's own built-in test page prints perfectly. What is the MOST likely cause?"
+        q: "After a new printer is added, a user's documents print as page after page of random symbols. The printer's own built-in test page prints perfectly. Which of the following is the MOST likely cause?"
         choices:
           - "Low toner in the cartridge"
           - "A worn pickup roller in the tray"
@@ -1603,7 +1603,7 @@ units:
         why: "Garbled characters mean the printer is being sent a language it does not understand, which is a driver problem; a clean built-in test page proves the hardware is sound. Low toner gives faded print, not wrong characters."
       - id: ap1-5c-m01
         type: multi
-        q: "A laser printer's pages are evenly faded from top to bottom. Which TWO of these are likely causes?"
+        q: "A laser printer's pages are evenly faded from top to bottom. Which of the following are likely causes? (Choose two.)"
         choices:
           - "The toner cartridge is nearly empty"
           - "The print queue on the PC is frozen"
