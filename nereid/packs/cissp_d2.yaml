@@ -61,7 +61,7 @@ units:
       # -- scenario questions --
       - id: cs-2a-q01
         type: mcq
-        q: "A database administrator is building a table that will hold staff salaries and disciplinary records for the HR department. She asks the security team which classification to give it. The company's policy follows the usual split of roles. Which of the following roles should decide the classification?"
+        q: "A database administrator is building a table that will hold staff salaries and disciplinary records for the HR department. She asks the security team which classification to give it. The company's policy follows the usual split of roles. Who should decide the classification?"
         choices:
           - "The database administrator, who will look after the table"
           - "The chief information security officer, who wrote the classification policy"
@@ -151,7 +151,7 @@ units:
         why: "Classification weighs legal and regulatory duties as well as value, and health information carries privacy obligations whatever its market price. The stem rules out commercial value, and neither age nor the number of readers raises a level."
       - id: cs-2a-q10
         type: mcq
-        q: "The finance director owns the general ledger data. She delegates the daily approval of access requests to a finance team lead, and IT runs the database. An audit finds a contractor with write access he did not need. Which of the following is accountable for access to the ledger data?"
+        q: "The finance director owns the general ledger data. She delegates the daily approval of access requests to a finance team lead, and IT runs the database. An audit finds a contractor with write access he did not need. Who is accountable for access to the ledger data?"
         choices:
           - "The finance team lead, who approved the request"
           - "The database administrator, who granted the permission"
@@ -426,7 +426,7 @@ units:
       # -- scenario questions --
       - id: cs-2b-q01
         type: mcq
-        q: "A laptop with full-disk encryption is stolen from a hotel room while switched off. On another encrypted laptop, malware copies files while the user is logged in. Which of the following statements about the two events is correct?"
+        q: "A laptop with full-disk encryption is stolen from a hotel room while switched off. On another encrypted laptop, malware copies files while the user is logged in. Which of the following is true of the two events?"
         choices:
           - "Full-disk encryption protects the data in both cases, as both disks are encrypted"
           - "It protects the stolen one, not files that malware reads on an unlocked laptop"
@@ -1301,7 +1301,7 @@ units:
         why: "Accepting payment cards brings PCI DSS, an industry standard imposed through contracts with the card brands and acquiring bank. ISO/IEC 27001 is voluntary, NIST SP 800-53 is the US federal catalogue, and HIPAA covers US health information."
       - id: cs-2d-q13
         type: mcq
-        q: "A research team replaces patients' names with codes and keeps the table linking codes to names on a separate server. The team says the data set is therefore no longer personal data under GDPR. Which of the following statements about the team's claim is correct?"
+        q: "A research team replaces patients' names with codes and keeps the table linking codes to names on a separate server. The team says the data set is therefore no longer personal data under GDPR. Is the team correct?"
         choices:
           - "Yes: once names are removed, GDPR no longer applies"
           - "Yes, provided the codes are random rather than sequential"
