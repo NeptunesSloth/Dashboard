@@ -105,7 +105,7 @@ units:
         why: "This is session fixation: the identifier known before sign-in survives it. Replacing it at authentication makes the planted value worthless. HttpOnly stops scripts stealing a cookie, but here the attacker already knows the value; a second factor does not help because the victim completes it for the attacker."
       - id: cs-5a-q-phish
         type: mcq
-        q: "Staff now sign in with passkeys. A phishing campaign sends them to a lookalike domain that relays every page of the real sign-in. Users who follow the link find that no sign-in completes. Which of the following explains why?"
+        q: "Staff now sign in with passkeys. A phishing campaign sends them to a lookalike domain that relays every page of the real sign-in. Users who follow the link find that no sign-in completes. Why?"
         choices: ["The passkey signs a code that expires after thirty seconds", "The credential is scoped to the real site's domain", "The real site compares the user's fingerprint with its own stored copy", "The real site refuses connections from addresses it has not seen"]
         answer: 1
         why: "A WebAuthn credential is scoped to the site that registered it, and the browser binds each signature to the origin it is talking to, so the lookalike cannot obtain a usable response. Biometrics never leave the device, and a time-limited code is how one-time passwords work, which proxies can relay."
@@ -427,7 +427,7 @@ units:
         why: "In a hybrid design a change waits for the next synchronisation, so the cloud copy stayed enabled until then. Leavers need an immediate push or a direct disable in the cloud, not the normal cycle."
       - id: cs-5b-q-tamper
         type: mcq
-        q: "A user of a payroll service edits the SAML response in her browser, changing her role attribute from 'employee' to 'admin', and submits it. The service provider rejects it. Which of the following allows it to?"
+        q: "A user of a payroll service edits the SAML response in her browser, changing her role attribute from 'employee' to 'admin', and submits it. The service provider rejects it. Which of the following allows it to do so?"
         choices: ["TLS stops a browser from altering what it sends", "The service provider asks her for her password again", "The edited assertion no longer matches the provider's signature", "The assertion was encrypted with the service provider's public key"]
         answer: 2
         why: "The identity provider signs the assertion, so any change breaks the signature the service provider checks. TLS protects the connection, not what the user's own browser sends; encryption hides content but anyone could encrypt a forged assertion with the public key, so integrity comes from the signature."
@@ -457,7 +457,7 @@ units:
         why: "A trusts B, and B vouches for C, so A has ended up trusting C without choosing to. The federation agreement with B should say whose users B may assert."
       - id: cs-5b-q-logout
         type: mcq
-        q: "At a shared kiosk, a nurse clicks 'Sign out' in the rota application and walks away. The next user opens the HR application from the same portal and is signed in as the nurse. Which of the following explains why?"
+        q: "At a shared kiosk, a nurse clicks 'Sign out' in the rota application and walks away. The next user opens the HR application from the same portal and is signed in as the nurse. Why?"
         choices: ["The HR application's idle timeout had not run out", "The rota application never sent the nurse's password", "The kiosk had cached the nurse's password", "Leaving one app did not end the identity provider's session"]
         answer: 3
         why: "Signing out of one application ends that application's session only; the identity provider's session stayed live and signed the next application in. Single logout, or ending the provider's session, is what a shared kiosk needs."
@@ -717,7 +717,7 @@ units:
         why: "A global rule applied to every subject alike, whatever their role, is rule-based access control. RBAC would grant or deny by job function."
       - id: cs-5c-q-dac
         type: mcq
-        q: "The owner of a project folder gives a colleague write access. The colleague adds a contractor, and later a malicious program running in the colleague's session grants access to an outside account. The known weakness of which of the following models does this show?"
+        q: "The owner of a project folder gives a colleague write access. The colleague adds a contractor, and later a malicious program running in the colleague's session grants access to an outside account. Which model's known weakness does this show?"
         choices: ["Mandatory access control", "Attribute-based access control", "Rule-based access control", "Discretionary access control"]
         answer: 3
         why: "Under DAC whoever holds rights can pass them on, and code running as that user can do the same. MAC would stop it because users cannot change labels or grant access."
@@ -1061,7 +1061,7 @@ units:
       - id: cs-5d-b-reviewer
         type: mcq
         best: true
-        q: "The finance system has 40 privileged roles, held by people across IT, finance and two contracting firms. What each role allows is understood only within finance; the holders' line managers outside finance cannot tell what the roles allow. Which of the following is BEST placed to certify whether each holder should keep each role?"
+        q: "The finance system has 40 privileged roles, held by people across IT, finance and two contracting firms. What each role allows is understood only within finance; the holders' line managers outside finance cannot tell what the roles allow. Who is BEST placed to certify whether each holder should keep each role?"
         choices:
           - "The system's administrators in IT, who manage the roles"
           - "Each holder's line manager, who knows their current job"
@@ -1315,13 +1315,13 @@ units:
         why: "Kerberos messages carry timestamps, and a clock too far out makes them look stale or replayed. Expired TGTs or an unreachable KDC would affect access to other servers too, which works."
       - id: cs-5e-q-cached
         type: mcq
-        q: "A branch's WAN link fails, cutting it off from every domain controller. Users already at their desks keep opening the file server for some hours, then one by one they cannot. Which of the following explains why?"
+        q: "A branch's WAN link fails, cutting it off from every domain controller. Users already at their desks keep opening the file server for some hours, then one by one they cannot. Why?"
         choices: ["The file server's cache of passwords filled up", "Their existing tickets stayed valid, and new ones need the KDC", "The file server locks accounts that were idle", "The users' passwords expire when the link fails"]
         answer: 1
         why: "A service checks a ticket with its own key, so tickets already issued keep working until they expire; renewing them needs the KDC. This is the KDC's single-point-of-failure weakness."
       - id: cs-5e-q-preauth
         type: mcq
-        q: "An auditor captures the traffic of a Kerberos sign-in and finds no password anywhere in it. Which of the following explains how the KDC confirmed that the user knew the password?"
+        q: "An auditor captures the traffic of a Kerberos sign-in and finds no password anywhere in it. How did the KDC confirm that the user knew the password?"
         choices: ["The client sent a salted hash of the password, which the KDC compared with its own", "The client signed the request with a certificate issued by the domain's own CA", "The KDC sent a code to the user's phone", "The client encrypted a timestamp with a key derived from the password"]
         answer: 3
         why: "Kerberos pre-authentication encrypts a timestamp under the user's long-term key; the KDC decrypts it with its copy of the key, proving knowledge without the password or its hash crossing the network."
@@ -1345,7 +1345,7 @@ units:
         why: "Diameter was designed to succeed RADIUS and is widely used inside mobile operators' networks. TACACS+ is for device administration, and Kerberos and OpenID Connect are not operator AAA protocols."
       - id: cs-5e-q-smartcard
         type: mcq
-        q: "Agency staff sign in by inserting a smart card and typing a PIN; the workstation then signs a challenge with a key on the card. A card is stolen from a desk. Which of the following explains why the thief alone cannot sign in?"
+        q: "Agency staff sign in by inserting a smart card and typing a PIN; the workstation then signs a challenge with a key on the card. A card is stolen from a desk. Why can the thief alone not sign in?"
         choices: ["The card only works in the owner's own workstation", "The card's certificate is revoked automatically once it leaves the building", "The domain checks the owner's fingerprint against its records at sign-in", "The card signs only after a correct PIN and its key cannot be copied"]
         answer: 3
         why: "Possession of the card is one factor and the PIN another: the card refuses to sign without the PIN, and its private key never leaves it."
