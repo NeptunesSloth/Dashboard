@@ -149,7 +149,7 @@ units:
         why: "SMTP on port 25 transfers mail between servers. IMAP and POP3 are used by a mail client to collect messages from its own mailbox, not to deliver mail onward."
       - id: cc-4b-q04
         type: mcq
-        q: "A firewall rule reads 'permit TCP, destination port 443'. To which of the following OSI layers does the port number that the rule matches belong?"
+        q: "A firewall rule reads 'permit TCP, destination port 443'. Which of the following OSI layers does the port number that the rule matches belong to?"
         choices: ["Layer 2 — Data Link", "Layer 3 — Network", "Layer 7 — Application", "Layer 4 — Transport"]
         answer: 3
         why: "Port numbers are fields in the TCP and UDP headers, which are Transport layer (layer 4). The web service itself is an application-layer protocol, but the firewall is matching the transport header."
@@ -337,7 +337,7 @@ units:
         why: "Designing as though an attacker is already inside, and limiting what any one compromise can reach, is 'assume breach'. 'Verify explicitly' concerns authenticating and authorizing each request, which is a different zero trust idea from the one in the question."
       - id: cc-4c-q17
         type: mcq
-        q: "A company's virtual machine in an IaaS cloud is compromised through an operating system flaw for which a patch had been available for six months. Which of the following identifies who was responsible for applying it?"
+        q: "A company's virtual machine in an IaaS cloud is compromised through an operating system flaw for which a patch had been available for six months. Who was responsible for applying it?"
         choices: ["The customer, because in IaaS it manages the guest operating system", "The provider, because it operates the hypervisor the machine runs on", "The provider, because infrastructure includes the operating system", "Both equally, because every cloud duty is shared"]
         answer: 0
         why: "In IaaS the provider's duties stop at the virtualization layer; the customer installs, configures and patches the guest operating system. The provider does run the hypervisor, but the flaw was in the operating system above it."
@@ -615,7 +615,7 @@ units:
         why: "Patience, custom tooling and espionage against a strategic target point to a nation-state actor. Organized crime is also capable, but it seeks money and would normally extort the victim or sell the access."
       - id: cc-5b-q05
         type: mcq
-        q: "An alert reports malware in a downloaded file. Analysis shows the file is the vendor's genuine, unmodified update package and nothing malicious took place. Which of the following classifies the alert?"
+        q: "An alert reports malware in a downloaded file. Analysis shows the file is the vendor's genuine, unmodified update package and nothing malicious took place. Which of the following classifications applies to the alert?"
         choices: ["True positive", "False negative", "False positive", "True negative"]
         answer: 2
         why: "An alert about activity that proves harmless is a false positive. A false negative is the opposite and more dangerous case: real malicious activity that raised no alert."
@@ -687,7 +687,7 @@ units:
         why: "A deceptive email that lures people into clicking and entering credentials is phishing, used here under authorization to measure how staff respond. Impersonation at reception is the near neighbour, but it is done in person, posing as someone with a reason to be let in."
       - id: cc-5b-q15
         type: mcq
-        q: "Responders find that a compromised server held files labeled Restricted (customer financial records) as well as Public marketing material. Which of the following is the reason the incident response plan tells them to check the labels?"
+        q: "Responders find that a compromised server held files labeled Restricted (customer financial records) as well as Public marketing material. Why does the incident response plan tell them to check the labels?"
         choices: ["The labels decide which antivirus product should be used to remove the malware", "The data handling policy sets each class's handling, escalation and notification", "The labels show which administrator caused the incident and should be disciplined", "Labels matter only when backups are restored, not while an incident is being handled"]
         answer: 1
         why: "The IR plan relies on the data handling policy: exposed Restricted customer data calls for stricter handling, escalation and possibly legal notification, while Public material does not. Labels say how data must be treated; they say nothing about who caused the incident."

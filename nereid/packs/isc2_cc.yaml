@@ -828,7 +828,7 @@ units:
         why: "With asymmetric encryption Ana encrypts using Ben's public key and only Ben's private key can decrypt. Symmetric encryption would require them to share a secret key securely first, which they have no way to do."
       - id: cc-5-q03
         type: mcq
-        q: "Which of the following is the reason organizations are beginning to plan a move to quantum-resistant cryptography?"
+        q: "Why are organizations beginning to plan a move to quantum-resistant cryptography?"
         choices: ["Because hashing algorithms will stop producing fixed-length output", "Because it removes the need to manage encryption keys", "Because large quantum computers could break today's public-key algorithms such as RSA", "Because it makes encrypted data smaller and faster to send"]
         answer: 2
         why: "Widely used asymmetric algorithms such as RSA and elliptic-curve cryptography rely on maths that a sufficiently powerful quantum computer could solve. Keys still have to be managed with the new algorithms, so the key-management choice is wrong."

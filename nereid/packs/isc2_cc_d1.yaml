@@ -165,12 +165,12 @@ units:
       - {id: cc-1b-data-poisoning, type: concept, term: "Data poisoning (model poisoning)",
          def: "Corrupting the data an AI system learns from, for example by slipping falsely labelled records into its training set, so that it later gives wrong or attacker-chosen results."}
       - {id: cc-1b-q15, type: mcq,
-         q: "A newly certified ISC2 member tells a colleague that the Code of Ethics is only advice, which members may follow if they wish. Which of the following does the Code's own preamble say?",
+         q: "A newly certified ISC2 member tells a colleague that the Code of Ethics is only advice, which members may follow if they wish. According to the Code's own preamble, which of the following is true?",
          choices: ["Strict adherence to the Code is a condition of certification", "The Code applies only to members who work in government", "The Code is a voluntary guideline, like an industry framework", "The Code applies only while the member is working on a client engagement"],
          answer: 0,
          why: "The preamble ends: 'Therefore, strict adherence to this Code is a condition of certification.' Treating it as a voluntary guideline is exactly the misunderstanding in the stem; a member who breaks it can lose the certification."}
       - {id: cc-1b-q16, type: mcq,
-         q: "ISC2 publishes both a Code of Ethics and a newer Code of Professional Conduct. Which of the following is how ISC2 describes the relationship between them?",
+         q: "ISC2 publishes both a Code of Ethics and a newer Code of Professional Conduct. According to ISC2, which of the following describes the relationship between them?",
          choices: ["The Code of Professional Conduct replaces the four canons, which no longer apply", "The Code of Professional Conduct builds on the four canons, to enhance them, not to replace them", "The Code of Professional Conduct ranks service to employers above protecting society", "The two are unrelated: the Code of Professional Conduct covers only ISC2's own staff"],
          answer: 1,
          why: "ISC2 says the Code of Professional Conduct is grounded in the long-standing canons and was developed to enhance, not replace, that foundation. The canons remain the Code of Ethics that every certified member must follow, in their usual order."}
@@ -277,7 +277,7 @@ units:
          answer: 0,
          why: "A written rule directs people (administrative) and encryption is implemented in software (technical). The door lock and the cameras protect a physical space, so both are physical controls even though they contain electronics."}
       - {id: cc-1c-q14, type: mcq,
-         q: "Company laptops require a fingerprint scan to unlock the operating system session. Using the ISC2 control categories, which of the following classifies this control?",
+         q: "Company laptops require a fingerprint scan to unlock the operating system session. Using the ISC2 control categories, how is this control classified?",
          choices: ["Physical", "Technical (logical)", "Administrative", "Operational"],
          answer: 1,
          why: "The scan gates access to a system and its data and is enforced by software, so it is technical. Physical is tempting because a finger touches a sensor, but physical controls protect spaces and equipment; 'operational' is not one of ISC2's three categories."}
