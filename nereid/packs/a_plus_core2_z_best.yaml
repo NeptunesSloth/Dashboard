@@ -22,7 +22,7 @@ units:
       - id: ap2-1z-b01
         type: mcq
         best: true
-        q: "A Windows 10 Pro desktop passes every Windows 11 hardware check. The user relies on fifteen installed applications and their settings, and there is no time to reinstall and reconfigure them. Which installation type BEST meets the need?"
+        q: "A Windows 10 Pro desktop passes every Windows 11 hardware check. The user relies on fifteen installed applications and their settings, and there is no time to reinstall and reconfigure them. Which of the following installation types BEST meets the need?"
         choices:
           - "A clean install of Windows 11 after backing up the user's data"
           - "Deploying the company's standard Windows 11 image"
@@ -38,7 +38,7 @@ units:
       - id: ap2-1z-b02
         type: mcq
         best: true
-        q: "A technician will upgrade a manager's laptop to Windows 11 in place. The compatibility checker passes and the manager's applications are confirmed to support Windows 11. What should the technician do FIRST?"
+        q: "A technician will upgrade a manager's laptop to Windows 11 in place. The compatibility checker passes, and the manager's applications are confirmed to support Windows 11. Which of the following should the technician do FIRST?"
         choices:
           - "Back up the manager's files and user preferences"
           - "Install the latest UEFI firmware from the laptop maker"
@@ -54,7 +54,7 @@ units:
       - id: ap2-1z-b03
         type: mcq
         best: true
-        q: "A Windows 11 Pro for Workstations PC will hold a large mirrored Storage Spaces volume for research data. The volume will not boot Windows and needs neither EFS nor disk quotas. The priority is detecting and repairing silent data corruption automatically. Which filesystem is BEST for the volume?"
+        q: "A Windows 11 Pro for Workstations PC will hold a large mirrored Storage Spaces volume for research data. The volume will not boot Windows and needs neither EFS nor disk quotas. The priority is detecting and repairing silent data corruption automatically. Which of the following filesystems is BEST for the volume?"
         choices:
           - "NTFS, with a weekly scheduled chkdsk scan"
           - "NTFS, with File History copying it to another disk"
@@ -70,7 +70,7 @@ units:
       - id: ap2-1z-b04
         type: mcq
         best: true
-        q: "A developer needs both Windows and Linux on one laptop. Her Linux work drives the GPU directly and needs full hardware performance, and she switches between them only a few times a week. Which setup is BEST?"
+        q: "A developer needs both Windows and Linux on one laptop. The developer's Linux work drives the GPU directly and needs full hardware performance, and the developer switches between them only a few times a week. Which of the following setups is BEST?"
         choices:
           - "Run Linux in a virtual machine on Windows"
           - "Install both on separate partitions and choose at boot"
@@ -86,7 +86,7 @@ units:
       - id: ap2-1z-b05
         type: mcq
         best: true
-        q: "A PC's disk is constantly busy. Task Manager shows the busy process is a backup agent, and the technician now wants to see which files that process is reading and writing right now. Which tool BEST shows this?"
+        q: "A PC's disk is constantly busy. Task Manager shows the busy process is a backup agent, and a technician now wants to see which files that process is reading and writing right now. Which of the following tools BEST shows this?"
         choices:
           - "Task Manager's Processes tab, with the Disk column sorted"
           - "Resource Monitor's Disk tab"
@@ -102,7 +102,7 @@ units:
       - id: ap2-1z-b06
         type: mcq
         best: true
-        q: "A PC restarted on its own overnight and the user lost unsaved work. The user asks whether Windows Update or something else caused it. Which source BEST answers the question?"
+        q: "A PC restarted on its own overnight, and the user lost unsaved work. The user asks whether Windows Update or something else caused it. Which of the following sources BEST answers the question?"
         choices:
           - "The Windows Update history page in Settings"
           - "Task Scheduler's history of tasks that ran overnight"
@@ -118,7 +118,7 @@ units:
       - id: ap2-1z-b07
         type: mcq
         best: true
-        q: "A PC takes four minutes to boot. The technician wants to test whether a third-party service is to blame by starting Windows with every non-Microsoft service off, then turning them back on in groups. Which tool does this MOST efficiently?"
+        q: "A PC takes four minutes to boot. A technician wants to test whether a third-party service is to blame by starting Windows with every non-Microsoft service off, then turning them back on in groups. Which of the following tools does this MOST efficiently?"
         choices:
           - "System Configuration (msconfig), hiding Microsoft services and disabling the rest"
           - "The Services console, setting each third-party service to Manual"
@@ -134,7 +134,7 @@ units:
       - id: ap2-1z-b08
         type: mcq
         best: true
-        q: "A technician must copy 300 GB of departmental folders to a new file server over a link that sometimes drops. The NTFS permissions must come across, and an interrupted copy must resume rather than restart. Which method is BEST?"
+        q: "A technician must copy 300 GB of departmental folders to a new file server over a link that sometimes drops. The NTFS permissions must come across, and an interrupted copy must resume rather than restart. Which of the following methods is BEST?"
         choices:
           - "Drag the folders onto the new share in File Explorer"
           - "Back up the folders and restore the backup on the new server"
@@ -150,7 +150,7 @@ units:
       - id: ap2-1z-b09
         type: mcq
         best: true
-        q: "A domain policy should map drive S: for the Sales team. It works for everyone except one user. The technician wants to see which Group Policy Objects were actually applied to that user on that PC. Which command BEST shows this?"
+        q: "A domain policy should map drive S: for the Sales team. It works for everyone except one user. A technician wants to see which Group Policy Objects were actually applied to that user on that PC. Which of the following commands BEST shows this?"
         choices:
           - "gpupdate /force"
           - "net use"
@@ -166,7 +166,7 @@ units:
       - id: ap2-1z-b10
         type: mcq
         best: true
-        q: "A cleanup script must run on a shared Windows PC at 2 a.m. every night, whether or not anyone is signed in. Which method is BEST?"
+        q: "A cleanup script must run on a shared Windows PC at 2 a.m. every night, whether or not anyone is signed in. Which of the following methods is BEST?"
         choices:
           - "A Task Scheduler task set to run whether the user is signed in or not"
           - "A shortcut to the script in the All Users Startup folder"
@@ -182,7 +182,7 @@ units:
       - id: ap2-1z-b11
         type: mcq
         best: true
-        q: "A vendor's support article says to change one registry value to fix a printing fault. System Protection is turned off on the PC by company policy. What should the technician do FIRST?"
+        q: "A vendor's support article says to change one registry value to fix a printing fault. System Protection is turned off on the PC by company policy. Which of the following should the technician do FIRST?"
         choices:
           - "Make the change, then restart the print spooler service"
           - "Create a restore point before editing anything"
@@ -198,7 +198,7 @@ units:
       - id: ap2-1z-b12
         type: mcq
         best: true
-        q: "A PC dual-boots Windows 11 and Linux. Linux often refuses to write to the Windows NTFS partition, saying Windows is hibernated, even though the user chose Shut down. Which change BEST stops this?"
+        q: "A PC dual-boots Windows 11 and Linux. Linux often refuses to write to the Windows NTFS partition, saying Windows is hibernated, even though the user chose Shut down. Which of the following changes BEST stops this?"
         choices:
           - "Always use Restart, not Shut down, before booting into Linux"
           - "Turn off fast startup in Windows Power Options"
@@ -214,7 +214,7 @@ units:
       - id: ap2-1z-b13
         type: mcq
         best: true
-        q: "A 150-user domain needs a department share mapped as H: on whichever PC each user signs in to, and new PCs arrive every month. Which method is BEST?"
+        q: "A 150-user domain needs a department share mapped as H: on whichever PC each user signs in to, and new PCs arrive every month. Which of the following methods is BEST?"
         choices:
           - "Run net use on each PC as it is set up for its user"
           - "A Group Policy drive map for the department's group"
@@ -230,7 +230,7 @@ units:
       - id: ap2-1z-b14
         type: mcq
         best: true
-        q: "A Mac laptop is going in for a logic-board repair and the shop may replace its internal storage. The user wants every file, app and setting back afterwards, and has a spare external drive. What should the technician do FIRST?"
+        q: "A Mac laptop is going in for a logic board repair, and the repair shop may replace its internal storage. The user wants every file, app and setting back afterward and has a spare external drive. Which of the following should the technician do FIRST?"
         choices:
           - "Make sure iCloud Drive has finished syncing Desktop and Documents"
           - "Copy the user's home folder to the external drive in Finder"
@@ -246,7 +246,7 @@ units:
       - id: ap2-1z-b15
         type: mcq
         best: true
-        q: "A consultant's MacBook holds client contracts and travels everywhere with her. The firm's worry is someone reading the data after the laptop is stolen. Which setting BEST addresses that risk?"
+        q: "A consultant's MacBook holds client contracts and travels everywhere with the consultant. The company's worry is someone reading the data after the laptop is stolen. Which of the following settings BEST addresses that risk?"
         choices:
           - "Turn on FileVault"
           - "Require the password immediately after sleep or the screen saver"
@@ -262,7 +262,7 @@ units:
       - id: ap2-1z-b16
         type: mcq
         best: true
-        q: "A Mac application was installed from a .pkg file and added a background helper and a system extension. The user wants it removed completely. Which method is BEST?"
+        q: "A Mac application was installed from a .pkg file and added a background helper and a system extension. The user wants it removed completely. Which of the following methods is BEST?"
         choices:
           - "Drag the application from /Applications to the Trash"
           - "Remove its helper from Login Items in System Settings"
@@ -278,7 +278,7 @@ units:
       - id: ap2-1z-b17
         type: mcq
         best: true
-        q: "A Linux administrator adds a line to /etc/fstab so a new data disk mounts at boot. A mistake in that file can stop the system booting normally. What is the BEST way to check the entry before restarting?"
+        q: "A Linux administrator adds a line to /etc/fstab so a new data disk mounts at boot. A mistake in that file can stop the system from booting normally. Which of the following is the BEST way to check the entry before restarting?"
         choices:
           - "Reboot during a quiet period and watch the console"
           - "Run fsck on the new disk"
@@ -294,7 +294,7 @@ units:
       - id: ap2-1z-b18
         type: mcq
         best: true
-        q: "A junior Linux administrator must be able to install updates with apt on a shared server, and the organisation enforces least privilege. Which approach is BEST?"
+        q: "A junior Linux administrator must be able to install updates with apt on a shared server, and the organization enforces the principle of least privilege. Which of the following approaches is BEST?"
         choices:
           - "A sudoers rule letting the user run only apt as root"
           - "Give the user the root password so they can use su"
@@ -310,7 +310,7 @@ units:
       - id: ap2-1z-b19
         type: mcq
         best: true
-        q: "A server was renamed from 'files01' to 'files02'. On a Linux workstation, the technician must find every configuration file under /etc that still contains the old name. Which command is BEST?"
+        q: "A server was renamed from 'files01' to 'files02'. On a Linux workstation, a technician must find every configuration file under /etc that still contains the old name. Which of the following commands is BEST?"
         choices:
           - "find /etc -name '*files01*'"
           - "grep -rl files01 /etc"
@@ -326,7 +326,7 @@ units:
       - id: ap2-1z-b20
         type: mcq
         best: true
-        q: "On one Ubuntu desktop, a single internal web server's name resolves to the wrong address. Other names and other PCs are fine. What should the technician do FIRST?"
+        q: "On one Ubuntu desktop, a single internal web server's name resolves to the wrong address. Other names and other PCs are fine. Which of the following should the technician do FIRST?"
         choices:
           - "Add the correct address for the server to /etc/hosts"
           - "Point the desktop at a different DNS server"
@@ -342,7 +342,7 @@ units:
       - id: ap2-1z-b21
         type: mcq
         best: true
-        q: "A technician must install a diagramming tool on Ubuntu workstations. The same version is in the distribution's official repository and is also offered as a .deb file on a blog. Which method is BEST?"
+        q: "A technician must install a diagramming tool on Ubuntu workstations. The same version is in the distribution's official repository and is also offered as a .deb file on a blog. Which of the following methods is BEST?"
         choices:
           - "Install it with apt from the official repository"
           - "Download the .deb from the blog and install it with dpkg"
@@ -358,7 +358,7 @@ units:
       - id: ap2-1z-b22
         type: mcq
         best: true
-        q: "IT plans to roll out a new videoconferencing client to 300 staff at a site with a modest internet link. Which step BEST reduces the risk to the business?"
+        q: "IT plans to roll out a new videoconferencing client to 300 staff members at a site with a modest internet link. Which of the following steps BEST reduces the risk to the business?"
         choices:
           - "Confirm that every PC meets the published system requirements"
           - "Hold training sessions before the launch date"
@@ -374,7 +374,7 @@ units:
       - id: ap2-1z-b23
         type: mcq
         best: true
-        q: "A company issues Macs to staff, who buy work apps with their personal Apple IDs. When people leave, the paid apps leave with them. Which approach BEST fixes this?"
+        q: "A company issues Macs to staff members, who buy work apps with their personal Apple IDs. When people leave, the paid apps leave with them. Which of the following approaches BEST fixes this?"
         choices:
           - "Have every employee create an Apple ID using their work email"
           - "Share one company Apple ID across all the Macs"
@@ -390,7 +390,7 @@ units:
       - id: ap2-1z-b24
         type: mcq
         best: true
-        q: "A team emails a budget spreadsheet back and forth, and edits keep getting lost between versions. All staff have the company's cloud productivity suite. Which change BEST solves this?"
+        q: "A team emails a budget spreadsheet back and forth, and edits keep getting lost between versions. All staff members have the company's cloud productivity suite. Which of the following changes BEST solves this?"
         choices:
           - "Agree a file-naming rule with the date and editor's initials"
           - "Keep one copy in shared cloud storage and edit it together"
@@ -406,7 +406,7 @@ units:
       - id: ap2-1z-b25
         type: mcq
         best: true
-        q: "A user reads company mail on a laptop, a tablet and a phone. The laptop uses POP3, and messages read there vanish from the other devices. The mail server supports every common protocol. Which change is BEST?"
+        q: "A user reads company mail on a laptop, a tablet and a phone. The laptop uses POP3, and messages read there vanish from the other devices. The mail server supports every common protocol. Which of the following changes is BEST?"
         choices:
           - "Switch the laptop to IMAP or the server's own sync protocol"
           - "Set the POP3 client to leave a copy of messages on the server"
@@ -441,7 +441,7 @@ units:
       - id: ap2-2z-b01
         type: mcq
         best: true
-        q: "An infected PC has been quarantined from the network. Its anti-malware definitions are three weeks old, and policy forbids reconnecting it until it is clean. What is the BEST way to update the definitions?"
+        q: "An infected PC has been quarantined from the network. Its anti-malware definitions are three weeks old, and policy forbids reconnecting it until it is clean. Which of the following is the BEST way to update the definitions?"
         choices:
           - "Reconnect it to the LAN for the few minutes the download needs"
           - "Scan with the current definitions and update them afterwards"
@@ -457,7 +457,7 @@ units:
       - id: ap2-2z-b02
         type: mcq
         best: true
-        q: "A company's ground-floor reception has full-height glass walls facing a car park. A risk review names a vehicle being driven into the building as the main physical threat. Which control BEST addresses it?"
+        q: "A company's ground-floor reception has full-height glass walls facing a car park. A risk review names a vehicle being driven into the building as the main physical threat. Which of the following controls BEST addresses it?"
         choices:
           - "A security guard posted at reception"
           - "Video surveillance covering the car park"
@@ -473,7 +473,7 @@ units:
       - id: ap2-2z-b03
         type: mcq
         best: true
-        q: "A small server room is used by four administrators. The auditor requires each entry to be logged against a person, and the means of entry must not work if lent to a colleague. Which control BEST meets this?"
+        q: "A small server room is used by four administrators. The auditor requires each entry to be logged against a person, and the means of entry must not work if lent to a colleague. Which of the following controls BEST meets this?"
         choices:
           - "A fingerprint scanner on the door"
           - "A badge reader on the door"
@@ -489,7 +489,7 @@ units:
       - id: ap2-2z-b04
         type: mcq
         best: true
-        q: "An audit found that staff sometimes email spreadsheets containing customer card numbers to personal addresses. Management wants such messages stopped before they leave. Which control is BEST?"
+        q: "An audit found that staff members sometimes email spreadsheets containing customer card numbers to personal addresses. Management wants such messages stopped before they leave. Which of the following controls is BEST?"
         choices:
           - "Encrypt all outgoing email"
           - "Add the rule to the acceptable use policy and train staff"
@@ -505,12 +505,12 @@ units:
       - id: ap2-2z-b05
         type: mcq
         best: true
-        q: "Consultants carry reports on USB flash drives to client sites, where they open them on the clients' Windows PCs. A lost drive must not expose the reports. Which protection is BEST?"
+        q: "Consultants carry reports on USB flash drives to client sites, where they open them on the clients' Windows PCs. A lost drive must not expose the reports. Which of the following protections is BEST?"
         choices:
           - "Encrypting File System (EFS) on the report files"
           - "Password-protected ZIP archives of the reports"
           - "BitLocker on the consultants' laptops"
-          - "BitLocker To Go on each drive"
+          - "BitLocker-To-Go on each drive"
         answer: 3
         why: "BitLocker To Go encrypts the whole removable drive and unlocks it with a password on any recent Windows PC."
         whys:
@@ -521,7 +521,7 @@ units:
       - id: ap2-2z-b06
         type: mcq
         best: true
-        q: "Accounts payable receives an email from a long-standing supplier's genuine address asking that future payments go to a new bank account. Which action BEST protects the company?"
+        q: "Accounts payable receives an email from a long-standing supplier's genuine address asking that future payments go to a new bank account. Which of the following actions BEST protects the company?"
         choices:
           - "Reply to the email asking the supplier to confirm"
           - "Check the email headers for signs of spoofing"
@@ -537,7 +537,7 @@ units:
       - id: ap2-2z-b07
         type: mcq
         best: true
-        q: "A lab PC runs an end-of-life version of Windows because the instrument software works on nothing newer. It cannot be replaced for a year. Which measure BEST reduces the risk meanwhile?"
+        q: "A lab PC runs an end-of-life version of Windows because the instrument software works on nothing newer. It cannot be replaced for a year. Which of the following measures BEST reduces the risk in the meantime?"
         choices:
           - "Install the most recent antivirus that still supports that version"
           - "Restrict the PC's user account to standard rights"
@@ -553,7 +553,7 @@ units:
       - id: ap2-2z-b08
         type: mcq
         best: true
-        q: "An attacker used a stolen laptop's saved VPN connection to reach every server on the internal network. The company wants a design in which being on the network grants nothing by itself. Which approach BEST fits?"
+        q: "An attacker used a stolen laptop's saved VPN connection to reach every server on the internal network. The company wants a design in which being on the network grants nothing by itself. Which of the following approaches BEST fits?"
         choices:
           - "Require MFA whenever the VPN connects"
           - "Zero Trust, verifying user and device for every request"
@@ -569,7 +569,7 @@ units:
       - id: ap2-2z-b09
         type: mcq
         best: true
-        q: "A folder named HR-Confidential sits inside a share that all staff can read. It must stay at the same path, because an HR workflow uses it, but only the HR group may open it. Which change is BEST?"
+        q: "A folder named HR-Confidential sits inside a share that all staff members can read. It must stay at the same path, because an HR workflow uses it, but only the HR group may open it. Which of the following changes is BEST?"
         choices:
           - "Disable inheritance on it, remove staff access and grant HR"
           - "Add a Deny permission for the Everyone group on that folder"
@@ -585,7 +585,7 @@ units:
       - id: ap2-2z-b10
         type: mcq
         best: true
-        q: "A user's daily account is a local administrator, and she clicks Yes on every UAC prompt without reading it. She occasionally needs admin rights for approved tasks. Which change BEST reduces the risk?"
+        q: "A user's daily account is a local administrator, and the user clicks Yes on every UAC prompt without reading it. The user occasionally needs administrator rights for approved tasks. Which of the following changes BEST reduces the risk?"
         choices:
           - "Set UAC to 'Always notify'"
           - "Train her to read UAC prompts before clicking"
@@ -601,7 +601,7 @@ units:
       - id: ap2-2z-b11
         type: mcq
         best: true
-        q: "Printed customer lists were found in the open recycling skip behind the office. Which control BEST prevents this kind of exposure?"
+        q: "Printed customer lists were found in the open recycling skip behind the office. Which of the following controls BEST prevents this kind of exposure?"
         choices:
           - "Lock the recycling skip"
           - "Locked shred bins at each printer, emptied by a shredding service"
@@ -617,7 +617,7 @@ units:
       - id: ap2-2z-b12
         type: mcq
         best: true
-        q: "Staff travel to conferences and hotels and connect to whatever Wi-Fi is offered. At one event an evil twin access point captured traffic from several laptops. Which control BEST protects travelling staff?"
+        q: "Staff members travel to conferences and hotels and connect to whatever Wi-Fi is offered. At one event, an evil twin access point captured traffic from several laptops. Which of the following controls BEST protects traveling staff?"
         choices:
           - "An always-on VPN on the laptops"
           - "Telling staff to check for the padlock in the browser"
@@ -633,7 +633,7 @@ units:
       - id: ap2-2z-b13
         type: mcq
         best: true
-        q: "A zero-day flaw in the company's PDF reader is being exploited through attachments. No patch exists yet, and the vendor's advisory says turning off the reader's JavaScript support blocks the attack. Which action is BEST for now?"
+        q: "A zero-day flaw in the company's PDF reader is being exploited through attachments. No patch exists yet, and the vendor's advisory says turning off the reader's JavaScript support blocks the attack. Which of the following actions is BEST for now?"
         choices:
           - "Wait for the vendor's patch and install it as soon as it is released"
           - "Remind staff not to open unexpected attachments"
@@ -649,7 +649,7 @@ units:
       - id: ap2-2z-b14
         type: mcq
         best: true
-        q: "A third of the company's laptops miss monthly patches because they connect to the office network only a few times a year. Which change BEST fixes this?"
+        q: "A third of the company's laptops miss monthly patches because they connect to the office network only a few times a year. Which of the following changes BEST fixes this?"
         choices:
           - "Email those users monthly reminders to run Windows Update"
           - "Manage updates through a cloud service that reaches them anywhere"
@@ -665,7 +665,7 @@ units:
       - id: ap2-2z-b15
         type: mcq
         best: true
-        q: "An alert shows Word starting PowerShell, which runs an encoded command entirely in memory. Full antivirus scans find no malicious file on disk. Which tool is BEST suited to detecting and stopping this kind of attack?"
+        q: "An alert shows Word starting PowerShell, which runs an encoded command entirely in memory. Full antivirus scans find no malicious file on disk. Which of the following tools is BEST suited to detecting and stopping this kind of attack?"
         choices:
           - "Endpoint detection and response (EDR)"
           - "A second signature-based antivirus product"
@@ -681,7 +681,7 @@ units:
       - id: ap2-2z-b16
         type: mcq
         best: true
-        q: "A home PC's malware has been removed twice, once by a Safe Mode scan and once by a scan from a preinstallation environment, and each time it returned within two days. The user's documents are backed up and the backup has been scanned clean. Which step is BEST now?"
+        q: "A home PC's malware has been removed twice, once by a safe mode scan and once by a scan from a preinstallation environment, and each time it returned within two days. The user's documents are backed up, and the backup has been scanned clean. Which of the following steps is BEST now?"
         choices:
           - "Scan again from boot media using a different anti-malware product"
           - "Return Windows to a restore point from before the infection"
@@ -697,7 +697,7 @@ units:
       - id: ap2-2z-b17
         type: mcq
         best: true
-        q: "Every PC was imaged with the same local administrator password, which has never changed. Technicians still need local admin access when a PC loses its domain connection. Which change is BEST?"
+        q: "Every PC was imaged with the same local administrator password, which has never changed. Technicians still need local administrator access when a PC loses its domain connection. Which of the following changes is BEST?"
         choices:
           - "Change the shared password once a year"
           - "A unique, random password per PC, stored and rotated centrally"
@@ -713,7 +713,7 @@ units:
       - id: ap2-2z-b18
         type: mcq
         best: true
-        q: "Company-owned phones keep running outdated OS versions because staff postpone updates. The phones read company email and are enrolled in MDM. Which measure BEST ensures they are patched?"
+        q: "Company-owned phones keep running outdated OS versions because staff members postpone updates. The phones read company email and are enrolled in MDM. Which of the following measures BEST ensures they are patched?"
         choices:
           - "Send staff a monthly reminder to update"
           - "Patch phones by hand when staff bring them to IT"
@@ -729,7 +729,7 @@ units:
       - id: ap2-2z-b19
         type: mcq
         best: true
-        q: "Field engineers' phones hold customer site plans. A phone was found by a stranger who tried many PINs before handing it in. Which setting BEST protects the data if this happens again?"
+        q: "Field engineers' phones hold customer site plans. A phone was found by a stranger who tried many PINs before handing it in. Which of the following settings BEST protects the data if this happens again?"
         choices:
           - "Erase the device after ten failed unlock attempts"
           - "Lengthen the PIN from four to six digits"
@@ -745,7 +745,7 @@ units:
       - id: ap2-2z-b20
         type: mcq
         best: true
-        q: "A solid-state drive that held patient records has failed in a clinic's PC and cannot be wiped. It is under warranty, and the manufacturer's standard process is to swap it for a free replacement once the faulty drive is returned. Which action BEST meets the clinic's data-protection duty?"
+        q: "A solid-state drive that held patient records has failed in a clinic's PC and cannot be wiped. It is under warranty, and the manufacturer's standard process is to swap it for a free replacement once the faulty drive is returned. Which of the following actions BEST meets the clinic's data protection duty?"
         choices:
           - "Return it, trusting the manufacturer to handle returned drives securely"
           - "Degauss it, then return it for the warranty swap"
@@ -761,7 +761,7 @@ units:
       - id: ap2-2z-b21
         type: mcq
         best: true
-        q: "A malware-infected office PC used UPnP to open inbound ports on the small office router. The office needs only one inbound port, for its camera recorder. Which change BEST prevents a repeat?"
+        q: "A malware-infected office PC used UPnP to open inbound ports on the small office router. The office needs only one inbound port, for its camera recorder. Which of the following changes BEST prevents a repeat?"
         choices:
           - "Keep UPnP enabled but update the router firmware"
           - "Disable UPnP and forward one port by hand"
@@ -777,7 +777,7 @@ units:
       - id: ap2-2z-b22
         type: mcq
         best: true
-        q: "A small business hosts its own public web server in the office. It sits on the same LAN as the staff PCs, with port 443 forwarded to it. Which change BEST limits the harm if the web server is compromised?"
+        q: "A small business hosts its own public web server in the office. It sits on the same LAN as the staff PCs, with port 443 forwarded to it. Which of the following changes BEST limits the harm if the web server is compromised?"
         choices:
           - "Turn on the host firewall on the web server"
           - "Patch the web server every week"
@@ -793,7 +793,7 @@ units:
       - id: ap2-2z-b23
         type: mcq
         best: true
-        q: "Staff in hotels find that some websites are redirected, and testing shows the hotel networks are tampering with DNS answers. Which browser setting BEST addresses this?"
+        q: "Staff members in hotels find that some websites are redirected, and testing shows the hotel networks are tampering with DNS answers. Which of the following browser settings BEST addresses this?"
         choices:
           - "Turn on secure DNS (DNS over HTTPS)"
           - "Use private browsing mode"
@@ -809,7 +809,7 @@ units:
       - id: ap2-2z-b24
         type: mcq
         best: true
-        q: "New hires get their access by copying the account of a long-serving colleague in the same job, and audits keep finding rights the new hire does not need. Which change BEST fixes this?"
+        q: "New hires get their access by copying the account of a long-serving colleague in the same job, and audits keep finding rights the new hire does not need. Which of the following changes BEST fixes this?"
         choices:
           - "Copy the colleague's account, then remove extras the manager points out"
           - "Review every account's rights each quarter"
@@ -825,7 +825,7 @@ units:
       - id: ap2-2z-b25
         type: mcq
         best: true
-        q: "A new VPN appliance can keep its own user list or check sign-ins against a RADIUS server linked to the directory. The company wants leavers to lose VPN access the moment their directory account is disabled. Which configuration is BEST?"
+        q: "A new VPN appliance can keep its own user list or check sign-ins against a RADIUS server linked to the directory. The company wants employees who leave to lose VPN access the moment their directory account is disabled. Which of the following configurations is BEST?"
         choices:
           - "Create local VPN accounts and delete them at off-boarding"
           - "Use RADIUS to check sign-ins against the directory"
@@ -861,7 +861,7 @@ units:
       - id: ap2-3z-b01
         type: mcq
         best: true
-        q: "An older line-of-business installer stops with a message that it needs .NET Framework 3.5. The PC runs Windows 11, and the vendor confirms the application is supported there. Which action is BEST?"
+        q: "An older line-of-business installer stops with a message that it needs .NET Framework 3.5. The PC runs Windows 11, and the vendor confirms the application is supported there. Which of the following actions is BEST?"
         choices:
           - "Run the installer in compatibility mode for Windows 7"
           - "Install a .NET 3.5 package downloaded from a third-party site"
@@ -877,7 +877,7 @@ units:
       - id: ap2-3z-b02
         type: mcq
         best: true
-        q: "An accounting program crashes every time a user prints to one particular printer. Printing to any other printer from the same program works, and the program is fully up to date. Which action is BEST?"
+        q: "An accounting program crashes every time a user prints to one particular printer. Printing to any other printer from the same program works, and the program is fully up to date. Which of the following actions is BEST?"
         choices:
           - "Update or reinstall that printer's driver"
           - "Reinstall the accounting program"
@@ -893,7 +893,7 @@ units:
       - id: ap2-3z-b03
         type: mcq
         best: true
-        q: "A monitoring service set to Automatic fails at every boot with a timeout, but starts normally if a technician starts it by hand a few minutes later. Event Viewer shows it gave up waiting for a network resource. Which change is BEST?"
+        q: "A monitoring service set to Automatic fails at every boot with a timeout, but starts normally if a technician starts it manually a few minutes later. Event Viewer shows it gave up waiting for a network resource. Which of the following changes is BEST?"
         choices:
           - "Reinstall the monitoring software"
           - "Add a scheduled task that restarts the service every hour"
@@ -909,7 +909,7 @@ units:
       - id: ap2-3z-b04
         type: mcq
         best: true
-        q: "A PC with 4 GB of RAM is very slow. Task Manager shows memory 97% in use and the disk busy paging. No single process is abnormal, and the user needs all of these applications open together. Which action BEST fixes the slowness?"
+        q: "A user reports that a PC with 4 GB of RAM is very slow. Task Manager shows memory 97% in use and the disk busy paging. No single process is abnormal, and the user needs all of these applications open together. Which of the following actions BEST fixes the slowness?"
         choices:
           - "Turn off Windows visual effects"
           - "Add more RAM"
@@ -925,7 +925,7 @@ units:
       - id: ap2-3z-b05
         type: mcq
         best: true
-        q: "Typing on a user's phone lags by a second or more, but scrolling and other apps are smooth. The user installed a third-party keyboard app last month. What should the technician try FIRST?"
+        q: "A user reports that typing on a phone lags by a second or more, but scrolling and other apps are smooth. The user installed a third-party keyboard app last month. Which of the following should the technician try FIRST?"
         choices:
           - "Switch to the built-in keyboard and test again"
           - "Clear the cache of every app on the phone"
@@ -941,7 +941,7 @@ units:
       - id: ap2-3z-b06
         type: mcq
         best: true
-        q: "Since a 'registry cleaner' was run, one CAD program refuses to start, with an error naming a missing DLL that belongs to the program. Other programs work. Which action is BEST?"
+        q: "Since a 'registry cleaner' was run, one CAD program refuses to start, with an error naming a missing DLL that belongs to the program. Other programs work. Which of the following actions is BEST?"
         choices:
           - "Download the missing DLL from a DLL download website"
           - "Run sfc /scannow"
@@ -957,7 +957,7 @@ units:
       - id: ap2-3z-b07
         type: mcq
         best: true
-        q: "A laptop is stuck in an Automatic Repair loop after a power cut, and the firmware now reports a SMART warning for its SSD. The user's documents are not backed up anywhere. What should the technician do FIRST?"
+        q: "A laptop is stuck in an Automatic Repair loop after a power outage, and the firmware now reports a SMART warning for its SSD. The user's documents are not backed up anywhere. Which of the following should the technician do FIRST?"
         choices:
           - "Run Startup Repair from the recovery environment again"
           - "Run chkdsk /f on the system drive"
@@ -973,7 +973,7 @@ units:
       - id: ap2-3z-b08
         type: mcq
         best: true
-        q: "A PC has been unstable since a utility bundle installed several drivers yesterday. Uninstalling the utility did not help. A restore point from just before the install exists. Which action is BEST?"
+        q: "A PC has been unstable since a utility bundle installed several drivers yesterday. Uninstalling the utility did not help. A restore point from just before the install exists. Which of the following actions is BEST?"
         choices:
           - "Reset this PC and keep personal files"
           - "Restore the PC to that restore point"
@@ -989,7 +989,7 @@ units:
       - id: ap2-3z-b09
         type: mcq
         best: true
-        q: "After a phone OS update, the phone no longer connects to the user's car over Bluetooth. Other phones still connect to the car, and the phone's earbuds work. Which action is BEST to try first?"
+        q: "A user reports that after a phone OS update, the phone no longer connects to the user's car over Bluetooth. Other phones still connect to the car, and the phone's earbuds work. Which of the following actions is BEST to try FIRST?"
         choices:
           - "Remove the pairing on both phone and car, then pair again"
           - "Reset all network settings on the phone, then pair the car again"
@@ -1005,7 +1005,7 @@ units:
       - id: ap2-3z-b10
         type: mcq
         best: true
-        q: "Network monitoring shows a desktop uploading several gigabytes each night to an unfamiliar cloud storage service, and an upload is running now. The user has never used that service, and no approved backup or sync software on the PC uses it. What should the technician do FIRST?"
+        q: "Network monitoring shows a desktop uploading several gigabytes each night to an unfamiliar cloud storage service, and an upload is running now. The user has never used that service, and no approved backup or sync software on the PC uses it. Which of the following should the technician do FIRST?"
         choices:
           - "Block that cloud service's domain at the firewall"
           - "Ask the user's manager whether anyone else uses the PC"
@@ -1021,7 +1021,7 @@ units:
       - id: ap2-3z-b11
         type: mcq
         best: true
-        q: "An Android phone has rebooted randomly several times a day since the user installed a batch of new apps. In safe mode it runs for a whole day without rebooting. What is the BEST next step?"
+        q: "A user reports that an Android phone has rebooted randomly several times a day since the user installed a batch of new apps. In safe mode it runs for a whole day without rebooting. Which of the following is the BEST next step?"
         choices:
           - "Factory reset the phone"
           - "Replace the battery"
@@ -1037,7 +1037,7 @@ units:
       - id: ap2-3z-b12
         type: mcq
         best: true
-        q: "Since a file server was decommissioned, one user's sign-in hangs for about 30 seconds, and File Explorer shows a red X on drive M:, which still points to that server. Which action is BEST?"
+        q: "Since a file server was decommissioned, one user's sign-in hangs for about 30 seconds, and File Explorer shows a red X on drive M:, which still points to that server. Which of the following actions is BEST?"
         choices:
           - "Rebuild the user's Windows profile"
           - "Remove the stale M: drive mapping"
@@ -1053,7 +1053,7 @@ units:
       - id: ap2-3z-b13
         type: mcq
         best: true
-        q: "After the company switched antivirus vendors, one PC has no network access. Its adapter shows connected, and both the old and the new security suites are still installed, each with its own firewall. Which action is BEST?"
+        q: "After the company switched antivirus vendors, one PC has no network access. Its adapter shows connected, and both the old and the new security suites are still installed, each with its own firewall. Which of the following actions is BEST?"
         choices:
           - "Remove the old suite with its vendor's removal tool"
           - "Reset the TCP/IP stack and Winsock with netsh, then restart"
@@ -1069,7 +1069,7 @@ units:
       - id: ap2-3z-b14
         type: mcq
         best: true
-        q: "MDM reports that a company-owned phone has been jailbroken. Policy says a non-compliant device loses access to company data until it is restored to a compliant state. What should happen FIRST?"
+        q: "MDM reports that a company-owned phone has been jailbroken. Policy says a noncompliant device loses access to company data until it is restored to a compliant state. Which of the following should happen FIRST?"
         choices:
           - "Wipe the phone remotely"
           - "Phone the user first to ask why and by whom it was jailbroken"
@@ -1085,7 +1085,7 @@ units:
       - id: ap2-3z-b15
         type: mcq
         best: true
-        q: "A user enabled the memory overclocking profile (XMP) in the firmware last night. Since then, applications crash at random and Windows occasionally freezes. What should the technician do FIRST?"
+        q: "A user enabled the memory overclocking profile (XMP) in the firmware last night. Since then, applications crash at random, and Windows occasionally freezes. Which of the following should the technician do FIRST?"
         choices:
           - "Reinstall the graphics driver"
           - "Run sfc /scannow"
@@ -1101,7 +1101,7 @@ units:
       - id: ap2-3z-b16
         type: mcq
         best: true
-        q: "A laptop connects to the office Wi-Fi but cannot reach anything, while every other device works. Last weekend the user followed a guide to give the laptop a fixed IP address so a home printer would work. What is the MOST likely cause?"
+        q: "A laptop connects to the office Wi-Fi but cannot reach anything, while every other device works. Last weekend the user followed a guide to give the laptop a fixed IP address so a home printer would work. Which of the following is MOST likely the cause?"
         choices:
           - "The office DHCP server has run out of addresses"
           - "The fixed home address settings are still on the adapter"
@@ -1117,7 +1117,7 @@ units:
       - id: ap2-3z-b17
         type: mcq
         best: true
-        q: "After a new endpoint protection agent was rolled out, an in-house reporting tool fails to start on every PC with the agent. The agent's log shows it blocking one of the tool's files. The tool is signed and built by the company's own developers. What is the BEST action?"
+        q: "After a new endpoint protection agent was rolled out, an in-house reporting tool fails to start on every PC with the agent. The agent's log shows it blocking one of the tool's files. The tool is signed and built by the company's own developers. Which of the following is the BEST action?"
         choices:
           - "Confirm it is a false positive, then add a narrow exclusion"
           - "Uninstall the endpoint agent from the affected PCs"
@@ -1133,7 +1133,7 @@ units:
       - id: ap2-3z-b18
         type: mcq
         best: true
-        q: "A newly domain-joined PC takes several minutes to reach the sign-in screen, Group Policy often fails to apply, and file shares open slowly. Its network adapter uses a public DNS server set by hand. Which change is BEST?"
+        q: "A newly domain-joined PC takes several minutes to reach the sign-in screen, Group Policy often fails to apply, and file shares open slowly. Its network adapter uses a public DNS server set manually. Which of the following changes is BEST?"
         choices:
           - "Add the domain controller to the PC's hosts file"
           - "Remove the PC from the domain and join it again"
@@ -1149,7 +1149,7 @@ units:
       - id: ap2-3z-b19
         type: mcq
         best: true
-        q: "Every weekday around 10 a.m., a PC slows down for half an hour. Task Manager then shows 'Antimalware Service Executable' using most of the CPU and disk, and Defender's scheduled scan is set for 10:00. What is the BEST action?"
+        q: "Every weekday around 10 a.m., a PC slows down for half an hour. Task Manager then shows 'Antimalware Service Executable' using most of the CPU and disk, and Defender's scheduled scan is set for 10:00. Which of the following is the BEST action?"
         choices:
           - "Turn off Microsoft Defender real-time protection"
           - "Reschedule the scan to an idle time, such as lunchtime"
@@ -1165,7 +1165,7 @@ units:
       - id: ap2-3z-b20
         type: mcq
         best: true
-        q: "On a shared Windows PC, the Start menu and search do not work for one user. Other users are fine, and sfc and DISM find nothing wrong. Which fix is BEST?"
+        q: "On a shared Windows PC, the Start menu and search do not work for one user. Other users are fine, and sfc and DISM find nothing wrong. Which of the following fixes is BEST?"
         choices:
           - "Reinstall Windows, keeping personal files"
           - "Restore the PC to last week's restore point"
@@ -1181,7 +1181,7 @@ units:
       - id: ap2-3z-b21
         type: mcq
         best: true
-        q: "One user's browser has become slow and freezes for seconds at a time. Another browser on the same PC is fast, and the slow one has fourteen extensions. Which action is BEST to try first?"
+        q: "A user reports that the browser has become slow and freezes for seconds at a time. Another browser on the same PC is fast, and the slow one has fourteen extensions. Which of the following actions is BEST to try FIRST?"
         choices:
           - "Disable all extensions, then re-enable them one at a time"
           - "Uninstall the browser, reinstall it and sign back in to sync"
@@ -1217,7 +1217,7 @@ units:
       - id: ap2-4z-b01
         type: mcq
         best: true
-        q: "After two hours, a technician solves an unusual email-profile fault that other users are likely to hit. What is the BEST way to make the fix reusable?"
+        q: "After two hours, a technician solves an unusual email profile fault that other users are likely to hit. Which of the following is the BEST way to make the fix reusable?"
         choices:
           - "Email the steps to the rest of the help-desk team"
           - "Write detailed notes in the ticket before closing it"
@@ -1233,7 +1233,7 @@ units:
       - id: ap2-4z-b02
         type: mcq
         best: true
-        q: "An employee is being dismissed at a meeting at 3 p.m. today. Which off-boarding step should be done FIRST, at the time of the meeting?"
+        q: "An employee is being dismissed at a meeting at 3 p.m. today. Which of the following off-boarding steps should be done FIRST, at the time of the meeting?"
         choices:
           - "Archive the employee's mailbox"
           - "Disable the employee's accounts"
@@ -1249,7 +1249,7 @@ units:
       - id: ap2-4z-b03
         type: mcq
         best: true
-        q: "During an approved change in the maintenance window, an update to the ordering application fails partway and the application will not start. The window ends in 30 minutes. What should the team do?"
+        q: "During an approved change in the maintenance window, an update to the ordering application fails partway, and the application will not start. The window ends in 30 minutes. Which of the following should the team do?"
         choices:
           - "Carry out the documented rollback plan"
           - "Keep troubleshooting until the update works"
@@ -1265,7 +1265,7 @@ units:
       - id: ap2-4z-b04
         type: mcq
         best: true
-        q: "A technician is preparing a request to upgrade the accounting software on twenty PCs. Which of these should be done FIRST?"
+        q: "A technician is preparing a request to upgrade the accounting software on twenty PCs. Which of the following should be done FIRST?"
         choices:
           - "Get the change board's approval"
           - "Book the change into the next maintenance window"
@@ -1281,7 +1281,7 @@ units:
       - id: ap2-4z-b05
         type: mcq
         best: true
-        q: "Laptop records are kept in three technicians' separate spreadsheets, and an audit could not match devices to staff or warranty dates. Which change BEST fixes this?"
+        q: "Laptop records are kept in three technicians' separate spreadsheets, and an audit could not match devices to staff members or warranty dates. Which of the following changes BEST fixes this?"
         choices:
           - "Merge the three spreadsheets into one shared file"
           - "Run a physical audit of every laptop once a year"
@@ -1297,7 +1297,7 @@ units:
       - id: ap2-4z-b06
         type: mcq
         best: true
-        q: "A laser printer's toner cartridge split and spilled powder over the paper path inside the printer. Which cleanup method is BEST?"
+        q: "A laser printer's toner cartridge split and spilled powder over the paper path inside the printer. Which of the following cleanup methods is BEST?"
         choices:
           - "A toner vacuum, wearing a suitable mask"
           - "An ordinary office vacuum cleaner"
@@ -1313,7 +1313,7 @@ units:
       - id: ap2-4z-b07
         type: mcq
         best: true
-        q: "A regulator requires every user to see a notice about monitoring and authorised use before signing in to any workstation. The company has 300 domain PCs. Which method is BEST?"
+        q: "A regulator requires every user to see a notice about monitoring and authorized use before signing in to any workstation. The company has 300 domain PCs. Which of the following methods is BEST?"
         choices:
           - "A printed notice fixed beside each workstation"
           - "A logon banner set through Group Policy"
@@ -1329,7 +1329,7 @@ units:
       - id: ap2-4z-b08
         type: mcq
         best: true
-        q: "A customer's four-year-old laptop needs a new motherboard, which will cost about 70% of the price of a comparable new laptop. What should the technician do?"
+        q: "A customer's four-year-old laptop needs a new motherboard, which will cost about 70% of the price of a comparable new laptop. Which of the following should the technician do?"
         choices:
           - "Order the motherboard, since the customer asked for a repair"
           - "Recommend a new laptop and close the repair ticket"
@@ -1345,7 +1345,7 @@ units:
       - id: ap2-4z-b09
         type: mcq
         best: true
-        q: "A technician has fixed a fault that used to appear only once or twice a week. Which way of finishing the job BEST serves the customer?"
+        q: "A technician has fixed a fault that used to appear only once or twice a week. Which of the following ways of finishing the job BEST serves the customer?"
         choices:
           - "Close the ticket once the fault cannot be reproduced"
           - "Ask the customer to call back if the fault returns"
@@ -1361,7 +1361,7 @@ units:
       - id: ap2-4z-b10
         type: mcq
         best: true
-        q: "A small office keeps its file server in a closed wooden cupboard. In summer it overheats and shuts itself down, although the office itself stays at a comfortable temperature. It cannot be moved this year. Which action BEST addresses the cause?"
+        q: "A small office keeps its file server in a closed wooden cupboard. In summer it overheats and shuts itself down, although the office itself stays at a comfortable temperature. It cannot be moved this year. Which of the following actions BEST addresses the cause?"
         choices:
           - "Ventilate the cupboard so hot air can escape"
           - "Clean the server's fans with compressed air every month"
@@ -1377,7 +1377,7 @@ units:
       - id: ap2-4z-b11
         type: mcq
         best: true
-        q: "A technician is fitting a new expansion card in a desktop at a user's desk. There is no ESD mat, but the technician has a wrist strap. Which approach is BEST?"
+        q: "A technician is fitting a new expansion card in a desktop at a user's desk. There is no ESD mat, but the technician has a wrist strap. Which of the following approaches is BEST?"
         choices:
           - "Leave the PC plugged in but switched off, so the case stays grounded"
           - "Unplug the PC and clip the strap to bare chassis metal"
@@ -1393,7 +1393,7 @@ units:
       - id: ap2-4z-b12
         type: mcq
         best: true
-        q: "Workstations in a small office reboot several times a week when the lights dim briefly. Which device BEST stops this?"
+        q: "Workstations in a small office reboot several times a week when the lights dim briefly. Which of the following devices BEST stops this?"
         choices:
           - "A surge suppressor for each workstation"
           - "A higher-wattage power supply in each PC"
@@ -1409,7 +1409,7 @@ units:
       - id: ap2-4z-b13
         type: mcq
         best: true
-        q: "The facilities team buys a new cleaning solvent for printer rollers. A technician needs to know how to store it, what protection to wear and how to dispose of it. Which source is BEST?"
+        q: "The facilities team buys a new cleaning solvent for printer rollers. A technician needs to know how to store it, what protection to wear and how to dispose of it. Which of the following sources is BEST?"
         choices:
           - "The product's safety data sheet (SDS/MSDS)"
           - "The printer manufacturer's service manual"
@@ -1425,7 +1425,7 @@ units:
       - id: ap2-4z-b14
         type: mcq
         best: true
-        q: "While reimaging a PC, a technician notices that the user's files include other employees' salary and medical records, which the user's role should never see. What should the technician do?"
+        q: "While reimaging a PC, a technician notices that the user's files include other employees' salary and medical records, which the user's role should never see. Which of the following should the technician do?"
         choices:
           - "Delete the folder, since the user should not have it"
           - "Ask the user why the files are on the PC"
@@ -1441,7 +1441,7 @@ units:
       - id: ap2-4z-b15
         type: mcq
         best: true
-        q: "A user asks IT to delete a seven-year-old folder of invoices to free up space. Company policy, based on tax law, requires invoices to be kept for ten years. What should the technician do?"
+        q: "A user asks IT to delete a seven-year-old folder of invoices to free up space. Company policy, based on tax law, requires invoices to be kept for ten years. Which of the following should the technician do?"
         choices:
           - "Compress the folder to save space"
           - "Delete them after taking a backup first"
@@ -1457,7 +1457,7 @@ units:
       - id: ap2-4z-b16
         type: mcq
         best: true
-        q: "Ransomware on one PC encrypted the office's files and also the backup NAS, which every PC reached through a mapped drive. Which change BEST protects future backups from the same attack?"
+        q: "Ransomware on one PC encrypted the office's files and also the backup NAS, which every PC reached through a mapped drive. Which of the following changes BEST protects future backups from the same attack?"
         choices:
           - "Hide the NAS share by adding $ to its name"
           - "Keep a backup copy offline, out of reach of user PCs"
@@ -1473,7 +1473,7 @@ units:
       - id: ap2-4z-b17
         type: mcq
         best: true
-        q: "A technician has written a script to remove an old application and restart PCs, to be run on 400 workstations. Which step BEST limits the damage if the script has a bug?"
+        q: "A technician has written a script to remove an old application and restart PCs, to be run on 400 workstations. Which of the following steps BEST limits the damage if the script has a bug?"
         choices:
           - "Run it after hours so users are not interrupted"
           - "Add logging so any failures are recorded"
@@ -1489,7 +1489,7 @@ units:
       - id: ap2-4z-b18
         type: mcq
         best: true
-        q: "A technician supports home users who are not technical. Their PCs sit behind home routers the technician does not control, and each user must agree to every session. Which remote access method is BEST?"
+        q: "A technician supports home users who are not technical. Their PCs sit behind home routers the technician does not control, and each user must agree to every session. Which of the following remote access methods is BEST?"
         choices:
           - "A screen-sharing tool the user starts with a session code"
           - "RDP through a port forward on each user's router"
@@ -1505,7 +1505,7 @@ units:
       - id: ap2-4z-b19
         type: mcq
         best: true
-        q: "HR trialled an AI tool that shortlists job applicants, and noticed it rarely selects applicants from one university even when their qualifications are similar. What should happen BEFORE the tool is used further?"
+        q: "HR trialed an AI tool that shortlists job applicants and noticed it rarely selects applicants from one university even when their qualifications are similar. Which of the following should happen BEFORE the tool is used further?"
         choices:
           - "Keep using it, since it saves a great deal of time"
           - "Add a note to job adverts saying AI is used"
