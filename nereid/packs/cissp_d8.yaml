@@ -598,7 +598,7 @@ units:
          answer: 3,
          why: "Fewer serious flaws escaping into production is the result the investment was meant to achieve. Courses held, scan hours and tools bought show effort, which can rise while outcomes stay the same."}
       - {id: cs-8c-q03, type: mcq,
-         q: "A penetration test finds an injection flaw in an internal reporting tool. Fixing it will take three months; meanwhile the tester suggests restricting the tool to one network segment. Which of the following should formally accept the risk that remains until the fix ships?",
+         q: "A penetration test finds an injection flaw in an internal reporting tool. Fixing it will take three months; meanwhile the tester suggests restricting the tool to one network segment. Who should formally accept the risk that remains until the fix ships?",
          choices: ["The developer who will write the fix", "The tester who found the flaw", "The business owner of the application", "The external auditor"],
          answer: 2,
          why: "Accepting risk is a business decision for the owner who answers for the system and has the authority to weigh it. The developer and tester inform the decision; an auditor checks it afterwards but does not make it."}
@@ -618,7 +618,7 @@ units:
          answer: 1,
          why: "SCA inventories every component, indirect ones included, and matches them against known vulnerabilities. Static analysis looks at the team's own code, and dynamic testing or penetration tests would take months to cover three hundred applications without telling you which ones hold the library."}
       - {id: cs-8c-q07, type: mcq,
-         q: "An application declares a dependency on a web framework and nothing else. A scan reports a vulnerable logging component inside it, though no developer ever chose that component. Which of the following explains why the team's review of its declared dependencies missed it?",
+         q: "An application declares a dependency on a web framework and nothing else. A scan reports a vulnerable logging component inside it, though no developer ever chose that component. Why did the team's review of its declared dependencies miss it?",
          choices: ["It is a transitive dependency, brought in by the framework itself", "It is used only by the development tools, not in the product", "It is a false positive, because the team never added it", "It is a licence problem rather than a security one"],
          answer: 0,
          why: "The framework depends on the logging component, so it ships with the application even though nobody chose it; only a review of the full dependency tree finds it. Not having chosen a component does not make it absent."}
@@ -1381,7 +1381,7 @@ units:
       - id: cs-8z-b17
         type: mcq
         best: true
-        q: "A provider runs a company's payroll application as a managed service. It reports a breach inside its own environment that may involve the company's employees' data. The company leads its own incident response. What should the company do FIRST?"
+        q: "A provider runs a company's payroll application as a managed service. It reports a breach inside its own environment that may involve data on the company's employees. The company leads its own incident response. What should the company do FIRST?"
         choices:
           - "Invoke the contract's incident terms and work with the provider"
           - "Reset the passwords of all your company's users of the payroll service"
