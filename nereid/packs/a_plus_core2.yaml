@@ -92,13 +92,13 @@ units:
 
       - id: ap2-1a-q01
         type: mcq
-        q: "A video editor needs one USB flash drive to carry 12 GB project files between a Windows PC and a Mac, and both must be able to write to it. Which filesystem should the drive be formatted with?"
+        q: "A video editor needs one USB flash drive to carry 12 GB project files between a Windows PC and a Mac, and both must be able to write to it. Which of the following filesystems should the drive be formatted with?"
         choices: ["FAT32", "NTFS", "exFAT", "ext4"]
         answer: 2
         why: "exFAT handles very large files and both Windows and macOS can read and write it. FAT32 is also cross-platform, but it cannot hold a single file of 4 GB or more; macOS can read NTFS but cannot write to it without extra software."
       - id: ap2-1a-q02
         type: mcq
-        q: "A technician adds a new 4 TB data disk to a Windows PC and initialises it. Disk Management will only let 2 TB be used; the rest shows as unusable. What is the most likely cause?"
+        q: "A technician adds a new 4 TB data disk to a Windows PC and initializes it. Disk Management will only let 2 TB be used; the rest shows as unusable. Which of the following is MOST likely the cause?"
         choices:
           - "The disk was initialised as MBR"
           - "The disk was formatted with exFAT"
@@ -108,7 +108,7 @@ units:
         why: "MBR cannot address more than 2 TB on a standard disk, so the space beyond that is unusable. Converting the empty disk to GPT removes the limit; GPT is the fix, not the cause."
       - id: ap2-1a-q03
         type: mcq
-        q: "A small firm buys laptops with Windows 11 Home and then sets up an Active Directory domain. The laptops offer no option to join it. What is the correct fix?"
+        q: "A small company buys laptops with Windows 11 Home and then sets up an Active Directory domain. The laptops offer no option to join it. Which of the following is the correct fix?"
         choices:
           - "Enable the TPM in the UEFI setup"
           - "Convert the system disk from MBR to GPT"
@@ -118,7 +118,7 @@ units:
         why: "Home editions cannot join a domain; Pro and above can. The N versions only remove media features, and TPM or partition style has nothing to do with domain membership."
       - id: ap2-1a-q04
         type: mcq
-        q: "A 2019 desktop with 16 GB of RAM, a 500 GB SSD and a 64-bit quad-core CPU that is on Microsoft's supported-processor list runs Windows 10 well, but the Windows 11 upgrade check fails. It boots in legacy BIOS mode. Which requirement is it MOST likely missing?"
+        q: "A 2019 desktop with 16 GB of RAM, a 500 GB SSD and a 64-bit quad-core CPU that is on Microsoft's supported-processor list runs Windows 10 well, but the Windows 11 upgrade check fails. It boots in legacy BIOS mode. Which of the following requirements is the desktop MOST likely missing?"
         choices:
           - "At least 32 GB of RAM"
           - "UEFI with Secure Boot and TPM 2.0"
@@ -128,7 +128,7 @@ units:
         why: "Windows 11 requires UEFI firmware capable of Secure Boot and a TPM 2.0. The machine's RAM (minimum 4 GB), storage (minimum 64 GB) and CPU type already qualify, and no dedicated graphics card is required."
       - id: ap2-1a-q05
         type: mcq
-        q: "A school must put the same Windows build, drivers and applications on 200 identical new PCs before term starts. Which installation method is the MOST efficient?"
+        q: "A school must put the same Windows build, drivers and applications on 200 identical new PCs before the term starts. Which of the following installation methods is the MOST efficient?"
         choices:
           - "A clean install from USB on each PC"
           - "An in-place upgrade on each PC"
@@ -138,7 +138,7 @@ units:
         why: "One prepared image pushed over the network installs the OS, drivers and applications identically on every machine. A clean install from USB works, but each PC would then need its applications and settings added by hand."
       - id: ap2-1a-m01
         type: multi
-        q: "A user is choosing between Windows 11 Home and Pro. Which TWO features are available in Pro but NOT in Home?"
+        q: "A user is choosing between Windows 11 Home and Pro. Which of the following features are available in Pro but NOT in Home? (Choose two.)"
         choices:
           - "BitLocker drive encryption"
           - "Windows Defender Firewall"
@@ -216,13 +216,13 @@ units:
 
       - id: ap2-1b-q01
         type: mcq
-        q: "A spreadsheet program stops responding and its window cannot be closed. The rest of the desktop still works. Which tool lets the user end just that program?"
+        q: "A user reports that a spreadsheet program has stopped responding and its window cannot be closed. The rest of the desktop still works. Which of the following tools lets the user end just that program?"
         choices: ["Task Manager", "Event Viewer", "System Configuration", "Disk Management"]
         answer: 0
         why: "Task Manager's Processes tab lists running applications and offers End task. Event Viewer would only show a record of the hang afterwards; it cannot stop a program."
       - id: ap2-1b-q02
         type: mcq
-        q: "Straight after a graphics driver update, a PC shows a low-resolution display and the adapter has a warning icon. Where does the technician go to return to the previous driver?"
+        q: "Immediately after a graphics driver update, a PC shows a low-resolution display and the adapter has a warning icon. Which of the following should the technician use to return to the previous driver?"
         choices:
           - "Programs and Features"
           - "Task Scheduler"
@@ -232,7 +232,7 @@ units:
         why: "The adapter's Driver tab in Device Manager has a Roll Back Driver button that restores the previously installed driver. Programs and Features removes applications, not individual device drivers."
       - id: ap2-1b-q03
         type: mcq
-        q: "A backup service did not start when a server-class workstation booted last night. The technician wants the recorded error and its time. Which tool and log should be checked FIRST?"
+        q: "A backup service did not start when a server-class workstation booted last night. A technician wants the recorded error and its time. Which of the following tools and logs should the technician check FIRST?"
         choices:
           - "Resource Monitor, Disk tab"
           - "Event Viewer, System log"
@@ -242,7 +242,7 @@ units:
         why: "Service start failures are written to the System log by the Service Control Manager. The Security log holds audit events such as logons, not service errors."
       - id: ap2-1b-q04
         type: mcq
-        q: "Users say a PC is slow 'at some point most afternoons'. The technician wants processor and memory counters recorded every minute for a week and reviewed later. Which tool is designed for this?"
+        q: "Users report that a PC is slow 'at some point most afternoons'. A technician wants processor and memory counters recorded every minute for a week and reviewed later. Which of the following tools is designed for this?"
         choices:
           - "Task Manager"
           - "Resource Monitor"
@@ -252,7 +252,7 @@ units:
         why: "Performance Monitor can log chosen counters to a file over days using a data collector set. Task Manager and Resource Monitor show what is happening now and keep no long-term record."
       - id: ap2-1b-q05
         type: mcq
-        q: "A Windows 11 laptop takes several minutes to become usable after sign-in because many programs launch themselves. Where can the user stop those programs from starting automatically?"
+        q: "A user reports that a Windows 11 laptop takes several minutes to become usable after sign-in because many programs launch themselves. Which of the following can the user use to stop those programs from starting automatically?"
         choices:
           - "Task Manager, Startup apps tab"
           - "Disk Management"
@@ -262,7 +262,7 @@ units:
         why: "The Startup tab in Task Manager lists programs that launch at sign-in, with their impact, and lets each be disabled. In current Windows the Startup tab of System Configuration simply points you to Task Manager."
       - id: ap2-1b-q06
         type: mcq
-        q: "A user receives an attachment that appears as 'invoice.pdf' but is really 'invoice.pdf.exe'. Which Windows setting should be changed so that the true file type is always visible?"
+        q: "A user receives an attachment that appears as 'invoice.pdf' but is really 'invoice.pdf.exe'. Which of the following Windows settings should be changed so that the true file type is always visible?"
         choices:
           - "Indexing Options: index file properties and contents"
           - "User Account Control: set it to Always notify"
@@ -344,31 +344,31 @@ units:
 
       - id: ap2-1c-q01
         type: mcq
-        q: "An intranet server was moved to a new IP address and its DNS record was updated an hour ago. One PC still reaches the old address by name; other PCs are fine. Which command should be run on that PC?"
+        q: "An intranet server was moved to a new IP address and its DNS record was updated an hour ago. One PC still reaches the old address by name; other PCs are fine. Which of the following commands should a technician run on that PC?"
         choices: ["ipconfig /release", "ipconfig /flushdns", "netstat -a", "chkdsk /f"]
         answer: 1
         why: "The PC is using a stale entry from its local resolver cache; ipconfig /flushdns clears it so the name is looked up again. /release gives up the DHCP lease, which is unrelated to cached name lookups."
       - id: ap2-1c-q02
         type: mcq
-        q: "After an unexpected power loss, several built-in Windows tools fail to open with 'file is missing or corrupt' messages. The disk itself tests healthy. Which command should the technician run FIRST?"
+        q: "After an unexpected power loss, several built-in Windows tools fail to open with 'file is missing or corrupt' messages. The disk itself tests healthy. Which of the following commands should the technician run FIRST?"
         choices: ["gpupdate /force", "format c:", "diskpart", "sfc /scannow"]
         answer: 3
         why: "System File Checker compares protected Windows files against known-good copies and replaces damaged ones. Formatting would destroy the installation, and gpupdate only refreshes policy."
       - id: ap2-1c-q03
         type: mcq
-        q: "An administrator changes a domain policy that sets the screen-lock timeout. A user at a test PC needs the new setting applied now, without waiting for the background refresh. Which command does this?"
+        q: "A systems administrator changes a domain policy that sets the screen-lock timeout. A user at a test PC needs the new setting applied now, without waiting for the background refresh. Which of the following commands does this?"
         choices: ["gpupdate /force", "gpresult /r", "net user", "whoami"]
         answer: 0
         why: "gpupdate /force re-applies all policy settings immediately. gpresult /r only reports which policies have been applied; it is how you would verify the result afterwards."
       - id: ap2-1c-q04
         type: mcq
-        q: "A PC is given a static configuration. It can ping other PCs on its own subnet, but it cannot ping any address on the internet, even by IP. Which setting is MOST likely wrong?"
+        q: "A PC is given a static configuration. It can ping other PCs on its own subnet, but it cannot ping any address on the internet, even by IP. Which of the following settings is MOST likely wrong?"
         choices: ["DNS server", "Host name", "Default gateway", "Proxy server"]
         answer: 2
         why: "Traffic leaving the local subnet is sent to the default gateway, so a wrong gateway breaks everything beyond the subnet. A wrong DNS server would break names only; pinging by IP address would still work."
       - id: ap2-1c-q05
         type: mcq
-        q: "A consultant connects a Windows laptop to the Wi-Fi in an airport lounge. Which network profile should be selected, and why?"
+        q: "A consultant connects a Windows laptop to the Wi-Fi in an airport lounge. Which of the following network profiles should be selected, and why?"
         choices:
           - "Private, so that file and printer sharing is switched on"
           - "Private, so that the firewall is switched off"
@@ -378,7 +378,7 @@ units:
         why: "The Public profile turns off network discovery and applies the stricter firewall rules, which is what you want on an untrusted network. Private is for networks you trust, such as home or the office; neither profile turns the firewall off."
       - id: ap2-1c-q06
         type: mcq
-        q: "A ten-person office keeps separate user accounts on each PC and staff complain about remembering different passwords on different machines. Which change gives central sign-in and central control of shared folders?"
+        q: "A ten-person office keeps separate user accounts on each PC, and staff members complain about remembering different passwords on different machines. Which of the following changes gives central sign-in and central control of shared folders?"
         choices:
           - "Put every PC in the same workgroup"
           - "Join the PCs to a domain"
@@ -464,7 +464,7 @@ units:
 
       - id: ap2-1d-q01
         type: mcq
-        q: "On a Mac, a drawing application shows the spinning wait cursor and ignores all input. Other applications still respond. What should the user do?"
+        q: "A user reports that a drawing application on a Mac shows the spinning wait cursor and ignores all input. Other applications still respond. Which of the following should the user do?"
         choices:
           - "Open Disk Utility and run First Aid"
           - "Turn on FileVault"
@@ -474,7 +474,7 @@ units:
         why: "Force Quit ends a single unresponsive application without restarting the Mac. Mission Control only shows the open windows; it does not close a frozen program."
       - id: ap2-1d-q02
         type: mcq
-        q: "A Mac user downloads a utility as a file ending in .dmg and double-clicks it. What happens?"
+        q: "A Mac user downloads a utility as a file ending in .dmg and double-clicks it. Which of the following describes what happens?"
         choices:
           - "It mounts as a virtual disk, from which the application is normally dragged to the Applications folder"
           - "It runs a step-by-step installer script that requires an administrator password"
@@ -484,7 +484,7 @@ units:
         why: "A .dmg is a disk image: macOS mounts it like a drive, and the .app inside is usually dragged to /Applications. The step-by-step installer describes a .pkg file."
       - id: ap2-1d-q03
         type: mcq
-        q: "A Linux administrator runs 'chmod 754 report.sh'. What can a user who is in the file's group, but is not its owner, do with the file?"
+        q: "A systems administrator runs 'chmod 754 report.sh' on a Linux workstation. Which of the following can a user who is in the file's group, but is not its owner, do with the file?"
         choices:
           - "Read, write and execute it"
           - "Read it only"
@@ -494,13 +494,13 @@ units:
         why: "The digits apply to owner, group and others in that order. The group digit is 5 = 4 (read) + 1 (execute), so no write. 7 (read, write, execute) is the owner; 4 (read only) is everyone else."
       - id: ap2-1d-q04
         type: mcq
-        q: "A Linux workstation reports that a save failed because no space is left. Which command shows how full each mounted filesystem is?"
+        q: "A Linux workstation reports that a save failed because no space is left. Which of the following commands shows how full each mounted filesystem is?"
         choices: ["ps", "df -h", "pwd", "chown"]
         answer: 1
         why: "df reports used and free space for every mounted filesystem (-h prints it in readable units). ps lists processes and pwd prints the current directory. The related du command sizes individual folders, which is the next step once you know which filesystem is full."
       - id: ap2-1d-q05
         type: mcq
-        q: "A technician must install a text-editor package on a Fedora workstation from the distribution's repositories. Which command is appropriate?"
+        q: "A technician must install a text-editor package on a Fedora workstation from the distribution's repositories. Which of the following commands is appropriate?"
         choices:
           - "sudo apt install nano"
           - "sudo mount nano"
@@ -510,7 +510,7 @@ units:
         why: "Fedora and other Red Hat-family distributions use dnf as the package manager. apt does the same job on Debian-family systems such as Ubuntu, so it is the wrong tool here."
       - id: ap2-1d-q06
         type: mcq
-        q: "A Linux desktop has become sluggish. Which command gives a continuously updating list of processes, sorted by how much CPU each is using?"
+        q: "A user reports that a Linux desktop has become sluggish. Which of the following commands gives a continuously updating list of processes, sorted by how much CPU each is using?"
         choices: ["top", "ps", "cat", "man"]
         answer: 0
         why: "top refreshes every few seconds and sorts by CPU use by default. ps prints a single snapshot of processes and then exits, so it does not show activity as it changes."
@@ -592,7 +592,7 @@ units:
 
       - id: ap2-2a-q01
         type: mcq
-        q: "A company wants multifactor authentication for remote access. Which combination meets that requirement?"
+        q: "A company wants multifactor authentication for remote access. Which of the following combinations meets that requirement?"
         choices:
           - "A password and a PIN"
           - "A fingerprint and a face scan"
@@ -602,7 +602,7 @@ units:
         why: "A password is something you know and a hardware token is something you have: two different factor types. Password plus PIN (both knowledge) and fingerprint plus face (both biometric) are each two examples of one factor."
       - id: ap2-2a-q02
         type: mcq
-        q: "A data-centre door has a badge reader, but staff routinely hold the door for the person behind them. Which control is designed specifically to stop this?"
+        q: "A data center door has a badge reader, but staff members routinely hold the door for the person behind them. Which of the following controls is designed specifically to stop this?"
         choices:
           - "An access control vestibule"
           - "Bollards at the entrance"
@@ -612,7 +612,7 @@ units:
         why: "A vestibule admits one verified person at a time through interlocked doors, which defeats tailgating. Bollards block vehicles, and a magnetometer detects metal objects; neither controls who follows whom through a door."
       - id: ap2-2a-q03
         type: mcq
-        q: "A home user replaces a router and sees WPA3-Personal offered. What is the main security improvement over WPA2-Personal?"
+        q: "A home user replaces a router and sees WPA3-Personal offered. Which of the following is the MAIN security improvement over WPA2-Personal?"
         choices:
           - "It replaces AES with TKIP, the stronger of the two ciphers"
           - "SAE replaces the PSK handshake, so offline guessing fails"
@@ -622,13 +622,13 @@ units:
         why: "WPA3-Personal uses Simultaneous Authentication of Equals, so a captured handshake cannot be attacked offline with a dictionary as the WPA2 four-way handshake can. TKIP is the older, weaker option, and a RADIUS server belongs to Enterprise mode."
       - id: ap2-2a-q04
         type: mcq
-        q: "A network team wants administrators' logins to routers and switches checked centrally, with each command authorised separately, the full body of every packet encrypted and TCP as the transport. Which protocol fits?"
+        q: "A network team wants administrators' logins to routers and switches checked centrally, with each command authorized separately, the full body of every packet encrypted and TCP as the transport. Which of the following protocols fits?"
         choices: ["RADIUS", "Kerberos", "SAML", "TACACS+"]
         answer: 3
         why: "TACACS+ runs over TCP, encrypts the whole packet body and separates authentication, authorisation and accounting, which allows per-command authorisation. RADIUS runs over UDP, encrypts only the password and combines authentication with authorisation."
       - id: ap2-2a-q05
         type: mcq
-        q: "An older access point offers 'WPA2 with TKIP' or 'WPA2 with AES'. All clients support both. Which should be chosen, and why?"
+        q: "An older access point offers 'WPA2 with TKIP' or 'WPA2 with AES'. All clients support both. Which of the following should be chosen, and why?"
         choices:
           - "AES, because it is the stronger cipher and TKIP is deprecated"
           - "TKIP, because it is newer than AES"
@@ -638,7 +638,7 @@ units:
         why: "AES (in CCMP mode) is the strong cipher WPA2 was designed around. TKIP was a stopgap created to patch WEP-era hardware; it is deprecated and also limits connection speeds."
       - id: ap2-2a-m01
         type: multi
-        q: "Which TWO of these are examples of the 'something you have' authentication factor?"
+        q: "Which of the following are examples of the 'something you have' authentication factor? (Choose two.)"
         choices:
           - "A fingerprint"
           - "A smart card"
@@ -727,13 +727,13 @@ units:
 
       - id: ap2-2b-q01
         type: mcq
-        q: "A user receives a text message saying a parcel could not be delivered, with a link to 'reschedule' that asks for card details. Which attack is this?"
+        q: "A user receives a text message saying a parcel could not be delivered, with a link to 'reschedule' that asks for card details. Which of the following attacks is this?"
         choices: ["Vishing", "Smishing", "Whaling", "Tailgating"]
         answer: 1
         why: "Phishing delivered by SMS text message is smishing. Vishing is the same trick carried out by voice call."
       - id: ap2-2b-o01
         type: order
-        q: "Put these steps of the malware-removal procedure in the correct order."
+        q: "Put the following steps of the malware removal procedure in the correct order."
         steps:
           - "Investigate and verify the malware symptoms"
           - "Quarantine the infected system"
@@ -744,7 +744,7 @@ units:
         why: "Confirm it is malware, then isolate it before it spreads. System Restore is disabled before cleaning so infected restore points are discarded, and re-enabled only once the system is clean. User education comes last."
       - id: ap2-2b-q02
         type: mcq
-        q: "During malware removal on a Windows PC, why is System Restore disabled before the system is cleaned?"
+        q: "During malware removal on a Windows PC, a technician disables System Restore before the system is cleaned. Which of the following is the reason for doing so?"
         choices:
           - "It frees disk space so the anti-malware scan runs faster"
           - "It stops the malware spreading to other PCs on the network"
@@ -754,7 +754,7 @@ units:
         why: "Restore points snapshot system files, so they can include infected files; turning the feature off deletes them. Stopping network spread is the purpose of the quarantine step, not this one."
       - id: ap2-2b-q03
         type: mcq
-        q: "An accounts clerk gets an email that appears to come from the managing director, sent from a look-alike domain, asking for a supplier's bank details to be changed before today's payment run. There is no link or attachment. Which threat is this?"
+        q: "An accounts clerk gets an email that appears to come from the managing director, sent from a look-alike domain, asking for a supplier's bank details to be changed before today's payment run. There is no link or attachment. Which of the following threats is this?"
         choices:
           - "Business email compromise"
           - "Cross-site scripting"
@@ -764,7 +764,7 @@ units:
         why: "Business email compromise impersonates a trusted sender to trick staff into moving money or data, often with no malware at all. Cross-site scripting injects script into a web page; it is not an email fraud."
       - id: ap2-2b-q04
         type: mcq
-        q: "A web application's log shows this value submitted in the user name field of a login form: ' OR '1'='1' --. Which attack is being attempted?"
+        q: "A web application's log shows this value submitted in the user name field of a login form: ' OR '1'='1' --. Which of the following attacks is being attempted?"
         choices:
           - "Cross-site scripting"
           - "A dictionary attack"
@@ -774,7 +774,7 @@ units:
         why: "The input tries to change the database query so its condition is always true, which is SQL injection. Cross-site scripting would submit script (for example a <script> tag) intended to run in another user's browser."
       - id: ap2-2b-q05
         type: mcq
-        q: "A user in a shared office reports that files on their PC are being renamed and a payment demand has appeared. The PC is on the wired LAN with mapped drives. What should the technician do FIRST?"
+        q: "A user in a shared office reports that files on the user's PC are being renamed and a payment demand has appeared. The PC is on the wired LAN with mapped drives. Which of the following should the technician do FIRST?"
         choices:
           - "Run a full anti-malware scan"
           - "Disconnect the PC from the network"
@@ -859,19 +859,19 @@ units:
 
       - id: ap2-2c-q01
         type: mcq
-        q: "A folder is shared with the share permission Everyone: Full control. Its NTFS permissions give the Sales group Read only. A Sales user opens the folder across the network. What is that user's effective access?"
+        q: "A folder is shared with the share permission Everyone: Full control. Its NTFS permissions give the Sales group Read only. A Sales user opens the folder across the network. Which of the following is that user's effective access?"
         choices: ["Full control", "Change", "No access", "Read"]
         answer: 3
         why: "Over the network both sets of permissions apply and the more restrictive wins: Full control at the share, Read at NTFS, so Read. The open share permission does not override the tighter NTFS permission."
       - id: ap2-2c-q02
         type: mcq
-        q: "A sales manager's laptop holds customer records and is often carried on trains. Which Windows feature protects ALL the data on the internal drive if the laptop is stolen?"
+        q: "A sales manager's laptop holds customer records and is often carried on trains. Which of the following Windows features protects ALL the data on the internal drive if the laptop is stolen?"
         choices: ["BitLocker", "EFS", "User Account Control", "Windows Defender Firewall"]
         answer: 0
         why: "BitLocker encrypts the whole volume, including the page file and temporary files. EFS encrypts only the files or folders the user chooses, so anything saved elsewhere on the drive is left readable."
       - id: ap2-2c-q03
         type: mcq
-        q: "The Security log of a PC shows hundreds of failed sign-in attempts against one account within a few minutes. Which setting BEST limits this kind of attack?"
+        q: "A technician reviews the Security log of a PC and sees hundreds of failed sign-in attempts against one account within a few minutes. Which of the following settings BEST limits this kind of attack?"
         choices:
           - "A screensaver lock"
           - "A password expiration period"
@@ -881,7 +881,7 @@ units:
         why: "Locking the account after a small number of failed attempts stops rapid password guessing. Password expiry only limits how long a stolen password stays useful; it does nothing to slow guessing."
       - id: ap2-2c-q04
         type: mcq
-        q: "Several PCs were infected when staff plugged in USB sticks found in the car park; the malware started as soon as each stick was inserted. Which hardening step addresses this directly?"
+        q: "Several PCs were infected when staff members plugged in USB sticks found in the parking lot; the malware started as soon as each stick was inserted. Which of the following hardening steps addresses this directly?"
         choices:
           - "Enable the guest account"
           - "Disable AutoRun/AutoPlay"
@@ -891,7 +891,7 @@ units:
         why: "Disabling AutoRun/AutoPlay stops Windows launching or offering to launch content from removable media automatically (current Windows already ignores autorun.inf on USB sticks, but the setting is still the listed hardening step). A firmware password protects setup and boot settings; it does not affect what happens when a drive is inserted in Windows."
       - id: ap2-2c-q05
         type: mcq
-        q: "A file with its own explicit permissions is MOVED from one folder to another on the same NTFS volume. What happens to those permissions?"
+        q: "A technician MOVES a file with its own explicit permissions from one folder to another on the same NTFS volume. Which of the following happens to those permissions?"
         choices:
           - "It keeps its original explicit permissions"
           - "It loses all permissions"
@@ -901,7 +901,7 @@ units:
         why: "A move within one NTFS volume only changes the file's directory entry, so its explicit permissions stay with it. A copy creates a new file, and that new file inherits the destination folder's permissions."
       - id: ap2-2c-m01
         type: multi
-        q: "A technician is hardening a new Windows workstation before handing it to a user. Which TWO actions are recognised hardening steps?"
+        q: "A technician is hardening a new Windows workstation before handing it to a user. Which of the following actions are recognized hardening steps? (Choose two.)"
         choices:
           - "Enable AutoRun for removable media"
           - "Disable the guest account"
@@ -984,7 +984,7 @@ units:
 
       - id: ap2-2d-q01
         type: mcq
-        q: "A clinic is retiring laptops whose SSDs held patient records. Policy requires that the data can never be recovered and the drives will not be reused. Which method is appropriate?"
+        q: "A clinic is retiring laptops whose SSDs held patient records. Policy requires that the data can never be recovered and the drives will not be reused. Which of the following methods is appropriate?"
         choices:
           - "A quick format of each SSD"
           - "Degaussing each SSD"
@@ -994,7 +994,7 @@ units:
         why: "Shredding destroys the flash chips themselves; for the most sensitive data NIST now prefers disintegrating, incinerating or melting. Degaussing is the tempting choice, but SSDs store data as electrical charge, not magnetism, so a magnetic field does not erase them; formatting and deleting leave the data recoverable."
       - id: ap2-2d-q02
         type: mcq
-        q: "A technician unboxes a new wireless router for a small office. Which task should be done FIRST during setup?"
+        q: "A technician unboxes a new wireless router for a small office. Which of the following tasks should the technician do FIRST during setup?"
         choices:
           - "Change the default administrator password"
           - "Configure port forwarding for the office printer"
@@ -1004,7 +1004,7 @@ units:
         why: "Default credentials are published and are the first thing an attacker tries, so they are changed before anything else. Hiding the SSID is minor obscurity, and enabling UPnP would weaken the router."
       - id: ap2-2d-q03
         type: mcq
-        q: "A charity will donate twenty working PCs to a school. The hard drives must stay usable, but none of the charity's data may be recoverable. Which method is BEST?"
+        q: "A charity will donate twenty working PCs to a school. The hard drives must stay usable, but none of the charity's data may be recoverable. Which of the following methods is BEST?"
         choices:
           - "Degauss each drive, then reinstall Windows"
           - "Perform a quick format, then reinstall Windows"
@@ -1014,7 +1014,7 @@ units:
         why: "Overwriting every sector removes the data while leaving the drive reusable. A quick format leaves the data recoverable, and degaussing or drilling would make the drives useless to the school."
       - id: ap2-2d-q04
         type: mcq
-        q: "Before installing a browser downloaded from a mirror site, a technician compares the file's SHA-256 value with the one published on the vendor's website. What does a match confirm?"
+        q: "Before installing a browser downloaded from a mirror site, a technician compares the file's SHA-256 value with the one published on the vendor's website. Which of the following does a match confirm?"
         choices:
           - "The download was encrypted in transit"
           - "The file is identical to the one the vendor published"
@@ -1024,7 +1024,7 @@ units:
         why: "A matching hash shows the file has not been altered or corrupted since the vendor computed the value. Hashing proves integrity only; it says nothing about encryption in transit or about flaws in the software."
       - id: ap2-2d-q05
         type: mcq
-        q: "A café owner wants customers to have internet access without being able to reach the till system and office PCs that use the same router. Which router feature should be used?"
+        q: "A café owner wants customers to have internet access without being able to reach the point-of-sale system and office PCs that use the same router. Which of the following router features should the technician use?"
         choices:
           - "Port forwarding"
           - "MAC address cloning"
@@ -1034,7 +1034,7 @@ units:
         why: "A guest network gives visitors internet access while isolating them from the internal LAN. Port forwarding does the opposite of what is wanted: it opens an internal device to outside traffic."
       - id: ap2-2d-q06
         type: mcq
-        q: "A manager's company phone is stolen. It is encrypted, enrolled in MDM and holds confidential email. Which action BEST protects the data?"
+        q: "A manager's company phone is stolen. It is encrypted, enrolled in MDM and holds confidential email. Which of the following actions BEST protects the data?"
         choices:
           - "Send a remote wipe from the MDM console"
           - "Change the SSID of the office Wi-Fi"
@@ -1105,7 +1105,7 @@ units:
 
       - id: ap2-3a-q01
         type: mcq
-        q: "A PC that worked yesterday now shows 'No operating system found' at power-on. The user mentions a USB flash drive was left plugged in overnight. What should be tried FIRST?"
+        q: "A user reports that a PC that worked yesterday now shows 'No operating system found' at power-on. The user mentions a USB flash drive was left plugged in overnight. Which of the following should the technician try FIRST?"
         choices:
           - "Reinstall Windows"
           - "Replace the internal drive"
@@ -1115,7 +1115,7 @@ units:
         why: "The firmware is probably trying to boot from the non-bootable USB drive; removing it is the quickest, least destructive test. sfc cannot be run at all until an operating system has loaded."
       - id: ap2-3a-q02
         type: mcq
-        q: "Since a new video driver was installed this morning, a PC shows a blue screen about a minute after every sign-in. What is the BEST next step?"
+        q: "A user reports that since a new video driver was installed this morning, a PC shows a blue screen about a minute after every sign-in. Which of the following is the BEST next step?"
         choices:
           - "Reimage the PC from the standard build"
           - "Start in Safe Mode, roll back the driver"
@@ -1125,7 +1125,7 @@ units:
         why: "The crashes began with the driver change, and Safe Mode loads a basic display driver so the faulty one can be rolled back. Reimaging would work but destroys far more than is needed, and nothing yet points to failed hardware."
       - id: ap2-3a-q03
         type: mcq
-        q: "A domain PC that has been in storage for months rejects every domain sign-in, although the passwords are correct and the network works. Its clock is 25 minutes slow. What is the MOST likely cause?"
+        q: "A domain PC that has been in storage for months rejects every domain sign-in, although the passwords are correct and the network works. Its clock is 25 minutes slow. Which of the following is MOST likely the cause?"
         choices:
           - "The users' cached profiles are corrupt"
           - "The PC's default gateway is wrong"
@@ -1135,7 +1135,7 @@ units:
         why: "Kerberos tickets are time-stamped, and by default a difference of more than five minutes between client and domain controller causes authentication to fail. Correct the clock and, if it resets again when powered off, replace the CMOS battery."
       - id: ap2-3a-q04
         type: mcq
-        q: "A desktop PC powers off without warning after about twenty minutes of video rendering, and can be switched on again a few minutes later. Light office work never triggers it. What is the MOST likely cause?"
+        q: "A user reports that a desktop PC powers off without warning after about twenty minutes of video rendering, and can be switched on again a few minutes later. Light office work never triggers it. Which of the following is MOST likely the cause?"
         choices:
           - "Overheating"
           - "A corrupt user profile"
@@ -1145,7 +1145,7 @@ units:
         why: "A shutdown under heavy load followed by recovery after a cool-down is the classic thermal protection pattern; check for dust, failed fans and blocked vents. A profile problem would show at sign-in, not under load."
       - id: ap2-3a-q05
         type: mcq
-        q: "A print service fails to start and Event Viewer records 'The dependency service or group failed to start'. What should the technician do next?"
+        q: "A print service fails to start, and Event Viewer records 'The dependency service or group failed to start'. Which of the following should the technician do NEXT?"
         choices:
           - "Reinstall the printer driver and restart"
           - "Run chkdsk /r on the system drive"
@@ -1155,7 +1155,7 @@ units:
         why: "The message says another service that this one needs did not start; the Dependencies tab in the Services console names it. Fixing that service is the direct remedy, whereas the driver and the disk are not implicated by this error."
       - id: ap2-3a-q06
         type: mcq
-        q: "After plugging a fourth device into a USB 3.0 hub, a user sees 'Not enough USB controller resources'. What is the BEST fix?"
+        q: "After plugging a fourth device into a USB 3.0 hub, a user sees 'Not enough USB controller resources'. Which of the following is the BEST fix?"
         choices:
           - "Increase the page file to free resources"
           - "Move some devices to another controller"
@@ -1165,7 +1165,7 @@ units:
         why: "Each USB controller supports a limited number of endpoints, and the devices on this one have used them up. Spreading devices across another controller or onto USB 2.0 ports frees resources; a bigger hub on the same controller changes nothing, and this is not a memory or system-file problem."
       - id: ap2-3a-q07
         type: mcq
-        q: "On a domain PC, a user waits ten minutes at 'Welcome' each morning. Other users on the same PC sign in quickly. The slow user's roaming profile is 40 GB. What is the MOST likely cause?"
+        q: "A user reports waiting ten minutes at 'Welcome' each morning on a domain PC. Other users on the same PC sign in quickly. The slow user's roaming profile is 40 GB. Which of the following is MOST likely the cause?"
         choices:
           - "The PC's power supply is failing under load"
           - "A USB device is delaying the sign-in"
@@ -1244,7 +1244,7 @@ units:
 
       - id: ap2-3b-q01
         type: mcq
-        q: "On a tablet, one app is frozen on screen and does not respond to touch. The home gesture still works. What should be tried FIRST?"
+        q: "A user reports that one app on a tablet is frozen on screen and does not respond to touch. The home gesture still works. Which of the following should the technician try FIRST?"
         choices:
           - "Factory reset the tablet"
           - "Force stop the app and reopen it"
@@ -1254,7 +1254,7 @@ units:
         why: "Force stopping ends the hung app's process so it can start cleanly, and costs nothing. A factory reset erases the whole device and is a last resort."
       - id: ap2-3b-q02
         type: mcq
-        q: "Since installing a free torch app from a third-party store, an Android phone runs hot, its battery lasts half as long, and the carrier has sent a data-limit warning. What is the MOST likely explanation?"
+        q: "A user reports that since installing a free flashlight app from a third-party store, an Android phone runs hot, its battery lasts half as long, and the carrier has sent a data-limit warning. Which of the following is the MOST likely explanation?"
         choices:
           - "The battery has reached the end of its life"
           - "Rotation lock is enabled"
@@ -1264,7 +1264,7 @@ units:
         why: "Heat, battery drain and unexplained data use together, starting with an unvetted app, point to malware running in the background. A worn battery would not cause a jump in data usage. Uninstall the app and scan the phone."
       - id: ap2-3b-q03
         type: mcq
-        q: "A phone will not install a new app or the latest OS update; both attempts stop partway. Wi-Fi is strong and other downloads on the network are fast. What should be checked FIRST?"
+        q: "A user reports that a phone will not install a new app or the latest OS update; both attempts stop partway. Wi-Fi is strong, and other downloads on the network are fast. Which of the following should the technician check FIRST?"
         choices:
           - "Available storage space"
           - "Bluetooth pairing list"
@@ -1274,7 +1274,7 @@ units:
         why: "Apps and OS updates both need free space to download and unpack, so a nearly full device fails at exactly this point. The network is already known to be good, and Bluetooth and NFC play no part in installs."
       - id: ap2-3b-q04
         type: mcq
-        q: "A PC suddenly shows certificate warnings on every HTTPS site, including well-known ones. Other PCs on the same network do not. What should be checked FIRST?"
+        q: "A user reports that a PC suddenly shows certificate warnings on every HTTPS site, including well-known ones. Other PCs on the same network do not. Which of the following should the technician check FIRST?"
         choices:
           - "The monitor cable"
           - "The printer queue"
@@ -1284,7 +1284,7 @@ units:
         why: "Certificates are valid only between two dates, so a badly wrong clock makes every certificate look expired or not yet valid. Because only this PC is affected, a local setting is far more likely than a problem with every website."
       - id: ap2-3b-q05
         type: mcq
-        q: "On one PC, typing the bank's address opens a look-alike site. On that PC, nslookup returns the bank's correct IP address, and other PCs reach the real site. Where should the technician look?"
+        q: "A user reports that on one PC, typing the bank's address opens a look-alike site. On that PC, nslookup returns the bank's correct IP address, and other PCs reach the real site. Which of the following should the technician check?"
         choices:
           - "The router's DHCP scope"
           - "The PC's hosts file"
@@ -1294,7 +1294,7 @@ units:
         why: "nslookup queries DNS directly and ignores the hosts file, whereas the browser checks the hosts file first; a malicious entry there explains a wrong site on one PC while DNS answers correctly. The DNS server and the bank are ruled out by the correct lookup and the other PCs."
       - id: ap2-3b-q06
         type: mcq
-        q: "A user reports that documents now end in '.locked', none will open, and a text file in each folder demands payment. The PC has already been disconnected from the network. Which recovery approach is BEST?"
+        q: "A user reports that documents now end in '.locked', none will open, and a text file in each folder demands payment. The PC has already been disconnected from the network. Which of the following recovery approaches is BEST?"
         choices:
           - "Rename the files to their original extensions"
           - "Run Disk Cleanup to delete the locked copies"
@@ -1304,7 +1304,7 @@ units:
         why: "The files are encrypted, so only a clean backup reliably brings them back once the malware has been removed or the PC reimaged. Renaming changes the label, not the encryption, and paying funds criminals with no guarantee of a working key."
       - id: ap2-3b-q07
         type: mcq
-        q: "A user's phone will no longer make tap-to-pay purchases at shop terminals. Calls, mobile data, Wi-Fi and Bluetooth all work. What is the MOST likely cause?"
+        q: "A user reports that a phone will no longer make tap-to-pay purchases at store terminals. Calls, mobile data, Wi-Fi and Bluetooth all work. Which of the following is the MOST likely cause?"
         choices:
           - "NFC is switched off"
           - "The phone is in airplane mode"
@@ -1314,7 +1314,7 @@ units:
         why: "Contactless payment uses near-field communication, which has its own switch. Airplane mode is ruled out because calls and data still work."
       - id: ap2-3b-m01
         type: multi
-        q: "Which TWO of these symptoms MOST strongly suggest that a Windows PC is infected with malware?"
+        q: "Which of the following symptoms MOST strongly suggest that a Windows PC is infected with malware? (Choose two.)"
         choices:
           - "Alerts from a 'security scanner' that nobody installed, urging payment to remove threats"
           - "A notification that a restart is needed to finish installing updates"
@@ -1394,13 +1394,13 @@ units:
 
       - id: ap2-4a-q01
         type: mcq
-        q: "A workstation gets a full backup every Sunday night and an incremental backup every other night. Its drive fails on Thursday morning. How many backup sets are needed for a complete restore?"
+        q: "A workstation gets a full backup every Sunday night and an incremental backup every other night. Its drive fails on Thursday morning. Which of the following is the number of backup sets needed for a complete restore?"
         choices: ["1", "2", "3", "4"]
         answer: 3
         why: "Each incremental holds only the changes since the previous backup, so you need Sunday's full plus the Monday, Tuesday and Wednesday incrementals: four sets. Two would be the answer for a differential scheme."
       - id: ap2-4a-q02
         type: mcq
-        q: "Another workstation gets a full backup on Sunday night and a differential backup every other night. Its drive fails on Thursday morning. Which sets must be restored?"
+        q: "Another workstation gets a full backup on Sunday night and a differential backup every other night. Its drive fails on Thursday morning. Which of the following sets must be restored?"
         choices:
           - "Wednesday's differential only"
           - "Sunday's full and Wednesday's differential"
@@ -1410,7 +1410,7 @@ units:
         why: "Each differential contains everything changed since the last full, so the latest one replaces the earlier ones: the full plus Wednesday's differential. Restoring every nightly set is what an incremental scheme requires."
       - id: ap2-4a-o01
         type: order
-        q: "Put these stages of a normal change in the order they should happen."
+        q: "Put the following stages of a normal change in the order they should happen."
         steps:
           - "Submit a change request stating purpose and scope"
           - "Analyse the risk and test the change in a sandbox"
@@ -1420,7 +1420,7 @@ units:
         why: "The board cannot approve what has not been requested and risk-assessed, and nothing is implemented before approval. Acceptance by the users comes after implementation and closes the change."
       - id: ap2-4a-q03
         type: mcq
-        q: "A vulnerability in the company's VPN gateway is being actively exploited across the internet, and the vendor has just released a fix. Which change type applies to installing it today?"
+        q: "A vulnerability in a company's VPN gateway is being actively exploited across the internet, and the vendor has just released a fix. Which of the following change types applies to installing it today?"
         choices:
           - "Emergency change"
           - "Standard change"
@@ -1430,7 +1430,7 @@ units:
         why: "An emergency change addresses an urgent risk through an expedited approval, with full documentation completed afterwards. A normal change would wait for the scheduled board review; skipping the record entirely is never correct."
       - id: ap2-4a-q04
         type: mcq
-        q: "The help desk replaces failed keyboards and mice several times a week, following a documented procedure that was risk-assessed and approved once. Which change type is this?"
+        q: "The help desk replaces failed keyboards and mice several times a week, following a documented procedure that was risk-assessed and approved once. Which of the following change types is this?"
         choices:
           - "Emergency change"
           - "Normal change"
@@ -1440,7 +1440,7 @@ units:
         why: "A standard change is routine, low risk and pre-approved, so it does not go back to the board each time. A normal change needs individual assessment and approval."
       - id: ap2-4a-q05
         type: mcq
-        q: "A first-line technician has spent the time allowed for a ticket and cannot resolve it. What is the correct next action?"
+        q: "A help desk technician has spent the time allowed for a ticket and cannot resolve it. Which of the following is the correct next action?"
         choices:
           - "Close the ticket and ask the user to call again"
           - "Keep trying until the end of the shift without updating the ticket"
@@ -1522,7 +1522,7 @@ units:
 
       - id: ap2-4b-q01
         type: mcq
-        q: "While repairing an office PC, a technician comes across material on it that appears to be illegal. What should the technician do FIRST?"
+        q: "While repairing an office PC, a technician comes across material on it that appears to be illegal. Which of the following should the technician do FIRST?"
         choices:
           - "Delete the material so that nobody else sees it"
           - "Confront the user and ask for an explanation"
@@ -1532,7 +1532,7 @@ units:
         why: "The first response is to stop, preserve the evidence and report to management or the designated contact, who decide whether to involve law enforcement. Deleting destroys evidence, and copying it to personal media breaks the chain of custody."
       - id: ap2-4b-q02
         type: mcq
-        q: "An investigator is handed a hard drive as evidence. Why is a bit-for-bit copy made and hashed before any analysis begins?"
+        q: "An investigator is handed a hard drive as evidence and makes a bit-for-bit copy, which is hashed before any analysis begins. Which of the following is the reason for making and hashing the copy?"
         choices:
           - "To analyse a copy and prove the original is unchanged"
           - "Copying a drive decrypts its contents for analysis"
@@ -1542,7 +1542,7 @@ units:
         why: "Working on a verified copy preserves the integrity of the original, and matching hashes prove nothing was altered. A bit-for-bit image is the same size as the source and does nothing to decrypt or clean it."
       - id: ap2-4b-q03
         type: mcq
-        q: "A technician must move a 30 kg UPS from the floor onto a low shelf. Which approach is correct?"
+        q: "A technician must move a 30 kg UPS from the floor onto a low shelf. Which of the following approaches is correct?"
         choices:
           - "Bend at the waist, keeping the legs straight, and lift quickly"
           - "Get help or a trolley; lift with the legs, back straight"
@@ -1552,7 +1552,7 @@ units:
         why: "Heavy loads are lifted with the legs, back straight and load held close, and help or equipment is used when the item is heavy. Bending at the waist, twisting and holding the load away from the body are the main causes of back injury."
       - id: ap2-4b-q04
         type: mcq
-        q: "An office has a box of empty laser printer toner cartridges. What is the proper way to dispose of them?"
+        q: "An office has a box of empty laser printer toner cartridges. Which of the following is the proper way to dispose of them?"
         choices:
           - "Put them in the general waste"
           - "Break them open and vacuum out the remaining toner with an ordinary vacuum cleaner"
@@ -1562,7 +1562,7 @@ units:
         why: "Toner is a fine powder and cartridges are recyclable; the MSDS and local regulations direct them to a recycling scheme. An ordinary vacuum would blow the fine particles back into the air."
       - id: ap2-4b-o01
         type: order
-        q: "An investigator must collect evidence from a running computer. Put these sources in order from MOST volatile (collect first) to LEAST volatile."
+        q: "An investigator must collect evidence from a running computer. Put the following sources in order from MOST volatile (collect first) to LEAST volatile."
         steps:
           - "CPU cache and registers"
           - "Contents of RAM"
@@ -1572,7 +1572,7 @@ units:
         why: "Evidence is collected from the shortest-lived source first: processor state and memory vanish at power-off, temporary data is overwritten quickly, disk contents persist, and archives are the most stable of all."
       - id: ap2-4b-q05
         type: mcq
-        q: "An audit finds that a design program bought by one employee under a personal-use licence has been installed on thirty company PCs. What is the issue?"
+        q: "An audit finds that a design program bought by one employee under a personal-use license has been installed on thirty company PCs. Which of the following describes the issue?"
         choices:
           - "The company is breaching the licence terms and needs corporate-use licences"
           - "The software is open source and may not be used commercially"
@@ -1664,7 +1664,7 @@ units:
 
       - id: ap2-4c-q01
         type: mcq
-        q: "A customer is angry that the same fault has returned for the third time and is speaking loudly. What should the technician do?"
+        q: "A customer is angry that the same fault has returned for the third time and is speaking loudly. Which of the following should the technician do?"
         choices:
           - "Explain that the earlier repairs were done correctly"
           - "Listen without interrupting, then restate the problem to confirm it"
@@ -1674,7 +1674,7 @@ units:
         why: "Active listening followed by restating the issue shows the customer they have been heard and confirms the facts. Defending the earlier work is arguing, which the technician should avoid."
       - id: ap2-4c-q02
         type: mcq
-        q: "Because an earlier job overran, a field technician will arrive about forty minutes late for the next appointment. What is the correct action?"
+        q: "Because an earlier job ran over, a field technician will arrive about forty minutes late for the next appointment. Which of the following is the correct action?"
         choices:
           - "Arrive late and apologise sincerely at the door"
           - "Skip the appointment and rebook it for another day"
@@ -1684,7 +1684,7 @@ units:
         why: "If you will be late, contact the customer as soon as you know and reset the expectation. Simply turning up late leaves the customer waiting without information."
       - id: ap2-4c-q03
         type: mcq
-        q: "While fixing a printer in the HR office, a technician finds a printed page of salary figures in the output tray. What should the technician do?"
+        q: "While fixing a printer in the HR office, a technician finds a printed page of salary figures in the output tray. Which of the following should the technician do?"
         choices:
           - "Read it to check the print quality is fixed"
           - "Take a photo in case it is needed for the ticket"
@@ -1694,7 +1694,7 @@ units:
         why: "Customers' confidential material must be handled discreetly: do not read, copy or dispose of it yourself, and return it to its owner. Throwing it in a bin leaves the data exposed."
       - id: ap2-4c-q04
         type: mcq
-        q: "A technician finds a PowerShell script on a public forum that promises to remove unwanted software from every PC. What should be done BEFORE using it?"
+        q: "A technician finds a PowerShell script on a public forum that promises to remove unwanted software from every PC. Which of the following should the technician do BEFORE using it?"
         choices:
           - "Read through the script and test it on an isolated, non-production machine"
           - "Run it with administrator rights on all PCs at once to save time"
@@ -1704,7 +1704,7 @@ units:
         why: "An unreviewed script can introduce malware or change settings unintentionally, so it is read and then tested where it can do no harm. Running it everywhere with full rights turns one mistake into an outage."
       - id: ap2-4c-q05
         type: mcq
-        q: "An administrator needs an encrypted command-line session to a Linux server in another building. Which tool and default port should be used?"
+        q: "A systems administrator needs an encrypted command-line session to a Linux server in another building. Which of the following tools and default ports should be used?"
         choices:
           - "RDP on port 3389"
           - "SSH on port 22"
@@ -1714,7 +1714,7 @@ units:
         why: "SSH gives an encrypted remote shell and listens on TCP 22. RDP and VNC provide graphical desktops, and WinRM is a Windows management service."
       - id: ap2-4c-q06
         type: mcq
-        q: "To write a reply faster, a support agent pastes a customer's full name, address and account history into a free public AI chatbot. What is the MAIN concern?"
+        q: "To write a reply faster, a support agent pastes a customer's full name, address and account history into a free public AI chatbot. Which of the following is the MAIN concern?"
         choices:
           - "The reply may contain spelling or grammar mistakes"
           - "The chatbot may answer too slowly for live chat"
