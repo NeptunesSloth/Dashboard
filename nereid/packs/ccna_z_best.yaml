@@ -221,7 +221,7 @@ units:
       - id: cn-4b2-b04
         type: mcq
         best: true
-        q: "A Layer 3 switch routes 15 user VLANs. All clients must get their addresses from one central DHCP server, 10.99.0.5, in the data center. Which configuration is BEST?"
+        q: "A Layer 3 switch routes 15 user VLANs. All clients must get their addresses from one central DHCP server, 10.99.0.5, in the data center. Which solution is BEST?"
         choices:
           - "A DHCP server in each of the 15 VLANs"
           - "'ip helper-address 10.99.0.5' on each of the 15 SVIs"
@@ -593,7 +593,7 @@ units:
       - id: cn-3b2-b02
         type: mcq
         best: true
-        q: "All of 10.50.0.0/24 is reached through R2. Traffic to one server, 10.50.0.25, must instead go through a firewall at 10.0.0.9, and nothing else may change. Which command is BEST?"
+        q: "All of 10.50.0.0/24 is reached through R2. Traffic to one server, 10.50.0.25, must instead go through a firewall at 10.0.0.9, and nothing else may change. Which solution is BEST?"
         choices:
           - "Point the existing /24 route at 10.0.0.9"
           - "'ip route 10.50.0.25 255.255.255.255 10.0.0.9'"
@@ -780,7 +780,7 @@ units:
       - id: cn-3b2-b13
         type: mcq
         best: true
-        q: "The ISP routes the company's public block 203.0.113.0/24 to edge router R1, and R1's default route points back at the ISP. Packets for unused addresses in the block bounce between R1 and the ISP until their TTL expires. Which configuration is BEST on R1?"
+        q: "The ISP routes the company's public block 203.0.113.0/24 to edge router R1, and R1's default route points back at the ISP. Packets for unused addresses in the block bounce between R1 and the ISP until their TTL expires. Which solution is BEST on R1?"
         choices:
           - "'ip route 203.0.113.0 255.255.255.0 Null0'"
           - "An inbound ACL on the WAN interface denying each unused address"
@@ -814,7 +814,7 @@ units:
       - id: cn-3b2-b15
         type: mcq
         best: true
-        q: "Two routers from different vendors must share a virtual default gateway for a user VLAN, so that hosts keep working if either router fails. Which protocol is BEST?"
+        q: "Two routers from different vendors must share a virtual default gateway for a user VLAN, so that hosts keep working if either router fails. Which solution is BEST?"
         choices:
           - "HSRP"
           - "GLBP"
@@ -899,7 +899,7 @@ units:
       - id: cn-3b2-b20
         type: mcq
         best: true
-        q: "A Layer 2 access switch with IP routing disabled has its management address 10.1.99.10/24 on 'interface vlan 99'. It must reach a monitoring server in another subnet. Which command is BEST?"
+        q: "A Layer 2 access switch with IP routing disabled has its management address 10.1.99.10/24 on 'interface vlan 99'. It must reach a monitoring server in another subnet. Which solution is BEST?"
         choices:
           - "'ip route 0.0.0.0 0.0.0.0 10.1.99.1'"
           - "'ip default-gateway 10.1.99.1'"
@@ -967,7 +967,7 @@ units:
       - id: cn-3b2-b24
         type: mcq
         best: true
-        q: "R1 learns 10.1.0.0/16 by OSPF through R2. Traffic to 10.1.1.0/24 must now go through R3 (10.0.13.3), and everything else in 10.1.0.0/16 must stay on R2. Which command is BEST?"
+        q: "R1 learns 10.1.0.0/16 by OSPF through R2. Traffic to 10.1.1.0/24 must now go through R3 (10.0.13.3), and everything else in 10.1.0.0/16 must stay on R2. Which solution is BEST?"
         choices:
           - "'ip route 10.1.0.0 255.255.0.0 10.0.13.3'"
           - "'ip route 10.1.1.0 255.255.255.0 10.0.13.3'"

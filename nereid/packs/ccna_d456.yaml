@@ -256,7 +256,7 @@ units:
         why: "A clientless TLS VPN needs only a browser and suits access to a few web applications from unmanaged machines. An IPsec client must be installed, and site-to-site designs join whole networks through gateways rather than single users."
       - id: cn-5x-q13
         type: mcq
-        q: "Refer to the exhibit. 'show access-lists' shows: 'Extended IP access list WEB' / '10 permit tcp any host 10.0.0.5 eq www' / '20 deny ip any any'. HTTPS to the same server must also be allowed, without removing the list from the interface. Which commands meet the requirement?"
+        q: "Refer to the exhibit. 'show access-lists' shows: 'Extended IP access list WEB' / '10 permit tcp any host 10.0.0.5 eq www' / '20 deny ip any any'. HTTPS to the same server must also be allowed, without removing the list from the interface. Which configuration meets the requirement?"
         choices:
           - "'ip access-list extended WEB', then '15 permit tcp any host 10.0.0.5 eq 443'"
           - "'ip access-list extended WEB', then 'permit tcp any host 10.0.0.5 eq 443'"

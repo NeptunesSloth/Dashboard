@@ -1178,7 +1178,7 @@ units:
         why: "A named list does nothing until a line uses it, and without a default list vty logins fall to the local database. The TACACS+ servers are never asked."
       - id: cn-v2d-q03
         type: mcq
-        q: "R1 is registered on the TACACS+ server as 10.255.0.1, its Loopback0. Logins to R1 fall back to the local account, and the server logs requests from an unknown device at 10.0.13.1, R1's uplink address. Which command resolves the issue?"
+        q: "R1 is registered on the TACACS+ server as 10.255.0.1, its Loopback0. Logins to R1 fall back to the local account, and the server logs requests from an unknown device at 10.0.13.1, R1's uplink address. Which action resolves the issue?"
         choices:
           - "'ip tacacs source-interface Loopback0'"
           - "'ip ssh source-interface Loopback0'"

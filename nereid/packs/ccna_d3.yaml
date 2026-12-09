@@ -254,7 +254,7 @@ units:
         why: "100,000 kbps divided by 1544 kbps is 64.77, and OSPF drops the fraction, giving 64. A cost of 1 applies only at 100 Mbps and faster."
       - id: cn-3x-q14
         type: mcq
-        q: "An engineer enters 'bandwidth 10000' on a GigabitEthernet interface that is linked at 1 Gbps. What is the effect of this command?"
+        q: "An engineer enters 'bandwidth 10000' on a GigabitEthernet interface that is linked at 1 Gbps. What does this command change?"
         choices:
           - "The port renegotiates and now runs at 10 Mbps"
           - "The port is rate-limited to 10 Gbps, its new maximum"
