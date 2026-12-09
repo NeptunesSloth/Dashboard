@@ -131,61 +131,61 @@ units:
 
       - id: cc-4b-q01
         type: mcq
-        q: "After a new outbound rule set is applied, users can reach 8.8.8.8 by address but no website names resolve. Which destination port has MOST likely been left out of the permit rules?"
+        q: "After a new outbound rule set is applied, users can reach 8.8.8.8 by address but no website names resolve. Which of the following destination ports has MOST likely been left out of the permit rules?"
         choices: ["53", "67", "123", "389"]
         answer: 0
         why: "Name resolution is DNS, which uses port 53. Port 67 is DHCP, which hands out addresses, and the clients clearly already have working addresses."
       - id: cc-4b-q02
         type: mcq
-        q: "Help-desk staff need to take over the graphical desktop of Windows servers from the management VLAN. Which single port should the internal firewall permit?"
+        q: "Help desk staff need to take over the graphical desktop of Windows servers from the management VLAN. Which of the following single ports should the internal firewall permit?"
         choices: ["TCP 22", "TCP 3389", "TCP 23", "TCP 445"]
         answer: 1
         why: "Remote Desktop Protocol (RDP) listens on TCP 3389. SSH on TCP 22 is the tempting choice, but it provides a command-line session, not the Windows graphical desktop."
       - id: cc-4b-q03
         type: mcq
-        q: "A company's mail server must deliver messages to other organizations' mail servers. Which protocol and port carry that server-to-server delivery?"
+        q: "A company's mail server must deliver messages to other organizations' mail servers. Which of the following protocols and ports carry that server-to-server delivery?"
         choices: ["IMAP on TCP 143", "POP3 on TCP 110", "SMTP on TCP 25", "DNS on UDP 53"]
         answer: 2
         why: "SMTP on port 25 transfers mail between servers. IMAP and POP3 are used by a mail client to collect messages from its own mailbox, not to deliver mail onward."
       - id: cc-4b-q04
         type: mcq
-        q: "A firewall rule reads 'permit TCP, destination port 443'. The port number that the rule matches belongs to which OSI layer?"
+        q: "A firewall rule reads 'permit TCP, destination port 443'. To which of the following OSI layers does the port number that the rule matches belong?"
         choices: ["Layer 2 — Data Link", "Layer 3 — Network", "Layer 7 — Application", "Layer 4 — Transport"]
         answer: 3
         why: "Port numbers are fields in the TCP and UDP headers, which are Transport layer (layer 4). The web service itself is an application-layer protocol, but the firewall is matching the transport header."
       - id: cc-4b-q05
         type: mcq
-        q: "A packet's source and destination IP addresses are added at which layer of the four-layer TCP/IP model?"
+        q: "At which of the following layers of the four-layer TCP/IP model are a packet's source and destination IP addresses added?"
         choices: ["Internet", "Network access (link)", "Transport", "Application"]
         answer: 0
         why: "IP operates at the Internet layer, the TCP/IP equivalent of OSI layer 3. The network access layer below it deals in hardware (MAC) addresses and the physical medium."
       - id: cc-4b-q06
         type: mcq
-        q: "A live voice call can tolerate an occasional lost packet but not the delay of waiting for retransmissions. Which protocol suits its audio stream BEST?"
+        q: "A live voice call can tolerate an occasional lost packet but not the delay of waiting for retransmissions. Which of the following protocols suits its audio stream BEST?"
         choices: ["TCP", "UDP", "ICMP", "SMTP"]
         answer: 1
         why: "UDP is connectionless and never retransmits, so audio keeps flowing. TCP would deliver every packet in order, but the pauses while it resends lost data ruin real-time speech."
       - id: cc-4b-q07
         type: mcq
-        q: "Sixty office PCs use addresses in 10.0.0.0/8, yet websites see all of them arriving from one public address. Which function on the edge router is responsible?"
+        q: "Sixty office PCs use addresses in 10.0.0.0/8, yet websites see all of them arriving from one public address. Which of the following functions on the edge router is responsible?"
         choices: ["DNS", "DHCP", "NAT", "VLAN tagging"]
         answer: 2
         why: "Network address translation rewrites the private source addresses to a public one. DHCP is what gave the PCs their 10.x addresses in the first place; it does not alter packets in transit."
       - id: cc-4b-q08
         type: mcq
-        q: "A sensor receives a copy of traffic from a switch mirror port, compares it with known attack signatures and sends alerts, but cannot drop anything. What is it?"
+        q: "A sensor receives a copy of traffic from a switch mirror port, compares it with known attack signatures and sends alerts, but cannot drop anything. Which of the following is the sensor?"
         choices: ["Intrusion prevention system (IPS)", "Stateful firewall", "Next-generation firewall", "Intrusion detection system (IDS)"]
         answer: 3
         why: "An IDS is passive: it sees a copy of the traffic and alerts. An IPS uses similar detection but sits in line with the traffic so that it can block, which this sensor cannot."
       - id: cc-4b-q09
         type: mcq
-        q: "Five regional hospitals jointly fund a cloud environment built to their shared patient-privacy regulations and open only to them. Which deployment model is this?"
+        q: "Five regional hospitals jointly fund a cloud environment built to their shared patient-privacy regulations and open only to them. Which of the following deployment models is this?"
         choices: ["Community cloud", "Private cloud", "Public cloud", "Hybrid cloud"]
         answer: 0
         why: "A community cloud is for the exclusive use of several organizations with shared concerns. A private cloud is for the exclusive use of one organization, and here there are five."
       - id: cc-4b-q10
         type: mcq
-        q: "A developer creates three new virtual servers from a web portal at midnight, with no ticket and no contact with the provider's staff. Which cloud characteristic does this show?"
+        q: "A developer creates three new virtual servers from a web portal at midnight, with no ticket and no contact with the provider's staff. Which of the following cloud characteristics does this show?"
         choices: ["Rapid elasticity", "On-demand self-service", "Measured service", "Broad network access"]
         answer: 1
         why: "Provisioning unilaterally, without human interaction at the provider, is on-demand self-service. Rapid elasticity is about capacity growing and shrinking with demand, which the stem does not describe."
@@ -199,19 +199,19 @@ units:
         def: "Spotting attacks by learning what normal activity looks like, often with machine learning, and alerting on departures from it, so that new attacks with no known signature can still be caught."
       - id: cc-4b-q11
         type: mcq
-        q: "A field engineer opens the same cloud work-order application from a phone on site, a tablet in the van and a laptop at home, each time through an ordinary web browser over the internet. Which cloud characteristic does this show?"
+        q: "A field engineer opens the same cloud work-order application from a phone on site, a tablet in the van and a laptop at home, each time through an ordinary web browser over the internet. Which of the following cloud characteristics does this show?"
         choices: ["Resource pooling", "Broad network access", "Measured service", "Rapid elasticity"]
         answer: 1
         why: "Broad network access means the service is reached over the network through standard mechanisms from many kinds of device. Resource pooling is about the provider sharing its capacity among many customers, which the engineer never sees."
       - id: cc-4b-q12
         type: mcq
-        q: "A start-up signs up online with a large cloud provider and pays by card. Its virtual machines run in the provider's data centres alongside those of thousands of unrelated companies, and it owns no infrastructure of its own. Which deployment model is this?"
+        q: "A start-up signs up online with a large cloud provider and pays by card. Its virtual machines run in the provider's data centers alongside those of thousands of unrelated companies, and it owns no infrastructure of its own. Which of the following deployment models is this?"
         choices: ["Private cloud", "Community cloud", "Hybrid cloud", "Public cloud"]
         answer: 3
         why: "Infrastructure open to any paying customer and shared by unrelated tenants is a public cloud. A community cloud is the near neighbour, but it is limited to organizations with a shared concern, not open to all comers."
       - id: cc-4b-q13
         type: mcq
-        q: "A web shop's network firewall allows only TCP 443 to its web server, yet attackers extract customer data by typing database commands into the site's search box. Which control is designed to inspect and block this kind of request?"
+        q: "A web shop's network firewall allows only TCP 443 to its web server, yet attackers extract customer data by typing database commands into the site's search box. Which of the following controls is designed to inspect and block this kind of request?"
         choices: ["A web application firewall", "A stateless packet filter", "A separate VLAN for the web server", "Network address translation"]
         answer: 0
         why: "A web application firewall reads the content of HTTP requests and blocks attacks such as SQL injection. The packet filter, VLAN and NAT all work on addresses and ports, and this attack arrives on the permitted port 443."
@@ -241,109 +241,109 @@ units:
     items:
       - id: cc-4c-q01
         type: mcq
-        q: "A firewall evaluates these rules top-down: '1 permit tcp any to 10.1.1.10 port 443', '2 deny tcp any to 10.1.1.0/24 any port', '3 permit tcp 192.168.5.0/24 to 10.1.1.20 port 22'. An administrator at 192.168.5.7 cannot open SSH to 10.1.1.20. What is the MOST likely cause?"
+        q: "A firewall evaluates these rules top-down: '1 permit tcp any to 10.1.1.10 port 443', '2 deny tcp any to 10.1.1.0/24 any port', '3 permit tcp 192.168.5.0/24 to 10.1.1.20 port 22'. An administrator at 192.168.5.7 cannot open SSH to 10.1.1.20. Which of the following is the MOST likely cause?"
         choices: ["Rule 2 matches the traffic before rule 3 is ever reached", "The implicit deny at the end of the list drops the traffic", "Rule 1 limits the whole server subnet to port 443", "Rule 3 names the wrong port for SSH"]
         answer: 0
         why: "Rules are processed in order and the first match wins: the SSH packet matches the broad deny in rule 2, so rule 3 is never evaluated. The implicit deny only applies to traffic that matched no rule at all, and port 22 is correct for SSH."
       - id: cc-4c-q02
         type: mcq
-        q: "An edge firewall has a single rule: 'permit tcp from 10.0.0.0/8 to any port 443'. There is no inbound permit rule, yet the web servers' replies reach the internal clients. Which firewall capability explains this?"
+        q: "An edge firewall has a single rule: 'permit tcp from 10.0.0.0/8 to any port 443'. There is no inbound permit rule, yet the web servers' replies reach the internal clients. Which of the following firewall capabilities explains this?"
         choices: ["Network address translation", "Stateful inspection", "Application-layer proxying", "Implicit deny"]
         answer: 1
         why: "A stateful firewall records each permitted outbound connection and admits the return traffic that belongs to it. NAT only rewrites addresses; it is not what decides that the replies are allowed."
       - id: cc-4c-q03
         type: mcq
-        q: "Policy bans a consumer file-sharing application, but it runs over TCP 443 to ever-changing cloud addresses, the same port as all permitted web browsing. Which control can BEST enforce the ban without blocking other HTTPS traffic?"
+        q: "Policy bans a consumer file-sharing application, but it runs over TCP 443 to ever-changing cloud addresses, the same port as all permitted web browsing. Which of the following controls can BEST enforce the ban without blocking other HTTPS traffic?"
         choices: ["A stateless packet filter", "A stateful firewall rule on port 443", "A next-generation firewall with application identification", "A VLAN access list on the user switches"]
         answer: 2
         why: "Only an application-aware (next-generation) firewall can tell one application from another when both use port 443. A stateful firewall still decides by address and port, so it would have to block or allow all HTTPS."
       - id: cc-4c-q04
         type: mcq
-        q: "A firewall log shows 'ALLOW TCP 10.5.5.20:51844 -> 10.9.0.1:23' each morning as an engineer manages a core router. What is the BEST recommendation?"
+        q: "A firewall log shows 'ALLOW TCP 10.5.5.20:51844 -> 10.9.0.1:23' each morning as an engineer manages a core router. Which of the following is the BEST recommendation?"
         choices: ["Move the service to a non-standard port", "Restrict the connection to the management VLAN and keep the protocol", "Replace it with RDP on TCP 3389", "Replace it with SSH on TCP 22"]
         answer: 3
         why: "Port 23 is Telnet, which sends the engineer's password and commands in clear text; SSH gives the same command-line access encrypted. Restricting it to a management VLAN narrows exposure but leaves the credentials unencrypted."
       - id: cc-4c-q05
         type: mcq
-        q: "A capture on the internet-facing interface shows packets leaving with these source addresses. Which one shows that address translation is NOT being applied?"
+        q: "A capture on the internet-facing interface shows packets leaving with these source addresses. Which of the following source addresses shows that address translation is NOT being applied?"
         choices: ["172.31.200.9", "172.32.0.9", "192.169.4.4", "11.10.10.10"]
         answer: 0
         why: "The private IPv4 ranges are 10.0.0.0/8, 172.16.0.0 to 172.31.255.255, and 192.168.0.0/16, so 172.31.200.9 is a private address that should have been translated. 172.32.0.9 sits just outside the private range and is a public address."
       - id: cc-4c-q06
         type: mcq
-        q: "A laptop on a new network shows only the address fe80::1c2b:3dff:fe4e:5f60. It can reach neighbours on its own segment but nothing beyond the router. What kind of IPv6 address is this?"
+        q: "A laptop on a new network shows only the address fe80::1c2b:3dff:fe4e:5f60. It can reach neighbors on its own segment but nothing beyond the router. Which of the following types of IPv6 address is this?"
         choices: ["Global unicast", "Link-local", "Loopback", "Multicast"]
         answer: 1
         why: "Addresses beginning fe80 are link-local: every IPv6 interface creates one automatically and routers never forward them. A global unicast address (currently beginning with 2 or 3) is what the laptop would need to reach beyond its segment."
       - id: cc-4c-q07
         type: mcq
-        q: "A 40-person branch needs permanent access to headquarters systems for its PCs, printers and IP phones, and users must not have to start anything. Which solution fits BEST?"
+        q: "A 40-person branch needs permanent access to headquarters systems for its PCs, printers and IP phones, and users must not have to start anything. Which of the following solutions fits BEST?"
         choices: ["A remote-access VPN client on every PC", "A clientless browser-based VPN portal", "A site-to-site VPN between the two sites' gateways", "A DMZ at headquarters holding copies of the systems"]
         answer: 2
         why: "A site-to-site VPN joins the two networks at their gateways, so every device is covered with nothing to run. A remote-access client suits individual travelling users and cannot be installed on printers or phones."
       - id: cc-4c-q08
         type: mcq
-        q: "Remote staff use a VPN, but only traffic for company subnets enters the tunnel; their web browsing goes straight to the internet and bypasses the company's web filter. Which change routes all of their traffic through company controls?"
+        q: "Remote staff use a VPN, but only traffic for company subnets enters the tunnel; their web browsing goes straight to the internet and bypasses the company's web filter. Which of the following changes routes all of their traffic through company controls?"
         choices: ["Enable split tunnelling", "Switch to a site-to-site VPN", "Shorten the VPN session timeout", "Enable full tunnelling"]
         answer: 3
         why: "A full tunnel sends all of the client's traffic through the VPN, so the company's filtering and monitoring apply. Split tunnelling is the arrangement already in place and is the cause of the bypass."
       - id: cc-4c-q09
         type: mcq
-        q: "During a walk-through, an auditor finds a consumer wireless router plugged into a wall jack under an employee's desk, broadcasting its own network name with no encryption. What is this?"
+        q: "During a walk-through, an auditor finds a consumer wireless router plugged into a wall jack under an employee's desk, broadcasting its own network name with no encryption. Which of the following is this?"
         choices: ["Rogue access point", "Evil twin", "Bluejacking", "War driving"]
         answer: 0
         why: "An unauthorized access point attached to the organization's wired network is a rogue access point. An evil twin imitates a legitimate network's name to lure users onto the attacker's own equipment; this device uses its own name and sits on the company LAN."
       - id: cc-4c-q10
         type: mcq
-        q: "On a crowded train, an attacker connects over Bluetooth to a phone left in discoverable mode and copies its contact list without the owner noticing. What is this attack called?"
+        q: "On a crowded train, an attacker connects over Bluetooth to a phone left in discoverable mode and copies its contact list without the owner noticing. Which of the following attacks is this?"
         choices: ["Bluejacking", "Bluesnarfing", "Evil twin", "Jamming"]
         answer: 1
         why: "Bluesnarfing is the theft of data from a device over Bluetooth. Bluejacking only pushes unsolicited messages to the device and takes nothing from it."
       - id: cc-4c-q11
         type: mcq
-        q: "An office of 300 uses Wi-Fi in personal mode with one shared passphrase. It should be changed on every device whenever someone leaves, so in practice it never is. Which change BEST fixes the underlying problem?"
+        q: "An office of 300 uses Wi-Fi in personal mode with one shared passphrase. It should be changed on every device whenever someone leaves, so in practice it never is. Which of the following changes BEST fixes the underlying problem?"
         choices: ["Hide the network name (SSID) so that outsiders cannot see the network", "Add MAC address filtering so that only registered devices can join", "Move to enterprise mode, with individual credentials for each user through 802.1X", "Lower the access points' transmit power so the signal stays inside the office"]
         answer: 2
         why: "With enterprise mode each person has their own credentials, which can be revoked on departure without touching anyone else. MAC filtering is tempting, but hardware addresses are easily copied and the leaver still knows the shared passphrase."
       - id: cc-4c-q12
         type: mcq
-        q: "A vendor must occasionally support a human-machine interface (HMI) on a plant's industrial control network. Which arrangement is BEST?"
+        q: "A vendor must occasionally support a human-machine interface (HMI) on a plant's industrial control network. Which of the following arrangements is BEST?"
         choices: ["Forward RDP from the internet to the HMI, limited to the vendor's IP address", "Attach a cellular modem to the HMI for the vendor's sole use", "Move the HMI onto the office network, which already has remote access", "Have the vendor connect by VPN with MFA to a jump host in a DMZ between the office and control networks"]
         answer: 3
         why: "A VPN with MFA terminating on a jump host in a DMZ keeps the control network segmented and gives one monitored path in. Forwarding RDP from the internet, even from one address, exposes a control system directly and relies on a single filter."
       - id: cc-4c-q13
         type: mcq
-        q: "An attacker compromises one web server and then connects directly to the database server, because both sit in the same server VLAN behind the same firewall. Which control would BEST have stopped that movement?"
+        q: "An attacker compromises one web server and then connects directly to the database server, because both sit in the same server VLAN behind the same firewall. Which of the following controls would BEST have stopped that movement?"
         choices: ["Micro-segmentation rules around each workload", "A second perimeter firewall from a different vendor", "An intrusion detection sensor on the internet link", "Network address translation at the edge"]
         answer: 0
         why: "The traffic never left the VLAN, so only rules applied around individual workloads (micro-segmentation) would have filtered it. A second perimeter firewall adds depth at the edge but sees none of the traffic between two servers in the same segment."
       - id: cc-4c-q14
         type: mcq
-        q: "A public website must accept visitors from the internet and query an internal database. Which design follows sound firewall-zone practice?"
+        q: "A public website must accept visitors from the internet and query an internal database. Which of the following designs follows sound firewall zone practice?"
         choices: ["Web server on the internal network beside the database; permit the internet to it on TCP 443", "Web server in a DMZ; permit the internet to it on TCP 443, and only that server to the database port", "Web server in a DMZ; permit the internet to it on TCP 443, and the whole DMZ to the whole internal network", "Web server and database together in a DMZ; permit the internet to both on the ports they use"]
         answer: 1
         why: "Public-facing servers belong in a DMZ, with the narrowest possible rule from that one server to the database. Allowing the whole DMZ into the internal network keeps the zone in name only: any compromised DMZ host could then reach everything inside."
       - id: cc-4c-q15
         type: mcq
-        q: "A company wants to move toward zero trust. Which change is MOST consistent with that goal?"
+        q: "A company wants to move toward zero trust. Which of the following changes is MOST consistent with that goal?"
         choices: ["Add a second perimeter firewall from a different vendor", "Require MFA on the VPN, then give connected users the whole internal network", "Check user identity and device health for each application session, and grant access to that application only", "Place all servers in one trusted VLAN protected by an intrusion prevention system"]
         answer: 2
         why: "Zero trust verifies each request explicitly and grants the least access needed, regardless of network location. MFA on the VPN is a good control, but handing over the whole network afterwards is still trust based on being 'inside'."
       - id: cc-4c-q16
         type: mcq
-        q: "In a design review the architect asks, 'If one laptop on the internal network is already under an attacker's control, what can it reach?' and then cuts that reach down. Which zero trust idea is driving the review?"
+        q: "In a design review the architect asks, 'If one laptop on the internal network is already under an attacker's control, what can it reach?' and then cuts that reach down. Which of the following zero trust ideas is driving the review?"
         choices: ["Verify explicitly", "Trust but verify", "Perimeter-based trust", "Assume breach"]
         answer: 3
         why: "Designing as though an attacker is already inside, and limiting what any one compromise can reach, is 'assume breach'. 'Verify explicitly' concerns authenticating and authorizing each request, which is a different zero trust idea from the one in the question."
       - id: cc-4c-q17
         type: mcq
-        q: "A company's virtual machine in an IaaS cloud is compromised through an operating-system flaw for which a patch had been available for six months. Who was responsible for applying it?"
+        q: "A company's virtual machine in an IaaS cloud is compromised through an operating system flaw for which a patch had been available for six months. Which of the following identifies who was responsible for applying it?"
         choices: ["The customer, because in IaaS it manages the guest operating system", "The provider, because it operates the hypervisor the machine runs on", "The provider, because infrastructure includes the operating system", "Both equally, because every cloud duty is shared"]
         answer: 0
         why: "In IaaS the provider's duties stop at the virtualization layer; the customer installs, configures and patches the guest operating system. The provider does run the hypervisor, but the flaw was in the operating system above it."
       - id: cc-4c-q18
         type: mcq
-        q: "A team deploys its own code to a PaaS runtime. Under the shared security model, which task belongs to the PROVIDER?"
+        q: "A team deploys its own code to a PaaS runtime. Under the shared security model, which of the following tasks belongs to the PROVIDER?"
         choices: ["Fixing an injection flaw in the team's code", "Patching the operating system beneath the runtime", "Deciding which staff may deploy to the environment", "Classifying the data the application stores"]
         answer: 1
         why: "In PaaS the provider maintains the operating system and runtime. The customer's own code, its data and its users' access remain the customer's responsibility in every service model."
@@ -355,104 +355,104 @@ units:
         why: "The provider performs physical security, but the customer remains accountable and shows due diligence by reviewing independent assurance reports. Declaring it out of scope confuses 'the provider does it' with 'the customer need not check it'."
       - id: cc-4c-q20
         type: mcq
-        q: "A company uses a managed database service: the provider patches the operating system and the database engine, while the company designs the tables, loads the data and decides who may query it. Which service model is this?"
+        q: "A company uses a managed database service: the provider patches the operating system and the database engine, while the company designs the tables, loads the data and decides who may query it. Which of the following service models is this?"
         choices: ["Infrastructure as a Service (IaaS)", "Software as a Service (SaaS)", "Private cloud", "Platform as a Service (PaaS)"]
         answer: 3
         why: "The provider runs everything up to the platform (operating system and database engine) and the customer builds on top of it, which is PaaS. In IaaS the company would be patching the operating system and engine itself."
       - id: cc-4c-q21
         type: mcq
-        q: "A ministry contracts a provider to build and run a cloud in the provider's data centre, on hardware dedicated to the ministry alone. Which deployment model is this?"
+        q: "A ministry contracts a provider to build and run a cloud in the provider's data center, on hardware dedicated to the ministry alone. Which of the following deployment models is this?"
         choices: ["Private cloud", "Public cloud", "Community cloud", "Hybrid cloud"]
         answer: 0
         why: "Exclusive use by a single organization defines a private cloud, whoever owns or operates it and wherever it sits. It is tempting to call it public because a provider hosts it, but a public cloud is open to any customer."
       - id: cc-4c-q22
         type: mcq
-        q: "A security review notes that the company's cloud virtual machines run on the same physical hosts as other customers' machines, separated only by the hypervisor. Which cloud characteristic creates this multi-tenant exposure?"
+        q: "A security review notes that the company's cloud virtual machines run on the same physical hosts as other customers' machines, separated only by the hypervisor. Which of the following cloud characteristics creates this multi-tenant exposure?"
         choices: ["Broad network access", "Resource pooling", "Rapid elasticity", "On-demand self-service"]
         answer: 1
         why: "Resource pooling means the provider's physical resources serve many tenants at once, which is why isolation between tenants matters. Broad network access is about reaching the service from many device types, not about sharing hardware."
       - id: cc-4c-q23
         type: mcq
-        q: "A web server stops accepting connections. A capture shows thousands of TCP segments per second with only the SYN flag set, from spoofed sources, and no final ACK ever arrives. Which attack is this, and at which OSI layer?"
+        q: "A web server stops accepting connections. A capture shows thousands of TCP segments per second with only the SYN flag set, from spoofed sources, and no final ACK ever arrives. Which of the following identifies the attack and its OSI layer?"
         choices: ["ARP poisoning at layer 2", "ICMP flood at layer 3", "SYN flood at layer 4", "SQL injection at layer 7"]
         answer: 2
         why: "Half-open TCP handshakes that exhaust the server's connection table are a SYN flood, and TCP is a Transport-layer (layer 4) protocol. An ICMP flood is also a flooding attack but uses ping-type packets, not TCP SYN segments."
       - id: cc-4c-q24
         type: mcq
-        q: "A firewall report shows '03:02 ALLOW TCP 10.4.7.31:50212 -> 198.51.100.77:22, 4.1 GB sent'. The source is a finance workstation. Which protocol was MOST likely used to move the data out?"
+        q: "A firewall report shows '03:02 ALLOW TCP 10.4.7.31:50212 -> 198.51.100.77:22, 4.1 GB sent'. The source is a finance workstation. Which of the following protocols was MOST likely used to move the data out?"
         choices: ["FTP", "Telnet", "SMTP", "SSH (for example SFTP or SCP)"]
         answer: 3
         why: "Destination port 22 is SSH, which also carries the SFTP and SCP file-transfer tools. FTP is the classic file-transfer answer but uses port 21, not 22."
       - id: cc-4c-q25
         type: mcq
-        q: "Users who type the bank's correct address reach a look-alike site. Their PCs' settings are untouched, but the company's resolver is returning the wrong IP address for the correct name. What has MOST likely happened?"
+        q: "Users who type the bank's correct address reach a look-alike site. Their PCs' settings are untouched, but the company's resolver is returning the wrong IP address for the correct name. Which of the following has MOST likely happened?"
         choices: ["DNS cache poisoning", "Typosquatting", "Phishing", "An evil twin access point"]
         answer: 0
         why: "A resolver handing out a false address for a genuine name has had its cache poisoned. Typosquatting depends on the user mistyping the name, and here the name entered was correct."
       - id: cc-4c-q26
         type: mcq
-        q: "Management wants attacks against a public web farm blocked automatically in real time and accepts some operational risk. Which deployment meets the requirement, and what is the main risk accepted?"
+        q: "Management wants attacks against a public web farm blocked automatically in real time and accepts some operational risk. Which of the following deployments meets the requirement, and what is the MAIN risk accepted?"
         choices: ["An IDS on a mirror port; false positives may block legitimate traffic", "An IPS in line with the traffic; false positives may block legitimate traffic", "An IPS on a mirror port; attacks are blocked with no effect on legitimate traffic", "An IDS in line with the traffic; alerts may arrive late"]
         answer: 1
         why: "Only a device in the traffic path can block, and that is an IPS; the price is that a false positive now drops real customers' traffic. An IDS on a mirror port sees only a copy, so it can alert but never block."
       - id: cc-4c-q27
         type: mcq
-        q: "A nightly job sends payroll files by FTP on TCP 21, and an auditor objects that the password crosses the network in clear text. The firewall team will open only TCP 22. Which replacement fits?"
+        q: "A nightly job sends payroll files by FTP on TCP 21, and an auditor objects that the password crosses the network in clear text. The firewall team will open only TCP 22. Which of the following replacements fits?"
         choices: ["FTPS", "TFTP", "SFTP", "HTTPS"]
         answer: 2
         why: "SFTP is file transfer carried inside SSH, so it is encrypted and needs only TCP 22. FTPS also encrypts, but it is FTP wrapped in TLS and uses FTP's own ports, not 22."
       - id: cc-4c-q28
         type: mcq
-        q: "At month end, a cloud provider sends an itemised statement of each department's CPU-hours and gigabytes stored, drawn from its own monitoring. Which cloud characteristic makes this possible?"
+        q: "At month end, a cloud provider sends an itemized statement of each department's CPU-hours and gigabytes stored, drawn from its own monitoring. Which of the following cloud characteristics makes this possible?"
         choices: ["On-demand self-service", "Rapid elasticity", "Resource pooling", "Measured service"]
         answer: 3
         why: "Metering and reporting of resource use is measured service. Rapid elasticity explains why the usage could rise and fall, but not how it is counted and billed."
       - id: cc-4c-q29
         type: mcq
-        q: "A new strain of malware matches no known signature, yet a network sensor flags a workstation because it suddenly sends 6 GB at 03:00 to an address it has never contacted. Which kind of detection caught it?"
+        q: "A new strain of malware matches no known signature, yet a network sensor flags a workstation because it suddenly sends 6 GB at 03:00 to an address it has never contacted. Which of the following types of detection caught it?"
         choices: ["Signature-based detection", "Stateful inspection", "Anomaly-based detection", "Network address translation"]
         answer: 2
         why: "Anomaly-based detection, often driven by machine learning, compares activity with a learned normal and so can catch attacks that have no signature; the price is more false positives, because unusual is not always malicious. Signature-based detection needs a known pattern, which this malware did not have."
       - id: cc-4c-q30
         type: mcq
-        q: "Staff use a provider's hosted AI assistant, bought as software as a service, and paste customer details into their prompts. Under the shared security model, which responsibility stays with the company?"
+        q: "Staff use a provider's hosted AI assistant, bought as software as a service, and paste customer details into their prompts. Under the shared security model, which of the following responsibilities stays with the company?"
         choices: ["Patching the servers and operating systems that run the model", "Physically securing the provider's data centre and its hardware", "Maintaining the operating system and runtime beneath the model", "Deciding which data staff may enter and which staff may use the assistant"]
         answer: 3
         why: "In every service model the customer keeps responsibility for its own data and for who has access to it; in SaaS the provider runs everything beneath. Patching the servers is the tempting choice, but in SaaS that is the provider's job."
 
       - id: cc-4c-m01
         type: multi
-        q: "Which TWO of these protocols encrypt the session by default? (Choose TWO.)"
+        q: "Which of the following protocols encrypt the session by default? (Choose two.)"
         choices: ["Telnet", "SSH", "FTP", "HTTPS", "HTTP"]
         answers: [1, 3]
         why: "SSH and HTTPS (HTTP over TLS) encrypt everything they carry. Telnet, FTP and plain HTTP send data, including passwords, in clear text."
       - id: cc-4c-m02
         type: multi
-        q: "Which THREE of these are among the five essential characteristics of cloud computing? (Choose THREE.)"
+        q: "Which of the following are among the five essential characteristics of cloud computing? (Choose three.)"
         choices: ["Rapid elasticity", "Single tenancy", "Measured service", "Fixed, pre-purchased capacity", "On-demand self-service", "Customer-owned hardware"]
         answers: [0, 2, 4]
         why: "The five are on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service. Single tenancy, fixed capacity and customer-owned hardware are the opposite of pooling, elasticity and the cloud model itself."
       - id: cc-4c-m03
         type: multi
-        q: "A company runs virtual machines in an IaaS cloud. Which TWO tasks are the CUSTOMER's responsibility? (Choose TWO.)"
+        q: "A company runs virtual machines in an IaaS cloud. Which of the following tasks are the CUSTOMER's responsibility? (Choose two.)"
         choices: ["Physical security of the data centre", "Patching the guest operating systems", "Maintaining the hypervisor", "Managing its own users' identities and access", "Disposing of failed physical disks", "Power and cooling"]
         answers: [1, 3]
         why: "In IaaS the customer manages everything from the guest operating system upward, including its own identities and access. The facility, hardware and hypervisor are the provider's."
       - id: cc-4c-m04
         type: multi
-        q: "A simple packet filter can match on port numbers only for protocols that have them. Which TWO protocols carry port numbers? (Choose TWO.)"
+        q: "A simple packet filter can match on port numbers only for protocols that have them. Which of the following protocols carry port numbers? (Choose two.)"
         choices: ["IP", "TCP", "Ethernet", "UDP", "ICMP"]
         answers: [1, 3]
         why: "Ports are a Transport-layer idea, found in TCP and UDP headers. IP and ICMP work at the Network layer and Ethernet at the Data Link layer; none of them has port fields."
       - id: cc-4c-m05
         type: multi
-        q: "Which TWO controls directly limit an attacker's lateral movement after one internal server has been compromised? (Choose TWO.)"
+        q: "Which of the following controls directly limit an attacker's lateral movement after one internal server has been compromised? (Choose two.)"
         choices: ["Micro-segmentation between workloads", "Offsite backups", "Internal firewalls between security zones", "Full-disk encryption on staff laptops", "A DDoS scrubbing service on the internet link"]
         answers: [0, 2]
         why: "Micro-segmentation and internal zone firewalls both filter traffic moving between internal systems. Backups aid recovery, disk encryption protects lost laptops and DDoS scrubbing protects availability at the edge; none restricts server-to-server traffic."
       - id: cc-4c-m06
         type: multi
-        q: "Which THREE of these are private IPv4 addresses that are not routed on the internet? (Choose THREE.)"
+        q: "Which of the following are private IPv4 addresses that are not routed on the internet? (Choose three.)"
         choices: ["10.200.1.1", "172.33.1.1", "172.16.40.2", "192.186.1.1", "192.168.200.9", "12.168.1.1"]
         answers: [0, 2, 4]
         why: "The private ranges are 10.0.0.0/8, 172.16.0.0 to 172.31.255.255 and 192.168.0.0/16. 172.33.x, 192.186.x and 12.168.x are look-alikes that fall outside those ranges."
@@ -591,61 +591,61 @@ units:
 
       - id: cc-5b-q01
         type: mcq
-        q: "A report has been rated Confidential. Staff then add 'CONFIDENTIAL' to every page header and fix a matching sticker to the backup tape. Which data handling step is this second activity?"
+        q: "A report has been rated Confidential. Staff then add 'CONFIDENTIAL' to every page header and fix a matching sticker to the backup tape. Which of the following data handling steps is this second activity?"
         choices: ["Classification", "Masking", "Labeling", "Sanitization"]
         answer: 2
         why: "Marking the data and its media with the assigned level is labeling. Classification was the earlier decision that the report is Confidential."
       - id: cc-5b-q02
         type: mcq
-        q: "Dana signs a contract file digitally and emails it to Eli. Which key does Eli use to verify the signature?"
+        q: "Dana signs a contract file digitally and emails it to Eli. Which of the following keys does Eli use to verify the signature?"
         choices: ["Eli's private key", "Eli's public key", "Dana's private key", "Dana's public key"]
         answer: 3
         why: "A signature is created with the signer's private key and checked with the signer's public key, which anyone may hold. Eli never has Dana's private key; if he did, the signature would prove nothing."
       - id: cc-5b-q03
         type: mcq
-        q: "A system administrator who was refused a promotion uses their own valid account to delete the backup catalogue. Which threat actor type is this?"
+        q: "A system administrator who was refused a promotion uses their own valid account to delete the backup catalog. Which of the following types of threat actor is this?"
         choices: ["Insider threat", "Hacktivist", "Organized crime", "Nation-state actor"]
         answer: 0
         why: "Someone with legitimate access who misuses it is an insider threat. A hacktivist also acts from grievance, but in support of a public cause and normally from outside."
       - id: cc-5b-q04
         type: mcq
-        q: "For eighteen months, intruders using custom tools and a previously unknown flaw quietly copy design documents from a defence contractor, demanding nothing and announcing nothing. Which threat actor is MOST likely?"
+        q: "For eighteen months, intruders using custom tools and a previously unknown flaw quietly copy design documents from a defense contractor, demanding nothing and announcing nothing. Which of the following threat actors is MOST likely?"
         choices: ["Organized crime", "Nation-state actor", "Unskilled attacker", "Hacktivist"]
         answer: 1
         why: "Patience, custom tooling and espionage against a strategic target point to a nation-state actor. Organized crime is also capable, but it seeks money and would normally extort the victim or sell the access."
       - id: cc-5b-q05
         type: mcq
-        q: "An alert reports malware in a downloaded file. Analysis shows the file is the vendor's genuine, unmodified update package and nothing malicious took place. How should the alert be classified?"
+        q: "An alert reports malware in a downloaded file. Analysis shows the file is the vendor's genuine, unmodified update package and nothing malicious took place. Which of the following classifies the alert?"
         choices: ["True positive", "False negative", "False positive", "True negative"]
         answer: 2
         why: "An alert about activity that proves harmless is a false positive. A false negative is the opposite and more dangerous case: real malicious activity that raised no alert."
       - id: cc-5b-q06
         type: mcq
-        q: "A threat report lists file hashes, domain names and IP addresses seen in a recent intrusion, so that other organizations can search their own logs for them. What are these items called?"
+        q: "A threat report lists file hashes, domain names and IP addresses seen in a recent intrusion, so that other organizations can search their own logs for them. Which of the following terms describes these items?"
         choices: ["Key risk indicators", "Vulnerabilities", "Baselines", "Indicators of compromise"]
         answer: 3
         why: "Artifacts that point to a breach are indicators of compromise. Key risk indicators are management metrics that signal rising risk exposure, not forensic evidence."
       - id: cc-5b-q07
         type: mcq
-        q: "Malware is confirmed on a workstation. The analyst immediately moves the machine to an isolated VLAN so that it cannot reach other systems. Which incident response activity is this?"
+        q: "Malware is confirmed on a workstation. The analyst immediately moves the machine to an isolated VLAN so that it cannot reach other systems. Which of the following incident response activities is this?"
         choices: ["Containment", "Eradication", "Recovery", "Preparation"]
         answer: 0
         why: "Isolating a system to stop the spread is containment. Eradication comes next and means removing the malware and its cause, which has not happened yet."
       - id: cc-5b-q08
         type: mcq
-        q: "A weekly check compares every server with the approved hardened settings and flags any that have drifted. What is the approved reference called?"
+        q: "A weekly check compares every server with the approved hardened settings and flags any that have drifted. Which of the following terms describes the approved reference?"
         choices: ["Risk register", "Baseline", "Incident response plan", "Asset inventory"]
         answer: 1
         why: "The approved configuration against which systems are compared is the baseline. The asset inventory lists what systems exist, not how each should be configured."
       - id: cc-5b-q09
         type: mcq
-        q: "An automated tool checks 500 hosts for missing patches and known weaknesses and produces a ranked report, without trying to exploit anything. What is this?"
+        q: "An automated tool checks 500 hosts for missing patches and known weaknesses and produces a ranked report, without trying to exploit anything. Which of the following is this?"
         choices: ["Penetration test", "Red team engagement", "Vulnerability scan", "Dynamic analysis"]
         answer: 2
         why: "Automated identification of known weaknesses without exploitation is a vulnerability scan. A penetration test goes further and actively exploits weaknesses to prove what an attacker could achieve."
       - id: cc-5b-q10
         type: mcq
-        q: "During an authorized physical test, a tester in a courier uniform tells reception he has a parcel that needs a signature from the server-room manager, and is escorted inside. Which technique is this?"
+        q: "During an authorized physical test, a tester in a courier uniform tells reception he has a parcel that needs a signature from the server room manager, and is escorted inside. Which of the following techniques is this?"
         choices: ["Tailgating", "Phishing", "Shoulder surfing", "Impersonation"]
         answer: 3
         why: "Pretending to be someone with a legitimate reason to enter is impersonation. Tailgating would be slipping through a door behind an authorized person; here staff knowingly let him in because of the false identity."
@@ -663,31 +663,31 @@ units:
         def: "Removing data from media by methods such as a cryptographic erase or the drive's built-in sanitize command, so that even laboratory techniques cannot recover it, while the device can still be reused."
       - id: cc-5b-q11
         type: mcq
-        q: "Three alerts each look minor on their own: a VPN sign-in from a new country, a large read from the HR share and an upload to an unfamiliar cloud site. All involve the same account within 15 minutes. Which security operations technique links them into one high-priority incident?"
+        q: "Three alerts each look minor on their own: a VPN sign-in from a new country, a large read from the HR share and an upload to an unfamiliar cloud site. All involve the same account within 15 minutes. Which of the following security operations techniques links them into one high-priority incident?"
         choices: ["Data masking", "Baselining", "Correlation", "Sanitization"]
         answer: 2
         why: "Correlation joins related events from different sources, here the VPN, the file server and the proxy, into a pattern that none of them shows alone; a SIEM does this automatically. A baseline describes normal settings or behaviour; it does not join separate events together."
       - id: cc-5b-q12
         type: mcq
-        q: "A monitoring team writes: 'Goal: catch password guessing. Data: sign-in logs from every server. Logic: 20 or more failures for one account, then a success, within 10 minutes. Response: lock the account and open a ticket.' What has the team written?"
+        q: "A monitoring team writes: 'Goal: catch password guessing. Data: sign-in logs from every server. Logic: 20 or more failures for one account, then a success, within 10 minutes. Response: lock the account and open a ticket.' Which of the following has the team written?"
         choices: ["A business impact analysis", "A detection use case", "A configuration baseline", "A risk register entry"]
         answer: 1
         why: "A use case defines a scenario to catch, the data it needs, the logic that detects it and the response it triggers; triage then works from the alerts it raises. A risk register records risks and how they are treated, not detection logic."
       - id: cc-5b-q13
         type: mcq
-        q: "After an intrusion, the team lists each attacker behaviour it saw, such as a malicious attachment, a PowerShell script and credential dumping, and looks each one up in a public matrix of techniques grouped by tactic, to check which ones its monitoring can detect. Which threat framework is it using?"
+        q: "After an intrusion, the team lists each attacker behavior it saw, such as a malicious attachment, a PowerShell script and credential dumping, and looks each one up in a public matrix of techniques grouped by tactic, to check which ones its monitoring can detect. Which of the following threat frameworks is the team using?"
         choices: ["The Cyber Kill Chain", "The NIST Cybersecurity Framework", "CIS Benchmarks", "MITRE ATT&CK"]
         answer: 3
         why: "MITRE ATT&CK is a knowledge base of real adversary techniques arranged under tactics, widely used to map detections. The Cyber Kill Chain is also a threat framework, but it describes seven sequential stages of an intrusion, not a matrix of individual techniques."
       - id: cc-5b-q14
         type: mcq
-        q: "As part of an authorized social engineering assessment, testers send staff a fake 'parcel delivery' email whose link leads to a page that records who clicks and who types a password. Which technique are the testers using?"
+        q: "As part of an authorized social engineering assessment, testers send staff a fake 'parcel delivery' email whose link leads to a page that records who clicks and who types a password. Which of the following techniques are the testers using?"
         choices: ["Phishing", "Tailgating", "Impersonation at the reception desk", "Dumpster diving"]
         answer: 0
         why: "A deceptive email that lures people into clicking and entering credentials is phishing, used here under authorization to measure how staff respond. Impersonation at reception is the near neighbour, but it is done in person, posing as someone with a reason to be let in."
       - id: cc-5b-q15
         type: mcq
-        q: "Responders find that a compromised server held files labelled Restricted (customer financial records) as well as Public marketing material. Why does the incident response plan tell them to check the labels?"
+        q: "Responders find that a compromised server held files labeled Restricted (customer financial records) as well as Public marketing material. Which of the following is the reason the incident response plan tells them to check the labels?"
         choices: ["The labels decide which antivirus product should be used to remove the malware", "The data handling policy sets each class's handling, escalation and notification", "The labels show which administrator caused the incident and should be disciplined", "Labels matter only when backups are restored, not while an incident is being handled"]
         answer: 1
         why: "The IR plan relies on the data handling policy: exposed Restricted customer data calls for stricter handling, escalation and possibly legal notification, while Public material does not. Labels say how data must be treated; they say nothing about who caused the incident."
@@ -720,37 +720,37 @@ units:
     items:
       - id: cc-5c-q01
         type: mcq
-        q: "Call-centre screens show card numbers as '**** **** **** 4821', while the billing database still holds the full numbers for authorized processes. Which technique is applied on the screens?"
+        q: "Call center screens show card numbers as '**** **** **** 4821', while the billing database still holds the full numbers for authorized processes. Which of the following techniques is applied on the screens?"
         choices: ["Masking", "Tokenization", "Hashing", "Encryption"]
         answer: 0
         why: "Hiding part of a value when it is displayed, while the real value still exists underneath, is masking. Tokenization would replace the stored number itself with a meaningless substitute."
       - id: cc-5c-q02
         type: mcq
-        q: "Twelve failed solid-state drives that held Restricted data must leave the company for recycling. They no longer respond to any commands. Which sanitization method is appropriate?"
+        q: "Twelve failed solid-state drives that held Restricted data must leave the company for recycling. They no longer respond to any commands. Which of the following sanitization methods is appropriate?"
         choices: ["Degaussing", "Physical destruction, such as disintegration", "Multi-pass overwriting", "A standard format"]
         answer: 1
         why: "A drive that will not respond cannot be overwritten or formatted, so it must be physically destroyed; for sensitive data NIST now prefers disintegrating, incinerating or melting to shredding. Degaussing is tempting, but it erases magnetic media and has no effect on flash memory."
       - id: cc-5c-q03
         type: mcq
-        q: "A developer must store customer passwords so that the application can check a login, but a thief who copies the table cannot read them or spot customers who share a password. Which approach is BEST?"
+        q: "A developer must store customer passwords so that the application can check a login, but a thief who copies the table cannot read them or spot customers who share a password. Which of the following approaches is BEST?"
         choices: ["Encrypt each with a symmetric key held on the same server", "Mask all but the last two characters of each", "Store a salted hash of each", "Store an unsalted hash of each"]
         answer: 2
         why: "A hash is one-way, and a unique salt makes identical passwords produce different digests and defeats precomputed tables. An unsalted hash is still one-way but gives identical passwords identical digests."
       - id: cc-5c-q04
         type: mcq
-        q: "Two offices that share no secret must encrypt a continuous, high-volume data stream. Asymmetric encryption alone is too slow for the stream. What is the usual solution?"
+        q: "Two offices that share no secret must encrypt a continuous, high-volume data stream. Asymmetric encryption alone is too slow for the stream. Which of the following is the usual solution?"
         choices: ["Hash the whole stream and send only the digests to the other office", "Use symmetric encryption, with the key sent ahead to the other office by email", "Use asymmetric encryption for the whole stream, with shorter keys for speed", "Agree a symmetric session key with asymmetric encryption, then encrypt the stream with it"]
         answer: 3
         why: "Asymmetric cryptography solves the key-distribution problem and fast symmetric encryption then protects the bulk data. Emailing a symmetric key exposes the key itself, and hashing is one-way so the data could never be recovered."
       - id: cc-5c-q05
         type: mcq
-        q: "A supplier denies having sent a digitally signed purchase order, but the signature verifies correctly with the supplier's public key. Which key must have created the signature?"
+        q: "A supplier denies having sent a digitally signed purchase order, but the signature verifies correctly with the supplier's public key. Which of the following keys must have created the signature?"
         choices: ["The supplier's private key", "The supplier's public key", "The buyer's private key", "The buyer's public key"]
         answer: 0
         why: "Only the matching private key can produce a signature that the supplier's public key verifies, and only the supplier should hold it; that is what gives non-repudiation. The public key is available to everyone, so it cannot prove who signed."
       - id: cc-5c-q06
         type: mcq
-        q: "An attacker who controls a download server replaces an installer and also replaces the SHA-256 value published beside it. Which measure would still let users detect the swap?"
+        q: "An attacker who controls a download server replaces an installer and also replaces the SHA-256 value published beside it. Which of the following measures would still let users detect the swap?"
         choices: ["Publishing a SHA-512 value instead", "A digital signature on the installer made with the vendor's private key", "Serving the download page over TLS", "Putting the installer in a password-protected archive"]
         answer: 1
         why: "The attacker cannot forge a signature without the vendor's private key, which is not on the server. A longer hash published in the same place can be replaced just as easily, and TLS only protects the file in transit from a server that is already compromised."
@@ -768,31 +768,31 @@ units:
         why: "A successful login after a burst of failures, followed by a new administrator account, is a password-guessing compromise: an incident to be declared and contained. Rebuilding straight away skips containment and analysis and destroys the evidence."
       - id: cc-5c-q09
         type: mcq
-        q: "Which of these occurrences should be declared a security incident?"
+        q: "Which of the following occurrences should be declared a security incident?"
         choices: ["An employee emails the customer list to a personal account in breach of policy", "The firewall drops 3,000 inbound scan packets from the internet", "A user mistypes a password once and then logs in", "A server restarts after its scheduled patch window"]
         answer: 0
         why: "Sending the customer list outside the organization's control jeopardizes confidentiality, so it is an incident. Blocked scans are the tempting choice, but they are events in which the control worked and nothing was harmed."
       - id: cc-5c-q10
         type: mcq
-        q: "Four alerts arrive together. Which should the analyst handle FIRST?"
+        q: "Four alerts arrive together. Which of the following should the analyst handle FIRST?"
         choices: ["Perimeter firewall: inbound port scan blocked", "Endpoint tool: a process is rapidly encrypting files on the main file server", "Directory: a user account locked after five failed logins", "Antivirus: known adware quarantined on a lobby kiosk"]
         answer: 1
         why: "Triage ranks by severity and impact: active encryption of a critical server is ongoing, spreading harm. The scan, lockout and quarantine are all cases where a control has already done its job."
       - id: cc-5c-q11
         type: mcq
-        q: "A group runs ransomware as a business: affiliates receive a share of each payment, and victims are offered a 'support desk' for decryption. Which threat actor type is this?"
+        q: "A group runs ransomware as a business: affiliates receive a share of each payment, and victims are offered a 'support desk' for decryption. Which of the following types of threat actor is this?"
         choices: ["Nation-state actor", "Hacktivist", "Organized crime", "Insider threat"]
         answer: 2
         why: "A structured, profit-sharing operation whose goal is payment is organized crime. A nation-state actor may be equally capable, but its usual aims are espionage or sabotage, not running a revenue business."
       - id: cc-5c-q12
         type: mcq
-        q: "A teenager downloads a ready-made attack tool, follows a video tutorial and knocks a local shop's website offline 'to see if it would work'. Which threat actor type is this?"
+        q: "A teenager downloads a ready-made attack tool, follows a video tutorial and knocks a local shop's website offline 'to see if it would work'. Which of the following types of threat actor is this?"
         choices: ["Hacktivist", "Organized crime", "Insider threat", "Unskilled attacker"]
         answer: 3
         why: "Using other people's tools without understanding them, for curiosity or attention, marks an unskilled attacker. A hacktivist might use the same tool, but would be acting for a political or social cause."
       - id: cc-5c-q13
         type: mcq
-        q: "After reading a threat report, the team blocks the listed file hashes. Next day the attacker returns with recompiled malware whose hashes differ. Which kind of intelligence would give the MOST durable detection?"
+        q: "After reading a threat report, the team blocks the listed file hashes. The next day the attacker returns with recompiled malware whose hashes differ. Which of the following types of intelligence would give the MOST durable detection?"
         choices: ["The adversary's tactics, techniques and procedures (TTPs)", "A longer list of file hashes", "The IP addresses of the attacker's servers", "The domain names the malware contacts"]
         answer: 0
         why: "Behaviour is hard for an adversary to change, so detections built on tactics, techniques and procedures last. Hashes, addresses and domains are all indicators the attacker can change in minutes."
@@ -810,43 +810,43 @@ units:
         why: "Containment and eradication are done, so recovery follows: restore, verify and monitor. The lessons-learned meeting belongs to post-incident activity, after service is back."
       - id: cc-5c-q16
         type: mcq
-        q: "An analyst believes a running workstation holds malware that exists only in memory. Which FIRST action contains it while preserving the most evidence?"
+        q: "An analyst believes a running workstation holds malware that exists only in memory. Which of the following actions should the analyst take FIRST to contain it while preserving the most evidence?"
         choices: ["Power it off immediately to stop the malware", "Run a full antivirus scan and clean-up on it", "Reinstall the operating system from clean media", "Disconnect it from the network and leave it powered on"]
         answer: 3
         why: "Network isolation stops the spread while keeping the contents of memory available for analysis. Powering off also stops the spread but wipes volatile memory, which here is the only place the evidence exists."
       - id: cc-5c-q17
         type: mcq
-        q: "For its annual exercise, the response team works hands-on through injected alerts in an isolated lab that mirrors production, under time pressure; production is untouched. Which type of exercise is this?"
+        q: "For its annual exercise, the response team works hands-on through injected alerts in an isolated lab that mirrors production, under time pressure; production is untouched. Which of the following types of exercise is this?"
         choices: ["Simulation", "Tabletop exercise", "Checklist (read-through) review", "Full-interruption test"]
         answer: 0
         why: "Practising the real response actions against a staged scenario, away from production, is a simulation. A tabletop is discussion only, with no hands on any systems."
       - id: cc-5c-q18
         type: mcq
-        q: "On Saturday, a flaw in the company's internet-facing VPN gateway is being actively exploited and a vendor fix is available. The change board next meets on Thursday. What is the BEST course?"
+        q: "On Saturday, a flaw in the company's internet-facing VPN gateway is being actively exploited, and a vendor fix is available. The change board next meets on Thursday. What is the BEST course of action?"
         choices: ["Wait for Thursday's change board meeting so that the normal process is followed", "Use the emergency change procedure: expedited approval now, apply the fix, document it afterwards", "Apply the fix quietly now and make no record of it, because the matter is urgent", "Leave the gateway running unpatched, with extra monitoring added until Thursday"]
         answer: 1
         why: "Change management includes an emergency path so that urgent fixes are still authorized and recorded. Waiting leaves an exploited flaw open for days, and an unrecorded change abandons the control altogether."
       - id: cc-5c-q19
         type: mcq
-        q: "An advisory warns of a critical flaw in one router model. The team cannot say how many of that model it runs, or where they are. Which practice is MOST clearly lacking?"
+        q: "An advisory warns of a critical flaw in one router model. The team cannot say how many of that model it runs, or where they are. Which of the following practices is MOST clearly lacking?"
         choices: ["Change management", "Data classification", "Asset inventory", "Security awareness training"]
         answer: 2
         why: "Knowing what you own, and where, is the job of the asset inventory; without it nothing else in asset protection can be targeted. Change management governs how the routers are altered, not whether they are known about."
       - id: cc-5c-q20
         type: mcq
-        q: "Developers want flaws such as hard-coded passwords reported with the exact file and line at every code commit, before any build is running. Which technique fits?"
+        q: "Developers want flaws such as hard-coded passwords reported with the exact file and line at every code commit, before any build is running. Which of the following techniques fits?"
         choices: ["Dynamic analysis", "Vulnerability scanning", "Penetration testing", "Static analysis"]
         answer: 3
         why: "Static analysis inspects the source code itself, so it works before anything runs and can point to the line. Dynamic analysis needs a running application and sees behaviour, not source lines."
       - id: cc-5c-q21
         type: mcq
-        q: "The board asks: 'Would our monitoring team notice and respond to a stealthy, realistic attacker over several weeks, with no warning given to them?' Which activity answers this BEST?"
+        q: "The board asks: 'Would our monitoring team notice and respond to a stealthy, realistic attacker over several weeks, with no warning given to them?' Which of the following activities answers this BEST?"
         choices: ["A red team engagement", "A vulnerability scan", "A purple team exercise", "A tabletop exercise"]
         answer: 0
         why: "A red team emulates a real adversary, unannounced, to test detection and response. A purple team exercise is collaborative and open, so the defenders know exactly what is coming and when."
       - id: cc-5c-q22
         type: mcq
-        q: "Before any code exists for a new payments service, the team draws its data flows, marks the trust boundaries and lists how each component could be abused. What is this activity?"
+        q: "Before any code exists for a new payments service, the team draws its data flows, marks the trust boundaries and lists how each component could be abused. Which of the following activities is this?"
         choices: ["Static analysis", "Threat modeling", "Dynamic analysis", "Vulnerability scanning"]
         answer: 1
         why: "Reasoning about how a design could be attacked, before it is built, is threat modeling. Static analysis is the nearest neighbour but needs code to examine, and none exists yet."
@@ -858,44 +858,44 @@ units:
         why: "Without written authorization and an agreed scope, the test is simply trespass. Briefing the front-line staff would defeat the purpose, because their unprompted reaction is what is being tested."
       - id: cc-5c-q24
         type: mcq
-        q: "An investigation stalls because the suspect administrator was able to edit the logs on the servers they managed. Which control BEST prevents this in future?"
+        q: "An investigation stalls because the suspect administrator was able to edit the logs on the servers they managed. Which of the following controls BEST prevents this in the future?"
         choices: ["Larger local log files, kept on each server for a full year", "More verbose local logging of every administrator command", "Full-disk encryption on each of the servers they manage", "Real-time forwarding to a log server those administrators cannot alter"]
         answer: 3
         why: "Copying logs immediately to a system outside the administrator's control protects their integrity. More or larger local logs are still under the same administrator's control and can be edited in the same way."
       - id: cc-5c-q25
         type: mcq
-        q: "Working hard drives that held customer data of moderate sensitivity are to be sold to a refurbisher outside the company. Using the clear, purge and destroy levels of media sanitization, which is the MINIMUM appropriate level?"
+        q: "Working hard drives that held customer data of moderate sensitivity are to be sold to a refurbisher outside the company. Using the clear, purge and destroy levels of media sanitization, which of the following is the MINIMUM appropriate level?"
         choices: ["Clear", "Purge", "Destroy", "A quick format"]
         answer: 1
         why: "Moderately sensitive media leaving the organization's control need purging, which defeats even laboratory recovery while leaving the drive usable for resale. Clearing suits reuse inside the organization, and destroying would also protect the data but leave nothing to sell; a quick format is not sanitization at all."
 
       - id: cc-5c-m01
         type: multi
-        q: "A message carries a valid digital signature but is not encrypted. Which TWO security properties does the signature provide? (Choose TWO.)"
+        q: "A message carries a valid digital signature but is not encrypted. Which of the following security properties does the signature provide? (Choose two.)"
         choices: ["Confidentiality", "Integrity", "Availability", "Non-repudiation", "Anonymity"]
         answers: [1, 3]
         why: "A signature shows the message is unchanged (integrity) and that only the holder of the private key could have signed it (non-repudiation). It does not hide the content, keep systems running or conceal the sender."
       - id: cc-5c-m02
         type: multi
-        q: "Which TWO of these are symmetric encryption algorithms? (Choose TWO.)"
+        q: "Which of the following are symmetric encryption algorithms? (Choose two.)"
         choices: ["RSA", "AES", "SHA-256", "3DES", "ECC"]
         answers: [1, 3]
         why: "AES and 3DES use one shared key for encryption and decryption. RSA and ECC are asymmetric, and SHA-256 is a hash function, not encryption."
       - id: cc-5c-m03
         type: multi
-        q: "Which THREE activities belong to the preparation phase of incident response? (Choose THREE.)"
+        q: "Which of the following activities belong to the preparation phase of incident response? (Choose three.)"
         choices: ["Writing and approving the incident response plan", "Isolating an infected host", "Running a tabletop exercise for the response team", "Restoring a server from backup", "Agreeing contact lists and escalation paths", "Removing malware from a host"]
         answers: [0, 2, 4]
         why: "Preparation is everything done before an incident: the plan, the training and exercises, and the contact arrangements. Isolating, removing and restoring are containment, eradication and recovery."
       - id: cc-5c-m04
         type: multi
-        q: "Which TWO of these activities require the software under test to be executing? (Choose TWO.)"
+        q: "Which of the following activities require the software under test to be executing? (Choose two.)"
         choices: ["Manual source code review", "Dynamic analysis of a web application", "Static analysis at code commit", "Sending malformed inputs to a live API to see how it reacts", "Threat modeling from a design diagram"]
         answers: [1, 3]
         why: "Dynamic analysis and sending inputs to a live interface both observe a running program. Code review and static analysis read code at rest, and threat modeling works from the design."
       - id: cc-5c-m05
         type: multi
-        q: "Which THREE items should a change request contain before the change authority approves it? (Choose THREE.)"
+        q: "Which of the following items should a change request contain before the change authority approves it? (Choose three.)"
         choices: ["An assessment of the change's impact and risk", "The administrator's account password", "A rollback (back-out) plan", "A promise that no downtime can occur", "Evidence that the change was tested", "The lessons-learned report from the change"]
         answers: [0, 2, 4]
         why: "Approvers need to know the risk, that the change has been tested and how to undo it. Passwords never belong in a request, nobody can promise zero downtime, and lessons learned can only be written after the change."
