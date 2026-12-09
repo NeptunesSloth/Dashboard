@@ -171,7 +171,7 @@ units:
       - id: cs-7a-b-notes
         type: mcq
         best: true
-        q: "One of an organization's investigators will probably be called to give evidence about a case many months from now, by which time memories will have faded. Which of the following practices BEST supports that testimony?"
+        q: "An organization's investigator will probably be called to give evidence about a case many months from now, by which time memories will have faded. Which of the following practices BEST supports that testimony?"
         choices:
           - "A complete final report written up carefully when the case closes"
           - "Contemporaneous notes of each action: time, tool and person"
@@ -318,7 +318,7 @@ units:
          answer: 2,
          why: "A sandbox observes only what the file does while it watches; delays and environment checks let malware look harmless there. That is why endpoint protection stays as a further layer."}
       - {id: cs-7b-mssp-accountable, type: mcq,
-         q: "A retailer contracts an MSSP to monitor its systems around the clock. Months later a breach goes undetected because the MSSP misread an alert, and a regulator investigates. Which of the following is accountable to the regulator for the retailer's security?",
+         q: "A retailer contracts an MSSP to monitor its systems around the clock. Months later a breach goes undetected because the MSSP misread an alert, and a regulator investigates. Who is accountable to the regulator for the retailer's security?",
          choices: ["The MSSP, because the monitoring was delegated to it by contract", "The retailer, as accountability cannot be contracted away", "The individual MSSP analyst who misread the alert that night", "Nobody alone, because the contract shared the duty between the two firms"],
          answer: 1,
          why: "An organisation can outsource the work but not the accountability for its risk. The contract may give the retailer a claim against the MSSP, but the regulator holds the retailer answerable."}
@@ -751,7 +751,7 @@ units:
          answer: 2,
          why: "Blocking the address limits the damage now, which is mitigation; removing the plugin removes the cause so it cannot recur, which is remediation. The attacker could return from another address until the plugin is gone."}
       - {id: cs-7d-who-reports, type: mcq,
-         q: "An incident has exposed customers' personal data. An analyst asks whether she should email the data protection regulator, as the law requires notification within a set time. Which of the following should make the decision to notify outside parties?",
+         q: "An incident has exposed customers' personal data. An analyst asks whether she should email the data protection regulator, as the law requires notification within a set time. Who should make the decision to notify outside parties?",
          choices: ["Legal counsel and management, under the incident plan", "The analyst, because she found the breach and knows the facts best", "The vendor of the system that was breached, under its support contract", "The IT help desk manager, who logs the incident tickets"],
          answer: 0,
          why: "External reporting carries legal consequences, so it is decided by those accountable for them, with counsel, under the incident plan. The analyst's job is to give them accurate facts quickly."}
@@ -837,7 +837,7 @@ units:
       - id: cs-7d-b-no-backout
         type: mcq
         best: true
-        q: "A security professional, as the security member of the change board, reviews a request to upgrade the core customer database next weekend. The request has a test report and an impact assessment but no back-out plan. Which of the following is BEST for the security professional to do?"
+        q: "A security professional who sits on the change board reviews a request to upgrade the core customer database next weekend. The request has a test report and an impact assessment but no back-out plan. Which of the following is BEST for the security professional to do?"
         choices:
           - "Send it back for a back-out plan before approval"
           - "Approve it, as the test report shows it works"
