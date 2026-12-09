@@ -25,7 +25,7 @@ units:
         type: cli
         domain: "1"
         shell: windows
-        q: "A domain user's mapped drive for the finance share did not appear after a Group Policy change. At her command prompt, in this order: force a refresh of every Group Policy setting, user and computer; show the summary of the policy that applied (the RSoP summary); then map \\\\fs01.corp.example.com\\finance to drive F: yourself, so that it comes back at every sign-in."
+        q: "A domain user's mapped drive for the finance share did not appear after a Group Policy change. At the user's command prompt, in this order: force a refresh of every Group Policy setting, user and computer; show the summary of the policy that applied (the RSoP summary); then map \\\\fs01.corp.example.com\\finance to drive F: manually, so that it comes back at every sign-in."
         prompt: 'C:\Users\mlopez>'
         steps:
           - ["gpupdate /force"]
@@ -52,7 +52,7 @@ units:
         type: cli
         domain: "1"
         shell: linux
-        q: "On an Ubuntu workstation you are signed in as alex, a member of the sudo group; root cannot sign in. In this order: with apt, refresh the package lists and then install the package nginx; make /srv/site/deploy.sh owned by the user www-data and the group www-data; give it rwx for its owner, r-x for its group and nothing for others, with an octal mode; then show the line of /etc/passwd for the user www-data with grep, without sudo (everyone may read that file)."
+        q: "A technician is signed in to an Ubuntu workstation as alex, a member of the sudo group; root cannot sign in. In this order: with apt, refresh the package lists and then install the package nginx; make /srv/site/deploy.sh owned by the user www-data and the group www-data; give it rwx for its owner, r-x for its group and nothing for others, with an octal mode; then show the line of /etc/passwd for the user www-data with grep, without sudo (everyone may read that file)."
         prompt: "alex@ws-14:~$"
         steps:
           - ["sudo apt update"]
@@ -168,7 +168,7 @@ units:
       - id: ap2-h-10
         type: lines
         domain: "3"
-        q: "A PC keeps offering the same cumulative update. Below are entries from its System log in Event Viewer, oldest first. Which THREE lines show the update failing and why?"
+        q: "A PC keeps offering the same cumulative update. Below are entries from its System log in Event Viewer, oldest first. Which of the following lines show the update failing and why? (Choose three.)"
         lines:
           - "Information  11/28/2026 03:02:10  WindowsUpdateClient  43  Installation Started: Windows has started installing the following update: 2026-11 Cumulative Update for Windows 11 Version 25H2 for x64-based Systems (KB5999999)"
           - "Error  11/28/2026 03:09:44  WindowsUpdateClient  20  Installation Failure: Windows failed to install the following update with error 0x80070070: 2026-11 Cumulative Update for Windows 11 Version 25H2 for x64-based Systems (KB5999999)."
