@@ -100,7 +100,7 @@ units:
       - id: cn-h-06
         type: table
         domain: "3"
-        q: "R1's routing table is in the exhibit (the codes legend, the subnet headings and the local routes are left out). For each destination, choose where R1 sends the packet."
+        q: "Refer to the exhibit. It shows R1's routing table (the codes legend, the subnet headings and the local routes are left out). For each destination, choose where R1 sends the packet."
         exhibit:
           - "R1# show ip route"
           - "Gateway of last resort is 203.0.113.1 to network 0.0.0.0"
@@ -158,7 +158,7 @@ units:
       - id: cn-h-09
         type: table
         domain: "1"
-        q: "SW1's ports Gi1/0/1 to Gi1/0/5 are access ports; the exhibit shows their status and counters. The PC on Gi1/0/2 is hard-set to 100 Mb/s full duplex; every other far end auto-negotiates. Choose the most likely cause of each port's state."
+        q: "Refer to the exhibit. SW1's ports Gi1/0/1 to Gi1/0/5 are access ports; the exhibit shows their status and counters. The PC on Gi1/0/2 is hard-set to 100 Mb/s full duplex; every other far end auto-negotiates. Choose the most likely cause of each port's state."
         exhibit:
           - "SW1# show interfaces | include line protocol|duplex|errors|collision"
           - "GigabitEthernet1/0/1 is administratively down, line protocol is down (disabled)"
@@ -198,7 +198,7 @@ units:
       - id: cn-h-10
         type: table
         domain: "1"
-        q: "Users on VLAN 10 (192.168.10.0/24, gateway 192.168.10.1, DNS 192.168.100.53, addresses leased by DHCP or set by hand) cannot reach the servers. The exhibit holds what each host shows. For each host, choose the one fault that explains what you see."
+        q: "Refer to the exhibit. Users on VLAN 10 (192.168.10.0/24, gateway 192.168.10.1, DNS 192.168.100.53, addresses leased by DHCP or set by hand) cannot reach the servers. The exhibit holds what each host shows. For each host, choose the one fault that explains what the host shows."
         exhibit:
           - 'C:\Users\pc1> ipconfig /all'
           - "   DHCP Enabled. . . . . . . . . . . : Yes"
@@ -316,7 +316,7 @@ units:
       - id: cn-h-16
         type: table
         domain: "2"
-        q: "SW2's spanning tree for VLAN 10 is in the exhibit. Answer each question from it."
+        q: "Refer to the exhibit. It shows SW2's spanning tree for VLAN 10. Answer each question from it."
         exhibit:
           - "SW2# show spanning-tree vlan 10"
           - ""
@@ -353,7 +353,7 @@ units:
       - id: cn-h-17
         type: table
         domain: "2"
-        q: "A ticket says some of SW1's ports are not doing what they should. The exhibit has three of SW1's show commands (the flags legend is shortened). For each port, choose what the output shows."
+        q: "Refer to the exhibit. A ticket says some of SW1's ports are not doing what they should. The exhibit has three of SW1's show commands (the flags legend is shortened). For each port, choose what the output shows."
         exhibit:
           - "SW1# show etherchannel summary"
           - "Flags:  D - down        P - bundled in port-channel"
@@ -422,7 +422,7 @@ units:
       - id: cn-h-20
         type: table
         domain: "3"
-        q: "R3's OSPF neighbours are in the exhibit; five minutes later it was the same. Answer each question from it."
+        q: "Refer to the exhibit. It shows R3's OSPF neighbors; five minutes later it was the same. Answer each question from it."
         exhibit:
           - "R3# show ip ospf neighbor"
           - ""
@@ -493,7 +493,7 @@ units:
       - id: cn-h-24
         type: table
         domain: "4"
-        q: "R1's ACLs are in the exhibit, with their hit counts. WEB-IN is applied in on the users' interface and ACL 15 out towards the server LAN. For each packet, choose the first entry it matches and what happens to it."
+        q: "Refer to the exhibit. It shows R1's ACLs, with their hit counts. WEB-IN is applied in on the users' interface and ACL 15 out toward the server LAN. For each packet, choose the first entry it matches and what happens to it."
         exhibit:
           - "R1# show access-lists"
           - "Standard IP access list 15"
@@ -549,7 +549,7 @@ units:
       - id: cn-h-27
         type: table
         domain: "5"
-        q: "SW1's log is in the exhibit. For each message, give its severity, and say whether a syslog server receives it when SW1 is set with logging trap warnings."
+        q: "Refer to the exhibit. It shows SW1's log. For each message, give its severity, and say whether a syslog server receives it when SW1 is set with logging trap warnings."
         exhibit:
           - "SW1# show logging | begin Log Buffer"
           - "000231: Nov 30 09:14:07.311: %SPANTREE-2-BLOCK_BPDUGUARD: Received BPDU on port GigabitEthernet1/0/5 with BPDU Guard enabled. Disabling port."
