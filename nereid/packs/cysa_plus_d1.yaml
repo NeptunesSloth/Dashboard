@@ -486,7 +486,7 @@ units:
          answer: 2,
          why: "In detection mode Suricata records 'allowed' for alerts it does not block; an inline sensor set to drop would record 'blocked'. The connection to the suspected C2 server therefore happened."}
       - {id: cy-1z2-q05, type: mcq,
-         q: 'An IDS rule reads: alert udp $HOME_NET any -> any 53 (msg:"Oversized DNS query"; dsize:>200; sid:1000020;). Which of the following traffic triggers it?',
+         q: 'An IDS rule reads: alert udp $HOME_NET any -> any 53 (msg:"Oversized DNS query"; dsize:>200; sid:1000020;). Which of the following triggers the rule?',
          choices: ["DNS replies larger than 200 bytes arriving at internal hosts from the internet", "UDP packets from internal hosts to port 53 with a payload over 200 bytes", "Any DNS query from an internal host to an external resolver", "TCP zone transfers larger than 200 bytes"],
          answer: 1,
          why: "The header matches UDP from inside to destination port 53 and dsize tests the payload size, so long outbound queries, a sign of DNS tunnelling, fire it. Replies come from port 53, and the rule is UDP only."}

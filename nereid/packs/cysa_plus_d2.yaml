@@ -308,7 +308,7 @@ units:
       # ── reading network and vulnerability scanner output ──
       - id: cy-2y-q01
         type: mcq
-        q: "An external Nmap scan of a development server returns: 22/tcp open ssh OpenSSH 9.6p1; 443/tcp open ssl/http nginx 1.24.0; 2375/tcp open docker Docker 24.0.7 (API 1.43). The team says the server only hosts a test website. Which of the following identifies the MOST serious result, and why?"
+        q: "An external Nmap scan of a development server returns: 22/tcp open ssh OpenSSH 9.6p1; 443/tcp open ssl/http nginx 1.24.0; 2375/tcp open docker Docker 24.0.7 (API 1.43). The team says the server only hosts a test website. Which of the following results is the MOST serious, and why?"
         choices: ["Port 2375: an unauthenticated Docker API that gives root on the host", "Port 22: remote administration is reachable, so passwords can be guessed", "Port 443: the version banner tells attackers which nginx release to target", "Port 2375: the Docker release is old, so its images may hold known flaws"]
         answer: 0
         why: "2375 is the Docker daemon's unencrypted TCP port; with no TLS client authentication, anyone who reaches it can start a privileged container that mounts the host's file system. Exposed SSH deserves tightening, but an attacker still needs a credential."

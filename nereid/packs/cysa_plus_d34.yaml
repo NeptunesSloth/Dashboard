@@ -148,7 +148,7 @@ units:
          answer: 0,
          why: "The scribe keeps the contemporaneous record of findings, decisions and actions with their times. Without it the timeline and the after-action report have to be rebuilt from memory."}
       - {id: cy-3x-q14, type: mcq,
-         q: "An intruder had root on a Linux web server for six days. The server keeps its logs locally and also forwards them in real time to a central collector that the intruder never reached. Which of the following identifies the copy the investigation should rely on, and why?",
+         q: "An intruder had root on a Linux web server for six days. The server keeps its logs locally and also forwards them in real time to a central collector that the intruder never reached. Which of the following copies should the investigation rely on, and why?",
          choices: ["The local copy, because it is the original", "The local copy, because it is more recent", "The central copy, because the intruder could not alter it", "The central copy, because it records more event types"],
          answer: 2,
          why: "Root can edit or delete anything on the server, so the local logs cannot be trusted. Central collection matters in an incident because it puts a copy out of the intruder's reach, not because it records more."}
@@ -168,7 +168,7 @@ units:
          answer: 0,
          why: "Putting people, tools and procedures in place before anything happens is preparation. Post-incident work also improves readiness, but it follows a specific incident and is driven by its findings."}
       - {id: cy-3x-q18, type: mcq,
-         q: "A user phones the help desk because her files have a strange new extension, and at the same moment EDR raises an alert on her laptop. Nobody has yet confirmed what is happening. In which of the following incident response phases is the organization?",
+         q: "A user phones the help desk because her files have a strange new extension, and at the same moment EDR raises an alert on her laptop. Nobody has yet confirmed what is happening. Which of the following incident response phases is the organization in?",
          choices: ["Analysis", "Containment", "Detection", "Preparation"],
          answer: 2,
          why: "Detection is the point at which a tool or a person first signals that something may be wrong. Analysis starts when someone examines the signal to confirm it and work out its scope."}
@@ -350,7 +350,7 @@ units:
          answer: 3,
          why: "Blocking all radio signals stops a remote wipe, and keeping it powered avoids the device locking and encrypting its contents. Powering off prevents the wipe but may make the data unreachable without the passcode."}
       - {id: cy-3y-q20, type: mcq,
-         q: "A domain controller, logging in local time (UTC+2), records an administrator logon at 15:02. A firewall, logging in UTC, records a large outbound transfer at 13:05. Which of the following identifies the event that happened first, and by how much?",
+         q: "A domain controller, logging in local time (UTC+2), records an administrator logon at 15:02. A firewall, logging in UTC, records a large outbound transfer at 13:05. Which of the following shows which event happened first, and by how much?",
          choices: ["The transfer, by 1 hour 57 minutes", "The transfer, by 3 hours 57 minutes", "The logon, by 3 minutes", "The logon, by 2 hours 3 minutes"],
          answer: 2,
          why: "15:02 at UTC+2 is 13:02 UTC, three minutes before the 13:05 transfer. Comparing the raw values without converting makes the transfer look earlier by 1 hour 57 minutes."}
@@ -629,12 +629,12 @@ units:
          answer: 3,
          why: "01:10 to 01:40 is 30 minutes; 01:40 to 02:25 is 45 minutes; Monday 01:40 to Thursday 02:25 is 3 days 45 minutes. Measuring remediation from the isolation instead gives exactly 3 days, and measuring the later intervals from the start of the activity gives the 1 h 15 min figures."}
       - {id: cy-4y-q06, type: mcq,
-         q: "Detection rule A raised 400 alerts last month, 20 of them genuine. Rule B raised 30, 15 of them genuine. Which of the following gives the false-positive rate across both rules combined and the rule that should be tuned FIRST?",
+         q: "Detection rule A raised 400 alerts last month, 20 of them genuine. Rule B raised 30, 15 of them genuine. Which of the following is the false-positive rate across both rules combined, and which rule should be tuned FIRST?",
          choices: ["About 73%; rule A", "About 92%; rule A", "About 92%; rule B", "50%; rule B"],
          answer: 1,
          why: "(380 + 15) / (400 + 30) = 395 / 430, about 92%. Averaging the rules' own rates (95% and 50%) gives about 73% and ignores that A raised far more alerts; A produced 380 of the 395 false positives, so tuning it gives back the most analyst time."}
       - {id: cy-4y-q07, type: mcq,
-         q: "The SLA requires critical findings to be fixed within 15 days. This quarter 50 were found: 30 were fixed within 15 days, 8 were fixed after more than 15 days, and 12 remain open, 7 of them older than 15 days and 5 found less than 15 days ago. Which of the following is the number of findings that have breached the SLA?",
+         q: "The SLA requires critical findings to be fixed within 15 days. This quarter 50 were found: 30 were fixed within 15 days, 8 were fixed after more than 15 days, and 12 remain open, 7 of them older than 15 days and 5 found less than 15 days ago. How many findings have breached the SLA?",
          choices: ["8", "20", "15", "7"],
          answer: 2,
          why: "The breaches are the 8 fixed late plus the 7 still open past their deadline: 15. The 5 recent open findings are not yet due, so counting all 12 open (20) overstates it, and counting only the closed ones (8) hides the overdue backlog."}

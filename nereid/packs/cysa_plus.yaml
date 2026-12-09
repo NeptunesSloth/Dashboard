@@ -85,7 +85,7 @@ units:
          answer: 0,
          why: "Once a copy has left the host, root on that host cannot delete it. The other three options all keep the only copy on the machine the intruder controls."}
       - {id: cy-1a-q03, type: mcq,
-         q: "File integrity monitoring on a Linux server reports this new line: `svc_backup:x:0:0::/home/svc_backup:/bin/bash`. Which of the following identifies the file that changed and why it matters?",
+         q: "File integrity monitoring on a Linux server reports this new line: `svc_backup:x:0:0::/home/svc_backup:/bin/bash`. Which of the following files changed, and why does it matter?",
          choices: ["/etc/shadow; the account has an empty password hash", "/etc/passwd; the new account has UID 0, so it has root privileges", "/etc/group; the account was added to the wheel group", "/etc/sudoers; the account may run every command without a password"],
          answer: 1,
          why: "Seven colon-separated fields ending in a home directory and shell is the /etc/passwd format, and the third field is the UID: 0 is root. /etc/shadow lines hold the hash and ageing fields, not a shell."}
@@ -600,7 +600,7 @@ units:
          answer: 1,
          why: "AV:L and PR:H mean the attacker needs to be on the machine with administrative rights before exploiting it, which lowers exploitability. Exploit availability and publication date are not part of the base score."}
       - {id: cy-2c-q03, type: mcq,
-         q: "Two flaws affect internet-facing servers of equal value. Flaw A: CVSS 9.8, EPSS 0.02, no known exploitation. Flaw B: CVSS 7.5, EPSS 0.94, listed in a catalog of flaws known to be exploited. Only one can be patched tonight. Which of the following identifies the flaw to patch and the reason?",
+         q: "Two flaws affect internet-facing servers of equal value. Flaw A: CVSS 9.8, EPSS 0.02, no known exploitation. Flaw B: CVSS 7.5, EPSS 0.94, listed in a catalog of flaws known to be exploited. Only one can be patched tonight. Which of the following flaws should be patched, and why?",
          choices: ["A, because the higher CVSS score always wins", "A, because a low EPSS score means the vendor has confirmed it", "B, because it is already being exploited in the wild", "B, because a lower CVSS score means the patch is safer to apply"],
          answer: 2,
          why: "Risk is severity combined with likelihood: B is already being exploited and has a 94% predicted probability, while A is severe but currently unused. CVSS alone says nothing about whether attackers are using a flaw."}
@@ -951,7 +951,7 @@ units:
          answer: 2,
          why: "A timeline is only meaningful on one clock; normalizing to UTC removes offsets and daylight-saving shifts. Arrival order at the SIEM reflects forwarding delays, not when things happened."}
       - {id: cy-3c-q06, type: mcq,
-         q: "Two alerts arrive together. A: adware on a reception kiosk that holds no data and sits on a guest network. B: a domain administrator account logging on to three servers from an unrecognized workstation at 02:00. Which of the following identifies the alert to handle FIRST, and why?",
+         q: "Two alerts arrive together. A: adware on a reception kiosk that holds no data and sits on a guest network. B: a domain administrator account logging on to three servers from an unrecognized workstation at 02:00. Which of the following alerts should be handled FIRST, and why?",
          choices: ["B, because the potential impact and scope are far greater", "A, because malware is confirmed while B is only a login", "A, because it arrived first in the queue", "B, because logins are always more serious than malware"],
          answer: 0,
          why: "Severity follows what is at stake: a misused domain administrator account threatens every system, while the kiosk is isolated and holds nothing. No type of alert is 'always' worse; the affected asset decides."}
@@ -1184,7 +1184,7 @@ units:
          answer: 1,
          why: "(2 + 4 + 12) / 3 = 6 hours. Four hours is the middle value (the median), and 18 is the total, not the mean."}
       - {id: cy-4c-q02, type: mcq,
-         q: "A SOC received 2,000 alerts last month. Investigation showed that 1,700 were benign. Which of the following gives the false-positive rate and what it calls for?",
+         q: "A SOC received 2,000 alerts last month. Investigation showed that 1,700 were benign. Which of the following is the false-positive rate, and what does it call for?",
          choices: ["15%; no action is needed", "85%; hiring more analysts is the only remedy", "17%; alert volume should be increased", "85%; the detection rules need tuning"],
          answer: 3,
          why: "1,700 / 2,000 = 85%. When most alerts are noise, analysts are wasting time and real alerts are easy to miss, so the rules that produce the noise should be tuned. Extra staff would only process the noise faster."}
