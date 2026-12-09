@@ -408,7 +408,7 @@ units:
         why: "A dedicated circuit never touches the public internet and gives predictable latency and throughput. A site-to-site VPN is quicker and cheaper to set up, but it still rides the internet, which the regulator rules out."
       - id: np-1d-q06
         type: mcq
-        q: "A company runs a virtual firewall image on a provider's IaaS virtual machines. Two advisories arrive on the same day: one for the provider's hypervisor and one for the operating system inside the firewall image. Which of the following describes who is responsible for patching each?"
+        q: "A firm runs a virtual firewall image on a provider's IaaS virtual machines. Two advisories arrive on the same day: one for the provider's hypervisor and one for the operating system inside the firewall image. Which of the following describes who is responsible for patching each?"
         choices:
           - "The provider patches the hypervisor; the firm patches the firewall image"
           - "The provider patches both"
@@ -1009,7 +1009,7 @@ units:
         why: "GRE can encapsulate multicast and routing protocols but has no encryption, so it is wrapped in IPsec to add confidentiality. GRE alone would carry the hellos in cleartext across the internet."
       - id: np-1e-q27
         type: mcq
-        q: "A packet capture shows one packet sent to 224.0.0.5 and a second sent to 255.255.255.255. Which of the following are these traffic types, in that order?"
+        q: "A packet capture shows one packet sent to 224.0.0.5 and a second sent to 255.255.255.255. Which of the following identifies these traffic types, in that order?"
         choices:
           - "Multicast, then broadcast"
           - "Broadcast, then multicast"

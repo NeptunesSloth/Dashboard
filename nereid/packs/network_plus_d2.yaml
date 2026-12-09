@@ -316,7 +316,7 @@ units:
         why: "Where the room itself cannot be secured, the rack must be: a lockable cabinet stops passers-by from unplugging or connecting to the equipment. Bolting an open rack down prevents theft of the rack, not access to the ports."
       - id: np-2c-q15
         type: mcq
-        q: "A 42U rack already has 28U in use. The plan adds two 2U servers, one 4U UPS, three 1U switches, and one 1U patch panel. Which of the following is the space left afterward?"
+        q: "A 42U rack already has 28U in use. The plan adds two 2U servers, one 4U UPS, three 1U switches, and one 1U patch panel. How much rack space is left afterward?"
         choices: ["0U", "1U", "2U", "4U"]
         answer: 2
         why: "Free space is 42 - 28 = 14U. The new equipment needs (2 x 2) + 4 + (3 x 1) + 1 = 12U, leaving 2U."
@@ -855,7 +855,7 @@ units:
         why: "Which channels may be used depends on the country, and clients built for a region scan only that region's channels. The access point should be set to the local regulatory domain. DFS applies to parts of 5 GHz, not to 2.4 GHz."
       - id: np-2e-q17
         type: mcq
-        q: "A provider's fiber enters a building in the basement, where the core switches are. Each floor has a closet with access switches. Which of the following is where the copper cable from a wall outlet on floor 3 terminates?"
+        q: "A provider's fiber enters a building in the basement, where the core switches are. Each floor has a closet with access switches. Where does the copper cable from a wall outlet on floor 3 terminate?"
         choices:
           - "On a patch panel in the floor 3 IDF"
           - "On a patch panel in the basement MDF"

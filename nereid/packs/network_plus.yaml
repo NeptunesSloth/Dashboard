@@ -111,7 +111,7 @@ units:
         why: "Format translation, compression and encryption are the job of the presentation layer (Layer 6). The application layer (Layer 7) is where the user-facing protocol runs, not where the data is re-encoded."
       - id: np-1a-q03
         type: mcq
-        q: "A network administrator is reviewing a packet capture and is looking at a TCP header with source and destination port numbers. Which of the following is the name of the unit of data at this layer?"
+        q: "A network administrator is reviewing a packet capture and is looking at a TCP header with source and destination port numbers. Which of the following is the unit of data at this layer called?"
         choices: ["Segment", "Packet", "Frame", "Bits"]
         answer: 0
         why: "TCP works at Layer 4, where the data unit is a segment. A packet is the Layer 3 unit (the IP header, with IP addresses), one layer further out."
@@ -123,7 +123,7 @@ units:
         why: "Routers work at Layer 3: they look up the destination IP address in the routing table. The destination MAC address only got the frame to the router; it is discarded and a new frame is built for the next hop."
       - id: np-1a-q05
         type: mcq
-        q: "A web server sends a page to a client. Which of the following is the order in which the data is wrapped as it moves down the sending host's stack?"
+        q: "A web server sends a page to a client. Which of the following shows the order in which the data is wrapped as it moves down the sending host's stack?"
         choices:
           - "Bits, frame, packet, segment, data"
           - "Data, packet, segment, frame, bits"
@@ -285,7 +285,7 @@ units:
         why: "The private ranges are 10.0.0.0/8, 172.16.0.0/12 (172.16.0.0 to 172.31.255.255) and 192.168.0.0/16. 172.20.5.1 falls inside the second range. 172.32.5.1 is the tempting one, but it sits just past the end of that range, so it is public."
       - id: np-1b-q05
         type: mcq
-        q: "A network administrator creates a new subnet as 10.4.8.0/26. Which of the following is the number of usable host addresses that the subnet provides?"
+        q: "A network administrator creates a new subnet as 10.4.8.0/26. How many usable host addresses does the subnet provide?"
         choices: ["30", "64", "62", "126"]
         answer: 2
         why: "32 - 26 = 6 host bits. 2^6 = 64 addresses, minus the network and broadcast addresses = 62 usable. 64 is the total address count, which forgets to subtract those two."
@@ -603,7 +603,7 @@ units:
         why: "Log correlation depends on all devices agreeing on the time, which is what NTP provides. Keeping logs for longer would simply preserve the same mismatched timestamps."
       - id: np-3-q04
         type: mcq
-        q: "A network administrator is reviewing a packet capture that shows a new client obtaining an address from a DHCP server. Which of the following is the order in which the four messages appear?"
+        q: "A network administrator is reviewing a packet capture that shows a new client obtaining an address from a DHCP server. Which of the following shows the order in which the four messages appear?"
         choices:
           - "Request, Offer, Discover, Acknowledge"
           - "Discover, Request, Offer, Acknowledge"
@@ -768,7 +768,7 @@ units:
         why: "DHCP snooping marks only the uplink towards the real server as trusted and drops DHCP server messages arriving on any other port. Dynamic ARP inspection relies on the snooping table, but it validates ARP packets, not DHCP offers."
       - id: np-4-q04
         type: mcq
-        q: "A company is deploying a web server that the public must reach, while keeping internal file servers unreachable from the internet. Which of the following is where the web server should be placed?"
+        q: "A company is deploying a web server that the public must reach, while keeping internal file servers unreachable from the internet. In which of the following locations should the web server be placed?"
         choices:
           - "On the internal server VLAN"
           - "On the guest wireless network"

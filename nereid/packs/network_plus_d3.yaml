@@ -787,7 +787,7 @@ units:
         why: "The MIB translates numeric OIDs into named, typed objects, so the station can label and interpret the values. Credentials are not the problem, because polling already returns data."
       - id: np-3e-q09
         type: mcq
-        q: "A sensor on port Gi1/0/24 should receive a copy of all traffic for a server on Gi1/0/10. After the following is applied, the sensor captures nothing useful and the server drops off the network: 'monitor session 1 source interface Gi1/0/24' and 'monitor session 1 destination interface Gi1/0/10'. Which of the following is the issue?"
+        q: "A sensor on port Gi1/0/24 should receive a copy of all traffic for a server on Gi1/0/10. The following commands are applied: 'monitor session 1 source interface Gi1/0/24' and 'monitor session 1 destination interface Gi1/0/10'. Afterward, the sensor captures nothing useful and the server drops off the network. Which of the following is the issue?"
         choices:
           - "Port mirroring copies only frame headers, never payloads"
           - "The source and destination ports are reversed"
@@ -907,7 +907,7 @@ units:
         why: "DNSSEC signatures carry validity dates, so a clock three years slow sees every signature as not yet valid; fixing the time fixes validation. Disabling validation would also make names resolve, but by removing the protection rather than the fault."
       - id: np-3e-q21
         type: mcq
-        q: "Router A synchronizes its clock to a GPS-fed stratum 1 NTP server. Router B is configured to synchronize only to router A. Which of the following is the stratum at which router B operates?"
+        q: "Router A synchronizes its clock to a GPS-fed stratum 1 NTP server. Router B is configured to synchronize only to router A. At which of the following stratum levels does router B operate?"
         choices:
           - "Stratum 1"
           - "Stratum 2"
