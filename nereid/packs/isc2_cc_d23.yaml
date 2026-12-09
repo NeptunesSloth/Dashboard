@@ -117,61 +117,61 @@ units:
 
       - id: cc-2b-q01
         type: mcq
-        q: "A company structuring its programme on the NIST Cybersecurity Framework 2.0 is writing its risk management strategy, assigning cybersecurity roles and setting up policy oversight. Under which CSF function do these activities fall?"
+        q: "A company structuring its program on the NIST Cybersecurity Framework 2.0 is writing its risk management strategy, assigning cybersecurity roles and setting up policy oversight. Under which of the following CSF functions do these activities fall?"
         choices: ["Govern", "Identify", "Protect", "Respond"]
         answer: 0
         why: "Govern, added in CSF 2.0, covers strategy, roles, policy and oversight. Identify is tempting, but it is about understanding the organization's assets and the risks to them, not about setting direction."
       - id: cc-2b-q02
         type: mcq
-        q: "A prospective customer demands a certificate, issued by an accredited independent body, showing that a supplier's information security management system meets an international standard. Which should the supplier pursue?"
+        q: "A prospective customer demands a certificate, issued by an accredited independent body, showing that a supplier's information security management system meets an international standard. Which of the following should the supplier pursue?"
         choices: ["Alignment with the NIST Cybersecurity Framework", "ISO/IEC 27001 certification", "Adoption of the CIS Critical Security Controls", "A self-assessment against its own security policy"]
         answer: 1
         why: "ISO/IEC 27001 specifies requirements for an information security management system and is the standard organizations are certified against. The NIST CSF is a voluntary framework to align with; it has no certification of that kind."
       - id: cc-2b-q03
         type: mcq
-        q: "A recovery facility has servers racked, network links live and software installed, but no current data: the latest backups must be restored before work can resume, which takes about a day. What type of site is it?"
+        q: "A recovery facility has servers racked, network links live and software installed, but no current data: the latest backups must be restored before work can resume, which takes about a day. Which of the following types of site is it?"
         choices: ["Hot site", "Cold site", "Warm site", "Mirrored site"]
         answer: 2
         why: "Equipment in place but data not current is a warm site. A hot site would already hold up-to-date data, and a cold site would have no equipment installed at all."
       - id: cc-2b-q04
         type: mcq
-        q: "During a business impact analysis, the head of claims says the firm would face sanctions it could not survive if claims processing were unavailable for more than 72 hours. Which value has she stated?"
+        q: "During a business impact analysis, the head of claims says the company would face sanctions it could not survive if claims processing were unavailable for more than 72 hours. Which of the following values has she stated?"
         choices: ["Recovery time objective (RTO)", "Recovery point objective (RPO)", "Mean time to detect (MTTD)", "Maximum tolerable downtime (MTD)"]
         answer: 3
         why: "The point beyond which the damage becomes unacceptable is the maximum tolerable downtime. The RTO is the recovery target the organization then chooses, and it must be shorter than the MTD."
       - id: cc-2b-q05
         type: mcq
-        q: "A file server has a full backup every Sunday night and a differential backup every other night. It fails on Thursday morning. Which backups are needed to restore it as completely as possible?"
+        q: "A file server has a full backup every Sunday night and a differential backup every other night. It fails on Thursday morning. Which of the following backups are needed to restore it as completely as possible?"
         choices: ["Sunday's full and Wednesday's differential only", "Sunday's full and the Monday, Tuesday and Wednesday differentials", "Wednesday's differential only", "Sunday's full only"]
         answer: 0
         why: "Each differential holds everything changed since the last full backup, so only the full and the most recent differential are needed. Needing every nightly set since the full is how incremental backups work."
       - id: cc-2b-q06
         type: mcq
-        q: "An employee receives a text message saying a parcel is being held for an unpaid fee, with a shortened link to a page that asks for card details. Which type of attack is this?"
+        q: "An employee receives a text message saying a parcel is being held for an unpaid fee, with a shortened link to a page that asks for card details. Which of the following types of attack is this?"
         choices: ["Vishing", "Smishing", "Whaling", "Business email compromise"]
         answer: 1
         why: "Phishing delivered by text message is smishing. Vishing uses a voice call, which is the usual confusion between the two."
       - id: cc-2b-q07
         type: mcq
-        q: "Attackers study a chief financial officer's public profile and send her a personalised email about a supposed lawsuit, hoping to capture her credentials. Which term MOST precisely describes this attack?"
+        q: "Attackers study a chief financial officer's public profile and send her a personalized email about a supposed lawsuit, hoping to capture her credentials. Which of the following terms MOST precisely describes this attack?"
         choices: ["Smishing", "Spear phishing", "Whaling", "Vishing"]
         answer: 2
         why: "Whaling is targeted phishing aimed specifically at a senior executive. Spear phishing is the broader category for any targeted individual, so it is correct but less precise."
       - id: cc-2b-q08
         type: mcq
-        q: "Each quarter the security steering committee receives a one-page summary that marks every programme area, such as patching, access reviews and training, as on or off target against goals agreed at the start of the year. What is this reporting tool?"
+        q: "Each quarter the security steering committee receives a one-page summary that marks every program area, such as patching, access reviews and training, as on or off target against goals agreed at the start of the year. Which of the following reporting tools is this?"
         choices: ["A dashboard", "An audit report", "A risk register", "A scorecard"]
         answer: 3
         why: "A periodic grading of performance against preset targets is a scorecard. A dashboard is the tempting neighbour, but it is a continuously updated display of current measurements, not a periodic grade."
       - id: cc-2b-q09
         type: mcq
-        q: "An investigation shows that an intruder first gained access on 1 March, but the security team did not notice until 10 April. Which metric does this interval feed?"
+        q: "An investigation shows that an intruder first gained access on 1 March, but the security team did not notice until 10 April. Which of the following metrics does this interval feed?"
         choices: ["Mean time to detect (MTTD)", "Mean time to respond (MTTR)", "Recovery time objective (RTO)", "Maximum tolerable downtime (MTD)"]
         answer: 0
         why: "The gap between an incident starting and the organization becoming aware of it is time to detect. Time to respond is measured from detection onward."
       - id: cc-2b-q10
         type: mcq
-        q: "After an unrelated shopping site is breached, a company's customer portal sees thousands of logins that each succeed at the first attempt with a valid username and password. Which password-protection practice would MOST directly have defeated this attack?"
+        q: "After an unrelated shopping site is breached, a company's customer portal sees thousands of logins that each succeed at the first attempt with a valid username and password. Which of the following password protection practices would MOST directly have defeated this attack?"
         choices: ["Locking accounts after five failed attempts", "Using a different password for every site", "Requiring at least one symbol in every password", "Hiding the password as it is typed"]
         answer: 1
         why: "The attacker is replaying pairs leaked from the other site (credential stuffing); unique passwords make those pairs useless here. Lockout is tempting, but it never triggers because each login succeeds first time."
@@ -181,19 +181,19 @@ units:
         def: "The gradual decline in an AI system's accuracy as the real-world data it meets moves away from the data it was trained on, quietly degrading whatever business function depends on it."
       - id: cc-2b-q11
         type: mcq
-        q: "An insurer's claims-triage service depends on an AI model. Over several months its decisions grow steadily less accurate as the kinds of claims change, and the backlog grows until the service misses the targets in its continuity plan. Nothing was attacked and no server failed. Which risk does this illustrate?"
+        q: "An insurer's claims-triage service depends on an AI model. Over several months its decisions grow steadily less accurate as the kinds of claims change, and the backlog grows until the service misses the targets in its continuity plan. Nothing was attacked and no server failed. Which of the following risks does this illustrate?"
         choices: ["Data poisoning", "Model drift", "A denial-of-service attack", "A single point of failure"]
         answer: 1
         why: "Accuracy that declines because real-world data has moved away from what the model learned is model drift, and ISC2 treats it as a continuity risk because a critical function degrades without any outage. Poisoning needs an attacker corrupting the training data, and the stem rules that out."
       - id: cc-2b-q12
         type: mcq
-        q: "When the business continuity plan is invoked, the incident manager phones two team leads, each of whom phones three staff, and the plan names a stand-in for anyone who cannot be reached. Which plan component is this?"
+        q: "When the business continuity plan is invoked, the incident manager phones two team leads, each of whom phones three staff, and the plan names a stand-in for anyone who cannot be reached. Which of the following plan components is this?"
         choices: ["A risk register", "A chain of custody", "A call tree", "A recovery point objective"]
         answer: 2
         why: "A call tree (notification tree) sets out who contacts whom, and in what order, so that everyone is reached quickly when the plan is activated. A chain of custody records who has handled evidence, which belongs to incident investigation."
       - id: cc-2b-q13
         type: mcq
-        q: "Staff were taught to spot phishing by its poor spelling and odd phrasing. Attackers now use generative AI to write fluent, personalised emails in the company's own style. Which point should the updated awareness training stress MOST?"
+        q: "Staff were taught to spot phishing by its poor spelling and odd phrasing. Attackers now use generative AI to write fluent, personalized emails in the company's own style. Which of the following points should the updated security awareness training stress MOST?"
         choices: ["Delete, unread, any email that contains a spelling or grammar mistake", "Trust an email that gives your name, job title and manager correctly", "Report only the emails that arrive from addresses outside the country", "Check unexpected requests for money or data by a separate, known channel"]
         answer: 3
         why: "AI removes the old clues, so the reliable test is the request itself, verified out of band. Names and job titles are easy for an attacker to research, so getting them right proves nothing."
@@ -225,7 +225,7 @@ units:
     items:
       - id: cc-2c-q01
         type: mcq
-        q: "A risk assessment finds that a legacy billing system carries a risk above the organization's stated risk appetite. Fixing it would cost more than the business unit's annual budget, and the unit wants to keep running the system as it is. Who should formally decide whether to accept this risk?"
+        q: "A risk assessment finds that a legacy billing system carries a risk above the organization's stated risk appetite. Fixing it would cost more than the business unit's annual budget, and the unit wants to keep running the system as it is. Which of the following should formally decide whether to accept this risk?"
         choices: ["The security manager who performed the assessment", "The system administrator who maintains the system", "The senior executive accountable for the business unit", "The internal auditor who reviews the unit"]
         answer: 2
         why: "Accepting risk is a management decision made by the accountable business owner with the authority to bear the loss. The security manager is tempting, but security's role is to assess and advise, not to accept risk on the business's behalf."
@@ -237,31 +237,31 @@ units:
         why: "A formal exception keeps the deviation visible, owned, mitigated and due for review. Weakening the standard for everyone is the tempting shortcut, but it lowers protection across the whole organization to suit one device."
       - id: cc-2c-q03
         type: mcq
-        q: "A cloud provider wants to give enterprise customers the STRONGEST assurance that its security controls operated effectively throughout the past year. Which form of evidence serves this best?"
+        q: "A cloud provider wants to give enterprise customers the STRONGEST assurance that its security controls operated effectively throughout the past year. Which of the following forms of evidence serves this BEST?"
         choices: ["An attestation report from an independent external auditor covering the period", "A self-assessment questionnaire completed by the provider's security team", "An internal audit report issued to the provider's own management", "A copy of the provider's security policy signed by its chief executive"]
         answer: 0
         why: "Independence is what gives audit evidence its weight, and a report covering a period shows that controls actually operated. An internal audit is useful but is still the organization examining itself."
       - id: cc-2c-q04
         type: mcq
-        q: "A 40-person firm with one IT generalist asks for a short, prioritized list of concrete safeguards to implement first, such as inventorying devices and software and applying secure configurations. Which resource fits BEST?"
+        q: "A 40-person firm with one IT generalist asks for a short, prioritized list of concrete safeguards to implement first, such as inventorying devices and software and applying secure configurations. Which of the following resources fits BEST?"
         choices: ["ISO/IEC 27001, because it specifies a management system", "The CIS Critical Security Controls, because they are a prioritized set of specific actions", "The NIST Cybersecurity Framework, because it describes outcomes by function", "A risk register, because it lists the firm's identified risks"]
         answer: 1
         why: "The CIS Controls are a prioritized list of specific safeguards, beginning with asset and software inventory. The NIST CSF describes outcomes to achieve but deliberately does not prescribe which actions to take first."
       - id: cc-2c-q05
         type: mcq
-        q: "A retailer outsources payroll to a service provider under a contract with strong security clauses. The provider is breached and employee records leak. Which statement about the retailer's position is correct?"
+        q: "A retailer outsources payroll to a service provider under a contract with strong security clauses. The provider is breached and employee records leak. Which of the following statements about the retailer's position is correct?"
         choices: ["The contract transferred accountability for the data to the provider", "The retailer is accountable only if its own systems were the entry point", "The retailer remains accountable for the data; only the operation of controls was delegated", "Accountability passes to whichever party holds cyber insurance"]
         answer: 2
         why: "Responsibility for doing the work can be delegated to a third party, but accountability for protecting the data stays with the organization that collected it. A contract or insurance can shift cost, not accountability."
       - id: cc-2c-q06
         type: mcq
-        q: "A company must show compliance with three overlapping frameworks. Evidence sits in dozens of spreadsheets, the same control is tested three times, and nobody can say which risks are overdue for treatment. Which tool addresses this BEST?"
+        q: "A company must show compliance with three overlapping frameworks. Evidence sits in dozens of spreadsheets, the same control is tested three times, and nobody can say which risks are overdue for treatment. Which of the following tools addresses this BEST?"
         choices: ["A SIEM that correlates logs from all systems", "A vulnerability scanner with compliance templates", "A configuration management database of all assets", "A GRC platform that maps each control once to every requirement it meets"]
         answer: 3
         why: "A GRC platform centralizes policies, risks, control tests and evidence, and maps one control to many requirements so it is tested once. A SIEM centralizes security events, not compliance obligations."
       - id: cc-2c-q07
         type: mcq
-        q: "A database has an RPO of 4 hours and an RTO of 6 hours. Backups run once a day at 02:00. The database fails at 17:00 and is back in service at 21:00, restored from the 02:00 backup. Which objectives were met?"
+        q: "A database has an RPO of 4 hours and an RTO of 6 hours. Backups run once a day at 02:00. The database fails at 17:00 and is back in service at 21:00, restored from the 02:00 backup. Which of the following objectives were met?"
         choices: ["The RTO was met but the RPO was missed", "The RPO was met but the RTO was missed", "Both objectives were met", "Neither objective was met"]
         answer: 0
         why: "Downtime was 4 hours, inside the 6-hour RTO. Data from 02:00 to 17:00, 15 hours of work, was lost, far beyond the 4-hour RPO, because backups ran only daily."
@@ -273,85 +273,85 @@ units:
         why: "The safety of people always comes before systems, data or reputation. Failing over is the right next step for the business, but only once people are out of danger."
       - id: cc-2c-q09
         type: mcq
-        q: "A business impact analysis gives order fulfilment a maximum tolerable downtime of five days. Replacement servers take three weeks to be delivered, and the budget is tight. Which option is the LEAST expensive that still meets the requirement?"
+        q: "A business impact analysis gives order fulfillment a maximum tolerable downtime of five days. Replacement servers take three weeks to be delivered, and the budget is tight. Which of the following options is the LEAST expensive that still meets the requirement?"
         choices: ["A hot site with real-time data replication", "A cold site with power and cooling only", "A warm site with hardware installed and data restored from backup", "Rebuilding at the primary site once new servers arrive"]
         answer: 2
         why: "A warm site already has hardware, so restoring data takes hours to days, inside five days. A cold site is cheaper but would wait three weeks for servers, and a hot site meets the need at a cost the requirement does not justify."
       - id: cc-2c-q10
         type: mcq
-        q: "A web service runs on two web servers and a two-node database cluster. Every device has dual power supplies, and the site has links from two internet providers. All traffic passes through one load balancer in front of the web servers. Which component is the single point of failure?"
+        q: "A web service runs on two web servers and a two-node database cluster. Every device has dual power supplies, and the site has links from two internet providers. All traffic passes through one load balancer in front of the web servers. Which of the following components is the single point of failure?"
         choices: ["The web servers", "The database cluster", "The internet links", "The load balancer"]
         answer: 3
         why: "Everything else is duplicated, but there is only one load balancer and all traffic depends on it. Duplicating servers behind an unduplicated device does not make the service redundant."
       - id: cc-2c-q11
         type: mcq
-        q: "Management wants proof that the recovery site can actually process a day's transactions, but will not permit any interruption to production. Which type of disaster recovery test fits BEST?"
+        q: "Management wants proof that the recovery site can actually process a day's transactions, but will not permit any interruption to production. Which of the following types of disaster recovery test fits BEST?"
         choices: ["Parallel test", "Full-interruption test", "Tabletop walk-through", "Checklist review"]
         answer: 0
         why: "A parallel test brings the recovery site up and runs real processing there while production carries on. A full-interruption test gives the same proof but shuts production down, which management has ruled out."
       - id: cc-2c-q12
         type: mcq
-        q: "A file server's nightly backup window is too short for a full backup every night, so full backups run on Saturdays. The recovery team insists that any restore must need no more than two backup sets. Which scheme meets both constraints?"
+        q: "A file server's nightly backup window is too short for a full backup every night, so full backups run on Saturdays. The recovery team insists that any restore must need no more than two backup sets. Which of the following schemes meets both constraints?"
         choices: ["Weekly full plus nightly incremental backups", "Weekly full plus nightly differential backups", "Nightly incremental backups with no full backup", "A full backup every night"]
         answer: 1
         why: "A differential holds everything since the last full, so a restore needs only the full and the latest differential. Incrementals are faster to take but a Friday restore would need the full plus up to six sets."
       - id: cc-2c-q13
         type: mcq
-        q: "The infrastructure team proposes setting every system's RTO at 24 hours because that is what the current restore tooling can achieve. What is the BEST objection?"
+        q: "The infrastructure team proposes setting every system's RTO at 24 hours because that is what the current restore tooling can achieve. Which of the following is the BEST objection?"
         choices: ["RTOs should be taken from the backup vendor's published service levels for restores", "RTOs should all be set equal to the shortest RPO anywhere in the organization", "RTOs should come from the BIA with process owners, and technology is then chosen to meet them", "RTOs should be set after the first real disaster has shown what is realistic"]
         answer: 2
         why: "Recovery targets express what the business can tolerate, which the BIA establishes with the process owners. Starting from what the tooling can do reverses the logic and may leave critical functions down far too long."
       - id: cc-2c-q14
         type: mcq
-        q: "A file server stores its data on a mirrored disk array. Ransomware encrypts every file, and both disks now hold identical encrypted data. Which control would have allowed recovery?"
+        q: "A file server stores its data on a mirrored disk array. Ransomware encrypts every file, and both disks now hold identical encrypted data. Which of the following controls would have allowed recovery?"
         choices: ["A second mirrored array replicating in real time", "A failover cluster node sharing the same storage", "An uninterruptible power supply for the server", "An offline backup copy taken before the attack"]
         answer: 3
         why: "Redundancy protects availability against component failure, but it faithfully copies corruption too; only a separate, offline backup preserves a clean earlier version. More real-time replication would simply replicate the encrypted files."
       - id: cc-2c-q15
         type: mcq
-        q: "An accounts clerk receives an email that appears to be from the chief executive: 'In a meeting, cannot talk. Wire 48,000 to our supplier's new account below today and keep this confidential.' The sending domain differs from the company's by one letter. There is no link or attachment, and the mail filter did not flag it. Which control would MOST reliably prevent the loss?"
+        q: "An accounts clerk receives an email that appears to be from the chief executive: 'In a meeting, cannot talk. Wire 48,000 to our supplier's new account below today and keep this confidential.' The sending domain differs from the company's by one letter. There is no link or attachment, and the mail filter did not flag it. Which of the following controls would MOST reliably prevent the loss?"
         choices: ["Confirming the request by calling the chief executive on a number already on file", "Replying to the email to ask the chief executive to confirm", "Scanning the message with updated anti-malware software", "Checking that the message has the usual signature block"]
         answer: 0
         why: "This is business email compromise, and verification through a separate, already trusted channel defeats it. Replying is tempting but the reply goes to the attacker's look-alike domain, and there is no malware for a scanner to find."
       - id: cc-2c-q16
         type: mcq
-        q: "A help desk agent takes a call from someone whose voice sounds exactly like the finance director, asking for an urgent reset of her MFA device. It later emerges that the voice was generated by AI from public recordings. Classified by delivery channel, which attack is this?"
+        q: "A help desk agent takes a call from someone whose voice sounds exactly like the finance director, asking for an urgent reset of her MFA device. It later emerges that the voice was generated by AI from public recordings. Classified by delivery channel, which of the following attacks is this?"
         choices: ["Smishing", "Vishing", "Whaling", "Baiting"]
         answer: 1
         why: "Social engineering carried out by voice call is vishing, however the voice was produced. Whaling is tempting because an executive is involved, but she is being impersonated; the target is the help desk agent."
       - id: cc-2c-q17
         type: mcq
-        q: "Several USB drives labelled 'Salary review - confidential' are found in the staff car park. An employee plugs one into a work laptop, which silently installs malware. Which social engineering technique was used?"
+        q: "Several USB drives labeled 'Salary review - confidential' are found in the staff parking lot. An employee plugs one into a work laptop, which silently installs malware. Which of the following social engineering techniques was used?"
         choices: ["Pretexting", "Quid pro quo", "Baiting", "Tailgating"]
         answer: 2
         why: "Baiting leaves a tempting item for the victim to pick up and use out of curiosity. Quid pro quo is the near neighbour, but there the attacker actively offers a service or favour in exchange for something."
       - id: cc-2c-q18
         type: mcq
-        q: "Two subsidiaries use the same awareness course and the same policies. At one, staff routinely report suspicious emails. At the other, staff ignore the rules, and its managers are known to share passwords and wave visitors through secure doors. What MOST likely explains the difference?"
+        q: "Two subsidiaries use the same awareness course and the same policies. At one, staff routinely report suspicious emails. At the other, staff ignore the rules, and its managers are known to share passwords and wave visitors through secure doors. Which of the following MOST likely explains the difference?"
         choices: ["The second subsidiary delivers the course too infrequently", "The second subsidiary's policies lack technical detail", "The second subsidiary's staff have not signed the acceptable use policy", "The second subsidiary's leaders do not model the behaviour they expect"]
         answer: 3
         why: "Culture follows what leaders visibly do, not what the course says; staff copy managers who bypass controls. Course frequency is identical in both subsidiaries, so it cannot explain the gap."
       - id: cc-2c-q19
         type: mcq
-        q: "An audit finds that under a rule forcing complex 8-character passwords to change every 30 days, most staff choose patterns such as 'Autumn2026!' and simply increment them. Which policy change would MOST improve password protection?"
+        q: "An audit finds that under a rule forcing complex 8-character passwords to change every 30 days, most staff choose patterns such as 'Autumn2026!' and simply increment them. Which of the following policy changes would MOST improve password protection?"
         choices: ["Allow long passphrases, screened against breach lists, changed only on compromise", "Shorten the forced-change interval from 30 days to 14 days for all staff", "Require two more symbols and one more digit in every new password", "Replace the help desk reset process with personal security questions"]
         answer: 0
         why: "Length and screening against known-compromised passwords add real strength, while frequent forced changes push people into predictable patterns. Shortening the interval intensifies the very behaviour the audit found."
       - id: cc-2c-q20
         type: mcq
-        q: "A risk committee asks for a key risk indicator, not a key performance indicator. Which measure fits BEST?"
+        q: "A risk committee asks for a key risk indicator, not a key performance indicator. Which of the following measures fits BEST?"
         choices: ["Percentage of staff who completed awareness training by the deadline", "Internet-facing systems on an unsupported operating system, against a threshold", "Average time for the help desk to close a password-reset ticket this month", "Number of planned internal audits that were completed on time this year"]
         answer: 1
         why: "A count of exposed, unsupported systems against a threshold warns that exposure to loss is rising, which is what a KRI does. Training completion is the tempting choice, but it measures whether a process hit its target, making it a KPI."
       - id: cc-2c-q21
         type: mcq
-        q: "Post-incident reviews show that attackers were typically inside the network for 40 days before anyone noticed, but once an alert was raised, containment took under two hours. Which metric MOST needs improvement?"
+        q: "Post-incident reviews show that attackers were typically inside the network for 40 days before anyone noticed, but once an alert was raised, containment took under two hours. Which of the following metrics MOST needs improvement?"
         choices: ["Mean time to respond", "Recovery time objective", "Mean time to detect", "Recovery point objective"]
         answer: 2
         why: "The long gap is between compromise and awareness, which is time to detect. Response is already fast once an alert exists, so investing there would not shorten the 40 days."
       - id: cc-2c-q22
         type: mcq
-        q: "A CISO may put one figure in front of the board this quarter. Which is MOST useful for a governance decision?"
+        q: "A CISO may put one figure in front of the board this quarter. Which of the following is MOST useful for a governance decision?"
         choices: ["4.2 million malicious emails blocked by the gateway this quarter", "312 vulnerabilities of all severities found by this month's scan", "99.97% uptime of the perimeter firewalls this quarter", "Share of critical risks overdue for treatment, trended against the board's tolerance"]
         answer: 3
         why: "A board needs a measure tied to risk and to a target it set, shown as a trend, so it can decide whether to act. Large raw counts such as blocked emails look impressive but say nothing about whether risk is within tolerance."
@@ -363,50 +363,50 @@ units:
         why: "A threshold exists to trigger escalation to the person accountable for the risk, who decides on treatment. Waiting for the quarterly scorecard defeats the purpose of an early-warning indicator."
       - id: cc-2c-q24
         type: mcq
-        q: "After a year of awareness work, the training team reports 100% course completion. The board asks whether behaviour has actually changed. Which evidence answers that BEST?"
+        q: "After a year of awareness work, the training team reports 100% course completion. The board asks whether behavior has actually changed. Which of the following answers that BEST?"
         choices: ["The average score staff achieved in the end-of-course quiz", "The trend in staff reporting simulated phishing emails versus clicking them", "The number of awareness posters and newsletters issued in the year", "The count of staff who signed the acceptable use policy this year"]
         answer: 1
         why: "Reporting and click rates in simulations measure what people do when faced with a lure. Quiz scores are tempting but show knowledge recalled in a classroom, not behaviour at the inbox."
       - id: cc-2c-q25
         type: mcq
-        q: "A recovery test rebuilds the company's customer-service chatbot from the application servers' backups. The restored chatbot runs, but its answers are poor and months out of date. Which addition to the backup and recovery plan is MOST needed?"
+        q: "A recovery test rebuilds the company's customer-service chatbot from the application servers' backups. The restored chatbot runs, but its answers are poor and months out of date. Which of the following additions to the backup and recovery plan is MOST needed?"
         choices: ["More frequent backups of the web and application servers", "A longer recovery time objective agreed for the chatbot", "Backups of the AI model version, its configuration and the data sets it uses", "A second internet link from another provider for the recovery site"]
         answer: 2
         why: "An AI service depends on its model, settings and data as well as its servers, so those must be backed up and restored together. More frequent server backups would still leave out what makes the chatbot answer correctly."
       - id: cc-2c-q26
         type: mcq
-        q: "The risk committee wants one key risk indicator for the organization's use of AI tools. Which measure fits BEST?"
+        q: "The risk committee wants one key risk indicator for the organization's use of AI tools. Which of the following measures fits BEST?"
         choices: ["Number of AI tools in use that have not passed the security review, against a threshold", "Number of staff who attended this year's AI awareness webinar, against the plan", "Average response time of the approved AI assistant over the quarter", "Number of AI products the procurement team evaluated this year for purchase"]
         answer: 0
         why: "Unreviewed AI tools in use are growing exposure, and a threshold turns the count into an early warning, which is what a KRI is. Webinar attendance is the tempting choice, but it measures whether a process hit its target, which makes it a KPI."
 
       - id: cc-2c-m01
         type: multi
-        q: "A trading system has an RTO of 1 hour and an RPO of 5 minutes. Which TWO arrangements are needed to meet both objectives? (Choose TWO.)"
+        q: "A trading system has an RTO of 1 hour and an RPO of 5 minutes. Which of the following arrangements are needed to meet both objectives? (Choose two.)"
         choices: ["Nightly backups shipped to offsite storage", "A hot site with systems already running", "A cold site with power and cooling ready", "Near-continuous replication of data to the recovery site", "A weekly full backup with daily differentials", "A warm site where backups are restored on activation"]
         answers: [1, 3]
         why: "Only a hot site can take over within an hour, and only near-continuous replication keeps data loss to minutes. Nightly or weekly backups lose up to a day of data, and warm or cold sites take far longer than an hour."
       - id: cc-2c-m02
         type: multi
-        q: "An email arrives claiming to be from the payroll provider. Which THREE features are warning signs of phishing? (Choose THREE.)"
+        q: "An email arrives claiming to be from the payroll provider. Which of the following features are warning signs of phishing? (Choose three.)"
         choices: ["The sender's domain is one character different from the provider's real domain", "It arrives on a weekday during office hours", "It threatens that pay will be withheld unless the reader acts within one hour", "It is addressed to the recipient's work email address", "The link text names the provider, but hovering over it shows an unrelated address", "It ends with a standard confidentiality footer"]
         answers: [0, 2, 4]
         why: "A look-alike domain, manufactured urgency and a link whose destination does not match its text are classic phishing indicators. Timing, the address it was sent to and a footer are equally true of genuine mail."
       - id: cc-2c-m03
         type: multi
-        q: "Which TWO are outputs of a business impact analysis? (Choose TWO.)"
+        q: "Which of the following are outputs of a business impact analysis? (Choose two.)"
         choices: ["Step-by-step instructions for restoring the database server", "The contact tree used to notify staff during a disruption", "A ranked list of the organization's critical business functions", "A signed contract for an alternate processing site", "The maximum tolerable downtime and recovery objectives for each critical function", "The firewall rule set for the recovery network"]
         answers: [2, 4]
         why: "The BIA identifies and ranks critical functions and establishes how long each can be down and how much data it can lose. Procedures, contact trees, contracts and configurations are produced later, when strategies are chosen and the plan is written."
       - id: cc-2c-m04
         type: multi
-        q: "Which TWO measures are MOST suitable for a board-level security scorecard? (Choose TWO.)"
+        q: "Which of the following measures are MOST suitable for a board-level security scorecard? (Choose two.)"
         choices: ["Raw count of packets dropped by the perimeter firewall", "Trend in mean time to detect and respond to incidents, against target", "List of CVE identifiers from the latest scan", "Events per second ingested by the SIEM", "Percentage of critical systems patched within the agreed deadline, against target", "Hash values of malware samples seen this week"]
         answers: [1, 4]
         why: "A scorecard grades outcomes against targets in terms leaders can act on, such as detection and response times and patching within deadline. Packet counts, CVE lists, event rates and hashes are operational detail with no target or business meaning."
       - id: cc-2c-m05
         type: multi
-        q: "Finance has twice nearly paid fraudulent 'change of bank details' requests sent by email in a supplier's name. Which TWO controls BEST reduce this risk? (Choose TWO.)"
+        q: "Finance has twice nearly paid fraudulent 'change of bank details' requests sent by email in a supplier's name. Which of the following controls BEST reduce this risk? (Choose two.)"
         choices: ["Encrypt the hard disks of finance laptops", "Take more frequent backups of the payments database", "Verify any change of payee details by calling the supplier on a previously known number", "Add redundant power to the mail server", "Require a second person to approve changes to supplier bank details", "Lengthen the screen-lock timeout on finance workstations"]
         answers: [2, 4]
         why: "Out-of-band verification and a second approver both interrupt a fraud that relies on one person trusting one email. Disk encryption, backups and power protect confidentiality and availability of systems, not the payment decision."
@@ -542,61 +542,61 @@ units:
 
       - id: cc-3b-q01
         type: mcq
-        q: "A photo-printing website wants to read a user's albums held by a cloud storage service. The user approves the request on the storage service's own page, and the website never sees the user's password. Which standard is designed for this delegated access?"
+        q: "A photo-printing website wants to read a user's albums held by a cloud storage service. The user approves the request on the storage service's own page, and the website never sees the user's password. Which of the following standards is designed for this delegated access?"
         choices: ["SAML", "OpenID Connect", "OAuth 2.0", "LDAP"]
         answer: 2
         why: "OAuth 2.0 is an authorization framework for granting an application limited access to resources through tokens. OpenID Connect is built on it but exists to authenticate the user, which is not what the website is asking for."
       - id: cc-3b-q02
         type: mcq
-        q: "Staff of a university log in to a research publisher's site with their university credentials. The publisher holds no passwords for them and relies on the university's sign-in. What is this arrangement called?"
+        q: "Staff of a university log in to a research publisher's site with their university credentials. The publisher holds no passwords for them and relies on the university's sign-in. Which of the following terms describes this arrangement?"
         choices: ["Provisioning", "Identity proofing", "Role definition", "Federation"]
         answer: 3
         why: "Federation is a trust relationship in which one organization accepts identities authenticated by another. Provisioning would mean the publisher creating its own account for each person, which the stem rules out."
       - id: cc-3b-q03
         type: mcq
-        q: "An access review finds an active account for a contractor whose engagement ended eight months ago. Nobody now claims responsibility for it. What is this account called?"
+        q: "An access review finds an active account for a contractor whose engagement ended eight months ago. Nobody now claims responsibility for it. Which of the following terms describes this account?"
         choices: ["An orphaned account", "A service account", "A break-glass account", "A privileged account"]
         answer: 0
         why: "An account left active with no current owner is orphaned, the product of failed deprovisioning. A service account also has no human at the keyboard, but it has a defined purpose and an accountable owner."
       - id: cc-3b-q04
         type: mcq
-        q: "An analyst holds a Secret clearance and asks to open a Secret file about a project to which she is not assigned. Access is refused. Which principle justifies the refusal?"
+        q: "An analyst holds a Secret clearance and asks to open a Secret file about a project to which she is not assigned. Access is refused. Which of the following principles justifies the refusal?"
         choices: ["Separation of duties", "Need to know", "Dual control", "Job rotation"]
         answer: 1
         why: "Clearance sets the ceiling, but need to know limits access to what current duties require. Separation of duties is about splitting a task between people, which is not at issue here."
       - id: cc-3b-q05
         type: mcq
-        q: "A file transfer gateway refuses every connection between 22:00 and 06:00 and every connection from outside the corporate address range, whoever the user is. Which access control model does this illustrate?"
+        q: "A file transfer gateway refuses every connection between 22:00 and 06:00 and every connection from outside the corporate address range, whoever the user is. Which of the following access control models does this illustrate?"
         choices: ["Role-based access control", "Discretionary access control", "Rule-based access control", "Mandatory access control"]
         answer: 2
         why: "Global conditions applied identically to all users define rule-based access control. Role-based is the classic confusion: it would vary access according to each user's job role."
       - id: cc-3b-q06
         type: mcq
-        q: "A folder's access control list has two entries: 'Finance group: read' and 'Payroll group: modify'. A user who belongs only to the Sales group tries to open the folder and is refused. Why?"
+        q: "A folder's access control list has two entries: 'Finance group: read' and 'Payroll group: modify'. A user who belongs only to the Sales group tries to open the folder and is refused. Which of the following explains the refusal?"
         choices: ["An explicit deny entry matched the Sales group", "Separation of duties bars Sales from finance data", "A classification label on the folder outranks the user's clearance", "No entry grants the user access, so implicit deny applies"]
         answer: 3
         why: "When nothing in the list permits a request, the default is to refuse it: implicit deny. There is no explicit deny entry in the list as described."
       - id: cc-3b-q07
         type: mcq
-        q: "To restore a bank's master encryption key, two custodians must be present together, each entering their own half of the key. Neither can do it alone or at a different time. Which control does this MOST precisely describe?"
+        q: "To restore a bank's master encryption key, two custodians must be present together, each entering their own half of the key. Neither can do it alone or at a different time. Which of the following controls does this MOST precisely describe?"
         choices: ["Dual control (two-person integrity)", "Separation of duties", "Least privilege", "Need to know"]
         answer: 0
         why: "Two people acting together on one single operation is dual control. Separation of duties is the near neighbour, but it divides the different steps of a process among people who each act alone."
       - id: cc-3b-q08
         type: mcq
-        q: "An engineer raises an approved ticket, receives database administrator rights for two hours, and the rights are withdrawn automatically when the time expires. Which practice is this?"
+        q: "An engineer raises an approved ticket, receives database administrator rights for two hours, and the rights are withdrawn automatically when the time expires. Which of the following practices is this?"
         choices: ["Break-glass access", "Just-in-time access", "Privilege creep", "Discretionary access control"]
         answer: 1
         why: "Time-boxed elevation granted on request and removed automatically is just-in-time access. Break-glass access is for emergencies when the normal request route is unavailable."
       - id: cc-3b-q09
         type: mcq
-        q: "Before a new employee's account is created, HR inspects her passport and checks it against her application. Which activity is this?"
+        q: "Before a new employee's account is created, HR inspects her passport and checks it against her application. Which of the following activities is this?"
         choices: ["Authentication", "Authorization", "Identity proofing", "Access review"]
         answer: 2
         why: "Establishing that a real person is who they claim to be, before issuing any credential, is identity proofing. Authentication happens later, each time she proves she is the holder of the account that was issued."
       - id: cc-3b-q10
         type: mcq
-        q: "The identity provider is down and nobody can sign in to repair it. An administrator retrieves a sealed credential from the safe, and using it sends an alert to the security team. What kind of account is this?"
+        q: "The identity provider is down and nobody can sign in to repair it. An administrator retrieves a sealed credential from the safe, and using it sends an alert to the security team. Which of the following types of account is this?"
         choices: ["A service account", "A shared guest account", "An orphaned account", "A break-glass account"]
         answer: 3
         why: "An emergency account kept outside the normal sign-in path, with its use alerted and reviewed, is a break-glass account. A service account is used routinely by software, not by a person in an emergency."
@@ -610,19 +610,19 @@ units:
         def: "An alert raised when one account signs in from two places so far apart that nobody could have got from one to the other in the time between, a sign that its credentials are in someone else's hands."
       - id: cc-3b-q11
         type: mcq
-        q: "A government agency is building an online service and must decide how much evidence to demand before issuing an account, and how strong each person's sign-in factors must be. It wants a published framework with graded assurance levels. Which should it use?"
+        q: "A government agency is building an online service and must decide how much evidence to demand before issuing an account, and how strong each person's sign-in factors must be. It wants a published framework with graded assurance levels. Which of the following should it use?"
         choices: ["ISO/IEC 27001", "CIS Benchmarks", "NIST SP 800-63", "The NIST Cybersecurity Framework"]
         answer: 2
         why: "NIST SP 800-63 sets identity assurance levels for proofing, authenticator assurance levels for sign-in strength and federation assurance levels. ISO/IEC 27001 and the NIST CSF organize a whole security programme; neither defines identity assurance levels."
       - id: cc-3b-q12
         type: mcq
-        q: "A user signs in from Leeds at 09:00 and, 20 minutes later, from Singapore with the same password. The identity provider's machine-learning analytics raises an alert. What is the MOST likely explanation?"
+        q: "A user signs in from Leeds at 09:00 and, 20 minutes later, from Singapore with the same password. The identity provider's machine-learning analytics raises an alert. Which of the following is the MOST likely explanation?"
         choices: ["The user's access has built up through privilege creep", "The user's credentials are being used by someone else", "The fingerprint reader produced a false rejection", "The two sign-ins came through federation with a partner organization"]
         answer: 1
         why: "Nobody can travel that far in 20 minutes, so this impossible-travel pattern points to stolen credentials, and a step-up challenge or a block is the usual response. Privilege creep is about how much access an account holds, not where it signs in from."
       - id: cc-3b-q13
         type: mcq
-        q: "A team deploys an AI agent that reads support tickets and issues small refunds. To save time, it was set up to run under a developer's personal administrator account. Which approach fits identity life cycle management?"
+        q: "A team deploys an AI agent that reads support tickets and issues small refunds. To save time, it was set up to run under a developer's personal administrator account. Which of the following approaches fits identity life cycle management?"
         choices: ["Keep the developer's administrator account, but change its password every month from now on", "Move this agent and all the other automation onto one shared administrator account", "Let the agent create whatever further accounts it decides it needs as it works on tickets", "Give it its own identity with an owner and only the rights its tasks need, reviewed and removed when retired"]
         answer: 3
         why: "AI bots and service accounts go through the same identity life cycle as people: a defined role, provisioning with least privilege, review and deprovisioning. Running the agent as a developer's administrator gives it far more rights than refunds need and records its actions against the wrong person."
@@ -673,85 +673,85 @@ units:
         why: "A long-serving employee's account usually carries years of extra permissions, and cloning it hands them all to the newcomer. Provisioning should start from the defined role; copying permissions does not copy a password."
       - id: cc-3c-q03
         type: mcq
-        q: "A database administrator with privileged access is to be dismissed for misconduct at a 10:00 meeting. When should his access be disabled?"
+        q: "A database administrator with privileged access is to be dismissed for misconduct at a 10:00 meeting. When should the administrator's access be disabled?"
         choices: ["At the end of his notice period", "At the end of that working day, after handover", "As he is being told, coordinated with HR", "At the next scheduled access review"]
         answer: 2
         why: "For an involuntary departure, and above all for a privileged user, access is removed at the moment of notification so there is no window for retaliation. Waiting until the end of the day leaves an aggrieved administrator with full rights for hours."
       - id: cc-3c-q04
         type: mcq
-        q: "In a quarterly access review of the finance application, who is BEST placed to confirm that each user's access is still appropriate?"
+        q: "In a quarterly access review of the finance application, which of the following is BEST placed to confirm that each user's access is still appropriate?"
         choices: ["Each user, by attesting to their own access", "The help desk technician who created the accounts", "The application vendor's support team", "The application's business owner together with the users' managers"]
         answer: 3
         why: "Owners and managers know what each person's current duties require and are accountable for the data. Self-attestation is a conflict of interest, and the technician knows what was granted but not whether it is still needed."
       - id: cc-3c-q05
         type: mcq
-        q: "A log shows: '03:12 svc_backup interactive logon from WKSTN-114' then '03:15 svc_backup opened the payroll share on FIN01'. The account exists only to run a nightly job on one backup server. Which control would BEST have prevented this misuse?"
+        q: "A log shows: '03:12 svc_backup interactive logon from WKSTN-114' then '03:15 svc_backup opened the payroll share on FIN01'. The account exists only to run a nightly job on one backup server. Which of the following controls would BEST have prevented this misuse?"
         choices: ["Limiting the account to non-interactive use on the backup server, with only the rights it needs", "Requiring the account's password to be changed every 30 days by the backup team", "Enrolling the account for push-notification MFA on an administrator's phone", "Renaming the account so that its purpose is less obvious to an intruder"]
         answer: 0
         why: "A service account should be unable to log on interactively or from other hosts, and should hold only its job's permissions. Password rotation helps hygiene, but a stolen current password would still work from any workstation."
       - id: cc-3c-q06
         type: mcq
-        q: "At 02:00 a user receives 30 push-approval prompts on his phone within ten minutes and finally taps 'Approve' to make them stop. An attacker who already had his password is now signed in. Which change BEST counters this technique?"
+        q: "At 02:00 a user receives 30 push-approval prompts on his phone within ten minutes and finally taps 'Approve' to make them stop. An attacker who already had his password is now signed in. Which of the following changes BEST counters this technique?"
         choices: ["Increasing the minimum password length from 12 to 16 characters", "Requiring the user to type into the app a number shown on the sign-in screen", "Sending the approval prompt by SMS text message instead of through the app", "Adding a security question to answer after the password is entered"]
         answer: 1
         why: "Number matching ties the approval to the session the user can actually see, so a prompt from an attacker's session cannot be approved blindly. A longer password does nothing here, because the attacker already has the password."
       - id: cc-3c-q07
         type: mcq
-        q: "Company A lets Company B's engineers reach a shared design portal through federation; A's portal stores no passwords for them. An engineer leaves Company B. What ends her access to the portal?"
+        q: "Company A lets Company B's engineers reach a shared design portal through federation; A's portal stores no passwords for them. An engineer leaves Company B. Which of the following ends her access to the portal?"
         choices: ["Company A deleting her password from the portal", "Her entry aging out of the portal's access control list", "Company B's identity provider ceasing to authenticate her once B deprovisions her", "Company A's next quarterly access review"]
         answer: 2
         why: "In federation the relying organization trusts the home organization's identity provider, so deprovisioning at home cuts access everywhere that trust is used. Company A holds no password to delete."
       - id: cc-3c-q08
         type: mcq
-        q: "After a user signs in at the corporate identity provider, the browser carries a digitally signed XML document stating the user's identity and attributes to a SaaS application, which then opens a session. What is this document?"
+        q: "After a user signs in at the corporate identity provider, the browser carries a digitally signed XML document stating the user's identity and attributes to a SaaS application, which then opens a session. Which of the following is this document?"
         choices: ["An OAuth access token", "An OpenID Connect ID token", "A time-based one-time password", "A SAML assertion"]
         answer: 3
         why: "A signed XML statement about an authenticated user is a SAML assertion. An OpenID Connect ID token does a similar job but is a JSON-based token, not XML."
       - id: cc-3c-q09
         type: mcq
-        q: "A developer treats OAuth 2.0 access tokens as proof of who the user is, and finds that the application cannot reliably tell which person signed in. What should be added to provide authentication?"
+        q: "A developer treats OAuth 2.0 access tokens as proof of who the user is, and finds that the application cannot reliably tell which person signed in. Which of the following should be added to provide authentication?"
         choices: ["OpenID Connect, which adds an ID token about the user", "A longer-lived OAuth refresh token", "A broader OAuth scope on the access token", "A second OAuth authorization server"]
         answer: 0
         why: "OAuth 2.0 conveys what an application may do, not who the user is; OpenID Connect adds an identity layer and an ID token for that purpose. Widening the scope grants more access but still says nothing verified about identity."
       - id: cc-3c-q10
         type: mcq
-        q: "A defence contractor finds that engineers have been sharing 'Restricted' design files with unapproved colleagues simply by editing the files' permissions. Management wants sharing decisions taken out of users' hands and enforced by the system from labels. Which model should replace the current one?"
+        q: "A defense contractor finds that engineers have been sharing 'Restricted' design files with unapproved colleagues simply by editing the files' permissions. Management wants sharing decisions taken out of users' hands and enforced by the system from labels. Which of the following models should replace the current one?"
         choices: ["Discretionary access control", "Mandatory access control", "Role-based access control", "Rule-based access control"]
         answer: 1
         why: "The present model is discretionary, since owners edit permissions; mandatory access control enforces access from labels and clearances that users cannot change. Role-based control centralizes administration but does not use classification labels."
       - id: cc-3c-q11
         type: mcq
-        q: "A hospital's role catalogue has grown to 900 roles such as 'Nurse-Ward3-Night-Onsite', because access depends on ward, shift and device as well as on job. Which model would BEST express these conditions without multiplying roles?"
+        q: "A hospital's role catalog has grown to 900 roles such as 'Nurse-Ward3-Night-Onsite', because access depends on ward, shift and device as well as on job. Which of the following models would BEST express these conditions without multiplying roles?"
         choices: ["Discretionary access control", "Mandatory access control", "Attribute-based access control", "Role-based access control"]
         answer: 2
         why: "Attribute-based access control evaluates characteristics of the user, resource and context in one policy, so ward, shift and device become attributes. Staying with role-based control is what caused the explosion of roles."
       - id: cc-3c-q12
         type: mcq
-        q: "For three years a clerk who creates payments and the supervisor who approves them colluded to pay a fake supplier. Separation of duties was in place throughout. Which additional control would MOST likely have exposed the scheme?"
+        q: "For three years a clerk who creates payments and the supervisor who approves them colluded to pay a fake supplier. Separation of duties was in place throughout. Which of the following additional controls would MOST likely have exposed the scheme?"
         choices: ["Least privilege", "Need to know", "Dual control", "Job rotation"]
         answer: 3
         why: "Rotating people through positions puts a fresh pair of eyes on the work and breaks up long-standing collusion. Dual control is tempting, but it also depends on two people being honest, and these two were colluding."
       - id: cc-3c-q13
         type: mcq
-        q: "With a two-person IT team, the same administrator must both make and approve firewall changes, so separation of duties is not feasible. Which compensating control is BEST?"
+        q: "With a two-person IT team, the same administrator must both make and approve firewall changes, so separation of duties is not feasible. Which of the following compensating controls is BEST?"
         choices: ["Independent review of the change logs by a manager outside the team", "Requiring MFA on the administrator's account", "Having both administrators use one shared account", "Lengthening the administrator's password"]
         answer: 0
         why: "When duties cannot be split, independent after-the-fact review restores the second pair of eyes. MFA is tempting, but it only proves that the administrator is who he says; it does not check what he changed."
       - id: cc-3c-q14
         type: mcq
-        q: "A web application connects to its database using the database owner account, although it only ever reads and inserts rows in two tables. An injection flaw lets an attacker drop tables and read every schema. Which principle, properly applied, would have MOST limited the damage?"
+        q: "A web application connects to its database using the database owner account, although it only ever reads and inserts rows in two tables. An injection flaw lets an attacker drop tables and read every schema. Which of the following principles, properly applied, would have MOST limited the damage?"
         choices: ["Separation of duties", "Least privilege", "Dual control", "Job rotation"]
         answer: 1
         why: "Least privilege applies to processes as well as people: an account limited to reading and inserting in two tables could not drop tables or read other schemas. Separation of duties concerns dividing a task among people."
       - id: cc-3c-q15
         type: mcq
-        q: "A domain administrator uses a single account, holding full domain rights, for email, web browsing and administration alike. Which change BEST reduces the risk?"
+        q: "A domain administrator uses a single account, holding full domain rights, for email, web browsing and administration alike. Which of the following changes BEST reduces the risk?"
         choices: ["Enable single sign-on so that she authenticates only once each day", "Change the account's password every month and lengthen it to 20 characters", "Give her a standard account for daily work and a separate privileged account for administration", "Block the account from connecting through the VPN outside office hours"]
         answer: 2
         why: "Separating daily use from privileged use means a malicious email or web page runs with ordinary rights, not domain rights. Changing the password more often leaves the privileged session exposed to the same everyday threats."
       - id: cc-3c-q16
         type: mcq
-        q: "An audit finds 40 accounts with permanent domain administrator rights, each used for administration about twice a month. Which measure MOST reduces the time these privileges are exposed to attack?"
+        q: "An audit finds 40 accounts with permanent domain administrator rights, each used for administration about twice a month. Which of the following measures MOST reduces the time these privileges are exposed to attack?"
         choices: ["Requiring MFA at every sign-in on all 40 of the accounts", "Having managers review all 40 accounts and their rights every quarter", "Rotating the passwords of all 40 accounts automatically every month", "Just-in-time elevation that grants the rights on approval and removes them afterwards"]
         answer: 3
         why: "Just-in-time access removes standing privilege, so the rights exist for hours a month, not all the time. MFA is worthwhile but leaves the privileges permanently attached to the accounts."
@@ -763,7 +763,7 @@ units:
         why: "Disabling removes the exposure immediately while keeping the account and its records for investigation, and is easily reversed if a legitimate use appears. Deleting at once destroys evidence and cannot be undone."
       - id: cc-3c-q18
         type: mcq
-        q: "A file share evaluates its access control list from top to bottom and stops at the first match. The list is: 1) Deny user t.lee: read; 2) Allow group Finance: read; then nothing further. t.lee is a member of Finance; m.wong belongs only to HR. What happens when each tries to read the share?"
+        q: "A file share evaluates its access control list from top to bottom and stops at the first match. The list is: 1) Deny user t.lee: read; 2) Allow group Finance: read; then nothing further. t.lee is a member of Finance; m.wong belongs only to HR. Which of the following happens when each tries to read the share?"
         choices: ["t.lee is allowed and m.wong is denied", "Both are denied", "t.lee is denied and m.wong is allowed", "Both are allowed"]
         answer: 1
         why: "t.lee matches the deny entry first, so the later group allow is never reached; m.wong matches no entry and is refused by implicit deny. Group membership does not override an earlier explicit deny under first-match evaluation."
@@ -775,25 +775,25 @@ units:
         why: "Verification must rely on something an impostor cannot look up or control, such as a callback to a recorded number or an enrolled factor. More knowledge questions fail for the same reason as the first two: the answers can be researched."
       - id: cc-3c-q20
         type: mcq
-        q: "Six nurses on a ward share one login to the medication system because individual sign-in is 'too slow'. A dose record is altered and nobody can say by whom. Which change BEST fixes the underlying problem?"
+        q: "Six nurses on a ward share one login to the medication system because individual sign-in is 'too slow'. A dose record is altered and nobody can say by whom. Which of the following changes BEST fixes the underlying problem?"
         choices: ["Change the shared password at every shift handover", "Make the shared password longer and more complex, and rotate it monthly", "Restrict the shared login to the ward's own workstations during staffed hours", "Issue unique accounts with a fast badge-tap sign-in, so each action traces to one person"]
         answer: 3
         why: "Accountability requires that each action maps to one identified individual, and a quick sign-in removes the reason for sharing. Any change that keeps the login shared still leaves six possible authors for each action."
       - id: cc-3c-q21
         type: mcq
-        q: "A data centre is tuning the sensitivity of its fingerprint readers. Admitting an impostor would be far more damaging than occasionally making a genuine employee scan again. Which error should the setting minimise?"
+        q: "A data center is tuning the sensitivity of its fingerprint readers. Admitting an impostor would be far more damaging than occasionally making a genuine employee scan again. Which of the following errors should the setting minimize?"
         choices: ["False acceptance", "False rejection", "Failure to enrol", "Crossover error"]
         answer: 0
         why: "A false acceptance lets an unauthorized person in, which is the security failure; a false rejection only inconveniences a legitimate user. High-security sites therefore tune for few false acceptances and tolerate more false rejections."
       - id: cc-3c-q22
         type: mcq
-        q: "A leaver's directory account is disabled within an hour, which ends her single sign-on access. Two weeks later she is still using a SaaS survey tool, where she had set a local password outside single sign-on. What BEST prevents a repeat?"
+        q: "A leaver's directory account is disabled within an hour, which ends her single sign-on access. Two weeks later she is still using a SaaS survey tool, where she had set a local password outside single sign-on. Which of the following BEST prevents a repeat?"
         choices: ["Shortening the single sign-on session timeout for all staff to one hour", "Bringing the tool under the identity provider, with a leaver-checklist entry until then", "Requiring a stronger password on every account in the directory", "Running the review of directory accounts monthly instead of quarterly"]
         answer: 1
         why: "Deprovisioning only reaches accounts the central identity system controls; applications with local credentials must be integrated or removed by hand. Reviewing directory accounts more often would not reveal an account that lives outside the directory."
       - id: cc-3c-q23
         type: mcq
-        q: "Contractors are engaged for fixed 90-day terms, and their accounts are often still active months later because managers forget to tell IT. Which control BEST ensures timely deprovisioning?"
+        q: "Contractors are engaged for fixed 90-day terms, and their accounts are often still active months later because managers forget to tell IT. Which of the following controls BEST ensures timely deprovisioning?"
         choices: ["An annual access review of all contractor accounts", "A 30-day password expiry on contractor accounts", "An account expiry date set at provisioning to match the contract end", "MFA at every sign-in on all contractor accounts"]
         answer: 2
         why: "An expiry date built in at provisioning disables the account automatically, without depending on anyone's memory. Password expiry is tempting, but an active user simply sets a new password and carries on."
@@ -805,38 +805,38 @@ units:
         why: "Every use of an emergency account is reviewed for accountability, and the credential is replaced because it is now known to someone. Leaving it untouched means a known, highly privileged credential stays valid indefinitely."
       - id: cc-3c-q25
         type: mcq
-        q: "An identity governance tool rejects an access request: the user already holds 'create supplier' in the finance system and is now asking for 'approve payments'. Which principle is the tool enforcing?"
+        q: "An identity governance tool rejects an access request: the user already holds 'create supplier' in the finance system and is now asking for 'approve payments'. Which of the following principles is the tool enforcing?"
         choices: ["Need to know", "Job rotation", "Dual control", "Separation of duties"]
         answer: 3
         why: "Holding both rights would let one person create a supplier and then pay it, so the tool applies a separation-of-duties rule. Dual control is the near neighbour, but it needs two people acting together on one operation, not a ban on one person holding two conflicting rights."
 
       - id: cc-3c-m01
         type: multi
-        q: "Which TWO sign-in methods are genuine multifactor authentication? (Choose TWO.)"
+        q: "Which of the following sign-in methods are genuine multifactor authentication? (Choose two.)"
         choices: ["A password and the answer to a security question", "A smart card and a PIN", "A fingerprint scan and an iris scan", "A PIN and a passphrase", "A fingerprint scan and a code from an authenticator app", "A hardware token code and a smart card"]
         answers: [1, 4]
         why: "A smart card with a PIN combines something you have with something you know, and a fingerprint with an app code combines something you are with something you have. Each other pair uses two proofs of the same factor type."
       - id: cc-3c-m02
         type: multi
-        q: "Which TWO situations violate separation of duties? (Choose TWO.)"
+        q: "Which of the following situations violate separation of duties? (Choose two.)"
         choices: ["A developer writes a code change and deploys it to production with no one else's review or approval", "An auditor has read-only access to the system logs", "An administrator uses a standard account for email and a separate account for administration", "The same clerk both sets up new suppliers and approves payments to them", "A manager approves access requests made by her direct reports"]
         answers: [0, 3]
         why: "In both cases one person controls a sensitive process from start to finish, so error or fraud needs no accomplice. Read-only audit access, separate administrator accounts and managerial approval of others' requests all support good control."
       - id: cc-3c-m03
         type: multi
-        q: "A network administrator is dismissed without notice. Which THREE actions belong in immediate deprovisioning? (Choose THREE.)"
+        q: "A network administrator is dismissed without notice. Which of the following actions belong in immediate deprovisioning? (Choose three.)"
         choices: ["Disable all of his accounts as he is informed", "Leave his accounts active for 30 days to ease the handover", "Change the shared and service credentials that he knew", "Assign his user account to his replacement so that access is preserved", "Collect his badge, tokens and company devices", "Delete the audit logs of his past activity to save storage"]
         answers: [0, 2, 4]
         why: "Access must end at once across his own accounts, any shared secrets he knew, and physical credentials. Keeping accounts active or reassigning them breaks accountability, and audit logs must be retained, not deleted."
       - id: cc-3c-m04
         type: multi
-        q: "Which TWO statements describe mandatory access control? (Choose TWO.)"
+        q: "Which of the following statements describe mandatory access control? (Choose two.)"
         choices: ["The owner of a file grants access to others as she sees fit", "Access is decided by comparing labels on objects with the clearances of subjects", "Access is determined by membership of a job-function group", "Users cannot change the access rules, even on files they created", "Access depends chiefly on the time of day and source address of the request", "Users may pass their own permissions on to colleagues"]
         answers: [1, 3]
         why: "Mandatory access control is enforced centrally from labels and clearances, and users cannot override it. Owner discretion and passing on permissions describe discretionary control; group membership is role-based; time and address conditions are rule-based."
       - id: cc-3c-m05
         type: multi
-        q: "Which TWO capabilities are core functions of a privileged access management solution? (Choose TWO.)"
+        q: "Which of the following capabilities are core functions of a privileged access management solution? (Choose two.)"
         choices: ["Single sign-on to SaaS applications for all staff", "Vaulting administrator credentials and rotating them automatically", "Self-service password reset for standard users", "Recording and monitoring administrator sessions", "Applying classification labels to documents", "Identity proofing of new hires"]
         answers: [1, 3]
         why: "Privileged access management vaults and rotates powerful credentials and records what is done with them. Single sign-on, self-service resets and identity proofing serve the general user population, and labelling is data handling."

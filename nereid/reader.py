@@ -112,6 +112,28 @@ def search(lang, q, direction: str = "from", limit: int = 40, st: dict | None = 
     return {"ok": True, "available": True, "results": rows, "credit": mod.CREDIT}
 
 
+SENTENCE_WORDS = 40
+
+
+def sentence(lang, text, st: dict | None = None) -> dict:
+    """A sentence typed into the dictionary, word by word: each word with the form it comes from and its first
+    meaning. NOT a translation (there is no translator here): the meanings are each word's first, whatever the
+    sentence. Nothing for a single word (the search answers that)."""
+    text = clean_line(text, 300)
+    if lexicon.get(lang) is None:
+        return {"ok": True, "available": False, "words": []}
+    toks = [t for t in segment(lang, text)["tokens"] if t.get("k")]
+    if len(toks) < 2:
+        return {"ok": True, "available": True, "words": []}
+    words = []
+    for t in toks[:SENTENCE_WORDS]:
+        r = lookup(lang, t["t"], st)
+        first = str((r.get("senses") or [{}])[0].get("text") or "")
+        words.append({"t": t["t"], "found": bool(r.get("found")), "lemma": r.get("lemma") or "", "rom": r.get("rom") or "",
+                      "en": first[:120], "gram": str(r.get("gram") or "")[:120]})
+    return {"ok": True, "available": True, "words": words, "more": len(toks) > SENTENCE_WORDS}
+
+
 def segment(lang, text) -> dict:
     """A page cut into tokens ({t, k}); a language without a module is split on spaces (read and hear, no lookup)."""
     text = clean_text(text, MAX_SEGMENT)

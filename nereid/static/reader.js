@@ -1036,6 +1036,7 @@ function renderDict() {
       <button data-dir="from" class="${dictDir === 'from' ? 'on' : ''}">${esc(name)} → English</button><button data-dir="en" class="${dictDir === 'en' ? 'on' : ''}">English → ${esc(name)}</button></div></div>
       <input type="text" id="dq" value="${esc(dictQ)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search the dictionary"
         placeholder="${dictDir === 'from' ? (DICT_HINT[dictLang] || 'Search a word') : 'Search the English meanings: house, to heal…'}">
+      ${dictDir === 'from' ? '<p class="dim tiny" style="margin:6px 0 0">A word, or a whole sentence: a sentence is shown word by word.</p>' : ''}
       <div id="dr" class="dres"></div>
       <p class="dim tiny" id="d-credit" style="margin:10px 0 0">${esc(DICT_ABOUT[dictLang] || '')}</p></section>
     <section class="panel"><h2>Add your own entry</h2><p class="dim small">For a word the dictionary lacks, or a meaning you prefer. Yours is shown first.</p>
@@ -1056,6 +1057,22 @@ function renderDict() {
     $('#dr').innerHTML = r.results.length ? `<ul class="list">${r.results.map((x) => `<li><button class="dict-row" data-w="${esc(x.w)}"><b lang="${esc(dictLang)}">${esc(x.w)}</b>${x.read ? ` <span lang="${esc(dictLang)}">${esc(x.read)}</span>` : ''}${x.rom ? ` <span class="dim small">${esc(x.rom)}</span>` : ''}
       ${x.src === 'mine' ? '<span class="tag on">yours</span>' : ''}<span class="dim">${esc(String(x.en).slice(0, 160))}</span></button></li>`).join('')}</ul>`
       : '<p class="dim" style="margin:10px 0 0">No match. You can add it as your own entry below.</p>';
+    // a sentence: its words one by one under whatever the search found (never called a translation: there is no translator here)
+    const many = q.split(/\s+/).length > 1 || /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(q);
+    if (dictDir === 'en') {
+      if (!r.results.length && q.split(/\s+/).length > 3) $('#dr').innerHTML = `<p class="dim" style="margin:10px 0 0">Nereid has no translator, so it cannot put an English sentence into ${esc(name)}. Search one English word at a time.</p>`;
+    } else if (many) {
+      const sv = await C.api(`/api/dict/sentence?lang=${encodeURIComponent(dictLang)}&q=${encodeURIComponent(q)}`);
+      if (mine !== seq || !$('#dr')) return;
+      if (sv.ok !== false && (sv.words || []).length) {
+        if (!r.results.length) $('#dr').innerHTML = '';
+        $('#dr').insertAdjacentHTML('beforeend', `<h3 class="dict-sent-h">Word by word</h3>
+          <p class="dim small">Not a translation: each word with its first meaning, whatever the sentence. Press a word for its other meanings.</p>
+          <ol class="list dict-sent">${sv.words.map((x) => `<li><button class="dict-row" data-w="${esc(x.t)}"><b lang="${esc(dictLang)}">${esc(x.t)}</b>${x.lemma && x.lemma.toLowerCase() !== x.t.toLowerCase() ? ` <span class="dim" lang="${esc(dictLang)}">${esc(x.lemma)}</span>` : ''}${x.rom ? ` <i class="dim">${esc(x.rom)}</i>` : ''}
+            <span class="dim">${x.found ? esc(x.en) : 'not in the dictionary'}</span>${x.gram ? `<span class="dim small dict-gram">${esc(x.gram)}</span>` : ''}</button></li>`).join('')}</ol>
+          ${sv.more ? '<p class="dim small">Only the first words are shown: search a shorter piece.</p>' : ''}`);
+      }
+    }
     $('#dr').querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => showCard(b.dataset.w, dictLang); });
   };
   const inp = $('#dq');
