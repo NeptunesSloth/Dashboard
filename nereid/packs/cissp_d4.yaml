@@ -192,7 +192,7 @@ units:
         why: "Convergence removes the separate voice network, so anything that disrupts the data network now disrupts voice too. That is why converged designs add separation, priority for voice and resilience; nothing here is about encryption."
       - id: cs-4a-q09
         type: mcq
-        q: "A research cluster moves bulk data between servers with RDMA over Ethernet. The security team relies on a host firewall and a host intrusion detection agent on each server to watch that traffic. Which of the following explains why this reliance is misplaced?"
+        q: "A research cluster moves bulk data between servers with RDMA over Ethernet. The security team relies on a host firewall and a host intrusion detection agent on each server to watch that traffic. Why is this reliance misplaced?"
         choices:
           - "RDMA traffic is always encrypted, so the agents see only ciphertext"
           - "The adapters write straight into memory, bypassing the host's network stack"
@@ -202,7 +202,7 @@ units:
         why: "RDMA's point is kernel bypass: the network adapter reads and writes application memory directly, so tools hooked into the host's network stack do not see those transfers. Protection has to come from isolating the fabric and controlling who can join it."
       - id: cs-4a-q10
         type: mcq
-        q: "A data center plans to give several servers access to a shared pool of memory through a Compute Express Link switch, instead of fitting more memory in each server. From a security point of view, which of the following changes?"
+        q: "A data center plans to give several servers access to a shared pool of memory through a Compute Express Link switch, instead of fitting more memory in each server. From a security point of view, what changes?"
         choices:
           - "Memory now leaves each server's board, so host separation and the link need protecting"
           - "Data held in the shared pool counts as data at rest, so the storage encryption policies apply to it"
@@ -525,7 +525,7 @@ units:
         why: "Electrical noise from the welders raises the noise floor, so the signal-to-noise ratio falls and errors rise. The other measurements would show the effect, not the cause."
       - id: cs-4b-q05
         type: mcq
-        q: "An attacker who took over one web server moved to a database server on the same segment and copied data from it. The perimeter firewall's logs show nothing unusual, and it is working correctly. Which of the following explains why it saw nothing?"
+        q: "An attacker who took over one web server moved to a database server on the same segment and copied data from it. The perimeter firewall's logs show nothing unusual, and it is working correctly. Why did it see nothing?"
         choices:
           - "The attacker used encryption, which the perimeter firewall cannot inspect"
           - "The traffic was east-west and never crossed the perimeter"
@@ -1617,7 +1617,7 @@ units:
         why: "Access that exists only when approved and is watched while in use removes the standing exposure and still allows support. A stronger password or address limit leaves a permanent door open."
       - id: cs-4e-q08
         type: mcq
-        q: "A company moves sensitive traffic between offices from the internet onto a provider's private circuit service, and stops encrypting it because the circuit is 'private'. Which of the following explains what is wrong with this reasoning?"
+        q: "A company moves sensitive traffic between offices from the internet onto a provider's private circuit service, and stops encrypting it because the circuit is 'private'. What is wrong with this reasoning?"
         choices:
           - "Private circuits cannot carry encrypted traffic"
           - "Private circuits are slower, so encryption should be removed to keep them fast"
