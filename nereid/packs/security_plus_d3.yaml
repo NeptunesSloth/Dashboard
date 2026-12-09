@@ -466,7 +466,7 @@ units:
          answer: 0,
          why: "A document takes the highest classification of anything it contains, and Secret ranks above Confidential in the government scheme. Marking it Top secret would over-classify it, since nothing in it is at that level."}
       - {id: sp-3e-q11, type: mcq,
-         q: "Card numbers exist in a billing database column and also in support-chat transcripts and scanned PDF forms. A discovery tool that matches the database column finds the first set but none of the second. Which of the following explains why and what is needed?",
+         q: "Card numbers exist in a billing database column and also in support-chat transcripts and scanned PDF forms. A discovery tool that matches the database column finds the first set but none of the second. Which of the following explains this and identifies what is needed?",
          choices: ["The second set is encrypted; the tool needs the keys to decrypt each file", "The second set is tokenized; the tool needs access to the token vault", "The second set is structured; the tool needs the schema of each table", "The second set is unstructured; the tool needs content matching and text recognition"],
          answer: 3,
          why: "Free text and scanned images have no fields to point a tool at, so finding card numbers in them takes pattern matching on content, and text recognition for images. Nothing in the scenario says the transcripts are encrypted or tokenized."}

@@ -509,13 +509,13 @@ units:
     items:
       - id: sp-1e-q01
         type: mcq
-        q: "Ana must send Ben a contract that only Ben can read, and Ben must be able to prove that Ana sent it. Which of the following keys does ANA use?"
+        q: "Ana must send Ben a contract that only Ben can read, and Ben must be able to prove that Ana sent it. Which of the following keys does Ana use?"
         choices: ["Her own private key to sign, and Ben's public key to encrypt", "Her own public key to sign, and Ben's private key to encrypt", "Ben's public key to sign, and her own private key to encrypt", "Her own private key to sign, and her own public key to encrypt"]
         answer: 0
         why: "Signing uses the sender's private key and encrypting for secrecy uses the recipient's public key. Encrypting with Ana's own public key would produce something only Ana could decrypt."
       - id: sp-1e-q02
         type: mcq
-        q: "A secure email client encrypts a 20 MB attachment for three recipients, each with their own certificate. Which of the following MOST likely describes how the content is protected?"
+        q: "A secure email client encrypts a 20 MB attachment for three recipients, each with their own certificate. Which of the following describes how the content is MOST likely protected?"
         choices: ["The attachment is encrypted three times, once with each recipient's public key", "The attachment is encrypted once with a random symmetric key, and that key is encrypted separately with each recipient's public key", "The attachment is encrypted once with the sender's private key so all three can open it", "The attachment is encrypted with a key derived from the sender's password, which is sent in a second email"]
         answer: 1
         why: "Hybrid encryption uses a fast symmetric key for the bulk data and wraps that small key with each recipient's public key. Encrypting 20 MB directly with asymmetric keys is impractically slow, and anything 'encrypted' with the sender's private key can be opened by anyone."
@@ -635,7 +635,7 @@ units:
         why: "If anyone else holds a copy of a signing key, the owner can plausibly deny a signature, destroying non-repudiation; lost signing keys are simply replaced. Encryption keys are escrowed because without them existing data would be unrecoverable."
       - id: sp-1e-q22
         type: mcq
-        q: "Ten engineers must each be able to exchange confidential messages with every other engineer, using only symmetric encryption and a different key for every pair. Which of the following is the number of keys needed?"
+        q: "Ten engineers must each be able to exchange confidential messages with every other engineer, using only symmetric encryption and a different key for every pair. How many keys are needed?"
         choices: ["10", "45", "90", "100"]
         answer: 1
         why: "Pairwise symmetric keys number n(n-1)/2: 10 x 9 / 2 = 45. Ten is the number of key pairs asymmetric encryption would need, which is why it scales better."

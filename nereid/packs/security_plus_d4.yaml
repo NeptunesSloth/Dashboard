@@ -610,7 +610,7 @@ units:
          answer: 0,
          why: "The endpoint saw which process opened which files before encryption, so EDR telemetry can name the data. A capture of the TLS session holds only ciphertext, and more flow records repeat what is already known."}
       - {id: sp-4e-q22, type: mcq,
-         q: "An implant is running inside a legitimate process on a server and has written nothing to disk. An administrator proposes shutting the server down and imaging its drive. Which of the following evidence should be captured BEFORE any shutdown?",
+         q: "An implant is running inside a legitimate process on a server and has written nothing to disk. An administrator proposes shutting the server down and imaging its drive. Which of the following should be captured BEFORE any shutdown?",
          choices: ["A bit-level copy of the drive", "A memory dump", "The most recent backup", "The server's vulnerability scan history"],
          answer: 1,
          why: "The implant exists only in RAM, which is lost at power-off, so memory must be captured first. A drive image is still worth taking afterwards, but it would not contain the implant."}

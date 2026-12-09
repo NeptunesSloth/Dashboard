@@ -537,7 +537,7 @@ units:
          answer: 3,
          why: "A screened subnet lets the public reach the web server while a firewall still separates it from internal systems. Placing it on the internal LAN would give a compromised web server direct access to the database network."}
       - {id: sp-3a-q04, type: mcq,
-         q: "A hospital states that if its inline intrusion prevention device crashes, patient-monitoring traffic must keep flowing. Which of the following describes the failure mode that meets this requirement and its trade-off?",
+         q: "A hospital states that if its inline intrusion prevention device crashes, patient-monitoring traffic must keep flowing. Which of the following failure modes meets this requirement, with its trade-off?",
          choices: ["Fail-closed, accepting that traffic passes uninspected during the fault", "Fail-open, accepting that traffic passes uninspected during the fault", "Fail-open, accepting that all traffic stops during the fault", "Fail-closed, accepting that all traffic stops during the fault"],
          answer: 1,
          why: "Fail-open keeps traffic moving when the device fails, at the cost of losing inspection. Fail-closed is correctly described as stopping all traffic, but that favours security over the availability the hospital requires."}
@@ -907,7 +907,7 @@ units:
          answer: 0,
          why: "SY0-801 lists negotiation as a distinct activity covering dealings with an extortionist. Eradication is the removal of the attacker's foothold from the environment."}
       - {id: sp-4b-q10, type: mcq,
-         q: "An investigator seizes a laptop that may hold evidence of fraud. Which of the following should the investigator do to preserve its drive contents for analysis?",
+         q: "An investigator seizes a laptop that may hold evidence of fraud. Which of the following should the investigator do to preserve the laptop's drive contents for analysis?",
          choices: ["Boot the laptop and copy the interesting folders to a USB stick", "Photograph the desktop and the open windows", "Create a bit-level copy, verify it by hash, and analyze the copy", "Run a disk cleanup first and then back up the drive"],
          answer: 2,
          why: "A bit-level image captures everything, including deleted data, and a matching hash shows it is identical to the original, which stays untouched. Booting the laptop and copying folders alters the evidence and misses deleted or hidden data."}
@@ -987,7 +987,7 @@ units:
          answer: 0,
          why: "Once in four years is an ARO of 0.25, so ALE = $20,000 × 0.25 = $5,000. $80,000 comes from multiplying by 4 instead of by 0.25."}
       - {id: sp-5a-q03, type: mcq,
-         q: "A control costing $9,000 a year would reduce a risk's ALE from $12,000 to $2,000. Which of the following statements is correct about whether the control is justified on purely financial grounds?",
+         q: "A control costing $9,000 a year would reduce a risk's ALE from $12,000 to $2,000. Which of the following correctly states whether the control is justified on purely financial grounds?",
          choices: ["No, because it costs more than the remaining $2,000 ALE", "Yes, because any control that lowers ALE is justified whatever it costs", "No, because a control can never change ALE", "Yes, because it cuts annual loss by more than it costs"],
          answer: 3,
          why: "The control saves $10,000 a year for $9,000, a net benefit of $1,000. The comparison is between the cost and the reduction in ALE, not the cost and the ALE that remains."}
