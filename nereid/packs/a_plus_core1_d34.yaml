@@ -408,7 +408,7 @@ units:
         why: "Multisocket boards are built for matching processors, so the second must be the same model and usually the same stepping; the memory slots wired to the second socket also work only once it is fitted. Mixed models are not supported, and no extra power supply or firmware hand-over is involved."
       - id: ap1-3x-q20
         type: mcq
-        q: "A desktop board has two M.2 sockets: a short one keyed E and labeled WLAN, and a longer one keyed M. A technician has an NVMe SSD whose edge connector has a single notch in the M position. Which of the following describes where it should go?"
+        q: "A desktop board has two M.2 sockets: a short one keyed E and labeled WLAN, and a longer one keyed M. A technician has an NVMe SSD whose edge connector has a single notch in the M position. In which of the following sockets should the SSD be installed?"
         choices:
           - "In the E-keyed WLAN socket, using a short screw"
           - "In either socket, since both are M.2"
@@ -512,7 +512,7 @@ units:
 
       - id: ap1-3y-q07
         type: mcq
-        q: "A technician has a PCIe x4 adapter card. The motherboard's only free slots are one PCIe x16 slot and one legacy PCI slot. Which of the following describes where the card can be used?"
+        q: "A technician has a PCIe x4 adapter card. The motherboard's only free slots are one PCIe x16 slot and one legacy PCI slot. In which of the following slots can the card be used?"
         choices: ["In neither slot; an x4 card needs an x4 slot", "In the PCI slot, at reduced speed", "In either slot; the connectors are the same", "In the x16 slot, where it runs at x4"]
         answer: 3
         why: "A PCIe card works in any PCIe slot at least as long as itself and simply uses the lanes it has. PCI is a different, older parallel bus with an incompatible connector."
@@ -897,7 +897,7 @@ units:
 
       - id: ap1-4x-q01
         type: mcq
-        q: "A provider's service-level agreement promises 99.9% availability measured over a 365-day year. Which of the following is approximately the downtime that this allows?"
+        q: "A provider's service-level agreement promises 99.9% availability measured over a 365-day year. Approximately how much downtime does this allow?"
         choices: ["About 5 minutes", "About 53 minutes", "About 8.8 hours", "About 3.7 days"]
         answer: 2
         why: "0.1% of 8,760 hours is 8.76 hours. About 53 minutes is what 99.99% allows, and about 3.7 days is 99%."
@@ -1077,7 +1077,7 @@ units:
         why: "In NAT mode the guest reaches out through the host's own address, so it gets internet access without an office address and cannot be reached from the LAN unless ports are forwarded. Bridged puts it on the office network, and host-only or VM-only networks give no internet access."
       - id: ap1-4x-q18
         type: mcq
-        q: "A firm uses a SaaS customer-relationship application. Months after a salesperson left, her account was still active and was used to export the customer list. Under the SaaS model, which of the following describes whose job it was to disable that account?"
+        q: "A firm uses a SaaS customer-relationship application. Months after a salesperson left, her account was still active and was used to export the customer list. Under the SaaS model, whose responsibility was it to disable that account?"
         choices:
           - "The provider's, because SaaS includes everything"
           - "The provider's, because it runs the application servers"

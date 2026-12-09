@@ -506,7 +506,7 @@ units:
         why: "802.11n (Wi-Fi 4) works in both bands. 802.11a and 802.11ac are 5GHz only, and 802.11g is 2.4GHz only."
       - id: ap1-2x-q03
         type: mcq
-        q: "An access point bought in North America is installed in an office in Europe. Which of the following is the reason its country or region setting should be changed?"
+        q: "An access point bought in North America is installed in an office in Europe. Which of the following explains why its country or region setting should be changed?"
         choices: ["National rules set which channels and power are allowed", "The setting selects the DNS servers that clients are given", "The setting decides whether clients use IPv4 or IPv6", "European clients expect different port numbers for Wi-Fi"]
         answer: 0
         why: "Radio spectrum is regulated nationally, so the permitted channels and power levels differ between regions. The setting has nothing to do with addressing or ports."
@@ -524,7 +524,7 @@ units:
         why: "A MAC address is a 48-bit hardware address written as twelve hexadecimal digits, with the first half identifying the manufacturer. 32 bits is an IPv4 address and 128 bits is IPv6."
       - id: ap1-2x-q06
         type: mcq
-        q: "A small office's file server must be reachable at the same address even when the DHCP service is down. Which of the following describes how its address should be configured?"
+        q: "A small office's file server must be reachable at the same address even when the DHCP service is down. How should its address be configured?"
         choices: ["Dynamically, with a very long lease", "By APIPA, which needs no server", "Statically, typed in on the server", "By a DHCP reservation for its MAC address"]
         answer: 2
         why: "Only a static configuration does not depend on the DHCP service at all. A reservation gives a fixed address but still needs the DHCP server to answer, and an APIPA address, though it needs no server, is picked at random from 169.254.x.x and works only on the local link."
@@ -733,13 +733,13 @@ units:
         why: "Hosts in different IP networks need a router to forward packets between them. Adding another switch only extends the same layer-2 network."
       - id: ap1-2y-q20
         type: mcq
-        q: "A home's internet is down. On the wall is the provider's box: a thin fiber cable enters it, an Ethernet cable runs from it to the router, and its LOS light is red. Which of the following identifies the box and what the technician should do?"
+        q: "A home's internet is down. On the wall is the provider's box: a thin fiber cable enters it, an Ethernet cable runs from it to the router, and its LOS light is red. Which of the following identifies the box and the action the technician should take?"
         choices: ["A cable modem; replace the coaxial splitter", "A DSL modem; fit a filter to the telephone", "An ONT; report a line fault to the provider", "A patch panel; punch the cable down again"]
         answer: 2
         why: "A box that converts the provider's fiber to Ethernet is an optical network terminal (ONT), and a red LOS (loss of signal) light means no light is arriving from the provider's side. Cable and DSL modems connect to coaxial and telephone lines, not fiber."
       - id: ap1-2y-q21
         type: mcq
-        q: "A shop's card terminals must keep working if the street cabling is cut during road works. The landlord forbids any dish or outdoor antenna, and the terminals need low latency. Which of the following backup internet connections is BEST?"
+        q: "A shop's card terminals must keep working if the street cabling is cut during roadwork. The landlord forbids any dish or outdoor antenna, and the terminals need low latency. Which of the following backup internet connections is BEST?"
         choices: ["A cellular (4G/5G) connection", "A second cable line from the same street cabinet", "Geostationary satellite", "DSL over the building's telephone line"]
         answer: 0
         why: "A cellular modem needs no physical line and no dish, and has low latency. A second cable line or DSL would be cut by the same road works, and satellite needs a dish and adds delay."
