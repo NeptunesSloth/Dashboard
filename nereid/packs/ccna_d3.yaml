@@ -132,7 +132,7 @@ units:
 
       - id: cn-3x-q01
         type: mcq
-        q: "'show ip route' on R3 includes 'O E2 172.20.0.0/16 [110/20] via 10.1.1.2, 00:04:10, GigabitEthernet0/0'. What does this entry tell you?"
+        q: "Refer to the exhibit. 'show ip route' on R3 includes 'O E2 172.20.0.0/16 [110/20] via 10.1.1.2, 00:04:10, GigabitEthernet0/0'. What does this entry indicate?"
         choices:
           - "It is an OSPF route to a prefix in another area, with a total cost of 20"
           - "It was injected into OSPF from another source, and 20 is the external metric with no internal cost added"
@@ -142,7 +142,7 @@ units:
         why: "E2 marks a type 2 external route, whose metric stays at the value the ASBR set. A type 1 (E1) route would include the internal cost, an inter-area route is coded O IA, and an EIGRP external is D EX with a distance of 170."
       - id: cn-3x-q02
         type: mcq
-        q: "R1 receives 198.18.0.0/15 from an external BGP peer, from OSPF as an external route, from an EIGRP neighbour that redistributed it, and from RIP. All distances are defaults. Which line appears in 'show ip route'?"
+        q: "R1 receives 198.18.0.0/15 from an external BGP peer, from OSPF as an external route, from an EIGRP neighbor that redistributed it, and from RIP. All distances are defaults. Which line appears in 'show ip route'?"
         choices:
           - "O E2 198.18.0.0/15 [110/20] via 10.0.0.2"
           - "D EX 198.18.0.0/15 [170/2816] via 10.0.0.3"
@@ -152,7 +152,7 @@ units:
         why: "Between sources the lowest distance wins: eBGP 20, OSPF 110, RIP 120, external EIGRP 170. External EIGRP loses even to RIP, because a redistributed EIGRP route is trusted less than an internal one."
       - id: cn-3x-q03
         type: mcq
-        q: "What does '3d02h' mean in 'O 10.3.3.0/24 [110/65] via 10.0.0.2, 3d02h, Serial0/0/0'?"
+        q: "Refer to the exhibit. A routing table contains 'O 10.3.3.0/24 [110/65] via 10.0.0.2, 3d02h, Serial0/0/0'. What does '3d02h' indicate?"
         choices:
           - "The time left before the route is flushed from the table"
           - "How long the neighbour 10.0.0.2 has been in the FULL state"
@@ -162,7 +162,7 @@ units:
         why: "The field after the next hop is the route's age: three days and two hours since it was installed or last changed. It is not a countdown, and the adjacency or the interface may have been up for longer than the route has existed."
       - id: cn-3x-q04
         type: mcq
-        q: "'show ip route' contains the line '10.0.0.0/8 is variably subnetted, 4 subnets, 3 masks' followed by four indented entries. What does that line itself mean?"
+        q: "Refer to the exhibit. 'show ip route' contains the line '10.0.0.0/8 is variably subnetted, 4 subnets, 3 masks' followed by four indented entries. What does that line itself mean?"
         choices:
           - "It is a summary route that forwards any packet for 10.x.x.x"
           - "Three of the four subnets under it are currently unreachable"
@@ -182,7 +182,7 @@ units:
         why: "Any distance above the primary's 1 makes the second route float, so 5 works. With no distance both routes have distance 1 and are installed together, sharing the load. IOS has no 'floating' keyword, and a /128 covers a single address, not the subnet."
       - id: cn-3x-q06
         type: mcq
-        q: "Only traffic to the server 2001:db8:a::10 must go through 2001:db8:12::2; the rest of 2001:db8:a::/64 keeps its current route. Which command does that?"
+        q: "Only traffic to the server 2001:db8:a::10 must go through 2001:db8:12::2; the rest of 2001:db8:a::/64 keeps its current route. Which command meets the requirement?"
         choices:
           - "ipv6 route 2001:db8:a::10/64 2001:db8:12::2"
           - "ipv6 route 2001:db8:a::/64 2001:db8:12::2"
@@ -202,7 +202,7 @@ units:
         why: "An interface-only route on Ethernet makes R1 ARP for the final destination itself, so it relies on proxy ARP at R2. Adding R2's address as the next hop removes the dependency; a recursive lookup only happens when a next hop is given."
       - id: cn-3x-q08
         type: mcq
-        q: "In 'show ip ospf neighbor' on R1, the Dead Time for neighbour 2.2.2.2 reads 00:00:31, and a few seconds later 00:00:39. Both routers use default Ethernet timers. What does this show?"
+        q: "Refer to the exhibit. In 'show ip ospf neighbor' on R1, the Dead Time for neighbor 2.2.2.2 reads 00:00:31, and a few seconds later 00:00:39. Both routers use default Ethernet timers. What does this output indicate?"
         choices:
           - "The adjacency with 2.2.2.2 dropped and restarted"
           - "A hello from 2.2.2.2 arrived and reset the 40-second countdown"
@@ -212,7 +212,7 @@ units:
         why: "Dead Time counts down from the dead interval and is reset whenever a hello arrives; with 10-second hellos it normally swings between about 30 and 40. It is not the adjacency's uptime, and a restarted adjacency would pass through the lower states again."
       - id: cn-3x-q09
         type: mcq
-        q: "'show ip ospf interface Gi0/0' on R2 shows: 'Network Type BROADCAST, Cost: 10' / 'State BDR, Priority 1' / 'Designated Router (ID) 3.3.3.3, Interface address 10.1.1.3' / 'Backup Designated router (ID) 2.2.2.2, Interface address 10.1.1.2' / 'Neighbor Count is 2, Adjacent neighbor count is 2'. R2's router ID is 2.2.2.2. What is true?"
+        q: "Refer to the exhibit. 'show ip ospf interface Gi0/0' on R2 shows: 'Network Type BROADCAST, Cost: 10' / 'State BDR, Priority 1' / 'Designated Router (ID) 3.3.3.3, Interface address 10.1.1.3' / 'Backup Designated router (ID) 2.2.2.2, Interface address 10.1.1.2' / 'Neighbor Count is 2, Adjacent neighbor count is 2'. R2's router ID is 2.2.2.2. Which statement is true?"
         choices:
           - "R2 is the BDR and is fully adjacent with both neighbours"
           - "R2 is the DR, with 3.3.3.3 as its backup"
@@ -232,7 +232,7 @@ units:
         why: "The default is advertised as a type 2 external route with a default metric of 1, so R2 shows O*E2 with [110/1]. The static entry exists only on R1, and IA would mean a route from another area."
       - id: cn-3x-q11
         type: mcq
-        q: "OSPF has run on R1 for weeks with router ID 1.1.1.1, taken from Loopback0. An engineer adds 'router-id 9.9.9.9' under 'router ospf 1', but 'show ip protocols' still reports 'Router ID 1.1.1.1'. What must be done?"
+        q: "Refer to the exhibit. OSPF has run on R1 for weeks with router ID 1.1.1.1, taken from Loopback0. An engineer adds 'router-id 9.9.9.9' under 'router ospf 1', but 'show ip protocols' still reports 'Router ID 1.1.1.1'. What must be done?"
         choices:
           - "Shut down Loopback0 so that 1.1.1.1 is released"
           - "Wait for the dead interval to expire on every OSPF neighbour first"
@@ -242,19 +242,19 @@ units:
         why: "The router ID is chosen only when the process starts, and IOS warns that a reload or 'clear ip ospf process' is needed. Shutting the loopback does not change the ID of a running process, and the manual ID needs no matching interface address."
       - id: cn-3x-q12
         type: mcq
-        q: "R1 has no loopbacks and no 'router-id' command. Gi0/0 is 10.1.1.1 and up, Gi0/1 is 192.168.50.1 and administratively down, and Gi0/2 is 172.16.1.1 and up. OSPF starts. Which router ID does it choose?"
+        q: "R1 has no loopbacks and no 'router-id' command. Gi0/0 is 10.1.1.1 and up, Gi0/1 is 192.168.50.1 and administratively down, and Gi0/2 is 172.16.1.1 and up. OSPF starts. Which router ID does OSPF choose?"
         choices: ["192.168.50.1", "10.1.1.1", "172.16.1.1", "0.0.0.0"]
         answer: 2
         why: "With no manual ID and no loopback, OSPF takes the highest address on an interface that is up. 192.168.50.1 is higher but its interface is shut down, so 172.16.1.1 is chosen."
       - id: cn-3x-q13
         type: mcq
-        q: "A serial interface has 'bandwidth 1544', and the OSPF reference bandwidth is left at its default. What OSPF cost does the interface get?"
+        q: "A serial interface has 'bandwidth 1544', and the OSPF reference bandwidth is left at its default. Which OSPF cost does the interface receive?"
         choices: ["1", "65", "1544", "64"]
         answer: 3
         why: "100,000 kbps divided by 1544 kbps is 64.77, and OSPF drops the fraction, giving 64. A cost of 1 applies only at 100 Mbps and faster."
       - id: cn-3x-q14
         type: mcq
-        q: "An engineer enters 'bandwidth 10000' on a GigabitEthernet interface that is linked at 1 Gbps. What changes?"
+        q: "An engineer enters 'bandwidth 10000' on a GigabitEthernet interface that is linked at 1 Gbps. What is the effect of this command?"
         choices:
           - "The port renegotiates and now runs at 10 Mbps"
           - "The port is rate-limited to 10 Gbps, its new maximum"
@@ -270,13 +270,13 @@ units:
         why: "DROTHERs send updates to 224.0.0.6, on which only the DR and BDR listen; the DR then floods the change to 224.0.0.5, which every OSPF router hears."
       - id: cn-3x-q16
         type: mcq
-        q: "'show standby' reports 'Active virtual MAC address is 0000.0c9f.f014'. Which HSRP version and group is this?"
+        q: "Refer to the exhibit. 'show standby' reports 'Active virtual MAC address is 0000.0c9f.f014'. Which HSRP version and group does this address indicate?"
         choices: ["Version 1, group 20", "Version 2, group 14", "Version 1, group 14", "Version 2, group 20"]
         answer: 3
         why: "The 0000.0c9f.fxxx range belongs to HSRP version 2 and the last three hex digits are the group: 0x014 is 20. Version 1 uses 0000.0c07.acxx with the group in the last two digits."
       - id: cn-3x-q17
         type: mcq
-        q: "R1 is the HSRP active router and R2 the standby, both with default timers. R1 loses power. At most, about how long until R2 becomes active?"
+        q: "R1 is the HSRP active router and R2 the standby, both with default timers. R1 loses power. At most, approximately how long does it take for R2 to become active?"
         choices: ["1 second", "10 seconds", "3 seconds", "40 seconds"]
         answer: 1
         why: "HSRP hellos go every 3 seconds and the hold time is 10; R2 takes over when it has heard no hello for the hold time. 40 seconds is OSPF's dead interval on Ethernet."
@@ -289,13 +289,13 @@ units:
 
       - id: cn-3x-m01
         type: multi
-        q: "Which TWO route sources have a default administrative distance higher than OSPF's 110? (Choose TWO.)"
+        q: "Which two route sources have a default administrative distance higher than OSPF's 110? (Choose two.)"
         choices: ["RIP", "External EIGRP", "External BGP", "Internal EIGRP", "Static route", "EIGRP summary route"]
         answers: [0, 1]
         why: "RIP is 120 and external EIGRP 170, both above 110. External BGP is 20, internal EIGRP 90, a static route 1 and an EIGRP summary 5."
       - id: cn-3x-m02
         type: multi
-        q: "Which TWO are features of HSRP version 2 that version 1 lacks? (Choose TWO.)"
+        q: "Which two features does HSRP version 2 have that version 1 lacks? (Choose two.)"
         choices:
           - "Group numbers from 0 to 4095"
           - "Support for IPv6 gateways"
@@ -307,7 +307,7 @@ units:
         why: "Version 2 widens the group range to 4095 and supports IPv6. Hellos to 224.0.0.2 and the 0000.0c07.acxx MACs belong to version 1, preemption is off by default in both, and priority is 0 to 255 in both."
       - id: cn-3x-m03
         type: multi
-        q: "Which THREE pieces of information does 'show ip protocols' display for an OSPF process? (Choose THREE.)"
+        q: "Which three pieces of information does 'show ip protocols' display for an OSPF process? (Choose three.)"
         choices:
           - "The router ID"
           - "The passive interfaces"
@@ -320,7 +320,7 @@ units:
 
       - id: cn-3x-o01
         type: order
-        q: "Put the OSPF packet types in the order they are first used as two new neighbours build a full adjacency."
+        q: "Place the OSPF packet types in the correct order, as they are first used when two new neighbors build a full adjacency."
         steps:
           - "Hello"
           - "Database description (DBD)"
@@ -330,7 +330,7 @@ units:
         why: "Hellos form the neighbour relationship, DBDs summarise each database, LSRs ask for the missing entries, LSUs carry them, and LSAcks confirm their arrival."
       - id: cn-3x-o02
         type: order
-        q: "Put the sources of an OSPF router ID in the order IOS consults them, from first choice to last resort."
+        q: "Place the sources of an OSPF router ID in the order IOS consults them, from first choice to last resort."
         steps:
           - "The 'router-id' command under the OSPF process"
           - "The highest address on a loopback interface that is up"
@@ -338,7 +338,7 @@ units:
         why: "A manual ID always wins. Without it a loopback is preferred, because it never goes down with a link, even when a physical address is numerically higher."
       - id: cn-3x-o03
         type: order
-        q: "A router with a configured virtual IP joins an HSRP group in which no other router is present. Put the states it passes through in order."
+        q: "A router with a configured virtual IP joins an HSRP group in which no other router is present. Place the states it passes through in the correct order."
         steps: ["Initial", "Listen", "Speak", "Standby", "Active"]
         why: "The router starts in Initial, listens for existing routers, then speaks (sends hellos) to take part in the election. Hearing no better router, it becomes standby and then, with no active router present, active."
 
@@ -370,31 +370,31 @@ units:
     items:
       - id: cn-3y-q01
         type: mcq
-        q: "R1's table: 'S 172.16.0.0/16 [1/0] via 10.0.0.1' / 'O 172.16.32.0/19 [110/20] via 10.0.0.2' / 'O 172.16.40.0/21 [110/30] via 10.0.0.3' / 'D 172.16.44.0/22 [90/3072] via 10.0.0.4'. To which next hop does R1 send a packet for 172.16.43.10?"
+        q: "Refer to the exhibit. R1's table: 'S 172.16.0.0/16 [1/0] via 10.0.0.1' / 'O 172.16.32.0/19 [110/20] via 10.0.0.2' / 'O 172.16.40.0/21 [110/30] via 10.0.0.3' / 'D 172.16.44.0/22 [90/3072] via 10.0.0.4'. To which next hop does R1 send a packet for 172.16.43.10?"
         choices: ["10.0.0.1", "10.0.0.2", "10.0.0.3", "10.0.0.4"]
         answer: 2
         why: "The /22 covers 172.16.44.0 to 172.16.47.255 and misses .43. The /21 covers 172.16.40.0 to 172.16.47.255 and is the longest remaining match, ahead of the /19 (32 to 63) and the /16."
       - id: cn-3y-q02
         type: mcq
-        q: "R1's table: 'O 10.10.0.0/20 via 192.168.1.2' / 'S 10.10.16.0/21 via 192.168.1.3' / 'O 10.10.24.0/22 via 192.168.1.4' / 'S* 0.0.0.0/0 via 192.168.1.1'. A packet for which destination leaves through the default route?"
+        q: "Refer to the exhibit. R1's table: 'O 10.10.0.0/20 via 192.168.1.2' / 'S 10.10.16.0/21 via 192.168.1.3' / 'O 10.10.24.0/22 via 192.168.1.4' / 'S* 0.0.0.0/0 via 192.168.1.1'. A packet for which destination leaves through the default route?"
         choices: ["10.10.28.5", "10.10.15.250", "10.10.23.1", "10.10.26.200"]
         answer: 0
         why: "The /20 covers 10.10.0.0 to 10.10.15.255, the /21 16.0 to 23.255 and the /22 24.0 to 27.255. 10.10.28.5 is outside all three, so only 0.0.0.0/0 matches it."
       - id: cn-3y-q03
         type: mcq
-        q: "R1's table: 'D 192.168.8.0/22 [90/2816] via 10.1.1.1' / 'O 192.168.10.0/23 [110/40] via 10.1.2.1' / 'S 192.168.10.0/24 [1/0] via 10.1.3.1' / 'S* 0.0.0.0/0 [1/0] via 10.1.4.1'. To which next hop is a packet for 192.168.11.5 sent?"
+        q: "Refer to the exhibit. R1's table: 'D 192.168.8.0/22 [90/2816] via 10.1.1.1' / 'O 192.168.10.0/23 [110/40] via 10.1.2.1' / 'S 192.168.10.0/24 [1/0] via 10.1.3.1' / 'S* 0.0.0.0/0 [1/0] via 10.1.4.1'. To which next hop does R1 send a packet for 192.168.11.5?"
         choices: ["10.1.1.1", "10.1.2.1", "10.1.3.1", "10.1.4.1"]
         answer: 1
         why: "The static /24 covers only 192.168.10.x. Both the /22 (8.0 to 11.255) and the /23 (10.0 to 11.255) contain 192.168.11.5, and the /23 is longer; EIGRP's better distance does not matter because the prefixes differ."
       - id: cn-3y-q04
         type: mcq
-        q: "R1 learns 10.20.0.0/16 from internal EIGRP, OSPF and RIP, and also has 'ip route 10.20.0.0 255.255.0.0 10.9.9.9 200'. All other distances are defaults. The EIGRP neighbour goes down. Which route to 10.20.0.0/16 is installed now?"
+        q: "R1 learns 10.20.0.0/16 from internal EIGRP, OSPF and RIP, and also has 'ip route 10.20.0.0 255.255.0.0 10.9.9.9 200'. All other distances are defaults. The EIGRP neighbor goes down. Which route to 10.20.0.0/16 is installed now?"
         choices: ["The RIP route", "The static route", "None until EIGRP reconverges", "The OSPF route"]
         answer: 3
         why: "With EIGRP (90) gone, the lowest remaining distance is OSPF's 110, ahead of RIP's 120 and the static route's 200. A floating static is not automatically the next choice: it waits until every source with a lower distance has gone."
       - id: cn-3y-q05
         type: mcq
-        q: "R1 learns its default route from OSPF as 'O*E2 0.0.0.0/0 [110/1]'. For a backup, the engineer adds 'ip route 0.0.0.0 0.0.0.0 198.51.100.1 100'. All internet traffic now uses the backup link. Which change restores the intended design?"
+        q: "Refer to the exhibit. R1 learns its default route from OSPF as 'O*E2 0.0.0.0/0 [110/1]'. For a backup, an engineer adds 'ip route 0.0.0.0 0.0.0.0 198.51.100.1 100'. All internet traffic now uses the backup link. Which change restores the intended design?"
         choices:
           - "Re-enter the static route with a distance of 90"
           - "Add 'default-information originate' to R1's OSPF process"
@@ -414,7 +414,7 @@ units:
         why: "A static route leaves the table only when its next hop becomes unresolvable, and the connected subnet stays because the switch keeps Gi0/0 up. Distance 10 is above the primary's 1, so it floats correctly; the fix is tracking or a dynamic protocol that notices the dead neighbour."
       - id: cn-3y-q07
         type: mcq
-        q: "R1's IPv6 table: 'S 2001:db8:a::/48 via 2001:db8:ff::1' / 'O 2001:db8:a:10::/60 via 2001:db8:ff::2' / 'S 2001:db8:a:1f::/64 via 2001:db8:ff::3' / 'S ::/0 via 2001:db8:ff::4'. To which next hop is a packet for 2001:db8:a:1e::5 sent?"
+        q: "Refer to the exhibit. R1's IPv6 table: 'S 2001:db8:a::/48 via 2001:db8:ff::1' / 'O 2001:db8:a:10::/60 via 2001:db8:ff::2' / 'S 2001:db8:a:1f::/64 via 2001:db8:ff::3' / 'S ::/0 via 2001:db8:ff::4'. To which next hop does R1 send a packet for 2001:db8:a:1e::5?"
         choices: ["2001:db8:ff::1", "2001:db8:ff::2", "2001:db8:ff::3", "2001:db8:ff::4"]
         answer: 1
         why: "A /60 fixes the first 12 bits of the fourth hextet, so 2001:db8:a:10::/60 covers :10 to :1f in that hextet and includes :1e. The /64 matches only :1f, and the /60 is longer than the /48."
@@ -430,7 +430,7 @@ units:
         why: "Distance only chooses between routes to the same prefix and length; once both are in the table, the /128 is the longest match. Only a distance of 255 makes a route unusable."
       - id: cn-3y-q09
         type: mcq
-        q: "On R1, 'show ip ospf neighbor' has shown '2.2.2.2  1  EXSTART/DR  00:00:36  10.1.1.2  GigabitEthernet0/0' for twenty minutes. What is the MOST likely cause?"
+        q: "Refer to the exhibit. On R1, 'show ip ospf neighbor' has shown '2.2.2.2  1  EXSTART/DR  00:00:36  10.1.1.2  GigabitEthernet0/0' for twenty minutes. What is the MOST likely cause?"
         choices:
           - "Mismatched hello and dead intervals"
           - "Every router on the link has priority 0"
@@ -446,7 +446,7 @@ units:
         why: "'ip ospf mtu-ignore' stops OSPF checking the MTU field in database description packets. The other commands change the network type, the election or the timers, none of which is the fault."
       - id: cn-3y-q11
         type: mcq
-        q: "R1's 'show ip ospf neighbor' lists '2.2.2.2  1  INIT/DROTHER' on Gi0/0, while R2's output lists no neighbour on that link. Which is the MOST likely cause?"
+        q: "Refer to the exhibit. R1's 'show ip ospf neighbor' lists '2.2.2.2  1  INIT/DROTHER' on Gi0/0, while R2's output lists no neighbor on that link. What is the MOST likely cause?"
         choices:
           - "Mismatched hello and dead intervals"
           - "R2's Gi0/0 is a passive interface"
@@ -456,7 +456,7 @@ units:
         why: "INIT on R1 means R1 receives R2's hellos but R2's hellos do not list R1, so R1's hellos are not reaching R2. Mismatched timers would make R1 ignore R2's hellos too, a passive R2 would send none, and an MTU mismatch shows only after 2-Way."
       - id: cn-3y-q12
         type: mcq
-        q: "Three routers share an Ethernet segment. On R1, 'show ip ospf neighbor' lists both peers as '2WAY/DROTHER', and 'show ip ospf interface Gi0/0' shows 'State DROTHER' and 'No designated router on this network'. No OSPF routes are learned over the segment. What is wrong?"
+        q: "Refer to the exhibit. Three routers share an Ethernet segment. On R1, 'show ip ospf neighbor' lists both peers as '2WAY/DROTHER', and 'show ip ospf interface Gi0/0' shows 'State DROTHER' and 'No designated router on this network'. No OSPF routes are learned over the segment. What is the cause of the problem?"
         choices:
           - "The routers use different OSPF process IDs"
           - "Every router on the segment has 'ip ospf priority 0'"
@@ -466,7 +466,7 @@ units:
         why: "With priority 0 everywhere nobody can be elected DR or BDR, so no pair goes beyond 2-Way and no databases are exchanged. Process IDs are local, a point-to-point type would show FULL/ -, and mismatched timers would leave no neighbour entry."
       - id: cn-3y-q13
         type: mcq
-        q: "R1 has 'router ospf 1' with 'network 10.1.1.0 0.0.0.255 area 0' and default timers. R2 runs 'router ospf 2'. Which configuration on R2's Gi0/0 (10.1.1.2/24) lets the two routers become neighbours?"
+        q: "R1 has 'router ospf 1' with 'network 10.1.1.0 0.0.0.255 area 0' and default timers. R2 runs 'router ospf 2'. Which configuration on R2's Gi0/0 (10.1.1.2/24) enables the two routers to become neighbors?"
         choices:
           - "'ip ospf 2 area 1' on Gi0/0"
           - "'ip ospf 2 area 0' and 'ip ospf hello-interval 5' on Gi0/0"
@@ -486,7 +486,7 @@ units:
         why: "The existing wildcard covers .0 to .127, so .130 is not matched. 10.1.1.128 0.0.0.127 covers .128 to .255, exactly the /25. A wildcard of 0.0.0.0 matches the one address only, and 0.0.0.255 takes in both halves."
       - id: cn-3y-q15
         type: mcq
-        q: "Four routers start OSPF together on one Ethernet segment: R1 (priority 1, RID 4.4.4.4), R2 (priority 10, RID 1.1.1.1), R3 (priority 10, RID 2.2.2.2) and R4 (priority 0, RID 9.9.9.9). Which become DR and BDR?"
+        q: "Four routers start OSPF together on one Ethernet segment: R1 (priority 1, RID 4.4.4.4), R2 (priority 10, RID 1.1.1.1), R3 (priority 10, RID 2.2.2.2) and R4 (priority 0, RID 9.9.9.9). Which routers become the DR and the BDR?"
         choices: ["DR R3, BDR R2", "DR R4, BDR R1", "DR R2, BDR R3", "DR R1, BDR R3"]
         answer: 0
         why: "R4 with priority 0 cannot be elected. R2 and R3 tie on the highest priority, 10, so the higher router ID (R3, 2.2.2.2) becomes DR and R2 BDR. Router ID only breaks ties, so R1's higher ID does not beat a higher priority."
@@ -502,7 +502,7 @@ units:
         why: "When R1 failed, R2 was promoted to DR and R3 elected BDR. Both roles are filled when R1 returns, and the election never preempts, so R1 stays a DROTHER until a role falls vacant."
       - id: cn-3y-q17
         type: mcq
-        q: "'show ip ospf interface brief' on R1 shows 'Gi0/0  1  0  10.1.1.1/24  1  DROTH  2/3' and 'Gi0/1  1  0  10.2.2.1/30  1  P2P  1/1'. The columns are Interface, PID, Area, IP Address/Mask, Cost, State, Nbrs F/C. What does this tell you?"
+        q: "Refer to the exhibit. 'show ip ospf interface brief' on R1 shows 'Gi0/0  1  0  10.1.1.1/24  1  DROTH  2/3' and 'Gi0/1  1  0  10.2.2.1/30  1  P2P  1/1'. The columns are Interface, PID, Area, IP Address/Mask, Cost, State, Nbrs F/C. What does this output indicate?"
         choices:
           - "One neighbour on Gi0/0 is stuck and needs troubleshooting"
           - "Gi0/1 has no DR because its election failed"
@@ -512,7 +512,7 @@ units:
         why: "F/C is full adjacencies over neighbours. A DROTHER reaches FULL only with the DR and BDR, so 2 of 3 is expected. A point-to-point link holds no election, so having no DR there is normal."
       - id: cn-3y-q18
         type: mcq
-        q: "R2's Loopback0 is 10.2.2.1/24 and is in OSPF. R1's table shows 'O 10.2.2.1/32 [110/2] via 10.0.12.2', not the /24. Which interface command on R2's Loopback0 makes OSPF advertise 10.2.2.0/24?"
+        q: "Refer to the exhibit. R2's Loopback0 is 10.2.2.1/24 and is in OSPF. R1's table shows 'O 10.2.2.1/32 [110/2] via 10.0.12.2', not the /24. Which interface command on R2's Loopback0 makes OSPF advertise 10.2.2.0/24?"
         choices: ["ip ospf cost 1", "ip ospf network point-to-point", "ip ospf priority 255", "ip ospf hello-interval 10"]
         answer: 1
         why: "OSPF's default loopback network type advertises the interface as a /32 host route whatever its mask. Setting the type to point-to-point makes OSPF advertise the configured prefix, 10.2.2.0/24."
@@ -530,7 +530,7 @@ units:
         why: "FastEthernet costs 100, GigabitEthernet 10 and 10 GbE 1. Through R2: 100 + 1 + 10 = 111. Through R3 after the change: 50 + 10 + 10 = 70, still the lower, so R1 keeps that path."
       - id: cn-3y-q21
         type: mcq
-        q: "R1 has 'auto-cost reference-bandwidth 10000'; its OSPF neighbours keep the default. What is the result?"
+        q: "R1 has 'auto-cost reference-bandwidth 10000'; its OSPF neighbors keep the default. What is the result?"
         choices:
           - "The adjacencies fail because the reference bandwidths differ"
           - "Adjacencies form, but the routers cost the same links differently"
@@ -550,7 +550,7 @@ units:
         why: "'always' keeps the default advertised even when R1 has none, so the others keep sending traffic to R1, which discards it. Without 'always' the O*E2 route would be withdrawn and the others would drop it at once."
       - id: cn-3y-q23
         type: mcq
-        q: "R4, three routers away from the router that runs 'default-information originate', shows 'O*E2 0.0.0.0/0 [110/1] via 10.3.4.3'. Why is the metric only 1?"
+        q: "Refer to the exhibit. R4, three routers away from the router that runs 'default-information originate', shows 'O*E2 0.0.0.0/0 [110/1] via 10.3.4.3'. Why is the metric only 1?"
         choices:
           - "R4's path to the originating router happens to cost 1"
           - "OSPF always gives a default route a metric of 1"
@@ -566,7 +566,7 @@ units:
         why: "Only loopbacks that are up count. Loopback1 is down, so the highest up loopback, 10.0.0.1, is chosen; a loopback is preferred over a physical interface even when the physical address is higher."
       - id: cn-3y-q25
         type: mcq
-        q: "R1's OSPF configuration is 'router ospf 1' / 'passive-interface default' / 'network 10.0.0.0 0.255.255.255 area 0'. No neighbour forms on the uplink Gi0/0, and 'show ip protocols' lists Gi0/0 under 'Passive Interface(s)'. The LAN ports must stay passive. Which command fixes it?"
+        q: "Refer to the exhibit. R1's OSPF configuration is 'router ospf 1' / 'passive-interface default' / 'network 10.0.0.0 0.255.255.255 area 0'. No neighbor forms on the uplink Gi0/0, and 'show ip protocols' lists Gi0/0 under 'Passive Interface(s)'. The LAN ports must stay passive. Which command resolves the issue?"
         choices:
           - "'no passive-interface default' under router ospf 1"
           - "'ip ospf 1 area 0' on Gi0/0, which overrides the process setting"
@@ -576,7 +576,7 @@ units:
         why: "With 'passive-interface default' every interface that should form neighbours must be released by name. Removing the default would make the LAN ports active too, and enabling OSPF on the interface does not undo passive mode."
       - id: cn-3y-q26
         type: mcq
-        q: "On R1 only, an engineer enters 'ip ospf hello-interval 5' on Gi0/0; no dead interval was configured. What does 'show ip ospf interface Gi0/0' on R1 now show, and what happens to neighbour R2?"
+        q: "On R1 only, an engineer enters 'ip ospf hello-interval 5' on Gi0/0; no dead interval was configured. What does 'show ip ospf interface Gi0/0' on R1 now show, and what happens to neighbor R2?"
         choices:
           - "Hello 5, Dead 40; the adjacency stays up because the dead intervals still match"
           - "Hello 5, Dead 20; the timers no longer match and the adjacency is lost"
@@ -586,7 +586,7 @@ units:
         why: "On IOS, changing the hello interval also sets the dead interval to four times the hello unless the dead interval was configured separately. Both timers must match, so each router now rejects the other's hellos and the neighbour times out."
       - id: cn-3y-q27
         type: mcq
-        q: "R1 has 'standby 10 priority 110', 'standby 10 preempt' and 'standby 10 track 1 decrement 20'. R2 has priority 100 and preempt. 'show standby brief' on R1 shows 'Gi0/0  10  90  P  Standby  10.1.1.3  local  10.1.1.1'. What explains this?"
+        q: "Refer to the exhibit. R1 has 'standby 10 priority 110', 'standby 10 preempt' and 'standby 10 track 1 decrement 20'. R2 has priority 100 and preempt. 'show standby brief' on R1 shows 'Gi0/0  10  90  P  Standby  10.1.1.3  local  10.1.1.1'. What explains this output?"
         choices:
           - "Tracked object 1 is down, lowering R1 to 90, so R2 preempted"
           - "R1 has lost its preempt setting, so it stays standby"
@@ -596,7 +596,7 @@ units:
         why: "110 minus the decrement of 20 is 90, the value in the Pri column, so R2's 100 is higher and R2 preempts. The P shows R1 still has preemption; it will take the active role back when the object recovers."
       - id: cn-3y-q28
         type: mcq
-        q: "R1 (HSRP priority 110, preempt) tracks its WAN link with 'standby 1 track 1 decrement 5'. R2 has priority 100 and 'standby 1 preempt'. When R1's WAN link fails, R1 stays active and drops off-site traffic. Which change on R1 fixes this?"
+        q: "R1 (HSRP priority 110, preempt) tracks its WAN link with 'standby 1 track 1 decrement 5'. R2 has priority 100 and 'standby 1 preempt'. When R1's WAN link fails, R1 stays active and drops off-site traffic. Which change on R1 resolves the issue?"
         choices:
           - "standby 1 priority 120"
           - "standby 1 preempt delay minimum 60"
@@ -622,7 +622,7 @@ units:
         why: "Hosts resolve the virtual IP to the group's virtual MAC, 0000.0c07.ac01 for version 1 group 1, and the new active router takes that MAC over. There is no separate virtual MAC for the standby router."
       - id: cn-3y-q31
         type: mcq
-        q: "R1 has 'standby 1 ip 10.1.1.1' on Gi0/0, and R2 has 'standby 2 ip 10.1.1.1' on its interface in the same VLAN. 'show standby brief' on each router shows itself 'Active' with the standby router 'unknown'. What is wrong?"
+        q: "Refer to the exhibit. R1 has 'standby 1 ip 10.1.1.1' on Gi0/0, and R2 has 'standby 2 ip 10.1.1.1' on its interface in the same VLAN. 'show standby brief' on each router shows itself 'Active' with the standby router 'unknown'. What is the cause of the problem?"
         choices:
           - "Both routers have the same priority"
           - "Preemption is missing on both routers"
@@ -642,7 +642,7 @@ units:
         why: "A VRRP router whose real interface address is the virtual address is the address owner and runs at priority 255. A non-owner can be set no higher than 254, so R1 stays master."
       - id: cn-3y-q33
         type: mcq
-        q: "R1's table shows 'O 10.4.0.0/16 [110/20] via 10.1.1.2, Gi0/0' and '[110/20] via 10.1.2.2, Gi0/1'. Both interfaces have an OSPF cost of 10. An engineer enters 'ip ospf cost 50' on Gi0/1. What does the table show for 10.4.0.0/16 afterwards?"
+        q: "Refer to the exhibit. R1's table shows 'O 10.4.0.0/16 [110/20] via 10.1.1.2, Gi0/0' and '[110/20] via 10.1.2.2, Gi0/1'. Both interfaces have an OSPF cost of 10. An engineer enters 'ip ospf cost 50' on Gi0/1. What does the table show for 10.4.0.0/16 afterward?"
         choices:
           - "'[110/20] via 10.1.1.2' only"
           - "'[110/20] via 10.1.1.2' and '[110/60] via 10.1.2.2'"
@@ -662,13 +662,13 @@ units:
         why: "IOS installs up to four equal-cost OSPF paths by default, and 'maximum-paths 6' under the process raises the limit. Every OSPF route has the same distance, and the limit is configurable, not fixed."
       - id: cn-3y-q35
         type: mcq
-        q: "R1's table: 'S 10.0.0.0/8 is directly connected, Null0' / 'O 10.1.0.0/16 [110/20] via 10.255.0.2' / 'O 10.2.0.0/16 [110/30] via 10.255.0.6' / 'S* 0.0.0.0/0 [1/0] via 203.0.113.1'. A packet for which destination is discarded?"
+        q: "Refer to the exhibit. R1's table: 'S 10.0.0.0/8 is directly connected, Null0' / 'O 10.1.0.0/16 [110/20] via 10.255.0.2' / 'O 10.2.0.0/16 [110/30] via 10.255.0.6' / 'S* 0.0.0.0/0 [1/0] via 203.0.113.1'. A packet for which destination is discarded?"
         choices: ["10.1.200.9", "11.0.0.1", "10.200.1.1", "172.16.0.1"]
         answer: 2
         why: "10.200.1.1 is in neither /16, so its longest match is the /8 to Null0, which discards it; the default is never consulted. 11.0.0.1 and 172.16.0.1 match only the default route."
       - id: cn-3y-q36
         type: mcq
-        q: "R1 learns 'O 2001:db8:77::/64 [110/2] via FE80::2, GigabitEthernet0/0' from OSPFv3. The engineer adds 'ipv6 route 2001:db8:77::/64 2001:db8:f::2 120'. When the OSPFv3 neighbour fails, what does 'show ipv6 route' show for the prefix?"
+        q: "Refer to the exhibit. R1 learns 'O 2001:db8:77::/64 [110/2] via FE80::2, GigabitEthernet0/0' from OSPFv3. An engineer adds 'ipv6 route 2001:db8:77::/64 2001:db8:f::2 120'. When the OSPFv3 neighbor fails, what does 'show ipv6 route' show for the prefix?"
         choices:
           - "S 2001:db8:77::/64 [1/0] via 2001:db8:f::2"
           - "S 2001:db8:77::/64 [0/120] via 2001:db8:f::2"
@@ -678,7 +678,7 @@ units:
         why: "The floating route enters the table with the distance it was configured with, 120, and a static metric of 0; the brackets always read [distance/metric]. With the neighbour gone the OSPF route is no longer in the table."
       - id: cn-3y-q37
         type: mcq
-        q: "R1 uses 'ip route 10.30.0.0 255.255.0.0 GigabitEthernet0/1' towards R2 (10.0.12.2) across a switch. After R2's administrator enters 'no ip proxy-arp', R1 can no longer reach 10.30.0.0/16. Which replacement route fixes it?"
+        q: "R1 uses 'ip route 10.30.0.0 255.255.0.0 GigabitEthernet0/1' toward R2 (10.0.12.2) across a switch. After R2's administrator enters 'no ip proxy-arp', R1 can no longer reach 10.30.0.0/16. Which replacement route resolves the issue?"
         choices:
           - "ip route 10.30.0.0 255.255.0.0 GigabitEthernet0/1 permanent"
           - "ip route 10.30.0.0 0.0.255.255 10.0.12.2"
@@ -688,7 +688,7 @@ units:
         why: "Naming 10.0.12.2 lets R1 ARP once for R2 instead of for every destination. 'permanent' and a distance still leave an interface-only route that depends on proxy ARP, and 0.0.255.255 is a wildcard, not a mask."
       - id: cn-3y-q38
         type: mcq
-        q: "'show vrrp brief' on R2 shows, under the headings Interface, Grp, Pri, Time, Own, Pre, State, Master addr and Group addr: Gi0/0, 10, 110, 3570, (blank), Y, Backup, 10.1.10.3, 10.1.10.1. R3 is 10.1.10.3. What does this show?"
+        q: "Refer to the exhibit. 'show vrrp brief' on R2 shows, under the headings Interface, Grp, Pri, Time, Own, Pre, State, Master addr and Group addr: Gi0/0, 10, 110, 3570, (blank), Y, Backup, 10.1.10.3, 10.1.10.1. R3 is 10.1.10.3. What does this output indicate?"
         choices:
           - "R2 owns 10.1.10.1, so it runs at priority 255"
           - "R2 is master, and 10.1.10.3 is its backup"
@@ -708,7 +708,7 @@ units:
         why: "VRRP has preemption on by default, so a returning router with a higher priority takes the master role back at once (after any configured delay). Staying backup until preemption is configured is HSRP's default, not VRRP's."
       - id: cn-3y-q40
         type: mcq
-        q: "'show standby brief' on R1 shows 'Gi0/0  1  100  Active  local  unknown  10.1.1.1', and R2 shows exactly the same: active, with an unknown standby. Both use group 1 and virtual IP 10.1.1.1 in VLAN 10, and both log a duplicate address for 10.1.1.1. What is the MOST likely cause?"
+        q: "Refer to the exhibit. 'show standby brief' on R1 shows 'Gi0/0  1  100  Active  local  unknown  10.1.1.1', and R2 shows exactly the same: active, with an unknown standby. Both use group 1 and virtual IP 10.1.1.1 in VLAN 10, and both log a duplicate address for 10.1.1.1. What is the MOST likely cause?"
         choices:
           - "Both have priority 100, a tie that HSRP cannot break"
           - "Preemption is configured on neither router"
@@ -719,7 +719,7 @@ units:
 
       - id: cn-3y-m01
         type: multi
-        q: "Two routers joined by one Ethernet link both get 'ip ospf network point-to-point'. Which THREE results follow? (Choose THREE.)"
+        q: "Two routers connected by one Ethernet link are both configured with 'ip ospf network point-to-point'. Which three results follow? (Choose three.)"
         choices:
           - "No DR or BDR is elected on the link"
           - "No network (type 2) LSA is generated for the link"
@@ -731,7 +731,7 @@ units:
         why: "A point-to-point network has no election, so there is no DR to originate a network LSA and the role field is a dash. The timers stay at 10 and 40 on Ethernet, process IDs stay local, and priority is simply unused."
       - id: cn-3y-m02
         type: multi
-        q: "R1 and R2 were built from one template: both have Loopback0 1.1.1.1 and no 'router-id' command, and they will not become OSPF neighbours. Which TWO actions on R2, taken together, fix this? (Choose TWO.)"
+        q: "R1 and R2 were built from one template: both have Loopback0 1.1.1.1 and no 'router-id' command, and they do not become OSPF neighbors. Which two actions on R2, taken together, resolve the issue? (Choose two.)"
         choices:
           - "Enter 'router-id 2.2.2.2' under the OSPF process"
           - "Enter 'clear ip ospf process' and confirm"
@@ -742,7 +742,7 @@ units:
         why: "Router IDs must be unique, so R2 needs a new one, and a router ID takes effect only when the process restarts. Priority and process numbers do not touch the duplicate, and bouncing an interface does not restart the process."
       - id: cn-3y-m03
         type: multi
-        q: "R1 is a DROTHER on an Ethernet segment. These lines of its 'show ip ospf neighbor' output have not changed for ten minutes. Which TWO show a problem? (Choose TWO.)"
+        q: "R1 is a DROTHER on an Ethernet segment. These lines of its 'show ip ospf neighbor' output have not changed for ten minutes. Which two lines indicate a problem? (Choose two.)"
         choices:
           - "2.2.2.2  1  FULL/DR"
           - "3.3.3.3  1  EXSTART/BDR"
@@ -753,13 +753,13 @@ units:
         why: "A DROTHER must reach FULL with the BDR, so a neighbour held in EXSTART points to an MTU mismatch, and one held in INIT means one direction of hellos is lost. FULL with the DR and 2WAY with other DROTHERs are normal."
       - id: cn-3y-m04
         type: multi
-        q: "R1 learns 10.60.0.0/16 only from OSPF. A static backup must stay out of the table while the OSPF route exists and be installed when it disappears. Which TWO distances meet that? (Choose TWO.)"
+        q: "R1 learns 10.60.0.0/16 only from OSPF. A static backup must stay out of the table while the OSPF route exists and be installed when it disappears. Which two administrative distances meet the requirement? (Choose two.)"
         choices: ["1", "90", "115", "200", "255"]
         answers: [2, 3]
         why: "The backup needs a distance above OSPF's 110 and below 255: 115 and 200 both work. A distance of 1 or 90 would displace the OSPF route at once, and 255 means the route is never installed."
       - id: cn-3y-m05
         type: multi
-        q: "Which TWO statements about HSRP with default settings are true? (Choose TWO.)"
+        q: "Which two statements about HSRP with default settings are true? (Choose two.)"
         choices:
           - "The highest priority becomes active, and a tie goes to the highest interface IP address"
           - "A router that comes up with a higher priority does not take over from a working active router"
@@ -771,7 +771,7 @@ units:
         why: "Priority (default 100) decides, with the higher address breaking ties, and preemption is off by default. Hellos are every 3 seconds with a 10-second hold, and only the active router forwards and answers ARP for the virtual IP."
       - id: cn-3y-m06
         type: multi
-        q: "Which TWO are default behaviours of VRRP that differ from HSRP's? (Choose TWO.)"
+        q: "Which two default behaviors of VRRP differ from HSRP's? (Choose two.)"
         choices:
           - "A higher-priority router preempts the current master"
           - "A router that owns the virtual address runs at priority 255"
@@ -784,7 +784,7 @@ units:
 
       - id: cn-3y-o01
         type: order
-        q: "The DR on an Ethernet segment of four OSPF routers loses power. Put what happens next in order."
+        q: "The DR on an Ethernet segment of four OSPF routers loses power. Place the events that follow in the correct order."
         steps:
           - "The other routers stop hearing the DR's hellos until its dead interval expires"
           - "The BDR takes over as DR"
@@ -793,7 +793,7 @@ units:
         why: "Nothing happens until the dead interval runs out. The BDR, already fully adjacent with everyone, is promoted first, which leaves the backup role empty; the election then fills it, and the newly elected BDR must synchronise with the router left as a DROTHER."
       - id: cn-3y-o02
         type: order
-        q: "An engineer must change a running router's OSPF router ID to 10.255.0.1. Put the steps in order."
+        q: "An engineer must change a running router's OSPF router ID to 10.255.0.1. Place the steps in the correct order."
         steps:
           - "Enter 'router ospf 1' in global configuration mode"
           - "Enter 'router-id 10.255.0.1'"
@@ -803,7 +803,7 @@ units:
         why: "The ID is set inside the process, but it takes effect only when the process restarts, which is done from privileged EXEC mode; verification comes last."
       - id: cn-3y-o03
         type: order
-        q: "R1 has 'S* 0.0.0.0/0 via 10.0.0.1', 'D 10.0.0.0/12 via 10.0.0.2', 'S 10.1.0.0/20 via 10.0.0.3' and 'O 10.1.1.0/26 via 10.0.0.4'. Order the routes from the one used for a packet to 10.1.1.1 down to the one used only if all the others were removed."
+        q: "Refer to the exhibit. R1 has 'S* 0.0.0.0/0 via 10.0.0.1', 'D 10.0.0.0/12 via 10.0.0.2', 'S 10.1.0.0/20 via 10.0.0.3' and 'O 10.1.1.0/26 via 10.0.0.4'. Place the routes in order, from the one used for a packet to 10.1.1.1 down to the one used only if all the others were removed."
         steps:
           - "O 10.1.1.0/26 via 10.0.0.4"
           - "S 10.1.0.0/20 via 10.0.0.3"
