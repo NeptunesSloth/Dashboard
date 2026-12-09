@@ -77,7 +77,7 @@ units:
       - id: cs-0-owner-accepts
         type: mcq
         best: true
-        q: "You are the security adviser to a retail company. A scan of an online ordering service due to launch next week finds a flaw that the developers need about two months to fix. Company policy says a risk of this rating may be accepted only by the executive who owns the service. What is the BEST thing for you to do?"
+        q: "A security professional advises a retail company. A scan of an online ordering service due to launch next week finds a flaw that the developers need about two months to fix. Company policy says a risk of this rating may be accepted only by the executive who owns the service. What is the BEST action for the security professional to take?"
         choices:
           - "Hold the launch until the developers have fixed the flaw"
           - "Put the risk and the ways to treat it to the owning executive, and record her decision"
@@ -93,7 +93,7 @@ units:
       - id: cs-0-ransomware-goal
         type: mcq
         best: true
-        q: "A food manufacturer's board has said that a stopped production line is the loss it can least afford: a day's stoppage costs more than any data leak it has modelled. A ransomware risk assessment proposes four measures, and this year's budget covers one. Which measure MOST directly serves the board's stated priority?"
+        q: "A food manufacturer's board has said that a stopped production line is the loss it can least afford: a day's stoppage costs more than any data leak it has modeled. A ransomware risk assessment proposes four measures, and this year's budget covers one. Which of the following measures MOST directly serves the board's stated priority?"
         choices:
           - "A cyber insurance policy that pays recovery costs and lost income after an attack"
           - "Data loss prevention on the file servers that hold the recipes and product designs"
@@ -111,7 +111,7 @@ units:
       - id: cs-0-classify-owner
         type: mcq
         best: true
-        q: "A research team has gathered a new set of customer interview recordings, and the IT team that will store them asks the security office which classification label to apply. The data governance policy says the owner of an information asset assigns its classification, and the head of research is the named owner. What is the BEST response?"
+        q: "A research team has gathered a new set of customer interview recordings, and the IT team that will store them asks the security office which classification label to apply. The data governance policy says the owner of an information asset assigns its classification, and the head of research is the named owner. Which of the following is the BEST response from the security office?"
         choices:
           - "Apply the highest label for now, so the recordings are over-protected rather than under-protected"
           - "Have the security office pick the label from the definitions in the classification policy"
@@ -145,7 +145,7 @@ units:
       - id: cs-0-requirements-phase
         type: mcq
         best: true
-        q: "A new claims-handling system is in its requirements phase, and its sponsor has said she wants the least rework once it is built. The security architect has limited time to give it now. Where will that time MOST reduce later rework?"
+        q: "A new claims-handling system is in its requirements phase, and its sponsor has said she wants the least rework once it is built. A security architect has limited time to give it now. Which of the following uses of that time will MOST reduce later rework?"
         choices:
           - "Writing the security requirements with the stakeholders and tracing each into the design"
           - "Booking a penetration test of the finished system before it goes live"
@@ -161,7 +161,7 @@ units:
       - id: cs-0-fire-alarm
         type: mcq
         best: true
-        q: "A systems administrator is alone in the server room when the fire alarm sounds and the gas suppression system begins its countdown to discharge. She can see no smoke, and she phones you, the security manager, to ask what to do. What should she do FIRST?"
+        q: "A systems administrator is alone in the server room when the fire alarm sounds and the gas suppression system begins its countdown to discharge. She can see no smoke, and she phones the security manager to ask what to do. What should she do FIRST?"
         choices:
           - "Shut the servers down cleanly so their data is not damaged"
           - "Press the hold switch to pause the discharge while she looks for a fire"
@@ -179,7 +179,7 @@ units:
       - id: cs-0-plant-segment
         type: mcq
         best: true
-        q: "A factory's production controllers share one flat network with the office PCs. The controllers' vendor forbids installing any software on them, and the plant may stop only at its two planned shutdowns a year. The risk the board fears most is office malware reaching the controllers. Which measure BEST addresses it?"
+        q: "A factory's production controllers share one flat network with the office PCs. The controllers' vendor forbids installing any software on them, and the plant may stop only at its two planned shutdowns a year. The risk the board fears most is office malware reaching the controllers. Which of the following measures BEST addresses this risk?"
         choices:
           - "Endpoint detection agents on each controller, to stop malware at the point where it would land"
           - "A firewall between office and plant networks allowing only the flows the plant needs"
@@ -195,7 +195,7 @@ units:
       - id: cs-0-vendor-access
         type: mcq
         best: true
-        q: "A storage vendor supports your array from engineers 600 km away and must be able to start a fix within four hours of a fault. The contract allows the vendor into your network only during support windows you approve. Which way of connecting the vendor BEST meets both conditions?"
+        q: "A storage vendor supports an organization's storage array from engineers 600 km away and must be able to start a fix within four hours of a fault. The contract allows the vendor into the organization's network only during support windows the organization approves. Which of the following ways of connecting the vendor BEST meets both conditions?"
         choices:
           - "A standing site-to-site VPN from the vendor's office, so a fix starts at once"
           - "An engineer on site for every fault, with no remote connection at all"
@@ -213,7 +213,7 @@ units:
       - id: cs-0-leavers-automate
         type: mcq
         best: true
-        q: "An audit finds 40 active accounts belonging to people who have left the company, although the access policy already requires accounts to be disabled on a leaver's last day. HR e-mails a leavers list once a week, and the service desk disables the accounts by hand. Which action BEST closes the gap?"
+        q: "An audit finds 40 active accounts belonging to people who have left the company, although the access policy already requires accounts to be disabled on a leaver's last day. HR e-mails a leavers list once a week, and the service desk disables the accounts by hand. Which of the following actions BEST closes the gap?"
         choices:
           - "Rewrite the access policy so the duties of managers and HR are clearer"
           - "Brief all managers that leavers must be reported to the service desk at once"
@@ -229,7 +229,7 @@ units:
       - id: cs-0-jit-admin
         type: mcq
         best: true
-        q: "The CIO has set a target that production incidents are fixed within an hour, and the developers on call say that waiting for the operations team slows them down. They ask for permanent administrator rights on production. Standing privileged access is the risk the security office most wants to reduce. What is the BEST response?"
+        q: "The CIO has set a target that production incidents are fixed within an hour, and the developers on call say that waiting for the operations team slows them down. They ask for permanent administrator rights on production. Standing privileged access is the risk the security office most wants to reduce. Which of the following is the BEST response?"
         choices:
           - "Grant on-call developers admin rights per incident, time-limited, approved and logged"
           - "Grant the on-call developers permanent admin rights, with every action logged and reviewed"
@@ -247,7 +247,7 @@ units:
       - id: cs-0-audit-independence
         type: mcq
         best: true
-        q: "The board's audit committee wants assurance that the controls protecting card payments work, and it must be able to rely on the result without any doubt about the assessor's independence. The internal audit team reports to the CIO, who runs the payment systems. Which approach BEST meets the committee's need?"
+        q: "The board's audit committee wants assurance that the controls protecting card payments work, and it must be able to rely on the result without any doubt about the assessor's independence. The internal audit team reports to the CIO, who runs the payment systems. Which of the following approaches BEST meets the committee's need?"
         choices:
           - "An assessment by the internal audit team, with its report sent to the CIO"
           - "A self-assessment by the security team that designed the controls"
@@ -281,7 +281,7 @@ units:
       - id: cs-0-duress-traveller
         type: mcq
         best: true
-        q: "An employee on a business trip phones the security desk: border officers are holding her and demand that she unlock her company laptop, and she is frightened. The laptop's disk is encrypted and its data is backed up. What is the BEST instruction to give her?"
+        q: "An employee on a business trip phones the security desk: border officers are holding her and demand that she unlock her company laptop, and she is frightened. The laptop's disk is encrypted and its data is backed up. What is the BEST instruction for the security desk to give her?"
         choices:
           - "Do what the officers ask, then report it so the laptop and her accounts are treated as exposed"
           - "Refuse politely, explaining that company policy forbids sharing the laptop's contents"
@@ -297,7 +297,7 @@ units:
       - id: cs-0-patch-process
         type: mcq
         best: true
-        q: "Attackers got in through an internet-facing server that had missed a critical patch for five months. The review finds that no one was responsible for patching servers built by project teams, and the CISO says the goal is that no internet-facing system is left unpatched this way again. Which action BEST meets that goal?"
+        q: "Attackers got in through an internet-facing server that had missed a critical patch for five months. The review finds that no one was responsible for patching servers built by project teams, and the CISO says the goal is that no internet-facing system is left unpatched this way again. Which of the following actions BEST meets that goal?"
         choices:
           - "Patch the breached server and check it for any other missing updates"
           - "Add an intrusion prevention signature for the exploit that was used"
@@ -315,7 +315,7 @@ units:
       - id: cs-0-sql-two-days
         type: mcq
         best: true
-        q: "A web application must be released in two days. Testing found one SQL injection flaw in its search form, and the developers can fix that form with a parameterised query in a day. The release manager asks what to do about this flaw before the release. What is the BEST answer?"
+        q: "A web application must be released in two days. Testing found one SQL injection flaw in its search form, and the developers can fix that form with a parameterized query in a day. The release manager asks what to do about this flaw before the release. Which of the following is the BEST course of action?"
         choices:
           - "Adopt a secure coding standard and train every developer on it before the release"
           - "Fix the form with a parameterised query and retest it before release"
@@ -331,7 +331,7 @@ units:
       - id: cs-0-sbom-least
         type: mcq
         best: true
-        q: "When a flaw is announced in a widely used open-source library, the company must be able to say within hours which of its products ship that library, and in which version. Every measure below is good practice. Which does the LEAST to meet that need?"
+        q: "An organization must be able to say within hours of a flaw being announced in a widely used open-source library which of its products ship that library, and in which version. All of the following measures are good practice. Which of the following does the LEAST to meet that need?"
         choices:
           - "Producing a software bill of materials with every release"
           - "Running software composition analysis on every build"
