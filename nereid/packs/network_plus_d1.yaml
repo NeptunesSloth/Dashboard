@@ -201,19 +201,19 @@ units:
       # ── checks ──
       - id: np-1c-q01
         type: mcq
-        q: "A branch WAN link fills up whenever backups run, and phone calls break up. Extra bandwidth cannot be bought. Which function should be configured so that voice is forwarded first?"
+        q: "A branch WAN link fills up whenever backups run, and phone calls break up. The company cannot buy extra bandwidth. Which of the following functions should the network administrator configure so that voice is forwarded first?"
         choices: ["Time to live (TTL)", "Network address translation", "Quality of service (QoS)", "Port mirroring"]
         answer: 2
         why: "QoS classifies traffic and gives delay-sensitive classes such as voice priority when a link is congested. TTL only limits how many hops a packet may live; it does nothing for priority."
       - id: np-1c-q02
         type: mcq
-        q: "Two misconfigured routers each point to the other for the same destination. Which IP header field guarantees that a packet caught between them is eventually discarded?"
+        q: "Two misconfigured routers each point to the other for the same destination. Which of the following IP header fields guarantees that a packet caught between the routers is eventually discarded?"
         choices: ["Time to live (TTL)", "Header checksum", "Fragment offset", "DSCP marking"]
         answer: 0
         why: "Every router decrements the TTL by one and drops the packet when it reaches zero, so a looping packet cannot circulate forever. The checksum only detects a corrupted header."
       - id: np-1c-q03
         type: mcq
-        q: "A security team wants malicious packets dropped before they reach the servers, not just reported. Which device and placement meets that goal?"
+        q: "A security team wants malicious packets dropped before they reach the servers, not just reported. Which of the following devices and placements meets that goal?"
         choices:
           - "An IDS connected to a mirror port"
           - "An IDS placed inline behind the firewall"
@@ -223,79 +223,79 @@ units:
         why: "Only a device that sits in the traffic path can drop packets, and prevention is the job of an IPS. Anything on a mirror port sees a copy of the traffic, so it can alert but the original packet has already gone by."
       - id: np-1c-q04
         type: mcq
-        q: "A campus has 60 access points that must share the same SSIDs, be configured from one place and hand roaming clients over smoothly. Which appliance provides this?"
+        q: "A campus has 60 access points that must share the same SSIDs, be configured from one place, and hand roaming clients over smoothly. Which of the following appliances provides this functionality?"
         choices: ["Load balancer", "Wireless LAN controller", "Proxy server", "Wireless range extender"]
         answer: 1
         why: "A wireless LAN controller manages lightweight access points centrally: configuration, channels, power and roaming. A range extender just repeats one access point's signal and manages nothing."
       - id: np-1c-q05
         type: mcq
-        q: "Developers want to upload application code and have the provider look after the operating system, patching and runtime underneath it. Which service model is this?"
+        q: "Developers want to upload application code and have the provider look after the operating system, patching, and runtime underneath it. Which of the following service models is this?"
         choices: ["IaaS", "PaaS", "SaaS", "Private cloud"]
         answer: 1
         why: "Platform as a service supplies a managed OS and runtime; the customer brings only code and data. IaaS would hand the developers bare virtual machines whose operating systems they must patch themselves."
       - id: np-1c-q06
         type: mcq
-        q: "A company replaces its on-site mail server with a subscription where staff just sign in to a hosted mailbox through a browser. The company manages only its users and data. Which service model is this?"
+        q: "A company replaces its on-site mail server with a subscription where staff just sign in to a hosted mailbox through a browser. The company manages only its users and data. Which of the following service models is this?"
         choices: ["IaaS", "PaaS", "NFV", "SaaS"]
         answer: 3
         why: "Software as a service delivers a finished application; the provider runs everything beneath it. With PaaS the company would still be deploying and maintaining its own mail application."
       - id: np-1c-q07
         type: mcq
-        q: "A hospital keeps its patient database in its own data centre but runs its public website on a cloud provider, with the two linked by a VPN. Which deployment model is this?"
+        q: "A hospital keeps its patient database in its own data center but runs its public website on a cloud provider, with the two linked by a VPN. Which of the following deployment models is this?"
         choices: ["Hybrid cloud", "Public cloud", "Private cloud", "Multitenant cloud"]
         answer: 0
         why: "Hybrid means private (on-premises) and public cloud resources working together. It is not simply public cloud, because the database never leaves infrastructure the hospital owns."
       - id: np-1c-q08
         type: mcq
-        q: "A provider runs the virtual machines of hundreds of unrelated customers on the same physical hosts, keeping them logically isolated from each other. Which term describes this?"
+        q: "A provider runs the virtual machines of hundreds of unrelated customers on the same physical hosts, keeping them logically isolated from each other. Which of the following terms describes this?"
         choices: ["Elasticity", "Scalability", "Multitenancy", "Network functions virtualization"]
         answer: 2
         why: "Multitenancy is many customers (tenants) sharing the same underlying hardware with logical separation. Elasticity is about capacity growing and shrinking with demand, not about who shares the hardware."
       - id: np-1c-q09
         type: mcq
-        q: "An application is designed so that, as the business grows over the next five years, more nodes can be added to carry ten times today's users. Which property is being described?"
+        q: "An application is designed so that, as the business grows over the next five years, more nodes can be added to carry ten times today's users. Which of the following properties is being described?"
         choices: ["Multitenancy", "Elasticity", "High availability", "Scalability"]
         answer: 3
         why: "Scalability is the ability to grow capacity to meet higher long-term demand. Elasticity is the nearest neighbour, but it means automatic growth and shrinkage following short-term swings in load."
       - id: np-1c-q10
         type: mcq
-        q: "A ping returns 'Destination host unreachable' from a router along the path. Which protocol carries that error message back to the sender?"
+        q: "A ping returns 'Destination host unreachable' from a router along the path. Which of the following protocols carries that error message back to the sender?"
         choices: ["IGMP", "ICMP", "GRE", "ARP"]
         answer: 1
         why: "ICMP carries IP's error and diagnostic messages, including echo request/reply and destination unreachable. IGMP sounds similar but manages multicast group membership."
       - id: np-1c-q11
         type: mcq
-        q: "A cable modem is connected to the provider's coaxial drop with a connector that screws onto a threaded post. Which connector is it?"
+        q: "A cable modem is connected to the provider's coaxial drop with a connector that screws onto a threaded post. Which of the following connectors is it?"
         choices: ["F-type", "BNC", "RJ11", "ST"]
         answer: 0
         why: "F-type is the threaded coaxial connector used for cable television and cable broadband. BNC is also coaxial, but it locks with a bayonet quarter-turn rather than a thread."
       - id: np-1c-q12
         type: mcq
-        q: "An old fiber patch panel uses round connectors that are pushed in and locked with a bayonet twist. Which connector type is this?"
+        q: "An old fiber patch panel uses round connectors that are pushed in and locked with a bayonet twist. Which of the following connector types is this?"
         choices: ["SC", "LC", "ST", "MPO"]
         answer: 2
         why: "ST ('straight tip') is the round, twist-lock fiber connector. SC is the tempting one, but it is square and uses a push-pull latch with no twist."
       - id: np-1c-q13
         type: mcq
-        q: "A DSL modem is plugged into the telephone wall jack with a small plug that has six positions and uses only the centre pair of wires. Which connector is it?"
+        q: "A DSL modem is plugged into the telephone wall jack with a small plug that has six positions and uses only the center pair of wires. Which of the following connectors is it?"
         choices: ["RJ45", "RJ11", "F-type", "BNC"]
         answer: 1
         why: "RJ11 is the small telephone-line connector. RJ45 looks alike but is wider, with eight positions and all eight wires used for Ethernet."
       - id: np-1c-q14
         type: mcq
-        q: "A research station is 200 km from the nearest cable or mobile tower and needs an internet link within weeks. Which medium can serve it?"
+        q: "A research station is 200km from the nearest cable or mobile tower and needs an internet link within weeks. Which of the following media can serve the station?"
         choices: ["Cellular", "802.11 wireless", "Multimode fiber", "Satellite"]
         answer: 3
         why: "Satellite reaches almost anywhere with a clear view of the sky. A geostationary service adds about half a second of round-trip delay; a low Earth orbit service adds far less. Cellular needs a tower within range, which the scenario rules out."
       - id: np-1c-q15
         type: mcq
-        q: "Twelve branch offices each have one tunnel to headquarters and none to each other; branch-to-branch traffic passes through headquarters. Which topology is this?"
+        q: "Twelve branch offices each have one tunnel to headquarters and none to each other, and branch-to-branch traffic passes through headquarters. Which of the following topologies is this?"
         choices: ["Full mesh", "Point-to-point", "Hub-and-spoke", "Spine-and-leaf"]
         answer: 2
         why: "One central site with a single link to each outlying site is hub-and-spoke (a star). A full mesh would give every branch a direct tunnel to every other branch."
       - id: np-1c-q16
         type: mcq
-        q: "A router sends routing hellos to 224.0.0.5. To which IPv4 address class does this destination belong, and what is that class for?"
+        q: "A router sends routing hellos to 224.0.0.5. Which of the following identifies the IPv4 address class of this destination and the purpose of that class?"
         choices:
           - "Class D — multicast groups"
           - "Class C — small networks"
@@ -305,25 +305,25 @@ units:
         why: "Class D is 224 to 239 in the first octet and is reserved for multicast. Class E starts at 240, and Class C ends at 223."
       - id: np-1c-q17
         type: mcq
-        q: "A company is happy with its existing WAN but wants a cloud-delivered secure web gateway, CASB and zero trust network access for its remote users. Which offering is exactly that set, with no networking component?"
+        q: "A company is happy with its existing WAN but wants a cloud-delivered secure web gateway, CASB, and zero trust network access for its remote users. Which of the following offerings is exactly that set, with no networking component?"
         choices: ["SASE", "SD-WAN", "VXLAN", "SSE"]
         answer: 3
         why: "Security service edge is the security half of SASE: SWG, CASB and ZTNA delivered from the cloud. SASE would add the SD-WAN networking the company says it does not need."
       - id: np-1c-q18
         type: mcq
-        q: "After several late-night manual fixes, a switch's running configuration no longer matches the template stored in the automation repository. What is this called?"
+        q: "After several late-night manual fixes, a switch's running configuration no longer matches the template stored in the automation repository. Which of the following describes this situation?"
         choices: ["Branching", "Configuration drift", "Dynamic inventory", "Conflict identification"]
         answer: 1
         why: "Drift is a device moving away from its defined, intended configuration through unmanaged change. Conflict identification is a source-control feature that flags two edits to the same lines of a file, not a device differing from its template."
       - id: np-1c-q19
         type: mcq
-        q: "A provider hands off a fiber circuit on a wall panel whose connectors are square, with a 2.5 mm ferrule and a push-pull latch that needs no twist. The firewall's SFP port takes a half-size connector with a 1.25 mm ferrule and a latching clip. Which patch cord joins them?"
+        q: "A provider hands off a fiber circuit on a wall panel whose connectors are square, with a 2.5mm ferrule and a push-pull latch that needs no twist. The firewall's SFP port takes a half-size connector with a 1.25mm ferrule and a latching clip. Which of the following patch cords joins them?"
         choices: ["SC to LC", "ST to LC", "LC to LC", "SC to MPO"]
         answer: 0
         why: "Square, push-pull and a 2.5 mm ferrule is SC; the half-size 1.25 mm connector with a clip is LC, the usual connector on SFP optics. ST has the same 2.5 mm ferrule as SC, but it is round and locks with a bayonet twist."
       - id: np-1c-q20
         type: mcq
-        q: "A school must cache frequently visited web pages, block categories of sites and log which student account requested each page, for all browsing that leaves its LAN. Which appliance provides all three?"
+        q: "A school must cache frequently visited web pages, block categories of sites, and log which student account requested each page, for all browsing that leaves its LAN. Which of the following appliances provides all three functions?"
         choices: ["A forward proxy server", "A load balancer", "A content delivery network", "A network-attached storage appliance"]
         answer: 0
         why: "A forward proxy makes web requests on behalf of internal clients, so it can cache replies, filter by category and log each user's requests. A CDN also caches web content, but on edge servers run for the content's owner, close to its visitors; it does not filter or log a school's own outbound browsing."
@@ -358,7 +358,7 @@ units:
     items:
       - id: np-1d-q01
         type: mcq
-        q: "A shop's website runs on four identical web servers reached through DNS round-robin. When the web service on one server crashes, about a quarter of visitors get errors until an administrator edits DNS. Which change BEST removes this problem?"
+        q: "A shop's website runs on four identical web servers reached through DNS round-robin. When the web service on one server crashes, about a quarter of visitors get errors until an administrator edits DNS. Which of the following changes BEST removes this problem?"
         choices:
           - "Add a forward proxy in front of the four servers"
           - "Place a load balancer with health checks in front of the servers"
@@ -368,7 +368,7 @@ units:
         why: "A load balancer probes each pool member and stops sending clients to one that fails, with no DNS edit. An FHRP only protects the default gateway; it knows nothing about whether a web service behind it is alive."
       - id: np-1d-q02
         type: mcq
-        q: "A sensor attached to a switch mirror port logged: 'ALERT SQL injection 203.0.113.9 -> 10.0.5.20:443'. The attack still succeeded, and management asks why it was not stopped. What is the MOST likely explanation?"
+        q: "A sensor attached to a switch mirror port logged: 'ALERT SQL injection 203.0.113.9 -> 10.0.5.20:443'. The attack still succeeded, and management asks why it was not stopped. Which of the following is the MOST likely explanation?"
         choices:
           - "The sensor's signatures were out of date"
           - "The traffic was encrypted, so the sensor could not read it"
@@ -378,7 +378,7 @@ units:
         why: "A device on a mirror port sees copies of packets, so it can detect and alert but cannot drop the originals: it is an IDS. The alert itself proves the signature matched and the content was readable, which rules out stale signatures and encryption."
       - id: np-1d-q03
         type: mcq
-        q: "A cloud subnet holds 20 virtual machines. Only the two database VMs may accept TCP 1433 from the application tier, and the rule must stay with those two VMs if they are later moved to another subnet. Which control is BEST?"
+        q: "A cloud subnet holds 20 virtual machines. Only the two database VMs may accept TCP 1433 from the application tier, and the rule must stay with those two VMs if they are later moved to another subnet. Which of the following controls is BEST?"
         choices:
           - "A network security group applied to the two VMs' interfaces"
           - "A network security list applied to the subnet"
@@ -388,7 +388,7 @@ units:
         why: "A security group binds to specific instances or interfaces, so it covers just the two database VMs and moves with them. A security list applies to the whole subnet: it would open the port to all 20 VMs and would not follow a VM that moved."
       - id: np-1d-q04
         type: mcq
-        q: "Instances in a private subnet of a VPC (10.0.2.0/24, no public addresses) must download operating system patches from the internet but must never accept a connection started from the internet. The subnet's route table contains only the local VPC route. What should be added?"
+        q: "Instances in a private subnet of a VPC (10.0.2.0/24, no public addresses) must download operating system patches from the internet but must never accept a connection started from the internet. The subnet's route table contains only the local VPC route. Which of the following should the cloud administrator add?"
         choices:
           - "A default route to an internet gateway"
           - "A default route to the Direct Connect circuit"
@@ -398,7 +398,7 @@ units:
         why: "A NAT gateway translates the private instances' outbound connections and has no way for outsiders to initiate a session inward. A route straight to the internet gateway does not work for instances without public addresses, and giving them public addresses would expose them."
       - id: np-1d-q05
         type: mcq
-        q: "A bank replicates about 10 Gbps of data to its cloud VPC every night. Latency must be consistent, and a regulator forbids the traffic from crossing the public internet even when encrypted. A lead time of several weeks is acceptable. Which connectivity option is BEST?"
+        q: "A bank replicates about 10Gbps of data to its cloud VPC every night. Latency must be consistent, and a regulator forbids the traffic from crossing the public internet even when encrypted. A lead time of several weeks is acceptable. Which of the following connectivity options is BEST?"
         choices:
           - "A site-to-site IPsec VPN over the existing internet links"
           - "A client-to-site VPN from each replication server"
@@ -408,7 +408,7 @@ units:
         why: "A dedicated circuit never touches the public internet and gives predictable latency and throughput. A site-to-site VPN is quicker and cheaper to set up, but it still rides the internet, which the regulator rules out."
       - id: np-1d-q06
         type: mcq
-        q: "A firm runs a virtual firewall image on a provider's IaaS virtual machines. Two advisories arrive on the same day: one for the provider's hypervisor and one for the operating system inside the firewall image. Who is responsible for patching each?"
+        q: "A firm runs a virtual firewall image on a provider's IaaS virtual machines. Two advisories arrive on the same day: one for the provider's hypervisor and one for the operating system inside the firewall image. Which of the following describes who is responsible for patching each?"
         choices:
           - "The provider patches the hypervisor; the firm patches the firewall image"
           - "The provider patches both"
@@ -418,19 +418,19 @@ units:
         why: "In IaaS the provider owns the physical hosts and the virtualisation layer, and the customer owns everything from the guest operating system upward. 'The provider patches both' would be true of SaaS, not IaaS."
       - id: np-1d-q07
         type: mcq
-        q: "Each branch has a separate hardware router, firewall and WAN optimiser. The company wants to replace them with one standard x86 server per branch that runs all three as software instances which can be started or replaced remotely. Which concept is being adopted?"
+        q: "Each branch has a separate hardware router, firewall, and WAN optimizer. The company wants to replace them with one standard x86 server per branch that runs all three as software instances, which can be started or replaced remotely. Which of the following concepts is the company adopting?"
         choices: ["Software-defined networking", "VXLAN", "Infrastructure as code", "Network functions virtualization"]
         answer: 3
         why: "NFV turns purpose-built appliances into virtual instances on commodity hardware. SDN is the near neighbour, but it is about moving the control plane to a central controller, not about virtualising the appliances themselves."
       - id: np-1d-q08
         type: mcq
-        q: "In an SDN fabric the controller goes offline. Switches keep forwarding traffic that matches the rules they already hold, but no new forwarding decisions can be calculated or installed. Which plane has been lost?"
+        q: "In an SDN fabric, the controller goes offline. Switches keep forwarding traffic that matches the rules they already hold, but no new forwarding decisions can be calculated or installed. Which of the following planes has been lost?"
         choices: ["Data plane", "Control plane", "Management plane", "Application plane"]
         answer: 1
         why: "In SDN the controller is the centralised control plane that works out forwarding decisions. The data plane is the switches moving packets, which the stem says still works; the management plane is administrative access to devices, not the calculation of forwarding decisions."
       - id: np-1d-q09
         type: mcq
-        q: "Every branch has an MPLS circuit, a broadband line and an LTE modem. Voice must move off any circuit whose jitter passes 30 ms, automatically, and policy must be set once for all 80 branches. Which solution BEST meets this?"
+        q: "Every branch has an MPLS circuit, a broadband line, and an LTE modem. Voice must move off any circuit whose jitter passes 30ms, automatically, and policy must be set once for all 80 branches. Which of the following solutions BEST meets these requirements?"
         choices:
           - "SD-WAN with application-aware path selection"
           - "A VXLAN overlay between the branch switches"
@@ -440,19 +440,19 @@ units:
         why: "SD-WAN measures each transport continuously, steers each application to a path that meets its needs, and is managed from one central policy. Static routes with metrics only fail over when a link is down, not when it is merely jittery, and must be set router by router."
       - id: np-1d-q10
         type: mcq
-        q: "At a new branch, an office manager with no networking skills unpacks the SD-WAN edge device, cables it and switches it on. Within minutes it has contacted the orchestrator and is running the full branch configuration. Which SD-WAN characteristic made this possible?"
+        q: "At a new branch, an office manager with no networking skills unpacks the SD-WAN edge device, cables it, and switches it on. Within minutes, the device has contacted the orchestrator and is running the full branch configuration. Which of the following SD-WAN characteristics made this possible?"
         choices: ["Transport agnosticism", "Application awareness", "Zero-touch provisioning", "Central policy management"]
         answer: 2
         why: "Zero-touch provisioning lets a factory-default device call home and configure itself with no local set-up. Central policy management is the tempting choice, but it describes defining policy in one place, not how a brand-new device gets onboarded."
       - id: np-1d-q11
         type: mcq
-        q: "Two data centres are joined only by a routed Layer 3 link. Virtual machines must migrate between them keeping their IP addresses and Layer 2 adjacency, and the operator needs more than 10,000 isolated tenant segments. Which technology BEST fits?"
+        q: "Two data centers are joined only by a routed Layer 3 link. Virtual machines must migrate between them keeping their IP addresses and Layer 2 adjacency, and the operator needs more than 10,000 isolated tenant segments. Which of the following technologies BEST fits these requirements?"
         choices: ["802.1Q trunking between the sites", "VXLAN", "A GRE tunnel", "SD-WAN"]
         answer: 1
         why: "VXLAN encapsulates Layer 2 frames in UDP so they cross a routed network, and its 24-bit identifier allows about 16 million segments. 802.1Q needs a Layer 2 path and its 12-bit VLAN ID tops out at 4,094 usable VLANs."
       - id: np-1d-q12
         type: mcq
-        q: "Once contractors connect to the VPN they can reach every internal subnet. The company decides to adopt zero trust. Which change BEST reflects that model?"
+        q: "Once contractors connect to the VPN, they can reach every internal subnet. The company decides to adopt zero trust. Which of the following changes BEST reflects that model?"
         choices:
           - "Keep the VPN but move contractors to a stronger cipher and longer passwords"
           - "Install a second perimeter firewall from a different vendor behind the first"
@@ -462,19 +462,19 @@ units:
         why: "Zero trust removes trust based on network location: every request is authenticated and authorised by policy, with least-privilege access. Trusting the office LAN is exactly the location-based assumption zero trust throws away."
       - id: np-1d-q13
         type: mcq
-        q: "A retailer with 200 stores wants to retire its store firewalls and MPLS circuits and buy, as one cloud service with one policy console, both optimised WAN connectivity and security inspection for every store and remote user. Which offering matches?"
+        q: "A retailer with 200 stores wants to retire its store firewalls and MPLS circuits and buy, as one cloud service with one policy console, both optimized WAN connectivity and security inspection for every store and remote user. Which of the following offerings matches these requirements?"
         choices: ["SSE", "SD-WAN", "A CDN", "SASE"]
         answer: 3
         why: "SASE converges SD-WAN networking with cloud-delivered security into one service. SSE supplies only the security half, and SD-WAN alone supplies only the networking half."
       - id: np-1d-q14
         type: mcq
-        q: "Two engineers each change the same lines of an ACL template on separate branches. When the second engineer tries to merge, the tool stops and marks the overlapping lines for a human decision. Which source-control capability is this?"
+        q: "Two network engineers each change the same lines of an ACL template on separate branches. When the second engineer tries to merge, the tool stops and marks the overlapping lines for a human decision. Which of the following source control capabilities is this?"
         choices: ["Branching", "Conflict identification", "Central repository", "Dynamic inventory"]
         answer: 1
         why: "Detecting that two changes touch the same lines and refusing to merge silently is conflict identification. Branching is what let the engineers work in parallel, but it is not the feature that caught the overlap."
       - id: np-1d-q15
         type: mcq
-        q: "An automation playbook targets a hand-written list of 40 server addresses. The cloud environment now adds and removes instances every hour, and new instances are being missed. Which IaC feature BEST fixes this?"
+        q: "An automation playbook targets a hand-written list of 40 server addresses. The cloud environment now adds and removes instances every hour, and new instances are being missed. Which of the following IaC features BEST fixes this issue?"
         choices:
           - "A library of reusable tasks shared between playbooks"
           - "Version control of the hand-written address list"
@@ -484,13 +484,13 @@ units:
         why: "A dynamic inventory asks the platform what exists each time the automation runs, so it always targets the current hosts. Version control would record every edit to the static list but someone would still have to make those edits by hand."
       - id: np-1d-q16
         type: mcq
-        q: "A mobile operator gives handsets IPv6 addresses only. Subscribers must still reach a legacy web server that has only an IPv4 address. Which mechanism makes this work?"
+        q: "A mobile operator gives handsets IPv6 addresses only. Subscribers must still reach a legacy web server that has only an IPv4 address. Which of the following mechanisms makes this work?"
         choices: ["NAT64", "Dual stack on the handsets", "A 6to4 tunnel", "Port address translation"]
         answer: 0
         why: "NAT64 translates between IPv6 and IPv4 headers at a gateway, letting IPv6-only clients talk to IPv4-only servers. Tunnelling carries IPv6 across an IPv4 network between two IPv6 endpoints; it does not let different protocol versions talk to each other."
       - id: np-1d-q17
         type: mcq
-        q: "Two offices run IPv6 on all hosts, but the only path between them is a carrier backbone that will remain IPv4-only. No address translation is wanted. Which approach connects the two offices?"
+        q: "Two offices run IPv6 on all hosts, but the only path between them is a carrier backbone that will remain IPv4-only. No address translation is wanted. Which of the following approaches connects the two offices?"
         choices:
           - "NAT64 gateways at the edge of each office"
           - "Enabling SLAAC on the routers in both offices"
@@ -500,7 +500,7 @@ units:
         why: "Both ends speak IPv6 and only the middle is IPv4, so the IPv6 packets are encapsulated in IPv4 to cross it. Dual stack on the hosts does not help because the backbone still cannot route IPv6, and NAT64 is translation, which is not wanted."
       - id: np-1d-q18
         type: mcq
-        q: "Forty-eight servers must each connect at 25 Gbps to a top-of-rack switch in the same rack, a cable run of 2 m. Cost and power use must be as low as possible. Which medium is BEST?"
+        q: "Forty-eight servers must each connect at 25Gbps to a top-of-rack switch in the same rack, a cable run of 2m. Cost and power use must be as low as possible. Which of the following media is BEST?"
         choices:
           - "Single-mode fiber with long-reach optics"
           - "Multimode fiber with short-reach optics"
@@ -510,7 +510,7 @@ units:
         why: "A passive DAC has the 'transceivers' built into a short twinax cable, so it is the cheapest, lowest-power option for a few metres. Multimode with short-reach optics also works but needs two powered optical modules per link; Cat 6A is rated to 10 Gbps, not 25."
       - id: np-1d-q19
         type: mcq
-        q: "A technician is cabling a 40GBASE-SR4 QSFP+ module in each of two switches 60 m apart. Which cable and connector does this module expect?"
+        q: "A technician is cabling a 40GBASE-SR4 QSFP+ module in each of two switches that are 60m apart. Which of the following cables and connectors does this module expect?"
         choices:
           - "Multimode fiber terminated with an MPO connector"
           - "Single-mode fiber terminated with a duplex LC connector"
@@ -520,7 +520,7 @@ units:
         why: "SR4 is short-reach parallel optics: four transmit and four receive multimode fibers presented in one MPO connector. Duplex LC on single-mode is what the long-reach LR4 version uses, where the four lanes are multiplexed onto one fiber pair."
       - id: np-1d-q20
         type: mcq
-        q: "A storage administrator buys SFP+ modules labelled 10GBASE-SR for the ports of a SAN switch that connects servers to a disk array at 16 Gbps. The ports stay down. Which module should have been ordered?"
+        q: "A storage administrator buys SFP+ modules labeled 10GBASE-SR for the ports of a SAN switch that connects servers to a disk array at 16Gbps. The ports stay down. Which of the following modules should the administrator have ordered?"
         choices:
           - "A 10GBASE-LR Ethernet SFP+ module"
           - "A Fibre Channel SFP+ module"
@@ -530,7 +530,7 @@ units:
         why: "A SAN switch of this kind speaks Fibre Channel, and its transceivers must be built for Fibre Channel speeds. 10GBASE-SR is an Ethernet standard, so the form factor fits but the protocol does not match; swapping to 10GBASE-LR changes only the reach and is still Ethernet."
       - id: np-1d-q21
         type: mcq
-        q: "A data centre has 4 spine switches and 20 leaf switches. Server ports are plentiful, but traffic between racks is congested because the leaf uplinks are oversubscribed. Which change follows the spine-and-leaf design?"
+        q: "A data center has 4 spine switches and 20 leaf switches. Server ports are plentiful, but traffic between racks is congested because the leaf uplinks are oversubscribed. Which of the following changes follows the spine and leaf design?"
         choices:
           - "Add a leaf switch and connect it to one spine"
           - "Add a spine switch and connect it to every leaf"
@@ -540,7 +540,7 @@ units:
         why: "In spine-and-leaf, more spines add east-west capacity and more leaves add ports; each new spine links to every leaf. Leaf-to-leaf links break the rule that every path is leaf-spine-leaf and the equal hop count that goes with it."
       - id: np-1d-q22
         type: mcq
-        q: "A single building has 300 users and six access switches, a tight budget and no growth planned. The first design shows separate pairs of core and distribution switches. Which alternative is MOST appropriate?"
+        q: "A single building has 300 users and six access switches, a tight budget, and no growth planned. The first design shows separate pairs of core and distribution switches. Which of the following alternatives is MOST appropriate?"
         choices:
           - "A collapsed core"
           - "A spine-and-leaf fabric"
@@ -550,13 +550,13 @@ units:
         why: "A small site does not need a separate backbone layer, so core and distribution are merged into one pair to save cost. Spine-and-leaf is built for data-centre server traffic, not for a small campus of user ports."
       - id: np-1d-q23
         type: mcq
-        q: "In a three-tier campus, packet-filtering ACLs and inter-VLAN routing were configured on the core switches, and backbone throughput suffered. To which layer should these functions be moved?"
+        q: "In a three-tier campus, packet-filtering ACLs and inter-VLAN routing were configured on the core switches, and backbone throughput suffered. Which of the following layers should these functions be moved to?"
         choices: ["Access layer", "Core layer of a second site", "Spine layer", "Distribution layer"]
         answer: 3
         why: "The distribution layer is the policy boundary: routing between VLANs, filtering and summarisation. The core should do nothing but switch packets quickly, and the access layer only connects end devices."
       - id: np-1d-q24
         type: mcq
-        q: "Six sites are joined in a full mesh. A seventh site is added and the full mesh must be kept. How many new links are needed, and how many links exist afterwards?"
+        q: "Six sites are joined in a full mesh. A seventh site is added, and the full mesh must be kept. Which of the following gives the number of new links needed and the number of links that exist afterward?"
         choices:
           - "7 new links; 22 in total"
           - "12 new links; 42 in total"
@@ -566,7 +566,7 @@ units:
         why: "A full mesh needs n(n-1)/2 links: 6 x 5 / 2 = 15 before, 7 x 6 / 2 = 21 after, so 21 - 15 = 6 new links (one from the new site to each of the six existing ones). 42 is n(n-1) without dividing by two, which counts every link twice."
       - id: np-1d-q25
         type: mcq
-        q: "All traffic entering and leaving a data centre passes an edge firewall. Malware on a web server still spread to a database server in the next rack without any firewall log entry. Which traffic flow went uninspected, and what addresses it?"
+        q: "All traffic entering and leaving a data center passes an edge firewall. Malware on a web server still spread to a database server in the next rack without any firewall log entry. Which of the following identifies the traffic flow that went uninspected and the measure that addresses it?"
         choices:
           - "East-west traffic; add segmentation and inspection inside the data centre"
           - "North-south traffic; add a second firewall at the internet edge"
@@ -576,19 +576,19 @@ units:
         why: "Server-to-server traffic inside the data centre is east-west and never crosses the edge firewall, so it needs internal segmentation. North-south is traffic in and out of the data centre, which the edge firewall already sees."
       - id: np-1d-q26
         type: mcq
-        q: "A company's three data centres are linked to each other in a full mesh, and each data centre is also the centre of a star of branch offices. Which term BEST describes the overall WAN topology?"
+        q: "A company's three data centers are linked to each other in a full mesh, and each data center is also the center of a star of branch offices. Which of the following BEST describes the overall WAN topology?"
         choices: ["Full mesh", "Hub-and-spoke", "Hybrid", "Point-to-point"]
         answer: 2
         why: "A network that combines two or more basic topologies, here a mesh core with star edges, is a hybrid topology. It is not a full mesh overall, because the branches have no links to each other."
       - id: np-1d-q27
         type: mcq
-        q: "A pop-up kiosk will trade for three weeks in a car park with strong 4G/5G coverage. No wired service can be installed in time and there is no company building within sight. Which WAN medium is BEST for its card terminal?"
+        q: "A pop-up kiosk will trade for three weeks in a parking lot with strong 4G/5G coverage. No wired service can be installed in time, and there is no company building within sight. Which of the following WAN media is BEST for the kiosk's card terminal?"
         choices: ["Satellite", "Cellular", "An 802.11 point-to-point bridge", "Coaxial cable broadband"]
         answer: 1
         why: "Cellular needs only a SIM and the coverage the site already has, so it is the cheapest and quickest option for three weeks. Satellite would also work, but it needs a dish with a clear view of the sky and costs more, and a geostationary service adds about half a second of delay. An 802.11 bridge needs a second, wired site in line of sight to bridge to, which the stem rules out."
       - id: np-1d-q28
         type: mcq
-        q: "A copper run of 90 m between two switches must carry 10 Gbps. Which Ethernet standard and cable category should be specified?"
+        q: "A copper run of 90m between two switches must carry 10Gbps. Which of the following Ethernet standards and cable categories should the network engineer specify?"
         choices:
           - "10GBASE-T over Cat 6"
           - "10GBASE-SR over Cat 6A"
@@ -598,7 +598,7 @@ units:
         why: "10GBASE-T is 10 Gbps over twisted pair, and Cat 6A supports it for the full 100 m. Cat 6 carries 10GBASE-T only to about 55 m, so it fails at 90 m; 10GBASE-SR is a multimode fiber standard."
       - id: np-1d-q29
         type: mcq
-        q: "A video publisher serves every viewer from one origin cluster in Frankfurt. On release nights the origin is overwhelmed, and viewers in Asia and South America wait several seconds for playback to start even on quiet days. Which change BEST fixes both problems without building new data centres?"
+        q: "A video publisher serves every viewer from one origin cluster in Frankfurt. On release nights the origin is overwhelmed, and viewers in Asia and South America wait several seconds for playback to start even on quiet days. Which of the following changes BEST fixes both problems without building new data centers?"
         choices:
           - "Serve the videos through a content delivery network"
           - "Add more servers behind a load balancer in Frankfurt"
@@ -608,7 +608,7 @@ units:
         why: "A CDN serves cached copies from edge locations near each viewer, which takes most of the load off the origin and shortens the distance every request travels. More servers in Frankfurt would cope with release nights, but a viewer in Asia would still cross the world for every request, and QoS markings are not honoured across the public internet."
       - id: np-1d-q30
         type: mcq
-        q: "A regional ISP can no longer obtain new public IPv4 blocks. It already shares addresses through carrier-grade NAT, which breaks some customers' VPNs and games. Which long-term measure removes the cause of the shortage?"
+        q: "A regional ISP can no longer obtain new public IPv4 blocks. The ISP already shares addresses through carrier-grade NAT, which breaks some customers' VPNs and games. Which of the following long-term measures removes the cause of the shortage?"
         choices:
           - "Deploy IPv6 so that every customer receives globally unique addresses"
           - "Add a second layer of NAT behind the carrier-grade NAT"
@@ -618,7 +618,7 @@ units:
         why: "IPv6 was designed to end IPv4 address exhaustion: its 128-bit space gives every customer public prefixes with no translation in the path. More NAT and private ranges only stretch the same small pool and add the breakage the ISP already sees, and Class E (240.0.0.0/4) is reserved, not usable public address space."
       - id: np-1d-q31
         type: mcq
-        q: "Firmware on 300 access switches must be upgraded. The team wants every switch checked for free flash space and a saved configuration, upgraded, rebooted and confirmed on the new version, in batches of 20, with the run stopping if any switch in a batch fails. Which approach fits infrastructure-as-code practice?"
+        q: "Firmware on 300 access switches must be upgraded. The team wants every switch checked for free flash space and a saved configuration, upgraded, rebooted, and confirmed on the new version, in batches of 20, with the run stopping if any switch in a batch fails. Which of the following approaches fits infrastructure as code practice?"
         choices:
           - "An automation playbook that runs the checks, upgrade and verification batch by batch"
           - "Engineers upgrading each switch at its console from a written checklist"
@@ -628,7 +628,7 @@ units:
         why: "Automating upgrades is one of the IaC tasks: a playbook repeats exactly the same pre-checks, upgrade and post-checks on every switch, works in batches and halts on a failure. A golden configuration defines settings, not an upgrade procedure, and sending anything to all 300 at once throws away the safety of batches; upgrading by hand from a checklist is how mistakes and drift creep in."
       - id: np-1d-q32
         type: mcq
-        q: "Five automation playbooks each contain their own copy of the steps that set NTP, syslog and SNMP on a switch. A fix to those steps was made in only two of them, and the other three keep pushing the old settings. What BEST prevents this from happening again?"
+        q: "Five automation playbooks each contain their own copy of the steps that set NTP, syslog, and SNMP on a switch. A fix to those steps was made in only two of the playbooks, and the other three keep pushing the old settings. Which of the following BEST prevents this from happening again?"
         choices:
           - "Move the steps into one reusable task or template that every playbook calls"
           - "Add a comment to each playbook listing the other four"
@@ -638,14 +638,14 @@ units:
         why: "A reusable task or template is written once and called by every playbook, so a fix is made in one place and reaches every run. A shared drive keeps the files in one location, but there are still five separate copies of the same steps to keep in line."
       - id: np-1d-q33
         type: mcq
-        q: "An engineer leaves the company, and the only current copies of three automation playbooks turn out to be on her laptop. The team wants one shared, backed-up, authoritative copy of every playbook from which all engineers work and to which all changes are returned. Which source-control element provides this?"
+        q: "A network engineer leaves the company, and the only current copies of three automation playbooks turn out to be on the engineer's laptop. The team wants one shared, backed-up, authoritative copy of every playbook from which all engineers work and to which all changes are returned. Which of the following source control elements provides this?"
         choices: ["A central repository", "Branching", "Conflict identification", "A dynamic inventory"]
         answer: 0
         why: "A central repository is the shared home of the code: engineers clone from it and push their changes back, so no work lives only on one machine. Branching lets engineers work in parallel inside that repository, but it does not by itself give the team a shared copy."
 
       - id: np-1d-m01
         type: multi
-        q: "Which TWO statements describe a SAN rather than a NAS?"
+        q: "Which of the following statements describe a SAN rather than a NAS? (Choose two.)"
         choices:
           - "It presents block-level storage that the server formats with its own file system"
           - "It commonly uses Fibre Channel or iSCSI"
@@ -656,7 +656,7 @@ units:
         why: "A SAN delivers raw blocks over a storage network (Fibre Channel or iSCSI) and the server supplies the file system. SMB, NFS and shared folder paths are file-level access, which is NAS."
       - id: np-1d-m02
         type: multi
-        q: "Which THREE are characteristics of SD-WAN?"
+        q: "Which of the following are characteristics of SD-WAN? (Choose three.)"
         choices:
           - "Application-aware path selection"
           - "Transport agnostic: it can use MPLS, broadband or cellular"
@@ -668,7 +668,7 @@ units:
         why: "SD-WAN is application aware, runs over any transport, and is managed from a central policy (with zero-touch provisioning rather than console work). The 24-bit identifier belongs to VXLAN, and no particular circuit type is required."
       - id: np-1d-m03
         type: multi
-        q: "Which TWO are principles of a zero trust architecture?"
+        q: "Which of the following are principles of a zero trust architecture (ZTA)? (Choose two.)"
         choices:
           - "Policy-based authentication and authorisation of every request"
           - "Least-privilege access to only the resource requested"
@@ -679,7 +679,7 @@ units:
         why: "Zero trust authenticates and authorises each request by policy and grants the minimum access needed. Default trust for internal devices and one-time perimeter checks are the perimeter model it replaces."
       - id: np-1d-m04
         type: multi
-        q: "Which TWO capabilities are provided by keeping network configuration in source control?"
+        q: "Which of the following capabilities are provided by keeping network configuration in source control? (Choose two.)"
         choices:
           - "A version history that allows a change to be rolled back"
           - "Branching, so a change can be developed and reviewed in isolation"
@@ -690,7 +690,7 @@ units:
         why: "Source control gives version history (and so rollback) and branching for isolated work. Zero-touch provisioning and application awareness are SD-WAN features, and automatic capacity change is cloud elasticity."
       - id: np-1d-m05
         type: multi
-        q: "Which TWO statements about a spine-and-leaf fabric are true?"
+        q: "Which of the following statements about a spine and leaf fabric are true? (Choose two.)"
         choices:
           - "Every leaf switch connects to every spine switch"
           - "Any two servers on different leaf switches are the same number of switch hops apart"
@@ -701,7 +701,7 @@ units:
         why: "Each leaf uplinks to every spine, so every leaf-to-leaf path is leaf-spine-leaf and equally long. Servers attach to leaves, leaves do not interconnect, and there are only two tiers."
       - id: np-1d-m06
         type: multi
-        q: "Two switches in adjacent racks, 3 m apart, need a single 100 Gbps link. Which TWO options would provide it?"
+        q: "Two switches in adjacent racks, 3m apart, need a single 100Gbps link. Which of the following options would provide this link? (Choose two.)"
         choices:
           - "A QSFP28 direct attach copper cable"
           - "QSFP28 short-reach optics with an MPO multimode cable"
@@ -714,7 +714,7 @@ units:
 
       - id: np-1d-o01
         type: order
-        q: "A user's PC in a three-tier campus network opens a website on the internet. Put the devices the packet crosses in order, starting from the PC."
+        q: "A user's PC in a three-tier campus network opens a website on the internet. Place the devices the packet crosses in the correct order, starting from the PC."
         steps:
           - "Access layer switch"
           - "Distribution layer switch"
@@ -724,7 +724,7 @@ units:
         why: "End devices attach at the access layer, which uplinks to distribution (where the VLAN is routed), which uplinks to the core backbone; the core hands off to the network edge and then the ISP. This is north-south traffic leaving the campus."
       - id: np-1d-o02
         type: order
-        q: "A network team manages switch configuration as code. Put the steps of making a change in order."
+        q: "A network team manages switch configuration as code. Place the steps of making a change in the correct order."
         steps:
           - "Create a branch from the main line of the repository"
           - "Edit the configuration template and commit the change to the branch"
@@ -734,7 +734,7 @@ units:
         why: "Work is isolated on a branch, committed, reviewed, and only then merged; deployment runs from the main line so that the repository stays the single source of truth. Deploying before merge would leave devices ahead of the repository, which is drift."
       - id: np-1d-o03
         type: order
-        q: "A virtual machine sends a frame to another VM in the same VXLAN segment on a different leaf switch. Put the events in order."
+        q: "A virtual machine sends a frame to another VM in the same VXLAN segment on a different leaf switch. Place the events in the correct order."
         steps:
           - "The source VM sends an ordinary Ethernet frame to its leaf switch"
           - "The leaf switch maps the frame to its VXLAN network identifier and finds the remote tunnel endpoint"
@@ -773,7 +773,7 @@ units:
     items:
       - id: np-1e-q01
         type: mcq
-        q: "A server is addressed 172.16.45.14/20. What are the network address and broadcast address of its subnet?"
+        q: "A server is addressed 172.16.45.14/20. Which of the following are the network address and broadcast address of the server's subnet?"
         choices:
           - "172.16.32.0 and 172.16.47.255"
           - "172.16.40.0 and 172.16.47.255"
@@ -783,7 +783,7 @@ units:
         why: "A /20 mask is 255.255.240.0, so the block in the third octet is 256 - 240 = 16: subnets start at 0, 16, 32, 48. 45 falls in the 32 block, giving 172.16.32.0 to 172.16.47.255 (one below 48). 172.16.40.0 would be the network only with a /21 (block of 8)."
       - id: np-1e-q02
         type: mcq
-        q: "An engineer tries to give a server the address 10.20.30.200 with mask 255.255.255.248, and the operating system rejects it. Why?"
+        q: "A network engineer tries to give a server the address 10.20.30.200 with mask 255.255.255.248, and the operating system rejects it. Which of the following is the reason?"
         choices:
           - "It is the broadcast address of its subnet"
           - "A /29 mask cannot be used with a 10.x.x.x address"
@@ -793,7 +793,7 @@ units:
         why: "255.255.255.248 is /29, block size 256 - 248 = 8. 200 = 25 x 8, an exact multiple, so 10.20.30.200 is the network address of the subnet 10.20.30.200 to .207; hosts are .201 to .206. The broadcast is .207, not .200."
       - id: np-1e-q03
         type: mcq
-        q: "A VLAN's gateway is 192.168.5.129/26. Someone configured the DHCP scope as 192.168.5.130 to 192.168.5.200. Which leased addresses will leave clients unable to communicate normally?"
+        q: "A VLAN's gateway is 192.168.5.129/26. Someone configured the DHCP scope as 192.168.5.130 to 192.168.5.200. Which of the following leased addresses will leave clients unable to communicate normally?"
         choices:
           - "192.168.5.192 to 192.168.5.200"
           - "192.168.5.193 to 192.168.5.200"
@@ -803,7 +803,7 @@ units:
         why: "A /26 has a block of 64, so the gateway's subnet is 192.168.5.128 to .191 with usable hosts .129 to .190. Address .191 is the broadcast and .192 to .200 lie in the next subnet, so everything from .191 upward is bad. .190 is the last valid host and works."
       - id: np-1e-q04
         type: mcq
-        q: "You are given 192.168.40.0/24 and must use VLSM, allocating largest first from the start of the block with no gaps: LAN A 100 hosts, LAN B 50 hosts, LAN C 25 hosts, and a 2-host WAN link. Which subnet does LAN C receive?"
+        q: "A network administrator is given 192.168.40.0/24 and must use VLSM, allocating largest first from the start of the block with no gaps: LAN A 100 hosts, LAN B 50 hosts, LAN C 25 hosts, and a 2-host WAN link. Which of the following subnets does LAN C receive?"
         choices:
           - "192.168.40.128/27"
           - "192.168.40.192/27"
@@ -813,7 +813,7 @@ units:
         why: "A needs /25 (126 hosts): .0 to .127. B needs /26 (62 hosts): .128 to .191. C needs /27 (30 hosts, since a /28 gives only 14): the next free boundary is .192, so 192.168.40.192/27 (.192 to .223), leaving .224/30 for the WAN. 192.168.40.128/27 would overlap LAN B."
       - id: np-1e-q05
         type: mcq
-        q: "From 10.8.0.0/22 you must allocate, largest first and contiguously: 400 hosts, 200 hosts, 100 hosts and 60 hosts. Which subnet is assigned to the 100-host segment?"
+        q: "A network administrator must allocate from 10.8.0.0/22, largest first and contiguously: 400 hosts, 200 hosts, 100 hosts, and 60 hosts. Which of the following subnets is assigned to the 100-host segment?"
         choices:
           - "10.8.2.0/25"
           - "10.8.3.128/25"
@@ -823,7 +823,7 @@ units:
         why: "400 hosts need a /23 (510): 10.8.0.0 to 10.8.1.255. 200 hosts need a /24 (254): 10.8.2.0/24. 100 hosts need a /25 (126), which starts at the next free address: 10.8.3.0/25 (.0 to .127), leaving 10.8.3.128/26 for the 60 hosts. 10.8.2.0/25 would sit inside the 200-host subnet."
       - id: np-1e-q06
         type: mcq
-        q: "A router advertises eight routes, 172.20.8.0/24 through 172.20.15.0/24. Which single summary route covers exactly these eight networks and nothing else?"
+        q: "A router advertises eight routes, 172.20.8.0/24 through 172.20.15.0/24. Which of the following single summary routes covers exactly these eight networks and nothing else?"
         choices:
           - "172.20.8.0/22"
           - "172.20.8.0/21"
@@ -833,7 +833,7 @@ units:
         why: "Eight /24s are 2^3 networks, so the summary is three bits shorter: /21, whose block in the third octet is 8. 8 is a multiple of 8, so 172.20.8.0/21 spans 172.20.8.0 to 172.20.15.255 exactly. 172.20.8.0/22 covers only 8 to 11, and 172.20.0.0/20 covers 0 to 15, twice what is needed."
       - id: np-1e-q07
         type: mcq
-        q: "A site uses the eight networks 10.1.12.0/24 through 10.1.19.0/24. Which is the smallest single summary route that covers all eight, even though it also covers unused space?"
+        q: "A site uses the eight networks 10.1.12.0/24 through 10.1.19.0/24. Which of the following is the smallest single summary route that covers all eight, even though it also covers unused space?"
         choices:
           - "10.1.0.0/19"
           - "10.1.12.0/21"
@@ -843,7 +843,7 @@ units:
         why: "The range 12 to 19 crosses the /20 boundary at 16: /20 blocks are 0-15 and 16-31, so no /20 holds both 12 and 19. The next size up, /19 (block 32), gives 10.1.0.0 to 10.1.31.255, which covers them all. 10.1.16.0/20 looks close but misses 10.1.12.0 to 10.1.15.0."
       - id: np-1e-q08
         type: mcq
-        q: "A new wireless VLAN must hold 500 clients in one subnet. Which prefix and mask give the smallest subnet that fits?"
+        q: "A new wireless VLAN must hold 500 clients in one subnet. Which of the following prefixes and masks give the smallest subnet that fits?"
         choices:
           - "/24 — 255.255.255.0"
           - "/22 — 255.255.252.0"
@@ -853,7 +853,7 @@ units:
         why: "9 host bits give 2^9 - 2 = 510 usable addresses, enough for 500; 8 bits give only 254. 32 - 9 = /23, and a /23 mask has seven bits in the third octet: 255.255.254.0. A /22 (1,022 hosts) fits but is not the smallest, and 255.255.252.0 is the /22 mask, not /23."
       - id: np-1e-q09
         type: mcq
-        q: "The network 172.16.0.0/16 is divided into /20 subnets. How many subnets are created, and how many usable hosts does each have?"
+        q: "The network 172.16.0.0/16 is divided into /20 subnets. Which of the following gives the number of subnets created and the number of usable hosts each has?"
         choices:
           - "16 subnets of 4,096 hosts"
           - "16 subnets of 4,094 hosts"
@@ -863,7 +863,7 @@ units:
         why: "Borrowing 20 - 16 = 4 bits gives 2^4 = 16 subnets. Each keeps 32 - 20 = 12 host bits: 2^12 = 4,096 addresses, minus network and broadcast = 4,094 usable. 4,096 forgets to subtract those two."
       - id: np-1e-q10
         type: mcq
-        q: "A host is configured as 10.50.66.10 with mask 255.255.224.0. Which of these addresses could be its default gateway?"
+        q: "A host is configured as 10.50.66.10 with mask 255.255.224.0. Which of the following addresses could be the host's default gateway?"
         choices:
           - "10.50.96.1"
           - "10.50.63.254"
@@ -873,7 +873,7 @@ units:
         why: "255.255.224.0 is /19, block 256 - 224 = 32 in the third octet: subnets start at 0, 32, 64, 96. 66 is in the 64 block, so the subnet is 10.50.64.0 to 10.50.95.255 and a gateway must be a host inside it, such as 10.50.95.254. 10.50.95.255 is in range but is the broadcast address."
       - id: np-1e-q11
         type: mcq
-        q: "Point-to-point links between pairs of routers each need two usable addresses under the traditional rule that reserves a network and a broadcast address. Which mask wastes the least, and how many such links fit in 198.51.100.0/26?"
+        q: "Point-to-point links between pairs of routers each need two usable addresses under the traditional rule that reserves a network and a broadcast address. Which of the following gives the mask that wastes the least and the number of such links that fit in 198.51.100.0/26?"
         choices:
           - "255.255.255.252; 14 links"
           - "255.255.255.248; 8 links"
@@ -883,13 +883,13 @@ units:
         why: "A /30 (255.255.255.252) has 4 addresses: network, two hosts, broadcast. A /26 holds 64 addresses, and 64 / 4 = 16 links. Under the traditional rule a /31 has no usable hosts left after the network and broadcast addresses are reserved; a /29 gives 6 hosts per link, wasting four."
       - id: np-1e-q12
         type: mcq
-        q: "An audit asks for an address that is both in the Class B range by its first octet and inside an RFC 1918 private block. Which address qualifies?"
+        q: "An audit asks for an address that is both in the Class B range by its first octet and inside an RFC1918 private block. Which of the following addresses qualifies?"
         choices: ["172.31.200.4", "192.168.200.4", "172.32.200.4", "10.31.200.4"]
         answer: 0
         why: "Class B is 128 to 191 in the first octet, and the private block there is 172.16.0.0/12, which is 172.16.0.0 to 172.31.255.255; 172.31.200.4 is inside both. 172.32.200.4 is Class B but one past the private range, so it is public."
       - id: np-1e-q13
         type: mcq
-        q: "An administrator tries to assign 245.10.10.10/24 to a server interface and the operating system refuses the address. Why?"
+        q: "A network administrator tries to assign 245.10.10.10/24 to a server interface, and the operating system refuses the address. Which of the following is the reason?"
         choices:
           - "It is a Class D multicast address"
           - "It is a loopback address"
@@ -899,19 +899,19 @@ units:
         why: "Class E is 240 to 255 in the first octet and is reserved, so hosts will not accept it. Class D multicast is 224 to 239, which 245 is above."
       - id: np-1e-q14
         type: mcq
-        q: "A legacy classful routing protocol learns the route 150.10.0.0 with no mask information. Which mask will it assume?"
+        q: "A legacy classful routing protocol learns the route 150.10.0.0 with no mask information. Which of the following masks will the protocol assume?"
         choices: ["255.255.0.0", "255.0.0.0", "255.255.255.0", "255.255.240.0"]
         answer: 0
         why: "A first octet of 150 is in the Class B range (128 to 191), whose default mask is 255.255.0.0 (/16). 255.0.0.0 is the Class A default, which ends at a first octet of 126."
       - id: np-1e-q15
         type: mcq
-        q: "The network 192.168.9.0/24 must be split into at least 5 equal subnets, each with at least 25 usable hosts. Which mask meets both requirements?"
+        q: "The network 192.168.9.0/24 must be split into at least 5 equal subnets, each with at least 25 usable hosts. Which of the following masks meets both requirements?"
         choices: ["255.255.255.192", "255.255.255.224", "255.255.255.240", "255.255.255.248"]
         answer: 1
         why: "Borrowing 3 bits (/27, mask .224) gives 2^3 = 8 subnets with 2^5 - 2 = 30 hosts each: both needs met. .192 (/26) gives only 4 subnets, and .240 (/28) gives 16 subnets but only 14 hosts each."
       - id: np-1e-q16
         type: mcq
-        q: "A firewall object must list every usable host address in the subnet that contains 192.168.77.99/28. What range should be entered?"
+        q: "A firewall object must list every usable host address in the subnet that contains 192.168.77.99/28. Which of the following ranges should the network administrator enter?"
         choices:
           - "192.168.77.96 to 192.168.77.111"
           - "192.168.77.97 to 192.168.77.126"
@@ -921,7 +921,7 @@ units:
         why: "A /28 has a block of 16: subnets at 80, 96, 112. 99 is in the 96 block, so network .96, broadcast .111, usable hosts .97 to .110 (14 addresses). .96 to .111 wrongly includes the network and broadcast addresses."
       - id: np-1e-q17
         type: mcq
-        q: "10.10.10.0/25 and 10.10.10.128/26 are already in use. A new segment needs a /27. Which proposed subnet does NOT overlap an existing one?"
+        q: "The subnets 10.10.10.0/25 and 10.10.10.128/26 are already in use. A new segment needs a /27. Which of the following proposed subnets does NOT overlap an existing one?"
         choices:
           - "10.10.10.96/27"
           - "10.10.10.160/27"
@@ -931,25 +931,25 @@ units:
         why: "The /25 uses .0 to .127 and the /26 uses .128 to .191, so only .192 to .255 is free. 10.10.10.192/27 is .192 to .223, inside the free space. 10.10.10.160/27 is .160 to .191, which sits in the top half of the existing /26."
       - id: np-1e-q18
         type: mcq
-        q: "A firewall holds the rule 'permit tcp any host 10.0.0.5 eq 389' for directory lookups. Security now requires those lookups to run over TLS on the protocol's dedicated secure port. Which port should the rule use instead?"
+        q: "A firewall holds the rule 'permit tcp any host 10.0.0.5 eq 389' for directory lookups. Security now requires those lookups to run over TLS on the protocol's dedicated secure port. Which of the following ports should the rule use instead?"
         choices: ["443", "445", "636", "3389"]
         answer: 2
         why: "389 is LDAP, and LDAP over TLS (LDAPS) listens on TCP 636. 443 is also a TLS port, but it belongs to HTTPS, not to directory services."
       - id: np-1e-q19
         type: mcq
-        q: "Laptops on guest networks must submit outgoing mail to the company mail server with authentication and TLS. Many of those networks block TCP 25. Which port should the mail clients be set to use?"
+        q: "Laptops on guest networks must submit outgoing mail to the company mail server with authentication and TLS. Many of those networks block TCP 25. Which of the following ports should the mail clients be set to use?"
         choices: ["143", "587", "110", "25"]
         answer: 1
         why: "TCP 587 is the mail submission port, used by clients with authentication and TLS (CompTIA lists it as SMTPS). Ports 143 (IMAP) and 110 (POP3) retrieve mail from a mailbox; they cannot send it."
       - id: np-1e-q20
         type: mcq
-        q: "New switches fetch their start-up configuration from a server using a simple file protocol that has no login and runs over UDP. A firewall sits between them. Which port must be permitted?"
+        q: "New switches fetch their start-up configuration from a server using a simple file protocol that has no login and runs over UDP. A firewall sits between the switches and the server. Which of the following ports must the firewall permit?"
         choices: ["UDP 69", "TCP 21", "TCP 22", "UDP 161"]
         answer: 0
         why: "TFTP is the minimal, unauthenticated file transfer protocol on UDP 69, commonly used for device images and configurations. FTP on TCP 21 also moves files but uses TCP and a login."
       - id: np-1e-q21
         type: mcq
-        q: "An auditor requires a file server's FTP service to be replaced by file transfer that runs inside SSH. After the migration, how should the firewall rules change?"
+        q: "An auditor requires a file server's FTP service to be replaced by file transfer that runs inside SSH. Which of the following describes how the firewall rules should change after the migration?"
         choices:
           - "Close TCP 21 only; open TCP 990"
           - "Close TCP 20 and 21; open TCP 22"
@@ -959,7 +959,7 @@ units:
         why: "FTP uses TCP 21 for control and TCP 20 for data, and SFTP is a subsystem of SSH on TCP 22. TCP 990 belongs to FTPS, which is FTP wrapped in TLS, not transfer over SSH."
       - id: np-1e-q22
         type: mcq
-        q: "After a rule change the firewall log shows: 'DENY tcp 10.1.5.20 -> 10.1.9.8:445' and 'DENY tcp 10.1.5.31 -> 10.1.9.12:1433'. Remote desktop sessions to the same servers still work. Which two services are being blocked?"
+        q: "After a rule change, the firewall log shows: 'DENY tcp 10.1.5.20 -> 10.1.9.8:445' and 'DENY tcp 10.1.5.31 -> 10.1.9.12:1433'. Remote desktop sessions to the same servers still work. Which of the following services are being blocked?"
         choices:
           - "SMB file sharing and Microsoft SQL Server"
           - "LDAPS and RDP"
@@ -969,7 +969,7 @@ units:
         why: "TCP 445 is SMB (Windows file and printer sharing) and TCP 1433 is Microsoft SQL Server. RDP is 3389, which the stem says still works, and LDAP/LDAPS are 389 and 636."
       - id: np-1e-q23
         type: mcq
-        q: "A monitoring server must receive unsolicited SNMP alerts from switches and also collect their syslog messages. Which inbound ports must its host firewall allow?"
+        q: "A monitoring server must receive unsolicited SNMP alerts from switches and also collect their syslog messages. Which of the following inbound ports must the server's host firewall allow?"
         choices:
           - "UDP 161 and UDP 514"
           - "UDP 161 and UDP 123"
@@ -979,7 +979,7 @@ units:
         why: "SNMP traps are sent to UDP 162 on the manager, and syslog is received on UDP 514. UDP 161 is where the agents on the switches listen for the manager's polls, so it is an outbound flow from this server, not an inbound one."
       - id: np-1e-q24
         type: mcq
-        q: "The first packet captured from a newly connected PC is: source 0.0.0.0 port 68, destination 255.255.255.255 port 67. What is it?"
+        q: "The first packet captured from a newly connected PC is: source 0.0.0.0 port 68, destination 255.255.255.255 port 67. Which of the following is this packet?"
         choices:
           - "A DHCP Offer sent by a server"
           - "A DHCP Acknowledge sent by a server"
@@ -989,7 +989,7 @@ units:
         why: "A client with no address yet sends from 0.0.0.0, client port 68, to the broadcast address on server port 67: a Discover. Server messages such as Offer travel from port 67 to port 68, and a renewal is unicast from the client's leased address."
       - id: np-1e-q25
         type: mcq
-        q: "Two sites build an IPsec tunnel that must encrypt data. The firewall between them permits UDP 500 and IP protocol 51 only. Negotiation completes but no encrypted traffic passes. What else must be permitted?"
+        q: "Two sites build an IPSec tunnel that must encrypt data. The firewall between them permits UDP 500 and IP protocol 51 only. Negotiation completes, but no encrypted traffic passes. Which of the following must the firewall also permit?"
         choices:
           - "IP protocol 47 (GRE)"
           - "IP protocol 1 (ICMP)"
@@ -999,7 +999,7 @@ units:
         why: "Encryption in IPsec is done by ESP, IP protocol 50, which the firewall is dropping. Protocol 51 is AH, which authenticates but never encrypts, and UDP 500 is IKE, which explains why negotiation succeeded."
       - id: np-1e-q26
         type: mcq
-        q: "Two sites must exchange OSPF routing updates, which use multicast, across the internet, and the traffic must be encrypted. An IPsec tunnel on its own will not carry the multicast hellos. Which design is BEST?"
+        q: "Two sites must exchange OSPF routing updates, which use multicast, across the internet, and the traffic must be encrypted. An IPSec tunnel on its own will not carry the multicast hellos. Which of the following designs is BEST?"
         choices:
           - "A GRE tunnel with no additional protection"
           - "IPsec using AH instead of ESP"
@@ -1009,7 +1009,7 @@ units:
         why: "GRE can encapsulate multicast and routing protocols but has no encryption, so it is wrapped in IPsec to add confidentiality. GRE alone would carry the hellos in cleartext across the internet."
       - id: np-1e-q27
         type: mcq
-        q: "A capture shows one packet sent to 224.0.0.5 and a second sent to 255.255.255.255. Which traffic types are these, in that order?"
+        q: "A packet capture shows one packet sent to 224.0.0.5 and a second sent to 255.255.255.255. Which of the following identifies these traffic types, in that order?"
         choices:
           - "Multicast, then broadcast"
           - "Broadcast, then multicast"
@@ -1019,7 +1019,7 @@ units:
         why: "224.0.0.5 is in the Class D range (224 to 239), so it is multicast: delivered only to hosts that joined the group. 255.255.255.255 is the limited broadcast address, delivered to every host on the segment."
       - id: np-1e-q28
         type: mcq
-        q: "A router's configuration lists the IPv6 address 2001:0db8:0000:0042:0000:0000:0000:0001. Which is the shortest valid way to write it?"
+        q: "A router's configuration lists the IPv6 address 2001:0db8:0000:0042:0000:0000:0000:0001. Which of the following is the shortest valid way to write the address?"
         choices:
           - "2001:db8::42:0:0:0:1"
           - "2001:db8:0:42::1"
@@ -1029,32 +1029,32 @@ units:
         why: "Drop the leading zeros, then use '::' once, on the longest run of all-zero groups: here the three groups after 42, giving 2001:db8:0:42::1. Spending '::' on the single zero group after db8 gives a valid but longer address, and using it twice is invalid, because nobody could tell how many groups each '::' stands for."
       - id: np-1e-q29
         type: mcq
-        q: "A SIP trunk provider will accept call signalling from the company's phone system only if it is encrypted with TLS. The firewall already permits the phone system to reach the provider on TCP and UDP 5060. Which additional port must be permitted?"
+        q: "A SIP trunk provider will accept call signaling from the company's phone system only if it is encrypted with TLS. The firewall already permits the phone system to reach the provider on TCP and UDP 5060. Which of the following additional ports must the firewall permit?"
         choices: ["TCP 5061", "TCP 443", "UDP 5004", "TCP 3389"]
         answer: 0
         why: "SIP uses 5060 for unencrypted signalling and TCP 5061 for SIP over TLS. 443 is also a TLS port, but it belongs to HTTPS, and the provider wants SIP itself protected; UDP 5004 is commonly used for the RTP media stream, not for signalling."
 
       - id: np-1e-m01
         type: multi
-        q: "Which TWO of these are usable host addresses in the subnet 10.4.4.64/27?"
+        q: "Which of the following are usable host addresses in the subnet 10.4.4.64/27? (Choose two.)"
         choices: ["10.4.4.65", "10.4.4.94", "10.4.4.64", "10.4.4.95", "10.4.4.96", "10.4.4.63"]
         answers: [0, 1]
         why: "A /27 has a block of 32, so this subnet is .64 to .95: network .64, broadcast .95, usable hosts .65 to .94. .96 is the next subnet's network address and .63 is the previous subnet's broadcast."
       - id: np-1e-m02
         type: multi
-        q: "Which THREE of these addresses are in RFC 1918 private ranges?"
+        q: "Which of the following addresses are in RFC1918 private ranges? (Choose three.)"
         choices: ["10.255.0.1", "172.31.0.1", "192.168.255.1", "172.15.0.1", "192.169.0.1", "169.254.0.1"]
         answers: [0, 1, 2]
         why: "The private blocks are 10.0.0.0/8, 172.16.0.0/12 (172.16 to 172.31) and 192.168.0.0/16. 172.15 and 192.169 fall just outside them, and 169.254.0.1 is APIPA link-local, which is not an RFC 1918 range."
       - id: np-1e-m03
         type: multi
-        q: "Which TWO of these well-known ports belong to protocols that encrypt their traffic?"
+        q: "Which of the following well-known ports belong to protocols that encrypt their traffic? (Choose two.)"
         choices: ["TCP 22", "TCP 636", "TCP 23", "UDP 69", "TCP 80", "UDP 514"]
         answers: [0, 1]
         why: "TCP 22 is SSH and TCP 636 is LDAPS (LDAP over TLS). Telnet (23), TFTP (69), HTTP (80) and syslog (514) all send their data in cleartext."
       - id: np-1e-m04
         type: multi
-        q: "A firewall sits between two IPsec peers that use IKE and need encryption; there is no NAT in the path. Which TWO must it permit?"
+        q: "A firewall sits between two IPSec peers that use IKE and need encryption, and there is no NAT in the path. Which of the following must the firewall permit? (Choose two.)"
         choices:
           - "UDP port 500"
           - "IP protocol 50"
@@ -1065,13 +1065,13 @@ units:
         why: "IKE negotiates on UDP 500 and the encrypted data travels as ESP, IP protocol 50. Protocol 47 is GRE, which IPsec does not need, and the other two are SSH and TFTP."
       - id: np-1e-m05
         type: multi
-        q: "Which TWO of these protocols use UDP as their transport?"
+        q: "Which of the following protocols use UDP as their transport? (Choose two.)"
         choices: ["TFTP", "SNMP", "SSH", "Telnet", "FTP", "SMTP"]
         answers: [0, 1]
         why: "TFTP (UDP 69) and SNMP (UDP 161/162) are connectionless. SSH (22), Telnet (23), FTP (20/21) and SMTP (25) all run over TCP."
       - id: np-1e-m06
         type: multi
-        q: "An organisation owns 172.16.8.0/22. Which TWO of these subnets lie entirely inside that block?"
+        q: "An organization owns 172.16.8.0/22. Which of the following subnets lie entirely inside that block? (Choose two.)"
         choices:
           - "172.16.10.0/24"
           - "172.16.11.128/25"
@@ -1084,7 +1084,7 @@ units:
 
       - id: np-1e-o01
         type: order
-        q: "Put the events of a complete TCP conversation in order."
+        q: "Place the events of a complete TCP conversation in the correct order."
         steps:
           - "The client sends a SYN"
           - "The server replies with a SYN-ACK"
@@ -1094,7 +1094,7 @@ units:
         why: "TCP opens with the three-way handshake (SYN, SYN-ACK, ACK) before any data can flow, and closes gracefully with FIN/ACK exchanges afterwards."
       - id: np-1e-o02
         type: order
-        q: "An IPsec site-to-site VPN comes up between two gateways. Put the events in order."
+        q: "An IPSec site-to-site VPN comes up between two gateways. Place the events in the correct order."
         steps:
           - "The peers contact each other with IKE on UDP port 500"
           - "The peers authenticate each other and establish a protected IKE channel"
@@ -1103,7 +1103,7 @@ units:
         why: "IKE first builds an authenticated, protected channel, then uses it to agree the IPsec security associations; only after that can ESP carry encrypted user traffic."
       - id: np-1e-o03
         type: order
-        q: "You must build a VLSM addressing plan from a single block. Put the steps in order."
+        q: "A network administrator must build a VLSM addressing plan from a single block. Place the steps in the correct order."
         steps:
           - "List every segment with the number of hosts it needs"
           - "Sort the segments from the largest host count to the smallest"

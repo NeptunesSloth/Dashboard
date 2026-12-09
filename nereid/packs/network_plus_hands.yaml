@@ -206,7 +206,7 @@ units:
       - id: np-h-13
         type: lines
         domain: "3"
-        q: "A syslog collector receives the switch messages below. An alert fires for severity 3 (errors) and anything more severe. Which FOUR lines fire it?"
+        q: "A syslog collector receives the switch messages below. An alert fires for severity 3 (errors) and anything more severe. Which of the following lines fire the alert? (Choose four.)"
         lines:
           - "000412: Nov 30 09:14:02.118 UTC: %SYS-5-CONFIG_I: Configured from console by netadmin on vty0 (10.1.1.40)"
           - "000413: Nov 30 09:14:31.502 UTC: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/14, changed state to down"
@@ -254,7 +254,7 @@ units:
       - id: np-h-16
         type: lines
         domain: "4"
-        q: "A user on 10.10.4.37 says HTTPS sites suddenly show certificate warnings. The default gateway 10.10.4.1 has the MAC address 70-10-6f-c2-8e-01 (read from the router itself). Below is the PC's ARP cache. Which TWO lines show an on-path attack by ARP poisoning?"
+        q: "A user on 10.10.4.37 reports that HTTPS sites suddenly show certificate warnings. The default gateway 10.10.4.1 has the MAC address 70-10-6f-c2-8e-01 (read from the router itself). Below is the PC's ARP cache. Which of the following lines show an on-path attack by ARP poisoning? (Choose two.)"
         lines:
           - 'C:\Users\pat>arp -a'
           - "Interface: 10.10.4.37 --- 0x7"
@@ -274,7 +274,7 @@ units:
       - id: np-h-17
         type: lines
         domain: "5"
-        q: "Copies to the file server FILESRV-02 have crawled since someone set its switch port and its NIC by hand last week. Which FOUR lines are evidence of a duplex mismatch: the two settings that disagree and the two counters the mismatch drives up?"
+        q: "Copies to the file server FILESRV-02 have crawled since someone set its switch port and its NIC by hand last week. Which of the following lines are evidence of a duplex mismatch: the two settings that disagree and the two counters the mismatch drives up? (Choose four.)"
         lines:
           - "SW1# show interfaces GigabitEthernet1/0/5"
           - "GigabitEthernet1/0/5 is up, line protocol is up (connected)"
@@ -295,7 +295,7 @@ units:
       - id: np-h-18
         type: lines
         domain: "5"
-        q: "Third-floor staff (VLAN 30, 10.30.8.0/24) came in to find their laptops on 169.254 addresses; other floors are fine. Below is the DHCP server's log. Which THREE lines show why?"
+        q: "Third-floor staff (VLAN 30, 10.30.8.0/24) came in to find their laptops on 169.254 addresses, and other floors are fine. Below is the DHCP server's log. Which of the following lines show the reason? (Choose three.)"
         lines:
           - "Nov 30 08:01:12 dhcp01 dhcpd[912]: DHCPREQUEST for 10.30.8.44 from 4c:cc:6a:12:9e:01 via 10.30.8.1"
           - "Nov 30 08:01:12 dhcp01 dhcpd[912]: DHCPACK on 10.30.8.44 to 4c:cc:6a:12:9e:01 (LAPTOP-14) via 10.30.8.1"
