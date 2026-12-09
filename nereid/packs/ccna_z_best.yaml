@@ -33,7 +33,7 @@ units:
       - id: cn-1b2-b01
         type: mcq
         best: true
-        q: "Two buildings on one campus are 1.2 km apart, and the company owns an empty duct between them. It needs a 10 Gbps link that is immune to electrical interference and carries no monthly fee. Which is the BEST choice?"
+        q: "Two buildings on one campus are 1.2 km apart, and the company owns an empty duct between them. It needs a 10 Gbps link that is immune to electrical interference and carries no monthly fee. Which solution is BEST?"
         choices:
           - "Multimode OM4 fibre with 10GBASE-SR optics"
           - "A point-to-point wireless bridge between the roofs"
@@ -50,7 +50,7 @@ units:
       - id: cn-1b2-b02
         type: mcq
         best: true
-        q: "'show interfaces Gi0/14' on an access switch shows 'Full-duplex, 1000Mb/s', thousands of input errors that are almost all CRC errors, and no collisions, runts or giants. The PC at the other end also reports 1000 Mbps full duplex. What is the MOST likely cause?"
+        q: "Refer to the exhibit. 'show interfaces Gi0/14' on an access switch shows 'Full-duplex, 1000Mb/s', thousands of input errors that are almost all CRC errors, and no collisions, runts or giants. The PC at the other end also reports 1000 Mbps full duplex. What is the MOST likely cause?"
         choices:
           - "A damaged cable or electrical noise along the run"
           - "A duplex mismatch between the switch port and the PC"
@@ -84,7 +84,7 @@ units:
       - id: cn-1b2-b05
         type: mcq
         best: true
-        q: "Company A uses 10.0.0.0/8 throughout; Company B, which it has just bought, uses 192.168.0.0/16 throughout. A new site needs about 4,000 host addresses, must not overlap either company, and will be routed across the merged WAN. Which block is BEST?"
+        q: "Company A uses 10.0.0.0/8 throughout; Company B, which it has just bought, uses 192.168.0.0/16 throughout. A new site needs about 4,000 host addresses, must not overlap either company, and will be routed across the merged WAN. Which address block is BEST?"
         choices:
           - "172.16.0.0/20, from the RFC 1918 private range"
           - "An unused-looking /20 taken from 10.0.0.0/8"
@@ -170,7 +170,7 @@ units:
       - id: cn-1b2-b11
         type: mcq
         best: true
-        q: "A dense open-plan office has 30 APs on 5 GHz. Most traffic is web and voice, and the main complaint is co-channel interference between neighbouring APs. Which channel width is BEST?"
+        q: "A dense open-plan office has 30 APs on 5 GHz. Most traffic is web and voice, and the main complaint is co-channel interference between neighboring APs. Which channel width is BEST?"
         choices:
           - "80 MHz, for the highest throughput per client"
           - "20 MHz, to give the most non-overlapping channels"
@@ -187,7 +187,7 @@ units:
       - id: cn-1b2-b12
         type: mcq
         best: true
-        q: "Users in a newly fitted-out wing report weak Wi-Fi near a new concrete stairwell and a room full of metal racks. Which should be done FIRST?"
+        q: "Users in a newly fitted-out wing report weak Wi-Fi near a new concrete stairwell and a room full of metal racks. Which action should be taken FIRST?"
         choices:
           - "Raise the transmit power of the nearest APs"
           - "Install an extra AP in the corridor by the stairwell"
@@ -204,7 +204,7 @@ units:
       - id: cn-1b2-b13
         type: mcq
         best: true
-        q: "Twelve old physical servers, a mix of Windows Server and Linux, are to be consolidated onto two new hosts. Performance and isolation between workloads matter most. Which is BEST?"
+        q: "Twelve old physical servers, a mix of Windows Server and Linux, are to be consolidated onto two new hosts. Performance and isolation between workloads matter most. Which solution is BEST?"
         choices:
           - "A type 2 hypervisor on a Windows Server install on each host"
           - "Containers on a Linux host for all twelve workloads"
@@ -221,7 +221,7 @@ units:
       - id: cn-4b2-b04
         type: mcq
         best: true
-        q: "A Layer 3 switch routes 15 user VLANs. All clients must get their addresses from one central DHCP server, 10.99.0.5, in the data centre. Which is BEST?"
+        q: "A Layer 3 switch routes 15 user VLANs. All clients must get their addresses from one central DHCP server, 10.99.0.5, in the data center. Which configuration is BEST?"
         choices:
           - "A DHCP server in each of the 15 VLANs"
           - "'ip helper-address 10.99.0.5' on each of the 15 SVIs"
@@ -238,7 +238,7 @@ units:
       - id: cn-5b2-b11
         type: mcq
         best: true
-        q: "A warehouse has 40 handheld scanners that support only WPA2-Personal, and new laptops that support WPA3. Everything must stay on one SSID, and new devices should use WPA3 now. Which is BEST?"
+        q: "A warehouse has 40 handheld scanners that support only WPA2-Personal, and new laptops that support WPA3. Everything must stay on one SSID, and new devices should use WPA3 now. Which configuration is BEST?"
         choices:
           - "WPA2/WPA3 transition mode on the SSID"
           - "WPA2-Personal only, until the scanners are replaced"
@@ -255,7 +255,7 @@ units:
       - id: cn-5b2-b12
         type: mcq
         best: true
-        q: "The WPA2 pre-shared key of a staff WLAN was known to an employee who was dismissed this morning. Security must be restored today; a move to 802.1X is planned for next quarter. Which should be done FIRST?"
+        q: "The WPA2 pre-shared key of a staff WLAN was known to an employee who was dismissed this morning. Security must be restored today; a move to 802.1X is planned for next quarter. Which action should be taken FIRST?"
         choices:
           - "Bring the 802.1X project forward and deploy it this week"
           - "Hide the SSID"
@@ -313,7 +313,7 @@ units:
       - id: cn-2b2-b02
         type: mcq
         best: true
-        q: "D1 is root for all VLANs. A switch run by another team, connected on D1's Gi1/0/24, is sometimes set to priority 0 and takes over as root, re-routing the whole campus. That team's users must keep their connectivity. Which is BEST?"
+        q: "D1 is root for all VLANs. A switch run by another team, connected on D1's Gi1/0/24, is sometimes set to priority 0 and takes over as root, re-routing the whole campus. That team's users must keep their connectivity. Which configuration is BEST?"
         choices:
           - "'spanning-tree bpduguard enable' on D1 Gi1/0/24"
           - "'spanning-tree bpdufilter enable' on D1 Gi1/0/24"
@@ -347,7 +347,7 @@ units:
       - id: cn-2b2-b04
         type: mcq
         best: true
-        q: "A fibre uplink between two switches sometimes fails in one direction only. The non-designated end then stops receiving BPDUs, moves its blocked port to forwarding, and a loop forms. Which feature on that port BEST prevents this?"
+        q: "A fiber uplink between two switches sometimes fails in one direction only. The non-designated end then stops receiving BPDUs, moves its blocked port to forwarding, and a loop forms. Which feature on that port BEST prevents this?"
         choices:
           - "Root guard"
           - "BPDU guard"
@@ -364,7 +364,7 @@ units:
       - id: cn-2b2-b05
         type: mcq
         best: true
-        q: "Two links join a Cisco access switch to another vendor's distribution switch, and spanning tree blocks one of them. Both links must carry traffic, and a mis-cabled member must be detected rather than cause a loop. Which configuration on the Cisco member ports is BEST?"
+        q: "Two links connect a Cisco access switch to another vendor's distribution switch, and spanning tree blocks one of them. Both links must carry traffic, and a mis-cabled member must be detected rather than cause a loop. Which configuration on the Cisco member ports is BEST?"
         choices:
           - "'channel-group 1 mode active'"
           - "'channel-group 1 mode desirable'"
@@ -381,7 +381,7 @@ units:
       - id: cn-2b2-b06
         type: mcq
         best: true
-        q: "On a Catalyst 9300 (IOS XE), 'show etherchannel summary' shows 'Po1(SU) LACP Gi1/0/1(P) Gi1/0/2(s)', where (s) means suspended: the switch will not bundle Gi1/0/2 with Gi1/0/1. The cable on Gi1/0/2 tests good, and LACP is configured on both ends. Which should be done FIRST?"
+        q: "Refer to the exhibit. On a Catalyst 9300 (IOS XE), 'show etherchannel summary' shows 'Po1(SU) LACP Gi1/0/1(P) Gi1/0/2(s)', where (s) means suspended: the switch will not bundle Gi1/0/2 with Gi1/0/1. The cable on Gi1/0/2 tests good, and LACP is configured on both ends. Which action should be taken FIRST?"
         choices:
           - "Remove Gi1/0/2 from the bundle and add it back"
           - "Replace the cable on Gi1/0/2"
@@ -398,7 +398,7 @@ units:
       - id: cn-2b2-b07
         type: mcq
         best: true
-        q: "Two Layer 3 core switches must route between each other over two 10 Gbps links. The design calls for one routing adjacency, one IP subnet, both links in use, and no spanning tree on the path. Which is BEST?"
+        q: "Two Layer 3 core switches must route between each other over two 10 Gbps links. The design calls for one routing adjacency, one IP subnet, both links in use, and no spanning tree on the path. Which solution is BEST?"
         choices:
           - "Two routed links in different subnets, with equal-cost OSPF paths"
           - "A Layer 3 EtherChannel, addressed on 'interface port-channel 1'"
@@ -432,7 +432,7 @@ units:
       - id: cn-2b2-b09
         type: mcq
         best: true
-        q: "Each desk has one cable, to an IP phone with the PC plugged into the phone. Phones must be in VLAN 150 and PCs in VLAN 10. Which switch-port configuration is BEST?"
+        q: "Each desk has one cable, to an IP phone with the PC connected to the phone. Phones must be in VLAN 150 and PCs in VLAN 10. Which switch-port configuration is BEST?"
         choices:
           - "'switchport mode access', 'switchport access vlan 10' and 'switchport voice vlan 150'"
           - "'switchport mode trunk', allowed VLANs 10 and 150, native VLAN 10"
@@ -483,7 +483,7 @@ units:
       - id: cn-2b2-b12
         type: mcq
         best: true
-        q: "A new third-party switch is cabled to a Cisco core switch. From the Cisco CLI, the team must see the neighbour's name, port and management address. Which is BEST?"
+        q: "A new third-party switch is cabled to a Cisco core switch. From the Cisco CLI, the team must see the neighbor's name, port and management address. Which approach is BEST?"
         choices:
           - "Make sure CDP is enabled on the Cisco port"
           - "Find the neighbour's MAC in 'show mac address-table'"
@@ -534,7 +534,7 @@ units:
       - id: cn-1b2-b19
         type: mcq
         best: true
-        q: "One new access point needs 802.3at (PoE+, up to 30 W). Its switch port supplies only 802.3af (up to 15.4 W). There is no power outlet in the ceiling and no budget for a new switch. Which is BEST?"
+        q: "One new access point needs 802.3at (PoE+, up to 30 W). Its switch port supplies only 802.3af (up to 15.4 W). There is no power outlet in the ceiling and no budget for a new switch. Which solution is BEST?"
         choices:
           - "Replace the access switch with a PoE+ model"
           - "Run the AP with radios disabled so it fits on 802.3af power"
@@ -576,7 +576,7 @@ units:
       - id: cn-3b2-b01
         type: mcq
         best: true
-        q: "R1's only default route is 'ip route 0.0.0.0 0.0.0.0 198.51.100.1' through ISP A on Gi0/1, a direct fibre that goes down whenever ISP A fails. A link to ISP B (next hop 203.0.113.1, on Gi0/2) must carry traffic only while ISP A is down. Which command is BEST?"
+        q: "R1's only default route is 'ip route 0.0.0.0 0.0.0.0 198.51.100.1' through ISP A on Gi0/1, a direct fiber that goes down whenever ISP A fails. A link to ISP B (next hop 203.0.113.1, on Gi0/2) must carry traffic only while ISP A is down. Which command is BEST?"
         choices:
           - "'ip route 0.0.0.0 0.0.0.0 203.0.113.1 10'"
           - "'ip route 0.0.0.0 0.0.0.0 203.0.113.1'"
@@ -593,7 +593,7 @@ units:
       - id: cn-3b2-b02
         type: mcq
         best: true
-        q: "All of 10.50.0.0/24 is reached through R2. Traffic to one server, 10.50.0.25, must instead go through a firewall at 10.0.0.9, and nothing else may change. Which is BEST?"
+        q: "All of 10.50.0.0/24 is reached through R2. Traffic to one server, 10.50.0.25, must instead go through a firewall at 10.0.0.9, and nothing else may change. Which command is BEST?"
         choices:
           - "Point the existing /24 route at 10.0.0.9"
           - "'ip route 10.50.0.25 255.255.255.255 10.0.0.9'"
@@ -610,7 +610,7 @@ units:
       - id: cn-3b2-b03
         type: mcq
         best: true
-        q: "A branch router has one LAN and a single WAN link to headquarters, with no backup path. It must send everything non-local to headquarters with the least configuration and CPU. Which is BEST?"
+        q: "A branch router has one LAN and a single WAN link to headquarters, with no backup path. It must send everything non-local to headquarters with the least configuration and CPU. Which configuration is BEST?"
         choices:
           - "Run OSPF with headquarters and learn every route"
           - "A static route for each headquarters subnet"
@@ -644,7 +644,7 @@ units:
       - id: cn-3b2-b05
         type: mcq
         best: true
-        q: "A distribution router runs OSPF on 14 interfaces: 12 user-VLAN SVIs and 2 uplinks to the core. Hellos must go out only on the uplinks, and all 14 subnets must still be advertised. Which is BEST?"
+        q: "A distribution router runs OSPF on 14 interfaces: 12 user-VLAN SVIs and 2 uplinks to the core. Hellos must go out only on the uplinks, and all 14 subnets must still be advertised. Which configuration is BEST?"
         choices:
           - "'passive-interface default', then 'no passive-interface' for the two uplinks"
           - "'passive-interface' for each of the 12 SVIs"
@@ -678,7 +678,7 @@ units:
       - id: cn-3b2-b07
         type: mcq
         best: true
-        q: "Two routers were built from one template that contains 'router-id 1.1.1.1' under 'router ospf 1', and the logs show duplicate router ID messages. R2's ID must become 2.2.2.2 with the least disruption. Which is BEST?"
+        q: "Two routers were built from one template that contains 'router-id 1.1.1.1' under 'router ospf 1', and the logs show duplicate router ID messages. R2's ID must become 2.2.2.2 with the least disruption. Which action is BEST?"
         choices:
           - "Save the configuration and reload R2 in a maintenance window"
           - "On R2, 'router-id 2.2.2.2' under 'router ospf 1', then 'clear ip ospf process'"
@@ -695,7 +695,7 @@ units:
       - id: cn-3b2-b08
         type: mcq
         best: true
-        q: "Four routers share one Ethernet segment in OSPF area 0. R1 is the most powerful and must be DR; R4 is a small router that must never be DR or BDR. R3 is DR now. Which is BEST?"
+        q: "Four routers share one Ethernet segment in OSPF area 0. R1 is the most powerful and must be DR; R4 is a small router that must never be DR or BDR. R3 is DR now. Which action is BEST?"
         choices:
           - "Set 'ip ospf priority 255' on R1's segment interface"
           - "Give R1 the highest router ID on the segment"
@@ -712,7 +712,7 @@ units:
       - id: cn-3b2-b09
         type: mcq
         best: true
-        q: "Two routers are joined by one Ethernet cable with nothing else on the link. The team wants their adjacency to form faster and wants no DR or BDR election and no network LSA for the link. Which is BEST?"
+        q: "Two routers are connected by one Ethernet cable with nothing else on the link. The team wants their adjacency to form faster and wants no DR or BDR election and no network LSA for the link. Which configuration is BEST?"
         choices:
           - "'ip ospf network point-to-point' on both interfaces"
           - "'ip ospf priority 0' on one of the two interfaces"
@@ -729,7 +729,7 @@ units:
       - id: cn-3b2-b10
         type: mcq
         best: true
-        q: "Between R1 and R5, OSPF prefers a slow backup link because its total cost is lower than the main path's. Only this path choice may change; no other link's cost may move. Which is BEST?"
+        q: "Between R1 and R5, OSPF prefers a slow backup link because its total cost is lower than the main path's. Only this path choice may change; no other link's cost may move. Which change is BEST?"
         choices:
           - "'auto-cost reference-bandwidth 100000' on every router"
           - "'bandwidth' on the backup interfaces, set to the link's real speed"
@@ -746,7 +746,7 @@ units:
       - id: cn-3b2-b11
         type: mcq
         best: true
-        q: "Edge router R1 has 'ip route 0.0.0.0 0.0.0.0 203.0.113.1' to the ISP. Twenty internal OSPF routers need a default route towards R1, and should lose it if R1 loses its own. Which is BEST?"
+        q: "Edge router R1 has 'ip route 0.0.0.0 0.0.0.0 203.0.113.1' to the ISP. Twenty internal OSPF routers need a default route toward R1, and should lose it if R1 loses its own. Which configuration is BEST?"
         choices:
           - "A static default on each of the 20 routers, pointing towards R1"
           - "'default-information originate' under 'router ospf 1' on R1"
@@ -763,7 +763,7 @@ units:
       - id: cn-3b2-b12
         type: mcq
         best: true
-        q: "A new OSPF neighbour on Gi0/0 never appears in 'show ip ospf neighbor'. The link is up/up and pings across it succeed. The router is a busy production device. Which should be run FIRST?"
+        q: "A new OSPF neighbor on Gi0/0 never appears in 'show ip ospf neighbor'. The link is up/up and pings across it succeed. The router is a busy production device. Which command should be run FIRST?"
         choices:
           - "'debug ip ospf adj' on both routers"
           - "'clear ip ospf process' on the busy router"
@@ -780,7 +780,7 @@ units:
       - id: cn-3b2-b13
         type: mcq
         best: true
-        q: "The ISP routes the company's public block 203.0.113.0/24 to edge router R1, and R1's default route points back at the ISP. Packets for unused addresses in the block bounce between R1 and the ISP until their TTL expires. Which is BEST on R1?"
+        q: "The ISP routes the company's public block 203.0.113.0/24 to edge router R1, and R1's default route points back at the ISP. Packets for unused addresses in the block bounce between R1 and the ISP until their TTL expires. Which configuration is BEST on R1?"
         choices:
           - "'ip route 203.0.113.0 255.255.255.0 Null0'"
           - "An inbound ACL on the WAN interface denying each unused address"
@@ -797,7 +797,7 @@ units:
       - id: cn-3b2-b14
         type: mcq
         best: true
-        q: "R1's static IPv6 default route (AD 1) goes to ISP A. ISP B, on Gi0/2, gives only its link-local next hop, FE80::B. ISP B must be used only if the route to ISP A disappears. Which is BEST?"
+        q: "R1's static IPv6 default route (AD 1) goes to ISP A. ISP B, on Gi0/2, gives only its link-local next hop, FE80::B. ISP B must be used only if the route to ISP A disappears. Which command is BEST?"
         choices:
           - "'ipv6 route ::/0 GigabitEthernet0/2 FE80::B'"
           - "'ipv6 route 2000::/3 GigabitEthernet0/2 FE80::B'"
@@ -814,7 +814,7 @@ units:
       - id: cn-3b2-b15
         type: mcq
         best: true
-        q: "Two routers from different vendors must share a virtual default gateway for a user VLAN, so that hosts keep working if either router fails. Which is BEST?"
+        q: "Two routers from different vendors must share a virtual default gateway for a user VLAN, so that hosts keep working if either router fails. Which protocol is BEST?"
         choices:
           - "HSRP"
           - "GLBP"
@@ -848,7 +848,7 @@ units:
       - id: cn-3b2-b17
         type: mcq
         best: true
-        q: "R1 and R2 run HSRP for ten VLANs, with R1 active for all ten and R2 idle. The team wants both routers forwarding while keeping HSRP and per-VLAN failover. Which is BEST?"
+        q: "R1 and R2 run HSRP for ten VLANs, with R1 active for all ten and R2 idle. The team wants both routers forwarding while keeping HSRP and per-VLAN failover. Which design is BEST?"
         choices:
           - "Replace HSRP with GLBP"
           - "R1 active for five VLANs, R2 for the other five, via group priorities"
@@ -865,7 +865,7 @@ units:
       - id: cn-3b2-b18
         type: mcq
         best: true
-        q: "During a maintenance window, after an HSRP change on R1 and R2, test hosts in VLAN 20 cannot reach their gateway 10.1.20.1. Which should be done FIRST?"
+        q: "During a maintenance window, after an HSRP change on R1 and R2, test hosts in VLAN 20 cannot reach their gateway 10.1.20.1. Which action should be taken FIRST?"
         choices:
           - "Reload both routers"
           - "Ping 10.1.20.1 from each router and from a host"
@@ -882,7 +882,7 @@ units:
       - id: cn-3b2-b19
         type: mcq
         best: true
-        q: "R1 has 'ip route 192.168.0.0 255.255.0.0 10.0.0.2' out of Gi0/0. It now needs a route for 10.5.0.0/16 via 192.168.1.2 on Gi0/1. The new route must leave the table as soon as Gi0/1 goes down, and must not rely on proxy ARP. Which is BEST?"
+        q: "R1 has 'ip route 192.168.0.0 255.255.0.0 10.0.0.2' out of Gi0/0. It now needs a route for 10.5.0.0/16 via 192.168.1.2 on Gi0/1. The new route must leave the table as soon as Gi0/1 goes down, and must not rely on proxy ARP. Which command is BEST?"
         choices:
           - "'ip route 10.5.0.0 255.255.0.0 192.168.1.2'"
           - "'ip route 10.5.0.0 255.255.0.0 GigabitEthernet0/1'"
@@ -899,7 +899,7 @@ units:
       - id: cn-3b2-b20
         type: mcq
         best: true
-        q: "A Layer 2 access switch with IP routing disabled has its management address 10.1.99.10/24 on 'interface vlan 99'. It must reach a monitoring server in another subnet. Which is BEST?"
+        q: "A Layer 2 access switch with IP routing disabled has its management address 10.1.99.10/24 on 'interface vlan 99'. It must reach a monitoring server in another subnet. Which command is BEST?"
         choices:
           - "'ip route 0.0.0.0 0.0.0.0 10.1.99.1'"
           - "'ip default-gateway 10.1.99.1'"
@@ -916,7 +916,7 @@ units:
       - id: cn-3b2-b21
         type: mcq
         best: true
-        q: "Two routers connect through media converters, so their interfaces stay up when the fibre between them breaks. OSPF takes 40 seconds to notice; the target is under 5 seconds. Which is BEST?"
+        q: "Two routers connect through media converters, so their interfaces stay up when the fiber between them breaks. OSPF takes 40 seconds to notice; the target is under 5 seconds. Which configuration is BEST?"
         choices:
           - "'ip ospf hello-interval 1' and 'ip ospf dead-interval 4' on both routers' interfaces"
           - "'ip ospf hello-interval 1' and 'ip ospf dead-interval 4' on R1's interface only"
@@ -933,7 +933,7 @@ units:
       - id: cn-3b2-b22
         type: mcq
         best: true
-        q: "A traceroute to 10.8.8.8 shows replies alternating between R1 (10.0.12.1) and R2 (10.0.12.2) until it gives up. Which should be done FIRST?"
+        q: "A traceroute to 10.8.8.8 shows replies alternating between R1 (10.0.12.1) and R2 (10.0.12.2) until it gives up. Which action should be taken FIRST?"
         choices:
           - "Clear the routing tables on both routers"
           - "Add a static route on R2 for 10.8.8.0/24"
@@ -967,7 +967,7 @@ units:
       - id: cn-3b2-b24
         type: mcq
         best: true
-        q: "R1 learns 10.1.0.0/16 by OSPF through R2. Traffic to 10.1.1.0/24 must now go through R3 (10.0.13.3), and everything else in 10.1.0.0/16 must stay on R2. Which is BEST?"
+        q: "R1 learns 10.1.0.0/16 by OSPF through R2. Traffic to 10.1.1.0/24 must now go through R3 (10.0.13.3), and everything else in 10.1.0.0/16 must stay on R2. Which command is BEST?"
         choices:
           - "'ip route 10.1.0.0 255.255.0.0 10.0.13.3'"
           - "'ip route 10.1.1.0 255.255.255.0 10.0.13.3'"
@@ -984,7 +984,7 @@ units:
       - id: cn-3b2-b25
         type: mcq
         best: true
-        q: "A hub connects to 25 branch routers over a private WAN, and branches add or move LAN subnets most weeks. Some branches have two WAN links. Routes must update by themselves and move to the second link when the first fails. Which is BEST?"
+        q: "A hub connects to 25 branch routers over a private WAN, and branches add or move LAN subnets most weeks. Some branches have two WAN links. Routes must update by themselves and move to the second link when the first fails. Which solution is BEST?"
         choices:
           - "Single-area OSPF on the hub and all branches"
           - "Static routes on the hub for every branch subnet, with floating backups"
@@ -1040,7 +1040,7 @@ units:
       - id: cn-4b2-b02
         type: mcq
         best: true
-        q: "A mail server, 10.1.1.10, must be reachable from the internet on TCP 25, 587 and 993, and on any port added later, at its own public address 203.0.113.10. The company has a /29 of public addresses. Which is BEST?"
+        q: "A mail server, 10.1.1.10, must be reachable from the internet on TCP 25, 587 and 993, and on any port added later, at its own public address 203.0.113.10. The company has a /29 of public addresses. Which configuration is BEST?"
         choices:
           - "'ip nat inside source static 10.1.1.10 203.0.113.10'"
           - "Three static PAT entries, one for each port"
@@ -1074,7 +1074,7 @@ units:
       - id: cn-4b2-b10
         type: mcq
         best: true
-        q: "A web server moved to a new IP address yesterday and its DNS A record was updated. Some PCs still reach the old server. Which should be done FIRST on an affected PC?"
+        q: "A web server moved to a new IP address yesterday and its DNS A record was updated. Some PCs still reach the old server. Which action should be taken FIRST on an affected PC?"
         choices:
           - "'ipconfig /flushdns', to clear the PC's cached answer"
           - "Add the new address to the PC's hosts file"
@@ -1117,7 +1117,7 @@ units:
       - id: cn-5b2-b01
         type: mcq
         best: true
-        q: "Only the management subnet 10.99.0.0/24 may open SSH sessions to a router that has 12 interfaces. Which is BEST?"
+        q: "Only the management subnet 10.99.0.0/24 may open SSH sessions to a router that has 12 interfaces. Which solution is BEST?"
         choices:
           - "An extended ACL inbound on all 12 interfaces permitting SSH only from 10.99.0.0/24"
           - "'access-class' on the vty lines with a standard ACL for 10.99.0.0/24"
@@ -1134,7 +1134,7 @@ units:
       - id: cn-5b2-b02
         type: mcq
         best: true
-        q: "A small router with no firewall feature set connects to the internet. Inside users may open any TCP session outwards; from outside, only replies to those sessions may enter. Which inbound entry on the WAN interface BEST meets this?"
+        q: "A small router with no firewall feature set connects to the internet. Inside users may open any TCP session outward; from outside, only replies to those sessions may enter. Which inbound entry on the WAN interface BEST meets this?"
         choices:
           - "'deny ip any any'"
           - "'permit tcp any any range 1024 65535'"
@@ -1151,7 +1151,7 @@ units:
       - id: cn-5b2-b03
         type: mcq
         best: true
-        q: "Twice this month a user plugged a home router into a wall port, and it handed out wrong addresses to the whole floor. The access switches support all the usual Layer 2 security features. Which control BEST prevents a repeat?"
+        q: "Twice this month a user connected a home router to a wall port, and it handed out wrong addresses to the whole floor. The access switches support all the usual Layer 2 security features. Which control BEST prevents a repeat?"
         choices:
           - "DHCP snooping, trusting only the uplink to the real server"
           - "Port security with a maximum of one MAC address"
@@ -1168,7 +1168,7 @@ units:
       - id: cn-5b2-b04
         type: mcq
         best: true
-        q: "A laptop in VLAN 10 answers ARP requests for the default gateway's address and intercepts traffic. All hosts get addresses by DHCP, and DHCP snooping is already running. Which is BEST?"
+        q: "A laptop in VLAN 10 answers ARP requests for the default gateway's address and intercepts traffic. All hosts get addresses by DHCP, and DHCP snooping is already running. Which configuration is BEST?"
         choices:
           - "Static ARP entries for the default gateway on every PC"
           - "Port security on every access port"
@@ -1219,7 +1219,7 @@ units:
       - id: cn-5b2-b09
         type: mcq
         best: true
-        q: "Twelve branches must reach headquarters over the internet. Every user at every branch needs access at all times, and no software may be installed on branch PCs. Which VPN is BEST?"
+        q: "Twelve branches must reach headquarters over the internet. Every user at every branch needs access at all times, and no software may be installed on branch PCs. Which VPN type is BEST?"
         choices:
           - "A remote-access VPN client on each branch PC"
           - "Site-to-site IPsec between each branch router and headquarters"
@@ -1236,7 +1236,7 @@ units:
       - id: cn-5b2-b10
         type: mcq
         best: true
-        q: "Staff working from home on company-managed laptops need full access to every internal application, including non-web ones, as if they were in the office. Which is BEST?"
+        q: "Staff working from home on company-managed laptops need full access to every internal application, including non-web ones, as if they were in the office. Which solution is BEST?"
         choices:
           - "A clientless TLS VPN portal"
           - "Site-to-site VPN to each employee's home router"
@@ -1270,7 +1270,7 @@ units:
       - id: cn-5b2-b15
         type: mcq
         best: true
-        q: "An engineer is about to apply a new inbound ACL to the only interface through which she reaches a remote router over SSH. Which should she do FIRST?"
+        q: "An engineer is about to apply a new inbound ACL to the only interface through which she reaches a remote router over SSH. Which action should the engineer take FIRST?"
         choices:
           - "Check the saved configuration is good, then enter 'reload in 10'"
           - "Apply the ACL and test it at once"
@@ -1304,7 +1304,7 @@ units:
       - id: cn-2b2-b18
         type: mcq
         best: true
-        q: "Routers authenticate administrators against two TACACS+ servers. If neither server answers, admins must still log in with a named local break-glass account, but that account must not work while a server is reachable. Which command is BEST?"
+        q: "Routers authenticate administrators against two TACACS+ servers. If neither server answers, administrators must still log in with a named local break-glass account, but that account must not work while a server is reachable. Which command is BEST?"
         choices:
           - "'aaa authentication login default local group tacacs+'"
           - "'aaa authentication login default group tacacs+'"
@@ -1348,7 +1348,7 @@ units:
       - id: cn-6b2-b01
         type: mcq
         best: true
-        q: "Engineers sometimes change switches by hand. Each night the team wants to know which of its 400 switches no longer match the approved configuration, without changing anything. Which is BEST?"
+        q: "Engineers sometimes change switches by hand. Each night the team wants to know which of its 400 switches no longer match the approved configuration, without changing anything. Which solution is BEST?"
         choices:
           - "An engineer reviews ten random switches each week"
           - "Push the approved configuration to all switches every night"
@@ -1365,7 +1365,7 @@ units:
       - id: cn-6b2-b02
         type: mcq
         best: true
-        q: "A campus of 150 switches is managed by Catalyst Center. A new QoS policy must be applied the same way to every access port, and any switch added later must get it automatically. Which is BEST?"
+        q: "A campus of 150 switches is managed by Catalyst Center. A new QoS policy must be applied the same way to every access port, and any switch added later must get it automatically. Which approach is BEST?"
         choices:
           - "Define the policy once in Catalyst Center"
           - "Paste the commands from a text file into each switch"
@@ -1416,7 +1416,7 @@ units:
       - id: cn-6b2-b07
         type: mcq
         best: true
-        q: "A new Ansible playbook will change the SNMP configuration on 300 switches. Which should be done FIRST?"
+        q: "A new Ansible playbook will change the SNMP configuration on 300 switches. Which action should be taken FIRST?"
         choices:
           - "Run it against all 300 switches during a maintenance window"
           - "Run it against all 300 with a rollback playbook ready"
@@ -1467,7 +1467,7 @@ units:
       - id: cn-2b2-b14
         type: mcq
         best: true
-        q: "A company has 40 small branches with two APs each and no IT staff. It wants central management and will not buy or run any WLAN controller, at the branches or at headquarters. Which is BEST?"
+        q: "A company has 40 small branches with two APs each and no IT staff. It wants central management and will not buy or run any WLAN controller, at the branches or at headquarters. Which solution is BEST?"
         choices:
           - "Autonomous APs configured one by one"
           - "Lightweight APs in FlexConnect mode joined to a controller at headquarters"
@@ -1484,7 +1484,7 @@ units:
       - id: cn-4b2-b05
         type: mcq
         best: true
-        q: "A router must tell the NMS at once when an interface goes down, and must send the alert again if the NMS does not confirm receipt. Which is BEST?"
+        q: "A router must tell the NMS at once when an interface goes down, and must send the alert again if the NMS does not confirm receipt. Which feature is BEST?"
         choices:
           - "SNMP informs"
           - "SNMP traps"
@@ -1501,7 +1501,7 @@ units:
       - id: cn-4b2-b06
         type: mcq
         best: true
-        q: "After a router crashed and reloaded, the messages leading up to the crash were gone. Logs must survive future reloads and be kept centrally. Which is BEST?"
+        q: "After a router crashed and reloaded, the messages leading up to the crash were gone. Logs must survive future reloads and be kept centrally. Which configuration is BEST?"
         choices:
           - "'logging buffered 64000', to keep many more messages in memory"
           - "'logging console debugging'"
@@ -1518,7 +1518,7 @@ units:
       - id: cn-4b2-b07
         type: mcq
         best: true
-        q: "A syslog server is overwhelmed because routers send it debugging-level messages. It must still receive warnings and everything more severe. Which is BEST on the routers?"
+        q: "A syslog server is overwhelmed because routers send it debugging-level messages. It must still receive warnings and everything more severe. Which configuration is BEST on the routers?"
         choices:
           - "'logging trap errors'"
           - "'logging trap warnings'"
@@ -1637,7 +1637,7 @@ units:
 
       - id: cn-1a-q04
         type: mcq
-        q: "A data-centre fabric has 4 spine switches and 10 leaf switches. An eleventh leaf is added. Following the spine-leaf rules, how many fabric uplinks does the new leaf need?"
+        q: "A data-center fabric has 4 spine switches and 10 leaf switches. An eleventh leaf is added. Following the spine-leaf rules, how many fabric uplinks does the new leaf need?"
         choices: ["1", "4", "10", "14"]
         answer: 1
         why: "Each leaf connects to every spine and to nothing else in the fabric, so the new leaf needs 4 uplinks. Leaves do not connect to other leaves, so the 10 existing leaves do not add to the count."
@@ -1656,7 +1656,7 @@ units:
         why: "Each VRF is a separate routing table, so the same prefix can exist once in each without conflict. VLANs and subinterfaces separate traffic at Layer 2, but all their subnets would still share one routing table."
       - id: cn-2c-q02
         type: mcq
-        q: "In a WLC GUI an engineer creates a WLAN for guests and wants its clients placed in VLAN 30. Which setting on the WLAN achieves that?"
+        q: "In the WLC GUI, an engineer creates a WLAN for guests and wants its clients placed in VLAN 30. Which setting on the WLAN meets the requirement?"
         choices:
           - "Mapping the WLAN to a dynamic interface for VLAN 30"
           - "Setting the WLAN's QoS profile to Bronze for guests"
@@ -1694,7 +1694,7 @@ units:
         why: "The distribution layer aggregates the access switches, routes between their VLANs and applies policy. The core is kept free of policy so it can move traffic fast, and spine is a data-centre term."
       - id: cn-1x-q21
         type: mcq
-        q: "A retailer's 200 stores each have a broadband line and an LTE backup. It wants one central policy that sends voice over whichever path currently has the least loss, inside encrypted tunnels between sites. Which WAN approach fits?"
+        q: "A retailer's 200 stores each have a broadband line and an LTE backup. It wants one central policy that sends voice over whichever path currently has the least loss, inside encrypted tunnels between sites. Which WAN approach meets these requirements?"
         choices:
           - "SD-WAN"
           - "Leased lines between every pair of stores"
@@ -1704,13 +1704,13 @@ units:
         why: "SD-WAN builds encrypted tunnels across any transport and steers each application by measured path quality under central policy. Leased lines, E-Lines and a single MPLS circuit all need provider circuits the stores do not have and offer no per-application path choice."
       - id: cn-1x-q22
         type: mcq
-        q: "A team wants to deploy its own web application code without patching or managing any operating system or runtime. Which cloud model fits?"
+        q: "A team wants to deploy its own web application code without patching or managing any operating system or runtime. Which cloud model meets the requirement?"
         choices: ["IaaS", "PaaS", "SaaS", "On-premises virtual machines"]
         answer: 1
         why: "PaaS supplies a managed platform on which the customer deploys its own code. IaaS leaves the OS to the customer, and SaaS is a finished application, with no code of the customer's own."
       - id: cn-1y-q16
         type: mcq
-        q: "R1 has 'interface Gi0/2' / 'vrf forwarding CUST-A' / 'ip address 10.1.1.1 255.255.255.0'. 'ping 10.1.1.10' from R1 fails, though the host at 10.1.1.10 is up. Which command tests it correctly?"
+        q: "Refer to the exhibit. R1 has 'interface Gi0/2' / 'vrf forwarding CUST-A' / 'ip address 10.1.1.1 255.255.255.0'. 'ping 10.1.1.10' from R1 fails, though the host at 10.1.1.10 is up. Which command tests it correctly?"
         choices:
           - "ping 10.1.1.10 source Gi0/2"
           - "ping ip 10.1.1.10"
@@ -1726,13 +1726,13 @@ units:
         why: "The group is ff02::1:ff followed by the last 24 bits (six hex digits) of the unicast address, here 7a2b9c, giving ff02::1:ff7a:2b9c. Taking only the last 16 bits gives ff02::1:ff00:2b9c, and ff05 is site scope rather than link scope."
       - id: cn-1y-q18
         type: mcq
-        q: "A company wants every one of its 6 sites joined directly to every other site by its own WAN circuit. How many circuits are needed?"
+        q: "A company wants every one of its 6 sites connected directly to every other site by its own WAN circuit. How many circuits are needed?"
         choices: ["6", "15", "30", "36"]
         answer: 1
         why: "A full mesh of n sites needs n(n-1)/2 links: 6 × 5 / 2 = 15. 30 counts each link twice, once from each end; 36 is 6 squared."
       - id: cn-1y-q22
         type: mcq
-        q: "A company needs private any-to-any connectivity between 30 sites, with a provider contract that guarantees priority for voice across the WAN. Which service fits BEST?"
+        q: "A company needs private any-to-any connectivity between 30 sites, with a provider contract that guarantees priority for voice across the WAN. Which service BEST meets these requirements?"
         choices:
           - "Site-to-site IPsec VPNs over the internet"
           - "A single Metro Ethernet E-Line"
@@ -1742,7 +1742,7 @@ units:
         why: "An MPLS VPN gives any-to-any reach across the provider's network with contractual QoS classes. Internet VPNs are private but the internet offers no QoS guarantee, and an E-Line joins only two sites."
       - id: cn-1y-q23
         type: mcq
-        q: "An IDS attached to a SPAN port alerts on an exploit but cannot stop it. The team wants such traffic dropped. What change achieves this?"
+        q: "An IDS attached to a SPAN port alerts on an exploit but cannot stop it. The team wants such traffic dropped. Which change meets the requirement?"
         choices:
           - "Deploy the sensor inline as an IPS"
           - "Mirror more VLANs to the SPAN port"
@@ -1770,7 +1770,7 @@ units:
         why: "The virtual interface carries a non-routed address used for web-authentication redirects and DHCP relay. The management interface handles management and AP tunnels, the service port is out-of-band, and a dynamic interface places clients in a VLAN."
       - id: cn-2y-q24
         type: mcq
-        q: "An AireOS WLC with LAG enabled connects to a switch over four ports. The switch has 'channel-group 1 mode active' on those ports, and they never bundle. What should the switch use instead?"
+        q: "An AireOS WLC with LAG enabled connects to a switch over four ports. The switch has 'channel-group 1 mode active' on those ports, and they never bundle. Which command should the switch use instead?"
         choices:
           - "channel-group 1 mode passive"
           - "channel-group 1 mode desirable"
@@ -1792,7 +1792,7 @@ units:
       - id: cn-1b2-b03
         type: mcq
         best: true
-        q: "A monitoring application sends one small query to each of 2,000 devices every 10 seconds and waits for one small reply. Each query goes to a different device, and the application already retries any query that gets no answer. Which transport is BEST?"
+        q: "A monitoring application sends one small query to each of 2,000 devices every 10 seconds and waits for one small reply. Each query goes to a different device, and the application already retries any query that gets no answer. Which transport protocol is BEST?"
         choices:
           - "TCP, so that lost queries are retransmitted by the transport"
           - "UDP, so that each exchange needs no connection set-up"
@@ -1808,7 +1808,7 @@ units:
       - id: cn-1b2-b07
         type: mcq
         best: true
-        q: "Three DNS resolvers sit in three data centres. Clients must reach the nearest one through a single IPv6 address, chosen by routing with no extra hardware, and must fail over automatically if a site is lost. Which is BEST?"
+        q: "Three DNS resolvers sit in three data centers. Clients must reach the nearest one through a single IPv6 address, chosen by routing with no extra hardware, and must fail over automatically if a site is lost. Which solution is BEST?"
         choices:
           - "Give each resolver its own global unicast address and list all three on clients"
           - "One anycast address on all three resolvers, advertised from each site"
@@ -1859,7 +1859,7 @@ units:
       - id: cn-1b2-b17
         type: mcq
         best: true
-        q: "A data centre's traffic is mostly server to server (east-west). Every pair of servers on different switches must be the same number of hops apart, and capacity must grow by adding switches without redesign. Which architecture is BEST?"
+        q: "A data center's traffic is mostly server to server (east-west). Every pair of servers on different switches must be the same number of hops apart, and capacity must grow by adding switches without redesign. Which architecture is BEST?"
         choices:
           - "Spine-leaf"
           - "Three-tier: core, distribution and access"
@@ -1893,7 +1893,7 @@ units:
       - id: cn-1b2-b20
         type: mcq
         best: true
-        q: "An online ticket seller's load rises tenfold for two weeks each year and is light the rest of the time. The company wants to stop paying for idle capacity. Which hosting is BEST?"
+        q: "An online ticket seller's load rises tenfold for two weeks each year and is light the rest of the time. The company wants to stop paying for idle capacity. Which hosting model is BEST?"
         choices:
           - "Buy enough on-premises servers for the yearly peak"
           - "Public cloud, scaling out for the peak and back in after"
@@ -1927,7 +1927,7 @@ units:
       - id: cn-2b2-b16
         type: mcq
         best: true
-        q: "An AireOS WLC (such as a 5520) connects to a switch stack with two ports that carry every WLAN's VLAN. Both ports must carry traffic, and the loss of one must not drop clients. Which is BEST?"
+        q: "An AireOS WLC (such as a 5520) connects to a switch stack with two ports that carry every WLAN's VLAN. Both ports must carry traffic, and the loss of one must not drop clients. Which configuration is BEST?"
         choices:
           - "Two separate trunks, each carrying half of the VLANs"
           - "LAG on the WLC, and 'channel-group 1 mode active' on the switch"
@@ -2066,7 +2066,7 @@ units:
 
       - id: cn-4b-q03
         type: mcq
-        q: "R1 is configured with 'ntp server 192.0.2.10'. 'show ntp associations' shows '*~192.0.2.10' with 2 in the 'st' column. What is R1's own stratum once synchronised?"
+        q: "Refer to the exhibit. R1 is configured with 'ntp server 192.0.2.10'. 'show ntp associations' shows '*~192.0.2.10' with 2 in the 'st' column. What is R1's own stratum once synchronized?"
         choices: ["3", "1", "2", "16"]
         answer: 0
         why: "The 'st' column is the server's stratum. A client is always one level further from the reference clock than its source, so R1 is stratum 3. Stratum 16 would mean R1 is not synchronised."
@@ -2092,7 +2092,7 @@ units:
         why: "Marking once at the edge lets every later hop apply the right per-hop behaviour by reading the DSCP value, instead of re-inspecting packets. The WAN edge is where queuing matters most, but marking should already have happened."
       - id: cn-4b-q06
         type: mcq
-        q: "An engineer must copy a new IOS image to a router. The transfer must require a username and password and use a reliable transport. Which protocol fits?"
+        q: "An engineer must copy a new IOS image to a router. The transfer must require a username and password and use a reliable transport. Which protocol meets the requirements?"
         choices: ["TFTP", "SNMP", "FTP", "NTP"]
         answer: 2
         why: "FTP runs over TCP and requires a login. TFTP uses UDP port 69 with no authentication at all, which is simple but neither secured nor well suited to very large files."
@@ -2109,7 +2109,7 @@ units:
         why: "Multifactor means proofs from different categories: something you know (password) plus something you have (token). A password with a PIN is two things you know, and two biometrics are both something you are."
       - id: cn-2y-q17
         type: mcq
-        q: "SW1 has 'spanning-tree portfast default' and 'spanning-tree portfast bpdufilter default' and no other edge features. A switch is plugged into access port Gi0/12 and starts sending BPDUs. What does Gi0/12 do?"
+        q: "SW1 has 'spanning-tree portfast default' and 'spanning-tree portfast bpdufilter default' and no other edge features. A switch is connected to access port Gi0/12 and starts sending BPDUs. What does Gi0/12 do?"
         choices:
           - "It err-disables at once"
           - "It ignores the BPDUs and keeps forwarding as an edge port, because filtering is on"
@@ -2139,7 +2139,7 @@ units:
         why: "Defining and trusting a key does nothing until 'ntp authenticate' turns the feature on; only then does the device refuse to synchronise to unauthenticated sources. 'ntp source' fixes the source address and has nothing to do with keys."
       - id: cn-4x-q08
         type: mcq
-        q: "R1 has only 'ntp server 192.0.2.10' and is synchronised at stratum 4. R2 is then configured with 'ntp server 10.0.0.1', which is R1's address. Nothing else is added to R1. What happens on R2?"
+        q: "R1 has only 'ntp server 192.0.2.10' and is synchronized at stratum 4. R2 is then configured with 'ntp server 10.0.0.1', which is R1's address. Nothing else is added to R1. What happens on R2?"
         choices:
           - "It stays unsynchronised, because R1 lacks 'ntp master'"
           - "It synchronises to R1 and reports stratum 4"
@@ -2149,7 +2149,7 @@ units:
         why: "An IOS device that is itself synchronised answers NTP clients automatically, so R1 acts as client and server at once. R2 is one hop further from the reference clock: stratum 5. 'ntp master' is needed only when a device must serve time from its own clock."
       - id: cn-4x-q09
         type: mcq
-        q: "Two routers are both synchronised to the same NTP server, yet their log timestamps for a single event differ by exactly one hour. What is the MOST likely cause?"
+        q: "Two routers are both synchronized to the same NTP server, yet their log timestamps for a single event differ by exactly one hour. What is the MOST likely cause?"
         choices:
           - "Their 'clock timezone' settings differ"
           - "They sit at different strata, and each stratum adds delay"
@@ -2185,7 +2185,7 @@ units:
         why: "WRED discards a few packets early and at random as the queue grows, so sessions back off at different times instead of all together (global synchronisation). LLQ decides who is served first; it does not prevent the queue from filling."
       - id: cn-4x-q22
         type: mcq
-        q: "A PC is plugged into the back of an IP phone, and a game on the PC marks its own frames with CoS 5. The design places the trust boundary at the phone. What should happen?"
+        q: "A PC is connected to the back of an IP phone, and a game on the PC marks its own frames with CoS 5. The design places the trust boundary at the phone. What should happen?"
         choices:
           - "The switch trusts every marking that arrives on the port, including the PC's"
           - "The phone's markings are trusted; the PC's frames are re-marked to CoS 0"
@@ -2205,7 +2205,7 @@ units:
         why: "The login works, so the control connection on TCP 21 is fine. In active mode the server connects back to the client for data, which the firewall blocks. In passive mode the client opens both connections outbound."
       - id: cn-4x-m02
         type: multi
-        q: "Which TWO statements describe policing, as opposed to shaping?"
+        q: "Which two statements describe policing, as opposed to shaping? (Choose two.)"
         choices:
           - "Excess traffic is dropped or re-marked at once"
           - "Excess traffic is held in a queue and sent later"
@@ -2216,7 +2216,7 @@ units:
         why: "A policer measures the rate and immediately drops or re-marks what exceeds it, in either direction. A shaper buffers the excess, which smooths bursts but adds delay, and so works only on traffic leaving an interface."
       - id: cn-4x-m03
         type: multi
-        q: "Which TWO statements are true of TFTP?"
+        q: "Which two statements about TFTP are true? (Choose two.)"
         choices:
           - "It runs over UDP port 69"
           - "It asks for a username and password"
@@ -2228,7 +2228,7 @@ units:
 
       - id: cn-4x-o02
         type: order
-        q: "A packet from an untrusted host enters a router that applies QoS and leaves on a congested WAN interface. Put the per-hop treatment in order."
+        q: "A packet from an untrusted host enters a router that applies QoS and leaves on a congested WAN interface. Place the steps of the per-hop treatment in the correct order."
         steps:
           - "Classify the packet by matching its headers or its application"
           - "Mark it with the DSCP value for its class"
@@ -2237,7 +2237,7 @@ units:
         why: "A packet must be identified before it can be marked, and it is queued on the way out according to that marking. The scheduler then decides which queue is sent next."
       - id: cn-4x-o03
         type: order
-        q: "Put the steps of upgrading a router's IOS image from a file server in a safe order."
+        q: "Place the steps of upgrading a router's IOS image from a file server in a safe order."
         steps:
           - "Check the free space with 'show flash:'"
           - "Copy the image with 'copy ftp: flash:'"
@@ -2280,7 +2280,7 @@ units:
         why: "Training is formal, scheduled instruction, often mandatory and specific to a role, with its completion checked. Posters, reminders and banners keep security in mind, which is awareness, but they do not teach or test anything."
       - id: cn-5x-m01
         type: multi
-        q: "Which TWO of these are social engineering attacks?"
+        q: "Which two options are social engineering attacks? (Choose two.)"
         choices: ["Phishing", "TCP SYN flood", "Tailgating", "Port scan", "Buffer overflow"]
         answers: [0, 2]
         why: "Phishing and tailgating both work by deceiving or exploiting a person. A SYN flood is a denial-of-service attack, a port scan is reconnaissance, and a buffer overflow exploits a software flaw."
@@ -2304,7 +2304,7 @@ units:
       - id: cn-4b2-b08
         type: mcq
         best: true
-        q: "On a congested WAN link, an ERP application slows down whenever backups run. ERP must get at least 20 percent of the link during congestion and may use more when it is free. Voice already uses the priority queue. Which is BEST?"
+        q: "On a congested WAN link, an ERP application slows down whenever backups run. ERP must get at least 20 percent of the link during congestion and may use more when it is free. Voice already uses the priority queue. Which configuration is BEST?"
         choices:
           - "Put ERP into the LLQ priority queue alongside voice"
           - "Police backup traffic to 20 percent of the link"
@@ -2466,7 +2466,7 @@ units:
         why: "401 Unauthorized means the request was not authenticated: the token is missing, wrong or expired. A missing resource is 404, a server fault is in the 500s, and a successful creation is 201."
       - id: cn-6b-q03
         type: mcq
-        q: "In this JSON, what is the value of the key 'vlans'? '{\"hostname\": \"SW1\", \"vlans\": [10, 20, 30], \"enabled\": true}'"
+        q: "Refer to the exhibit. In the JSON '{\"hostname\": \"SW1\", \"vlans\": [10, 20, 30], \"enabled\": true}', what is the value of the key 'vlans'?"
         choices:
           - "An object with three keys"
           - "A string"
@@ -2476,7 +2476,7 @@ units:
         why: "Square brackets enclose an array, here holding the numbers 10, 20 and 30. An object would be in curly braces with keys, and a string would be in double quotes."
       - id: cn-6b-q04
         type: mcq
-        q: "A REST call is rejected because its body is not valid JSON. The body is: '{\"name\": \"R1\" \"mgmt\": \"10.1.1.1\"}'. What is wrong?"
+        q: "Refer to the exhibit. A REST call is rejected because its body is not valid JSON. The body is: '{\"name\": \"R1\" \"mgmt\": \"10.1.1.1\"}'. What is the error?"
         choices:
           - "The keys must not be in quotes"
           - "The comma between the two key and value pairs is missing"
@@ -2496,7 +2496,7 @@ units:
         why: "Accept states which formats the client will take in the response. Content-Type describes the body the client is sending, which matters for POST and PUT but does not choose the reply format."
       - id: cn-6b-o01
         type: order
-        q: "Put the stages of a normal Terraform workflow in order."
+        q: "Place the stages of a normal Terraform workflow in the correct order."
         steps:
           - "terraform init (download the providers)"
           - "terraform plan (preview the changes)"
@@ -2557,7 +2557,7 @@ units:
         why: "POST creates a new resource each time it is processed, so it is not idempotent. Repeating a GET, a PUT of the same body or a DELETE leaves the server in the same state as doing it once."
       - id: cn-6x-q13
         type: mcq
-        q: "A capture of an API call made over plain HTTP shows 'Authorization: Basic YWRtaW46Y2lzY28='. What does this reveal?"
+        q: "Refer to the exhibit. A capture of an API call made over plain HTTP shows 'Authorization: Basic YWRtaW46Y2lzY28='. What does this header reveal?"
         choices:
           - "The username and password, which are only Base64-encoded"
           - "A one-time token that has already expired"
@@ -2587,7 +2587,7 @@ units:
         why: "Everything after the question mark is the query string: parameters, joined by ampersands, that filter, sort or page the result. The resource is named by the path, /api/v1/devices, and the port is the 8443 that follows the host."
       - id: cn-6x-q16
         type: mcq
-        q: "In this JSON, what is the value of 'ip' in the second element of 'interfaces'? '{\"device\": {\"hostname\": \"R1\", \"interfaces\": [{\"name\": \"Gi0/0\", \"ip\": \"10.1.1.1\", \"up\": true}, {\"name\": \"Gi0/1\", \"ip\": null, \"up\": false}]}}'"
+        q: "Refer to the exhibit. In the JSON '{\"device\": {\"hostname\": \"R1\", \"interfaces\": [{\"name\": \"Gi0/0\", \"ip\": \"10.1.1.1\", \"up\": true}, {\"name\": \"Gi0/1\", \"ip\": null, \"up\": false}]}}', what is the value of 'ip' in the second element of 'interfaces'?"
         choices:
           - "The string 10.1.1.1"
           - "The boolean false"
@@ -2597,13 +2597,13 @@ units:
         why: "'interfaces' is an array of two objects. The second object is the one whose name is Gi0/1, and its 'ip' key holds null, meaning no value. 10.1.1.1 belongs to the first element."
       - id: cn-6x-q17
         type: mcq
-        q: "How many key and value pairs does the object stored under 'device' hold directly? '{\"device\": {\"hostname\": \"R1\", \"interfaces\": [{\"name\": \"Gi0/0\", \"ip\": \"10.1.1.1\", \"up\": true}, {\"name\": \"Gi0/1\", \"ip\": null, \"up\": false}]}}'"
+        q: "Refer to the exhibit. In the JSON '{\"device\": {\"hostname\": \"R1\", \"interfaces\": [{\"name\": \"Gi0/0\", \"ip\": \"10.1.1.1\", \"up\": true}, {\"name\": \"Gi0/1\", \"ip\": null, \"up\": false}]}}', how many key and value pairs does the object stored under 'device' hold directly?"
         choices: ["2", "3", "6", "8"]
         answer: 0
         why: "The object under 'device' has two keys: 'hostname' and 'interfaces'. The name, ip and up pairs belong to the two objects nested inside the 'interfaces' array, one level further down."
       - id: cn-6x-q18
         type: mcq
-        q: "Which of these is valid JSON?"
+        q: "Which option is valid JSON?"
         choices:
           - "{'vlan': 10, 'name': 'USERS'}"
           - "{\"vlan\": 10, \"name\": \"USERS\"}"
@@ -2613,7 +2613,7 @@ units:
         why: "JSON requires double quotes around every key and every text value, and allows no comma after the last pair. Single quotes, a trailing comma and unquoted keys are each enough to make a parser reject the document."
       - id: cn-6x-q23
         type: mcq
-        q: "'terraform plan' ends with 'Plan: 2 to add, 1 to change, 0 to destroy.' What has changed on the real infrastructure at this point?"
+        q: "Refer to the exhibit. 'terraform plan' ends with 'Plan: 2 to add, 1 to change, 0 to destroy.' What has changed on the real infrastructure at this point?"
         choices:
           - "Two resources have been created and one has been modified"
           - "Two resources have been created; the modification is pending"
@@ -2633,7 +2633,7 @@ units:
         why: "Terraform is declarative: the files still describe three VLANs, and a plan refreshes its view of what really exists. It finds one missing and proposes adding it back. Terraform never edits the configuration files to suit reality."
       - id: cn-6x-m01
         type: multi
-        q: "Which TWO HTTP status codes report that a request succeeded?"
+        q: "Which two HTTP status codes report that a request succeeded? (Choose two.)"
         choices:
           - "201 Created"
           - "401 Unauthorized"
@@ -2644,14 +2644,14 @@ units:
         why: "Every 2xx code is a success: 201 after a resource is created, 204 when the request worked and there is no body to return. The 4xx codes report a problem with the request and the 5xx codes a problem on the server."
       - id: cn-6x-m03
         type: multi
-        q: "Which TWO of these are valid JSON values exactly as written?"
+        q: "Which two options are valid JSON values exactly as written? (Choose two.)"
         choices: ["true", "yes", "[1, 2]", "'up'", "undefined"]
         answers: [0, 2]
         why: "JSON's literals are lower-case true, false and null, and an array is written in square brackets. A bare word such as yes, a single-quoted string and 'undefined' are not part of JSON."
 
       - id: cn-6x-o01
         type: order
-        q: "A script reads the device list from a controller that uses token authentication. Put the steps in order."
+        q: "A script reads the device list from a controller that uses token authentication. Place the steps in the correct order."
         steps:
           - "POST the username and password to the token URI"
           - "Receive the token in the response body"
