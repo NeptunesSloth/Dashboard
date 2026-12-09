@@ -99,31 +99,31 @@ units:
 
       - id: np-1a-q01
         type: mcq
-        q: "A technician replaces an old hub with an unmanaged switch. At which OSI layer does the switch make its forwarding decisions?"
+        q: "A technician replaces an old hub with an unmanaged switch. Which of the following OSI layers does the switch use to make its forwarding decisions?"
         choices: ["Layer 1", "Layer 2", "Layer 3", "Layer 4"]
         answer: 1
         why: "A switch reads the destination MAC address in each frame, which is Layer 2 (data link) information. Layer 1 is where the hub it replaced worked: a hub just repeats bits out of every port without reading any address."
       - id: np-1a-q02
         type: mcq
-        q: "Before a file is sent, software converts it to a standard format, compresses it and encrypts it. Which OSI layer describes this work?"
+        q: "Before a file is sent, software converts it to a standard format, compresses it, and encrypts it. Which of the following OSI layers describes this work?"
         choices: ["Application", "Session", "Presentation", "Transport"]
         answer: 2
         why: "Format translation, compression and encryption are the job of the presentation layer (Layer 6). The application layer (Layer 7) is where the user-facing protocol runs, not where the data is re-encoded."
       - id: np-1a-q03
         type: mcq
-        q: "In a packet capture you are looking at a TCP header with source and destination port numbers. What is the unit of data at this layer called?"
+        q: "A network administrator is reviewing a packet capture and is looking at a TCP header with source and destination port numbers. Which of the following is the name of the unit of data at this layer?"
         choices: ["Segment", "Packet", "Frame", "Bits"]
         answer: 0
         why: "TCP works at Layer 4, where the data unit is a segment. A packet is the Layer 3 unit (the IP header, with IP addresses), one layer further out."
       - id: np-1a-q04
         type: mcq
-        q: "A router receives a frame addressed to its own interface and must decide where to send the contents next. Which field does it use to make that decision?"
+        q: "A router receives a frame addressed to its own interface and must decide where to send the contents next. Which of the following fields does the router use to make that decision?"
         choices: ["Destination MAC address", "Source MAC address", "Source port number", "Destination IP address"]
         answer: 3
         why: "Routers work at Layer 3: they look up the destination IP address in the routing table. The destination MAC address only got the frame to the router; it is discarded and a new frame is built for the next hop."
       - id: np-1a-q05
         type: mcq
-        q: "A web server sends a page to a client. In what order is the data wrapped as it moves down the sending host's stack?"
+        q: "A web server sends a page to a client. Which of the following is the order in which the data is wrapped as it moves down the sending host's stack?"
         choices:
           - "Bits, frame, packet, segment, data"
           - "Data, packet, segment, frame, bits"
@@ -133,13 +133,13 @@ units:
         why: "Going down the stack: application data gets a Layer 4 header (segment), then a Layer 3 header (packet), then a Layer 2 header and trailer (frame), and is finally sent as bits. The first choice is the receiving order, bottom to top."
       - id: np-1a-q06
         type: mcq
-        q: "A desktop PC has no link light on its network port, and the switch port it plugs into is also dark. Where in the OSI model should troubleshooting start?"
+        q: "A desktop PC has no link light on its network port, and the switch port it plugs into is also dark. At which of the following OSI layers should the technician start troubleshooting?"
         choices: ["Physical layer", "Data link layer", "Network layer", "Application layer"]
         answer: 0
         why: "No link light means no signal on the wire, so start at Layer 1: the cable, the connectors, the port and the NIC. Checking IP settings (Layer 3) is pointless until a link exists."
       - id: np-1a-q07
         type: mcq
-        q: "A PC sends a packet to a server three router hops away, with no NAT in the path. Which addresses are rewritten at every router along the way?"
+        q: "A PC sends a packet to a server three router hops away, with no NAT in the path. Which of the following addresses are rewritten at every router along the way?"
         choices:
           - "The source and destination IP addresses"
           - "The source and destination MAC addresses"
@@ -149,19 +149,19 @@ units:
         why: "Each router strips the incoming frame and builds a new one for the next link, so the MAC addresses change hop by hop. Without NAT, the IP addresses stay the same from the original sender to the final receiver."
       - id: np-1a-q08
         type: mcq
-        q: "A firewall rule reads 'deny TCP destination port 23'. The field this rule inspects belongs to which OSI layer?"
+        q: "A firewall rule reads 'deny TCP destination port 23'. The field this rule inspects belongs to which of the following OSI layers?"
         choices: ["Layer 2 — Data link", "Layer 3 — Network", "Layer 7 — Application", "Layer 4 — Transport"]
         answer: 3
         why: "Port numbers live in the TCP or UDP header, which is Layer 4. The rule is aimed at an application (Telnet), but it does not read application content, so it is not Layer 7 filtering."
       - id: np-1a-q09
         type: mcq
-        q: "Which device works only at Layer 1, repeating every incoming signal out of all its other ports without reading any address?"
+        q: "Which of the following devices works only at Layer 1, repeating every incoming signal out of all its other ports without reading any address?"
         choices: ["Hub", "Switch", "Router", "Bridge"]
         answer: 0
         why: "A hub is a multiport repeater: it regenerates bits and has no idea what a frame is. A bridge may sound similar, but it reads MAC addresses and forwards selectively, which makes it a Layer 2 device like a switch."
       - id: np-1a-q10
         type: mcq
-        q: "A host knows the IP address of its default gateway and broadcasts an ARP request. What mapping is ARP providing?"
+        q: "A host knows the IP address of its default gateway and broadcasts an ARP request. Which of the following mappings is ARP providing?"
         choices:
           - "A Layer 7 name to a Layer 3 address"
           - "A Layer 4 port to a Layer 3 address"
@@ -257,19 +257,19 @@ units:
 
       - id: np-1b-q01
         type: mcq
-        q: "An administrator needs an encrypted command-line session to a switch at a branch office. Which TCP port must the firewall allow?"
+        q: "A network administrator needs an encrypted command-line session to a switch at a branch office. Which of the following TCP ports must the firewall allow?"
         choices: ["23", "22", "3389", "443"]
         answer: 1
         why: "SSH provides an encrypted command-line session on TCP 22. Port 23 is Telnet, which gives the same kind of session but sends every keystroke, including the password, in cleartext."
       - id: np-1b-q02
         type: mcq
-        q: "After a firewall change, users can open a website by typing its IP address but not by typing its name. Which outbound port was most likely blocked?"
+        q: "After a firewall change, users can open a website by typing its IP address but not by typing its name. Which of the following outbound ports was MOST likely blocked?"
         choices: ["UDP 53", "UDP 67", "TCP 25", "UDP 123"]
         answer: 0
         why: "Reaching the site by IP proves routing and HTTP work; only name resolution is broken, and DNS queries use UDP 53. UDP 67 is DHCP, but the clients clearly already have working IP settings."
       - id: np-1b-q03
         type: mcq
-        q: "A laptop set to obtain its address automatically shows 169.254.18.7 with mask 255.255.0.0. What is the most likely explanation?"
+        q: "A laptop set to obtain its address automatically shows 169.254.18.7 with mask 255.255.0.0. Which of the following is the MOST likely explanation?"
         choices:
           - "It was given a static address by an administrator"
           - "It received a public address from the ISP"
@@ -279,37 +279,37 @@ units:
         why: "169.254.0.0/16 is the APIPA range: a host picks an address there itself when its DHCP request goes unanswered. A DNS failure would stop name lookups but would not change the host's own IP address."
       - id: np-1b-q04
         type: mcq
-        q: "You are reviewing an addressing plan. Which of these addresses is in a private (RFC 1918) range?"
+        q: "A network administrator is reviewing an addressing plan. Which of the following addresses is in a private (RFC1918) range?"
         choices: ["172.32.5.1", "172.20.5.1", "192.169.1.1", "11.0.0.5"]
         answer: 1
         why: "The private ranges are 10.0.0.0/8, 172.16.0.0/12 (172.16.0.0 to 172.31.255.255) and 192.168.0.0/16. 172.20.5.1 falls inside the second range. 172.32.5.1 is the tempting one, but it sits just past the end of that range, so it is public."
       - id: np-1b-q05
         type: mcq
-        q: "A new subnet is created as 10.4.8.0/26. How many usable host addresses does it provide?"
+        q: "A network administrator creates a new subnet as 10.4.8.0/26. Which of the following is the number of usable host addresses that the subnet provides?"
         choices: ["30", "64", "62", "126"]
         answer: 2
         why: "32 - 26 = 6 host bits. 2^6 = 64 addresses, minus the network and broadcast addresses = 62 usable. 64 is the total address count, which forgets to subtract those two."
       - id: np-1b-q06
         type: mcq
-        q: "A server is configured as 192.168.10.77/27. What is the broadcast address of its subnet?"
+        q: "A server is configured as 192.168.10.77/27. Which of the following is the broadcast address of its subnet?"
         choices: ["192.168.10.63", "192.168.10.79", "192.168.10.95", "192.168.10.127"]
         answer: 2
         why: "A /27 mask is 255.255.255.224, so the block size is 256 - 224 = 32 and subnets start at .0, .32, .64, .96. Host .77 is in the .64 subnet, which runs to one below the next subnet: .95. 192.168.10.63 is the broadcast of the previous subnet (.32)."
       - id: np-1b-q07
         type: mcq
-        q: "Each floor of a building needs its own subnet for 50 devices. Which prefix is the smallest subnet that will fit them?"
+        q: "Each floor of a building needs its own subnet for 50 devices. Which of the following prefixes is the smallest subnet that will fit them?"
         choices: ["/25", "/26", "/27", "/28"]
         answer: 1
         why: "A /26 leaves 6 host bits: 2^6 - 2 = 62 usable addresses, enough for 50. A /27 leaves 5 host bits: 2^5 - 2 = 30, too few. A /25 (126 hosts) would work but is not the smallest fit."
       - id: np-1b-q08
         type: mcq
-        q: "A router interface must be configured with the dotted-decimal mask for a /20 network. Which mask is correct?"
+        q: "A network administrator must configure a router interface with the dotted-decimal mask for a /20 network. Which of the following masks is correct?"
         choices: ["255.255.192.0", "255.255.224.0", "255.255.248.0", "255.255.240.0"]
         answer: 3
         why: "A /20 is 16 bits for the first two octets plus 4 bits in the third. Four leading bits are 128 + 64 + 32 + 16 = 240, so the mask is 255.255.240.0. 255.255.224.0 uses only three bits in the third octet, which is a /19."
       - id: np-1b-q09
         type: mcq
-        q: "Two PCs on the same switch and VLAN are set to 10.1.1.120/25 and 10.1.1.130/25, with no gateway configured. They cannot ping each other. Why?"
+        q: "Two PCs on the same switch and VLAN are set to 10.1.1.120/25 and 10.1.1.130/25, with no gateway configured. The PCs cannot ping each other. Which of the following is the reason?"
         choices:
           - "They are in different subnets"
           - "One of them is using a broadcast address"
@@ -319,13 +319,13 @@ units:
         why: "A /25 splits the last octet in half: 10.1.1.0 to 10.1.1.127 and 10.1.1.128 to 10.1.1.255. Host .120 is in the first subnet and .130 in the second, so they need a router to talk. Neither is a broadcast address: those are .127 and .255."
       - id: np-1b-q10
         type: mcq
-        q: "After a firewall update, desk phones can no longer register with the VoIP call server. Which port was most likely blocked?"
+        q: "After a firewall update, desk phones can no longer register with the VoIP call server. Which of the following ports was MOST likely blocked?"
         choices: ["514", "1433", "3389", "5060"]
         answer: 3
         why: "IP phones register and set up calls with SIP, which uses port 5060 (5061 when protected by TLS). 3389 is RDP, a remote desktop protocol that has nothing to do with call signalling."
       - id: np-1b-q11
         type: mcq
-        q: "A public DNS provider announces the same IP address from data centres on several continents, and each query is routed to the nearest one. Which traffic type is this?"
+        q: "A public DNS provider announces the same IP address from data centers on several continents, and each query is routed to the nearest one. Which of the following traffic types is this?"
         choices: ["Anycast", "Multicast", "Broadcast", "Unicast"]
         answer: 0
         why: "Anycast gives one address to many nodes and lets routing deliver each packet to the closest. Multicast is the tempting distractor, but it delivers a copy to every member of a group rather than to just one nearest node."
@@ -415,7 +415,7 @@ units:
 
       - id: np-2-q01
         type: mcq
-        q: "Finance and Engineering PCs share one 48-port switch. Management wants each department in its own broadcast domain without buying hardware. What should be configured?"
+        q: "Finance and Engineering PCs share one 48-port switch. Management wants each department in its own broadcast domain without buying hardware. Which of the following should the network administrator configure?"
         choices:
           - "A separate VLAN for each department"
           - "A link aggregation group for each department"
@@ -425,7 +425,7 @@ units:
         why: "VLANs divide one physical switch into separate Layer 2 broadcast domains. Link aggregation bundles several cables into one faster, redundant link; it does nothing to separate traffic."
       - id: np-2-q02
         type: mcq
-        q: "A router has one spare physical interface, connected to a switch trunk, and must route between VLANs 10, 20 and 30. What should be configured on the router?"
+        q: "A router has one spare physical interface, connected to a switch trunk, and must route between VLANs 10, 20, and 30. Which of the following should the network administrator configure on the router?"
         choices:
           - "Three static NAT entries, one per VLAN"
           - "A first hop redundancy protocol group"
@@ -435,25 +435,25 @@ units:
         why: "A 'router on a stick' splits one physical interface into logical subinterfaces, each with an 802.1Q tag and an IP address that acts as the gateway for its VLAN. NAT translates addresses; it does not let one interface belong to several VLANs."
       - id: np-2-q03
         type: mcq
-        q: "A technician adds a second cable between two access switches for redundancy. Within seconds the LAN is saturated with endlessly circulating broadcasts. Which feature is missing or disabled?"
+        q: "A technician adds a second cable between two access switches for redundancy. Within seconds, the LAN is saturated with endlessly circulating broadcasts. Which of the following features is missing or disabled?"
         choices: ["Port security", "DHCP snooping", "Jumbo frames", "Spanning Tree Protocol"]
         answer: 3
         why: "Two parallel Layer 2 links form a loop, and Ethernet frames have no time-to-live, so broadcasts circulate for ever. Spanning tree would have blocked one link. Port security limits which MAC addresses may use a port; it does not detect loops."
       - id: np-2-q04
         type: mcq
-        q: "Three access points must cover one open-plan floor on 2.4 GHz in North America. Which channel plan avoids overlap between neighbouring access points?"
+        q: "A network engineer must place three access points to cover one open-plan floor on 2.4GHz in North America. Which of the following channel plans avoids overlap between neighboring access points?"
         choices: ["1, 2 and 3", "1, 6 and 11", "2, 4 and 6", "3, 6 and 9"]
         answer: 1
         why: "2.4 GHz channels are only 5 MHz apart but each transmission is about 20 MHz wide, so channels must be five numbers apart to stay clear: 1, 6 and 11. Channels 3, 6 and 9 look evenly spaced but still overlap one another."
       - id: np-2-q05
         type: mcq
-        q: "An old barcode scanner cannot see an SSID that is offered only on 5 GHz. Which wireless standard is the scanner most likely limited to?"
+        q: "An old barcode scanner cannot see an SSID that is offered only on 5GHz. Which of the following wireless standards is the scanner MOST likely limited to?"
         choices: ["802.11a", "802.11g", "802.11ac", "802.11ax"]
         answer: 1
         why: "802.11g works only in the 2.4 GHz band, so a 5 GHz-only SSID is invisible to it. 802.11a is also an old standard, but it is a 5 GHz standard and would see this network."
       - id: np-2-q06
         type: mcq
-        q: "A router learns 10.50.0.0/24 from OSPF and also has a static route for 10.50.0.0/24, both with default settings. Which route goes into the routing table?"
+        q: "A router learns 10.50.0.0/24 from OSPF and also has a static route for 10.50.0.0/24, both with default settings. Which of the following routes goes into the routing table?"
         choices:
           - "The static route, because it has the lower administrative distance"
           - "The OSPF route, because dynamic routes are preferred"
@@ -463,13 +463,13 @@ units:
         why: "When two sources offer the same prefix, the lower administrative distance wins: a static route defaults to 1 and OSPF to 110 on common platforms. Metrics are only compared between routes from the same protocol, so the OSPF metric does not enter into it."
       - id: np-2-q07
         type: mcq
-        q: "A routing table holds 0.0.0.0/0, 10.0.0.0/8, 10.1.0.0/16 and 10.1.1.0/24. Which entry is used for a packet addressed to 10.1.1.200?"
+        q: "A routing table holds 0.0.0.0/0, 10.0.0.0/8, 10.1.0.0/16, and 10.1.1.0/24. Which of the following entries is used for a packet addressed to 10.1.1.200?"
         choices: ["0.0.0.0/0", "10.0.0.0/8", "10.1.0.0/16", "10.1.1.0/24"]
         answer: 3
         why: "All four entries match 10.1.1.200, and a router always uses the longest (most specific) matching prefix: the /24. The default route 0.0.0.0/0 is the least specific and is used only when nothing else matches."
       - id: np-2-q08
         type: mcq
-        q: "A small office has 40 PCs with private addresses and a single public IP address from its ISP. What lets all 40 browse the internet at the same time?"
+        q: "A small office has 40 PCs with private addresses and a single public IP address from its ISP. Which of the following lets all 40 PCs browse the internet at the same time?"
         choices:
           - "Static NAT"
           - "A VLAN trunk to the ISP"
@@ -479,19 +479,19 @@ units:
         why: "PAT maps many private addresses to one public address and keeps conversations apart by source port number. Static NAT is a fixed one-to-one mapping, so it would need 40 public addresses."
       - id: np-2-q09
         type: mcq
-        q: "A design calls for 10 Gbps copper links to desks up to 90 m from the wiring closet. Which cable category is the minimum that meets this?"
+        q: "A network design calls for 10Gbps copper links to desks up to 90m from the wiring closet. Which of the following cable categories is the minimum that meets this requirement?"
         choices: ["Cat 5", "Cat 5e", "Cat 6", "Cat 6A"]
         answer: 3
         why: "Cat 6A is rated for 10 Gbps over the full 100 m. Cat 6 is the tempting choice, but it supports 10 Gbps only to about 55 m; beyond that it is a 1 Gbps cable."
       - id: np-2-q10
         type: mcq
-        q: "Two campus buildings 8 km apart need a 10 Gbps link. Which medium is appropriate?"
+        q: "A company needs a 10Gbps link between two campus buildings that are 8km apart. Which of the following media is appropriate?"
         choices: ["Cat 6A twisted pair", "Multimode fiber", "Single-mode fiber", "RG-6 coaxial cable"]
         answer: 2
         why: "Single-mode fiber carries laser light many kilometres. Multimode fiber is cheaper for links inside a building, but at 10 Gbps it is limited to a few hundred metres, far short of 8 km."
       - id: np-2-q11
         type: mcq
-        q: "Staff must join the office Wi-Fi with their own directory username and password, so that one person's access can be revoked without changing anything for the others. What should be deployed?"
+        q: "A company requires staff to join the office Wi-Fi with their own directory username and password, so that one person's access can be revoked without changing anything for the others. Which of the following should the network administrator deploy?"
         choices:
           - "WPA3-Personal with a long shared passphrase"
           - "WPA3-Enterprise with 802.1X and a RADIUS server"
@@ -581,19 +581,19 @@ units:
 
       - id: np-3-q01
         type: mcq
-        q: "A retailer states that after a failure no more than 15 minutes of sales transactions may be lost. Which metric does this requirement define?"
+        q: "A retailer states that after a failure, no more than 15 minutes of sales transactions may be lost. Which of the following metrics does this requirement define?"
         choices: ["RTO", "RPO", "MTTR", "MTBF"]
         answer: 1
         why: "Tolerable data loss, expressed as time, is the recovery point objective. RTO is the one most often confused with it, but RTO limits how long the service may be down, not how much data may be lost."
       - id: np-3-q02
         type: mcq
-        q: "A payment processor must resume operations within one hour of losing its main data centre, and cost is a secondary concern. Which recovery site fits?"
+        q: "A payment processor must resume operations within one hour of losing its main data center, and cost is a secondary concern. Which of the following recovery sites fits this requirement?"
         choices: ["Cold site", "Warm site", "Cloud-stored backups only", "Hot site"]
         answer: 3
         why: "Only a hot site has equipment running and data kept current, so it can take over inside an hour. A warm site has hardware in place but needs data restored and systems brought up, which usually takes many hours to days."
       - id: np-3-q03
         type: mcq
-        q: "During an investigation, firewall and switch logs for the same event show timestamps several minutes apart, so the sequence of events cannot be reconstructed. What should be configured to prevent this?"
+        q: "During an investigation, firewall and switch logs for the same event show timestamps several minutes apart, so the sequence of events cannot be reconstructed. Which of the following should the network administrator configure to prevent this issue?"
         choices:
           - "NTP on every device"
           - "SNMP traps on every device"
@@ -603,7 +603,7 @@ units:
         why: "Log correlation depends on all devices agreeing on the time, which is what NTP provides. Keeping logs for longer would simply preserve the same mismatched timestamps."
       - id: np-3-q04
         type: mcq
-        q: "A packet capture shows a new client obtaining an address from a DHCP server. In which order do the four messages appear?"
+        q: "A network administrator is reviewing a packet capture that shows a new client obtaining an address from a DHCP server. Which of the following is the order in which the four messages appear?"
         choices:
           - "Request, Offer, Discover, Acknowledge"
           - "Discover, Request, Offer, Acknowledge"
@@ -613,7 +613,7 @@ units:
         why: "The client broadcasts a Discover, a server replies with an Offer, the client sends a Request for that offer, and the server confirms with an Acknowledge (DORA). The Request cannot come before the Offer, because the client has nothing to request yet."
       - id: np-3-q05
         type: mcq
-        q: "Clients on a newly created VLAN receive no addresses. The only DHCP server is on another subnet and has a correct scope for the new VLAN; existing VLANs work normally. What is most likely missing?"
+        q: "Clients on a newly created VLAN receive no addresses. The only DHCP server is on another subnet and has a correct scope for the new VLAN, and existing VLANs work normally. Which of the following is MOST likely missing?"
         choices:
           - "A relay (IP helper) address on the new VLAN's gateway interface"
           - "A DNS reservation for each new client"
@@ -623,25 +623,25 @@ units:
         why: "DHCP Discover messages are broadcasts and routers do not forward broadcasts, so the gateway for the new VLAN must relay them to the server. A second server on the server subnet would be just as unreachable for the new VLAN's broadcasts."
       - id: np-3-q06
         type: mcq
-        q: "Mail from outside the company is not arriving. Which DNS record type tells other mail servers where to deliver email for the domain?"
+        q: "Mail from outside the company is not arriving. Which of the following DNS record types tells other mail servers where to deliver email for the domain?"
         choices: ["A", "CNAME", "PTR", "MX"]
         answer: 3
         why: "An MX (mail exchanger) record names the server that accepts mail for a domain. An A record is still needed to turn that server's name into an address, but it does not by itself say where the domain's mail should go."
       - id: np-3-q07
         type: mcq
-        q: "A new web server has only an IPv6 address. Which DNS record maps its host name to that address?"
+        q: "A new web server has only an IPv6 address. Which of the following DNS record types maps the server's host name to that address?"
         choices: ["A", "AAAA", "PTR", "CNAME"]
         answer: 1
         why: "An AAAA record maps a name to a 128-bit IPv6 address. An A record does the same job but only holds a 32-bit IPv4 address."
       - id: np-3-q08
         type: mcq
-        q: "A host with no DHCPv6 server and no router on its segment still shows the address fe80::1c2b:3aff:fe4d:5e6f on its interface. What type of IPv6 address is this?"
+        q: "A host with no DHCPv6 server and no router on its segment still shows the address fe80::1c2b:3aff:fe4d:5e6f on its interface. Which of the following types of IPv6 address is this?"
         choices: ["Global unicast", "Unique local", "Link-local", "Multicast"]
         answer: 2
         why: "Addresses in fe80::/10 are link-local: every IPv6 interface creates one automatically and it is valid only on that segment. Unique local addresses are the private-style range fc00::/7 (seen in practice as fd00::/8) and must be assigned or derived from a router's prefix."
       - id: np-3-q09
         type: mcq
-        q: "Which is the correct, fully shortened form of the IPv6 address 2001:0db8:0000:0000:0000:ff00:0042:8329?"
+        q: "Which of the following is the correct, fully shortened form of the IPv6 address 2001:0db8:0000:0000:0000:ff00:0042:8329?"
         choices:
           - "2001:db8::ff00:42:8329"
           - "2001:db8::ff:42:8329"
@@ -651,7 +651,7 @@ units:
         why: "Drop leading zeros in each group (0db8 becomes db8, 0042 becomes 42) and replace the single run of all-zero groups with '::'. The second choice wrongly removes trailing zeros from ff00, which changes the value; '::' may also appear only once."
       - id: np-3-q10
         type: mcq
-        q: "Management wants a monthly report of which hosts and applications use the most WAN bandwidth, without storing the contents of any packets. What should be deployed?"
+        q: "Management wants a monthly report of which hosts and applications use the most WAN bandwidth, without storing the contents of any packets. Which of the following should the network administrator deploy?"
         choices:
           - "Full packet capture on the WAN link"
           - "SNMP polling of the WAN interface counters"
@@ -661,7 +661,7 @@ units:
         why: "Flow records summarise each conversation by addresses, ports and byte counts, which gives 'top talkers' without any payload. SNMP interface counters show how busy the link is in total but cannot say which host or application is responsible."
       - id: np-3-q11
         type: mcq
-        q: "An engineer plans to upgrade the firmware on a production core switch. Under a change management process, what should happen first?"
+        q: "A network engineer plans to upgrade the firmware on a production core switch. Under a change management process, which of the following should happen FIRST?"
         choices:
           - "Apply the upgrade during lunch, when usage is lower"
           - "Update the network diagram to show the new version"
@@ -750,25 +750,25 @@ units:
 
       - id: np-4-q01
         type: mcq
-        q: "In a hotel lobby, employees' laptops join a network with exactly the same name as the corporate Wi-Fi, and their credentials are later found to be stolen. Which attack occurred?"
+        q: "In a hotel lobby, employees' laptops join a network with exactly the same name as the corporate Wi-Fi, and the employees' credentials are later found to be stolen. Which of the following attacks occurred?"
         choices: ["MAC flooding", "VLAN hopping", "Evil twin", "DNS poisoning"]
         answer: 2
         why: "An evil twin imitates a trusted network name so that clients connect to the attacker's access point. DNS poisoning also sends users to the wrong place, but it works by corrupting name-resolution answers, not by imitating a wireless network."
       - id: np-4-q02
         type: mcq
-        q: "On a user's PC, the ARP cache now lists the default gateway's IP address against the MAC address of another workstation, and web sessions are being intercepted. Which attack is under way?"
-        choices: ["ARP poisoning", "MAC flooding", "Evil twin", "Distributed denial of service"]
+        q: "On a user's PC, the ARP cache now lists the default gateway's IP address against the MAC address of another workstation, and web sessions are being intercepted. Which of the following attacks is underway?"
+        choices: ["ARP poisoning", "MAC flooding", "Evil twin", "Distributed denial-of-service"]
         answer: 0
         why: "Forged ARP replies have made the PC send gateway-bound traffic to the attacker's MAC address: classic ARP poisoning leading to an on-path attack. MAC flooding targets the switch's address table and does not change entries in a host's ARP cache."
       - id: np-4-q03
         type: mcq
-        q: "A user plugs a home router into a wall jack and nearby PCs start receiving addresses and a gateway from it. Which switch feature would have prevented this?"
+        q: "A user plugs a home router into a wall jack, and nearby PCs start receiving addresses and a gateway from it. Which of the following switch features would have prevented this issue?"
         choices: ["Dynamic ARP inspection", "DHCP snooping", "Port mirroring", "Spanning Tree Protocol"]
         answer: 1
         why: "DHCP snooping marks only the uplink towards the real server as trusted and drops DHCP server messages arriving on any other port. Dynamic ARP inspection relies on the snooping table, but it validates ARP packets, not DHCP offers."
       - id: np-4-q04
         type: mcq
-        q: "A company is deploying a web server that the public must reach, while keeping internal file servers unreachable from the internet. Where should the web server be placed?"
+        q: "A company is deploying a web server that the public must reach, while keeping internal file servers unreachable from the internet. Which of the following is where the web server should be placed?"
         choices:
           - "On the internal server VLAN"
           - "On the guest wireless network"
@@ -778,13 +778,13 @@ units:
         why: "A screened subnet lets the internet reach the public server while a second set of firewall rules keeps it away from the internal LAN, so a compromise is contained. On the internal server VLAN, a compromised web server would sit beside the file servers."
       - id: np-4-q05
         type: mcq
-        q: "Network engineers need centralised logins to routers and switches, with each command authorised individually and the entire exchange with the AAA server encrypted. Which protocol fits best?"
+        q: "Network engineers need centralized logins to routers and switches, with each command authorized individually and the entire exchange with the AAA server encrypted. Which of the following protocols BEST fits these requirements?"
         choices: ["RADIUS", "LDAP", "SNMP", "TACACS+"]
         answer: 3
         why: "TACACS+ separates authorization from authentication, which allows per-command control, and it encrypts the whole payload. RADIUS is the tempting alternative, but it combines authentication with authorization and encrypts only the password."
       - id: np-4-q06
         type: mcq
-        q: "A security policy requires multifactor authentication for VPN access. Which combination satisfies it?"
+        q: "A security policy requires multifactor authentication (MFA) for VPN access. Which of the following combinations satisfies the policy?"
         choices:
           - "A password and a security question"
           - "A password and a one-time code from an authenticator app"
@@ -794,7 +794,7 @@ units:
         why: "MFA needs factors of different kinds: a password is something you know and the app code proves something you have. A password plus a security question is two things you know, which is still a single factor."
       - id: np-4-q07
         type: mcq
-        q: "An interface ACL contains one line: permit TCP from any source to host 10.0.0.5 on port 443. A user tries to open an SSH session to 10.0.0.5 through that interface. What happens?"
+        q: "An interface ACL contains one line: permit TCP from any source to host 10.0.0.5 on port 443. A user tries to open an SSH session to 10.0.0.5 through that interface. Which of the following happens to the session?"
         choices:
           - "It is dropped by the implicit deny at the end of the list"
           - "It is permitted, because the destination host matches"
@@ -804,7 +804,7 @@ units:
         why: "SSH uses TCP 22, which does not match the only permit line, and every ACL ends with an unwritten 'deny everything else'. A rule must match on all its conditions, so matching the host alone is not enough."
       - id: np-4-q08
         type: mcq
-        q: "Several wall jacks in a public reception area are not in use. What is the best way to harden them?"
+        q: "Several wall jacks in a public reception area are not in use. Which of the following is the BEST way to harden them?"
         choices:
           - "Configure the switch ports as trunks"
           - "Leave the switch ports in the default VLAN"
@@ -814,13 +814,13 @@ units:
         why: "A disabled port gives a visitor no network at all, which is the standard hardening step for unused ports. Leaving them in the default VLAN means anyone who plugs in lands on a live network."
       - id: np-4-q09
         type: mcq
-        q: "A company's website becomes unreachable while its firewall logs show floods of requests arriving from tens of thousands of addresses around the world. Which attack is this?"
-        choices: ["Distributed denial of service", "On-path attack", "MAC flooding", "ARP poisoning"]
+        q: "A company's website becomes unreachable while its firewall logs show floods of requests arriving from tens of thousands of addresses around the world. Which of the following attacks is this?"
+        choices: ["Distributed denial-of-service", "On-path attack", "MAC flooding", "ARP poisoning"]
         answer: 0
         why: "Exhausting a target with traffic from a great many sources at once is a distributed denial of service. An on-path attack quietly intercepts traffic between two parties; its aim is eavesdropping or tampering, not knocking the service offline."
       - id: np-4-q10
         type: mcq
-        q: "A facilities team installs dozens of IP cameras whose firmware is rarely updated. What is the best way to limit the risk they pose to the rest of the network?"
+        q: "A facilities team installs dozens of IP cameras whose firmware is rarely updated. Which of the following is the BEST way to limit the risk the cameras pose to the rest of the network?"
         choices:
           - "Give each camera a static IP address"
           - "Place them in their own VLAN with ACLs limiting what they can reach"
@@ -830,7 +830,7 @@ units:
         why: "Segmenting IoT devices and filtering between segments contains a compromised camera. Sharing a VLAN with the recording servers is convenient but gives a compromised camera direct Layer 2 access to those servers."
       - id: np-4-q11
         type: mcq
-        q: "A person carrying a large box follows an employee through a badge-controlled door without presenting a badge. Which technique is this?"
+        q: "A person carrying a large box follows an employee through a badge-controlled door without presenting a badge. Which of the following techniques is this?"
         choices: ["Phishing", "Shoulder surfing", "Dumpster diving", "Tailgating"]
         answer: 3
         why: "Tailgating is entering a secured area by following an authorised person through the door. Shoulder surfing is also done in person, but it means watching someone type or read sensitive information, not gaining physical entry."
@@ -916,7 +916,7 @@ units:
 
       - id: np-5a-q01
         type: mcq
-        q: "A technician has interviewed the user, noted the symptoms and learned that a switch was replaced yesterday. According to the CompTIA methodology, what comes next?"
+        q: "A technician has interviewed the user, noted the symptoms, and learned that a switch was replaced yesterday. According to the CompTIA troubleshooting methodology, which of the following should the technician do NEXT?"
         choices:
           - "Implement the solution"
           - "Establish a theory of probable cause"
@@ -926,7 +926,7 @@ units:
         why: "Gathering information and asking what changed is step 1 (identify the problem). Step 2 is to establish a theory of probable cause. Jumping straight to implementing a fix skips forming and testing a theory and planning the change."
       - id: np-5a-q02
         type: mcq
-        q: "By swapping in a known-good cable, a technician has confirmed the theory that a patch cable feeding a whole wiring closet is faulty. What is the next step in the methodology?"
+        q: "By swapping in a known-good cable, a technician has confirmed the theory that a patch cable feeding a whole wiring closet is faulty. Which of the following is the NEXT step in the troubleshooting methodology?"
         choices:
           - "Document findings, actions and outcomes"
           - "Verify full system functionality"
@@ -936,7 +936,7 @@ units:
         why: "Once the theory is confirmed (step 3), step 4 is to plan the fix and consider its effects, for example the outage while the uplink is replaced. Verification is step 6 and can only happen after the solution has been implemented."
       - id: np-5a-q03
         type: mcq
-        q: "A failed switch has been replaced and users confirm that everything works again. Which step remains?"
+        q: "A failed switch has been replaced, and users confirm that everything works again. Which of the following steps remains?"
         choices:
           - "Test the theory to determine the cause"
           - "Establish a plan of action"
@@ -946,7 +946,7 @@ units:
         why: "Documenting findings, actions, outcomes and lessons learned is the seventh and final step. N10-009 says to keep that record throughout the process, but it is completed, and the ticket closed, only after functionality has been verified. It is the step most often skipped under time pressure, which is why the same fault takes just as long to solve next time."
       - id: np-5a-q04
         type: mcq
-        q: "A help-desk technician confirms that an outage is caused by a rule on the core firewall, which only the security team is permitted to change. What should the technician do?"
+        q: "A help desk technician confirms that an outage is caused by a rule on the core firewall, which only the security team is permitted to change. Which of the following should the technician do?"
         choices:
           - "Escalate the issue to the security team"
           - "Borrow a colleague's administrator credentials"
@@ -956,13 +956,13 @@ units:
         why: "Step 5 is 'implement the solution or escalate as necessary': when the fix is outside your authority, hand it to those who own the device. Closing the ticket with a note records the cause but leaves the outage unresolved."
       - id: np-5a-q05
         type: mcq
-        q: "A user can open an intranet site by typing its IP address but not by typing its name. Which tool should be used next?"
+        q: "A user can open an intranet site by typing its IP address but not by typing its name. Which of the following tools should the technician use NEXT?"
         choices: ["ping", "tracert", "nslookup", "netstat"]
         answer: 2
         why: "Working by IP but not by name isolates the fault to name resolution, and nslookup queries the DNS server directly to show what it returns. tracert maps the routed path, which is already known to work because the IP address is reachable."
       - id: np-5a-q06
         type: mcq
-        q: "On a PC with no network access, 'ping 127.0.0.1' succeeds but pinging the default gateway fails. What has the first test established?"
+        q: "On a PC with no network access, 'ping 127.0.0.1' succeeds, but pinging the default gateway fails. Which of the following has the first test established?"
         choices:
           - "The local TCP/IP stack is working"
           - "The network cable is good"
@@ -972,26 +972,26 @@ units:
         why: "The loopback address never leaves the host, so a reply proves only that TCP/IP is installed and running locally. It says nothing about the cable, because no signal is sent onto the wire."
       - id: np-5a-q07
         type: mcq
-        q: "Pings from head office to a branch server time out. Which tool shows the last router that responds along the path?"
+        q: "Pings from the head office to a branch server time out. Which of the following tools shows the last router that responds along the path?"
         choices: ["nslookup", "arp", "ipconfig", "traceroute"]
         answer: 3
         why: "traceroute lists each hop in turn, so the point where replies stop shows roughly where the path breaks. arp shows only IP-to-MAC mappings on the local segment and cannot see beyond the first hop."
       - id: np-5a-q08
         type: mcq
-        q: "A newly installed web service is not answering. On the server itself, which command confirms whether anything is listening on TCP port 443?"
+        q: "A newly installed web service is not answering. Which of the following commands, run on the server itself, confirms whether anything is listening on TCP port 443?"
         choices: ["tracert", "netstat", "nslookup", "arp"]
         answer: 1
         why: "netstat lists the host's listening ports and active connections, so it shows whether the service has bound to port 443. nslookup would only confirm that the server's name resolves, not that the service is running."
       - id: np-5a-q09
         type: mcq
-        q: "A technician suspects that a PC is sending its gateway-bound traffic to the wrong device. Which command shows the MAC address the PC currently associates with the gateway's IP address?"
+        q: "A technician suspects that a PC is sending its gateway-bound traffic to the wrong device. Which of the following commands shows the MAC address the PC currently associates with the gateway's IP address?"
         choices: ["netstat -an", "nslookup", "arp -a", "ping -t"]
         answer: 2
         why: "arp -a prints the local ARP cache, listing each known IP address with the MAC address learned for it. netstat -an lists connections and ports by IP address and does not show MAC addresses."
       - id: np-5a-q10
         type: mcq
-        q: "An application is intermittently slow. The engineer wants to see whether TCP segments between client and server are being retransmitted. Which tool is needed?"
-        choices: ["Protocol analyzer", "Cable tester", "Toner probe", "Loopback plug"]
+        q: "An application is intermittently slow. A network engineer wants to see whether TCP segments between the client and the server are being retransmitted. Which of the following tools does the engineer need?"
+        choices: ["Protocol analyzer", "Cable tester", "Toner", "Loopback plug"]
         answer: 0
         why: "Only a protocol analyzer captures the traffic and decodes TCP sequence numbers and retransmissions. A cable tester checks wiring continuity and pinout; it cannot show what happens to individual segments."
 
@@ -1079,7 +1079,7 @@ units:
 
       - id: np-5b-q01
         type: mcq
-        q: "A server's switch link is up, but file transfers crawl. The switch port counts late collisions and the server's NIC counts CRC errors. What is the most likely cause?"
+        q: "A server's switch link is up, but file transfers crawl. The switch port counts late collisions, and the server's NIC counts CRC errors. Which of the following is the MOST likely cause?"
         choices:
           - "Address pool exhaustion"
           - "A VLAN mismatch"
@@ -1089,13 +1089,13 @@ units:
         why: "A link that stays up but performs badly, with late collisions on one end and CRC errors on the other, is the signature of one side running half duplex and the other full. A VLAN mismatch would stop communication outright and would not produce collisions."
       - id: np-5b-q02
         type: mcq
-        q: "A new, correctly terminated Cat 6 run of 130 m to a warehouse office links at a low speed and drops frequently. No machinery or power cables are nearby. What is the most likely cause?"
+        q: "A new, correctly terminated Cat 6 run of 130m to a warehouse office links at a low speed and drops frequently. No machinery or power cables are nearby. Which of the following is the MOST likely cause?"
         choices: ["Crosstalk", "Attenuation", "A duplex mismatch", "EMI"]
         answer: 1
         why: "Twisted-pair Ethernet is specified for a maximum of 100 m; at 130 m the signal has weakened too much, which is attenuation. EMI is ruled out by the stem, since there are no nearby sources of electrical interference."
       - id: np-5b-q03
         type: mcq
-        q: "On Monday morning some users on a /24 network receive 169.254.x.x addresses, while colleagues who arrived earlier work normally. Many new devices joined last week and leases last eight days. What is the most likely cause?"
+        q: "On Monday morning, some users on a /24 network receive 169.254.x.x addresses, while colleagues who arrived earlier work normally. Many new devices joined last week, and leases last eight days. Which of the following is the MOST likely cause?"
         choices:
           - "The DHCP scope has run out of addresses"
           - "The DNS server is offline"
@@ -1105,7 +1105,7 @@ units:
         why: "Early arrivals got leases and later ones fell back to APIPA, which shows that the server is reachable but has nothing left to give. A DNS outage would affect everyone and would not change the addresses clients receive."
       - id: np-5b-q04
         type: mcq
-        q: "On a LAN correctly addressed as 192.168.1.0/24, a PC configured with 192.168.1.50/24 and gateway 192.168.2.1 can reach other hosts on its own subnet but nothing beyond it. What is the problem?"
+        q: "On a LAN correctly addressed as 192.168.1.0/24, a PC configured with 192.168.1.50/24 and gateway 192.168.2.1 can reach other hosts on its own subnet but nothing beyond it. Which of the following is the issue?"
         choices:
           - "A duplicate IP address"
           - "An incorrect subnet mask"
@@ -1115,7 +1115,7 @@ units:
         why: "The gateway 192.168.2.1 is not inside the PC's own subnet (192.168.1.0/24), so the PC cannot deliver frames to it and all off-subnet traffic fails. A wrong DNS server would break names only; remote IP addresses would still answer."
       - id: np-5b-q05
         type: mcq
-        q: "After a desk move, an accountant's PC obtains an address from the guest subnet and cannot reach the finance servers. The DHCP server is healthy. What is the most likely cause?"
+        q: "After a desk move, an accountant's PC obtains an address from the guest subnet and cannot reach the finance servers. The DHCP server is healthy. Which of the following is the MOST likely cause?"
         choices:
           - "The DHCP scope is exhausted"
           - "The switch port is assigned to the wrong VLAN"
@@ -1125,7 +1125,7 @@ units:
         why: "The PC received a valid lease, but from the wrong subnet, so the new wall jack's switch port must be in the guest VLAN. An exhausted scope would give no lease at all and leave the PC with a 169.254.x.x address."
       - id: np-5b-q06
         type: mcq
-        q: "Wi-Fi clients near a break room lose their 2.4 GHz connection whenever the microwave oven is running. What is the best fix?"
+        q: "Wi-Fi clients near a break room lose their 2.4GHz connection whenever the microwave oven is running. Which of the following is the BEST fix?"
         choices:
           - "Rename the SSID"
           - "Lengthen the DHCP lease time"
@@ -1135,7 +1135,7 @@ units:
         why: "Microwave ovens radiate in the 2.4 GHz band, so moving clients to 5 GHz takes them out of the interference entirely. Renaming or hiding the SSID changes only how the network is advertised, not the frequency it uses."
       - id: np-5b-q07
         type: mcq
-        q: "A new fiber link will not come up. One switch has a 1000BASE-SX (850 nm) transceiver and the other has a 1000BASE-LX (1310 nm) transceiver. What is the problem?"
+        q: "A new fiber link will not come up. One switch has a 1000BASE-SX (850nm) transceiver, and the other has a 1000BASE-LX (1310nm) transceiver. Which of the following is the issue?"
         choices:
           - "A transceiver mismatch"
           - "A duplex mismatch"
@@ -1145,7 +1145,7 @@ units:
         why: "Both ends of a fiber link must use the same wavelength and fiber type; SX and LX optics cannot talk to each other. A duplex mismatch produces a link that is up but slow, whereas this link never comes up."
       - id: np-5b-q08
         type: mcq
-        q: "An unshielded copper run passes beside an elevator motor room. Its interface shows bursts of CRC errors whenever the elevator moves. What is the best fix?"
+        q: "An unshielded copper run passes beside an elevator motor room. The run's interface shows bursts of CRC errors whenever the elevator moves. Which of the following is the BEST fix?"
         choices:
           - "Replace the run with a longer cable"
           - "Change the port from access to trunk mode"
@@ -1155,13 +1155,13 @@ units:
         why: "Errors that track the motor's activity indicate EMI, which is fixed by moving the cable away from the source or by using shielded twisted pair (or fiber). A longer cable would only add attenuation on top of the interference."
       - id: np-5b-q09
         type: mcq
-        q: "A technician must find which of 48 unlabeled cables at a patch panel leads to a particular wall jack. Which tool is the best choice?"
-        choices: ["TDR", "Toner probe", "Wi-Fi analyzer", "Protocol analyzer"]
+        q: "A technician must find which of 48 unlabeled cables at a patch panel leads to a particular wall jack. Which of the following tools is the BEST choice?"
+        choices: ["TDR", "Toner", "Wi-Fi analyzer", "Protocol analyzer"]
         answer: 1
         why: "A tone generator attached at the wall jack lets the probe pick out the matching cable at the panel by sound. A TDR measures the distance to a fault on a cable you have already identified; it does not tell you which cable is which."
       - id: np-5b-q10
         type: mcq
-        q: "A new pan-tilt-zoom camera that needs 25 W starts to boot and then restarts repeatedly when plugged into a switch supporting only 802.3af. What is the most likely cause?"
+        q: "A new pan-tilt-zoom camera that needs 25W starts to boot and then restarts repeatedly when plugged into a switch that supports only 802.3af. Which of the following is the MOST likely cause?"
         choices:
           - "The port is assigned to the wrong VLAN"
           - "The cable has a crossed pair"
@@ -1171,7 +1171,7 @@ units:
         why: "802.3af supplies at most 15.4 W per port; a 25 W device needs 802.3at (PoE+, up to 30 W). A VLAN error would leave the camera powered on but unreachable; it would not make it reboot."
       - id: np-5b-q11
         type: mcq
-        q: "VoIP calls across a WAN link sound choppy, with words dropping out, although the link has plenty of spare bandwidth. Which condition is the most likely cause?"
+        q: "VoIP calls across a WAN link sound choppy, with words dropping out, although the link has plenty of spare bandwidth. Which of the following conditions is the MOST likely cause?"
         choices: ["High jitter", "Attenuation", "Crosstalk", "Address pool exhaustion"]
         answer: 0
         why: "Voice needs packets to arrive at a steady rhythm; when the delay varies (jitter), the phone's buffer runs dry and audio breaks up. Attenuation is signal loss on a physical cable and would show up as interface errors, not as uneven packet timing."
