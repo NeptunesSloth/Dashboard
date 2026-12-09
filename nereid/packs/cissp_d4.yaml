@@ -112,7 +112,7 @@ units:
       # mcq
       - id: cs-4a-q01
         type: mcq
-        q: "A web application firewall vendor and a network firewall vendor both offer to block a SQL injection attack seen in your web traffic. The network firewall filters on addresses, protocols and ports. Which layer must a control inspect to tell the malicious request from a normal one?"
+        q: "A web application firewall vendor and a network firewall vendor both offer to block a SQL injection attack seen in an organization's web traffic. The network firewall filters on addresses, protocols and ports. Which of the following layers must a control inspect to tell the malicious request from a normal one?"
         choices:
           - "Network layer, where the source address shows the attacker"
           - "Transport layer, where the destination port shows the web service"
@@ -122,7 +122,7 @@ units:
         why: "The injected SQL is inside the HTTP request, which only a control reading application-layer content can see. The port tells you it is web traffic, not whether this request is malicious, so a layer 3-4 filter cannot decide."
       - id: cs-4a-q02
         type: mcq
-        q: "A company announces the address of its public DNS service from data centres on three continents. During a large flood of queries, each site carries roughly a third of the attack and service continues. Which addressing method explains this?"
+        q: "A company announces the address of its public DNS service from data centers on three continents. During a large flood of queries, each site carries roughly a third of the attack and service continues. Which of the following addressing methods explains this?"
         choices:
           - "Multicast, because one query reaches every site at once"
           - "Anycast, because each packet is routed to the nearest of the sites announcing the address"
@@ -132,7 +132,7 @@ units:
         why: "With anycast the same address is announced from many places and routing sends each packet to the nearest, so a flood from around the world is split between sites. Round-robin DNS would hand out different addresses, not share one address."
       - id: cs-4a-q03
         type: mcq
-        q: "Two offices build an IPsec link using AH only. It worked in testing, but in production one office sits behind a provider's address translation and every packet now fails its integrity check. What is the cause?"
+        q: "Two offices build an IPsec link using AH only. It worked in testing, but in production one office sits behind a provider's address translation and every packet now fails its integrity check. Which of the following is the cause?"
         choices:
           - "AH protects the IP header's addresses, which the translation rewrites"
           - "AH encrypts the payload, and the translating device cannot read it"
@@ -142,7 +142,7 @@ units:
         why: "AH's integrity check covers the unchanging fields of the IP header, including the addresses; when NAT rewrites an address the check fails. AH encrypts nothing, so it is not a matter of the device being unable to read the payload."
       - id: cs-4a-q04
         type: mcq
-        q: "Head office and a branch will connect over the internet. The requirement is that payloads are unreadable in transit and that an observer on the internet cannot learn the internal addresses of the hosts that talk. Which IPsec choice meets both?"
+        q: "Head office and a branch will connect over the internet. The requirement is that payloads are unreadable in transit and that an observer on the internet cannot learn the internal addresses of the hosts that talk. Which of the following IPsec choices meets both?"
         choices:
           - "AH in transport mode between each pair of hosts"
           - "ESP in transport mode between each pair of hosts"
@@ -152,7 +152,7 @@ units:
         why: "ESP gives confidentiality, and tunnel mode wraps the whole original packet, internal addresses included, inside a new packet between the gateways. Transport-mode ESP encrypts the payload but leaves the original header and its addresses visible; AH never encrypts."
       - id: cs-4a-q05
         type: mcq
-        q: "A review finds that every laptop has IPv6 enabled by default, while the firewalls, the proxy and the intrusion detection sensors are configured only for IPv4. A device on the office segment has started advertising itself as an IPv6 router. What is the MOST serious consequence?"
+        q: "A review finds that every laptop has IPv6 enabled by default, while the firewalls, the proxy and the intrusion detection sensors are configured only for IPv4. A device on the office segment has started advertising itself as an IPv6 router. Which of the following is the MOST serious consequence?"
         choices:
           - "IPv4 traffic will slow down noticeably because both protocols now share the same link"
           - "Hosts may send traffic over IPv6 through a path none of the controls watch"
@@ -162,7 +162,7 @@ units:
         why: "On a dual-stack host a rogue router advertisement can give the host an IPv6 route, and traffic sent that way bypasses IPv4-only filtering and monitoring. The IPv4 configuration keeps working, which is exactly why the gap goes unnoticed."
       - id: cs-4a-q06
         type: mcq
-        q: "A water utility carries an industrial control protocol over TCP/IP so that its control room can reach pumping stations over the corporate network. The protocol has no authentication, and the firewall allows the protocol's port from the control room subnet. What does this multilayer arrangement imply?"
+        q: "A water utility carries an industrial control protocol over TCP/IP so that its control room can reach pumping stations over the corporate network. The protocol has no authentication, and the firewall allows the protocol's port from the control room subnet. Which of the following does this multilayer arrangement imply?"
         choices:
           - "Any host allowed through that port can send any command, including writes to the controllers"
           - "TCP/IP adds authentication to the industrial protocol, so commands are now trusted"
@@ -172,7 +172,7 @@ units:
         why: "Carrying the protocol over TCP/IP gives it reach but adds no authentication, and a port rule allows every command the protocol has. Telling reads from writes needs inspection that understands the industrial protocol itself, not just its port."
       - id: cs-4a-q07
         type: mcq
-        q: "To save money, a team proposes running iSCSI traffic between database servers and the storage array over the same switched network as staff desktops, with no initiator authentication. What is the MOST significant weakness in this design?"
+        q: "To save money, a team proposes running iSCSI traffic between database servers and the storage array over the same switched network as staff desktops, with no initiator authentication. Which of the following is the MOST significant weakness in this design?"
         choices:
           - "iSCSI cannot run over switched Ethernet, so the storage will not mount"
           - "iSCSI encrypts the blocks it carries, so database performance will drop sharply"
@@ -182,7 +182,7 @@ units:
         why: "iSCSI is ordinary TCP/IP: whoever can reach the target can try to log in to it, and with no initiator authentication nothing stops them. That is why storage traffic is isolated and authenticated. iSCSI does not encrypt by itself."
       - id: cs-4a-q08
         type: mcq
-        q: "After phones were moved onto the data network, a worm outbreak saturated the office switches and every phone call dropped, including a call to emergency services. Before, voice had its own cabling. Which property of converged protocols does this show?"
+        q: "After phones were moved onto the data network, a worm outbreak saturated the office switches and every phone call dropped, including a call to emergency services. Before, voice had its own cabling. Which of the following properties of converged protocols does this show?"
         choices:
           - "Voice protocols carry their own encryption, which the worm broke"
           - "Converged traffic is always routed out through the internet, and the internet link failed"
@@ -192,7 +192,7 @@ units:
         why: "Convergence removes the separate voice network, so anything that disrupts the data network now disrupts voice too. That is why converged designs add separation, priority for voice and resilience; nothing here is about encryption."
       - id: cs-4a-q09
         type: mcq
-        q: "A research cluster moves bulk data between servers with RDMA over Ethernet. The security team relies on a host firewall and a host intrusion detection agent on each server to watch that traffic. Why is this reliance misplaced?"
+        q: "A research cluster moves bulk data between servers with RDMA over Ethernet. The security team relies on a host firewall and a host intrusion detection agent on each server to watch that traffic. Which of the following explains why this reliance is misplaced?"
         choices:
           - "RDMA traffic is always encrypted, so the agents see only ciphertext"
           - "The adapters write straight into memory, bypassing the host's network stack"
@@ -202,7 +202,7 @@ units:
         why: "RDMA's point is kernel bypass: the network adapter reads and writes application memory directly, so tools hooked into the host's network stack do not see those transfers. Protection has to come from isolating the fabric and controlling who can join it."
       - id: cs-4a-q10
         type: mcq
-        q: "A data centre plans to give several servers access to a shared pool of memory through a Compute Express Link switch, instead of fitting more memory in each server. From a security point of view, what changes?"
+        q: "A data center plans to give several servers access to a shared pool of memory through a Compute Express Link switch, instead of fitting more memory in each server. From a security point of view, which of the following changes?"
         choices:
           - "Memory now leaves each server's board, so host separation and the link need protecting"
           - "Data held in the shared pool counts as data at rest, so the storage encryption policies apply to it"
@@ -222,7 +222,7 @@ units:
         why: "A changed host key is what an adversary in the middle would produce, and also what a rebuilt switch produces. Only checking the fingerprint out of band tells them apart; accepting or deleting the key trusts an unverified server, and encryption to the wrong party protects nothing."
       - id: cs-4a-q12
         type: mcq
-        q: "An engineer must decide whether a new address range in a dual-stack design needs a rule for traffic sent to all hosts on a segment. For the IPv6 side of the design, how is that kind of traffic handled?"
+        q: "An engineer must decide whether a new address range in a dual-stack design needs a rule for traffic sent to all hosts on a segment. For the IPv6 side of the design, which of the following describes how that kind of traffic is handled?"
         choices:
           - "IPv6 sends it to the segment's broadcast address, exactly as IPv4 does"
           - "IPv6 sends it to the router, which copies it to the hosts it knows"
@@ -234,7 +234,7 @@ units:
       - id: cs-4a-b01
         type: mcq
         best: true
-        q: "A manufacturer's legacy controllers speak an industrial protocol over TCP/IP with no authentication. The vendor cannot change the firmware and the lines must keep running. As security architect, which control BEST reduces the risk of unauthorised commands reaching the controllers?"
+        q: "A manufacturer's legacy controllers speak an industrial protocol over TCP/IP with no authentication. The vendor cannot change the firmware and the lines must keep running. A security architect reviews the design. Which of the following controls BEST reduces the risk of unauthorized commands reaching the controllers?"
         choices:
           - "An intrusion detection sensor that alerts the operators on any unusual traffic sent to the controllers"
           - "A protocol-aware firewall limiting senders and commands to those the line needs"
@@ -266,7 +266,7 @@ units:
       - id: cs-4a-b03
         type: mcq
         best: true
-        q: "The network team will turn on IPv6 routing across the company next quarter. Today the firewalls, proxy and monitoring are written for IPv4 only. Which action is MOST important to require before the switch-over?"
+        q: "The network team will turn on IPv6 routing across the company next quarter. Today the firewalls, proxy and monitoring are written for IPv4 only. Which of the following actions is MOST important to require before the switch-over?"
         choices:
           - "Extend firewall rules, proxy policy and monitoring to IPv6 with the same intent as for IPv4"
           - "Disable IPv6 on the company's hosts until the network team has finished its rollout"
@@ -282,7 +282,7 @@ units:
       - id: cs-4a-b04
         type: mcq
         best: true
-        q: "An audit finds 400 network devices managed by telnet and unencrypted HTTP. Some older devices may not support encrypted management. The CISO asks you to fix this without causing outages. What should you do FIRST?"
+        q: "An audit finds 400 network devices managed by telnet and unencrypted HTTP. Some older devices may not support encrypted management. The CISO asks the security manager to fix this without causing outages. What should the security manager do FIRST?"
         choices:
           - "Disable telnet and HTTP on every one of the devices during tonight's maintenance window"
           - "Place an intrusion detection sensor where it can watch all management sessions"
@@ -298,7 +298,7 @@ units:
       - id: cs-4a-b05
         type: mcq
         best: true
-        q: "A research cluster uses RDMA over Ethernet because its jobs need the lowest possible latency; the business has rejected anything that slows transfers. The cluster shares switches with general servers. Which control BEST protects the RDMA traffic?"
+        q: "A research cluster uses RDMA over Ethernet because its jobs need the lowest possible latency; the business has rejected anything that slows transfers. The cluster shares switches with general servers. Which of the following controls BEST protects the RDMA traffic?"
         choices:
           - "Encrypt the transfers in the application before they are sent"
           - "Put the RDMA fabric in an isolated segment that other servers cannot reach"
@@ -314,7 +314,7 @@ units:
       - id: cs-4a-b06
         type: mcq
         best: true
-        q: "A regional office connects to head office over the internet. It must carry file sharing, voice and a legacy database protocol, none of which the applications encrypt, and the budget allows no change to the applications. Which option BEST protects all of this traffic?"
+        q: "A regional office connects to head office over the internet. It must carry file sharing, voice and a legacy database protocol, none of which the applications encrypt, and the budget allows no change to the applications. Which of the following options BEST protects all of this traffic?"
         choices:
           - "TLS added to each application by its developers"
           - "A leased private line between the two offices, away from the internet"
@@ -330,7 +330,7 @@ units:
       # multi
       - id: cs-4a-m01
         type: multi
-        q: "A team comparing the two IPsec protocols for a site-to-site link has written down five claims. Which TWO are correct?"
+        q: "A team comparing the two IPsec protocols for a site-to-site link has written down five claims. Which of the following claims are correct? (Choose two.)"
         choices:
           - "AH encrypts the payload as well as authenticating it"
           - "ESP can keep the payload confidential"
@@ -341,7 +341,7 @@ units:
         why: "ESP encrypts; AH authenticates including the unchanging header fields. AH encrypts nothing, transport mode keeps the original header visible, and AH fails through NAT because the addresses it protects are rewritten."
       - id: cs-4a-m02
         type: multi
-        q: "An engineer writing the filtering policy for a new IPv6-only segment must list the kinds of destination address its hosts can use. Which THREE are IPv6 address types?"
+        q: "An engineer writing the filtering policy for a new IPv6-only segment must list the kinds of destination address its hosts can use. Which of the following are IPv6 address types? (Choose three.)"
         choices:
           - "Broadcast"
           - "Unicast"
@@ -352,7 +352,7 @@ units:
         why: "IPv6 defines unicast, multicast and anycast. Broadcast, including directed broadcast to a remote subnet, exists only in IPv4; IPv6 uses multicast groups instead."
       - id: cs-4a-m03
         type: multi
-        q: "An architect is listing the traffic on a new data-centre Ethernet network that, a generation ago, would have needed its own separate network. Which THREE of these are converged protocols?"
+        q: "An architect is listing the traffic on a new data-center Ethernet network that, a generation ago, would have needed its own separate network. Which of the following are converged protocols? (Choose three.)"
         choices:
           - "Address Resolution Protocol"
           - "iSCSI block storage"
@@ -364,7 +364,7 @@ units:
         why: "Storage, voice and RDMA each once had a dedicated network and now ride on Ethernet and IP. ARP and routing protocols have always been part of the IP network itself, so there is nothing converged about them."
       - id: cs-4a-m04
         type: multi
-        q: "A plant runs an industrial protocol, which has no security of its own, over TCP/IP so that it can cross the corporate network. Which TWO risks follow from this multilayer arrangement?"
+        q: "A plant runs an industrial protocol, which has no security of its own, over TCP/IP so that it can cross the corporate network. Which of the following risks follow from this multilayer arrangement? (Choose two.)"
         choices:
           - "TCP/IP will encrypt the industrial commands, hiding them from the plant's monitoring"
           - "The protocol becomes reachable from any routed network that the filters allow"
@@ -485,7 +485,7 @@ units:
       # mcq
       - id: cs-4b-q01
         type: mcq
-        q: "A network engineer notices that frames with bad error-check values received on one port are still being sent out of other ports of the same switch, where the receiving hosts discard them. The switch is tuned for the lowest possible delay. Which switching method explains this?"
+        q: "A network engineer notices that frames with bad error-check values received on one port are still being sent out of other ports of the same switch, where the receiving hosts discard them. The switch is tuned for the lowest possible delay. Which of the following switching methods explains this?"
         choices:
           - "Store-and-forward, because it buffers frames until the link is free"
           - "Cut-through, because it starts forwarding before the frame's error check has arrived"
@@ -495,7 +495,7 @@ units:
         why: "Cut-through starts forwarding once the destination address is read, before the frame check sequence at the end has arrived, so damaged frames go out. Store-and-forward would have checked and dropped them."
       - id: cs-4b-q02
         type: mcq
-        q: "Calls on a new voice service break up for a few seconds at a time. Monitoring shows the link at 30 percent utilisation and the average delay well within target, but the gap between successive voice packets swings widely. Which metric explains the problem?"
+        q: "Calls on a new voice service break up for a few seconds at a time. Monitoring shows the link at 30 percent utilization and the average delay well within target, but the gap between successive voice packets swings widely. Which of the following metrics explains the problem?"
         choices:
           - "Bandwidth"
           - "Throughput"
@@ -505,7 +505,7 @@ units:
         why: "Uneven packet spacing is jitter, and real-time voice cannot absorb much of it. Capacity is not the issue at 30 percent use, and average delay is fine."
       - id: cs-4b-q03
         type: mcq
-        q: "A site has a link rated at 1 Gb/s to its data centre, yet file copies never move faster than about 300 Mb/s, even at night when nothing else runs. Which figure is the 300 Mb/s?"
+        q: "A site has a link rated at 1 Gb/s to its data center, yet file copies never move faster than about 300 Mb/s, even at night when nothing else runs. Which of the following does the 300 Mb/s figure represent?"
         choices:
           - "Throughput"
           - "Bandwidth"
@@ -515,7 +515,7 @@ units:
         why: "Throughput is what actually gets through; bandwidth is the rated capacity of 1 Gb/s. The difference points at something limiting the transfer, such as delay over the path, loss or the hosts."
       - id: cs-4b-q04
         type: mcq
-        q: "In a workshop full of welding equipment, wireless scanners keep retransmitting and their data rates drop sharply whenever the welders are working, though the access points are close by. Which measurement would MOST directly confirm the cause?"
+        q: "In a workshop full of welding equipment, wireless scanners keep retransmitting and their data rates drop sharply whenever the welders are working, though the access points are close by. Which of the following measurements would MOST directly confirm the cause?"
         choices:
           - "Throughput across the uplink from the access points to the core"
           - "Jitter on the voice traffic that crosses the wireless network"
@@ -525,7 +525,7 @@ units:
         why: "Electrical noise from the welders raises the noise floor, so the signal-to-noise ratio falls and errors rise. The other measurements would show the effect, not the cause."
       - id: cs-4b-q05
         type: mcq
-        q: "An attacker who took over one web server moved to a database server on the same segment and copied data from it. The perimeter firewall's logs show nothing unusual, and it is working correctly. Why did it see nothing?"
+        q: "An attacker who took over one web server moved to a database server on the same segment and copied data from it. The perimeter firewall's logs show nothing unusual, and it is working correctly. Which of the following explains why it saw nothing?"
         choices:
           - "The attacker used encryption, which the perimeter firewall cannot inspect"
           - "The traffic was east-west and never crossed the perimeter"
@@ -535,7 +535,7 @@ units:
         why: "Server-to-server traffic inside the segment does not pass the perimeter at all, so encryption is beside the point: the firewall never had the chance to look."
       - id: cs-4b-q06
         type: mcq
-        q: "A penetration tester on the staff Wi-Fi reaches the SSH login and the web console of the core routers. Routing and forwarding work normally. Which plane of the routers is exposed?"
+        q: "A penetration tester on the staff Wi-Fi reaches the SSH login and the web console of the core routers. Routing and forwarding work normally. Which of the following planes of the routers is exposed?"
         choices:
           - "Management plane"
           - "Data plane"
@@ -545,7 +545,7 @@ units:
         why: "SSH and web consoles are how devices are administered: the management plane. The control plane builds routes, and the data plane forwards traffic; neither is what the tester reached."
       - id: cs-4b-q07
         type: mcq
-        q: "During a traffic flood that saturated the data-centre uplinks, administrators could not log in to the routers and firewalls to apply filters, because their sessions used the same links. Which change addresses this?"
+        q: "During a traffic flood that saturated the data-center uplinks, administrators could not log in to the routers and firewalls to apply filters, because their sessions used the same links. Which of the following changes addresses this?"
         choices:
           - "Moving device management to SSH instead of a web console"
           - "Adding a host firewall to each administrator's workstation"
@@ -555,7 +555,7 @@ units:
         why: "Management that shares the production links is in-band and fails with them. A separate out-of-band network keeps it reachable. Priority on the saturated links may help a little but still shares their fate."
       - id: cs-4b-q08
         type: mcq
-        q: "A service provider must carry two customers' networks through the same edge router. Both customers use the 10.0.0.0/8 range internally, and their traffic must never reach each other. Which feature fits?"
+        q: "A service provider must carry two customers' networks through the same edge router. Both customers use the 10.0.0.0/8 range internally, and their traffic must never reach each other. Which of the following features fits?"
         choices:
           - "Separate VLANs on the router's switch ports"
           - "Port security on the customer-facing interfaces"
@@ -565,7 +565,7 @@ units:
         why: "VRF gives each customer its own routing table on the shared router, so overlapping addresses coexist and never mix. VLANs separate at layer 2 but the router would still hold one table with two identical routes."
       - id: cs-4b-q09
         type: mcq
-        q: "Three business units share one large firewall appliance. Each wants its own policy and its own administrators, and none may see or change the others' rules. Which feature meets this on the shared hardware?"
+        q: "Three business units share one large firewall appliance. Each wants its own policy and its own administrators, and none may see or change the others' rules. Which of the following features meets this on the shared hardware?"
         choices:
           - "Virtual domains on the appliance"
           - "Separate VLAN interfaces for each unit"
@@ -575,7 +575,7 @@ units:
         why: "Virtual domains split one appliance into independent instances, each with its own policy and administrators. VLAN interfaces and rule sections still sit in one policy that any firewall administrator can change."
       - id: cs-4b-q10
         type: mcq
-        q: "Virtual machines on different hosts talk over an overlay: each frame is wrapped in an outer packet between the hosts' tunnel endpoints. The physical firewall between the server racks now logs only traffic between those endpoints. What does this mean for inspection?"
+        q: "Virtual machines on different hosts talk over an overlay: each frame is wrapped in an outer packet between the hosts' tunnel endpoints. The physical firewall between the server racks now logs only traffic between those endpoints. Which of the following does this mean for inspection?"
         choices:
           - "The physical firewall can still filter each virtual machine's traffic by the outer packet's port"
           - "Inspection must move into the overlay, such as a distributed firewall per host"
@@ -585,7 +585,7 @@ units:
         why: "Encapsulation hides the inner addresses from devices on the underlay, so policy has to be enforced where the inner traffic is visible, at the hypervisor or host. Encapsulation alone is not encryption."
       - id: cs-4b-q11
         type: mcq
-        q: "An investigation finds a compromised file server sent data for weeks to an internet address over port 443. File servers here never need to start connections to the internet. The firewall allows all outbound traffic. Which control was missing?"
+        q: "An investigation finds a compromised file server sent data for weeks to an internet address over port 443. File servers here never need to start connections to the internet. The firewall allows all outbound traffic. Which of the following controls was missing?"
         choices:
           - "Ingress filtering on the internet connection"
           - "A web application firewall placed in front of the file server"
@@ -595,7 +595,7 @@ units:
         why: "Egress filtering decides what may leave. With servers that never need outbound connections, denying them by default would have stopped the exfiltration. Ingress filtering and a WAF only look at what comes in."
       - id: cs-4b-q12
         type: mcq
-        q: "A company peers directly with a partner network at an exchange point. One day the partner's router, misconfigured, starts announcing routes for large parts of the internet, and the company's outbound traffic starts flowing through the partner. Which control would have prevented this?"
+        q: "A company peers directly with a partner network at an exchange point. One day the partner's router, misconfigured, starts announcing routes for large parts of the internet, and the company's outbound traffic starts flowing through the partner. Which of the following controls would have prevented this?"
         choices:
           - "Encrypting all of the traffic sent across the peering link with IPsec"
           - "Doubling the capacity of the peering link"
@@ -608,7 +608,7 @@ units:
       - id: cs-4b-b01
         type: mcq
         best: true
-        q: "After an intrusion spread from a web server to database servers on the same segment, the CISO wants lateral movement inside the data centre stopped. The servers cannot be re-addressed this year. Which control BEST meets this?"
+        q: "After an intrusion spread from a web server to database servers on the same segment, the CISO wants lateral movement inside the data center stopped. The servers cannot be re-addressed this year. Which of the following controls BEST meets this?"
         choices:
           - "Split the servers into new VLANs by role, and route all traffic between those VLANs through a firewall"
           - "Micro-segmentation with distributed firewalls enforcing allowed flows per workload"
@@ -624,7 +624,7 @@ units:
       - id: cs-4b-b02
         type: mcq
         best: true
-        q: "Administrators must be able to reach routers and firewalls even while the production links are saturated by an attack. The budget for this has been approved. Which design BEST meets the requirement?"
+        q: "Administrators must be able to reach routers and firewalls even while the production links are saturated by an attack. The budget for this has been approved. Which of the following designs BEST meets the requirement?"
         choices:
           - "An access list allowing management only from the administrators' subnet"
           - "A jump server with session recording through which all management passes"
@@ -640,7 +640,7 @@ units:
       - id: cs-4b-b03
         type: mcq
         best: true
-        q: "A safety system is kept air-gapped by regulation, with no network connection of any kind allowed. It needs vendor updates every quarter. Which approach BEST delivers the updates?"
+        q: "A safety system is kept air-gapped by regulation, with no network connection of any kind allowed. It needs vendor updates every quarter. Which of the following approaches BEST delivers the updates?"
         choices:
           - "Connect it to the plant network for one hour each quarter, under change control and with monitoring"
           - "Install a one-way data diode so updates can only flow into the system"
@@ -656,7 +656,7 @@ units:
       - id: cs-4b-b04
         type: mcq
         best: true
-        q: "A trading floor's switches use cut-through forwarding because every microsecond of delay costs money, and the business has refused any change that adds latency. Security wants visibility of traffic on that network. Which option BEST fits?"
+        q: "A trading floor's switches use cut-through forwarding because every microsecond of delay costs money, and the business has refused any change that adds latency. Security wants visibility of traffic on that network. Which of the following options BEST fits?"
         choices:
           - "A passive network tap feeding an intrusion detection sensor outside the path"
           - "An inline intrusion prevention system on the trading uplinks"
@@ -672,7 +672,7 @@ units:
       - id: cs-4b-b05
         type: mcq
         best: true
-        q: "The board's stated top risk is data theft from the server estate, and investigations show attackers usually exfiltrate over ordinary web ports. Servers here only need to reach a handful of update and partner services. Which control MOST reduces this risk?"
+        q: "The board's stated top risk is data theft from the server estate, and investigations show attackers usually exfiltrate over ordinary web ports. Servers here only need to reach a handful of update and partner services. Which of the following controls MOST reduces this risk?"
         choices:
           - "Data loss prevention scanning on outbound email"
           - "Stronger ingress filtering at the internet edge"
@@ -688,7 +688,7 @@ units:
       - id: cs-4b-b06
         type: mcq
         best: true
-        q: "After a merger, two networks with overlapping private address ranges must share the acquiring company's core routers within a month, while a full re-addressing project takes a year. Until then the two networks need to share the routers, not exchange traffic. Which approach is BEST for the interim?"
+        q: "After a merger, two networks with overlapping private address ranges must share the acquiring company's core routers within a month, while a full re-addressing project takes a year. Until then the two networks need to share the routers, not exchange traffic. Which of the following approaches is BEST for the interim?"
         choices:
           - "Re-address the acquired network before connecting it to the core"
           - "Give each company's network its own VRF on the core routers"
@@ -704,7 +704,7 @@ units:
       - id: cs-4b-b07
         type: mcq
         best: true
-        q: "The cardholder-data environment's firewall must be administered separately from the rest of the company's rules. The assessor accepts logical separation if policy and administration are fully separate, and the budget is tight. Which option BEST meets this?"
+        q: "The cardholder-data environment's firewall must be administered separately from the rest of the company's rules. The assessor accepts logical separation if policy and administration are fully separate, and the budget is tight. Which of the following options BEST meets this?"
         choices:
           - "Buy a separate physical firewall dedicated to the cardholder-data environment alone"
           - "Keep one policy and add comments marking the cardholder-data rules"
@@ -720,7 +720,7 @@ units:
       - id: cs-4b-b08
         type: mcq
         best: true
-        q: "Users complain that a business application is slow across the WAN, and a manager proposes doubling the link's capacity. Nobody has measured anything yet. As the person responsible for the network, what should you do FIRST?"
+        q: "Users complain that a business application is slow across the WAN, and a manager proposes doubling the link's capacity. Nobody has measured anything yet. What should the person responsible for the network do FIRST?"
         choices:
           - "Order the larger link now so the users get relief as quickly as possible"
           - "Apply traffic shaping to give the application priority"
@@ -736,7 +736,7 @@ units:
       - id: cs-4b-b09
         type: mcq
         best: true
-        q: "A company adopting Zero Trust has segmented its network into zones, but inside each zone any workload can still reach any other. Its stated goal is that a single compromised workload can reach only what its role needs. Which step BEST advances that goal?"
+        q: "A company adopting Zero Trust has segmented its network into zones, but inside each zone any workload can still reach any other. Its stated goal is that a single compromised workload can reach only what its role needs. Which of the following steps BEST advances that goal?"
         choices:
           - "Per-workload policy that denies each workload any flow its role does not require"
           - "Split each zone into several smaller zones, each with a firewall at its boundary"
@@ -753,7 +753,7 @@ units:
       # multi
       - id: cs-4b-m01
         type: multi
-        q: "A network team must choose a switching method for a storage network where corrupted frames must never be passed on. Which TWO statements describe store-and-forward switching?"
+        q: "A network team must choose a switching method for a storage network where corrupted frames must never be passed on. Which of the following statements describe store-and-forward switching? (Choose two.)"
         choices:
           - "It forwards a frame as soon as it has read the destination address"
           - "It passes on frames that fail their error check"
@@ -764,7 +764,7 @@ units:
         why: "Store-and-forward receives the whole frame and checks it, so delay grows with frame length. Forwarding on the destination address alone, and passing on bad frames, describe cut-through; IP addresses are layer 3, not switching method."
       - id: cs-4b-m02
         type: multi
-        q: "An architect is asked which separations in a proposed design are physical rather than logical. Which TWO are physical segmentation?"
+        q: "An architect is asked which separations in a proposed design are physical rather than logical. Which of the following are physical segmentation? (Choose two.)"
         choices:
           - "A VLAN for the finance team"
           - "Virtual routing and forwarding instances on the core routers"
@@ -775,7 +775,7 @@ units:
         why: "Out-of-band management and air gaps use separate cables and devices. VLANs, VRFs and VPNs all separate traffic by configuration on shared infrastructure."
       - id: cs-4b-m03
         type: multi
-        q: "A company is moving to a video conferencing service. The links have ample spare capacity, yet some calls are poor. Which TWO metrics most directly decide real-time call quality here?"
+        q: "A company is moving to a video conferencing service. The links have ample spare capacity, yet some calls are poor. Which of the following metrics MOST directly decide real-time call quality here? (Choose two.)"
         choices:
           - "Latency"
           - "Link bandwidth"
@@ -892,7 +892,7 @@ units:
       # mcq
       - id: cs-4c-q01
         type: mcq
-        q: "A tester captures the four-way handshake of a phone joining a WPA2-Personal network, then recovers the passphrase on her own computer overnight. The company moves to WPA3-Personal. What property of the new mode defeats this attack?"
+        q: "A tester captures the four-way handshake of a phone joining a WPA2-Personal network, then recovers the passphrase on her own computer overnight. The company moves to WPA3-Personal. Which of the following properties of the new mode defeats this attack?"
         choices:
           - "It replaces the passphrase with a certificate on each device"
           - "Its key exchange cannot be used to test guesses offline"
@@ -902,7 +902,7 @@ units:
         why: "SAE is built so that a recorded exchange gives nothing to test guesses against offline; each guess needs a live exchange with the network. WPA3-Personal still uses a passphrase, not certificates or RADIUS."
       - id: cs-4c-q02
         type: mcq
-        q: "A company's wireless policy says that both the laptop and the network must prove their identity with certificates, and that no password may be used for network access. Which 802.1X method meets the policy?"
+        q: "A company's wireless policy says that both the laptop and the network must prove their identity with certificates, and that no password may be used for network access. Which of the following 802.1X methods meets the policy?"
         choices:
           - "PEAP with an inner password exchange"
           - "EAP-TTLS with an inner password"
@@ -912,7 +912,7 @@ units:
         why: "EAP-TLS authenticates both sides with certificates. PEAP and EAP-TTLS use a server certificate but authenticate the user with a password inside the tunnel; WPA3-Personal uses a shared passphrase."
       - id: cs-4c-q03
         type: mcq
-        q: "Attackers set up an access point with the corporate network name in the car park. Laptops using PEAP connected to it and sent password exchanges that the attackers later cracked. Which configuration weakness let this happen?"
+        q: "Attackers set up an access point with the corporate network name in the car park. Laptops using PEAP connected to it and sent password exchanges that the attackers later cracked. Which of the following configuration weaknesses let this happen?"
         choices:
           - "The laptops did not validate the authentication server's certificate"
           - "The corporate network used WPA2 instead of WPA3 encryption"
@@ -922,7 +922,7 @@ units:
         why: "PEAP's protection rests on the client checking the server certificate; if it accepts any certificate, a fake access point can terminate the tunnel and collect the inner exchange. The real RADIUS server was never involved."
       - id: cs-4c-q04
         type: mcq
-        q: "At a trade fair an executive's phone, left discoverable, had its contact list and recent messages copied. The phone never showed a pairing request. What was this?"
+        q: "At a trade fair an executive's phone, left discoverable, had its contact list and recent messages copied. The phone never showed a pairing request. Which of the following attacks was this?"
         choices:
           - "Bluejacking"
           - "An evil twin access point"
@@ -942,7 +942,7 @@ units:
         why: "The gateway is where Zigbee traffic meets the IP network, so filtering and segmentation there limit what the sensors can reach and what can reach them. The sensors cannot run agents, and the edge firewall never sees this internal traffic."
       - id: cs-4c-q06
         type: mcq
-        q: "A mining company links remote sites to head office by geostationary satellite. A consultant says the link must carry its own encryption even though the provider's network is private. Which property of satellite links MOST supports this?"
+        q: "A mining company links remote sites to head office by geostationary satellite. A consultant says the link must carry its own encryption even though the provider's network is private. Which of the following properties of satellite links MOST supports this?"
         choices:
           - "The long delay on the link gives an attacker time to change packets before they arrive"
           - "Satellite links always use cleartext protocols for their management"
@@ -952,7 +952,7 @@ units:
         why: "A satellite's downlink footprint spans a huge area, so the signal can be received by anyone suitably equipped inside it; only encryption keeps the content private. Delay is a performance issue, not an interception one."
       - id: cs-4c-q07
         type: mcq
-        q: "A hospital uses one private 5G network for patients' phones and for its connected infusion pumps. It wants the pumps' traffic kept logically apart from everyone else's, with guaranteed performance, on the same radio infrastructure. Which 5G feature fits?"
+        q: "A hospital uses one private 5G network for patients' phones and for its connected infusion pumps. It wants the pumps' traffic kept logically apart from everyone else's, with guaranteed performance, on the same radio infrastructure. Which of the following 5G features fits?"
         choices:
           - "Network slicing"
           - "Carrier aggregation"
@@ -962,7 +962,7 @@ units:
         why: "Slicing creates separate logical end-to-end networks with their own isolation and performance on shared 5G infrastructure. The others concern capacity, mobility or the handset."
       - id: cs-4c-q08
         type: mcq
-        q: "A security team worries that fake base stations near its offices are tracking staff by capturing the permanent identities their phones send. Which 5G capability addresses this threat?"
+        q: "A security team worries that fake base stations near its offices are tracking staff by capturing the permanent identities their phones send. Which of the following 5G capabilities addresses this threat?"
         choices:
           - "Higher data rates that shorten the time each phone spends transmitting its data"
           - "Network slicing that puts staff on their own logical network"
@@ -972,7 +972,7 @@ units:
         why: "5G can encrypt the permanent subscriber identity before sending it, so a fake base station cannot simply read it off the air. It works where the operator has turned concealment on and the phone is not pushed down to an older generation. Speed, slicing and cell size do nothing about identity capture."
       - id: cs-4c-q09
         type: mcq
-        q: "A retailer put its website behind a content delivery network to absorb floods. Attackers found the origin server's real address in an old DNS record and now flood it directly, and the site goes down. What is the design flaw?"
+        q: "A retailer put its website behind a content delivery network to absorb floods. Attackers found the origin server's real address in an old DNS record and now flood it directly, and the site goes down. Which of the following is the design flaw?"
         choices:
           - "The CDN's edge servers cache too little of the site"
           - "The origin answers anyone on the internet, not just the CDN"
@@ -982,7 +982,7 @@ units:
         why: "A CDN protects only traffic that goes through it. If the origin answers anyone, attackers bypass the CDN; restricting the origin to the CDN's traffic closes that path."
       - id: cs-4c-q10
         type: mcq
-        q: "A data centre moves to software-defined networking: one controller cluster now programs every switch. In a threat model of the new design, which component is MOST critical to protect?"
+        q: "A data center moves to software-defined networking: one controller cluster now programs every switch. In a threat model of the new design, which of the following components is MOST critical to protect?"
         choices:
           - "The controller and its channels to the switches"
           - "The access switches at the edge of each rack, where servers connect"
@@ -992,7 +992,7 @@ units:
         why: "In SDN the controller decides how every switch forwards; whoever controls it, or the channel to the switches, controls the whole network. Individual switches are now followers."
       - id: cs-4c-q11
         type: mcq
-        q: "A provider replaces its hardware firewalls and load balancers with virtual network functions on shared servers. Which new dependency does this create for the security of every function?"
+        q: "A provider replaces its hardware firewalls and load balancers with virtual network functions on shared servers. Which of the following new dependencies does this create for the security of every function?"
         choices:
           - "Each virtual function now needs its own dedicated physical uplink to the core"
           - "The functions can no longer be managed remotely by anyone"
@@ -1002,7 +1002,7 @@ units:
         why: "Virtual functions share the hypervisor; a compromise of it, or of its management, reaches every firewall and load balancer running on it. That is the cost of NFV's flexibility."
       - id: cs-4c-q12
         type: mcq
-        q: "In a company's virtual private cloud, a database meant to be internal was reached from the internet. Its subnet's route table sends all non-local traffic to the internet gateway, and its filter allows the database port from any address. Which change makes it internal?"
+        q: "In a company's virtual private cloud, a database meant to be internal was reached from the internet. Its subnet's route table sends all non-local traffic to the internet gateway, and its filter allows the database port from any address. Which of the following changes makes it internal?"
         choices:
           - "Encrypt the database files at rest with a key managed by the cloud provider"
           - "Add a second internet gateway to the virtual private cloud for resilience"
@@ -1012,7 +1012,7 @@ units:
         why: "Removing the internet route and limiting the filter to the application tier makes the database unreachable from outside. Encryption at rest protects stored data but leaves the open path in place."
       - id: cs-4c-q13
         type: mcq
-        q: "An investigator needs to know which internal hosts talked to a suspicious external address over the past month, and how much data moved, but the company does not keep packet captures. Which source BEST answers this?"
+        q: "An investigator needs to know which internal hosts talked to a suspicious external address over the past month, and how much data moved, but the company does not keep packet captures. Which of the following sources BEST answers this?"
         choices:
           - "Flow records exported by the routers and firewalls"
           - "SNMP interface counters from the core switches"
@@ -1024,7 +1024,7 @@ units:
       - id: cs-4c-b01
         type: mcq
         best: true
-        q: "A company issues every corporate laptop a device certificate through its management platform. The new wireless design's stated goal is that no shared secret or user password is used to join the network. Which option BEST meets that goal?"
+        q: "A company issues every corporate laptop a device certificate through its management platform. The new wireless design's stated goal is that no shared secret or user password is used to join the network. Which of the following options BEST meets that goal?"
         choices:
           - "WPA3-Personal with a long passphrase changed every quarter"
           - "WPA3-Enterprise with PEAP and each user's directory password"
@@ -1040,7 +1040,7 @@ units:
       - id: cs-4c-b02
         type: mcq
         best: true
-        q: "A clinic will offer wireless internet access to visitors. The visitors need the internet only, and the clinic's records system must never be reachable from their devices. Which design BEST fits?"
+        q: "A clinic will offer wireless internet access to visitors. The visitors need the internet only, and the clinic's records system must never be reachable from their devices. Which of the following designs BEST fits?"
         choices:
           - "A separate guest segment with internet-only access and client isolation"
           - "The staff network, with a separate and shorter passphrase that is given out to visitors"
@@ -1056,7 +1056,7 @@ units:
       - id: cs-4c-b03
         type: mcq
         best: true
-        q: "A retailer is replacing private circuits to 200 stores with SD-WAN over ordinary broadband to cut costs. Card payment traffic will now cross the public internet. Which design decision is MOST important?"
+        q: "A retailer is replacing private circuits to 200 stores with SD-WAN over ordinary broadband to cut costs. Card payment traffic will now cross the public internet. Which of the following design decisions is MOST important?"
         choices:
           - "Keep one private circuit at each store just for payment traffic"
           - "Have each store's manager configure the local edge device for the site"
@@ -1072,7 +1072,7 @@ units:
       - id: cs-4c-b04
         type: mcq
         best: true
-        q: "Several automation tools, written by different teams, call a software-defined network controller's northbound API. The risk owner's concern is that one compromised tool could reconfigure the whole network. Which control MOST reduces that risk?"
+        q: "Several automation tools, written by different teams, call a software-defined network controller's northbound API. The risk owner's concern is that one compromised tool could reconfigure the whole network. Which of the following controls MOST reduces that risk?"
         choices:
           - "A second controller cluster in another data centre, ready to take over on failure"
           - "Separate API credentials per tool, each scoped to the calls that tool needs"
@@ -1088,7 +1088,7 @@ units:
       - id: cs-4c-b05
         type: mcq
         best: true
-        q: "An online retailer's board has set one network goal for the coming peak season: the public shop must stay up through large volumetric floods. The origin servers are in one data centre with one internet link. Which option BEST meets the goal?"
+        q: "An online retailer's board has set one network goal for the coming peak season: the public shop must stay up through large volumetric floods. The origin servers are in one data center with one internet link. Which of the following options BEST meets the goal?"
         choices:
           - "Upgrade the data centre's internet link to the largest size available"
           - "Add an intrusion prevention system in front of the web servers"
@@ -1104,7 +1104,7 @@ units:
       - id: cs-4c-b06
         type: mcq
         best: true
-        q: "Development teams create dozens of virtual private clouds a week from templates. Twice this year a database subnet was left with a route to the internet. The CISO wants this class of mistake stopped across all teams. Which approach BEST does that?"
+        q: "Development teams create dozens of virtual private clouds a week from templates. Twice this year a database subnet was left with a route to the internet. The CISO wants this class of mistake stopped across all teams. Which of the following approaches BEST does that?"
         choices:
           - "Pipeline policy checks that block every database subnet given an internet route"
           - "A monthly manual review of every route table, carried out by the network team"
@@ -1136,7 +1136,7 @@ units:
       - id: cs-4c-b08
         type: mcq
         best: true
-        q: "Executives need Bluetooth headsets and car kits, but a recent incident involved data copied from a discoverable phone. Which policy BEST balances the business need with the risk?"
+        q: "Executives need Bluetooth headsets and car kits, but a recent incident involved data copied from a discoverable phone. Which of the following policies BEST balances the business need with the risk?"
         choices:
           - "Ban Bluetooth on all company phones, with headsets replaced by wired ones"
           - "Monitor the executives' phones for unusual Bluetooth connections and pairings"
@@ -1153,7 +1153,7 @@ units:
       # multi
       - id: cs-4c-m01
         type: multi
-        q: "An architect is explaining a software-defined network design to an audit committee. Which TWO statements about it are correct?"
+        q: "An architect is explaining a software-defined network design to an audit committee. Which of the following statements about it are correct? (Choose two.)"
         choices:
           - "Each switch runs its own routing protocol to choose paths independently"
           - "Path decisions are centralised in a controller"
@@ -1164,7 +1164,7 @@ units:
         why: "SDN centralises the control plane in a controller, which installs forwarding rules in the switches. Independent per-switch routing is the traditional model; the controller reaches switches through southbound interfaces; and the controller's management is more critical, not less."
       - id: cs-4c-m02
         type: multi
-        q: "A small office moves its passphrase-protected wireless network from WPA2-Personal to WPA3-Personal. Which TWO benefits does it gain?"
+        q: "A small office moves its passphrase-protected wireless network from WPA2-Personal to WPA3-Personal. Which of the following benefits does it gain? (Choose two.)"
         choices:
           - "Captured exchanges can no longer be used to guess the passphrase offline"
           - "Every user now authenticates with an individual certificate"
@@ -1175,7 +1175,7 @@ units:
         why: "SAE resists offline dictionary attacks and gives forward secrecy. WPA3-Personal still uses one shared passphrase, with no certificates or RADIUS, and hiding the network name is not a WPA3 feature."
       - id: cs-4c-m03
         type: multi
-        q: "A media company asks what a content delivery network will do for the security of its public site. Which TWO benefits can a CDN provide?"
+        q: "A media company asks what a content delivery network will do for the security of its public site. Which of the following benefits can a CDN provide? (Choose two.)"
         choices:
           - "It removes the need to patch the origin servers"
           - "It spreads a volumetric flood across many edge servers"
@@ -1258,7 +1258,7 @@ units:
       # mcq
       - id: cs-4d-q01
         type: mcq
-        q: "A new office's furthest desks are connected by twisted-pair copper runs of about 140 metres. Those users see constant errors and slow links, while desks nearer the wiring closet are fine. What is the MOST likely cause?"
+        q: "A new office's furthest desks are connected by twisted-pair copper runs of about 140 meters. Those users see constant errors and slow links, while desks nearer the wiring closet are fine. Which of the following is the MOST likely cause?"
         choices:
           - "Crosstalk from the neighbouring cables bundled in the ceiling tray"
           - "Attenuation over runs longer than the cable is rated for"
@@ -1268,7 +1268,7 @@ units:
         why: "Twisted-pair Ethernet is specified to 100 metres per run; beyond that the signal is too weak. That the problem tracks distance points at attenuation rather than at crosstalk, which would not care how far the desk is."
       - id: cs-4d-q02
         type: mcq
-        q: "A data link must run alongside heavy motors and power cables on a factory floor, where copper links have repeatedly failed with errors. Which medium BEST avoids the problem?"
+        q: "A data link must run alongside heavy motors and power cables on a factory floor, where copper links have repeatedly failed with errors. Which of the following media BEST avoids the problem?"
         choices:
           - "Unshielded twisted pair of a higher category"
           - "Coaxial cable run in the same tray"
@@ -1278,7 +1278,7 @@ units:
         why: "Fibre carries light, so electromagnetic interference from motors and power cables does not affect it. Better copper reduces but does not remove the problem, and wireless in that environment suffers the same noise."
       - id: cs-4d-q03
         type: mcq
-        q: "An architect argues that a link between two buildings needs no physical protection because it is fibre, and fibre cannot be tapped. How should the security team respond?"
+        q: "An architect argues that a link between two buildings needs no physical protection because it is fiber, and fiber cannot be tapped. Which of the following responses should the security team give?"
         choices:
           - "Agree: light cannot be intercepted without cutting the fibre"
           - "Agree, as long as the fibre is single-mode rather than multimode"
@@ -1288,7 +1288,7 @@ units:
         why: "Bending fibre lets a little light escape into a tap with only a small loss, which can go unnoticed. Fibre is immune to interference and does not radiate like copper, but it is not tap-proof."
       - id: cs-4d-q04
         type: mcq
-        q: "A laptop connects to a wired port. The NAC system finds its endpoint protection is three months out of date and places it on a segment that can reach only the update servers until it is fixed. Which NAC functions are at work?"
+        q: "A laptop connects to a wired port. The NAC system finds its endpoint protection is three months out of date and places it on a segment that can reach only the update servers until it is fixed. Which of the following NAC functions are at work?"
         choices:
           - "Posture assessment and remediation"
           - "Port mirroring and traffic shaping"
@@ -1298,7 +1298,7 @@ units:
         why: "Checking the device's security state is posture assessment, and putting a failing device where it can only fix itself is remediation."
       - id: cs-4d-q05
         type: mcq
-        q: "An auditor plugs a laptop into a live network port in an empty meeting room and receives an address on the internal network with no further checks. Which control would MOST directly have stopped this?"
+        q: "An auditor plugs a laptop into a live network port in an empty meeting room and receives an address on the internal network with no further checks. Which of the following controls would MOST directly have stopped this?"
         choices:
           - "A network intrusion detection sensor watching the core switch's traffic"
           - "Port-based authentication on the meeting room's switch ports"
@@ -1308,7 +1308,7 @@ units:
         why: "802.1X on the port refuses an unauthenticated device before it gets onto the network. An IDS might notice the laptop later; it does not stop it connecting."
       - id: cs-4d-q06
         type: mcq
-        q: "Every physical switch port in a data centre requires 802.1X. Developers nonetheless start new virtual machines that join production segments on the hypervisors' virtual switches with no checks. Where must access control be applied to close this gap?"
+        q: "Every physical switch port in a data center requires 802.1X. Developers nonetheless start new virtual machines that join production segments on the hypervisors' virtual switches with no checks. Where must access control be applied to close this gap?"
         choices:
           - "On the physical uplink ports that connect each hypervisor to the network"
           - "At the internet edge firewall"
@@ -1318,7 +1318,7 @@ units:
         why: "Virtual machines attach to virtual switches, which physical port controls never see; the uplink is already authenticated as the hypervisor. Admission has to be checked where the virtual machines connect."
       - id: cs-4d-q07
         type: mcq
-        q: "The core switch at a branch has failed. Its support agreement promises a replacement on the next business day, so the branch, which can tolerate four hours without its network, will be down for a day and a half. What went wrong in planning?"
+        q: "The core switch at a branch has failed. Its support agreement promises a replacement on the next business day, so the branch, which can tolerate four hours without its network, will be down for a day and a half. Which of the following went wrong in planning?"
         choices:
           - "The switch should have been replaced when it reached its manufacturer's end of life"
           - "The branch should have had a second internet link"
@@ -1328,7 +1328,7 @@ units:
         why: "Support levels must be chosen against the business's tolerance for downtime; next business day cannot meet a four-hour limit. The other changes do nothing for a failed core switch."
       - id: cs-4d-q08
         type: mcq
-        q: "A storage array has two power supplies, both plugged into the same power distribution unit in the rack. When that unit's breaker tripped, the array went down. What does this show?"
+        q: "A storage array has two power supplies, both plugged into the same power distribution unit in the rack. When that unit's breaker tripped, the array went down. Which of the following does this show?"
         choices:
           - "Both supplies shared one feed, so the second added no protection"
           - "The array needed a third power supply before it could count as truly redundant"
@@ -1340,7 +1340,7 @@ units:
       - id: cs-4d-b01
         type: mcq
         best: true
-        q: "Most staff now work from home and hotels, and their laptops' internet traffic goes straight out rather than through the office. The CISO wants protection that does not depend on where the laptop is. Which measure BEST meets this?"
+        q: "Most staff now work from home and hotels, and their laptops' internet traffic goes straight out rather than through the office. The CISO wants protection that does not depend on where the laptop is. Which of the following measures BEST meets this?"
         choices:
           - "A stronger next-generation firewall at the head office edge"
           - "A network intrusion detection sensor in the data centre"
@@ -1356,7 +1356,7 @@ units:
       - id: cs-4d-b02
         type: mcq
         best: true
-        q: "A hospital lets staff use personal phones on its wireless network. It cannot install agents on personally owned devices, and patient systems must not be reachable from them. Which approach BEST fits?"
+        q: "A hospital lets staff use personal phones on its wireless network. It cannot install agents on personally owned devices, and patient systems must not be reachable from them. Which of the following approaches BEST fits?"
         choices:
           - "Agentless NAC steering personal devices to a restricted segment"
           - "Require staff to install the hospital's endpoint agent on their phones before connecting"
@@ -1372,7 +1372,7 @@ units:
       - id: cs-4d-b03
         type: mcq
         best: true
-        q: "A remote research station's core router is critical, and the business can tolerate at most six hours without it. The vendor's fastest on-site service cannot reach the station in under ten hours. Which arrangement BEST meets the requirement?"
+        q: "A remote research station's core router is critical, and the business can tolerate at most six hours without it. The vendor's fastest on-site service cannot reach the station in under ten hours. Which of the following arrangements BEST meets the requirement?"
         choices:
           - "A four-hour on-site support agreement with the vendor"
           - "A next-business-day replacement agreement and good backups of the configuration"
@@ -1388,7 +1388,7 @@ units:
       - id: cs-4d-b04
         type: mcq
         best: true
-        q: "A sensitive link between two of your floors passes through a floor leased by another tenant, where your staff cannot inspect the cabling. The data owner's concern is confidentiality. Which control BEST addresses it?"
+        q: "A sensitive link between two of an organization's floors passes through a floor leased by another tenant, where the organization's staff cannot inspect the cabling. The data owner's concern is confidentiality. Which of the following controls BEST addresses it?"
         choices:
           - "Run the link inside locked conduit through the other tenant's floor"
           - "Encrypt all traffic on the link between your two floors"
@@ -1404,7 +1404,7 @@ units:
       - id: cs-4d-b05
         type: mcq
         best: true
-        q: "A data centre on a single utility feed suffers outages lasting several hours a few times a year. Its UPS units carry the load for about twenty minutes. Which addition BEST keeps the network running through these outages?"
+        q: "A data center on a single utility feed suffers outages lasting several hours a few times a year. Its UPS units carry the load for about twenty minutes. Which of the following additions BEST keeps the network running through these outages?"
         choices:
           - "Larger UPS batteries that double the runtime of the current units"
           - "Dual power supplies in the network devices"
@@ -1452,7 +1452,7 @@ units:
       # multi
       - id: cs-4d-m01
         type: multi
-        q: "A cabling contractor is asked why long copper runs in a busy ceiling space suffer errors. Which TWO are physical-layer effects that degrade the signal on copper cable?"
+        q: "A cabling contractor is asked why long copper runs in a busy ceiling space suffer errors. Which of the following are physical-layer effects that degrade the signal on copper cable? (Choose two.)"
         choices:
           - "Attenuation over distance"
           - "Port security limits on the switch"
@@ -1463,7 +1463,7 @@ units:
         why: "Signal loss over distance and leakage between pairs act on the electrical signal itself. Port security, VLAN tags and encryption work at higher layers and do not weaken the signal."
       - id: cs-4d-m02
         type: multi
-        q: "A company is choosing what its NAC system should check before admitting a laptop to the wired network. Which TWO are pre-admission checks NAC performs?"
+        q: "A company is choosing what its NAC system should check before admitting a laptop to the wired network. Which of the following are pre-admission checks NAC performs? (Choose two.)"
         choices:
           - "How much data the user will download during the day"
           - "The device's identity, proven with a certificate through 802.1X"
@@ -1547,7 +1547,7 @@ units:
       # mcq
       - id: cs-4e-q01
         type: mcq
-        q: "A packet capture on a company's voice network shows who called whom in readable text, and the call audio can be played back from the captured packets. The company wants both protected. Which combination does it need?"
+        q: "A packet capture on a company's voice network shows who called whom in readable text, and the call audio can be played back from the captured packets. The company wants both protected. Which of the following combinations does it need?"
         choices:
           - "SIP over TLS for the signalling and SRTP for the media"
           - "A separate voice VLAN with priority for voice traffic"
@@ -1557,7 +1557,7 @@ units:
         why: "Signalling and media are separate streams: TLS protects the SIP signalling and SRTP encrypts the media. A voice VLAN separates traffic but encrypts nothing, and AH gives no confidentiality."
       - id: cs-4e-q02
         type: mcq
-        q: "A boardroom video system has a camera and microphone that are always connected, still uses its default admin password, and answers incoming calls automatically. An outsider dialled in during a board meeting and listened unnoticed. Which setting MOST directly allowed the eavesdropping?"
+        q: "A boardroom video system has a camera and microphone that are always connected, still uses its default admin password, and answers incoming calls automatically. An outsider dialed in during a board meeting and listened unnoticed. Which of the following settings MOST directly allowed the eavesdropping?"
         choices:
           - "The default admin password on the system"
           - "The system's always-on network connection"
@@ -1567,7 +1567,7 @@ units:
         why: "Auto-answer let any caller connect to the room's camera and microphone with no one accepting the call. The default password is a serious weakness, but the caller did not need to log in to do this."
       - id: cs-4e-q03
         type: mcq
-        q: "A company uses the same meeting link for its weekly all-staff video call, and the link has been posted on a public forum. Strangers have joined and recorded parts of meetings. Which control BEST prevents this?"
+        q: "A company uses the same meeting link for its weekly all-staff video call, and the link has been posted on a public forum. Strangers have joined and recorded parts of meetings. Which of the following controls BEST prevents this?"
         choices:
           - "Encrypting the meeting's media streams"
           - "Asking staff not to share the meeting link outside the company again"
@@ -1577,7 +1577,7 @@ units:
         why: "Fresh codes stop an old link working, and admitting or authenticating attendees stops strangers joining. Encrypting the media does not help, since the stranger is a legitimate participant of the meeting."
       - id: cs-4e-q04
         type: mcq
-        q: "Twenty administrators manage hundreds of servers from home through the VPN, each connecting directly to whatever server they need. The auditor cannot tell who did what on which server. Which change BEST addresses the finding?"
+        q: "Twenty administrators manage hundreds of servers from home through the VPN, each connecting directly to whatever server they need. The auditor cannot tell who did what on which server. Which of the following changes BEST addresses the finding?"
         choices:
           - "A longer VPN password for each administrator"
           - "All administration through a jump server that records sessions"
@@ -1587,7 +1587,7 @@ units:
         why: "A single monitored entry point with session recording ties every action to an administrator. Password length and time limits do not create an audit trail."
       - id: cs-4e-q05
         type: mcq
-        q: "A remote employee's laptop, connected to the corporate VPN, downloaded malware from a website that the company's web proxy blocks. The proxy logs show no request from that laptop. What is the MOST likely explanation?"
+        q: "A remote employee's laptop, connected to the corporate VPN, downloaded malware from a website that the company's web proxy blocks. The proxy logs show no request from that laptop. Which of the following is the MOST likely explanation?"
         choices:
           - "Split tunnelling sent its internet traffic straight out"
           - "The proxy's category database was out of date and missed the site"
@@ -1597,7 +1597,7 @@ units:
         why: "With split tunnelling only corporate traffic crosses the VPN; internet browsing goes straight from the home connection and never reaches the proxy, which is why it logged nothing. An outdated database would still have logged the request."
       - id: cs-4e-q06
         type: mcq
-        q: "A mobile operator's cell sites send their traffic to the core network over microwave links. An assessment finds those links unencrypted, and one runs past a building the operator does not control. Which part of the network is this?"
+        q: "A mobile operator's cell sites send their traffic to the core network over microwave links. An assessment finds those links unencrypted, and one runs past a building the operator does not control. Which of the following parts of the network is this?"
         choices:
           - "The radio access link to subscribers' phones"
           - "The operator's peering connections"
@@ -1607,7 +1607,7 @@ units:
         why: "The link from cell sites back to the core is backhaul. It carries all of a site's traffic over a path the operator may not control, so it needs its own protection."
       - id: cs-4e-q07
         type: mcq
-        q: "A storage vendor needs remote access to the company's array to diagnose faults under the support contract. Today the vendor has a permanent VPN account that is always enabled. Which change BEST reduces the risk while keeping support possible?"
+        q: "A storage vendor needs remote access to the company's array to diagnose faults under the support contract. Today the vendor has a permanent VPN account that is always enabled. Which of the following changes BEST reduces the risk while keeping support possible?"
         choices:
           - "Delete the vendor's account and refuse remote support"
           - "Access enabled per request for a set time, through the jump server, monitored"
@@ -1617,7 +1617,7 @@ units:
         why: "Access that exists only when approved and is watched while in use removes the standing exposure and still allows support. A stronger password or address limit leaves a permanent door open."
       - id: cs-4e-q08
         type: mcq
-        q: "A company moves sensitive traffic between offices from the internet onto a provider's private circuit service, and stops encrypting it because the circuit is 'private'. What is wrong with this reasoning?"
+        q: "A company moves sensitive traffic between offices from the internet onto a provider's private circuit service, and stops encrypting it because the circuit is 'private'. Which of the following explains what is wrong with this reasoning?"
         choices:
           - "Private circuits cannot carry encrypted traffic"
           - "Private circuits are slower, so encryption should be removed to keep them fast"
@@ -1645,7 +1645,7 @@ units:
       - id: cs-4e-b02
         type: mcq
         best: true
-        q: "A company's phone system was used one weekend to place thousands of calls to premium international numbers. The company never makes international calls. Which control BEST prevents a repeat?"
+        q: "A company's phone system was used one weekend to place thousands of calls to premium international numbers. The company never makes international calls. Which of the following controls BEST prevents a repeat?"
         choices:
           - "Block international and premium-rate dialling in the phone system's calling permissions"
           - "Review the phone bill each month and query any unusual charges with the carrier"
@@ -1661,7 +1661,7 @@ units:
       - id: cs-4e-b03
         type: mcq
         best: true
-        q: "A company's VPN gateway is overloaded by remote staff, and an audit found contractors can reach the whole internal network once connected. The CISO's goal is that each user reaches only the applications their role needs. Which approach BEST meets the goal?"
+        q: "A company's VPN gateway is overloaded by remote staff, and an audit found contractors can reach the whole internal network once connected. The CISO's goal is that each user reaches only the applications their role needs. Which of the following approaches BEST meets the goal?"
         choices:
           - "Upgrade the VPN gateway to a larger model"
           - "Add firewall rules restricting the contractors' VPN address pool"
@@ -1677,7 +1677,7 @@ units:
       - id: cs-4e-b04
         type: mcq
         best: true
-        q: "A managed service provider will administer your firewalls remotely. Your security policy requires that every privileged action by a third party be attributable to a named person and reviewable afterwards. Which arrangement BEST meets the policy?"
+        q: "A managed service provider will administer an organization's firewalls remotely. The organization's security policy requires that every privileged action by a third party be attributable to a named person and reviewable afterwards. Which of the following arrangements BEST meets the policy?"
         choices:
           - "One shared provider account with a long, frequently changed password"
           - "Named accounts per engineer, via your jump server, sessions recorded"
@@ -1693,7 +1693,7 @@ units:
       - id: cs-4e-b05
         type: mcq
         best: true
-        q: "A remote site will reach head office over a satellite service. The provider says its network is secure, but the site's data is confidential and the company's policy is that it alone holds the keys protecting its data. Which option BEST meets the policy?"
+        q: "A remote site will reach head office over a satellite service. The provider says its network is secure, but the site's data is confidential and the company's policy is that it alone holds the keys protecting its data. Which of the following options BEST meets the policy?"
         choices:
           - "Rely on the satellite provider's link-layer encryption"
           - "Buy a dedicated satellite channel not shared with other customers"
@@ -1709,7 +1709,7 @@ units:
       - id: cs-4e-b06
         type: mcq
         best: true
-        q: "The company will buy video systems for forty meeting rooms; procurement opens next month. Past room systems shipped with default passwords and auto-answer enabled. As security manager, what should you do FIRST?"
+        q: "The company will buy video systems for forty meeting rooms; procurement opens next month. Past room systems shipped with default passwords and auto-answer enabled. What should the security manager do FIRST?"
         choices:
           - "Write security requirements into the procurement itself"
           - "Plan a penetration test of all forty room systems once they are installed"
@@ -1725,7 +1725,7 @@ units:
       - id: cs-4e-b07
         type: mcq
         best: true
-        q: "A data centre ordered two internet circuits from different providers for resilience. A road crew cut one duct and both circuits failed, because both ran through it. When ordering replacements, what is MOST important to require?"
+        q: "A data center ordered two internet circuits from different providers for resilience. A road crew cut one duct and both circuits failed, because both ran through it. When ordering replacements, which of the following is MOST important to require?"
         choices:
           - "Circuits from two further providers, so that four separate circuits are in use"
           - "A shorter repair time in each provider's service agreement"
@@ -1741,7 +1741,7 @@ units:
       - id: cs-4e-b08
         type: mcq
         best: true
-        q: "Under warranty, a vendor replaces failed disks only if the failed ones are returned. The disks hold unencrypted personal data, and a failed disk often cannot be wiped. The data protection officer must approve the arrangement. Which option is BEST?"
+        q: "Under warranty, a vendor replaces failed disks only if the failed ones are returned. The disks hold unencrypted personal data, and a failed disk often cannot be wiped. The data protection officer must approve the arrangement. Which of the following options is BEST?"
         choices:
           - "Return the disks, since the vendor's contract promises to wipe them"
           - "Encrypt new disks from now on and keep returning the failed ones as today"
@@ -1758,7 +1758,7 @@ units:
       # multi
       - id: cs-4e-m01
         type: multi
-        q: "An organisation is redesigning how administrators reach production servers from home. Which TWO measures improve the security of this remote administration?"
+        q: "An organization is redesigning how administrators reach production servers from home. Which of the following measures improve the security of this remote administration? (Choose two.)"
         choices:
           - "Routing all administration through a hardened jump server"
           - "Opening remote desktop directly to the internet for speed"
@@ -1769,7 +1769,7 @@ units:
         why: "A jump server gives one controlled entry point and session recording makes actions reviewable. Direct internet exposure, shared accounts and split tunnelling all weaken control or accountability."
       - id: cs-4e-m02
         type: multi
-        q: "An attacker gained control of a company's internet phone system through a weak administrator password. Which TWO harms could the attacker cause through the phone system itself?"
+        q: "An attacker gained control of a company's internet phone system through a weak administrator password. Which of the following harms could the attacker cause through the phone system itself? (Choose two.)"
         choices:
           - "Placing costly calls billed to the company"
           - "Copying files from staff phones over Bluetooth"
@@ -1821,7 +1821,7 @@ units:
       - id: cs-4z-b01
         type: mcq
         best: true
-        q: "A regulator requires that all internet traffic from devices handling client data pass through the company's inspection controls, wherever staff are working. Staff use company laptops at home and in hotels. Which remote-access design BEST meets the requirement?"
+        q: "A regulator requires that all internet traffic from devices handling client data pass through the company's inspection controls, wherever staff are working. Staff use company laptops at home and in hotels. Which of the following remote-access designs BEST meets the requirement?"
         choices:
           - "An always-on, full-tunnel VPN carrying all of the laptops' traffic"
           - "A VPN with split tunnelling, so only internal traffic uses the company's network"
@@ -1837,7 +1837,7 @@ units:
       - id: cs-4z-b02
         type: mcq
         best: true
-        q: "A review of how network devices are managed proposes four improvements. The goal is to reduce the risk that an attacker on the user network takes control of a device. Which measure does the LEAST to reduce that risk?"
+        q: "A review of how network devices are managed proposes four improvements. The goal is to reduce the risk that an attacker on the user network takes control of a device. Which of the following measures does the LEAST to reduce that risk?"
         choices:
           - "Moving device management onto a separate out-of-band network that users cannot reach"
           - "Switching monitoring to a protocol version with authentication and encryption"
@@ -1853,7 +1853,7 @@ units:
       - id: cs-4z-b03
         type: mcq
         best: true
-        q: "The business wants an acquired company's network joined to the corporate network next week. Nothing is known about the acquired network's security: no inventory, no diagrams, no recent assessment. As security manager, what should you do FIRST?"
+        q: "The business wants an acquired company's network joined to the corporate network next week. Nothing is known about the acquired network's security: no inventory, no diagrams, no recent assessment. What should the security manager do FIRST?"
         choices:
           - "Join the networks fully next week and monitor the new segment closely for trouble"
           - "Re-address the acquired network to fit the corporate scheme"
@@ -1869,7 +1869,7 @@ units:
       - id: cs-4z-b04
         type: mcq
         best: true
-        q: "A warehouse's handheld scanners support only WPA2-Personal, while company policy requires enterprise authentication on wireless networks. Replacement scanners are budgeted for in two years. Which interim measure BEST reduces the risk?"
+        q: "A warehouse's handheld scanners support only WPA2-Personal, while company policy requires enterprise authentication on wireless networks. Replacement scanners are budgeted for in two years. Which of the following interim measures BEST reduces the risk?"
         choices:
           - "Grant a policy exception and change nothing else until the scanners are replaced in two years"
           - "A segmented scanner network reaching only inventory, with a long rotated passphrase"
@@ -1885,7 +1885,7 @@ units:
       - id: cs-4z-b05
         type: mcq
         best: true
-        q: "Customers report being sent to a fake copy of the company's website, and the investigation shows forged answers for the company's domain being planted in internet resolvers' caches. The company runs its own authoritative DNS. Which measure BEST protects customers whose resolvers validate answers?"
+        q: "Customers report being sent to a fake copy of the company's website, and the investigation shows forged answers for the company's domain being planted in internet resolvers' caches. The company runs its own authoritative DNS. Which of the following measures BEST protects customers whose resolvers validate answers?"
         choices:
           - "Sign the company's DNS zone with DNSSEC"
           - "Shorten the time-to-live of the company's DNS records"
@@ -1901,7 +1901,7 @@ units:
       - id: cs-4z-b06
         type: mcq
         best: true
-        q: "Criminals are sending emails to the company's customers that appear to come from the company's exact domain, asking them to pay invoices into new accounts. The company wants receiving mail systems to reject such messages. Which action BEST achieves this?"
+        q: "Criminals are sending emails to the company's customers that appear to come from the company's exact domain, asking them to pay invoices into new accounts. The company wants receiving mail systems to reject such messages. Which of the following actions BEST achieves this?"
         choices:
           - "Train the company's own staff to recognise invoice fraud and report it"
           - "Publish SPF, DKIM and DMARC records with a reject policy"
@@ -1917,7 +1917,7 @@ units:
       - id: cs-4z-b07
         type: mcq
         best: true
-        q: "On an office segment, an attacker's laptop answers address-resolution requests for the default gateway and intercepts other users' traffic. Addresses on the segment are assigned by DHCP. Which control BEST prevents this on the switches?"
+        q: "On an office segment, an attacker's laptop answers address-resolution requests for the default gateway and intercepts other users' traffic. Addresses on the segment are assigned by DHCP. Which of the following controls BEST prevents this on the switches?"
         choices:
           - "Switch checks that drop resolution replies not matching DHCP bindings"
           - "Static address-resolution entries for the gateway on every user's computer"
@@ -1933,7 +1933,7 @@ units:
       - id: cs-4z-b08
         type: mcq
         best: true
-        q: "A logistics partner needs to exchange order files with two of your servers every hour. The partner's security is unknown to you, and your policy is that a third party reaches only what it needs. Which connection BEST fits?"
+        q: "A logistics partner needs to exchange order files with two of an organization's servers every hour. The partner's security is unknown to the organization, and the organization's policy is that a third party reaches only what it needs. Which of the following connections BEST fits?"
         choices:
           - "VPN accounts for the partner's staff, giving them access to the internal network"
           - "An internet-facing file server for the partner, protected only by TLS"
@@ -1949,7 +1949,7 @@ units:
       - id: cs-4z-b09
         type: mcq
         best: true
-        q: "An on-call network engineer asks you, the security manager, to allow SSH to the firewalls directly from the internet so problems can be fixed quickly at night. The engineers already have a VPN that reaches the management network. What is the BEST response?"
+        q: "An on-call network engineer asks the security manager to allow SSH to the firewalls directly from the internet so problems can be fixed quickly at night. The engineers already have a VPN that reaches the management network. What is the BEST response from the security manager?"
         choices:
           - "Decline, and make sure the existing VPN path works reliably at night"
           - "Allow SSH from the internet, but only with key-based authentication for each engineer"
@@ -1965,7 +1965,7 @@ units:
       - id: cs-4z-b10
         type: mcq
         best: true
-        q: "A regulation requires that staff can make emergency calls even during a power failure. The company's phones are IP phones powered over the network from the access switches. Which measure BEST meets the requirement?"
+        q: "A regulation requires that staff can make emergency calls even during a power failure. The company's phones are IP phones powered over the network from the access switches. Which of the following measures BEST meets the requirement?"
         choices:
           - "Encrypt call signalling and media between phones and the call server"
           - "Give voice traffic the highest priority on the switches"
@@ -1981,7 +1981,7 @@ units:
       - id: cs-4z-b11
         type: mcq
         best: true
-        q: "The CISO has approved micro-segmentation for the data centre. No one has documented which applications talk to which, and the operations manager has warned that a broken dependency would stop production. What should the project do FIRST?"
+        q: "The CISO has approved micro-segmentation for the data center. No one has documented which applications talk to which, and the operations manager has warned that a broken dependency would stop production. What should the project do FIRST?"
         choices:
           - "Write default-deny rules for every workload and open flows as complaints come in"
           - "Buy a distributed firewall product for all hypervisors"
@@ -1997,7 +1997,7 @@ units:
       - id: cs-4z-b12
         type: mcq
         best: true
-        q: "Network changes are now pushed by scripts through the SDN controller's API, and they no longer go through change management. Last month a script error took a production segment offline. Which measure BEST restores control without giving up automation?"
+        q: "Network changes are now pushed by scripts through the SDN controller's API, and they no longer go through change management. Last month a script error took a production segment offline. Which of the following measures BEST restores control without giving up automation?"
         choices:
           - "Forbid scripts entirely and return to making manual changes on each device"
           - "Limit the scripts' API tokens to read-only access"
@@ -2013,7 +2013,7 @@ units:
       - id: cs-4z-b13
         type: mcq
         best: true
-        q: "A remote pumping station needs a backup link for its control traffic, which stops working if delay goes above about 150 milliseconds. The only satellite service available there is geostationary, and a cellular network covers the site. Which backup BEST fits?"
+        q: "A remote pumping station needs a backup link for its control traffic, which stops working if delay goes above about 150 milliseconds. The only satellite service available there is geostationary, and a cellular network covers the site. Which of the following backups BEST fits?"
         choices:
           - "A dial-up modem link kept for emergencies"
           - "A geostationary satellite link with an encrypted tunnel to the control centre"
@@ -2029,7 +2029,7 @@ units:
       - id: cs-4z-b14
         type: mcq
         best: true
-        q: "A building's lighting and climate sensors use Zigbee, and their gateway has been connected directly to the corporate user network so facilities staff can reach its dashboard. Which change is MOST important?"
+        q: "A building's lighting and climate sensors use Zigbee, and their gateway has been connected directly to the corporate user network so facilities staff can reach its dashboard. Which of the following changes is MOST important?"
         choices:
           - "Its own segment for the gateway, with dashboard access limited to facilities staff"
           - "Replace all the Zigbee sensors with wired ones connected to the building network"
@@ -2045,7 +2045,7 @@ units:
       - id: cs-4z-b15
         type: mcq
         best: true
-        q: "Database replication between two data centres crosses a provider's circuit and must be encrypted. The database supports TLS for replication natively, and the network team cannot change the WAN routers this year. Only this one flow needs protecting. Which option is BEST?"
+        q: "Database replication between two data centers crosses a provider's circuit and must be encrypted. The database supports TLS for replication natively, and the network team cannot change the WAN routers this year. Only this one flow needs protecting. Which of the following options is BEST?"
         choices:
           - "An IPsec tunnel between the WAN routers of the two data centres"
           - "Encryption of the database files at rest in both data centres"
@@ -2061,7 +2061,7 @@ units:
       - id: cs-4z-b16
         type: mcq
         best: true
-        q: "Flow analysis shows some workstations sending IPv6 traffic wrapped inside IPv4 to public relay servers, passing the firewall, which allows the outer IPv4 packets and never inspects the IPv6 inside. The company has no approved use for such tunnelling. Which control is BEST?"
+        q: "Flow analysis shows some workstations sending IPv6 traffic wrapped inside IPv4 to public relay servers, passing the firewall, which allows the outer IPv4 packets and never inspects the IPv6 inside. The company has no approved use for such tunneling. Which of the following controls is BEST?"
         choices:
           - "Inspect the IPv6 inside the tunnels with an extra sensor"
           - "Turn on IPv6 everywhere so tunnelling is no longer needed"
@@ -2077,7 +2077,7 @@ units:
       - id: cs-4z-b17
         type: mcq
         best: true
-        q: "Nearly all traffic leaving the company is now encrypted, so its network intrusion detection sees little. The employee representatives have formally refused any decryption of staff traffic, and the CISO has accepted that. Which approach BEST keeps detection effective?"
+        q: "Nearly all traffic leaving the company is now encrypted, so its network intrusion detection sees little. The employee representatives have formally refused any decryption of staff traffic, and the CISO has accepted that. Which of the following approaches BEST keeps detection effective?"
         choices:
           - "Decrypt traffic at the proxy, but only for executives and only during working hours"
           - "Endpoint detection plus analysis of flows and connection metadata"
@@ -2093,7 +2093,7 @@ units:
       - id: cs-4z-b18
         type: mcq
         best: true
-        q: "The business impact analysis says the plant's production line cannot tolerate more than a few minutes of network outage. Its single core switch has a four-hour on-site support agreement. Which change BEST addresses the gap?"
+        q: "The business impact analysis says the plant's production line cannot tolerate more than a few minutes of network outage. Its single core switch has a four-hour on-site support agreement. Which of the following changes BEST addresses the gap?"
         choices:
           - "Upgrade the support agreement to the fastest available response"
           - "A redundant pair of core switches with automatic failover"
@@ -2109,7 +2109,7 @@ units:
       - id: cs-4z-b19
         type: mcq
         best: true
-        q: "A company is connecting its data centre to its virtual private cloud. Its security policy says this traffic must not cross the public internet, and the cloud provider offers dedicated private connections at its partner sites. Which option BEST meets the policy?"
+        q: "A company is connecting its data center to its virtual private cloud. Its security policy says this traffic must not cross the public internet, and the cloud provider offers dedicated private connections at its partner sites. Which of the following options BEST meets the policy?"
         choices:
           - "A site-to-site IPsec VPN across the internet to the virtual private cloud network"
           - "TLS on every application that talks between the two sites"
@@ -2125,7 +2125,7 @@ units:
       - id: cs-4z-b20
         type: mcq
         best: true
-        q: "A controller vendor needs remote access to a plant's control network for monthly maintenance. The plant's risk owner has ruled that no outside party may ever have a persistent path into the control network. Which design BEST complies?"
+        q: "A controller vendor needs remote access to a plant's control network for monthly maintenance. The plant's risk owner has ruled that no outside party may ever have a persistent path into the control network. Which of the following designs BEST complies?"
         choices:
           - "A permanent VPN from the vendor's office to the control network, with firewall logging"
           - "A modem attached to the controller, switched on by phone when the vendor calls"
@@ -2141,7 +2141,7 @@ units:
       - id: cs-4z-b21
         type: mcq
         best: true
-        q: "The board holds its meetings on a cloud conferencing service. After a provider breach elsewhere in the industry, the board has decided that the conferencing provider itself must not be able to access its meeting content. Which measure BEST meets that decision?"
+        q: "The board holds its meetings on a cloud conferencing service. After a provider breach elsewhere in the industry, the board has decided that the conferencing provider itself must not be able to access its meeting content. Which of the following measures BEST meets that decision?"
         choices:
           - "Disable cloud recording and record meetings locally instead"
           - "Require unique meeting codes and a waiting room for every board meeting"
@@ -2157,7 +2157,7 @@ units:
       - id: cs-4z-b22
         type: mcq
         best: true
-        q: "The office Wi-Fi already uses WPA3-Enterprise with certificates. Staff report people in cars outside attempting to connect, and the concern is reconnaissance and connection attempts from the car park. Which measure BEST reduces exposure to the car park?"
+        q: "The office Wi-Fi already uses WPA3-Enterprise with certificates. Staff report people in cars outside attempting to connect, and the concern is reconnaissance and connection attempts from the car park. Which of the following measures BEST reduces exposure to the car park?"
         choices:
           - "Hide the network name from the access points' beacons so it is harder to find"
           - "Reshape coverage with access point placement, power and antennas"
@@ -2173,7 +2173,7 @@ units:
       - id: cs-4z-b23
         type: mcq
         best: true
-        q: "A network engineer wants to switch off the intrusion prevention rules protecting an internet-facing payment service because users complain of slow responses. You are the security manager, and the payment service's owner has not been consulted. What is the BEST course?"
+        q: "A network engineer wants to switch off the intrusion prevention rules protecting an internet-facing payment service because users complain of slow responses. The payment service's owner has not been consulted. What is the BEST course of action for the security manager?"
         choices:
           - "Approve it, since the engineer knows the network best"
           - "Assess the risk with the service owner, through change management"
@@ -2189,7 +2189,7 @@ units:
       - id: cs-4z-b24
         type: mcq
         best: true
-        q: "Another network once announced the company's address ranges by mistake, and for hours part of the internet sent the company's traffic there. The company wants other networks to be able to reject such false announcements in future. Which measure BEST achieves this?"
+        q: "Another network once announced the company's address ranges by mistake, and for hours part of the internet sent the company's traffic there. The company wants other networks to be able to reject such false announcements in future. Which of the following measures BEST achieves this?"
         choices:
           - "Announce more specific address ranges whenever a hijack is noticed by the team"
           - "Buy more capacity on the company's internet links"
@@ -2205,7 +2205,7 @@ units:
       - id: cs-4z-b25
         type: mcq
         best: true
-        q: "Hundreds of field sensors use the public cellular network and are each reachable on a public address, and scans against them have started. The sensors only ever talk to the company's collection servers. Which change BEST reduces the exposure?"
+        q: "Hundreds of field sensors use the public cellular network and are each reachable on a public address, and scans against them have started. The sensors only ever talk to the company's collection servers. Which of the following changes BEST reduces the exposure?"
         choices:
           - "Use the provider's private network service, so the sensors lose their public addresses"
           - "Change the sensors' default passwords"
@@ -2221,7 +2221,7 @@ units:
       - id: cs-4z-b26
         type: mcq
         best: true
-        q: "Inside a virtual private cloud, only the payment application's workloads may connect to the payment database. Four measures are proposed. Which is LEAST effective at enforcing that rule?"
+        q: "Inside a virtual private cloud, only the payment application's workloads may connect to the payment database. Four measures are proposed. Which of the following measures is LEAST effective at enforcing that rule?"
         choices:
           - "Filtering on the database that allows only the payment workloads' group"
           - "A subnet filter that allows the database port only from the payment subnet"
@@ -2237,7 +2237,7 @@ units:
       - id: cs-4z-b27
         type: mcq
         best: true
-        q: "A plant's control network must send its process data to the business historian on the corporate network, and the plant's safety case requires that nothing at all can flow back into the control network. Which design BEST satisfies both?"
+        q: "A plant's control network must send its process data to the business historian on the corporate network, and the plant's safety case requires that nothing at all can flow back into the control network. Which of the following designs BEST satisfies both?"
         choices:
           - "A firewall allowing only outbound connections from the control network"
           - "A VPN from the historian into the control network to collect the data"
@@ -2253,7 +2253,7 @@ units:
       - id: cs-4z-b28
         type: mcq
         best: true
-        q: "A supplier portal will be used by many small partners on their own unmanaged computers, and they cannot be asked to install any client software. The data exchanged is confidential. Which way of protecting the connection is BEST?"
+        q: "A supplier portal will be used by many small partners on their own unmanaged computers, and they cannot be asked to install any client software. The data exchanged is confidential. Which of the following ways of protecting the connection is BEST?"
         choices:
           - "An IPsec remote-access VPN, with a client installed for each partner's users"
           - "HTTPS with a strong TLS configuration and partner authentication"
@@ -2269,7 +2269,7 @@ units:
       - id: cs-4z-b29
         type: mcq
         best: true
-        q: "Monitoring shows customer records being sent right now from a database server to an unknown internet address. You lead network security and have authority to change egress rules in an emergency. What should you do FIRST?"
+        q: "Monitoring shows customer records being sent right now from a database server to an unknown internet address. The network security lead has authority to change egress rules in an emergency. What should the network security lead do FIRST?"
         choices:
           - "Block the destination and the server's outbound traffic at egress"
           - "Capture full packets of the transfer so that the investigation has the evidence"
@@ -2285,7 +2285,7 @@ units:
       - id: cs-4z-b30
         type: mcq
         best: true
-        q: "A new out-of-band management network reaches the console of every router, switch and firewall. The risk owner points out that an attacker on it would control the whole estate. Which measure MOST reduces that risk?"
+        q: "A new out-of-band management network reaches the console of every router, switch and firewall. The risk owner points out that an attacker on it would control the whole estate. Which of the following measures MOST reduces that risk?"
         choices:
           - "Connect the out-of-band network to the user network so administrators can reach it easily"
           - "A single way in: hardened, strongly authenticated jump hosts"
@@ -2301,7 +2301,7 @@ units:
       - id: cs-4z-b31
         type: mcq
         best: true
-        q: "The SOC cannot see which workloads talk to which inside the company's virtual private clouds. There is no budget for agents, and the immediate need is a record of who connected to whom, on which port and when. Which source BEST meets the need?"
+        q: "The SOC cannot see which workloads talk to which inside the company's virtual private clouds. There is no budget for agents, and the immediate need is a record of who connected to whom, on which port and when. Which of the following sources BEST meets the need?"
         choices:
           - "Enable the provider's network flow logs and send them on to the SIEM"
           - "Ask each application team for a diagram of its flows"
@@ -2317,7 +2317,7 @@ units:
       - id: cs-4z-b32
         type: mcq
         best: true
-        q: "Your WAN provider reports that an intruder in its core network may have mirrored customer traffic for some weeks. Your sites use its private circuit service without encryption. Which long-term change BEST protects your traffic?"
+        q: "An organization's WAN provider reports that an intruder in its core network may have mirrored customer traffic for some weeks. The organization's sites use its private circuit service without encryption. Which of the following long-term changes BEST protects the organization's traffic?"
         choices:
           - "Move to another WAN provider that has a better published security record"
 
