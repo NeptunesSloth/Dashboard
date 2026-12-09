@@ -276,7 +276,7 @@ units:
         why: "Reading an object above your clearance is 'read up', forbidden by the simple security property. The star property governs writing, not reading, and the simple integrity axiom belongs to Biba."
       - id: cs-3b-q02
         type: mcq
-        q: "In a Bell-LaPadula system, a process running at SECRET tries to save a summary into a file classified CONFIDENTIAL and is refused. Which of the following is the rule protecting against?"
+        q: "In a Bell-LaPadula system, a process running at SECRET tries to save a summary into a file classified CONFIDENTIAL and is refused. Which of the following does the rule protect against?"
         choices: ["Secret data being copied down where lower-cleared users can read it", "A lower-integrity process corrupting data that is held at a higher level", "A user reading an object above their own clearance", "A user moving between competing clients' data sets"]
         answer: 0
         why: "The star property forbids writing down, because the written data could carry secrets to a lower level. Corruption by lower-integrity sources is Biba's concern, and reading above one's clearance is the simple security property."
@@ -300,7 +300,7 @@ units:
         why: "Changes only through certified programs, separation of duties and a verification procedure are the elements of Clark-Wilson. Biba also protects integrity, but through integrity levels, not well-formed transactions and separated duties."
       - id: cs-3b-q06
         type: mcq
-        q: "A multilevel system correctly blocks every read up and write down. Testers show that a TOP SECRET process can still signal to an UNCLASSIFIED process by varying how heavily it loads the shared processor. The goal of which of the following models does this break?"
+        q: "A multilevel system correctly blocks every read up and write down. Testers show that a TOP SECRET process can still signal to an UNCLASSIFIED process by varying how heavily it loads the shared processor. Which model's goal does this break?"
         choices: ["Biba", "Bell-LaPadula", "Non-interference", "Brewer-Nash"]
         answer: 2
         why: "Non-interference requires that nothing a high-level subject does can be observed at a lower level, which a timing channel violates. Bell-LaPadula is being enforced as written; its rules cover explicit reads and writes, not hidden flows like this."
@@ -510,7 +510,7 @@ units:
         why: "Without mutual authentication between nodes, the trust is placed in the network, so any node an attacker controls speaks for the whole cluster. The design is spread over six regions, so a single regional failure is not its weakness."
       - id: cs-3c-q08
         type: mcq
-        q: "A security review notes that a critical kernel vulnerability on a host running 50 containers matters more than the same flaw inside a single virtual machine guest. Which of the following explains why?"
+        q: "A security review notes that a critical kernel vulnerability on a host running 50 containers matters more than the same flaw inside a single virtual machine guest. Why?"
         choices: ["Every container on the host shares that one kernel", "Containers cannot be patched, so the flaw stays for ever", "Containers hold more data than virtual machines", "Virtual machines have no kernel to exploit"]
         answer: 0
         why: "Containers isolate processes but share the host's kernel, so a kernel flaw can break the isolation of all of them at once. A virtual machine guest has its own kernel, with the hypervisor as a further boundary."
@@ -528,7 +528,7 @@ units:
         why: "High-performance clusters trade isolation for speed; with shared storage, a flat network and no host controls, one compromised account or job can reach far beyond its owner. Capacity and rounding are operational issues, not security weaknesses."
       - id: cs-3c-q11
         type: mcq
-        q: "An agency's diplomatic traffic must stay confidential for 25 years. It is protected today by TLS sessions whose keys are agreed with classical public-key algorithms. Which of the following explains why a large future quantum computer is a risk to this traffic now?"
+        q: "An agency's diplomatic traffic must stay confidential for 25 years. It is protected today by TLS sessions whose keys are agreed with classical public-key algorithms. Why is a large future quantum computer a risk to this traffic now?"
         choices: ["Quantum computers will make AES unusable at any key length", "Traffic recorded now can be decrypted once the exchange is broken", "Quantum computers will make hash functions reversible", "TLS certificates will expire before quantum computers exist"]
         answer: 1
         why: "Recorded sessions can be decrypted once the classical key exchange falls to a quantum computer: harvest now, decrypt later. Symmetric ciphers such as AES are weakened only modestly by known quantum methods and stay usable at longer key lengths."
@@ -686,7 +686,7 @@ units:
         why: "Security must rest on the secrecy of the key alone; an algorithm that fails once it is known, and cannot be reviewed, gives no assurance. Economy of mechanism concerns simplicity, not secrecy of the design."
       - id: cs-3d-q02
         type: mcq
-        q: "A key-management standard gives a shorter cryptoperiod to a key that encrypts very large volumes of data than to one that encrypts a few records. Which of the following is the reason?"
+        q: "A key-management standard gives a shorter cryptoperiod to a key that encrypts very large volumes of data than to one that encrypts a few records. What is the reason?"
         choices: ["Long-used keys physically degrade in storage", "Regulations require every key to change once a year", "Larger volumes need longer keys, which expire sooner", "More data under one key helps attackers and widens any compromise"]
         answer: 3
         why: "The more a key protects, the more material an attacker has to work on and the more is exposed if it leaks, so its use is limited sooner. Keys do not degrade, and no general rule sets one year for all keys."
@@ -704,7 +704,7 @@ units:
         why: "Elliptic curves give strength comparable to 3072-bit RSA with keys of about 256 bits. RSA-1024 is small but far weaker, Diffie-Hellman agrees keys rather than signing, and a keyed hash under a shared key is not a public-key signature."
       - id: cs-3d-q05
         type: mcq
-        q: "Two firms exchange contracts. Firm A wants proof that would convince a third party that Firm B sent a particular contract. Which of the following explains why a digital signature gives this when a message authentication code with a shared key does not?"
+        q: "Two firms exchange contracts. Firm A wants proof that would convince a third party that Firm B sent a particular contract. Why does a digital signature give this when a message authentication code with a shared key does not?"
         choices: ["Only the signature encrypts the contract", "Only the signature detects any change made to the contract", "Only Firm B holds the private key that made the signature", "Only the signature works without a certificate authority"]
         answer: 2
         why: "A signature can be made only with the signer's private key, so it binds the contract to Firm B: non-repudiation. Both a MAC and a signature detect changes, but with a MAC either party could have produced the tag."
@@ -740,7 +740,7 @@ units:
         why: "Shor's algorithm solves factoring and discrete logarithms, which breaks RSA and elliptic-curve algorithms whatever the key size. Known quantum methods only weaken AES and SHA-2, which their large sizes already offset."
       - id: cs-3d-q11
         type: mcq
-        q: "A messaging service derives each session key from two exchanges run together: a classical elliptic-curve exchange and a post-quantum key encapsulation. Which of the following is the reason for combining them?"
+        q: "A messaging service derives each session key from two exchanges run together: a classical elliptic-curve exchange and a post-quantum key encapsulation. Why combine them?"
         choices: ["Secure unless both exchanges are broken", "Post-quantum algorithms cannot run without a classical one", "It makes the handshake faster than either alone", "It removes the need for certificates"]
         answer: 0
         why: "A hybrid hedges both ways: against quantum attacks on the classical exchange and against undiscovered flaws in the newer post-quantum one. It adds work to the handshake and does nothing to replace authentication."
@@ -1066,7 +1066,7 @@ units:
         why: "An interior room on a middle floor avoids flood water below, roof leaks and weather above, and the street-level exposure of the ground floor. The basement is the first place a flood reaches."
       - id: cs-3f-q03
         type: mcq
-        q: "Facilities staff notice that when the server room door opens, a steady draft flows from the room into the corridor. A visitor asks whether this is a fault. Which of the following is the reason for it?"
+        q: "Facilities staff notice that when the server room door opens, a steady draught flows from the room into the corridor. A visitor asks whether this is a fault. What is the reason for it?"
         choices: ["It keeps dust and smoke from being drawn into the room", "It pulls heat out of the corridor into the room's cooling", "It shows that the clean-agent system has discharged", "It lowers humidity in the room to prevent condensation"]
         answer: 0
         why: "The room is kept at positive pressure so that air, and anything carried in it, flows out rather than in. A discharge would be an emergency, not a steady draught."
