@@ -21,7 +21,7 @@ units:
       - id: sp-1z-b01
         type: mcq
         best: true
-        q: "An unstaffed server room has a badge reader, but an audit found people following badge holders through the door at night. The requirement is to physically PREVENT a second person entering on one badge. Which control BEST meets it?"
+        q: "An unstaffed server room has a badge reader, but an audit found people following badge holders through the door at night. The requirement is to physically PREVENT a second person from entering on one badge. Which of the following controls BEST meets the requirement?"
         choices:
           - "An access control vestibule that admits one person per badge"
           - "A warning sign stating that tailgating is a disciplinary offence"
@@ -37,7 +37,7 @@ units:
       - id: sp-1z-b02
         type: mcq
         best: true
-        q: "A lab instrument is driven by a PC whose operating system is out of support. The vendor will not certify a newer OS for 18 months and the instrument must stay in use. Which is the BEST compensating control?"
+        q: "A lab instrument is driven by a PC whose operating system is out of support. The vendor will not certify a newer OS for 18 months, and the instrument must stay in use. Which of the following is the BEST compensating control?"
         choices:
           - "Enable verbose logging on the PC and forward it to the SIEM"
           - "Scan the PC for vulnerabilities every week instead of every quarter"
@@ -53,7 +53,7 @@ units:
       - id: sp-1z-b03
         type: mcq
         best: true
-        q: "The CAB has approved a firmware upgrade on the production firewall pair. The business has stated that an outage of more than 30 minutes is unacceptable. Which item is MOST important to have ready before the maintenance window opens?"
+        q: "The CAB has approved a firmware upgrade on the production firewall pair. The business has stated that an outage of more than 30 minutes is unacceptable. Which of the following is MOST important to have ready before the maintenance window opens?"
         choices:
           - "A notice to stakeholders giving the window's start and end times"
           - "A tested backout plan with the previous firmware and configuration staged"
@@ -69,7 +69,7 @@ units:
       - id: sp-1z-b04
         type: mcq
         best: true
-        q: "An administrator has built a configuration fix for a production load balancer and tested it successfully in the lab. The issue is not causing an outage. Under the change management process, which step must come FIRST?"
+        q: "An administrator has built a configuration fix for a production load balancer and tested it successfully in the lab. The issue is not causing an outage. Under the change management process, which of the following steps must come FIRST?"
         choices:
           - "Submit the change request and test results for CAB approval"
           - "Update the load balancer's configuration documentation"
@@ -85,7 +85,7 @@ units:
       - id: sp-1z-b05
         type: mcq
         best: true
-        q: "Finance needs proof that a named manager approved each wire transfer, strong enough that the manager cannot later deny it. Which solution BEST provides this?"
+        q: "Finance needs proof that a named manager approved each wire transfer, strong enough that the manager cannot later deny it. Which of the following solutions BEST provides this?"
         choices:
           - "A digital signature on each approval made with the manager's individually issued private key"
           - "An entry in the payment application's audit log for each approval"
@@ -101,7 +101,7 @@ units:
       - id: sp-1z-b06
         type: mcq
         best: true
-        q: "A breach review finds that a web application stores passwords as unsalted SHA-256 hashes. The team wants the change that MOST effectively defeats precomputed-table and high-speed offline cracking if the database leaks again. Which is it?"
+        q: "A breach review finds that a web application stores passwords as unsalted SHA-256 hashes. The team wants the change that MOST effectively defeats precomputed-table and high-speed offline cracking if the database leaks again. Which of the following is that change?"
         choices:
           - "Encrypt the password column with AES, with the key held by the application"
           - "Rehash with a per-user random salt and a slow key-derivation function"
@@ -117,7 +117,7 @@ units:
       - id: sp-1z-b07
         type: mcq
         best: true
-        q: "Sales staff store customer files anywhere on their laptops, and two laptops were stolen from cars this year. The requirement is that all data on a stolen laptop is unreadable without relying on the user to do anything. Which control BEST meets it?"
+        q: "Sales staff store customer files anywhere on their laptops, and two laptops were stolen from cars this year. The requirement is that all data on a stolen laptop is unreadable without relying on the user to do anything. Which of the following controls BEST meets the requirement?"
         choices:
           - "Remote wipe through the device management platform"
           - "File-level encryption applied to a designated 'Customers' folder"
@@ -133,7 +133,7 @@ units:
       - id: sp-1z-b08
         type: mcq
         best: true
-        q: "A database holds one column of payment card numbers. Database administrators must keep full administrative rights but must not be able to read the numbers, and the rest of the database should carry no encryption overhead. Which approach is BEST?"
+        q: "A database holds one column of payment card numbers. Database administrators must keep full administrative rights but must not be able to read the numbers, and the rest of the database should carry no encryption overhead. Which of the following approaches is BEST?"
         choices:
           - "Encrypt the volume the database files are stored on"
           - "Require TLS on every connection to the database"
@@ -149,7 +149,7 @@ units:
       - id: sp-1z-b09
         type: mcq
         best: true
-        q: "A web server's private key has been compromised and its certificate revoked. Many customers use phones on metered connections. The team wants clients to learn the revocation status during the very next handshake with the LEAST extra traffic for the client. Which is the BEST choice?"
+        q: "A web server's private key has been compromised, and its certificate has been revoked. Many customers use phones on metered connections. The team wants clients to learn the revocation status during the very next handshake with the LEAST extra traffic for the client. Which of the following is the BEST choice?"
         choices:
           - "Move to certificates that are valid for only 90 days"
           - "Have the CA publish its certificate revocation list every hour"
@@ -165,7 +165,7 @@ units:
       - id: sp-1z-b10
         type: mcq
         best: true
-        q: "A company is launching a portal used by hundreds of partner firms from devices the company does not manage. Users must see no certificate warnings, and the company cannot install anything on partner devices. Which certificate choice is BEST?"
+        q: "A company is launching a portal used by hundreds of partner firms from devices the company does not manage. Users must see no certificate warnings, and the company cannot install anything on partner devices. Which of the following certificate choices is BEST?"
         choices:
           - "A wildcard certificate from the internal CA covering all company subdomains"
           - "A certificate issued by a public third-party CA"
@@ -181,7 +181,7 @@ units:
       - id: sp-1z-b11
         type: mcq
         best: true
-        q: "Employees encrypt business email with personal key pairs. When an employee left, the company could not read years of archived messages that a regulator now demands. Which measure would BEST prevent this while keeping messages encrypted?"
+        q: "Employees encrypt business email with personal key pairs. When an employee left, the company could not read years of archived messages that a regulator now demands. Which of the following measures would BEST prevent this while keeping messages encrypted?"
         choices:
           - "One shared key pair per department instead of personal keys"
           - "An exit checklist requiring leavers to hand over their private keys"
@@ -197,7 +197,7 @@ units:
       - id: sp-1z-b12
         type: mcq
         best: true
-        q: "Contractors need one internal web application and will use their own laptops. The company is adopting Zero Trust. Which access design BEST fits those principles?"
+        q: "Contractors need one internal web application and will use their own laptops. The company is adopting Zero Trust. Which of the following access designs BEST fits those principles?"
         choices:
           - "Company-issued laptops for every contractor, connected by VPN"
           - "A VPN whose firewall rules allow only the application's subnet"
@@ -213,7 +213,7 @@ units:
       - id: sp-1z-b13
         type: mcq
         best: true
-        q: "Help desk staff need to reset passwords and unlock accounts for ordinary users, and nothing else. Which approach BEST applies least privilege?"
+        q: "Help desk staff need to reset passwords and unlock accounts for ordinary users, and nothing else. Which of the following approaches BEST applies least privilege?"
         choices:
           - "Grant domain administrator rights during shifts and review the logs weekly"
           - "Add help desk staff to a built-in operators group that manages accounts"
@@ -229,7 +229,7 @@ units:
       - id: sp-1z-b14
         type: mcq
         best: true
-        q: "After a ransomware near-miss, a company can fund one control this quarter. The board's stated priority is to be operating again within four hours of a successful attack. Which control BEST meets that priority?"
+        q: "After a ransomware near-miss, a company can fund one control this quarter. The board's stated priority is to be operating again within four hours of a successful attack. Which of the following controls BEST meets that priority?"
         choices:
           - "An endpoint detection and response platform with a 24-hour managed monitoring service"
           - "Immutable backups with restores rehearsed against the four-hour target"
@@ -245,7 +245,7 @@ units:
       - id: sp-1z-b15
         type: mcq
         best: true
-        q: "A database schema change went live in the maintenance window. A defect then appeared that puts the wrong delivery date on every new order, and the next scheduled window is a week away. Backing out means restoring the pre-change backup and losing three hours of orders already taken on the new schema; a fix has been tested and takes 15 minutes. Which action is BEST?"
+        q: "A database schema change went live in the maintenance window. A defect then appeared that puts the wrong delivery date on every new order, and the next scheduled window is a week away. Backing out means restoring the pre-change backup and losing three hours of orders already taken on the new schema; a fix has been tested and takes 15 minutes. Which of the following actions is BEST?"
         choices:
           - "Fail forward: apply the tested fix under emergency change approval"
           - "Take the system offline until a full regression test of the fix is complete"
@@ -261,7 +261,7 @@ units:
       - id: sp-1z-b16
         type: mcq
         best: true
-        q: "A firewall has an old rule allowing a wide port range to a server subnet. Nobody knows which applications rely on it, and the team wants to remove it. What should the team do FIRST?"
+        q: "A firewall has an old rule allowing a wide port range to a server subnet. Nobody knows which applications rely on it, and the team wants to remove it. Which of the following should the team do FIRST?"
         choices:
           - "Tell application owners the rule will be removed next month"
           - "Save a copy of the firewall configuration for backout"
@@ -277,7 +277,7 @@ units:
       - id: sp-1z-b17
         type: mcq
         best: true
-        q: "Each night 2 TB of backups are encrypted and sent to a recovery provider. Encryption must be fast, and no secret key may be sent to the provider or typed by operators. Which design is BEST?"
+        q: "Each night, 2 TB of backups are encrypted and sent to a recovery provider. Encryption must be fast, and no secret key may be sent to the provider or typed by operators. Which of the following designs is BEST?"
         choices:
           - "Encrypt with a fresh AES-256 key each night, wrapped with the provider's RSA public key"
           - "Encrypt the backups directly with the provider's RSA public key"
@@ -293,7 +293,7 @@ units:
       - id: sp-1z-b18
         type: mcq
         best: true
-        q: "A vendor publishes firmware on several mirror sites. Customers must be able to confirm that a file really came from the vendor and has not been changed, even if a mirror is compromised. Which is the BEST method?"
+        q: "A vendor publishes firmware on several mirror sites. Customers must be able to confirm that a file really came from the vendor and has not been changed, even if a mirror is compromised. Which of the following is the BEST method?"
         choices:
           - "Serve the downloads only over HTTPS"
           - "Publish a SHA-256 hash of the file beside each download link"
@@ -309,7 +309,7 @@ units:
       - id: sp-1z-b19
         type: mcq
         best: true
-        q: "Twelve engineers share one administrator account on the network switches. Auditors require every command to be attributable to a person, and junior engineers must be limited to show commands. Which solution BEST meets both requirements?"
+        q: "Twelve engineers share one administrator account on the network switches. Auditors require every command to be attributable to a person, and junior engineers must be limited to show commands. Which of the following solutions BEST meets both requirements?"
         choices:
           - "Keep the shared account in a password vault that records who checked it out"
           - "Individual logins through a central AAA server with per-command authorization and accounting"
@@ -325,7 +325,7 @@ units:
       - id: sp-1z-b20
         type: mcq
         best: true
-        q: "Copper cable is being stolen from an unstaffed, fenced utility yard. There is little budget, and the goal is to discourage attempts rather than to investigate them afterwards. Which control is the MOST cost-effective?"
+        q: "Copper cable is being stolen from an unstaffed, fenced utility yard. There is little budget, and the goal is to discourage attempts rather than to investigate them afterward. Which of the following controls is the MOST cost-effective?"
         choices:
           - "Hidden motion sensors that silently alert the security operations centre"
           - "A security guard on site around the clock"
@@ -356,7 +356,7 @@ units:
       - id: sp-2z-b01
         type: mcq
         best: true
-        q: "A team can remediate only one finding this week. Which should be patched FIRST?"
+        q: "A team can remediate only one finding this week. Which of the following should be patched FIRST?"
         choices:
           - "CVSS 6.1 cross-site scripting on an intranet page"
           - "CVSS 7.5 on the internet-facing VPN gateway, listed as actively exploited in the wild"
@@ -372,7 +372,7 @@ units:
       - id: sp-2z-b02
         type: mcq
         best: true
-        q: "An aerospace manufacturer discovers that engine design files were copied out in small amounts over nine months by custom malware that used a previously unknown vulnerability. No ransom or demand was ever made. Which threat actor is MOST likely responsible?"
+        q: "An aerospace manufacturer discovers that engine design files were copied out in small amounts over nine months by custom malware that used a previously unknown vulnerability. No ransom or demand was ever made. Which of the following threat actors is MOST likely responsible?"
         choices:
           - "An organized crime syndicate"
           - "A competitor"
@@ -388,7 +388,7 @@ units:
       - id: sp-2z-b03
         type: mcq
         best: true
-        q: "The day after a company announces a controversial mining project, its public website is replaced with a protest message. The attackers used a published exploit for a known flaw in the content management system. Which threat actor is MOST likely?"
+        q: "The day after a company announces a controversial mining project, its public website is replaced with a protest message. The attackers used a published exploit for a known flaw in the content management system. Which of the following threat actors is MOST likely?"
         choices:
           - "An unskilled attacker seeking notoriety"
           - "A hacktivist"
@@ -404,7 +404,7 @@ units:
       - id: sp-2z-b04
         type: mcq
         best: true
-        q: "Staff receive emails with a QR code that leads to a fake sign-in page. The page relays the password and the texted one-time code to the real site in real time. Which mitigation is MOST effective against this attack?"
+        q: "Staff receive emails with a QR code that leads to a fake sign-in page. The page relays the password and the texted one-time code to the real site in real time. Which of the following mitigations is MOST effective against this attack?"
         choices:
           - "Phishing-resistant authentication such as passkeys or FIDO2 security keys"
           - "Conditional access that blocks sign-ins from unfamiliar countries"
@@ -420,7 +420,7 @@ units:
       - id: sp-2z-b05
         type: mcq
         best: true
-        q: "A managed service provider's remote-management tool was abused to push ransomware to several of its customers. Your company must keep using the provider. Which measure BEST reduces your exposure to the same attack?"
+        q: "A managed service provider's remote-management tool was abused to push ransomware to several of its customers. A company that uses the provider must keep using it. Which of the following measures BEST reduces the company's exposure to the same attack?"
         choices:
           - "Send the provider a detailed security questionnaire every year and review the answers"
           - "Add a right-to-audit clause to the contract"
@@ -436,7 +436,7 @@ units:
       - id: sp-2z-b06
         type: mcq
         best: true
-        q: "Devices that look like USB memory sticks but act as keyboards are being left in the car park; when plugged in they type commands. Which control would MOST effectively stop this attack?"
+        q: "Devices that look like USB memory sticks but act as keyboards are being left in the parking lot; when plugged in, they type commands. Which of the following controls would MOST effectively stop this attack?"
         choices:
           - "Antivirus scanning of removable media on insertion"
           - "Device control that allows only approved USB device types and IDs"
@@ -452,7 +452,7 @@ units:
       - id: sp-2z-b07
         type: mcq
         best: true
-        q: "Marketing staff are sharing customer lists through a free file-sharing site because the approved method cannot handle large files. Which response BEST addresses the root cause?"
+        q: "Marketing staff are sharing customer lists through a free file-sharing site because the approved method cannot handle large files. Which of the following responses BEST addresses the root cause?"
         choices:
           - "Provide an approved service that handles large files"
           - "Remind staff that the acceptable use policy forbids unapproved services"
@@ -468,7 +468,7 @@ units:
       - id: sp-2z-b08
         type: mcq
         best: true
-        q: "A developer reports that a cloud API key was committed to a public code repository two days ago. What should be done FIRST?"
+        q: "A developer reports that a cloud API key was committed to a public code repository two days ago. Which of the following should be done FIRST?"
         choices:
           - "Review the cloud audit logs for use of the key"
           - "Revoke the exposed key and issue a new one"
@@ -484,7 +484,7 @@ units:
       - id: sp-2z-b09
         type: mcq
         best: true
-        q: "A scan shows that a cloud storage bucket holding customer invoices allows public read access. What should the security team do FIRST?"
+        q: "A scan shows that a cloud storage bucket holding customer invoices allows public read access. Which of the following should the security team do FIRST?"
         choices:
           - "Remove public access from the bucket"
           - "Deploy posture-management tooling to detect public buckets"
@@ -500,7 +500,7 @@ units:
       - id: sp-2z-b10
         type: mcq
         best: true
-        q: "A user signs in from London and, 20 minutes later, the same account signs in from Singapore and creates a rule forwarding all mail to an external address. The company does not provide a VPN and the account is not shared. What is the MOST likely explanation?"
+        q: "A user signs in from London and, 20 minutes later, the same account signs in from Singapore and creates a rule forwarding all mail to an external address. The company does not provide a VPN, and the account is not shared. Which of the following is the MOST likely explanation?"
         choices:
           - "The geolocation database has the wrong country for an address"
           - "The account's credentials have been compromised"
@@ -516,7 +516,7 @@ units:
       - id: sp-2z-b11
         type: mcq
         best: true
-        q: "Authentication logs show one source address trying the password 'Autumn2026!' once against each of 400 different accounts over an hour. No account is locked out. Which attack is MOST likely?"
+        q: "Authentication logs show one source address trying the password 'Autumn2026!' once against each of 400 different accounts over an hour. No account is locked out. Which of the following attacks is MOST likely?"
         choices:
           - "Credential stuffing"
           - "User enumeration"
@@ -532,7 +532,7 @@ units:
       - id: sp-2z-b12
         type: mcq
         best: true
-        q: "A server sends regular traffic to an unknown external host. Task lists and file listings run on the server show nothing unusual, but a scan of its disk from a clean boot image finds extra drivers and files. Which type of malware is MOST likely present?"
+        q: "A server sends regular traffic to an unknown external host. Task lists and file listings run on the server show nothing unusual, but a scan of its disk from a clean boot image finds extra drivers and files. Which of the following types of malware is MOST likely present?"
         choices:
           - "Spyware"
           - "A worm"
@@ -548,7 +548,7 @@ units:
       - id: sp-2z-b13
         type: mcq
         best: true
-        q: "Ransomware entered through a server whose remote desktop service was exposed to the internet with a weak password. Which change BEST prevents a recurrence?"
+        q: "Ransomware entered through a server whose remote desktop service was exposed to the internet with a weak password. Which of the following changes BEST prevents a recurrence?"
         choices:
           - "Enforce a longer, more complex password on every account that can use remote desktop"
           - "Move remote desktop to a non-standard port"
@@ -564,7 +564,7 @@ units:
       - id: sp-2z-b14
         type: mcq
         best: true
-        q: "A penetration test finds SQL injection in an application your own developers maintain. Which remediation BEST addresses the root cause?"
+        q: "A penetration test finds SQL injection in an application that the company's own developers maintain. Which of the following remediations BEST addresses the root cause?"
         choices:
           - "Rewrite the database calls to use parameterised queries"
           - "Limit the length of each input field"
@@ -580,7 +580,7 @@ units:
       - id: sp-2z-b15
         type: mcq
         best: true
-        q: "A vendor-supplied web application has an injection flaw. Only the vendor can change the code, a patch is three months away, and the business cannot take the application offline. Which is the BEST action for now?"
+        q: "A vendor-supplied web application has an injection flaw. Only the vendor can change the code, a patch is three months away, and the business cannot take the application offline. Which of the following is the BEST action for now?"
         choices:
           - "Reduce the application's database account to the minimal rights it needs to run"
           - "Deploy a web application firewall rule as a virtual patch for the flaw"
@@ -596,7 +596,7 @@ units:
       - id: sp-2z-b16
         type: mcq
         best: true
-        q: "An attacker on the user VLAN is poisoning ARP caches to intercept traffic. The network has 2,000 hosts on managed switches. Which control would BEST stop the poisoning itself?"
+        q: "An attacker on the user VLAN is poisoning ARP caches to intercept traffic. The network has 2,000 hosts on managed switches. Which of the following controls would BEST stop the poisoning itself?"
         choices:
           - "Port security limiting each switch port to a single MAC address"
           - "TLS for all internal application traffic"
@@ -612,7 +612,7 @@ units:
       - id: sp-2z-b17
         type: mcq
         best: true
-        q: "Users were sent to a fake banking site because the company's DNS resolver had accepted forged records into its cache. Which control BEST prevents this from happening again?"
+        q: "Users were sent to a fake banking site because the company's DNS resolver had accepted forged records into its cache. Which of the following controls BEST prevents this from happening again?"
         choices:
           - "Enable DNSSEC validation on the resolver"
           - "Flush the resolver's cache"
@@ -628,7 +628,7 @@ units:
       - id: sp-2z-b18
         type: mcq
         best: true
-        q: "A scan shows the public web server still accepts TLS 1.0, and an on-path attacker can force clients down to it. Customers use their own browsers. Which fix is BEST?"
+        q: "A scan shows that the public web server still accepts TLS 1.0, and an on-path attacker can force clients down to it. Customers use their own browsers. Which of the following fixes is BEST?"
         choices:
           - "Enable HTTP Strict Transport Security"
           - "Disable TLS 1.0 and 1.1 on the server"
@@ -644,7 +644,7 @@ units:
       - id: sp-2z-b19
         type: mcq
         best: true
-        q: "A customer-service chatbot built on a large language model can call a refund tool. Users have talked it into issuing refunds they are not owed. Which mitigation is MOST effective?"
+        q: "A customer service chatbot built on a large language model (LLM) can call a refund tool. Users have talked it into issuing refunds they are not owed. Which of the following mitigations is MOST effective?"
         choices:
           - "Add firmer instructions to the system prompt telling the model never to give unearned refunds"
           - "Log all conversations and review refunds weekly"
@@ -660,7 +660,7 @@ units:
       - id: sp-2z-b20
         type: mcq
         best: true
-        q: "Developers are pasting proprietary source code into a public AI chatbot. Management wants staff to keep using AI tools but requires a technical control that prevents confidential code from being sent. Which control BEST fits?"
+        q: "Developers are pasting proprietary source code into a public AI chatbot. Management wants staff to keep using AI tools but requires a technical control that prevents confidential code from being sent. Which of the following controls BEST fits?"
         choices:
           - "Blocking all AI services at the web proxy"
           - "An acceptable use policy update covering AI tools"
@@ -676,7 +676,7 @@ units:
       - id: sp-2z-b21
         type: mcq
         best: true
-        q: "A fraud-detection model is retrained each week on labels submitted by customers through a public form. Analysts suspect fraudsters are submitting false labels to teach the model to ignore their pattern. Which control BEST addresses this threat?"
+        q: "A fraud detection model is retrained each week on labels submitted by customers through a public form. Security analysts suspect fraudsters are submitting false labels to teach the model to ignore their pattern. Which of the following controls BEST addresses this threat?"
         choices:
           - "Encrypt the model files and restrict access to them"
           - "Rate-limit queries to the model's scoring interface"
@@ -692,7 +692,7 @@ units:
       - id: sp-2z-b22
         type: mcq
         best: true
-        q: "A legal team's AI assistant produced a brief citing a court case that does not exist. The firm will keep using the assistant. Which control would MOST reliably stop fabricated citations reaching a court?"
+        q: "A legal team's AI assistant produced a brief citing a court case that does not exist. The firm will keep using the assistant. Which of the following controls would MOST reliably stop fabricated citations from reaching a court?"
         choices:
           - "Require a lawyer to check every citation against the official case database"
           - "Add a system instruction telling the model to cite only real, verifiable cases"
@@ -708,7 +708,7 @@ units:
       - id: sp-2z-b23
         type: mcq
         best: true
-        q: "An accounts clerk receives a phone call in the finance director's voice asking for an urgent transfer to a new supplier. Deepfake audio is suspected. Which control BEST protects against this kind of fraud?"
+        q: "An accounts clerk receives a phone call in the finance director's voice asking for an urgent transfer to a new supplier. Deepfake audio is suspected. Which of the following controls BEST protects against this kind of fraud?"
         choices:
           - "Requiring a confirming email sent from the director's own corporate address"
           - "Checking that the caller ID shows the director's number"
@@ -724,7 +724,7 @@ units:
       - id: sp-2z-b24
         type: mcq
         best: true
-        q: "An industry forum that many of your engineers visit was compromised and served an exploit for a browser flaw patched two months ago. Which control BEST reduces the company's exposure to this kind of attack?"
+        q: "An industry forum that many of a company's engineers visit was compromised and served an exploit for a browser flaw patched two months ago. Which of the following controls BEST reduces the company's exposure to this kind of attack?"
         choices:
           - "Block the compromised forum at the web proxy"
           - "Update antivirus signatures more often"
@@ -740,7 +740,7 @@ units:
       - id: sp-2z-b25
         type: mcq
         best: true
-        q: "Several users installed a browser extension that turned out to steal session tokens for the company's cloud applications. Which control BEST prevents a repeat?"
+        q: "Several users installed a browser extension that turned out to steal session tokens for the company's cloud applications. Which of the following controls BEST prevents a repeat?"
         choices:
           - "Enforce an allow list of approved browser extensions by policy"
           - "Clear cookies whenever the browser closes"
@@ -756,7 +756,7 @@ units:
       - id: sp-2z-b26
         type: mcq
         best: true
-        q: "An attacker signed in with the account of an employee who left eight months ago. An audit then found 300 enabled accounts belonging to former staff. Which control BEST prevents this recurring?"
+        q: "An attacker signed in with the account of an employee who left eight months ago. An audit then found 300 enabled accounts belonging to former staff. Which of the following controls BEST prevents this from recurring?"
         choices:
           - "Disable any account not used for 90 days"
           - "Review all enabled accounts against the HR staff list every quarter"
@@ -789,7 +789,7 @@ units:
       - id: sp-3z-b01
         type: mcq
         best: true
-        q: "A law requires that citizens' health records are stored and processed only inside the country. The company already runs in a public cloud that has an in-country region. Which measure BEST meets the requirement at the LEAST cost?"
+        q: "A law requires that citizens' health records are stored and processed only inside the country. The company already runs in a public cloud that has an in-country region. Which of the following measures BEST meets the requirement at the LEAST cost?"
         choices:
           - "Encrypt the records with keys the company manages"
           - "Add a contract clause in which the provider promises in-country storage and processing"
@@ -805,7 +805,7 @@ units:
       - id: sp-3z-b02
         type: mcq
         best: true
-        q: "Virtual machines a company runs on an infrastructure-as-a-service platform were breached through an unpatched guest operating system. The fix must be in place this month without redesigning the application. Which action is MOST appropriate?"
+        q: "Virtual machines that a company runs on an infrastructure as a service platform were breached through an unpatched guest operating system. The fix must be in place this month without redesigning the application. Which of the following actions is MOST appropriate?"
         choices:
           - "Add a network firewall rule set in front of the machines"
           - "Migrate the application to a platform service where the provider patches the OS"
@@ -821,7 +821,7 @@ units:
       - id: sp-3z-b03
         type: mcq
         best: true
-        q: "A chemical plant's safety control network must send readings to the business network for reporting. The absolute requirement is that nothing on the business network can ever send traffic into the control network. Which design is BEST?"
+        q: "A chemical plant's safety control network must send readings to the business network for reporting. The absolute requirement is that nothing on the business network can ever send traffic into the control network. Which of the following designs is BEST?"
         choices:
           - "A unidirectional gateway (data diode) from the control network to the business network"
           - "A historian server in a screened subnet that both networks can reach"
@@ -837,7 +837,7 @@ units:
       - id: sp-3z-b04
         type: mcq
         best: true
-        q: "A company has bought one network intrusion prevention appliance and wants it to actively block attacks against the public web servers in its screened subnet. Where is the BEST place to put it?"
+        q: "A company has bought one network intrusion prevention appliance and wants it to actively block attacks against the public web servers in its screened subnet. Which of the following is the BEST place to put it?"
         choices:
           - "Inline outside the edge firewall, facing the internet"
           - "Inline between the edge firewall and the screened subnet"
@@ -853,7 +853,7 @@ units:
       - id: sp-3z-b05
         type: mcq
         best: true
-        q: "An inline intrusion prevention sensor sits in front of a hospital's patient-monitoring network. The hospital has funded only one sensor, wants attacks blocked while the sensor is working, and states that a sensor fault must never interrupt monitoring traffic. How should the sensor's failure behaviour BEST be configured?"
+        q: "An inline intrusion prevention sensor sits in front of a hospital's patient-monitoring network. The hospital has funded only one sensor, wants attacks blocked while the sensor is working, and states that a sensor fault must never interrupt monitoring traffic. Which of the following is the BEST way to configure the sensor's failure behavior?"
         choices:
           - "Move the sensor to a passive tap so it can never interrupt traffic"
           - "Fail closed, so no uninspected traffic passes"
@@ -869,7 +869,7 @@ units:
       - id: sp-3z-b06
         type: mcq
         best: true
-        q: "A data centre is choosing how its electronic door locks behave when the fire alarm sounds. The room contains very sensitive equipment. Which configuration is BEST?"
+        q: "A data center is choosing how its electronic door locks behave when the fire alarm sounds. The room contains very sensitive equipment. Which of the following configurations is BEST?"
         choices:
           - "Exit doors unlock (fail safe), with a local alarm and camera coverage"
           - "Doors stay locked, with a break-glass key box beside each door"
@@ -885,7 +885,7 @@ units:
       - id: sp-3z-b07
         type: mcq
         best: true
-        q: "During a network outage, administrators could not reach the switches to fix them because the management interfaces were on the same production network that had failed. Which design change BEST addresses this?"
+        q: "During a network outage, administrators could not reach the switches to fix them because the management interfaces were on the same production network that had failed. Which of the following design changes BEST addresses this?"
         choices:
           - "A dedicated out-of-band management network to the devices"
           - "Console cables stored at each site for local access"
@@ -901,7 +901,7 @@ units:
       - id: sp-3z-b08
         type: mcq
         best: true
-        q: "A database service on Windows domain servers runs under an ordinary domain account whose password has not changed in six years and is known to several administrators. Which replacement BEST fixes this with the LEAST ongoing administrative effort?"
+        q: "A database service on Windows domain servers runs under an ordinary domain account whose password has not changed in six years and is known to several administrators. Which of the following replacements BEST fixes this with the LEAST ongoing administrative effort?"
         choices:
           - "A standard account with a 30-character password changed by hand each year"
           - "The same account with interactive logon denied"
@@ -917,7 +917,7 @@ units:
       - id: sp-3z-b09
         type: mcq
         best: true
-        q: "An employee has moved through four departments in six years and still holds the access from every one. Which control BEST prevents this happening again?"
+        q: "An employee has moved through four departments in six years and still holds the access from every one. Which of the following controls BEST prevents this from happening again?"
         choices:
           - "Manager approval for every new access request"
           - "An annual access recertification by managers"
@@ -933,7 +933,7 @@ units:
       - id: sp-3z-b10
         type: mcq
         best: true
-        q: "Call-centre agents confirm a caller's identity by asking for the last four digits of the payment card on file. Agents must never see the full number. Which method BEST fits?"
+        q: "Call center agents confirm a caller's identity by asking for the last four digits of the payment card on file. Agents must never see the full number. Which of the following methods BEST fits?"
         choices:
           - "Hashing the number and comparing a hash of what the caller says"
           - "Tokenizing the number and showing agents the token"
@@ -949,7 +949,7 @@ units:
       - id: sp-3z-b11
         type: mcq
         best: true
-        q: "A retailer stores card numbers only to charge monthly subscriptions through its payment processor. It wants the systems that hold customer records taken out of the scope of card-data audits. Which approach is BEST?"
+        q: "A retailer stores card numbers only to charge monthly subscriptions through its payment processor. It wants the systems that hold customer records taken out of the scope of card data audits. Which of the following approaches is BEST?"
         choices:
           - "Mask the numbers wherever they are displayed"
           - "Replace the numbers with tokens issued by the processor's vault"
@@ -965,7 +965,7 @@ units:
       - id: sp-3z-b12
         type: mcq
         best: true
-        q: "Developers need data with realistic formats and relationships to test a new billing system. Privacy law forbids using identifiable customer data outside production. Which approach is BEST?"
+        q: "Developers need data with realistic formats and relationships to test a new billing system. Privacy law forbids using identifiable customer data outside production. Which of the following approaches is BEST?"
         choices:
           - "A copy of production data in an encrypted test database"
           - "A de-identified copy with names and account numbers consistently replaced"
@@ -981,7 +981,7 @@ units:
       - id: sp-3z-b13
         type: mcq
         best: true
-        q: "A bank will analyze highly sensitive data on a public cloud. Storage and network traffic are already encrypted. The remaining concern is that someone with access to the cloud host could read the data from memory while it is processed. Which control BEST addresses that concern?"
+        q: "A bank will analyze highly sensitive data on a public cloud. Storage and network traffic are already encrypted. The remaining concern is that someone with access to the cloud host could read the data from memory while it is processed. Which of the following controls BEST addresses that concern?"
         choices:
           - "Dedicated hosts not shared with other customers"
           - "Customer-managed keys for the storage encryption"
@@ -997,7 +997,7 @@ units:
       - id: sp-3z-b14
         type: mcq
         best: true
-        q: "An analyst asks for read access to the salary database. Who is the MOST appropriate person to approve the request?"
+        q: "An analyst asks for read access to the salary database. Which of the following is the MOST appropriate person to approve the request?"
         choices:
           - "The chief information security officer"
           - "The head of human resources, as the data owner"
@@ -1013,7 +1013,7 @@ units:
       - id: sp-3z-b15
         type: mcq
         best: true
-        q: "An order system has a recovery time objective of 4 hours and a recovery point objective of 15 minutes. Which option is the LEAST expensive that meets both?"
+        q: "An order system has a recovery time objective (RTO) of 4 hours and a recovery point objective (RPO) of 15 minutes. Which of the following is the LEAST expensive option that meets both?"
         choices:
           - "A warm site with replication every 10 minutes, ready for service in about 2 hours"
           - "A cold site, with last night's backups delivered from off-site storage"
@@ -1029,7 +1029,7 @@ units:
       - id: sp-3z-b16
         type: mcq
         best: true
-        q: "During a ransomware attack, the intruders used a domain administrator account to delete the online backups before encrypting the servers. Which change BEST protects backups against this?"
+        q: "During a ransomware attack, the intruders used a domain administrator account to delete the online backups before encrypting the servers. Which of the following changes BEST protects backups against this?"
         choices:
           - "An immutable backup copy held under credentials separate from the domain"
           - "A second backup copy on another file server in the same domain"
@@ -1045,7 +1045,7 @@ units:
       - id: sp-3z-b17
         type: mcq
         best: true
-        q: "Backup jobs have reported success every night for two years, but nobody has ever restored from them. Which activity gives the MOST assurance that the systems can be recovered?"
+        q: "Backup jobs have reported success every night for two years, but nobody has ever restored from them. Which of the following activities gives the MOST assurance that the systems can be recovered?"
         choices:
           - "Verify the checksums of the backup files after each job"
           - "Review the backup job logs every morning"
@@ -1061,7 +1061,7 @@ units:
       - id: sp-3z-b18
         type: mcq
         best: true
-        q: "A bank must prove that its recovery site can process a real day's transactions, but regulators and the board will accept no risk of interrupting production. Which type of test is BEST?"
+        q: "A bank must prove that its recovery site can process a real day's transactions, but regulators and the board will accept no risk of interrupting production. Which of the following types of tests is BEST?"
         choices:
           - "A simulation of a disaster scenario with the recovery teams and business managers"
           - "A tabletop walkthrough of the recovery plan"
@@ -1077,7 +1077,7 @@ units:
       - id: sp-3z-b19
         type: mcq
         best: true
-        q: "Servers reboot during power dips lasting 2 to 10 seconds. The site's generator needs about 30 seconds to start. Which addition BEST solves the problem?"
+        q: "Servers reboot during power dips lasting 2 to 10 seconds. The site's generator needs about 30 seconds to start. Which of the following additions BEST solves the problem?"
         choices:
           - "Surge protectors on each rack"
           - "A second generator"
@@ -1093,7 +1093,7 @@ units:
       - id: sp-3z-b20
         type: mcq
         best: true
-        q: "An online shop's traffic is ten times normal for three days around each sale and steady for the rest of the year. Cost matters. Which design BEST keeps the checkout available during sales?"
+        q: "An online shop's traffic is ten times normal for three days around each sale and steady for the rest of the year. Cost matters. Which of the following designs BEST keeps the checkout available during sales?"
         choices:
           - "Enough servers to handle peak load, running all year"
           - "Autoscaling application servers behind a load balancer"
@@ -1109,7 +1109,7 @@ units:
       - id: sp-3z-b21
         type: mcq
         best: true
-        q: "A company's edge firewall and internal firewall are the same model. A zero-day in that model would expose both layers at once. Which change BEST reduces this specific risk?"
+        q: "A company's edge firewall and internal firewall are the same model. A zero-day in that model would expose both layers at once. Which of the following changes BEST reduces this specific risk?"
         choices:
           - "Use a different vendor's product for one of the two layers"
           - "Deploy each firewall as a high-availability pair"
@@ -1125,7 +1125,7 @@ units:
       - id: sp-3z-b22
         type: mcq
         best: true
-        q: "A partner uploads a batch file to your server every night by a script using plain FTP, which sends the password and the file unencrypted. Which replacement BEST protects both, with the LEAST change to the automated process?"
+        q: "A partner uploads a batch file to a company's server every night by a script using plain FTP, which sends the password and the file unencrypted. Which of the following replacements BEST protects both, with the LEAST change to the automated process?"
         choices:
           - "An encrypted email attachment sent to a shared mailbox"
           - "SFTP with key-based authentication"
@@ -1158,7 +1158,7 @@ units:
       - id: sp-4z-b01
         type: mcq
         best: true
-        q: "An analyst sees a workstation encrypting files on a shared drive right now. What should be done FIRST?"
+        q: "A security analyst sees a workstation encrypting files on a shared drive right now. Which of the following should be done FIRST?"
         choices:
           - "Capture a forensic image of the workstation's disk"
           - "Restore the affected shares from backup"
@@ -1174,7 +1174,7 @@ units:
       - id: sp-4z-b02
         type: mcq
         best: true
-        q: "A compromised server is still running and has been isolated from the network. Investigators want the best possible evidence. What should they collect FIRST?"
+        q: "A compromised server is still running and has been isolated from the network. Investigators want the best possible evidence. Which of the following should they collect FIRST?"
         choices:
           - "A bit-level image of the server's disks"
           - "Firewall records of the server's recent connections"
@@ -1190,7 +1190,7 @@ units:
       - id: sp-4z-b03
         type: mcq
         best: true
-        q: "A laptop's drive has been imaged and both copies hashed for a case likely to go to court. The original drive is about to be handed to a courier for outside counsel. What is MOST important to do at this point?"
+        q: "A laptop's drive has been imaged, and both copies have been hashed for a case likely to go to court. The original drive is about to be handed to a courier for outside counsel. Which of the following is MOST important to do at this point?"
         choices:
           - "Make a third copy of the image for safekeeping"
           - "Encrypt the working image and store its passphrase separately before analysis starts"
@@ -1206,7 +1206,7 @@ units:
       - id: sp-4z-b04
         type: mcq
         best: true
-        q: "An analyst must examine the contents of a seized hard drive that may be used in legal proceedings. Which approach is BEST?"
+        q: "A security analyst must examine the contents of a seized hard drive that may be used in legal proceedings. Which of the following approaches is BEST?"
         choices:
           - "Image it through a write blocker, verify the hash, and analyze the copy"
           - "Start the original drive in an isolated virtual environment"
@@ -1222,7 +1222,7 @@ units:
       - id: sp-4z-b05
         type: mcq
         best: true
-        q: "Malware has been removed from 20 workstations after an incident traced to an unpatched application. What should be done FIRST before they are reconnected to the production network?"
+        q: "Malware has been removed from 20 workstations after an incident traced to an unpatched application. Which of the following should be done FIRST before they are reconnected to the production network?"
         choices:
           - "Hold the lessons-learned meeting"
           - "Confirm each host scans clean and the exploited application is patched"
@@ -1238,7 +1238,7 @@ units:
       - id: sp-4z-b06
         type: mcq
         best: true
-        q: "An investigation confirms that personal data of 8,000 customers was copied by an attacker. The applicable regulation sets a 72-hour deadline for notifying the authority. What should the incident lead do FIRST?"
+        q: "An investigation confirms that personal data of 8,000 customers was copied by an attacker. The applicable regulation sets a 72-hour deadline for notifying the authority. Which of the following should the incident lead do FIRST?"
         choices:
           - "Report the breach to the police"
           - "Publish a statement on the company website"
@@ -1254,7 +1254,7 @@ units:
       - id: sp-4z-b07
         type: mcq
         best: true
-        q: "After a major incident, the team holds a post-incident review. Which outcome of the review is MOST valuable?"
+        q: "After a major incident, the team holds a post-incident review. Which of the following outcomes of the review is MOST valuable?"
         choices:
           - "The root cause, and corrective actions with owners and due dates"
           - "A record of which staff made mistakes during the response"
@@ -1270,7 +1270,7 @@ units:
       - id: sp-4z-b08
         type: mcq
         best: true
-        q: "A new incident response plan has never been exercised. The budget is small and no disruption to production is allowed. Which exercise BEST checks that people understand their roles and can make the plan's decisions?"
+        q: "A new incident response plan has never been exercised. The budget is small, and no disruption to production is allowed. Which of the following exercises BEST checks that people understand their roles and can make the plan's decisions?"
         choices:
           - "A failover test of the critical systems"
           - "A live simulation with a red team attacking production"
@@ -1286,7 +1286,7 @@ units:
       - id: sp-4z-b09
         type: mcq
         best: true
-        q: "A critical vulnerability was patched on 60 servers last night. Which of these should the vulnerability management team do FIRST?"
+        q: "A critical vulnerability was patched on 60 servers last night. Which of the following should the vulnerability management team do FIRST?"
         choices:
           - "Rescan the servers to confirm the vulnerability is gone"
           - "Report the remediation to management"
@@ -1302,7 +1302,7 @@ units:
       - id: sp-4z-b10
         type: mcq
         best: true
-        q: "A scanner reports a critical vulnerability on a server. The server's administrator says the fix was installed last month. What should the analyst do FIRST?"
+        q: "A vulnerability scanner reports a critical vulnerability on a server. The server's administrator says the fix was installed last month. Which of the following should the analyst do FIRST?"
         choices:
           - "Validate the finding by checking the installed version"
           - "Mark the finding as a false positive"
@@ -1318,7 +1318,7 @@ units:
       - id: sp-4z-b11
         type: mcq
         best: true
-        q: "Unauthenticated network scans keep missing out-of-date software that later turns up in audits of the same servers. Which change would MOST improve the accuracy of the scans?"
+        q: "Unauthenticated network scans keep missing out-of-date software that later turns up in audits of the same servers. Which of the following changes would MOST improve the accuracy of the scans?"
         choices:
           - "Run the unauthenticated scans every week instead of every month"
           - "Run credentialed or agent-based scans"
@@ -1334,7 +1334,7 @@ units:
       - id: sp-4z-b12
         type: mcq
         best: true
-        q: "An independent researcher emails a report of a vulnerability in your company's product and offers to wait before publishing. Which response is BEST?"
+        q: "An independent researcher emails a report of a vulnerability in a company's product and offers to wait before publishing. Which of the following responses is BEST?"
         choices:
           - "Ask the researcher to sign a non-disclosure agreement before any discussion of the details"
           - "Fix the flaw quietly and reply once the patch is out"
@@ -1350,7 +1350,7 @@ units:
       - id: sp-4z-b13
         type: mcq
         best: true
-        q: "One SIEM rule produces most of the SOC's 5,000 daily alerts. Nearly all are triggered by the company's own vulnerability scanner probing servers. Which action is BEST?"
+        q: "One SIEM rule produces most of the SOC's 5,000 daily alerts. Nearly all are triggered by the company's own vulnerability scanner probing servers. Which of the following actions is BEST?"
         choices:
           - "Disable the rule"
           - "Tune the rule to exclude the scanner's addresses"
@@ -1366,7 +1366,7 @@ units:
       - id: sp-4z-b14
         type: mcq
         best: true
-        q: "In a recent breach, an attacker with administrator rights cleared the logs on each server they touched. Which control BEST preserves log evidence in future?"
+        q: "In a recent breach, an attacker with administrator rights cleared the logs on each server they touched. Which of the following controls BEST preserves log evidence in the future?"
         choices:
           - "Hash the local log files every night"
           - "Forward logs in real time to a separate, protected log store"
@@ -1382,7 +1382,7 @@ units:
       - id: sp-4z-b15
         type: mcq
         best: true
-        q: "Investigators need to know how much data each internal host sent to one external address over the last 30 days. Packets are not retained, but the border routers export flow records to a collector that keeps them for 90 days. Which source would BEST answer this?"
+        q: "Investigators need to know how much data each internal host sent to one external address over the last 30 days. Packets are not retained, but the border routers export flow records to a collector that keeps them for 90 days. Which of the following sources would BEST answer this?"
         choices:
           - "The NetFlow or IPFIX records in the collector"
           - "The SIEM's dashboard of security alerts"
@@ -1398,7 +1398,7 @@ units:
       - id: sp-4z-b16
         type: mcq
         best: true
-        q: "Criminals are sending customers email that uses your company's exact domain in the From address. SPF and DKIM records are already published, but the forged mail is still delivered. Which action is BEST?"
+        q: "Criminals are sending customers email that uses a company's exact domain in the From address. SPF and DKIM records are already published, but the forged mail is still delivered. Which of the following actions is BEST?"
         choices:
           - "Change the SPF record to end in a hard fail"
           - "Publish a DMARC record with a reject policy"
@@ -1414,7 +1414,7 @@ units:
       - id: sp-4z-b17
         type: mcq
         best: true
-        q: "Visitors keep plugging personal laptops into the wall ports in meeting rooms and landing on the internal network. Staff also use those ports every day. Which control is BEST?"
+        q: "Visitors keep plugging personal laptops into the wall ports in meeting rooms and landing on the internal network. Staff also use those ports every day. Which of the following controls is BEST?"
         choices:
           - "Signs in each room stating that personal devices must not be connected"
           - "Disabling the meeting-room wall ports"
@@ -1430,7 +1430,7 @@ units:
       - id: sp-4z-b18
         type: mcq
         best: true
-        q: "Staff read company email on phones they own. When a phone is lost, the company must be able to remove company data, but privacy rules forbid it from touching personal photos and apps. Which solution is BEST?"
+        q: "Staff read company email on phones they own. When a phone is lost, the company must be able to remove company data, but privacy rules forbid it from touching personal photos and apps. Which of the following solutions is BEST?"
         choices:
           - "Company-owned phones issued to all staff"
           - "A mandatory screen lock and device encryption policy, checked before mail is allowed to sync"
@@ -1446,7 +1446,7 @@ units:
       - id: sp-4z-b19
         type: mcq
         best: true
-        q: "Reception kiosks run three fixed applications. They have twice been infected by new malware that the antivirus did not recognize. The requirement is to PREVENT unknown programs from running. Which control is BEST?"
+        q: "Reception kiosks run three fixed applications. They have twice been infected by new malware that the antivirus did not recognize. The requirement is to PREVENT unknown programs from running. Which of the following controls is BEST?"
         choices:
           - "A block list of known malicious file hashes"
           - "Hourly antivirus signature updates"
@@ -1462,7 +1462,7 @@ units:
       - id: sp-4z-b20
         type: mcq
         best: true
-        q: "A company wants a cheap way to learn that someone is browsing its file shares for sensitive data, with almost no false alarms. Which control BEST fits?"
+        q: "A company wants a cheap way to learn that someone is browsing its file shares for sensitive data, with almost no false alarms. Which of the following controls BEST fits?"
         choices:
           - "A honeynet of decoy servers in its own network segment"
           - "Auditing every file access on all shares into the SIEM for analyst review"
@@ -1478,7 +1478,7 @@ units:
       - id: sp-4z-b21
         type: mcq
         best: true
-        q: "Each year's penetration test finds new injection flaws that developers introduced months earlier. The company wants such flaws found as EARLY and as cheaply as possible. Which control is BEST?"
+        q: "Each year's penetration test finds new injection flaws that developers introduced months earlier. The company wants such flaws found as EARLY and as cheaply as possible. Which of the following controls is BEST?"
         choices:
           - "A web application firewall in front of production"
           - "Static code analysis run automatically on every commit"
@@ -1494,7 +1494,7 @@ units:
       - id: sp-4z-b22
         type: mcq
         best: true
-        q: "An outage at the identity provider locked every administrator out of the cloud console, because all accounts sign in through it. Which measure BEST prevents this in future at reasonable cost?"
+        q: "An outage at the identity provider locked every administrator out of the cloud console because all accounts sign in through it. Which of the following measures BEST prevents this in the future at reasonable cost?"
         choices:
           - "Backup codes issued to each administrator"
           - "A second identity provider from another vendor, configured as a standby for all accounts"
@@ -1510,7 +1510,7 @@ units:
       - id: sp-4z-b23
         type: mcq
         best: true
-        q: "An attacker stole one administrator's credentials and immediately had domain-wide rights, because administrators hold those rights permanently. Which control BEST reduces this risk?"
+        q: "An attacker stole one administrator's credentials and immediately had domain-wide rights because administrators hold those rights permanently. Which of the following controls BEST reduces this risk?"
         choices:
           - "Just-in-time elevation granting administrative rights for a limited period"
           - "A longer minimum password length for administrators"
@@ -1526,7 +1526,7 @@ units:
       - id: sp-4z-b24
         type: mcq
         best: true
-        q: "A hospital has 4,000 staff with high turnover. Access needs depend on job function, and there are about 40 job functions. Which access control model needs the LEAST administrative effort?"
+        q: "A hospital has 4,000 staff with high turnover. Access needs depend on job function, and there are about 40 job functions. Which of the following access control models needs the LEAST administrative effort?"
         choices:
           - "Discretionary access control"
           - "Mandatory access control"
@@ -1542,7 +1542,7 @@ units:
       - id: sp-4z-b25
         type: mcq
         best: true
-        q: "Staff have separate passwords for 14 cloud services, and leavers often keep access to some of them for weeks. Which solution BEST addresses both problems?"
+        q: "Staff have separate passwords for 14 cloud services, and former employees often keep access to some of them for weeks. Which of the following solutions BEST addresses both problems?"
         choices:
           - "Multifactor authentication enforced in each service"
           - "An offboarding checklist that lists all 14 services"
@@ -1558,7 +1558,7 @@ units:
       - id: sp-4z-b26
         type: mcq
         best: true
-        q: "An attacker phoned the help desk, gave an employee's ID number and date of birth, and had the password reset. Which change BEST prevents this?"
+        q: "An attacker phoned the help desk, gave an employee's ID number and date of birth, and had the password reset. Which of the following changes BEST prevents this?"
         choices:
           - "Self-service reset that requires a previously enrolled MFA factor"
           - "Logging all resets and reviewing them weekly"
@@ -1574,7 +1574,7 @@ units:
       - id: sp-4z-b27
         type: mcq
         best: true
-        q: "An automated playbook isolates any host that triggers a malware alert. It works well on workstations, but a false positive made it isolate a production database server. Which change is BEST?"
+        q: "An automated playbook isolates any host that triggers a malware alert. It works well on workstations, but a false positive made it isolate a production database server. Which of the following changes is BEST?"
         choices:
           - "Switch the playbook off and isolate hosts manually"
           - "Add a guardrail: critical servers need analyst approval before isolation"
@@ -1590,7 +1590,7 @@ units:
       - id: sp-4z-b28
         type: mcq
         best: true
-        q: "Servers are built to a hardening benchmark, but audits find settings drifting within months as administrators make changes. Which approach BEST keeps them compliant?"
+        q: "Servers are built to a hardening benchmark, but audits find settings drifting within months as administrators make changes. Which of the following approaches BEST keeps them compliant?"
         choices:
           - "A monthly benchmark scan with a report to server owners"
           - "Reminding administrators that changes need an approved change request"
@@ -1606,7 +1606,7 @@ units:
       - id: sp-4z-b29
         type: mcq
         best: true
-        q: "A company is retiring 200 self-encrypting solid-state drives that held confidential data. It intends to resell them. Which sanitization method is BEST?"
+        q: "A company is retiring 200 self-encrypting solid-state drives that held confidential data. It intends to resell them. Which of the following sanitization methods is BEST?"
         choices:
           - "Cryptographic erase of each drive, with verification recorded"
           - "A contract term requiring the buyer to wipe the drives"
@@ -1622,7 +1622,7 @@ units:
       - id: sp-4z-b30
         type: mcq
         best: true
-        q: "A company is buying network cameras that will stay in service for ten years. Its previous cameras stopped receiving firmware fixes after two. During procurement, which requirement is MOST important for long-term security?"
+        q: "A company is buying network cameras that will stay in service for ten years. Its previous cameras stopped receiving firmware fixes after two. During procurement, which of the following requirements is MOST important for long-term security?"
         choices:
           - "Support for 802.1X authentication to the network"
           - "A contractual commitment to security updates for the full service life"
@@ -1655,7 +1655,7 @@ units:
       - id: sp-5z-b01
         type: mcq
         best: true
-        q: "A risk has a single loss expectancy of $100,000 and is expected once every five years. The service it affects earns $2 million a year, and a one-off loss of $100,000 is within the company's stated risk tolerance. Which treatment is BEST?"
+        q: "A risk has a single loss expectancy (SLE) of $100,000 and is expected once every five years. The service it affects earns $2 million a year, and a one-off loss of $100,000 is within the company's stated risk tolerance. Which of the following treatments is BEST?"
         choices:
           - "Transfer the risk with insurance at a premium of $30,000 a year"
           - "Mitigate with a control costing $50,000 a year that cuts the expected loss to $5,000 a year"
@@ -1671,7 +1671,7 @@ units:
       - id: sp-5z-b02
         type: mcq
         best: true
-        q: "A security analyst finds that a sales application carries a residual risk slightly above the company's risk appetite. Fixing it would delay a product launch. Who is the MOST appropriate person to decide whether to accept the risk?"
+        q: "A security analyst finds that a sales application carries a residual risk slightly above the company's risk appetite. Fixing it would delay a product launch. Which of the following is the MOST appropriate person to decide whether to accept the risk?"
         choices:
           - "The application's lead administrator"
           - "The executive who owns the sales application"
@@ -1687,7 +1687,7 @@ units:
       - id: sp-5z-b03
         type: mcq
         best: true
-        q: "A two-year-old company with no loss history needs a prioritized list of its risks for a board meeting next week. Which approach is BEST?"
+        q: "A two-year-old company with no loss history needs a prioritized list of its risks for a board meeting next week. Which of the following approaches is BEST?"
         choices:
           - "A quantitative assessment calculating annual loss expectancy for each risk"
           - "A qualitative assessment rating likelihood and impact on a simple scale"
@@ -1703,7 +1703,7 @@ units:
       - id: sp-5z-b04
         type: mcq
         best: true
-        q: "A company is about to choose a disaster recovery strategy and set recovery objectives for its systems. What should it do FIRST?"
+        q: "A company is about to choose a disaster recovery strategy and set recovery objectives for its systems. Which of the following should the company do FIRST?"
         choices:
           - "Write the disaster recovery plan"
           - "Obtain quotes for hot and warm recovery sites"
@@ -1719,7 +1719,7 @@ units:
       - id: sp-5z-b05
         type: mcq
         best: true
-        q: "Management wants a mandatory, measurable requirement that every laptop uses full-disk encryption with AES-256 and a 6-digit minimum start-up PIN. Which type of document is BEST for this?"
+        q: "Management wants a mandatory, measurable requirement that every laptop uses full-disk encryption with AES-256 and a 6-digit minimum start-up PIN. Which of the following types of documents is BEST for this?"
         choices:
           - "A procedure"
           - "A standard"
@@ -1735,7 +1735,7 @@ units:
       - id: sp-5z-b06
         type: mcq
         best: true
-        q: "A company is choosing a cloud provider to hold customer personal data and has no right to inspect the provider's data centres itself. Which evidence gives the BEST assurance that the provider's controls work in practice?"
+        q: "A company is choosing a cloud provider to hold customer personal data and has no right to inspect the provider's data centers itself. Which of the following gives the BEST assurance that the provider's controls work in practice?"
         choices:
           - "An independent SOC 2 Type II report"
           - "The provider's completed security questionnaire"
@@ -1751,7 +1751,7 @@ units:
       - id: sp-5z-b07
         type: mcq
         best: true
-        q: "After an incident at a payroll provider, the provider refused to let its customer examine the relevant controls or records. Which contract provision would MOST have helped the customer?"
+        q: "After an incident at a payroll provider, the provider refused to allow its customer to examine the relevant controls or records. Which of the following contract provisions would MOST have helped the customer?"
         choices:
           - "A right-to-audit clause"
           - "A service-level agreement with availability targets"
@@ -1767,7 +1767,7 @@ units:
       - id: sp-5z-b08
         type: mcq
         best: true
-        q: "A penetration tester ran a disruptive exploit against a production payment server at midday and caused an outage. Which document would BEST have prevented this?"
+        q: "A penetration tester ran a disruptive exploit against a production payment server at midday and caused an outage. Which of the following documents would BEST have prevented this?"
         choices:
           - "A master service agreement with liability terms"
           - "A statement of work listing the deliverables, fees and report deadline"
@@ -1783,7 +1783,7 @@ units:
       - id: sp-5z-b09
         type: mcq
         best: true
-        q: "A board wants to know whether its security operations team would notice and stop a real external attacker who starts with no inside information. Which engagement BEST answers that?"
+        q: "A board wants to know whether its security operations team would notice and stop a real external attacker who starts with no inside information. Which of the following engagements BEST answers that?"
         choices:
           - "An unknown-environment penetration test that the operations team is not warned about"
           - "A partially known environment test run jointly with the operations team, purple-team style"
@@ -1799,7 +1799,7 @@ units:
       - id: sp-5z-b10
         type: mcq
         best: true
-        q: "A company intends to be certified against an information security standard within a year. Which activity should come FIRST?"
+        q: "A company intends to be certified against an information security standard within a year. Which of the following activities should come FIRST?"
         choices:
           - "Buying a compliance management platform"
           - "Engaging the external certification auditor"
@@ -1815,7 +1815,7 @@ units:
       - id: sp-5z-b11
         type: mcq
         best: true
-        q: "The company receives notice of a lawsuit from a former employee. Its retention policy deletes email automatically after 90 days. What should be done FIRST?"
+        q: "A company receives notice of a lawsuit from a former employee. Its retention policy deletes email automatically after 90 days. Which of the following should be done FIRST?"
         choices:
           - "Review whether the 90-day retention period is still appropriate"
           - "Issue a legal hold suspending deletion for the relevant mailboxes"
@@ -1831,7 +1831,7 @@ units:
       - id: sp-5z-b12
         type: mcq
         best: true
-        q: "Marketing wants to add website visitors to a newsletter. The applicable privacy regulation requires explicit consent for marketing. Which design BEST meets the requirement?"
+        q: "Marketing wants to add website visitors to a newsletter. The applicable privacy regulation requires explicit consent for marketing. Which of the following designs BEST meets the requirement?"
         choices:
           - "An unsubscribe link in every newsletter"
           - "A statement in the privacy notice that visitors may receive marketing"
@@ -1847,7 +1847,7 @@ units:
       - id: sp-5z-b13
         type: mcq
         best: true
-        q: "A payroll bureau processes salary data on behalf of client companies. It discovers that an attacker copied data belonging to one client's employees. Under typical privacy law, what should the bureau do FIRST after containing the breach?"
+        q: "A payroll bureau processes salary data on behalf of client companies. It discovers that an attacker copied data belonging to one client's employees. Under typical privacy law, which of the following should the bureau do FIRST after containing the breach?"
         choices:
           - "Notify the data protection authority"
           - "Notify the client company, as the data controller"
@@ -1863,7 +1863,7 @@ units:
       - id: sp-5z-b14
         type: mcq
         best: true
-        q: "A company has run phishing awareness training for a year. Which measure is the MOST meaningful evidence that it is working?"
+        q: "A company has run phishing awareness training for a year. Which of the following measures is the MOST meaningful evidence that it is working?"
         choices:
           - "The average score on the end-of-course quiz"
           - "The percentage of staff who completed the training"
@@ -1879,7 +1879,7 @@ units:
       - id: sp-5z-b15
         type: mcq
         best: true
-        q: "Two accounts-payable clerks paid fake invoices after receiving emails that appeared to come from a real supplier announcing new bank details. Which response BEST reduces the chance of a repeat?"
+        q: "Two accounts payable clerks paid fake invoices after receiving emails that appeared to come from a real supplier announcing new bank details. Which of the following responses BEST reduces the chance of a repeat?"
         choices:
           - "The annual security awareness course for all staff"
           - "Posters in the office about checking email senders"
@@ -1895,7 +1895,7 @@ units:
       - id: sp-5z-b16
         type: mcq
         best: true
-        q: "A regulator asks a bank's board for assurance on the effectiveness of its security controls. Which source would give the MOST credible assurance?"
+        q: "A regulator asks a bank's board for assurance on the effectiveness of its security controls. Which of the following sources would give the MOST credible assurance?"
         choices:
           - "An audit by an independent external firm"
           - "A penetration test by an outside firm"
@@ -1911,7 +1911,7 @@ units:
       - id: sp-5z-b17
         type: mcq
         best: true
-        q: "An auditor has three days to test whether 12,000 access requests made last year were approved before access was granted. Which method is BEST?"
+        q: "An auditor has three days to test whether 12,000 access requests made last year were approved before access was granted. Which of the following methods is BEST?"
         choices:
           - "Examine the first 200 requests of the year"
           - "Examine all 12,000 requests"
@@ -1927,7 +1927,7 @@ units:
       - id: sp-5z-b18
         type: mcq
         best: true
-        q: "Several employees disciplined for breaching the acceptable use policy say they were never told about it. Which measure BEST makes the policy enforceable in future?"
+        q: "Several employees disciplined for breaching the acceptable use policy say they were never told about it. Which of the following measures BEST makes the policy enforceable in the future?"
         choices:
           - "A signed acknowledgement at joining and every year"
           - "Emailing the policy to all staff every year"
