@@ -42,7 +42,7 @@ units:
       - id: sp-h-02
         type: lines
         domain: "2"
-        q: "Below is one night of the SSH jump host's authentication log. The security team suspects password spraying. Which THREE lines are evidence of it?"
+        q: "Below is one night of the SSH jump host's authentication log. The security team suspects password spraying. Which of the following lines are evidence of it? (Choose three.)"
         lines:
           - "Mar 14 02:11:05 jump01 sshd[4101]: Accepted publickey for backup from 10.0.8.15 port 52211 ssh2"
           - "Mar 14 02:13:41 jump01 sshd[4120]: Failed password for alice from 198.51.100.23 port 40122 ssh2"
@@ -58,7 +58,7 @@ units:
       - id: sp-h-03
         type: lines
         domain: "2"
-        q: "Below is part of a web server's access log. Which TWO lines show a directory traversal attempt?"
+        q: "Below is part of a web server's access log. Which of the following lines show a directory traversal attempt? (Choose two.)"
         lines:
           - '203.0.113.50 - - [02/Jun/2026:10:14:02 +0000] "GET /index.html HTTP/1.1" 200 5120'
           - '203.0.113.50 - - [02/Jun/2026:10:14:09 +0000] "GET /download.php?file=../../../../etc/passwd HTTP/1.1" 200 1873'
@@ -87,7 +87,7 @@ units:
       - id: sp-h-05
         type: match
         domain: "4"
-        q: "A company is setting up e-mail authentication for its domain. Match each standard to what it does."
+        q: "A company is setting up email authentication for its domain. Match each standard to what it does."
         pairs:
           - ["SPF", "Lists the servers allowed to send mail for the domain"]
           - ["DKIM", "Signs each message so the receiver can check where it came from and that it was not altered"]
@@ -140,7 +140,7 @@ units:
       - id: sp-h-08
         type: lines
         domain: "1"
-        q: "On 30 November 2026 browsers refuse https://pay.example.com with a certificate error. Below is the certificate the server sends, as openssl x509 -text shows it (each extension on one line). The issuing CA is one the browsers trust. Browsers compare the address only with the Subject Alternative Name entries; they ignore the subject's CN. Which TWO lines explain the error?"
+        q: "On 30 November 2026, browsers refuse https://pay.example.com with a certificate error. Below is the certificate the server sends, as openssl x509 -text shows it (each extension on one line). The issuing CA is one the browsers trust. Browsers compare the address only with the Subject Alternative Name entries; they ignore the subject's CN. Which of the following lines explain the error? (Choose two.)"
         lines:
           - "Version: 3 (0x2)"
           - "Serial Number: 0c:4f:91:2e:7a:d0:35:b8:61:9a:e2:47:13:cc:58:0d"
@@ -163,7 +163,7 @@ units:
       - id: sp-h-09
         type: table
         domain: "1"
-        q: "Alice sends Bob a contract by e-mail. Only Bob may be able to read it, and Bob must be able to prove that Alice sent it and that nobody changed it. Their mail clients use public-key cryptography for the signature and to protect the message key, and a symmetric cipher for the message itself. For each step, choose the key that is used."
+        q: "Alice sends Bob a contract by email. Only Bob may be able to read it, and Bob must be able to prove that Alice sent it and that nobody changed it. Their mail clients use public-key cryptography for the signature and to protect the message key, and a symmetric cipher for the message itself. For each step, choose the key that is used."
         cols: [Step, Key used]
         rows:
           - ["1. Alice signs a hash of the contract", {ans: "Alice's private key", from: ["Alice's private key", "Alice's public key", "Bob's private key", "Bob's public key", "A one-time symmetric key"]}]
@@ -193,7 +193,7 @@ units:
       - id: sp-h-11
         type: lines
         domain: "2"
-        q: "Accounts payable received a message asking them to send the next payment to new bank details. It claims to come from the supplier Northwind, whose mail domain is northwind.example.net. Below are some of its header lines. Which THREE lines show that it is not genuine mail from Northwind?"
+        q: "Accounts payable received a message asking them to send the next payment to new bank details. It claims to come from the supplier Northwind, whose mail domain is northwind.example.net. Below are some of its header lines. Which of the following lines show that it is not genuine mail from Northwind? (Choose three.)"
         lines:
           - "Received: from mx1.example.com (10.0.0.25) by mbx2.example.com with ESMTPS; Mon, 30 Nov 2026 09:14:07 +0000"
           - "Authentication-Results: mx1.example.com; spf=fail (domain of accounts@northwind.example.net does not designate 203.0.113.66 as permitted sender) smtp.mailfrom=accounts@northwind.example.net;"
@@ -355,7 +355,7 @@ units:
       - id: sp-h-19
         type: lines
         domain: "2"
-        q: "The IDS watches the firewall's DMZ and inside interfaces. The staff LAN is 10.30.0.0/16, the DMZ 172.16.10.0/24 and the internal DNS server 10.20.0.53. Which TWO alerts point to a staff computer that is already infected?"
+        q: "The IDS watches the firewall's DMZ and inside interfaces. The staff LAN is 10.30.0.0/16, the DMZ 172.16.10.0/24, and the internal DNS server 10.20.0.53. Which of the following alerts point to a staff computer that is already infected? (Choose two.)"
         lines:
           - "11/30/2026-10:01:12.404113 [**] [1:1000101:2] SCAN TCP SYN sweep on port 22 [**] [Priority: 2] {TCP} 198.51.100.14:44120 -> 172.16.10.20:22"
           - "11/30/2026-10:02:47.118230 [**] [1:1000412:3] WEB SQL injection attempt in URI [**] [Priority: 1] {TCP} 203.0.113.90:50311 -> 172.16.10.20:80"
