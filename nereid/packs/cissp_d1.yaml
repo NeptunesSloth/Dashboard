@@ -84,7 +84,7 @@ units:
         def: "The payment card brands' security standard, binding through their contracts with merchants and service providers rather than being a law itself, for every organisation that stores, processes or transmits card account data."
       - id: cs-1a-q01
         type: mcq
-        q: "A security consultant who holds the CISSP is asked by a client to assess the controllers on a packaging line. She has never worked with industrial control systems, but the fee is good and the client is in a hurry. Which canon of the ISC2 Code of Ethics is MOST directly at stake?"
+        q: "A security consultant who holds the CISSP is asked by a client to assess the controllers on a packaging line. She has never worked with industrial control systems, but the fee is good and the client is in a hurry. Which of the following canons of the ISC2 Code of Ethics is MOST directly at stake?"
         choices:
           - "Protect society, the common good and the infrastructure"
           - "Act honourably, honestly, justly, responsibly and legally"
@@ -94,7 +94,7 @@ units:
         why: "Taking on work she is not competent to do fails the duty of competent service to the client, her principal. Honesty would be engaged if she misrepresented her experience, but the stem says nothing of that; the direct issue is competence."
       - id: cs-1a-q02
         type: mcq
-        q: "A hospital that hired an ISC2 member as a contractor believes he billed for security reviews he never carried out, and wants to lodge an ethics complaint with ISC2 under the third canon. Under ISC2's complaint rules, why can the hospital do so?"
+        q: "A hospital that hired an ISC2 member as a contractor believes he billed for security reviews he never carried out, and wants to lodge an ethics complaint with ISC2 under the third canon. Under ISC2's complaint rules, which of the following explains why the hospital can do so?"
         choices:
           - "Any member of the public may lodge a complaint under any of the four canons"
           - "Only another ISC2 member may lodge a complaint, whatever the canon"
@@ -114,7 +114,7 @@ units:
         why: "ISC2 obliges members to report a breach of the Code they observe through its complaint procedure, and says failing to do so may itself breach the fourth canon. A private word or an employer's HR process does not reach the body that grants and withdraws the credential."
       - id: cs-1a-q04
         type: mcq
-        q: "A lender's model ranks loan applicants. An internal review finds that applicants from two postcodes are refused far more often than others with the same income and repayment history. No one tampered with the model or its data. Which ethical problem does this show?"
+        q: "A lender's model ranks loan applicants. An internal review finds that applicants from two postal codes are refused far more often than others with the same income and repayment history. No one tampered with the model or its data. Which of the following ethical problems does this show?"
         choices:
           - "Poisoning of the model's training data by an attacker"
           - "Algorithmic bias learned from historical data"
@@ -124,7 +124,7 @@ units:
         why: "Unequal outcomes for otherwise similar people, with no tampering, is bias the model learned from skewed history. Poisoning needs an attacker corrupting the data, which the review ruled out."
       - id: cs-1a-q05
         type: mcq
-        q: "A supplier signs every purchase acknowledgement with a private key that only its sales director holds. Months later the supplier claims it never accepted a large order, and the dispute goes to an arbitrator. Which security property lets the buyer prove its case?"
+        q: "A supplier signs every purchase acknowledgement with a private key that only its sales director holds. Months later the supplier claims it never accepted a large order, and the dispute goes to an arbitrator. Which of the following security properties lets the buyer prove its case?"
         choices:
           - "Integrity"
           - "Confidentiality"
@@ -134,7 +134,7 @@ units:
         why: "The signature binds the acknowledgement to the holder of the private key in a way an arbitrator can verify, so the supplier cannot credibly deny it. Integrity alone would show only that the text was not changed, not who sent it."
       - id: cs-1a-q06
         type: mcq
-        q: "Staff receive an email that appears to come from the finance director asking for an urgent transfer. The message arrived exactly as it was written and nobody else read it, but it was sent from a look-alike domain by a criminal. Which property has failed?"
+        q: "Staff receive an email that appears to come from the finance director asking for an urgent transfer. The message arrived exactly as it was written and nobody else read it, but it was sent from a look-alike domain by a criminal. Which of the following properties has failed?"
         choices:
           - "Authenticity"
           - "Integrity"
@@ -144,7 +144,7 @@ units:
         why: "The message is not from the source it claims, which is a failure of authenticity. Its integrity held: it was not altered between sender and recipient."
       - id: cs-1a-q07
         type: mcq
-        q: "A company is selling one of its divisions to a competitor. The division's staff use the company's shared file servers, email and identity directory, and will join the buyer on the closing date. What is the main security concern of this divestiture?"
+        q: "A company is selling one of its divisions to a competitor. The division's staff use the company's shared file servers, email and identity directory, and will join the buyer on the closing date. What is the MAIN security concern of this divestiture?"
         choices:
           - "The buyer's network will be joined to the company's at closing"
           - "The division's staff will need new security awareness training"
@@ -154,7 +154,7 @@ units:
         why: "In a divestiture the risk is data and access leaving with the unit: accounts on shared systems, copies of data the company keeps. Joining networks is the concern of an acquisition, not of a sale."
       - id: cs-1a-q08
         type: mcq
-        q: "After a large breach, a regulator asks who in the organisation was ultimately accountable for protecting the customer data. The CISO ran the programme and the IT director ran the servers. Who holds that accountability?"
+        q: "After a large breach, a regulator asks who in the organization was ultimately accountable for protecting the customer data. The CISO ran the program and the IT director ran the servers. Which of the following holds that accountability?"
         choices:
           - "The CISO, who designed the security programme"
           - "The IT director, who operated the systems"
@@ -164,7 +164,7 @@ units:
         why: "Responsibility for tasks can be delegated, but accountability for protecting the organisation's assets stays with senior management and the board. The CISO runs the programme on their behalf."
       - id: cs-1a-q09
         type: mcq
-        q: "A software company wants to sell its cloud-hosted case management service to US federal agencies. Its sales team learns the agencies will ask which security authorisation the service holds. Which programme applies?"
+        q: "A software company wants to sell its cloud-hosted case management service to US federal agencies. Its sales team learns the agencies will ask which security authorization the service holds. Which of the following programs applies?"
         choices:
           - "PCI DSS"
           - "FedRAMP"
@@ -174,7 +174,7 @@ units:
         why: "FedRAMP standardises the security assessment and authorisation of cloud services used by US federal agencies. PCI DSS concerns payment card data, which a case management service need not handle."
       - id: cs-1a-q10
         type: mcq
-        q: "An enterprise architect must design security for a new global payments platform so that every technical component can be traced back to a stated business requirement, layer by layer, from the business context down to individual components. Which framework is built for this?"
+        q: "An enterprise architect must design security for a new global payments platform so that every technical component can be traced back to a stated business requirement, layer by layer, from the business context down to individual components. Which of the following frameworks is built for this?"
         choices:
           - "PCI DSS"
           - "FedRAMP"
@@ -184,7 +184,7 @@ units:
         why: "SABSA is a business-driven architecture method whose layers run from the business context to the components, giving traceability from requirement to control. PCI DSS would apply to the card data on the platform, but it is a set of requirements, not an architecture method."
       - id: cs-1a-q11
         type: mcq
-        q: "A board complains that IT spending is not linked to what the business is trying to achieve. It wants a framework that separates the board's role of evaluating, directing and monitoring from management's role of running IT. Which framework fits?"
+        q: "A board complains that IT spending is not linked to what the business is trying to achieve. It wants a framework that separates the board's role of evaluating, directing and monitoring from management's role of running IT. Which of the following frameworks fits this need?"
         choices:
           - "COBIT"
           - "ISO/IEC 27001"
@@ -221,7 +221,7 @@ units:
       - id: cs-1a-b02
         type: mcq
         best: true
-        q: "Your company has signed a letter of intent to buy a smaller software firm; the deal closes in three months if nothing serious is found. As security manager you are asked what to do now. What is the BEST action?"
+        q: "An organization has signed a letter of intent to buy a smaller software firm; the deal closes in three months if nothing serious is found. The security manager is asked what to do now. What is the BEST action for the security manager to take?"
         choices:
           - "Plan how the firm's network and directory will be joined to yours"
           - "Order a penetration test of the firm's internet-facing systems"
@@ -237,7 +237,7 @@ units:
       - id: cs-1a-b03
         type: mcq
         best: true
-        q: "Sales, engineering and finance keep overruling each other on security priorities, and each escalates to the CISO, who has no authority over them. The CEO asks how to settle priorities in future. What is the BEST answer?"
+        q: "Sales, engineering and finance keep overruling each other on security priorities, and each escalates to the CISO, who has no authority over them. The CEO asks how to settle priorities in future. Which of the following is the BEST recommendation?"
         choices:
           - "Let the CISO decide every security priority without appeal"
           - "Have each department set its own priorities within its own budget"
@@ -253,7 +253,7 @@ units:
       - id: cs-1a-b04
         type: mcq
         best: true
-        q: "A bank's AI ethics committee is reviewing a model that will decide small business loans. Its stated concern is that the model could treat some groups of applicants unfairly without anyone noticing. Which control BEST addresses that concern?"
+        q: "A bank's AI ethics committee is reviewing a model that will decide small business loans. Its stated concern is that the model could treat some groups of applicants unfairly without anyone noticing. Which of the following controls BEST addresses that concern?"
         choices:
           - "Encrypt the training data at rest and whenever it is in transit"
           - "Publish an acceptable-use policy for AI tools to all staff"
@@ -269,7 +269,7 @@ units:
       - id: cs-1a-b05
         type: mcq
         best: true
-        q: "A manufacturer selling in many countries wants to show customers, with an independent certificate they will recognise everywhere, that it runs information security as a managed system. Which framework is the BEST basis?"
+        q: "A manufacturer selling in many countries wants to show customers, with an independent certificate they will recognize everywhere, that it runs information security as a managed system. Which of the following frameworks is the BEST basis?"
         choices:
           - "ISO/IEC 27001"
           - "The NIST Cybersecurity Framework"
@@ -285,7 +285,7 @@ units:
       - id: cs-1a-b06
         type: mcq
         best: true
-        q: "The HR director asks the IT service desk to decide which managers may read employee salary records, and the desk asks you, the security manager, what to do. What is the BEST response?"
+        q: "The HR director asks the IT service desk to decide which managers may read employee salary records, and the desk asks the security manager what to do. What is the BEST response from the security manager?"
         choices:
           - "Have the service desk grant access by job title"
           - "Let HR, as owner, decide; IT then applies the decision"
@@ -301,7 +301,7 @@ units:
       - id: cs-1a-b07
         type: mcq
         best: true
-        q: "An emergency department's clinicians must be able to open any patient's record at once in an emergency, but the privacy officer wants every such access accounted for. Which design BEST meets both needs?"
+        q: "An emergency department's clinicians must be able to open any patient's record at once in an emergency, but the privacy officer wants every such access accounted for. Which of the following designs BEST meets both needs?"
         choices:
           - "Limit each clinician to the records of patients assigned to them"
           - "Require a manager's approval before an unassigned record is opened"
@@ -317,7 +317,7 @@ units:
       - id: cs-1a-b08
         type: mcq
         best: true
-        q: "A security programme built a year ago met every target at launch. Now controls are drifting: exceptions are not closed and reviews are skipped. Leadership asks how to sustain the programme. What is the BEST answer?"
+        q: "A security program built a year ago met every target at launch. Now controls are drifting: exceptions are not closed and reviews are skipped. Leadership asks how to sustain the program. Which of the following is the BEST recommendation?"
         choices:
           - "Repeat the original full gap assessment every three years"
           - "Buy a tool that checks systems nightly for misconfiguration"
@@ -332,7 +332,7 @@ units:
           - "Best: regular, measured oversight by those accountable is what keeps controls from drifting."
       - id: cs-1a-m01
         type: multi
-        q: "A company is choosing a payroll provider. Which TWO of these activities are due diligence rather than due care? Choose TWO."
+        q: "A company is choosing a payroll provider. Which of the following activities are due diligence rather than due care? (Choose two.)"
         choices:
           - "Reviewing the provider's independent audit report before signing"
           - "Applying the encryption settings the review recommended"
@@ -343,7 +343,7 @@ units:
         why: "Reviewing evidence and investigating history are finding out, which is due diligence. Applying settings, enforcing a standard and revoking access are acting on what is known, which is due care."
       - id: cs-1a-m02
         type: multi
-        q: "A compliance manager is sorting obligations by their source. Which TWO are imposed by law or regulation, rather than adopted by choice or by contract? Choose TWO."
+        q: "A compliance manager is sorting obligations by their source. Which of the following are imposed by law or regulation, rather than adopted by choice or by contract? (Choose two.)"
         choices:
           - "PCI DSS"
           - "GDPR"
@@ -355,7 +355,7 @@ units:
         why: "GDPR is an EU regulation and HIPAA a US law. PCI DSS is not itself a law: it binds merchants through their card contracts; ISO/IEC 27001, COBIT and SABSA are adopted by choice."
       - id: cs-1a-m03
         type: multi
-        q: "A firm will sign contracts electronically with each signer's private key, verified by a certificate. Which THREE properties does this signature give the contract? Choose THREE."
+        q: "A firm will sign contracts electronically with each signer's private key, verified by a certificate. Which of the following properties does this signature give the contract? (Choose three.)"
         choices:
           - "Integrity"
           - "Confidentiality"
@@ -486,7 +486,7 @@ units:
         why: "A computer that only stores records of an offence committed by other means is incidental to the crime, yet its contents are still evidence to be handled as such. It would be the target if it were attacked, and the tool if it were used to commit the offence."
       - id: cs-1b-q01
         type: mcq
-        q: "A fintech firm's fraud-scoring method gives it a clear lead over rivals. Its lawyers advise against filing for protection, because filing would publish how the method works and the protection would expire. Which protection are they recommending, and what does it demand?"
+        q: "A fintech firm's fraud-scoring method gives it a clear lead over rivals. Its lawyers advise against filing for protection, because filing would publish how the method works and the protection would expire. Which of the following protections are they recommending, and what does it demand?"
         choices:
           - "Patent, which demands that the method be registered in each country of sale"
           - "Trade secret, which demands reasonable steps such as NDAs and need-to-know"
@@ -496,7 +496,7 @@ units:
         why: "A trade secret needs no filing and lasts as long as the secret is kept by reasonable measures. A patent is exactly what the lawyers advised against: it requires publishing the invention and lasts a limited term."
       - id: cs-1b-q02
         type: mcq
-        q: "A competitor studied a company's route-planning software and wrote its own program from scratch that uses the same method, without copying a line of code. The company holds only copyright in its software. Which protection, had the company obtained it, would have covered the method itself?"
+        q: "A competitor studied a company's route-planning software and wrote its own program from scratch that uses the same method, without copying a line of code. The company holds only copyright in its software. Which of the following protections, had the company obtained it, would have covered the method itself?"
         choices:
           - "A registered trademark on the product's name"
           - "A non-disclosure agreement with its own staff"
@@ -506,7 +506,7 @@ units:
         why: "Copyright protects the expression, the code, not the idea or method it carries out, so independent code is not infringement. A patent protects the invention itself. An NDA binds only those who signed it, not a competitor working from the outside."
       - id: cs-1b-q03
         type: mcq
-        q: "A company's developers built a product on a library released under a strong copyleft licence, and the company now plans to sell the product to customers as a download. What obligation does the licence MOST likely bring?"
+        q: "A company's developers built a product on a library released under a strong copyleft license, and the company now plans to sell the product to customers as a download. Which of the following obligations does the license MOST likely bring?"
         choices:
           - "Offering the product's source under the same licence"
           - "Paying a royalty to the library's authors on each copy sold"
@@ -516,7 +516,7 @@ units:
         why: "Copyleft lets anyone use the code but requires that a distributed work built on it be released under the same licence, source included. Copyleft licences do not charge royalties or forbid selling."
       - id: cs-1b-q04
         type: mcq
-        q: "A European company wants to move its employees' records to a payroll processor in a country for which the European Commission has made no adequacy decision. The processor is otherwise suitable. What does GDPR require before the transfer?"
+        q: "A European company wants to move its employees' records to a payroll processor in a country for which the European Commission has made no adequacy decision. The processor is otherwise suitable. Which of the following does GDPR require before the transfer?"
         choices:
           - "Nothing, because the data concerns employees rather than customers"
           - "Consent from the processor's own national data protection regulator"
@@ -546,7 +546,7 @@ units:
         why: "A provider that handles protected health information on a covered entity's behalf is a business associate and must sign a business associate agreement. Not being a covered entity is exactly why the agreement is needed."
       - id: cs-1b-q07
         type: mcq
-        q: "A resident of California writes to an online retailer asking it to stop selling her browsing and purchase data to advertising partners. Which law gives her that right?"
+        q: "A resident of California writes to an online retailer asking it to stop selling her browsing and purchase data to advertising partners. Which of the following laws gives her that right?"
         choices:
           - "HIPAA"
           - "POPIA"
@@ -556,7 +556,7 @@ units:
         why: "The California Consumer Privacy Act gives California residents the right to opt out of the sale or sharing of their personal information. HIPAA covers health information held by healthcare organisations, not retail data."
       - id: cs-1b-q08
         type: mcq
-        q: "A consultancy keeps detailed files on its client companies: their finances, contacts and plans. A privacy officer asks which of the outline's privacy laws would protect information about those companies themselves, not only about people. Which is it?"
+        q: "A privacy officer at a consultancy reviews its detailed files on its client companies: their finances, contacts and plans. Which of the following privacy laws would protect information about those companies themselves, not only about people?"
         choices:
           - "GDPR"
           - "POPIA"
@@ -566,7 +566,7 @@ units:
         why: "South Africa's POPIA defines the people whose information it protects to include juristic persons such as companies. GDPR, CCPA and PIPL protect natural persons only."
       - id: cs-1b-q09
         type: mcq
-        q: "The Chinese subsidiary of a European group wants to send its customers' personal information to group headquarters for analysis. What does China's PIPL require?"
+        q: "The Chinese subsidiary of a European group wants to send its customers' personal information to group headquarters for analysis. Which of the following does China's PIPL require?"
         choices:
           - "Nothing, because both companies belong to the same corporate group"
           - "Encryption of the data in transit, which in itself makes the transfer lawful"
@@ -576,7 +576,7 @@ units:
         why: "PIPL lets personal information leave China only by one of its routes: a government security assessment, a standard contract, certification, or an exemption the regulator has set (which one applies depends on volume, sensitivity and purpose, and the thresholds have changed). People must be told who will receive their data. Being in one corporate group does not exempt the transfer, and encryption is a control, not a legal route."
       - id: cs-1b-q10
         type: mcq
-        q: "HR asks security to help look into whether an employee has been running a private business on company laptops during working hours, against the acceptable-use policy. No one suspects a crime. What kind of investigation is this?"
+        q: "HR asks security to help look into whether an employee has been running a private business on company laptops during working hours, against the acceptable-use policy. No one suspects a crime. Which of the following types of investigation is this?"
         choices:
           - "Civil"
           - "Administrative"
@@ -607,7 +607,7 @@ units:
       - id: cs-1b-b01
         type: mcq
         best: true
-        q: "A company will launch a customer app in the EU, California, China and South Africa. Counsel warns that each law has different rules on collection, rights and transfers. As the privacy lead, what should you do FIRST?"
+        q: "A company will launch a customer app in the EU, California, China and South Africa. Counsel warns that each law has different rules on collection, rights and transfers. What should the privacy lead do FIRST?"
         choices:
           - "Encrypt all personal data everywhere the app stores it"
           - "Write one global privacy notice in plain language for the app"
@@ -623,7 +623,7 @@ units:
       - id: cs-1b-b02
         type: mcq
         best: true
-        q: "As security manager you find logs showing that an employee has been copying customer records and selling them to an outside buyer. The employee does not know he has been found out. What should you do FIRST?"
+        q: "A security manager finds logs showing that an employee has been copying customer records and selling them to an outside buyer. The employee does not know he has been found out. What should the security manager do FIRST?"
         choices:
           - "Preserve the evidence and bring in legal counsel and HR"
           - "Confront the employee to get an explanation and stop the copying"
@@ -639,7 +639,7 @@ units:
       - id: cs-1b-b03
         type: mcq
         best: true
-        q: "A national data protection regulator writes to your company to open an inquiry into last month's breach. As CISO, what should you do FIRST when the letter arrives?"
+        q: "A national data protection regulator writes to an organization to open an inquiry into last month's breach. What should the CISO do FIRST when the letter arrives?"
         choices:
           - "Send the regulator every log and report you have, at once"
           - "Start fixing the weaknesses that the breach exposed"
@@ -655,7 +655,7 @@ units:
       - id: cs-1b-b04
         type: mcq
         best: true
-        q: "Your company is about to ship a network appliance with built-in strong encryption to customers in forty countries. Sales wants it shipped this month, and no one has checked whether the product needs export licences. What is the BEST action?"
+        q: "A company is about to ship a network appliance with built-in strong encryption to customers in forty countries. Sales wants it shipped this month, and no one has checked whether the product needs export licenses. What is the BEST action?"
         choices:
           - "Ship now and apply for licences if customs asks"
           - "Have legal and trade compliance classify it before it ships"
@@ -671,7 +671,7 @@ units:
       - id: cs-1b-b05
         type: mcq
         best: true
-        q: "A breach law requires you to notify affected customers within 72 hours of a breach, and a major client's contract requires you to notify the client within 24 hours. You are revising the incident response plan. What is the BEST requirement to write into it?"
+        q: "A breach law requires an organization to notify affected customers within 72 hours of a breach, and a major client's contract requires it to notify the client within 24 hours. A security manager is revising the incident response plan. Which of the following is the BEST requirement to write into it?"
         choices:
           - "Notify everyone within 72 hours, as the law requires"
           - "Notify after the investigation finishes, so the facts are complete"
@@ -687,7 +687,7 @@ units:
       - id: cs-1b-b06
         type: mcq
         best: true
-        q: "Legal worries that open-source components are entering products without anyone checking their licences, and one copyleft licence could force the release of proprietary code. Developers rely on open source daily. What is the BEST control?"
+        q: "Legal worries that open-source components are entering products without anyone checking their licenses, and one copyleft license could force the release of proprietary code. Developers rely on open source daily. Which of the following is the BEST control?"
         choices:
           - "Inventory components and licences, reviewed before release"
           - "Ban all open-source software from the company's products"
@@ -703,7 +703,7 @@ units:
       - id: cs-1b-b07
         type: mcq
         best: true
-        q: "To save money, the CIO wants all customer data in one cloud region abroad. One of your markets has a law requiring its residents' personal data to be stored in that country. What is the BEST design?"
+        q: "To save money, the CIO wants all of an organization's customer data in one cloud region abroad. One of the organization's markets has a law requiring its residents' personal data to be stored in that country. Which of the following is the BEST design?"
         choices:
           - "Store everything in the one region, with keys kept in that country"
           - "Keep that market's data in an in-country region, the rest centrally"
@@ -718,7 +718,7 @@ units:
           - "Avoids the law but gives up a market to save storage costs, a business loss the stem does not justify."
       - id: cs-1b-m01
         type: multi
-        q: "A security team is briefed on the difference between kinds of investigation. Which TWO are true of a criminal investigation? Choose TWO."
+        q: "A security team is briefed on the difference between kinds of investigation. Which of the following are true of a criminal investigation? (Choose two.)"
         choices:
           - "It is brought by the state for breaking criminal law"
           - "The organisation itself decides the standard of proof"
@@ -729,7 +729,7 @@ units:
         why: "The state prosecutes crimes and must prove guilt beyond a reasonable doubt. Compensation and the preponderance standard belong to civil cases, and an organisation sets the standard only in its own administrative inquiries."
       - id: cs-1b-m02
         type: multi
-        q: "A customer in Germany contacts an online shop about her personal data. Which THREE of these does GDPR give her the right to? Choose THREE."
+        q: "A customer in Germany contacts an online shop about her personal data. Which of the following does GDPR give her the right to? (Choose three.)"
         choices:
           - "A copy of the personal data the shop holds about her"
           - "Correction of personal data about her that is wrong"
@@ -740,7 +740,7 @@ units:
         why: "Access, rectification and portability are data subject rights under GDPR. It gives no right to see a company's audits, and it allows storage elsewhere in the EU and, under conditions, beyond it."
       - id: cs-1b-m03
         type: multi
-        q: "An engineering firm reviews its activities for export-control exposure. Which TWO could be exports needing a licence? Choose TWO."
+        q: "An engineering firm reviews its activities for export-control exposure. Which of the following could be exports needing a license? (Choose two.)"
         choices:
           - "Shipping routers with strong encryption to a customer abroad"
           - "Storing customer records in a data centre in the home country"
@@ -751,7 +751,7 @@ units:
         why: "Sending encryption products abroad and taking controlled technical data across a border are both exports. Storing data at home, registering a trademark and hiring a citizen at home move no controlled item to a foreign destination or person."
       - id: cs-1b-m04
         type: multi
-        q: "A privacy analyst is listing which organisations are covered entities under HIPAA, as opposed to business associates or neither. Which TWO are covered entities? Choose TWO."
+        q: "A privacy analyst is listing which organizations are covered entities under HIPAA, as opposed to business associates or neither. Which of the following are covered entities? (Choose two.)"
         choices:
           - "A cloud provider that stores a clinic's patient records"
           - "A health insurance plan"
@@ -841,7 +841,7 @@ units:
         def: "A contract, or part of one, that sets measurable targets for a provider's service, such as uptime or response time, and the remedies when they are missed."
       - id: cs-1c-q01
         type: mcq
-        q: "A draft document reads: 'All company laptops must use full-disk encryption with a 256-bit key and an approved product from the list in Appendix A.' The security team asks which kind of document this sentence belongs in. Which is it?"
+        q: "A draft document reads: 'All company laptops must use full-disk encryption with a 256-bit key and an approved product from the list in Appendix A.' The security team asks which kind of document this sentence belongs in. Which of the following is it?"
         choices:
           - "Policy"
           - "Guideline"
@@ -851,7 +851,7 @@ units:
         why: "A specific, measurable, mandatory requirement naming a key length and approved products is a standard. A policy would say only that data on laptops must be protected; it would not name products."
       - id: cs-1c-q02
         type: mcq
-        q: "A security team publishes a document that says: 'When choosing a passphrase, staff may find it easier to remember four unrelated words.' Staff are free to follow it or not. What kind of document is this?"
+        q: "A security team publishes a document that says: 'When choosing a passphrase, staff may find it easier to remember four unrelated words.' Staff are free to follow it or not. Which of the following types of document is this?"
         choices:
           - "Guideline"
           - "Standard"
@@ -861,7 +861,7 @@ units:
         why: "Advice that staff may follow or not is a guideline. A standard or baseline would be mandatory."
       - id: cs-1c-q03
         type: mcq
-        q: "The CISO has written a new information security policy and the IT director has reviewed it. Before staff can be held to it, whose approval does the policy need?"
+        q: "The CISO has written a new information security policy and the IT director has reviewed it. Before staff can be held to it, which of the following must approve the policy?"
         choices:
           - "The IT director, who reviewed it"
           - "The security team, who will enforce it"
@@ -881,7 +881,7 @@ units:
         why: "The RTO plus the work recovery time must fit within the MTD: 72 minus 24 leaves 48 hours. An RTO of 72 hours would leave no time to check the data before the MTD is reached."
       - id: cs-1c-q05
         type: mcq
-        q: "An online shop backs up its order database every night at midnight. The BIA says the business can afford to lose no more than four hours of orders. Which recovery requirement does the current backup fail to meet?"
+        q: "An online shop backs up its order database every night at midnight. The BIA says the business can afford to lose no more than four hours of orders. Which of the following recovery requirements does the current backup fail to meet?"
         choices:
           - "The recovery time objective"
           - "The recovery point objective"
@@ -921,7 +921,7 @@ units:
         why: "For an involuntary termination, access is removed as the person is informed, so there is no window in which an upset administrator can do harm. Waiting until the end of the day leaves hours of privileged access."
       - id: cs-1c-q09
         type: mcq
-        q: "A company's hosting contract promises 99.9% monthly availability and a credit on the next invoice whenever availability falls below that. Which agreement is this part of the contract?"
+        q: "A company's hosting contract promises 99.9% monthly availability and a credit on the next invoice whenever availability falls below that. Which of the following agreements is this part of the contract?"
         choices:
           - "A non-disclosure agreement"
           - "A memorandum of understanding"
@@ -931,7 +931,7 @@ units:
         why: "Measurable service targets with remedies when they are missed form an SLA. A memorandum of understanding records an intent to cooperate and usually carries no such penalties."
       - id: cs-1c-q10
         type: mcq
-        q: "A company hires a contractor for a three-month data migration that needs administrator access to two database servers. Which way of granting that access fits the personnel security controls for contractors?"
+        q: "A company hires a contractor for a three-month data migration that needs administrator access to two database servers. Which of the following ways of granting that access fits the personnel security controls for contractors?"
         choices:
           - "A named, least-privilege account that expires with the project"
           - "The database team's shared administrator account for the project"
@@ -990,7 +990,7 @@ units:
       - id: cs-1c-b04
         type: mcq
         best: true
-        q: "You are hiring a database administrator who will have unrestricted access to the company's financial systems. Local law permits criminal record and credit checks for roles of this kind. Which pre-employment step is BEST?"
+        q: "An organization is hiring a database administrator who will have unrestricted access to the organization's financial systems. Local law permits criminal record and credit checks for roles of this kind. Which of the following pre-employment steps is BEST?"
         choices:
           - "Ask for two references from previous employers"
           - "Have the candidate sign a confidentiality agreement"
@@ -1006,7 +1006,7 @@ units:
       - id: cs-1c-b05
         type: mcq
         best: true
-        q: "Procurement is about to sign a contract with a SaaS provider that will hold customers' personal data. The current draft covers price and features only. As security manager, what is the BEST thing to add before signing?"
+        q: "Procurement is about to sign a contract with a SaaS provider that will hold customers' personal data. The current draft covers price and features only. Which of the following is the BEST addition for the security manager to make before signing?"
         choices:
           - "A plan to send the provider a security questionnaire next year"
           - "A clause letting either side end the contract on short notice"
@@ -1022,7 +1022,7 @@ units:
       - id: cs-1c-b06
         type: mcq
         best: true
-        q: "One accounts clerk has handled all supplier payments alone for six years. Auditors suspect a fraud may already be running and want a control that would bring it to light. Which control is BEST for that aim?"
+        q: "One accounts clerk has handled all supplier payments alone for six years. Auditors suspect a fraud may already be running and want a control that would bring it to light. Which of the following controls is BEST for that aim?"
         choices:
           - "Separation of duties between payment entry and approval"
           - "Mandatory vacation, with someone else doing the work"
@@ -1038,7 +1038,7 @@ units:
       - id: cs-1c-b07
         type: mcq
         best: true
-        q: "The information security policy names specific firewall products and cipher suites, so it has to go back to the board for approval every time technology changes. What is the BEST fix?"
+        q: "The information security policy names specific firewall products and cipher suites, so it has to go back to the board for approval every time technology changes. Which of the following is the BEST fix?"
         choices:
           - "Keep the policy high-level; move the detail into standards"
           - "Have the board approve the policy only once every five years instead"
@@ -1053,7 +1053,7 @@ units:
           - "Ties security to old products to save paperwork."
       - id: cs-1c-m01
         type: multi
-        q: "HR is drafting the employment agreement for software developers. Which TWO belong in the agreement itself rather than in a standard or procedure? Choose TWO."
+        q: "HR is drafting the employment agreement for software developers. Which of the following belong in the agreement itself rather than in a standard or procedure? (Choose two.)"
         choices:
           - "The minimum password length for developer accounts"
           - "Confidentiality duties that continue after employment ends"
@@ -1064,7 +1064,7 @@ units:
         why: "Duties that bind the person, such as confidentiality beyond employment and ownership of work products, belong in the agreement. Password length and algorithms are standards; restore steps are a procedure."
       - id: cs-1c-m02
         type: multi
-        q: "An employee is being dismissed for cause this afternoon. Which THREE actions belong in the termination process? Choose THREE."
+        q: "An employee is being dismissed for cause this afternoon. Which of the following actions belong in the termination process? (Choose three.)"
         choices:
           - "Let the employee keep the laptop overnight to remove personal files"
           - "Disable the employee's accounts as the decision is communicated"
@@ -1075,7 +1075,7 @@ units:
         why: "Access goes as the person is told, company property is recovered, and continuing duties are restated. Unsupervised use of the laptop is a risk, and deleting data at once may destroy records the company must keep."
       - id: cs-1c-m03
         type: multi
-        q: "A continuity manager is listing what the business impact analysis should produce for each critical process. Which TWO are outputs of the BIA? Choose TWO."
+        q: "A continuity manager is listing what the business impact analysis should produce for each critical process. Which of the following are outputs of the BIA? (Choose two.)"
         choices:
           - "The maximum tolerable downtime of each process"
           - "The chosen type of alternate recovery site"
@@ -1186,7 +1186,7 @@ units:
         def: "The international standard of guidelines for managing every kind of organisational risk, not only information security risk."
       - id: cs-1d-q01
         type: mcq
-        q: "A file server is valued at $400,000. A fire in its room would destroy about a quarter of its value, and such a fire is expected about once every five years. What is the annualised loss expectancy?"
+        q: "A file server is valued at $400,000. A fire in its room would destroy about a quarter of its value, and such a fire is expected about once every five years. What is the annualized loss expectancy?"
         choices:
           - "$20,000"
           - "$100,000"
@@ -1206,7 +1206,7 @@ units:
         why: "Value = ALE before - ALE after - annual cost = $50,000 - $10,000 - $15,000 = $25,000. $40,000 is the loss avoided before paying for the control."
       - id: cs-1d-q03
         type: mcq
-        q: "A data centre sits on a flood plain. Engineers expect a flood that reaches the building about once in 50 years. What annualised rate of occurrence should the risk analysis use?"
+        q: "A data center sits on a flood plain. Engineers expect a flood that reaches the building about once in 50 years. What annualized rate of occurrence should the risk analysis use?"
         choices:
           - "50"
           - "0.02"
@@ -1216,7 +1216,7 @@ units:
         why: "ARO is the expected number of occurrences a year: one in 50 years is 1/50 = 0.02. 50 is the interval in years, not the yearly rate."
       - id: cs-1d-q04
         type: mcq
-        q: "A plant's legacy controller cannot support multi-factor authentication, which the standard requires for all administrative access. The team places it on an isolated network reachable only through a monitored jump host that does require MFA. What kind of control is the jump host arrangement?"
+        q: "A plant's legacy controller cannot support multi-factor authentication, which the standard requires for all administrative access. The team places it on an isolated network reachable only through a monitored jump host that does require MFA. Which of the following types of control is the jump host arrangement?"
         choices:
           - "Deterrent"
           - "Directive"
@@ -1226,7 +1226,7 @@ units:
         why: "It meets the intent of the required control (strong authentication for administrative access) by other means, because the required control cannot run on the device. That is a compensating control."
       - id: cs-1d-q05
         type: mcq
-        q: "Each quarter, managers must review a list of their staff's system access and sign that each right is still needed. An auditor asks for the control's category: administrative, technical or physical. Which is it, and why?"
+        q: "Each quarter, managers must review a list of their staff's system access and sign that each right is still needed. An auditor asks for the control's category: administrative, technical or physical. Which of the following is its category, and why?"
         choices:
           - "Administrative, because people carry it out under a process"
           - "Technical, because the access list is produced by an IT system"
@@ -1236,7 +1236,7 @@ units:
         why: "A review carried out by managers under a defined process is an administrative (managerial) control. That the list is printed by a system does not make the control technical; a technical control is enforced by the system itself."
       - id: cs-1d-q06
         type: mcq
-        q: "The board buys a cyber insurance policy that would pay the costs of a ransomware attack. After the purchase, which of these stays with the company?"
+        q: "The board buys a cyber insurance policy that would pay the costs of a ransomware attack. After the purchase, which of the following stays with the company?"
         choices:
           - "The cost of restoring systems after an attack"
           - "The cost of notifying affected customers"
@@ -1246,7 +1246,7 @@ units:
         why: "Insurance transfers financial loss, within the policy's terms. Accountability, and the damage to trust and reputation, cannot be transferred."
       - id: cs-1d-q07
         type: mcq
-        q: "A retailer planned to let customers pay by palm scan. The risk assessment found that storing biometric data would bring legal duties and a breach risk the business would not accept, so the feature was dropped. Which risk response is this?"
+        q: "A retailer planned to let customers pay by palm scan. The risk assessment found that storing biometric data would bring legal duties and a breach risk the business would not accept, so the feature was dropped. Which of the following risk responses is this?"
         choices:
           - "Mitigation"
           - "Transfer"
@@ -1256,7 +1256,7 @@ units:
         why: "Stopping the activity that creates the risk is avoidance. Mitigation would have kept the feature with controls added."
       - id: cs-1d-q08
         type: mcq
-        q: "An assessor reads the password standard, checks that the directory's settings enforce it, then samples 30 accounts to confirm the settings actually apply to them. Which activity is this?"
+        q: "An assessor reads the password standard, checks that the directory's settings enforce it, then samples 30 accounts to confirm the settings actually apply to them. Which of the following activities is this?"
         choices:
           - "A risk assessment"
           - "A control assessment"
@@ -1266,7 +1266,7 @@ units:
         why: "Checking that a control is implemented as specified and operating as intended is a control assessment. A risk assessment estimates likelihood and impact; it does not test one control's operation."
       - id: cs-1d-q09
         type: mcq
-        q: "An assessor checks that the retention jobs delete customer data on schedule, that consent records match the purposes data is used for, and that customers' access requests are answered on time. Which kind of assessment is this?"
+        q: "An assessor checks that the retention jobs delete customer data on schedule, that consent records match the purposes data is used for, and that customers' access requests are answered on time. Which of the following kinds of assessment is this?"
         choices:
           - "A vulnerability assessment"
           - "A business continuity review"
@@ -1276,7 +1276,7 @@ units:
         why: "Retention, purpose and data subject rights are privacy requirements, so this assesses privacy controls. A vulnerability assessment looks for technical weaknesses, not whether data is handled as promised."
       - id: cs-1d-q10
         type: mcq
-        q: "The board asks the CISO for one number that warns early when exposure to ransomware is rising beyond what it has agreed to accept. The CISO proposes the count of critical servers more than 30 days behind on security patches. What is this measure?"
+        q: "The board asks the CISO for one number that warns early when exposure to ransomware is rising beyond what it has agreed to accept. The CISO proposes the count of critical servers more than 30 days behind on security patches. Which of the following is this measure?"
         choices:
           - "A key risk indicator"
           - "A key performance indicator"
@@ -1286,7 +1286,7 @@ units:
         why: "A measure chosen to warn that risk exposure is rising toward appetite is a KRI. A KPI would measure how well a process meets its own goal, such as the share of patches applied on time."
       - id: cs-1d-q11
         type: mcq
-        q: "A maturity assessment finds that the incident handling process is documented, approved and followed the same way across every business unit, but nobody yet measures its results statistically. Which maturity level does this describe?"
+        q: "A maturity assessment finds that the incident handling process is documented, approved and followed the same way across every business unit, but nobody yet measures its results statistically. Which of the following maturity levels does this describe?"
         choices:
           - "Initial"
           - "Repeatable"
@@ -1296,7 +1296,7 @@ units:
         why: "A documented process used as the organisation-wide standard is the defined level. Repeatable is below it: practices can be repeated within a team, but are not yet one standard across the organisation; measured control and optimising come above."
       - id: cs-1d-q12
         type: mcq
-        q: "A government agency's new system has been categorised, its controls selected and implemented, and an independent assessor has reported on them. A senior official now reviews the residual risk and decides whether the system may go live. Which RMF step is this?"
+        q: "A government agency's new system has been categorized, its controls selected and implemented, and an independent assessor has reported on them. A senior official now reviews the residual risk and decides whether the system may go live. Which of the following RMF steps is this?"
         choices:
           - "Assess"
           - "Monitor"
@@ -1307,7 +1307,7 @@ units:
       - id: cs-1d-b01
         type: mcq
         best: true
-        q: "A risk has an ALE of $120,000. On annual financial value alone, which option is BEST? A: costs $30,000 a year, ALE after $40,000. B: costs $10,000, ALE after $90,000. C: costs $70,000, ALE after $5,000. Insurance: premium $48,000, retained losses $30,000 a year."
+        q: "A risk has an ALE of $120,000. Four options are proposed. A: costs $30,000 a year, ALE after $40,000. B: costs $10,000, ALE after $90,000. C: costs $70,000, ALE after $5,000. Insurance: premium $48,000, retained losses $30,000 a year. On annual financial value alone, which of the following options is BEST?"
         choices:
           - "Safeguard A"
           - "Safeguard B"
@@ -1323,7 +1323,7 @@ units:
       - id: cs-1d-b02
         type: mcq
         best: true
-        q: "The board wants forty risks ranked by next month's meeting. The organisation has almost no history of losses for most of them, so reliable money figures are not available. Which approach is BEST?"
+        q: "The board wants forty risks ranked by next month's meeting. The organization has almost no history of losses for most of them, so reliable money figures are not available. Which of the following approaches is BEST?"
         choices:
           - "Calculate an ALE for each risk from the best guesses available"
           - "Rank the risks qualitatively in workshops with their owners"
@@ -1339,7 +1339,7 @@ units:
       - id: cs-1d-b03
         type: mcq
         best: true
-        q: "A marketing team runs a small sweepstakes that collects customers' passport scans. The risk is above appetite, mitigating it would cost more than the sweepstakes earns, and the insurer excludes it. The sweepstakes is not essential to the business. Which response is BEST?"
+        q: "A marketing team runs a small sweepstakes that collects customers' passport scans. The risk is above appetite, mitigating it would cost more than the sweepstakes earns, and the insurer excludes it. The sweepstakes is not essential to the business. Which of the following responses is BEST?"
         choices:
           - "Accept the risk with a signed exception from marketing"
           - "Mitigate it with encryption and tighter access control"
@@ -1355,7 +1355,7 @@ units:
       - id: cs-1d-b04
         type: mcq
         best: true
-        q: "An IT team leader signed an acceptance of a high risk to the customer database so a release could go out on time. The risk register says high risks must be accepted by the business owner of the system. As CISO, what is the BEST action?"
+        q: "An IT team leader signed an acceptance of a high risk to the customer database so a release could go out on time. The risk register says high risks must be accepted by the business owner of the system. What is the BEST action for the CISO to take?"
         choices:
           - "Let the acceptance stand, since the release has gone out"
           - "Overrule the acceptance and roll back the release"
@@ -1371,7 +1371,7 @@ units:
       - id: cs-1d-b05
         type: mcq
         best: true
-        q: "The yearly audit keeps finding control failures that began months earlier, long after anyone could have acted on them. Leadership wants to know about failures within days. What is the BEST improvement?"
+        q: "The yearly audit keeps finding control failures that began months earlier, long after anyone could have acted on them. Leadership wants to know about failures within days. Which of the following is the BEST improvement?"
         choices:
           - "Move from yearly to quarterly audits"
           - "Hire an external auditor for a second opinion"
@@ -1387,7 +1387,7 @@ units:
       - id: cs-1d-b06
         type: mcq
         best: true
-        q: "The CISO is preparing the yearly report to the board, which decides the risk appetite and the security budget. Which content is BEST for this audience?"
+        q: "The CISO is preparing the yearly report to the board, which decides the risk appetite and the security budget. Which of the following content is BEST for this audience?"
         choices:
           - "The top risks in business terms, each measured against appetite"
           - "Firewall and malware statistics showing the attacks that were blocked"
@@ -1419,7 +1419,7 @@ units:
       - id: cs-1d-b08
         type: mcq
         best: true
-        q: "A holding company wants one approach to managing every kind of risk across its businesses: financial, operational, safety and information security alike. Which framework is the BEST basis?"
+        q: "A holding company wants one approach to managing every kind of risk across its businesses: financial, operational, safety and information security alike. Which of the following frameworks is the BEST basis?"
         choices:
           - "ISO/IEC 27001"
           - "The NIST Cybersecurity Framework"
@@ -1434,7 +1434,7 @@ units:
           - "Governs enterprise IT, not the whole enterprise's risks."
       - id: cs-1d-m01
         type: multi
-        q: "A risk workshop lists possible entries for the register. Which TWO are vulnerabilities rather than threats? Choose TWO."
+        q: "A risk workshop lists possible entries for the register. Which of the following are vulnerabilities rather than threats? (Choose two.)"
         choices:
           - "A ransomware gang targeting the sector"
           - "A web server missing a year of security patches"
@@ -1445,7 +1445,7 @@ units:
         why: "Unpatched software and untrained staff are weaknesses a threat could exploit. The gang, the river and the former administrator are threats: sources of possible harm."
       - id: cs-1d-m02
         type: multi
-        q: "An analyst must calculate the annualised loss expectancy for a single risk. Which THREE figures does she need? Choose THREE."
+        q: "An analyst must calculate the annualized loss expectancy for a single risk. Which of the following figures does she need? (Choose three.)"
         choices:
           - "The asset value"
           - "The exposure factor"
@@ -1456,7 +1456,7 @@ units:
         why: "ALE = SLE x ARO, and SLE = asset value x exposure factor. The safeguard's cost is needed only for the value of a safeguard, and the MTD belongs to continuity planning."
       - id: cs-1d-m03
         type: multi
-        q: "A team is choosing between ISO documents for its security programme. Which TWO statements are true? Choose TWO."
+        q: "A team is choosing between ISO documents for its security program. Which of the following statements are true? (Choose two.)"
         choices:
           - "ISO/IEC 27001 states requirements that an organisation can be certified against"
           - "ISO/IEC 27002 is the standard that certification auditors certify against"
@@ -1569,7 +1569,7 @@ units:
         def: "Using game elements such as points, challenges and friendly competition in a training programme to make people take part and keep learning."
       - id: cs-1e-q01
         type: mcq
-        q: "An expense app lets managers approve claims. A manager denies approving a large claim, and the app keeps no record of who clicked Approve. Under STRIDE, which category of threat did the design fail to address?"
+        q: "An expense app lets managers approve claims. A manager denies approving a large claim, and the app keeps no record of who clicked Approve. Under STRIDE, which of the following categories of threat did the design fail to address?"
         choices:
           - "Spoofing"
           - "Repudiation"
@@ -1579,7 +1579,7 @@ units:
         why: "Being able to deny an action because nothing records who took it is repudiation. Spoofing would be someone posing as the manager; here the question is only whether the act can be proven."
       - id: cs-1e-q02
         type: mcq
-        q: "A threat model of a web portal notes that an ordinary user could change a hidden form field from role=user to role=admin and gain the administrator's functions. Which STRIDE category is this?"
+        q: "A threat model of a web portal notes that an ordinary user could change a hidden form field from role=user to role=admin and gain the administrator's functions. Which of the following STRIDE categories is this?"
         choices:
           - "Information disclosure"
           - "Repudiation"
@@ -1589,7 +1589,7 @@ units:
         why: "Gaining rights the user was never granted is elevation of privilege. Spoofing would mean posing as another user; here the user stays himself and gains the administrator's functions."
       - id: cs-1e-q03
         type: mcq
-        q: "A bank wants a threat modelling method that starts from its business objectives, simulates how attackers would go after a new payments service, and ends with an analysis of business risk and impact, in seven defined stages. Which method fits?"
+        q: "A bank wants a threat modeling method that starts from its business objectives, simulates how attackers would go after a new payments service, and ends with an analysis of business risk and impact, in seven defined stages. Which of the following methods fits?"
         choices:
           - "PASTA"
           - "STRIDE"
@@ -1599,7 +1599,7 @@ units:
         why: "PASTA is the seven-stage, risk-centric method that runs from business objectives to risk and impact analysis. STRIDE classifies threats but has no stages tying them to business objectives."
       - id: cs-1e-q04
         type: mcq
-        q: "A red-team planner draws a diagram with 'Read the payroll database' at the top. Below it are 'Steal a DBA's credentials', 'Exploit the reporting server' and 'Bribe an insider', each broken into smaller steps. What is this?"
+        q: "A red-team planner draws a diagram with 'Read the payroll database' at the top. Below it are 'Steal a DBA's credentials', 'Exploit the reporting server' and 'Bribe an insider', each broken into smaller steps. Which of the following is this?"
         choices:
           - "A data flow diagram"
           - "A STRIDE table"
@@ -1609,7 +1609,7 @@ units:
         why: "A goal at the root with alternative paths branching below is an attack tree. A data flow diagram shows how data moves through a system, not an attacker's options."
       - id: cs-1e-q05
         type: mcq
-        q: "A health app's design team wants to find threats such as records being linked to identify a patient, or users not knowing how their data is shared. Which threat modelling method is built for these?"
+        q: "A health app's design team wants to find threats such as records being linked to identify a patient, or users not knowing how their data is shared. Which of the following threat modeling methods is built for these?"
         choices:
           - "STRIDE"
           - "PASTA"
@@ -1619,7 +1619,7 @@ units:
         why: "LINDDUN targets privacy threats such as linkability, identifiability and unawareness. STRIDE targets security threats and has no category for linking records to a person."
       - id: cs-1e-q06
         type: mcq
-        q: "To save money, a buyer orders network switches from an unauthorised broker. Several fail within weeks; their labels and serial numbers turn out to be copies of genuine ones. Which supply chain risk has materialised?"
+        q: "To save money, a buyer orders network switches from an unauthorized broker. Several fail within weeks; their labels and serial numbers turn out to be copies of genuine ones. Which of the following supply chain risks has materialized?"
         choices:
           - "Reputational damage from a supplier's conduct"
           - "Counterfeit components"
@@ -1629,7 +1629,7 @@ units:
         why: "Devices passed off as genuine with copied labels and serials are counterfeits. Tampering would mean genuine devices altered on the way, which nothing here suggests."
       - id: cs-1e-q07
         type: mcq
-        q: "A sensor maker wants each device to prove it is genuine to the cloud service, without storing a secret key in memory where an attacker who opens the device could read it out. Which technology fits?"
+        q: "A sensor maker wants each device to prove it is genuine to the cloud service, without storing a secret key in memory where an attacker who opens the device could read it out. Which of the following technologies fits?"
         choices:
           - "A physically unclonable function in the chip"
           - "A software bill of materials for the firmware"
@@ -1639,7 +1639,7 @@ units:
         why: "A PUF derives its response from the chip's own physical variations, so there is no stored key to read out and the response cannot be copied. A serial number or factory password can simply be copied."
       - id: cs-1e-q08
         type: mcq
-        q: "A server checks, from an immutable anchor in its processor, that the firmware has a valid signature from the maker before it lets the firmware run, and refuses to boot if the check fails. What provides this?"
+        q: "A server checks, from an immutable anchor in its processor, that the firmware has a valid signature from the maker before it lets the firmware run, and refuses to boot if the check fails. Which of the following provides this?"
         choices:
           - "A physically unclonable function"
           - "A software bill of materials"
@@ -1649,7 +1649,7 @@ units:
         why: "Verifying firmware at boot from an unchangeable hardware anchor is what a silicon root of trust does. A PUF gives a device an identity; it does not verify firmware by itself."
       - id: cs-1e-q09
         type: mcq
-        q: "A company's developers need to be able to write code that resists injection and handles secrets correctly. Their manager asks which part of the programme meets that need. Which is it?"
+        q: "A company's developers need to be able to write code that resists injection and handles secrets correctly. Their manager asks which part of the program meets that need. Which of the following is it?"
         choices:
           - "Awareness, such as posters and monthly reminders"
           - "Training in secure coding practices for their jobs"
@@ -1659,7 +1659,7 @@ units:
         why: "Job-specific skills are built by training. Awareness only draws attention; education builds deeper understanding of why, over a longer time, and is more than the job needs here."
       - id: cs-1e-q10
         type: mcq
-        q: "Inspecting a batch of servers bought through a reseller, engineers find a tiny extra chip on each management board, wired to the network controller. The boards are otherwise the maker's genuine design, and the maker's drawings show no such chip. Which supply chain risk is this?"
+        q: "Inspecting a batch of servers bought through a reseller, engineers find a tiny extra chip on each management board, wired to the network controller. The boards are otherwise the maker's genuine design, and the maker's drawings show no such chip. Which of the following supply chain risks is this?"
         choices:
           - "Counterfeit hardware passed off as the maker's"
           - "A hardware implant added somewhere in the supply chain"
@@ -1670,7 +1670,7 @@ units:
       - id: cs-1e-b01
         type: mcq
         best: true
-        q: "A team has finished the design of a new customer portal; no code has been written yet. The CISO wants security problems found while they are cheapest to fix. Which activity is BEST now?"
+        q: "A team has finished the design of a new customer portal; no code has been written yet. The CISO wants security problems found while they are cheapest to fix. Which of the following activities is BEST now?"
         choices:
           - "A penetration test before go-live"
           - "Static analysis of the code as it is written"
@@ -1686,7 +1686,7 @@ units:
       - id: cs-1e-b02
         type: mcq
         best: true
-        q: "After a flaw is found in a widely used open-source library, the board asks how long it would take to know which of the company's 200 products contain it. Today it would take weeks. Which control BEST shortens that to hours?"
+        q: "After a flaw is found in a widely used open-source library, the board asks how long it would take to know which of the company's 200 products contain it. Today it would take weeks. Which of the following controls BEST shortens that to hours?"
         choices:
           - "A maintained software bill of materials per product"
           - "A security questionnaire sent to every supplier each year"
@@ -1702,7 +1702,7 @@ units:
       - id: cs-1e-b03
         type: mcq
         best: true
-        q: "The board is worried that a key supplier's conduct, such as a data breach or a labour scandal, could damage the company's own name. Which supply chain control BEST addresses this reputational risk?"
+        q: "The board is worried that a key supplier's conduct, such as a data breach or a labor scandal, could damage the company's own name. Which of the following supply chain controls BEST addresses this reputational risk?"
         choices:
           - "An SLA with penalties for missed service targets"
           - "A silicon root of trust in the supplier's hardware"
@@ -1718,7 +1718,7 @@ units:
       - id: cs-1e-b04
         type: mcq
         best: true
-        q: "The board asks whether a year of phishing awareness has actually changed how staff behave. Which measure BEST answers that question?"
+        q: "The board asks whether a year of phishing awareness has actually changed how staff behave. Which of the following measures BEST answers that question?"
         choices:
           - "The share of staff who finished the phishing module"
           - "Click and report rates in simulated phishing, over time"
@@ -1734,7 +1734,7 @@ units:
       - id: cs-1e-b05
         type: mcq
         best: true
-        q: "A security team of four supports 30 development teams, and its advice is often ignored or arrives too late in each sprint. The CISO wants security built into the teams' daily work without hiring. Which approach is BEST?"
+        q: "A security team of four supports 30 development teams, and its advice is often ignored or arrives too late in each sprint. The CISO wants security built into the teams' daily work without hiring. Which of the following approaches is BEST?"
         choices:
           - "A champions programme: a trained developer per team"
           - "A rule that every release be approved by the security team"
@@ -1750,7 +1750,7 @@ units:
       - id: cs-1e-b06
         type: mcq
         best: true
-        q: "Criminals have started calling finance staff with AI-cloned voices of executives to request urgent payments. The awareness programme's content was last reviewed two years ago. What is the BEST update?"
+        q: "Criminals have started calling finance staff with AI-cloned voices of executives to request urgent payments. The awareness program's content was last reviewed two years ago. Which of the following is the BEST update?"
         choices:
           - "Re-send the existing yearly awareness module to all staff"
           - "Buy a tool that tries to detect synthetic voices on calls"
@@ -1765,7 +1765,7 @@ units:
           - "Raises general awareness, but does not reach finance staff with what to do."
       - id: cs-1e-m01
         type: multi
-        q: "A data centre operator wants to stop counterfeit hardware entering its estate. Which TWO controls reduce that risk? Choose TWO."
+        q: "A data center operator wants to stop counterfeit hardware entering its estate. Which of the following controls reduce that risk? (Choose two.)"
         choices:
           - "Buying only from the maker or its authorised distributors"
           - "A cyber insurance policy covering hardware failure"
@@ -1776,7 +1776,7 @@ units:
         why: "Authorised channels keep counterfeits out at the source, and hardware attestation (a PUF or root of trust) shows whether a device is genuine. Insurance pays afterwards, a courier SLA covers delivery times, and awareness training does not check devices."
       - id: cs-1e-m02
         type: multi
-        q: "A threat modelling team uses DREAD to rate the threats it found. Which TWO of these are DREAD factors? Choose TWO."
+        q: "A threat modeling team uses DREAD to rate the threats it found. Which of the following are DREAD factors? (Choose two.)"
         choices:
           - "Repudiation"
           - "Reproducibility"
@@ -1787,7 +1787,7 @@ units:
         why: "DREAD rates damage, reproducibility, exploitability, affected users and discoverability. Repudiation and elevation of privilege are STRIDE categories; linkability is a LINDDUN privacy threat."
       - id: cs-1e-m03
         type: multi
-        q: "An awareness manager wants evidence that staff behaviour has changed, not just that the programme ran. Which TWO measures show behaviour? Choose TWO."
+        q: "An awareness manager wants evidence that staff behavior has changed, not just that the program ran. Which of the following measures show behavior? (Choose two.)"
         choices:
           - "The share of staff who finished the annual module"
           - "The rate at which staff report suspicious emails"
@@ -1798,7 +1798,7 @@ units:
         why: "Reporting rates and observed tailgating show what people do. Completion and course counts show the programme ran, and quiz scores show what people know, not how they act."
       - id: cs-1e-o01
         type: order
-        q: "Put these stages of the PASTA threat modelling method in order."
+        q: "Put these stages of the PASTA threat modeling method in order."
         steps:
           - "Define the business objectives"
           - "Define the technical scope"
@@ -1834,7 +1834,7 @@ units:
       - id: cs-1z-backdate
         type: mcq
         best: true
-        q: "Your manager asks you to back-date a risk acceptance so it appears to have been signed before last quarter's audit period. The acceptance was in fact agreed verbally last week. As an ISC2 member, what is the BEST response?"
+        q: "A security professional who is an ISC2 member is asked by a manager to back-date a risk acceptance so it appears to have been signed before last quarter's audit period. The acceptance was in fact agreed verbally last week. What is the BEST response?"
         choices:
           - "Decline, and go to the auditors yourself before they ask about it"
           - "Resign rather than take any part in preparing the audit evidence"
@@ -1850,7 +1850,7 @@ units:
       - id: cs-1z-ai-purpose
         type: mcq
         best: true
-        q: "Marketing wants to train a model on three years of customer support chats. Customers were told their chats would be used only to resolve their requests. As the privacy and security lead, what should you do FIRST?"
+        q: "Marketing wants to train a model on three years of customer support chats. Customers were told their chats would be used only to resolve their requests. What should the privacy and security lead do FIRST?"
         choices:
           - "Hold the project until a lawful basis for the new use is confirmed"
           - "Remove names and account numbers from the chats, then let training start"
@@ -1866,7 +1866,7 @@ units:
       - id: cs-1z-esign
         type: mcq
         best: true
-        q: "A firm will replace wet-ink signatures on supplier contracts with an electronic process. Legal's one requirement is that a supplier must not be able to deny having signed in a later dispute. Which design BEST meets it?"
+        q: "A firm will replace wet-ink signatures on supplier contracts with an electronic process. Legal's one requirement is that a supplier must not be able to deny having signed in a later dispute. Which of the following designs BEST meets it?"
         choices:
           - "Contracts sent as password-protected PDFs that suppliers return by email"
           - "A hash of each signed contract stored in the firm's document system"
@@ -1882,7 +1882,7 @@ units:
       - id: cs-1z-ciso-line
         type: mcq
         best: true
-        q: "The CISO reports to the CIO. Twice this year, findings about weak IT controls were softened before they reached the board, because they reflected on the CIO's department. What is the BEST structural change?"
+        q: "The CISO reports to the CIO. Twice this year, findings about weak IT controls were softened before they reached the board, because they reflected on the CIO's department. Which of the following is the BEST structural change?"
         choices:
           - "Have internal audit repeat the CISO's assessments each year"
           - "Have the CISO report outside IT, with access to the board"
@@ -1898,7 +1898,7 @@ units:
       - id: cs-1z-divest
         type: mcq
         best: true
-        q: "Your company is selling its logistics division, and the sale agreement says the division leaves your systems on closing day, 60 days from now. It shares your directory, file servers and email. As security manager, what is the BEST plan?"
+        q: "An organization is selling its logistics division, and the sale agreement says the division leaves the organization's systems on closing day, 60 days from now. The division shares the organization's directory, file servers and email. What is the BEST plan for the security manager to follow?"
         choices:
           - "Give the buyer's IT team administrator access now, so they can prepare"
           - "Separate the division's data and accounts, then cut shared access at closing"
@@ -1914,7 +1914,7 @@ units:
       - id: cs-1z-emergency-patch
         type: mcq
         best: true
-        q: "A critical flaw in your internet-facing VPN gateway is being exploited across your sector, and the vendor has issued a patch. Most staff work remotely through the gateway, and the change advisory board next meets in three weeks; the change policy has an emergency route for urgent fixes. As security manager, what is the BEST course?"
+        q: "A critical flaw in an organization's internet-facing VPN gateway is being exploited across its sector, and the vendor has issued a patch. Most staff work remotely through the gateway, and the change advisory board next meets in three weeks; the change policy has an emergency route for urgent fixes. What is the BEST course of action for the security manager?"
         choices:
           - "Wait for the board's meeting, since every change needs its approval"
           - "Patch tonight without a change record, and explain it afterwards"
@@ -1930,7 +1930,7 @@ units:
       - id: cs-1z-bought-list
         type: mcq
         best: true
-        q: "Marketing plans to buy a list of 50,000 email addresses of people in the EU and send them offers next week. As the privacy and security lead, what should happen FIRST?"
+        q: "Marketing plans to buy a list of 50,000 email addresses of people in the EU and send them offers next week. The privacy and security lead is consulted. What should happen FIRST?"
         choices:
           - "Confirm with the privacy office that there is a lawful basis to use it"
           - "Check that the list is delivered and then stored in encrypted form"
@@ -1946,7 +1946,7 @@ units:
       - id: cs-1z-phased-notice
         type: mcq
         best: true
-        q: "Sixty hours after learning that an attacker reached your EU customer database, your team still does not know how many records were copied. Counsel confirms the breach must be reported to the supervisory authority. What is the BEST action?"
+        q: "Sixty hours after learning that an attacker reached its EU customer database, an organization's security team still does not know how many records were copied. Counsel confirms the breach must be reported to the supervisory authority. What is the BEST action?"
         choices:
           - "Wait until the number of records is known, so the report is accurate"
           - "Notify every customer first, and the authority once forensics finish"
@@ -1962,7 +1962,7 @@ units:
       - id: cs-1z-litigation-hold
         type: mcq
         best: true
-        q: "A former customer's lawyers write that they will sue your company over a failed project. Your email system deletes messages after 90 days under the retention policy. What should you do FIRST?"
+        q: "A former customer's lawyers write that they will sue an organization over a failed project. The organization's email system deletes messages after 90 days under the retention policy. What should the organization do FIRST?"
         choices:
           - "Begin reviewing the project's emails to judge whether the claim has merit"
           - "Ask the project team to gather the documents they think are relevant"
@@ -1994,7 +1994,7 @@ units:
       - id: cs-1z-cloud-rto
         type: mcq
         best: true
-        q: "Your order system, with a four-hour RTO, now runs on a cloud provider's platform, which the BIA lists as a critical external dependency. What is the BEST way to make sure the RTO can still be met?"
+        q: "An organization's order system, with a four-hour RTO, now runs on a cloud provider's platform, which the BIA lists as a critical external dependency. What is the BEST way to make sure the RTO can still be met?"
         choices:
           - "Check the provider's commitments and evidence against the RTO"
           - "Assume that the provider's size and redundancy make long outages unlikely"
@@ -2010,7 +2010,7 @@ units:
       - id: cs-1z-onboarding
         type: mcq
         best: true
-        q: "New hires get full system access on their first morning, but take security training and sign the acceptable-use policy only in their third week. Which change is BEST?"
+        q: "New hires get full system access on their first morning, but take security training and sign the acceptable-use policy only in their third week. Which of the following changes is BEST?"
         choices:
           - "Give new hires read-only access until their third week"
           - "Have managers remind new hires of the rules each Friday"
@@ -2026,7 +2026,7 @@ units:
       - id: cs-1z-escalate
         type: mcq
         best: true
-        q: "As CISO, you advised the head of sales to fund a control for a risk that is above the board's appetite. She declined, citing her budget, and the risk remains above appetite. What is the BEST next step?"
+        q: "A CISO advised the head of sales to fund a control for a risk that is above the board's appetite. The head of sales declined, citing her budget, and the risk remains above appetite. What is the BEST next step for the CISO?"
         choices:
           - "Fund the control from the security budget without her agreement"
           - "Record her decision in the risk register and close the matter"
@@ -2058,7 +2058,7 @@ units:
       - id: cs-1z-negative-value
         type: mcq
         best: true
-        q: "A control would cost $60,000 a year and cut a risk's ALE from $70,000 to $30,000. Untreated, the risk is within the organisation's appetite. Which decision is BEST?"
+        q: "A control would cost $60,000 a year and cut a risk's ALE from $70,000 to $30,000. Untreated, the risk is within the organization's appetite. Which of the following decisions is BEST?"
         choices:
           - "Buy the control, because it cuts the expected loss by $40,000 a year"
           - "Do not buy it; have the risk owner formally accept the risk"
@@ -2090,7 +2090,7 @@ units:
       - id: cs-1z-firmware
         type: mcq
         best: true
-        q: "A company buys thousands of network devices a year through several distributors. It wants every device to detect firmware altered anywhere in the supply chain, automatically and every time it starts. Which control BEST meets this?"
+        q: "A company buys thousands of network devices a year through several distributors. It wants every device to detect firmware altered anywhere in the supply chain, automatically and every time it starts. Which of the following controls BEST meets this?"
         choices:
           - "Devices whose silicon root of trust checks firmware at boot"
           - "Inspection of the packaging seals on a sample of each delivery"
@@ -2106,7 +2106,7 @@ units:
       - id: cs-1z-evidence
         type: mcq
         best: true
-        q: "A critical cloud supplier answered 'yes' to every question on your annual security questionnaire, then suffered a breach caused by controls it had said were in place. What is the BEST change to how this supplier is assessed?"
+        q: "A critical cloud supplier answered 'yes' to every question on an organization's annual security questionnaire, then suffered a breach caused by controls it had said were in place. What is the BEST change to how this supplier is assessed?"
         choices:
           - "Make the questionnaire longer and much more detailed"
           - "Send the questionnaire every quarter instead of every year"
@@ -2122,7 +2122,7 @@ units:
       - id: cs-1z-stakeholders
         type: mcq
         best: true
-        q: "A new awareness programme was designed by the security team alone. Six months on, department heads see it as a distraction, and completion is lowest in the units with the most incidents. What is the BEST next step?"
+        q: "A new awareness program was designed by the security team alone. Six months on, department heads see it as a distraction, and completion is lowest in the units with the most incidents. What is the BEST next step?"
         choices:
           - "Make completion mandatory, with reminders sent to all defaulters"
           - "Add more modules covering a wider range of security topics"
@@ -2138,7 +2138,7 @@ units:
       - id: cs-1z-vendor-access
         type: mcq
         best: true
-        q: "A managed service provider's engineers need remote access to your servers to give support, a few times a month. The contract is signed, and the audit committee wants no access open between support calls and every action traceable to a named engineer. Which control BEST meets that?"
+        q: "A managed service provider's engineers need remote access to an organization's servers to give support, a few times a month. The contract is signed, and the audit committee wants no access open between support calls and every action traceable to a named engineer. Which of the following controls BEST meets that?"
         choices:
           - "Individual accounts left enabled, so support can start at once"
           - "Named accounts, enabled per request, with every session logged"
