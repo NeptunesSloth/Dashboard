@@ -799,3 +799,29 @@ def test_the_streak_facts_are_sanitised_and_old_streaks_load_as_their_summary():
     assert s["n"] == 1 and s["last_day"] == "2027-02-01"           # 30 days missed, 2 rest days: a new run
     many = streak.sanitize({"base": {}, "days": [f"2027-{m:02d}-{d:02d}" for m in range(1, 13) for d in range(1, 29)]})
     assert len(many["days"]) == 2 * streak.WINDOW
+
+
+def test_testing_out_of_one_unit_from_its_page():
+    """Any unit, in any order: its own questions (more than a walk asks), all right or all but one of a language unit's;
+    passed, its new items become cards that come back for a check; failed, nothing changes; the course's own placement
+    record and every other unit are left alone."""
+    engine.enroll("testish-a1")
+    pack = packs.get("testish-a1")
+    unit = pack["units"][1]                                            # not the first: no unit before it has been met
+    ids = {it["id"] for it in unit["items"]}
+    p = engine.placement_start("testish-a1", now=T0, unit=unit["id"])
+    assert p["ok"] and p["only"] and p["units"] == 1 and p["step"] == 1
+    assert 3 <= len(p["questions"]) <= engine.PLACEMENT_ONE_UNIT["language"] and {q["item"] for q in p["questions"]} <= ids
+    r = engine.placement_answer(p["placement"], ["zzz"] * len(p["questions"]), now=T0)
+    assert r["done"] and r["only"] and not r["passed_unit"] and not r["placed"] and not state.get()["cards"]
+    p = engine.placement_start("testish-a1", now=T0, unit=unit["id"])
+    answers = [_truth(q) for q in p["questions"]]
+    answers[0] = "zzz"                                                 # all but one is a pass, in a language
+    r = engine.placement_answer(p["placement"], answers, now=T0)
+    assert r["done"] and r["passed_unit"] and r["placed"] == len(ids) and r["unit_title"] == unit["title"]
+    cards = state.get()["cards"]
+    assert set(cards) == ids and all(c["placed"] and c["due"] > T0 for c in cards.values())
+    assert "testish-a1" not in state.get().get("placements", {})       # not the course's placement test
+    again = engine.placement_start("testish-a1", now=T0, unit=unit["id"])
+    assert not again["ok"] and "nothing left" in again["error"]
+    assert not engine.placement_start("testish-a1", now=T0, unit="no-such-unit")["ok"]

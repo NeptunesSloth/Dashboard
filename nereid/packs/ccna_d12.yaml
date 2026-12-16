@@ -95,7 +95,7 @@ units:
 
       - id: cn-1x-q03
         type: mcq
-        q: "Two buildings 8 km apart need a 10 Gbps link over the campus fibre. Which optic and fibre combination fits?"
+        q: "Two buildings 8 km apart need a 10 Gbps link over the campus fiber. Which optic and fiber combination meets the requirement?"
         choices:
           - "10GBASE-SR over multimode fibre"
           - "10GBASE-T over Category 6a copper"
@@ -105,7 +105,7 @@ units:
         why: "LR (long reach) uses a 1310 nm laser on single-mode fibre and reaches 10 km. SR on multimode stops at a few hundred metres, 10GBASE-T at 100 m, and 1000BASE-SX is short-range and only 1 Gbps."
       - id: cn-1x-q04
         type: mcq
-        q: "A server sits 90 metres of cable from its switch and needs a 10GBASE-T link. What is the lowest cable category rated for that?"
+        q: "A server is 90 meters of cable from its switch and needs a 10GBASE-T link. What is the lowest cable category rated for that?"
         choices: ["Category 5e", "Category 6", "Category 3", "Category 6a"]
         answer: 3
         why: "Category 6a is rated for 10 Gbps over the full 100 m channel. Category 6 carries 10GBASE-T only to about 55 m, and Category 5e is rated for 1 Gbps."
@@ -121,7 +121,7 @@ units:
         why: "A hub repeats every bit out of every port, so all attached devices share one medium, take turns with CSMA/CD and run half duplex. Per-port collision domains and MAC-based forwarding are what a switch adds."
       - id: cn-1x-q06
         type: mcq
-        q: "'show interfaces Gi1/0/10' on an access switch shows '0 runts, 18342 giants' and 0 CRC errors. The attached storage server was recently set to send 9000-byte frames; the switch still has its default MTU. What explains the counter?"
+        q: "Refer to the exhibit. 'show interfaces Gi1/0/10' on an access switch shows '0 runts, 18342 giants' and 0 CRC errors. The attached storage server was recently set to send 9000-byte frames; the switch still has its default MTU. What explains the counter?"
         choices:
           - "A duplex mismatch is cutting the server's frames short"
           - "The server's frames are longer than the switch port accepts"
@@ -131,7 +131,7 @@ units:
         why: "Giants are frames above the maximum size; 9000-byte jumbo frames exceed the default 1500-byte MTU, so the switch counts and drops them. Short frames would be runts, and a cable fault would raise the CRC counter."
       - id: cn-1x-q07
         type: mcq
-        q: "Both ends of a link show 'Full-duplex, 1000Mb/s'. On SW1 the CRC counter climbs steadily, with no collisions and no late collisions. What should be checked FIRST?"
+        q: "Refer to the exhibit. Both ends of a link show 'Full-duplex, 1000Mb/s'. On SW1 the CRC counter climbs steadily, with no collisions and no late collisions. What should be checked FIRST?"
         choices:
           - "The duplex setting at both ends of the link"
           - "The native VLAN at both ends"
@@ -147,7 +147,7 @@ units:
         why: "LAN A takes 172.16.10.0/25 (.0 to .127) and LAN B 172.16.10.128/26 (.128 to .191), so the next free block starts at .192. 28 hosts need a /27 (30 usable): 172.16.10.192/27, leaving .224 onward for the /30 links. A subnet at .160 would overlap LAN B."
       - id: cn-1x-q09
         type: mcq
-        q: "10.1.1.0/26 and 10.1.1.64/27 are already in use. A new LAN needs 14 hosts. Which is the lowest-numbered subnet that fits it without overlap or waste?"
+        q: "10.1.1.0/26 and 10.1.1.64/27 are already in use. A new LAN needs 14 hosts. Which subnet is the lowest-numbered one that fits the LAN without overlap or waste?"
         choices: ["10.1.1.96/28", "10.1.1.80/28", "10.1.1.96/27", "10.1.1.112/28"]
         answer: 0
         why: "The /26 covers .0 to .63 and the /27 covers .64 to .95, so the first free address is .96. 14 hosts need a /28 (14 usable): 10.1.1.96/28. A block at .80 lies inside the /27, a /27 wastes 16 addresses, and .112 skips a free block."
@@ -173,7 +173,7 @@ units:
         why: "DHCPv6 has no default-router option. Hosts take the gateway from router advertisements, whose source is the router's link-local address, so RAs must still reach the LAN even when DHCPv6 assigns the addresses."
       - id: cn-1x-q12
         type: mcq
-        q: "A branch router's internet-facing interface must take its IPv6 address from the provider's router advertisements, with no DHCPv6 server involved. Which interface command does that?"
+        q: "A branch router's internet-facing interface must take its IPv6 address from the provider's router advertisements, with no DHCPv6 server involved. Which interface command meets the requirement?"
         choices: ["ipv6 address dhcp", "ipv6 enable", "ipv6 nd managed-config-flag", "ipv6 address autoconfig"]
         answer: 3
         why: "'ipv6 address autoconfig' makes the interface use SLAAC from received RAs. 'ipv6 address dhcp' makes it a DHCPv6 client, 'ipv6 enable' gives only a link-local address, and 'ipv6 nd managed-config-flag' sets the M flag in RAs this router sends."
@@ -191,7 +191,7 @@ units:
         why: "'networksetup -getinfo Wi-Fi' prints the service's IP address, subnet mask and router on macOS. 'ipconfig /all' and 'netsh' are Windows commands, and 'ip route' belongs to Linux."
       - id: cn-1x-q16
         type: mcq
-        q: "In a warehouse lined with large flat metal shelving, a site survey finds strong multipath: copies of each signal arrive a moment apart. Which RF behaviour is the main cause?"
+        q: "In a warehouse lined with large flat metal shelving, a site survey finds strong multipath: copies of each signal arrive a moment apart. Which RF behavior is the main cause?"
         choices: ["Absorption", "Refraction", "Diffraction", "Reflection"]
         answer: 3
         why: "Smooth metal surfaces bounce radio waves, so several copies take different paths to the receiver: reflection. Absorption weakens a signal passing through water or walls, refraction bends it through a change of medium, and diffraction bends it around an edge."
@@ -207,7 +207,7 @@ units:
         why: "Bonding two 20 MHz channels uses most of the 72 MHz spanned by channels 1 to 11, leaving no second non-overlapping channel for neighbouring APs. 802.11n does permit it there, and wider channels raise the data rate rather than halve it."
       - id: cn-1x-q18
         type: mcq
-        q: "A developer runs VirtualBox on a Windows laptop to test two Linux virtual machines. What kind of hypervisor is this?"
+        q: "A developer runs VirtualBox on a Windows laptop to test two Linux virtual machines. Which type of hypervisor is this?"
         choices:
           - "Type 1, because the virtual machines run on the CPU"
           - "Type 2, because it runs as an application on a host OS"
@@ -237,7 +237,7 @@ units:
         why: "The full 6 GHz band holds 1,200 MHz of clean spectrum, fourteen 80 MHz channels, against about six in 5 GHz even with every DFS channel, and none in 2.4 GHz. Only 6E clients can use it, which these are."
       - id: cn-1x-q25
         type: mcq
-        q: "Clients on one AP drop off for about a minute some afternoons. The controller's event log shows 'Radar detected on channel 100; radio moved to channel 36'. What is happening, and what stops the drops?"
+        q: "Refer to the exhibit. Clients on one AP disconnect for about a minute on some afternoons. The controller's event log shows 'Radar detected on channel 100; radio moved to channel 36'. What is happening, and what stops the drops?"
         choices:
           - "Channel 100 is a DFS channel; give the AP non-DFS channels only"
           - "A microwave oven is jamming 5 GHz; move the AP to 2.4 GHz"
@@ -257,7 +257,7 @@ units:
         why: "A running microwave oven radiates around 2.45 GHz, so 2.4 GHz clients nearby suffer only while it is on, at meal times, and 5 GHz is untouched. Co-channel interference and absorption are present all day, and DFS events happen only in 5 GHz. Spectrum analysis confirms it; steering those users to 5 GHz avoids it."
       - id: cn-1x-q27
         type: mcq
-        q: "A café wants its guest Wi-Fi to stay open, with no password to hand out, yet each guest's traffic must be encrypted over the air. Which security setting fits?"
+        q: "A café wants its guest Wi-Fi to stay open, with no password to hand out, yet each guest's traffic must be encrypted over the air. Which security setting meets the requirement?"
         choices:
           - "An open SSID with a web login page"
           - "Enhanced Open (OWE)"
@@ -267,13 +267,13 @@ units:
         why: "Opportunistic Wireless Encryption runs a key exchange with each client as it joins, so traffic is encrypted with nothing to type. A web login page adds no encryption, and the personal and enterprise modes need a password or an account."
       - id: cn-1x-m01
         type: multi
-        q: "Which THREE counters are included in the 'input errors' total of 'show interfaces'?"
+        q: "Which three counters are included in the 'input errors' total of 'show interfaces'? (Choose three.)"
         choices: ["Runts", "Giants", "CRC", "Late collisions", "Output drops", "Collisions"]
         answers: [0, 1, 2]
         why: "Input errors sum the receive-side faults: runts, giants, CRC, frame, overrun and ignored. Collisions and late collisions happen while sending and output drops are a transmit-queue counter."
       - id: cn-1x-m02
         type: multi
-        q: "Which TWO characteristics distinguish single-mode fibre from multimode fibre? (Choose TWO.)"
+        q: "Which two characteristics distinguish single-mode fiber from multimode fiber? (Choose two.)"
         choices:
           - "A much smaller core, about 9 microns"
           - "Reach of tens of kilometres with laser optics"
@@ -284,7 +284,7 @@ units:
         why: "Single-mode fibre has a tiny core carrying one light path from a laser, so it reaches kilometres. The 50 or 62.5 micron core and LED or VCSEL sources describe multimode, and 100 metres is the twisted-pair copper limit."
       - id: cn-1x-m03
         type: multi
-        q: "Which TWO pieces of information does a host take from an IPv6 router advertisement? (Choose TWO.)"
+        q: "Which two pieces of information does a host take from an IPv6 router advertisement? (Choose two.)"
         choices:
           - "The on-link prefix and its length"
           - "The router's link-local address, used as the default gateway"
@@ -295,7 +295,7 @@ units:
         why: "An RA carries the prefix information and its source is the router's link-local address, which hosts use as the gateway. The host makes its own interface ID, an RA says nothing about IPv4, and it only flags that DHCPv6 is in use: clients find the server by multicasting to ff02::1:2."
       - id: cn-1x-m04
         type: multi
-        q: "Which TWO security settings allow an SSID to be offered on the 6 GHz band? (Choose TWO.)"
+        q: "Which two security settings allow an SSID to be offered on the 6 GHz band? (Choose two.)"
         choices:
           - "WPA3-Personal (SAE)"
           - "WPA2-Personal (PSK)"
@@ -306,7 +306,7 @@ units:
         why: "6 GHz admits only WPA3, Personal or Enterprise, and Enhanced Open, each with protected management frames. Every WPA2 mode and plain open security are excluded there."
       - id: cn-1x-o01
         type: order
-        q: "Put the steps by which a newly connected IPv6 host gets a global address by SLAAC in order, following the usual sequence in which it verifies its link-local address before soliciting a router."
+        q: "A newly connected IPv6 host gets a global address by SLAAC, following the usual sequence in which it verifies its link-local address before soliciting a router. Place the steps in the correct order."
         steps:
           - "Form a link-local address and check it with duplicate address detection"
           - "Send a router solicitation to ff02::2"
@@ -316,7 +316,7 @@ units:
         why: "The host first gets a verified link-local address to use as the source of its solicitation; the RA supplies the prefix, the host adds its own interface ID, and DAD must confirm the address is unique before it is used."
       - id: cn-1x-o02
         type: order
-        q: "Put the four messages of a stateful DHCPv6 address assignment in order."
+        q: "Place the four messages of a stateful DHCPv6 address assignment in the correct order."
         steps:
           - "The client multicasts a Solicit to ff02::1:2"
           - "A server answers with an Advertise"
@@ -326,7 +326,7 @@ units:
 
       - id: cn-5x-q22
         type: mcq
-        q: "A company wants every employee to join the WLAN with their own directory username and password, so that one person's access can be removed without touching anyone else's device. Which setting provides this?"
+        q: "A company wants every employee to join the WLAN with their own directory username and password, so that one person's access can be removed without touching anyone else's device. Which setting meets the requirement?"
         choices:
           - "WPA2-Personal with a long pre-shared key"
           - "WPA2-Enterprise with 802.1X and a RADIUS server"
@@ -346,7 +346,7 @@ units:
         why: "SAE derives fresh keys for each session in a way that cannot be reproduced later from the passphrase and a capture. With WPA2-Personal, a captured four-way handshake plus the passphrase is enough to decrypt that session. WPA3 uses AES, not TKIP."
       - id: cn-5x-m03
         type: multi
-        q: "Which TWO are improvements that WPA3 makes over WPA2?"
+        q: "Which two improvements does WPA3 make over WPA2? (Choose two.)"
         choices:
           - "SAE replaces the pre-shared-key exchange in personal mode"
           - "TKIP becomes the mandatory cipher"
@@ -358,7 +358,7 @@ units:
 
       - id: cn-5x-o02
         type: order
-        q: "A client joins a WPA2-Enterprise WLAN. Put the events in order."
+        q: "A client joins a WPA2-Enterprise WLAN. Place the events in the correct order."
         steps:
           - "The client associates with the access point using open authentication"
           - "The client sends its identity and credentials in EAP messages"
@@ -388,7 +388,7 @@ units:
     items:
       - id: cn-1y-q01
         type: mcq
-        q: "SW1 Gi0/4 has 'speed 100' and 'duplex full'; the PC on it is left on autonegotiation. SW1 shows 'Full-duplex, 100Mb/s', '0 collisions, 0 late collision' and '4210 input errors, 3988 CRC'; it also counts 222 runts. Users report slow transfers. Which change fixes it?"
+        q: "Refer to the exhibit. SW1 Gi0/4 has 'speed 100' and 'duplex full'; the PC on it is left on autonegotiation. SW1 shows 'Full-duplex, 100Mb/s', '0 collisions, 0 late collision' and '4210 input errors, 3988 CRC'; it also counts 222 runts. Users report slow transfers. Which change resolves the issue?"
         choices:
           - "Replace the cable between SW1 and the PC"
           - "Shut and re-enable Gi0/4 to clear the error counters"
@@ -398,7 +398,7 @@ units:
         why: "The PC hears no negotiation from the hard-set port, senses 100 Mbps and falls back to half duplex: a duplex mismatch, with CRC errors and runts on the full-duplex side. Returning the port to auto lets both ends agree on full. A cable fault would not explain the pattern, and nonegotiate affects trunking, not duplex."
       - id: cn-1y-q02
         type: mcq
-        q: "A 2 km single-mode link between buildings stays 'down, line protocol is down (notconnect)'. SW1 has a 1000BASE-LX SFP and SW2 a 1000BASE-SX SFP. The fibre tests clean. What is the problem?"
+        q: "Refer to the exhibit. A 2 km single-mode link between buildings stays 'down, line protocol is down (notconnect)'. SW1 has a 1000BASE-LX SFP and SW2 a 1000BASE-SX SFP. The fiber tests clean. What is the problem?"
         choices:
           - "The optics use different wavelengths and media, so they cannot form a link"
           - "Single-mode fibre cannot carry 1 Gbps"
@@ -414,7 +414,7 @@ units:
         why: "A /23 has a block size of 2 in the third octet, so 172.16.4.0/23 runs from 172.16.4.0 to 172.16.5.255. 172.16.4.255 is a host in the middle of it. 172.16.4.0 and 172.16.6.0 are network addresses and 172.16.5.255 is the broadcast."
       - id: cn-1y-q04
         type: mcq
-        q: "A Windows PC cannot reach other subnets. 'ipconfig' shows IPv4 address 10.20.30.45, subnet mask 255.255.255.248, default gateway 10.20.30.49. The router's LAN interface is 10.20.30.49/29. What is wrong?"
+        q: "A Windows PC cannot reach other subnets. 'ipconfig' shows IPv4 address 10.20.30.45, subnet mask 255.255.255.248, default gateway 10.20.30.49. The router's LAN interface is 10.20.30.49/29. What is the cause of the problem?"
         choices:
           - "The PC's mask should be 255.255.255.240 instead"
           - "The PC needs a DNS server"
@@ -424,7 +424,7 @@ units:
         why: "A /29 has a block size of 8: the PC's subnet is 10.20.30.40 to .47, and the gateway is in 10.20.30.48/29. The PC must be readdressed into .49's subnet (.50 to .54) or the gateway moved. .49 is a host address, not a broadcast."
       - id: cn-1y-q05
         type: mcq
-        q: "On a Mac, 'ifconfig en0' shows 'inet 10.1.1.50 netmask 0xffffffc0 broadcast 10.1.1.63' and 'netstat -rn' shows 'default 10.1.1.65'. Local pings work but nothing beyond the subnet answers. Why?"
+        q: "Refer to the exhibit. On a Mac, 'ifconfig en0' shows 'inet 10.1.1.50 netmask 0xffffffc0 broadcast 10.1.1.63' and 'netstat -rn' shows 'default 10.1.1.65'. Local pings work, but nothing beyond the subnet answers. Why?"
         choices:
           - "The netmask 0xffffffc0 is invalid"
           - "The gateway 10.1.1.65 lies outside the host's 10.1.1.0/26 subnet"
@@ -446,7 +446,7 @@ units:
         why: "A /26 holds 64 addresses; the /27 uses 32, leaving 32. Each /30 uses 4 addresses, so 32 / 4 = 8 links."
       - id: cn-1y-q08
         type: mcq
-        q: "Hosts on R1's Gi0/0 LAN receive no IPv6 global address by SLAAC. Gi0/0 has 'ipv6 address 2001:db8:5:1::1/64'. 'show ipv6 interface Gi0/0' lists FF02::1 and two FF02::1:FF solicited-node groups under 'Joined group address(es)' but not FF02::2, and IPv6 pings to the router itself work. Which command fixes it?"
+        q: "Refer to the exhibit. Hosts on R1's Gi0/0 LAN receive no IPv6 global address by SLAAC. Gi0/0 has 'ipv6 address 2001:db8:5:1::1/64'. 'show ipv6 interface Gi0/0' lists FF02::1 and two FF02::1:FF solicited-node groups under 'Joined group address(es)' but not FF02::2, and IPv6 pings to the router itself work. Which command resolves the issue?"
         choices:
           - "ipv6 unicast-routing"
           - "ipv6 enable"
@@ -456,7 +456,7 @@ units:
         why: "With no FF02::2 joined, the router is not routing IPv6, and an IOS router sends no router advertisements until 'ipv6 unicast-routing' is on. 'ipv6 enable' and 'autoconfig' change the router's own addressing, and the O flag affects DNS, not addresses."
       - id: cn-1y-q09
         type: mcq
-        q: "An interface with MAC address 0200.5e12.3456 is configured with 'ipv6 address 2001:db8:1:1::/64 eui-64'. Which address does it get?"
+        q: "An interface with MAC address 0200.5e12.3456 is configured with 'ipv6 address 2001:db8:1:1::/64 eui-64'. Which address does the interface receive?"
         choices:
           - "2001:db8:1:1:200:5eff:fe12:3456"
           - "2001:db8:1:1:0:5eff:fe12:3456"
@@ -466,7 +466,7 @@ units:
         why: "Split the MAC into 02005e and 123456, insert fffe, then flip the seventh bit of the first byte: 02 (00000010) becomes 00. The interface ID is 0000:5eff:fe12:3456. Forgetting the flip gives 200:...; the other two put fffe in the wrong place."
       - id: cn-1y-q10
         type: mcq
-        q: "PCs on VLAN 30 get IPv6 addresses by SLAAC and can ping servers by address, but name lookups fail. A stateless DHCPv6 pool holding the DNS server is already applied to Vlan30 with 'ipv6 dhcp server'. 'show ipv6 interface Vlan30' includes 'Hosts use stateless autoconfig for addresses.' but no line saying hosts use DHCP to obtain other configuration. Which interface command completes the setup?"
+        q: "Refer to the exhibit. PCs on VLAN 30 get IPv6 addresses by SLAAC and can ping servers by address, but name lookups fail. A stateless DHCPv6 pool holding the DNS server is already applied to Vlan30 with 'ipv6 dhcp server'. 'show ipv6 interface Vlan30' includes 'Hosts use stateless autoconfig for addresses.' but no line saying hosts use DHCP to obtain other configuration. Which interface command completes the setup?"
         choices:
           - "ipv6 nd managed-config-flag"
           - "ipv6 address dhcp"
@@ -476,7 +476,7 @@ units:
         why: "Setting the O flag tells SLAAC hosts to ask DHCPv6 for other settings such as DNS. The M flag would push them to stateful DHCPv6 for their addresses too, and 'ipv6 address dhcp' makes the router itself a client."
       - id: cn-1y-q11
         type: mcq
-        q: "The only DHCPv6 server is 2001:db8:99::5, two routers away. Hosts on R2's Gi0/1 LAN must get addresses from it. Which command, under Gi0/1 on R2, makes that work?"
+        q: "The only DHCPv6 server is 2001:db8:99::5, two routers away. Hosts on R2's Gi0/1 LAN must get addresses from it. Which command, under Gi0/1 on R2, meets this requirement?"
         choices:
           - "ip helper-address 2001:db8:99::5"
           - "ipv6 address dhcp"
@@ -486,7 +486,7 @@ units:
         why: "Clients multicast their Solicit to ff02::1:2, which never leaves the link; 'ipv6 dhcp relay destination' forwards it as unicast to the server. 'ip helper-address' is the IPv4 relay and takes only IPv4 addresses."
       - id: cn-1y-q12
         type: mcq
-        q: "While hardening a router, an engineer added 'ipv6 nd ra suppress all' to a LAN interface. Hosts still receive addresses from a stateful DHCPv6 server but can no longer reach other subnets. Why?"
+        q: "While hardening a router, an engineer adds 'ipv6 nd ra suppress all' to a LAN interface. Hosts still receive addresses from a stateful DHCPv6 server but can no longer reach other subnets. Why?"
         choices:
           - "Hosts learn their default gateway only from router advertisements"
           - "DHCPv6 cannot work without the O flag"
@@ -506,7 +506,7 @@ units:
         why: "Channels 1 and 4 partly overlap, so each AP sees the other as noise. Channel 6 is 25 MHz from channel 1 and does not overlap. Channel 2 overlaps even more, more power widens the overlap, and 40 MHz would make it worse."
       - id: cn-1y-q14
         type: mcq
-        q: "An AP transmits at 20 dBm. To shrink its cell the engineer lowers the power by 3 dB. What is the new transmit power?"
+        q: "An AP transmits at 20 dBm. To shrink its cell, an engineer lowers the power by 3 dB. What is the new transmit power?"
         choices: ["50 mW", "17 mW", "97 mW", "10 mW"]
         answer: 0
         why: "20 dBm is 100 mW, and a 3 dB reduction halves the power: 50 mW. 10 mW would be a 10 dB reduction. A decibel change is a ratio, not a number of milliwatts to subtract."
@@ -528,7 +528,7 @@ units:
         why: "A virtual switch is a Layer 2 switch in software; traffic between two VMs on the same host and VLAN never leaves the host. The physical uplink matters only for traffic to the outside network, whatever the hypervisor type."
       - id: cn-1y-q20
         type: mcq
-        q: "On a Linux server, 'ip addr' shows 'inet 192.168.4.20/24' on eth0 and 'ip route' shows only '192.168.4.0/24 dev eth0 proto kernel scope link src 192.168.4.20'. Pings to other subnets fail with 'Network is unreachable'. What is missing?"
+        q: "Refer to the exhibit. On a Linux server, 'ip addr' shows 'inet 192.168.4.20/24' on eth0 and 'ip route' shows only '192.168.4.0/24 dev eth0 proto kernel scope link src 192.168.4.20'. Pings to other subnets fail with 'Network is unreachable'. What is missing?"
         choices:
           - "A DNS server in /etc/resolv.conf"
           - "A second IP address on eth0"
@@ -538,7 +538,7 @@ units:
         why: "With no 'default via' line the server knows only its own subnet, so the kernel reports other networks as unreachable. A missing DNS server breaks names, not pings to addresses."
       - id: cn-1y-q21
         type: mcq
-        q: "A policy says each workload must run its own operating-system kernel, so that a kernel exploit in one cannot reach the others. Which platform meets the rule?"
+        q: "A policy requires each workload to run its own operating-system kernel, so that a kernel exploit in one cannot reach the others. Which platform meets the policy?"
         choices:
           - "Containers on one Linux host"
           - "Virtual machines on a hypervisor"
@@ -548,7 +548,7 @@ units:
         why: "Each virtual machine boots its own guest kernel, isolated by the hypervisor. Containers share the host's kernel, which is exactly what the policy forbids, and VRFs separate routing tables, not workloads."
       - id: cn-1y-q24
         type: mcq
-        q: "A switch port connects to an old hub. 'show interfaces' shows 'Half-duplex, 10Mb/s', '845 collisions, 0 late collision' and no CRC errors. What does this indicate?"
+        q: "Refer to the exhibit. A switch port connects to an old hub. 'show interfaces' shows 'Half-duplex, 10Mb/s', '845 collisions, 0 late collision' and no CRC errors. What does this output indicate?"
         choices:
           - "A duplex mismatch between the port and the hub"
           - "A cable run longer than the 100-metre limit"
@@ -558,7 +558,7 @@ units:
         why: "Collisions are expected on a hub, where devices share the medium; CSMA/CD handles them. Late collisions or CRC errors would suggest a duplex mismatch or an over-long cable, and a speed mismatch would keep the link down."
       - id: cn-1y-q25
         type: mcq
-        q: "R1 logs '%IP-4-DUPADDR: Duplicate address 10.1.10.1 on GigabitEthernet0/0, sourced by 0050.56aa.0107'. 10.1.10.1 is R1's own address and the hosts' gateway, and users in 10.1.10.0/24 lose it from time to time. What should be done?"
+        q: "Refer to the exhibit. R1 logs '%IP-4-DUPADDR: Duplicate address 10.1.10.1 on GigabitEthernet0/0, sourced by 0050.56aa.0107'. 10.1.10.1 is R1's own address and the hosts' gateway, and users in 10.1.10.0/24 lose it from time to time. Which action should be taken?"
         choices:
           - "Readdress R1's Gi0/0, because the log shows R1 is misconfigured"
           - "Clear the hosts' ARP caches so 0050.56aa.0107 is forgotten"
@@ -568,7 +568,7 @@ units:
         why: "The message says another device, MAC 0050.56aa.0107, is using R1's own address, and hosts that resolve the gateway to it lose their path. 'show mac address-table address 0050.56aa.0107' on the switches leads to its port, where the typed address is fixed. Clearing ARP hides the problem only until the host speaks again, and the gateway's address is the one that should stay."
       - id: cn-1y-q26
         type: mcq
-        q: "R1's LAN interface has 'ipv6 address 2001:db8:10:1::1/80', and 'ipv6 unicast-routing' is on. Hosts on the LAN keep only their link-local addresses and never form a global address by SLAAC. What is wrong?"
+        q: "R1's LAN interface has 'ipv6 address 2001:db8:10:1::1/80', and 'ipv6 unicast-routing' is on. Hosts on the LAN keep only their link-local addresses and never form a global address by SLAAC. What is the cause of the problem?"
         choices:
           - "A /80 leaves too few addresses for the hosts on the LAN"
           - "SLAAC needs a /64 prefix, so hosts ignore one of /80"
@@ -578,19 +578,19 @@ units:
         why: "SLAAC appends a 64-bit interface ID, so it works only with a 64-bit prefix, and hosts ignore an autoconfiguration prefix of any other length. Readdress the LAN as a /64. A /80 still holds 2^48 addresses, and 'ipv6 address autoconfig' is what a router types to become a SLAAC client itself."
       - id: cn-1y-m01
         type: multi
-        q: "There is a duplex mismatch between SW1 (full duplex) and SW2 (half duplex). Which TWO counters rise on SW1? (Choose TWO.)"
+        q: "A duplex mismatch exists between SW1 (full duplex) and SW2 (half duplex). Which two counters increase on SW1? (Choose two.)"
         choices: ["CRC", "Runts", "Late collisions", "Giants", "Output drops"]
         answers: [0, 1]
         why: "The half-duplex side stops sending mid-frame when it senses SW1 transmitting, so SW1 receives truncated, corrupt frames: runts and CRC errors. Late collisions are counted on the half-duplex side, and giants and output drops are unrelated."
       - id: cn-1y-m02
         type: multi
-        q: "'show ipv6 interface brief' on R1 lists FE80::1, 2001:DB8:A:1::1 and FD12:3456:789A:1::1 on Gi0/0. Treating 2001:DB8::/32 as a global prefix, which TWO of these addresses can be reached from another subnet inside the organisation? (Choose TWO.)"
+        q: "Refer to the exhibit. 'show ipv6 interface brief' on R1 lists FE80::1, 2001:DB8:A:1::1 and FD12:3456:789A:1::1 on Gi0/0. Treating 2001:DB8::/32 as a global prefix, which two of these addresses can be reached from another subnet inside the organization? (Choose two.)"
         choices: ["FE80::1", "2001:DB8:A:1::1", "FD12:3456:789A:1::1", "FF02::1", "::1"]
         answers: [1, 2]
         why: "Global unicast and unique local addresses are both routed inside the organisation; only the global one is routed on the internet. FE80::1 is link-local, FF02::1 is a link-scope multicast group, and ::1 is the loopback."
       - id: cn-1y-m03
         type: multi
-        q: "Two switches 400 m apart need a 1 Gbps link. Which TWO choices will work? (Choose TWO.)"
+        q: "Two switches 400 m apart need a 1 Gbps link. Which two options work? (Choose two.)"
         choices:
           - "1000BASE-SX on 50-micron OM2 multimode fibre"
           - "1000BASE-LX on single-mode fibre"
@@ -601,7 +601,7 @@ units:
         why: "1000BASE-SX reaches about 550 m on 50-micron OM2 fibre and 1000BASE-LX several kilometres on single-mode. Every twisted-pair option, whatever the category, is limited to 100 m."
       - id: cn-1y-m04
         type: multi
-        q: "Three 2.4 GHz APs whose cells overlap are all on channel 6, and clients see poor throughput. Which TWO changes reduce the interference? (Choose TWO.)"
+        q: "Three 2.4 GHz APs whose cells overlap are all on channel 6, and clients see poor throughput. Which two changes reduce the interference? (Choose two.)"
         choices:
           - "Assign them channels 1, 6 and 11"
           - "Lower their transmit power so the cells overlap less"
@@ -612,7 +612,7 @@ units:
         why: "Separate non-overlapping channels remove the co-channel contention, and lower power shrinks the overlap. More power and wider channels increase contention, and hiding the SSID changes nothing about RF."
       - id: cn-1y-o01
         type: order
-        q: "A PC cannot open a web page on a server in another subnet. Put the checks of a bottom-up troubleshooting approach in order."
+        q: "A PC cannot open a web page on a server in another subnet. Place the checks of a bottom-up troubleshooting approach in the correct order."
         steps:
           - "Check the link: cable, port status and link light"
           - "Check the PC's IP address, mask and default gateway"
@@ -622,7 +622,7 @@ units:
         why: "Bottom-up works from Layer 1 upward: each check depends on the ones below it, so a failure points straight at the layer where the fault lies."
       - id: cn-1y-o02
         type: order
-        q: "10.0.0.0/24 is divided with VLSM, largest requirement first, each subnet on the next free boundary. Put the allocations in the order they are made."
+        q: "10.0.0.0/24 is divided with VLSM, largest requirement first, each subnet on the next free boundary. Place the allocations in the correct order, as they are made."
         steps:
           - "10.0.0.0/25 for the 100-host LAN"
           - "10.0.0.128/26 for the 50-host LAN"
@@ -633,7 +633,7 @@ units:
 
       - id: cn-5y-o01
         type: order
-        q: "Put the messages of the WPA2 four-way handshake in order."
+        q: "Place the messages of the WPA2 four-way handshake in the correct order."
         steps:
           - "The access point sends its nonce (ANonce) to the client"
           - "The client sends its nonce (SNonce) with a message integrity code"
@@ -767,7 +767,7 @@ units:
         why: "VLAN 1 and VLANs 1002 to 1005 are defaults that IOS will not delete. Any other normal-range VLAN, such as 20, can be removed."
       - id: cn-2x-q03
         type: mcq
-        q: "A Cisco IP phone is plugged into a port with 'switchport access vlan 10' and 'switchport voice vlan 20'. How does the phone learn that it should tag its voice traffic for VLAN 20?"
+        q: "A Cisco IP phone is connected to a port with 'switchport access vlan 10' and 'switchport voice vlan 20'. How does the phone learn that it should tag its voice traffic for VLAN 20?"
         choices:
           - "From a DHCP option 150 reply"
           - "From DTP frames"
@@ -777,7 +777,7 @@ units:
         why: "The switch announces the voice VLAN to a Cisco phone in CDP. DHCP option 150 tells the phone where its TFTP configuration server is, DTP negotiates trunks, and VTP synchronises VLAN databases between switches."
       - id: cn-2x-q04
         type: mcq
-        q: "On a Catalyst 9300, an engineer enters 'interface Gi1/0/24' then 'ip address 10.0.0.1 255.255.255.252', and IOS rejects the address command. What must be entered first?"
+        q: "On a Catalyst 9300, an engineer enters 'interface Gi1/0/24' then 'ip address 10.0.0.1 255.255.255.252', and IOS rejects the address command. Which command must be entered first?"
         choices:
           - "no switchport"
           - "ip routing"
@@ -787,7 +787,7 @@ units:
         why: "A switch port is Layer 2 and takes no IP address until 'no switchport' makes it a routed port. 'ip routing' enables forwarding between routed interfaces but does not convert a port, and 'encapsulation dot1Q' is a router subinterface command."
       - id: cn-2x-q05
         type: mcq
-        q: "On a switch that supports both ISL and 802.1Q, 'switchport mode trunk' returns 'Command rejected: An interface whose trunk encapsulation is \"Auto\" can not be configured to \"trunk\" mode.' Which command must come first?"
+        q: "Refer to the exhibit. On a switch that supports both ISL and 802.1Q, 'switchport mode trunk' returns 'Command rejected: An interface whose trunk encapsulation is \"Auto\" can not be configured to \"trunk\" mode.' Which command must come first?"
         choices:
           - "switchport nonegotiate"
           - "switchport trunk native vlan 1"
@@ -807,13 +807,13 @@ units:
         why: "The tag goes straight after the source MAC, where its TPID of 0x8100 sits in the position a receiver expects the EtherType; the original EtherType follows the tag. The FCS is then recalculated."
       - id: cn-2x-q07
         type: mcq
-        q: "LLDP runs with default timers. A neighbouring switch loses power. At most how long can its entry remain in 'show lldp neighbors'?"
+        q: "LLDP runs with default timers. A neighboring switch loses power. What is the longest time its entry can remain in 'show lldp neighbors'?"
         choices: ["30 seconds", "60 seconds", "120 seconds", "180 seconds"]
         answer: 2
         why: "LLDP advertises every 30 seconds with a holdtime of 120 seconds, so a silent neighbour is removed after at most 120. 60 and 180 seconds are CDP's timer and holdtime."
       - id: cn-2x-q08
         type: mcq
-        q: "R1 must keep CDP running towards its internal switches but stop sending it out of Gi0/0, which faces the internet. Which configuration does that?"
+        q: "R1 must keep CDP running toward its internal switches but stop sending it out of Gi0/0, which faces the internet. Which configuration meets the requirement?"
         choices:
           - "'no cdp run' in global configuration"
           - "'no cdp enable' under interface Gi0/0"
@@ -843,7 +843,7 @@ units:
         why: "Auto is the PAgP mode that only answers; with auto on both ends no one starts the negotiation. One side must be desirable. LACP is not involved, and spanning tree simply blocks the redundant link."
       - id: cn-2x-q11
         type: mcq
-        q: "Two servers are joined through a four-link 1 Gbps LACP EtherChannel. A single large backup between them never exceeds 1 Gbps. Why?"
+        q: "Two servers are connected through a four-link 1 Gbps LACP EtherChannel. A single large backup between them never exceeds 1 Gbps. Why?"
         choices:
           - "LACP limits the whole bundle to the speed of its slowest member"
           - "Each flow is hashed to one member, so one conversation uses one link"
@@ -853,7 +853,7 @@ units:
         why: "EtherChannel load balancing hashes header fields per flow, so all frames of one conversation take the same member, which also keeps them in order. Many flows spread across the links, but one flow cannot exceed one link."
       - id: cn-2x-q12
         type: mcq
-        q: "For VLAN 10 the current root shows 'Priority 16394 (priority 16384 sys-id-ext 10)'. 'spanning-tree vlan 10 root primary' is entered on SW2, which has the default priority. What priority does SW2 then show for VLAN 10?"
+        q: "Refer to the exhibit. For VLAN 10 the current root shows 'Priority 16394 (priority 16384 sys-id-ext 10)'. 'spanning-tree vlan 10 root primary' is entered on SW2, which has the default priority. Which priority does SW2 then show for VLAN 10?"
         choices: ["24586", "16394", "12298", "4106"]
         answer: 2
         why: "The root is already below 24576, so the macro sets SW2 to 4096 less than the root's base value: 16384 - 4096 = 12288, which plus the VLAN number gives 12298. 24586 would not beat the existing root."
@@ -865,13 +865,13 @@ units:
         why: "Learning fills the MAC table so the port does not flood when it starts forwarding. Discarding does neither, and listening exists only in the original 802.1D protocol."
       - id: cn-2x-q14
         type: mcq
-        q: "A fibre link to the root has a broken transmit strand on the far side, so SW3's alternate port stops receiving BPDUs while its link stays up. Which feature keeps that port from moving to forwarding and creating a loop?"
+        q: "A fiber link to the root has a broken transmit strand on the far side, so SW3's alternate port stops receiving BPDUs while its link stays up. Which feature keeps that port from moving to forwarding and creating a loop?"
         choices: ["Root guard", "BPDU guard", "PortFast", "Loop guard"]
         answer: 3
         why: "Loop guard treats the sudden absence of BPDUs on a root or alternate port as a fault and holds the port loop-inconsistent. Root guard reacts to superior BPDUs, not to missing ones, and BPDU guard reacts to any BPDU arriving."
       - id: cn-2x-m01
         type: multi
-        q: "Which THREE settings must match on every member port before an EtherChannel will bundle them? (Choose THREE.)"
+        q: "Which three settings must match on every member port before an EtherChannel bundles them? (Choose three.)"
         choices:
           - "Speed"
           - "Duplex"
@@ -883,7 +883,7 @@ units:
         why: "Members must agree on speed, duplex and VLAN settings (access VLAN, or trunk mode, native and allowed VLANs); a mismatched port is suspended. Descriptions, CDP and port numbers do not affect bundling."
       - id: cn-2x-m02
         type: multi
-        q: "Which TWO pairs of channel-group modes form a bundle? (Choose TWO.)"
+        q: "Which two pairs of channel-group modes form a bundle? (Choose two.)"
         choices:
           - "active and passive"
           - "desirable and auto"
@@ -895,13 +895,13 @@ units:
         why: "LACP needs at least one active side and PAgP at least one desirable side. Two passive or two auto ports never start negotiating, 'on' sends no LACP, and a PAgP port cannot pair with an LACP port."
       - id: cn-2x-m04
         type: multi
-        q: "Which TWO Rapid PVST+ port roles forward user traffic? (Choose TWO.)"
+        q: "Which two Rapid PVST+ port roles forward user traffic? (Choose two.)"
         choices: ["Root", "Designated", "Alternate", "Backup", "Disabled"]
         answers: [0, 1]
         why: "Root and designated ports forward. Alternate and backup ports discard while standing by as replacements, and a disabled port takes no part in spanning tree."
       - id: cn-2x-o01
         type: order
-        q: "A non-root switch has several paths to the root bridge. Put the tie-breakers it uses to choose its root port in order."
+        q: "A non-root switch has several paths to the root bridge. Place the tie-breakers it uses to choose its root port in the correct order."
         steps:
           - "Lowest total path cost to the root"
           - "Lowest bridge ID of the neighbour sending the BPDU"
@@ -910,7 +910,7 @@ units:
         why: "Cost is compared first; each later test is reached only on a tie. The port values that matter are the neighbour's, carried in its BPDUs, not the local switch's."
       - id: cn-2x-o02
         type: order
-        q: "Put the stages of spanning-tree convergence for one VLAN in order."
+        q: "Place the stages of spanning-tree convergence for one VLAN in the correct order."
         steps:
           - "Elect the root bridge"
           - "Each non-root switch selects its root port"
@@ -920,13 +920,13 @@ units:
 
       - id: cn-1x-q01
         type: mcq
-        q: "A new access point draws up to 25 W at the device and must run at full capability. Which is the earliest PoE standard whose switch port can power it?"
+        q: "A new access point draws up to 25 W at the device and must run at full capability. Which PoE standard is the earliest whose switch port can power it?"
         choices: ["802.3at", "802.3af", "802.3bt", "802.3ad"]
         answer: 0
         why: "802.3at (PoE+) supplies 30 W at the port, about 25.5 W at the device after cable loss. 802.3af stops at 15.4 W; 802.3bt would also work but is a later standard than needed, and 802.3ad is link aggregation, not power."
       - id: cn-1x-q02
         type: mcq
-        q: "On a 48-port PoE switch, 'show power inline' reports 370.0 W available, 362.4 W used and 7.6 W remaining. Every port has the default 'power inline auto'. A new class 3 IP phone, budgeted at 15.4 W, is plugged in and stays dark. What is the cause?"
+        q: "Refer to the exhibit. On a 48-port PoE switch, 'show power inline' reports 370.0 W available, 362.4 W used and 7.6 W remaining. Every port has the default 'power inline auto'. A new class 3 IP phone, budgeted at 15.4 W, is connected and stays dark. What is the cause?"
         choices:
           - "The port must be given 'power inline static' before it can supply power"
           - "The switch has too little budget left to grant the phone's class"
@@ -958,7 +958,7 @@ units:
     items:
       - id: cn-2y-q01
         type: mcq
-        q: "SW1 Gi0/1 connects to SW2. 'show interfaces Gi0/1 switchport' on SW1 shows 'Administrative Mode: dynamic auto' and 'Operational Mode: static access'. SW2's port is also dynamic auto. Which single command on SW1 Gi0/1 makes the link a trunk?"
+        q: "Refer to the exhibit. SW1 Gi0/1 connects to SW2. 'show interfaces Gi0/1 switchport' on SW1 shows 'Administrative Mode: dynamic auto' and 'Operational Mode: static access'. SW2's port is also dynamic auto. Which single command on SW1 Gi0/1 makes the link a trunk?"
         choices:
           - "switchport nonegotiate"
           - "switchport trunk allowed vlan all"
@@ -978,7 +978,7 @@ units:
         why: "With nonegotiate SW1 sends no DTP, so SW2's auto port never hears a request and stays access, while SW1 trunks regardless. The fix is to set SW2 to trunk as well, or to remove nonegotiate."
       - id: cn-2y-q03
         type: mcq
-        q: "Hosts in VLAN 20 on SW1 cannot reach VLAN 20 hosts on SW3, which connect through SW2. On SW2, 'show interfaces trunk' shows 'Vlans allowed on trunk: 1-4094' but 'Vlans allowed and active in management domain: 1,10,30' for both trunks. What is the fix?"
+        q: "Refer to the exhibit. Hosts in VLAN 20 on SW1 cannot reach VLAN 20 hosts on SW3, which connect through SW2. On SW2, 'show interfaces trunk' shows 'Vlans allowed on trunk: 1-4094' but 'Vlans allowed and active in management domain: 1,10,30' for both trunks. Which action resolves the issue?"
         choices:
           - "Create VLAN 20 on SW2 with 'vlan 20'"
           - "Enter 'switchport trunk allowed vlan add 20' on both trunks"
@@ -998,7 +998,7 @@ units:
         why: "The switch tells a Cisco phone its voice VLAN through CDP. Without it the phone sends untagged frames, which land in the access VLAN 10. A voice VLAN works on an access port; no trunk is needed."
       - id: cn-2y-q05
         type: mcq
-        q: "A Catalyst multilayer switch has 'interface vlan 10' (10.1.10.1/24) and 'interface vlan 20' (10.1.20.1/24), both up/up. Hosts in each VLAN can ping their own gateway but not hosts in the other VLAN. 'show ip route' prints only 'Default gateway is not set'. Which command fixes it?"
+        q: "Refer to the exhibit. A Catalyst multilayer switch has 'interface vlan 10' (10.1.10.1/24) and 'interface vlan 20' (10.1.20.1/24), both up/up. Hosts in each VLAN can ping their own gateway but not hosts in the other VLAN. 'show ip route' prints only 'Default gateway is not set'. Which command resolves the issue?"
         choices:
           - "no switchport"
           - "ip routing"
@@ -1008,7 +1008,7 @@ units:
         why: "Output listing only a default gateway, with no routing table, shows the switch is not routing; 'ip routing' turns IPv4 forwarding on between its SVIs. 'ip default-gateway' is for a switch that does not route, and 'no switchport' is for physical ports."
       - id: cn-2y-q06
         type: mcq
-        q: "'show etherchannel summary' on SW1 shows: '1  Po1(SU)  LACP  Gi0/1(P)  Gi0/2(s)'. What is the most likely reason for Gi0/2's state?"
+        q: "Refer to the exhibit. 'show etherchannel summary' on SW1 shows: '1  Po1(SU)  LACP  Gi0/1(P)  Gi0/2(s)'. What is the most likely reason for Gi0/2's state?"
         choices:
           - "Gi0/2 is administratively shut down"
           - "Gi0/2 is waiting as a hot-standby member"
@@ -1018,7 +1018,7 @@ units:
         why: "'s' means suspended, which IOS does when a member's configuration does not match the bundle. A shut port shows D, a hot-standby LACP member shows H, and a neighbour that sends no LACP leaves the port stand-alone (I)."
       - id: cn-2y-q07
         type: mcq
-        q: "SW1 has 'channel-group 1 mode active' on Gi0/1-2 and shows 'Po1(SD)  LACP  Gi0/1(I)  Gi0/2(I)'. SW2, whose EtherChannel misconfiguration guard has been disabled, shows 'Po1(SU)  -  Gi0/1(P)  Gi0/2(P)', with no protocol listed. How is SW2 configured?"
+        q: "Refer to the exhibit. SW1 has 'channel-group 1 mode active' on Gi0/1-2 and shows 'Po1(SD)  LACP  Gi0/1(I)  Gi0/2(I)'. SW2, whose EtherChannel misconfiguration guard has been disabled, shows 'Po1(SU)  -  Gi0/1(P)  Gi0/2(P)', with no protocol listed. How is SW2 configured?"
         choices:
           - "channel-group 1 mode passive"
           - "channel-group 1 mode active"
@@ -1028,13 +1028,13 @@ units:
         why: "SW2 bundled with no protocol, which only mode on does; it sends no LACP, so SW1's active ports never hear a partner and stay stand-alone. Passive or active would have formed an LACP bundle on both sides, and desirable is PAgP, which SW2 would list."
       - id: cn-2y-q08
         type: mcq
-        q: "Two hundred clients in VLAN 10 reach one server in VLAN 10 across a four-link EtherChannel, all on TCP port 443. 'show etherchannel load-balance' on the client-side switch shows 'dst-mac', and one link carries nearly all the traffic. Which setting on that switch spreads the load?"
+        q: "Refer to the exhibit. Two hundred clients in VLAN 10 reach one server in VLAN 10 across a four-link EtherChannel, all on TCP port 443. 'show etherchannel load-balance' on the client-side switch shows 'dst-mac', and one link carries nearly all the traffic. Which setting on that switch spreads the load?"
         choices: ["dst-ip", "src-dst-ip", "dst-port", "dst-mac"]
         answer: 1
         why: "Every frame has the server as its destination, so any hash of destination fields alone (MAC, IP or port 443) picks the same link. Including the source IP gives two hundred different hash inputs."
       - id: cn-2y-q09
         type: mcq
-        q: "For VLAN 10: SW1 shows 'Bridge ID Priority 24586, Address 0011.1111.1111'; SW2 shows 'Bridge ID Priority 24586, Address 0011.1111.0aaa'; SW3 shows 'Bridge ID Priority 32778, Address 0000.0000.0001'. Which switch is the root bridge?"
+        q: "Refer to the exhibit. For VLAN 10: SW1 shows 'Bridge ID Priority 24586, Address 0011.1111.1111'; SW2 shows 'Bridge ID Priority 24586, Address 0011.1111.0aaa'; SW3 shows 'Bridge ID Priority 32778, Address 0000.0000.0001'. Which switch is the root bridge?"
         choices:
           - "SW2, because it ties on priority and has the lower MAC"
           - "SW1, because it ties on priority and has the higher MAC"
@@ -1044,7 +1044,7 @@ units:
         why: "Priority is compared first, so SW3 (32778) is out despite its low MAC. SW1 and SW2 tie at 24586, and the lower MAC wins: 0011.1111.0aaa is lower than 0011.1111.1111."
       - id: cn-2y-q10
         type: mcq
-        q: "SW3's Gi0/1 is a 1 Gbps link straight to the root. Its Te0/2 is a 10 Gbps link to SW2, and SW2 reaches the root over another 10 Gbps link. Costs are 4 for 1 Gbps and 2 for 10 Gbps. Which is SW3's root port?"
+        q: "SW3's Gi0/1 is a 1 Gbps link straight to the root. Its Te0/2 is a 10 Gbps link to SW2, and SW2 reaches the root over another 10 Gbps link. Costs are 4 for 1 Gbps and 2 for 10 Gbps. Which port is SW3's root port?"
         choices:
           - "Te0/2, because 10 Gbps links always win"
           - "Te0/2, because its own link has the lower local cost"
@@ -1064,7 +1064,7 @@ units:
         why: "Cost and sender bridge ID tie, as do the sender port priorities (128). The next test is the sender's port number: the root's Gi0/23 is lower than Gi0/24, so SW2's Gi0/2, which hears Gi0/23, wins. SW2's own port numbers do not count."
       - id: cn-2y-q12
         type: mcq
-        q: "In that same topology (SW2 Gi0/1 to root Gi0/24, SW2 Gi0/2 to root Gi0/23), the engineer enters 'spanning-tree port-priority 64' on the root's Gi0/24. What changes?"
+        q: "In that same topology (SW2 Gi0/1 to root Gi0/24, SW2 Gi0/2 to root Gi0/23), an engineer enters 'spanning-tree port-priority 64' on the root's Gi0/24. What is the effect of this change?"
         choices:
           - "Nothing, because port priority matters only on the local switch"
           - "SW2's Gi0/2 stays root port, because Gi0/23 is still the lower port number"
@@ -1074,7 +1074,7 @@ units:
         why: "Port priority is compared before port number, and the value advertised by the root is what SW2 compares: 64.24 beats 128.23. Changing the priority on SW2's own ports would have no effect on SW2's choice."
       - id: cn-2y-q13
         type: mcq
-        q: "Distribution switch DS1 logs '%SPANTREE-2-ROOTGUARD_BLOCK: Root guard blocking port GigabitEthernet1/0/24 on VLAN0010.' just after a contractor set 'spanning-tree vlan 10 priority 0' on the access switch on Gi1/0/24. What happens next if nothing else changes?"
+        q: "Refer to the exhibit. Distribution switch DS1 logs '%SPANTREE-2-ROOTGUARD_BLOCK: Root guard blocking port GigabitEthernet1/0/24 on VLAN0010.' just after a contractor set 'spanning-tree vlan 10 priority 0' on the access switch on Gi1/0/24. What happens next if nothing else changes?"
         choices:
           - "The access switch becomes root and DS1 forwards on Gi1/0/24"
           - "Gi1/0/24 is err-disabled and stays down until an administrator shuts it and brings it back up"
@@ -1084,7 +1084,7 @@ units:
         why: "Root guard puts the port root-inconsistent, blocking it while superior BPDUs keep arriving. When the access switch's priority is put back and those BPDUs stop, the port recovers without intervention. Err-disabling is what BPDU guard does."
       - id: cn-2y-q14
         type: mcq
-        q: "SW3 logs '%SPANTREE-2-LOOPGUARD_BLOCK: Loop guard blocking port GigabitEthernet0/2 on VLAN0010.' Gi0/2 was an alternate port and its link is still up. What has happened?"
+        q: "Refer to the exhibit. SW3 logs '%SPANTREE-2-LOOPGUARD_BLOCK: Loop guard blocking port GigabitEthernet0/2 on VLAN0010.' Gi0/2 was an alternate port and its link is still up. What has happened?"
         choices:
           - "Gi0/2 stopped receiving BPDUs, possibly from a one-way link fault"
           - "Gi0/2 received a superior BPDU from a newly connected switch claiming to be root"
@@ -1104,7 +1104,7 @@ units:
         why: "Recovery re-enables the port after the configured 120 seconds, but BPDU guard is still on and the switch is still sending BPDUs, so the port err-disables again, in a cycle. 300 seconds is only the default interval."
       - id: cn-2y-q18
         type: mcq
-        q: "Gi0/1 is a trunk to a virtualization host. After 'spanning-tree portfast' is entered, IOS replies '%Portfast has been configured on GigabitEthernet0/1 but will only have effect when the interface is in a non-trunking mode.' Which command makes PortFast apply?"
+        q: "Refer to the exhibit. Gi0/1 is a trunk to a virtualization host. After 'spanning-tree portfast' is entered, IOS replies '%Portfast has been configured on GigabitEthernet0/1 but will only have effect when the interface is in a non-trunking mode.' Which command makes PortFast take effect on the port?"
         choices:
           - "spanning-tree portfast trunk"
           - "switchport mode access"
@@ -1114,7 +1114,7 @@ units:
         why: "'spanning-tree portfast trunk' enables PortFast on a trunk port, which suits a host carrying several VLANs. Changing to access mode would break the host's other VLANs, and the global default also applies only to access ports."
       - id: cn-2y-q19
         type: mcq
-        q: "'show spanning-tree vlan 10' on SW2 lists 'Gi1/0/1 Root FWD 4 128.1 P2p', 'Gi1/0/2 Altn BLK 4 128.2 P2p' and 'Gi1/0/3 Desg FWD 19 128.3 P2p Edge'. Which statement is true?"
+        q: "Refer to the exhibit. 'show spanning-tree vlan 10' on SW2 lists 'Gi1/0/1 Root FWD 4 128.1 P2p', 'Gi1/0/2 Altn BLK 4 128.2 P2p' and 'Gi1/0/3 Desg FWD 19 128.3 P2p Edge'. Which statement is true?"
         choices:
           - "Gi1/0/2 forwards traffic for VLAN 10 as a backup path"
           - "SW2 is the root bridge for VLAN 10"
@@ -1124,7 +1124,7 @@ units:
         why: "A cost of 19 is 100 Mbps, and Edge marks an operational PortFast port. SW2 has a root port, so it is not the root; Altn BLK means Gi1/0/2 discards; and all three ports have priority 128."
       - id: cn-2y-q20
         type: mcq
-        q: "SW4 lists 'Gi0/4 Desg FWD 19 128.4 Shr' and 'Gi0/5 Back BLK 19 128.5 Shr' for VLAN 1. What explains Gi0/5's role?"
+        q: "Refer to the exhibit. SW4 lists 'Gi0/4 Desg FWD 19 128.4 Shr' and 'Gi0/5 Back BLK 19 128.5 Shr' for VLAN 1. What explains Gi0/5's role?"
         choices:
           - "Gi0/5 is a second path to the root through another switch"
           - "Gi0/5 connects to an end host with PortFast"
@@ -1154,7 +1154,7 @@ units:
         why: "Both advertise cost 4 onto the link between them, so the designated port goes to the lower bridge ID: SW2 (lower MAC). SW3's port on that link becomes alternate and discards."
       - id: cn-2y-m01
         type: multi
-        q: "Which TWO pairs of switchport settings result in an operational trunk? (Choose TWO.)"
+        q: "Which two pairs of switchport settings result in an operational trunk? (Choose two.)"
         choices:
           - "trunk on one end, dynamic auto on the other"
           - "dynamic desirable on one end, dynamic auto on the other"
@@ -1165,13 +1165,13 @@ units:
         why: "An auto port trunks when the other side asks, through trunk or desirable. Two auto ports never ask; an access port never trunks; and with nonegotiate the trunk side ignores the desirable side's DTP, so that side stays access."
       - id: cn-2y-m02
         type: multi
-        q: "With default settings, which TWO features block a port and then restore it automatically once the triggering condition ends? (Choose TWO.)"
+        q: "With default settings, which two features block a port and then restore it automatically once the triggering condition ends? (Choose two.)"
         choices: ["Root guard", "Loop guard", "BPDU guard", "Port security in shutdown mode", "DHCP snooping rate limiting"]
         answers: [0, 1]
         why: "Root guard and loop guard hold the port in an inconsistent, blocking state and release it when superior BPDUs stop or normal BPDUs return. BPDU guard, port security shutdown and the snooping rate limit all err-disable the port, which needs manual or configured recovery."
       - id: cn-2y-m03
         type: multi
-        q: "Access port Gi0/5 serves one PC. It must forward as soon as the link comes up, and must shut itself down if anyone connects a switch. Which TWO interface commands are needed? (Choose TWO.)"
+        q: "Access port Gi0/5 serves one PC. It must forward as soon as the link comes up, and must shut itself down if anyone connects a switch. Which two interface commands are needed? (Choose two.)"
         choices:
           - "spanning-tree portfast"
           - "spanning-tree bpduguard enable"
@@ -1182,7 +1182,7 @@ units:
         why: "PortFast skips the wait for the PC, and BPDU guard err-disables the port when a switch's BPDU arrives. Root guard only blocks superior BPDUs, BPDU filter would hide the switch, and loop guard is for ports that expect BPDUs."
       - id: cn-2y-m04
         type: multi
-        q: "Which TWO are configured on each member port of a Layer 3 EtherChannel? (Choose TWO.)"
+        q: "Which two commands are configured on each member port of a Layer 3 EtherChannel? (Choose two.)"
         choices:
           - "no switchport"
           - "channel-group 1 mode active"
@@ -1193,7 +1193,7 @@ units:
         why: "Members are made routed ports and joined to the group; the IP address belongs on the Port-channel interface, not the members. A trunk is a Layer 2 setting, and PortFast is for host-facing switch ports."
       - id: cn-2y-o01
         type: order
-        q: "Gi0/9 was err-disabled by BPDU guard after a user plugged in a small switch. No automatic recovery is configured. Put the steps to restore service in order."
+        q: "Gi0/9 was err-disabled by BPDU guard after a user connected a small switch. No automatic recovery is configured. Place the steps to restore service in the correct order."
         steps:
           - "Read the log to confirm the cause and the port"
           - "Have the user remove the switch from the port"
@@ -1203,7 +1203,7 @@ units:
         why: "Confirm the cause first and remove it, or the port fails again at once; an err-disabled port is cleared by shutting it and bringing it back up, and verification comes last."
       - id: cn-2y-o02
         type: order
-        q: "Put the fields of an 802.1Q-tagged Ethernet frame in the order they are sent."
+        q: "Place the fields of an 802.1Q-tagged Ethernet frame in the correct order, as they are sent."
         steps:
           - "Destination MAC address"
           - "Source MAC address"
@@ -1214,7 +1214,7 @@ units:
         why: "The tag is inserted after the two addresses, ahead of the original EtherType, and the FCS at the end is recalculated to cover it."
       - id: cn-1y-q19
         type: mcq
-        q: "A PoE+ switch has a 370 W power budget. Every port is to power an access point that the switch budgets at the 30 W class maximum. How many APs can be powered?"
+        q: "A PoE+ switch has a 370 W power budget. Every port is to power an access point that the switch budgets at the 30 W class maximum. How many APs can the switch power?"
         choices: ["11", "13", "24", "12"]
         answer: 3
         why: "370 / 30 is 12.33: twelve APs use 360 W, and a thirteenth would need 390 W. Port count is not the limit here; the power budget is."

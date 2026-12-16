@@ -32,7 +32,7 @@ units:
       - id: cy-h-01
         type: lines
         domain: "1"
-        q: "A firewall log for the workstation 10.1.4.23 is below. Which FOUR lines show it beaconing to a command-and-control server?"
+        q: "A firewall log for the workstation 10.1.4.23 is below. Which of the following lines show it beaconing to a command-and-control server? (Choose four.)"
         lines:
           - "2026-06-11 09:00:03 ALLOW TCP 10.1.4.23:51540 -> 203.0.113.77:443 sent=1236 recv=5118"
           - "2026-06-11 09:00:41 ALLOW TCP 10.1.4.23:51552 -> 198.51.100.20:443 sent=2214 recv=88412"
@@ -50,7 +50,7 @@ units:
       - id: cy-h-02
         type: lines
         domain: "1"
-        q: "The perimeter firewall logged the lines below within one second. Which FOUR lines belong to a port scan of the web server 203.0.113.80?"
+        q: "The perimeter firewall logged the lines below within one second. Which of the following lines belong to a port scan of the web server 203.0.113.80? (Choose four.)"
         lines:
           - "Jul 02 14:22:10.101 DENY TCP 198.51.100.66:61001 -> 203.0.113.80:21 flags=S"
           - "Jul 02 14:22:10.103 DENY TCP 198.51.100.66:61001 -> 203.0.113.80:22 flags=S"
@@ -67,7 +67,7 @@ units:
       - id: cy-h-03
         type: lines
         domain: "1"
-        q: "Process creation events (Sysmon event ID 1) from a finance PC are below; the long encoded argument is cut short. Which TWO lines show the attack?"
+        q: "Process creation events (Sysmon event ID 1) from a finance PC are below; the long encoded argument is cut short. Which of the following lines show the attack? (Choose two.)"
         lines:
           - 'Event 1 08:41:15 ParentImage=C:\Windows\System32\services.exe Image=C:\Windows\System32\svchost.exe CommandLine=C:\Windows\system32\svchost.exe -k netsvcs -p'
           - 'Event 1 08:52:40 ParentImage=C:\Windows\explorer.exe Image=C:\Program Files\Google\Chrome\Application\chrome.exe CommandLine="C:\Program Files\Google\Chrome\Application\chrome.exe"'
@@ -82,7 +82,7 @@ units:
       - id: cy-h-04
         type: lines
         domain: "1"
-        q: "Queries logged by the internal DNS resolver are below. Which THREE lines suggest data is being smuggled out through DNS?"
+        q: "Queries logged by the internal DNS resolver are below. Which of the following lines suggest data is being smuggled out through DNS? (Choose three.)"
         lines:
           - "10:02:11 client=10.2.7.31 query=www.example.com type=A rcode=NOERROR"
           - "10:02:12 client=10.2.7.48 query=nbswy3dpebthe33nebtgs3tbnzrwk.cdn-sync.example.net type=TXT rcode=NOERROR"
@@ -98,7 +98,7 @@ units:
       - id: cy-h-05
         type: lines
         domain: "1"
-        q: "At 02:14 the SIEM flagged an RDP logon to the file server FS02 from the workstation WS-114 (10.40.1.114), which never uses RDP. Below is the SIEM's search of the Security events FS02 forwarded around that time. Which FOUR lines record changes the intruder made to FS02?"
+        q: "At 02:14 the SIEM flagged an RDP logon to the file server FS02 from the workstation WS-114 (10.40.1.114), which never uses RDP. Below is the SIEM's search of the Security events FS02 forwarded around that time. Which of the following lines record changes the intruder made to FS02? (Choose four.)"
         lines:
           - "Nov 24 02:10:31 FS02 4624 An account was successfully logged on | Logon Type 5 | Account SYSTEM | Process services.exe"
           - "Nov 24 02:13:58 FS02 4625 An account failed to log on | Logon Type 3 | Account CORP\\mpatel | Source 10.40.2.31 | Unknown user name or bad password"
@@ -117,7 +117,7 @@ units:
       - id: cy-h-06
         type: lines
         domain: "1"
-        q: "A user on VLAN 30 (10.30.0.0/24, gateway 10.30.0.1) says web pages load slowly and show certificate warnings. tcpdump -n -e on the VLAN's mirror port captured the frames below; the user's PC is 10.30.0.57. Which THREE lines are the attack?"
+        q: "A user on VLAN 30 (10.30.0.0/24, gateway 10.30.0.1) says web pages load slowly and show certificate warnings. tcpdump -n -e on the VLAN's mirror port captured the frames below; the user's PC is 10.30.0.57. Which of the following lines are the attack? (Choose three.)"
         lines:
           - "09:14:01.902117 3c:52:82:11:22:33 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 60: Request who-has 10.30.0.1 tell 10.30.0.57, length 46"
           - "09:14:01.902544 00:1a:2b:3c:4d:5e > 3c:52:82:11:22:33, ethertype ARP (0x0806), length 60: Reply 10.30.0.1 is-at 00:1a:2b:3c:4d:5e, length 46"
@@ -175,7 +175,7 @@ units:
       - id: cy-h-09
         type: lines
         domain: "2"
-        q: "The change record for the internet-facing web server www.example.com allows only HTTP (which redirects to HTTPS) and HTTPS from the internet. An external scan with nmap -sV returned the output below. Which TWO lines show a service that anyone on the internet can reach but the change record does not allow?"
+        q: "The change record for the internet-facing web server www.example.com allows only HTTP (which redirects to HTTPS) and HTTPS from the internet. An external scan with nmap -sV returned the output below. Which of the following lines show a service that anyone on the internet can reach but the change record does not allow? (Choose two.)"
         lines:
           - "Nmap scan report for www.example.com (203.0.113.25)"
           - "Host is up (0.018s latency)."
@@ -241,7 +241,7 @@ units:
       - id: cy-h-13
         type: lines
         domain: "3"
-        q: "The SIEM search below covers the morning a finance user, rkeane on WS-221 (10.40.3.221), opened a phishing attachment. On WS-221, PID 664 is lsass.exe. Change CHG-4471 (09:00 to 11:00) lets the administrator aokafor patch FS01 from the jump host JMP01 (10.50.0.10) with RDP and PsExec, and the backup server BKP01 (10.50.0.20) runs its jobs as svc_backup. Which FOUR lines are the intruder's?"
+        q: "The SIEM search below covers the morning a finance user, rkeane on WS-221 (10.40.3.221), opened a phishing attachment. On WS-221, PID 664 is lsass.exe. Change CHG-4471 (09:00 to 11:00) lets the administrator aokafor patch FS01 from the jump host JMP01 (10.50.0.10) with RDP and PsExec, and the backup server BKP01 (10.50.0.20) runs its jobs as svc_backup. Which of the following lines are the intruder's? (Choose four.)"
         lines:
           - '09:05:12 edr WS-221 parent=explorer.exe image=EXCEL.EXE cmd="C:\Users\rkeane\Documents\Q3 budget.xlsx"'
           - '09:13:05 edr WS-221 parent=explorer.exe image=wscript.exe cmd="C:\Users\rkeane\Downloads\invoice_8831.js"'
@@ -275,7 +275,7 @@ units:
       - id: cy-h-15
         type: match
         domain: "3"
-        q: "EDR recorded the commands below during one intrusion. Match each to the ATT&CK Enterprise tactic it serves (v19 and later)."
+        q: "EDR recorded the commands below during one intrusion. Match each to the MITRE ATT&CK Enterprise tactic it serves (v19 and later)."
         pairs:
           - ['WINWORD.EXE starts powershell.exe -nop -w hidden -enc SQBFAFgA...', "Execution"]
           - ['rundll32.exe comsvcs.dll, MiniDump 664 d.bin full (PID 664 is lsass.exe)', "Credential Access"]
@@ -306,7 +306,7 @@ units:
       - id: cy-h-17
         type: table
         domain: "4"
-        q: "Fill in the week's security operations dashboard from the exhibit. The team's definitions: false-positive rate = false positives out of all closed alerts; mean time to detect = from the attack beginning to its detection; mean time to respond = from detection to containment; mean time to remediate = from detection to remediation; phishing click rate = staff who clicked out of staff who received the e-mail."
+        q: "Fill in the week's security operations dashboard from the exhibit. The team's definitions: false-positive rate = false positives out of all closed alerts; mean time to detect = from the attack beginning to its detection; mean time to respond = from detection to containment; mean time to remediate = from detection to remediation; phishing click rate = staff who clicked out of staff who received the email."
         exhibit:
           - "Week 47, every alert closed"
           - "  Alerts raised                     400"

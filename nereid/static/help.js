@@ -90,7 +90,7 @@ function page(app, ov) {
     <p>When a session ends and more is waiting, Home says ${nm('More, if you like')}. When nothing is left it says ${nm('Done for today')} and when the next review is. ${nm('Practise weak items')} is there if you want more: practice never changes when a card is due.</p>
     <h3>Missed a day, or a week</h3>
     <p>Nothing is lost. The cards that came due while you were away wait for you; none is dropped.</p>
-    <p>After a long break, while more than ${N.backlog} sessions’ worth of reviews are due, no new cards are added. Home says so in one sentence, with how many sessions the reviews are. Work through them a session a day; the new cards start again by themselves. If you want new ones anyway, ${nm('Learn 5 more today')} in the ${nm('Library')} still adds them.</p>
+    <p>After a long break, while more than ${N.backlog} sessions’ worth of reviews are due, no new cards are added. Home says so in one sentence, with how many sessions the reviews are. Work through them a session a day; the new cards start again by themselves. If you want new ones anyway, ${nm('Learn 5 more today')} in the ${nm('Library')} still adds them. The daily number is a pace, not a limit: when a session ends, ${nm('Learn 5 more now')} on its last screen adds five new cards and starts them at once, as often as you like.</p>
     <h3>The streak</h3>
     <p>The streak counts the days in a row on which you studied. A session counts when you finish it, or once you have answered ${N.counts} questions in it. A day with nothing scheduled counts by itself.</p>
     <p>You keep ${N.grace} rest days in reserve: a missed day spends one instead of ending the streak, and one is earned back every ${N.graceEvery} days in a row, up to ${N.grace}.</p>
@@ -164,7 +164,7 @@ function page(app, ov) {
       <li>Tap a word for its meaning. ${nm('Save word')} keeps it, with its sentence, in ${nm('My words')}; ${nm('Add to my studies')} there makes your saved words a course. Deleting a word from My words deletes its progress too.</li>
       <li>With the keyboard: Tab to the text, the arrow keys move from word to word, Enter looks one up.</li>
       <li>${nm('Search this book')}, then ${nm('Next')} and ${nm('Previous')}. The two A buttons beside it make the text smaller or larger.</li>
-      <li>${nm('Dictionary')} looks up a word either way.</li>
+      <li>${nm('Dictionary')} looks up a word either way. Type a whole sentence in the language and it is shown word by word, each word with its first meaning: that is not a translation (the app has no translator), but it shows what each word is.</li>
     </ul>
     <h3>Play</h3>
     <p>${nm('Play')} has short games on what you already know: ${nm('Rematch')}, ${nm('Near misses')}, ${nm('Quick recall')}, ${nm('Flash and type')}, and for certificates ${nm('Subnet and port runs')}. A game never changes when a card comes back.</p>
@@ -203,7 +203,7 @@ function page(app, ov) {
 
   ${sec('help-finding', 'Finding things', `
     <p><b>Search</b>: at the top of the ${nm('Library')}, ${nm('Search your courses')} finds any item by word, meaning, term or words of a question. Press / on Home, the Library, Tests or Progress to go straight there.</p>
-    <p><b>The Library</b> lists your courses, then ${nm('More courses')}. A course’s units are listed under it; open one to see its page. There you also find ${nm('Learn 5 more today')}, ${nm('Placement test')} and ${nm('Stop studying')} (your progress is kept, and you can start again any time).</p>
+    <p><b>The Library</b> lists your courses, then ${nm('More courses')}. A course’s units are listed under it; open one to see its page. If you know a unit already, ${nm('Test out of this unit')} on its page asks a few questions with nothing shown first: pass, and its new cards are skipped (each comes back once for a check); it can be any unit, in any order. There you also find ${nm('Learn 5 more today')}, ${nm('Placement test')} and ${nm('Stop studying')} (your progress is kept, and you can start again any time).</p>
     <p><b>A unit’s page</b> has the unit’s notes and every item in it. A dot shows each one: new, learning, known or mastered. The percentage is the chance you would recall it right now.</p>
     <p><b>Progress</b> counts in three words, each meaning one thing everywhere:</p>
     <ul class="help-list">

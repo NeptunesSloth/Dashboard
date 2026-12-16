@@ -50,7 +50,7 @@ units:
 
       - id: cn-1a-q01
         type: mcq
-        q: "Users on a server complain that transfers crawl. The server NIC is hard-set to 100 Mbps full duplex. On the switch, 'show interfaces Gi0/1' includes: 'GigabitEthernet0/1 is up, line protocol is up' / 'Half-duplex, 100Mb/s' / '312 collisions, 148 late collisions'. What is the cause?"
+        q: "Refer to the exhibit. Users on a server report that transfers are very slow. The server NIC is hard-set to 100 Mbps full duplex. On the switch, 'show interfaces Gi0/1' includes: 'GigabitEthernet0/1 is up, line protocol is up' / 'Half-duplex, 100Mb/s' / '312 collisions, 148 late collisions'. What is the cause of the problem?"
         choices:
           - "A speed mismatch between the switch port and the server"
           - "A duplex mismatch: the switch port could not negotiate and fell back to half duplex"
@@ -60,7 +60,7 @@ units:
         why: "The switch port is on auto, sensed 100 Mbps, but got no negotiation from the hard-set server and so defaulted to half duplex. Late collisions on an up/up link are the signature of a duplex mismatch. A speed mismatch would leave the link down, not slow."
       - id: cn-1a-q02
         type: mcq
-        q: "A new router interface will not pass traffic. 'show interfaces Gi0/2' begins: 'GigabitEthernet0/2 is administratively down, line protocol is down'. What should the engineer do?"
+        q: "Refer to the exhibit. A network engineer finds that a new router interface does not pass traffic. 'show interfaces Gi0/2' begins: 'GigabitEthernet0/2 is administratively down, line protocol is down'. Which action should the engineer take?"
         choices:
           - "Replace the cable, because no signal is being received"
           - "Set the duplex manually on both ends"
@@ -70,7 +70,7 @@ units:
         why: "'Administratively down' means the interface has the 'shutdown' command configured, which is the default on router interfaces. A cable fault shows as 'down, line protocol is down' without the word 'administratively'."
       - id: cn-1a-q03
         type: mcq
-        q: "A switch port is configured with 'speed 1000' and 'duplex full'. The device at the other end has autonegotiation disabled and is fixed at 100 Mbps full duplex. What will 'show interfaces status' most likely show for the switch port?"
+        q: "A switch port is configured with 'speed 1000' and 'duplex full'. The device at the other end has autonegotiation disabled and is fixed at 100 Mbps full duplex. What does 'show interfaces status' most likely show for the switch port?"
         choices:
           - "notconnect"
           - "connected, a-half, a-100"
@@ -139,13 +139,13 @@ units:
         why: "/27 has a block size of 32, so the subnets are .0, .32, .64, .96. 77 is in the .64 subnet, whose broadcast is one below .96: 192.168.5.95. 192.168.5.79 would be the broadcast for a /28."
       - id: cn-1b-q03
         type: mcq
-        q: "From 10.1.1.0/24 an engineer must carve subnets that each hold 50 hosts, wasting as few addresses as possible. Which mask should be used?"
+        q: "An engineer must carve subnets from 10.1.1.0/24 that each hold 50 hosts, wasting as few addresses as possible. Which mask should be used?"
         choices: ["255.255.255.128", "255.255.255.224", "255.255.255.192", "255.255.255.240"]
         answer: 2
         why: "A /26 (255.255.255.192) gives 64 addresses, 62 usable, the smallest block that holds 50. A /27 has only 30 usable; a /25 works but wastes 126 addresses on 50 hosts."
       - id: cn-1b-q04
         type: mcq
-        q: "An engineer enters 'ip address 10.10.10.63 255.255.255.224' on a router interface and IOS answers 'Bad mask /27 for address 10.10.10.63'. Why?"
+        q: "Refer to the exhibit. An engineer enters 'ip address 10.10.10.63 255.255.255.224' on a router interface, and IOS returns 'Bad mask /27 for address 10.10.10.63'. Why does IOS reject the command?"
         choices:
           - "10.10.10.63 is the broadcast address of the 10.10.10.32/27 subnet"
           - "10.10.10.63 is the network address of the 10.10.10.63/27 subnet"
@@ -155,7 +155,7 @@ units:
         why: "With a block size of 32 the subnet is 10.10.10.32 to 10.10.10.63, and the last address is the broadcast, which cannot be given to an interface. Any mask may be used with a 10.x address, and IOS interfaces take dotted masks."
       - id: cn-1b-q05
         type: mcq
-        q: "Two routers are joined by one cable. R1 has 'ip address 10.0.0.1 255.255.255.252' and R2 has 'ip address 10.0.0.5 255.255.255.252'. Both interfaces are up/up but the routers cannot ping each other. What is wrong?"
+        q: "Two routers are connected by one cable. R1 has 'ip address 10.0.0.1 255.255.255.252' and R2 has 'ip address 10.0.0.5 255.255.255.252'. Both interfaces are up/up, but the routers cannot ping each other. What is the cause of the problem?"
         choices:
           - "A /30 has no usable host addresses"
           - "10.0.0.5 is a broadcast address"
@@ -165,7 +165,7 @@ units:
         why: "A /30 has a block size of 4. 10.0.0.1 is in 10.0.0.0/30 (hosts .1 and .2) while 10.0.0.5 is in 10.0.0.4/30 (hosts .5 and .6). R2 should be 10.0.0.2. A /30 does have two usable addresses, and .5 is a host address, not a broadcast."
       - id: cn-1b-q06
         type: mcq
-        q: "A /24 network is divided into /28 subnets. How many subnets are created, and how many usable host addresses does each have?"
+        q: "A network engineer divides a /24 network into /28 subnets. How many subnets are created, and how many usable host addresses does each subnet have?"
         choices:
           - "14 subnets with 16 hosts each"
           - "8 subnets with 30 hosts each"
@@ -223,7 +223,7 @@ units:
 
       - id: cn-1c-q01
         type: mcq
-        q: "Which is a valid shortened form of 2001:0db8:0000:0000:00a0:0000:0000:0001?"
+        q: "Which address is a valid shortened form of 2001:0db8:0000:0000:00a0:0000:0000:0001?"
         choices:
           - "2001:db8::a0::1"
           - "2001:db8::a:0:0:1"
@@ -233,7 +233,7 @@ units:
         why: "Leading zeros are dropped (0db8 becomes db8, 00a0 becomes a0) and one run of zero groups becomes '::'. '::' may appear only once, which rules out 2001:db8::a0::1, and a0 cannot be cut to a because trailing zeros are significant."
       - id: cn-1c-q02
         type: mcq
-        q: "An interface with MAC address 0c1a.2b3c.4d5e is configured with 'ipv6 address 2001:db8:1:1::/64 eui-64'. Which address does it get?"
+        q: "An interface with MAC address 0c1a.2b3c.4d5e is configured with 'ipv6 address 2001:db8:1:1::/64 eui-64'. Which address does the interface receive?"
         choices:
           - "2001:db8:1:1:c1a:2bff:fe3c:4d5e"
           - "2001:db8:1:1:e1a:2bff:fe3c:4d5e"
@@ -243,7 +243,7 @@ units:
         why: "Insert fffe between 0c1a2b and 3c4d5e, then flip the seventh bit of the first byte: 0c (00001100) becomes 0e (00001110). An ID that keeps c1a forgets the bit flip; the other two put fffe in the wrong place or write it backwards."
       - id: cn-1c-q03
         type: mcq
-        q: "A router has 'ipv6 address 2001:db8:acad:1::1/64' and 'no shutdown' on Gi0/0 and on Gi0/1 (a different /64). Hosts can ping their own gateway address over IPv6, but the router will not pass IPv6 traffic between the two LANs. IPv4 works. What is missing?"
+        q: "A router has 'ipv6 address 2001:db8:acad:1::1/64' and 'no shutdown' on Gi0/0 and on Gi0/1 (a different /64). Hosts can ping their own gateway address over IPv6, but the router does not pass IPv6 traffic between the two LANs. IPv4 works. Which configuration is missing?"
         choices:
           - "The 'ipv6 enable' command on each interface"
           - "A link-local address on each interface"
@@ -253,7 +253,7 @@ units:
         why: "IPv6 forwarding is off by default on IOS routers; 'ipv6 unicast-routing' turns it on. Link-local addresses are created automatically as soon as a global address is configured, so 'ipv6 enable' adds nothing here."
       - id: cn-1c-q04
         type: mcq
-        q: "In 'show ipv6 route' an OSPF-learned entry reads 'via FE80::2, GigabitEthernet0/1'. Why is the interface shown with the next hop?"
+        q: "Refer to the exhibit. In 'show ipv6 route', an OSPF-learned entry reads 'via FE80::2, GigabitEthernet0/1'. Why does the entry show the interface with the next hop?"
         choices:
           - "A link-local address is only meaningful on one link, so the router must know which link"
           - "FE80::2 is a multicast address that is sent out of every interface"
@@ -339,13 +339,13 @@ units:
 
       - id: cn-1d-q01
         type: mcq
-        q: "Three access points hang in a row along one corridor, all using 2.4 GHz and serving a mix of older 802.11b and newer 802.11g/n clients. Which channel plan avoids overlap between neighbours?"
+        q: "Three access points are mounted in a row along one corridor, all using 2.4 GHz and serving a mix of older 802.11b and newer 802.11g/n clients. Which channel plan avoids overlap between neighbors?"
         choices: ["1, 2, 3", "1, 5, 9", "6, 6, 6", "1, 6, 11"]
         answer: 3
         why: "Only channels 1, 6 and 11 are far enough apart (25 MHz) not to overlap in the 2.4 GHz band. Channels 1, 5 and 9 are only 20 MHz apart, less than the 22 MHz width of an 802.11b channel, so their edges overlap, and reusing 6 everywhere makes the cells contend with each other."
       - id: cn-1d-q02
         type: mcq
-        q: "Compared with 2.4 GHz, what is true of the 5 GHz Wi-Fi band?"
+        q: "Which statement about the 5 GHz Wi-Fi band, compared with 2.4 GHz, is true?"
         choices:
           - "It has fewer non-overlapping channels and longer range"
           - "It has more non-overlapping channels but is weakened more by walls"
@@ -361,7 +361,7 @@ units:
         why: "'ip route' prints the routing table, including 'default via <gateway> dev <interface>'. 'ip addr' shows addresses and prefix lengths but no gateway, and 'ip link' shows only Layer 2 state."
       - id: cn-1d-q04
         type: mcq
-        q: "A Windows PC cannot reach anything. 'ipconfig' shows IPv4 address 169.254.18.77, mask 255.255.0.0 and no default gateway. What does this tell you?"
+        q: "A Windows PC cannot reach any destination. 'ipconfig' shows IPv4 address 169.254.18.77, mask 255.255.0.0 and no default gateway. What does this output indicate?"
         choices:
           - "The PC has a static address in a private range"
           - "The DNS server is unreachable"
@@ -371,7 +371,7 @@ units:
         why: "169.254.0.0/16 is the link-local range a client assigns itself when DHCP fails. Check the path to the DHCP server: the switch port's VLAN, the relay and the scope. A DNS failure would not change the address."
       - id: cn-1d-q06
         type: mcq
-        q: "A team needs to run 200 copies of a small web service on one Linux server. Each copy must start in a second or two, and none needs its own operating system. Which technology fits?"
+        q: "A team needs to run 200 copies of a small web service on one Linux server. Each copy must start in a second or two, and none needs its own operating system. Which technology meets these requirements?"
         choices:
           - "Virtual machines on a Type 1 hypervisor"
           - "Virtual machines on a Type 2 hypervisor"
@@ -382,7 +382,7 @@ units:
 
       - id: cn-5c-q04
         type: mcq
-        q: "In a WLC GUI an engineer creates a WLAN with WPA2 and PSK, and types the key 'cisco1'. The controller refuses to save it. Why?"
+        q: "In the WLC GUI, an engineer creates a WLAN with WPA2 and PSK and types the key 'cisco1'. The controller refuses to save it. What is the reason?"
         choices:
           - "A pre-shared key must not contain digits"
           - "PSK cannot be used with WPA2"
@@ -431,7 +431,7 @@ units:
 
       - id: cn-4a-q04
         type: mcq
-        q: "Clients are in 10.1.10.0/24 on router interface Gi0/0. The DHCP server is 10.1.99.5, reached through Gi0/1. The clients get no addresses. The engineer finds 'ip helper-address 10.1.99.5' under Gi0/1. What is the fix?"
+        q: "Clients are in 10.1.10.0/24 on router interface Gi0/0. The DHCP server is 10.1.99.5, reached through Gi0/1. The clients receive no addresses. The engineer finds 'ip helper-address 10.1.99.5' under Gi0/1. Which action resolves the issue?"
         choices:
           - "Change the helper address to 255.255.255.255 so the request is broadcast"
           - "Move the command to Gi0/0, where the clients' broadcasts arrive"
@@ -441,7 +441,7 @@ units:
         why: "The relay must sit where the Discover broadcast arrives, which is the client-facing interface. It then forwards the request as a unicast to 10.1.99.5. 'ip address dhcp' would turn the router's own interface into a client."
       - id: cn-4a-o01
         type: order
-        q: "A client and its DHCP server are on different subnets, and the router between them is a relay. Put the first part of the exchange in order."
+        q: "A client and its DHCP server are on different subnets, and the router between them is a DHCP relay. Place the steps of the first part of the exchange in the correct order."
         steps:
           - "The client broadcasts a Discover on its own subnet"
           - "The router forwards the Discover as a unicast to the server"
@@ -451,7 +451,7 @@ units:
 
       - id: cn-4x-q06
         type: mcq
-        q: "R1's WAN interface is configured with 'ip address dhcp' and the configuration contains no 'ip route' command. 'show ip route' nevertheless shows 'S* 0.0.0.0/0 [254/0] via 203.0.113.1'. Where did this route come from?"
+        q: "Refer to the exhibit. R1's WAN interface is configured with 'ip address dhcp', and the configuration contains no 'ip route' command. 'show ip route' nevertheless shows 'S* 0.0.0.0/0 [254/0] via 203.0.113.1'. What is the source of this route?"
         choices:
           - "A routing protocol on the WAN link advertised it to R1 as an external route"
           - "The DHCP client installed it from the gateway in its lease"
@@ -461,7 +461,7 @@ units:
         why: "An IOS DHCP client installs a default static route to the default router named in its lease, with an administrative distance of 254 so that any other default route is preferred. A route from a routing protocol would carry that protocol's code, not S."
       - id: cn-4x-q10
         type: mcq
-        q: "An IOS DHCP server has: 'ip dhcp pool LAN10' / 'network 10.1.10.0 255.255.255.0' / 'dns-server 10.1.99.53' / 'lease 7'. Clients receive addresses and can ping each other, but reach nothing outside their subnet, and 'ipconfig' shows an empty default gateway. Which pool command is missing?"
+        q: "Refer to the exhibit. An IOS DHCP server has: 'ip dhcp pool LAN10' / 'network 10.1.10.0 255.255.255.0' / 'dns-server 10.1.99.53' / 'lease 7'. Clients receive addresses and can ping each other, but they reach nothing outside their subnet, and 'ipconfig' shows an empty default gateway. Which pool command is missing?"
         choices:
           - "ip helper-address 10.1.10.1"
           - "default-router 10.1.10.1"
@@ -543,7 +543,7 @@ units:
 
       - id: cn-2a-q01
         type: mcq
-        q: "Gi0/5 is up and passing traffic, yet it is not listed against any VLAN in 'show vlan brief'. What is the most likely reason?"
+        q: "A network engineer notices that Gi0/5 is up and passing traffic, but it is not listed against any VLAN in 'show vlan brief'. What is the most likely reason?"
         choices:
           - "The port is in VLAN 1"
           - "The port is shut down"
@@ -553,7 +553,7 @@ units:
         why: "'show vlan brief' lists access ports only; a trunking port belongs to no single VLAN and is left out. A VLAN 1 port is listed under VLAN 1, and a shut-down or secured access port is still listed in its VLAN."
       - id: cn-2a-q02
         type: mcq
-        q: "Two switches are cabled together. Both ports are left at 'switchport mode dynamic auto'. What is the result?"
+        q: "Two switches are connected by one cable. Both ports are left at 'switchport mode dynamic auto'. What is the result of this configuration?"
         choices:
           - "The link becomes an 802.1Q trunk"
           - "It stays an access link: neither side starts the negotiation"
@@ -563,7 +563,7 @@ units:
         why: "Dynamic auto only answers DTP; it never initiates. With auto on both ends nobody asks, so both remain access ports. At least one end must be 'dynamic desirable' or 'trunk' for a trunk to form."
       - id: cn-2a-q03
         type: mcq
-        q: "SW1 and SW2 are joined by an 802.1Q trunk on Gi0/1. SW1 logs '%CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet0/1 (99), with SW2 GigabitEthernet0/1 (1)'. Which configuration explains it?"
+        q: "Refer to the exhibit. SW1 and SW2 are connected by an 802.1Q trunk on Gi0/1. SW1 logs '%CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet0/1 (99), with SW2 GigabitEthernet0/1 (1)'. Which configuration explains the message?"
         choices:
           - "SW1 has 'switchport trunk native vlan 99' and SW2 is still at the default"
           - "SW1 allows only VLAN 99 on the trunk"
@@ -573,7 +573,7 @@ units:
         why: "The numbers in brackets are each side's native VLAN: 99 on SW1 and the default, 1, on SW2. Untagged frames from VLAN 99 on SW1 land in VLAN 1 on SW2. Set the same native VLAN on both ends."
       - id: cn-2a-q04
         type: mcq
-        q: "On a router-on-a-stick, hosts in VLAN 20 (192.168.20.0/24) cannot reach their gateway. The router has: 'interface Gi0/0.20' / 'encapsulation dot1Q 30' / 'ip address 192.168.20.1 255.255.255.0'. What is wrong?"
+        q: "Refer to the exhibit. On a router-on-a-stick, hosts in VLAN 20 (192.168.20.0/24) cannot reach their gateway. The router has: 'interface Gi0/0.20' / 'encapsulation dot1Q 30' / 'ip address 192.168.20.1 255.255.255.0'. What is the cause of the problem?"
         choices:
           - "The subinterface number must be 30 to match the tag"
           - "Subinterfaces cannot have IP addresses"
@@ -583,7 +583,7 @@ units:
         why: "The VLAN is set by 'encapsulation dot1Q', not by the subinterface number, which is only a local label. This subinterface receives VLAN 30 frames, so VLAN 20 hosts never reach 192.168.20.1. Change the line to 'encapsulation dot1Q 20'."
       - id: cn-2a-q05
         type: mcq
-        q: "'show interfaces trunk' on SW1 shows 'Vlans allowed on trunk: 10,20'. VLAN 30 must now cross the link as well, without interrupting VLANs 10 and 20. Which command should be entered on the trunk port?"
+        q: "Refer to the exhibit. 'show interfaces trunk' on SW1 shows 'Vlans allowed on trunk: 10,20'. VLAN 30 must now cross the link as well, without interrupting VLANs 10 and 20. Which command should be entered on the trunk port?"
         choices:
           - "switchport trunk allowed vlan 30"
           - "switchport trunk allowed vlan add 30"
@@ -593,7 +593,7 @@ units:
         why: "The 'add' keyword appends to the existing list. Without it the command replaces the list, leaving only VLAN 30 and cutting off 10 and 20."
       - id: cn-2a-m01
         type: multi
-        q: "On a Layer 3 switch, 'interface vlan 10' has an IP address and 'no shutdown' but shows down/down. Which TWO conditions must be met before it comes up/up?"
+        q: "On a Layer 3 switch, 'interface vlan 10' has an IP address and 'no shutdown' but shows down/down. Which two conditions must be met before the SVI comes up/up? (Choose two.)"
         choices:
           - "VLAN 10 exists and is active in the VLAN database"
           - "At least one access or trunk port carrying VLAN 10 is up and in the forwarding state"
@@ -605,7 +605,7 @@ units:
 
       - id: cn-1a-m01
         type: multi
-        q: "Which TWO frames will a switch flood out of every port in the VLAN except the one on which the frame arrived?"
+        q: "Which two frames does a switch flood out of every port in the VLAN except the port on which the frame arrived? (Choose two.)"
         choices:
           - "A frame addressed to ffff.ffff.ffff"
           - "A unicast frame whose destination MAC is not in the MAC address table"
@@ -684,7 +684,7 @@ units:
         why: "Priority is compared first and the lowest wins: 28682 beats 32778. The MAC address is only a tie-breaker between equal priorities, in which case SW1 would have won."
       - id: cn-2b-q02
         type: mcq
-        q: "Two switches are joined by two links. Both switches have 'channel-group 1 mode passive' on the member ports, and 'show etherchannel summary' shows Po1 down. Which change brings the bundle up?"
+        q: "Two switches are connected by two links. Both switches have 'channel-group 1 mode passive' on the member ports, and 'show etherchannel summary' shows Po1 down. Which change brings the bundle up?"
         choices:
           - "Change one switch to 'channel-group 1 mode active'"
           - "Change one switch to 'channel-group 1 mode desirable'"
@@ -694,7 +694,7 @@ units:
         why: "LACP passive only answers; at least one side must be active to start negotiating. 'desirable' and 'auto' are PAgP modes and 'on' uses no protocol at all, so none of them can form a bundle with an LACP passive partner."
       - id: cn-2b-q03
         type: mcq
-        q: "'show etherchannel summary' includes the line: '1  Po1(SU)  LACP  Gi0/1(P)  Gi0/2(P)'. What does it tell you?"
+        q: "Refer to the exhibit. 'show etherchannel summary' includes the line: '1  Po1(SU)  LACP  Gi0/1(P)  Gi0/2(P)'. What does this output indicate?"
         choices:
           - "A Layer 3 port-channel that is down, with both ports suspended"
           - "A Layer 2 port-channel with both ports running stand-alone"
@@ -704,7 +704,7 @@ units:
         why: "S means Layer 2 (switched) and U means in use; P means the port is bundled in the port-channel. A Layer 3 channel would show R, a down channel D, and stand-alone ports I."
       - id: cn-2b-q04
         type: mcq
-        q: "A user plugs a small desktop switch into a wall port. The port goes down and the access switch logs '%SPANTREE-2-BLOCK_BPDUGUARD: Received BPDU on port Gi0/7 with BPDU Guard enabled. Disabling port.' The desktop switch has been removed. With default settings, how is the port restored?"
+        q: "Refer to the exhibit. A user connects a small desktop switch to a wall port. The port goes down, and the access switch logs '%SPANTREE-2-BLOCK_BPDUGUARD: Received BPDU on port Gi0/7 with BPDU Guard enabled. Disabling port.' The desktop switch has been removed. With default settings, which action restores the port?"
         choices:
           - "It recovers by itself after 30 seconds"
           - "Enter 'shutdown' and then 'no shutdown' on Gi0/7"
@@ -714,7 +714,7 @@ units:
         why: "BPDU guard puts the port into err-disabled, and by default automatic err-disable recovery is off, so an administrator must bounce the port. PortFast is already there and does not clear the error state."
       - id: cn-2b-q05
         type: mcq
-        q: "On a non-root switch, 'show spanning-tree vlan 10' lists: 'Gi0/1  Root  FWD  4' and 'Gi0/2  Altn  BLK  4'. What happens if the link on Gi0/1 fails?"
+        q: "Refer to the exhibit. On a non-root switch, 'show spanning-tree vlan 10' lists: 'Gi0/1  Root  FWD  4' and 'Gi0/2  Altn  BLK  4'. What happens if the link on Gi0/1 fails?"
         choices:
           - "Gi0/2 waits 30 seconds in listening and learning before forwarding"
           - "The switch becomes the root bridge"
@@ -828,13 +828,13 @@ units:
 
       - id: cn-3a-q01
         type: mcq
-        q: "A router's table holds: 'O 10.1.0.0/16 [110/20] via 192.168.1.1' / 'S 10.1.2.0/24 [1/0] via 192.168.2.2' / 'O 10.1.2.128/25 [110/30] via 192.168.4.4' / 'S* 0.0.0.0/0 [1/0] via 192.168.3.3'. To which next hop is a packet for 10.1.2.200 sent?"
+        q: "Refer to the exhibit. A router's routing table holds: 'O 10.1.0.0/16 [110/20] via 192.168.1.1' / 'S 10.1.2.0/24 [1/0] via 192.168.2.2' / 'O 10.1.2.128/25 [110/30] via 192.168.4.4' / 'S* 0.0.0.0/0 [1/0] via 192.168.3.3'. To which next hop does the router send a packet for 10.1.2.200?"
         choices: ["192.168.1.1", "192.168.2.2", "192.168.3.3", "192.168.4.4"]
         answer: 3
         why: "10.1.2.200 lies inside all four entries, and the /25 (10.1.2.128 to 10.1.2.255) is the longest match. The static /24 has a better administrative distance, but AD only compares routes to the same prefix; it does not override a more specific route."
       - id: cn-3a-q02
         type: mcq
-        q: "'show ip route' on R1 reports 'Gateway of last resort is not set' and lists only 'C 192.168.1.0/24', 'L 192.168.1.1/32' and 'O 10.0.0.0/8 [110/2] via 192.168.1.2'. A host on the LAN sends a packet to 8.8.8.8. What does R1 do?"
+        q: "Refer to the exhibit. 'show ip route' on R1 reports 'Gateway of last resort is not set' and lists only 'C 192.168.1.0/24', 'L 192.168.1.1/32' and 'O 10.0.0.0/8 [110/2] via 192.168.1.2'. A host on the LAN sends a packet to 8.8.8.8. What does R1 do with the packet?"
         choices:
           - "Drops the packet and returns an ICMP destination unreachable message"
           - "Forwards it to 192.168.1.2, the only learned next hop"
@@ -844,7 +844,7 @@ units:
         why: "8.8.8.8 matches no entry and there is no default route, so the router discards the packet and notifies the sender. Routers never flood unknown destinations the way switches do."
       - id: cn-3a-q03
         type: mcq
-        q: "A router learns 10.5.0.0/24 from OSPF with a metric of 20 and from RIP with a metric of 2. Which route goes into the routing table, and why?"
+        q: "A router learns 10.5.0.0/24 from OSPF with a metric of 20 and from RIP with a metric of 2. Which route is installed in the routing table, and why?"
         choices:
           - "The RIP route, because its metric is lower"
           - "Both, because the prefixes are identical"
@@ -854,7 +854,7 @@ units:
         why: "Between different sources the administrative distance decides: OSPF is 110 and RIP is 120. Metrics from different protocols measure different things (cost against hop count) and are never compared with each other."
       - id: cn-3a-q04
         type: mcq
-        q: "What does this entry say? 'D 10.4.4.0/24 [90/3072] via 10.1.1.2, 00:12:01, GigabitEthernet0/1'"
+        q: "Refer to the exhibit. A routing table contains the entry 'D 10.4.4.0/24 [90/3072] via 10.1.1.2, 00:12:01, GigabitEthernet0/1'. Which statement describes this entry?"
         choices:
           - "A directly connected network with a cost of 3072"
           - "An EIGRP route with administrative distance 90 and metric 3072"
@@ -864,7 +864,7 @@ units:
         why: "D is the code for EIGRP (from its DUAL algorithm), and the brackets are [administrative distance/metric]. Connected routes use the code C, OSPF routes use O with a distance of 110, and the age is the 00:12:01 field."
       - id: cn-3a-q05
         type: mcq
-        q: "OSPF offers a router two paths to 172.16.9.0/24, through different neighbours, each with a total cost of 30. What appears in the routing table?"
+        q: "OSPF offers a router two paths to 172.16.9.0/24, through different neighbors, each with a total cost of 30. What appears in the routing table?"
         choices:
           - "Only the path through the neighbour with the higher router ID"
           - "Only the path that was learned first"
@@ -874,7 +874,7 @@ units:
         why: "Routes to the same prefix from the same protocol with an equal metric are all installed (up to four by default) and the router load-balances across them. This is equal-cost multipath."
       - id: cn-3a-m01
         type: multi
-        q: "Which TWO route sources have a default administrative distance lower than OSPF's 110?"
+        q: "Which two route sources have a default administrative distance lower than OSPF's 110? (Choose two.)"
         choices: ["RIP", "Static route", "Internal EIGRP", "External EIGRP", "Internal BGP"]
         answers: [1, 2]
         why: "Static routes are 1 and internal EIGRP is 90. RIP is 120, external EIGRP is 170 and internal BGP is 200, all less trusted than OSPF."
@@ -934,7 +934,7 @@ units:
 
       - id: cn-3b-q01
         type: mcq
-        q: "R1 has 'ip route 10.20.30.0 255.255.255.0 172.16.1.2' in its running configuration, but 'show ip route' has no entry for 10.20.30.0. 'show ip interface brief' shows the interface in 172.16.1.0/30 as 'down down'. Why is the route missing?"
+        q: "Refer to the exhibit. R1 has 'ip route 10.20.30.0 255.255.255.0 172.16.1.2' in its running configuration, but 'show ip route' has no entry for 10.20.30.0. 'show ip interface brief' shows the interface in 172.16.1.0/30 as 'down down'. Why is the route missing?"
         choices:
           - "Static routes appear only after a reload"
           - "The next hop cannot be resolved, so the route is not installed"
@@ -944,7 +944,7 @@ units:
         why: "A static route is placed in the table only while its next-hop address can be reached through another route. With the connected network 172.16.1.0/30 gone, 172.16.1.2 is unresolvable. The route returns by itself when the interface comes up."
       - id: cn-3b-q02
         type: mcq
-        q: "A router learns 10.50.0.0/16 from OSPF over its primary link. Which command adds a backup through 203.0.113.1 that is used only if the OSPF route disappears?"
+        q: "A router learns 10.50.0.0/16 from OSPF over its primary link. An engineer must add a backup route through 203.0.113.1 that is used only if the OSPF route disappears. Which command meets the requirement?"
         choices:
           - "ip route 10.50.0.0 255.255.0.0 203.0.113.1"
           - "ip route 10.50.0.0 255.255.0.0 203.0.113.1 100"
@@ -954,7 +954,7 @@ units:
         why: "The backup must have a distance above OSPF's 110, so 120 works. With no value (distance 1) or with 100 the static route would replace the OSPF route at once, and a distance of 255 means 'unusable': the route is never installed."
       - id: cn-3b-q03
         type: mcq
-        q: "PC1 (192.168.1.10) is on R1's LAN and PC2 (192.168.2.10) is on R2's LAN. R1 and R2 share 10.0.0.0/30. R1 has 'ip route 192.168.2.0 255.255.255.0 10.0.0.2'. R2 has only its connected routes. PC1 pings PC2 and gets no reply. Why?"
+        q: "PC1 (192.168.1.10) is on R1's LAN and PC2 (192.168.2.10) is on R2's LAN. R1 and R2 share 10.0.0.0/30. R1 has 'ip route 192.168.2.0 255.255.255.0 10.0.0.2'. R2 has only its connected routes. PC1 pings PC2 and receives no reply. Why does the ping fail?"
         choices:
           - "R1 drops the echo request, because R2's LAN is not directly connected"
           - "R1 needs a default route as well as the static route"
@@ -964,7 +964,7 @@ units:
         why: "R1 can deliver the request, and PC2 answers through its gateway R2. R2 knows only 10.0.0.0/30 and 192.168.2.0/24, so it discards the reply. Add 'ip route 192.168.1.0 255.255.255.0 10.0.0.1' on R2."
       - id: cn-3b-q04
         type: mcq
-        q: "Which command configures an IPv6 default route towards 2001:db8:ffff::1?"
+        q: "Which command configures an IPv6 default route toward 2001:db8:ffff::1?"
         choices:
           - "ipv6 route ::/0 2001:db8:ffff::1"
           - "ipv6 route ::/128 2001:db8:ffff::1"
@@ -974,7 +974,7 @@ units:
         why: "::/0 is the all-zeros prefix with a length of zero, the IPv6 equivalent of 0.0.0.0 0.0.0.0. ::/128 is the single unspecified address, and ::1 is the loopback address."
       - id: cn-3b-q05
         type: mcq
-        q: "An engineer enters 'ipv6 route 2001:db8:2::/64 fe80::2' and IOS rejects it, asking for an interface. Which command is accepted?"
+        q: "An engineer enters 'ipv6 route 2001:db8:2::/64 fe80::2', and IOS rejects the command and asks for an interface. Which command does IOS accept?"
         choices:
           - "ipv6 route 2001:db8:2::/64 fe80::2 link-local"
           - "ipv6 route 2001:db8:2::/64 GigabitEthernet0/0 fe80::2"
@@ -984,7 +984,7 @@ units:
         why: "A link-local address exists on every link, so the router cannot tell which link fe80::2 is on. Naming the exit interface before the next hop makes the route fully specified."
       - id: cn-3b-o01
         type: order
-        q: "A router receives a frame carrying an IP packet for a remote network reached through an Ethernet next hop. Put what the router does in order."
+        q: "A router receives a frame that carries an IP packet for a remote network reached through an Ethernet next hop. Place the steps the router performs in the correct order."
         steps:
           - "Remove the incoming frame's header and trailer to get the IP packet"
           - "Find the longest matching route for the destination IP address"
@@ -1070,7 +1070,7 @@ units:
         why: "The wildcard is 255.255.255.255 minus the mask: 255.255.255.252 becomes 0.0.0.3, which matches 172.16.5.0 to 172.16.5.3. The network command takes a wildcard mask, not a subnet mask."
       - id: cn-3c-q02
         type: mcq
-        q: "R1 and R2 share an Ethernet link in area 0 and both are up/up, but neither lists the other in 'show ip ospf neighbor'. 'show ip ospf interface' on R1 shows 'Hello 10, Dead 40'; on R2 it shows 'Hello 5, Dead 20'. R1 uses 'router ospf 1' and R2 'router ospf 20'. What prevents the adjacency?"
+        q: "Refer to the exhibit. R1 and R2 share an Ethernet link in area 0 and both are up/up, but neither lists the other in 'show ip ospf neighbor'. 'show ip ospf interface' on R1 shows 'Hello 10, Dead 40'; on R2 it shows 'Hello 5, Dead 20'. R1 uses 'router ospf 1' and R2 'router ospf 20'. What prevents the neighbor adjacency?"
         choices:
           - "The process IDs are different"
           - "The router IDs are different"
@@ -1080,13 +1080,13 @@ units:
         why: "Hello and dead intervals must match or hellos from the other router are ignored. Process IDs are local and need not match, and router IDs must in fact be different."
       - id: cn-3c-q03
         type: mcq
-        q: "A router has Loopback0 1.1.1.1, Loopback1 10.10.10.10 and GigabitEthernet0/0 192.168.1.1, all up, and no 'router-id' command. OSPF is started. What router ID does it choose?"
+        q: "A router has Loopback0 1.1.1.1, Loopback1 10.10.10.10 and GigabitEthernet0/0 192.168.1.1, all up, and no 'router-id' command. OSPF is started. Which router ID does OSPF choose?"
         choices: ["10.10.10.10", "1.1.1.1", "192.168.1.1", "0.0.0.0"]
         answer: 0
         why: "With no manual setting, the highest loopback address wins: 10.10.10.10. Physical interface addresses are considered only when there is no loopback at all, even if they are numerically higher."
       - id: cn-3c-q04
         type: mcq
-        q: "A network has FastEthernet and GigabitEthernet links, and OSPF treats them as equally good. Which change, made on every router, lets OSPF prefer the faster links?"
+        q: "A network has FastEthernet and GigabitEthernet links, and OSPF treats them as equally good. Which change, made on every router, enables OSPF to prefer the faster links?"
         choices:
           - "'ip ospf priority 255' on the GigabitEthernet interfaces"
           - "'auto-cost reference-bandwidth 10000' under the OSPF process"
@@ -1096,7 +1096,7 @@ units:
         why: "With the default 100 Mbps reference both link types cost 1. Raising the reference to 10000 Mbps gives GigabitEthernet a cost of 10 and FastEthernet 100. Priority affects only the DR election, and a passive interface forms no neighbours at all."
       - id: cn-3c-m01
         type: multi
-        q: "Which THREE settings must match before two OSPF routers on the same Ethernet link can become neighbours?"
+        q: "Which three settings must match before two OSPF routers on the same Ethernet link can become neighbors? (Choose three.)"
         choices:
           - "Area ID"
           - "Hello and dead intervals"
@@ -1108,7 +1108,7 @@ units:
         why: "Hellos are accepted only if area, timers and the subnet and mask agree. The process ID is local, the cost may differ at each end, and router IDs must be different, not equal."
       - id: cn-3c-o01
         type: order
-        q: "Put these OSPF neighbour states in the order a router passes through them on the way to a full adjacency."
+        q: "Place the OSPF neighbor states in the correct order, as a router passes through them on the way to a full adjacency."
         steps: ["Init", "2-Way", "ExStart", "Exchange", "Loading", "Full"]
         why: "A hello is seen (Init), then seen to list this router (2-Way). The pair choose who leads the database exchange (ExStart), swap database summaries (Exchange), request the missing LSAs (Loading) and finish with identical databases (Full)."
 
@@ -1167,7 +1167,7 @@ units:
 
       - id: cn-3d-q01
         type: mcq
-        q: "Three routers with router IDs 1.1.1.1, 2.2.2.2 and 3.3.3.3 are powered on together on one Ethernet segment. All have the default OSPF priority. Which become DR and BDR?"
+        q: "Three routers with router IDs 1.1.1.1, 2.2.2.2 and 3.3.3.3 are powered on together on one Ethernet segment. All have the default OSPF priority. Which routers become the DR and the BDR?"
         choices:
           - "DR 1.1.1.1, BDR 2.2.2.2"
           - "DR 3.3.3.3, BDR 1.1.1.1"
@@ -1177,7 +1177,7 @@ units:
         why: "With equal priorities the highest router ID becomes DR and the next highest BDR. Lowest-wins is the rule for the spanning-tree root bridge, not for OSPF."
       - id: cn-3d-q02
         type: mcq
-        q: "An Ethernet segment already has a DR and a BDR. A new router with 'ip ospf priority 255' is connected and forms adjacencies. What is its role?"
+        q: "An Ethernet segment already has a DR and a BDR. A new router with 'ip ospf priority 255' is connected and forms adjacencies. What is the role of the new router?"
         choices:
           - "It becomes DR immediately"
           - "It becomes BDR immediately and the old BDR steps down"
@@ -1187,7 +1187,7 @@ units:
         why: "The DR election is not preemptive: existing DR and BDR keep their roles whatever arrives later. The high priority counts only when a role falls vacant: if the DR fails, the BDR is promoted and the new router wins the BDR election; if the BDR fails, the new router takes that role."
       - id: cn-3d-q03
         type: mcq
-        q: "On R1, 'show ip ospf neighbor' shows: '2.2.2.2  1  2WAY/DROTHER', '3.3.3.3  1  FULL/BDR', '4.4.4.4  1  FULL/DR', all on Gi0/0. What is true?"
+        q: "Refer to the exhibit. On R1, 'show ip ospf neighbor' shows: '2.2.2.2  1  2WAY/DROTHER', '3.3.3.3  1  FULL/BDR', '4.4.4.4  1  FULL/DR', all on Gi0/0. Which statement is true?"
         choices:
           - "R1 is the DR and has a problem with 2.2.2.2"
           - "R1 is a DROTHER and everything is normal"
@@ -1203,7 +1203,7 @@ units:
         why: "A point-to-point network type has no DR or BDR, so the role part of the state is a dash. FULL/DR or FULL/BDR would appear if the link had been left as the default broadcast type."
       - id: cn-3d-q05
         type: mcq
-        q: "R1 (HSRP priority 110) and R2 (priority 100) share group 1. R1 fails, R2 becomes active, and R1 later returns, yet R2 remains active. Which command on R1 makes it take the active role back?"
+        q: "R1 (HSRP priority 110) and R2 (priority 100) share group 1. R1 fails, R2 becomes active, and R1 later returns, yet R2 remains active. Which command on R1 enables it to take back the active role?"
         choices:
           - "standby 1 priority 255"
           - "standby 1 ip 10.1.1.1"
@@ -1254,7 +1254,7 @@ units:
 
       - id: cn-4a-q01
         type: mcq
-        q: "A router has: 'ip nat pool POOL 203.0.113.1 203.0.113.6 netmask 255.255.255.248' / 'access-list 1 permit 10.0.0.0 0.0.0.255' / 'ip nat inside source list 1 pool POOL' / 'interface Gi0/0 (LAN): ip nat inside' / 'interface Gi0/1 (WAN): no NAT command'. Inside hosts reach nothing on the internet and the translation table is empty. What is missing?"
+        q: "Refer to the exhibit. A router has: 'ip nat pool POOL 203.0.113.1 203.0.113.6 netmask 255.255.255.248' / 'access-list 1 permit 10.0.0.0 0.0.0.255' / 'ip nat inside source list 1 pool POOL' / 'interface Gi0/0 (LAN): ip nat inside' / 'interface Gi0/1 (WAN): no NAT command'. Inside hosts reach nothing on the internet, and the translation table is empty. Which configuration is missing?"
         choices:
           - "'ip nat outside' on Gi0/1"
           - "The 'overload' keyword on the source list"
@@ -1264,7 +1264,7 @@ units:
         why: "Translation happens only for packets that travel from an interface marked inside to one marked outside. The WAN interface has no marking, so nothing is translated. 'overload' matters when a pool runs out, not when the table is empty."
       - id: cn-4a-q02
         type: mcq
-        q: "Dynamic NAT uses a pool of six public addresses, with no 'overload' keyword. Six inside hosts have active translations. A seventh host now tries to reach the internet. What happens?"
+        q: "Dynamic NAT uses a pool of six public addresses, with no 'overload' keyword. Six inside hosts have active translations. A seventh host now tries to reach the internet. What is the result?"
         choices:
           - "It shares the first host's public address using a different port"
           - "It is sent out with its private address untranslated"
@@ -1274,7 +1274,7 @@ units:
         why: "Without overload each inside host holds a whole pool address. When the pool is exhausted, further hosts cannot be translated and their packets are discarded until an entry times out. Sharing one address by port is PAT, which needs 'overload'."
       - id: cn-4a-q03
         type: mcq
-        q: "'show ip nat translations' lists two lines: 'tcp 203.0.113.5:51000  10.0.0.10:51000  198.51.100.7:443  198.51.100.7:443' and 'tcp 203.0.113.5:1024  10.0.0.11:51000  198.51.100.7:443  198.51.100.7:443'. The columns are inside global, inside local, outside local, outside global. Which kind of NAT is in use?"
+        q: "Refer to the exhibit. 'show ip nat translations' lists two lines: 'tcp 203.0.113.5:51000  10.0.0.10:51000  198.51.100.7:443  198.51.100.7:443' and 'tcp 203.0.113.5:1024  10.0.0.11:51000  198.51.100.7:443  198.51.100.7:443'. The columns are inside global, inside local, outside local, outside global. Which type of NAT is in use?"
         choices:
           - "Static NAT"
           - "Dynamic NAT from a pool, without overload"
@@ -1339,7 +1339,7 @@ units:
         why: "When both exist, the hashed enable secret is used and the enable password is ignored. That is why the secret should always be set: the plain enable password is stored in clear text or weak type 7."
       - id: cn-5a-q02
         type: mcq
-        q: "A switch has 'line vty 0 4' / 'login' / 'transport input telnet', and no password on the lines. What happens when an administrator opens a Telnet session to it?"
+        q: "Refer to the exhibit. A switch has 'line vty 0 4' / 'login' / 'transport input telnet', and no password on the lines. What happens when a network administrator opens a Telnet session to the switch?"
         choices:
           - "The session opens with no password prompt"
           - "The session is refused with 'Password required, but none set'"
@@ -1349,7 +1349,7 @@ units:
         why: "'login' tells the line to check its own password, and with none configured IOS refuses the connection. A prompt for a username would need 'login local', and access with no prompt at all would need 'no login'."
       - id: cn-5a-q03
         type: mcq
-        q: "A help-desk technician logs in to a router through a AAA server. The server then allows her to run 'show' commands but rejects 'configure terminal'. Which AAA function made that decision?"
+        q: "A help-desk technician logs in to a router through a AAA server. The server then allows the technician to run 'show' commands but rejects 'configure terminal'. Which AAA function makes that decision?"
         choices: ["Authentication", "Accounting", "Auditing", "Authorization"]
         answer: 3
         why: "Authorization decides what an already identified user may do. Authentication only proved who she is, and accounting merely records what she did."
@@ -1368,7 +1368,7 @@ units:
 
       - id: cn-2c-q03
         type: mcq
-        q: "An auditor finds this on a router: 'line vty 0 4' / 'transport input telnet ssh' / 'login local'. Policy demands that remote CLI sessions are always encrypted. Which change meets the policy?"
+        q: "Refer to the exhibit. An auditor finds this configuration on a router: 'line vty 0 4' / 'transport input telnet ssh' / 'login local'. Policy requires that remote CLI sessions are always encrypted. Which change meets the policy?"
         choices:
           - "transport input all"
           - "transport output ssh"
@@ -1378,14 +1378,14 @@ units:
         why: "'transport input ssh' makes the vty lines accept SSH only, which removes clear-text Telnet. 'transport output' controls sessions started from the router, not into it, and 'none' would lock out all remote CLI access."
       - id: cn-2c-m01
         type: multi
-        q: "Which TWO methods give encrypted management access to a network device?"
+        q: "Which two methods provide encrypted management access to a network device? (Choose two.)"
         choices: ["Telnet", "SSH", "HTTP", "HTTPS", "TFTP"]
         answers: [1, 3]
         why: "SSH encrypts the CLI session and HTTPS encrypts the web interface. Telnet and HTTP send everything, passwords included, in clear text, and TFTP is an unauthenticated file-transfer protocol, not a management session."
 
       - id: cn-4b-q02
         type: mcq
-        q: "An engineer preparing SSH types 'hostname R1' and then 'crypto key generate rsa'. IOS replies '% Please define a domain-name first.' Which command is needed before the keys can be generated?"
+        q: "Refer to the exhibit. An engineer preparing SSH enters 'hostname R1' and then 'crypto key generate rsa'. IOS returns '% Please define a domain-name first.' Which command is needed before the keys can be generated?"
         choices:
           - "ip ssh version 2"
           - "username admin secret Str0ngPass"
@@ -1447,7 +1447,7 @@ units:
 
       - id: cn-5b-q01
         type: mcq
-        q: "To block one department, an engineer configures only 'access-list 10 deny 192.168.1.0 0.0.0.255' and applies it outbound on the server-facing interface. Now no subnet at all can reach the servers. Why?"
+        q: "To block one department, an engineer configures only 'access-list 10 deny 192.168.1.0 0.0.0.255' and applies it outbound on the server-facing interface. Now no subnet at all can reach the servers. What is the cause?"
         choices:
           - "Standard ACLs cannot be applied outbound on a server-facing port"
           - "The wildcard mask 0.0.0.255 matches every source address"
@@ -1457,7 +1457,7 @@ units:
         why: "Every ACL ends with an unseen 'deny any'. With no permit statement nothing can pass. Adding 'access-list 10 permit any' after the deny line restores the other subnets."
       - id: cn-5b-q02
         type: mcq
-        q: "An ACL reads, in this order: 'access-list 100 permit ip any any' then 'access-list 100 deny tcp any host 10.1.1.5 eq 23'. It is applied inbound on the user-facing interface. Can users open a Telnet session to 10.1.1.5?"
+        q: "Refer to the exhibit. An ACL reads, in this order: 'access-list 100 permit ip any any' then 'access-list 100 deny tcp any host 10.1.1.5 eq 23'. It is applied inbound on the user-facing interface. Can users open a Telnet session to 10.1.1.5?"
         choices:
           - "No, because deny lines are always evaluated before permit lines"
           - "No, because the more specific line takes precedence"
@@ -1489,7 +1489,7 @@ units:
         why: "A wildcard of 0.0.3.255 lets the last two bits of the third octet vary, so the line matches 172.16.8.0 to 172.16.11.255. 172.16.11.200 is inside; 172.16.7.255 is just below the range and 172.16.12.1 just above."
       - id: cn-5b-q06
         type: mcq
-        q: "The Sales LAN is attached to R1's Gi0/0. An extended ACL must stop Sales from reaching a server that sits three routers away, while using as little bandwidth as possible on blocked traffic. Where should it be applied?"
+        q: "The Sales LAN is attached to R1's Gi0/0. An extended ACL must stop Sales from reaching a server that sits three routers away, while using as little bandwidth as possible on blocked traffic. Where should the ACL be applied?"
         choices:
           - "Outbound on the interface of the last router, facing the server"
           - "Inbound on the server's own switch port"
@@ -1545,7 +1545,7 @@ units:
 
       - id: cn-5c-q01
         type: mcq
-        q: "'show port-security interface Gi0/3' shows: 'Port Status: Secure-shutdown' / 'Violation Mode: Shutdown' / 'Maximum MAC Addresses: 1' / 'Security Violation Count: 1'. What has happened, and what restores the port once the cause is removed?"
+        q: "Refer to the exhibit. 'show port-security interface Gi0/3' shows: 'Port Status: Secure-shutdown' / 'Violation Mode: Shutdown' / 'Maximum MAC Addresses: 1' / 'Security Violation Count: 1'. What has happened, and what restores the port once the cause is removed?"
         choices:
           - "A second MAC address appeared; the port is err-disabled until it is shut and re-enabled"
           - "The cable was unplugged; the port recovers when it is reconnected"
@@ -1555,7 +1555,7 @@ units:
         why: "Secure-shutdown means a violation put the port into err-disabled: with a maximum of one address, a second source MAC is a violation. By default it stays down until an administrator enters 'shutdown' and 'no shutdown'."
       - id: cn-5c-q02
         type: mcq
-        q: "After 'ip dhcp snooping' and 'ip dhcp snooping vlan 10' are entered on an access switch, clients in VLAN 10 stop receiving addresses. The legitimate DHCP server is reached through uplink Gi0/24. What is the fix?"
+        q: "After an engineer enters 'ip dhcp snooping' and 'ip dhcp snooping vlan 10' on an access switch, clients in VLAN 10 stop receiving addresses. The legitimate DHCP server is reached through uplink Gi0/24. Which action resolves the issue?"
         choices:
           - "'ip dhcp snooping trust' on every client port"
           - "'ip helper-address' on Gi0/24"
@@ -1565,13 +1565,13 @@ units:
         why: "All ports are untrusted by default, so the server's offers arriving on the uplink are being dropped. Trust the uplink only. Trusting the client ports would defeat the feature by allowing a rogue server on any of them."
       - id: cn-5c-q03
         type: mcq
-        q: "A port must silently discard frames from unauthorised MAC addresses while staying up, without sending a log message or increasing the violation counter. Which violation mode does this?"
+        q: "A port must silently discard frames from unauthorized MAC addresses while staying up, without sending a log message or increasing the violation counter. Which violation mode meets these requirements?"
         choices: ["shutdown", "protect", "restrict", "sticky"]
         answer: 1
         why: "Protect drops the offending frames and does nothing else. Restrict also drops them but logs and counts each violation, and shutdown err-disables the port. Sticky is a way of learning addresses, not a violation mode."
       - id: cn-5c-m01
         type: multi
-        q: "An access port has only 'switchport mode access' and 'switchport port-security' configured. Which TWO statements describe the defaults now in force?"
+        q: "An access port has only 'switchport mode access' and 'switchport port-security' configured. Which two statements describe the defaults now in force? (Choose two.)"
         choices:
           - "At most one MAC address is allowed"
           - "A violation puts the port into err-disabled"
@@ -1626,7 +1626,7 @@ units:
 
       - id: cn-4b-q01
         type: mcq
-        q: "A switch is configured with 'logging host 10.1.1.50' and 'logging trap 4'. Which of these messages is sent to the syslog server?"
+        q: "A switch is configured with 'logging host 10.1.1.50' and 'logging trap 4'. Which message is sent to the syslog server?"
         choices:
           - "%LINEPROTO-5-UPDOWN"
           - "%LINK-3-UPDOWN"
@@ -1636,7 +1636,7 @@ units:
         why: "'logging trap 4' sends severity 4 (warning) and everything more urgent, that is 0 to 4. The number in the middle of the message is its severity: 3 qualifies, while 5 and 6 are less urgent and are not sent."
       - id: cn-4x-q14
         type: mcq
-        q: "A policy says that all polling of switches by the management station must be authenticated per user and encrypted. Which choice meets it?"
+        q: "A policy requires that all polling of switches by the management station is authenticated per user and encrypted. Which option meets the policy?"
         choices:
           - "SNMPv2c with a read-write community string"
           - "SNMPv3 at the authPriv level"
@@ -1646,7 +1646,7 @@ units:
         why: "Only SNMPv3 has user-based security, and only its authPriv level adds encryption (privacy) to authentication. authNoPriv authenticates but sends the data in clear text, and a v2c community string is itself sent in clear text."
       - id: cn-4x-q15
         type: mcq
-        q: "A switch has 'snmp-server community NetMon ro'. The management station reads interface counters without trouble, but its attempt to change an interface description by SNMP is rejected. Why?"
+        q: "A switch has 'snmp-server community NetMon ro'. The management station reads interface counters without trouble, but its attempt to change an interface description by SNMP is rejected. Why is the change rejected?"
         choices:
           - "SNMP Set messages use UDP port 162, which the switch has closed"
           - "SNMP version 2c can read objects but can never modify a device"
@@ -1656,7 +1656,7 @@ units:
         why: "'ro' allows Get requests only; a Set needs a community configured with 'rw'. Get and Set both go to the agent on UDP 161. Port 162 is where the management station listens for traps and informs."
       - id: cn-4x-q16
         type: mcq
-        q: "An administrator connected by SSH enables 'debug ip ospf adj' while a neighbour is flapping, but sees no output. A colleague at the console sees the debug messages scroll past. What should the SSH user enter?"
+        q: "A network administrator connected by SSH enables 'debug ip ospf adj' while a neighbor is flapping, but sees no output. A colleague at the console sees the debug messages scroll past. Which command should the SSH user enter?"
         choices:
           - "logging synchronous"
           - "logging trap debugging"
@@ -1666,7 +1666,7 @@ units:
         why: "Log and debug messages go to the console by default but reach a vty session only after that session enters 'terminal monitor'. 'logging trap' sets the level sent to a syslog server, and 'logging synchronous' only stops messages from breaking up typed input."
       - id: cn-4x-q17
         type: mcq
-        q: "A log shows '*Nov 25 10:14:02.123: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down'. How is '%LINEPROTO-5-UPDOWN' read?"
+        q: "Refer to the exhibit. A log shows '*Nov 25 10:14:02.123: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down'. How is '%LINEPROTO-5-UPDOWN' interpreted?"
         choices:
           - "Facility LINEPROTO, severity 5 (notification), mnemonic UPDOWN"
           - "Mnemonic LINEPROTO, severity 5 (notification), facility UPDOWN"
@@ -1686,7 +1686,7 @@ units:
         why: "Each destination has its own threshold and takes messages at that level or more urgent. A severity 5 message passes the buffer's level 6, but is less urgent than the console's level 2 and the server's level 4, so it appears only in 'show logging'."
       - id: cn-4b-q07
         type: mcq
-        q: "The syslog server files messages by facility: local5 goes to network.log and everything else to a catch-all file. Every router message lands in the catch-all. Which router command fixes it?"
+        q: "The syslog server files messages by facility: local5 goes to network.log and everything else to a catch-all file. Every router message lands in the catch-all file. Which router command resolves the issue?"
         choices:
           - "logging trap notifications"
           - "logging source-interface Loopback0"
@@ -1696,7 +1696,7 @@ units:
         why: "IOS sends syslog with facility local7 unless 'logging facility' names another, and the server sorts on that field, so 'logging facility local7' only restates the default. 'logging trap' sets which severities are sent, and the source interface sets the sending address, not the facility."
       - id: cn-4b-q08
         type: mcq
-        q: "A switch has 'snmp-server group NMS v3 priv' and 'snmp-server user mon1 NMS v3 auth sha AuthPass1 priv aes 128 PrivPass1'. What does user mon1 get?"
+        q: "A switch has 'snmp-server group NMS v3 priv' and 'snmp-server user mon1 NMS v3 auth sha AuthPass1 priv aes 128 PrivPass1'. What is the effect of this configuration for user mon1?"
         choices:
           - "SNMPv3 authPriv: every request authenticated and encrypted"
           - "SNMPv3 with authentication only; requests travel in clear text"
@@ -1706,7 +1706,7 @@ units:
         why: "The group is at the priv level and the user has both an authentication password (SHA) and a privacy password (AES-128): authPriv, so every request is authenticated and encrypted. 'auth' alone would be authNoPriv, communities belong to versions 1 and 2c, and SNMPv3 has no level that encrypts without authenticating."
       - id: cn-4x-m01
         type: multi
-        q: "A switch has 'logging trap errors'. Which THREE of these severities are sent to the syslog server?"
+        q: "A switch has 'logging trap errors'. Which three severities are sent to the syslog server? (Choose three.)"
         choices: ["Emergency", "Warning", "Critical", "Notification", "Error", "Debugging"]
         answers: [0, 2, 4]
         why: "'errors' is level 3, so levels 0 to 3 are sent: emergency (0), alert (1), critical (2) and error (3). Warning (4), notification (5) and debugging (7) are less urgent than the threshold."
@@ -1755,7 +1755,7 @@ units:
 
       - id: cn-6a-q01
         type: mcq
-        q: "A campus moves from a traditional design to a controller-based one. What changes for the switches?"
+        q: "A campus moves from a traditional design to a controller-based one. Which statement describes the change for the switches?"
         choices:
           - "They stop forwarding frames themselves and send all user traffic through the controller"
           - "They lose their data plane but each keeps a fully independent control plane"
@@ -1775,7 +1775,7 @@ units:
         why: "Applications and scripts talk to the controller through its northbound API, normally REST over HTTPS. The southbound API is what the controller itself uses to reach the devices."
       - id: cn-6a-q04
         type: mcq
-        q: "The NTP server address must be changed on 200 switches. What is the main operational benefit of pushing the change with an automation tool instead of typing it on each switch?"
+        q: "A network engineer must change the NTP server address on 200 switches. What is the main operational benefit of pushing the change with an automation tool instead of typing it on each switch?"
         choices:
           - "The change no longer needs to be tested before it is rolled out"
           - "The switches no longer need a control plane"
@@ -1795,7 +1795,7 @@ units:
         why: "Predictive AI learns patterns from historical data and forecasts or flags what is likely to happen. The other three create new text or code from a prompt, which is generative AI."
       - id: cn-6a-m01
         type: multi
-        q: "Which TWO are southbound protocols that a controller can use to program or configure network devices?"
+        q: "Which two southbound protocols can a controller use to program or configure network devices? (Choose two.)"
         choices:
           - "NETCONF"
           - "OpenFlow"
@@ -1836,7 +1836,7 @@ units:
 
       - id: cn-6x-q19
         type: mcq
-        q: "A file begins with '---', followed by '- name: Set NTP', then '  hosts: access_switches' and an indented 'tasks:' list. What is this file?"
+        q: "Refer to the exhibit. A file begins with '---', followed by '- name: Set NTP', then '  hosts: access_switches' and an indented 'tasks:' list. What is this file?"
         choices:
           - "A Terraform configuration in HCL"
           - "A Puppet manifest"
@@ -1846,7 +1846,7 @@ units:
         why: "Three dashes, list items that start with a dash, and structure shown by indentation are YAML, and plays with 'hosts' and 'tasks' are how an Ansible playbook is laid out. HCL and JSON both mark structure with braces."
       - id: cn-6x-q20
         type: mcq
-        q: "An Ansible playbook that sets the NTP server is run twice against the same switches. The second run reports 'changed=0' for every host. What does that show?"
+        q: "Refer to the exhibit. An Ansible playbook that sets the NTP server is run twice against the same switches. The second run reports 'changed=0' for every host. What does this result indicate?"
         choices:
           - "The second run could not open an SSH session to any host"
           - "The playbook was skipped because of a YAML syntax error"
@@ -1856,7 +1856,7 @@ units:
         why: "Ansible modules are idempotent: they compare the device with the desired state and act only on a difference. After the first run nothing differs, so nothing is changed. A connection failure would be reported as unreachable, not as zero changes."
       - id: cn-6x-q21
         type: mcq
-        q: "Switches cannot run any extra software. Changes must be sent to them over SSH from a central server, as ordered tasks written in YAML. Which tool matches?"
+        q: "Switches cannot run any extra software. Changes must be sent to them over SSH from a central server, as ordered tasks written in YAML. Which tool meets these requirements?"
         choices: ["Ansible", "Puppet", "Chef", "Terraform"]
         answer: 0
         why: "Ansible is agentless, pushes over SSH from a control node, and runs the tasks of a YAML playbook in order. Puppet and Chef normally rely on an agent on the managed device, and Terraform describes resources in HCL."
@@ -1868,7 +1868,7 @@ units:
         why: "Puppet is the classic pull model: the agent contacts the Puppet server periodically and applies its manifest. Ansible pushes from a control node with no agent, and RESTCONF is a protocol rather than a configuration management tool."
       - id: cn-6x-q25
         type: mcq
-        q: "One playbook must give each of 50 switches its own hostname and management address, while the rest of the configuration stays identical. Which approach is BEST?"
+        q: "A network engineer must write one playbook that gives each of 50 switches its own hostname and management address, while the rest of the configuration stays identical. Which approach is BEST?"
         choices:
           - "A Jinja2 template filled from per-host variables"
           - "Fifty separate playbooks, one for each switch"

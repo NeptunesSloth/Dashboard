@@ -162,13 +162,13 @@ units:
 
       - id: np-4c-q01
         type: mcq
-        q: "A technician opens a newly installed switch's HTTPS management page and the browser warns that the issuer is unknown. The certificate's Issuer and Subject fields are identical. What kind of certificate is this?"
+        q: "A technician opens a newly installed switch's HTTPS management page, and the browser warns that the issuer is unknown. The certificate's Issuer and Subject fields are identical. Which of the following kinds of certificate is this?"
         choices: ["A revoked certificate", "A self-signed certificate", "An expired certificate", "A wildcard certificate"]
         answer: 1
         why: "When the issuer and the subject are the same, the device signed its own certificate, so no trusted authority vouches for it. An expired certificate produces a date warning, not an unknown-issuer warning."
       - id: np-4c-q02
         type: mcq
-        q: "A user signs in with a password and then types a six-digit code from a phone app. The app replaces the code with a new one every 30 seconds. What does the app use to work out each code?"
+        q: "A user signs in with a password and then types a six-digit code from a phone app. The app replaces the code with a new one every 30 seconds. Which of the following does the app use to work out each code?"
         choices:
           - "A shared secret combined with the current time"
           - "The phone's GPS position"
@@ -178,61 +178,61 @@ units:
         why: "Time-based authentication derives each code from a secret shared at enrolment plus the current time, which is why both clocks must agree. A signed assertion is how SAML passes on a login, not how a one-time code is produced."
       - id: np-4c-q03
         type: mcq
-        q: "In an open-plan office, a visitor waiting beside a desk watches an administrator type the firewall console password, and uses it later. Which technique is this?"
+        q: "In an open-plan office, a visitor waiting beside a desk watches a network administrator type the firewall console password and uses it later. Which of the following techniques is this?"
         choices: ["Phishing", "Tailgating", "Shoulder surfing", "Dumpster diving"]
         answer: 2
         why: "Shoulder surfing is watching someone enter or read sensitive information. Tailgating is also done in person, but it means following an authorised person through a controlled door."
       - id: np-4c-q04
         type: mcq
-        q: "A scan reports that a router still accepts the factory-default administrator password. In risk terminology, what is the default password?"
+        q: "A scan reports that a router still accepts the factory-default administrator password. In risk terminology, which of the following is the default password?"
         choices: ["A threat", "An exploit", "A risk", "A vulnerability"]
         answer: 3
         why: "A default password is a weakness waiting to be used, which is a vulnerability. An exploit is the technique or code that uses the weakness, and a threat is whoever or whatever might do so."
       - id: np-4c-q05
         type: mcq
-        q: "Warehouse tablets must lose access to the inventory application as soon as they are carried off the premises, whoever is signed in. Which control fits best?"
+        q: "Warehouse tablets must lose access to the inventory application as soon as they are carried off the premises, whoever is signed in. Which of the following controls BEST fits this requirement?"
         choices: ["Geofencing", "Time-based authentication", "MAC filtering", "Role-based access control"]
         answer: 0
         why: "Geofencing ties access to the device's physical location. MAC filtering identifies which device is connecting but knows nothing about where it is."
       - id: np-4c-q06
         type: mcq
-        q: "A café chain starts taking credit card payments at networked tills. Which requirement now applies to the network that carries the card data?"
+        q: "A café chain starts taking credit card payments at networked tills. Which of the following requirements now applies to the network that carries the card data?"
         choices: ["GDPR", "PCI DSS", "A data locality rule", "A service-level agreement"]
         answer: 1
         why: "PCI DSS applies to anyone who stores, processes or transmits cardholder data. GDPR concerns personal data in general and is not what sets the security requirements for card systems."
       - id: np-4c-q07
         type: mcq
-        q: "A US-based online shop sells to customers in France and stores their names, addresses and order history. Which regulation governs how that personal data must be handled?"
+        q: "A US-based online shop sells to customers in France and stores their names, addresses, and order history. Which of the following regulations governs how that personal data must be handled?"
         choices: ["PCI DSS", "HIPAA", "GDPR", "SOX"]
         answer: 2
         why: "GDPR protects the personal data of people in the EU even when the company handling it is based elsewhere. PCI DSS would cover the card numbers, but not names, addresses and order history."
       - id: np-4c-q08
         type: mcq
-        q: "A security team wants to observe how an intruder pivots between a fake web server, a fake database and a fake file share, all isolated from production. What should it build?"
+        q: "A security team wants to observe how an intruder pivots between a fake web server, a fake database, and a fake file share, all isolated from production. Which of the following should the team build?"
         choices: ["A honeypot", "A screened subnet", "A guest network", "A honeynet"]
         answer: 3
         why: "Several decoys joined into a decoy network make a honeynet, which is what reveals movement between systems. A honeypot is a single decoy host."
       - id: np-4c-q09
         type: mcq
-        q: "Staff who type the correct address of the company's bank arrive at a look-alike site. The internal resolver is found to be holding a false address record for the bank's name. Which attack is this?"
+        q: "Staff who type the correct address of the company's bank arrive at a look-alike site. The internal resolver is found to be holding a false address record for the bank's name. Which of the following attacks is this?"
         choices: ["DNS poisoning", "ARP poisoning", "Evil twin", "Phishing"]
         answer: 0
         why: "A false record planted in a resolver's cache is DNS poisoning. Phishing also leads to look-alike sites, but it needs a deceptive message with a link; here the users typed the right name."
       - id: np-4c-q10
         type: mcq
-        q: "A water utility runs a central system that gathers readings from pumping stations across a whole region and sends them control commands. What is this system called?"
+        q: "A water utility runs a central system that gathers readings from pumping stations across a whole region and sends them control commands. Which of the following describes this system?"
         choices: ["An IIoT sensor", "A BYOD fleet", "A SCADA system", "A honeynet"]
         answer: 2
         why: "Supervising and controlling widely spread industrial equipment from a central point is what SCADA does. IIoT sensors may feed such a system, but a single sensor does not supervise or control anything."
       - id: np-4c-q11
         type: mcq
-        q: "Malware enters one PC and within minutes has copied itself to dozens of others across the LAN, with nobody opening a file. Which type of malware behaves this way?"
+        q: "Malware enters one PC and within minutes has copied itself to dozens of others across the LAN, with nobody opening a file. Which of the following types of malware behaves this way?"
         choices: ["Trojan", "Worm", "Spyware", "Logic bomb"]
         answer: 1
         why: "A worm spreads by itself across the network. A Trojan depends on a user running a program that appears to be harmless."
       - id: np-4c-q12
         type: mcq
-        q: "Staff may connect personal phones at work, but those phones must reach only the internet and the mail service, never the file servers. Which design is best?"
+        q: "Staff may connect personal phones at work, but those phones must reach only the internet and the mail service, never the file servers. Which of the following designs is BEST?"
         choices:
           - "Put them on the staff VLAN and rely on file-share passwords"
           - "Put them on the management VLAN so that IT can monitor them"
@@ -242,7 +242,7 @@ units:
         why: "A separate BYOD segment with filtering enforces the limit at the network, whatever is on the phone. On the staff VLAN an unmanaged phone has the same network reach as a managed PC."
       - id: np-4c-q13
         type: mcq
-        q: "A data centre wants a physical control that stops an unauthorised person from entering, as opposed to recording that they did. Which should it choose?"
+        q: "A data center wants a physical control that stops an unauthorized person from entering, as opposed to recording that the person did. Which of the following should the data center choose?"
         choices:
           - "Surveillance cameras"
           - "A locking access control vestibule"
@@ -276,7 +276,7 @@ units:
     items:
       - id: np-4d-q01
         type: mcq
-        q: "A new firewall is placed between the access switches and the AAA server. Its log shows: DENY udp 10.0.9.11:49152 -> 10.0.1.5:1812. Administrators can still log in to the switches through the same server. Which service has MOST likely stopped working?"
+        q: "A new firewall is placed between the access switches and the AAA server. The firewall's log shows: DENY udp 10.0.9.11:49152 -> 10.0.1.5:1812. Administrators can still log in to the switches through the same server. Which of the following services has MOST likely stopped working?"
         choices:
           - "Per-command authorisation of administrators over TACACS+"
           - "Directory lookups over LDAP"
@@ -286,7 +286,7 @@ units:
         why: "UDP 1812 is RADIUS authentication, the usual back end for 802.1X. RADIUS accounting uses UDP 1813 and TACACS+ uses TCP 49, and neither appears in the denied entry."
       - id: np-4d-q02
         type: mcq
-        q: "A capture of a web application's directory lookups shows a simple bind to TCP 389 with the service account's password readable in the payload. Which change BEST fixes this with the least redesign?"
+        q: "A capture of a web application's directory lookups shows a simple bind to TCP 389 with the service account's password readable in the payload. Which of the following changes BEST fixes this issue with the least redesign?"
         choices:
           - "Bind using LDAPS on TCP 636"
           - "Move the lookups to RADIUS on UDP 1812"
@@ -296,13 +296,13 @@ units:
         why: "LDAPS wraps the same directory protocol in TLS, so the bind is no longer readable on the wire. Hashing what the directory stores protects data at rest and does nothing for a password sent in clear text."
       - id: np-4d-q03
         type: mcq
-        q: "A user opens a cloud CRM, is redirected to the company's own login page, signs in, and is sent back to the CRM carrying a signed XML assertion. In this SAML exchange, what role does the CRM play?"
+        q: "A user opens a cloud CRM, is redirected to the company's own login page, signs in, and is sent back to the CRM carrying a signed XML assertion. In this SAML exchange, which of the following roles does the CRM play?"
         choices: ["Identity provider", "Service provider", "Certificate authority", "Authenticator"]
         answer: 1
         why: "The application that accepts the assertion and grants access is the service provider. The identity provider is the company's login system, which checked the credentials and issued the assertion."
       - id: np-4d-q04
         type: mcq
-        q: "After single sign-on is deployed, one phished password gives an attacker access to fourteen applications. Management wants to keep SSO. Which change BEST reduces this exposure?"
+        q: "After single sign-on (SSO) is deployed, one phished password gives an attacker access to fourteen applications. Management wants to keep SSO. Which of the following changes BEST reduces this exposure?"
         choices:
           - "Give each application its own separate password"
           - "Lengthen the minimum password to 16 characters"
@@ -312,7 +312,7 @@ units:
         why: "With MFA at the identity provider, a stolen password alone no longer opens the single door to everything. A longer password is just as easy to phish, and separate passwords would abandon SSO."
       - id: np-4d-q05
         type: mcq
-        q: "After a power failure, every user's authenticator-app code is rejected by the VPN gateway, although passwords are accepted. The gateway logs 'OTP outside allowed window' and its clock shows a date in 2019. What should be fixed FIRST?"
+        q: "After a power failure, every user's authenticator app code is rejected by the VPN gateway, although passwords are accepted. The gateway logs 'OTP outside allowed window', and its clock shows a date in 2019. Which of the following should the network administrator fix FIRST?"
         choices:
           - "The gateway's NTP synchronisation"
           - "Every user's token seed"
@@ -322,7 +322,7 @@ units:
         why: "Time-based codes are calculated from the current time, so a gateway with the wrong clock computes different codes from the users' apps. The seeds are fine: nothing about them changed, and reissuing them would not correct the clock."
       - id: np-4d-q06
         type: mcq
-        q: "Users browsing to https://portal.example.com get a name-mismatch warning. The certificate shows Subject CN=web01.corp.example.com, SAN=web01.corp.example.com, 40 days of validity left, issued by a public CA the browsers trust. What is the BEST fix?"
+        q: "Users browsing to https://portal.example.com get a name-mismatch warning. The certificate shows Subject CN=web01.corp.example.com, SAN=web01.corp.example.com, 40 days of validity left, issued by a public CA the browsers trust. Which of the following is the BEST fix?"
         choices:
           - "Install the CA's root certificate on every client"
           - "Renew the certificate with the same details"
@@ -332,7 +332,7 @@ units:
         why: "The name the users browse to is not among the names in the certificate, so it must be reissued with that name. Installing the root would fix an unknown-issuer error, but the issuer is already trusted here."
       - id: np-4d-q07
         type: mcq
-        q: "All 400 managed laptops warn of an untrusted issuer when engineers open the HTTPS pages of internal switches, which still use the certificates they generated at first boot. The company's internal CA root is already installed on the laptops. What is the BEST fix?"
+        q: "All 400 managed laptops warn of an untrusted issuer when network engineers open the HTTPS pages of internal switches, which still use the certificates they generated at first boot. The company's internal CA root is already installed on the laptops. Which of the following is the BEST fix?"
         choices:
           - "Regenerate each switch's self-signed certificate with a 4096-bit key"
           - "Issue each switch a certificate signed by the internal CA"
@@ -342,7 +342,7 @@ units:
         why: "A certificate signed by the internal CA chains to a root the laptops already trust, so the warning goes away properly. A bigger key on a self-signed certificate is still self-signed, and still untrusted."
       - id: np-4d-q08
         type: mcq
-        q: "A laptop holding a VPN client certificate is stolen. The VPN authenticates by certificate alone, and the certificate does not expire for eleven months. What must the administrator do to stop it being accepted?"
+        q: "A laptop holding a VPN client certificate is stolen. The VPN authenticates by certificate alone, and the certificate does not expire for eleven months. Which of the following must the administrator do to stop the certificate from being accepted?"
         choices:
           - "Reset the user's directory password"
           - "Generate a new key pair for the CA"
@@ -352,7 +352,7 @@ units:
         why: "Revocation tells relying systems to refuse a certificate before its expiry date. Resetting the password changes nothing, because this VPN never asks for one."
       - id: np-4d-q09
         type: mcq
-        q: "A file server's LAN traffic is protected by encrypted SMB, and its nightly backup tapes go to an off-site vault by courier. The courier loses one unencrypted tape. Which control would have kept that data confidential?"
+        q: "A file server's LAN traffic is protected by encrypted SMB, and its nightly backup tapes go to an off-site vault by courier. The courier loses one unencrypted tape. Which of the following controls would have kept that data confidential?"
         choices:
           - "Encryption in transit using TLS"
           - "Encryption at rest on the backup media"
@@ -362,13 +362,13 @@ units:
         why: "Data on a tape is stored data, even while the tape is being carried, so it needs encryption at rest. TLS and IPsec protect data only while it crosses a network, and a hash gives integrity, not secrecy."
       - id: np-4d-q10
         type: mcq
-        q: "An engineer manages branch routers with Telnet and copies their configurations with TFTP across a provider's shared WAN. Which pair of replacements BEST provides confidentiality in transit for both tasks?"
+        q: "A network engineer manages branch routers with Telnet and copies their configurations with TFTP across a provider's shared WAN. Which of the following pairs of replacements BEST provides confidentiality in transit for both tasks?"
         choices: ["SSH and SFTP", "SSH and TFTP", "Telnet and SFTP", "HTTPS and FTP"]
         answer: 0
         why: "SSH encrypts the management session and SFTP carries the file copy inside SSH. HTTPS would protect a web management session, but FTP still sends the configuration and the login in clear text."
       - id: np-4d-q11
         type: mcq
-        q: "A scanner finds an unpatched flaw in a public web server. Working attack code for that flaw has been published, and a criminal group is known to target the company's sector. Which of these is the exploit?"
+        q: "A scanner finds an unpatched flaw in a public web server. Working attack code for that flaw has been published, and a criminal group is known to target the company's sector. Which of the following is the exploit?"
         choices:
           - "The unpatched flaw"
           - "The criminal group"
@@ -378,7 +378,7 @@ units:
         why: "The exploit is the code or technique that takes advantage of a weakness. The unpatched flaw itself is the vulnerability, the group is the threat, and likelihood with cost is the risk."
       - id: np-4d-q12
         type: mcq
-        q: "The same unpatched firmware flaw exists on two switches: one in an isolated lab with no outside connectivity, and one whose management interface is reachable from the internet. Which statement is MOST accurate?"
+        q: "The same unpatched firmware flaw exists on two switches: one in an isolated lab with no outside connectivity, and one whose management interface is reachable from the internet. Which of the following statements is MOST accurate?"
         choices:
           - "The flaw is the same, so the risk is the same"
           - "The lab switch has no vulnerability, because it cannot be reached"
@@ -388,7 +388,7 @@ units:
         why: "Risk combines likelihood with impact, and exposure to the internet makes exploitation far more likely. The weakness itself is identical on both switches; being unreachable lowers the lab switch's risk without removing its vulnerability."
       - id: np-4d-q13
         type: mcq
-        q: "An attacker positioned between a branch and head office changes the destination account number inside payment instructions as they pass, without interrupting the traffic. Which security goal is violated, and which control addresses it?"
+        q: "An attacker positioned between a branch and the head office changes the destination account number inside payment instructions as they pass, without interrupting the traffic. Which of the following identifies the security goal that is violated and the control that addresses it?"
         choices:
           - "Confidentiality; encrypt the stored payment files"
           - "Integrity; digitally sign each instruction"
@@ -398,7 +398,7 @@ units:
         why: "Altering data is an integrity failure, and a digital signature lets the receiver detect any change. Backups help to restore stored data, but they cannot reveal that a message was modified in flight."
       - id: np-4d-q14
         type: mcq
-        q: "A retailer's card terminals share one flat VLAN with office PCs and guest Wi-Fi, so the assessor declares the whole network in scope for PCI DSS. Which change BEST reduces the scope?"
+        q: "A retailer's card terminals share one flat VLAN with office PCs and guest Wi-Fi, so the assessor declares the whole network in scope for PCI DSS. Which of the following changes BEST reduces the scope?"
         choices:
           - "Isolate the card systems in their own segment behind a firewall"
           - "Upgrade the guest Wi-Fi to WPA3"
@@ -408,25 +408,25 @@ units:
         why: "Only systems that handle card data, or can reach those that do, are in scope, so segmentation shrinks the scope to the card environment. Better guest Wi-Fi encryption still leaves the guests on the same network as the terminals."
       - id: np-4d-q15
         type: mcq
-        q: "A German insurer's cloud contract states that customer records may be stored and processed only in the provider's EU regions, and that backups may not replicate anywhere else. What is this requirement BEST called?"
+        q: "A German insurer's cloud contract states that customer records may be stored and processed only in the provider's EU regions, and that backups may not replicate anywhere else. Which of the following BEST describes this requirement?"
         choices: ["Geofencing", "Encryption at rest", "Data locality", "PCI DSS compliance"]
         answer: 2
         why: "A rule about where data may be stored and processed is data locality. Geofencing sounds similar but controls access according to where a user's device is, not where the data resides."
       - id: np-4d-q16
         type: mcq
-        q: "An identity platform logs: '09:02 user=jlee src=203.0.113.9 country=DE mfa=pass result=ALLOW' and '09:40 user=jlee src=198.51.100.7 country=BR mfa=pass result=DENY reason=policy'. Which control MOST likely produced the denial?"
+        q: "An identity platform logs: '09:02 user=jlee src=203.0.113.9 country=DE mfa=pass result=ALLOW' and '09:40 user=jlee src=198.51.100.7 country=BR mfa=pass result=DENY reason=policy'. Which of the following controls MOST likely produced the denial?"
         choices: ["Time-based authentication", "Role-based access control", "Single sign-on", "Geofencing"]
         answer: 3
         why: "The only thing that differs between the two attempts is the country of the source address, which is what a location policy checks. The one-time code passed both times, and the user's role did not change in 38 minutes."
       - id: np-4d-q17
         type: mcq
-        q: "Helpdesk staff are granted rights one account at a time, and people who change jobs keep everything they ever had. An audit finds 60 accounts holding rights their owners no longer need. Which approach BEST corrects this going forward?"
+        q: "Help desk staff are granted rights one account at a time, and people who change jobs keep everything they ever had. An audit finds 60 accounts holding rights their owners no longer need. Which of the following approaches BEST corrects this issue going forward?"
         choices: ["Role-based access control", "Single sign-on", "Multifactor authentication", "Time-based authentication"]
         answer: 0
         why: "With rights attached to roles, moving a person to a new role removes the old permissions automatically. Multifactor authentication makes logins stronger but has no effect on what an account is allowed to do."
       - id: np-4d-q18
         type: mcq
-        q: "A decoy file server that no user has any reason to contact raises an alert: 'SMB logon attempt from 10.20.4.17', an internal workstation. What is the BEST next step?"
+        q: "A decoy file server that no user has any reason to contact raises an alert: 'SMB logon attempt from 10.20.4.17', an internal workstation. Which of the following is the BEST next step?"
         choices:
           - "Add 10.20.4.17 to the decoy's allow list"
           - "Investigate 10.20.4.17 as a possibly compromised host"
@@ -436,7 +436,7 @@ units:
         why: "A honeypot has no legitimate use, so any contact is suspect and the source should be investigated. Shutting the decoy down throws away exactly the early warning it exists to give."
       - id: np-4d-q19
         type: mcq
-        q: "A server room's badge log shows one swipe at 22:14, but the camera recording shows three people walking in together. Which control BEST prevents a repeat?"
+        q: "A server room's badge log shows one swipe at 22:14, but the camera recording shows three people walking in together. Which of the following controls BEST prevents a repeat?"
         choices:
           - "A second camera inside the room"
           - "A fingerprint reader on the same door"
@@ -446,7 +446,7 @@ units:
         why: "A vestibule admits one authenticated person at a time, which defeats tailgating. A fingerprint reader strengthens the check on the first person, but the door still stays open for whoever follows."
       - id: np-4d-q20
         type: mcq
-        q: "In a shared office building, a wiring closet in the public corridor is found with a console cable attached to the switch and an unknown device patched into a spare port. Which single control BEST addresses both findings?"
+        q: "In a shared office building, a wiring closet in the public corridor is found with a console cable attached to the switch and an unknown device patched into a spare port. Which of the following single controls BEST addresses both findings?"
         choices:
           - "Enabling port security on every switch port"
           - "Disabling the unused switch ports"
@@ -456,19 +456,19 @@ units:
         why: "Both findings come from uncontrolled physical access, which a locked closet removes. Port security could stop the unknown device, but it does nothing about someone using the console port."
       - id: np-4d-q21
         type: mcq
-        q: "A contractor's account stays enabled for three months after the contract ends, and is then used to sign in to the VPN with its correct password. Which part of identity and access management failed?"
+        q: "A contractor's account stays enabled for three months after the contract ends and is then used to sign in to the VPN with its correct password. Which of the following parts of identity and access management (IAM) failed?"
         choices: ["Authentication", "Deprovisioning", "Accounting", "Federation"]
         answer: 1
         why: "Removing access when a person leaves is deprovisioning, and it did not happen. Authentication worked as designed: it accepted valid credentials for an account that should no longer have existed."
       - id: np-4d-q22
         type: mcq
-        q: "After an overnight outage, the AAA server's log shows: 'user=jdoe device=core-sw1 cmd=reload time=02:14'. Which AAA function produced this record?"
+        q: "After an overnight outage, the AAA server's log shows: 'user=jdoe device=core-sw1 cmd=reload time=02:14'. Which of the following AAA functions produced this record?"
         choices: ["Accounting", "Authorization", "Authentication", "Federation"]
         answer: 0
         why: "Accounting records what a user did and when. Authorization decided whether jdoe was allowed to run the command, but the record of it having been run is accounting."
       - id: np-4d-q23
         type: mcq
-        q: "A scan of a newly installed router shows: 22/tcp open ssh, 23/tcp open telnet, 80/tcp open http, 161/udp open snmp (community 'public'). Which set of changes hardens it BEST while keeping it manageable?"
+        q: "A scan of a newly installed router shows: 22/tcp open ssh, 23/tcp open telnet, 80/tcp open http, 161/udp open snmp (community 'public'). Which of the following sets of changes BEST hardens the router while keeping it manageable?"
         choices:
           - "Disable SSH and restrict Telnet with an ACL"
           - "Keep every service and rename the community to 'private'"
@@ -479,7 +479,7 @@ units:
 
       - id: np-4d-m01
         type: multi
-        q: "Which TWO statements correctly describe TACACS+? (Choose TWO.)"
+        q: "Which of the following statements correctly describe TACACS+? (Choose two.)"
         choices:
           - "It uses TCP port 49"
           - "It uses UDP port 1812"
@@ -491,7 +491,7 @@ units:
         why: "TACACS+ runs over TCP 49 and encrypts the whole packet body, keeping authentication, authorization and accounting separate. UDP 1812, password-only encryption and combined replies describe RADIUS; TCP 389 is LDAP."
       - id: np-4d-m02
         type: multi
-        q: "Which TWO of these are 'something you have' authentication factors? (Choose TWO.)"
+        q: "Which of the following are 'something you have' authentication factors? (Choose two.)"
         choices:
           - "A four-digit PIN"
           - "A fingerprint scan"
@@ -502,7 +502,7 @@ units:
         why: "A smart card and a hardware token are physical objects in the user's possession. A PIN and a security answer are things you know, and a fingerprint is something you are."
       - id: np-4d-m03
         type: multi
-        q: "Which THREE of these are contained in a server's X.509 certificate? (Choose THREE.)"
+        q: "Which of the following are contained in a server's X.509 certificate? (Choose three.)"
         choices:
           - "The server's private key"
           - "The server's public key"
@@ -514,7 +514,7 @@ units:
         why: "A certificate carries the subject's public key, the issuer's name and its valid-from and valid-to dates, all signed by the issuer. The private key never leaves its owner, and session keys are negotiated separately for each connection."
       - id: np-4d-m04
         type: multi
-        q: "Which TWO of these protect data at rest? (Choose TWO.)"
+        q: "Which of the following protect data at rest? (Choose two.)"
         choices:
           - "TLS on the web server"
           - "Full-disk encryption on laptops"
@@ -525,7 +525,7 @@ units:
         why: "Full-disk encryption and encrypted backup files protect stored data. TLS, IPsec and SSH all protect data only while it is moving across a network."
       - id: np-4d-m05
         type: multi
-        q: "Which TWO of these physical controls are preventive, in that they stop entry and do not merely record it? (Choose TWO.)"
+        q: "Which of the following physical controls are preventive, in that they stop entry and do not merely record it? (Choose two.)"
         choices:
           - "A surveillance camera"
           - "A locked equipment rack"
@@ -536,7 +536,7 @@ units:
         why: "A locked rack and a vestibule physically block an unauthorised person. Cameras and log reviews are detective controls: they show that something happened."
       - id: np-4d-m06
         type: multi
-        q: "Which TWO statements about compliance are true? (Choose TWO.)"
+        q: "Which of the following statements about compliance are true? (Choose two.)"
         choices:
           - "PCI DSS is a law passed by the European Union"
           - "PCI DSS applies to organisations that store, process or transmit payment card data"
@@ -548,7 +548,7 @@ units:
 
       - id: np-4d-o01
         type: order
-        q: "A laptop is plugged into a switch port that enforces 802.1X. Put the authentication steps in order."
+        q: "A laptop is plugged into a switch port that enforces 802.1X. Place the authentication steps in the correct order."
         steps:
           - "The port starts unauthorized and passes only EAPOL frames from the supplicant"
           - "The authenticator sends the supplicant an EAP identity request"
@@ -559,7 +559,7 @@ units:
         why: "The switch port blocks ordinary traffic until the server has checked the credentials that the switch relays, and only an Access-Accept opens it. The switch never judges the credentials itself."
       - id: np-4d-o02
         type: order
-        q: "A browser opens an HTTPS connection to a web server. Put the stages of the TLS session in order."
+        q: "A browser opens an HTTPS connection to a web server. Place the stages of the TLS session in the correct order."
         steps:
           - "The client sends a ClientHello listing the versions and cipher suites it supports"
           - "The server replies with a ServerHello and presents its certificate"
@@ -569,7 +569,7 @@ units:
         why: "The client proposes, the server chooses and proves its identity, and the client must be satisfied with the certificate before it completes the handshake. No application data is sent until the handshake is finished."
       - id: np-4d-o03
         type: order
-        q: "An attacker on a LAN carries out an on-path attack by ARP poisoning. Put the events in order."
+        q: "An attacker on a LAN carries out an on-path attack by ARP poisoning. Place the events in the correct order."
         steps:
           - "The attacker connects a host to the victim's VLAN"
           - "The attacker sends forged ARP replies that claim the gateway's IP address"
@@ -603,7 +603,7 @@ units:
     items:
       - id: np-4e-q01
         type: mcq
-        q: "An attacker on an access port in VLAN 1 sends frames that carry two 802.1Q tags, and they arrive in VLAN 20. The trunk between the two switches uses native VLAN 1. Which change BEST stops this?"
+        q: "An attacker on an access port in VLAN 1 sends frames that carry two 802.1Q tags, and the frames arrive in VLAN 20. The trunk between the two switches uses native VLAN 1. Which of the following changes BEST stops this attack?"
         choices:
           - "Enable DHCP snooping on VLAN 20"
           - "Enable dynamic ARP inspection on VLAN 1"
@@ -613,7 +613,7 @@ units:
         why: "Double tagging works only when the attacker's port is in the trunk's native VLAN, because the first switch strips the outer tag and forwards the frame untagged. With no hosts in the native VLAN, nobody is in a position to do it; limiting MAC addresses does not look at tags at all."
       - id: np-4e-q02
         type: mcq
-        q: "A user port is left at 'switchport mode dynamic desirable'. A PC on it runs a tool that emits DTP frames and begins to receive traffic from every VLAN. Which change BEST fixes this port?"
+        q: "A user port is left at 'switchport mode dynamic desirable'. A PC on the port runs a tool that emits DTP frames and begins to receive traffic from every VLAN. Which of the following changes BEST fixes this port?"
         choices:
           - "Change the native VLAN on the uplink trunk"
           - "Set it as a static access port with trunk negotiation disabled"
@@ -623,7 +623,7 @@ units:
         why: "The PC negotiated a trunk, which is switch spoofing, so the port must be fixed as an access port that will not negotiate. Changing the native VLAN is the remedy for double tagging, a different form of VLAN hopping."
       - id: np-4e-q03
         type: mcq
-        q: "A switch logs 'MAC table 8192/8192 entries' after port Gi0/7 learns 6,000 source addresses in 30 seconds. An analyser on another port now sees unicast frames between unrelated hosts. Which feature on Gi0/7 would have prevented this?"
+        q: "A switch logs 'MAC table 8192/8192 entries' after port Gi0/7 learns 6,000 source addresses in 30 seconds. An analyzer on another port now sees unicast frames between unrelated hosts. Which of the following features on Gi0/7 would have prevented this issue?"
         choices:
           - "Port security with a low MAC address limit"
           - "Dynamic ARP inspection"
@@ -633,7 +633,7 @@ units:
         why: "This is MAC flooding: the full table forces the switch to flood unicast frames. Port security caps the number of addresses a port may learn; dynamic ARP inspection checks ARP contents and would not notice thousands of bogus source addresses."
       - id: np-4e-q04
         type: mcq
-        q: "Dynamic ARP inspection is enabled on VLAN 30. DHCP clients work, but a printer with a static address on an access port loses connectivity, and the switch logs 'ARP drop: no matching binding'. What is the BEST fix?"
+        q: "Dynamic ARP inspection is enabled on VLAN 30. DHCP clients work, but a printer with a static address on an access port loses connectivity, and the switch logs 'ARP drop: no matching binding'. Which of the following is the BEST fix?"
         choices:
           - "Mark every access port in VLAN 30 as trusted"
           - "Disable DHCP snooping on VLAN 30"
@@ -643,7 +643,7 @@ units:
         why: "Inspection validates ARP against the DHCP snooping table, and a statically addressed host never appears there, so it needs a manual entry. Trusting every access port would restore the printer but switch off the protection for the whole VLAN."
       - id: np-4e-q05
         type: mcq
-        q: "Immediately after DHCP snooping is enabled on a user VLAN, no client can obtain an address. The DHCP server is reached through uplink Gi0/48, and the switch counts dropped DHCPOFFER messages on that port. What is the fix?"
+        q: "Immediately after DHCP snooping is enabled on a user VLAN, no client can obtain an address. The DHCP server is reached through uplink Gi0/48, and the switch counts dropped DHCPOFFER messages on that port. Which of the following is the fix?"
         choices:
           - "Add an IP helper address on Gi0/48"
           - "Configure Gi0/48 as a trusted port"
@@ -653,7 +653,7 @@ units:
         why: "Snooping drops server messages on untrusted ports, and every port is untrusted until configured otherwise, so the uplink towards the real server must be trusted. A helper address relays requests between subnets and has no bearing on offers being dropped."
       - id: np-4e-q06
         type: mcq
-        q: "Queries to the corporate resolver for a bank's name return 203.0.113.66 with a TTL of 86400, while a public resolver returns the bank's real address. Client hosts files are clean. Which measure BEST prevents this from happening again?"
+        q: "Queries to the corporate resolver for a bank's name return 203.0.113.66 with a TTL of 86400, while a public resolver returns the bank's real address. Client hosts files are clean. Which of the following measures BEST prevents this from happening again?"
         choices:
           - "Dynamic ARP inspection on the client VLANs"
           - "DHCP snooping on the access switches"
@@ -663,7 +663,7 @@ units:
         why: "The resolver's cache has been poisoned, and DNSSEC validation makes it reject answers that are not properly signed. Dynamic ARP inspection defends against forged ARP on the LAN, which is not how a false record got into the resolver."
       - id: np-4e-q07
         type: mcq
-        q: "A wireless survey finds an unknown BSSID broadcasting 'Linksys-5G'. It is traced to a consumer router that an accounts clerk plugged into wall port Gi0/14 to get a better signal. What is this device, and which control BEST prevents it?"
+        q: "A wireless survey finds an unknown BSSID broadcasting 'Linksys-5G'. It is traced to a consumer router that an accounts clerk plugged into wall port Gi0/14 to get a better signal. Which of the following identifies this device and the control that BEST prevents it?"
         choices:
           - "A rogue access point; enforce 802.1X on wired ports"
           - "An evil twin; enforce 802.1X on wired ports"
@@ -673,7 +673,7 @@ units:
         why: "An unauthorised AP attached to the wired network is a rogue access point, and 802.1X on the wall ports would refuse to pass its traffic. An evil twin imitates the corporate SSID to lure clients; this device uses its own name and was not set up to deceive anyone."
       - id: np-4e-q08
         type: mcq
-        q: "Laptops are repeatedly knocked off the corporate WLAN and then rejoin a stronger signal with the same SSID, from a BSSID that is not in the inventory. Which setting BEST defends against this?"
+        q: "Laptops are repeatedly knocked off the corporate WLAN and then rejoin a stronger signal with the same SSID, from a BSSID that is not in the inventory. Which of the following settings BEST defends against this attack?"
         choices:
           - "Hiding the corporate SSID"
           - "Static IP addresses on the laptops"
@@ -683,13 +683,13 @@ units:
         why: "This is an evil twin, and a client that insists on the genuine authentication server's certificate will not complete a login to the impostor. MAC filtering on the real access points controls who joins them, and does nothing to stop clients joining a fake one."
       - id: np-4e-q09
         type: mcq
-        q: "On café Wi-Fi, a user's webmail shows a certificate warning: the issuer is 'Cafe-GW', where it is normally a public CA. A DNS lookup returns the webmail service's correct address. Which attack is MOST likely?"
+        q: "On café Wi-Fi, a user's webmail shows a certificate warning: the issuer is 'Cafe-GW', where it is normally a public CA. A DNS lookup returns the webmail service's correct address. Which of the following attacks is MOST likely?"
         choices: ["DNS poisoning", "An on-path attack", "A denial of service", "VLAN hopping"]
         answer: 1
         why: "A device in the traffic path is intercepting the TLS session and presenting its own certificate, which is an on-path attack. DNS poisoning is ruled out because the name still resolves to the correct address."
       - id: np-4e-q10
         type: mcq
-        q: "A firewall logs a flood of large UDP packets with source port 53, arriving from thousands of public resolvers at a web server that sent no DNS queries. Which attack is this?"
+        q: "A firewall logs a flood of large UDP packets with source port 53, arriving from thousands of public resolvers at a web server that sent no DNS queries. Which of the following attacks is this?"
         choices:
           - "DNS cache poisoning"
           - "An on-path attack"
@@ -699,7 +699,7 @@ units:
         why: "The attacker sent queries with the victim's address forged as the source, so thousands of resolvers reply to the victim: a reflected, distributed denial of service. Cache poisoning plants false records in a resolver and does not flood anyone."
       - id: np-4e-q11
         type: mcq
-        q: "A site-to-site VPN has used the same pre-shared key since 2019, kept in a shared spreadsheet. An engineer who had access to the spreadsheet has just left the company. Which action should come FIRST?"
+        q: "A site-to-site VPN has used the same pre-shared key since 2019, kept in a shared spreadsheet. A network engineer who had access to the spreadsheet has just left the company. Which of the following actions should come FIRST?"
         choices:
           - "Replace the pre-shared key at both ends"
           - "Shorten the IPsec security association lifetime"
@@ -709,7 +709,7 @@ units:
         why: "A secret known to someone who has left must be rotated; that is basic key management. A shorter security association lifetime renews the session keys more often, but the peers still authenticate with the same exposed pre-shared key."
       - id: np-4e-q12
         type: mcq
-        q: "An outsider collects printed network diagrams and a list of device passwords from the recycling bins behind an office. Which technique is this, and which control addresses it?"
+        q: "An outsider collects printed network diagrams and a list of device passwords from the recycling bins behind an office. Which of the following identifies this technique and the control that addresses it?"
         choices:
           - "Shoulder surfing; fit privacy screens"
           - "Tailgating; install an access control vestibule"
@@ -719,7 +719,7 @@ units:
         why: "Recovering information from discarded material is dumpster diving, and shredding makes that material useless. Privacy screens counter shoulder surfing, which is watching a screen or keyboard while it is in use."
       - id: np-4e-q13
         type: mcq
-        q: "An email from 'it-support@examp1e.com' sends staff to a copy of the VPN login page, and three people enter their passwords. Which control would have BEST stopped those passwords from being enough to log in?"
+        q: "An email from 'it-support@examp1e.com' sends staff to a copy of the VPN login page, and three people enter their passwords. Which of the following controls would have BEST stopped those passwords from being enough to log in?"
         choices:
           - "A longer minimum password length"
           - "Multifactor authentication on the VPN"
@@ -729,7 +729,7 @@ units:
         why: "With a second factor, a phished password alone does not open the VPN. Length makes a password harder to guess, but a user who types it into a fake page gives it away whatever its length."
       - id: np-4e-q14
         type: mcq
-        q: "Files on workstations are renamed with a .locked extension and a payment demand appears. The malware spreads from PC to PC over SMB with no user action. Which design measure would have MOST limited the spread?"
+        q: "Files on workstations are renamed with a .locked extension, and a payment demand appears. The malware spreads from PC to PC over SMB with no user action. Which of the following design measures would have MOST limited the spread?"
         choices:
           - "Category-based URL filtering"
           - "WPA3 on the staff WLAN"
@@ -739,7 +739,7 @@ units:
         why: "This ransomware moves like a worm, so blocking workstation-to-workstation SMB contains it within a small segment. URL filtering might have stopped the first download, but it has no effect on host-to-host spread inside the LAN."
       - id: np-4e-q15
         type: mcq
-        q: "802.1X correctly authenticates every employee, yet an employee's personal laptop with no antivirus and months of missing patches joins the staff VLAN and infects other hosts. What is missing?"
+        q: "802.1X correctly authenticates every employee, yet an employee's personal laptop with no antivirus and months of missing patches joins the staff VLAN and infects other hosts. Which of the following is missing?"
         choices:
           - "NAC posture assessment with a quarantine network"
           - "MAC filtering on the access ports"
@@ -749,7 +749,7 @@ units:
         why: "Authentication proved who the user was, but nothing checked the health of the device; posture assessment does that and quarantines machines that fail. MAC filtering would only confirm which device it was, not what condition it was in."
       - id: np-4e-q16
         type: mcq
-        q: "A firm wants to stop visitors using conference-room wall jacks. It notes that a visitor could read the MAC address printed on the room's IP phone and clone it. Which control still holds against a cloned MAC address?"
+        q: "A company wants to stop visitors from using conference room wall jacks. The company notes that a visitor could read the MAC address printed on the room's IP phone and clone it. Which of the following controls still holds against a cloned MAC address?"
         choices:
           - "Port security with a sticky MAC address"
           - "A MAC filtering allow list"
@@ -759,7 +759,7 @@ units:
         why: "802.1X demands a credential that the visitor does not have, whatever MAC address is presented. Sticky port security looks stronger than a plain allow list, but it still admits any device showing the learned address."
       - id: np-4e-q17
         type: mcq
-        q: "A clinic is choosing how to keep outsiders off its WLAN. Which option is LEAST effective against an attacker who can capture wireless frames from the car park?"
+        q: "A clinic is choosing how to keep outsiders off its WLAN. Which of the following options is LEAST effective against an attacker who can capture wireless frames from the parking lot?"
         choices:
           - "WPA3-Personal with a long random passphrase"
           - "MAC address filtering on an open SSID"
@@ -769,7 +769,7 @@ units:
         why: "MAC addresses travel unencrypted in every frame header, so the attacker can read a permitted address and copy it. WPA3-Personal with a strong passphrase has no such shortcut, even though it is a shared secret."
       - id: np-4e-q18
         type: mcq
-        q: "An ACL is applied inbound on the guest VLAN interface: 10 permit udp any any eq 53; 20 permit tcp any any eq 443; 30 deny ip any 10.0.0.0 0.255.255.255; 40 permit ip any any. Guests can open https://10.1.1.20, an internal server. Which change BEST fixes this?"
+        q: "An ACL is applied inbound on the guest VLAN interface: 10 permit udp any any eq 53; 20 permit tcp any any eq 443; 30 deny ip any 10.0.0.0 0.255.255.255; 40 permit ip any any. Guests can open https://10.1.1.20, an internal server. Which of the following changes BEST fixes this issue?"
         choices:
           - "Delete line 40"
           - "Apply the same ACL outbound on the guest interface"
@@ -779,7 +779,7 @@ units:
         why: "An ACL stops at the first match, and line 20 permits HTTPS to any destination before the deny at line 30 is reached. A new deny at line 50 would never be evaluated for this traffic, for the same reason."
       - id: np-4e-q19
         type: mcq
-        q: "A web server at 172.16.50.10 in the screened subnet must query a database at 10.1.1.30 on TCP 1433. Which rule on the internal firewall BEST meets the need?"
+        q: "A web server at 172.16.50.10 in the screened subnet must query a database at 10.1.1.30 on TCP 1433. Which of the following rules on the internal firewall BEST meets the need?"
         choices:
           - "permit tcp host 172.16.50.10 host 10.1.1.30 eq 1433"
           - "permit ip 172.16.50.0/24 10.1.1.0/24"
@@ -789,7 +789,7 @@ units:
         why: "Least privilege means one source, one destination and one port, in the direction the session is opened. The rule with the database as the source is just as narrow but points the wrong way, so the web server's queries would not match it."
       - id: np-4e-q20
         type: mcq
-        q: "A stateful firewall has three zones: outside (untrusted), screened subnet, and inside (trusted). Which traffic should be denied by default?"
+        q: "A stateful firewall has three zones: outside (untrusted), screened subnet, and inside (trusted). Which of the following traffic should be denied by default?"
         choices:
           - "Sessions opened by inside hosts to the internet"
           - "Replies from the internet to sessions that inside hosts opened"
@@ -799,7 +799,7 @@ units:
         why: "Traffic that starts in a less trusted zone and is aimed at a more trusted one is denied unless a rule explicitly allows it. Replies to sessions opened from inside are permitted by the state table, even though they also arrive from outside."
       - id: np-4e-q21
         type: mcq
-        q: "Staff must be blocked from gambling sites. The sites change IP addresses daily and share content-delivery addresses with legitimate sites. Which control fits BEST?"
+        q: "Staff must be blocked from gambling sites. The sites change IP addresses daily and share content delivery addresses with legitimate sites. Which of the following controls BEST fits this requirement?"
         choices:
           - "An extended ACL denying the sites' current IP addresses"
           - "URL filtering by site category"
@@ -809,7 +809,7 @@ units:
         why: "URL filtering decides on the name and category of the site requested, so changing or shared addresses do not matter. An address-based ACL would be out of date within a day and would also block the legitimate sites on the same addresses."
       - id: np-4e-q22
         type: mcq
-        q: "Programmable controllers that run water pumps use a legacy operating system which the vendor no longer patches, and they cannot be replaced this year. Engineers on the corporate LAN need to read pump data. What is the BEST approach?"
+        q: "Programmable controllers that run water pumps use a legacy operating system that the vendor no longer patches, and they cannot be replaced this year. Network engineers on the corporate LAN need to read pump data. Which of the following is the BEST approach?"
         choices:
           - "Install endpoint antivirus on each controller"
           - "Move the controllers onto the corporate VLAN and set strong passwords"
@@ -819,7 +819,7 @@ units:
         why: "Systems that cannot be patched are protected by segmentation: keep them in their own zone and allow only the one flow that is needed. Strong passwords do not fix unpatched flaws, and the corporate VLAN would expose the controllers to every infected PC."
       - id: np-4e-q23
         type: mcq
-        q: "A web server's connection table fills with half-open TCP sessions. Every SYN comes from the single address 198.51.100.23, and none of the server's SYN-ACKs is answered. Which description and immediate mitigation fit BEST?"
+        q: "A web server's connection table fills with half-open TCP sessions. Every SYN comes from the single address 198.51.100.23, and none of the server's SYN-ACKs is answered. Which of the following descriptions and immediate mitigations fit BEST?"
         choices:
           - "DoS; block 198.51.100.23 with an ACL at the edge"
           - "DDoS; block 198.51.100.23 with an ACL at the edge"
@@ -829,13 +829,13 @@ units:
         why: "A flood from one source is a denial of service, not a distributed one, and one source can be dropped with a single ACL entry. Port security limits MAC addresses on a switch port and cannot see where routed TCP traffic came from."
       - id: np-4e-q24
         type: mcq
-        q: "On an open café Wi-Fi network, an attacker captures each DNS query sent by a victim's laptop and fires back a forged reply that arrives before the genuine resolver's answer. The resolver's own cache is never altered, and other customers who use the same resolver are unaffected. Which attack is this?"
+        q: "On an open café Wi-Fi network, an attacker captures each DNS query sent by a victim's laptop and fires back a forged reply that arrives before the genuine resolver's answer. The resolver's own cache is never altered, and other customers who use the same resolver are unaffected. Which of the following attacks is this?"
         choices: ["DNS poisoning", "DNS spoofing", "ARP poisoning", "An evil twin"]
         answer: 1
         why: "Forging answers to a client's own queries, racing the real server, is DNS spoofing. DNS poisoning plants the false record in the resolver's cache, so every customer of that resolver would be misled; here the resolver is untouched and only the watched laptop is fooled."
       - id: np-4e-q25
         type: mcq
-        q: "Staff may use any of three approved file-sharing sites, but executable files, and archives that contain them, must never be downloaded, whichever site they come from. Which control enforces this?"
+        q: "Staff may use any of three approved file-sharing sites, but executable files, and archives that contain them, must never be downloaded, whichever site they come from. Which of the following controls enforces this requirement?"
         choices:
           - "URL filtering by site category"
           - "An ACL denying the file-sharing sites' IP addresses"
@@ -846,7 +846,7 @@ units:
 
       - id: np-4e-m01
         type: multi
-        q: "Which TWO measures defend against VLAN hopping? (Choose TWO.)"
+        q: "Which of the following measures defend against VLAN hopping? (Choose two.)"
         choices:
           - "Enable DHCP snooping on user VLANs"
           - "Disable trunk negotiation on user-facing ports"
@@ -857,7 +857,7 @@ units:
         why: "Disabling negotiation stops switch spoofing, and an unused native VLAN stops double tagging. DHCP snooping, ARP inspection and MAC filtering address other attacks and do not examine VLAN tags."
       - id: np-4e-m02
         type: multi
-        q: "A switch must drop forged ARP replies arriving on ports used by DHCP clients. Which TWO features have to be enabled together? (Choose TWO.)"
+        q: "A switch must drop forged ARP replies arriving on ports used by DHCP clients. Which of the following features have to be enabled together? (Choose two.)"
         choices:
           - "BPDU guard"
           - "DHCP snooping"
@@ -868,7 +868,7 @@ units:
         why: "Dynamic ARP inspection compares each ARP packet with the address bindings that DHCP snooping has recorded, so it needs snooping to be running. BPDU guard protects spanning tree, and storm control only limits the volume of broadcast traffic."
       - id: np-4e-m03
         type: multi
-        q: "Which THREE of these are device-hardening steps for a new switch? (Choose THREE.)"
+        q: "Which of the following are device hardening steps for a new switch? (Choose three.)"
         choices:
           - "Change the default administrator credentials"
           - "Enable Telnet as a backup to SSH"
@@ -880,7 +880,7 @@ units:
         why: "Hardening reduces what an attacker can reach or guess: no default logins, nothing enabled that is not needed, and known flaws patched. Telnet, default community strings and automatic trunking each add an avenue of attack."
       - id: np-4e-m04
         type: multi
-        q: "Which TWO of these are social engineering techniques? (Choose TWO.)"
+        q: "Which of the following are social engineering techniques? (Choose two.)"
         choices:
           - "MAC flooding"
           - "Tailgating"
@@ -892,7 +892,7 @@ units:
         why: "Tailgating and phishing work by manipulating people. The other four abuse the behaviour of protocols or switches and involve no deception of a person."
       - id: np-4e-m05
         type: multi
-        q: "A company is adding guest Wi-Fi. Which TWO design choices are appropriate? (Choose TWO.)"
+        q: "A company is adding guest Wi-Fi. Which of the following design choices are appropriate? (Choose two.)"
         choices:
           - "Place guests in their own VLAN with an ACL that allows internet access only"
           - "Give guests addresses from the staff DHCP scope so that printers are reachable"
@@ -903,7 +903,7 @@ units:
         why: "Guests are untrusted, so they are kept in a separate segment with internet-only access and isolated from one another. Sharing the staff scope, the corporate passphrase or a route to the management VLAN each puts untrusted devices inside the trusted network."
       - id: np-4e-m06
         type: multi
-        q: "A building is fitted with dozens of smart thermostats and door sensors. Which TWO measures BEST limit the risk they pose? (Choose TWO.)"
+        q: "A building is fitted with dozens of smart thermostats and door sensors. Which of the following measures BEST limit the risk these devices pose? (Choose two.)"
         choices:
           - "Put them on the server VLAN for faster response"
           - "Place them in a dedicated VLAN with ACLs limiting what they can reach"
@@ -915,7 +915,7 @@ units:
 
       - id: np-4e-o01
         type: order
-        q: "A web server needs a certificate from a certificate authority. Put the steps in order."
+        q: "A web server needs a certificate from a certificate authority. Place the steps in the correct order."
         steps:
           - "Generate a key pair on the server"
           - "Create a certificate signing request containing the public key and the server's name"
@@ -926,7 +926,7 @@ units:
         why: "The request is built from the public key, so the key pair must exist first, and the authority signs only after it has validated the requester. The private key never leaves the server at any point."
       - id: np-4e-o02
         type: order
-        q: "A NAC system with posture checking handles a laptop that is missing security patches. Put the events in order."
+        q: "A NAC system with posture checking handles a laptop that is missing security patches. Place the events in the correct order."
         steps:
           - "The laptop connects to a switch port"
           - "The user and device are authenticated"
@@ -937,7 +937,7 @@ units:
         why: "Identity is established before health is checked, a failed check leads to quarantine, and production access is granted only after remediation and a fresh assessment."
       - id: np-4e-o03
         type: order
-        q: "Guest subnet 10.1.1.0/24 must reach nothing on server network 10.2.2.0/24, except that host 10.1.1.50 may open SSH to it. All other sources may reach the servers on HTTPS only. Put the ACL lines in the order that achieves this."
+        q: "Guest subnet 10.1.1.0/24 must reach nothing on server network 10.2.2.0/24, except that host 10.1.1.50 may open SSH to it. All other sources may reach the servers on HTTPS only. Place the ACL lines in the order that achieves this."
         steps:
           - "permit tcp host 10.1.1.50 10.2.2.0/24 eq 22"
           - "deny ip 10.1.1.0/24 10.2.2.0/24"

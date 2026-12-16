@@ -676,8 +676,8 @@ function offerPlacement(ids) {
   $('#pl-skip').onclick = () => go('/', false);
 }
 
-async function runPlacement(course, done) {
-  const first = await api('/api/placement/start', { course });
+async function runPlacement(course, done, only) {      // only: a unit's id, to test out of that unit alone (its page)
+  const first = await api('/api/placement/start', only ? { course, only } : { course });
   if (first.ok === false) { toast(first.error); return; }
   document.body.classList.add('in-session');
   let over = false;
@@ -706,6 +706,14 @@ async function runPlacement(course, done) {
         if (!res.done) { block(res); return; }
         over = true; leaveGuard = null; document.body.classList.remove('in-session');
         await refresh();
+        if (res.only) {
+          view.innerHTML = `<div class="session summary"><h1>${res.passed_unit ? 'You tested out of this unit' : 'Not this time'}</h1>
+            <p class="dim">${esc(res.unit_title)}: ${num(res.right)} of ${num(res.asked)} right.</p>
+            <p>${res.passed_unit ? `${num(res.placed)} item${num(res.placed) === 1 ? '' : 's'} skipped. Each returns once for a quick check over the next two weeks.` : 'The unit stays as it was: you will learn it in the usual way. You can try again.'}</p>
+            <div class="foot"><button class="btn primary big" id="pl-done">Continue</button></div></div>`;
+          $('#pl-done').onclick = () => done(); $('#pl-done').focus();
+          return;
+        }
         view.innerHTML = `<div class="session summary"><h1>${res.passed_units ? 'Your level is found' : 'You start at the beginning'}</h1>
           <p class="dim">${esc(title)}${num(res.early) ? `. The test stopped early: nothing right in ${num(res.early)} units in a row.` : ''}</p>
           <div class="gains"><div><b class="num">${num(res.passed_units)}/${num(res.units)}</b><span>units passed</span></div><div><b class="num">${num(res.placed)}</b><span>items skipped</span></div>
@@ -919,6 +927,11 @@ function runSession(s) {
     leaveGuard = null;
     const acc = st.first ? Math.round(100 * st.correct / st.first) : 0;
     const events = [...st.events, ...((res && res.events) || [])];
+    // the course of this session that still has something new to learn (none after practice)
+    const last = [...s.exercises].reverse().find((e) => e.course);
+    const lc = last && !s.practice && s.kind !== 'read' ? OV.courses.find((c) => c.id === last.course) : null;
+    const whole = lc && ((lc.track && trackOf(lc.track)) || lc);            // a language's levels are one course: its next level counts
+    const moreOf = lc && !lc.final && num(whole.seen) < num(whole.total) ? lc.id : '';
     view.innerHTML = `<div class="session summary"><h1>${s.kind === 'read' ? 'Read, not heard' : s.practice ? 'Practice complete' : 'Session complete'}</h1>
       ${res && res.problem ? `<p class="notice bad" role="alert"><b>This session is not saved yet.</b> ${esc(res.problem)}</p>` : ''}
       <p class="dim">${acc >= 90 ? 'Clean recall.' : acc >= 70 ? 'Solid work. The misses will come back until they stick.' : 'A hard session is where memory is built. The misses come back until they stick.'}</p>
@@ -928,7 +941,14 @@ function runSession(s) {
       ${events.length ? `<ul class="list panel">${events.map((e) => `<li>${esc(e.text)}</li>`).join('')}</ul>` : ''}
       <div class="foot"><div class="row">
         ${res && res.due_left > 0 && !s.practice ? '<a class="btn grow" href="/study" data-link>Keep going</a>' : ''}
+        ${moreOf ? '<button type="button" class="btn grow" id="s-more">Learn 5 more now</button>' : ''}
         <a class="btn primary grow" href="/" data-link>Home</a></div></div></div>`;
+    // today's allowance is a pace, not a wall: another five new items of this course, and straight into them
+    if (moreOf) $('#s-more').onclick = async () => {
+      const r = await api('/api/learn-more', { course: moreOf, n: 5 });
+      if (r.ok === false) { toast(r.error); return; }
+      go(`/study?course=${encodeURIComponent(moreOf)}`);
+    };
     // a session that counted: the week, with today's mark now filled
     refresh().then(() => {
       const el = $('#s-week'); if (!el || !OV || !res || res.counted === false || !res.streak || s.practice) return;
@@ -1654,10 +1674,12 @@ async function renderUnit(cid, uid, keep) {
       <td class="dim small num nowrap">${it.aside ? '<span class="tag">set aside</span>' : it.state === 'new' ? '' : `${num(it.strength)}%`}</td><td class="it-act">${act}</td></tr>`;
   };
   view.innerHTML = `<p class="crumb"><a href="/library" data-link>Library</a></p><h1>${esc(u.title)}</h1><p class="dim lede">${esc(u.goal)}</p>
+    ${u.items.some((it) => it.state === 'new' && !it.aside && !HANDS.has(it.type) && it.type !== 'listening') ? `<p class="small unit-out"><button type="button" class="btn" id="unit-out">Test out of this unit</button> <span class="dim">Know it already? A few questions with nothing shown first. Pass, and its new items are skipped; each returns once for a check.</span></p>` : ''}
     <section class="panel">${md(u.notes)}</section>
     <section class="panel"><h2>Items</h2><p class="dim small"><span class="dot"></span>new <span class="dot learning"></span>learning <span class="dot known"></span>known: right in three or more sessions <span class="dot mastered"></span>mastered. The percentage is the chance you would recall it right now. A card that looks wrong can be set aside: it is not asked, and not counted, until you bring it back.</p>
       <div class="scroll-x"><table class="items">${u.items.map(row).join('')}</table></div></section>`;
   view.querySelectorAll('[data-say]').forEach((b) => { b.onclick = () => speak(b.dataset.say, lang); });
+  const out = $('#unit-out'); if (out) out.onclick = () => runPlacement(cid, () => renderUnit(cid, uid), uid);
   unitRecall(learnedCtx(), cid, uid); contrastLines(learnedCtx(), cid, uid);      // the recall line, "often confused with" (recall.js, contrast.js)
   unitPractice(view, cid, uid, lang, lpCtx());           // langpractice.js: "Put it back into …" on a studied conversation
   // drawn again with the server's answer, in the same place, the focus on the card's own control

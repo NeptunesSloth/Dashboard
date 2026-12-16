@@ -190,7 +190,7 @@ units:
       - id: ap1-h-12
         type: match
         domain: "5"
-        q: "Each symptom below is on the office's laser printer. Match it to its most likely cause."
+        q: "Each symptom below is on the office's laser printer. Match it to its MOST likely cause."
         pairs:
           - ["Toner smudges and rubs off the page when touched", "The fuser is not heating"]
           - ["Pages print with random symbols and stray characters", "A wrong or damaged printer driver"]
@@ -206,7 +206,7 @@ units:
       - id: ap1-h-13
         type: lines
         domain: "5"
-        q: "A desktop takes minutes to open files and sometimes freezes. smartctl reports the S.M.A.R.T. data below for its hard drive (some columns left out). Which THREE lines show the drive itself failing?"
+        q: "A desktop takes minutes to open files and sometimes freezes. smartctl reports the S.M.A.R.T. data below for its hard drive (some columns left out). Which of the following lines show the drive itself failing? (Choose three.)"
         lines:
           - "=== START OF READ SMART DATA SECTION ==="
           - "SMART overall-health self-assessment test result: PASSED"
@@ -225,7 +225,7 @@ units:
       - id: ap1-h-14
         type: table
         domain: "5"
-        q: "Each PC below came to the bench with one problem. Choose its most likely cause."
+        q: "Each PC below came to the bench with one problem. Choose its MOST likely cause."
         cols: [PC, Symptom, Most likely cause]
         rows:
           - ["PC-01", "The date and time are wrong each time it has been unplugged", {ans: "Dead CMOS battery", from: ["Dead CMOS battery", "Failed power supply", "Overheating", "Failing motherboard", "Memory not seated or incompatible", "Failing fan bearing", "Failing hard drive"]}]
@@ -240,7 +240,7 @@ units:
       - id: ap1-h-15
         type: lines
         domain: "5"
-        q: "Staff at reception lose the office's 2.4 GHz network, OFFICE, several times an hour. A Wi-Fi analyzer at the reception desk shows the networks below. Which THREE lines are other networks that share or overlap OFFICE's 2.4 GHz channel?"
+        q: "Staff at reception lose the office's 2.4 GHz network, OFFICE, several times an hour. A Wi-Fi analyzer at the reception desk shows the networks below. Which of the following lines are other networks that share or overlap OFFICE's 2.4 GHz channel? (Choose three.)"
         lines:
           - "SSID           BSSID              BAND     CH  WIDTH   SIGNAL   SECURITY"
           - "OFFICE         a4:2b:b0:10:20:01  2.4 GHz   6  20 MHz  -48 dBm  WPA2"

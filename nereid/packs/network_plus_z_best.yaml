@@ -31,7 +31,7 @@ units:
       - id: np-1z-b01
         type: mcq
         best: true
-        q: "An online shop's single web server hits 100% CPU during sales. Two more identical servers have been bought. Requests must be spread across all three, and a server that crashes must stop receiving traffic within seconds, with no action by staff. Which is the BEST way to do it?"
+        q: "An online shop's single web server hits 100% CPU during sales. The company has bought two more identical servers. Requests must be spread across all three, and a server that crashes must stop receiving traffic within seconds, with no action by staff. Which of the following is the BEST way to meet these requirements?"
         choices:
           - "Publish three DNS A records and let round-robin spread the load"
           - "Put a load balancer with health checks in front of the three servers"
@@ -48,7 +48,7 @@ units:
       - id: np-1z-b02
         type: mcq
         best: true
-        q: "A 12-person firm runs its own e-mail server in a cupboard. Nobody has time to patch the operating system or the mail software, and the owner wants that work to disappear entirely. Which option is BEST?"
+        q: "A 12-person company runs its own email server in a cupboard. Nobody has time to patch the operating system or the mail software, and the owner wants that work to disappear entirely. Which of the following options is BEST?"
         choices:
           - "Move the mail server to a virtual machine at a cloud provider (IaaS)"
           - "Move the physical server to a colocation facility"
@@ -65,7 +65,7 @@ units:
       - id: np-1z-b03
         type: mcq
         best: true
-        q: "Payroll files must go to a partner every night across the Internet. The partner already runs an SSH server, will open only TCP 22 inbound, and wants the sending system to authenticate with a key pair instead of a password. Which transfer method is BEST?"
+        q: "Payroll files must go to a partner every night across the internet. The partner already runs an SSH server, will open only TCP 22 inbound, and wants the sending system to authenticate with a key pair instead of a password. Which of the following transfer methods is BEST?"
         choices:
           - "SFTP"
           - "FTPS (FTP over TLS)"
@@ -82,7 +82,7 @@ units:
       - id: np-1z-b04
         type: mcq
         best: true
-        q: "A new server must connect at 10 Gb/s to the top-of-rack switch 2 m away in the same rack. Both have empty SFP+ ports. The goal is the lowest cost and the lowest power draw. Which link is BEST?"
+        q: "A new server must connect at 10Gbps to the top-of-rack switch 2m away in the same rack. Both have empty SFP+ ports. The goal is the lowest cost and the lowest power draw. Which of the following links is BEST?"
         choices:
           - "Two SFP+ SR transceivers and an OM4 multimode patch cord"
           - "An active optical cable (AOC)"
@@ -99,7 +99,7 @@ units:
       - id: np-1z-b05
         type: mcq
         best: true
-        q: "A data centre's traffic is mostly server-to-server. The design goals are that any two servers are always the same number of switch hops apart, and that capacity grows by adding switches, not by replacing them. Which topology is BEST?"
+        q: "A data center's traffic is mostly server-to-server. The design goals are that any two servers are always the same number of switch hops apart, and that capacity grows by adding switches, not by replacing them. Which of the following topologies is BEST?"
         choices:
           - "Three-tier (core, distribution, access)"
           - "Collapsed core"
@@ -116,7 +116,7 @@ units:
       - id: np-1z-b06
         type: mcq
         best: true
-        q: "Forty branch offices each need a private WAN link. Every application lives at headquarters and branches almost never talk to each other. The company wants the fewest circuits to pay for. Which WAN topology is BEST?"
+        q: "Forty branch offices each need a private WAN link. Every application lives at headquarters, and branches almost never talk to each other. The company wants the fewest circuits to pay for. Which of the following WAN topologies is BEST?"
         choices:
           - "Hub-and-spoke with headquarters as the hub"
           - "Full mesh between all sites"
@@ -133,7 +133,7 @@ units:
       - id: np-1z-b07
         type: mcq
         best: true
-        q: "Forty point-to-point links between routers must be numbered from a small block. Each link has exactly two interfaces, both routers support 31-bit prefixes (RFC 3021), and the aim is to use the FEWEST addresses. Which prefix length is BEST for each link?"
+        q: "A network engineer must number forty point-to-point links between routers from a small block. Each link has exactly two interfaces, both routers support 31-bit prefixes (RFC 3021), and the aim is to use the FEWEST addresses. Which of the following prefix lengths is BEST for each link?"
         choices:
           - "/30"
           - "/29"
@@ -150,7 +150,7 @@ units:
       - id: np-1z-b08
         type: mcq
         best: true
-        q: "A new VLAN will hold 60 devices plus the default gateway within a year. Address space is short, so the subnet must be the SMALLEST that will hold all of them. Which prefix length is BEST?"
+        q: "A new VLAN will hold 60 devices plus the default gateway within a year. Address space is short, so the subnet must be the SMALLEST that will hold all of them. Which of the following prefix lengths is BEST?"
         choices:
           - "/25"
           - "/26"
@@ -167,7 +167,7 @@ units:
       - id: np-1z-b09
         type: mcq
         best: true
-        q: "Remote staff reach a new office subnet through a VPN from their home networks. Home routers most often hand out 192.168.0.0/24, 192.168.1.0/24 or 10.0.0.0/24, and the VPN breaks when the home and office subnets overlap. Which office subnet is LEAST likely to cause that problem?"
+        q: "Remote staff reach a new office subnet through a VPN from their home networks. Home routers most often hand out 192.168.0.0/24, 192.168.1.0/24, or 10.0.0.0/24, and the VPN breaks when the home and office subnets overlap. Which of the following office subnets is LEAST likely to cause that problem?"
         choices:
           - "192.168.1.0/24"
           - "172.22.48.0/24"
@@ -184,7 +184,7 @@ units:
       - id: np-1z-b10
         type: mcq
         best: true
-        q: "A company streams a live town-hall video. About 500 of its 5,000 desktops will choose to watch. The network team wants one copy of the stream on each link, and no video delivered to desktops that did not ask for it. Which delivery method is BEST?"
+        q: "A company streams a live town hall video. About 500 of its 5,000 desktops will choose to watch. The network team wants one copy of the stream on each link, and no video delivered to desktops that did not ask for it. Which of the following delivery methods is BEST?"
         choices:
           - "A separate unicast stream to each viewer"
           - "A broadcast stream on each VLAN"
@@ -201,7 +201,7 @@ units:
       - id: np-1z-b11
         type: mcq
         best: true
-        q: "A provider runs public DNS resolvers in six regions. Customers must configure one IP address, be answered by the nearest region, and be sent to another region automatically if theirs fails. Which addressing approach is BEST?"
+        q: "A provider runs public DNS resolvers in six regions. Customers must configure one IP address, be answered by the nearest region, and be sent to another region automatically if theirs fails. Which of the following addressing approaches is BEST?"
         choices:
           - "Anycast: advertise the same address from every region"
           - "A different unicast address per region, with customers told which to use"
@@ -218,7 +218,7 @@ units:
       - id: np-1z-b12
         type: mcq
         best: true
-        q: "A public web server must keep TCP 443 open to customers anywhere on the Internet. A known exploit arrives over that port, no vendor patch exists yet, and attacks come at night when nobody is watching. The exploit traffic must be stopped as it arrives. Which control is BEST?"
+        q: "A public web server must keep TCP 443 open to customers anywhere on the internet. A known exploit arrives over that port, no vendor patch exists yet, and attacks come at night when nobody is watching. The exploit traffic must be stopped as it arrives. Which of the following controls is BEST?"
         choices:
           - "An IDS on a mirror port that alerts the on-call engineer"
           - "A firewall rule limiting TCP 443 to known customer address ranges"
@@ -235,7 +235,7 @@ units:
       - id: np-1z-b13
         type: mcq
         best: true
-        q: "A trading firm wants to see attacks against its order servers. Two things are ruled out: any device in the traffic path that could delay or drop a legitimate order, and any software installed on the servers. Which approach is BEST?"
+        q: "A trading company wants to see attacks against its order servers. Two things are ruled out: any device in the traffic path that could delay or drop a legitimate order, and any software installed on the servers. Which of the following approaches is BEST?"
         choices:
           - "An IPS inline in front of the servers"
           - "A host-based IDS agent on each order server"
@@ -252,7 +252,7 @@ units:
       - id: np-1z-b14
         type: mcq
         best: true
-        q: "Four clustered hypervisor hosts must share the same virtual-machine disks so that a VM can move between hosts. The cluster software requires block-level volumes (LUNs) on a dedicated storage network. Which storage is BEST?"
+        q: "Four clustered hypervisor hosts must share the same virtual machine disks so that a VM can move between hosts. The cluster software requires block-level volumes (LUNs) on a dedicated storage network. Which of the following storage solutions is BEST?"
         choices:
           - "A SAN presenting LUNs over Fibre Channel or iSCSI"
           - "A NAS sharing folders over NFS or SMB"
@@ -269,7 +269,7 @@ units:
       - id: np-1z-b15
         type: mcq
         best: true
-        q: "A company replicates a database from its data centre to a cloud VPC all day. The requirements are predictable latency and a path that never crosses the public Internet. Which connection is BEST?"
+        q: "A company replicates a database from its data center to a cloud VPC all day. The requirements are predictable latency and a path that never crosses the public internet. Which of the following connections is BEST?"
         choices:
           - "A site-to-site IPsec VPN to the VPC's gateway, carried over the Internet"
           - "The database's public endpoint, protected by TLS"
@@ -286,7 +286,7 @@ units:
       - id: np-1z-b16
         type: mcq
         best: true
-        q: "In a cloud VPC, only the application servers may reach the database servers, on TCP 3306. Both tiers scale automatically, so instances and their IP addresses appear and vanish all day and may land in any subnet. Which control is BEST?"
+        q: "In a cloud VPC, only the application servers may reach the database servers, on TCP 3306. Both tiers scale automatically, so instances and their IP addresses appear and vanish all day and may land in any subnet. Which of the following controls is BEST?"
         choices:
           - "A network ACL on the database subnets permitting 3306 from the application subnets"
           - "A database security group allowing 3306 from the application security group"
@@ -303,7 +303,7 @@ units:
       - id: np-1z-b17
         type: mcq
         best: true
-        q: "A hospital is required to keep patient records on hardware it owns. Its research team also needs large bursts of computing for anonymised data, a few days each month, without buying servers that sit idle. Which cloud deployment model is BEST?"
+        q: "A hospital is required to keep patient records on hardware it owns. Its research team also needs large bursts of computing for anonymized data, a few days each month, without buying servers that sit idle. Which of the following cloud deployment models is BEST?"
         choices:
           - "Private cloud"
           - "Hybrid cloud"
@@ -320,7 +320,7 @@ units:
       - id: np-1z-b18
         type: mcq
         best: true
-        q: "Thirty branches each have an MPLS circuit and a cheaper broadband line that sits idle as backup. Management wants both lines used at once, voice steered to whichever path is performing better at that moment, and one central place to set policy. Which solution is BEST?"
+        q: "Thirty branches each have an MPLS circuit and a cheaper broadband line that sits idle as backup. Management wants both lines used at once, voice steered to whichever path is performing better at that moment, and one central place to set policy. Which of the following solutions is BEST?"
         choices:
           - "Static routes over MPLS with a floating static route over broadband"
           - "A dynamic routing protocol with equal-cost paths over both lines"
@@ -337,7 +337,7 @@ units:
       - id: np-1z-b19
         type: mcq
         best: true
-        q: "A company must make its services reachable over IPv6 while IPv4 customers keep working. Every router, firewall and server already supports IPv6, and the architects want no translation or tunnelling devices to maintain. Which approach is BEST?"
+        q: "A company must make its services reachable over IPv6 while IPv4 customers keep working. Every router, firewall, and server already supports IPv6, and the architects want no translation or tunneling devices to maintain. Which of the following approaches is BEST?"
         choices:
           - "Dual stack"
           - "NAT64 with DNS64 in front of IPv4-only servers"
@@ -354,7 +354,7 @@ units:
       - id: np-1z-b20
         type: mcq
         best: true
-        q: "Two hundred branch routers were configured by hand and have drifted apart. The team wants every change peer-reviewed before it is applied, a full history of who changed what, and the ability to rebuild any router identically. Which practice is BEST?"
+        q: "Two hundred branch routers were configured by hand and have drifted apart. The team wants every change peer-reviewed before it is applied, a full history of who changed what, and the ability to rebuild any router identically. Which of the following practices is BEST?"
         choices:
           - "Back up every router's running configuration nightly"
           - "Write a golden configuration document for engineers to follow when making changes"
@@ -371,7 +371,7 @@ units:
       - id: np-1z-b21
         type: mcq
         best: true
-        q: "A research station has no cable service and no mobile coverage, and the nearest town is 300 km away. Staff need video calls, which become unusable above about 150 ms of delay. Service must start this month. Which link is BEST?"
+        q: "A research station has no cable service and no mobile coverage, and the nearest town is 300km away. Staff need video calls, which become unusable above about 150ms of delay. Service must start this month. Which of the following links is BEST?"
         choices:
           - "A geostationary (GEO) satellite service"
           - "A chain of licensed microwave relay towers to the town"
@@ -388,7 +388,7 @@ units:
       - id: np-1z-b22
         type: mcq
         best: true
-        q: "An auditor finds that network monitoring polls can be read on the wire. The new rule is that the polls themselves must be both authenticated and encrypted. Which change is BEST?"
+        q: "An auditor finds that network monitoring polls can be read on the wire. The new rule is that the polls themselves must be both authenticated and encrypted. Which of the following changes is BEST?"
         choices:
           - "SNMPv3 at the authPriv security level"
           - "SNMPv3 at the authNoPriv security level"
@@ -426,7 +426,7 @@ units:
       - id: np-2z-b01
         type: mcq
         best: true
-        q: "A company with 60 routers from three vendors needs a dynamic routing protocol inside its own network. It must be fully supported by every vendor and reconverge quickly after a link fails. Which protocol is BEST?"
+        q: "A company with 60 routers from three vendors needs a dynamic routing protocol inside its own network. The protocol must be fully supported by every vendor and reconverge quickly after a link fails. Which of the following protocols is BEST?"
         choices:
           - "EIGRP"
           - "BGP"
@@ -443,7 +443,7 @@ units:
       - id: np-2z-b02
         type: mcq
         best: true
-        q: "A branch has one router and one WAN link to headquarters. Everything not on the branch LAN is reached through that link. Which routing choice gives the LEAST overhead to run and maintain?"
+        q: "A branch has one router and one WAN link to headquarters. Everything not on the branch LAN is reached through that link. Which of the following routing choices gives the LEAST overhead to run and maintain?"
         choices:
           - "OSPF between the branch and headquarters"
           - "A static default route pointing at headquarters"
@@ -460,7 +460,7 @@ units:
       - id: np-2z-b03
         type: mcq
         best: true
-        q: "A company owns a public /24 and buys Internet service from two providers. Its servers must stay reachable on the same addresses if either provider fails. Which approach is BEST?"
+        q: "A company owns a public /24 and buys internet service from two providers. The company's servers must stay reachable on the same addresses if either provider fails. Which of the following approaches is BEST?"
         choices:
           - "Two static default routes, the second with a higher administrative distance"
           - "Run BGP with both providers and advertise the /24 through each"
@@ -477,7 +477,7 @@ units:
       - id: np-2z-b04
         type: mcq
         best: true
-        q: "Two routers serve a subnet of 150 devices whose default gateway is typed in by hand as 10.1.1.1. If one router fails, the devices must keep working without anyone touching them or the routers. Which solution is BEST?"
+        q: "Two routers serve a subnet of 150 devices whose default gateway is typed in by hand as 10.1.1.1. If one router fails, the devices must keep working without anyone touching them or the routers. Which of the following solutions is BEST?"
         choices:
           - "Keep the second router as a spare and move 10.1.1.1 to it by hand"
           - "Configure half the devices with each router as their gateway"
@@ -494,7 +494,7 @@ units:
       - id: np-2z-b05
         type: mcq
         best: true
-        q: "An office of 200 users has been given one public IPv4 address by its provider, and more addresses cost extra. All 200 need to browse at the same time, starting today. Which is BEST?"
+        q: "An office of 200 users has been given one public IPv4 address by its provider, and more addresses cost extra. All 200 users need to browse at the same time, starting today. Which of the following is BEST?"
         choices:
           - "PAT (NAT overload) on the single address"
           - "Dynamic NAT from a pool of public addresses"
@@ -511,7 +511,7 @@ units:
       - id: np-2z-b06
         type: mcq
         best: true
-        q: "A small office has one public IP address, shared by all users through PAT. An internal web server must now be reachable by the public on TCP 443, exposing as little as possible. Which is BEST?"
+        q: "A small office has one public IP address, shared by all users through PAT. An internal web server must now be reachable by the public on TCP 443, exposing as little as possible. Which of the following is BEST?"
         choices:
           - "Buy a second public address and map it one-to-one to the web server"
           - "Set the server as the router's 'DMZ host'"
@@ -528,7 +528,7 @@ units:
       - id: np-2z-b07
         type: mcq
         best: true
-        q: "A Layer 2 switch carries four VLANs that must now route to each other. The only router has one free interface, and there is no money for new hardware. Which is BEST?"
+        q: "A Layer 2 switch carries four VLANs that must now route to each other. The only router has one free interface, and there is no money for new hardware. Which of the following is BEST?"
         choices:
           - "Replace the switch with a Layer 3 switch and route between VLANs with SVIs"
           - "Use a separate router interface for each VLAN"
@@ -545,7 +545,7 @@ units:
       - id: np-2z-b08
         type: mcq
         best: true
-        q: "Each desk has one wall jack. An IP phone plugs into it and the PC plugs into the phone. Phones must sit in VLAN 50 and PCs in VLAN 10, and the port should carry no other VLAN. Which switch port configuration is BEST?"
+        q: "Each desk has one wall jack. An IP phone plugs into the jack, and the PC plugs into the phone. Phones must sit in VLAN 50 and PCs in VLAN 10, and the port should carry no other VLAN. Which of the following switch port configurations is BEST?"
         choices:
           - "An access port in VLAN 10 with VLAN 50 set as the voice VLAN"
           - "A trunk port allowing all VLANs"
@@ -562,7 +562,7 @@ units:
       - id: np-2z-b09
         type: mcq
         best: true
-        q: "PCs take about 40 seconds to get a link that passes traffic, and some time out waiting for DHCP. The access ports run classic spanning tree, and only end devices are ever meant to connect to them. Which change is BEST?"
+        q: "PCs take about 40 seconds to get a link that passes traffic, and some time out waiting for DHCP. The access ports run classic spanning tree, and only end devices are ever meant to connect to them. Which of the following changes is BEST?"
         choices:
           - "Disable spanning tree on the user VLANs"
           - "Lengthen the DHCP timeout on every PC"
@@ -579,7 +579,7 @@ units:
       - id: np-2z-b10
         type: mcq
         best: true
-        q: "After an old access switch was added, it became the spanning-tree root bridge because it has the lowest MAC address, and traffic now takes poor paths. The core is a pair of switches, all still at the default priority. What should be done FIRST to make the root placement deliberate?"
+        q: "After an old access switch was added, it became the spanning tree root bridge because it has the lowest MAC address, and traffic now takes poor paths. The core is a pair of switches, all still at the default priority. Which of the following should the network engineer do FIRST to make the root placement deliberate?"
         choices:
           - "Enable root guard on the core switches' ports that face the access switches"
           - "Give one core switch the lowest bridge priority and its partner the next"
@@ -596,7 +596,7 @@ units:
       - id: np-2z-b11
         type: mcq
         best: true
-        q: "Two switches are joined by two 1 Gb/s links, and spanning tree blocks one of them. The team wants both links carrying traffic as one logical link that survives the loss of either cable, with no new hardware. Which is BEST?"
+        q: "Two switches are joined by two 1Gbps links, and spanning tree blocks one of them. The team wants both links carrying traffic as one logical link that survives the loss of either cable, with no new hardware. Which of the following is BEST?"
         choices:
           - "Leave it: spanning tree will unblock the second link on failure"
           - "Bundle the two links with LACP (link aggregation)"
@@ -613,7 +613,7 @@ units:
       - id: np-2z-b12
         type: mcq
         best: true
-        q: "Hosts and a storage array exchange iSCSI traffic on a dedicated storage VLAN. The team wants less per-frame overhead for that traffic, with no purchases and no risk to ordinary user traffic. Which is BEST?"
+        q: "Hosts and a storage array exchange iSCSI traffic on a dedicated storage VLAN. The team wants less per-frame overhead for that traffic, with no purchases and no risk to ordinary user traffic. Which of the following is BEST?"
         choices:
           - "Enable jumbo frames on every switch port and every host across the whole network"
           - "Leave the MTU at 1500 and add a second link to the array"
@@ -630,7 +630,7 @@ units:
       - id: np-2z-b13
         type: mcq
         best: true
-        q: "Twelve access points will serve one 400-seat lecture hall on 5 GHz. Each student needs only a modest data rate, but neighbouring access points must not share a channel. Which channel width is BEST?"
+        q: "Twelve access points will serve one 400-seat lecture hall on 5GHz. Each student needs only a modest data rate, but neighboring access points must not share a channel. Which of the following channel widths is BEST?"
         choices:
           - "20 MHz"
           - "40 MHz"
@@ -647,7 +647,7 @@ units:
       - id: np-2z-b14
         type: mcq
         best: true
-        q: "Two buildings 400 m apart with clear line of sight need a wireless bridge. The signal should reach the other building and nowhere else, to limit interference with neighbours. Which antenna type is BEST at each end?"
+        q: "Two buildings 400m apart with clear line of sight need a wireless bridge. The signal should reach the other building and nowhere else, to limit interference with neighbors. Which of the following antenna types is BEST at each end?"
         choices:
           - "A high-gain omnidirectional antenna"
           - "A sector or patch antenna"
@@ -664,7 +664,7 @@ units:
       - id: np-2z-b15
         type: mcq
         best: true
-        q: "New access points support WPA3. Most laptops do too, but 40 barcode scanners support only WPA2 and cannot be replaced this year. The requirements are a single SSID and the strongest protection each device can use. Which setting is BEST?"
+        q: "New access points support WPA3. Most laptops do too, but 40 barcode scanners support only WPA2 and cannot be replaced this year. The requirements are a single SSID and the strongest protection each device can use. Which of the following settings is BEST?"
         choices:
           - "WPA3 only"
           - "WPA2 only"
@@ -681,7 +681,7 @@ units:
       - id: np-2z-b16
         type: mcq
         best: true
-        q: "Two rooms in a listed historic building have no Wi-Fi. Drilling for cable is forbidden, but each room has mains power. Devices in those rooms need good throughput. Which is BEST?"
+        q: "Two rooms in a listed historic building have no Wi-Fi. Drilling for cable is forbidden, but each room has mains power. Devices in those rooms need good throughput. Which of the following is BEST?"
         choices:
           - "Mesh access points in the rooms with a dedicated backhaul radio"
           - "A single-radio repeater in each room"
@@ -698,7 +698,7 @@ units:
       - id: np-2z-b17
         type: mcq
         best: true
-        q: "A wiring closet suffers power cuts of a few minutes, several times a year. The equipment must ride through cuts of up to 10 minutes and shut down cleanly in longer ones. Which purchase is BEST at the lowest cost?"
+        q: "A wiring closet suffers power cuts of a few minutes, several times a year. The equipment must ride through cuts of up to 10 minutes and shut down cleanly in longer ones. Which of the following purchases is BEST at the lowest cost?"
         choices:
           - "A standby generator"
           - "A second utility feed from a different substation, with automatic transfer"
@@ -715,7 +715,7 @@ units:
       - id: np-2z-b18
         type: mcq
         best: true
-        q: "A regional operations centre must keep running through storms that cut utility power to the whole area for up to two days. Which power design is BEST?"
+        q: "A regional operations center must keep running through storms that cut utility power to the whole area for up to two days. Which of the following power designs is BEST?"
         choices:
           - "A larger UPS battery bank"
           - "A generator with on-site fuel, plus a UPS to carry the load while it starts"
@@ -732,7 +732,7 @@ units:
       - id: np-2z-b19
         type: mcq
         best: true
-        q: "A row of racks uses hot-aisle/cold-aisle cooling. New top-of-rack switches are mounted with their ports facing the hot aisle, and they can be ordered with either fan direction. Which choice BEST keeps them cool?"
+        q: "A row of racks uses hot-aisle/cold-aisle cooling. New top-of-rack switches are mounted with their ports facing the hot aisle, and they can be ordered with either fan direction. Which of the following choices BEST keeps the switches cool?"
         choices:
           - "Order port-side-intake fans and lower the room's temperature setpoint"
           - "Order port-side-exhaust fans, so they draw from the cold aisle"
@@ -749,7 +749,7 @@ units:
       - id: np-2z-b20
         type: mcq
         best: true
-        q: "Twelve new access points each draw up to 25 W over the cable. The current switch supplies 802.3af (15.4 W per port). The team wants power delivered from the closet on its UPS, the ability to power-cycle any access point remotely from the switch, and the lowest cost that meets those needs. Which is BEST?"
+        q: "Twelve new access points each draw up to 25W over the cable. The current switch supplies 802.3af (15.4W per port). The team wants power delivered from the closet on its UPS, the ability to power-cycle any access point remotely from the switch, and the lowest cost that meets those needs. Which of the following is BEST?"
         choices:
           - "A PoE++ (802.3bt) switch"
           - "Twelve PoE+ injectors in the closet, one per access point"
@@ -790,7 +790,7 @@ units:
       - id: np-3z-b01
         type: mcq
         best: true
-        q: "A user at wall jack 3-117 has no link. The technician needs to know, as quickly as possible, which patch-panel port and switch port that jack leads to. Which document is BEST?"
+        q: "A user at wall jack 3-117 has no link. The technician needs to know, as quickly as possible, which patch panel port and switch port that jack leads to. Which of the following documents is BEST?"
         choices:
           - "The cable map (wiring schematic)"
           - "The physical network diagram"
@@ -807,7 +807,7 @@ units:
       - id: np-3z-b02
         type: mcq
         best: true
-        q: "Three administrators record static addresses in a shared spreadsheet. Duplicate addresses appear every month because the sheet lags behind what DHCP and DNS are really doing. Which is the BEST fix for the cause?"
+        q: "Three network administrators record static addresses in a shared spreadsheet. Duplicate addresses appear every month because the sheet lags behind what DHCP and DNS are really doing. Which of the following is the BEST fix for the cause?"
         choices:
           - "Ping an address before assigning it"
           - "Convert static addresses to DHCP reservations where possible"
@@ -824,7 +824,7 @@ units:
       - id: np-3z-b03
         type: mcq
         best: true
-        q: "The vendor announces that an Internet-facing edge router reaches end of support in nine months, after which no security patches will be issued. Company policy requires every Internet-facing device to receive vendor patches. Which plan is BEST?"
+        q: "The vendor announces that an internet-facing edge router reaches end of support in nine months, after which no security patches will be issued. Company policy requires every internet-facing device to receive vendor patches. Which of the following plans is BEST?"
         choices:
           - "Buy third-party hardware maintenance for the router"
           - "Restrict the router's management access with ACLs and keep it"
@@ -841,7 +841,7 @@ units:
       - id: np-3z-b04
         type: mcq
         best: true
-        q: "Ten retired switches are stacked for collection by a recycler this afternoon. There is time for one task before they leave. Which is MOST important?"
+        q: "Ten retired switches are stacked for collection by a recycler this afternoon. There is time for one task before the switches leave. Which of the following is MOST important?"
         choices:
           - "Erase the configurations and credentials stored on them"
           - "Mark them as disposed in the asset inventory and update the records"
@@ -858,7 +858,7 @@ units:
       - id: np-3z-b05
         type: mcq
         best: true
-        q: "At 02:00 a failed module takes down a hospital's core uplink. The fix is a configuration change. The change policy has an emergency procedure: approval by the on-call change manager, with the paperwork completed afterwards. What is the BEST course of action?"
+        q: "At 02:00, a failed module takes down a hospital's core uplink. The fix is a configuration change. The change policy has an emergency procedure: approval by the on-call change manager, with the paperwork completed afterward. Which of the following is the BEST course of action?"
         choices:
           - "Submit a normal change request for review at the next weekly board meeting"
           - "Make the change now and raise the request in the morning"
@@ -875,7 +875,7 @@ units:
       - id: np-3z-b06
         type: mcq
         best: true
-        q: "Forty identical access switches need a firmware upgrade to fix a bug. There is no lab, and a bad image would cut off every user on the switches that receive it. Which rollout is BEST?"
+        q: "Forty identical access switches need a firmware upgrade to fix a bug. There is no lab, and a bad image would cut off every user on the switches that receive it. Which of the following rollouts is BEST?"
         choices:
           - "Upgrade all forty in one maintenance window"
           - "Upgrade one low-impact switch, watch it, then upgrade the rest in batches"
@@ -892,7 +892,7 @@ units:
       - id: np-3z-b07
         type: mcq
         best: true
-        q: "A monitoring server polls 2,000 interfaces by SNMP every five minutes. The operations team must now learn of a link failure within seconds, without greatly increasing load on the devices. Which change is BEST?"
+        q: "A monitoring server polls 2,000 interfaces by SNMP every five minutes. The operations team must now learn of a link failure within seconds, without greatly increasing load on the devices. Which of the following changes is BEST?"
         choices:
           - "Poll every interface every five seconds"
           - "Configure the devices to send SNMP traps for link-down events"
@@ -909,7 +909,7 @@ units:
       - id: np-3z-b08
         type: mcq
         best: true
-        q: "An application's sessions reset at random. The developer asks for the exact sequence of TCP flags and retransmissions between one client and the server. Which data source is BEST?"
+        q: "An application's sessions reset at random. The developer asks for the exact sequence of TCP flags and retransmissions between one client and the server. Which of the following data sources is BEST?"
         choices:
           - "Flow records (NetFlow/IPFIX) exported from the router"
           - "SNMP interface counters"
@@ -926,7 +926,7 @@ units:
       - id: np-3z-b09
         type: mcq
         best: true
-        q: "For an investigation, every frame on a busy 10 Gb/s link must be captured, including damaged frames, and the capture must not depend on how busy the switch is. Which method is BEST?"
+        q: "For an investigation, every frame on a busy 10Gbps link must be captured, including damaged frames, and the capture must not depend on how busy the switch is. Which of the following methods is BEST?"
         choices:
           - "A passive network tap on the link"
           - "A mirror (SPAN) port on the switch"
@@ -943,7 +943,7 @@ units:
       - id: np-3z-b10
         type: mcq
         best: true
-        q: "Users say the WAN has been 'slow lately'. The link is at 70% utilisation at 10:00 today. To decide whether that is abnormal for this network, which reference is BEST?"
+        q: "Users say the WAN has been 'slow lately'. The link is at 70% utilization at 10:00 today. Which of the following references is BEST for deciding whether that is abnormal for this network?"
         choices:
           - "The circuit's contracted bandwidth"
           - "The provider's SLA"
@@ -960,7 +960,7 @@ units:
       - id: np-3z-b11
         type: mcq
         best: true
-        q: "After a switch rebooted itself, its log buffer was empty, and events on other devices could not be lined up with it. The team wants logs that survive a reboot and can be correlated across 300 devices. Which is BEST?"
+        q: "After a switch rebooted itself, its log buffer was empty, and events on other devices could not be lined up with it. The team wants logs that survive a reboot and can be correlated across 300 devices. Which of the following is BEST?"
         choices:
           - "Increase each device's log buffer"
           - "Write logs to each device's flash storage"
@@ -977,7 +977,7 @@ units:
       - id: np-3z-b12
         type: mcq
         best: true
-        q: "A company's RTO is 8 hours and its RPO is 24 hours. Finance will approve the cheapest recovery site that meets both. Which is BEST?"
+        q: "A company's RTO is 8 hours, and its RPO is 24 hours. Finance will approve the cheapest recovery site that meets both. Which of the following is BEST?"
         choices:
           - "A warm site: equipment in place, loaded from last night's backups"
           - "A hot site running in parallel with live data"
@@ -994,7 +994,7 @@ units:
       - id: np-3z-b13
         type: mcq
         best: true
-        q: "An order database may lose no more than 15 minutes of transactions in a disaster. The recovery site is 2,000 km away, and the cheapest method that meets the target is wanted. Which is BEST?"
+        q: "An order database may lose no more than 15 minutes of transactions in a disaster. The recovery site is 2,000km away, and the cheapest method that meets the target is wanted. Which of the following is BEST?"
         choices:
           - "Synchronous replication"
           - "Hourly snapshots of the database copied to the recovery site"
@@ -1011,7 +1011,7 @@ units:
       - id: np-3z-b14
         type: mcq
         best: true
-        q: "A disaster recovery plan has never been exercised. This week the team wants a first check of it, with no spare hardware, no budget and no risk at all to production. Which test is BEST to do FIRST?"
+        q: "A disaster recovery plan has never been exercised. This week, the team wants a first check of the plan, with no spare hardware, no budget, and no risk at all to production. Which of the following tests is BEST to do FIRST?"
         choices:
           - "A full failover of production to the recovery site"
           - "A tabletop exercise walking through the plan"
@@ -1028,7 +1028,7 @@ units:
       - id: np-3z-b15
         type: mcq
         best: true
-        q: "Two identical firewalls protect a site. Each can carry the full traffic load alone. No extra throughput is needed. The team wants automatic failover and, above all, the simplest possible traffic path to troubleshoot. Which design is BEST?"
+        q: "Two identical firewalls protect a site. Each can carry the full traffic load alone. No extra throughput is needed. The team wants automatic failover and, above all, the simplest possible traffic path to troubleshoot. Which of the following designs is BEST?"
         choices:
           - "Active-active: both forward at once"
           - "Active-passive: one forwards, the other takes over on failure"
@@ -1045,7 +1045,7 @@ units:
       - id: np-3z-b16
         type: mcq
         best: true
-        q: "Thirty printers must always have the same IP address. The team also wants to change their DNS server and gateway settings in future from one place, without visiting any printer. Which is BEST?"
+        q: "Thirty printers must always have the same IP address. The team also wants to change the printers' DNS server and gateway settings in the future from one place, without visiting any printer. Which of the following is BEST?"
         choices:
           - "Static addresses typed into each printer, excluded from the DHCP scope"
           - "A very long DHCP lease time"
@@ -1062,7 +1062,7 @@ units:
       - id: np-3z-b17
         type: mcq
         best: true
-        q: "A café's guest Wi-Fi uses a /24 with an 8-day DHCP lease. About 600 different visitors connect each day for half an hour each, and by noon new visitors get no address. Re-addressing is not possible this week. Which change is BEST?"
+        q: "A café's guest Wi-Fi uses a /24 with an 8-day DHCP lease. About 600 different visitors connect each day for half an hour each, and by noon new visitors get no address. Re-addressing is not possible this week. Which of the following changes is BEST?"
         choices:
           - "Shorten the lease time to about an hour"
           - "Enlarge the subnet to a /22"
@@ -1079,7 +1079,7 @@ units:
       - id: np-3z-b18
         type: mcq
         best: true
-        q: "A public web server moves to a new IP address next Tuesday. Its DNS A record has a TTL of 24 hours. The aim is for clients to stop using the old address within minutes of the cutover. Which preparation is BEST?"
+        q: "A public web server moves to a new IP address next Tuesday. Its DNS A record has a TTL of 24 hours. The aim is for clients to stop using the old address within minutes of the cutover. Which of the following preparations is BEST?"
         choices:
           - "Change the record at cutover and keep the old server running for another day"
           - "Lower the TTL at the same moment the address is changed"
@@ -1096,7 +1096,7 @@ units:
       - id: np-3z-b19
         type: mcq
         best: true
-        q: "Log timestamps on 80 network devices disagree by several minutes. The firewall allows outbound NTP only from two internal time servers. All devices must agree with each other and with real time. Which is BEST?"
+        q: "Log timestamps on 80 network devices disagree by several minutes. The firewall allows outbound NTP only from two internal time servers. All devices must agree with each other and with real time. Which of the following is BEST?"
         choices:
           - "Point every device at public NTP servers directly"
           - "Set each device's clock by hand"
@@ -1113,7 +1113,7 @@ units:
       - id: np-3z-b20
         type: mcq
         best: true
-        q: "Administrators open SSH sessions to network devices straight from their everyday laptops, which also browse the web and read e-mail. The team wants to shrink that exposure and have one place where all administrative sessions are logged. Which is BEST?"
+        q: "Network administrators open SSH sessions to network devices straight from their everyday laptops, which also browse the web and read email. The team wants to shrink that exposure and have one place where all administrative sessions are logged. Which of the following is BEST?"
         choices:
           - "A hardened jump host, with devices accepting SSH only from it"
           - "ACLs on the devices permitting the administrators' laptop addresses"
@@ -1156,7 +1156,7 @@ units:
       - id: np-4z-b01
         type: mcq
         best: true
-        q: "Sales laptops carry customer data and are sometimes stolen from cars. The data must be unreadable to a thief even if the laptop is never connected to a network again. Which control is BEST?"
+        q: "Sales laptops carry customer data and are sometimes stolen from cars. The data must be unreadable to a thief even if the laptop is never connected to a network again. Which of the following controls is BEST?"
         choices:
           - "Remote wipe through device management"
           - "An always-on VPN"
@@ -1173,7 +1173,7 @@ units:
       - id: np-4z-b02
         type: mcq
         best: true
-        q: "Network engineers log in to 300 routers and switches. The security team wants central control over which commands each engineer may run, and a record of every command entered. Which is BEST?"
+        q: "Network engineers log in to 300 routers and switches. The security team wants central control over which commands each engineer may run, and a record of every command entered. Which of the following is BEST?"
         choices:
           - "RADIUS"
           - "TACACS+"
@@ -1190,7 +1190,7 @@ units:
       - id: np-4z-b03
         type: mcq
         best: true
-        q: "Attackers send VPN administrators to a fake login page that relays whatever is typed to the real site in real time. Which second factor is MOST resistant to this attack?"
+        q: "Attackers send VPN administrators to a fake login page that relays whatever is typed to the real site in real time. Which of the following second factors is MOST resistant to this attack?"
         choices:
           - "A six-digit code from an authenticator app"
           - "A FIDO2 hardware security key"
@@ -1207,7 +1207,7 @@ units:
       - id: np-4z-b04
         type: mcq
         best: true
-        q: "Help-desk staff need to shut and re-enable switch ports about twenty times a day and to view configurations. They need nothing else. Which is BEST?"
+        q: "Help desk staff need to shut and re-enable switch ports about twenty times a day and to view configurations. They need nothing else. Which of the following is BEST?"
         choices:
           - "Full administrator rights, with every command logged"
           - "A shared read-only account, with every port reset escalated to a network engineer"
@@ -1224,7 +1224,7 @@ units:
       - id: np-4z-b05
         type: mcq
         best: true
-        q: "Wiring closets open onto a school corridor. Entry must be prevented for anyone unauthorised, and there must be a record of which staff member opened each door and when. Which control is BEST?"
+        q: "Wiring closets open onto a school corridor. Entry must be prevented for anyone unauthorized, and there must be a record of which staff member opened each door and when. Which of the following controls is BEST?"
         choices:
           - "A badge reader lock on each closet door"
           - "A keyed lock with keys issued to IT staff"
@@ -1241,7 +1241,7 @@ units:
       - id: np-4z-b06
         type: mcq
         best: true
-        q: "A company suspects an intruder may already be inside its network. It wants a cheap alarm with very few false positives that fires when someone starts exploring internal systems. Which is BEST?"
+        q: "A company suspects an intruder may already be inside its network. The company wants a cheap alarm with very few false positives that fires when someone starts exploring internal systems. Which of the following is BEST?"
         choices:
           - "An IDS sensor on every internal VLAN"
           - "More device logs sent to the SIEM"
@@ -1258,7 +1258,7 @@ units:
       - id: np-4z-b07
         type: mcq
         best: true
-        q: "A shop's payment terminals share one flat network with office PCs, Wi-Fi and cameras, so the whole network falls inside its PCI DSS assessment. Using the existing switches and firewall, which action BEST reduces the scope?"
+        q: "A shop's payment terminals share one flat network with office PCs, Wi-Fi, and cameras, so the whole network falls inside its PCI DSS assessment. Using the existing switches and firewall, which of the following actions BEST reduces the scope?"
         choices:
           - "Apply the PCI DSS controls to every device on the flat network"
           - "Run quarterly vulnerability scans of the whole network"
@@ -1275,7 +1275,7 @@ units:
       - id: np-4z-b08
         type: mcq
         best: true
-        q: "A contract states that EU customers' records must be stored only on systems physically located in the EU. The records are moving to a public cloud. Which is BEST?"
+        q: "A contract states that EU customers' records must be stored only on systems physically located in the EU. The records are moving to a public cloud. Which of the following is BEST?"
         choices:
           - "Store them in EU regions and restrict replication and backups to EU regions"
           - "Encrypt them with company-held keys and use the cheapest region"
@@ -1292,7 +1292,7 @@ units:
       - id: np-4z-b09
         type: mcq
         best: true
-        q: "A factory's controllers have a flaw in the industrial protocol they must keep using. The vendor has no patch, and replacements are two years away. Which is the BEST compensating control now?"
+        q: "A factory's controllers have a flaw in the industrial protocol they must keep using. The vendor has no patch, and replacements are two years away. Which of the following is the BEST compensating control now?"
         choices:
           - "An IDS watching the controllers' traffic"
           - "Disable unused services on the controllers"
@@ -1309,7 +1309,7 @@ units:
       - id: np-4z-b10
         type: mcq
         best: true
-        q: "A flood of traffic larger than the company's Internet circuit is aimed at its public web site. Which defence is MOST effective?"
+        q: "A flood of traffic larger than the company's internet circuit is aimed at its public website. Which of the following defenses is MOST effective?"
         choices:
           - "Rate limiting on the company's own edge firewall"
           - "A provider-side or cloud DDoS scrubbing service"
@@ -1326,7 +1326,7 @@ units:
       - id: np-4z-b11
         type: mcq
         best: true
-        q: "On an 800-host user VLAN that uses DHCP, an attacker's PC answers ARP requests for the gateway with its own MAC address. Which control BEST prevents this across the VLAN?"
+        q: "On an 800-host user VLAN that uses DHCP, an attacker's PC answers ARP requests for the gateway with its own MAC address. Which of the following controls BEST prevents this attack across the VLAN?"
         choices:
           - "Static ARP entries for the gateway on every PC"
           - "Dynamic ARP inspection, using the DHCP snooping table"
@@ -1343,7 +1343,7 @@ units:
       - id: np-4z-b12
         type: mcq
         best: true
-        q: "An attacker's tool sends frames with thousands of fake source MAC addresses from one desk port, trying to fill the switch's MAC table so that it floods traffic to every port. Which control BEST stops the attack at its source?"
+        q: "An attacker's tool sends frames with thousands of fake source MAC addresses from one desk port, trying to fill the switch's MAC table so that it floods traffic to every port. Which of the following controls BEST stops the attack at its source?"
         choices:
           - "Switches with a larger MAC address table"
           - "Smaller VLANs"
@@ -1360,7 +1360,7 @@ units:
       - id: np-4z-b13
         type: mcq
         best: true
-        q: "An impostor access point in the lobby copies the company SSID, and laptops try to join it. Laptops must refuse to hand over credentials to an impostor, even when nobody has noticed it is there. Which control is BEST?"
+        q: "An impostor access point in the lobby copies the company SSID, and laptops try to join it. Laptops must refuse to hand over credentials to an impostor, even when nobody has noticed it is there. Which of the following controls is BEST?"
         choices:
           - "WPA2/WPA3-Enterprise with laptops set to validate the authentication server's certificate"
           - "A wireless intrusion prevention system"
@@ -1377,7 +1377,7 @@ units:
       - id: np-4z-b14
         type: mcq
         best: true
-        q: "Contractors plug their own laptops into office wall jacks. Some are months behind on patches. Unpatched machines must be kept off the internal network automatically, while still being able to reach the update servers. Which is BEST?"
+        q: "Contractors plug their own laptops into office wall jacks. Some laptops are months behind on patches. Unpatched machines must be kept off the internal network automatically while still being able to reach the update servers. Which of the following is BEST?"
         choices:
           - "802.1X authentication with contractor user accounts"
           - "Port security with sticky MAC addresses"
@@ -1394,7 +1394,7 @@ units:
       - id: np-4z-b15
         type: mcq
         best: true
-        q: "A new switch is about to be connected to the management network so that it can download its firmware update. It is still at factory settings. Which hardening step should be done FIRST, before it is plugged in?"
+        q: "A new switch is about to be connected to the management network so that it can download its firmware update. The switch is still at factory settings. Which of the following hardening steps should the network administrator perform FIRST, before the switch is plugged in?"
         choices:
           - "Install the firmware update"
           - "Disable the unused switch ports"
@@ -1411,7 +1411,7 @@ units:
       - id: np-4z-b16
         type: mcq
         best: true
-        q: "A public web server needs inbound HTTPS from the Internet and must query a database that holds customer records. If the web server is compromised, the attacker must not gain a free path into the internal network. Which design is BEST?"
+        q: "A public web server needs inbound HTTPS from the internet and must query a database that holds customer records. If the web server is compromised, the attacker must not gain a free path into the internal network. Which of the following designs is BEST?"
         choices:
           - "Web server in a screened subnet; database inside, reachable from it on the database port only"
           - "Web server on the internal LAN with HTTPS forwarded to it"
@@ -1456,7 +1456,7 @@ units:
       - id: np-5z-b01
         type: mcq
         best: true
-        q: "A user phones the help desk and says only, 'The Internet is down.' Following the troubleshooting methodology, what should the technician do FIRST?"
+        q: "A user phones the help desk and says only, 'The Internet is down.' Following the troubleshooting methodology, which of the following should the technician do FIRST?"
         choices:
           - "Ping the default gateway from the user's PC"
           - "Check the user's switch port for errors"
@@ -1473,7 +1473,7 @@ units:
       - id: np-5z-b02
         type: mcq
         best: true
-        q: "Twenty users on one floor lose the network at the same moment. The technician's theory is that the floor's closet switch has failed. Which is the BEST NEXT step?"
+        q: "Twenty users on one floor lose the network at the same moment. The technician's theory is that the floor's closet switch has failed. Which of the following is the BEST NEXT step?"
         choices:
           - "Take a replacement switch to the closet and install it"
           - "Check whether the switch has power and answers on its management address"
@@ -1490,7 +1490,7 @@ units:
       - id: np-5z-b03
         type: mcq
         best: true
-        q: "A technician has confirmed that an uplink transceiver is failing and has a spare in hand. Swapping it will cut off 200 users for about two minutes, and it is mid-morning. What should the technician do NEXT?"
+        q: "A technician has confirmed that an uplink transceiver is failing and has a spare in hand. Swapping the transceiver will cut off 200 users for about two minutes, and it is mid-morning. Which of the following should the technician do NEXT?"
         choices:
           - "Swap it immediately, since the outage is short"
           - "Plan the swap: identify who is affected, agree a time and get approval"
@@ -1507,7 +1507,7 @@ units:
       - id: np-5z-b04
         type: mcq
         best: true
-        q: "Users could not open any web site. A technician corrected the DNS forwarder address, and the user who reported the fault can now open the site she first complained about. What should the technician do NEXT?"
+        q: "Users could not open any website. A technician corrected the DNS forwarder address, and the user who reported the fault can now open the site the user first complained about. Which of the following should the technician do NEXT?"
         choices:
           - "Document the cause and the fix, then close the ticket"
           - "Add monitoring that alerts when the forwarder stops answering"
@@ -1524,7 +1524,7 @@ units:
       - id: np-5z-b05
         type: mcq
         best: true
-        q: "One PC drops its connection every few minutes. The technician has two theories: a damaged patch cable (a spare is in hand) or a failing switch line card (replacing it needs a maintenance window). Which should be done FIRST?"
+        q: "One PC drops its connection every few minutes. The technician has two theories: a damaged patch cable (a spare is in hand) or a failing switch line card (replacing it needs a maintenance window). Which of the following should the technician do FIRST?"
         choices:
           - "Swap the patch cable and watch whether the drops stop"
           - "Schedule the window and replace the line card"
@@ -1541,7 +1541,7 @@ units:
       - id: np-5z-b06
         type: mcq
         best: true
-        q: "A technician has tested three theories for a branch outage and disproved each one. She has re-confirmed the symptoms with the users, has no further theory, and the SLA expires in 30 minutes. What is the BEST NEXT step?"
+        q: "A technician has tested three theories for a branch outage and disproved each one. The technician has re-confirmed the symptoms with the users and has no further theory, and the SLA expires in 30 minutes. Which of the following is the BEST NEXT step?"
         choices:
           - "Keep working alone until a new theory comes to mind"
           - "Reboot the branch router and switches in case it helps"
@@ -1558,7 +1558,7 @@ units:
       - id: np-5z-b07
         type: mcq
         best: true
-        q: "A user reports that a file share 'froze for ten minutes yesterday at about 15:00'. It works now and she cannot make it happen again. What should the technician do FIRST?"
+        q: "A user reports that a file share 'froze for ten minutes yesterday at about 15:00'. The share works now, and the user cannot make the issue happen again. Which of the following should the technician do FIRST?"
         choices:
           - "Replace the user's patch cable as a precaution"
           - "Close the ticket as 'could not reproduce'"
@@ -1575,7 +1575,7 @@ units:
       - id: np-5z-b08
         type: mcq
         best: true
-        q: "Wi-Fi in one meeting room became unusable on Monday; every other room is fine. Over the weekend a wireless presentation system was installed in that room. The room's access point is up and reports very high channel utilisation and retries. What is the MOST likely cause?"
+        q: "Wi-Fi in one meeting room became unusable on Monday, and every other room is fine. Over the weekend, a wireless presentation system was installed in that room. The room's access point is up and reports very high channel utilization and retries. Which of the following is the MOST likely cause?"
         choices:
           - "Interference from the new presentation system on the same channel"
           - "A failing radio in the access point"
@@ -1592,7 +1592,7 @@ units:
       - id: np-5z-b09
         type: mcq
         best: true
-        q: "One copper access port logs bursts of CRC errors. Both ends are set to full duplex and show no collisions. The bursts line up with the times a lift motor runs, and the cable passes the lift's power feed. What is the MOST likely cause?"
+        q: "One copper access port logs bursts of CRC errors. Both ends are set to full duplex and show no collisions. The bursts line up with the times a lift motor runs, and the cable passes the lift's power feed. Which of the following is the MOST likely cause?"
         choices:
           - "A duplex mismatch"
           - "A failing NIC in the PC"
@@ -1609,7 +1609,7 @@ units:
       - id: np-5z-b10
         type: mcq
         best: true
-        q: "A desktop that used to link at 1 Gb/s has linked at 100 Mb/s since its wall jack was re-terminated last week. Both ends are set to auto-negotiate, the run is 40 m, and a laptop on the same jack also gets 100 Mb/s. What is the MOST likely cause?"
+        q: "A desktop that used to link at 1Gbps has linked at 100Mbps since its wall jack was re-terminated last week. Both ends are set to auto-negotiate, the run is 40m, and a laptop on the same jack also gets 100Mbps. Which of the following is the MOST likely cause?"
         choices:
           - "The switch port is fixed at 100 Mb/s"
           - "One or two of the four pairs are not connected at the new termination"
@@ -1626,7 +1626,7 @@ units:
       - id: np-5z-b11
         type: mcq
         best: true
-        q: "A newly pulled and terminated copper run shows no link light. The same switch port and PC worked on the old run. The technician carries a basic cable tester and a TDR. What should be done FIRST?"
+        q: "A newly pulled and terminated copper run shows no link light. The same switch port and PC worked on the old run. The technician carries a basic cable tester and a TDR. Which of the following should the technician do FIRST?"
         choices:
           - "Run a TDR test to measure the distance to a fault"
           - "Run a wire-map test with the basic cable tester"
@@ -1643,7 +1643,7 @@ units:
       - id: np-5z-b12
         type: mcq
         best: true
-        q: "A new outdoor camera on an 802.3af switch port works by day but reboots at dusk, when its infrared lamps switch on. Its datasheet lists a 22 W peak. The cable is 80 m and the switch shows 200 W of PoE budget unused. What is the MOST likely cause?"
+        q: "A new outdoor camera on an 802.3af switch port works by day but reboots at dusk, when its infrared lamps switch on. The camera's datasheet lists a 22W peak. The cable is 80m, and the switch shows 200W of PoE budget unused. Which of the following is the MOST likely cause?"
         choices:
           - "The switch's total PoE budget is exhausted"
           - "The cable run is too long for PoE"
@@ -1660,7 +1660,7 @@ units:
       - id: np-5z-b13
         type: mcq
         best: true
-        q: "A new PC in Accounting receives 10.20.0.57 by DHCP, a valid address from the real server's Sales scope. Every other Accounting PC receives a 10.30.0.x address. What is the MOST likely cause?"
+        q: "A new PC in Accounting receives 10.20.0.57 by DHCP, a valid address from the real server's Sales scope. Every other Accounting PC receives a 10.30.0.x address. Which of the following is the MOST likely cause?"
         choices:
           - "The PC's switch port is assigned to the Sales VLAN"
           - "The Accounting DHCP scope is misconfigured"
@@ -1677,7 +1677,7 @@ units:
       - id: np-5z-b14
         type: mcq
         best: true
-        q: "A flat office network is 10.1.0.0/16 with its gateway at 10.1.0.1. One PC, configured by hand as 10.1.1.50, mask 255.255.255.0, gateway 10.1.0.1, can reach its 10.1.1.x neighbours but not a server at 10.1.2.20 or the Internet. What is the MOST likely cause?"
+        q: "A flat office network is 10.1.0.0/16 with its gateway at 10.1.0.1. One PC, configured by hand as 10.1.1.50, mask 255.255.255.0, gateway 10.1.0.1, can reach its 10.1.1.x neighbors but not a server at 10.1.2.20 or the internet. Which of the following is the MOST likely cause?"
         choices:
           - "The PC's default gateway address is wrong"
           - "The server at 10.1.2.20 is blocking the PC"
@@ -1694,7 +1694,7 @@ units:
       - id: np-5z-b15
         type: mcq
         best: true
-        q: "Users in VLAN 30 can reach each other and a server in their own VLAN, but nothing beyond it, even by IP address. Every other VLAN works normally. Yesterday an engineer edited the Layer 3 switch. What should be checked FIRST?"
+        q: "Users in VLAN 30 can reach each other and a server in their own VLAN, but nothing beyond it, even by IP address. Every other VLAN works normally. Yesterday, a network engineer edited the Layer 3 switch. Which of the following should the technician check FIRST?"
         choices:
           - "The Internet circuit and the provider's status page"
           - "The network adapter and cabling of each affected PC"
@@ -1711,7 +1711,7 @@ units:
       - id: np-5z-b16
         type: mcq
         best: true
-        q: "A branch added subnet 10.50.2.0/24. The branch's older subnets are still reachable from headquarters. From headquarters, a traceroute to 10.50.2.10 leaves through the Internet firewall instead of the branch WAN link. What is the MOST likely cause?"
+        q: "A branch added subnet 10.50.2.0/24. The branch's older subnets are still reachable from headquarters. From headquarters, a traceroute to 10.50.2.10 leaves through the internet firewall instead of the branch WAN link. Which of the following is the MOST likely cause?"
         choices:
           - "Headquarters has no route to 10.50.2.0/24, so the traffic follows the default route"
           - "An ACL on the branch router is dropping the traffic"
@@ -1728,7 +1728,7 @@ units:
       - id: np-5z-b17
         type: mcq
         best: true
-        q: "Calls on a branch's IP phones break up whenever the hourly database replication runs, and the WAN link then sits at 98%. Replication must stay hourly for compliance, and there is no budget for more bandwidth. Which fix is BEST?"
+        q: "Calls on a branch's IP phones break up whenever the hourly database replication runs, and the WAN link then sits at 98%. Replication must stay hourly for compliance, and there is no budget for more bandwidth. Which of the following fixes is BEST?"
         choices:
           - "Upgrade the WAN circuit"
           - "Move the phones into their own voice VLAN"
@@ -1745,7 +1745,7 @@ units:
       - id: np-5z-b18
         type: mcq
         best: true
-        q: "Users say an application is slow. From a user's PC, pings to the application server take 2 ms with no loss, and large file copies to the same server run at full speed. Only the screens that run database reports are slow. What is the BEST NEXT step?"
+        q: "Users say an application is slow. From a user's PC, pings to the application server take 2ms with no loss, and large file copies to the same server run at full speed. Only the screens that run database reports are slow. Which of the following is the BEST NEXT step?"
         choices:
           - "Apply QoS to prioritise the application's traffic"
           - "Measure the server's response time with a capture showing how long each request waits"
@@ -1762,7 +1762,7 @@ units:
       - id: np-5z-b19
         type: mcq
         best: true
-        q: "Clients in one corner of an office connect at the lowest data rates. A survey shows -80 dBm there and no interference. The corner lies behind a concrete lift shaft, and the nearest access point is already at maximum power. Which fix is BEST?"
+        q: "Clients in one corner of an office connect at the lowest data rates. A survey shows -80 dBm there and no interference. The corner lies behind a concrete lift shaft, and the nearest access point is already at maximum power. Which of the following fixes is BEST?"
         choices:
           - "Change the nearest access point's channel"
           - "Install an additional access point on the corner's side of the lift shaft"
@@ -1779,7 +1779,7 @@ units:
       - id: np-5z-b20
         type: mcq
         best: true
-        q: "Users in one part of a floor report Wi-Fi drops. Before changing anything, the technician wants to know whether the area suffers from weak signal or from interference. Which tool is BEST to use FIRST?"
+        q: "Users in one part of a floor report Wi-Fi drops. Before changing anything, the technician wants to know whether the area suffers from weak signal or from interference. Which of the following tools is BEST to use FIRST?"
         choices:
           - "A throughput test such as iperf from an affected laptop to a wired server"
           - "A packet capture on the wired side of the access point"
@@ -1796,7 +1796,7 @@ units:
       - id: np-5z-b21
         type: mcq
         best: true
-        q: "A PC cannot reach a server at a remote site. Pinging the server's IP address fails; pinging the PC's own default gateway succeeds. Which tool is BEST to use NEXT?"
+        q: "A PC cannot reach a server at a remote site. Pinging the server's IP address fails, and pinging the PC's own default gateway succeeds. Which of the following tools is BEST to use NEXT?"
         choices:
           - "traceroute (tracert) to the server's address"
           - "nslookup for the server's name"
@@ -1813,7 +1813,7 @@ units:
       - id: np-5z-b22
         type: mcq
         best: true
-        q: "A new firewall rule should allow the user subnet to reach a server on TCP 8443. The technician wants the most direct proof that it works end to end. Which test is BEST?"
+        q: "A new firewall rule should allow the user subnet to reach a server on TCP 8443. The technician wants the most direct proof that the rule works end to end. Which of the following tests is BEST?"
         choices:
           - "From the same PC, ping the server"
           - "Read the rule back in the firewall's configuration"
@@ -1830,7 +1830,7 @@ units:
       - id: np-5z-b23
         type: mcq
         best: true
-        q: "A PC with a faulty NIC flaps its link every few seconds. Each flap makes spanning tree announce a topology change, switches flush their MAC tables, and the whole VLAN slows down. The NIC is being replaced. Which action BEST prevents this class of problem in future?"
+        q: "A PC with a faulty NIC flaps its link every few seconds. Each flap makes spanning tree announce a topology change, switches flush their MAC tables, and the whole VLAN slows down. The NIC is being replaced. Which of the following actions BEST prevents this class of problem in the future?"
         choices:
           - "Replace the faulty NIC"
           - "Shut the port until the PC is repaired"
@@ -1847,7 +1847,7 @@ units:
       - id: np-5z-b24
         type: mcq
         best: true
-        q: "A server is unreachable for a few seconds at a time. On the gateway, the ARP entry for the server's IP address alternates between the server's MAC and a second MAC, which belongs to a printer installed yesterday with a hand-typed address. What is the MOST likely cause?"
+        q: "A server is unreachable for a few seconds at a time. On the gateway, the ARP entry for the server's IP address alternates between the server's MAC and a second MAC, which belongs to a printer installed yesterday with a hand-typed address. Which of the following is the MOST likely cause?"
         choices:
           - "The printer was given the same IP address as the server"
           - "An ARP poisoning attack"
@@ -1864,7 +1864,7 @@ units:
       - id: np-5z-b25
         type: mcq
         best: true
-        q: "Wi-Fi logins failed for everyone because the authentication server's certificate expired unnoticed. It has been renewed and all users are confirmed working. Which action BEST completes the 'implement preventive measures' part of the methodology?"
+        q: "Wi-Fi logins failed for everyone because the authentication server's certificate expired unnoticed. The certificate has been renewed, and all users are confirmed working. Which of the following actions BEST completes the 'implement preventive measures' part of the troubleshooting methodology?"
         choices:
           - "Put a renewal reminder in the technician's own calendar"
           - "Write the renewal procedure into the ticket"
@@ -1881,7 +1881,7 @@ units:
       - id: np-5z-b26
         type: mcq
         best: true
-        q: "An outage took six hours to resolve, four of them lost because the network diagram showed the wrong uplinks. Service is restored and verified. Which is the BEST way to complete the final step of the methodology?"
+        q: "An outage took six hours to resolve, four of them lost because the network diagram showed the wrong uplinks. Service is restored and verified. Which of the following is the BEST way to complete the final step of the troubleshooting methodology?"
         choices:
           - "Close the ticket with the note 'resolved - uplink re-patched'"
           - "Record findings, actions and outcome, and correct the diagram"

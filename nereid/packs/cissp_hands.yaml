@@ -168,7 +168,7 @@ units:
       - id: cs-h-07
         type: match
         domain: "1"
-        q: "A bank's security architect is choosing threat-modelling methods for different needs. Match each need to the method that fits it best."
+        q: "A bank's security architect is choosing threat-modeling methods for different needs. Match each need to the method that fits it BEST."
         pairs:
           - ["The privacy team must find where a loyalty app could let records be linked to one customer and identify them", "LINDDUN"]
           - ["Forty agile teams need one approach that scales across all of them, built on visual models", "VAST"]
@@ -183,7 +183,7 @@ units:
       - id: cs-h-08
         type: table
         domain: "2"
-        q: "Sanitise each batch by the NIST SP 800-88 decision flow taught in this course: choose the level, then a technique that achieves it and fits the medium and what happens next. No batch has a special need beyond what is written."
+        q: "Sanitize each batch by the NIST SP 800-88 decision flow taught in this course: choose the level, then a technique that achieves it and fits the medium and what happens next. No batch has a special need beyond what is written."
         cols: [Medium, Data, What happens next, Level, Technique]
         rows:
           - ["Hard disks", "Low", "Reissued to staff inside the company",
@@ -351,7 +351,7 @@ units:
       - id: cs-h-17
         type: match
         domain: "3"
-        q: "Match each requirement to the cryptographic choice that meets it best."
+        q: "Match each requirement to the cryptographic choice that meets it BEST."
         pairs:
           - ["Encrypt 40 TB of video archives quickly with a key the archive system already holds", "Symmetric cipher such as AES"]
           - ["Show a court that one named officer approved a contract, which nobody else could have done", "Digital signature"]
@@ -511,7 +511,7 @@ units:
       - id: cs-h-27
         type: lines
         domain: "4"
-        q: "Below are statements from the design for vendor support and provider links at a data centre. Which THREE statements break the practices for remote administration and third-party connectivity?"
+        q: "Below are statements from the design for vendor support and provider links at a data center. Which THREE statements break the practices for remote administration and third-party connectivity?"
         lines:
           - "The storage vendor's engineers reach our arrays only through the jump server, and their sessions are recorded."
           - "The backup appliance vendor's remote-access account stays enabled all year, so urgent fixes are never delayed."
@@ -529,7 +529,7 @@ units:
       - id: cs-h-28
         type: match
         domain: "4"
-        q: "A company is reviewing the security of its voice and video services. Match each problem to the control that most directly addresses it."
+        q: "A company is reviewing the security of its voice and video services. Match each problem to the control that MOST directly addresses it."
         pairs:
           - ["Call set-up messages travel in clear, revealing who calls whom, and can be forged", "SIP over TLS with authenticated endpoints"]
           - ["Captured voice packets could be replayed as audio", "SRTP for the media"]
@@ -545,7 +545,7 @@ units:
       - id: cs-h-29
         type: match
         domain: "5"
-        q: "Match each access rule to the authorisation model it shows."
+        q: "Match each access rule to the authorization model it shows."
         pairs:
           - ["Owners of project folders grant colleagues access as they see fit", "Discretionary (DAC)"]
           - ["Secret files in category ORCHID open only to users cleared Secret or above who hold ORCHID; authors cannot change that", "Mandatory (MAC)"]
@@ -647,7 +647,7 @@ units:
       - id: cs-h-35
         type: table
         domain: "5"
-        q: "A data centre's fingerprint readers are reviewed. Change 1: the matching threshold of the current readers is made stricter. Change 2: instead, the readers are replaced with a model whose crossover error rate is lower, and both the old and the new readers are compared at their own crossover points. For each measure, choose what happens."
+        q: "A data center's fingerprint readers are reviewed. Change 1: the matching threshold of the current readers is made stricter. Change 2: instead, the readers are replaced with a model whose crossover error rate is lower, and both the old and the new readers are compared at their own crossover points. For each measure, choose what happens."
         cols: [Measure, After change 1, After change 2]
         rows:
           - ["False acceptance rate", {ans: "Falls", from: ["Rises", "Falls", "Unchanged"]}, {ans: "Falls", from: ["Rises", "Falls", "Unchanged"]}]
@@ -732,7 +732,7 @@ units:
       - id: cs-h-40
         type: lines
         domain: "6"
-        q: "An auditor asks for evidence that security processes work, not that activity took place. Below is the quarter's metrics pack. Which FOUR lines would you give?"
+        q: "An auditor asks for evidence that security processes work, not that activity took place. Below is the quarter's metrics pack. Which FOUR lines should be given to the auditor?"
         lines:
           - "Backup jobs completed: 1,460 of 1,460 (100%)"
           - "Test restore of the payroll database, 14 Feb: service back in 3 h 10 min (RTO 4 h); data to 35 min before the cut (RPO 1 h)"
@@ -960,7 +960,7 @@ units:
       - id: cs-h-53
         type: table
         domain: "8"
-        q: "Five development organisations are described below. Place each at its level of the Capability Maturity Model, and choose what it must add to reach the next level."
+        q: "Five development organizations are described below. Place each at its level of the Capability Maturity Model, and choose what it must add to reach the next level."
         cols: [Organisation, Level, To reach the next level]
         rows:
           - ["Every team follows one documented standard process for secure development, but nobody measures how well it works",

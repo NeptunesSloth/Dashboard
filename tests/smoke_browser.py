@@ -1165,7 +1165,7 @@ def main() -> int:
         for second, want in (("0", "Local es-MX"), ("1", "Local es-ES")):
             pg.evaluate("window.smokeLast = ''")
             pg.click(f"[data-hear='es'][data-second='{second}']")
-            pg.wait_for_function("window.smokeLast !== ''", timeout=5000)
+            pg.wait_for_function("() => window.smokeLast !== ''", timeout=5000)
             assert pg.evaluate("window.smokeLast") == want and said[-1].startswith("Hola"), f"Hear it spoke with {pg.evaluate('window.smokeLast')}: {said[-1]!r}"
         assert json.loads(pg.evaluate("localStorage.getItem('nereid.voices')")) == {"es": {"a": "Local es-MX"}}, "the choice was not kept on the device"
 
@@ -1178,7 +1178,7 @@ def main() -> int:
             pg.wait_for_selector(".lookup [data-say]", timeout=10000)
             pg.evaluate("window.smokeLast = ''")
             pg.click(".lookup [data-say] >> nth=0")
-            pg.wait_for_function("window.smokeLast !== ''", timeout=5000)
+            pg.wait_for_function("() => window.smokeLast !== ''", timeout=5000)
             return pg.evaluate("window.smokeLast")
 
         assert reader_voice() == "Local es-MX", "the reader did not speak with the chosen voice"
@@ -1369,7 +1369,7 @@ def main() -> int:
         save_gato()                                            # My words' Delete (with its confirm)
         pg.goto(BASE + "/read?tab=words", wait_until="load", timeout=25000)
         pg.click("[data-del='gato']")
-        pg.wait_for_function("!document.querySelector(\"[data-del='gato']\")", timeout=10000)
+        pg.wait_for_function("() => !document.querySelector(\"[data-del='gato']\")", timeout=10000)
         assert "gato" not in words_es(), "Delete in My words left gato saved"
         pg.goto(BASE + "/read?tab=dict", wait_until="load", timeout=25000)    # your own dictionary entry
         pg.fill("#da-w", "zorpito")
@@ -1386,7 +1386,7 @@ def main() -> int:
         gone = before[0]["id"]
         pg.goto(BASE + "/read", wait_until="load", timeout=25000)
         pg.click(f"[data-del='{gone}']")
-        pg.wait_for_function(f"!document.querySelector(\"[data-del='{gone}']\")", timeout=10000)
+        pg.wait_for_function("(w) => !document.querySelector(`[data-del='${w}']`)", arg=gone, timeout=10000)
         after = [b["id"] for b in pg.request.get(BASE + "/api/books").json()["books"]]
         assert gone not in after and len(after) == len(before) - 1, "Delete on the shelf left the book there"
 
